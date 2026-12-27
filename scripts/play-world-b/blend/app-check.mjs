@@ -1,5 +1,6 @@
 // scripts/play-world-b/blend/app-check.mjs
 import './preview.mjs'
+import { checkRecording } from './recording.mjs'
 import { lessons } from './scope.mjs'
 import { build } from 'esbuild'
 import { chromium } from 'playwright'
@@ -44,10 +45,13 @@ const bundle = async (mock) => {
                 contents: 'export const accepted=' + JSON.stringify(mockLessons),
               }))
               b.onLoad({ filter: /blend-b[\\/]listen\.ts$/ }, () => ({
-                contents: `export async function listen(file,signal){
+                contents: `export async function listen(file,signal,report){
+       const start=performance.now()
        console.info('mock',file.src)
        await new Promise(r=>setTimeout(r,180))
-       return !signal.aborted&&!new URLSearchParams(location.search).has('fail')
+       const ok=!signal.aborted&&!new URLSearchParams(location.search).has('fail')
+       report({start,end:performance.now(),outcome: ok?'ended':'failed'})
+       return ok
      }`,
               }))
             },
@@ -80,13 +84,19 @@ for (let i = 0; ; i++) {
 let browser
 try {
   browser = await chromium.launch({ headless: true, channel: 'chrome' })
-  for (const [width, height, reducedMotion] of [
-    [1180, 820, 'no-preference'],
-    [1024, 768, 'reduce'],
-  ]) {
+  const recording = process.argv.includes('--recording')
+  if (recording) await checkRecording(browser)
+  for (const [width, height, reducedMotion] of recording
+    ? []
+    : [
+        [1180, 820, 'no-preference'],
+        [1024, 768, 'reduce'],
+      ]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: true, reducedMotion })
     page.setDefaultTimeout(25000)
     const errors = [],
+      presentations = [],
+      playbacks = [],
       responses = [],
       requests = []
     let clip = ''
@@ -95,6 +105,8 @@ try {
       console.error(e.message)
     })
     page.on('console', (e) => {
+      if (e.text().startsWith('presentation ')) presentations.push(JSON.parse(e.text().slice(13)))
+      if (e.text().startsWith('playback ')) playbacks.push(JSON.parse(e.text().slice(9)))
       if (e.text().startsWith('mock ')) clip = e.text().split('/').at(-1).split('.')[0]
       if (e.text().startsWith('response ')) responses.push(JSON.parse(e.text().slice(9)))
     })
@@ -103,7 +115,10 @@ try {
       if (search.includes('gallery'))
         return r.fulfill({ contentType: 'text/html', body: readFileSync(out + '/workshop.html', 'utf8') })
       if (pathname === '/')
-        return r.fulfill({ contentType: 'text/html', body: search.includes('production') ? production : fixture })
+        return r.fulfill({
+          contentType: 'text/html',
+          body: search.includes('production') ? production : fixture,
+        })
       requests.push(pathname)
       if (
         [
@@ -126,6 +141,9 @@ try {
       await go('production')
       await ended('unavailable')
       assert.deepEqual(requests, [])
+      await go('unknown')
+      await ended('unavailable')
+      assert.deepEqual(requests, [])
       await go('assessment')
       await ended('unavailable')
       assert.deepEqual(requests, [])
@@ -136,6 +154,29 @@ try {
       await ended('unavailable')
       await go('wrong')
       await page.locator('.ring.engaged').waitFor()
+      const contacts = await page.locator('.ring.engaged').evaluate((el) => {
+        const box = (name) => el.querySelector(name).getBoundingClientRect()
+        const animations = el.getAnimations({ subtree: true })
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (reduced && animations.some((a) => a.animationName === 'blendB-carriage')) return false
+        for (const ms of [0, 132, 620, 964, 1108, 1228, 1320, 462]) {
+          for (const a of animations) {
+            a.pause()
+            a.currentTime = ms
+          }
+          const rod = box('.liftRod'),
+            socket = box('.liftSocket'),
+            cushion = box('.cushion')
+          if (
+            rod.top > cushion.bottom ||
+            rod.bottom < socket.top + socket.height / 2 ||
+            (!reduced && ms === 462 && cushion.bottom >= socket.top)
+          )
+            return { ms, rod: rod.toJSON(), socket: socket.toJSON(), cushion: cushion.toJSON() }
+        }
+        return true
+      })
+      assert.equal(contacts, true)
       await shot('ring')
       await ended('retry-mill')
       await go('fail')
@@ -147,9 +188,11 @@ try {
       await ended('skip')
       await page.waitForTimeout(250)
       assert.equal(responses.length, 0)
+      presentations.length = 0
+      playbacks.length = 0
       await go('ok')
       await page.locator('.sing.engaged').waitFor()
-      await page.waitForTimeout(180)
+      await page.waitForTimeout(width === 1180 ? 330 : 180)
       await shot('result')
       await button('Listen').tap()
       await button('Listen again').waitFor()
@@ -185,12 +228,35 @@ try {
         await page.keyboard.press('Enter')
       }
       await button('Done').waitFor()
+      assert.equal(presentations.length, 4)
+      assert.ok(presentations.every((e) => e.end > e.start))
+      assert.deepEqual(
+        playbacks.map((e) => e.replay),
+        [false, true, false, false]
+      )
+      assert.ok(playbacks.every((e) => e.word === goal && e.outcome === 'ended' && e.end > e.start))
       assert.equal(responses.length, 3)
-      assert.ok(responses[0].firstTry && !responses[0].right && !responses[0].hinted && responses[0].replays === 1)
+      assert.ok(
+        responses[0].firstTry && !responses[0].right && !responses[0].hinted && responses[0].replays === 1
+      )
       assert.equal(responses[0].priorHelp, width === 1024)
       assert.ok(responses[2].right && responses[2].hinted && !responses[2].firstTry)
       await button('Done').click()
       await ended('done')
+      if (process.argv.includes('--stage')) {
+        await page.goto('http://localhost/?gallery')
+        for (let i = 0; i < 3; i++) await button('Next').tap()
+        await button('try').tap()
+        if (width === 1180) await page.waitForTimeout(780)
+        await shot('pair-try')
+        await button('Next').tap()
+        await button('fail').tap()
+        if (width === 1180) await page.waitForTimeout(1000)
+        await shot('pair-fail')
+        assert.deepEqual(errors, [])
+        await page.close()
+        continue
+      }
       await go('kitchen&wrong')
       await page.locator('.book.engaged').waitFor()
       assert.deepEqual(await page.locator('strong span').allTextContents(), ['b', 'oo', 'k'])
@@ -216,7 +282,9 @@ try {
       await button('Done').click()
       await ended('done')
     }
-    for (const pair of lessons.filter((p) => p.pattern !== 'split' && !['book', 'ring'].includes(p.pair[0].word))) {
+    for (const pair of lessons.filter(
+      (p) => p.pattern !== 'split' && !['book', 'ring'].includes(p.pair[0].word)
+    )) {
       const [from, to] = pair.pair
       await go('pair=' + pair.id)
       await page.locator('.' + to.word + '.engaged').waitFor()

@@ -8,16 +8,21 @@ import { resolve } from 'node:path'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 // Explicit owner snapshots. A caller cannot elevate an arbitrary commit or decision via CLI.
-export const pins = {
+export const r48Pins = Object.freeze({
   factory: '30139ece4a13e758a0eb599f7bb212315bbc81f4',
   art: '0d4611f9e90e5212aaef97f432680fe794b2a794',
   audio: '44261b1942eff23a5d2b16693564b5995c076d3b',
   app: '922441f6103d21e7f525372c951828a9192663c2',
-}
+})
+export const r55Pins = Object.freeze({ ...r48Pins, art: 'e1c6ab9d14196f6afc6610f744804a41c84cfdfa' })
+export const pins = Object.freeze({ ...r55Pins, art: 'c36feab0a157f1fb07d11c17b2ae7969f113d541' })
+const stageCommit = '9419dd62d075e5a5de4810baaad431f63b7da044'
 const folders = { factory: 'world', art: 'papercut', audio: 'method-admin', app: 'integration' }
 const hash = (b) => (b ? createHash('sha256').update(b).digest('hex') : null)
 const lib = 'apps/web/src/lib/play-content/'
-const files = ['SoundMill.tsx', 'round.ts'].map((p) => 'apps/web/src/components/kids/papercut/motion/blend/' + p)
+const files = ['SoundMill.tsx', 'round.ts'].map(
+  (p) => 'apps/web/src/components/kids/papercut/motion/blend/' + p
+)
 const courseFile = 'scripts/kids/phonics-island/phonics-island-release.bundle.json'
 const root = 'scripts/play/reviews/blend/'
 function decision(repo, path, expected) {
@@ -42,7 +47,8 @@ export function frameEvidence(card) {
   }
 }
 export function reviewedCell(repo, card) {
-  if (!card.display?.ink || !card.display.cellHash || !card.display.picture || !card.original?.picture) return false
+  if (!card.display?.ink || !card.display.cellHash || !card.display.picture || !card.original?.picture)
+    return false
   const frame = frameEvidence(card)
   return (
     decision(repo, root + card.word + '.picture.json', {
@@ -64,6 +70,28 @@ export function reviewedCell(repo, card) {
     )
   )
 }
+// Compare authored data at source and at consumption. Display substitutions belong to the app.
+export function matchesActivity(courses, row) {
+  const matches = courses.filter((c) => c.id === row.id)
+  return (
+    matches.length === 1 &&
+    matches[0].revision === row.revision &&
+    equal(matches[0].activities?.[row.slot - 1], row.activity)
+  )
+}
+
+export async function runtimeFrame(app, word, card) {
+  const binding = resolvePicture(word, app.bindings)
+  if (!binding) return null
+  const actual = await inspect(app.read(media(binding.picture.src)), binding.picture, binding.expected)
+  return actual.ink &&
+    equal(actual.picture, card.display.picture) &&
+    actual.hash === card.display.hash &&
+    actual.cellHash === card.display.cellHash
+    ? actual
+    : null
+}
+
 export async function intake() {
   const { report } = await audit(pins)
   const repos = Object.fromEntries(
@@ -87,9 +115,27 @@ export async function intake() {
       (name) => 'apps/web/public/kids/papercut/' + name + '.webp'
     ),
   ]
+  parts.push(
+    ...[
+      'motion/PixiStage.tsx',
+      'motion/rig/friend-rig.ts',
+      'motion/rig/joints.ts',
+      'motion/rig/friends.json',
+      'game-art/hold.ts',
+    ].map((name) => 'apps/web/src/components/kids/papercut/' + name)
+  )
   const stageFiles = Object.fromEntries(parts.map((path) => [path, hash(app.read(path))]))
-  const voiceMap = app.read(lib + 'voice-g1.json') ? app.data(lib + 'voice-g1.json').swap : {}
+  const sourceStage = snapshot('.', stageCommit)
+  const expectedStage = Object.fromEntries(parts.map((path) => [path, hash(sourceStage.read(path))]))
+  const stageDifferences = parts.filter(
+    (path) => !expectedStage[path] || stageFiles[path] !== expectedStage[path]
+  )
+  const voiceMap = app.read(lib + 'voice-g1.json') ? app.data(lib + 'voice-g1.json').swap : null
   const course = app.read(courseFile) ? app.data(courseFile).courses : []
+  const sourceCourses = factory.read(courseFile) ? factory.data(courseFile).courses : []
+  const mapPath = lib + 'reviewed-phonics-pictures.ts'
+  const appMapping = app.read(mapPath)
+  const voiceCode = app.read(lib + 'voice.ts')
   const accepted = []
   for (const row of report.rows) {
     const reasons = new Set()
@@ -99,13 +145,12 @@ export async function intake() {
       row.reasons = ['course-mismatch']
       continue
     }
-    const matches = course.filter((c) => c.id === row.id)
-    if (
-      matches.length !== 1 ||
-      matches[0].revision !== row.revision ||
-      !equal(matches[0].activities[row.slot - 1], row.activity)
-    )
-      refuse('app-activity')
+    if (stageDifferences.length) refuse('stage-not-received')
+    if (!matchesActivity(sourceCourses, row)) refuse('A-activity')
+    if (!matchesActivity(course, row)) refuse('app-activity')
+    if (!appMapping || hash(appMapping) !== hash(art.read(mapPath))) refuse('app-picture-resolver')
+    if (!voiceCode || hash(voiceCode) !== hash(factory.read(lib + 'voice.ts')) || !voiceMap)
+      refuse('app-voice-resolver')
     if (files.some((path) => !evidence[path] || hash(app.read(path)) !== evidence[path]))
       refuse('mill-not-received')
     const item = {
@@ -140,6 +185,7 @@ export async function intake() {
     if (row.pattern === 'rhotic') refuse('dialect-check')
     if (row.cards[0].word === 'name') refuse('naming-context')
     const cards = []
+    const runtime = []
     for (const [index, c] of row.cards.entries()) {
       const key = c.word
       const w = index ? row.activity.target : row.activity.from
@@ -155,25 +201,18 @@ export async function intake() {
       const reviewed = reviewedCell(art, c)
       c.reviewedCell = reviewed
       if (!reviewed) refuse(key + ':cell-review')
-      for (const repo of [factory, app]) {
-        const binding = resolvePicture(w, repo.bindings)
-        const actual =
-          binding && (await inspect(repo.read(media(binding.picture.src)), binding.picture, binding.expected))
-        if (
-          !actual?.ink ||
-          !equal(actual.picture, c.display.picture) ||
-          actual.hash !== c.display.hash ||
-          actual.cellHash !== c.display.cellHash
-        )
-          refuse(key + (repo === factory ? ':A-frame' : ':app-frame'))
-      }
-      const src = voiceMap[w.audio] ?? w.audio
+      if (!c.original.ink || !equal(c.original.picture, w.picture)) refuse(key + ':A-original')
+      const actual = await runtimeFrame(app, w, c)
+      if (!actual) refuse(key + ':app-frame')
+      c.appFrame = actual
+      const src = voiceMap?.[w.audio] ?? w.audio
       const path = media(src),
         bytes = app.read(path),
         sha = hash(bytes)
-      if (!c.voice.playable) refuse(key + ':A-audio')
-      if (!wav(bytes) || src !== c.voice.src || sha !== c.voice.hash) refuse(key + ':app-audio')
+      if (!wav(bytes)) refuse(key + ':app-audio')
+      if (c.voice.hash && c.voice.src === src && c.voice.hash !== sha) refuse(key + ':audio-conflict')
       c.appVoice = { src, hash: sha, playable: wav(bytes) }
+      runtime.push({ ...c, current: actual, voice: c.appVoice })
       const r14 =
         !!sha &&
         decision(audio, root + key + '.voice.json', {
@@ -203,7 +242,10 @@ export async function intake() {
     }
     if (
       !reasons.size &&
-      !eligible(row, { ...item, cards, millCommit: pins.factory, r41: 'PASS', courseApproved: true })
+      !eligible(
+        { ...row, cards: runtime },
+        { ...item, cards, millCommit: pins.factory, r41: 'PASS', courseApproved: true }
+      )
     )
       refuse('binding')
     row.reasons = [...reasons]
@@ -217,7 +259,7 @@ export async function intake() {
       })
   }
   report.summary.allowed = accepted.length
-  return { pins, root, evidence, stageFiles, accepted, ...report }
+  return { pins, root, evidence, stageFiles, stageCommit, expectedStage, stageDifferences, accepted, ...report }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

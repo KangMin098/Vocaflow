@@ -8,13 +8,19 @@ import { lessons, history } from './scope.mjs'
 const base = '../../../apps/web/src/components/kids/papercut/motion/blend-b/'
 function load(name) {
   const entry = fileURLToPath(new URL(base + name, import.meta.url))
-  const result = buildSync({ entryPoints: [entry], bundle: true, platform: 'node', format: 'cjs', write: false })
+  const result = buildSync({
+    entryPoints: [entry],
+    bundle: true,
+    platform: 'node',
+    format: 'cjs',
+    write: false,
+  })
   const mod = { exports: {} }
   new Function('module', result.outputFiles[0].text)(mod)
   return mod.exports
 }
 const { MeaningSession, receive, lessonPairs, spelling, courseClip } = load('session.ts')
-const { leaf, stirring } = load('kitchen-motion.ts')
+const { ball, leaf, stirring } = load('kitchen-motion.ts')
 const courses = generate()
 test('only eight candidate days, no silent e pair', () => {
   assert.deepEqual(
@@ -141,4 +147,19 @@ test('fixed page hinge, delayed bottom corner, spoon and hand share a grip throu
     assert.ok(x > 74 && x < 326)
   }
   assert.ok(stirring(1).y < 235)
+})
+
+test('launch, rim impact and landing stay in contact without crossing the basket', () => {
+  for (let i = 0; i <= 1000; i++) {
+    const t = i / 1000,
+      b = ball(t)
+    assert.ok(b.x <= 211 && b.y <= 321.001)
+    if (t >= 0.57) assert.ok(b.x - 31.5 > 111, 'rebound must clear the launch base')
+    if (t <= 0.14) assert.ok(Math.abs(b.cup - b.y - 30) < 0.001)
+    assert.ok(Math.hypot(246 - b.x, 195 - b.y) >= 34.999)
+  }
+  assert.ok(Math.abs(ball(0.57).x - 211) < 1e-8)
+  assert.ok(Math.abs(ball(0.57).y - 195) < 1e-8)
+  assert.ok(Math.abs(ball(0.83).y - 321) < 1e-8)
+  assert.ok(ball(0.9).y < 321)
 })

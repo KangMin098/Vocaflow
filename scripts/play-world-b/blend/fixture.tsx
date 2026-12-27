@@ -1,10 +1,7 @@
 // scripts/play-world-b/blend/fixture.tsx
 import { createRoot } from 'react-dom/client'
 import { useState } from 'react'
-import {
-  SoundMeaning,
-  meaningConnection,
-} from '../../../apps/web/src/components/kids/papercut/motion/blend-b/SoundMeaning'
+import { meaningConnection } from '../../../apps/web/src/components/kids/papercut/motion/blend-b/SoundMeaning'
 import {
   courseClip,
   lessonPairs,
@@ -29,7 +26,13 @@ const event: Completion = {
   interrupted: false,
   pendingAssessment: false,
   attempt: {
-    ask: { say: 'sing', clip: '/kids/media/phonics-island/words/sing.wav', goal: 's', contrast: 'r', tests: ['s'] },
+    ask: {
+      say: 'sing',
+      clip: '/kids/media/phonics-island/words/sing.wav',
+      goal: 's',
+      contrast: 'r',
+      tests: ['s'],
+    },
     picked: params.has('wrong') ? 'r' : 's',
     firstTry: true,
     hinted: false,
@@ -60,20 +63,38 @@ if (id && Object.hasOwn(lessonPairs, id)) {
   event.activity = id + '-activity-1'
   event.selectedWord = to
   event.selectedClip = courseClip(to)
-  event.attempt.ask = { say: to, clip: courseClip(to), goal: letter, contrast: spelling[from][at], tests: [letter] }
+  event.attempt.ask = {
+    say: to,
+    clip: courseClip(to),
+    goal: letter,
+    contrast: spelling[from][at],
+    tests: [letter],
+  }
   event.attempt.picked = letter
 }
-const connection = meaningConnection({ ...event, pendingAssessment: params.has('assessment') })
+const completedBefore = params.has('unknown')
+  ? undefined
+  : [
+      { activity: 'i2-l07-u6-day-3-activity-5', revision: '1' },
+      { activity: 'i3-l11-u4-day-1-activity-1', revision: '1' },
+    ]
+const connection = meaningConnection({
+  ...event,
+  completedBefore,
+  pendingAssessment: params.has('assessment'),
+})
 function Harness() {
   const [reason, setReason] = useState('')
   if (!connection) return <output>unavailable</output>
   return reason ? (
     <output>{reason}</output>
   ) : (
-    <SoundMeaning
+    <connection.Meaning
       course={event.course}
       event={event}
       onExit={setReason}
+      onPresentation={(value) => console.info('presentation', JSON.stringify(value))}
+      onPlayback={(value) => console.info('playback', JSON.stringify(value))}
       onResponse={(value) => console.info('response', JSON.stringify(value))}
     />
   )

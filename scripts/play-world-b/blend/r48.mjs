@@ -1,6 +1,6 @@
 // scripts/play-world-b/blend/r48.mjs
 import { snapshot, media, inspect, manifest } from './audit.mjs'
-import { pins } from './intake.mjs'
+import { r48Pins as pins } from './intake.mjs'
 import { isDeepStrictEqual as same } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { mkdirSync, writeFileSync } from 'node:fs'
