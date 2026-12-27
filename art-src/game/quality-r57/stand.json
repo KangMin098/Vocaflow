@@ -1,0 +1,154 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
+      "sha256": "18ab18f30e2910f9f64f6ab19a40cb6cbcc2e202141431ad1a344a5f1b6266b7"
+    },
+    {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/castle/GateBridge.tsx",
+      "sha256": "acc724cb8f28a6e83688619332ab29c495169e1a2f1f1f9503233cccd7e36f83"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-island-one-r50.check.mts",
+      "sha256": "6242ecfa5efe480687a1c7207b828e7b1d95be1c5743f5120985486e7dd13ffa"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/results.json",
+      "sha256": "88a7cabd93e88f8c6094374a9968e879568f7104a3ca20e9b5620149e3de9316"
+    }
+  ],
+  "images": [
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-choose-press.jpg",
+      "sha256": "5f920e50ae94cde2f70b2f464ffc4bced4005781e7b8885d1aaf5efe4a0783a9"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-choose-reaction.jpg",
+      "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-choose.jpg",
+      "sha256": "bc707d32aaa5ed0e4cbc3a7275b1a58c3506c3c7eb6d73e14ebc5a7eae011f6b"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-end.jpg",
+      "sha256": "dcd92ec09237e3638a369b92da2dccb7ca147c9e63caf40bcd9c0ef590754a9d"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-hint-press.jpg",
+      "sha256": "e08e56611dcd13826606ae68f193e2426aa134567b249abac12a1efbb7524196"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-hint-reaction.jpg",
+      "sha256": "ec8d09ce00b0d7c3dbe2ba23a1164ae459af814cc7124a14052ccd8194d592c7"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-hint.jpg",
+      "sha256": "9606a1ca6cd223598174edd1524bd8002b57f0bd8d83a28ed71dcc16771dbfc5"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-next.jpg",
+      "sha256": "9569b48adc589b5032b8e7cc16fbb03b0e70179a60cc159d11fc6cedf94c1ddd"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-placed-0.jpg",
+      "sha256": "ee4b59368387cb738cd1468d93a9501490e54bf99cfd18ca30cb4f01ba27cc5c"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-placed-1.jpg",
+      "sha256": "722eaefadc8f9dcb1d83c1554dcca1f50f2ee8e5f08891bde7ec107d97997aa2"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-placed-2.jpg",
+      "sha256": "3029b2953620f69f76255c11999392bd5a535ee452dca1f99416c1310c193ef8"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-retry-press.jpg",
+      "sha256": "699446fc5d2c5c9b4cd64ecf34eee477b15da1531cbbf231f1c5ff96856c1d5d"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-retry-reaction.jpg",
+      "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-retry.jpg",
+      "sha256": "9a80fcc3c332b146aef6c2ffe51c075759f12e41c5ea1fc64975a22aa1512360"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-return.jpg",
+      "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1024-gate-start.jpg",
+      "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-choose-press.jpg",
+      "sha256": "f4fb8906828fc58a11c61d46f07923948e003f515e5d4e0c6a593b83f57cfe75"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-choose-reaction.jpg",
+      "sha256": "110a5c040fe3abb62872f6927b5c2da4171bb8cca40ed4556e3a03247f359a43"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-choose.jpg",
+      "sha256": "2cf3a17306a274fd1ecd1c651e3e69255e8897a8f02d03937462c26945ab5a94"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-end.jpg",
+      "sha256": "31bcc4838d28867e4b5778fea28fef264c4314b55f2ec447537accc49c90242e"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-hint-press.jpg",
+      "sha256": "bf54b79a57a4990d4b561dc8a287d232f04bb382e4691cf2d872622b772ad302"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-hint-reaction.jpg",
+      "sha256": "fb754ba9073369f024a622692385549e6bbc6a84346990885905f329d9b1606d"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-hint.jpg",
+      "sha256": "6eb7a74463d6328898544217b9ca78192a4932f3b03e1f26ce1807c3ff9068f2"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-next.jpg",
+      "sha256": "aa430ef0ef1f933b6fd4f775d3410ac97ca159544057b38d6d8d9bc3a023b994"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-placed-0.jpg",
+      "sha256": "5677fb8169d2bc530bb748796e8b7011f6aded3e93eca6eef5398452149a793a"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-placed-1.jpg",
+      "sha256": "7bbce0b29623425650c918018b05aae2eb64da00c8e6d221b4bdbd4aeba06994"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-placed-2.jpg",
+      "sha256": "9f782b932be7e993059f792da65c3893985433835627b08e8de0bba6bfee4db4"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-retry-press.jpg",
+      "sha256": "751a295f8b6919146fba2bd1b837b1f2dd6a1ea93f8e342c1981d5f28f7cf6c1"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-retry-reaction.jpg",
+      "sha256": "e75a3d66280e3ab90b89ab9c7f9ba7c4df6c11d351272edd6594fc8d521f9d3d"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-retry.jpg",
+      "sha256": "3a25befa2e027cb96de49fdf017dda69712cce05de0e80afead2b66d5cd6f4e8"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-return.jpg",
+      "sha256": "a1a3073c7927e36e41e6e3fa2a71126d6320e13da5fdda3ea58f0eb8547ff118"
+    },
+    {
+      "path": "output/island-one-r50/r57-stand/1180-gate-start.jpg",
+      "sha256": "22bfeb09de17fb50b40ed9726afda7ea867527c8745c98218298097675586662"
+    }
+  ]
+}

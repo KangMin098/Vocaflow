@@ -26,6 +26,7 @@ import {GateBridge} from './src/components/kids/papercut/motion/castle/GateBridg
 import {GATE_ASSETS,loadGateClip} from './src/components/kids/papercut/motion/day/PlayGateOffer'
 import {courseGame} from './src/components/kids/papercut/motion/day/course-game'
 import {GateRound} from './src/components/kids/papercut/motion/castle/gate-logic'
+import {Round} from './src/components/kids/papercut/motion/crane/round'
 import {CraneOrder} from './src/components/kids/papercut/motion/crane/CraneOrder'
 import {watchCoursePress} from '${path.join(web,'src/components/kids/papercut/course-press.ts').replaceAll('\\','/')}'
 watchCoursePress(document.getElementById('root'))
@@ -36,7 +37,26 @@ const round=new GateRound(seed,offer.firstKind)
 window.goal=round.view().options.indexOf(round.say())
 window.attempts=[]
 const random=()=>0.14
-createRoot(document.getElementById('root')).render(window.mode==='gate'?<main style={{position:'fixed',inset:0}}><GateBridge seed={seed} firstKind={offer.firstKind} reduced={matchMedia('(prefers-reduced-motion: reduce)').matches} assets={GATE_ASSETS} loadClip={loadGateClip}/></main>:<CraneOrder firstKind={offer.firstKind} random={random} onAttempt={a=>window.attempts.push(a)}/>)
+window.finished=0
+window.rest=[]
+if (window.mode==='gate') {
+  round.pick(window.goal,true)
+  while(!round.done){
+    const slot=round.view().options.indexOf(round.say())
+    window.rest.push(slot)
+    round.pick(slot,true)
+  }
+} else {
+  const cargo=new Round(random,offer.firstKind)
+  while(!cargo.readyToSail) {
+    const slot=cargo.choices.findIndex(o=>o.word===cargo.ask.goal)
+    if(slot<0||window.rest.length>6)throw Error('Invalid cargo')
+    if(cargo.cargo.length)window.rest.push(cargo.ask.goal)
+    cargo.heardEnd()
+    cargo.choose(slot)
+  }
+}
+createRoot(document.getElementById('root')).render(window.mode==='gate'?<main style={{position:'fixed',inset:0}}><GateBridge onDone={answers=>{window.attempts=answers;window.finished++}} seed={seed} firstKind={offer.firstKind} reduced={matchMedia('(prefers-reduced-motion: reduce)').matches} assets={GATE_ASSETS} loadClip={loadGateClip}/></main>:<CraneOrder onExit={()=>window.finished++} firstKind={offer.firstKind} random={random} onAttempt={a=>window.attempts.push(a)}/>)
 ` }, loader:{'.woff2':'dataurl'},bundle:true,write:false,outfile:'test.js',jsx:'automatic',alias:{'@':path.join(owner,'src')}, external:['/kids/*'],define:{'process.env.NODE_ENV':'"development"'},logLevel:'silent'})
 const css=bundle.outputFiles.find((f:any)=>f.path.endsWith('.css')).text+'\n'+readFileSync(path.join(web,'src/components/kids/papercut/paper-course-games.css'),'utf8')
 const factory=JSON.parse(readFileSync(path.resolve(owner,'../../scripts/play/bundle/dev-channel/letter-island-release.manifest.json'),'utf8'))
@@ -114,9 +134,38 @@ try {
       }
       await choices.first().waitFor()
       await snap('next')
+      const rest=await page.evaluate(()=>(window as any).rest)
+      for (const [step,goal] of rest.entries()) {
+        await choices.first().waitFor({timeout:60000})
+        if(await page.locator('[data-course-response]').count()) throw Error('response carried over')
+        const correct=mode==='gate'?choices.nth(goal):page.getByRole('button',{name:goal+' cargo',exact:true})
+        await correct.focus()
+        if(!await correct.evaluate((b:HTMLElement)=>b===document.activeElement))throw Error('keyboard focus')
+        await page.keyboard.press('Enter')
+        await page.locator('[data-course-response="placed"]').waitFor({timeout:4000})
+        await snap('placed-'+step)
+        await page.locator('[data-course-response]').waitFor({state:'detached',timeout:60000})
+      }
+      if(mode==='crane'){
+        const done=page.getByRole('button',{name:'Done',exact:true})
+        await done.waitFor({timeout:90000});await snap('end');await done.tap()
+        await play.waitFor();await snap('exit')
+      } else {
+        await page.locator('.gb-root[data-phase="rest"]').waitFor({timeout:90000})
+        await snap('end')
+      }
+      const finished=await page.evaluate(()=>(window as any).finished)
+      if(finished!==1)throw Error('unexpected end count '+finished)
       const attempts=await page.evaluate(()=>(window as any).attempts)
       if(mode==='crane' && (!attempts.length||attempts[0].ask.goal!=='one'||attempts[0].picked!=='two'))failures.push('crane response')
-      console.log(width,mode,await page.evaluate(()=>(window as any).attempts))
+      if(attempts.length!==rest.length+3||!attempts[0].firstTry||attempts[1].firstTry||!attempts[2].hinted||
+         attempts.some((a:any,i:number)=>!a.heardFull||(mode==='gate'?a.right:a.picked===a.ask.goal)!==(i>=2))) throw Error('answer trail')
+      results.push({width,mode,state:'complete',finished,attempts})
+      await page.reload()
+      await play.waitFor()
+      if(await page.locator('[data-course-response],[data-course-pressed]').count())throw Error('stale entry')
+      await snap('return')
+      console.log(width,mode,attempts.length,finished)
     }catch(err){failures.push(width+' '+mode+' '+String(err).slice(0,220));await snap('error');console.log(failures,errors.slice(-2),missing.slice(-3))}
     await page.close()
   }

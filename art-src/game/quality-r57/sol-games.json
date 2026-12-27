@@ -1,0 +1,737 @@
+{
+  "input_sha256": "b8f23a5db8660653ec7157dd2c5e857c506c6ac9d4f29e234ceb74d946477f08",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "섬1 성문과 항구의 모음 없는 개별 학습 화면 66장. 1024×768과 1180×820 각각 성문 16장, 항구 17장.",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "verdict": "PASS",
+  "press_verdict": "PASS",
+  "response_verdict": "PASS",
+  "occlusion_verdict": "PASS",
+  "next_verdict": "PASS",
+  "end_verdict": "PASS",
+  "return_verdict": "PASS",
+  "carryover_verdict": "PASS",
+  "screen_verdict": "PASS",
+  "r41_verdict": "PASS",
+  "activity_count": 4,
+  "activities": [
+    {
+      "width": 1024,
+      "mode": "gate",
+      "verdict": "PASS",
+      "screen_verdict": "PASS",
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "next_verdict": "PASS",
+      "end_verdict": "PASS",
+      "return_verdict": "PASS",
+      "carryover_verdict": "PASS",
+      "occlusion_verdict": "PASS",
+      "pairs": [
+        {
+          "stage": "choose",
+          "selected": "right",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "retry",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "hint",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "green_check"
+        }
+      ],
+      "captures": [
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-start.jpg",
+          "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd",
+          "stage": "start",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-choose.jpg",
+          "sha256": "bc707d32aaa5ed0e4cbc3a7275b1a58c3506c3c7eb6d73e14ebc5a7eae011f6b",
+          "stage": "choose",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-choose-press.jpg",
+          "sha256": "5f920e50ae94cde2f70b2f464ffc4bced4005781e7b8885d1aaf5efe4a0783a9",
+          "stage": "choose-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-choose-reaction.jpg",
+          "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210",
+          "stage": "choose-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-retry.jpg",
+          "sha256": "9a80fcc3c332b146aef6c2ffe51c075759f12e41c5ea1fc64975a22aa1512360",
+          "stage": "retry",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-retry-press.jpg",
+          "sha256": "699446fc5d2c5c9b4cd64ecf34eee477b15da1531cbbf231f1c5ff96856c1d5d",
+          "stage": "retry-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-retry-reaction.jpg",
+          "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210",
+          "stage": "retry-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-hint.jpg",
+          "sha256": "efc2f98ef7aec5d64175b51d4cf22d77eb5a1a0581969582ae5d88f8815c28c8",
+          "stage": "hint",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-hint-press.jpg",
+          "sha256": "e08e56611dcd13826606ae68f193e2426aa134567b249abac12a1efbb7524196",
+          "stage": "hint-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-hint-reaction.jpg",
+          "sha256": "ec8d09ce00b0d7c3dbe2ba23a1164ae459af814cc7124a14052ccd8194d592c7",
+          "stage": "hint-reaction",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-next.jpg",
+          "sha256": "9569b48adc589b5032b8e7cc16fbb03b0e70179a60cc159d11fc6cedf94c1ddd",
+          "stage": "next",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-placed-0.jpg",
+          "sha256": "ee4b59368387cb738cd1468d93a9501490e54bf99cfd18ca30cb4f01ba27cc5c",
+          "stage": "placed-0",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-placed-1.jpg",
+          "sha256": "7977d3811494078da0eafd9fd80e41951e963898bbe39e09fe2ea9b491281582",
+          "stage": "placed-1",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-placed-2.jpg",
+          "sha256": "42a9c5c81d33426675b441718422cfe1ff58435c2e541b2ab60df1a8f5118cd1",
+          "stage": "placed-2",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-end.jpg",
+          "sha256": "dcd92ec09237e3638a369b92da2dccb7ca147c9e63caf40bcd9c0ef590754a9d",
+          "stage": "end",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-gate-return.jpg",
+          "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd",
+          "stage": "return",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        }
+      ],
+      "finished_count": 1,
+      "attempt_count": 6,
+      "observations": [
+        "오답 두 번의 상자 위치 교환, 힌트 한 상자, 누름 테두리와 재시도·성공 표시가 이어진다. 다음 색 상자 화면에는 이전 체크와 small이 사라지고 다리에 놓인 한 조각이 남는다.",
+        "힌트 성공에서 small과 판자 끝이 보인다. 판자가 얼굴에 가까워도 눈과 입이 구분된다. 종료는 어두워진 마당과 밝은 문 안의 캐릭터다.",
+        "뒤 세 정답의 크기 같은 두 색 보기, 위쪽 구름과 상자, 두 자세가 있는 원 안의 보기가 구분된다. 재진입에서 다리판은 없어지고 중앙에 시작 단추가 남는다."
+      ]
+    },
+    {
+      "width": 1024,
+      "mode": "crane",
+      "verdict": "PASS",
+      "screen_verdict": "PASS",
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "next_verdict": "PASS",
+      "end_verdict": "PASS",
+      "return_verdict": "PASS",
+      "carryover_verdict": "PASS",
+      "occlusion_verdict": "PASS",
+      "pairs": [
+        {
+          "stage": "choose",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "retry",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "hint",
+          "selected": "right",
+          "pressed": "PASS",
+          "result": "green_check"
+        }
+      ],
+      "captures": [
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-start.jpg",
+          "sha256": "06727597e88d8fcbc1d9e5534f1c652bf4ee62b9d4cc58a492b5e0c97695255c",
+          "stage": "start",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-choose.jpg",
+          "sha256": "2210dcba70c8a452ff5361100548f84915bbd47571d5421b0a9a3a767dbce708",
+          "stage": "choose",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-choose-press.jpg",
+          "sha256": "aca01e1e9ceb37f54aa0b37500f22782025d44351069c55a1b6d4d78a88401c7",
+          "stage": "choose-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-choose-reaction.jpg",
+          "sha256": "6f4085b53c15282605fcbcb075aef28653e683d8a47af140ccc6aa041300f9eb",
+          "stage": "choose-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-retry.jpg",
+          "sha256": "2210dcba70c8a452ff5361100548f84915bbd47571d5421b0a9a3a767dbce708",
+          "stage": "retry",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-retry-press.jpg",
+          "sha256": "aca01e1e9ceb37f54aa0b37500f22782025d44351069c55a1b6d4d78a88401c7",
+          "stage": "retry-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-retry-reaction.jpg",
+          "sha256": "6f4085b53c15282605fcbcb075aef28653e683d8a47af140ccc6aa041300f9eb",
+          "stage": "retry-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-hint.jpg",
+          "sha256": "524569ba6d2d8a3aa3061b1001fa1d63151ab6d362c516c37190416afb641205",
+          "stage": "hint",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-hint-press.jpg",
+          "sha256": "34490e05a90e73316e73408fa241eddb5a3238c0f5312e133d749b60f5763b2c",
+          "stage": "hint-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-hint-reaction.jpg",
+          "sha256": "27ec68ec109ddf1a431e6a9b6b646acab7245ee82df2fcf413a62c54c539a7eb",
+          "stage": "hint-reaction",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-next.jpg",
+          "sha256": "2ac2925f86a5c29a88210cce517c3c1372523a557364e227ab0d548ccfdbce8a",
+          "stage": "next",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-placed-0.jpg",
+          "sha256": "0bb03fab0860587fc8b54b9d3da7dfc86df39277d5902eb8c99415c0e7e467d7",
+          "stage": "placed-0",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-placed-1.jpg",
+          "sha256": "576f48e2d6d0ad72cd826c54b5f151cd510db239c71b21bb9baef51fd661b378",
+          "stage": "placed-1",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-placed-2.jpg",
+          "sha256": "ac90351d1af074b32de6a82ae55b8e9d71161d591e1f0c6cac68b6cd349e5ada",
+          "stage": "placed-2",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-end.jpg",
+          "sha256": "110141029bbf14849696d9467609caddbe6a0dd26e328edf14383649648d60de",
+          "stage": "end",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-exit.jpg",
+          "sha256": "6f47414bc8f9200fd7999e4cf2230ea0fa00fb694dc65189696c4e5862b624b6",
+          "stage": "exit",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1024-crane-return.jpg",
+          "sha256": "06727597e88d8fcbc1d9e5534f1c652bf4ee62b9d4cc58a492b5e0c97695255c",
+          "stage": "return",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        }
+      ],
+      "finished_count": 1,
+      "attempt_count": 6,
+      "observations": [
+        "왼쪽 두 묶음의 테두리와 주황 재시도 화살표가 두 번 나타나며 다음 시도 전에는 지워진다. 오른쪽 한 짐의 힌트와 누름이 두께로 분리된다. 체크·one·배 안의 한 짐이 보인다.",
+        "후속 세 정답에서 red·big·red와 체크가 보인다. 부두의 선택지는 짐의 위치를 보여주는 배경과 분리된다.",
+        "끝 화면에서는 비워진 부두와 Done이 보인다. 누른 직후 Play 외곽에 진한 선이 있으며 다시 불러온 시작 화면에서는 사라진다. 게임 결과 기호와 화물 선택선은 양쪽에서 사라진다."
+      ]
+    },
+    {
+      "width": 1180,
+      "mode": "gate",
+      "verdict": "PASS",
+      "screen_verdict": "PASS",
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "next_verdict": "PASS",
+      "end_verdict": "PASS",
+      "return_verdict": "PASS",
+      "carryover_verdict": "PASS",
+      "occlusion_verdict": "PASS",
+      "pairs": [
+        {
+          "stage": "choose",
+          "selected": "right",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "retry",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "hint",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "green_check"
+        }
+      ],
+      "captures": [
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-start.jpg",
+          "sha256": "6b49fa54d0ce3d59d33d375d47853a38254d59330538ca6f3d67637c80af147c",
+          "stage": "start",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-choose.jpg",
+          "sha256": "7044a4f861f4744beea48e4ee76d84dff148656c77704a817090dead32dea3fc",
+          "stage": "choose",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-choose-press.jpg",
+          "sha256": "e49a79bf0a3a6ad7f36ccd91b1f02d03bcde79e2980c7f2e2b1a55de565f83ec",
+          "stage": "choose-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-choose-reaction.jpg",
+          "sha256": "005b047eda2027f2a587ec0b503c2e4be6244bcd45eb306d26f323f7cf333211",
+          "stage": "choose-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-retry.jpg",
+          "sha256": "fdbf72cc68c66552afa74a66495e8ddd5fb323b6e6ebf7c8601901ce29183c18",
+          "stage": "retry",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-retry-press.jpg",
+          "sha256": "e6cf259a1cc67564e24de8c35c6960dac241dd18d03f54006180fb366dd22de5",
+          "stage": "retry-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-retry-reaction.jpg",
+          "sha256": "7a326d4d09737f03686144c3cba0dc3ec85fdea112a4b06474e4cad539e3ee5e",
+          "stage": "retry-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-hint.jpg",
+          "sha256": "991e22de79edda5f374ac92a50cf15cf8750a4c99f8212a2cee5ab4ecdaef452",
+          "stage": "hint",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-hint-press.jpg",
+          "sha256": "baed8f24b79afa5f001a81db4052954303f2867bb6e939c6ce2e7502c3a98b08",
+          "stage": "hint-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-hint-reaction.jpg",
+          "sha256": "e2072ad9cd36f38dd96dd559a8e4e9a1eaa8a32101c7b4594676fbf31b33835e",
+          "stage": "hint-reaction",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-next.jpg",
+          "sha256": "9fd7d5cbc4d984545d9cdd77b587943fbe513a887d8ebebb7e3bb7abb0909137",
+          "stage": "next",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-placed-0.jpg",
+          "sha256": "648130195e43015192bc64414a6aafbf25cd10e30167cc7ada4954fe38619307",
+          "stage": "placed-0",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-placed-1.jpg",
+          "sha256": "e3e780bb191077e9e074964d95e7f93ee28a206ee3b46f43fb0fb0816432b2d5",
+          "stage": "placed-1",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-placed-2.jpg",
+          "sha256": "1d0a6edc139b72a1a50a92a29272f6452038c7b66b5bb5ceface6b4aa684df53",
+          "stage": "placed-2",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-end.jpg",
+          "sha256": "2adf1a1def5303f300794d10bc75136661a19884e58cfb904722f3e8dd346271",
+          "stage": "end",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-gate-return.jpg",
+          "sha256": "22bfeb09de17fb50b40ed9726afda7ea867527c8745c98218298097675586662",
+          "stage": "return",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        }
+      ],
+      "finished_count": 1,
+      "attempt_count": 6,
+      "observations": [
+        "오답 두 번의 상자 위치 교환, 힌트 한 상자, 누름 테두리와 재시도·성공 표시가 이어진다. 다음 색 상자 화면에는 이전 체크와 small이 사라지고 다리에 놓인 한 조각이 남는다.",
+        "체크가 먼저 뜬 달리기 상태라 성공 표본에 small 표식은 보이지 않는다. 종료는 밤의 문 안에서 손을 들고 꽃종이가 보이는 시점이다.",
+        "뒤 세 정답의 크기 같은 두 색 보기, 위쪽 구름과 상자, 두 자세가 있는 원 안의 보기가 구분된다. 재진입에서 다리판은 없어지고 중앙에 시작 단추가 남는다."
+      ]
+    },
+    {
+      "width": 1180,
+      "mode": "crane",
+      "verdict": "PASS",
+      "screen_verdict": "PASS",
+      "press_verdict": "PASS",
+      "response_verdict": "PASS",
+      "next_verdict": "PASS",
+      "end_verdict": "PASS",
+      "return_verdict": "PASS",
+      "carryover_verdict": "PASS",
+      "occlusion_verdict": "PASS",
+      "pairs": [
+        {
+          "stage": "choose",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "retry",
+          "selected": "left",
+          "pressed": "PASS",
+          "result": "amber_retry"
+        },
+        {
+          "stage": "hint",
+          "selected": "right",
+          "pressed": "PASS",
+          "result": "green_check"
+        }
+      ],
+      "captures": [
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-start.jpg",
+          "sha256": "043b9beacb1b36da9477bdda84f3cb6c620ae0739751028fc7c3c972db257956",
+          "stage": "start",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-choose.jpg",
+          "sha256": "c3818fe9b7e8400828898df4ce020a3e743a15992da7b5ecf705ea46e360ae46",
+          "stage": "choose",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-choose-press.jpg",
+          "sha256": "7b318aff4be294cf40adae9adfdaf7bc1ed86f7077d029541518095fc997ad13",
+          "stage": "choose-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-choose-reaction.jpg",
+          "sha256": "3760112fd713e1b72116526b0b4ff5de7da3e3a4a42a9fe40c777aaa7892b89c",
+          "stage": "choose-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-retry.jpg",
+          "sha256": "c3818fe9b7e8400828898df4ce020a3e743a15992da7b5ecf705ea46e360ae46",
+          "stage": "retry",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-retry-press.jpg",
+          "sha256": "7b318aff4be294cf40adae9adfdaf7bc1ed86f7077d029541518095fc997ad13",
+          "stage": "retry-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-retry-reaction.jpg",
+          "sha256": "3760112fd713e1b72116526b0b4ff5de7da3e3a4a42a9fe40c777aaa7892b89c",
+          "stage": "retry-reaction",
+          "verdict": "PASS",
+          "active_mark": "retry"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-hint.jpg",
+          "sha256": "6dcc1aaa39b490b3f39ef3ad3d604ceab5013ae2a1f88cdd5dd6416decd702a3",
+          "stage": "hint",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-hint-press.jpg",
+          "sha256": "402a1968ebb33483e3b45cf91a17166dfce1f947d4133941b1fa90f37984b426",
+          "stage": "hint-press",
+          "verdict": "PASS",
+          "active_mark": "press"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-hint-reaction.jpg",
+          "sha256": "b2f8b18648ef30aa8e60914de49e1125cb679d9953e4d6e5b236a11430fa9adb",
+          "stage": "hint-reaction",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-next.jpg",
+          "sha256": "568d4676808076c2e17c039666c284bd0b061d26b9b1f7eb69400e46066c3104",
+          "stage": "next",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-placed-0.jpg",
+          "sha256": "2514ea8fb091ce2aa4df0ecd546c2cd93a07f9ff127f2fc8f74efb91558617b4",
+          "stage": "placed-0",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-placed-1.jpg",
+          "sha256": "303d4499a98258204574078e15a3d4d4d820c0d6f204355525379970dfbcc4af",
+          "stage": "placed-1",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-placed-2.jpg",
+          "sha256": "a28b1f57d6301022ba99b12ec6f4f66102fd8c6c0949eaa4d4f44fbef64e22fa",
+          "stage": "placed-2",
+          "verdict": "PASS",
+          "active_mark": "placed"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-end.jpg",
+          "sha256": "2c4cc323e64eac7ae13f7f8db9a8352c71916d75579b2bfe8275f59d8928f652",
+          "stage": "end",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-exit.jpg",
+          "sha256": "b2d841186083c399de74d03e3fbdd4fa31a56ddf94f43def2a8e0366e1497dbd",
+          "stage": "exit",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        },
+        {
+          "path": "output/island-one-r50/r57-complete/1180-crane-return.jpg",
+          "sha256": "043b9beacb1b36da9477bdda84f3cb6c620ae0739751028fc7c3c972db257956",
+          "stage": "return",
+          "verdict": "PASS",
+          "active_mark": "clear"
+        }
+      ],
+      "finished_count": 1,
+      "attempt_count": 6,
+      "observations": [
+        "왼쪽 두 묶음의 테두리와 주황 재시도 화살표가 두 번 나타나며 다음 시도 전에는 지워진다. 오른쪽 한 짐의 힌트와 누름이 두께로 분리된다. 체크·one·배 안의 한 짐이 보인다.",
+        "후속 세 표본은 짐을 싣는 중에도 다음 보기 물체가 부두에 놓여 있다. 체크가 하나씩 보인다. 1024와 달리 그 시점에 red·big·red 표식은 함께 보이지 않는다.",
+        "끝 화면에서는 비워진 부두와 Done이 보인다. 누른 직후 Play 외곽에 진한 선이 있으며 다시 불러온 시작 화면에서는 사라진다. 게임 결과 기호와 화물 선택선은 양쪽에서 사라진다."
+      ]
+    }
+  ],
+  "counts": {
+    "captures": 66,
+    "press_triplets": 12,
+    "wrong_reactions": 8,
+    "success_reactions": 4,
+    "additional_success_frames": 12,
+    "next": 4,
+    "end": 4,
+    "crane_exit": 2,
+    "return": 4,
+    "completed_once": 4
+  },
+  "checks": [
+    "66장 원본 해시를 검증하고 모두 개별로 불러 비교했다. 1180 항구 후반 세 정답은 원본 크기로 확대 대조했다. 각 폭·활동의 첫 정답 뒤 next, 완료, 다시 들어온 표본에는 결과 기호·자막·눌림 채움이 남지 않는다.",
+    "1180 항구 placed 표본은 답을 누른 직후다. 스크립트가 이번 정답 상태에 진입한 뒤 캡처하고 그 표시가 사라진 다음에만 다음 보기를 누른다. 조작 가능 여부를 새 상자가 등장하는 것만으로 단정하지 않았다.",
+    "1180 항구 모자의 장식 끝은 결과 기호의 아래 그림자 근처에 있으나 캐릭터 눈, 손과 학습물은 가려지지 않는다. 성문 판자도 얼굴 바깥으로 지나간다.",
+    "성벽의 층, 목재, 흙과 물결의 명암, 색 상자의 뚜껑과 띠가 구별된다. 항구의 줄·고리·조개장식과 부두 그림자가 같은 조명으로 읽힌다. 결과 기호를 학습 보기 위쪽으로 분리해 색과 수량을 계속 읽을 수 있다.",
+    "결과 기록에는 네 실행에서 각 여섯 시도와 한 번씩의 종료 신호가 있고 failures·errors·missing·writes가 비었다."
+  ],
+  "sources": [
+    {
+      "path": "apps/web/tests/e2e/play-island-one-r50.check.mts",
+      "sha256": "6242ecfa5efe480687a1c7207b828e7b1d95be1c5743f5120985486e7dd13ffa"
+    },
+    {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/castle/GateBridge.tsx",
+      "sha256": "acc724cb8f28a6e83688619332ab29c495169e1a2f1f1f9503233cccd7e36f83"
+    },
+    {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/crane/CraneOrder.tsx",
+      "sha256": "ada02a078ef930e8d576d21603c045380f21ede254892375acabeb7d04648ab0"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
+      "sha256": "a2554b5a692def6c3ee118299b8728b7ff67b3de3ae39aacbfa1af71ff5b366d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-games.css",
+      "sha256": "618ef446483433278105c3653ffd7fab4a9ec251b228150984fb31cf0afeb58d"
+    },
+    {
+      "path": "art-src/game/quality-r53/response.json",
+      "sha256": "3f8958a1b33109a33db52385e45dbe1972f4751cf9b6c8fe6f744c4daf4c136b"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/body.webp",
+      "sha256": "b95c866bc3caf753c931393afdd37ee4fa75286dfc367706e8185d658989d7fa"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/lid.webp",
+      "sha256": "8aeb3e3ff6fd593fcb653e24c5d067bfcfd0cf2682ae7d137ee2b66fa31d3b29"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/masonry.webp",
+      "sha256": "3daae6b30ab94636507965d97713d1d53655d3501d7de3e7334866e637e70324"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-1.webp",
+      "sha256": "b85796dff4e251da7247eaa969bb4f06bdde1f28341538a46e483b4e75bf44db"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-2.webp",
+      "sha256": "e45c9c5696a06573acef6ea8f6276e4099974fd2c3abd5bb67274c56047ed702"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-3.webp",
+      "sha256": "9d6e426befd88fcb615a2b12f38902745203f43ddef7b3c0f25a954f58363884"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/valley.webp",
+      "sha256": "ee6af901ee32dae964c25fbc349e6c4d4e7ce5b7978fa08a77307f147254a091"
+    },
+    {
+      "path": "output/island-one-r50/r57-complete/results.json",
+      "sha256": "69c6b1d2a8eee36ef61b9f023c5ae117a8e4d9cb68c0d351f66740d82ea20928"
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "브라우저 로컬 제출 화면과 기록 기준. Gate 종료는 쉬는 단계 표본이고 다시 들어오기는 reload 뒤 시작 화면이다. 실제 사용자 계정과 웹 내 다른 복귀 경로, 기기 입력, 음성과 저장, 연속 프레임은 미확인.",
+    "초회 14개 소스와 66장 해시가 입력과 일치했다. 저장 시 변경된 작업본은 별도 판정이다."
+  ],
+  "changed_source_paths_at_save": [
+    "apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts"
+  ]
+}

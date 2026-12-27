@@ -103,8 +103,35 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
 
   const planks: Sprite[] = [0, 1, 2, 3].map(n => { const p = kit.sprite('plank', 0.43, 0); p.position.set(PLANK_X(n), GROUND); p.scale.set(p.scale.x * 0.89, p.scale.y); p.visible = false; props.addChild(p); return p })
   const plankScale = { x: planks[0].scale.x, y: planks[0].scale.y }
-  const steps = [0, 1].map(i => { const b = kit.sprite('block', 0.45, 1); b.position.set(HOME.x, GROUND + 4 - i * 62); b.visible = false; props.addChild(b); return b })
-  const stepScale = steps[0].scale.x
+  // One grounded launch stand for the height question, anchored at the grass.
+  const stand = new PIXI.Container()
+  stand.position.set(HOME.x, GROUND + 4)
+  stand.visible = false
+  stand.addChild(new PIXI.Graphics().ellipse(3, -2, 73, 9).fill({ color: 0x352309, alpha: 0.33 }))
+  stand.addChild(new PIXI.Graphics()
+    .roundRect(-54, -116, 108, 114, 5).fill(0x93491c)
+    .roundRect(-51, -115, 99, 111, 4).fill(0xca772d))
+  const riser = kit.sprite('plank')
+  riser.width = 134
+  riser.height = GROUND - STEP_TOP - 15
+  const trim = new PIXI.Graphics().rect(-44, -104, 88, 100).fill(0xffffff)
+  riser.mask = trim
+  stand.addChild(trim, riser, new PIXI.Graphics()
+    .roundRect(-51, -105, 102, 21, 4).fill({ color: 0x68360f, alpha: 0.35 })
+    .roundRect(-57, -13, 114, 12, 4).fill(0x844316)
+    .roundRect(-57, -14, 114, 5, 2).fill(0xeaa949))
+  const top = STEP_TOP - GROUND
+  stand.addChild(new PIXI.Graphics()
+    .roundRect(-68, top, 136, 28, 7).fill(0x783515)
+    .roundRect(-68, top, 136, 23, 6).fill(0xd88631)
+    .roundRect(-68, top, 136, 10, 5).fill(0xffcf6d)
+    .roundRect(-65, top + 1, 127, 3, 1).fill(0xffedab))
+  for (const x of [-54, 54]) {
+    stand.addChild(new PIXI.Graphics()
+      .circle(x, top + 17, 4).fill(0x873916)
+      .circle(x, top + 16, 3).fill(0xffda73))
+  }
+  props.addChild(stand)
 
   // ── 핍 ──
   const makePip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)
@@ -271,7 +298,10 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
     async ask(view) {
       await clearOptions()
       if (view.kind === 'height') {
-        steps.forEach((b, i) => { b.visible = true; b.scale.set(stepScale); const y = GROUND + 4 - i * 62; b.y = y - 240; void tw.run(0.32, k => { b.y = y - 240 * (1 - k) }, EASE.bounce, i * 0.12) })
+        stand.visible = true
+        stand.scale.set(1)
+        stand.y = GROUND - 236
+        void tw.run(0.32, k => { stand.y = GROUND + 4 - 240 * (1 - k) }, EASE.bounce)
         await go(HOME.x, STEP_TOP + 4, 'jump', 0.5)
       }
       options = view.options.map((say, i) => makeOption(say, i as Slot))
@@ -313,7 +343,7 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
         b.destroy(); pip.view.rotation = 0
       }
       const back = view.kind === 'height' ? go(HOME.x, GROUND, 'jump', 0.5) : pip.view.x !== HOME.x ? go(HOME.x, GROUND, 'walk', 0.6) : Promise.resolve(pip.set('stand'))
-      if (view.kind === 'height') void tw.run(0.2, k => { for (const b2 of steps) b2.scale.set(stepScale * (1 - k)) }, EASE.in).then(() => { for (const b2 of steps) b2.visible = false })
+      if (view.kind === 'height') void tw.run(0.2, k => { stand.scale.set(1 - k) }, EASE.in).then(() => { stand.visible = false })
       await Promise.all([back, clearOptions()])
       floor = GROUND
     },
