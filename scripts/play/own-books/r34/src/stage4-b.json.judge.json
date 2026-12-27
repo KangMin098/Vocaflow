@@ -1,0 +1,114 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-own-books-judge-r34",
+  "at": "2026-12-28T00:00:00+09:00",
+  "kind": "ai_review",
+  "items": [
+    {
+      "id": "own4-b-1",
+      "verdict": "fix",
+      "scores": { "story": 4, "english": 4, "fit": 4 },
+      "why": "돌멩이 수프형 반복 구조가 따뜻하고 잘 이어지나, 아이 혼자 불과 칼로 요리하는 장면 · 「from each of you」 오해 · 「Out of the window, the rain stops」 어색함을 고친다.",
+      "notes": [
+        "구조는 권리가 끝난 민담 「돌멩이 수프」와 닮았지만 돌 속임수 없이 새로 짠 이야기라 권리 문제 없음(source_tale null 무방).",
+        "질문: 그림 6(7쪽)만 노란 우산 — 8·10(9·11쪽)에는 없음. 답 하나로 정해짐.",
+        "11쪽 「rain coats」는 보통 한 낱말(raincoats)이나 목록에 없어 그대로 둠.",
+        "10쪽 이 할머니 그림은 스웨터인데 글은 「coat pocket」 — 그림 요청 9쪽에 코트를 더하면 맞음(작은 흠)."
+      ],
+      "fixes": [
+        {
+          "n": 1,
+          "field": "art",
+          "now": "비 오는 회색 토요일 아침, 작은 마을의 지붕들 위로 비가 내린다. 미나(노란 앞치마를 두른 아이)가 부엌 창문으로 차도 자전거도 사람도 없는 텅 빈 거리를 내다본다.",
+          "to": "비 오는 회색 토요일 아침, 작은 마을의 지붕들 위로 비가 내린다. 미나(노란 앞치마를 두른 젊은 어른)가 부엌 창문으로 차도 자전거도 사람도 없는 텅 빈 거리를 내다본다."
+        },
+        {
+          "n": 17,
+          "field": "text",
+          "now": "\"Potatoes, mushrooms, beans, tomatoes, rice, pepper, cabbage and peas from each of you.\"",
+          "to": "\"Potatoes, mushrooms, beans, tomatoes, rice, pepper, cabbage and peas from all of you.\""
+        },
+        {
+          "n": 18,
+          "field": "text",
+          "now": "Out of the window, the rain stops.",
+          "to": "Soon the rain stops."
+        }
+      ]
+    },
+    {
+      "id": "own4-b-2",
+      "verdict": "fix",
+      "scores": { "story": 5, "english": 4, "fit": 5 },
+      "why": "목록이 바뀌며 고르는 힘을 배우는 구조와 끝이 좋으나, 저녁은 내일인데 「점심 뒤까지 못 기다린다」는 논리 흠과 11쪽 「한 낱말을 지우고 새 낱말」이 「moon bread」와 어긋나는 점을 고친다.",
+      "notes": [
+        "보라 당근 속이 주황인 품종은 실제로 있음 — 사실 문제 없음.",
+        "질문: 그림 11(12쪽)만 보라 당근 — 3·7(4·8쪽)에는 없음. 답 하나로 정해짐.",
+        "17쪽 「There is moon bread and brown eggs」는 구어로 허용 범위(작은 흠)."
+      ],
+      "fixes": [
+        {
+          "n": 6,
+          "field": "text",
+          "now": "Granny's dinner can't wait until after lunch.",
+          "to": "Hana does not want to wait that long."
+        },
+        {
+          "n": 11,
+          "field": "text",
+          "now": "Hana crosses out one word and writes a new one. Now the list says moon bread.",
+          "to": "Hana writes the word moon in front of bread. Now the list says moon bread."
+        }
+      ]
+    },
+    {
+      "id": "own4-b-3",
+      "verdict": "fix",
+      "scores": { "story": 4, "english": 3, "fit": 5 },
+      "why": "새벽 마을의 일하는 사람들을 차례로 만나고 「Good job」으로 맺는 끝이 따뜻하나, 2쪽 「it」이 고양이/담장을 가리키는 오류 · 7쪽 「she」 모호 · 한 사람 말을 따옴표 둘로 쪼개 다른 사람 말처럼 읽히는 곳(9·10·13·16쪽)을 고친다.",
+      "notes": [
+        "소방서 · 우편 · 빵집 · 도서관 사실 문제 없음. 우편 배달원·소방관 성별 배치도 고정관념 없음.",
+        "질문: 그림 8(9쪽)만 노란 헬멧 — 2·11(3·12쪽)에는 없음. 답 하나로 정해짐.",
+        "1쪽 「sleepy head」는 보통 sleepyhead — 목록에 없어 그대로 둠."
+      ],
+      "fixes": [
+        {
+          "n": 2,
+          "field": "text",
+          "now": "The street is still blue and quiet. Many windows are dark, and the shops are closed. But one window at the corner is bright and yellow. A cat sits on a wall and watches Somi and Granny. A warm, sweet smell comes from it. \"That is the bread shop,\" says Granny.",
+          "to": "The street is still blue and quiet. Many windows are dark, and the shops are closed. A cat sits on a wall and watches Somi and Granny. But one window at the corner is bright and yellow. A warm, sweet smell comes from it. \"That is the bread shop,\" says Granny."
+        },
+        {
+          "n": 7,
+          "field": "text",
+          "now": "\"The mail woman brings people from far away to our door,\" she says.",
+          "to": "\"The mail woman brings people from far away to our door,\" says Somi."
+        },
+        {
+          "n": 9,
+          "field": "text",
+          "now": "\"Every morning, we check the truck, the hoses and the ladders.\" \"Then we are ready for any call.\"",
+          "to": "\"Every morning, we check the truck, the hoses and the ladders. Then we are ready for any call.\""
+        },
+        {
+          "n": 10,
+          "field": "text",
+          "now": "\"The bell is only for real fires.\" \"But you can wave when the truck goes by.\"",
+          "to": "\"The bell is only for real fires. But you can wave when the truck goes by.\""
+        },
+        {
+          "n": 13,
+          "field": "text",
+          "now": "\"Every book lives in a home on a shelf.\" \"That way, you can always find it.\"",
+          "to": "\"Every book lives in a home on a shelf. That way, you can always find it.\""
+        },
+        {
+          "n": 16,
+          "field": "text",
+          "now": "\"Granny,\" she says, \"everybody in town does a job.\" \"What is my job?\"",
+          "to": "\"Granny,\" she says, \"everybody in town does a job. What is my job?\""
+        }
+      ]
+    }
+  ]
+}
