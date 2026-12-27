@@ -249,3 +249,10 @@
 - ① `kidfit-apply-r32.mts --dirs r32-gdl1,r32-gdl4,r32-s4b,r32-s1b` · **계획 sha `a987304afa7ea155dd91c46ca47f2d8daddccbc9440727fb8707d9bc771693b2`** — library_books 43행 UPDATE(kid_fit_r32 키 하나 · age_band → kids 40). 복구: 계획 파일 `drain/r32-kidfit-plan-b.json` before 의 age_band 로 되쓰기.
 - ② `bundle-drain import --dir <그 넷> --commit` — 새 draft 행(꾸러미 있는 책 건너뜀). ③ `draft-missing --ids` — play_usage 키 하나(없을 때만). 복구는 32차 ② 와 같음.
 - **적용 결과(12-28 01:xx)**: ① library_books 43행(age_band 바뀜 40) ② play_book_bundles 새 draft 41행(검사 통과 41/41 · gdl1 36 · gdl4 2 · s4b 1 · s1b 2) ③ play_usage 41행. 삭제 0. 열린 바다 단계(openSeaStage) = 단계 1 22 · 2 16 · 3 2 · **4 0** — GDL Level 은 카탈로그에 없어 글 수로 잡힘(Goat 546 · Tok Tok 슬레이트 단계 3).
+
+### 12-28 32차 ⑥ 열린 바다 새 꾸러미 40권 — 혼자 읽기 층(Claude 한 번) + 개발 발행(23:05 조율 1)
+- 판정: `export-r30.mts --only drain/r32-ids-b.txt --target 200`(40권 · 단계 1 22 · 2 16 · 3 2) — 쪽 그림 모두 본 Claude 한 번(`reviews/r32/solo-b/`) · 스톡 워터마크 0.
+- 계획 `build-r30.mts` · **계획 sha `061daef7cbeff3d6ab4db7ac153077be71ae004e61be430f0ddd03fb066e8eb5`** · 통과 29(단계 1 18 · 2 10 · 3 1) · 같은 제목 1(Come Back, Cat!) 뺌.
+- 쓰기 ①: play_book_bundles 새 revision(draft) 29행(앞 revision·sha 같을 때만). ② 그 29권 개발 발행(release-r6 --only r32/solo-release-ids-b.txt). 삭제 0. 복구: `dev-unrelease.mts --bundle <id>` · 백업 `r32/solo-b/backup.json`.
+- 개발 발행 계획 `read-aloud-release-r6.mts --only r32/solo-release-ids-b.txt` sha `b2ec94451b370c01b2ca515e28afdea4e6e08003d258c3649dac93ae317fa41a` · 29/29 통과.
+- **적용 결과(12-28 02:xx)**: 새 revision 29 · 개발 발행 29(삭제 0). 혼자 읽기 개발 열림 합계 **272**(DB 확인 · 단계 1 73 · 2 97 · 3 71 · 4 31).

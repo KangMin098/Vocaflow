@@ -1,0 +1,6060 @@
+{
+ "summary": {
+  "books": 40,
+  "pass": 29,
+  "passByStage": {
+   "1": 18,
+   "2": 10,
+   "3": 1,
+   "4": 0
+  },
+  "failByStage": {
+   "1": 4,
+   "2": 6,
+   "3": 1,
+   "4": 0
+  },
+  "why": {
+   "claude_fail": 10,
+   "text_picture": 6,
+   "usage": 7,
+   "same_title": 1
+  },
+  "plan_sha": "061daef7cbeff3d6ab4db7ac153077be71ae004e61be430f0ddd03fb066e8eb5",
+  "bundles": 29
+ },
+ "rows": [
+  {
+   "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+   "title": "A Sweet Apple",
+   "stage": 1,
+   "pass": true,
+   "point_only": 7,
+   "premeet_dropped": [
+    "sweet"
+   ]
+  },
+  {
+   "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+   "title": "Who Will Help Me",
+   "stage": 1,
+   "pass": true,
+   "point_only": 5,
+   "premeet_dropped": [
+    "help",
+    "butter",
+    "milk"
+   ]
+  },
+  {
+   "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+   "title": "Bobo Gets Ready",
+   "stage": 1,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "water",
+    "takes"
+   ]
+  },
+  {
+   "bookId": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+   "title": "If Animals Could Dance",
+   "stage": 1,
+   "pass": true,
+   "point_only": 8,
+   "premeet_dropped": []
+  },
+  {
+   "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+   "title": "Who can help me?",
+   "stage": 1,
+   "pass": true,
+   "point_only": 7,
+   "premeet_dropped": [
+    "story"
+   ]
+  },
+  {
+   "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+   "title": "Crab and Fish Are Friends",
+   "stage": 1,
+   "pass": true,
+   "point_only": 5,
+   "premeet_dropped": [
+    "friends",
+    "together",
+    "play"
+   ]
+  },
+  {
+   "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+   "title": "Naughty Millipede",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "walks",
+    "scares",
+    "ball",
+    "rolls"
+   ]
+  },
+  {
+   "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+   "title": "The Visitors",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "welcome",
+    "share",
+    "sing",
+    "greet"
+   ]
+  },
+  {
+   "bookId": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+   "title": "A Little Monkey and a Fish",
+   "stage": 1,
+   "pass": true,
+   "point_only": 5,
+   "premeet_dropped": [
+    "strong",
+    "safe",
+    "smart"
+   ]
+  },
+  {
+   "bookId": "5e243995-6578-46fa-87fd-29fe51543552",
+   "title": "Helping Bird",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture"
+   ],
+   "notes": {
+    "tp": "삽화 1: 글은 「Bouavanh 과 아빠가 물소를 논으로 몰고 간다」인데 그림은 연 날리는 남자아이와 자전거 탄 남자아이뿐이고 Bouavanh·아빠·물소가 없다. 혼자 읽는 아이가 헷갈린다. 삽화 0 은 제목 글만 있는 새 그림. 스톡 사진 워터마크 없음.",
+    "usage": "아이용 · 다친 새를 돌봐 돌려보내는 따뜻한 흐름. 다만 삽화 4 「She brings its home with her」는 문법 오류(its → it).",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+   "title": "I Am Not Scared Of The Rain",
+   "stage": 1,
+   "pass": true,
+   "point_only": 5,
+   "premeet_dropped": [
+    "cold",
+    "catch",
+    "need"
+   ]
+  },
+  {
+   "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+   "title": "I Can Climb!",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "down",
+    "up",
+    "afraid",
+    "slowly"
+   ]
+  },
+  {
+   "bookId": "4d8d4d57-46d8-4501-8e33-3ba546936b83",
+   "title": "My Pets",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "대체로 맞다(돼지·새끼 오리·병아리 세기, 닭·오리·돼지 먹이 주기). 삽화 4 는 꽥꽥 소리를 듣는 장면인데 오리가 안 보이지만 소리를 듣는 장면이라 허용. 그림 모서리에 원본 쪽 번호가 작게 찍혀 있다(워터마크 아님). 스톡 사진 워터마크 없음.",
+    "usage": "영어가 바르지 않다: 대사에 따옴표가 없어 서술과 섞인다(삽화 2 「Mom, we’re going to go and count the piglets.」 · 삽화 4 「Children, what is that sound? The sound of ducklings.」). 혼자 읽는 아이가 누가 말하는지 알 수 없다. 「1, 2, 3, 4, and five, including their mom」도 어색하다.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+   "title": "Wild Cat! Wild Cat!",
+   "stage": 1,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "wild",
+    "jungle"
+   ]
+  },
+  {
+   "bookId": "b53acc34-3d53-4644-93b4-88b547f7138e",
+   "title": "Donkey And Ox",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "삽화 2: 글은 소가 「I am very tired today」라고 말하는데 그림의 생각 풍선은 당나귀 쪽에서 나오며 짐을 진 당나귀를 보여 준다(당나귀 대사 「I worked harder」에 맞는 그림). 누가 말하는지 헷갈린다. 스톡 사진 워터마크 없음.",
+    "usage": "아이용이 아니다: 삽화 10 에 가죽이 벗겨져 매달린 동물 사체를 두 사람이 다루는 그림과 「he will kill you for meat」 글. 9~12살 혼자 읽기에 잔인·겁주는 장면이다. 영어도 따옴표 앞 띄어쓰기 누락 등 거칠다.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "27630120-af55-4a9a-9996-b34a391a85dd",
+   "title": "One Big Cake",
+   "stage": 1,
+   "pass": true,
+   "point_only": 8,
+   "premeet_dropped": []
+  },
+  {
+   "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+   "title": "Thambu's Kite",
+   "stage": 1,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "after",
+    "stops"
+   ]
+  },
+  {
+   "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+   "title": "The Lost Duckling",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "home",
+    "little",
+    "away",
+    "back"
+   ]
+  },
+  {
+   "bookId": "dbcec802-1462-4b78-b07e-1da596089820",
+   "title": "The Three Little Kittens",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "faster",
+    "help",
+    "friend",
+    "surprise"
+   ]
+  },
+  {
+   "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+   "title": "Who Can Fly without Wings?",
+   "stage": 1,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "imagination",
+    "without"
+   ]
+  },
+  {
+   "bookId": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+   "title": "Putu and Gutu",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "pond",
+    "follows",
+    "eat",
+    "find"
+   ]
+  },
+  {
+   "bookId": "70c07231-3bde-4232-8956-5b1ce3a07f16",
+   "title": "Tractor Gets Help",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture"
+   ],
+   "notes": {
+    "tp": "8 'Let’s get medicine.' 그림은 'PAINT SHOP' 간판과 페인트 통 가게다 — 글은 약을 말하고 그림은 페인트를 보여 혼자 읽는 아이가 medicine=페인트로 잘못 연결한다(그림 속 글자 'PAINT SHOP'도 글과 충돌). 또 10·13·14가 똑같은 트랙터 그림이고 14 글 'Tractor is well again.'이 10을 되풀이해 끝 쪽 차례가 섞인 듯하다. 스톡 사진 워터마크 없음.",
+    "usage": "아이용 · 아픈 친구를 돕고 파티로 밝게 끝남. 'This is Lorry .' 띄어쓰기·'tractor’s' 소문자는 사소. 글 없는 쪽 없음.",
+    "q": "1=스쿠터 혼자, 4=달리는 스쿠터 — 체온계 문 트랙터는 3에만 있다."
+   }
+  },
+  {
+   "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+   "title": "Dancing",
+   "stage": 2,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "sad",
+    "angry",
+    "healthy",
+    "surprise"
+   ]
+  },
+  {
+   "bookId": "f7f2ea63-7e9f-43eb-8a70-ee319d812be3",
+   "title": "Spider, Spider",
+   "stage": 2,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "벽의 숨은 거미(0)·눈 여덟 개(1)·거미줄에 매달림(2)·벽 위 거미(3)·밤에 잠든 아이와 거미(4)·파리 잡기(5)·접시 위 거미(6)·관찰 활동(7) 대체로 맞다. 다만 Spider-Man은 2 글에 나오고 그림은 3(만화책)에 있어 한 쪽 어긋남. 스톡 사진 워터마크 없음.",
+    "usage": "영어 오류: 'as big as a dinner plates'(관사+복수), 'Although I have eight eyes.' 문장 조각. 또 3에 타사 상표 캐릭터 Spider-Man(Marvel) 만화가 그려져 있고 글도 Spider-Man을 말함 — 타사 캐릭터 노출로 열린 바다 혼자 읽기 책에 알맞지 않다.",
+    "q": "1=거미 얼굴 확대, 7=아이들이 거미 흉내 — 파리는 5에만 있다."
+   }
+  },
+  {
+   "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+   "title": "The New Boy",
+   "stage": 2,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "new",
+    "kick",
+    "teach",
+    "welcome"
+   ]
+  },
+  {
+   "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+   "title": "Poki Pig",
+   "stage": 2,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "stay",
+    "home"
+   ]
+  },
+  {
+   "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+   "title": "The Rooster and the Sun",
+   "stage": 2,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "morning",
+    "light"
+   ]
+  },
+  {
+   "bookId": "3cb81ded-01a6-4810-9783-e3cd89f98602",
+   "title": "My Garden",
+   "stage": 2,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "대체로 맞다. 다만 3쪽 pipit(작은 갈색 새)을 빨강·노랑·초록 새로 그렸고, 4쪽 velvet flower(늘어진 술 모양)가 둥근 자홍 꽃으로 그려졌으며, 9쪽 '친구에게 꽃을 준다'는 장면은 그림에 없다. 아이가 헷갈릴 정도는 아니라 agree. 워터마크 없음.",
+    "usage": "혼자 읽기에 부적합: 5·6쪽 글에 라틴 학명 'Amaranthus caudatus', 'Euphorbia pulcherrima' 가 들어가 9~12살이 소리 없이 읽을 수 없고, 두 곳 모두 마침표 앞에 띄어쓰기 오류(' .')가 있다. 이야기 흐름도 꽃·곤충 나열에 가깝다.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+   "title": "Why Don't They Sprout?",
+   "stage": 2,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "grow",
+    "bean"
+   ]
+  },
+  {
+   "bookId": "36a33000-b117-48f2-9b10-bd33bcb9ad2a",
+   "title": "Little Pig Shows Off",
+   "stage": 2,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture"
+   ],
+   "notes": {
+    "tp": "10쪽 글은 'Rabbit, Monkey, and Dog get in a boat ... Little Pig is very happy.' 인데 그림은 돼지가 눈물을 흘리며 울고 있고, 개는 다른 배에 따로 있다. 혼자 읽는 아이가 '행복하다'와 우는 그림 사이에서 헷갈린다. 나머지 쪽은 맞음. 워터마크 없음.",
+    "usage": "뽐내던 돼지가 친구 도움을 받고 바뀌는 교훈 이야기로 아이용. 다만 9쪽 따옴표가 깨져 있다('Help me!“I want to go home!”') — 고쳐야 함.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+   "title": "The Observant Little Snake",
+   "stage": 2,
+   "pass": true,
+   "point_only": 3,
+   "premeet_dropped": [
+    "slithers",
+    "legs",
+    "watches",
+    "fast",
+    "friends"
+   ]
+  },
+  {
+   "bookId": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+   "title": "Come Back, Cat!",
+   "stage": 2,
+   "pass": false,
+   "why": [
+    "same_title"
+   ]
+  },
+  {
+   "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+   "title": "Too Big, Too Small",
+   "stage": 2,
+   "pass": true,
+   "point_only": 5,
+   "premeet_dropped": [
+    "size",
+    "school",
+    "enough"
+   ]
+  },
+  {
+   "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+   "title": "Cat & Dog and the Rain",
+   "stage": 2,
+   "pass": true,
+   "point_only": 7,
+   "premeet_dropped": [
+    "school"
+   ]
+  },
+  {
+   "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+   "title": "Chunu and Munu Read",
+   "stage": 2,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "story",
+    "together"
+   ]
+  },
+  {
+   "bookId": "342b1668-ff44-41a2-a0b6-91ec1b461854",
+   "title": "The Peacock Who Wished to Fly",
+   "stage": 2,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "4쪽 글은 '못된 새들이 놀리고 두고 떠났다'인데 그림은 나무 한 그루뿐 — 공작도 새들도 없어 혼자 읽는 아이가 장면을 알 수 없음. 나머지 쪽(올빼미·앵무새·거위·독수리 깃털, 꼬리 부채)은 일치. 10쪽 독수리가 죽은 동물을 먹는 그림. 워터마크 없음.",
+    "usage": "몰래 깃털을 훔친(stole) 행동이 아무 결과 없이 '가장 아름다운 새'로 보상받고 끝남 — 아이용 메시지로 부적절. 영어 오류: 'see the all the beauty', 'should be able fly'.",
+    "q": "9는 거위, 12는 꼬리 손질 — 앵무새는 8뿐."
+   }
+  },
+  {
+   "bookId": "2d826202-89eb-46bd-953b-2d23942cea25",
+   "title": "Missing a Friend",
+   "stage": 2,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "16쪽은 낱말풀이 글('Wonderful Wordslhasso - hello Aaru - aunt...' 띄어쓰기 깨짐)인데 그림은 포옹 장면 연필 밑그림 — 글·그림 모두 본문이 아니고 어긋남. 4쪽 'chungi made of leaves'는 잎사귀만 있어 무엇인지 알 수 없음. 나머지(버스, 이모 포옹, 음식, 물고기, 물장난, 그네, 귀가, 화해 포옹, 과일)는 일치. 워터마크 없음.",
+    "usage": "이야기는 따뜻하나 Lhasso·Aaru·Aanga·roti·mohi·sukuti·chungi·Aama 등 풀이 없는 네팔어가 본문 곳곳에 나와 혼자 읽는 9~12살 한국 학습자가 막힘. 끝 낱말풀이 쪽은 깨진 글 덩어리.",
+    "q": "2는 음식, 14는 친구와 포옹 — 물고기는 6뿐."
+   }
+  },
+  {
+   "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+   "title": "Sani and Suri",
+   "stage": 2,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "find",
+    "home"
+   ]
+  },
+  {
+   "bookId": "e876fa24-4add-42a1-8804-3a490bcee507",
+   "title": "Mod the Toad",
+   "stage": 3,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "12쪽 모두 글과 일치(비 맞는 두꺼비, 자라 친구, 뛰어나감, 비행기, 카멜레온, 색 바뀜, 하이에나와 불, 덤불 숨기, 등에 불붙은 채 뜀, 연못 첨벙, 바위 밑 새 집, 두꺼비와 개구리). 하이에나 그림체가 표범 같지만 사소. 워터마크 없음.",
+    "usage": "등에 불이 붙어 타는 장면(7~9쪽 그림에 몸 위 불꽃)·물집·집에 돌아가지 못함 — 혼자 읽는 아이에게 겁주는 장면이 이어지고 결말이 쓸쓸함. 영어 오류: 'go an adventure', 'SPLASH!Mod' 띄어쓰기, pond/puddle 혼용.",
+    "q": "3은 비행기 보는 Mod, 10은 바위 밑 새 집 — 카멜레온은 4(색 바뀌는 5는 보기에서 뺌)."
+   }
+  },
+  {
+   "bookId": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+   "title": "Goat, The False King",
+   "stage": 3,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "store",
+    "rule",
+    "tie",
+    "dream"
+   ]
+  }
+ ],
+ "plan": {
+  "bundles": [
+   {
+    "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+    "title": "A Sweet Apple",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "98b37d5430b35b8022921160bec5db109e88ef073040bb7e9785851bfae13fb7",
+    "after_sha": "c93da3dbf7f89fbb7e2c792e4e4fb240e2f4ab8f7d42186c7130da120b99069b",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "장면마다 라자니가 칠한 해, 잎, 꽃, 하늘, 사과를 아이와 찾아 색을 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sun",
+      "red",
+      "green",
+      "yellow",
+      "apple",
+      "sky"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "color",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "an",
+       "apples",
+       "asks",
+       "at",
+       "be",
+       "beautiful",
+       "but",
+       "colors",
+       "dark",
+       "dear",
+       "do",
+       "dry",
+       "early",
+       "flowers",
+       "for",
+       "look",
+       "looks",
+       "morning",
+       "most",
+       "night",
+       "paints",
+       "says",
+       "school",
+       "starts",
+       "that",
+       "this",
+       "to",
+       "why",
+       "worry"
+      ],
+      "names": [
+       "Rajani"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "color",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "sun",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "leaf",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "flower",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "sky",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 7,
+        "word": "apple",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 2,
+        "word": "mother",
+        "layer": "story",
+        "book_count": 3
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        4,
+        0,
+        6
+       ],
+       "prompt_ko": "라자니가 예쁜 꽃을 그린 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        7
+       ],
+       "prompt_ko": "라자니가 엄마에게 달콤한 사과를 주는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        5,
+        3
+       ],
+       "prompt_ko": "회색 하늘을 칠하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "It is green.",
+      "question_ko": "라자니가 칠한 사과는 무슨 색이었나요?"
+     },
+     "home_mission_ko": "집에 있는 과일을 보며 무슨 색인지 영어로 말해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "라자니가 나뭇잎을 갈색으로 칠하는 그림은 무엇인가요?",
+        "choices": [
+         2,
+         6,
+         4
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "Rajani colors a leaf brown."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e70961ab0d3ef0c9cb0a1f8c1476eed81151b19f6be318a8a4415393de225812"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3696b4b26d35bae8a517c32a11a34705e3118a05447509ab58546f4ffabb0e98",
+        "note": "8쪽 모두 글과 그림이 맞음: 빨간 해(0·1) · 갈색 잎(2) · 떨어지는 잎과 마른 잎 그림(3) · 노란 꽃과 빨간 꽃 화분(4) · 회색 구름 하늘(5) · 초록 사과(6) · 빨간 사과를 건넴(7). 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3696b4b26d35bae8a517c32a11a34705e3118a05447509ab58546f4ffabb0e98",
+        "note": "엄마와 딸의 따뜻한 대화형 이야기, 흐름 분명, 그림만 있는 쪽 없음. 3쪽 'this is dry leaf' 관사 빠짐은 대사 속 사소한 흠으로 봄."
+       }
+      ],
+      "point_only": [
+       "color",
+       "sun",
+       "leaf",
+       "flower",
+       "sky",
+       "apple",
+       "mother"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+    "title": "Who Will Help Me",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "d98aeb6c657283b6b128ac30658e97fbedb1c5617e63e146fb5a987c00e49478",
+    "after_sha": "5e9e71367acafae8ea1f1f10078e4c3d888cc000f61a4fbda3a189faf1f9823c",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "'Not me'와 'I will go'를 아이와 번갈아 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cake",
+      "help",
+      "store",
+      "milk",
+      "eat"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "store",
+      "illustration": 1
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "aunty",
+       "buy",
+       "chicken",
+       "eat",
+       "find",
+       "get",
+       "go",
+       "good",
+       "house",
+       "in",
+       "into",
+       "make",
+       "me",
+       "not",
+       "she",
+       "some",
+       "to",
+       "us",
+       "who",
+       "will"
+      ],
+      "names": [
+       "Mama",
+       "Peter",
+       "Josie",
+       "Sam",
+       "Bubu",
+       "Aunty Mary"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "cake",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "flour",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "eggs",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 2,
+        "word": "store",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "oven",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        1,
+        4
+       ],
+       "prompt_ko": "엄마가 케이크를 오븐에 굽는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        4,
+        2
+       ],
+       "prompt_ko": "닭장에서 달걀을 찾아올 사람을 묻는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        7,
+        3
+       ],
+       "prompt_ko": "누가 케이크를 먹을지 묻는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I will help.",
+      "question_ko": "엄마를 돕겠다고 할 때 뭐라고 할까요?"
+     },
+     "home_mission_ko": "집안일 하나를 아이가 I will help라고 말하며 도와 보게 해 주세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "가게에서 밀가루를 사는 그림은 무엇인가요?",
+        "choices": [
+         1,
+         6,
+         3
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 1,
+         "basis": "text",
+         "quote": "Who will go to the trade store to buy the flour?"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4613a1f3e7adc853aa264a792ef1c1dd8b5c1f8a408ade31826513d38077cfed"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "70ba246d8b307ba7242d477c18016f845db037c2ba256e2dbc3af6493761e956",
+        "note": "케이크 부탁(0) · 가게에서 밀가루 삼(1) · 닭장을 가리키는 엄마와 손 든 아이들(2) · 달걀 둥지(3) · 아이들이 놀며 거절(4) · 이웃집으로 걸어감(5) · 오븐(6) · 케이크 먹기(7) 모두 맞음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "70ba246d8b307ba7242d477c18016f845db037c2ba256e2dbc3af6493761e956",
+        "note": "'작은 빨간 암탉' 형 반복 이야기, 돕는 사람이 보상받는 결말. 아이용·영어 바름."
+       }
+      ],
+      "point_only": [
+       "cake",
+       "flour",
+       "eggs",
+       "store",
+       "oven"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+    "title": "Bobo Gets Ready",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "7684d88f582211b9777348cb2797578fceb128acb8d70a185cd1caa2ec6acbb2",
+    "after_sha": "8093729f1dac2a4756ab865575f8366b091e30499e958c8f7145c635fa534dd4",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "목욕, 옷 입기, 아침 먹기, 물 마시기, 가방 싸기, 헬멧, 학교 차례를 아이와 순서대로 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "bag",
+      "water",
+      "school",
+      "bath",
+      "breakfast",
+      "helmet"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "bag",
+      "illustration": 4
+     },
+     "premeet": {
+      "met": [
+       "drinks",
+       "for",
+       "gets",
+       "learn",
+       "now",
+       "on",
+       "packs",
+       "puts",
+       "then",
+       "time",
+       "to"
+      ],
+      "names": [
+       "Bobo"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "bath",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "breakfast",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "bag",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "helmet",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "school",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "eats",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        3,
+        0,
+        1
+       ],
+       "prompt_ko": "보보가 처음으로 물을 마시는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        6
+       ],
+       "prompt_ko": "보보가 학교에 가는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        2,
+        4
+       ],
+       "prompt_ko": "보보가 처음으로 헬멧을 쓰는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "It is time to go to school.",
+      "question_ko": "보보는 이제 어디에 가나요?"
+     },
+     "home_mission_ko": "아침에 아이와 학교 갈 준비 차례를 하나씩 말해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "보보가 헬멧을 쓰는 그림은 무엇인가요?",
+        "choices": [
+         5,
+         0,
+         2
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "then puts on her helmet."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "973adbfd9218e350f6e7759588f7285221828c44e554b562042b02029c755c88"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "0fde7e720bcea55f80b595fdc65ab48e989ff9929937d3955a210dcb4c08e781",
+        "note": "목욕(0) · 옷 입기(1) · 아침 식사(2) · 물 마시기(3) · 가방 싸기(4) · 헬멧 쓰기(5) · 오토바이로 학교(6) · 교실(7) 차례대로 맞음. 8쪽은 글 없는 무늬 면지(1쪽뿐). 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "0fde7e720bcea55f80b595fdc65ab48e989ff9929937d3955a210dcb4c08e781",
+        "note": "누적 반복 문장으로 아침 차례를 보여 주는 쉬운 이야기. 아이용·영어 바름."
+       }
+      ],
+      "point_only": [
+       "bath",
+       "breakfast",
+       "bag",
+       "helmet",
+       "school",
+       "eats"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+    "title": "If Animals Could Dance",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "547c060f61ae23f689e4022e1597984056640ffcc30df57b300f2a1ba6702b5c",
+    "after_sha": "ab959a58f0be74795345747e9b0837bd9d7fdbb30521fef2b6a15b19eac27255",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "“If a … could dance” 를 따라 말하며 그 동물처럼 춤춰 봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dance",
+      "horse",
+      "elephant",
+      "chicken",
+      "snake",
+      "owl"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "dance",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "an",
+       "be",
+       "could",
+       "happy",
+       "if",
+       "legs",
+       "on",
+       "they",
+       "with",
+       "would"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "dance",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 8,
+        "word": "animals",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 1,
+        "word": "leg",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "trunk",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "tail",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "wings",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "chicken",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 7,
+        "word": "owl",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        4,
+        6
+       ],
+       "prompt_ko": "코끼리가 코로 춤추는 그림은 어느 걸까?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        5,
+        3
+       ],
+       "prompt_ko": "뱀이 꼬리로 춤추는 그림은 어느 걸까?"
+      },
+      {
+       "answer": 2,
+       "choices": [
+        0,
+        3,
+        7
+       ],
+       "prompt_ko": "동물들이 모두 행복해하는 그림은 어느 걸까?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "It would dance on two legs.",
+      "question_ko": "말은 어떻게 춤출까?"
+     },
+     "home_mission_ko": "좋아하는 동물이 되어 한쪽 다리로 춤춰 봐요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "코끼리가 코로 춤추는 그림은 무엇인가요?",
+        "choices": [
+         2,
+         5,
+         0
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "If an elephant could dance, it would dance with its trunk."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "f596ab2a9db562e18f31bea3459b564770bddd0e987aee78e1bbe0ac111c0fc8"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "cb4cd74a19597b3994fb941316e73e5b903dacb9bcf25e9653988df4f9f8c341",
+        "note": "백로 한 다리(0) · 말 두 다리(1) · 코끼리 코(2) · 수달 수염(3) · 닭 날개(4) · 뱀 꼬리(5) · 부엉이(6) · 모두 함께(7) 맞음. 8쪽 글이 '..' 로 남은 찌꺼기 — 헷갈림은 작지만 발행 전 지우기 권함. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "cb4cd74a19597b3994fb941316e73e5b903dacb9bcf25e9653988df4f9f8c341",
+        "note": "동물마다 몸의 부분으로 춤추는 반복 정보 흐름, 밝은 결말. 아이용·영어 바름."
+       }
+      ],
+      "point_only": [
+       "dance",
+       "animals",
+       "leg",
+       "trunk",
+       "tail",
+       "wings",
+       "chicken",
+       "owl"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+    "title": "Who can help me?",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "677bc786cba23536e5111d295d2805c5d327d5ed1bff380aef1f4ccd5723102a",
+    "after_sha": "6cb6487eca250ccf379e703ac82da8414219237052307bfcb6bdae0614d6288c",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "그리기, 색칠, 자르기, 붙이기, 쓰기, 묶기 차례를 아이와 순서대로 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "book",
+      "picture",
+      "paint",
+      "draw",
+      "cut",
+      "glue"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "book",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "brother",
+       "dad",
+       "do",
+       "grandma",
+       "grandpa",
+       "have",
+       "helps",
+       "let",
+       "mum",
+       "not",
+       "now",
+       "pages",
+       "read",
+       "to",
+       "together",
+       "want"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "book",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "picture",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "draw",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "paint",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "cut",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "glue",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "write",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        4,
+        2,
+        6
+       ],
+       "prompt_ko": "할머니가 그림 붙이기를 돕는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        5
+       ],
+       "prompt_ko": "할아버지가 이야기 쓰기를 돕는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        7,
+        4
+       ],
+       "prompt_ko": "드디어 책이 생긴 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I want to read a book.",
+      "question_ko": "아이는 무엇을 하고 싶었나요?"
+     },
+     "home_mission_ko": "종이 몇 장으로 아이와 작은 책을 만들어 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "할머니가 그림을 붙이는 그림은 무엇인가요?",
+        "choices": [
+         4,
+         2,
+         6
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "grandma helps glue the picture."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "671f075db9b27975651f15fd1dff7690ae662fd1ab24531168415aa076f77831"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b29b4e6ab4cb484999d6e08939c22e537f69d6e61ce65b008ce70e4076f41c2d",
+        "note": "생각하는 아이(0·1) · 그리기와 아빠 칠하기(2) · 칠하기와 엄마 가위질(3) · 오리기와 할머니 풀칠(4) · 붙이기와 할아버지 쓰기(5) · 쓰기와 형 종이 묶기(6) · 책 들어 보임(7) · 책 캐릭터(8, 글 없음) 맞음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b29b4e6ab4cb484999d6e08939c22e537f69d6e61ce65b008ce70e4076f41c2d",
+        "note": "가족이 함께 책을 만드는 누적 이야기, 따뜻한 결말. 'Let's Read' 대문자는 사소함."
+       }
+      ],
+      "point_only": [
+       "book",
+       "picture",
+       "draw",
+       "paint",
+       "cut",
+       "glue",
+       "write"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+    "title": "Crab and Fish Are Friends",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "ea6ebec82d0992e8db2c17fd749b379ba5447c462ff0ef0446ca812c18c34a60",
+    "after_sha": "bcd00a22fd617dbe2cbc476d5f0241395e980ef058cadaa50f06faca34b198f8",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "그림에서 게의 다리를 함께 세어 보고, 물고기 꼬리 모양도 찾아보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "fish",
+      "friend",
+      "swim",
+      "sea",
+      "leg",
+      "play"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "fish",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "beautiful",
+       "explore",
+       "from",
+       "happily",
+       "like",
+       "moves",
+       "side",
+       "swims",
+       "to",
+       "walks"
+      ],
+      "names": [
+       "Crab",
+       "Fish"
+      ],
+      "words": [
+       {
+        "page": 7,
+        "word": "swim",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "legs",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "tail",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 2,
+        "word": "eyes",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 10,
+        "word": "sea",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        3,
+        1
+       ],
+       "prompt_ko": "물고기가 꼬리를 흔들며 헤엄치는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        8,
+        5
+       ],
+       "prompt_ko": "게와 물고기가 함께 신나게 노는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I like to swim in the sea.",
+      "question_ko": "바다에 가면 무엇을 하고 싶어?"
+     },
+     "home_mission_ko": "게처럼 옆으로 걸어 보고, 물고기처럼 헤엄치는 흉내를 내 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "물고기의 갈라진 꼬리가 크게 보이는 그림은 무엇인가요?",
+        "choices": [
+         2,
+         5,
+         1
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "Fish has a forked tail."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "ddbfd1319c2495f737ee777862636a821fbad2880280de7d4b9fac0d29193222"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3cfc9a0b14678bf0ece95e0873f51d2014f3b3eed04a65e8618414c03a07d42c",
+        "note": "게와 물고기(0) · 게 눈(1) · 갈라진 꼬리(2) · 게 다리(3) · 물고기들(4) · 옆걸음 게(5) · 헤엄치는 물고기(6) · 게에게 오는 물고기(7) · 함께 놂(8) · 바닷속 탐험(9) 맞음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3cfc9a0b14678bf0ece95e0873f51d2014f3b3eed04a65e8618414c03a07d42c",
+        "note": "두 친구의 생김새 비교 정보와 우정 이야기. 아이용·영어 바름."
+       }
+      ],
+      "point_only": [
+       "swim",
+       "legs",
+       "tail",
+       "eyes",
+       "sea"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+    "title": "Naughty Millipede",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "7f93d3d6d1c21a401af6e60f5c21c6c7eb23b5370ab907c044788ffbfdaa771b",
+    "after_sha": "2ee47c5e788f164544115731c8e0b9b8a731e3a932709974da042727a80ae566",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "개는 도망가고, 닭은 쫓아오고, 노래기는 나무로! 순서를 맞춰요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dog",
+      "red",
+      "tree",
+      "run",
+      "walk",
+      "leg"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "dog",
+      "illustration": 2
+     },
+     "premeet": {
+      "met": [
+       "away",
+       "does",
+       "himself",
+       "into",
+       "leaves",
+       "not",
+       "runs",
+       "scare",
+       "to",
+       "up",
+       "when"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "legs",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "chicken",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 8,
+        "word": "chases",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 10,
+        "word": "tree",
+        "layer": "story",
+        "book_count": 2
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        7,
+        4,
+        9
+       ],
+       "prompt_ko": "닭이 노래기를 쫓는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        8,
+        1
+       ],
+       "prompt_ko": "노래기가 공처럼 몸을 만 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "It is red.",
+      "question_ko": "노래기는 무슨 색이야?"
+     },
+     "home_mission_ko": "노래기처럼 몸을 공처럼 동그랗게 말아 보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "노래기가 몸을 공처럼 만 그림은 무엇인가요?",
+        "choices": [
+         8,
+         2,
+         9
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 8,
+         "basis": "text",
+         "quote": "rolls himself into a ball."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "9b13c9c3f5cf3b1babe0498a8726577b8a57d8649932fda899fd06e03838c17e"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e46df400d71570f831e2f2c9aa4ca56c566763861997f18c80c687bca6cd3873",
+        "note": "노래기(0·1) · 개에게 다가감(2) · 놀라 달아나는 개(3) · 숨 고르는 개(4) · 닭에게 다가감(5) · 날개 편 닭(6) · 쫓는 닭(7) · 몸을 만 노래기(8) · 나무 위로(9) 맞음. 3·4쪽은 한 장면씩 앞서거나 뒤지나 혼동 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e46df400d71570f831e2f2c9aa4ca56c566763861997f18c80c687bca6cd3873",
+        "note": "장난꾸러기 노래기가 닭에게 혼나고 피하는 짧은 이야기, 잔인하지 않음. 영어 바름."
+       }
+      ],
+      "point_only": [
+       "legs",
+       "chicken",
+       "chases",
+       "tree"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+    "title": "The Visitors",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "430b160c3f4f172dad911645167aeea760b0f3f1af00309997078dbdaa4de844",
+    "after_sha": "a9e35695956019c8acc815bc9394f37bb2af56ca4545ddbd4559806d2e07e331",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "청소·선물 만들기·노래·손님 맞이 그림을 일이 일어난 차례대로 짚어 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "school",
+      "dance",
+      "food",
+      "sing",
+      "share",
+      "clean"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "school",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "bring",
+       "clap",
+       "classroom",
+       "come",
+       "faces",
+       "gifts",
+       "give",
+       "hands",
+       "make",
+       "of",
+       "paint",
+       "proud",
+       "school",
+       "them",
+       "they",
+       "to",
+       "tomorrow",
+       "too",
+       "we",
+       "who",
+       "will"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 3,
+        "word": "gift",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 8,
+        "word": "dance",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "food",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 1,
+        "word": "clean",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        8,
+        2,
+        4
+       ],
+       "prompt_ko": "손님들도 함께 춤추는 장면은 어디일까요?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        5,
+        9,
+        3
+       ],
+       "prompt_ko": "다 같이 음식을 나눠 먹는 장면을 골라 보세요."
+      }
+     ],
+     "talk_card": {
+      "answer_en": "We dance and sing.",
+      "question_ko": "손님이 오면 무엇을 하고 싶어?"
+     },
+     "home_mission_ko": "손님이 온다면 집에서 무엇을 준비할지 함께 정해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "얼굴에 물감을 칠해 주는 그림은 무엇인가요?",
+        "choices": [
+         4,
+         1,
+         8
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "Who will paint our faces?"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "c92e2cb5883be0b13ec109bdc803e2f0a1ffe5d95eaa1d6eb5582e78df805d16"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "d2983e831a23b94f55c044207b8ca0b0a27b4d1d9ad2af0dad6eaf5667923cce",
+        "note": "청소(0) · 음식 준비(1) · 선물 만들기(2) · 확성기로 맞이 준비(3) · 얼굴 칠하기(4) · 북 든 아이들(5, 노래 준비) · 손님 도착과 환영 현수막(6) · 선물 주기(7) · 함께 춤(8) · 음식 나눔(9) 맞음. 현수막 글자는 그림 속이라 읽기 방해 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "d2983e831a23b94f55c044207b8ca0b0a27b4d1d9ad2af0dad6eaf5667923cce",
+        "note": "손님 맞이 준비에서 잔치까지 흐름 분명, 밝은 결말. 영어 바름."
+       }
+      ],
+      "point_only": [
+       "gift",
+       "dance",
+       "food",
+       "clean"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+    "title": "A Little Monkey and a Fish",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "2f0f4259fa927deef9cd9ccadb86eb3f6aefb8963670286d5dfb18ffed4bc540",
+    "after_sha": "ce31b221de7a6ccef6eedcb2bce90310b0c5666eb2fe9f94fd2daff2f7b82c07",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "나무 속에서 나뭇잎을 따는 아기 원숭이를 찾아봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "monkey",
+      "tree",
+      "leaves",
+      "branch",
+      "fish",
+      "water"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "tree",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "aha",
+       "all",
+       "another",
+       "as",
+       "back",
+       "but",
+       "fruit",
+       "hand",
+       "happy",
+       "he",
+       "himself",
+       "in",
+       "into",
+       "just",
+       "keep",
+       "little",
+       "morning",
+       "mother",
+       "of",
+       "off",
+       "out",
+       "some",
+       "sudden",
+       "then",
+       "time",
+       "to",
+       "while"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 2,
+        "word": "leaves",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "branch",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 1,
+        "word": "tree",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 1,
+        "word": "baby",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "water",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        4,
+        1,
+        8
+       ],
+       "prompt_ko": "나뭇가지가 부러진 그림은 어느 걸까?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        5,
+        10
+       ],
+       "prompt_ko": "큰 물고기가 물 밖으로 뛰어오른 그림은 어느 걸까?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        3,
+        9
+       ],
+       "prompt_ko": "튼튼한 손이 아기 원숭이를 구한 그림은 어느 걸까?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "In the tree.",
+      "question_ko": "아기 원숭이는 어디에서 놀았을까?"
+     },
+     "home_mission_ko": "높은 곳에서 놀 때 어떻게 하면 안전할지 함께 이야기해요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "나뭇가지가 부러져 아기 원숭이가 떨어지는 그림은 무엇인가요?",
+        "choices": [
+         4,
+         1,
+         10
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "The branch broke!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "86234f1ba0a2664fe38fcb0007a2f6c6f1f0c7eaf3651bb294962e3173296e0d"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "7a5d95439516ba37a3cf4e6e08d2af26159ed6f7a029be6731599659e7ae3dff",
+        "note": "11쪽 모두 글과 그림이 맞다(나무 위 원숭이 모자 · 잎 따기 · 가지 부러짐 · 물고기가 뛰어오름 · 엄마 손이 잡아 줌 · 덩굴로 물고기를 피함). 그림 위 글자·스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "7a5d95439516ba37a3cf4e6e08d2af26159ed6f7a029be6731599659e7ae3dff",
+        "note": "아이용 · 영어 바름 · 위험→구출→스스로 지키는 법을 배우는 흐름. 물고기 이빨이 크게 그려졌지만 결말이 밝고 잔인하지 않다."
+       }
+      ],
+      "point_only": [
+       "leaves",
+       "branch",
+       "tree",
+       "baby",
+       "water"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+    "title": "I Am Not Scared Of The Rain",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "194ac378e0a15121107eabb42fdd4baec7dc4328d6d03ca877ce28e90a7ebf90",
+    "after_sha": "e068160bdbc0987c27c24ec07bf2607b755a98704753c7e6dd6421f419e1aec7",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "고양이의 말 'Take the umbrella'를 아이와 함께 따라 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "rain",
+      "umbrella",
+      "sick",
+      "school",
+      "wet",
+      "cold"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "rain",
+      "illustration": 4
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "alright",
+       "an",
+       "answers",
+       "at",
+       "being",
+       "cool",
+       "dear",
+       "feel",
+       "for",
+       "get",
+       "go",
+       "he",
+       "if",
+       "in",
+       "just",
+       "like",
+       "nice",
+       "not",
+       "of",
+       "oh",
+       "rains",
+       "right",
+       "says",
+       "so",
+       "take",
+       "that",
+       "this",
+       "time",
+       "to",
+       "use",
+       "we",
+       "well",
+       "when",
+       "with",
+       "yet"
+      ],
+      "names": [
+       "Cat",
+       "Dog"
+      ],
+      "words": [
+       {
+        "page": 3,
+        "word": "umbrella",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "rain",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "wet",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 10,
+        "word": "sick",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 1,
+        "word": "school",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        9,
+        0,
+        7
+       ],
+       "prompt_ko": "개가 감기에 걸려 아픈 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        7,
+        2
+       ],
+       "prompt_ko": "고양이가 우산을 챙기자고 말하는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        7,
+        10
+       ],
+       "prompt_ko": "개가 비가 시원해서 좋다고 말하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I can get sick in the rain.",
+      "question_ko": "우산 없이 비를 맞으면 어떻게 될까요?"
+     },
+     "home_mission_ko": "비 오는 날 아이와 우산을 챙기며 umbrella라고 말해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "개가 감기에 걸려 아픈 그림은 무엇인가요?",
+        "choices": [
+         9,
+         7,
+         2
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 9,
+         "basis": "text",
+         "quote": "Dog caught a cold and felt sick."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "9d7c553f315530517a9fee99f53a50002e71068c06e4d0eed1f49906b640e428"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "aafa7aaf4861d51b5d699c8e96da7206d951a70bbfed9c0a0a9de48fb9e78559",
+        "note": "글 쪽과 그림이 맞다(개가 우산 없이 빗속으로 나감 · 고양이가 우산을 쓰고 감 · 젖은 개가 학교에 도착 · 담요를 덮고 아픔 · 마지막에 함께 우산). 삽화 4 는 개의 말인데 그림은 우산 쓴 고양이라 약간 어긋나지만 고양이에게 하는 말이라 헷갈릴 정도는 아니다. 그림만 있는 쪽 3개(1·3·5). 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "aafa7aaf4861d51b5d699c8e96da7206d951a70bbfed9c0a0a9de48fb9e78559",
+        "note": "아이용 · 영어 바름 · 충고를 안 듣고 감기에 걸린 뒤 깨닫는 짧은 교훈 흐름, 밝게 끝난다. 그림만 있는 쪽은 소수."
+       }
+      ],
+      "point_only": [
+       "umbrella",
+       "rain",
+       "wet",
+       "sick",
+       "school"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+    "title": "I Can Climb!",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "23c20e36af35f928f789ba8b28766dbb15af22acbf28f195dbbe450b5ad2a51b",
+    "after_sha": "ca4425f6dd34e4824634e3699b660204180f8b205578ade35c85e1e879251f85",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "아이가 \"올라갈 수 있어\"와 \"못 내려가\"를 되풀이하는 쪽에서 함께 따라 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "up",
+      "down",
+      "table",
+      "step",
+      "big",
+      "slowly"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "up",
+      "illustration": 1
+     },
+     "premeet": {
+      "met": [
+       "again",
+       "at",
+       "boy",
+       "but",
+       "cannot",
+       "cry",
+       "do",
+       "from",
+       "get",
+       "have",
+       "he",
+       "last",
+       "laughs",
+       "learn",
+       "learnt",
+       "not",
+       "now",
+       "on",
+       "says",
+       "shout",
+       "then",
+       "to",
+       "too"
+      ],
+      "names": [
+       "Sonu",
+       "Papa"
+      ],
+      "words": [
+       {
+        "page": 2,
+        "word": "climb",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "chair",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "table",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "steps",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        1,
+        3
+       ],
+       "prompt_ko": "아이가 의자를 밟고 탁자 위까지 올라간 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        7,
+        10
+       ],
+       "prompt_ko": "아빠가 웃으며 내려오는 법을 배우라고 하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I get down slowly.",
+      "question_ko": "높은 데서 어떻게 내려와?"
+     },
+     "home_mission_ko": "계단을 천천히 오르고 내려오며 위·아래를 말해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "소년이 계단을 올라가는 그림은 무엇인가요?",
+        "choices": [
+         1,
+         3,
+         5
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 1,
+         "basis": "text",
+         "quote": "I can climb up the steps."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "acc77b4b9c6f6184f4d9d1dad0f641a0ea97ff3eeea84b7fa56e7bdeac853d0e"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "0901078219799d4c4d1f9159f751c927202a5adf5d2810cfba33f8a196b50104",
+        "note": "11쪽 모두 맞다(계단 오르기 · 계단 위에서 못 내려옴 · 의자 · 의자에서 못 내려옴 · 탁자 · 아빠가 가리킴 · 겁난 얼굴 · 천천히 내려옴 · 해냄). 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "0901078219799d4c4d1f9159f751c927202a5adf5d2810cfba33f8a196b50104",
+        "note": "아이용 · 영어 바름(learnt 는 영국식) · 반복 구조에 스스로 해내는 결말."
+       }
+      ],
+      "point_only": [
+       "climb",
+       "chair",
+       "table",
+       "steps"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+    "title": "Wild Cat! Wild Cat!",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "2d6b52ab2fd23aefdd1c1f8c692749614dd2a6c45c7a7116f5397df5cbb05b62",
+    "after_sha": "c6beaf14334f22878899d8cb70960af64900f70c60604261e19d3a92c0dcd5a7",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "쪽마다 나오는 'Like the ...!'를 함께 따라 말해 보아요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cat",
+      "fish",
+      "mountain",
+      "house",
+      "high",
+      "world"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "fish",
+      "illustration": 7
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "best",
+       "but",
+       "golden",
+       "hairy",
+       "have",
+       "high",
+       "house",
+       "in",
+       "leopard",
+       "like",
+       "live",
+       "look",
+       "love",
+       "snow",
+       "some",
+       "they",
+       "to",
+       "up",
+       "world"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "cats",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "spots",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "manes",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "mountains",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "desert",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "ears",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        0,
+        5
+       ],
+       "prompt_ko": "갈기가 있는 사자가 나온 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        7
+       ],
+       "prompt_ko": "물고기 잡기를 좋아하는 고양이 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I like the cat.",
+      "question_ko": "어떤 고양이가 좋아?"
+     },
+     "home_mission_ko": "집 고양이 사진을 보고 야생 고양이와 다른 점을 말해 보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "물고기를 입에 문 들고양이가 있는 그림은 무엇인가요?",
+        "choices": [
+         7,
+         0,
+         5
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 7,
+         "basis": "text",
+         "quote": "Some wild cats love to fish."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "614a9b10f669c25a777e2bd7304872bd63fa53469e48d805daa66e607fccdb33"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "01b717996df3e352b20e1c155874166fc7d4570538410fb13e0cd4d5967facad",
+        "note": "쪽마다 말한 들고양이가 그림에 있다(호랑이 · 사자 갈기 · 표범 무늬 · 나무 위 구름표범 · 눈표범과 마눌 · 사막 고양이 · 털 난 귀의 카라칼·스라소니 · 물고기 문 삵 · 가장 작은 고양이 · 정글살쾡이). 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "01b717996df3e352b20e1c155874166fc7d4570538410fb13e0cd4d5967facad",
+        "note": "아이용 정보책 · 반복 구조로 흐름이 있다 · 영어 바름(느낌표 앞 띄어쓰기만 사소). 마지막 쪽 쥐를 쫓는 장면은 잔인하지 않다."
+       }
+      ],
+      "point_only": [
+       "cats",
+       "spots",
+       "manes",
+       "mountains",
+       "desert",
+       "ears"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "27630120-af55-4a9a-9996-b34a391a85dd",
+    "title": "One Big Cake",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "5b6a80ffa15b4cfff3ed3a84aee1a5566a5e918935657c77e6a35a3ef40269ca",
+    "after_sha": "1650e9c147ac669a397fdbb6998a80986f09a7e18561af49dec231459b567543",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "“One piece is for …” 를 따라 말하며 가족을 한 사람씩 넣어 봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cake",
+      "cuts",
+      "pieces",
+      "eat",
+      "grandma",
+      "sister"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "big",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "dad",
+       "for",
+       "into",
+       "mom",
+       "piece",
+       "too"
+      ],
+      "names": [
+       "Dom Dom"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "cake",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "pieces",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "cuts",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "grandma",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "grandpa",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 8,
+        "word": "uncle",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 9,
+        "word": "sister",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 11,
+        "word": "eat",
+        "layer": "story",
+        "book_count": 2
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        10,
+        0
+       ],
+       "prompt_ko": "돔돔이 케이크를 여덟 조각으로 자르는 그림은 어느 걸까?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        3,
+        7
+       ],
+       "prompt_ko": "할아버지 몫의 케이크 조각 그림은 어느 걸까?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        9,
+        11,
+        4
+       ],
+       "prompt_ko": "마지막에 돔돔과 한 사람이 함께 케이크를 먹는 그림은 어느 걸까?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "Mom and Dad eat too.",
+      "question_ko": "케이크를 누가 먹었을까?"
+     },
+     "home_mission_ko": "간식을 가족 수만큼 나누며 함께 세어 봐요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "돔돔이 케이크를 여덟 조각으로 자르는 그림은 무엇인가요?",
+        "choices": [
+         1,
+         10,
+         9
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 1,
+         "basis": "text",
+         "quote": "Dom Dom cuts the cake into eight pieces."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "7fa9560b0469c65525c26ea74a93aba8129d25fcd007955def8d134b57aa7135"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "23b94fbec8bc42507950173b7928fa334a2fbbe9a6a9a750266296c7eff89f0c",
+        "note": "쪽마다 말한 가족 코끼리와 케이크 조각이 그림에 있다(할머니 보행기 · 할아버지 신문 · 엄마 · 아빠 컴퓨터 · 이모 · 삼촌 사다리 · 누나 공 · 돔돔). 삽화 10 에 여섯 명, 삽화 11 에 둘이 먹음 — 글과 일치. 삽화 12 는 글 없는 마지막 케이크 그림. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02b",
+        "at": "2026-12-27T15:26:25.816Z",
+        "verdict": "agree",
+        "sha": "23b94fbec8bc42507950173b7928fa334a2fbbe9a6a9a750266296c7eff89f0c",
+        "note": "아이용 · 영어 바름 · 나누기와 가족 낱말을 반복하는 흐름, 함께 먹는 밝은 결말. 그림만 있는 쪽은 1쪽."
+       }
+      ],
+      "point_only": [
+       "cake",
+       "pieces",
+       "cuts",
+       "grandma",
+       "grandpa",
+       "uncle",
+       "sister",
+       "eat"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+    "title": "Thambu's Kite",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "68b600ea2b052947a8b2fa7b6b09ea7a4e9434a37899a5f636a42c5d148960bc",
+    "after_sha": "9db48fb20030aa7577608dbb2a134d9cdb42c2b16bdb00091bd861831b10fccd",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "연을 쫓아 누가 누구 뒤를 달리는지 아이와 차례대로 짚어 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "kite",
+      "run",
+      "family",
+      "everyone",
+      "catch",
+      "stop"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "away",
+      "illustration": 1
+     },
+     "premeet": {
+      "met": [
+       "away",
+       "breaks",
+       "doesn't",
+       "look",
+       "oh",
+       "out",
+       "string",
+       "this",
+       "watch",
+       "who"
+      ],
+      "names": [
+       "Thambu",
+       "Appa",
+       "Amma",
+       "Akka",
+       "Chinamma",
+       "Mama"
+      ],
+      "words": [
+       {
+        "page": 2,
+        "word": "kite",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "runs",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 1,
+        "word": "family",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 10,
+        "word": "everyone",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 12,
+        "word": "catches",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "flies",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        10,
+        4
+       ],
+       "prompt_ko": "탐부의 연이 날아가 버리는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        11
+       ],
+       "prompt_ko": "탐부가 연을 잡는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        9,
+        10,
+        0
+       ],
+       "prompt_ko": "모두 멈추는데 탐부만 달리는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "Everyone is running.",
+      "question_ko": "모두 무엇을 하고 있나요?"
+     },
+     "home_mission_ko": "아이와 달리다 멈추는 놀이를 하며 Stop이라고 말해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "탐부가 연을 잡은 그림은 무엇인가요?",
+        "choices": [
+         3,
+         11,
+         10
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 11,
+         "basis": "text",
+         "quote": "Thambu catches his kite."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "93f9e0be208d4c166fcaa242ca8942442351f52ec04858e5d26ad3fdbc8618cc"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "91060cb664ec468f97b89351985670220da27b43745eca4a863fa39f3d029c51",
+        "note": "13쪽 모두 글과 그림이 맞다. 연줄 끊김(1)·탐부→아빠→엄마→누나→치남마→삼촌→개 순서의 쫓기(2~8)·모두 달림(9)·웅덩이 앞 멈춤(10)·물 튀기며 연 잡기(11)가 글 차례와 일치. 마지막 쪽(12)은 글 없는 맺음 그림. 그림 속 겹친 글자 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "91060cb664ec468f97b89351985670220da27b43745eca4a863fa39f3d029c51",
+        "note": "아이용 · 밝은 끝맺음 · 'X runs after Y' 반복 구조로 혼자 읽기 쉬움. 영어 바름. 글 없는 쪽 1/13."
+       }
+      ],
+      "point_only": [
+       "kite",
+       "runs",
+       "family",
+       "everyone",
+       "catches",
+       "flies"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+    "title": "The Lost Duckling",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "83c5e7d5248e8c0cbc533e77934274e9c9bf04c3b7bb60c10c8f44cf3f684996",
+    "after_sha": "5ecfe69b2a841d4806488d31ff4acd58f25a4af8e69fd95dfb0279ea138cc8f4",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "다친 오리 발견, 돌봐 주기, 엄마 만나기, 작별 인사 그림을 차례대로 짚어 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cat",
+      "friend",
+      "home",
+      "mother",
+      "little",
+      "goodbye"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "cat",
+      "illustration": 3
+     },
+     "premeet": {
+      "met": [
+       "after",
+       "again",
+       "but",
+       "day",
+       "friend",
+       "he",
+       "him",
+       "they",
+       "to"
+      ],
+      "names": [
+       "Tharul",
+       "Ducky"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "hurt",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 9,
+        "word": "friends",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 11,
+        "word": "mother",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 13,
+        "word": "goodbye",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        3,
+        0,
+        11
+       ],
+       "prompt_ko": "고양이를 보고 아기 오리가 도망가는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        8,
+        10,
+        12
+       ],
+       "prompt_ko": "엄마 오리가 아기 오리를 찾은 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "They went back home.",
+      "question_ko": "아기 오리와 엄마는 마지막에 어디로 갔어?"
+     },
+     "home_mission_ko": "아픈 친구를 어떻게 돌봐 줄 수 있을지 함께 이야기해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "엄마 오리가 아기 오리를 찾은 그림은 무엇인가요?",
+        "choices": [
+         0,
+         10,
+         3
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 10,
+         "basis": "text",
+         "quote": "the mother found her little duckling"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "25dbba93cb4f8f279e9a97aa9585540257eeb5d4109aef7bf93d129f9c47f767"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "09da41c606b7e673d6ff3ccdf5d73cb3b7f79555e6fee9ca0791cf23c584a72c",
+        "note": "글 있는 쪽(0,1,3,5,8,10,11,12)이 그림과 맞다: 다친 오리 발견·돌봄·고양이가 봄·다시 다침·친구들이 돌봄·엄마 오리와 만남·집으로·작별 손짓. 글 없는 쪽(2,4,6,7,9)은 앞뒤 장면을 잇는다(4=고양이 습격). 11은 작은 타원 그림이지만 두 오리가 걸어가 글과 맞다. 겹친 글자 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "09da41c606b7e673d6ff3ccdf5d73cb3b7f79555e6fee9ca0791cf23c584a72c",
+        "note": "고양이 습격(4)·쓰러진 오리(5)는 가벼운 위기 장면이지만 잔혹하지 않고 회복·엄마와 재회로 따뜻하게 끝난다. 'But, he was hurt again.' 쉼표는 사소. 글 없는 쪽 5/13로 과반 아님."
+       }
+      ],
+      "point_only": [
+       "hurt",
+       "friends",
+       "mother",
+       "goodbye"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "dbcec802-1462-4b78-b07e-1da596089820",
+    "title": "The Three Little Kittens",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "59b6eb49f9127c9e21241812aa2077148d3510377b644884ccf9254e4b14a27b",
+    "after_sha": "4da3589ed58e0e336fb50c1714fc6471e5015a0081b061b99e366372532f2113",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "고양이들이 만난 차례를 떠올려요: 개, 새, 남자아이."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dog",
+      "run",
+      "little",
+      "bird",
+      "boy",
+      "friend"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "dog",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "boy",
+       "but",
+       "cry",
+       "day",
+       "have",
+       "he",
+       "i'm",
+       "in",
+       "into",
+       "keep",
+       "little",
+       "meet",
+       "new",
+       "now",
+       "of",
+       "oh",
+       "on",
+       "piece",
+       "runs",
+       "says",
+       "so",
+       "them",
+       "they",
+       "to",
+       "towards",
+       "trouble",
+       "up",
+       "we're",
+       "what",
+       "with",
+       "wood"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "kittens",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "run",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "follows",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 12,
+        "word": "happy",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        7,
+        0
+       ],
+       "prompt_ko": "아기 고양이들이 작은 새와 부딪친 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        11
+       ],
+       "prompt_ko": "개가 웃으며 다가온 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "The dog is a new friend.",
+      "question_ko": "개는 고양이들에게 무엇이 되었니?"
+     },
+     "home_mission_ko": "새로 사귀고 싶은 친구를 이야기해 보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "아기 고양이들이 작은 남자아이와 부딪힌 그림은 무엇인가요?",
+        "choices": [
+         5,
+         7,
+         0
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 7,
+         "basis": "text",
+         "quote": "The little kittens run into a little boy."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4c9f34b1750bd43ea8e7339bebec8e42be2e2f0a77291ecf2b4883f422fe9224"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "5a3d0e657accd4696eb035198bd7a63089b696cd1a55cbcfa5eb25dd5cb9cb4c",
+        "note": "13쪽 모두 맞다: 개와 만남(0)·겁먹음(1)·달아남(2)·개가 따라옴(3)·더 빨리(4)·새와 부딪힘(5)·남자아이와 부딪힘(7)·나무판 쪽으로(9)·나무판 끝에서 겁먹음(10)·웃는 개(11)·함께 놂(12). 겹친 글자 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "5a3d0e657accd4696eb035198bd7a63089b696cd1a55cbcfa5eb25dd5cb9cb4c",
+        "note": "아이용 · 쫓기는 긴장이 '친구가 되었다'는 반전으로 밝게 끝남. 영어 바름. 모든 쪽에 글."
+       }
+      ],
+      "point_only": [
+       "kittens",
+       "run",
+       "follows",
+       "happy"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+    "title": "Who Can Fly without Wings?",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "d283199d6725aaa8332513f03799655f42929257b0b371a14b00f33b1fe80372",
+    "after_sha": "8a8d522ada2eaf571dcdbea8f560245bf5e2f8bea4430bbc699c9698f4278e6a",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "\"날개가 있어요, 날아요\"가 되풀이되는 쪽에서 팔을 펴고 함께 따라 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "bird",
+      "fly",
+      "wings",
+      "without",
+      "yes"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "bird",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "anyone",
+       "course",
+       "do",
+       "either",
+       "have",
+       "not",
+       "of",
+       "they",
+       "with"
+      ],
+      "names": [
+       "Tithi",
+       "Anu",
+       "Kushum"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "wings",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 1,
+        "word": "fly",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 1,
+        "word": "birds",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 3,
+        "word": "butterflies",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "clouds",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 7,
+        "word": "kites",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        1,
+        5
+       ],
+       "prompt_ko": "날개 없는 연이 하늘을 나는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        2,
+        7
+       ],
+       "prompt_ko": "나비가 날개로 나는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "Yes, I can!",
+      "question_ko": "날개 없이도 날 수 있을까?"
+     },
+     "home_mission_ko": "눈을 감고 상상 속에서 어디로 날아가고 싶은지 이야기해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "날개가 없는데 하늘을 나는 연이 있는 그림은 무엇인가요?",
+        "choices": [
+         1,
+         6,
+         5
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 6,
+         "basis": "text",
+         "quote": "Kites do not have wings. Kites fly."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "272127bb5a128662b73f6c975d06563b2f44344f6a1a96a4e5cdd3f819bfb720"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "c2ef3f10ffb7025e179d1344fb97a3207ba5471622c0e49a994596a1a7ebef79",
+        "note": "새(0)·잠자리(1)·나비(2)·셋 모음(3)·구름(5)·연(6)·세 아이(7,8)·아이들과 새/잠자리/나비(9)·구름 속 아이들(10)·연과 아이들(11)·날개 단 아이들 상상(12) 모두 글과 맞다. 4 'Of course!'는 꽃 그림이라 연결이 약하지만 글과 어긋나는 대상을 말하지 않는다. 13은 글 없는 맺음 그림(여러 물건 모음). 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "c2ef3f10ffb7025e179d1344fb97a3207ba5471622c0e49a994596a1a7ebef79",
+        "note": "정보+상상 흐름이 분명하고 반복 구조로 혼자 읽기 좋다. 'imagination !' 띄어쓰기 사소. 글 없는 쪽 1/14."
+       }
+      ],
+      "point_only": [
+       "wings",
+       "fly",
+       "birds",
+       "butterflies",
+       "clouds",
+       "kites"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+    "title": "Putu and Gutu",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "69543178495ceffb311c4615854870b32fa0ab5b42f762b4e1b283f5707f6c9c",
+    "after_sha": "ad7acfe24f03614cf69cd9a59abfdd819be2dc34c83cf1abfb44f998dfb4a4f7",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "푸투가 헤엄치고, 뛰어오르고, 내려가고, 숨는 차례를 그림으로 맞춰 봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "swims",
+      "dives",
+      "hides",
+      "pond",
+      "eat"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "swim",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "after",
+       "again",
+       "cannot",
+       "comes",
+       "down",
+       "eats",
+       "go",
+       "he",
+       "him",
+       "in",
+       "now",
+       "oh",
+       "out",
+       "rushes",
+       "that",
+       "this",
+       "too",
+       "towards",
+       "up",
+       "way"
+      ],
+      "names": [
+       "Putu",
+       "Gutu"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "swims",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 9,
+        "word": "hides",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "dives",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 6,
+        "word": "leaps",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        8,
+        5,
+        14
+       ],
+       "prompt_ko": "푸투가 숨은 그림은 어느 걸까?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        6,
+        10
+       ],
+       "prompt_ko": "푸투가 아래로 깊이 내려가는 그림은 어느 걸까?"
+      },
+      {
+       "answer": 2,
+       "choices": [
+        4,
+        9,
+        14
+       ],
+       "prompt_ko": "푸투가 다시 먹을 수 있게 된 그림은 어느 걸까?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "He can swim down.",
+      "question_ko": "푸투는 어떻게 구투를 피했을까?"
+     },
+     "home_mission_ko": "손을 물고기처럼 움직여 이쪽저쪽 헤엄쳐 봐요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "푸투가 수초 속에 숨은 그림은 무엇인가요?",
+        "choices": [
+         8,
+         5,
+         2
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 8,
+         "basis": "text",
+         "quote": "Putu hides."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "9ba9a37d00da2ce2648fc1385edfde71ec14bdeade0afefcfd4c0c47f525f56c"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e1e008ad8bd88d0f448453a30517e5647875a62500afe9732156242498d87089",
+        "note": "푸투가 연못에서 헤엄(0)·놀람(1)·이빨 큰 구투 등장(2)·달아남(3)·구투가 따라옴(4)·둘 다 뛰어오름(5)·푸투 잠수(6)·구투 잠수(7)·수초에 숨음(8)·못 찾는 구투(9)·나옴(10)·물고기 떼와 구투 쪽으로(11)·떼가 큰 물고기 모양이 되어 구투가 놀람(12) 모두 맞다. 13은 글 없는 떼 그림, 14는 평화로운 연못. 겹친 글자 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "e1e008ad8bd88d0f448453a30517e5647875a62500afe9732156242498d87089",
+        "note": "추격 긴장은 있으나 무섭지 않고 작은 물고기들이 힘을 합쳐 이기는 밝은 결말. 영어 바름. 글 없는 쪽 1/15."
+       }
+      ],
+      "point_only": [
+       "swims",
+       "hides",
+       "dives",
+       "leaps"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+    "title": "Dancing",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "eec298d772b79bf3108da42d1cf4c85aea9497fd7fc57d96959f7df0ee623d85",
+    "after_sha": "4c713788c4f2259d580c406812a0caa92ae5d295029e897a282eabd0e8d88d82",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "기쁠 때, 슬플 때, 화날 때 춤을 몸짓으로 따라 해 봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dance",
+      "happy",
+      "sad",
+      "angry",
+      "teacher",
+      "mother"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "dance",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "all",
+       "be",
+       "but",
+       "day",
+       "don't",
+       "good",
+       "i'll",
+       "just",
+       "leap",
+       "lonely",
+       "makes",
+       "me",
+       "pay",
+       "people",
+       "say",
+       "says",
+       "sit",
+       "so",
+       "still",
+       "them",
+       "to",
+       "twirl",
+       "when",
+       "will",
+       "you'll"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "dance",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 1,
+        "word": "happy",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "teacher",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "mother",
+        "layer": "story",
+        "book_count": 3
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        2,
+        0
+       ],
+       "prompt_ko": "선생님이 가만히 앉으라고 말하는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        2
+       ],
+       "prompt_ko": "엄마가 춤추면 건강해진다고 말하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I dance when I am happy.",
+      "question_ko": "언제 춤추고 싶어?"
+     },
+     "home_mission_ko": "오늘 기분에 어울리는 춤을 함께 춰 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "선생님이 소녀에게 가만히 앉으라고 하는 그림은 무엇인가요?",
+        "choices": [
+         1,
+         2,
+         3
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 1,
+         "basis": "text",
+         "quote": "My teacher says, \"Sit still!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "a1843eb3dfe182c30bc745318547e64fd768861191f7df08cafdbdb8b61abe3d"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "080e8dee07ef3e29071234e6f658eaef0a3611c7183a1d0a32c48d9c9ae8da22",
+        "note": "여러 기분으로 춤추는 소녀(0)·교실 선생님(1)·춤추는 소녀와 엄마(2)·무대 공연과 관객(3)·광고판의 무용수(4) 모두 글과 맞다. 1의 칠판·지도 글자는 배경일 뿐 읽기를 방해하지 않는다. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "080e8dee07ef3e29071234e6f658eaef0a3611c7183a1d0a32c48d9c9ae8da22",
+        "note": "아이용 · 꿈을 향한 긍정적 흐름. 4 글 끝에 남은 따옴표(say.\")는 사소한 오탈자. 모든 쪽에 글, 5쪽으로 짧지만 흐름 있음."
+       }
+      ],
+      "point_only": [
+       "dance",
+       "happy",
+       "teacher",
+       "mother"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+    "title": "The New Boy",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "f07004ef62b90c3d218f89936dd22f830af6604ae69f124aec2a80c60a9b1c08",
+    "after_sha": "4237813174a8fd69e128eee12d2dfc4f724046c59d6f5ad92c31d39514fa218e",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "피터처럼 'Do you want to…?'로 친구에게 같이 놀자고 묻는 말을 따라 해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "boy",
+      "new",
+      "tree",
+      "ball",
+      "friend",
+      "teach"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "tree",
+      "illustration": 2
+     },
+     "premeet": {
+      "met": [
+       "as",
+       "at",
+       "be",
+       "bell",
+       "boys",
+       "do",
+       "down",
+       "easy",
+       "feel",
+       "from",
+       "good",
+       "he",
+       "hi",
+       "him",
+       "in",
+       "just",
+       "like",
+       "looks",
+       "make",
+       "me",
+       "okay",
+       "other",
+       "over",
+       "please",
+       "some",
+       "teacher",
+       "that",
+       "then",
+       "they",
+       "this",
+       "to",
+       "too",
+       "tree",
+       "under",
+       "up",
+       "us",
+       "very",
+       "walks",
+       "want",
+       "way",
+       "we",
+       "with"
+      ],
+      "names": [
+       "Manu",
+       "Peter",
+       "Maria",
+       "Tom",
+       "Joe"
+      ],
+      "words": [
+       {
+        "page": 3,
+        "word": "boy",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "baskets",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "friends",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 4,
+        "word": "ball",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        1,
+        3
+       ],
+       "prompt_ko": "마누가 공을 골대에 넣는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        3
+       ],
+       "prompt_ko": "피터가 마누에게 공 차자고 묻는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        2,
+        7
+       ],
+       "prompt_ko": "조가 친구들에게 놀리지 말라고 하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "He is a new boy.",
+      "question_ko": "마누는 누구인가요?"
+     },
+     "home_mission_ko": "새 친구에게 같이 놀자고 말하는 방법을 아이와 이야기해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "마누가 농구공을 골대에 넣고 아이들이 숫자를 세는 그림은 무엇인가요?",
+        "choices": [
+         3,
+         6,
+         0
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 6,
+         "basis": "text",
+         "quote": "Manu was shooting baskets."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "a497e3865769b2e2793601eb6cc13ff2b1d61f5aa15e97820106d569c92c366e"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "989b67a2630db029d24f85c79c7a93dec65253b0adab4f3565ec44a9689b6e4a",
+        "note": "8쪽 모두 글과 그림이 맞다(교실 소개 · 짝 · 나무 밑 · 공 · 농구대 · 조의 말 · 마누 슛 · 두 친구). 글자 겹침 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "989b67a2630db029d24f85c79c7a93dec65253b0adab4f3565ec44a9689b6e4a",
+        "note": "장애를 놀리던 아이들이 마누의 농구 실력을 보고 바뀌는 따뜻한 학교 이야기, 끝이 밝다. 영어 바르고 흐름 분명."
+       }
+      ],
+      "point_only": [
+       "boy",
+       "baskets",
+       "friends",
+       "ball"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+    "title": "Poki Pig",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "3d11879261adf3f30e52cd6bb6c1f4948140fef22ac7ec8f4b01a13dc33cd2a3",
+    "after_sha": "c5548be812c260766abee2d8d4ebc43ca87e53e705bcc472e90a7cad49b7a31b",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "포키가 학교에 따라갔다가 집으로 돌아오는 순서를 맞춰 보아요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "school",
+      "home",
+      "desk",
+      "teacher",
+      "girl",
+      "children"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "school",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "again",
+       "around",
+       "at",
+       "chair",
+       "child",
+       "clever",
+       "day",
+       "down",
+       "everyone",
+       "girl",
+       "go",
+       "have",
+       "he",
+       "hello",
+       "into",
+       "learn",
+       "learnt",
+       "look",
+       "me",
+       "name",
+       "night",
+       "not",
+       "now",
+       "oh",
+       "on",
+       "says",
+       "tail",
+       "that",
+       "to",
+       "today",
+       "too",
+       "under",
+       "up",
+       "want",
+       "what",
+       "when"
+      ],
+      "names": [
+       "Poki",
+       "Telu"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "school",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "pigs",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "follow",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "classroom",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "teacher",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "desk",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        3,
+        7,
+        0
+       ],
+       "prompt_ko": "포키가 교실 의자에 올라앉은 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        5,
+        7
+       ],
+       "prompt_ko": "텔루가 포키 꼬리를 잡은 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I want to go to school.",
+      "question_ko": "포키는 어디에 가고 싶었니?"
+     },
+     "home_mission_ko": "학교에 데려가고 싶은 것을 하나 말해 보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "포키가 교실 의자에 올라가 앉아 있는 그림은 무엇인가요?",
+        "choices": [
+         0,
+         3,
+         9
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "I jumped up and sat on a chair."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "4b08512a37a3e701b16eb5d9e111a81b27d23effa1839ff589001953cce3d6fc"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "128297ff50d6b9ad03984edc9e62848e026459a9157beaccbc9792e2d24d51d5",
+        "note": "10쪽 모두 맞다(집에 남는 돼지 · 학교 상상 · 뒤따라감 · 의자에 앉음 · 발견 · 선생님 고함 · 쫓김 · 꼬리 잡힘 · 데려감 · 밤 대화). 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "128297ff50d6b9ad03984edc9e62848e026459a9157beaccbc9792e2d24d51d5",
+        "note": "돼지가 학교에 따라가 소동 뒤 집으로 돌아오는 유쾌한 이야기. 영어 바름(learnt 영국식). 겁주는 내용 없음."
+       }
+      ],
+      "point_only": [
+       "school",
+       "pigs",
+       "follow",
+       "classroom",
+       "teacher",
+       "desk"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+    "title": "The Rooster and the Sun",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "17d2bf83fdd247de94290a61ab615c735283537939b1994158b6e32f4fb84679",
+    "after_sha": "ea1893fd91db2f35bee70102700dfc217e1b39580d9606529df05eb2e14a1dc8",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "해가 묻는 'What are you doing?'을 함께 따라 해요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sun",
+      "morning",
+      "moon",
+      "star",
+      "bed",
+      "house"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "sun",
+      "illustration": 1
+     },
+     "premeet": {
+      "met": [
+       "answers",
+       "asks",
+       "asleep",
+       "bed",
+       "behind",
+       "calls",
+       "come",
+       "crows",
+       "do",
+       "face",
+       "fast",
+       "food",
+       "for",
+       "from",
+       "get",
+       "going",
+       "home",
+       "house",
+       "inside",
+       "let",
+       "me",
+       "mountain",
+       "need",
+       "out",
+       "return",
+       "says",
+       "to",
+       "up",
+       "us",
+       "what"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "rooster",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "sun",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 9,
+        "word": "sleeps",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 8,
+        "word": "dark",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 10,
+        "word": "moon",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 10,
+        "word": "stars",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        3,
+        4,
+        5
+       ],
+       "prompt_ko": "수탉이 세수하는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        9,
+        1,
+        6
+       ],
+       "prompt_ko": "달과 별이 나온 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "The sun is behind the mountain.",
+      "question_ko": "밤에 해는 어디에 있니?"
+     },
+     "home_mission_ko": "아침에 일어나서 하는 일을 하나 말해 보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "수탉이 빗자루로 마당을 쓸고 있는 그림은 무엇인가요?",
+        "choices": [
+         3,
+         4,
+         9
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 4,
+         "basis": "text",
+         "quote": "I am sweeping"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "29d6f890399ca6aa007092c246ef895aa1e8a8e64001ea5695882634aec0b77f"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "6e0bfe76ad59f6f0bc477e2af6913d7767ccd0a8a7afb66d60636d5bd216b3f8",
+        "note": "10쪽 모두 맞다(지붕 위 울음 · 해 깨움 · 해돋이 · 세수 · 빗자루질 · 빨래 · 먹이 찾기 · 해질녘 · 집 안 잠 · 달과 별). 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "6e0bfe76ad59f6f0bc477e2af6913d7767ccd0a8a7afb66d60636d5bd216b3f8",
+        "note": "수탉과 해의 하루를 되풀이 문형으로 보여 주는 평온한 이야기. 영어 바름(7쪽 여는 따옴표 모양 차이만 사소)."
+       }
+      ],
+      "point_only": [
+       "rooster",
+       "sun",
+       "sleeps",
+       "dark",
+       "moon",
+       "stars"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+    "title": "Why Don't They Sprout?",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "3a750e996545fb268f87abe49e8d2626b7b00dc2223705d8e28c48845c0a4656",
+    "after_sha": "f2471422d9ea4f592611f6d1ad21d1aa5551864efbaabfe85019740ada8c968f",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "씨앗 심기, 그늘과 햇빛에 심기, 싹 틔우기 그림을 차례대로 짚어 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "seed",
+      "water",
+      "tree",
+      "need",
+      "sister",
+      "grow"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "tree",
+      "illustration": 5
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "again",
+       "ago",
+       "answers",
+       "ask",
+       "asks",
+       "because",
+       "boy",
+       "but",
+       "curious",
+       "days",
+       "doesn't",
+       "enough",
+       "for",
+       "get",
+       "girl",
+       "go",
+       "he",
+       "know",
+       "later",
+       "let",
+       "need",
+       "not",
+       "now",
+       "oh",
+       "pot",
+       "replies",
+       "seeds",
+       "shouts",
+       "shows",
+       "sister",
+       "so",
+       "sure",
+       "them",
+       "there",
+       "this",
+       "to",
+       "tree",
+       "try",
+       "under",
+       "understand",
+       "very",
+       "week",
+       "while",
+       "why",
+       "with"
+      ],
+      "names": [
+       "Sone",
+       "Noud",
+       "Grandpa"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "seed",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "sunlight",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "soil",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "water",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "plants",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "shade",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        0,
+        3
+       ],
+       "prompt_ko": "누나의 콩 씨앗이 싹을 잘 틔운 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        10,
+        5
+       ],
+       "prompt_ko": "남자아이가 싹 난 화분을 보여 주는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I can water it.",
+      "question_ko": "씨앗이 자라게 하려면 무엇을 해 줄까?"
+     },
+     "home_mission_ko": "콩이나 씨앗 하나를 햇빛 드는 곳에 심고 물을 주어 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "소네가 나무 그늘 아래에 콩 씨앗을 심는 그림은 무엇인가요?",
+        "choices": [
+         3,
+         5,
+         10
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Sone sows the bean seed under a tree where there is shade"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "5ed6023d76a51e271787ebeb41c75ac57372f71db8127592344ce256e1008854"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b9b9b7b79c43f26f9673c535910f94d6a423371c88009f717f2acd220264f10c",
+        "note": "11쪽 맞다(화분 든 손 · 누나 · 할아버지께 묻기 · 필요한 것 넷 · 다시 심기 · 그늘/햇빛 · 싹 · 다시 묻기 · 설명 · 깨달음 · 화분 보여 주기). 1쪽은 물 주는 누나만 보여 '할아버지께 가자'는 행동은 안 보이나 모순은 아님. 비료 봉지에 타이 글자 작은 라벨 있음(읽기 방해 없음). 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b9b9b7b79c43f26f9673c535910f94d6a423371c88009f717f2acd220264f10c",
+        "note": "씨앗이 햇빛이 있어야 싹튼다는 것을 실험으로 알게 되는 정보형 이야기. 영어 바름(fertilizer 정도가 어려움)."
+       }
+      ],
+      "point_only": [
+       "seed",
+       "sunlight",
+       "soil",
+       "water",
+       "plants",
+       "shade"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+    "title": "The Observant Little Snake",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "41bff0679068ea82427479b1b435cb3dbf2cf0c719cf14c0eb3bbd9d166f75c7",
+    "after_sha": "c76727b30f9c0698da46535d59a08689e36bb959c7ac91cb152681cbfbf4a1c4",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "꼬마 뱀처럼 'I also swim.'을 따라 말해요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cat",
+      "fish",
+      "tree",
+      "swim",
+      "long",
+      "friend"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "cat",
+      "illustration": 6
+     },
+     "premeet": {
+      "met": [
+       "also",
+       "around",
+       "back",
+       "body",
+       "breathe",
+       "climbs",
+       "happy",
+       "jumps",
+       "leaves",
+       "little",
+       "move",
+       "moves",
+       "parents",
+       "play",
+       "scales",
+       "thinks",
+       "to",
+       "tree",
+       "trees",
+       "underwater",
+       "with"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "hole",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 7,
+        "word": "climb",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 9,
+        "word": "swim",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        4,
+        8
+       ],
+       "prompt_ko": "고양이가 나무에 오르는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        8,
+        1
+       ],
+       "prompt_ko": "물고기가 헤엄치는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "The fish swim.",
+      "question_ko": "물고기는 무엇을 하니?"
+     },
+     "home_mission_ko": "가족과 함께 토끼, 고양이, 물고기 흉내를 내 보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "고양이가 나무 위로 올라가는 그림은 무엇인가요?",
+        "choices": [
+         3,
+         6,
+         8
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 6,
+         "basis": "text",
+         "quote": "Cat climbs the tree."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "ac7a0b97de28271964da5c6a08c234e26c1f2ae1e627d93bc9120584ddedfcc1"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "2c56ec996e411227b377cdc40c00ba50238094f9648863e05901d64b2efe6df5",
+        "note": "12쪽 맞다(굴 · 긴 몸 · 비늘 · 토끼 · 뛰는 토끼 · 고양이 · 나무 오르기 · 물고기 · 헤엄 · 친구 떠올리기 · 자기도 할 수 있다 · 부모 곁). 9쪽 '친구와 놀아 행복'은 떠올리는 그림이라 약하지만 모순 아님. 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c04b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "2c56ec996e411227b377cdc40c00ba50238094f9648863e05901d64b2efe6df5",
+        "note": "작은 뱀이 다른 동물을 관찰하고 자기도 할 수 있음을 깨닫는 짧고 쉬운 이야기. 영어 바름."
+       }
+      ],
+      "point_only": [
+       "hole",
+       "climb",
+       "swim"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+    "title": "Too Big, Too Small",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "075e2e503b282b0d2d40f5f14322a0b1e0ea6f81a213b24a2e3a89b966a9a014",
+    "after_sha": "b1e14eefa5b83b00ec88ed346950b2b3c697d634a02c1549cb8d9b6aca7d5c6e",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "\"너무 커!\" \"너무 작아!\"가 나올 때마다 크게, 작게 몸짓하며 따라 말해 보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "big",
+      "small",
+      "baby",
+      "carry",
+      "size",
+      "school"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "big",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "alone",
+       "always",
+       "at",
+       "back",
+       "be",
+       "climb",
+       "for",
+       "give",
+       "go",
+       "in",
+       "just",
+       "make",
+       "me",
+       "morning",
+       "old",
+       "on",
+       "once",
+       "park",
+       "perfect",
+       "right",
+       "say",
+       "says",
+       "she",
+       "shoulders",
+       "sleep",
+       "smiles",
+       "stove",
+       "take",
+       "tell",
+       "this",
+       "to",
+       "too",
+       "up",
+       "walk",
+       "walks",
+       "warm",
+       "wear",
+       "what",
+       "why",
+       "will",
+       "wonderful",
+       "wonders"
+      ],
+      "names": [
+       "Shanu",
+       "Ammi",
+       "Abbu",
+       "Dadu",
+       "Dadi"
+      ],
+      "words": [
+       {
+        "page": 4,
+        "word": "carry",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "baby",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 13,
+        "word": "hug",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 1,
+        "word": "lift",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 12,
+        "word": "stories",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        11,
+        0,
+        5
+       ],
+       "prompt_ko": "할머니에게 이야기를 들을 만큼 작다고 하는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        12,
+        7
+       ],
+       "prompt_ko": "온 가족이 따뜻하게 꼭 안아 주는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I am big enough to go to school.",
+      "question_ko": "너는 무엇을 할 만큼 컸어?"
+     },
+     "home_mission_ko": "우리 아이가 할 수 있을 만큼 큰 일, 작은 일을 하나씩 찾아보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "아빠가 Shanu를 어깨에 태운 그림은 무엇인가요?",
+        "choices": [
+         9,
+         10,
+         12
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 9,
+         "basis": "text",
+         "quote": "small enough for me to carry you on my shoulders"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "0ea8345ee5c1df4e2cda7b634be4ae5d86f58f662bcc2795f54a26da8a7e2e3a"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "908a4203fcbefd643bdde2df3accf8175428369d7deb8c82b1128717cb07af6b",
+        "note": "13쪽 모두 글과 그림 일치(엄마-아기 안기, 학교 가는 길, 아기 침대, 아기 업고 공원, 작은 인형 든 Shanu, 도사 팬, 아빠 어깨, 할아버지 산책, 할머니 이야기, 온 가족 포옹). 7쪽은 발과 고양이 위 작은 Shanu로 '알맞은 크기' 고민을 상징 — 헷갈림 없음. 스톡 사진 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "908a4203fcbefd643bdde2df3accf8175428369d7deb8c82b1128717cb07af6b",
+        "note": "따뜻한 가족 이야기 · 반복 구조(too big/too small) · 행복한 결말 · 영어 바름. dosas·frock 등 소수 낯선 낱말은 그림이 받쳐 줌."
+       }
+      ],
+      "point_only": [
+       "carry",
+       "baby",
+       "hug",
+       "lift",
+       "stories"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+    "title": "Cat & Dog and the Rain",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "7f7dcd1fbefdc7a09fabf541bf141bb57aa3b3969ab4ab9cfacece93b5d7332b",
+    "after_sha": "f83138ba080c5b90b0c001212fbb24c835e3be67b2a8fe164517a5de604b0b2a",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "코끼리가 나오는 장면에서 우산을 아이와 함께 찾아보세요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "rain",
+      "sun",
+      "moon",
+      "school",
+      "umbrella",
+      "cloud"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "rain",
+      "illustration": 8
+     },
+     "premeet": {
+      "met": [
+       "an",
+       "bags",
+       "by",
+       "bye",
+       "cannot",
+       "cloud",
+       "come",
+       "comes",
+       "cry",
+       "falls",
+       "from",
+       "give",
+       "gives",
+       "go",
+       "hears",
+       "house",
+       "in",
+       "kiss",
+       "look",
+       "on",
+       "sees",
+       "sleep",
+       "smiles",
+       "then",
+       "they",
+       "this",
+       "through",
+       "to",
+       "under",
+       "up",
+       "walk",
+       "window",
+       "with"
+      ],
+      "names": [
+       "Cat",
+       "Dog",
+       "Elephant"
+      ],
+      "words": [
+       {
+        "page": 9,
+        "word": "rain",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 11,
+        "word": "umbrella",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "clouds",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "sun",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 4,
+        "word": "sky",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 4,
+        "word": "moon",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "stars",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        11,
+        3,
+        6
+       ],
+       "prompt_ko": "코끼리가 우산을 건네주는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        4,
+        8
+       ],
+       "prompt_ko": "구름에서 비가 내리는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        3,
+        12
+       ],
+       "prompt_ko": "하늘에 달과 별이 보이는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "They walk in the rain.",
+      "question_ko": "셋은 비 속에서 무엇을 하나요?"
+     },
+     "home_mission_ko": "창밖 하늘을 보며 해, 구름, 비를 영어로 말해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "Cat과 Dog이 가방을 메고 학교에 가는 그림은 무엇인가요?",
+        "choices": [
+         5,
+         3,
+         12
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "Cat and Dog go to school with their bags."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "b06199f7acf277b55cf9fa95831feca4a43742e7bcbd3de523d33fb5fd93bb50"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "dae07163fd587ce3f2ade6ccb7171351cda1663bcbaa2c0fd2ffa9dc8e0376e1",
+        "note": "15쪽 모두 일치(고양이, 개, 함께 잠, 달·별, 해 보는 창, 가방 메고 학교, 구름 늘어남, 비, 울음과 코끼리, 우산 건넴, 뽀뽀, 함께 걷기, 인사). 6쪽은 '두 구름'인데 그림에 구름 하나 — 사소, 다음 쪽에서 이어짐. 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "dae07163fd587ce3f2ade6ccb7171351cda1663bcbaa2c0fd2ffa9dc8e0376e1",
+        "note": "아주 쉬운 반복 문장 · 도움과 친절의 흐름 · 행복한 결말 · 영어 바름. 열린 바다엔 쉬운 편이나 혼자 읽기에 알맞음."
+       }
+      ],
+      "point_only": [
+       "rain",
+       "umbrella",
+       "clouds",
+       "sun",
+       "sky",
+       "moon",
+       "stars"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+    "title": "Chunu and Munu Read",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "2da16b653bb2b6b6d19373a6d4415a577518ae5743403927de6c2904aa69b5b5",
+    "after_sha": "cf051b0c4713687356c69e76f711d9ea76fc8780cccf8840b6579d5247914aa4",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "그림 속에서 나비, 꽃, 곰을 찾아보아요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "library",
+      "book",
+      "picture",
+      "story",
+      "read",
+      "dog"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "library",
+      "illustration": 1
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "also",
+       "another",
+       "around",
+       "art",
+       "at",
+       "be",
+       "beautiful",
+       "book",
+       "boy",
+       "chair",
+       "come",
+       "do",
+       "enjoy",
+       "everywhere",
+       "eyes",
+       "friends",
+       "going",
+       "happy",
+       "he",
+       "heart",
+       "home",
+       "in",
+       "let",
+       "listen",
+       "look",
+       "lots",
+       "love",
+       "me",
+       "nice",
+       "of",
+       "oh",
+       "on",
+       "picture",
+       "please",
+       "school",
+       "sit",
+       "so",
+       "some",
+       "songs",
+       "take",
+       "tell",
+       "that",
+       "them",
+       "there",
+       "these",
+       "this",
+       "to",
+       "touches",
+       "us",
+       "want",
+       "warm",
+       "we",
+       "what",
+       "will",
+       "wings",
+       "with",
+       "wonderful"
+      ],
+      "names": [
+       "Chunu",
+       "Munu"
+      ],
+      "words": [
+       {
+        "page": 2,
+        "word": "library",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "books",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "read",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "pictures",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "flowers",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 4,
+        "word": "butterflies",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        3,
+        10
+       ],
+       "prompt_ko": "빨간 꽃을 보는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        9,
+        10
+       ],
+       "prompt_ko": "의자에 앉은 곰 그림을 보는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I read a book in the library.",
+      "question_ko": "도서관에서 무엇을 하니?"
+     },
+     "home_mission_ko": "좋아하는 책 한 권을 함께 읽어요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "의자에 앉은 곰 그림을 보고 있는 장면은 무엇인가요?",
+        "choices": [
+         10,
+         9,
+         2
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 10,
+         "basis": "text",
+         "quote": "Look at this bear sitting on a chair!"
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "dda809d4de8e38d450f5087c5a34c62dd2d2226a09a942a597627481a92ee4bd"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "f69efc7708d154071c3ebd520edc9639dd763c9a52eb48e3bc862d5f83fa887c",
+        "note": "도서관 장면과 각 쪽 책 속 그림이 글과 맞음(돌고 있는 소년, 붉은 꽃, 나비, 곰이 의자에 앉음, 개·토끼 등교, 개/토끼 생각 풍선, 책 안고 기뻐함). 0쪽은 글 없는 도입 그림. 책 속 글자는 흐린 가짜 글씨라 읽기 방해 없음. 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "f69efc7708d154071c3ebd520edc9639dd763c9a52eb48e3bc862d5f83fa887c",
+        "note": "책 읽기의 즐거움 · 밝은 결말 · 영어 대체로 바름(everyday 등 사소). 말한 사람 표시가 적어 누가 말하는지 약간 모호하나 흐름은 따라갈 수 있음."
+       }
+      ],
+      "point_only": [
+       "library",
+       "books",
+       "read",
+       "pictures",
+       "flowers",
+       "butterflies"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+    "title": "Sani and Suri",
+    "seaStage": 2,
+    "expectedRevision": 1,
+    "before_sha": "dd555fe490913c607f8a66f9128fbfd0028f1fe40739e626f45d53eddbc2ce19",
+    "after_sha": "2355b4458b5bc186ceb554836906d8b8d5b17ad60426da7d6be585f580797515",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "여러 고양이 그림 속에서 수리를 찾아보아요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "cat",
+      "find",
+      "tree",
+      "big",
+      "black",
+      "white"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "cat",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "anywhere",
+       "at",
+       "but",
+       "come",
+       "couldn't",
+       "day",
+       "down",
+       "fat",
+       "foot",
+       "for",
+       "from",
+       "great",
+       "house",
+       "in",
+       "inside",
+       "legs",
+       "meet",
+       "much",
+       "name",
+       "of",
+       "outside",
+       "school",
+       "she",
+       "so",
+       "then",
+       "there",
+       "thin",
+       "tiny",
+       "to",
+       "top",
+       "under",
+       "up",
+       "very",
+       "with"
+      ],
+      "names": [
+       "Sani",
+       "Suri"
+      ],
+      "words": [
+       {
+        "page": 11,
+        "word": "tree",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 9,
+        "word": "street",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 23,
+        "word": "clean",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 24,
+        "word": "dirty",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 14,
+        "word": "little",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 27,
+        "word": "cry",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        11,
+        4,
+        26
+       ],
+       "prompt_ko": "산이가 나무 꼭대기를 살펴보는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        26,
+        27,
+        12
+       ],
+       "prompt_ko": "수리가 산이를 찾아온 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I see a black cat.",
+      "question_ko": "어떤 고양이를 보았니?"
+     },
+     "home_mission_ko": "집 안에서 큰 것과 작은 것을 하나씩 찾아보아요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "Sani가 검은 고양이를 만난 그림은 무엇인가요?",
+        "choices": [
+         14,
+         15,
+         23
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 14,
+         "basis": "text",
+         "quote": "Sani met a black cat."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "5c526cf64c777115e23dfea3d3532da62c19fbf7f9bc1c7cf2ae4054c17949d6"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "bb9677df20f0803b88729c70f0241147009b2eb3e31280a5ba7946d5d6145bb3",
+        "note": "28쪽 모두 일치(집 안·마당·위층/아래층 단면, 거리 위/아래, 나무 밑/위, 큰·작은·검은·흰·뚱뚱한·마른·긴·짧은·다리 긴·다리 짧은·깨끗한·더러운 고양이, 침대 밑 찾기, 울음, Suri 귀환). 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "bb9677df20f0803b88729c70f0241147009b2eb3e31280a5ba7946d5d6145bb3",
+        "note": "반의어 짝 반복으로 혼자 읽기 좋음 · 찾기 흐름 · 고양이가 돌아오는 행복한 결말 · 영어 바름."
+       }
+      ],
+      "point_only": [
+       "tree",
+       "street",
+       "clean",
+       "dirty",
+       "little",
+       "cry"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+    "title": "Goat, The False King",
+    "seaStage": 3,
+    "expectedRevision": 1,
+    "before_sha": "62e739e7f33ac0c149d133bcd83bbe8e6d043fa630e308d01a7b2d85e5e421bb",
+    "after_sha": "93a331ddd7bc4cb87560ec417cfb248a383472ac2d7079c87a945e189121fd82",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "염소가 왕인 장면, 고양이가 새 왕이 된 장면, 소가 염소를 끌고 가는 장면을 차례로 놓아 봐요."
+     },
+     "level": 5,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "animal",
+      "cat",
+      "cow",
+      "dog",
+      "sheep",
+      "food"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "animal",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "after",
+       "agree",
+       "agreed",
+       "all",
+       "always",
+       "an",
+       "angry",
+       "animals",
+       "any",
+       "anyone",
+       "anything",
+       "as",
+       "at",
+       "be",
+       "because",
+       "become",
+       "birds",
+       "bring",
+       "but",
+       "can't",
+       "carefully",
+       "carry",
+       "chair",
+       "come",
+       "court",
+       "cover",
+       "day",
+       "do",
+       "does",
+       "don't",
+       "each",
+       "eat",
+       "every",
+       "except",
+       "fetch",
+       "for",
+       "forever",
+       "friends",
+       "from",
+       "garden",
+       "get",
+       "go",
+       "good",
+       "have",
+       "he",
+       "help",
+       "him",
+       "i'm",
+       "idea",
+       "important",
+       "in",
+       "know",
+       "land",
+       "legs",
+       "let",
+       "life",
+       "lot",
+       "me",
+       "meeting",
+       "move",
+       "must",
+       "new",
+       "night",
+       "not",
+       "now",
+       "of",
+       "often",
+       "on",
+       "once",
+       "other",
+       "over",
+       "put",
+       "quiet",
+       "ready",
+       "refuses",
+       "say",
+       "shall",
+       "she",
+       "sleep",
+       "so",
+       "soon",
+       "tail",
+       "take",
+       "that",
+       "then",
+       "there",
+       "they",
+       "think",
+       "thinks",
+       "this",
+       "time",
+       "to",
+       "understand",
+       "up",
+       "upon",
+       "us",
+       "want",
+       "water",
+       "we",
+       "what",
+       "when",
+       "who",
+       "why",
+       "will",
+       "with",
+       "wool"
+      ],
+      "names": [
+       "Igodhoobe"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "king",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "food",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "ropes",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 1,
+        "word": "farm",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        1,
+        10
+       ],
+       "prompt_ko": "동물들이 고양이를 새 왕으로 뽑는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        9,
+        16
+       ],
+       "prompt_ko": "소가 염소를 꼬리에 묶어 끌고 가는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        10,
+        11,
+        3
+       ],
+       "prompt_ko": "양이 염소에게 털을 주었다고 말하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "Food for the store.",
+      "question_ko": "동물들은 왕의 창고에 무엇을 가져왔어?"
+     },
+     "home_mission_ko": "집에서 동물 흉내를 내며 차례로 왕 놀이를 해 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "돼지가 밭에서 땅을 파는 그림은 무엇인가요?",
+        "choices": [
+         11,
+         9,
+         10
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 11,
+         "basis": "text",
+         "quote": "I was often in his garden digging and weeding his maize and millet."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "3dab232cb9438fd15309b0d284141f45e30b50f320a892072f434385ded42463"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "114a8bf89bf0b297ebe6bc6798972d4f69ae9be6b3c2775c4d5190b9170bf6f4",
+        "note": "18쪽 모두 일치(왕관 쓴 염소, 동물 모임, 걱정하는 고양이, 암탉·오리 생각, 새 왕 고양이, 곡식 앞 소, 화난 동물들, 개·양·밭 가는 돼지, 의자에 다리 꼰 염소, 밧줄 든 양, 소 꼬리에 묶여 끌려가는 염소). 워터마크 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c05b",
+        "at": "2026-12-28T00:00:00.000Z",
+        "verdict": "agree",
+        "sha": "114a8bf89bf0b297ebe6bc6798972d4f69ae9be6b3c2775c4d5190b9170bf6f4",
+        "note": "유래 이야기 · 흐름 분명 · 영어 바름. 꿈 속 'relatives died' 한 마디와 묶여 끌려가는 결말이 있으나 우화 수준으로 과하지 않음."
+       }
+      ],
+      "point_only": [
+       "king",
+       "food",
+       "ropes",
+       "farm"
+      ],
+      "sound": "waiting"
+     }
+    }
+   }
+  ]
+ }
+}
