@@ -1,0 +1,24 @@
+{
+  "word": "hike",
+  "ko": "산을 걷다",
+  "original": {
+    "src": "/kids/media/phonics-island/words-09.webp",
+    "x": 2,
+    "y": 0,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/phonics-island/reviewed-r43/hike.webp",
+  "sheetSha256": "9237da51e9c8178bb7a6ea755894c975c3a208965ad05f5c7720c453c41640fd",
+  "frame": {
+    "src": "/kids/media/phonics-island/reviewed-r43/hike.webp",
+    "x": 0,
+    "y": 0,
+    "columns": 1,
+    "rows": 1
+  },
+  "cellSha256": "3808b6e6fc554d49a41494afda10ed781a3a29ebd86e07df9f942de15a5f2e18",
+  "judge": "terra",
+  "verdict": "PASS",
+  "standard": "R41"
+}
