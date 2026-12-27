@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 
 const root = 'apps/web/src/components/kids/papercut/motion/story-theatre/'
 const ledger = JSON.parse(readFileSync(root + 'server/intake.json'))
-for (const entry of ['playback.ts', 'ShadowTheatre.tsx', 'BookEnding.tsx'])
+for (const entry of ['playback.ts', 'ShadowTheatre.tsx', 'BookEnding.tsx', 'SelectedStory.tsx'])
   test('browser production graph: ' + entry, async () => {
     const result = await build({
       entryPoints: [root + entry],

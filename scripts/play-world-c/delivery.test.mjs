@@ -11,7 +11,7 @@ const { stories: items } = json(
   'apps/web/src/components/kids/papercut/motion/story-theatre/server/intake.json'
 )
 const { films: earlier } = json('scripts/play-world-c/reviews-42.json')
-const { films } = json('scripts/play-world-c/reviews-50.json')
+const { films } = json('scripts/play-world-c/reviews-50b.json')
 const { sources } = json('scripts/play-world-c/supply-lock.json')
 test('all 15 judgments bind exact movie bytes and retain superseded decisions', () => {
   assert.equal(films.length, 15)
@@ -30,7 +30,12 @@ test('all 15 judgments bind exact movie bytes and retain superseded decisions', 
     assert.equal(record.strideDraft, source.strideDraft?.sha256)
     assert.equal(record.priorSha, prior.sha256)
     assert.equal(record.intermediateSha, source.intermediate?.sha256 ?? null)
-    if (prior.sha256 !== record.sha256) {
+    const base = json('scripts/play-world-c/reviews-50.json').films.find(
+      (x) => x.storyId === item.storyId
+    )
+    assert.equal(record.board50Sha, base.sha256)
+    if (base.sha256 !== record.sha256) assert.equal(source.beforeReveal.sha256, base.sha256)
+    if (prior.sha256 !== record.board50Sha) {
       assert.equal(prior.sha256, source.board42.sha256)
       assert.notEqual(item.object, source.board42.object)
     }

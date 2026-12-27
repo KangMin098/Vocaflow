@@ -118,7 +118,7 @@ export function liftAngles(t) {
   const settle = bell(t - 1.21, 0.17) - 0.32 * bell(t - 1.47, 0.2)
   return [
     -0.18 + 0.09 * first + 0.09 * second + 0.018 * settle,
-    -1.33 + 0.71 * first + 0.62 * second + 0.061 * settle - 0.09 * bell(t - 2.49, 0.2),
+    -0.86 + 0.4 * first + 0.46 * second + 0.061 * settle - 0.09 * bell(t - 2.49, 0.2),
   ]
 }
 export async function armParts(plate, width) {
@@ -236,6 +236,10 @@ export async function legs(plate, width) {
               bell(y / k - cy, 7 - 3 * load)
           for (let j = 0; j < 3; j++) out[(y * width + x) * 3 + j] *= shade
         }
+      if (i) {
+        place(out, thigh, [80, 80], [hip[0] - 2, hip[1] + 2], a, 0.17)
+        place(out, shin, [80, 80], [knee[0] - 2, knee[1] + 2], b, 0.21)
+      }
       place(out, thigh, [80, 80], hip, a)
       place(out, shin, [80, 80], knee, b)
     }
@@ -243,7 +247,10 @@ export async function legs(plate, width) {
       out,
       shorts,
       [80, 80],
-      [runningPose(t, 0).hip[0] + 5, 224 + 0.42 * (runningPose(t, 0).hip[1] - 233)],
+      [
+        233 + 7 * Math.cos(2 * Math.PI * (stridePhase(t) - 0.12)),
+        224 + 0.42 * (runningPose(t, 0).hip[1] - 233),
+      ],
       0.115
     )
     for (let y = (196 * k) | 0; y < 234 * k; y++)
@@ -265,7 +272,7 @@ async function trousers(width) {
   const k = width / 480
   const { data, info } = await sharp(src)
     .extract({ left: 0, top: 425, width: 710, height: 315 })
-    .resize(Math.round(143 * k))
+    .resize(Math.round(143 * k), Math.round(48 * k), { fit: 'fill' })
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true })
@@ -311,7 +318,8 @@ async function limb(name, near, width) {
       const j = y * info.width + x,
         i = (top + y) * width + left + x
       alpha[i] = data[j * 4 + 3]
-      for (let c = 0; c < 3; c++) plate[3 * i + c] = Math.round(data[4 * j + c] * (near ? 1 : 0.79))
+      for (let c = 0; c < 3; c++)
+        plate[3 * i + c] = Math.round(data[4 * j + c] * (near ? 1 : [0.76, 0.68, 0.82][c]))
     }
   return { alpha, plate, k, width, left, right: left + info.width, top, bottom: top + info.height }
 }
@@ -326,8 +334,10 @@ const keys = [
   [0.31, -0.04, 0.95],
   [0.41, 0.43, 1.41],
   [0.55, 0.45, 1.62],
-  [0.665, 0.14, 1.69],
-  [0.786, -1.31, 0.99],
+  [0.645, 0.22, 1.77],
+  [0.704, -0.78, 1.72],
+  [0.76, -1.21, 1.46],
+  [0.805, -1.38, 0.71],
   [0.86, -1.24, -0.13],
   [0.94, -0.84, -0.16],
   [1, -0.65, -0.13],
@@ -375,7 +385,12 @@ export function runningPose(t, i) {
   const flight = Math.sin(Math.PI * ease(((phase % 0.5) - 0.31) / 0.19))
   const plant = 304 - Math.max(pair[0].reach, pair[1].reach)
   const y = plant + (226 - plant) * flight
-  const hip = [(i ? 236 : 228) + 7 * Math.cos(2 * Math.PI * (phase - 0.12)), y]
+  // The leading knee angles towards the centre under the forward hem.
+  const p = phase % 1
+  const advance = ease((p - 0.782) / 0.045) * (1 - ease((p - 0.864) / 0.115))
+  const angle = Math.cos(2 * Math.PI * (phase - 0.12))
+  const toeOff = ease((p - 0.47) / 0.102) * (1 - ease((p - 0.81) / 0.15))
+  const hip = [(i ? 236 + 11 * toeOff : 228 - 12 * toeOff + 13 * advance) + 7 * angle, y]
   const knee = rotate([hip[0], hip[1] + 30], hip, a)
   const ankle = rotate([knee[0], knee[1] + 34], knee, b)
   return { a, b, hip, knee, ankle, sole: [knee[0] + sole[0], knee[1] + sole[1]] }

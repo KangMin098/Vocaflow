@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/story-theatre/BookEnding.tsx
 'use client'
-import { useRef, useState, type ComponentProps } from 'react'
+import { useEffect, useRef, useState, type ComponentProps } from 'react'
 import { TodayBookTheatre } from './ShadowTheatre'
 type Slot = ComponentProps<typeof TodayBookTheatre>
 type Receipt = { bookId: string; revision: number; readAt: string; source: 'today'; saved: true }
@@ -17,6 +17,12 @@ function matches(props: Props) {
     return false
   const result = receipt as Partial<Receipt>
   return (
+    [5, 6, 7].includes(props.island) &&
+    plan.bookId === book.id &&
+    plan.revision === book.revision &&
+    Array.isArray(plan.images) &&
+    plan.images.length === 3 &&
+    plan.images.every((src, i) => src === book.retell?.[i]?.image) &&
     result.saved === true &&
     result.source === source &&
     result.bookId === book.id &&
@@ -35,10 +41,22 @@ export function BookEnding(props: Props) {
 }
 function Turn(props: Props) {
   const { receipt, onPerformed, readAt, ...slot } = props
-  const [admitted] = useState(() => matches(props))
+  const [initial] = useState(() => ({
+    island: props.island,
+    late: props.lateIslandSix,
+    admitted: matches(props),
+  }))
+  const admitted =
+    initial.admitted &&
+    initial.island === props.island &&
+    initial.late === props.lateIslandSix &&
+    matches(props)
   const [closed, setClosed] = useState(false)
   const ended = useRef(false)
-  if (closed || !admitted || !readAt || !matches(props)) return <>{slot.fallback}</>
+  useEffect(() => {
+    if (!admitted) setClosed(true)
+  }, [admitted])
+  if (closed || !admitted || !readAt) return <>{slot.fallback}</>
   const { bookId, revision } = receipt as Receipt
   return (
     <TodayBookTheatre

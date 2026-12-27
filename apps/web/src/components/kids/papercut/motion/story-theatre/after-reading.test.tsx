@@ -254,6 +254,13 @@ for (const [i, e] of editions.entries()) {
         await act(async () => root.render(<BookEnding {...finish} receipt={null} />))
         await act(async () => root.render(<BookEnding {...finish} receipt={saved} />))
         expect(host.textContent).toBe('Finish book')
+        const next = { ...finish, readAt: '2026-12-25T04:01:02.003Z' }
+        const confirmed = { ...saved, readAt: next.readAt }
+        await act(async () => root.render(<BookEnding {...next} receipt={confirmed} />))
+        expect(host.textContent).not.toBe('Finish book')
+        await act(async () => root.render(<BookEnding {...next} plan={null} receipt={confirmed} />))
+        await act(async () => root.render(<BookEnding {...next} receipt={confirmed} />))
+        expect(host.textContent).toBe('Finish book')
         expect(state.exit).not.toHaveBeenCalled()
       } finally {
         await act(async () => root.unmount())

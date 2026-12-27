@@ -1,5 +1,5 @@
 // scripts/play-world-c/stage.mjs
-import { throughWindow, windowLayer } from './paper-window.mjs'
+import { throughWindow, windowLayer, skyWindow } from './paper-window.mjs'
 import { expression, driveFor, tuckFins, finishSurface } from './performance.mjs'
 import { armParts, legs } from './hinges.mjs'
 import sharp from 'sharp'
@@ -267,6 +267,8 @@ export function render(scene, t, reduced = false) {
   if (plan.performance && plan.unit === 'animals' && [5, 6].includes(plan.page)) {
     return throughWindow(out, windowLayer(plan.page, t, width, height))
   }
+  if (plan.performance && plan.unit === 'sky-things' && plan.page >= 7)
+    return skyWindow(out, plan.page, t, width, height)
   return plan.performance ? finishSurface(out, plan, t, width) : out
 }
 

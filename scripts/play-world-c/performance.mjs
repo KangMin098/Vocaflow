@@ -25,6 +25,11 @@ export function performance(unit, plans) {
     out[1].bones.smile = [241, 110, 241, 119, 31, 16, -0.033, 0, 1.5, 0.14]
     out[2].bones.lowerBill = [290, 157, 294, 161, 17, 10, 0.035, 0, 2.2, 0.13]
     out[3].bones.nostril = [128, 130, 128, 128, 49, 17, 0, 0, -1.2, 0.05]
+    out[4].eyes = [
+      [259, 133, 11],
+      [333, 117, 8.3, 10.5],
+    ]
+    out[4].blinkAt = 0.43
     out[5].bones.fold = [289, 192, 219, 202, 105, 59, -0.135, 0, -4, 0]
     out[5].bones.finTip = [245, 196, 207, 221, 51, 37, -0.09, 0, -2, 0.26]
     out[5].bones.tailTip = [84, 162, 52, 175, 39, 71, 0.095, 0, 2, 0.22]
@@ -94,6 +99,7 @@ export function performance(unit, plans) {
       page.lights = []
     }
   }
+  if (unit === 'sky-things') out[7].bones = {}
   if (unit === 'my-room') {
     const [box, cat] = out.slice(4)
     box.eyes = [
@@ -130,6 +136,8 @@ export function driveFor(plan, name, t, lag) {
     if (name === 'arm-upper-r') return Math.cos(2 * Math.PI * (stridePhase(t) - 0.07))
     if (name === 'tail') return Math.sin(2 * Math.PI * (stridePhase(t) - 0.14))
   }
+  if (plan.unit === 'animals' && plan.page === 6 && name === 'float')
+    return ease((t - 1.06) / 0.38) * pulse(t - 1.53, 0.38)
   if (name === 'fold') return 1 - ease((t + 0.61) / 0.59)
   if (name === 'float' && plan.page === 5)
     return 0.64 * pulse(s, 0.6) - 0.23 * pulse(s - 0.65, 0.42)
@@ -178,7 +186,7 @@ export function expression({ plate, plan }, t, width) {
         const arc = 0.26 - 0.26 * a * a
         const shutter = ease((Math.abs(v - arc) - (1 - close) * 1.6 - 0.13) * ry) * close
         const lid =
-          plan.unit === 'animals' && plan.page === 3 && x > 300
+          plan.unit === 'animals' && [3, 5].includes(plan.page) && x > 300
             ? 3 * (j * width + Math.round(cx - 1.45 * rx - Math.abs(u) * rx * 0.5))
             : 3 * ((Math.round(cy - ry * 1.39) - Math.round((v + 1) * ry * 0.21)) * width + i)
         for (let c = 0; c < 3; c++) {

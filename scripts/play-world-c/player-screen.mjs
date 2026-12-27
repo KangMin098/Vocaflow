@@ -8,11 +8,14 @@ import assert from 'node:assert/strict'
 import { sha } from './audit.mjs'
 const root = 'apps/web/src/components/kids/papercut/motion/story-theatre/'
 const { stories } = JSON.parse(readFileSync(root + 'server/intake.json'))
+const selected = process.argv.includes('--selected')
 const bundle = await build({
   stdin: {
     contents: `
 import {createRoot} from 'react-dom/client'
-import {PlayWatchStory} from './src/components/kids/papercut/motion/day/PlayWatchStory'
+${selected ? "import {SelectedStory} from './src/components/kids/papercut/motion/story-theatre/SelectedStory'" : "import {PlayWatchStory} from './src/components/kids/papercut/motion/day/PlayWatchStory'"}
+let exposed=0
+const first={}
 import {finishStory} from './src/components/kids/papercut/motion/story-theatre/playback'
 const root=createRoot(document.querySelector('main'))
 const story=window.story
@@ -20,17 +23,17 @@ const lines=new Set()
 window.result=null
 new MutationObserver(()=>{
 const line=document.querySelector('.pw-caption')?.textContent
-if(line)lines.add(line)
+if(line){lines.add(line);first[line]??=document.querySelector('video').currentTime*1000}
 }).observe(document.body,{subtree:true,childList:true,characterData:true})
 const finish=r=>{
 const v=document.querySelector('video')
 const ranges=Array.from({length:v.played.length},(_,i)=>[v.played.start(i)*1000,v.played.end(i)*1000])
 // These fixtures have no seeks or replays. No wall clock time for buffering.
 const displayedMs=ranges.reduce((n,[x,y])=>n+y-x,0)
-window.result={...r,lines:[...lines],audio:v.webkitAudioDecodedByteCount,muted:v.muted,account:finishStory(story,{playedMs:ranges,displayedMs,reachedEnd:r.watchedFull})}
+window.result={exposed,first,...r,lines:[...lines],audio:v.webkitAudioDecodedByteCount,muted:v.muted,account:finishStory(story,{playedMs:ranges,displayedMs,reachedEnd:r.watchedFull})}
 root.render(<main data-return="book"/>)
 }
-document.querySelector('button').onclick=()=>root.render(<PlayWatchStory bookId={story.bookId} base="/v1" stories={[story]} onEnd={finish}/>)
+document.querySelector('button').onclick=()=>root.render(${selected ? '<SelectedStory bookId={story.bookId} base="/v1" entry={{mode:"movie",story}} onExpose={()=>exposed++} renderExit={()=>null} onEnd={finish}/>' : '<PlayWatchStory bookId={story.bookId} base="/v1" stories={[story]} onEnd={finish}/>'})
 `,
     loader: 'tsx',
     resolveDir: process.cwd() + '/apps/web',
@@ -71,7 +74,7 @@ writeFileSync(lock, owner, { flag: 'wx' })
 let browser
 try {
   browser = await chromium.launch({ channel: 'chrome', headless: true })
-  for (const name of ['broken', ...process.argv.slice(2)]) {
+  for (const name of ['broken', ...process.argv.slice(2).filter((x) => x !== '--selected')]) {
     const broken = name === 'broken'
     const item = stories.find((s) => s.storyId === 'unit-fit-' + (broken ? 'numbers' : name))
     assert(
@@ -135,11 +138,24 @@ try {
       await page.waitForFunction(
         () => document.querySelector('video')?.currentTime > 1 || window.result
       )
-      await page.screenshot({ path: dir + '/' + name + '-screen.png' })
+      await page.screenshot({
+        path: dir + '/' + name + (selected ? '-selected' : '') + '-screen.png',
+      })
     }
     await page.locator('[data-return=book]').waitFor({ state: 'attached', timeout: 55000 })
     const r = await page.evaluate(() => window.result)
     console.log(name, r.account, r.audio, r.lines.length)
+    if (selected) {
+      assert.equal(r.exposed, broken ? 0 : 1)
+      assert.equal(r.shownToday, !broken)
+      console.log('visible', r.presentationSeconds)
+      if (!broken)
+        for (const [i, line] of sentences.entries())
+          if (sentences[i - 1]?.text.endsWith('?')) {
+            console.log('answer caption', r.first[line.text], line.speechEndMs)
+            assert(r.first[line.text] >= line.speechEndMs)
+          }
+    }
     assert.equal(r.watchedFull, !broken)
     assert.equal(r.account.shownToday, !broken)
     assert.equal(r.listenedSeconds, r.account.listenedSeconds)

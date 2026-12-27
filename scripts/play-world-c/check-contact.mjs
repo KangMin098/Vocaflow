@@ -55,7 +55,7 @@ function scan(frame, x0, y0, x1, y1, select) {
     }
   return { n, bottom, left, right, x: xsum / n, y: ysum / n }
 }
-const stride = frames('feet-go', 534, 60)
+const stride = frames('feet-go', 533, 66)
 const feet = stride.map((frame) =>
   scan(frame, 129, 267, 330, 316, (r, g, b) => r > g + 34 && b > g - 3 && b > 80)
 )
@@ -70,20 +70,29 @@ const dx = span(shirt.map((s) => s.x)),
 console.log('feet-go', { contact, air, dx, dy, bottom: Math.max(...feet.map((f) => f.bottom)) })
 assert(contact >= 22 && air >= 4 && dx > 7 && dy > 9)
 assert(feet.every((f) => f.n > 0 && f.bottom < 308))
-const orange = (r, g, b) => r > g + 58 && r > b + 64
-const question = frames('animals', 581, 59)
-for (const frame of question) {
-  assert(scan(frame, 27, 195, 139, 231, orange).n < 10)
-  assert(scan(frame, 186, 90, 211, 171, orange).n < 10)
-  assert(scan(frame, 261, 111, 331, 152, orange).n > 900)
+for (const near of [true, false]) {
+  const minimum = Math.min(
+    ...stride.map(
+      (frame) =>
+        scan(
+          frame,
+          121,
+          261,
+          335,
+          320,
+          (r, g, b) => r - g > 34 && b > g && b > 80 && (near ? r > 211 : r < 202)
+        ).n
+    )
+  )
+  console.log('feet-go', near ? 'near' : 'far', minimum)
+  assert(minimum >= 110)
 }
-const reveal = frames('animals', 680, 59)
-const tail = reveal.map((frame) => scan(frame, 19, 94, 110, 213, orange).n)
-console.log('animals', {
-  question: question.length,
-  firstTail: (680 + tail.findIndex((n) => n > 250)) / 30,
-})
-assert(tail.slice(0, 39).every((n) => n < 10) && tail.at(-1) > 3000)
+const water = (r, g, b) => b > r + 20 && g > r + 20
+const question = frames('animals', 581, 139)
+for (const frame of question) assert.equal(scan(frame, 0, 0, 480, 320, water).n, 0)
+const revealed = scan(frames('animals', 739, 1)[0], 0, 0, 480, 320, water).n
+console.log('animals', question.length, revealed)
+assert(revealed > 2000)
 const wide = frames('big-small', 837, 186)
 for (const [i, frame] of wide.entries()) {
   for (const [x0, x1] of [

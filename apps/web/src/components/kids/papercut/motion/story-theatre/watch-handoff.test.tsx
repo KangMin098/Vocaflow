@@ -3,6 +3,7 @@
 import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { beforeEach, afterEach, it, expect, vi } from 'vitest'
+import { SelectedStory } from './SelectedStory'
 import { PlayWatchStory } from '../day/PlayWatchStory'
 import { type Day } from './playback'
 import intake from './server/intake.json'
@@ -105,4 +106,120 @@ it('no approved file renders the book without a video or request', () => {
   expect(host.querySelector('[data-target="book"]')).toBeTruthy()
   expect(request).not.toHaveBeenCalled()
   expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
+})
+
+function selectedTurn(item = selected, reduced = false) {
+  const entry = selectStory(
+    item,
+    {
+      ...accepted,
+      ...item,
+      publicRights: true,
+      independentPass: true,
+      verifiedGetSha256: item.sha256,
+    },
+    { ...day, reduced }
+  )
+  const expose = vi.fn()
+  act(() =>
+    root.render(
+      <SelectedStory
+        entry={entry}
+        bookId={item.bookId}
+        base="/v1"
+        onExpose={expose}
+        onEnd={finish}
+        renderExit={() => null}
+      />
+    )
+  )
+  return { v: host.querySelector('video')!, expose }
+}
+it('does not mark a failed load or replay the callback on late events', () => {
+  const { v, expose } = selectedTurn()
+  act(() => {
+    v.dispatchEvent(new Event('error'))
+    v.dispatchEvent(new Event('playing'))
+  })
+  expect(expose).not.toHaveBeenCalled()
+  expect(finish).toHaveBeenCalledTimes(1)
+  expect(finish.mock.calls[0][0]).toMatchObject({
+    shownToday: false,
+    listenedSeconds: 0,
+    presentationSeconds: 0,
+  })
+})
+it('never requests reduced motion playback', () => {
+  expect(selectedTurn(selected, true).v).toBeNull()
+  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
+  expect(finish.mock.calls[0][0].shownToday).toBe(false)
+})
+it('marks only actual exposure, retains earlier audible speech on mute, returns once', () => {
+  const { v, expose } = selectedTurn()
+  expect(expose).not.toHaveBeenCalled()
+  let end = 2
+  Object.defineProperty(v, 'played', { value: { length: 1, start: () => 0, end: () => end } })
+  act(() => {
+    v.dispatchEvent(new Event('playing'))
+    v.dispatchEvent(new Event('timeupdate'))
+    v.dispatchEvent(new Event('playing'))
+    end = 30
+    v.muted = true
+    v.dispatchEvent(new Event('volumechange'))
+    v.dispatchEvent(new Event('ended'))
+  })
+  expect(expose).toHaveBeenCalledTimes(1)
+  expect(finish).toHaveBeenCalledTimes(1)
+  expect(finish.mock.calls[0][0]).toMatchObject({
+    shownToday: true,
+    practiceOnly: true,
+    watchedFull: false,
+    listenedSeconds: 1,
+  })
+})
+for (const item of intake.stories.filter((x) =>
+  x.sentences.some((line) => line.text.endsWith('?'))
+)) {
+  it(item.storyId + ' withholds the caption until the answer is spoken', () => {
+    const { v } = selectedTurn(item)
+    const answer = item.sentences[item.sentences.findIndex((s) => s.text.endsWith('?')) + 1]
+    for (const offset of [-1, 1]) {
+      Object.defineProperty(v, 'currentTime', {
+        configurable: true,
+        value: (answer.speechEndMs + offset) / 1000,
+      })
+      act(() => v.dispatchEvent(new Event('timeupdate')))
+      expect(host.querySelector('.pw-caption')?.textContent).toBe(offset < 0 ? '' : answer.text)
+    }
+  })
+}
+
+it('keeps exposure and speech on revocation and cannot reopen the same turn', () => {
+  const { v } = selectedTurn()
+  Object.defineProperty(v, 'played', { value: { length: 1, start: () => 0, end: () => 2 } })
+  act(() => {
+    v.dispatchEvent(new Event('playing'))
+    v.dispatchEvent(new Event('timeupdate'))
+  })
+  selectedTurn(selected, true)
+  expect(finish).toHaveBeenCalledTimes(1)
+  expect(finish.mock.calls[0][0]).toMatchObject({
+    practiceOnly: true,
+    watchedFull: false,
+    listenedSeconds: 1,
+  })
+  expect(selectedTurn().v).toBeNull()
+  expect(HTMLMediaElement.prototype.play).toHaveBeenCalledTimes(1)
+})
+it('stalled load returns without spending the offer', () => {
+  vi.useFakeTimers()
+  try {
+    const { expose } = selectedTurn()
+    act(() => vi.advanceTimersByTime(8000))
+    expect(expose).not.toHaveBeenCalled()
+    expect(finish).toHaveBeenCalledTimes(1)
+    expect(finish.mock.calls[0][0].shownToday).toBe(false)
+  } finally {
+    vi.useRealTimers()
+  }
 })

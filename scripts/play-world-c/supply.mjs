@@ -6,7 +6,7 @@ import { evidence, verify, sha, audio } from './audit.mjs'
 
 const json = (p) => JSON.parse(readFileSync(p))
 const lock = readFileSync('scripts/play-world-c/supply-lock.json', 'utf8').replace(/\r\n/g, '\n')
-assert.equal(sha(lock), 'aa7bfa5d4dce6adf8c29d8d265b1203eec4b8ba94ec8cd16eadc4dab78b86773')
+assert.equal(sha(lock), 'cc80c9893a630901e390743db92710bcacd4191cf26521af83dcdd35e5d3e91a')
 const { sources, intakeSha, bucket, bytes_limit } = JSON.parse(lock)
 const pins = json('scripts/play-world-c/dev-editions.json')
 const app = json('apps/web/src/lib/play-content/watch-stories.json')
@@ -59,7 +59,9 @@ for (const f of sources) {
   ]
   assert.equal(sha(JSON.stringify(snapshot)), pin.digest, unit)
   if (unit !== 'my-family') verify(e)
-  for (const priorCut of [f.board42, f.board50Draft, f.strideDraft].filter(Boolean)) {
+  for (const priorCut of [f.board42, f.board50Draft, f.strideDraft, f.beforeReveal].filter(
+    Boolean
+  )) {
     const prior = readFileSync(priorCut.source)
     assert.equal(sha(prior), priorCut.sha256)
     assert.equal(prior.length, priorCut.bytes)

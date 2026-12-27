@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { sha } from './audit.mjs'
 const read = (p) => JSON.parse(readFileSync(p))
 const ledger = read('apps/web/src/components/kids/papercut/motion/story-theatre/server/intake.json')
-const reviews = read('scripts/play-world-c/reviews-50.json')
+const reviews = read('scripts/play-world-c/reviews-50b.json')
 const nonblank = (x) => typeof x === 'string' && x.trim().length > 0
 function qualified(film, item) {
   const pair = film?.reviews
