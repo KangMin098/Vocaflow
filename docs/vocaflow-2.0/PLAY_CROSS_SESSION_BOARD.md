@@ -662,3 +662,17 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **목록:** `scripts/kids/word-island/missing-assets.json` 의 `picture` — 모두 `/kids/media/word-island/contrast/<장면>.webp`(예: ball-in-box · ball-on-box · ball-under-box). 장면 뜻은 `word-island.draft.ts` 의 `WORD_ISLAND_CONTRAST`(say · scene · others).
 - **조건:** 한 묶음 안의 장면은 같은 물건 · 같은 자리 · 같은 그림체에서 관계만 바뀐다. 글자 · 얼굴 없음(PLAY_VISUAL_STYLE).
 - **상태:** 열림
+
+## 59. 콘텐츠 ← 섬 5 소리 589 (M5 · 52차 앱)
+
+- **왜:** 섬 5 꾸러미(`sentence-island-release@1` · 키 정렬 sha f5839b37…)가 개발 채널에 섰다. 새 소리 588 개와 섬 4 경로 1 개(`/kids/media/word-island/words/enough.wav`)가 없다. 화면은 파일이 다 있는 코스만 보인다(load-course).
+- **목록:** 통합 가지 `scripts/kids/sentence-island/missing-assets.json` 의 `audio`(id · path · lang · role · text)와 `borrowedAudio`. 낱말 172 · 확인 150 · 차례 놓기 장면 문장 102 · 자주 쓰는 낱말 문장 56 · 그림 문장 55 · 책 짝 49 · 이끎 4(한국어 이끎은 설계대로 만들지 않음).
+- **할 것:** 영어 클립을 미리 만들어 그 path 에 올린다. 줄임말 파일 이름은 `_`. 섬 3 · 4 경로 소리는 §56 · §57 목록과 겹치면 한 번만 만든다.
+- **상태:** 열림
+
+## 60. 디자인 ← 섬 5 그림 163 (M5 · 52차 앱)
+
+- **왜:** 섬 5 그림 낱말과 새 활동 「차례 놓기」(장면 셋을 이야기 차례로 놓기)의 그림이 없다.
+- **목록:** `scripts/kids/sentence-island/missing-assets.json` 의 `picture` — 낱말 그림 54(`/kids/media/sentence-island/pics/<낱말>.webp`) · 낱말판 7(`words-NN.webp`, 4×4 칸 · 섬 4 판과 같은 꼴) · 차례 놓기 장면 102(`scenes/<유닛>-d<날>-<1~3>.webp`). 장면 문장은 소리 목록의 `scene-…` text 와 같다.
+- **조건:** 장면 셋은 같은 인물 · 같은 자리 · 같은 그림체에서 일의 차례만 보인다(첫 장면만 보고 답이 나오지 않게). 글자 · 얼굴 없음(PLAY_VISUAL_STYLE).
+- **상태:** 열림

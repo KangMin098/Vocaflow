@@ -4862,3 +4862,12 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 - 들으며 읽기: 오늘의 책은 섬 번호(꾸러미 섬 차례)로 판정한다(listen-read.ts) — 섬 4 아이는 4 로 잡혀 그대로 켜진다.
 - 빠짐: 소리 674(판 §57) · 대조 장면 32(판 §58). 화면은 파일이 올 때까지 코스마다 준비 중.
 - 다음: 섬 5 생성기(M5 · 차례 놓기).
+
+## 52차 — M5 섬 5 개발 채널 · 차례 놓기 (2026-12-27)
+
+- 생성기: `sentence-island-words.ts`(교육과정 · 사이트 · 자주 쓰는 낱말 표) + `scripts/kids/sentence-island/derive-generator.cjs` 가 섬 4 생성기에서 `sentence-island.draft.ts` 를 만든다(관계 대조 없음 · 차례 놓기 칸 · 8글자 넘는 사이트 워드는 섬 4 사이트 워드로 · 섬 4 그림 낱말은 섬 4 그림 경로).
+- 차례 놓기: 장면 셋(같은 낱말 문장 틀) · 섞인 보여 주기 · 잼은 장면 낱말 뜻. 초안 시험 `sentence-island-draft.test.ts` 8/8.
+- 낱말 관문: 175 가운데 156 이 막혀 `play-island5-words`(승인 묶음 §11)로 채움 — 사전 새 9 · core 올림 94 · 새 62 · kid_safe 122. 175 모두 통과.
+- 개발 출시: `sentence-island-release@1`(f5839b37… · 코스 755 · 섬 5)을 §12 나눠 올리기로 dev 에. 걷기 시험 `island5-dev-walk.pglite.test.ts` 4/4.
+- 빠짐: 소리 589(판 §59) · 그림 163(판 §60 — 낱말 54 · 판 7 · 장면 102). spear · wound 는 자주 쓰는 낱말에서 뺌(PLAY_LATER).
+- 다음: 섬 6 생성기(M6 · 다시 말하기 · 다시 쓰기) · 열린 바다.
