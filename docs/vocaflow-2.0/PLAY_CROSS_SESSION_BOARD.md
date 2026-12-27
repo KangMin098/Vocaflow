@@ -707,3 +707,11 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **D1:** §58 의 대조 장면은 D1 의 37장으로 끝났다. 목록에서 뺀다.
 - **구현:** 새·나무, 고양이·등, 물고기·배, 강아지의 여덟 파일은 `feat/play-papercut` 과 `feat/play-world` 에 다른 판이 있다. 합칠 때 `feat/play-world` 것을 쓴다(한 묶음의 무대가 같은 판).
 - **상태:** 열림
+
+## 65. 그림(D3) ← 섬 5 낱말 그림 45 · 섬 6 다섯 — 묶음 시트가 막혀 있다 (54차 앱)
+
+- **왜:** 섬 5·6 코스는 낱말 그림을 묶음 시트(`words-NN.webp` · 4×4 · 생성기 ART_ORDER 차례)의 칸으로 그린다. 시트를 지금 만들면 아래 낱말 칸이 비어 빈 그림이 나온다 — 그래서 시트를 아직 놓지 않았다(시트가 없으면 그 코스는 숨는다).
+- **섬 5 45(`/kids/media/sentence-island/pics/<낱말>.webp` · 섬 5 그림 55 와 같은 판):** brain pepper village raw leader shark thunder mosquito thief noisy neighbour grumpy chameleon metre fibre colourful healthy march cave monster army kite thread guava fabric feast soap lizard petal peanut frighten juicy sleepy laughter parrot donkey beam cabbage web lightning cattle worm chicks seller germ
+- **섬 6 5(`words-isl6b`, PLAY_LATER 에 이미 있음):** furniture valley press pattern engine — 오면 `scenes-isl6/compose.py` 로 남은 장면 22 도 나온다.
+- **그다음:** 앱이 `art-src/game/words-isl6/rebuild_sheets_multi.py` 로 시트 일곱씩을 만든다. 섬 5 장면 102 · 섬 6 장면 338 은 앱 자리에 놓았다.
+- **상태:** 열림
