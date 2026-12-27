@@ -93,7 +93,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
 
   // ── 배와 핍 ──
   const boat = new PIXI.Container(), tilt = new PIXI.Container(), hull = new PIXI.Sprite(tex(A.boat)); hull.anchor.set(0.5, 0.86); const bu = 330 / hull.texture.width; hull.scale.set(bu)
-  const kit = makeBodyKit(PIXI, tex(A.pip)), pip = pipRig(PIXI, BODY_RIG, kit.sprite, 236, who), seat = { x: -74, y: -40 }; pip.view.position.set(seat.x, seat.y)
+  const kit = makeBodyKit(PIXI, tex(A.pip)), pip = pipRig(PIXI, BODY_RIG, kit.sprite, 236, who, true), seat = { x: -74, y: -40 }; pip.view.position.set(seat.x, seat.y)
   /** 다리가 길어진 만큼 배 안으로 깊이 선다 */
   const sink = () => (seatOf(pip.stage()) - seatOf(1)) * (236 / BODY_RIG.height) * 0.6
   // 손에 든 깃발. 팔의 끝을 따라가고, 팔보다 한 박자 늦게 휜다

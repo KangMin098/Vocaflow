@@ -799,3 +799,26 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - 표와 시트: `PLAY_DESIGN_BASELINE.md` 「세 무리」, `play-design-baseline/cast-*.jpg`, 나란히 `cast-groups.jpg`.
 - 이야기 쪽 그림의 주인공은 §73 그대로다(핍 · Bix · Ren). 새 여섯은 쪽 그림에 나오지 않는다. 아이마다 고른 주인공이 다르기 때문이다.
 - §74 의 `MeetMoment` 는 이제 넷이 다 나온다. 값은 바뀌지 않았다.
+
+## 76. 구현 ← 말로 빚기: 받을 값과 돌려줄 값, 멈춘 그림 (D2 · 12-27)
+
+**홈의 한 칸:** `craft/PipMaker` 를 재주(`PipTricks`) 곁에 놓는다. 너비는 칸을 따른다. 지을 낱말이 아직 없으면 스스로 자리를 차지하지 않는다.
+
+| 받을 값 | 뜻 |
+|---|---|
+| `growth` | §74 와 같은 값(`setGrowth` 에 넘기는 것 그대로) |
+| `words` | 그 아이가 **마친 유닛**의 낱말, 배운 차례대로. 새 낱말과 보고 읽는 낱말을 함께 |
+| `pictureOf` | 낱말 → 그림(주소 하나 또는 그림판의 한 칸). `PipPlace` 와 같은 함수 |
+| `audioOf` | 검증된 녹음만. 없으면 소리 없이 된다 |
+| `value` | 이 기기에 두었던 한 줄 |
+| `typing` | 초등 3~4학년이면 참(자판). 5~6세는 넘기지 않는다 |
+
+| 돌려줄 값 | 뜻 | 둘 곳 |
+|---|---|---|
+| `onSay(line)` | 지은 말 한 줄(예: `I have a red hat on my head.`) | **기기에만.** 서버로 보내지 않는다 |
+| `onMe(who)` | 곁 친구를 눌러 그 아이로 되돌림 | 기기의 `me`(§74) |
+
+- **앱을 열 때 한 번** `setCraft(line, { words, friends: friendWords(islandsDone), pictureOf })`(`craft/craft-state` · `craft/friends`)를 부르면 뜻 장면 · 놀이 · 유닛 마침의 주인공이 그 모습으로 선다. 부르지 않으면 지금 그대로다.
+- 섬 친구의 이름(hedgehog · frog · squirrel · penguin · owl)은 배운 낱말이 아닐 수 있다. 그 섬을 마치고 만난 친구만 내놓고, `with` 를 배운 뒤에만 나온다. 콘텐츠 쪽이 안 된다고 하면 `friends.ts` 한 줄로 끈다.
+- **멈춘 핍 그림 자리.** `<img src=".../pip-pose-idle.webp">` 를 `<LeadPicture pose="idle" />` 로 바꾼다. 자세 이름은 같다(idle · point · wave · cheer · nope · think · listen · read · sleepy, 그리고 sit). 핍이고 지은 말이 없으면 지금 그림이 그대로 나온다. `PipGear` 를 따로 얹지 않는다.
+- 곁 친구 한 명의 멈춘 그림: `<LeadPicture who="pip" />`(이름은 `companions()` 가 준다).

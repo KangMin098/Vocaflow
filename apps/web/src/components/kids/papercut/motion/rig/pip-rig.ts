@@ -67,7 +67,7 @@ export type PipRig = {
 }
 
 /** h = 장면 단위 키. view 의 원점은 두 발 사이 땅. who 를 주지 않으면 지금 「나」 */
-export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name: string, ax?: number, ay?: number) => Sprite, h: number, who: Who = leadNow()): PipRig {
+export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name: string, ax?: number, ay?: number) => Sprite, h: number, who: Who = leadNow(), /** 지닌 것과 지은 모습은 아이의 것이라 「나」만 입는다. 곁 친구는 제 모습 그대로다 */ dressed = who === leadNow()): PipRig {
   const view = new PIXI.Container(), made = buildJoints(PIXI, data, sprite, PIP_AT.middle), joints = made.joint, rest = made.rest
   view.scale.set(h / data.height); view.addChild(made.root)
   const head = data.parts.head.joint, mouths = {} as Record<Drawn, Sprite>, palms = {} as Record<Side, Sprite>
@@ -84,8 +84,8 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   /** 장면이 관절에 직접 단 것(입는 것 · 악기 · 막대)을 그 몸의 자리로 옮긴다. 한 번만 */
   const carry = () => { if (group === 1) return; for (const n of PARTS_DRAWN) for (const c of joints[n].children) { if (moved.has(c) || c.label?.startsWith('gear-') || c.label === 'own' || isJoint.has(c)) continue; const j = data.parts[n].joint, at = onPart(group, n, c.x + j[0], c.y + j[1]); moved.set(c, { x: c.x, y: c.y }); c.position.set(at[0], at[1]) } }
   const hats = () => { const k = extra.get('crest'); if (now === 'pip') old.beanie.visible = !hatted; if (k) k.pin.visible = !hatted; for (const n of ['lock-l', 'lock-r']) { const e = extra.get(n); if (e) e.pin.zIndex = hatted ? 1.8 : 6 } }
-  /** 제 망토가 있는 주인공은 받은 망토를 두를 때 제 것을 벗는다 */
-  const cloaks = () => { const own = !rig.worn.list().includes('cape'); for (const n of ['cloak', 'cape-l', 'cape-r', 'clasp']) { const e = extra.get(n); if (e) e.pin.visible = own } }
+  /** 제 망토가 있는 주인공은 받은 망토를 두르거나 등에 무엇을 멜 때 제 것을 벗는다 */
+  const cloaks = () => { const own = !rig.worn.list().includes('cape') && !rig.craft?.things().some(t => t.at === 'on-back'); for (const n of ['cloak', 'cape-l', 'cape-r', 'clasp']) { const e = extra.get(n); if (e) e.pin.visible = own } }
   const dress = (to: Who, sheet?: Texture) => {
     for (const { pin } of extra.values()) if (!pin.destroyed) pin.destroy({ children: true }); extra.clear(); for (const s of fresh.splice(0)) if (!s.destroyed) s.destroy()
     for (const [c, p] of moved) if (!c.destroyed) c.position.set(p.x, p.y); moved.clear(); now = to; group = groupOf(to)
@@ -137,9 +137,9 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     for (const e of extra.values()) { if (!e.hang) continue; const inHead = e.parent === 'head' || e.parent === 'beanie', push = Math.max(-6, Math.min(6, (dx * 0.0085 - dy * 0.003) / unit + (inHead ? dh : db) * 24)); e.spring.target = 0; e.spring.velocity += push * e.hang * 0.6; e.spring.step(1 / 60); e.pin.rotation = Math.max(-0.6, Math.min(0.6, e.spring.value)) - (inHead ? hd : b) * 0.5 * Math.min(1, e.hang) }
   }
   const hat = (on: boolean) => { hatted = on; hats() }
-  const worn = wearGear(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, data })
+  const worn = wearGear(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, data }, dressed ? undefined : [])
   const rig: PipRig = {
-    view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, worn, data }, k => { sized = k; made.root.scale.set((group === 1 ? 1 : stageScale(group)) * k) }), stage: () => group, who: () => now, become,
+    view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, worn, data }, k => { sized = k; made.root.scale.set((group === 1 ? 1 : stageScale(group)) * k) }, dressed), stage: () => group, who: () => now, become,
     board(x, y) { const [bx, by] = boardTo(group, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
     seat: () => seatOf(group) * sized,
     reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0 }); show(); if (extra.size) cloaks(); rig.openHand('l', false); rig.openHand('r', false) },

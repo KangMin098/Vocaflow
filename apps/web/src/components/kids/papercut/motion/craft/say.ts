@@ -67,10 +67,12 @@ export type Piece = { color?: ColorWord; size?: SizeWord; noun?: string; prep?: 
 /** 고른 조각을 영어 한 줄로. 차례(크기 → 색 → 이름씨 → 자리)는 틀이 지킨다. whole = 문장으로(I have …) */
 export function wordsOf(p: Piece, whole = false): string[] {
   const adj = [p.size, p.color].filter((w): w is SizeWord | ColorWord => !!w)
-  if (!p.noun) return p.friend ? [...(whole && !adj.length ? ['I', 'go'] : whole ? ['I', 'am', ...adj] : adj), 'with', 'the', p.friend] : whole && adj.length ? ['I', 'am', ...adj] : adj
+  // 문장에서는 친구를 제 문장으로 말한다: I have a red hat. I go with the penguin.
+  const go = p.friend ? (whole ? ['I', 'go', 'with', 'the', p.friend] : ['with', 'the', p.friend]) : [], join = (a: string[]) => (whole && a.length && go.length ? [...a, '.', ...go] : [...a, ...go])
+  if (!p.noun) return join(whole && adj.length ? ['I', 'am', ...adj] : adj)
   const core = [...adj, p.noun], np = BARE.has(p.noun) ? core : [article(core[0]), ...core]
-  return [...(whole ? ['I', 'have'] : []), ...np, ...(p.prep ? [p.prep, 'my', ...(p.place ? [p.place] : [])] : []), ...(p.friend ? ['with', 'the', p.friend] : [])]
+  return join([...(whole ? ['I', 'have'] : []), ...np, ...(p.prep ? [p.prep, 'my', ...(p.place ? [p.place] : [])] : [])])
 }
-export const lineOf = (p: Piece, whole = false): string => { const w = wordsOf(p, whole); return whole && w.length ? `${w.join(' ')}.` : w.join(' ') }
+export const lineOf = (p: Piece, whole = false): string => { const w = wordsOf(p, whole); return whole && w.length ? `${w.join(' ').replace(/ \./g, '.')}.` : w.join(' ') }
 /** 이제껏 만난 섬 친구의 이름(마친 섬 수에서) */
 export { friendWords }

@@ -2,7 +2,7 @@
 // 어떤 낱말이 「몸에 붙일 수 있는 이름씨」인가. 새 목록을 만들지 않고 등록표(registry.json)의 틀에서 읽는다: 물건 · 먹을 것 · 입는 것 · 동물 · 탈것 · 악기 · 곳.
 import { meaningEntry } from '../registry'
 export type NounKind = 'hat' | 'pack' | 'pal' | 'thing'
-const HATS = new Set(['hat', 'cap', 'helmet', 'crown']), PACKS = new Set(['bag', 'backpack']), SCENES = new Set(['item', 'ride', 'snack', 'beast', 'tune', 'wear', 'meal', 'animal', 'food', 'oven', 'door']), SLOTS = new Set(['item', 'snack', 'ride', 'beast', 'wear', 'place'])
+const HATS = new Set(['hat', 'cap', 'helmet', 'crown']), PACKS = new Set(['bag', 'backpack']), SCENES = new Set(['item', 'ride', 'snack', 'beast', 'tune', 'wear', 'meal', 'animal', 'food', 'oven', 'door']), SLOTS = new Set(['item', 'snack', 'ride', 'beast', 'wear'])
 /** 그림이 물건 하나가 아니라 사람 · 일이라 몸에 붙이지 않는 것 */
 const NOT = new Set(['police', 'prince', 'princess', 'ghost', 'part', 'model', 'soccer', 'pet', 'uniform'])
 const EXTRA: Readonly<Record<string, NounKind>> = { sun: 'thing', moon: 'thing', star: 'thing', tree: 'thing', bed: 'thing' }

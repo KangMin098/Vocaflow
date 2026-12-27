@@ -24,17 +24,18 @@ export const SEATS: Readonly<Record<Spot, Seat>> = {
   'under-arm': { on: 'body', x: 1212, y: 1196, size: 320, ay: 0.5, z: 0.9, hang: 0.2, r: 0.1 }, 'on-arm': { on: 'arm-lower-r', x: 1204, y: 1262, size: 330, ay: 1, z: 3, hang: 0.5, upright: true }, 'in-arm': { on: 'body', x: 963, y: 1236, size: 400, ay: 0.5, z: 12, hang: 0.15 },
   'on-back': { on: 'body', x: 1222, y: 1060, size: 560, ay: 0.5, z: -10, hang: 0.3, r: 0.16 },
 }
-/** 모자는 쓰고(모자 자리를 다 덮고), 왕관은 얹고, 메는 것은 등 한가운데에서 양쪽으로 보인다 */
-const seatFor = (t: Thing): Seat => { const s = SEATS[t.at], k = nounKind(t.word); return t.at === 'on-head' && t.word === 'crown' ? { ...s, y: 330, size: 620, hang: 0.2 } : t.at === 'on-head' && k === 'hat' ? { ...s, y: 604, size: 1040, hang: 0.1 } : t.at === 'on-back' && k === 'pack' ? { ...s, x: 963, y: 1150, size: 700, r: 0 } : s }
+/** 모자는 쓰고(모자 자리를 다 덮고), 왕관은 얹고, 메는 것은 등에서 양쪽으로 보인다(어깨가 좁고 긴 몸은 한쪽으로 비켜) */
+const seatFor = (t: Thing, grown: boolean): Seat => { const s = SEATS[t.at], k = nounKind(t.word); return t.at === 'on-head' && t.word === 'crown' ? { ...s, y: 330, size: 620, hang: 0.2 } : t.at === 'on-head' && k === 'hat' ? { ...s, y: 604, size: 1040, hang: 0.1 } : t.at === 'on-back' && k === 'pack' ? grown ? { ...s, x: 1130, y: 1130, size: 820, r: 0.16 } : { ...s, x: 963, y: 1150, size: 700, r: 0 } : s }
 
 type Rig = { view: Container; joint: (n: string) => Container; stage: () => Stage; who: () => Who; hat: (on: boolean) => void; worn: Worn; data: { scale: number; parts: Record<string, { joint: number[]; center: number[]; off: number[] }> } }
 export type Crafted = {
   /** 프레임마다 한 번: 매달린 것이 몸보다 늦게 따라오고, 든 것은 똑바로 선다 */ sway: () => void
   /** 다시 입힌다(단계가 바뀐 뒤) */ refit: () => void
+  /** 그림을 다 오려 입힌 뒤 풀린다(멈춘 그림을 굽기 전에 기다린다) */ ready: () => Promise<void>
   /** 지금 입은 것(자세를 정하는 데 쓴다) */ things: () => readonly Thing[]
   /** 크기를 다 보여 준다(홈의 핍 짓기). 다른 무대에서는 반만 커지고 작아진다 — 자리를 넘치지 않게 */ full: (on: boolean) => void
 }
-export function wearCraft(PIXI: SceneContext['PIXI'], rig: Rig, resize: (k: number) => void): Crafted {
+export function wearCraft(PIXI: SceneContext['PIXI'], rig: Rig, resize: (k: number) => void, /** 거짓이면 아무것도 입지 않는다(곁 친구) */ on = true): Crafted {
   let nodes: { pin: Container; spring: Spring; seat: Seat; r: number }[] = [], overlays: Sprite[] = [], made: Texture[] = [], turn = 0, gone = false, wide = false, list: readonly Thing[] = []; const was = { x: 0, y: 0, first: true }
   const clear = () => { for (const n of nodes) if (!n.pin.destroyed) n.pin.destroy({ children: true }); for (const o of overlays) if (!o.destroyed) o.destroy(); for (const t of made) t.destroy(true); nodes = []; overlays = []; made = [] }
   const dress = async () => {
@@ -56,16 +57,17 @@ export function wearCraft(PIXI: SceneContext['PIXI'], rig: Rig, resize: (k: numb
     let hat = false, back = false
     for (const c of cuts) {
       if (!c?.cut) continue
-      const { t, cut } = c, seat = seatFor(t), tex = new PIXI.Texture({ source: new PIXI.CanvasSource({ resource: cut.canvas }) }), s = new PIXI.Sprite(tex), u = (seat.size * (t.size ? SIZES[t.size][1] : 1)) / Math.max(cut.w, cut.h), at = onPart(st, seat.on, seat.x, seat.y), pin = new PIXI.Container()
+      const { t, cut } = c, seat = seatFor(t, st > 1), tex = new PIXI.Texture({ source: new PIXI.CanvasSource({ resource: cut.canvas }) }), s = new PIXI.Sprite(tex), u = (seat.size * (t.size ? SIZES[t.size][1] : 1)) / Math.max(cut.w, cut.h), at = onPart(st, seat.on, seat.x, seat.y), pin = new PIXI.Container()
       s.anchor.set(0.5, (CUT_PAD + cut.h * seat.ay) / (cut.h + 2 * CUT_PAD)); s.scale.set(u); pin.position.set(at[0], at[1]); pin.zIndex = seat.z; pin.label = 'gear-craft'; pin.addChild(s); rig.joint(seat.on).addChild(pin); made.push(tex)
       nodes.push({ pin, spring: new Spring(0, { stiffness: 110, damping: 7 }), seat, r: seat.r ?? 0 }); if (t.at === 'on-head' && nounKind(t.word) === 'hat' && t.word !== 'crown') hat = true; if (t.at === 'on-back') back = true
     }
     // 모자를 쓰면 털모자와 차장 모자를, 등에 메면 망토와 우편 가방을 잠시 벗는다
     rig.hat(hat || rig.worn.list().includes('cap')); rig.worn.grow('cap', hat ? 0 : 1); rig.worn.grow('pencil', hat ? 0 : 1); rig.worn.grow('cape', back ? 0 : 1); rig.worn.grow('bag', back ? 0 : 1)
   }
-  const go = () => { void dress() }, off = watchCraft(go); rig.view.once('destroyed', () => { gone = true; off(); for (const t of made) t.destroy(true) })
+  let last: Promise<void> = Promise.resolve(); const go = () => { if (on) last = dress().catch(() => undefined) }, off = watchCraft(go); rig.view.once('destroyed', () => { gone = true; off(); for (const t of made) t.destroy(true) })
   const first = craftNow().look; if (first.color || first.size || first.things.length) go()
   return {
+    ready: () => last,
     refit: () => { const l = craftNow().look; if (nodes.length || overlays.length || l.color || l.size || l.things.length) go() }, things: () => list, full(v) { if (v !== wide) { wide = v; go() } },
     sway() {
       if (!nodes.length) return
