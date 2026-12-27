@@ -1,0 +1,66 @@
+{
+  "GateBridge.tsx": {
+    "source": {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/castle/GateBridge.tsx",
+      "sha256": "acc724cb8f28a6e83688619332ab29c495169e1a2f1f1f9503233cccd7e36f83"
+    },
+    "edits": [
+      [
+        "from 'react'",
+        "from 'react'\nimport { Check as Placed, RotateCcw as Again } from 'lucide-react'"
+      ],
+      [
+        "const [phase, setPhase]",
+        "const [responseMark, setResponseMark] = useState<boolean>()\n  const [phase, setPhase]"
+      ],
+      [
+        "const answer = round.current.pick(slot, true)",
+        "const answer = round.current.pick(slot, true)\n    setResponseMark(answer.right)\n    const visible = new Promise<void>(resolve => setTimeout(resolve, 750))"
+      ],
+      [
+        "    setWord(null)\n    await next()\n  }, [next, phase, speak])",
+        "    await visible\n    if (!alive.current) return\n    setResponseMark(undefined)\n    setWord(null)\n    await next()\n  }, [next, phase, speak])"
+      ],
+      [
+        "<PixiStage name=\"gate-bridge\"",
+        "{responseMark !== undefined && <span aria-hidden=\"true\" data-course-response={responseMark ? 'placed' : 'retry'}>{responseMark ? <Placed strokeWidth={4}/> : <Again strokeWidth={3}/>}</span>}\n      <PixiStage name=\"gate-bridge\""
+      ]
+    ]
+  },
+  "CraneOrder.tsx": {
+    "source": {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/crane/CraneOrder.tsx",
+      "sha256": "ada02a078ef930e8d576d21603c045380f21ede254892375acabeb7d04648ab0"
+    },
+    "edits": [
+      [
+        "from 'react'",
+        "from 'react'\nimport { Check as Placed, RotateCcw as Again } from 'lucide-react'"
+      ],
+      [
+        "const [phase, setPhase]",
+        "const [responseMark, setResponseMark] = useState<boolean>()\n  const [phase, setPhase]"
+      ],
+      [
+        "function ready(next: Phase) {",
+        "function ready(next: Phase) {\n    setResponseMark(undefined)"
+      ],
+      [
+        "onAttempt?.(result)",
+        "setResponseMark(bay !== null)\n    onAttempt?.(result)"
+      ],
+      [
+        "        setMark(1 - slot)",
+        "        setResponseMark(undefined)\n        setMark(1 - slot)"
+      ],
+      [
+        "    if (round.done && !round.cargo.length)",
+        "    setResponseMark(undefined)\n    if (round.done && !round.cargo.length)"
+      ],
+      [
+        "<div className={styles.harbor}>",
+        "{responseMark !== undefined && <span aria-hidden=\"true\" data-course-response={responseMark ? 'placed' : 'retry'}>{responseMark ? <Placed strokeWidth={4}/> : <Again strokeWidth={3}/>}</span>}\n    <div className={styles.harbor}>"
+      ]
+    ]
+  }
+}

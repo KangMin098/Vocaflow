@@ -1,0 +1,81 @@
+/* apps/web/src/components/kids/papercut/paper-course-games.css */
+/* Preserve the authored Pixi camera, landing points and touch rectangles. */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+  .gb-root[data-phase] { isolation: isolate; }
+  .gb-root[data-phase]::before,
+  .gb-root[data-phase]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .gb-root[data-phase]::before {
+    background: url('/kids/papercut/map-cloud-a.webp') 21% 10% / 14% auto no-repeat,
+      url('/kids/papercut/map-cloud-b.webp') 92% 3% / 11% auto no-repeat;
+    filter: drop-shadow(1px 6px 3px #23537633);
+  }
+  .gb-root[data-phase]::after {
+    background: url('/kids/papercut/prop-flower.webp') 1% 101% / 7% auto no-repeat,
+      url('/kids/papercut/prop-grass.webp') 5% 104% / 12% auto no-repeat,
+      url('/kids/papercut/prop-grass.webp') 101% 104% / 14% auto no-repeat;
+    box-shadow: inset 0 -22px 40px #00525e33;
+  }
+  .gb-root[data-phase] .gb-stage { z-index: 2; }
+  .gb-root[data-phase] canvas { filter: contrast(1.065) saturate(1.16); }
+  .gb-root[data-phase] .gb-start {
+    background: url('/kids/papercut/quality-r41/tile.webp') center / 138% auto no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(2px 8px 4px #48220a55);
+  }
+  .gb-root[data-phase] .gb-start svg { fill: #105a55; stroke: #105a55; width: 68%; height: 68%; }
+  .gb-root[data-phase] .gb-word,
+  main[aria-label="Crane orders"] [data-boats] > strong {
+    background: #fff4d4 url('/kids/papercut/paper-grain.webp') center / 320px;
+    background-blend-mode: soft-light;
+    color: #103c38;
+    box-shadow: inset 0 0 0 5px #efb947, 0 6px 0 #155b54, 1px 10px 12px #51341040;
+  }
+  .gb-root[data-phase] .gb-hit:enabled:is(:active, [data-course-pressed]),
+  main[aria-label="Crane orders"] button[data-side]:enabled:is(:active, [data-course-pressed]) {
+    background: #ffeb9836;
+    box-shadow: inset 0 0 0 6px #fff4ca, 0 0 0 4px #155b54;
+  }
+  .gb-root[data-phase] button:focus-visible,
+  main[aria-label="Crane orders"] button:focus-visible { outline: 5px solid #103c38; outline-offset: 5px; box-shadow: 0 0 0 5px #fff4ca; }
+  main[aria-label="Crane orders"] button[data-side][data-hint="true"] {
+    border: 5px solid #155b54;
+    box-shadow: 0 0 0 5px #ffe39a, 0 9px 9px #6d431540;
+  }
+  main[aria-label="Crane orders"] button[aria-label="Listen again"] img,
+  .gb-root[data-phase] .gb-bird img { filter: drop-shadow(2px 5px 3px #663b1a55); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gb-root[data-phase] :is(.gb-bird:active img, .gb-start:active) { transform: none; filter: brightness(.92); }
+}
+
+/* The controller alone supplies feedback after a committed pick. */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+  :is(.gb-root, main[aria-label="Crane orders"]) > [data-course-response] {
+    pointer-events: none;
+    position: absolute;
+    z-index: 5;
+    left: 17%;
+    top: 12%;
+    width: 68px;
+    height: 68px;
+    display: grid;
+    place-items: center;
+    border: 4px solid #fff1be;
+    border-radius: 50%;
+    color: #fff9e5;
+    background: #a54916 url('/kids/papercut/paper-grain.webp') center / 240px;
+    background-blend-mode: soft-light;
+    box-shadow: inset 0 3px 2px #ffeda65e, 0 4px #713911, 0 9px 10px #4b251841;
+  }
+  :is(.gb-root, main[aria-label="Crane orders"]) > [data-course-response="placed"] {
+    background-color: #146655;
+    box-shadow: inset 0 3px 2px #dffffc50, 0 4px #153f36, 0 9px 10px #4b251841;
+  }
+  [data-course-response] svg { width: 64%; height: 64%; }
+}

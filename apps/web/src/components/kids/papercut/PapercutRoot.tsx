@@ -6,6 +6,8 @@ import './play-papercut.css'
 import './paper-tree.css'
 import './paper-course-material.css'
 import './paper-phonics-stage.css'
+import './paper-course-games.css'
+import { watchCoursePress } from './course-press'
 import { useReviewedLetterMaterial } from './game-art/use-reviewed-letter-material'
 import { useCourseMaterial } from './game-art/use-course-material'
 import './game-art/ambient.css'
@@ -114,6 +116,7 @@ export function useFirstTimes(key: string, limit = 3): boolean {
 /** 화면 루트. data-papercut-screen 은 자동 검사가 화면을 찾는 표식이다. */
 export function PapercutRoot({ screen, island = 1, islandId = null, children, className, inert }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; islandId?: string | null; children: ReactNode; className?: string; /** 위에 겹 화면(지도·놀이·핍의 집)이 떠 있으면 이 화면을 초점 순서·보조 기술에서 뺀다 */ inert?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => ref.current ? watchCoursePress(ref.current) : undefined, [])
   const parallax = usePaperParallax(ref)
   // 화면이 바뀔 때 앞 화면을 다음 화면 그림이 풀릴 때까지 붙잡는다(빈 바탕 프레임 0 — r5 §1)
   useHoldScene(ref)
