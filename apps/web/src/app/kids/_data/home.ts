@@ -19,6 +19,7 @@ import { loadPlayOriginalBooks } from './original-books'
 import { loadPlayGrowthHub, loadPlayReview } from './word-memory-server'
 import { loadDayBookFor } from './today-book-server'
 import { island2CompletedCourses } from '@/lib/play-content/island2-speech-practice'
+import { openSeaEntrance } from '@/lib/play-content/scope'
 
 export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const account = await loadKidsAccount()
@@ -48,6 +49,9 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     magazine: projectPlayMagazine(books, magazineWords, worksheets, now, stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
+    // 열린 바다: 마지막 섬의 유닛을 모두 마치면 들머리를 연다. 책 수는 어드민의 열린 바다 쓰임 판정(관리 계약)이 오기 전까지 0 — 빈 책장.
+    openSeaOpen: openSeaEntrance(publicCatalog.islands, publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id)),
+    openSeaBooks: 0,
     curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
     learningSchedule: await loadPlayLearningSchedule(child), worksheets,
   } : undefined

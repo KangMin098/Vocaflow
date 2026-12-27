@@ -53,6 +53,10 @@ export interface PaperMapProps {
   completedUnitIds: readonly string[]
   /** 열린 바다 책 수(지도 끝 표시만) */
   openSeaBooks: number
+  /** 섬 6 을 다 마쳤다 — 책이 없어도 열린 바다 들머리를 연다 */
+  openSeaOpen?: boolean
+  /** 열린 바다를 눌렀을 때(책장으로) */
+  onOpenSea?: () => void
   play: (src: string) => void
   /** 유닛 깃발을 눌렀을 때(지금 유닛이면 시작 주소로) */
   startHref: string | null
