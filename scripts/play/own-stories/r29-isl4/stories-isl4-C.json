@@ -1,0 +1,543 @@
+{
+ "writer": "Claude Sonnet 5.5",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l18-u1",
+   "unitNo": 13,
+   "unit": "i4-l18-u1",
+   "title": "The Treasure Box",
+   "title_ko": "보물 상자",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Look at the box. I think a treasure is in it!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "I need a hat. I want a scarf."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "coat"
+      ]
+     },
+     "text": "I like this coat. I want a sweater."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "shirt"
+      ]
+     },
+     "text": "I like this shirt. I want jeans."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "I need a bag. I hope a dove is in it."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sock"
+      ]
+     },
+     "text": "I see a sock. I think a rhino wants it."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "I see a car. I hope the computer is on the subway."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "key"
+      ]
+     },
+     "text": "I know the treasure. It is a key!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "열쇠는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     7
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 7,
+     "basis": "text",
+     "quote": "It is a key!"
+    }
+   },
+   "why_pictures": "상자·모자·코트·셔츠·가방·양말·자동차·열쇠 한 장씩, 새 낱말은 I want/I think/I hope 로만"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u2",
+   "unitNo": 14,
+   "unit": "i4-l18-u2",
+   "title": "A Present for Bear",
+   "title_ko": "곰에게 줄 선물",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bear"
+      ]
+     },
+     "text": "I see a bear. I think the bear wants a present."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Here is a box. I hope it is the present!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see an apple. I hope my tummy is happy."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I like this cake. I think a puff is nice."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "I see a cup. I need a jar."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I think a squirrel wants a present."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bag"
+      ]
+     },
+     "text": "I see a bag. I hope the present is in the bag."
+    }
+   ],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I like this cake."
+    }
+   },
+   "why_pictures": "곰·상자·사과·케이크·컵·고양이·가방 그림 한 장씩"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u3",
+   "unitNo": 15,
+   "unit": "i4-l18-u3",
+   "title": "A Light in the Night",
+   "title_ko": "밤의 불빛",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see the sun. The sun is a light."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "window"
+      ]
+     },
+     "text": "I like the window. I want a night light."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "I see the moon. The moon is a light in the night."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "I see a star. I think the star is nearby."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "I see the door. I want my uniform."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see the house. I want a shower and a towel."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "I see the bed. I hope I wake up slowly."
+    }
+   ],
+   "question": {
+    "prompt_ko": "달은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see the moon."
+    }
+   },
+   "why_pictures": "해·창문·달·별·집·침대 그림 한 장씩 · 문 그림 한 장 더"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u4",
+   "unitNo": 16,
+   "unit": "i4-l18-u4",
+   "title": "The Prince and the Race",
+   "title_ko": "왕자와 달리기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "Look at the car. I think the prince likes a race."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bike"
+      ]
+     },
+     "text": "I want the bike. I think a bike race is easy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "boat"
+      ]
+     },
+     "text": "I hope the boat can race. I want to hop in!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "train"
+      ]
+     },
+     "text": "I see the train. I want an older train!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see the roof. I think the stairs are in the house."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I like the sun. I think it is a circle."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "I see a star. I hope the prince wins!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "기차는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see the train."
+    }
+   },
+   "why_pictures": "자동차·자전거·배·기차·집(지붕)·별 그림 한 장씩",
+   "fixed_by": "lead-r29-round3"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u5",
+   "unitNo": 17,
+   "unit": "i4-l18-u5",
+   "title": "Aunty and the House",
+   "title_ko": "이모의 집",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I hope Aunty is at the house. I want a fence."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "I see the door. Sir, come in!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "window"
+      ]
+     },
+     "text": "Look at the window. I see a blue curtain."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "I see the bed and a blue blanket."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "table"
+      ]
+     },
+     "text": "I see a table. I want a bowl and a lamp on it."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I want the cat in the garage."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see the dog. I know the dog wants a pea."
+    }
+   ],
+   "question": {
+    "prompt_ko": "침대는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see the bed and a blue blanket."
+    }
+   },
+   "why_pictures": "집·문·창문(파란 커튼)·침대(파란 담요)·탁자·고양이·개 그림 한 장씩"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u6",
+   "unitNo": 18,
+   "unit": "i4-l18-u6",
+   "title": "Bear Goes Slowly",
+   "title_ko": "곰은 천천히 가요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bear"
+      ]
+     },
+     "text": "I know this bear. The bear wants a present."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "I see the box. I think it is mine!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I want to buy a cake. I think the bear likes it."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "I see the car. I want to go slowly."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "window"
+      ]
+     },
+     "text": "I see a blue curtain. I want to hop."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "It is night. The moon is a light."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "I see the bed and a blanket. I hope it is soft."
+    }
+   ],
+   "question": {
+    "prompt_ko": "상자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I point at the box."
+    }
+   },
+   "why_pictures": "곰·상자·케이크·자동차·창문(파란 커튼)·달·침대 그림 한 장씩"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "model": "Claude Sonnet 5.5",
+ "reviewed_at": "2026-12-27T07:11:31.030Z",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l17-u1",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u2",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u3",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "p7 'Nobody is afraid!' is weak but not contradicted by the cat card.",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u4",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "사실 문장은 그림과 맞고 새 낱말은 want/hope/think로 감쌈. 물음 정답 케이크(p6)·인용 일치. p8 'a bean can disappear'는 엉뚱하나 생각 문장이라 허용."
+  },
+  {
+   "id": "unit-fit4-i4-l17-u5",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 3,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u6",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "사실 문장 모두 그림과 맞음(모자·곰·케이크·사과·원숭이·공·집), 새 낱말은 hope/want. 물음 정답 모자(p2)·인용 p2에 있음."
+  }
+ ]
+}
