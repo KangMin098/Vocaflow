@@ -690,3 +690,10 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **목록:** `scripts/kids/story-island/missing-assets.json` 의 `picture` — 낱말 그림 92(`/kids/media/story-island/pics/`) · 낱말판 7(`words-NN.webp`) · 장면 360(`scenes/<유닛>-d<날>-<1~3>.webp`). 장면 문장은 소리 목록의 `scene-…` text.
 - **조건:** §60 과 같다(같은 인물 · 같은 자리 · 차례만 보임 · 글자 · 얼굴 없음).
 - **상태:** 열림
+
+## 63. 콘텐츠 ← 섬 3~6 소리 한 파일 (53차 앱)
+
+- **파일:** `docs/vocaflow-2.0/PLAY_AUDIO_TODO_ISLAND3-6.json`(만든 것 `scripts/kids/audio-todo/build.cjs` · 다시 만들면 같다). 입력 섬 3~6 `missing-assets.json` 넷 + `story-island-release` 꾸러미(쓰이는 유닛).
+- **꼴:** 같은 글(lang + text)은 한 줄 — 1,736 줄 · 경로 2,782(안내 ko 11 · 낱말 951 · 문장 774). 줄마다 kind · text · units(쓰이는 유닛 전부) · first(처음 쓰이는 섬·유닛·날) · paths(같은 녹음을 둘 곳 모두). order 가 작을수록 급하다(섬 3 첫 유닛 1일부터).
+- **할 것:** order 차례로 녹음해 paths 마다 같은 파일을 둔다. 확인 문제 소리는 같은 낱말 줄에 묶였다(따로 녹음하지 않는다). §52 · §56 · §59 · §61 소리 목록은 이 파일로 대신한다.
+- **상태:** 열림
