@@ -246,3 +246,26 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 - 64b42f292 — 설계 §7 놀이 6 후속 태엽새 공방. A 철길 조작을 마친 뒤 다른 기계에서도 배운 말의 뜻을 구별하는지 보는 독립 읽기 연습이다. 수업 추가·기존 놀이 복제·실제 노출 없음. 앱 판 1의 push(밀다) i3-l11-u1-day-1 활동 1 그림 카드, stop(멈추다) i3-l12-u4-day-2 활동 4 빈 글자, turn(돌다) i3-l15-u3-day-1 활동 1 그림 카드를 대조했다. 섬 3의 27단원 i3-l15-u3-day-5를 마친 뒤의 후보이며 학습자 이력과 stop 의미 선행 근거는 A에서 별도 확인해야 한다. /kids/media/phonics-island/words/{push,stop,turn}.wav 세 경로 모두 앱 고정판에 파일·swap 없음. 무음이며 heardFull은 항상 false다.
 - 세 태엽새가 같은 모습으로 출발한다. 완충대가 닿은 뒤에만 상자가 밀리고, 제동 손잡이와 브레이크가 내려오면 상자 앞에서 바퀴가 멈춘다. turn에서는 머리·날개·꼬리 방향이 바뀌고 반대로 이동한다. 결과 동작은 1초, 움직임 줄이기는 정지 결과만 표시. 보기 선택·재관찰·두 오답 뒤 도움·새 위치 재시도·닫기와 재진입을 제공한다. 임의 효과음·외부 자산은 사용하지 않았다.
 - node scripts/play-world-b/verbs/build.mjs → output/play-world-b/verbs/birds.html (SHA256 497ce1109f881bcd0be591316df279da4159a8050032d6f60d9aa51bd7998739). motion.test.mjs 3건 통과. 세 선택지 첫 출제 30,000회 중 왼쪽 고정·직전 위치·직전 동작·push 고정·순환·무작위 10076/9920/10014/10157/9981/10098. 1,001점에서 바퀴 구름·접촉·정지 여유를 확인했다. check.mjs Chrome 모의 1180×820·1024×768에서 터치·끌기·키보드·도움·종료·재진입 통과. 외부 요청·페이지 오류 0. JS ESLint와 CSS 스타일 검사 통과. 그래픽2와 A 검토 대상은 같은 폴더 1180-rest.png·1024-help.png의 멈춤과 밀기 구별이다. R41 독립 판정·실기기·실제 학습 효과·M5/M6 확인 전 확대하지 않는다.
+
+## Claude 인수인계 · 2026-12-27 · 작업 기준 62c743642
+
+**첫 작업은 섬 3 ring/sing 두 수업의 실제 진입·복귀와 M6 재개 가능 여부 확인이다.** 구현과 검증 이력은 위 §47·49 및 후속에 있다. 62c743642까지 B 작업은 커밋됐고 실제 앱과 main에는 아직 B 모듈이 없다.
+
+### 시작 위치와 경계
+
+- D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-world-b, feat/play-world-b를 그대로 사용한다. 먼저 ../../main/agents/config/dev-mode.json의 development_policy와 이곳 AGENTS.md, docs/vocaflow-2.0/PLAY_WORLD_B.md 전체 및 그 문서가 지정한 정본을 읽는다. PLAY_WORLD_B.md와 output/play-world-b/는 이 워크트리에만 있는 미추적 자료이므로 보존한다.
+- ../Vocaflow-play-world/docs/vocaflow-2.0/PLAY_CROSS_SESSION_BOARD.md에서 §39·47·49와 새 지시를 읽고 PLAY_WORLD_PROGRESS.md와 대조한다. 인계 시점 끝은 §53이다. B 답은 이 파일에만 쓴다. 작업 전 git status -sb, git diff --cached --stat, node agents/scripts/lock.mjs status로 확인한다. 자기 잠금만 사용하고 Playwright는 D:/workspace/.play-browser.lock 규칙을 지킨다.
+- A가 공통 기계와 수업 연결을, 앱이 실제 배정·저장·복귀와 main 통합을 담당한다. 그래픽2는 그림 판정, 어드민은 음원·권리 담당이다. 타 세션 미커밋 파일을 복사하지 않는다. 훅 우회, B의 main·타 워크트리·DB·Storage 쓰기, push, 외부 자산과 3D 재개는 하지 않는다.
+
+### 재개 순서
+
+1. 네 담당 가지의 HEAD와 인수 파일부터 비교한다. 인계 때 A 30139ece4의 motion/blend/와 day/course-game.ts는 미추적이었다. 앱 922441f61에 blend-b가 없고 어드민 44261b194의 실제 sing 경로 공급은 미해결이다. 그래픽2 b190e88de까지 확인했다. 817d70d8a 이후 소리 잇기 관련 경로 차이는 없었다. 무관한 커밋만으로 고정판을 바꾸지 않는다.
+2. B의 apps/web/src/components/kids/papercut/motion/blend-b/ 구현 순서는 3d50b4ab4 → 1eeda1f9e → a54894325 → 9419dd62d다. 승인표 release.ts는 비어 있다. 앱은 비활성 모듈부터 수용 가능하다. scripts/play-world-b/blend/intake.mjs에서 소유자별 수용 SHA와 stageCommit을 구분한다. 새 증빙이 생기면 과거 고정판을 보존하고 node scripts/play-world-b/blend/intake.mjs로 실제 차이를 확인한다. 결과는 output/play-world-b/blend/intake.json의 stageDifferences, rows[].reasons, accepted에서 본다. 임시 PASS나 대체 음원으로 열지 않는다.
+3. 판 1 i3-l11-u4-day-3 활동 1과 i3-l11-u6-day-4 활동 2가 최우선이다. 위 §49의 completedBefore, 평가 대기, 최초·복습, k/s와 r/s 구분을 유지한다. 그림 두 낱말의 개별 검토는 완료됐다. 앱의 실제 표시·재생과 R14·권리, 수업·단계 승인은 남았다. /kids/media/phonics-island/words/sing.wav가 실제 수업 경로다. ring 단독 Chrome 재생은 이미 확인했다.
+4. 수용 뒤 실제 수업에서 오답 → 선택한 뜻 동작 한 번 → retry-mill, 정답 → 새 듣기와 위치, 거절·실패·중단 → 책·홈 복귀 및 재진입을 확인한다. 미수용 시 요청 0과 평가·진도·별 불변을 확인한다. 모의 시험은 app-check.mjs --stage, ring 단독 진단은 --recording이다. 기존 같은 조건의 검사는 반복하지 않는다.
+5. 08f2717be의 capture.mjs를 A·B와 기존 듣고 고르기의 실제 재생 및 연출 관찰에 연결한다. 같은 조건에서 각 300초를 수집한 뒤 node scripts/play-world-b/blend/verify-window.mjs <수업ID> <놀이기록.json> <기존기록.json>으로 확인한다. 종료 0은 충족, 1은 미달, 2는 미측정이다. 현재 두 수업 모두 2이며 실제 완청량과 학습 효과를 주장할 수 없다.
+
+### 자료 대기 중 이어갈 일
+
+- 놀이 6 후속 태엽새 공방은 64b42f292의 독립 읽기 개발판이다. node scripts/play-world-b/verbs/build.mjs로 output/play-world-b/verbs/birds.html을 생성한다. 다음 검토는 움직임 줄이기에서 stop과 push가 구별되는지, 실제 수업에서 stop 의미를 선행 학습했는지다. 세 WAV 미수용으로 듣기 실적은 0이다. A의 철길 놀이를 재제작하지 않는다.
+- 놀이 5 여섯 쌍은 output/play-world-b/blend/workshop.html에서 비교한다. 특히 try와 fail의 의미 구별 및 접촉·가림에 대한 독립 검토가 남았다. 묵음 e 세 쌍과 ar 보류 유지. 놀이 10·11은 위 §24의 읽기 개발판과 출제 검증을 유지한다. 그래픽 R41 독립 판정, 실기기·실제 학습자 검증은 미완료다.
