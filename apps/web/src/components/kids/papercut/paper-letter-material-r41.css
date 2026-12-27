@@ -58,7 +58,7 @@
 .pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-foot[data-side] { translate: 0 0; rotate: 0deg; }
 .pc-root:has(.pc-tiles[data-material-quality='r41'])[data-game-art='on'] .pc-trail .pc-glint::after { top: 8px; right: -8px; width: 16px; height: 16px; }
 .pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-sheet { gap: 28px; }
-.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt { width: 264px; }
+.pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-prompt { width: 264px; margin-bottom: 4px; }
 .pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-slot { width: 68px; }
 .pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tile { width: 100px; min-width: 96px; }
 .pc-root:has(.pc-tiles[data-material-quality='r41']) .pc-tiles-dock { position: absolute; top: calc(50% + 64px); right: 8.5vw; width: 168px; min-height: 76px; gap: 16px; translate: 0 -50%; }

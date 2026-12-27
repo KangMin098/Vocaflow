@@ -15,7 +15,8 @@ function exact(ref) {
   if (hash(data) === ref.sha256) return
   if (!/\.(?:json|ts|tsx|mts|css|md)$/.test(ref.path)) throw Error(ref.path)
   const lf=data.toString().replaceAll('\r\n','\n')
-  assert.ok([hash(lf),hash(lf.replaceAll('\n','\r\n'))].includes(ref.sha256),ref.path)
+  // The reviewed fixture retained one final CRLF before Git normalized text.
+  assert.ok([hash(lf),hash(lf.replace(/\n$/,'\r\n')),hash(lf.replaceAll('\n','\r\n'))].includes(ref.sha256),ref.path)
 }
 const art=json('priority'), app=json('app-r2')
 for(const r of [art.policy,art.reference,art.table,art.resolver,app.input,app.previous,...app.sources])exact(r)
