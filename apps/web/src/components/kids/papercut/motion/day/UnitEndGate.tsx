@@ -15,6 +15,7 @@ import { trickAtEnd } from '../grow/progress'
 import { TRICK_ATLAS } from '../grow/trick-actor'
 import type { TrickWord } from '../grow/tricks'
 import { friendArt, friendOf } from '../rig/friend-rig'
+import type { Group, Who } from '../grow/cast'
 import { ARRIVAL_WAIT_MS, loadPassage, MELT_MS, passageImages, passagesAfter, PassageRun } from './passage'
 import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
 
@@ -24,6 +25,9 @@ const loadPlan = () => Promise.all([import('@/lib/play-content/curriculum-plan')
 const UnitFlag = dynamic(loadFlag, { ssr: false })
 const loadSymbol = () => import('../symbol/SymbolMoment').then(m => m.SymbolGrow)
 const SymbolGrow = dynamic(loadSymbol, { ssr: false })
+const MeetMoment = dynamic(() => import('../cast/MeetMoment').then(m => m.MeetMoment), { ssr: false })
+/** 섬 3 · 5 를 떠난 바로 뒤에 다음 무리를 만난다(게시판 §78). 부르는 쪽이 고른 아이를 기기에 둔다 */
+export type UnitEndMeet = { group: Group; before: readonly Who[]; order?: readonly Who[]; onPick: (who: Who) => void; onEnd: () => void }
 const symbolAssets = (island: SymbolIsland) => { const friend = friendOf(island); return { atlas: `${P}/symbol/${SYMBOLS[island].name}-atlas.webp`, pip: `${P}/body/body-atlas.webp`, machine: `${P}/machine/machine-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, ...(friend ? { friend: { name: friend, atlas: friendArt(friend) } } : {}) } }
 const SEA = {
   bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const,
@@ -68,12 +72,12 @@ export function prefetchUnitEnd(course: KidsCourse): void {
 }
 
 type Show = { flag: FlagInput; symbol: { island: SymbolIsland; n: number } | null; trick: TrickWord | null; line?: { text: string; /** 없으면 글만 뜬다 */ audio?: string }; length: 'full' | 'short'; reduced: boolean }
-export function UnitEndGate({ course, enabled, short = false, verbAudio, children }: { course: KidsCourse; /** 재주 동사의 검증된 녹음(앞 유닛의 낱말일 수 있어 밖에서 받는다). 없으면 글만 뜬다 */ verbAudio?: (word: string) => string | undefined; /** 움직임이 켜졌는가(코스 스냅샷의 motion) */ enabled: boolean; /** 이야기가 나오는 날 — 늘 짧은 판(M5). 하루 한 번 길게 기록은 남기지 않는다 */ short?: boolean; children: ReactNode }) {
+export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAfter, children }: { course: KidsCourse; /** 섬을 마치고 떠난 뒤 만날 무리. 없거나 null 이면 곧바로 마침 화면 */ meetAfter?: (island: number) => UnitEndMeet | null; /** 재주 동사의 검증된 녹음(앞 유닛의 낱말일 수 있어 밖에서 받는다). 없으면 글만 뜬다 */ verbAudio?: (word: string) => string | undefined; /** 움직임이 켜졌는가(코스 스냅샷의 motion) */ enabled: boolean; /** 이야기가 나오는 날 — 늘 짧은 판(M5). 하루 한 번 길게 기록은 남기지 않는다 */ short?: boolean; children: ReactNode }) {
   const [state, setState] = useState<'ask' | Show | 'done'>(() => (enabled && endsUnit(course) ? 'ask' : 'done'))
   const { play } = useKidsAudio(4000)
   const frame = useRef<HTMLDivElement>(null)
   const ready = useRef(false), rest = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const finish = useCallback(() => setState('done'), []), [sailing, setSailing] = useState(false), [behind, setBehind] = useState(false), [sunk, setSunk] = useState(false), afloat = useRef(false)
+  const finish = useCallback(() => setState('done'), []), [sailing, setSailing] = useState(false), [behind, setBehind] = useState(false), [sunk, setSunk] = useState(false), afloat = useRef(false), [meeting, setMeeting] = useState<UnitEndMeet | null>(null), meets = useRef(meetAfter); meets.current = meetAfter
   const waiting = state !== 'done', verbs = useRef(verbAudio); verbs.current = verbAudio
   useEffect(() => {
     if (state !== 'ask') return
@@ -94,6 +98,8 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, childre
     return () => { clearTimeout(late); if (rest.current) clearTimeout(rest.current) }
   }, [finish, waiting])
   if (state === 'done') return <>{children}</>
+  /** 떠나는 장면이 끝나면: 만날 무리가 있으면 그 장면, 없으면 마침 */
+  const left = () => { const m = state !== 'ask' ? meets.current?.(state.flag.islandNo) ?? null : null; if (m) setMeeting(m); else finish() }
   const passage = state !== 'ask' && islandDone(state.symbol)
   const line = state === 'ask' ? undefined : state.line
   const show = {
@@ -108,7 +114,8 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, childre
   return (
     <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
       {/* 섬을 다 마친 날: 다 지은 상징물이 옅어지며 바다가 드러난다. 떠나는 장면은 그 뒤에 미리 서 있다 */}
-      {passage && behind && <PassageRun steps={passagesAfter(state.flag.islandNo)} go={sailing} length={short ? 'short' : 'full'} reduced={state.reduced} onReady={() => { afloat.current = true }} onEnd={finish} />}
+      {passage && behind && <PassageRun steps={passagesAfter(state.flag.islandNo)} go={sailing} length={short ? 'short' : 'full'} reduced={state.reduced} onReady={() => { afloat.current = true }} onEnd={left} />}
+      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}><MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} /></div>}
       <div aria-hidden={sailing || undefined} style={{ position: 'absolute', inset: 0, zIndex: 9, opacity: sailing ? 0 : 1, transition: state !== 'ask' && state.reduced ? 'none' : `opacity ${MELT_MS}ms ease`, pointerEvents: sailing ? 'none' : 'auto' }}>
       {state !== 'ask' && !sunk && (state.symbol
         ? <SymbolGrow assets={symbolAssets(state.symbol.island)} island={state.symbol.island} n={state.symbol.n} picture={state.flag.picture} trick={state.trick ?? undefined} length={state.length} reduced={state.reduced} {...show} />

@@ -4,7 +4,8 @@ import type { PlayHomeData } from '@/lib/play-port/home'
 import { activityWords } from '@/components/kids/contracts'
 import { projectGuardianPreview } from '@/lib/play-content/guardian-preview'
 import { loadKidsCourse, loadKidsCourses } from './load-course'
-import { loadKidsAccount } from './profiles'
+import { guardianClient, loadKidsAccount } from './profiles'
+import { loadSchoolGrade } from './day-plan-server'
 import { loadKidsProgress } from '../actions'
 import { kidsCurriculumContext, kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled, loadKidsRewards } from './rewards-server'
@@ -49,6 +50,8 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     magazine: projectPlayMagazine(books, magazineWords, worksheets, now, stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,
+    // 주인공 고르는 화면의 차례 · 짓기 자판에만 — 보호자가 넣은 값만, 못 읽으면 null(정한 차례)
+    schoolGrade: await (async () => { const { db, guardianId } = await guardianClient(); return loadSchoolGrade(db, guardianId, child) })().catch(() => null),
     // 열린 바다: 마지막 섬의 유닛을 모두 마치면 들머리를 연다. 책 수는 어드민의 열린 바다 쓰임 판정(관리 계약)이 오기 전까지 0 — 빈 책장.
     openSeaOpen: openSeaEntrance(publicCatalog.islands, publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id)),
     openSeaBooks: 0,
