@@ -53,3 +53,9 @@
 - 참고: 일부 쪽 안의 사람 역할(girl · man)은 Bix 와 같은 종의 동물로 그림. 쪽마다 Bix 옆모습/정면이 다름.
 - 도구: Codex gpt-6.3-astra 약 1분/쪽. 전체 첫 시도 통과율 약 87%.
 - 다음: D2 새 주인공 셋 조각 목록(게시판) 기다림. 섬 6(Ren)은 D3.
+
+## 2026-12-28 (조율 07:55 묶음 1) — 섬 5 낱말 그림 45 · 다시 그린 넷
+- 섬 5 빈 칸 낱말 그림 45(§65): `art-src/game/words-isl5c`(scenes.txt · mk.py · 시트 F01~F06) → `apps/web/public/kids/media/sentence-island/pics/<낱말>.webp` 480². 푸른 수달 펠트, 그림자 없는 단독 물건.
+- 다른 모델(Opus) 판정: 43 통과 · 2 탈락(thunder=번개와 같아 보임 → 소리 고리+귀 막은 수달, beam=짧은 통나무 → 긴 들보+기둥 둘). 한 번 고쳐 눈으로 확인.
+- 다시 그린 넷(floor name smooth swallow): PLAY_LATER 의 안대로 한 번 더(R5) → 앱 reviewed-r58 · papercut/phonics-island · story-island/pics 에 바꿈. 시트 묶음(words-NN.webp)은 다시 만들지 않았다.
+- 시트에 안 들어간 것: 낱말판 `words-NN.webp` 7장은 앱이 `rebuild_sheets_multi.py` 로 만든다(§65).
