@@ -1,0 +1,407 @@
+{
+ "writer": "Claude Opus 5.5",
+ "books": [
+  {
+   "id": "own4-d-1",
+   "kind": "stage4",
+   "theme": "folk_tale",
+   "title": "The Tiny Helpers at Night",
+   "title_ko": "밤에 온 작은 도우미",
+   "summary_ko": "가난한 구두장이 오토와 미나의 탁자 위에서 밤마다 구두가 저절로 완성된다.\n몰래 지켜본 두 사람은 옷이 얇은 꼬마 요정들을 보고, 고마움을 담아 작은 옷과 구두를 선물한다.",
+   "new_words": [
+    {
+     "word": "leather",
+     "ko": "가죽"
+    },
+    {
+     "word": "elves",
+     "ko": "요정들(elf 의 복수)"
+    },
+    {
+     "word": "elf",
+     "ko": "요정"
+    }
+   ],
+   "source_tale": {
+    "name": "The Elves and the Shoemaker (Die Wichtelmänner, first tale)",
+    "origin": "Grimm brothers, Kinder- und Hausmärchen no. 39, 1812",
+    "public_domain_basis": "1812 first edition; authors died 1859/1863 — public domain worldwide. Retold from scratch in new words; no modern picture-book text or scene plan used."
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Otto makes shoes in a small shop on a narrow street. His wife, Mina, works beside Otto every day. They are kind and honest, but they are very poor. This winter, nobody in town buys new shoes. Their shop is quiet, and their coats are old.",
+     "art": "눈 내린 좁은 길가의 작은 구둣가게 안. 구두장이 오토(갈색 앞치마, 회색 모자)와 아내 미나(초록 목도리, 묶은 머리)가 텅 빈 선반 앞에 나란히 서 있다. 창밖 길에는 아무도 없다."
+    },
+    {
+     "n": 2,
+     "text": "One cold evening, Otto looks at his work table. There is only one piece of leather left. \"This is enough for one pair of shoes,\" Otto says. \"After that, we have nothing.\" He cuts the leather with great care, using his big scissors.",
+     "art": "저녁, 나무 작업 탁자 위에 갈색 가죽 한 장. 오토(같은 모습)가 큰 가위로 가죽을 조심스럽게 자르고, 미나(같은 모습)가 옆에서 지켜본다."
+    },
+    {
+     "n": 3,
+     "text": "The lamp is low, and Otto is sleepy. \"I will sew the shoes in the morning,\" he says. He leaves the pieces on the table, ready to sew. Then Otto and Mina go up to bed. Out in the street, the snow falls gently on the roof.",
+     "art": "희미한 등불 하나가 켜진 작업 탁자 위에 잘라 둔 가죽 조각들. 오토와 미나(같은 모습)가 계단을 올라간다. 창밖으로 눈이 지붕 위에 조용히 내린다."
+    },
+    {
+     "n": 4,
+     "text": "In the morning, Otto comes down the stairs. He stops and stares at the table. There is a pair of shoes, all finished! Every line is straight, and every tiny nail is perfect. \"Mina, come and look!\" he calls.",
+     "art": "아침 햇살 속 작업 탁자 위에 다 만든 갈색 구두 한 켤레. 계단 아래에서 오토(같은 모습)가 눈을 크게 뜨고 구두를 바라보며 위층을 향해 부른다."
+    },
+    {
+     "n": 5,
+     "text": "Mina holds the shoes up to the window. She asks, \"Who could do this?\" The door was locked all night. They look in every corner of the shop. But nobody is there. Otto scratches his head and says, \"Maybe it is a dream.\"",
+     "art": "미나(같은 모습)가 창가에서 갈색 구두 한 켤레를 빛에 비춰 들고 있고, 오토(같은 모습)가 가게 구석과 문을 살펴본다. 문은 잠겨 있다."
+    },
+    {
+     "n": 6,
+     "text": "That afternoon, a lady with a red umbrella comes into the shop. She tries on the shoes, and they fit just right. \"What lovely shoes!\" she says. She pays Otto twice the usual price. Now Otto can buy leather for two pairs.",
+     "art": "빨간 우산을 든 부인 손님이 가게 의자에 앉아 갈색 구두를 신어 보며 기뻐한다. 오토(같은 모습)가 동전을 받고, 미나(같은 모습)가 웃는다."
+    },
+    {
+     "n": 7,
+     "text": "That night, Otto cuts the leather for two pairs. He leaves the pieces on the table again. \"We will see,\" says Mina. In the morning, there are two pairs of shoes on the table. One pair is brown, and one pair is black. Both are perfect.",
+     "art": "아침의 작업 탁자 위에 구두 두 켤레가 나란히 놓여 있다. 한 켤레는 갈색, 한 켤레는 검은색. 오토와 미나(같은 모습)가 놀라서 마주 본다."
+    },
+    {
+     "n": 8,
+     "text": "Two customers buy the shoes before noon. They pay well, and they tell their friends. Now Otto can buy leather for four pairs. Otto cuts at night, and the shoes are ready by morning. Every night it is the same.",
+     "art": "손님 두 명이 새 구두를 들고 가게를 나간다. 탁자 위에 가죽이 네 켤레 몫 쌓여 있고, 오토(같은 모습)가 가위를 들고 있다."
+    },
+    {
+     "n": 9,
+     "text": "Soon the shop is busy all day. Otto and Mina are not poor anymore. They have bread, butter and warm soup on the table. But one question stays in their minds. Who helps in the night? Mina buys a new blue coat for Otto.",
+     "art": "손님으로 북적이는 가게, 선반 가득한 구두. 저녁 식탁에 빵과 버터, 김이 나는 수프. 오토와 미나(같은 모습)가 숟가락을 든 채 고개를 갸웃한다."
+    },
+    {
+     "n": 10,
+     "text": "Otto and Mina do not forget the hard days. They give a pair of shoes to the poor old man at the corner. They give warm socks to the kids by the river. Still, every night, the leather waits on the table. And every morning, the shoes are ready.",
+     "art": "길모퉁이의 가난한 할아버지에게 오토(같은 모습)가 구두 한 켤레를 건네고, 강가의 아이들에게 미나(같은 모습)가 따뜻한 양말을 나눠 준다."
+    },
+    {
+     "n": 11,
+     "text": "One evening, near the winter festival, Mina whispers an idea. \"Tonight, we will stay awake and watch,\" she says. Otto cuts the leather and leaves the pieces on the table. They leave the lamp burning low. Then they hide behind the big curtain in the corner.",
+     "art": "밤, 희미한 등불 아래 가죽 조각이 놓인 작업 탁자. 가게 구석의 큰 커튼 뒤에서 오토와 미나(같은 모습)가 살짝 얼굴만 내밀고 숨어 있다."
+    },
+    {
+     "n": 12,
+     "text": "The clock strikes twelve. The door does not move, but the little window opens. Two tiny elves climb in from the snow! They are no taller than Otto's hand. Their clothes are thin and old, and they have no shoes.",
+     "art": "벽시계가 열두 시를 가리킨다. 작은 창문으로 손바닥만 한 꼬마 요정 둘이 눈을 털며 들어온다. 둘 다 낡고 얇은 옷차림에 맨발이다. 한 요정은 뾰족 모자, 한 요정은 둥근 모자."
+    },
+    {
+     "n": 13,
+     "text": "The elves jump onto the table and pick up the leather. Tap, tap, tap go their tiny tools. Their little fingers move as fast as bees. In one hour, the shoes are finished. The elves set the shoes in a neat line. Then they slip out the window into the snow.",
+     "art": "작업 탁자 위에서 꼬마 요정 둘(같은 모습)이 작은 망치와 바늘로 바쁘게 구두를 만든다. 탁자 끝에 다 만든 구두가 한 줄로 가지런히 놓여 있다."
+    },
+    {
+     "n": 14,
+     "text": "Behind the curtain, Mina smiles at Otto. \"The little elves helped our shop so much,\" she whispers. \"But their clothes are so thin, and they have nothing on their toes.\" Otto agrees and thinks of the cold snow. \"We can make new clothes for the elves,\" he says.",
+     "art": "커튼 뒤에서 미나와 오토(같은 모습)가 마주 보며 속삭인다. 커튼 틈으로 눈 내리는 창문이 보인다."
+    },
+    {
+     "n": 15,
+     "text": "The next day, Mina sews two tiny shirts and two pairs of tiny pants. She makes two warm hats from soft blue wool. Otto makes two pairs of shoes, each the size of a bean. That night, they put the gifts on the table instead of leather.",
+     "art": "낮, 미나(같은 모습)가 아주 작은 셔츠 두 벌과 바지 두 벌을 바느질하고, 파란 털실 모자 두 개가 옆에 있다. 오토(같은 모습)가 콩알만 한 구두 두 켤레를 손바닥에 올려 보여 준다."
+    },
+    {
+     "n": 16,
+     "text": "At twelve, the elves climb in again. They look for leather, but they find the gifts. They hold up the shirts and the blue hats. Then they laugh and dress in their new clothes. They dance across the table and sing a happy little song.",
+     "art": "등불 아래 작업 탁자 위에서 꼬마 요정 둘(같은 모습)이 작은 셔츠·바지·파란 털모자·작은 구두를 입고 손을 잡고 춤춘다. 커튼 뒤에서 오토와 미나가 웃으며 본다."
+    },
+    {
+     "n": 17,
+     "text": "The elves try on the tiny shoes, and they fit just right! One elf jumps up and down to test the shoes. The other elf turns around and around in his new hat. They look at their faces in the shiny scissors and laugh.",
+     "art": "꼬마 요정 둘(같은 모습)이 콩알만 한 구두를 신어 본다. 한 요정은 제자리에서 폴짝 뛰고, 다른 요정은 파란 모자를 쓰고 빙글빙글 돈다. 탁자 위 반짝이는 가위에 둘의 얼굴이 비친다."
+    },
+    {
+     "n": 18,
+     "text": "The elves wave goodbye and hop out into the snow. They never come back to the shop. But Otto and Mina are never poor again. Every winter, they leave tiny shoes on the table, just in case. On some winter nights, they hear a tiny song in the snow.",
+     "art": "눈 덮인 밤, 창밖으로 새 옷을 입은 꼬마 요정 둘(같은 모습)이 손을 흔들며 뛰어간다. 따뜻한 가게 안 탁자 위에 아주 작은 구두 한 켤레가 놓여 있고, 오토와 미나(같은 모습)가 창가에서 손을 흔든다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "검은 구두와 갈색 구두가 함께 있는 그림은 어느 것인가요?",
+    "choices": [
+     3,
+     6,
+     13
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "One pair is brown, and one pair is black."
+    }
+   }
+  },
+  {
+   "id": "own4-d-2",
+   "kind": "stage4",
+   "theme": "folk_tale",
+   "title": "Kapi and the River Friend",
+   "title_ko": "카피와 강의 친구",
+   "summary_ko": "원숭이 카피는 악어 가하와 로즈애플을 나누며 친구가 된다. 과일을 더 원하는 아내 때문에 가하가 카피를 섬으로 데려가려 하자,\n카피는 꾀를 내어 나무로 돌아오고, 「친구는 친구를 속이지 않는다」는 말로 우정을 다시 세운다.",
+   "new_words": [
+    {
+     "word": "crocodile",
+     "ko": "악어"
+    }
+   ],
+   "source_tale": {
+    "name": "The Monkey and the Crocodile",
+    "origin": "Panchatantra, Book 4 (frame story); also Jataka no. 208 (Sumsumara Jataka), ancient India",
+    "public_domain_basis": "Ancient anonymous texts (c. 300 BCE–300 CE); public domain. Retold from scratch in new words; the wife's wish for the monkey's heart is softened into a wish for endless fruit, and the monkey's 'heart left in the tree' trick becomes 'the sweetest fruit left in the tree'."
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "A wide river runs across a warm, green jungle. On its bank stands a tall rose apple tree. A young monkey named Kapi lives in that tree. Every morning, Kapi eats the sweet pink fruit for breakfast.",
+     "art": "넓은 강이 흐르는 초록 정글, 강가에 분홍 열매가 달린 키 큰 로즈애플 나무. 높은 가지에 원숭이 카피(갈색 털, 긴 꼬리, 밝은 눈)가 앉아 분홍 열매를 먹고 있다."
+    },
+    {
+     "n": 2,
+     "text": "One day, a big crocodile swims slowly up the river. His name is Gaha, and he looks thin and sleepy. He stops under the tree and sighs. Kapi looks down from a high branch. Kapi calls, \"Hello, friend! Would you like some fruit?\"",
+     "art": "강물 위로 큰 악어 가하(짙은 초록, 등에 울퉁불퉁한 비늘, 노란 눈)가 천천히 헤엄쳐 와 나무 아래에서 멈춘다. 높은 가지의 카피(같은 모습)가 내려다보며 손을 흔든다."
+    },
+    {
+     "n": 3,
+     "text": "Kapi throws down three round rose apples. Gaha catches each one in his big mouth. \"This fruit is so sweet and juicy,\" says Gaha. \"Thank you, little friend.\" Kapi laughs and throws down another three. Gaha smiles a wide, happy smile.",
+     "art": "카피(같은 모습)가 나무 위에서 분홍 로즈애플 세 개를 던지고, 물 위의 가하(같은 모습)가 큰 입을 벌려 하나를 받는다."
+    },
+    {
+     "n": 4,
+     "text": "After that day, Gaha visits the tree every afternoon. Kapi drops fruit, and Gaha tells stories about the river. He tells about deep pools, old boats and silver fish. Kapi tells about the birds and the wind in the leaves. Soon they are good friends.",
+     "art": "오후 햇살 속, 나뭇가지의 카피(같은 모습)와 강가 물속의 가하(같은 모습)가 마주 보며 이야기한다. 강에는 낡은 나무배 하나와 은빛 물고기들, 나무 위에는 새들."
+    },
+    {
+     "n": 5,
+     "text": "Some days, the sun is very hot. Then Kapi sits in the shade, and Gaha rests in the cool mud. Some days, the rain comes down hard. Then Kapi hides under the big leaves, and Gaha laughs in the water. Rain or sun, the two friends meet every day.",
+     "art": "두 칸 그림: 왼쪽은 뜨거운 해 아래 그늘진 가지의 카피(같은 모습)와 시원한 진흙에서 쉬는 가하(같은 모습), 오른쪽은 세찬 비 속 큰 잎 아래 숨은 카피와 물속에서 웃는 가하."
+    },
+    {
+     "n": 6,
+     "text": "Every evening, Gaha carries some rose apples home to his wife. She lives on a small island in the middle of the river. She loves the fruit very much. \"This fruit is delicious,\" she says. \"But I want lots and lots and lots!\"",
+     "art": "저녁, 강 한가운데 작은 섬. 가하(같은 모습)가 분홍 로즈애플 몇 개를 입에 물고 오고, 섬의 모래 위에서 가하의 아내 악어(가하보다 작고 연두빛, 눈썹 같은 무늬)가 열매를 먹으며 더 달라고 한다."
+    },
+    {
+     "n": 7,
+     "text": "One night, Gaha's wife thinks of a plan. \"The monkey can live here on our island,\" she says. \"Then the monkey can pick fruit only for me, every day. Bring the monkey here tomorrow, and do not let the monkey go.\"",
+     "art": "달빛 아래 작은 섬. 가하의 아내(같은 모습)가 꾀를 내며 눈을 반짝이고, 가하(같은 모습)가 걱정스러운 얼굴로 듣고 있다."
+    },
+    {
+     "n": 8,
+     "text": "Gaha does not like this plan. Kapi is his friend, and friends do not trick friends. But his wife frowns and complains all night. \"Please, please, I want fruit!\" she says. At last, Gaha sighs and says, \"All right.\"",
+     "art": "밤의 섬, 가하의 아내(같은 모습)가 찡그리며 조르고, 가하(같은 모습)가 고개를 떨군 채 한숨을 쉰다. 하늘에 달이 떠 있다."
+    },
+    {
+     "n": 9,
+     "text": "The next day, Gaha swims to the tree with a big smile. \"Kapi, my wife wants to meet you,\" he says. \"She is making a feast for you on our island. Climb onto my back, and I will carry you across.\"",
+     "art": "아침, 로즈애플 나무 아래 물가. 가하(같은 모습)가 크게 웃는 얼굴로 등을 내밀고, 나뭇가지의 카피(같은 모습)가 귀를 기울인다."
+    },
+    {
+     "n": 10,
+     "text": "Kapi does not know how to swim, but he trusts his friend. He jumps down and sits on Gaha's wide, rough back. Gaha swims out into the river. The water is deep and dark all around. Kapi holds on tight with his hands and his tail.",
+     "art": "넓은 강 위, 카피(같은 모습)가 가하(같은 모습)의 넓고 거친 등에 앉아 두 손과 꼬리로 꼭 붙잡고 있다. 둘레의 물은 깊고 어둡다. 강가의 나무가 멀어진다."
+    },
+    {
+     "n": 11,
+     "text": "At first, the ride is fun. Kapi feels the cool wind on his face. Little fish jump out of the water beside Gaha. Kapi shouts, \"Look, Gaha, a rainbow!\" But Gaha does not look up. Gaha is very quiet today.",
+     "art": "강 위, 가하(같은 모습)의 등에 탄 카피(같은 모습)가 바람을 맞으며 하늘의 무지개를 가리킨다. 옆에서 작은 물고기들이 물 위로 뛰어오른다. 가하는 고개를 숙인 채 조용히 헤엄친다."
+    },
+    {
+     "n": 12,
+     "text": "In the middle of the river, Gaha stops. He feels bad, and the truth comes out. \"Kapi, there is no feast,\" he says. \"My wife wants you on our island forever. You must pick fruit only for her.\"",
+     "art": "강 한가운데 멈춘 가하(같은 모습)가 미안한 얼굴로 고개를 돌려 말하고, 등 위의 카피(같은 모습)가 깜짝 놀란다. 멀리 작은 섬이 보인다."
+    },
+    {
+     "n": 13,
+     "text": "Kapi's heart beats fast. The bank is far away, and the water is deep. But Kapi is clever, and he stays calm. He thinks for a moment. Then he laughs a big, easy laugh.",
+     "art": "가하(같은 모습)의 등 위에서 카피(같은 모습)가 잠시 생각하다가 머리를 긁적이며 크게 웃는다. 양쪽 강가가 모두 멀리 있다."
+    },
+    {
+     "n": 14,
+     "text": "\"Gaha, you should tell me first!\" says Kapi. \"The biggest rose apples are at the very top of my tree. I keep the biggest ones for holidays. Your wife must taste the biggest ones! Take me back, and I will pick a whole basket.\"",
+     "art": "카피(같은 모습)가 손가락으로 멀리 있는 로즈애플 나무 꼭대기를 가리키며 말한다. 나무 꼭대기에 특히 크고 진한 분홍 열매가 달려 있다. 가하(같은 모습)가 귀를 기울인다."
+    },
+    {
+     "n": 15,
+     "text": "Gaha is happy to hear this. He turns around and swims back to the bank. As soon as they reach the shore, Kapi jumps off. Up, up, up he climbs to the highest branch. Gaha waits below with his mouth open.",
+     "art": "강가에 닿자 카피(같은 모습)가 펄쩍 뛰어내려 로즈애플 나무를 높이 올라간다. 물가의 가하(같은 모습)가 입을 벌리고 기다린다."
+    },
+    {
+     "n": 16,
+     "text": "Kapi looks down and shakes his head. \"Gaha, I am up here, and I will stay up here,\" he says. \"Your wife does not want fruit. She wants a monkey to work for her. Friends do not trick friends.\"",
+     "art": "가장 높은 가지에 앉은 카피(같은 모습)가 고개를 저으며 아래를 내려다보고, 물속의 가하(같은 모습)가 올려다본다."
+    },
+    {
+     "n": 17,
+     "text": "Gaha hangs his head. \"You are right, Kapi,\" he says in a low voice. \"I am sorry. I was a bad friend today.\" Gaha looks so sorry that Kapi's anger melts away. \"It is all right, Gaha,\" says Kapi.",
+     "art": "물가의 가하(같은 모습)가 고개를 푹 숙이고 있다. 나뭇가지의 카피(같은 모습)가 부드러운 얼굴로 가하를 내려다본다."
+    },
+    {
+     "n": 18,
+     "text": "So Kapi drops a big pile of rose apples onto the bank. \"This fruit is for your wife,\" he says. \"Tell her to come and ask, the honest way.\" Every afternoon, Gaha still visits the tree. Kapi stays on his branch, and Gaha stays in the water.",
+     "art": "오후, 강가 모래 위에 분홍 로즈애플이 수북이 쌓여 있다. 나뭇가지의 카피(같은 모습)와 물속의 가하(같은 모습)가 다시 웃으며 이야기한다."
+    },
+    {
+     "n": 19,
+     "text": "One afternoon, Gaha's wife comes to the tree too. She looks up at Kapi with a shy smile. She asks, \"Please, may I have some fruit?\" Kapi laughs and drops the biggest rose apple of all. \"Friends do not trick friends,\" says Kapi. \"But friends do share.\"",
+     "art": "오후, 로즈애플 나무 아래 물가에 가하(같은 모습)와 가하의 아내(같은 모습)가 함께 와 있다. 아내가 수줍게 올려다보고, 가지의 카피(같은 모습)가 가장 큰 분홍 열매 하나를 떨어뜨려 준다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "카피가 가하의 등에 앉아 강을 건너는 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     9,
+     16
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 9,
+     "basis": "text",
+     "quote": "He jumps down and sits on Gaha's wide, rough back."
+    }
+   }
+  },
+  {
+   "id": "own4-d-3",
+   "kind": "stage4",
+   "theme": "folk_tale",
+   "title": "Heungbu and the Little Swallow",
+   "title_ko": "흥부와 작은 제비",
+   "summary_ko": "가난하지만 마음씨 고운 흥부가 다친 제비를 돌보자, 이듬해 제비가 박씨를 물어 온다. 박에서 쌀·옷·집 지을 재료가 쏟아진다.\n욕심난 놀부는 멀쩡한 제비 다리에 천을 감았다가 개구리·진흙·벌을 만나고, 형제는 한 식탁에 둘러앉는다.",
+   "new_words": [
+    {
+     "word": "gourd",
+     "ko": "박"
+    },
+    {
+     "word": "gourds",
+     "ko": "박들"
+    }
+   ],
+   "source_tale": {
+    "name": "Heungbu and Nolbu (Heungbu-jeon)",
+    "origin": "Korean oral folk tale of the Joseon era (also the pansori Heungbuga)",
+    "public_domain_basis": "Anonymous traditional tale, centuries old; public domain. Retold from scratch in new words without following any modern picture-book text or scene order. Nolbu breaking the swallow's leg is changed to wrapping a cloth around a healthy leg; his gourds give frogs, mud and bees as a funny lesson, not harm."
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Long ago in a Korean village, two brothers live side by side. Nolbu, the big brother, is rich, but he never shares. Heungbu, the little brother, is poor, but he is kind. Nolbu lives in a large house with a tall gate. Heungbu lives in a tiny house with a grass roof.",
+     "art": "옛 한국 시골 마을. 왼쪽에 높은 대문이 있는 큰 기와집, 오른쪽에 초가지붕 작은 집. 큰 집 앞에 놀부(검은 갓, 비단 두루마기)가, 작은 집 앞에 흥부(낡은 흰 저고리, 머리띠)가 서 있다."
+    },
+    {
+     "n": 2,
+     "text": "Heungbu's family is large, and the rice jar is often empty. One cold day, Heungbu goes to his brother's gate. \"Brother, may I have a little rice?\" he asks. Nolbu shakes his head and shuts the gate. \"Go away and find your own rice!\"",
+     "art": "추운 날, 높은 대문 앞에서 흥부(같은 모습)가 빈 바가지를 들고 서 있고, 놀부(같은 모습)가 고개를 저으며 대문을 닫는다."
+    },
+    {
+     "n": 3,
+     "text": "Heungbu walks home with empty hands. His kids run to the door to meet their father. Heungbu smiles and hugs each one. \"We have each other,\" he says. \"That is a kind of treasure too.\"",
+     "art": "초가집 문 앞에서 흥부(같은 모습)가 빈손으로 아이들을 안아 준다. 흥부의 아내(흰 치마저고리, 쪽진 머리)가 문가에서 웃는다."
+    },
+    {
+     "n": 4,
+     "text": "Every day, Heungbu works hard for other families in the village. He carries wood and water up the hill. At night, he comes home with a little rice in his bag. His wife cooks it, and everybody gets a small bowl. It is never enough, but they always say thank you.",
+     "art": "흥부(같은 모습)가 등에 나뭇짐을 지고 물동이를 들고 언덕을 오른다. 밤, 초가집 안에서 아내(같은 모습)가 작은 솥에 밥을 짓고, 아이들이 작은 그릇을 하나씩 받는다."
+    },
+    {
+     "n": 5,
+     "text": "In spring, a family of swallows builds a nest under Heungbu's roof. Heungbu loves to watch the busy birds. The baby swallows open their beaks and call for food. Every day, the parents fly back and forth with bugs.",
+     "art": "봄, 초가지붕 처마 밑의 제비 둥지. 아기 제비들이 부리를 벌리고, 어미 제비가 벌레를 물고 날아온다. 마당의 흥부(같은 모습)가 올려다본다."
+    },
+    {
+     "n": 6,
+     "text": "One afternoon, a strong wind shakes the roof. A little swallow slips out of the nest! It drops onto the hard ground and is not able to fly. One of its thin legs is hurt.",
+     "art": "바람 부는 오후, 지붕의 짚이 날린다. 작은 제비 한 마리가 마당 땅바닥에 떨어져 한쪽 다리를 다친 채 앉아 있다."
+    },
+    {
+     "n": 7,
+     "text": "Heungbu gently picks up the little bird. \"Do not worry, little one,\" he says. He ties a soft cloth around its leg. His wife makes a warm bed of cotton in a basket. Every day, the kids bring the swallow tiny bugs.",
+     "art": "흥부(같은 모습)가 두 손에 작은 제비를 들고 다리에 부드러운 천을 감는다. 아내(같은 모습)가 솜을 깐 바구니를 준비하고, 아이들이 지켜본다."
+    },
+    {
+     "n": 8,
+     "text": "Slowly, the little leg gets strong again. One morning, the swallow flies up to the roof! It sings a happy song and circles over Heungbu's head. In autumn, all the swallows fly away to the warm south. \"Goodbye, little friend!\" call the kids.",
+     "art": "가을 하늘, 제비 떼가 남쪽으로 날아간다. 마당의 흥부와 아이들(같은 모습)이 손을 흔든다. 다리가 나은 작은 제비가 맨 뒤에서 흥부 머리 위를 한 바퀴 돈다."
+    },
+    {
+     "n": 9,
+     "text": "Winter passes, and spring returns. One day, a swallow lands on Heungbu's gate. It is the same little swallow, with a tiny mark on its leg! It drops a seed into Heungbu's hand. Then it flies up to its old nest and sings.",
+     "art": "봄, 초가집 사립문 위에 다리에 작은 자국이 있는 제비가 앉아 있다. 흥부(같은 모습)가 내민 손바닥 위에 씨앗 하나가 떨어진다."
+    },
+    {
+     "n": 10,
+     "text": "Heungbu plants the seed beside his house. It grows and grows, and climbs up onto the roof. By autumn, there are three huge gourds on the grass roof. Each gourd is as big as a cow!",
+     "art": "가을, 초가지붕 위에 덩굴이 뒤덮여 있고 소만큼 커다란 흰 박 세 개가 얹혀 있다. 흥부와 아내(같은 모습)가 놀라서 올려다본다."
+    },
+    {
+     "n": 11,
+     "text": "Heungbu and his wife pull down the first gourd. Slowly, slowly, they cut it open. Pop! Rice pours out like a white river. There is enough rice for the whole village!",
+     "art": "마당에서 흥부와 아내(같은 모습)가 큰 박을 반으로 가르자 흰 쌀이 강물처럼 쏟아져 마당 가득 쌓인다. 아이들이 쌀 더미 옆에서 손뼉을 친다."
+    },
+    {
+     "n": 12,
+     "text": "Slowly, slowly, they cut open the second gourd. Pop! Out come warm coats, soft blankets and new shoes. There is a jacket for every child in the family. The kids laugh and try on the clothes.",
+     "art": "두 번째 박에서 따뜻한 외투, 부드러운 이불, 새 신발이 쏟아져 나온다. 아이들이 새 저고리를 입어 보며 웃는다. 흥부와 아내(같은 모습)."
+    },
+    {
+     "n": 13,
+     "text": "Slowly, slowly, they cut open the third gourd. Pop! Out come wood, bricks, tools and a long, strong rope. \"Now we can build a real house,\" says Heungbu. Neighbours come to help, and soon a fine new house stands by the road.",
+     "art": "세 번째 박에서 나무, 벽돌, 연장, 긴 밧줄이 나온다. 이웃들이 함께 새 기와집을 짓고, 길가에 새 집이 완성되어 서 있다. 흥부(같은 모습)가 웃는다."
+    },
+    {
+     "n": 14,
+     "text": "Heungbu shares his rice with every family in the village. He gives coats to the old people and shoes to the kids. News of the magic gourds travels fast from village to village.",
+     "art": "흥부(같은 모습)가 마을 사람들에게 쌀자루를 나눠 주고, 할머니·할아버지에게 외투를, 아이들에게 새 신발을 건넨다."
+    },
+    {
+     "n": 15,
+     "text": "Soon Nolbu hears the story too. He shouts, \"Rice and coats and bricks? I want gourds like that!\" He runs out and looks up at his own roof. There is no nest, and there is no swallow.",
+     "art": "높은 대문 기와집 마당에서 놀부(같은 모습)가 두 팔을 번쩍 들고 소리치다가 자기 집 처마를 올려다본다. 처마 밑에는 둥지도 제비도 없다."
+    },
+    {
+     "n": 16,
+     "text": "Nolbu waits under his roof for a swallow. At last, one young swallow lands near his gate. It is not hurt at all, but Nolbu picks it up. He wraps a big cloth around its strong, healthy leg. Then he lets it go. The swallow flies away with a grumpy look.",
+     "art": "기와집 처마 밑에서 놀부(같은 모습)가 멀쩡한 제비의 다리에 커다란 천을 둘둘 감는다. 천을 감은 제비가 뾰로통한 얼굴로 날아간다."
+    },
+    {
+     "n": 17,
+     "text": "Next spring, the swallow drops a seed at Nolbu's gate. Nolbu plants it, and three huge gourds grow on his roof. \"Slowly, slowly,\" he says, and he cuts open the first gourd. Pop! Out jumps a crowd of noisy frogs! They hop all over his clean floor.",
+     "art": "놀부(같은 모습)가 큰 박을 가르자 시끄러운 개구리 떼가 튀어나와 깨끗한 마루 위를 온통 뛰어다닌다. 놀부가 깜짝 놀라 뒤로 넘어질 듯하다. 지붕에 박 두 개가 더 있다."
+    },
+    {
+     "n": 18,
+     "text": "Pop! The second gourd is full of mud. It covers Nolbu from head to toe. Pop! The third gourd is full of buzzing bees! Nolbu runs out the gate with frogs and bees behind.",
+     "art": "진흙을 머리부터 발끝까지 뒤집어쓴 놀부(같은 모습)가 대문 밖으로 달려 나가고, 뒤로 개구리와 벌 떼가 따라간다. 길가의 마을 사람들이 웃는다."
+    },
+    {
+     "n": 19,
+     "text": "Covered in mud, Nolbu knocks on Heungbu's new door. \"Brother, I am sorry,\" he says. \"I was not kind to you.\" Heungbu laughs and gives his big brother a hug. \"Come in, Brother. There is rice for everybody here.\"",
+     "art": "새 기와집 문 앞에서 진흙투성이 놀부(같은 모습)가 머리를 숙이고, 흥부(같은 모습)가 웃으며 형을 꼭 안아 준다."
+    },
+    {
+     "n": 20,
+     "text": "That night, the whole village laughs and sings at the new house. Then the two brothers eat supper at one long table. Nolbu even helps wash the bowls. Under the new roof, the little swallow builds its nest again. And this time, both brothers watch it together.",
+     "art": "밤, 새 집 안의 긴 상에 흥부 가족과 씻은 얼굴의 놀부(같은 모습)가 함께 앉아 밥을 먹는다. 놀부가 그릇을 씻는다. 처마 밑 둥지에 다리에 작은 자국이 있는 제비가 있고, 두 형제가 함께 올려다본다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "박에서 따뜻한 외투와 새 신발이 나온 그림은 어느 것인가요?",
+    "choices": [
+     10,
+     11,
+     16
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 11,
+     "basis": "text",
+     "quote": "Out come warm coats, soft blankets and new shoes."
+    }
+   }
+  }
+ ]
+}

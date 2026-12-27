@@ -1,0 +1,792 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-after-read-r33",
+  "at": "2026-12-27T20:01:38.128Z",
+  "kind": "ai_draft",
+  "items": [
+    {
+      "bookId": "8e2a74dc-ee58-4709-a5cd-e81b97e38da8",
+      "title": "The Day the Vegetables Came to School",
+      "pages_seen": 13,
+      "themes": [
+        "food",
+        "school_play"
+      ],
+      "picture_q": {
+        "page": 5,
+        "en": "What color is the carrot?",
+        "ko": "당근은 무슨 색이에요?",
+        "look_for_ko": "가방을 든 채소들 가운데 웃고 있는 당근의 색"
+      },
+      "retell": {
+        "frame_en": "First, Raju saw ___ going to school. Then ___ joined the parade. At the end, Raju woke up from a ___.",
+        "frame_ko": "처음에 라주는 학교에 가는 ___을 봤어요. 그다음 ___도 행렬에 함께했어요. 끝에 라주는 ___에서 깨어났어요.",
+        "hint_words": [
+          "vegetables",
+          "parade",
+          "school",
+          "dream",
+          "mother"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "2ec1e781-a6be-458a-9615-25f330039358",
+      "title": "The Girl Who Could Not Stop Laughing",
+      "pages_seen": 21,
+      "themes": [
+        "feelings",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 15,
+        "en": "What color is the dog's collar?",
+        "ko": "개의 목걸이는 무슨 색이에요?",
+        "look_for_ko": "웃고 있는 동물들 가운데 오른쪽 개의 목걸이 색"
+      },
+      "retell": {
+        "frame_en": "T. Sundari could not stop ___. Her brother told her that laughing is ___. At the end, she laughed at the ___.",
+        "frame_ko": "순다리는 ___을 멈출 수 없었어요. 오빠는 웃음이 ___이라고 말해 주었어요. 끝에 순다리는 ___ 때문에 웃었어요.",
+        "hint_words": [
+          "laughing",
+          "brother",
+          "normal",
+          "health",
+          "bonda"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+      "title": "The Grand Patch Up",
+      "pages_seen": 15,
+      "themes": [
+        "family_friends",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 13,
+        "en": "What is going over the big bridge?",
+        "ko": "큰 다리 위로 무엇이 지나가요?",
+        "look_for_ko": "두 친구가 올려다보는 높은 다리 위의 기차"
+      },
+      "retell": {
+        "frame_en": "First, Josana left and did not walk with ___. Then Mary built a ___ with bamboo poles. At the end, the two ___ wanted to build a ___.",
+        "frame_ko": "처음에 조사나는 화가 나서 ___와 함께 걷지 않았어요. 그다음 메리는 대나무 막대로 ___를 만들었어요. 끝에 두 ___는 ___를 만들고 싶어 했어요.",
+        "hint_words": [
+          "Mary",
+          "bridge",
+          "bamboo",
+          "friends",
+          "train"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "4fb6682d-4d36-4a5f-8c90-70985ace3665",
+      "title": "The Hare & the Tortoise (Again!)",
+      "pages_seen": 12,
+      "themes": [
+        "folk_tale",
+        "animals"
+      ],
+      "picture_q": {
+        "page": 9,
+        "en": "Who is on the tortoise's back in the river?",
+        "ko": "강에서 거북 등 위에 누가 있어요?",
+        "look_for_ko": "강을 헤엄치는 거북 등에 올라탄 토끼"
+      },
+      "retell": {
+        "frame_en": "First, the king sent the ___ and the tortoise to another kingdom. Then the hare carried the tortoise over the ___. At the end, the tortoise carried the hare across the ___.",
+        "frame_ko": "처음에 왕은 ___와 거북을 다른 나라로 보냈어요. 그다음 토끼가 ___ 길에서 거북을 업었어요. 끝에 거북이 토끼를 태우고 ___을 건넜어요.",
+        "hint_words": [
+          "hare",
+          "king",
+          "thorns",
+          "rivers",
+          "together"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "4b200f47-8aa1-493a-af10-f2a8d793c79c",
+      "title": "The Magic Letter",
+      "pages_seen": 15,
+      "themes": [
+        "family_friends",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 12,
+        "en": "What color is the bench?",
+        "ko": "벤치는 무슨 색이에요?",
+        "look_for_ko": "나무 아래에서 두 친구가 안고 있는 벤치의 색"
+      },
+      "retell": {
+        "frame_en": "First, Ijas got a blank ___ from Vikram. Then he held it near a ___ and words came. At the end, he found Vikram at the ___.",
+        "frame_ko": "처음에 이자스는 비크람에게서 빈 ___를 받았어요. 그다음 그것을 ___ 가까이 대자 글자가 나타났어요. 끝에 이자스는 ___에서 비크람을 만났어요.",
+        "hint_words": [
+          "letter",
+          "candle",
+          "paper",
+          "bench",
+          "biryani"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "bd2bb788-c1fc-47cc-a94d-259153ba068b",
+      "title": "The Magical Glasses",
+      "pages_seen": 13,
+      "themes": [
+        "animals",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 4,
+        "en": "What color is the orangutan?",
+        "ko": "오랑우탄은 무슨 색이에요?",
+        "look_for_ko": "나뭇가지에서 아기를 안고 열매를 먹는 오랑우탄의 털 색"
+      },
+      "retell": {
+        "frame_en": "First, Mirium made a picture of a ___ in the snow. Then the children saw many ___ through the magic glasses. At the end, each animal went to its own ___.",
+        "frame_ko": "처음에 미리움은 눈 속 ___ 그림을 만들었어요. 그다음 아이들은 마법 안경으로 여러 ___을 보았어요. 끝에 동물마다 자기 ___으로 돌아갔어요.",
+        "hint_words": [
+          "tiger",
+          "animals",
+          "glasses",
+          "home",
+          "kiwi"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "0d3ab38b-f4cd-4854-a44a-56b68c296f3b",
+      "title": "The Moon and the Cap",
+      "pages_seen": 11,
+      "themes": [
+        "family_friends",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 1,
+        "en": "What shape are Chintu's fancy glasses?",
+        "ko": "친투의 멋진 안경은 무슨 모양이에요?",
+        "look_for_ko": "왼쪽 아이가 쓴 안경의 모양(별)"
+      },
+      "retell": {
+        "frame_en": "First, the ___ blew my blue cap away. Then the ___ tried on my cap. At the end, Mother gave me a new red ___.",
+        "frame_ko": "처음에 ___이 내 파란 모자를 날려 버렸어요. 그다음 ___이 내 모자를 써 보았어요. 끝에 엄마가 새 빨간 ___를 주었어요.",
+        "hint_words": [
+          "wind",
+          "moon",
+          "cap",
+          "tree",
+          "smiled"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "52e4a5cb-f0b2-4b8a-a8aa-d75f44c9b8ef",
+      "title": "The Night the Moon Went Missing",
+      "pages_seen": 21,
+      "themes": [
+        "nature",
+        "animals"
+      ],
+      "picture_q": {
+        "page": 17,
+        "en": "What is in the sky now?",
+        "ko": "이제 하늘에 무엇이 있어요?",
+        "look_for_ko": "바닷가에서 손을 흔드는 마이샤 위 하늘에 돌아온 웃는 달"
+      },
+      "retell": {
+        "frame_en": "First, Maisha and Uchli saw that the ___ was missing. Then the plankton and the ___ gave them light in the sea. At the end, they found the moon under a ___.",
+        "frame_ko": "처음에 마이샤와 우츨리는 ___이 사라진 것을 알았어요. 그다음 플랑크톤과 ___가 바닷속을 밝혀 주었어요. 끝에 그들은 ___ 밑에서 달을 찾았어요.",
+        "hint_words": [
+          "moon",
+          "plankton",
+          "squid",
+          "rock",
+          "light"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+      "title": "The Storybook Princess",
+      "pages_seen": 22,
+      "themes": [
+        "family_friends",
+        "folk_tale"
+      ],
+      "picture_q": {
+        "page": 4,
+        "en": "What bird is at the jar?",
+        "ko": "항아리 옆에 있는 새는 무엇이에요?",
+        "look_for_ko": "책 속 그림에서 항아리에 조약돌을 넣는 검은 까마귀"
+      },
+      "retell": {
+        "frame_en": "First, Chomnan asked his dad many ___. Then a ___ came out of the book. At the end, Chomnan read a ___ to the princess and to his dad.",
+        "frame_ko": "처음에 촘난은 아빠에게 ___을 많이 했어요. 그다음 책에서 ___가 나왔어요. 끝에 촘난은 공주와 아빠에게 ___를 들려주었어요.",
+        "hint_words": [
+          "questions",
+          "princess",
+          "story",
+          "book",
+          "father"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "57f2d686-1594-43cc-afe1-9ddd902d62a9",
+      "title": "The Tree",
+      "pages_seen": 10,
+      "themes": [
+        "nature",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What color are the flowers on the tree?",
+        "ko": "나무에 핀 꽃은 무슨 색이에요?",
+        "look_for_ko": "초록 잎 사이에 핀 꽃의 색(연보라)"
+      },
+      "retell": {
+        "frame_en": "First, the tree has ___ in the soil. Then leaves, ___ and fruits grow. At the end, a ___ is inside the fruit.",
+        "frame_ko": "처음에 나무는 흙 속에 ___가 있어요. 그다음 잎, ___, 열매가 자라요. 끝에 열매 안에 ___가 있어요.",
+        "hint_words": [
+          "roots",
+          "trunk",
+          "flowers",
+          "fruits",
+          "seed"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "0dbd25b2-1b28-4f7a-8149-7ee655de1a30",
+      "title": "Thembi and the Singing Tree",
+      "pages_seen": 23,
+      "themes": [
+        "family_friends",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 21,
+        "en": "How many birds are singing in the tree?",
+        "ko": "나무에서 노래하는 새는 몇 마리예요?",
+        "look_for_ko": "빨간 안경을 쓴 템비 위 나뭇가지에 앉은 새 세 마리"
+      },
+      "retell": {
+        "frame_en": "First, Thembi sat alone under the big ___. Then Gogo took her to the ___ and she got new ___. At the end, she could play ball with ___.",
+        "frame_ko": "처음에 템비는 큰 ___ 아래 혼자 앉아 있었어요. 그다음 할머니가 템비를 ___에 데려가 새 ___을 맞췄어요. 끝에 템비는 ___와 공놀이를 할 수 있었어요.",
+        "hint_words": [
+          "tree",
+          "clinic",
+          "glasses",
+          "Bongani",
+          "ball"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "c30e21db-b9ee-4e45-935b-8cabd703118f",
+      "title": "Unni's Wish",
+      "pages_seen": 16,
+      "themes": [
+        "home_town",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 11,
+        "en": "What is hanging above Unni's family?",
+        "ko": "우니 가족 위에 무엇이 매달려 있어요?",
+        "look_for_ko": "주황빛 방 천장에 매달려 빛나는 전구"
+      },
+      "retell": {
+        "frame_en": "First, Unni saw a ___ at school and a fridge at the shop. Then his teacher told him about ___. At the end, his house got ___ and the room lit up.",
+        "frame_ko": "처음에 우니는 학교에서 ___를, 가게에서 냉장고를 보았어요. 그다음 선생님이 ___에 대해 알려 주었어요. 끝에 우니네 집에 ___가 들어와 방이 환해졌어요.",
+        "hint_words": [
+          "fan",
+          "electricity",
+          "fridge",
+          "switch",
+          "forest"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "9c2a5650-e605-45dc-bf2a-ca84b0d17732",
+      "title": "We Are All Animals",
+      "pages_seen": 28,
+      "themes": [
+        "animals",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 3,
+        "en": "What color is the big elephant?",
+        "ko": "큰 코끼리는 무슨 색이에요?",
+        "look_for_ko": "물가에서 아이들 뒤에 앉아 있는 큰 코끼리의 색(분홍)"
+      },
+      "retell": {
+        "frame_en": "First, the girl said, \"I am a ___ and I know everything!\" Then the animals showed their teeth, claws and ___. At the end, they all said, \"We are all ___.\"",
+        "frame_ko": "처음에 소녀는 \"나는 ___이고 다 알아!\"라고 했어요. 그다음 동물들이 이빨, 발톱, ___를 보여 주었어요. 끝에 모두가 \"우리는 모두 ___이야\"라고 말했어요.",
+        "hint_words": [
+          "human",
+          "teeth",
+          "tails",
+          "claws",
+          "animals"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "97722ec6-3c7f-41b3-a5d8-11c6d2e54c92",
+      "title": "What Does The Firefly Have?",
+      "pages_seen": 11,
+      "themes": [
+        "feelings",
+        "animals"
+      ],
+      "picture_q": {
+        "page": 5,
+        "en": "How many bees are flying?",
+        "ko": "날고 있는 벌은 몇 마리예요?",
+        "look_for_ko": "꽃 위로 꿀단지를 들고 날아가는 벌 세 마리"
+      },
+      "retell": {
+        "frame_en": "First, the ___ thought everyone was more beautiful. Then she flew to the ___. At the end, she saw that she can ___.",
+        "frame_ko": "처음에 ___는 모두가 자기보다 예쁘다고 생각했어요. 그다음 ___로 날아갔어요. 끝에 자기가 ___ 수 있다는 것을 알았어요.",
+        "hint_words": [
+          "firefly",
+          "river",
+          "glows",
+          "night",
+          "stars"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+      "title": "What If?",
+      "pages_seen": 10,
+      "themes": [
+        "feelings",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 2,
+        "en": "What color is the little bird?",
+        "ko": "작은 새는 무슨 색이에요?",
+        "look_for_ko": "나무를 감은 긴 목 위에 앉은 작은 새의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "First, Shyam was ___ when he got up. Then he began to brush and thought, \"What ___?\" At the end, ___ shouted that he would be late.",
+        "frame_ko": "처음에 샴은 일어날 때 ___했어요. 그다음 이를 닦으며 \"___?\" 하고 생각했어요. 끝에 ___가 늦겠다고 소리쳤어요.",
+        "hint_words": [
+          "sleepy",
+          "if",
+          "Amma",
+          "brush",
+          "school"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "97746e60-ec7d-4432-bd2f-080452c288b9",
+      "title": "Where is Gogo?",
+      "pages_seen": 7,
+      "themes": [
+        "animals",
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 5,
+        "en": "What is Gogo eating?",
+        "ko": "고고는 무엇을 먹고 있어요?",
+        "look_for_ko": "가게 안에서 고릴라가 들고 먹는 노란 바나나"
+      },
+      "retell": {
+        "frame_en": "First, ___ was not in his cage. Then Toto looked in the jungle and the ___. At the end, the dog helped and Toto found Gogo in the ___.",
+        "frame_ko": "처음에 ___가 우리에 없었어요. 그다음 토토는 숲과 ___을 찾아봤어요. 끝에 개가 도와주어 토토는 ___에서 고고를 찾았어요.",
+        "hint_words": [
+          "Gogo",
+          "river",
+          "store",
+          "bananas",
+          "dog"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "0f2cb445-8c45-4846-92c6-f22910917e0d",
+      "title": "Why Can't We Glow Like Fireflies?",
+      "pages_seen": 13,
+      "themes": [
+        "stem",
+        "animals"
+      ],
+      "picture_q": {
+        "page": 11,
+        "en": "What are the children holding?",
+        "ko": "아이들은 손에 무엇을 들고 있어요?",
+        "look_for_ko": "어둠 속 두 아이가 하나씩 든 손전등(빛)"
+      },
+      "retell": {
+        "frame_en": "Fireflies ___ in the dark. Grown up fireflies use their light to call their ___. Young fireflies glow to chase ___ away.",
+        "frame_ko": "반딧불이는 어둠 속에서 ___해요. 다 자란 반딧불이는 빛으로 ___를 불러요. 어린 반딧불이는 ___를 쫓으려고 빛을 내요.",
+        "hint_words": [
+          "glow",
+          "mates",
+          "predators",
+          "light",
+          "beetles"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "df514a71-9a30-4d25-be06-91000b96c385",
+      "title": "Abike\\'s day",
+      "pages_seen": 11,
+      "themes": [
+        "stem",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 4,
+        "en": "How many buckets are the women carrying?",
+        "ko": "여자들이 머리에 인 양동이는 몇 개예요?",
+        "look_for_ko": "우물 옆 길을 걸어오는 사람들 머리 위의 양동이 세 개"
+      },
+      "retell": {
+        "frame_en": "First, Abike looked at the shapes on her ___. Then she got lost and fell asleep under a ___. At the end, a small blue ___ helped her get home.",
+        "frame_ko": "처음에 아비케는 자기 ___의 모양을 살펴봤어요. 그다음 길을 잃고 ___ 아래에서 잠들었어요. 끝에 작은 파란 ___가 집에 가도록 도와주었어요.",
+        "hint_words": [
+          "mat",
+          "tree",
+          "bird",
+          "path",
+          "grandmother"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "93dfbdba-83aa-4034-b100-35b09eed6494",
+      "title": "Animal Hide-and-Seek",
+      "pages_seen": 16,
+      "themes": [
+        "animals",
+        "school_play"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What is on Hedgehog?",
+        "ko": "고슴도치 몸에 무엇이 붙어 있어요?",
+        "look_for_ko": "오른쪽 고슴도치가 몸에 덮은 분홍 꽃들"
+      },
+      "retell": {
+        "frame_en": "First, ___ had to be the seeker. Then she found the animals one by one, but not ___. At the end, she found him on her ___.",
+        "frame_ko": "처음에 ___가 술래가 되었어요. 그다음 동물들을 하나씩 찾았지만 ___는 못 찾았어요. 끝에 자기 ___ 위에서 그를 찾았어요.",
+        "hint_words": [
+          "Rhino",
+          "Gecko",
+          "horn",
+          "lake",
+          "hide"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "a09fa07e-c136-4fff-a419-0ab444ce4e53",
+      "title": "Ann interviews AI",
+      "pages_seen": 12,
+      "themes": [
+        "stem",
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 2,
+        "en": "What color is Ann's chair?",
+        "ko": "앤의 의자는 무슨 색이에요?",
+        "look_for_ko": "노트북 옆에 앉은 진행자 앤의 의자 색(연두)"
+      },
+      "retell": {
+        "frame_en": "First, Ann asked AI many ___. Then AI said it can ___ from information made by humans. At the end, AI said it does not have ___.",
+        "frame_ko": "처음에 앤은 AI에게 ___을 많이 했어요. 그다음 AI는 사람이 만든 정보로 ___할 수 있다고 했어요. 끝에 AI는 자기에게 ___이 없다고 했어요.",
+        "hint_words": [
+          "questions",
+          "learn",
+          "feelings",
+          "tool",
+          "computer"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "a2bb5922-c51e-4909-a68a-5aa3571433da",
+      "title": "Devi and Bonda",
+      "pages_seen": 18,
+      "themes": [
+        "family_friends",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 14,
+        "en": "What shapes are around Bonda?",
+        "ko": "본다 둘레에 어떤 모양들이 있어요?",
+        "look_for_ko": "팔을 두른 로봇 본다 주위의 분홍 하트들"
+      },
+      "retell": {
+        "frame_en": "First, Bonda the ___ built towers for Devi. Then Bonda felt many feelings and got a ___. At the end, Devi and Bonda ___ each other.",
+        "frame_ko": "처음에 ___ 본다는 데비를 위해 탑을 쌓았어요. 그다음 본다는 여러 마음을 느끼다가 ___이 났어요. 끝에 데비와 본다는 서로 ___어요.",
+        "hint_words": [
+          "robot",
+          "fever",
+          "hug",
+          "friend",
+          "feelings"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "8ae9af8f-0299-4af5-a55f-5759c70f2710",
+      "title": "Gul in Space",
+      "pages_seen": 17,
+      "themes": [
+        "stem",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 2,
+        "en": "Who is in the rocket with Gul?",
+        "ko": "굴과 함께 로켓에 탄 것은 누구예요?",
+        "look_for_ko": "별 사이를 나는 로켓 창문 안, 굴 옆의 흰 고양이"
+      },
+      "retell": {
+        "frame_en": "First, Gul went up in a ___ with her cat. Then she lived on the Space ___ and her food went floating. At the end, she went on a space ___ on her birthday.",
+        "frame_ko": "처음에 굴은 고양이와 함께 ___을 타고 올라갔어요. 그다음 우주 ___에서 지냈고 음식이 둥둥 떠다녔어요. 끝에 생일날 우주 ___를 했어요.",
+        "hint_words": [
+          "rocket",
+          "Station",
+          "walk",
+          "cat",
+          "birthday"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "cc836a33-e9ea-473c-a232-9a65862c4126",
+      "title": "I Will Help You",
+      "pages_seen": 16,
+      "themes": [
+        "family_friends",
+        "animals"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What color is Gogo's head scarf?",
+        "ko": "할머니(고고)의 머릿수건은 무슨 색이에요?",
+        "look_for_ko": "지팡이를 든 할머니가 머리에 두른 수건의 색(초록)"
+      },
+      "retell": {
+        "frame_en": "First, Lungile helped Mama ___ get home. Then Lungile lost the ___ for bread. At the end, Mama Heron found the coins in the ___.",
+        "frame_ko": "처음에 룽길레는 엄마 ___가 집에 가도록 도와주었어요. 그다음 룽길레는 빵 살 ___을 잃어버렸어요. 끝에 엄마 왜가리가 ___에서 동전을 찾아 주었어요.",
+        "hint_words": [
+          "Heron",
+          "money",
+          "water",
+          "help",
+          "bread"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "c2eb2622-6516-47f5-902d-07c219ae96b7",
+      "title": "Let's fly!",
+      "pages_seen": 8,
+      "themes": [
+        "vehicles",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What color is the big airplane?",
+        "ko": "큰 비행기는 무슨 색이에요?",
+        "look_for_ko": "활주로에서 떠오르는 큰 비행기의 색(파랑과 노랑)"
+      },
+      "retell": {
+        "frame_en": "First, I saw an ___ fly past the window. Then I read books about ___ at the library. At the end, I imagined I was the ___.",
+        "frame_ko": "처음에 나는 창밖으로 ___이 날아가는 것을 봤어요. 그다음 도서관에서 ___ 책을 읽었어요. 끝에 내가 ___이라고 상상했어요.",
+        "hint_words": [
+          "eagle",
+          "airplanes",
+          "pilot",
+          "wings",
+          "fly"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+      "title": "Little mouse with fur",
+      "pages_seen": 12,
+      "themes": [
+        "animals",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 0,
+        "en": "What color is the house?",
+        "ko": "집은 무슨 색이에요?",
+        "look_for_ko": "울타리 위 생쥐가 바라보는 집의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "First, the little ___ chewed the computer cable. Then the computer mouse showed a ___ and wood on the screen. At the end, a barking ___ on the screen made the cat run away.",
+        "frame_ko": "처음에 작은 ___는 컴퓨터 선을 갉았어요. 그다음 컴퓨터 마우스는 화면에 ___와 나무를 보여 주었어요. 끝에 화면 속 짖는 ___ 때문에 고양이가 달아났어요.",
+        "hint_words": [
+          "mouse",
+          "cake",
+          "dog",
+          "cat",
+          "computer"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "6c3687fb-67cb-4760-99bf-0bb9bea36959",
+      "title": "Lost in the Internet",
+      "pages_seen": 15,
+      "themes": [
+        "stem",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 1,
+        "en": "What animal is with Kunal?",
+        "ko": "쿤알 옆에 있는 동물은 무엇이에요?",
+        "look_for_ko": "화면 속으로 빨려 들어가는 쿤알 위의 작은 개"
+      },
+      "retell": {
+        "frame_en": "First, Kunal watched ___ and was pulled into the Internet. Then TCP Aunty showed him how ___ travel. At the end, he went back ___ to Mummy.",
+        "frame_ko": "처음에 쿤알은 ___을 보다가 인터넷 속으로 빨려 들어갔어요. 그다음 TCP 이모가 ___이 어떻게 다니는지 보여 주었어요. 끝에 쿤알은 엄마가 있는 ___으로 돌아갔어요.",
+        "hint_words": [
+          "videos",
+          "trains",
+          "home",
+          "data",
+          "address"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "38155502-537b-4a7f-89fa-56e63a849363",
+      "title": "Mother Nature's Bad Hair Day",
+      "pages_seen": 22,
+      "themes": [
+        "nature",
+        "folk_tale"
+      ],
+      "picture_q": {
+        "page": 16,
+        "en": "What is Maya holding?",
+        "ko": "마야는 무엇을 들고 있어요?",
+        "look_for_ko": "안경 쓴 마야가 바구니 위에 든 초록 새집"
+      },
+      "retell": {
+        "frame_en": "First, ___ made nests in the queen's hair. Then many creatures brought her a ___. At the end, the children gave her ___ and she was happy.",
+        "frame_ko": "처음에 ___이 여왕의 머리에 둥지를 지었어요. 그다음 여러 생물들이 여왕에게 ___을 가져왔어요. 끝에 아이들이 ___을 주었고 여왕은 기뻐했어요.",
+        "hint_words": [
+          "birds",
+          "crown",
+          "birdhouse",
+          "children",
+          "hair"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "b9a594ec-a0de-44da-9d8c-5a5a6f176c6e",
+      "title": "Mr Mkhize\\'s quarters",
+      "pages_seen": 16,
+      "themes": [
+        "home_town",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 4,
+        "en": "What color is the bench?",
+        "ko": "벤치는 무슨 색이에요?",
+        "look_for_ko": "나무 아래 조드와가 앉은 벤치의 색(초록)"
+      },
+      "retell": {
+        "frame_en": "First, Mr Mkhize cut five ___ from a loaf. Then Zodwa saw that her kota was not a ___. At the end, Mr Mkhize promised to add more chips and ___.",
+        "frame_ko": "처음에 음키제 아저씨는 빵 한 덩이를 다섯 ___으로 잘랐어요. 그다음 조드와는 자기 코타가 ___가 아니라는 것을 알았어요. 끝에 음키제 아저씨는 감자튀김과 ___를 더 넣겠다고 약속했어요.",
+        "hint_words": [
+          "kotas",
+          "quarter",
+          "atchar",
+          "bread",
+          "shop"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    }
+  ]
+}

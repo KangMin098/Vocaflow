@@ -1,0 +1,3498 @@
+{
+ "made": "2026-12-28 34차(06:15 조율 1·2)",
+ "rule": "own-books-check-r34.mjs · 판정 _OWN_BOOKS_JUDGE_R34_PROMPT.md(Claude 한 번 · 고친 것만 다시 판정)",
+ "summary": {
+  "books": 24,
+  "stage4": 12,
+  "cast": 12,
+  "check_ok": 24,
+  "fixes_applied": 54,
+  "fixes_skipped": [],
+  "fix_failed": [],
+  "verdict": {
+   "pass": 24
+  },
+  "byTheme": {
+   "nature": 5,
+   "feelings": 2,
+   "school_play": 3,
+   "family_friends": 2,
+   "vehicles": 3,
+   "food": 2,
+   "home_town": 2,
+   "stem": 2,
+   "folk_tale": 3
+  },
+  "words": {
+   "own-cast-pip": 84,
+   "own-cast-tug": 79,
+   "own-cast-fen": 75,
+   "own-cast-zig": 78,
+   "own-cast-bix": 179,
+   "own-cast-rok": 165,
+   "own-cast-kol": 156,
+   "own-cast-jot": 156,
+   "own-cast-ren": 400,
+   "own-cast-lum": 374,
+   "own-cast-vox": 357,
+   "own-cast-wim": 351,
+   "own4-a-1": 814,
+   "own4-a-2": 758,
+   "own4-a-3": 766,
+   "own4-b-1": 809,
+   "own4-b-2": 797,
+   "own4-b-3": 807,
+   "own4-c-1": 815,
+   "own4-c-2": 800,
+   "own4-c-3": 787,
+   "own4-d-1": 809,
+   "own4-d-2": 794,
+   "own4-d-3": 817
+  }
+ },
+ "books": [
+  {
+   "id": "own-cast-pip",
+   "kind": "cast",
+   "who": "pip",
+   "theme": "nature",
+   "title": "Pip and the Bird Song",
+   "title_ko": "핍과 새 노래",
+   "summary_ko": "아침에 작은 새를 본 핍이 먼저 다가가 노래를 따라 부르다 숲 깊이 들어갑니다.\n집이 멀어지자 가슴의 나침반을 보고 남쪽으로 걸어 집에 돌아와, 저녁에 새 노래를 부르며 잠듭니다.",
+   "premeet": [
+    "compass"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Pip wakes up in bed.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 아침 햇살이 드는 작은 방, 침대에서 막 일어나 두 팔을 뻗는 핍. 졸린 듯 웃는 얼굴."
+    },
+    {
+     "n": 2,
+     "text": "Pip sees a small bird in a tree.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 창밖 나무 가지에 앉은 작은 새를 발견하고 눈이 동그래진 핍. 창가에 바짝 붙어 있다."
+    },
+    {
+     "n": 3,
+     "text": "Pip walks to the tree and looks up.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 나무 아래로 다가가 고개를 한껏 젖히고 가지 위 작은 새를 들여다보는 핍. 궁금한 표정."
+    },
+    {
+     "n": 4,
+     "text": "The bird sings a song. Pip sings with it.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 가지 위에서 노래하는 작은 새, 그 아래에서 입을 동그랗게 열고 따라 부르는 핍. 음표 같은 작은 소리 표시."
+    },
+    {
+     "n": 5,
+     "text": "The bird flies far. Pip goes to the forest.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 작은 새가 멀리 숲 쪽으로 날아가고, 핍이 그 뒤를 따라 숲길로 걸어 들어간다."
+    },
+    {
+     "n": 6,
+     "text": "The forest is big and dark. Home is far.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 키 큰 나무가 빽빽한 어둑한 숲 가운데 멈춰 선 핍. 고개를 갸웃하며 두리번거린다. 새는 보이지 않는다."
+    },
+    {
+     "n": 7,
+     "text": "Pip looks at the compass. The compass shows the way south.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 노란 웃옷 가슴의 나침반을 두 손으로 들고 들여다보는 핍. 나침반 바늘이 남쪽 길을 가리킨다."
+    },
+    {
+     "n": 8,
+     "text": "Home is south! Pip walks south.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 환하게 웃으며 숲길을 씩씩하게 걸어 나오는 핍. 숲 끝에 작은 집이 보인다."
+    },
+    {
+     "n": 9,
+     "text": "In the evening, Pip sings the bird song.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 저녁, 침대 위에 앉아 창밖 달을 보며 입을 열고 노래하는 핍. 창가 나무에 작은 새가 앉아 있다."
+    },
+    {
+     "n": 10,
+     "text": "Pip sleeps. The bird sleeps in the tree.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 침대에서 이불을 덮고 눈을 감은 핍. 창밖 나무 가지에서 작은 새도 잠든다. 달과 별."
+    }
+   ],
+   "question": {
+    "prompt_ko": "핍이 나침반을 들여다본 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     6,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Pip looks at the compass."
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 1,
+    "pages": 10,
+    "words": 84,
+    "known_ratio": 0.865,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 3,
+     "fit": 5
+    },
+    "why": "궁금해 다가가고 소리를 따라 하는 됨됨이·나침반 쓰임이 잘 보이나, 잠자리 인사 \"Good evening\" 이 틀린 영어다(목록에 night 없음 → 문장 바꿈).",
+    "notes": [
+     "시트(pip-stages.jpg) 1단계 모습 — 깃 아가미·줄무늬 모자 위 조개·노란 웃옷 가슴 나침반·말린 꼬리 모두 글·그림 요청과 맞는다.",
+     "7~8쪽: 핍이 집이 남쪽임을 어떻게 아는지 앞에서 깔지 않았다. 6~8살 책이라 허용하되, 다음 판에서 1~2쪽에 'Home is south of the forest' 류 복선을 두면 풀림이 더 단단해진다.",
+     "6쪽 'big and dark' 숲 — 겁은 짧고 바로 풀려 허용."
+    ],
+    "fixes_applied": 1
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "'Good evening' 이 빠지고 노래하며 잠드는 끝으로 바뀌어 영어 문제가 없어졌고, 궁금해 다가가기·소리 따라 하기·나침반 쓰임이 그대로 산다.",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-tug",
+   "kind": "cast",
+   "who": "tug",
+   "theme": "feelings",
+   "title": "Brave Tug",
+   "title_ko": "씩씩한 터그",
+   "summary_ko": "아침부터 뛰는 터그가 핍과 함께 높은 언덕에 가서 먼저 올라갑니다.\n바람에 날아간 빨간 깃털을 나무에 올라 되찾고 핍을 불러, 저녁엔 깃털과 함께 잠듭니다.",
+   "premeet": [
+    "feather"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Tug wakes up and jumps.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 아침, 침대에서 일어나자마자 두 팔을 들고 크게 뛰어오르는 터그. 신난 얼굴."
+    },
+    {
+     "n": 2,
+     "text": "A red feather is on Tug's head.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 거울 앞에 서서 머리 위 빨간 깃털을 손으로 살짝 만지며 웃는 터그."
+    },
+    {
+     "n": 3,
+     "text": "Tug and Pip walk to a big hill.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이) · 친구 Pip(시트 pip-stages.jpg). 둘이 나란히 걸어 큰 언덕 아래에 도착한다. 언덕 위에 큰 바위들."
+    },
+    {
+     "n": 4,
+     "text": "The hill is tall. The rocks are big.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이) · 친구 Pip(시트 pip-stages.jpg). 높은 언덕과 큰 바위를 올려다보는 둘. 핍은 고개를 갸웃, 터그는 굵은 눈썹을 올리고 씩 웃는다."
+    },
+    {
+     "n": 5,
+     "text": "Tug says, \"I can climb first!\"",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 가슴을 펴고 한 손을 번쩍 든 터그. 뒤에 친구 Pip(시트 pip-stages.jpg)이 보고 있다."
+    },
+    {
+     "n": 6,
+     "text": "Tug jumps up the rocks to the top.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 큰 바위에서 바위로 크게 뛰어 언덕 꼭대기로 올라가는 터그."
+    },
+    {
+     "n": 7,
+     "text": "The wind takes Tug's feather! It is in a tall tree.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 언덕 위에서 바람이 불어 빨간 깃털이 날아가 키 큰 나무 가지에 걸린다. 깜짝 놀라 입을 동그랗게 연 터그."
+    },
+    {
+     "n": 8,
+     "text": "Tug is brave. Tug climbs the tree.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 키 큰 나무 줄기를 두 손으로 잡고 씩씩하게 오르는 터그. 가지 끝에 빨간 깃털."
+    },
+    {
+     "n": 9,
+     "text": "Tug holds the feather and says, \"Come, Pip!\"",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 나무 가지에서 빨간 깃털을 손에 쥐고 아래를 향해 손짓하는 터그. 아래에서 친구 Pip(시트 pip-stages.jpg)이 웃으며 올려다본다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Tug sleeps with the feather.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 저녁, 침대에서 잠든 터그. 머리 위 빨간 깃털. 창밖에 달."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바람이 터그의 깃털을 가져간 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     6,
+     9
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "The wind takes Tug's feather!"
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 1,
+    "pages": 10,
+    "words": 79,
+    "known_ratio": 0.79,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 3,
+     "fit": 5
+    },
+    "why": "먼저 해 보는 씩씩함과 깃털 쓰임이 행동으로 보이나, 5·9쪽 말이 따옴표 없이 섞여 누가 하는 말인지 흐리다.",
+    "notes": [
+     "시트(cast-tug.jpg)의 말린 뿔·빨간 깃털·굵은 눈썹·크림 주둥이와 맞다.",
+     "8쪽 높은 나무 오르기 — 그림책 수준에서 허용. 9쪽 'Come up, Pip!' 은 위험 권유로 읽힐 소지가 작게 있으나 따뜻한 끝맺음이라 유지."
+    ],
+    "fixes_applied": 2
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "5·9쪽 말에 따옴표가 붙어 말한 이가 분명해졌고, 'Come, Pip!' 으로 위험 권유 결도 줄었다.",
+    "scores": {
+     "story": 4,
+     "english": 5,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-fen",
+   "kind": "cast",
+   "who": "fen",
+   "theme": "nature",
+   "title": "Fen and the Dry Garden",
+   "title_ko": "펜과 마른 꽃밭",
+   "summary_ko": "펜이 아침 꽃밭에서 꽃들이 말라 있는 것을 가만히 보고, 호수 물을 컵에 떠 옵니다.\n빨리 걷다 물이 쏟아지자 천천히 걸어 꽃과 떡잎에 물을 주고, 저녁에 따뜻한 풀밭에서 잠듭니다.",
+   "premeet": [
+    "sprout"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Fen sits in the garden.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 아침 햇살 속 작은 꽃밭 가에 조용히 앉은 펜."
+    },
+    {
+     "n": 2,
+     "text": "A small green sprout is on Fen's head.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 가까이 본 펜의 얼굴. 정수리의 떡잎 두 장이 햇빛에 반짝인다. 반쯤 감은 차분한 눈."
+    },
+    {
+     "n": 3,
+     "text": "The flowers in the garden are dry.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 고개 숙인 꽃들과 마른 흙. 펜이 꽃 하나를 가만히 내려다본다."
+    },
+    {
+     "n": 4,
+     "text": "Fen stands and looks. Fen is quiet.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 꽃밭 가운데 가만히 서서 주위를 천천히 둘러보는 펜. 멀리 호수가 보인다."
+    },
+    {
+     "n": 5,
+     "text": "Fen sees the lake. The water is clean and cold.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 맑은 호숫가에 다다라 물을 조용히 들여다보는 펜."
+    },
+    {
+     "n": 6,
+     "text": "Fen fills a cup with water.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 호숫가에 쪼그려 앉아 작은 컵에 물을 조심스럽게 담는 펜."
+    },
+    {
+     "n": 7,
+     "text": "Fen walks fast. The water falls!",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 컵을 들고 빨리 걷다가 물이 컵 밖으로 튀어 떨어진다. 펜의 눈이 살짝 커진다."
+    },
+    {
+     "n": 8,
+     "text": "Fen stops. Fen walks slow, slow, slow.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 두 손으로 컵을 받쳐 들고 아주 작은 걸음으로 천천히 걷는 펜. 차분한 얼굴."
+    },
+    {
+     "n": 9,
+     "text": "Fen waters the flowers and the sprout.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 꽃밭에서 꽃에 물을 조금씩 붓는 펜. 정수리의 떡잎에도 물방울이 맺혀 있다."
+    },
+    {
+     "n": 10,
+     "text": "It is evening. Fen sleeps in the soft grass.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 저녁, 고개를 든 꽃들 옆 부드러운 풀밭에 웅크려 잠든 펜. 하늘에 달과 별."
+    }
+   ],
+   "question": {
+    "prompt_ko": "펜이 컵에 물을 담은 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     5,
+     9
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Fen fills a cup with water."
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 1,
+    "pages": 10,
+    "words": 75,
+    "known_ratio": 0.825,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "pass",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "먼저 가만히 보고 작게 움직이는 됨됨이가 막힘(물 쏟음)→풀림(천천히)으로 이어지는 좋은 책이다.",
+    "notes": [
+     "8쪽 'walks slow, slow, slow' 는 구어체 부사다. slowly 가 목록(isl3)에 없어 리듬 반복으로 허용.",
+     "9쪽 머리의 떡잎에도 물을 주는 장면이 지닌 것(sprout)을 자연스럽게 쓴다. 시트(cast-fen.jpg)와 맞다.",
+     "요약의 '따뜻한 풀밭' 과 글 'soft grass' 가 조금 다르다(요약만 고치면 됨)."
+    ],
+    "fixes_applied": 0
+   },
+   "rejudge": null,
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-zig",
+   "kind": "cast",
+   "who": "zig",
+   "theme": "school_play",
+   "title": "Zig and the Paper Boat",
+   "title_ko": "지그와 종이배",
+   "summary_ko": "지그와 펜이 종이배를 만들어 호수에 띄우지만, 바람이 없어 배가 가만히 있습니다.\n지그가 모래 위에서 춤추며 빙글 돌자 바람개비가 돌고 바람이 배를 밀어 주고, 지그는 「나는 바람이야!」 하고 장난칩니다.",
+   "premeet": [
+    "pinwheel"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Zig dances and turns.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 아침, 방 한가운데서 두 팔을 벌리고 빙글 도는 지그. 신난 얼굴."
+    },
+    {
+     "n": 2,
+     "text": "A pinwheel is on Zig's head.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 정수리의 바람개비가 크게 보이는 지그의 얼굴. 크고 동그란 눈이 위를 본다."
+    },
+    {
+     "n": 3,
+     "text": "Zig and Fen make a paper boat.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀) · 친구 Fen(시트 cast-fen.jpg). 둘이 탁자에 앉아 종이를 접어 작은 종이배를 만든다."
+    },
+    {
+     "n": 4,
+     "text": "They walk to the lake. The boat is ready.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀) · 친구 Fen(시트 cast-fen.jpg). 종이배를 들고 호숫가로 걸어가는 둘."
+    },
+    {
+     "n": 5,
+     "text": "The boat stays in one place. The water is quiet.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 잔잔한 호수 위에 가만히 떠 있는 종이배. 호숫가에서 바라보는 지그."
+    },
+    {
+     "n": 6,
+     "text": "Zig waits. The pinwheel is quiet.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 모래 위에 앉아 턱을 괴고 기다리는 지그. 바람개비도 멈춰 있다."
+    },
+    {
+     "n": 7,
+     "text": "Zig dances on the sand. The pinwheel turns!",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 모래 위에서 빙글 돌며 춤추는 지그. 정수리의 바람개비가 돌기 시작한다."
+    },
+    {
+     "n": 8,
+     "text": "The wind pushes the boat. Go, boat, go!",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀) · 친구 Fen(시트 cast-fen.jpg). 바람에 종이배가 호수 위로 미끄러져 간다. 지그는 손을 흔들고 펜은 조용히 웃는다."
+    },
+    {
+     "n": 9,
+     "text": "Zig turns and says, \"I am the wind!\"",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 한쪽 발로 빙글 돌며 장난스럽게 웃는 지그. 옆에서 친구 Fen(시트 cast-fen.jpg)이 미소 짓는다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Zig sleeps. The wind is quiet.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 저녁, 침대에서 꼬리를 말고 잠든 지그. 정수리의 바람개비는 멈춰 있다. 창밖에 달."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바람개비가 돌기 시작한 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     6,
+     9
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "The pinwheel turns!"
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 1,
+    "pages": 10,
+    "words": 78,
+    "known_ratio": 0.855,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 3,
+     "fit": 4
+    },
+    "why": "빙글 돌고 농담으로 끝내는 됨됨이가 잘 보이나, 따옴표 없는 말·'Good evening, wind'·10쪽 그림(바람개비 돔·종이배)이 질문과 글에 어긋난다.",
+    "notes": [
+     "시트(cast-zig.jpg) 고리 등딱지·바람개비·동그란 눈·뾰족한 귀와 맞다.",
+     "7→8쪽: 춤이 바람을 만든 것처럼 읽힐 수 있으나 9쪽 'I am the wind!' 농담이 받아 주므로 허용(사실 오류로 보지 않음).",
+     "질문(바람개비가 '돌기 시작한' 그림 = 7쪽)의 보기 10쪽 그림이 '바람개비가 살짝 돈다' 여서 답이 흔들린다 → 그림 요청을 고친다.",
+     "10쪽 '창가에 종이배' 는 8쪽에서 배가 떠나간 뒤라 글에 없는 사건(되찾음)을 더한다 → 뺀다."
+    ],
+    "fixes_applied": 3
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "따옴표·'Good evening, wind' 가 고쳐지고 10쪽 그림에서 바람개비가 멈추고 종이배가 빠져 질문 답(7쪽)이 하나로 정해진다.",
+    "scores": {
+     "story": 4,
+     "english": 5,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-bix",
+   "kind": "cast",
+   "who": "bix",
+   "theme": "nature",
+   "title": "Bix and the White Stone",
+   "title_ko": "Bix 와 하얀 돌",
+   "summary_ko": "궁금한 것이 많은 맥 Bix 는 돋보기로 벌을 들여다보고, 고글을 쓰고 깊은 호수 바닥까지 헤엄쳐 내려가요.\n바닥에서 찾은 하얀 돌을 Pip 과 함께 들여다보니 작은 별 무늬가 있었어요.",
+   "premeet": [
+    "goggles"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "Bix wakes up in the morning. The sun is warm and bright. His goggles sit on his head.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로 — 긴 주둥이 · 이마에 올린 고글 · 옅은 볼 무늬 · 크림색 테 귀). 아침 햇살이 드는 방 침대에서 막 일어나 기지개를 켜는 Bix, 고글은 이마 위, 허리에 돋보기. 창밖에 밝은 해."
+    },
+    {
+     "n": 2,
+     "text": "Bix walks to the garden. His long nose touches a red flower. A small bee is on the flower.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 꽃밭에서 몸을 기울여 긴 주둥이를 빨간 꽃에 갖다 대고 킁킁 냄새 맡는 Bix. 꽃잎 위에 작은 노란 벌 한 마리."
+    },
+    {
+     "n": 3,
+     "text": "Bix looks at the bee with his glass. The bee is big in the glass! Bix smiles a big smile.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 허리에서 꺼낸 돋보기를 벌에 대고 들여다보는 Bix, 돋보기 안의 벌이 크게 보인다. 다른 손으로 벌을 가리키며 활짝 웃는 얼굴."
+    },
+    {
+     "n": 4,
+     "text": "Bix walks to the lake. His friend Pip is at the lake. Pip looks at the water.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 친구 Pip(시트 pip-stages.jpg 닻 그대로). 맑은 호숫가에 나란히 선 둘, Pip 이 물을 가리키고 Bix 가 그쪽으로 몸을 기울인다."
+    },
+    {
+     "n": 5,
+     "text": "The water is deep and dark. Bix wants to see the bottom. Bix asks, \"Is there a fish down there?\"",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 Pip(시트 pip-stages.jpg). 호숫가 가장자리에 쪼그려 앉아 짙은 물속을 궁금한 얼굴로 들여다보는 Bix. 물은 깊고 어둡다."
+    },
+    {
+     "n": 6,
+     "text": "Bix's goggles cover his eyes. He jumps in the water. He swims down and down.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 고글을 이마에서 눈으로 내려 쓰고 호수로 뛰어드는 Bix, 물방울이 튄다. 물속으로 내려가는 모습."
+    },
+    {
+     "n": 7,
+     "text": "Bix sees small fish in a line. At the bottom there is a white stone.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로, 고글을 눈에 씀). 물속에서 한 줄로 헤엄치는 작은 물고기들을 가리키는 Bix. 모래 바닥에 둥근 하얀 돌 하나."
+    },
+    {
+     "n": 8,
+     "text": "The stone is white and pretty. Bix brings it up to Pip.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 Pip(시트 pip-stages.jpg). 물 위로 올라와 둥근 하얀 돌을 두 손으로 Pip 에게 내미는 Bix, 젖은 털에서 물방울이 떨어진다. Pip 이 반가워한다."
+    },
+    {
+     "n": 9,
+     "text": "Bix and Pip look at the stone with the glass. There is a small star on it! Bix and Pip smile.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로)와 Pip(시트 pip-stages.jpg). 호숫가 풀밭에 머리를 맞대고 앉아 돋보기로 하얀 돌을 함께 들여다보는 둘. 돌 위에 작은 별 무늬, 둘 다 웃는다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Bix sees the moon and stars. The white stone is on his desk. Bix goes to bed and sleeps.",
+     "art": "주인공 Bix(시트 cast-bix.jpg 닻 그대로). 저녁 창가에서 달과 별을 올려다보는 Bix, 책상 위에 별 무늬 하얀 돌. 곁의 침대가 포근하다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "하얀 돌은 어느 그림에서 찾았나요?",
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "At the bottom there is a white stone."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 2,
+    "pages": 10,
+    "words": 179,
+    "known_ratio": 0.88,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "킁킁·들여다봄·가리킴 됨됨이와 고글·돋보기가 모두 쓰이나, 질문 보기 10쪽에도 하얀 돌이 나와 '어느 그림' 답이 흔들린다.",
+    "notes": [
+     "시트(cast-bix.jpg) 긴 주둥이·이마 고글·볼 무늬·크림 테 귀·허리 돋보기와 맞다.",
+     "3·9쪽 'glass' 는 돋보기 뜻이지만 컵으로 오해될 수 있다(magnifying 은 목록 밖). 그림이 돋보기를 분명히 보이므로 허용.",
+     "5~6쪽 '깊고 어두운 물에 혼자 뛰어들기' 는 아이가 따라 할 소지가 작게 있다. 맥은 헤엄을 잘 치는 동물이고 고글을 쓰므로 유지하되, 다음 판에서 Pip(물에 사는 아홀로틀)과 함께 들어가게 하면 더 낫다.",
+     "4쪽에서 Pip 이 물을 보며 등장하는데 막힘('바닥이 궁금하다')이 약간 얕다 — 허용."
+    ],
+    "fixes_applied": 1
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "질문 보기가 2·4·7쪽으로 바뀌어 하얀 돌을 찾은 쪽이 7쪽 하나로 정해진다.",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-rok",
+   "kind": "cast",
+   "who": "rok",
+   "theme": "family_friends",
+   "title": "Rok Climbs First",
+   "title_ko": "Rok 이 먼저 올라요",
+   "summary_ko": "씩씩한 오소리 Rok 은 Tug, Kol 과 산에 오르다 높은 바위 벽을 만나요. 먼저 올라가 밧줄을 잡고 친구들을 불러요.\n어두워진 저녁, 헬멧 등불로 집에 가는 길을 비추고 포근하게 잠들어요.",
+   "premeet": [
+    "lamp",
+    "rope"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "Rok wakes up in the morning. His yellow helmet is on his head. There is a lamp on his helmet.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로 — 흰 줄과 검은 줄 얼굴 · 등불 달린 노란 헬멧 · 가슴에 감은 밧줄 · 등의 작은 청록 깃발). 아침 방에서 노란 헬멧을 쓰고 씩 웃는 Rok, 헬멧 앞의 등불."
+    },
+    {
+     "n": 2,
+     "text": "Rok and his friends go on a hike. Tug and Kol come with Rok.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로)과 친구 Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 집 앞에서 모인 셋, Rok 이 앞장서 가슴의 밧줄을 고쳐 멘다."
+    },
+    {
+     "n": 3,
+     "text": "They walk up the green hill. Rok walks first and sings a song.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 초록 언덕길을 오르는 셋, 맨 앞의 Rok 이 입을 벌려 노래하며 걷는다. 등의 청록 깃발이 흔들린다."
+    },
+    {
+     "n": 4,
+     "text": "There is a big rock wall on the hill. The wall is tall. Tug looks up.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 언덕 끝에 높은 바위 벽, Tug 이 고개를 젖혀 올려다본다. Rok 은 벽을 보며 주먹을 쥔다."
+    },
+    {
+     "n": 5,
+     "text": "Rok is brave. He climbs the wall first. At the top, he holds his rope.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로). 바위 벽을 먼저 타고 올라간 Rok, 벽 위에 서서 가슴에 감았던 밧줄을 풀어 두 손으로 단단히 잡는다."
+    },
+    {
+     "n": 6,
+     "text": "Rok calls his friends. \"Come up! Hold the rope!\"",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로)과 아래의 Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 벽 위에서 한 손을 크게 흔들며 부르는 Rok, 밧줄이 아래로 늘어져 있다."
+    },
+    {
+     "n": 7,
+     "text": "Tug holds the rope and climbs. Kol climbs slow and quiet. Rok holds the rope with his strong arms.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 밧줄을 잡고 오르는 Tug, 그 아래 천천히 오르는 Kol. 위에서 Rok 이 두 팔로 밧줄을 꽉 잡는다."
+    },
+    {
+     "n": 8,
+     "text": "At the top, they see the sea and sky. They eat sandwiches and apples. The three friends are glad.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 언덕 꼭대기에 나란히 앉아 샌드위치와 사과를 먹는 셋, 멀리 파란 바다와 하늘."
+    },
+    {
+     "n": 9,
+     "text": "In the evening, the road down is dark. Rok turns on his lamp. The lamp is bright on the road.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로), Tug(시트 cast-tug.jpg), Kol(시트 cast-kol.jpg). 저녁의 어두운 내리막길, Rok 의 헬멧 등불이 켜져 길을 환하게 비춘다. 앞장선 Rok 뒤로 두 친구."
+    },
+    {
+     "n": 10,
+     "text": "Rok and his friends walk home. Rok eats a warm dinner. His helmet is on the chair, and Rok sleeps.",
+     "art": "주인공 Rok(시트 cast-rok.jpg 닻 그대로). 따뜻한 저녁을 먹은 뒤 침대에서 잠든 Rok, 의자 위에 노란 헬멧과 감아 둔 밧줄."
+    }
+   ],
+   "question": {
+    "prompt_ko": "Rok 이 밧줄을 잡은 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     4,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "At the top, he holds his rope."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 2,
+    "pages": 10,
+    "words": 165,
+    "known_ratio": 0.857,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "먼저 오르고 손 흔들어 부르는 됨됨이, 밧줄·헬멧 등불 쓰임이 좋으나 hill 로 오른 곳이 8쪽에서 갑자기 mountain 이 된다.",
+    "notes": [
+     "시트(cast-rok.jpg) 흰·검은 줄 얼굴·등불 노란 헬멧·가슴 밧줄·등 청록 깃발과 맞다. 깃발(flag)은 글에 없지만 그림 닻으로만 나와 문제없다.",
+     "7쪽 'Kol climbs slow and quiet' 은 구어체(slowly·quietly 가 목록 밖) — 허용.",
+     "바위 벽을 맨몸으로 먼저 오르고 친구를 밧줄로 받치는 장면은 그림책 수준에서 허용."
+    ],
+    "fixes_applied": 2
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "8쪽이 'At the top' 으로 바뀌어 hill 이 끝까지 이어지고, 먼저 오르기·밧줄·헬멧 등불 쓰임이 그대로 산다.",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-kol",
+   "kind": "cast",
+   "who": "kol",
+   "theme": "nature",
+   "title": "Kol and the Map",
+   "title_ko": "Kol 과 지도",
+   "summary_ko": "차분한 카멜레온 Kol 은 Bix 와 숲을 걸으며 큰 나무, 강, 빨간 바위를 공책에 지도로 그려요.\n오후에 길이 헷갈리자 가만히 앉아 공책을 펴고, 지도를 따라 함께 집에 돌아와요.",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "text": "Kol wakes up in the morning. He sits at his window. Kol is quiet.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로 — 높이 쓸어 올린 청록 볏 · 고리 진 반쯤 감은 눈 · 둥글게 만 꼬리 · 술 달린 망토와 공책). 아침 창가에 가만히 앉아 바깥을 보는 Kol, 꼬리를 둥글게 말았다."
+    },
+    {
+     "n": 2,
+     "text": "Kol's notebook and pen are on his belt. Kol walks to the forest with Bix.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 친구 Bix(시트 cast-bix.jpg). 허리띠에 공책과 펜을 단 Kol 이 Bix 와 숲길 어귀로 걸어간다."
+    },
+    {
+     "n": 3,
+     "text": "Bix runs to a big tree. Kol stops and looks.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 큰 나무로 달려가는 Bix, 그 뒤에 멈춰 서서 가만히 주위를 지켜보는 Kol."
+    },
+    {
+     "n": 4,
+     "text": "Kol sees a tree, a river, and a red rock. He draws a map in his notebook.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로). 큰 나무 · 강 · 빨간 바위가 보이는 숲에서 공책을 펴고 펜으로 작은 지도를 그리는 Kol. 공책에 나무·강·바위 그림."
+    },
+    {
+     "n": 5,
+     "text": "In the afternoon, the trees look the same. Bix looks here and there. \"Is home this way or that way?\"",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 오후의 숲, 비슷한 나무들 사이에서 Bix 가 이쪽저쪽을 가리키며 고개를 갸웃한다."
+    },
+    {
+     "n": 6,
+     "text": "Kol stops. He sits on a stone. He opens his notebook and looks at his map.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로). 둥근 돌에 차분히 앉아 공책을 펴고 지도를 들여다보는 Kol, 반쯤 감은 눈. 옆에서 Bix(시트 cast-bix.jpg)가 몸을 기울여 같이 본다."
+    },
+    {
+     "n": 7,
+     "text": "\"Here are the river and the red rock,\" Kol says. \"Home is this way.\"",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 공책의 지도를 손가락으로 짚은 뒤 한쪽 길을 조용히 가리키는 Kol."
+    },
+    {
+     "n": 8,
+     "text": "They walk to the river and the red rock. Bix sees the big tree. There is home!",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 강과 빨간 바위를 지나 걷는 둘, 저 앞에 큰 나무와 집이 보이고 Bix 가 반가워 가리킨다."
+    },
+    {
+     "n": 9,
+     "text": "Bix smiles at Kol. \"Your notebook is a good map!\" Kol smiles a small smile.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로)과 Bix(시트 cast-bix.jpg). 집 앞에서 활짝 웃는 Bix, 공책을 든 Kol 이 작게 미소 짓는다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Kol writes in his notebook. \"A good day in the forest with Bix.\" Kol sleeps.",
+     "art": "주인공 Kol(시트 cast-kol.jpg 닻 그대로). 저녁 책상 등 아래서 공책에 글을 적는 Kol, 술 달린 망토는 의자에 걸어 두었다. 그 옆 침대에서 꼬리를 말고 잠든 모습."
+    }
+   ],
+   "question": {
+    "prompt_ko": "Kol 이 지도를 그린 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     3,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "He draws a map in his notebook."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 2,
+    "pages": 10,
+    "words": 156,
+    "known_ratio": 0.881,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "지켜본 뒤 적는 됨됨이가 지도로 길을 찾는 풀림이 되는 좋은 책이나, 7쪽 'Here is the river and the red rock' 은 주어가 둘이라 are 여야 한다.",
+    "notes": [
+     "시트(cast-kol.jpg) 청록 볏·반쯤 감은 고리 눈·만 꼬리·술 망토·허리 공책 주머니와 펜이 글·그림과 맞다.",
+     "premeet 가 비어 있다 — notebook·map 이 이미 아는 낱말이면 문제없음."
+    ],
+    "fixes_applied": 1
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "7쪽이 'Here are the river and the red rock' 으로 고쳐져 문법 문제가 없고, 지켜본 뒤 적는 됨됨이가 풀림이 된다.",
+    "scores": {
+     "story": 5,
+     "english": 5,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-jot",
+   "kind": "cast",
+   "who": "jot",
+   "theme": "school_play",
+   "title": "Jot Is the Wind",
+   "title_ko": "Jot 은 바람이에요",
+   "summary_ko": "장난꾸러기 하늘다람쥐 Jot 은 언덕에서 Zig 와 연을 날리려 해요. 바람이 조용해 연이 떨어지자 「내가 바람이야!」 하고 달려요.\n뛰고 돌다 풀밭에 우습게 넘어지고, 진짜 바람이 오자 연이 구름까지 날아올라요.",
+   "premeet": [
+    "kite"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "Jot wakes up in the morning. He jumps on his bed, one, two, three!",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로 — 등에 멘 연 · 크게 말린 꼬리 · 털 술 귀 · 빨강·흰 줄 머리띠). 아침 침대 위에서 하나 둘 셋 통통 뛰는 Jot, 커다란 꼬리가 출렁인다."
+    },
+    {
+     "n": 2,
+     "text": "Jot's kite is blue and yellow. His big tail is soft. Jot turns and turns.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 등에 청록·노랑 연을 메고 방 한가운데서 빙글빙글 도는 Jot, 말린 꼬리가 따라 돈다."
+    },
+    {
+     "n": 3,
+     "text": "Jot runs to the big green hill. His friend Zig is on the hill. Zig smiles at Jot.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 친구 Zig(시트 cast-zig.jpg). 초록 언덕으로 달려가는 Jot, 언덕 위에서 Zig 가 기다린다."
+    },
+    {
+     "n": 4,
+     "text": "Jot says, \"Fly, kite!\" But the wind is quiet. The kite falls down on the grass.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 Zig(시트 cast-zig.jpg). 연을 높이 던졌지만 바람이 없어 풀밭에 툭 떨어진 연, Jot 이 볼을 부풀린다."
+    },
+    {
+     "n": 5,
+     "text": "Jot thinks. He smiles a big smile. \"I am the wind!\"",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 턱을 괴고 생각하다가 장난스럽게 활짝 웃으며 두 팔을 벌리는 Jot. 옆에서 Zig(시트 cast-zig.jpg)가 바라본다."
+    },
+    {
+     "n": 6,
+     "text": "Jot runs fast up the hill. He holds the kite line. The kite goes up and up!",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 연줄을 잡고 언덕 위로 신나게 달리는 Jot, 뒤에서 연이 점점 떠오른다."
+    },
+    {
+     "n": 7,
+     "text": "Jot jumps and turns in the sky. He falls on his soft tail in the grass.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 공중에서 한 바퀴 돌고 커다란 꼬리를 깔고 풀밭에 엉덩방아로 우습게 내려앉은 Jot, 머리띠가 비뚤어졌다."
+    },
+    {
+     "n": 8,
+     "text": "Zig turns and falls in the grass. The two friends smile at the sky.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 Zig(시트 cast-zig.jpg). Jot 을 따라 빙글 돌다 풀밭에 굴러 누운 Zig, 둘이 나란히 누워 하늘을 보고 웃는다."
+    },
+    {
+     "n": 9,
+     "text": "The wind comes. The kite flies up to the clouds. Jot and Zig run with it.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로)과 Zig(시트 cast-zig.jpg). 바람이 불어 청록·노랑 연이 구름까지 날아오르고, 연줄을 잡은 Jot 과 Zig 가 함께 달린다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Jot jumps in bed. He says, \"I am a kite!\" Jot sleeps with a big smile.",
+     "art": "주인공 Jot(시트 cast-jot.jpg 닻 그대로). 저녁 침대로 두 팔 벌려 폴짝 뛰어드는 Jot, 벽에 연이 걸려 있다. 활짝 웃는 얼굴로 잠든다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "연이 구름까지 날아오른 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     3,
+     8
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 8,
+     "basis": "text",
+     "quote": "The kite flies up to the clouds."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 2,
+    "pages": 10,
+    "words": 156,
+    "known_ratio": 0.85,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "pass",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "달리고 뛰고 우습게 내려앉는 됨됨이, 등의 연이 막힘·풀림의 중심이 되고 끝이 따뜻하다.",
+    "notes": [
+     "시트(cast-jot.jpg) 등의 청록·노랑 연·큰 말린 꼬리·털 술 귀·줄 머리띠와 맞다(글 'blue and yellow' 는 청록 연을 아이 말로 부른 것이라 허용).",
+     "6쪽에서 달려서 이미 연이 'up and up' 오른 뒤 9쪽에 진짜 바람으로 다시 오른다 — 7쪽에서 넘어질 때 연이 내려왔다는 말이 없어 흐름이 조금 비지만, 그림으로 메울 수 있어 허용.",
+     "7쪽 'jumps and turns in the sky' 는 과장이지만 하늘다람쥐 장난으로 읽힌다."
+    ],
+    "fixes_applied": 0
+   },
+   "rejudge": null,
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-ren",
+   "kind": "cast",
+   "who": "ren",
+   "theme": "feelings",
+   "title": "Ren and the Quiet Story",
+   "title_ko": "Ren 과 조용한 이야기",
+   "summary_ko": "눈표범 Ren 은 바닷가에 가만히 앉아 본 것을 이야기책에 적는다.\n밤에 친구들이 시끄러워 아무도 듣지 않자, Ren 은 소리치지 않고 온몸으로 이야기를 들려준다.",
+   "premeet": [
+    "cape"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning on the island. Ren opens one eye. The sun is up, and the sky is blue. Ren sits up slowly and smiles.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로 — 장미 무늬 반점 · 이마 띠의 별 · 청록 아몬드 눈 · 세 마디 고리 꼬리). 섬의 작은 집 침대에서 한쪽 눈만 뜨고 천천히 일어나 앉아 미소 짓는다. 창밖에 해와 파란 하늘."
+    },
+    {
+     "n": 2,
+     "text": "Ren puts on a red shirt with little gold stars. Ren puts on a blue cape too. A red story bag hangs on the belt. There is a gold star on the bag.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로). 금별 무늬 빨간 웃옷을 입고 남색 망토를 두른다. 청록 허리띠에 금별 달린 빨간 이야기책 주머니가 걸려 있고, 주머니를 차분히 바로잡는다."
+    },
+    {
+     "n": 3,
+     "text": "Inside the bag is a little story book. At night, Ren will tell a story to all the friends. Ren wants a new story. But what is the new story?",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로). 허리의 작은 빨간 주머니에서 작은 이야기책을 반쯤 꺼내 들고, 턱에 손을 대고 생각하는 얼굴(think). 집 앞 아침 길."
+    },
+    {
+     "n": 4,
+     "text": "Ren walks slowly to the beach. Ren does not run or jump. Ren stops and looks at the sea for a long time. The water is quiet and blue.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로). 망토를 늘어뜨리고 모래 길을 천천히 걷다가 멈춰 서서 고요한 파란 바다를 오래 바라본다. 꼬리가 느슨하게 늘어져 있다."
+    },
+    {
+     "n": 5,
+     "text": "A little fish jumps out of the water. A white bird flies above the waves. A small boat goes across the sea. Ren sits on a warm rock and watches.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로). 따뜻한 바위에 가만히 앉아 바라본다. 바다에서 작은 물고기가 뛰어오르고, 흰 새가 물결 위를 날고, 작은 배가 바다를 건너간다."
+    },
+    {
+     "n": 6,
+     "text": "Ren takes the book out of the red bag. Ren opens it and writes. Ren writes about the fish, the bird and the boat. Page by page, the story grows.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로). 바위 위에서 빨간 주머니의 이야기책을 펴고 차분히 적는다. 책 쪽에 물고기 · 흰 새 · 작은 배의 작은 그림이 보인다."
+    },
+    {
+     "n": 7,
+     "text": "In the afternoon, Lum and Wim come to the beach. “Ren, what is in your book?” asks Lum. “You will see at night,” says Ren.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 책을 살짝 덮고 속삭이는 얼굴(whisper). 오후 바닷가에 Lum(시트 cast-lum.jpg)과 Wim(시트 cast-wim.jpg)이 다가와 책을 궁금하게 들여다본다."
+    },
+    {
+     "n": 8,
+     "text": "In the evening, all the friends sit by a big fire. Pip, Tug, Fen and Zig are there. Bix, Rok, Kol and Jot are there. Lum, Vox and Wim are there too.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 모닥불 곁에 선다. 저녁 바닷가 큰 불 둘레에 Pip(pip-stages.jpg) · Tug · Fen · Zig · Bix · Rok · Kol · Jot · Lum · Vox · Wim(각 시트 cast-<이름>.jpg)이 둘러앉아 있다. 지닌 것은 그리지 않는다(Lum · Vox · Wim 제외)."
+    },
+    {
+     "n": 9,
+     "text": "Ren stands up, but the friends talk and laugh. It is very noisy, and nobody listens to Ren. Ren does not say a thing. Ren waits and stays quiet.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 불 앞에 곧게 서서 조용히 기다리는 얼굴(calm). 둘레의 친구들은 서로 이야기하고 웃느라 Ren 을 보지 않는다."
+    },
+    {
+     "n": 10,
+     "text": "Ren holds up both arms slowly, like big wings. The blue cape opens in the wind. One friend looks, and two friends look. Now all the friends look at Ren.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 두 팔을 날개처럼 천천히 들어 올리고, 남색 별 망토가 바람에 펼쳐진다. 친구들이 하나둘 고개를 돌려 Ren 을 본다."
+    },
+    {
+     "n": 11,
+     "text": "It is very quiet now. Ren tells the new story with arms, legs and tail. Ren's arms go up and down like the waves. Ren's long tail jumps like the little fish.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 온몸으로 이야기한다. 두 팔이 물결처럼 오르내리고, 세 마디 고리 꼬리가 뛰어오르는 물고기처럼 튀어 오른다. 친구들은 조용히 바라본다."
+    },
+    {
+     "n": 12,
+     "text": "Ren walks slowly across the sand like the small boat. Ren's hands fly like the white bird. Ren tells it all in a soft voice.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 모래 위를 작은 배처럼 천천히 미끄러지듯 걷고, 두 손을 흰 새처럼 펄럭인다. 부드럽게 말하는 얼굴. 모닥불 빛."
+    },
+    {
+     "n": 13,
+     "text": "The story comes to an end, and the friends clap and laugh. “Again, Ren, again!” says Wim. Ren smiles a small, happy smile.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 작고 행복하게 미소 짓는다(smile). 친구들이 손뼉 치며 웃고, Wim(시트 cast-wim.jpg)이 두 팔을 들고 한 번 더를 외친다."
+    },
+    {
+     "n": 14,
+     "text": "Late at night, Ren goes home. Ren puts the book back in the red story bag. Ren lies in bed and closes both eyes. Good night, Ren.",
+     "art": "주인공 Ren(시트 cast-ren.jpg 닻 그대로)이 밤의 집 침대에 누워 두 눈을 감는다(sleepy). 머리맡에 이야기책이 든 금별 빨간 주머니와 개어 둔 남색 망토. 창밖에 별."
+    }
+   ],
+   "question": {
+    "prompt_ko": "Ren 이 따뜻한 바위에 앉아 물고기와 새와 배를 바라본 것은 어느 그림이었나요?",
+    "choices": [
+     4,
+     1,
+     7
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Ren sits on a warm rock and watches."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 3,
+    "pages": 14,
+    "words": 400,
+    "known_ratio": 0.874,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 4
+    },
+    "why": "차분히 보고 적고 온몸으로 들려주는 하루가 됨됨이·지닌 것을 잘 보이나, 시트의 주머니는 허리에 다는 작은 것이라 '큰 이야기책'이 맞지 않고, 주머니는 늘 차고 있어 질문 답이 그림으로 하나로 정해지지 않는다.",
+    "notes": [
+     "9쪽 아무도 듣지 않는 장면은 짧고 곧 풀려 괜찮다.",
+     "8쪽 열한 친구 이름 나열은 길지만 6~8살 대상 아님(셋째 무리)이라 허용.",
+     "art 의 망토 색 '남색'·'금별 빨간 주머니'·청록 허리띠는 시트와 맞다."
+    ],
+    "fixes_applied": 3
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "이야기책이 'little story book' 으로 허리 주머니와 맞고, 질문이 바위에 앉아 바라본 5쪽으로 바뀌어 답이 하나로 정해진다.",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-lum",
+   "kind": "cast",
+   "who": "lum",
+   "theme": "nature",
+   "title": "Lum and the Dark Cave",
+   "title_ko": "Lum 과 깜깜한 동굴",
+   "summary_ko": "궁금한 것이 많은 나방 Lum 은 개구리와 벌에게 묻고 언덕의 깜깜한 동굴을 들여다본다.\n작은 등불로 길을 비춰 길 잃은 생쥐를 집까지 데려다주고, 저녁에 친구들에게 이야기한다.",
+   "premeet": [
+    "lantern"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning in the forest. Lum opens the wings and looks around. On the orange wings, there are two big eyes. Lum likes to ask about every new thing.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로 — 깃털 더듬이 둘 · 주황 날개의 청록 눈알 무늬 · 북슬북슬한 크림색 목털 · 작은 등불). 아침 숲에서 날개를 활짝 펴고 두리번거린다. 눈알 무늬가 잘 보이게."
+    },
+    {
+     "n": 2,
+     "text": "Lum picks up a little lantern. The lantern is gold, with a small light inside. Lum carries it every day and asks, “What will I find today?”",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 작은 금빛 등불을 집어 들고, 안의 작은 불빛을 들여다보며 궁금한 얼굴(oh)로 묻는다."
+    },
+    {
+     "n": 3,
+     "text": "Lum walks down the path to the river. A frog sits on a green stone. Lum goes closer and asks, “Why are you so green?” The frog just jumps into the water.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 등불을 든 채 강가 초록 돌 위의 개구리에게 몸을 기울여 다가가 묻는다. 개구리가 물로 뛰어드는 순간."
+    },
+    {
+     "n": 4,
+     "text": "Lum sees a bee on a pink flower. Lum looks inside the flower too. “What do you eat, bee?” asks Lum.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 분홍 꽃 속을 고개 숙여 들여다보고, 꽃 위의 벌에게 묻는다. 깃털 더듬이가 꽃 쪽으로 기울어 있다."
+    },
+    {
+     "n": 5,
+     "text": "Lum flies up the hill. At the top, there is a big rock with a hole. It is a cave! The cave is very dark inside.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 날개를 펴고 언덕 위로 날아오른다. 꼭대기의 큰 바위에 구멍, 그 안은 깜깜한 동굴. 놀란 얼굴(surprised)."
+    },
+    {
+     "n": 6,
+     "text": "Lum stops at the cave. It is too dark to see. There is a small, soft sound. Lum asks, “Who is there?”",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 동굴 입구 앞에 멈춰 서서 귀 기울이는 얼굴(think). 동굴 안은 깜깜하다. 무서운 것은 그리지 않는다."
+    },
+    {
+     "n": 7,
+     "text": "Lum holds up the little lantern. The light goes into the dark cave. Now Lum can see the walls and the floor. Lum walks in, slow and quiet.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 작은 등불을 높이 들자 따뜻한 빛이 동굴 벽과 바닥을 비춘다. 조심조심 들어간다."
+    },
+    {
+     "n": 8,
+     "text": "Behind a rock, there is a little mouse. The mouse is cold and sad. “I can not find my way home,” says the mouse. “It is too dark.”",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 등불로 바위 뒤를 비추자 작은 생쥐가 웅크리고 있다. 생쥐는 춥고 시무룩한 얼굴."
+    },
+    {
+     "n": 9,
+     "text": "Lum sits down beside the mouse. “Where is your home?” asks Lum. “Deep in the cave, by the water,” says the mouse.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 생쥐 곁에 쪼그려 앉아 다정하게 묻는다. 등불은 둘 사이 바닥에 놓여 있다."
+    },
+    {
+     "n": 10,
+     "text": "“Come with me,” says Lum. “My lantern can show the way.” Lum and the mouse walk deep into the cave together. The little light shows the path.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 등불을 앞으로 들고 생쥐와 나란히 동굴 안쪽으로 걸어간다. 등불 빛이 바닥의 길을 비춘다."
+    },
+    {
+     "n": 11,
+     "text": "Lum looks at all the walls with big eyes. There are shiny stones on the walls. There is a long line of little ants too.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 눈을 크게 뜨고 등불로 동굴 벽을 비춘다. 벽에 반짝이는 돌들, 바닥에 작은 개미들의 긴 줄. 생쥐가 곁에 있다."
+    },
+    {
+     "n": 12,
+     "text": "They find a small hole by the water. “My home!” says the mouse. The mouse family runs out and says hello to Lum.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 등불을 들고 웃는다(happy). 동굴 안 물가의 작은 구멍에서 생쥐 가족이 달려 나와 Lum 에게 인사한다."
+    },
+    {
+     "n": 13,
+     "text": "In the evening, Lum flies back to the friends. Ren, Vox and Wim sit by the fire. Lum tells the friends about the cave and the shiny stones. Lum tells about the little mouse family too.",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 저녁 모닥불 곁에서 날개를 펴고 이야기한다. Ren(시트 cast-ren.jpg) · Vox(시트 cast-vox.jpg) · Wim(시트 cast-wim.jpg)이 둘러앉아 듣는다."
+    },
+    {
+     "n": 14,
+     "text": "At night, Lum puts the lantern beside the bed. The little light is warm and soft. Lum closes both eyes and thinks, “What will I find tomorrow?”",
+     "art": "주인공 Lum(시트 cast-lum.jpg 닻 그대로)이 침대에 누워 눈을 감는다(sleepy). 머리맡의 작은 등불이 따뜻하고 부드럽게 빛난다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "길을 잃은 작은 생쥐는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     7,
+     12
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 7,
+     "basis": "text",
+     "quote": "Behind a rock, there is a little mouse."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 3,
+    "pages": 14,
+    "words": 374,
+    "known_ratio": 0.908,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "pass",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "궁금해서 묻고 들여다보는 Lum 이 등불로 동굴을 비춰 길 잃은 생쥐를 집에 데려다주는 이야기 — 막힘·풀림·따뜻한 끝, 등불이 중심에서 쓰이고 시트(깃털 더듬이·주황 날개 눈알 무늬·금빛 등불)와 맞다.",
+    "notes": [
+     "8쪽 'I can not find' 는 보통 'cannot' 이나 낱말 범위에 cannot 이 없어 그대로 둔다.",
+     "1쪽 'two big eyes' 는 날개 무늬인데 아이가 진짜 눈으로 읽을 수 있다 — art 가 눈알 무늬를 보여 주므로 허용.",
+     "생쥐가 동굴 깊은 물가에 산다는 설정은 이야기상 허용(사실 단정 아님).",
+     "질문: 생쥐는 그림 7(8쪽)만 선택지에 있고 2·12 에는 없다 — 하나로 정해짐."
+    ],
+    "fixes_applied": 0
+   },
+   "rejudge": null,
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-vox",
+   "kind": "cast",
+   "who": "vox",
+   "theme": "family_friends",
+   "title": "Vox Goes First",
+   "title_ko": "Vox 가 먼저 가요",
+   "summary_ko": "씩씩한 용 Vox 는 이야기 뿔피리로 친구들을 깨워 호수로 소풍을 간다.\n다리 없는 강 앞에서 먼저 돌을 건너 보고, 뿔피리로 친구들을 불러 모두 함께 건넌다.",
+   "premeet": [
+    "horn"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning on the mountain. Vox the dragon wakes up and stands tall. Vox picks up a white story horn. Vox blows the horn, and the sound goes far.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로 — 띠 무늬 뒤로 뻗은 뿔 · 구리빛 볏 · 비늘 어깨 · 이야기 뿔피리). 아침 산에서 곧게 서서 허리의 흰 이야기 뿔피리를 들어 힘차게 분다."
+    },
+    {
+     "n": 2,
+     "text": "The friends come out of their houses. Lum, Ren, Wim, Pip and Tug run up the hill. “Today we go to the lake for a picnic!” says Vox.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 언덕 위에서 팔을 들고 크게 부른다. Lum · Ren · Wim(각 시트 cast-<이름>.jpg)과 Pip(pip-stages.jpg) · Tug(시트 cast-tug.jpg)가 집에서 나와 언덕을 오른다."
+    },
+    {
+     "n": 3,
+     "text": "Vox walks first, at the front. The friends walk behind Vox. They carry bread, apples and juice in a big basket. The sun is warm, and the sky is blue.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 맨 앞에서 씩씩하게 걷는다. 뒤따르는 친구들이 빵 · 사과 · 주스가 든 큰 바구니를 든다. 맑은 하늘."
+    },
+    {
+     "n": 4,
+     "text": "They walk into the forest. The trees are tall and green. Birds sing in the branches. Vox sings too, in a big voice.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 숲길에서 가슴을 펴고 크게 노래한다. 키 큰 초록 나무 가지에 새들이 노래한다."
+    },
+    {
+     "n": 5,
+     "text": "Now they come to a river. The water is fast and cold. There is no bridge. How can they go across?",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 빠르게 흐르는 강가에 멈춰 선다. 다리가 없다. 친구들이 뒤에서 강을 바라본다."
+    },
+    {
+     "n": 6,
+     "text": "The friends stop. “The water is too fast,” says Wim. Lum looks at the river with big eyes. Nobody wants to go first.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 친구들 곁에 선다. Wim(시트 cast-wim.jpg)이 강을 가리키며 말하고, Lum(시트 cast-lum.jpg)이 눈을 크게 뜨고 강을 본다."
+    },
+    {
+     "n": 7,
+     "text": "Vox looks at the river for a long time. There are big stones in the water, in a line. “I will try first,” says Vox. Vox jumps onto the first big stone.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 강물에 줄지어 놓인 큰 돌들을 살피고, 씩씩한 얼굴(brave)로 첫 돌 위에 뛰어오른다."
+    },
+    {
+     "n": 8,
+     "text": "The stone is strong, and it does not roll. Vox jumps to another stone, and another. Vox checks every stone with a foot. Now Vox is across the river!",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 발끝으로 돌을 하나하나 짚어 보며 건너, 강 건너편에 선다. 날개를 살짝 펴 균형을 잡는다."
+    },
+    {
+     "n": 9,
+     "text": "Vox blows the story horn, and the sound is big and happy. “Come, friends! Jump where I jump!” says Vox.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 강 건너편에서 곧게 서서 이야기 뿔피리를 불고, 친구들을 향해 손짓한다(happy)."
+    },
+    {
+     "n": 10,
+     "text": "Wim jumps first, with a big smile. Ren jumps slowly and well. Lum flies above the water. Vox holds out a hand to Pip and Tug.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 손을 내밀어 Pip(pip-stages.jpg)과 Tug(시트 cast-tug.jpg)를 돕는다. Wim(시트 cast-wim.jpg)은 웃으며 뛰고, Ren(시트 cast-ren.jpg)은 차분히 뛰고, Lum(시트 cast-lum.jpg)은 물 위를 난다."
+    },
+    {
+     "n": 11,
+     "text": "Now all the friends are across. “Thank you, Vox!” says Lum. They walk to the lake together.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 뿌듯한 얼굴(proud)로 친구들과 나란히 호수로 걸어간다. Lum(시트 cast-lum.jpg)이 고맙다고 말한다."
+    },
+    {
+     "n": 12,
+     "text": "The lake is big and blue. The friends sit on the grass and open the basket. They eat bread and apples and drink juice. Vox laughs, and the orange wings shake.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 크고 파란 호숫가 풀밭에서 친구들과 바구니를 열고 빵과 사과를 먹으며 웃는다(laugh). 주황·밤색 날개가 흔들린다."
+    },
+    {
+     "n": 13,
+     "text": "In the evening, they go home across the river. Vox goes first again. At home, Vox blows the horn, soft and low: “Good night, friends.”",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 저녁 노을 속 강의 돌을 앞장서 건너고, 집 앞에서 뿔피리를 낮고 부드럽게 분다."
+    },
+    {
+     "n": 14,
+     "text": "Vox puts the story horn beside the bed. Vox is sleepy and happy. Vox closes both eyes and sleeps with a smile.",
+     "art": "주인공 Vox(시트 cast-vox.jpg 닻 그대로)가 침대에 누워 미소 지으며 잠든다(sleepy). 머리맡에 흰 이야기 뿔피리. 창밖에 별과 산."
+    }
+   ],
+   "question": {
+    "prompt_ko": "Vox 가 맨 먼저 돌 위로 뛰어오른 것은 어느 그림이었나요?",
+    "choices": [
+     3,
+     6,
+     11
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Vox jumps onto the first big stone."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 3,
+    "pages": 14,
+    "words": 357,
+    "known_ratio": 0.883,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "앞장서서 돌을 하나하나 확인하고 뿔피리로 친구들을 부르는 씩씩함이 행동으로 보이고 시트(흰 뿔피리·주황·밤색 날개)와 맞으나, 9쪽 한 사람 말이 따옴표 두 개로 끊겨 어색하다.",
+    "notes": [
+     "날개가 있는 Vox 가 왜 날지 않는지 아이가 물을 수 있다 — 시트 날개가 작아 크게 문제 되지 않음.",
+     "빠르고 찬 강을 건너는 장면은 Vox 가 발로 돌을 확인하는 행동으로 안전하게 풀려 허용.",
+     "질문: 첫 돌 뛰어오름은 그림 6(7쪽)만 — 13쪽은 선택지 밖."
+    ],
+    "fixes_applied": 1
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "9쪽 말이 따옴표 하나로 이어져 어색함이 없어졌고, 앞장서 돌을 확인하고 뿔피리로 부르는 씩씩함이 그대로다.",
+    "scores": {
+     "story": 5,
+     "english": 5,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own-cast-wim",
+   "kind": "cast",
+   "who": "wim",
+   "theme": "school_play",
+   "title": "Wim Plays Every Part",
+   "title_ko": "Wim 은 모든 역을 해요",
+   "summary_ko": "장난꾸러기 산토끼 Wim 은 친구들에게 보여 줄 연극을 하려 하지만 모두 바쁘다.\nWim 은 해와 달을 들고 임금님도 용도 해도 달도 혼자 다 하고, 빙글빙글 돌다 풀밭에 털썩 넘어지며 끝낸다.",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning in the village. Wim jumps out of bed. One ear stands up, and one ear is down. The bells on Wim's neck go ring, ring!",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로 — 한 귀는 서고 한 귀는 접힘 · 등 뒤 막대에 단 해와 달 · 방울 목깃 · 한쪽 눈가 밤색 얼룩). 아침 마을 집에서 침대 밖으로 폴짝 뛰어나온다. 목깃 방울이 흔들린다."
+    },
+    {
+     "n": 2,
+     "text": "Wim carries a little sun and a little moon on the back. There is a happy face on the sun. There is a sleepy face on the moon. Wim spins around, and they spin too.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 등 뒤에 웃는 얼굴 해와 조는 얼굴 달을 달고 빙글 돈다. 해와 달도 함께 돈다(happy)."
+    },
+    {
+     "n": 3,
+     "text": "Today Wim wants to make a show for the friends. In the show, there is a king and a dragon. There is the sun and the moon too.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 마을 풀밭에서 두 팔을 펴고 연극을 계획하는 신난 얼굴. 머릿속 그림 말풍선에 임금님 · 용 · 해 · 달."
+    },
+    {
+     "n": 4,
+     "text": "Wim runs to Ren's house. Wim asks, “Ren, can you be the king?” “Not today, Wim,” says Ren. “I am busy with my book.”",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 Ren(시트 cast-ren.jpg)의 집 문 앞에서 묻는다. Ren 은 이야기책을 펴고 앉아 미안한 미소로 고개를 젓는다."
+    },
+    {
+     "n": 5,
+     "text": "Wim runs to Vox. Wim asks, “Vox, can you be the dragon?” “Not today,” says Vox. “I am busy at the lake.”",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 호숫가로 달려가 Vox(시트 cast-vox.jpg)에게 묻는다. Vox 는 호숫가에서 바쁘게 일하며 손을 흔든다."
+    },
+    {
+     "n": 6,
+     "text": "Lum is busy too, in a cave on the hill. Wim sits down on the grass. Who will play the king? Who will play the dragon?",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 풀밭에 털썩 앉아 턱을 괴고 생각한다(think). 멀리 언덕 동굴 입구에서 Lum(시트 cast-lum.jpg)의 등불 빛이 보인다."
+    },
+    {
+     "n": 7,
+     "text": "Wim looks at the sun and the moon. Wim smiles a big smile. “I know! I will play every part!”",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 등 뒤의 해와 달을 돌아보다가 번쩍 일어나 활짝 웃는다(surprised → happy). 귀 하나가 쫑긋."
+    },
+    {
+     "n": 8,
+     "text": "In the evening, the friends come to the village park. They sit on the grass and wait. Wim jumps out from behind a tree.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 저녁 마을 공원의 나무 뒤에서 폴짝 뛰어나온다. Ren · Lum · Vox(각 시트 cast-<이름>.jpg)가 풀밭에 앉아 기다린다."
+    },
+    {
+     "n": 9,
+     "text": "First, Wim is the king. Wim puts on a crown of flowers. “I am the king!” says Wim in a big voice.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 머리에 꽃 왕관을 쓰고 가슴을 펴고 큰 소리로 임금님 흉내를 낸다(proud). 친구들이 웃는다."
+    },
+    {
+     "n": 10,
+     "text": "Now Wim is the dragon! Wim opens both arms like wings and runs around. Wim makes a big, funny dragon face.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 두 팔을 날개처럼 펴고 빙빙 뛰어다니며 우스운 용 얼굴을 한다. Vox(시트 cast-vox.jpg)가 웃는다."
+    },
+    {
+     "n": 11,
+     "text": "Now Wim is the sun. Wim holds up the little sun, high in the sky. “Good morning, everybody!” says the sun.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 웃는 얼굴 해를 하늘 높이 들어 올리고 밝게 인사한다(happy)."
+    },
+    {
+     "n": 12,
+     "text": "Now Wim is the moon. Wim holds up the little moon and speaks in a quiet voice. “Good night, everybody.” The bells on Wim's neck go ring, ring, soft and low.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 조는 얼굴 달을 들고 작은 목소리로 속삭인다(whisper). 목깃 방울이 작게 울린다."
+    },
+    {
+     "n": 13,
+     "text": "The friends laugh and clap. Wim spins and spins, and falls down on the soft grass. “The end!” says Wim, with one ear up.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 빙글빙글 돌다 부드러운 풀밭에 벌렁 누워 한 귀만 쫑긋 세우고 웃는다(laugh). 친구들이 손뼉 치며 웃는다."
+    },
+    {
+     "n": 14,
+     "text": "At night, Wim puts the sun and the moon beside the bed. “Good night, sun. Good night, moon,” says Wim. Wim sleeps with a smile.",
+     "art": "주인공 Wim(시트 cast-wim.jpg 닻 그대로)이 침대에 누워 미소 지으며 잠든다(sleepy). 머리맡에 막대에 단 해와 달이 기대어 있다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "Wim 이 꽃 왕관을 쓴 것은 어느 그림이었나요?",
+    "choices": [
+     1,
+     8,
+     12
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 8,
+     "basis": "text",
+     "quote": "Wim puts on a crown of flowers."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 3,
+    "pages": 14,
+    "words": 351,
+    "known_ratio": 0.893,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "모두 바빠서 혼자 모든 역을 해내는 장난스러운 Wim 이 막대 해·달·방울 목깃을 하루 속에서 잘 쓰고 끝이 따뜻하나, 9쪽 'his' 가 다른 캐릭터 책과 달리 성별을 정하고, 12쪽 '방울이 별처럼 울린다'는 비유가 꼬였다.",
+    "notes": [
+     "시트의 해는 눈 감은 웃는 얼굴, 달은 조는 얼굴 — 'happy face'·'sleepy face' 와 맞다.",
+     "Vox 앞에서 용 흉내를 내지만 Vox 가 함께 웃어 놀림이 아니다.",
+     "질문: 꽃 왕관은 그림 8(9쪽)만 — 1·12 에 없다. 9쪽 글을 고치면 evidence.quote 도 같이 바꾼다."
+    ],
+    "fixes_applied": 4
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "9쪽 'his' 가 빠지고 12쪽 방울 비유가 'soft and low' 로 바로잡혀, 혼자 모든 역을 하는 장난스러운 하루가 깔끔하다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-a-1",
+   "kind": "stage4",
+   "theme": "vehicles",
+   "title": "The Last Bus",
+   "title_ko": "마지막 버스",
+   "summary_ko": "밤 아홉 시, 운전사 남이 마지막 버스로 마을을 한 바퀴 돌다가 뒷자리에서 회색 토끼 인형을 찾는다.\n손님들이 함께 단서를 모아, 마지막 정류장 다리 옆 집에서 잠 못 들던 아이에게 토끼 보를 돌려준다.",
+   "new_words": [
+    {
+     "word": "driver",
+     "ko": "운전사"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is nine o'clock at night, and the little town is dark and quiet. One small green bus waits at the bus station. It is the last bus of the day. The driver is a kind man called Nam. Every night, Nam drives the last bus round the whole town.",
+     "art": "밤, 어두운 작은 마을의 버스 정류장에 작은 초록색 버스 한 대가 서 있다. 운전석에 운전사 남이 앉아 있다(남은 파란 모자와 파란 윗옷 — 이 모습으로 책 끝까지)."
+    },
+    {
+     "n": 2,
+     "text": "Before the trip, Nam checks every seat on the bus. He checks the lights and the big round clock. He cleans the front window with a soft cloth. \"Time to go,\" he says to the empty bus. The doors close, and the green bus begins its trip.",
+     "art": "같은 모습의 남이 빈 버스 안 의자들을 살펴본다. 벽에 크고 둥근 시계가 있다. 남이 부드러운 천으로 앞 유리창을 닦는다."
+    },
+    {
+     "n": 3,
+     "text": "Round and round goes the last bus. Beep, beep! Next stop, the hospital! A nurse in a white coat gets on the bus. She works at the hospital all day, and now she is very sleepy. She sits near a window and closes her eyes.",
+     "art": "병원 앞 정류장. 흰 가운을 입은 간호사가 초록 버스에 올라 창가 의자에 앉아 눈을 감는다. 운전석에 같은 모습의 남."
+    },
+    {
+     "n": 4,
+     "text": "Round and round goes the last bus. Beep, beep! Next stop, the market! An old man gets on with a basket of apples. \"Good evening, Nam,\" he says, and he gives Nam a big red apple. \"Thank you, my friend,\" says Nam with a smile.",
+     "art": "시장 앞 정류장. 사과가 담긴 바구니를 든 할아버지가 버스에 오르며 같은 모습의 남에게 크고 빨간 사과 하나를 건넨다."
+    },
+    {
+     "n": 5,
+     "text": "Round and round goes the last bus. Beep, beep! Next stop, the library! A girl and her mother get on with a bag of books. The girl sits under the little reading light with one book on her knees. Her mother reads the story over her shoulder.",
+     "art": "도서관 앞 정류장. 여자아이와 엄마가 책 가방을 들고 버스에 탄다. 여자아이가 작은 독서등 아래에서 무릎 위에 책을 펴고 읽고, 엄마가 어깨 너머로 함께 본다."
+    },
+    {
+     "n": 6,
+     "text": "The bus goes up the hill and down the hill. The nurse sleeps by the window, and the old man eats an apple. Then Nam stops at a red light and looks back. At the back of the bus, there is a small gray toy. It sits all alone on a seat.",
+     "art": "밤길 빨간 신호등 앞에 선 버스 안. 간호사는 창가에서 자고, 할아버지는 사과를 먹는다. 같은 모습의 남이 뒤를 돌아본다. 맨 뒤 의자 위에 작은 회색 인형 하나가 혼자 놓여 있다."
+    },
+    {
+     "n": 7,
+     "text": "Nam walks to the back and picks up the toy. It is a soft gray rabbit with a happy face. One of its ears is long, and the other ear is short. The rabbit looks a little sad on the empty seat. \"Whose rabbit is this?\" Nam asks.",
+     "art": "같은 모습의 남이 회색 토끼 인형을 집어 든다. 토끼는 웃는 얼굴이고, 한쪽 귀는 길고 한쪽 귀는 짧다."
+    },
+    {
+     "n": 8,
+     "text": "Nam holds up the rabbit. \"Is this your rabbit?\" he asks the nurse. The nurse opens her eyes and smiles. \"No, it is not mine,\" she says. \"But it is very cute, and a child must miss it.\"",
+     "art": "남이 회색 토끼 인형을 들어 간호사에게 보여 준다. 간호사가 눈을 뜨고 웃으며 고개를 젓는다. 창밖은 밤."
+    },
+    {
+     "n": 9,
+     "text": "At the next stop, the nurse gets off the bus and walks home. Round and round goes the last bus. Beep, beep! Next stop, the park! Nam turns to the old man and shows the rabbit.",
+     "art": "간호사가 버스에서 내려 집 쪽으로 걸어간다. 공원 앞 정류장에서 남이 사과 바구니 할아버지에게 토끼 인형을 보여 준다."
+    },
+    {
+     "n": 10,
+     "text": "\"Is this your rabbit?\" he asks. The old man laughs a big, happy laugh. \"No, I am too old for toys,\" he says. Then he looks at the rabbit again, and his eyes open wide.",
+     "art": "할아버지가 크게 웃다가, 토끼 인형을 다시 보고 눈이 동그래진다. 옆에 사과 바구니."
+    },
+    {
+     "n": 11,
+     "text": "\"Wait, I remember this rabbit!\" says the old man. \"This morning, a little boy was on this bus,\" he says. \"He hugged this rabbit all the way to school. He talked to it like a friend.\"",
+     "art": "할아버지가 손가락을 들고 무언가를 떠올리며 말한다. 같은 모습의 남과 여자아이가 귀 기울여 듣는다."
+    },
+    {
+     "n": 12,
+     "text": "Round and round goes the last bus. Beep, beep! Next stop, the school! But the school is dark, and nobody is there at night. The girl looks out at the dark windows of the empty school. \"The little boy must miss his rabbit,\" she says.",
+     "art": "불이 꺼진 어두운 학교 앞 정류장. 아무도 없다. 버스 안에서 여자아이가 깜깜한 학교 창문들을 내다보며 걱정한다."
+    },
+    {
+     "n": 13,
+     "text": "Everybody on the bus wants to help. The girl looks at the rabbit for a long time. Then she finds a little blue ribbon on its neck. There is a short name on the ribbon. \"Bo,\" she reads. \"Maybe Bo is the rabbit's name!\"",
+     "art": "여자아이가 토끼 인형 목에 묶인 작은 파란 리본을 손가락으로 가리킨다. 리본에 짧은 이름 글자가 쓰여 있다. 엄마와 할아버지가 들여다본다."
+    },
+    {
+     "n": 14,
+     "text": "\"But where is the boy's house?\" asks the mother. The old man thinks, and then he looks out of the window. \"I know the house,\" he says. \"The boy lives in a little house next to the river bridge.\"",
+     "art": "엄마가 묻고, 할아버지가 잠깐 생각하다가 창밖 먼 쪽을 내다본다. 창밖 멀리 강과 다리가 보인다."
+    },
+    {
+     "n": 15,
+     "text": "Nam claps his hands. \"The river bridge is our last stop!\" he says. Round and round goes the last bus. Beep, beep! Last stop, the river bridge!",
+     "art": "같은 모습의 남이 운전석에서 손뼉을 친다. 손님들이 반갑게 웃는다. 초록 버스가 강 쪽으로 달려간다."
+    },
+    {
+     "n": 16,
+     "text": "There is a small house next to the bridge. All the windows are dark, but one window is still bright. A little boy stands at that window. He looks out at the night with sad eyes.",
+     "art": "강 위 다리 옆에 작은 집 한 채. 창문은 모두 어둡고 하나에만 불이 켜져 있다. 그 창가에 남자아이가 슬픈 눈으로 밖을 내다본다."
+    },
+    {
+     "n": 17,
+     "text": "Nam stops the bus and opens the doors. He gives a long, happy beep. The boy looks down at the bus. Then he sees the gray rabbit in the bus window. His face lights up like a lamp, and he runs from the window.",
+     "art": "다리 앞에 초록 버스가 서 있고, 버스 창에 회색 토끼 인형이 보이게 놓여 있다. 집 창가의 남자아이가 그것을 보고 환하게 웃는다."
+    },
+    {
+     "n": 18,
+     "text": "The boy runs out of the house, and his father follows. Nam puts the rabbit in the boy's hands. The boy hugs Bo very tight and says, \"Thank you, thank you!\" His father shakes Nam's hand. \"You are a very good driver,\" he says.",
+     "art": "남자아이가 집에서 뛰어나오고 아빠가 뒤따른다. 같은 모습의 남이 버스 문 앞에서 아이 손에 회색 토끼 인형을 건넨다. 아이가 인형을 꼭 껴안고, 아빠가 남과 악수한다."
+    },
+    {
+     "n": 19,
+     "text": "The old man, the girl, and her mother wave goodbye. The boy and Bo wave back from the bridge. Then Nam takes everybody home, one by one. At last, he drives the empty bus back to the station. Round and round goes the last bus. Tonight, everybody is home, even a little gray rabbit called Bo.",
+     "art": "다리 옆에서 남자아이가 토끼 인형의 손을 흔든다. 버스 창에서 할아버지, 여자아이, 엄마가 손을 흔든다. 그림 한쪽 작게: 손님을 다 내려 준 빈 초록 버스가 밤길을 따라 정류장으로 돌아간다(운전석에 같은 모습의 남)."
+    }
+   ],
+   "question": {
+    "prompt_ko": "사과 바구니를 든 할아버지가 버스에 타는 것은 어느 그림이었나요?",
+    "choices": [
+     3,
+     4,
+     2
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "An old man gets on with a basket of apples."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 19,
+    "words": 814,
+    "known_ratio": 0.997,
+    "unknown": [
+     "driver"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "따뜻한 단서 찾기 구성은 좋으나 끝 쪽에서 손님이 내리지 않았는데 '빈 버스'로 돌아가 앞뒤가 맞지 않는다.",
+    "notes": [
+     "7쪽 'happy face' 인형이 'looks a little sad' — 자리 때문이라 읽히지만 살짝 어긋남(그대로 둠).",
+     "17쪽 'runs away from the window' 는 달아난다는 뜻으로 읽힐 수 있어 'runs from' 으로 고침.",
+     "질문: 할아버지가 타는 장면은 그림 3(4쪽) 하나뿐 — 정답 유일."
+    ],
+    "fixes_applied": 3
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "끝 쪽이 「손님을 하나씩 내려 준 뒤 빈 버스로 돌아간다」로 고쳐져 앞뒤가 맞고, 단서 모으기·따뜻한 끝이 잘 이어진다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-a-2",
+   "kind": "stage4",
+   "theme": "vehicles",
+   "title": "The Little Red Ferry",
+   "title_ko": "작은 빨간 나룻배",
+   "summary_ko": "하나는 작은 빨간 나룻배로 세 섬 사이에 사람과 짐을 실어 나른다. 한낮에 짙은 안개가 바다를 덮어 배가 멈춘다.\n배에 탄 사람들은 함께 종소리에 귀를 기울이고, 해님섬 사람들은 종을 치고 등불을 들어 나룻배를 무사히 바닷가로 이끈다.",
+   "new_words": [
+    {
+     "word": "ferry",
+     "ko": "나룻배"
+    },
+    {
+     "word": "farmer",
+     "ko": "농부"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "Hana is the captain of a little red ferry with a white bell. Every day, she takes people and boxes across the sea. Her ferry goes between three green islands. They are Big Island, Shell Island, and Sun Island. Hana knows every wave and every rock on the way. She loves her job.",
+     "art": "푸른 바다에 초록 섬 세 개가 떠 있다. 그 사이로 흰 종이 달린 작은 빨간 나룻배 한 척이 지나간다. 키를 잡은 선장이 하나(노란 우비와 노란 모자 — 이 모습으로 책 끝까지)."
+    },
+    {
+     "n": 2,
+     "text": "In the morning, the sky is blue, and the sea is calm. Hana rings the ferry bell, and people come to the boat. They carry bags and boxes onto the ferry. A farmer brings two white sheep. A boy brings his bike and a sandwich.",
+     "art": "큰섬 선착장. 맑은 아침. 하나가 배의 흰 종을 친다. 가방과 상자를 든 사람들, 흰 양 두 마리를 데리고 온 농부, 자전거와 샌드위치를 든 남자아이가 나룻배에 오른다."
+    },
+    {
+     "n": 3,
+     "text": "Over the water goes the little ferry. The sun shines on the waves, and birds fly above the boat. The two sheep do not like the waves. They stay very close to the farmer. The boy laughs and gives the sheep a bit of his sandwich.",
+     "art": "빨간 나룻배가 반짝이는 파도 위를 간다. 새들이 배 위를 난다. 양 두 마리가 농부 다리에 바짝 붙어 있고, 남자아이가 웃으며 양에게 샌드위치 한 조각을 준다."
+    },
+    {
+     "n": 4,
+     "text": "The first stop is Shell Island. There are pretty shells all over its beach. Hana ties the ferry to a pole with a thick rope. The farmer and his sheep get off and walk up the hill.",
+     "art": "예쁜 조개껍데기가 가득한 조개섬 바닷가. 같은 모습의 하나가 굵은 밧줄로 배를 기둥에 묶는다. 농부와 양 두 마리가 내려 언덕을 오른다."
+    },
+    {
+     "n": 5,
+     "text": "A woman gets on at Shell Island with a big pot of soup. \"This soup is for my sister on Sun Island,\" she says. \"She makes very good bread, and I make very good soup.\" Hana smiles and helps her with the heavy pot. \"Your sister is lucky,\" says Hana.",
+     "art": "큰 수프 냄비를 든 여자가 나룻배에 오른다. 같은 모습의 하나가 웃으며 무거운 냄비를 함께 들어 준다."
+    },
+    {
+     "n": 6,
+     "text": "Over the water goes the little ferry. At noon, the wind stops, and the air feels cool and wet. Hana notices a white cloud low on the water. The cloud comes closer and closer. It is not a cloud. It is fog!",
+     "art": "한낮, 바람이 멎어 바다가 잔잔하다. 물 위에 낮게 깔린 하얀 구름 같은 안개가 나룻배 쪽으로 다가온다. 같은 모습의 하나가 그쪽을 바라본다."
+    },
+    {
+     "n": 7,
+     "text": "Soon, the thick fog covers the whole sea. Hana does not see the islands anymore. She does not see the shore or the rocks. She does not even see the front of her own ferry! The whole world is white and gray.",
+     "art": "짙은 하얀 안개가 바다를 덮었다. 섬도 바닷가도 바위도 보이지 않고, 빨간 나룻배의 앞부분도 흐릿하다. 같은 모습의 하나가 키를 꼭 잡고 있다."
+    },
+    {
+     "n": 8,
+     "text": "Hana stops the engine. \"It is not safe to go on,\" she says. \"We must wait.\" The woman holds her pot of soup close. The boy holds his bike. Everybody is quiet, and they listen to the waves.",
+     "art": "안개 속에 멈춘 나룻배. 하나가 엔진을 끈다. 여자가 수프 냄비를, 남자아이가 자전거를 꼭 잡고 조용히 앉아 있다."
+    },
+    {
+     "n": 9,
+     "text": "The boy looks at Hana. \"Are we in trouble?\" he asks in a small voice. Hana puts a hand on his shoulder. \"No, we are just waiting,\" she says. \"The sea is kind, but we must be careful.\"",
+     "art": "남자아이가 걱정스러운 얼굴로 하나를 올려다본다. 같은 모습의 하나가 아이 어깨에 손을 얹고 다정하게 웃는다. 주위는 하얀 안개."
+    },
+    {
+     "n": 10,
+     "text": "Then the boy sits up and holds up one hand. He says, \"Listen! I can hear a sound.\" Far away, a bell is ringing. Ring, ring, ring!",
+     "art": "남자아이가 똑바로 앉아 한 손을 들고 귀를 기울인다. 안개 너머 먼 곳에서 종소리가 들린다(종은 보이지 않는다)."
+    },
+    {
+     "n": 11,
+     "text": "The woman listens too, and her face lights up. \"That is the school bell on Sun Island!\" she says. \"My sister knows we are coming. She is ringing the bell for our ferry!\"",
+     "art": "수프 냄비를 든 여자가 귀 기울이다가 얼굴이 환해진다. 남자아이와 하나가 그 여자를 본다."
+    },
+    {
+     "n": 12,
+     "text": "Hana smiles. She starts the engine again and turns the ferry toward the sound. Slowly, slowly, the ferry moves into the fog. The boy stands at the front of the boat. \"The bell is on the left!\" he shouts.",
+     "art": "같은 모습의 하나가 웃으며 엔진을 다시 켜고 키를 돌린다. 남자아이가 뱃머리에 서서 왼쪽을 가리킨다. 나룻배가 천천히 안개 속으로 나아간다."
+    },
+    {
+     "n": 13,
+     "text": "The woman listens at the back of the boat. \"Now the bell is straight ahead!\" she calls. Hana turns the wheel to follow the sound. Ring, ring, ring! The bell is very near now.",
+     "art": "여자가 배 뒤쪽에서 앞을 가리키고, 하나가 키를 돌린다. 안개 속 가까운 곳에서 종소리가 울린다."
+    },
+    {
+     "n": 14,
+     "text": "Then Hana sees little lights in the fog. One light, two lights, ten lights! People on Sun Island stand on the shore with lamps in their hands. They make a long line of light for the ferry.",
+     "art": "안개 속 바닷가에 등불 열 개가 한 줄로 반짝인다. 해님섬 사람들이 손에 등불을 들고 서 있다. 빨간 나룻배가 그쪽으로 다가간다."
+    },
+    {
+     "n": 15,
+     "text": "Over the water goes the little ferry, right to the shore. Hana ties the rope, and everybody on the ferry cheers. A woman with a bell runs to the boat. It is the sister! \"I listened for your engine in the fog,\" she says.",
+     "art": "나룻배가 해님섬 바닷가에 닿는다. 하나가 밧줄을 묶고, 배 위 사람들이 환호한다. 손에 종을 든 여자(수프 여자의 동생)가 배로 달려온다."
+    },
+    {
+     "n": 16,
+     "text": "\"Then I used the school bell,\" she says. \"My neighbors helped with their lamps.\" The two sisters hug on the beach. \"Thank you, all of you,\" says Hana. The woman opens her big pot. \"The soup is still warm,\" she says.",
+     "art": "두 자매가 바닷가에서 껴안는다. 뒤로 등불을 든 이웃들이 웃고 있다. 같은 모습의 하나가 고개 숙여 인사하고, 여자가 큰 냄비 뚜껑을 연다."
+    },
+    {
+     "n": 17,
+     "text": "Everybody shares the soup on the beach. The sister brings bread from her kitchen. The boy eats two bowls of soup and three pieces of bread. The neighbors sit by their lamps and laugh. It is a very happy lunch on the beach.",
+     "art": "바닷가 모래 위에서 사람들이 둘러앉아 수프와 빵을 나누어 먹는다. 남자아이 앞에 빈 그릇 두 개와 빵 세 조각. 옆에 등불들이 놓여 있다."
+    },
+    {
+     "n": 18,
+     "text": "Slowly, the fog goes away. The air is warm again, and the sun comes out over the sea. Hana can see all three green islands now. She looks at the blue water and smiles.",
+     "art": "안개가 걷히고 해가 다시 바다 위에 뜬다. 멀리 초록 섬 세 개가 또렷하게 보인다. 같은 모습의 하나가 바다를 보며 웃는다."
+    },
+    {
+     "n": 19,
+     "text": "In the evening, the little red ferry goes home to Big Island. Over the water goes the little ferry. On Sun Island, the school bell rings goodbye. Hana rings her ferry bell back. Ring, ring!",
+     "art": "저녁노을 속, 빨간 나룻배가 큰섬으로 돌아간다. 같은 모습의 하나가 배의 흰 종을 친다. 멀리 해님섬 바닷가에서 사람들이 손을 흔든다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바닷가에 등불이 한 줄로 반짝이는 것은 어느 그림이었나요?",
+    "choices": [
+     5,
+     13,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 13,
+     "basis": "text",
+     "quote": "They make a long line of light for the ferry."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 19,
+    "words": 758,
+    "known_ratio": 0.973,
+    "unknown": [
+     "ferry",
+     "farmer"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 4
+    },
+    "why": "종소리·등불로 함께 이끄는 구성이 좋으나 센 바람 속에 짙은 안개가 끼는 사실 오류와 대화 시제·'There is' 목록 문법을 고친다.",
+    "notes": [
+     "안개는 바람이 잦고 공기가 차고 축축할 때 물 위에 낮게 낀다 — 6쪽·18쪽을 그에 맞춤.",
+     "15~16쪽 동생의 말은 지난 일이라 과거형으로(불규칙 과거형은 낱말 범위 밖이라 listened·used·helped 로).",
+     "질문 보기 16(17쪽)에도 바닷가 등불이 그려져 헷갈릴 수 있어 등불 없는 그림 3(4쪽)으로 바꿈.",
+     "남자아이 자전거는 끝에 다시 안 나오지만 흠은 아님."
+    ],
+    "fixes_applied": 8
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "바람이 잦은 한낮의 안개로 사실이 맞춰졌고, 동생의 말이 과거형이 되어 「엔진 소리를 기다림 → 종을 침」 흐름이 자연스럽다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-a-3",
+   "kind": "stage4",
+   "theme": "vehicles",
+   "title": "Ari's First Train",
+   "title_ko": "아리의 첫 기차",
+   "summary_ko": "아리는 할머니와 함께 처음으로 기차를 타고 바닷가 이모 집에 간다. 창밖으로 들판의 소와 다리가 지나가고, 할머니와 「무엇이 보이니?」 놀이를 한다.\n깜깜한 터널이 무서웠던 아리는 눈을 감고 열까지 세며 터널을 지나, 마침내 반짝이는 바다와 마중 나온 이모를 만난다.",
+   "new_words": [
+    {
+     "word": "tunnel",
+     "ko": "터널"
+    },
+    {
+     "word": "lighthouse",
+     "ko": "등대"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "Today is a big day for Ari. Ari and her granny are going to visit Aunt Mia. Aunt Mia lives in a small town by the sea. The town is far away, so they are going by train. It is Ari's first train ride, and she is very excited.",
+     "art": "아침, 집 앞에서 아리(빨간 배낭을 멘 아이 — 이 모습으로 책 끝까지)가 할머니(초록 모자 — 이 모습으로 책 끝까지)의 손을 잡고 신나게 웃는다."
+    },
+    {
+     "n": 2,
+     "text": "Ari packs her red bag the night before. She puts in a notebook, three crayons, and a warm sweater. She puts in a little toy train too. Then she looks at a map with Granny. \"The train goes over a river and under a mountain,\" says Granny.",
+     "art": "밤, 아리가 빨간 배낭에 공책, 크레용 세 자루, 따뜻한 스웨터, 작은 장난감 기차를 넣는다. 그 옆에서 할머니가 지도를 펴고 강과 산을 가리킨다."
+    },
+    {
+     "n": 3,
+     "text": "The station is big and busy. People walk fast with bags and cups of coffee. A clock on the wall says eight o'clock. Granny shows two tickets to a man in a blue uniform. \"Have a nice trip,\" he says with a smile.",
+     "art": "바쁜 기차역. 가방과 커피 컵을 든 사람들이 빠르게 걷는다. 벽시계가 여덟 시를 가리킨다. 할머니가 파란 제복을 입은 역무원에게 표 두 장을 보여 주고, 역무원이 웃는다. 아리가 옆에 서 있다."
+    },
+    {
+     "n": 4,
+     "text": "A long silver train comes into the station. Its doors open with a soft sound. Ari and Granny find their seats in the third car. Ari sits by the window, and Granny sits next to her. Ari puts her nose close to the glass.",
+     "art": "길고 은색인 기차가 역에 들어와 문이 열린다. 기차 안 창가 자리에 아리가 앉아 유리창에 코를 바짝 댄다. 옆자리에 할머니."
+    },
+    {
+     "n": 5,
+     "text": "The train begins to move. It goes slowly at first, then fast, then very, very fast! The town runs away behind the train. Granny asks, \"What can you see, Ari?\" Ari says, \"I can see roofs and roads and cars!\"",
+     "art": "기차 창밖으로 마을 지붕들과 길과 자동차들이 빠르게 뒤로 지나간다. 할머니가 묻고, 아리가 창밖을 가리킨다."
+    },
+    {
+     "n": 6,
+     "text": "Soon, the town is far behind. Now there are green fields all around. Granny asks, \"What can you see, Ari?\" Ari counts, \"One, two, three, four, five cows!\" The cows eat grass and do not look at the train.",
+     "art": "창밖으로 넓은 초록 들판. 소 다섯 마리가 풀을 먹고 있다. 아리가 손가락으로 소를 세고, 할머니가 웃는다."
+    },
+    {
+     "n": 7,
+     "text": "Then the train goes over a long bridge. Far below, there is a wide river. The water shines in the sun like glass. A small boat moves slowly on the river. Ari waves to the people on the boat, and they wave back.",
+     "art": "기차가 긴 다리 위를 지난다. 아래로 넓은 강이 햇빛에 반짝이고, 작은 배 한 척이 떠 있다. 창가의 아리가 손을 흔들고, 배 위 사람들도 손을 흔든다."
+    },
+    {
+     "n": 8,
+     "text": "A woman with snacks comes down the train. She sells juice, cookies, and rice cakes. Granny buys an orange juice and two rice cakes. Ari eats her rice cake by the window. Then she draws the cows and the bridge in her notebook.",
+     "art": "간식을 든 판매원이 기차 통로를 지나간다. 할머니가 오렌지 주스 한 병과 떡 두 개를 산다. 아리가 창가에서 떡을 먹고, 공책에 소와 다리를 그린다."
+    },
+    {
+     "n": 9,
+     "text": "Then Ari sees a big mountain ahead. The train track goes right into the mountain! Ari says, \"Granny, look! There is a dark hole in the mountain.\" Granny says, \"That is a tunnel. The train goes under the mountain.\"",
+     "art": "창밖 앞쪽에 큰 산이 있고, 기찻길이 산에 뚫린 어두운 구멍(터널) 안으로 이어진다. 아리가 그것을 가리키고 할머니가 설명한다."
+    },
+    {
+     "n": 10,
+     "text": "Ari holds Granny's hand very tight. \"I do not like the dark,\" she says in a small voice. Granny smiles at her. \"Close your eyes and count to ten,\" says Granny. \"The tunnel is not very long.\"",
+     "art": "아리가 할머니 손을 꼭 잡는다. 할머니가 다정하게 웃으며 아리를 본다. 창밖으로 터널 입구가 다가온다."
+    },
+    {
+     "n": 11,
+     "text": "Then the train goes into the tunnel. The window is all black. The train makes a loud sound in the dark. The sound is like a big drum. Ari closes her eyes. She counts, \"One, two, three.\"",
+     "art": "창밖이 새까맣다. 기차 안 작은 불빛 아래 아리가 눈을 감고 손가락을 접으며 수를 센다. 할머니가 아리 손을 잡고 있다."
+    },
+    {
+     "n": 12,
+     "text": "Ari counts, \"Four, five, six, seven.\" Then she opens one eye. The little lights in the train are on. Granny is still there, and her hand is warm. The dark is not so bad now.",
+     "art": "아리가 한쪽 눈만 살짝 뜬다. 기차 안 작은 불빛들이 켜져 있다. 옆에서 할머니가 따뜻하게 웃고 있다. 창밖은 여전히 깜깜하다."
+    },
+    {
+     "n": 13,
+     "text": "Ari counts, \"Eight, nine, ten!\" Then the window is bright again. The train comes out of the tunnel into the sun. Ari says, \"I am not afraid now! I am brave!\" Granny laughs and claps her hands.",
+     "art": "기차가 터널을 빠져나와 창밖이 다시 환하다. 아리가 두 팔을 번쩍 들고, 할머니가 손뼉을 친다."
+    },
+    {
+     "n": 14,
+     "text": "Granny asks, \"What can you see, Ari?\" Ari looks out of the window, and her mouth opens wide. There is blue water as far as the sky. Ari shouts, \"I can see the sea!\"",
+     "art": "창밖에 하늘 끝까지 넓고 파란 바다가 펼쳐진다. 아리가 입을 크게 벌리고 창에 손을 댄 채 바다를 본다."
+    },
+    {
+     "n": 15,
+     "text": "The sea shines like silver in the sun. White birds fly over the waves. Ari can see a little beach and a red lighthouse on a rock. Granny says, \"Our town is near. Get your bag, Ari.\"",
+     "art": "은빛으로 반짝이는 바다 위로 하얀 새들이 난다. 작은 모래사장과 바위 위의 빨간 등대가 보인다. 할머니가 말하고, 아리가 빨간 배낭을 멘다."
+    },
+    {
+     "n": 16,
+     "text": "The train stops at a small station by the sea. The doors open, and Ari smells the salt in the air. Aunt Mia is there, and she waves a yellow hat. She calls, \"Ari! Granny! Welcome to the sea!\"",
+     "art": "바닷가 작은 기차역. 기차 문이 열리고 아리와 할머니가 내린다. 승강장에서 이모 미아가 노란 모자를 흔든다(미아는 노란 모자 — 이 모습으로 책 끝까지)."
+    },
+    {
+     "n": 17,
+     "text": "Ari runs to Aunt Mia and gives her a big hug. Aunt Mia asks, \"How was your first train ride?\" Ari opens her notebook and shows the pictures. She says, \"Here is the bridge, and here are the five cows. And here is the dark tunnel!\"",
+     "art": "아리가 이모 미아를 꼭 껴안은 뒤, 공책을 펴서 다리, 소 다섯 마리, 까맣게 칠한 터널 그림을 보여 준다. 할머니가 뒤에서 웃는다."
+    },
+    {
+     "n": 18,
+     "text": "Aunt Mia looks at the black page and laughs. \"Was the tunnel very dark?\" she asks. Ari thinks for a moment. Then she says, \"I counted to ten, and the dark was not so bad.\" Granny says, \"Ari was very brave on the train.\"",
+     "art": "이모 미아가 공책의 까만 쪽을 보며 웃는다. 아리가 잠깐 생각하다가 대답한다. 할머니가 아리 머리를 쓰다듬는다. 뒤로 은색 기차와 바다."
+    },
+    {
+     "n": 19,
+     "text": "That night, Ari looks at the sea from Aunt Mia's window. She can hear the waves and a train far away. She smiles and says, \"Next time, I want the window seat again!\"",
+     "art": "밤, 이모 집 창가에서 아리가 달빛 비치는 바다를 내다보며 웃는다. 멀리 불 켜진 기차가 바닷가를 따라 달린다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "창밖으로 소 다섯 마리가 보인 것은 어느 그림이었나요?",
+    "choices": [
+     6,
+     5,
+     14
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Ari counts, \"One, two, three, four, five cows!\""
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 19,
+    "words": 766,
+    "known_ratio": 0.99,
+    "unknown": [
+     "tunnel",
+     "lighthouse"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "첫 기차·터널 두려움 극복이 따뜻하고 잘 이어지나, 지난 일을 묻고 답하는 대화가 현재형이라 어색하다.",
+    "notes": [
+     "13쪽 'I can do it!' 은 해낸 뒤라 어색하고 'brave on a train' 도 부자연스러움 — 낱말 범위 안에서 고침(did 는 범위 밖).",
+     "질문: 소 다섯 마리는 그림 5(6쪽) 하나뿐 — 정답 유일."
+    ],
+    "fixes_applied": 3
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "지난 일을 묻는 대화가 「How was」·「Was the tunnel」·「I counted」 로 고쳐졌고, 터널 두려움을 이겨 내는 흐름과 끝이 따뜻하다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-b-1",
+   "kind": "stage4",
+   "theme": "food",
+   "title": "Rain Soup",
+   "title_ko": "비 오는 날 수프",
+   "summary_ko": "비 오는 토요일, 미나의 부엌에는 당근 하나와 큰 냄비뿐이다. 이웃들이 문을 두드릴 때마다 한 가지씩 가져와 수프 한 솥이 되고, 모두 함께 나눠 먹는다.",
+   "new_words": [],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is a gray and wet Saturday morning. Rain falls on every roof in the little town. Mina looks out of her kitchen window at the empty street. There are no cars, no bikes and no people. \"Nobody wants to go out in this rain,\" she says to the window.",
+     "art": "비 오는 회색 토요일 아침, 작은 마을의 지붕들 위로 비가 내린다. 미나(노란 앞치마를 두른 젊은 어른)가 부엌 창문으로 차도 자전거도 사람도 없는 텅 빈 거리를 내다본다."
+    },
+    {
+     "n": 2,
+     "text": "Mina feels cold, and her tummy feels empty. She looks on the kitchen shelf for some food. There is only one carrot, a little salt and a big old pot. \"One carrot is not a dinner,\" she says with a sigh. Then a funny idea comes to her.",
+     "art": "같은 모습의 미나가 부엌 선반을 본다. 선반에는 당근 하나, 작은 소금 통, 크고 낡은 냄비 하나만 있다. 미나가 한숨을 쉬다가 무언가 떠오른 얼굴을 한다."
+    },
+    {
+     "n": 3,
+     "text": "\"I can make soup,\" says Mina. She fills the big pot with water and puts it on the fire. She cuts the carrot into small round pieces. Into the pot it goes! The water gets warm and starts to bubble. But it still looks like hot water with a bit of orange.",
+     "art": "미나가 큰 냄비에 물을 채워 불 위에 올리고, 당근을 작고 동그랗게 썰어 넣는다. 냄비 안은 보글거리는 맑은 물에 주황 당근 조각 몇 개뿐이다."
+    },
+    {
+     "n": 4,
+     "text": "Knock, knock! Who is at the door? It is Uncle Jin from next door. His coat is wet, and his boots are full of mud. \"I can see steam on your window,\" he says. \"What are you cooking?\"",
+     "art": "부엌 문 앞에 옆집 진 아저씨(갈색 코트 · 진흙 묻은 장화)가 서 있다. 코트가 비에 젖었다. 창문에 김이 서려 있다."
+    },
+    {
+     "n": 5,
+     "text": "\"It is rain soup,\" says Mina. \"But there is only one carrot in it.\" Uncle Jin looks into the pot and smiles. \"I have three potatoes at home,\" he says. He runs back out into the rain. Soon he comes back with three potatoes in his hat.",
+     "art": "같은 모습의 진 아저씨가 모자 안에 감자 세 개를 담아 들고 빗속에서 돌아온다. 미나가 문가에서 웃는다."
+    },
+    {
+     "n": 6,
+     "text": "Mina and Uncle Jin wash the potatoes and cut the potatoes into pieces. Into the pot they go! The soup gets a little thick and starts to look like real soup. Uncle Jin sits at the table to dry his coat. He tells Mina a joke about a potato. The joke is not very good, but it is very funny.",
+     "art": "미나와 진 아저씨가 감자를 씻고 썰어 냄비에 넣는다. 진 아저씨가 식탁에 앉아 젖은 코트를 말리며 이야기하고, 미나가 웃는다."
+    },
+    {
+     "n": 7,
+     "text": "Knock, knock! Who is at the door? It is Aunt Bora with a yellow umbrella. She asks, \"Why is there so much steam on your window?\" \"We are making rain soup,\" says Mina. Aunt Bora says, \"Wait here, I have just the thing.\"",
+     "art": "문 앞에 보라 아주머니(초록 코트)가 노란 우산을 쓰고 서 있다. 미나가 문을 열고, 뒤로 김이 오르는 냄비가 보인다."
+    },
+    {
+     "n": 8,
+     "text": "Aunt Bora comes back with a basket of mushrooms and a bag of beans. Into the pot they go! Mina stirs the soup with a long spoon. Round and round goes the spoon. The kitchen begins to smell very good.",
+     "art": "같은 모습의 보라 아주머니가 버섯 바구니와 콩 자루를 가져와 냄비에 넣는다. 미나가 긴 숟가락으로 수프를 빙글빙글 젓는다."
+    },
+    {
+     "n": 9,
+     "text": "Knock, knock! Who is at the door? It is Granny Lee from the green house on the corner. She is very small, and her black umbrella is very big. \"My nose tells me there is soup here,\" she says. She gives Mina two red tomatoes and a bag of rice.",
+     "art": "문 앞에 모퉁이 초록 집의 이 할머니(아주 작은 키 · 보라색 스웨터)가 아주 큰 검은 우산을 쓰고 서 있다. 할머니가 미나에게 빨간 토마토 두 개와 쌀 한 봉지를 건넨다."
+    },
+    {
+     "n": 10,
+     "text": "Into the pot they go! Granny Lee tastes the soup with a tiny spoon. \"Good,\" she says, \"but it needs pepper.\" She takes a little pepper from her coat pocket. Everybody laughs, because who keeps pepper in a pocket?",
+     "art": "같은 모습의 이 할머니가 작은 숟가락으로 수프 맛을 보고, 주머니에서 후추를 꺼낸다. 미나, 진 아저씨, 보라 아주머니가 웃는다."
+    },
+    {
+     "n": 11,
+     "text": "Knock, knock! Who is at the door? It is the twins, Dan and Dot, in blue rain coats. Dan holds a big green cabbage. Dot holds a bunch of fresh peas. \"Mom says this is for the soup,\" says Dot.",
+     "art": "문 앞에 쌍둥이 댄과 도트가 파란 비옷을 입고 서 있다. 댄은 큰 초록 양배추 한 통을, 도트는 완두콩 한 묶음을 들고 있다."
+    },
+    {
+     "n": 12,
+     "text": "Into the pot they go! Now the pot is very full. Mina stirs and stirs with both hands. The soup is orange, green, red and brown. Bubbles pop on the top, and the windows are white with steam. It smells like a garden after the rain.",
+     "art": "큰 냄비가 수프로 가득하다. 주황·초록·빨강·갈색 채소가 보이고 위에서 거품이 터진다. 미나가 두 손으로 젓고, 창문은 김으로 하얗다."
+    },
+    {
+     "n": 13,
+     "text": "Now the kitchen is full of people and full of talk. Aunt Bora tells a story about her cat. Granny Lee sings an old song. Dan and Dot play a game under the table. Mina stirs the soup and smiles. Her kitchen is not quiet anymore.",
+     "art": "사람으로 북적이는 부엌. 보라 아주머니가 이야기하고, 이 할머니가 노래하고, 댄과 도트가 식탁 밑에서 논다. 미나가 냄비 옆에서 웃는다."
+    },
+    {
+     "n": 14,
+     "text": "But now there is a new problem. Mina counts her bowls. There are only four bowls in the kitchen, and there are six people. She looks at the six happy faces around her. \"No, no,\" she says. \"Not everybody can eat.\"",
+     "art": "미나가 식탁 위 그릇 네 개를 세고 있다. 부엌에 여섯 사람(미나, 진 아저씨, 보라 아주머니, 이 할머니, 댄, 도트)이 있다. 미나가 걱정스러운 얼굴이다."
+    },
+    {
+     "n": 15,
+     "text": "Uncle Jin runs home for two bowls. Aunt Bora brings cups for hot tea. Granny Lee finds six spoons in her pocket. Dan and Dot bring a basket of bread and a big blanket. Soon there are bowls, cups and spoons for everybody.",
+     "art": "진 아저씨는 그릇 두 개, 보라 아주머니는 컵, 이 할머니는 주머니에서 숟가락 여섯 개, 댄과 도트는 빵 바구니와 큰 담요를 가져온다. 식탁에 그릇·컵·숟가락이 여섯 개씩 놓인다."
+    },
+    {
+     "n": 16,
+     "text": "Everybody sits around the table. Rain drums on the roof, but the kitchen is warm and bright. Everybody eats a full bowl of soup with bread. \"This is a great soup,\" says Uncle Jin. \"It is delicious,\" says Granny Lee, and she holds out her bowl again.",
+     "art": "여섯 사람이 식탁에 둘러앉아 빵과 수프를 먹는다. 창밖에는 비가 오고 부엌은 따뜻한 노란 빛이다. 이 할머니가 빈 그릇을 다시 내민다."
+    },
+    {
+     "n": 17,
+     "text": "\"What is in it?\" asks Dot. Mina smiles and counts on her fingers. \"One carrot from me,\" she says. \"Potatoes, mushrooms, beans, tomatoes, rice, pepper, cabbage and peas from all of you.\" It is a soup from the whole street.",
+     "art": "미나가 손가락을 꼽으며 말한다. 식탁 위 수프 그릇에 당근, 감자, 버섯, 콩, 토마토, 양배추, 완두콩이 보인다. 다섯 이웃이 미나를 본다."
+    },
+    {
+     "n": 18,
+     "text": "Soon the rain stops. A little sun comes out over the roofs. Mina looks at the empty pot and laughs. \"Next time it rains,\" she says, \"come and knock again!\" Everybody claps. Then everybody helps to wash the pot.",
+     "art": "창밖의 비가 그치고 지붕 위로 해가 조금 나온다. 미나가 빈 냄비를 들고 웃고, 다섯 이웃이 손뼉을 친다. 개수대에서 다 함께 냄비를 씻는다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 우산은 어느 그림에 있었나요?",
+    "choices": [
+     6,
+     8,
+     10
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "It is Aunt Bora with a yellow umbrella."
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 18,
+    "words": 809,
+    "known_ratio": 1,
+    "unknown": []
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 4
+    },
+    "why": "돌멩이 수프형 반복 구조가 따뜻하고 잘 이어지나, 아이 혼자 불과 칼로 요리하는 장면 · 「from each of you」 오해 · 「Out of the window, the rain stops」 어색함을 고친다.",
+    "notes": [
+     "구조는 권리가 끝난 민담 「돌멩이 수프」와 닮았지만 돌 속임수 없이 새로 짠 이야기라 권리 문제 없음(source_tale null 무방).",
+     "질문: 그림 6(7쪽)만 노란 우산 — 8·10(9·11쪽)에는 없음. 답 하나로 정해짐.",
+     "11쪽 「rain coats」는 보통 한 낱말(raincoats)이나 목록에 없어 그대로 둠.",
+     "10쪽 이 할머니 그림은 스웨터인데 글은 「coat pocket」 — 그림 요청 9쪽에 코트를 더하면 맞음(작은 흠)."
+    ],
+    "fixes_applied": 3
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "요리하는 미나가 젊은 어른으로 바뀌어 안전 문제가 풀렸고, 「from all of you」·「Soon the rain stops」 로 오해와 어색함이 없어졌다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-b-2",
+   "kind": "stage4",
+   "theme": "food",
+   "title": "The List That Changed",
+   "title_ko": "바뀌는 장보기 목록",
+   "summary_ko": "하나와 아빠는 할머니 생일 저녁을 위해 다섯 가지를 적어 시장에 간다. 없는 것은 바꾸고 새것은 골라 담다 보니 목록은 엉망이 되지만, 할머니는 그 목록이 가장 좋다고 한다.",
+   "new_words": [
+    {
+     "word": "birthday",
+     "ko": "생일"
+    },
+    {
+     "word": "messy",
+     "ko": "지저분한"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "On Saturday morning, Hana and her dad sit at the kitchen table. Tomorrow is Granny's birthday. \"We can cook her a big dinner,\" says Dad. Hana takes a pencil and a piece of paper. She writes a list in big, neat letters.",
+     "art": "토요일 아침, 하나(빨간 머리띠를 한 아이)와 아빠(초록 스웨터)가 부엌 식탁에 앉아 있다. 벽 달력에 생일 케이크 그림이 있다. 하나가 연필로 종이에 목록을 쓴다."
+    },
+    {
+     "n": 2,
+     "text": "The list says apples, fish, eggs, bread and carrots. Hana reads it aloud and smiles. \"Five things,\" she says, \"that is easy.\" Dad picks up a big basket. Hana puts the list in her pocket. Then they walk down the hill to the market.",
+     "art": "같은 모습의 하나가 다섯 줄이 적힌 목록을 주머니에 넣는다. 아빠가 큰 바구니를 들고, 둘이 언덕을 내려가 시장으로 걸어간다."
+    },
+    {
+     "n": 3,
+     "text": "The market is busy and noisy. There are long tables under red and blue roofs. A man calls out, \"Fresh today, come and look!\" Hana holds Dad's hand in the crowd. She can smell bread, fish, flowers and oranges all at once. A dog sleeps under a table.",
+     "art": "빨강·파랑 지붕 아래 긴 탁자들이 늘어선 붐비는 시장. 하나가 사람들 사이에서 아빠 손을 잡고 걷는다. 탁자 위에 빵, 생선, 꽃, 오렌지가 보이고, 탁자 밑에 개 한 마리가 잠들어 있다."
+    },
+    {
+     "n": 4,
+     "text": "First, they go to the fruit table. There are pears, grapes, lemons and melons, but there are no apples today. \"The apple trees are tired this year,\" says the fruit seller. She gives Hana a piece of pear to try. Hana tastes it, and it is very sweet and juicy.",
+     "art": "과일 탁자에 배, 포도, 레몬, 멜론이 있고 사과는 없다. 과일 파는 아주머니(밀짚모자)가 배 한 조각을 내밀고, 하나가 맛을 본다."
+    },
+    {
+     "n": 5,
+     "text": "Hana takes out her list. She crosses out one word and writes a new one. Now the list says pears, not apples. \"See, a list can change,\" says Dad. Hana puts six yellow pears in the basket, one by one. The pears look like little yellow bells.",
+     "art": "하나가 목록에서 「apples」에 줄을 긋고 「pears」를 쓴다. 바구니에 노란 배 여섯 개가 담긴다."
+    },
+    {
+     "n": 6,
+     "text": "Next, they go to the fish table. The ice is there, but the fish are not. \"The boats are late because of the wind,\" says the fish seller. \"Come back after lunch.\" Hana looks up at Dad. Hana does not want to wait that long.",
+     "art": "생선 탁자 위에 얼음만 있고 생선은 없다. 생선 파는 아저씨(파란 앞치마)가 어깨를 으쓱한다. 하나가 아빠를 올려다본다."
+    },
+    {
+     "n": 7,
+     "text": "Across the lane, a woman sells chicken. \"Granny likes chicken soup,\" says Hana. \"She says it is good for colds.\" Dad agrees with a smile. Hana crosses out one word and writes a new one. Now the list says chicken, not fish.",
+     "art": "골목 건너 닭고기 탁자. 하나가 목록에서 「fish」에 줄을 긋고 「chicken」을 쓴다. 아빠가 웃는다."
+    },
+    {
+     "n": 8,
+     "text": "Then they go to the egg table. There are white eggs and brown eggs in big round baskets. Dad asks, \"Which ones do you want?\" Hana thinks for a moment. Granny keeps brown chickens in her garden at home. \"Brown eggs, please,\" she says.",
+     "art": "달걀 탁자에 큰 동그란 바구니 두 개, 하나에는 흰 달걀, 하나에는 갈색 달걀이 담겨 있다. 하나가 갈색 달걀을 가리킨다."
+    },
+    {
+     "n": 9,
+     "text": "Hana does not cross out eggs. She just writes the word brown in front of it. \"Some things stay the same,\" says Dad, \"but you still make a choice.\" The seller puts twelve brown eggs in a box. Hana carries the box with great care.",
+     "art": "하나가 목록의 「eggs」 앞에 「brown」을 적는다. 갈색 달걀 열두 개가 든 상자를 하나가 두 손으로 조심조심 든다."
+    },
+    {
+     "n": 10,
+     "text": "At the bread shop, there is no long bread today. Only round bread is left on the shelf. Hana looks at the round bread for a long time. It looks just like a full moon, she thinks. And Granny loves to watch the moon from her garden.",
+     "art": "빵집 선반에 동그란 빵만 남아 있다. 하나가 동그란 빵을 보며 보름달을 떠올린다(생각 풍선 속 둥근 달)."
+    },
+    {
+     "n": 11,
+     "text": "Hana writes the word moon in front of bread. Now the list says moon bread. The bread man reads it and laughs. \"Moon bread, I like that name,\" he says. He puts a big warm round bread in a paper bag. The bag is warm in Hana's hands.",
+     "art": "하나가 목록에 「moon bread」라고 쓴다. 빵집 아저씨(흰 모자)가 웃으며 크고 동그란 빵을 종이봉투에 넣는다."
+    },
+    {
+     "n": 12,
+     "text": "Last, they go to the vegetable table. Hana looks for orange carrots. But next to the orange carrots, there are purple carrots! She picks one up. The skin is purple, but the inside is orange. Hana stares at the purple carrots.",
+     "art": "채소 탁자에 주황 당근과 보라 당근이 나란히 쌓여 있다. 하나가 보라 당근 하나를 들어 본다. 반으로 잘린 보라 당근 하나는 껍질이 보라, 속이 주황이다."
+    },
+    {
+     "n": 13,
+     "text": "\"Purple or orange?\" asks Dad. Hana can't decide. She looks at the orange carrots, and then she looks at the purple carrots. Then a new idea comes to her. \"Both,\" she says, \"half and half!\"",
+     "art": "하나가 한 손에 주황 당근, 한 손에 보라 당근을 들고 활짝 웃는다. 아빠가 옆에서 웃는다."
+    },
+    {
+     "n": 14,
+     "text": "Now the basket is very full and very heavy. Dad carries the basket, and Hana carries the eggs. On the way home, Hana reads her list again. There are lines and new words all over the page. It does not look like her neat list from the morning.",
+     "art": "집으로 가는 언덕길. 아빠는 꽉 찬 바구니를, 하나는 달걀 상자를 들고 걷는다. 하나가 줄과 새 낱말로 가득한 목록을 본다."
+    },
+    {
+     "n": 15,
+     "text": "\"It is a messy list,\" says Hana. \"It is a good list,\" says Dad. \"We look, we choose, and we change.\" Hana thinks about this. Then she draws a little moon next to the moon bread.",
+     "art": "같은 모습의 하나가 지저분한 목록의 「moon bread」 옆에 작은 달을 그린다. 아빠가 내려다보며 웃는다."
+    },
+    {
+     "n": 16,
+     "text": "On Sunday, Hana and Dad cook all afternoon. Dad cuts the chicken, and Hana washes the carrots. The soup bubbles in the pot. The kitchen smells of chicken, carrots and warm bread. Hana puts the pears in a blue bowl. Dad puts the moon bread on a big plate.",
+     "art": "일요일 오후 부엌. 아빠가 닭고기를 썰고 하나가 주황·보라 당근을 씻는다. 냄비에서 수프가 보글보글 끓는다. 파란 그릇에 노란 배, 큰 접시에 동그란 빵이 놓여 있다."
+    },
+    {
+     "n": 17,
+     "text": "In the evening, Granny comes for dinner. There is chicken soup with orange and purple carrots. There is moon bread and brown eggs. There are sweet yellow pears for after. Granny's eyes go wide. \"What a lovely surprise,\" says Granny.",
+     "art": "저녁 식탁. 할머니(흰 머리 · 꽃무늬 스카프)가 앉아 있다. 식탁 위에 주황·보라 당근이 든 닭고기 수프, 동그란 빵, 갈색 달걀, 노란 배가 있다."
+    },
+    {
+     "n": 18,
+     "text": "Hana shows Granny the messy list. Granny reads every line and every new word, and she laughs and laughs. \"This is my favorite kind of list,\" says Granny. \"It knows how to change.\" She puts the list on her wall, next to a photo of Hana.",
+     "art": "같은 모습의 할머니가 하나의 지저분한 목록을 들고 웃는다. 그 목록이 할머니 집 벽, 하나의 사진 옆에 붙어 있다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "보라색 당근은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     11,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 11,
+     "basis": "text",
+     "quote": "But next to the orange carrots, there are purple carrots!"
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 18,
+    "words": 797,
+    "known_ratio": 0.996,
+    "unknown": [
+     "birthday",
+     "messy"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "목록이 바뀌며 고르는 힘을 배우는 구조와 끝이 좋으나, 저녁은 내일인데 「점심 뒤까지 못 기다린다」는 논리 흠과 11쪽 「한 낱말을 지우고 새 낱말」이 「moon bread」와 어긋나는 점을 고친다.",
+    "notes": [
+     "보라 당근 속이 주황인 품종은 실제로 있음 — 사실 문제 없음.",
+     "질문: 그림 11(12쪽)만 보라 당근 — 3·7(4·8쪽)에는 없음. 답 하나로 정해짐.",
+     "17쪽 「There is moon bread and brown eggs」는 구어로 허용 범위(작은 흠)."
+    ],
+    "fixes_applied": 2
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "6쪽이 「그렇게 오래 기다리고 싶지 않다」로, 11쪽이 「bread 앞에 moon 을 적는다」로 고쳐져 논리와 목록 장면이 맞는다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-b-3",
+   "kind": "stage4",
+   "theme": "home_town",
+   "title": "Who Is Up Early?",
+   "title_ko": "누가 일찍 일어날까?",
+   "summary_ko": "해 뜨기 전, 소미는 할머니와 마을을 걸으며 빵집, 우편, 소방서, 도서관에서 일하는 사람들을 만난다. 모두에게 일이 있다는 걸 알게 된 소미는 오늘 자기 일을 찾는다.",
+   "new_words": [
+    {
+     "word": "baker",
+     "ko": "제빵사"
+    },
+    {
+     "word": "firefighter",
+     "ko": "소방관"
+    },
+    {
+     "word": "hose",
+     "ko": "호스"
+    },
+    {
+     "word": "ladder",
+     "ko": "사다리"
+    },
+    {
+     "word": "librarian",
+     "ko": "사서"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "The sun is not up yet, but Somi is awake. She can hear a bird in the tree by her window. Granny is at the door in her red coat and hat. \"Come on, sleepy head,\" says Granny. \"The town is waking up, and we can go and see.\"",
+     "art": "해 뜨기 전 푸르스름한 방. 소미(노란 비옷 · 짧은 머리)가 침대에서 일어나 있다. 문가에 할머니(빨간 코트 · 털모자)가 서 있다. 창밖 나뭇가지에 새 한 마리."
+    },
+    {
+     "n": 2,
+     "text": "The street is still blue and quiet. Many windows are dark, and the shops are closed. A cat sits on a wall and watches Somi and Granny. But one window at the corner is bright and yellow. A warm, sweet smell comes from it. \"That is the bread shop,\" says Granny.",
+     "art": "푸르스름하고 조용한 거리, 어두운 창문과 닫힌 가게들 사이 모퉁이의 창 하나만 노랗게 밝다. 담장 위에 고양이 한 마리가 앉아 둘을 본다. 같은 모습의 소미와 할머니가 그 창을 향해 걷는다."
+    },
+    {
+     "n": 3,
+     "text": "Inside, a baker in a white hat pulls bread out of the hot oven. The bread is brown and round, and steam rises from the top. Somi waves at the window. The baker waves back with a big glove on her hand. Somi's tummy makes a little sound.",
+     "art": "빵집 안, 흰 모자를 쓴 제빵사가 큰 장갑을 낀 손으로 오븐에서 갈색 동그란 빵을 꺼낸다. 빵에서 김이 오른다. 창밖에서 소미가 손을 흔든다."
+    },
+    {
+     "n": 4,
+     "text": "Somi says, \"Good morning, what is your job?\" The baker smiles. \"I make bread before the town wakes up,\" she says. \"I start when the moon is still in the sky.\" She gives Somi a small warm roll.",
+     "art": "같은 모습의 제빵사가 빵집 문 앞에서 소미에게 작은 빵 하나를 건넨다. 하늘에 아직 흐린 달이 떠 있다."
+    },
+    {
+     "n": 5,
+     "text": "Somi eats the roll as they walk. It is soft and still warm in the middle. Now the sky is pink. A woman with a big bag on her shoulder comes down the street. She stops at every house and puts letters into every box.",
+     "art": "분홍빛 하늘. 소미가 빵을 먹으며 걷는다. 어깨에 큰 가방을 멘 우편 배달원(파란 모자)이 집집마다 우편함에 편지를 넣는다."
+    },
+    {
+     "n": 6,
+     "text": "Somi says, \"Good morning, what is your job?\" \"I carry the mail,\" says the woman. \"Letters, cards, and now and then a box with a surprise inside.\" She looks in her bag and takes out a blue envelope. \"This one is for you,\" she says to Granny.",
+     "art": "같은 모습의 우편 배달원이 가방에서 파란 봉투를 꺼내 할머니에게 건넨다. 소미가 옆에서 올려다본다."
+    },
+    {
+     "n": 7,
+     "text": "Granny opens the envelope. Inside is a photo of Somi's cousin on the beach. Somi laughs at the big hat in the photo. Her cousin is waving at the camera. \"The mail woman brings people from far away to our door,\" says Somi. Granny puts the photo in her pocket.",
+     "art": "할머니가 파란 봉투에서 큰 모자를 쓰고 바닷가에서 손을 흔드는 사촌의 사진을 꺼낸다. 소미가 사진을 보며 웃는다."
+    },
+    {
+     "n": 8,
+     "text": "Next, they walk past the fire station. The big door is open. Inside, a red fire truck shines in the morning light. It looks like a giant red toy. Two firefighters are washing the truck with soap and water. White bubbles slide down its side.",
+     "art": "소방서의 큰 문이 열려 있고 안에 빨간 소방차가 아침 햇빛에 반짝인다. 소방관 두 명이 비누와 물로 차를 닦고, 하얀 거품이 흘러내린다."
+    },
+    {
+     "n": 9,
+     "text": "Somi says, \"Good morning, what is your job?\" A firefighter in a yellow helmet stops and smiles. \"We keep the town safe,\" he says. \"Every morning, we check the truck, the hoses and the ladders. Then we are ready for any call.\"",
+     "art": "노란 헬멧을 쓴 소방관이 일을 멈추고 소미에게 웃는다. 뒤의 소방차에 감긴 호스와 긴 사다리가 보인다."
+    },
+    {
+     "n": 10,
+     "text": "The firefighter lets Somi touch the big wheel of the truck. It is cold and very big. Somi asks, \"Can I ring the bell?\" \"Not today,\" says the firefighter. \"The bell is only for real fires. But you can wave when the truck goes by.\"",
+     "art": "소미가 소방차의 큰 바퀴를 만진다. 같은 모습의 소방관이 소방차 앞쪽의 종을 가리키며 웃는다."
+    },
+    {
+     "n": 11,
+     "text": "Somi waves at the red truck, and the firefighters wave back. Now the sun is up, and the street is busy. The town is awake now. Buses go by, and shops open their doors. A boy rides past on a bike with a dog in the basket.",
+     "art": "해가 뜬 바쁜 거리. 버스가 지나가고 가게들이 문을 연다. 자전거 바구니에 개를 태운 남자아이가 지나간다. 소미가 소방서 쪽으로 손을 흔든다."
+    },
+    {
+     "n": 12,
+     "text": "Granny and Somi walk to the old library at the end of the street. A man with round glasses stands at the big front door. He opens the door with a long, old key. The door makes a low sound as it opens. Somi and Granny walk up the stone stairs. The library smells of old paper.",
+     "art": "길 끝 오래된 도서관. 동그란 안경을 쓴 남자가 길고 낡은 열쇠로 큰 앞문을 연다. 소미와 할머니가 돌계단을 올라간다."
+    },
+    {
+     "n": 13,
+     "text": "Somi says, \"Good morning, what is your job?\" The librarian laughs. \"I take care of the books,\" he says. \"Every book lives in a home on a shelf. That way, you can always find it.\"",
+     "art": "같은 모습의 사서가 도서관 문 앞에서 소미와 할머니에게 웃는다. 문 안쪽으로 책장이 보인다."
+    },
+    {
+     "n": 14,
+     "text": "Inside, the library is quiet and warm. The librarian pushes a box of books on wheels. He puts a book about bread on one shelf. He puts a book about fire trucks on another shelf. \"Every book belongs in a place,\" he says. Somi helps the librarian put a book about the moon on the top shelf.",
+     "art": "조용하고 따뜻한 도서관 안. 사서가 바퀴 달린 책 상자를 밀며 빵 그림 책과 소방차 그림 책을 서로 다른 책장에 꽂고, 소미가 달 그림 책을 맨 위 칸에 꽂는 것을 돕는다."
+    },
+    {
+     "n": 15,
+     "text": "Somi sits on a soft chair by the window. The librarian brings her a book about a little town. In the book, there is a baker and a mail woman. There is a firefighter and a librarian too. Somi laughs and says, \"This is my morning!\"",
+     "art": "소미가 창가의 푹신한 의자에 앉아 책을 펼친다. 펼친 책 속 그림에 제빵사, 우편 배달원, 소방관, 사서가 있다."
+    },
+    {
+     "n": 16,
+     "text": "On the way home, Somi is quiet. She is thinking very hard. \"Granny,\" she says, \"everybody in town does a job. What is my job?\" Granny stops and thinks for a moment.",
+     "art": "집으로 걸어가는 소미와 할머니. 소미가 생각에 잠긴 얼굴로 할머니를 올려다보고, 할머니가 걸음을 멈춘다."
+    },
+    {
+     "n": 17,
+     "text": "\"Your job today,\" says Granny, \"is to say good morning to the whole town.\" Somi smiles a big smile. She waves at the bread shop. She waves at the fire truck. She waves at the mail woman down the street.",
+     "art": "밝은 아침 거리에서 소미가 활짝 웃으며 빵집, 소방차, 멀리 길 아래의 우편 배달원 쪽으로 손을 흔든다."
+    },
+    {
+     "n": 18,
+     "text": "\"Good morning, town!\" shouts Somi. The baker waves from her window. The firefighters wave from their truck. The mail woman waves from a door. And Granny takes Somi's hand and says, \"Good job.\"",
+     "art": "소미가 두 팔을 들고 외친다. 빵집 창의 제빵사, 소방차 옆 소방관들, 집 문 앞의 우편 배달원이 함께 손을 흔든다. 할머니가 소미 손을 잡는다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 헬멧은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     8,
+     11
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 8,
+     "basis": "text",
+     "quote": "A firefighter in a yellow helmet stops and smiles."
+    }
+   },
+   "writer": "claude-opus-5-5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 18,
+    "words": 807,
+    "known_ratio": 0.976,
+    "unknown": [
+     "baker",
+     "firefighters",
+     "firefighter",
+     "hoses",
+     "ladders",
+     "librarian"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 3,
+     "fit": 5
+    },
+    "why": "새벽 마을의 일하는 사람들을 차례로 만나고 「Good job」으로 맺는 끝이 따뜻하나, 2쪽 「it」이 고양이/담장을 가리키는 오류 · 7쪽 「she」 모호 · 한 사람 말을 따옴표 둘로 쪼개 다른 사람 말처럼 읽히는 곳(9·10·13·16쪽)을 고친다.",
+    "notes": [
+     "소방서 · 우편 · 빵집 · 도서관 사실 문제 없음. 우편 배달원·소방관 성별 배치도 고정관념 없음.",
+     "질문: 그림 8(9쪽)만 노란 헬멧 — 2·11(3·12쪽)에는 없음. 답 하나로 정해짐.",
+     "1쪽 「sleepy head」는 보통 sleepyhead — 목록에 없어 그대로 둠."
+    ],
+    "fixes_applied": 6
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "2쪽 대명사·7쪽 「she」 모호함·한 사람 말이 쪼개진 따옴표가 모두 정리되어 새벽 마을 일터 순례와 「Good job」 끝이 매끄럽다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-c-1",
+   "kind": "stage4",
+   "theme": "home_town",
+   "title": "Mina Draws a Map",
+   "title_ko": "미나의 동네 지도",
+   "summary_ko": "새 동네로 이사 온 미나가 큰 종이에 동네 지도를 그려 가며 빵집·공원·학교·도서관을 하나씩 채운다.\n길을 잃었을 때 빵 냄새를 따라가 만난 하나와 함께 지도를 채우고, 지도에 친구의 파란 문이 생긴다.",
+   "new_words": [
+    {
+     "word": "something",
+     "ko": "무언가"
+    },
+    {
+     "word": "more",
+     "ko": "더"
+    },
+    {
+     "word": "different",
+     "ko": "다른, 낯선"
+    },
+    {
+     "word": "best",
+     "ko": "가장 좋은"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "A big truck stops in front of a small white house. Mina gets out with her bag and looks around. The street is new, the trees are new, and even the air is new. “I do not know this town at all,” Mina says. “Then we can learn it together,” says Mom.",
+     "art": "작은 흰 집 앞에 큰 이삿짐 트럭이 서 있다. 노란 비옷에 빨간 가방을 멘 아이 미나가 트럭에서 내려 낯선 거리와 나무를 둘러본다. 초록 스웨터를 입은 엄마가 옆에 서 있다."
+    },
+    {
+     "n": 2,
+     "text": "Inside, the rooms are full of boxes. Mina finds a big sheet of paper in one box. She puts it on the floor and draws a white house in the middle. “This is our house,” she says. “Now I need the rest of the town.” Under the house, she writes “Home.”",
+     "art": "상자가 가득 쌓인 빈 방. 같은 모습의 미나가 바닥에 큰 흰 종이를 펴고 연필로 가운데에 작은 흰 집을 그리고, 그 아래에 Home 이라고 쓴다."
+    },
+    {
+     "n": 3,
+     "text": "In the morning, Mina and Mom walk down the street. At the corner, there is a shop with bread in the window. The smell is warm and sweet. A man in a white hat smiles and waves at Mina. “Good morning, fresh bread for you,” he says. Mina takes out her pencil and adds the bread shop to the map.",
+     "art": "아침 길모퉁이의 빵 가게. 창에 빵이 놓여 있고, 흰 모자를 쓴 아저씨가 문 앞에서 웃으며 손을 흔든다. 같은 모습의 미나와 엄마가 지나가고, 미나가 연필로 종이에 빵 가게를 그려 넣는다."
+    },
+    {
+     "n": 4,
+     "text": "Next to the bread shop is a narrow lane. It goes up a little hill. At the top, there is a park with an oak tree and two swings. A brown dog runs after a ball. Mina takes out her pencil and adds the park to the map.",
+     "art": "빵 가게 옆 좁은 골목이 작은 언덕 위로 이어진다. 언덕 꼭대기 공원에 큰 참나무 한 그루와 그네 두 개가 있고, 갈색 개 한 마리가 공을 쫓아 달린다. 같은 모습의 미나가 지도에 공원을 그린다."
+    },
+    {
+     "n": 5,
+     "text": "On the second day, Mina walks to school with Mom. The school is big and red, with a tall clock on the front. Mina feels shy at the gate. “Everybody here knows everybody,” she says in a small voice. Mom gives her a warm hug. After school, Mina adds the school to the map.",
+     "art": "앞쪽에 높은 시계가 달린 크고 빨간 학교 건물. 교문 앞에서 같은 모습의 미나가 수줍게 서 있고, 엄마가 미나를 따뜻하게 안아 준다."
+    },
+    {
+     "n": 6,
+     "text": "That night, Mina looks at her map. On the map, there is a house, a shop, a park and a school. But the map still looks a little empty. “Something is missing,” Mina says. She looks at the map for a long time, and then she knows. “There is no friend on my map,” she says sadly.",
+     "art": "밤, 방 안 스탠드 불빛 아래. 같은 모습의 미나가 바닥의 지도를 들여다본다. 지도에는 집·빵 가게·공원·학교 네 개만 있고 빈 곳이 많다. 미나 얼굴이 조금 쓸쓸하다."
+    },
+    {
+     "n": 7,
+     "text": "On Saturday, Mina goes out alone with her map and her pencil. “Stay on our street and the next one,” says Mom. Mina walks past the bread shop and turns at the corner. There is a library with green doors. Mina takes out her pencil and adds the library to the map.",
+     "art": "같은 모습의 미나가 지도와 연필을 들고 혼자 걷는다. 빵 가게를 지나 모퉁이를 돌자 초록 문이 달린 도서관이 보인다."
+    },
+    {
+     "n": 8,
+     "text": "Inside the library, it is quiet and cool. Mina finds a book about maps. In the book, maps use small pictures, lines for roads, and blue for water. “My map needs more,” Mina thinks. She reads and reads until the clock says four o’clock.",
+     "art": "조용한 도서관 안. 같은 모습의 미나가 책상에 앉아 지도 책을 펼쳐 본다. 책에는 작은 그림, 길을 나타내는 선, 파란 물이 그려져 있다. 벽시계가 네 시를 가리킨다."
+    },
+    {
+     "n": 9,
+     "text": "When Mina comes out, the street looks different. The library is on a corner, and this is the other door! She turns left, then right, then left again. Nothing looks familiar. Mina stops under a tree and holds her map tight.",
+     "art": "도서관의 다른 쪽 문 밖, 낯선 거리. 같은 모습의 미나가 나무 아래 멈춰 서서 지도를 꼭 쥐고 두리번거린다."
+    },
+    {
+     "n": 10,
+     "text": "Then she looks at the map again. On the map, the library is next to the bread shop. “Where is the bread shop?” she says. Mina lifts her nose and breathes in. There is a warm, sweet smell in the air.",
+     "art": "같은 모습의 미나가 나무 아래에서 지도를 펴 보고, 고개를 들어 코로 냄새를 맡는다. 공기 속에 따뜻한 빵 냄새가 흐르는 듯한 느낌."
+    },
+    {
+     "n": 11,
+     "text": "Mina follows the smell around the corner. There is the bread shop! The man in the white hat waves again. Next to the shop, a girl sits on the steps with some bread. She looks up at Mina’s map.",
+     "art": "모퉁이를 돌자 빵 가게가 나온다. 흰 모자 아저씨가 손을 흔든다. 가게 옆 계단에 파란 멜빵바지를 입은 여자아이 하나가 빵 봉지를 들고 앉아 같은 모습의 미나의 지도를 올려다본다."
+    },
+    {
+     "n": 12,
+     "text": "“Is that our street?” the girl asks. “Yes, I am drawing my new town,” says Mina. “I am Mina, and I just moved here.” “I am Hana,” says the girl. “My house is right there, the one with the blue door.”",
+     "art": "빵 가게 앞에서 같은 모습의 하나(파란 멜빵바지)와 미나가 마주 보고 이야기한다. 길 건너에 파란 문이 달린 집이 보인다."
+    },
+    {
+     "n": 13,
+     "text": "Hana looks at the map with a big smile. “You do not have the little lake,” she says. “Or the old bridge, or the best bench for watching ducks.” Hana takes the pencil and draws a little lake with three ducks.",
+     "art": "계단에 나란히 앉은 같은 모습의 하나와 미나. 하나가 연필로 지도에 작은 호수와 오리 세 마리를 그린다."
+    },
+    {
+     "n": 14,
+     "text": "Then the two girls walk together until dinner. Hana shows Mina the stone bridge and the tiny shop that sells ice cream. Mina adds each place to the map. The map is not empty now. It is full of roads, trees, and little pictures.",
+     "art": "오후, 같은 모습의 두 아이가 돌다리 위를 함께 걷는다. 다리 너머 작은 아이스크림 가게가 있다. 미나 손의 지도는 길·나무·작은 그림으로 가득하다."
+    },
+    {
+     "n": 15,
+     "text": "With their ice cream, the girls sit on a bench by the lake. They watch the ducks swim in a line, one, two, three. “This is the best bench,” Hana says. Mina laughs. “You are right, and I will put a star on it.” She draws a little star on the map, right next to the lake.",
+     "art": "같은 모습의 두 아이가 아이스크림을 들고 작은 호수 옆 벤치에 앉아 있다. 오리 세 마리가 줄지어 헤엄친다. 미나가 무릎 위 지도에서 호수 옆에 작은 별을 그린다."
+    },
+    {
+     "n": 16,
+     "text": "Before dinner, Hana walks Mina home. “Now you know the way,” Hana says. Mina smiles. At home, she takes out her pencil one more time. She draws a blue door on the map and writes “Hana” next to it.",
+     "art": "저녁 무렵 같은 모습의 하나가 미나를 흰 집 앞까지 바래다준다. 이어 방 안에서 미나가 지도 위에 파란 문을 그리고 옆에 Hana 라고 쓴다."
+    },
+    {
+     "n": 17,
+     "text": "That night, Mom puts the map on the wall above Mina’s bed. There is the house, the bread shop, the park, the school, and the library. And on the next street, there is a blue door. Mina looks at it and smiles. “This town is not new now,” she says. “It is my town.”",
+     "art": "밤, 미나의 침대 위 벽에 가득 채워진 지도가 붙어 있다. 집·빵 가게·공원·학교·도서관·호수와 오리 세 마리·돌다리, 옆 길의 파란 문. 같은 모습의 미나가 침대에 앉아 지도를 보며 웃고, 엄마가 옆에 서 있다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "빵을 든 여자아이가 계단에 앉아 있던 그림은 어느 것인가요?",
+    "choices": [
+     3,
+     7,
+     10
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 10,
+     "basis": "text",
+     "quote": "Next to the shop, a girl sits on the steps with some bread."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 17,
+    "words": 815,
+    "known_ratio": 0.992,
+    "unknown": [
+     "something",
+     "more",
+     "different",
+     "best"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "이사·지도 채우기·길 잃음·빵 냄새·새 친구로 이어지는 흐름이 좋고 끝이 따뜻하다. 다만 14쪽 '오후 내내'가 8쪽 '네 시까지 도서관'과 시간이 어긋난다.",
+    "notes": [
+     "9쪽 'this is the other door!' 는 아이가 바로 알아듣기 조금 어렵지만 그림(다른 쪽 문)이 받쳐 준다.",
+     "엄마가 '우리 길과 다음 길까지만' 이라 했는데 호수·돌다리까지 다닌다 — 하나가 동네 아이라 큰 문제는 아니다.",
+     "1쪽 그림의 '노란 비옷'은 글에 없는 차림이지만 캐릭터 구분용 옷으로 허용 범위.",
+     "질문: 그림 번호(0부터)로 10 = 11쪽, 계단의 빵 든 여자아이는 11쪽에만 있다 — 정답 하나로 정해진다."
+    ],
+    "fixes_applied": 1
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "14쪽이 「저녁때까지 함께 걷는다」로 고쳐져 8쪽 네 시 도서관과 시간이 맞고, 이사·지도·길 잃음·새 친구로 이어지는 끝이 따뜻하다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-c-2",
+   "kind": "stage4",
+   "theme": "stem",
+   "title": "The Shadow Clock",
+   "title_ko": "그림자 시계",
+   "summary_ko": "부엌 시계가 멈춘 날, 주노는 할머니와 마당에 막대를 꽂고 그림자 끝에 돌을 놓아 해의 자리를 살핀다.\n아침·낮·저녁 그림자의 길이와 방향을 알아낸 주노는 그림자 시계로 저녁과 점심 때를 맞힌다.",
+   "new_words": [
+    {
+     "word": "something",
+     "ko": "무언가"
+    },
+    {
+     "word": "later",
+     "ko": "나중에"
+    },
+    {
+     "word": "fourth",
+     "ko": "네 번째"
+    },
+    {
+     "word": "more",
+     "ko": "더"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "On a bright Saturday morning, the kitchen clock stops. Its hands do not move at all. “The battery is empty,” says Grandma. “We can buy a new one tomorrow.” Juno frowns. “But how can I know the time today?”",
+     "art": "햇살 드는 부엌. 벽의 둥근 시계 바늘이 멈춰 있다. 노란 셔츠를 입은 아이 주노가 시계를 올려다보며 얼굴을 찌푸리고, 회색 카디건을 입은 할머니가 옆에 서 있다."
+    },
+    {
+     "n": 2,
+     "text": "Grandma smiles and takes Juno out to the garden. “The sun can tell you,” she says. “Your shadow is a little clock.” Juno looks down. His shadow is long and thin, and it stretches far across the grass.",
+     "art": "아침 마당. 같은 모습의 할머니와 주노가 잔디밭에 서 있다. 낮은 해 때문에 주노의 그림자가 잔디 위로 길고 가늘게 뻗어 있다."
+    },
+    {
+     "n": 3,
+     "text": "Grandma finds a straight stick and pushes it into the ground. The stick makes a shadow too. “Look for the sun first,” says Grandma. “Do not look right at it. Just see where it is.” The sun is low, over the roofs in the east.",
+     "art": "같은 모습의 할머니가 곧은 막대를 땅에 꽂는다. 막대에도 그림자가 생겼다. 주노는 손으로 눈을 가리고 동쪽 지붕들 위 낮게 뜬 해 쪽을 본다(해를 똑바로 보지 않는다)."
+    },
+    {
+     "n": 4,
+     "text": "“When the sun is low, shadows are long,” Grandma says. “And a shadow is always on the other side of the light.” The sun is in the east, so the stick’s shadow lies toward the west. Juno puts a small stone at the end of the shadow.",
+     "art": "막대의 긴 그림자가 해 반대쪽(서쪽)으로 뻗어 있다. 같은 모습의 주노가 그림자 끝에 작은 돌 하나를 놓는다."
+    },
+    {
+     "n": 5,
+     "text": "Juno looks around the garden. The tree, the gate, and the sleepy cat all make shadows too. Every shadow lies toward the west, the same way as the stick’s shadow. “They all look away from the sun,” Juno says. “Yes,” says Grandma. “One sun makes every shadow in the garden.”",
+     "art": "아침 마당 전체. 나무, 대문, 졸고 있는 고양이 한 마리, 막대의 그림자가 모두 같은 쪽(서쪽)으로 뻗어 있다. 같은 모습의 주노와 할머니가 둘러본다."
+    },
+    {
+     "n": 6,
+     "text": "Juno wants to try something. He runs, and his shadow runs too. He jumps, and his shadow jumps at the same time. Then he hides in the shade of the big tree. His shadow disappears! “It is still there, just inside the big shadow,” he laughs.",
+     "art": "마당에서 같은 모습의 주노가 뛰고 점프하고, 그림자도 똑같이 움직인다. 이어 큰 나무 그늘 안에 들어가 서자 주노의 그림자가 나무 그늘 속에 묻혀 보이지 않는다. 주노가 웃는다."
+    },
+    {
+     "n": 7,
+     "text": "Later, Juno looks at the stick again. The shadow is not at the stone now! It is short now, and it lies in a new place. “The sun is higher in the sky,” says Grandma. “As the sun climbs, the shadow is not so long.” Juno puts a second stone at the end of the shadow.",
+     "art": "해가 좀 더 높이 올라왔다. 막대 그림자가 첫 번째 돌에서 떨어져 더 짧아졌다. 같은 모습의 주노가 새 그림자 끝에 두 번째 돌을 놓는다."
+    },
+    {
+     "n": 8,
+     "text": "At lunch time, the sun is high in the south. Juno looks for the stick’s shadow. It is tiny, and it lies close to the stick, on the north side. Juno puts a third stone right next to the stick. “This is the short shadow stone,” he says. “It means lunch.”",
+     "art": "한낮, 해가 남쪽 하늘 높이 떠 있다. 막대 그림자는 아주 짧게 막대 북쪽 바로 옆에 있다. 같은 모습의 주노가 막대 바로 옆에 세 번째 돌을 놓는다."
+    },
+    {
+     "n": 9,
+     "text": "Over lunch, Juno asks a question. “Does the sun move across the sky?” Grandma laughs. “It looks like it moves. But the truth is, the earth turns, like a slow spinning ball. We turn toward the sun in the morning, and away in the evening.”",
+     "art": "식탁에서 같은 모습의 주노와 할머니가 점심을 먹는다. 할머니가 두 손으로 공 모양을 만들어 천천히 돌리는 시늉을 하며 지구가 도는 모습을 보여 준다."
+    },
+    {
+     "n": 10,
+     "text": "In the afternoon, Juno’s friend Bo comes over. They make shadow animals on the white wall of the house. Juno makes a rabbit with two fingers. Bo makes a bird with both hands. The bird flies and the rabbit hops across the wall.",
+     "art": "오후 햇빛이 비치는 집의 흰 벽. 같은 모습의 주노와 초록 모자를 쓴 친구 보가 벽 앞에서 손으로 그림자를 만든다. 벽에 토끼 그림자 하나와 새 그림자 하나가 비친다."
+    },
+    {
+     "n": 11,
+     "text": "Then a big cloud moves in front of the sun. The rabbit and the bird disappear from the wall. “Where are our animals?” Bo asks. “No sun, no shadow,” says Juno. Soon the cloud moves away, and the animals come back.",
+     "art": "큰 구름 하나가 해를 가리자 흰 벽의 토끼·새 그림자가 사라졌다. 같은 모습의 주노와 보가 손을 든 채 하늘의 구름을 올려다본다."
+    },
+    {
+     "n": 12,
+     "text": "“Look at our shadows,” says Bo. “They are getting long again.” It is true. The sun is low again, and now it is in the west. The stick’s shadow lies toward the east. Juno puts a fourth stone at its end.",
+     "art": "늦은 오후, 해가 서쪽에 낮게 떠 있다. 같은 모습의 주노와 보의 그림자가 동쪽으로 길게 늘어난다. 막대 그림자도 동쪽으로 길게 뻗고, 주노가 그 끝에 네 번째 돌을 놓는다."
+    },
+    {
+     "n": 13,
+     "text": "Bo asks, “Why does the shadow change sides?” Juno thinks of Grandma’s words. “A shadow is always on the other side of the light,” he says. “In the morning, the sun is in the east, so the shadow goes west. In the evening, the sun is in the west, so the shadow goes east.” Bo claps.",
+     "art": "막대와 돌 네 개 옆에 같은 모습의 주노가 서서 손으로 동쪽과 서쪽을 가리키며 설명하고, 같은 모습의 보가 손뼉을 친다."
+    },
+    {
+     "n": 14,
+     "text": "Grandma calls from the kitchen window. “Juno, can you tell me when it is time to start dinner?” Juno looks at the sky. The sun is low over the hill in the west. Every shadow in the garden is long and thin, like at breakfast time.",
+     "art": "같은 모습의 할머니가 부엌 창문에서 부른다. 서쪽 언덕 위로 해가 낮게 걸려 있고, 마당의 모든 그림자가 길고 가늘다. 주노와 보가 하늘을 본다."
+    },
+    {
+     "n": 15,
+     "text": "“The sun is almost at the hill,” Juno shouts. “That means evening!” Grandma looks at her phone and laughs. “You are exactly right,” she says. “Your shadow clock works.” Bo and Juno give each other a high five.",
+     "art": "해가 언덕에 거의 닿았다. 같은 모습의 주노가 창문 쪽으로 외치고, 할머니가 휴대전화를 보며 웃는다. 주노와 보가 손바닥을 마주친다."
+    },
+    {
+     "n": 16,
+     "text": "That night, Juno draws a picture of the stick and the four stones. Next to each stone, he writes a word: morning, later, lunch, evening. “Long, short, tiny, long,” he says. “The shadow goes around the stick like a clock hand.”",
+     "art": "밤, 책상 앞의 같은 모습의 주노. 종이에 막대와 돌 네 개를 그리고 돌마다 morning, later, lunch, evening 이라고 적었다. 그림자 길이가 길다·짧다·아주 짧다·길다로 그려져 있다."
+    },
+    {
+     "n": 17,
+     "text": "In the morning, Grandma puts a new battery in the kitchen clock. Tick, tick, tick. “Now you do not need the sun,” she says. Juno shakes his head. “I like my clock more,” he says. “It never needs a battery.”",
+     "art": "아침 부엌. 같은 모습의 할머니가 시계에 새 건전지를 넣자 시계 바늘이 다시 움직인다. 주노가 웃으며 고개를 젓는다."
+    },
+    {
+     "n": 18,
+     "text": "At lunch time, Juno runs out to the garden. The stick’s shadow is tiny again, right at the third stone. His tummy makes a little noise. “Grandma!” he calls. “My shadow clock says it is lunch time!”",
+     "art": "한낮의 마당. 막대 그림자가 다시 아주 짧아져 세 번째 돌 바로 옆에 있다. 같은 모습의 주노가 배에 손을 얹고 집 쪽을 보며 할머니를 부른다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "주노가 막대 바로 옆에 세 번째 돌을 놓은 그림은 어느 것인가요?",
+    "choices": [
+     3,
+     7,
+     11
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 7,
+     "basis": "text",
+     "quote": "Juno puts a third stone right next to the stick."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 18,
+    "words": 800,
+    "known_ratio": 0.993,
+    "unknown": [
+     "something",
+     "later",
+     "fourth",
+     "more"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 4,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "그림자 방향(아침 해 동쪽→그림자 서쪽, 한낮 해 남쪽→그림자 북쪽, 저녁 반대)·길이 변화·지구 자전·구름·시계 방향 이동 모두 사실에 맞다. 그림자 길이를 'small'로 쓴 말과 사과 그림 추가만 고친다.",
+    "notes": [
+     "8쪽 한낮 그림자 'tiny'는 여름 기준으로는 맞지만 한국 겨울 한낮에는 막대보다 길 수 있다 — 계절이 정해지지 않았으니 '그날 가장 짧은' 정도의 뜻으로 읽히면 된다(그림도 '아주 짧게').",
+     "15쪽 할머니가 휴대전화로 시간을 확인한다 — 1쪽 '오늘 시간을 어떻게 알지?'와 살짝 어긋나지만 확인 장치로 쓰여 허용.",
+     "16쪽 '시계 바늘처럼 막대를 돈다'는 북반구에서 그림자가 서→북→동으로 도는 사실과 맞다.",
+     "질문: 그림 7 = 8쪽, 세 번째 돌을 '막대 바로 옆'에 놓는 장면은 보기 중 하나뿐."
+    ],
+    "fixes_applied": 5
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "그림자 방향·길이 변화·지구 자전·시계 방향으로 도는 그림자까지 사실이 맞고, 7쪽 길이 표현이 고쳐져 흐름이 자연스럽다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-c-3",
+   "kind": "stage4",
+   "theme": "stem",
+   "title": "Sora's Bean Diary",
+   "title_ko": "소라의 콩 관찰 일기",
+   "summary_ko": "소라는 콩 두 알을 심어 하나는 창가 햇빛에, 하나는 어두운 상자 속에 두고 날마다 일기를 쓴다.\n뿌리가 먼저 나고 싹이 트고, 어둠 속 콩은 길고 노랗게 자라다 빛을 받아 초록이 되며, 끝내 꽃과 꼬투리에서 새 콩이 나온다.",
+   "new_words": [
+    {
+     "word": "sprout",
+     "ko": "싹(이 트다)"
+    },
+    {
+     "word": "stem",
+     "ko": "줄기"
+    },
+    {
+     "word": "pod",
+     "ko": "꼬투리"
+    },
+    {
+     "word": "later",
+     "ko": "나중에"
+    },
+    {
+     "word": "something",
+     "ko": "무언가"
+    },
+    {
+     "word": "more",
+     "ko": "더"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "Sora’s class is growing beans. Miss Han gives each child two dry beans and two small pots. Sora holds the beans in her hand. They are brown, smooth, and hard, like tiny stones. Sora asks, “Can a stone grow?” “Watch every day and write what you see,” says Miss Han.",
+     "art": "교실. 선생님 한 분(남색 원피스)이 아이들에게 마른 콩 두 알과 작은 화분 두 개씩을 나눠 준다. 노란 머리띠를 한 아이 소라가 손바닥 위의 갈색 콩 두 알을 들여다본다."
+    },
+    {
+     "n": 2,
+     "text": "At home, Sora opens a new notebook. On the cover, she writes “My Bean Diary.” Then she fills both pots with dark brown soil. She pushes one bean into each pot, not too deep. She gives each pot a little water.",
+     "art": "집 식탁. 같은 모습의 소라가 새 공책 표지에 My Bean Diary 라고 쓴다. 옆에 짙은 갈색 흙을 채운 화분 두 개가 있고, 소라가 손가락으로 콩을 흙에 하나씩 넣는다."
+    },
+    {
+     "n": 3,
+     "text": "Day one. Sora puts one pot on the window shelf, in the sun. She puts the other pot inside a big box, in the dark. She writes a question: “Do seeds need light to grow?” Then she says, “I will find out,” and she closes the box.",
+     "art": "같은 모습의 소라가 화분 하나를 햇빛 드는 창가 선반에 두고, 다른 화분 하나는 큰 종이 상자 안에 넣어 뚜껑을 닫는다. 공책이 펼쳐져 있다."
+    },
+    {
+     "n": 4,
+     "text": "Day three. Sora looks at both pots. Nothing is happening at all. “Hurry up, bean,” she whispers. Mom laughs from the kitchen. “Seeds are slow at first.”",
+     "art": "같은 모습의 소라가 창가 화분과 열린 상자 속 화분을 번갈아 들여다본다. 두 화분 모두 흙만 평평하다. 부엌에서 엄마(줄무늬 앞치마)가 웃는다."
+    },
+    {
+     "n": 5,
+     "text": "Day four. Sora wants to help, so she pours lots of water into the pot. Water runs out of the bottom and onto the shelf. Mom helps her clean it up. “Soil needs water,” Mom says, “but not too much. Seeds and roots need air too.”",
+     "art": "창가 선반 위, 화분 밑으로 물이 흘러넘친다. 같은 모습의 소라가 물뿌리개를 들고 놀라고, 같은 모습의 엄마가 수건으로 선반을 닦아 준다."
+    },
+    {
+     "n": 6,
+     "text": "Day five. At school, Miss Han shows the class a glass jar. Inside, a bean sits on wet paper, so everybody can see it. The bean skin is open! A small white root comes out and grows down. “The root goes first, and it looks for water,” says Miss Han.",
+     "art": "교실. 같은 모습의 선생님이 유리병을 들어 보인다. 병 안 젖은 종이 위의 콩 껍질이 갈라져 작은 흰 뿌리가 아래로 나와 있다. 같은 모습의 소라와 아이들이 들여다본다."
+    },
+    {
+     "n": 7,
+     "text": "Day seven. Sora runs to the window pot before breakfast. There is a crack in the soil! A tiny green stem pushes up in the shape of a bow. Sora shouts, “It is a sprout!” She writes the word in her diary in big letters.",
+     "art": "아침 창가. 화분 흙에 금이 가고, 작은 초록 줄기가 활처럼 굽은 채 흙을 밀고 올라온다. 같은 모습의 소라가 기뻐 외치며 공책에 큰 글씨로 sprout 라고 쓴다."
+    },
+    {
+     "n": 8,
+     "text": "Then Sora opens the box. There is a sprout in that pot too! So seeds do not need light to sprout. They need water, air, and a warm place. Sora writes it down and closes the box again. “Good night, little bean,” she says.",
+     "art": "같은 모습의 소라가 상자 뚜껑을 열자, 어둠 속 화분에도 작은 싹이 올라와 있다. 소라가 공책에 적는다."
+    },
+    {
+     "n": 9,
+     "text": "Day ten. The window bean stands up straight now. It opens two round green leaves, and they face the window. Sora turns the pot around. In a day, the leaves turn back to the sun. “You love the light,” Sora says.",
+     "art": "창가 화분의 콩이 곧게 서서 둥근 초록 잎 두 장을 창 쪽으로 펼쳤다. 같은 모습의 소라가 화분을 돌려놓는 모습과, 하루 뒤 잎이 다시 창 쪽으로 돌아선 모습."
+    },
+    {
+     "n": 10,
+     "text": "Day eleven. Sora lifts the window pot to give it water. A thin white root comes out of the little hole in the bottom! “Your roots are looking for water down there,” Sora says. She puts a small plate under the pot. Now the extra water stays on the plate, and the roots can drink it.",
+     "art": "같은 모습의 소라가 창가 화분을 들어 올리자, 화분 밑 작은 구멍으로 가는 흰 뿌리 하나가 삐져나와 있다. 소라가 화분 밑에 작은 접시를 받친다."
+    },
+    {
+     "n": 11,
+     "text": "Day twelve. Sora opens the box and stares. The dark bean is very tall and thin. Its stem is weak, and it bends over. Its little leaves are small and yellow, not green. “It grows fast,” she writes, “but it is not strong.”",
+     "art": "열린 상자 안 화분의 콩이 길고 가늘게 자라 줄기가 휘어 있고, 작은 잎이 노랗다. 같은 모습의 소라가 놀라서 바라본다."
+    },
+    {
+     "n": 12,
+     "text": "Sora shows her diary to Miss Han. “Why is the dark bean yellow?” she asks. “Leaves need light to make food,” says Miss Han. “Light helps the leaves turn green. In the dark, the plant grows tall to look for light.”",
+     "art": "교실. 같은 모습의 소라가 같은 모습의 선생님에게 공책을 보여 준다. 공책에는 초록 콩과 노란 콩 그림이 나란히 그려져 있다."
+    },
+    {
+     "n": 13,
+     "text": "Day thirteen. Sora takes the yellow bean out of the box. She puts it on the window shelf next to the green bean. “Here is the sun,” she says. “You can have some too.” She gives both pots a little water, not too much.",
+     "art": "같은 모습의 소라가 노란 콩 화분을 상자에서 꺼내 창가 선반의 초록 콩 화분 옆에 놓고, 두 화분에 물을 조금씩 준다."
+    },
+    {
+     "n": 14,
+     "text": "Day twenty. The yellow bean is not yellow now. Its leaves are turning green, one by one. The stem is still thin, so Sora ties it to a pencil. She uses a piece of soft string. Both beans grow taller every day.",
+     "art": "창가의 두 콩. 노랗던 콩의 잎이 초록으로 바뀌고 있다. 가는 줄기는 연필에 부드러운 끈으로 묶여 있다. 같은 모습의 소라가 끈을 매만진다."
+    },
+    {
+     "n": 15,
+     "text": "Day thirty. The window beans are as tall as Sora’s water bottle. New leaves come out at the top. Sora measures each plant and draws a picture in her diary. Now the diary is almost full.",
+     "art": "창가의 두 콩이 옆에 놓인 물병만큼 자랐다. 꼭대기에 새 잎이 나 있다. 같은 모습의 소라가 자로 키를 재고, 거의 다 찬 공책에 그림을 그린다."
+    },
+    {
+     "n": 16,
+     "text": "Day thirty-five. The beans are too tall for the little pencil now. Mom gives Sora two long, thin sticks, and Sora puts one in each pot. A few days later, the stems twist around the sticks and climb up. “You are climbing toward the light,” Sora says.",
+     "art": "같은 모습의 엄마가 소라에게 길고 가는 막대 두 개를 건네고, 소라가 화분마다 하나씩 꽂는다. 며칠 뒤 그림에서 콩 줄기가 막대를 감고 위로 올라간다."
+    },
+    {
+     "n": 17,
+     "text": "Many weeks later, Sora sees something new. A small white flower opens on the window bean. A few days after that, the flower falls off. In its place, a thin green pod grows. Sora draws the flower and the pod in her diary.",
+     "art": "창가 콩 줄기에 작은 흰 꽃 한 송이가 피어 있다. 옆 그림에서는 꽃이 떨어진 자리에 가늘고 초록색인 꼬투리 하나가 자라고 있다. 같은 모습의 소라가 들여다본다."
+    },
+    {
+     "n": 18,
+     "text": "Sora waits until the pod is dry and brown. Then she opens it very gently. Inside, there are four brown, smooth, hard beans. They look like tiny stones. Sora smiles and writes the last line in her diary. “One bean makes more beans.”",
+     "art": "같은 모습의 소라가 마른 갈색 꼬투리를 조심스레 연다. 안에 매끄럽고 단단한 갈색 콩 네 알이 들어 있다. 소라가 웃으며 공책 마지막 줄을 쓴다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "어둠 속 콩이 길고 가늘게 자란 것을 본 그림은 어느 것인가요?",
+    "choices": [
+     6,
+     10,
+     14
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 10,
+     "basis": "text",
+     "quote": "The dark bean is very tall and thin."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 18,
+    "words": 787,
+    "known_ratio": 0.981,
+    "unknown": [
+     "stem",
+     "sprout",
+     "later",
+     "stems",
+     "something",
+     "pod",
+     "more"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "발아에 빛이 필요 없음·뿌리 먼저·활 모양 싹·굴광성·웃자람(노랗고 가늘게)·빛 받아 초록 회복·감는 줄기·꽃→꼬투리→새 콩까지 사실이 정확하고 실험 일기 구성이 좋다. 3쪽 따옴표 두 개가 붙은 문장과 17쪽 'green bean'(풋콩 이름과 겹침)만 고친다.",
+    "notes": [
+     "10쪽 화분 받침 접시에 물이 고여 '뿌리가 마신다'는 5쪽 '물 너무 많이 주지 말라'와 살짝 긴장하지만 틀린 사실은 아니다.",
+     "4쪽 엄마가 부엌·앞치마 차림 — 한 장면이라 고정관념까지는 아니나, 그림에서 앞치마는 빼도 된다.",
+     "질문: 그림 10 = 11쪽, 어둠 속 콩이 '길고 가늘게' 자란 장면은 보기 중 하나뿐."
+    ],
+    "fixes_applied": 2
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "발아·뿌리 먼저·굴광성·웃자람·빛 받아 초록 회복·감는 줄기·꽃→꼬투리→새 콩까지 사실이 정확하고, 3쪽 문장과 17쪽 낱말이 정리되었다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-d-1",
+   "kind": "stage4",
+   "theme": "folk_tale",
+   "title": "The Tiny Helpers at Night",
+   "title_ko": "밤에 온 작은 도우미",
+   "summary_ko": "가난한 구두장이 오토와 미나의 탁자 위에서 밤마다 구두가 저절로 완성된다.\n몰래 지켜본 두 사람은 옷이 얇은 꼬마 요정들을 보고, 고마움을 담아 작은 옷과 구두를 선물한다.",
+   "new_words": [
+    {
+     "word": "leather",
+     "ko": "가죽"
+    },
+    {
+     "word": "elves",
+     "ko": "요정들(elf 의 복수)"
+    },
+    {
+     "word": "elf",
+     "ko": "요정"
+    }
+   ],
+   "source_tale": {
+    "name": "The Elves and the Shoemaker (Die Wichtelmänner, first tale)",
+    "origin": "Grimm brothers, Kinder- und Hausmärchen no. 39, 1812",
+    "public_domain_basis": "1812 first edition; authors died 1859/1863 — public domain worldwide. Retold from scratch in new words; no modern picture-book text or scene plan used."
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Otto makes shoes in a small shop on a narrow street. His wife, Mina, works beside Otto every day. They are kind and honest, but they are very poor. This winter, nobody in town buys new shoes. Their shop is quiet, and their coats are old.",
+     "art": "눈 내린 좁은 길가의 작은 구둣가게 안. 구두장이 오토(갈색 앞치마, 회색 모자)와 아내 미나(초록 목도리, 묶은 머리)가 텅 빈 선반 앞에 나란히 서 있다. 창밖 길에는 아무도 없다."
+    },
+    {
+     "n": 2,
+     "text": "One cold evening, Otto looks at his work table. There is only one piece of leather left. \"This is enough for one pair of shoes,\" Otto says. \"After that, we have nothing.\" He cuts the leather with great care, using his big scissors.",
+     "art": "저녁, 나무 작업 탁자 위에 갈색 가죽 한 장. 오토(같은 모습)가 큰 가위로 가죽을 조심스럽게 자르고, 미나(같은 모습)가 옆에서 지켜본다."
+    },
+    {
+     "n": 3,
+     "text": "The lamp is low, and Otto is sleepy. \"I will sew the shoes in the morning,\" he says. He leaves the pieces on the table, ready to sew. Then Otto and Mina go up to bed. Out in the street, the snow falls gently on the roof.",
+     "art": "희미한 등불 하나가 켜진 작업 탁자 위에 잘라 둔 가죽 조각들. 오토와 미나(같은 모습)가 계단을 올라간다. 창밖으로 눈이 지붕 위에 조용히 내린다."
+    },
+    {
+     "n": 4,
+     "text": "In the morning, Otto comes down the stairs. He stops and stares at the table. There is a pair of shoes, all finished! Every line is straight, and every tiny nail is perfect. \"Mina, come and look!\" he calls.",
+     "art": "아침 햇살 속 작업 탁자 위에 다 만든 갈색 구두 한 켤레. 계단 아래에서 오토(같은 모습)가 눈을 크게 뜨고 구두를 바라보며 위층을 향해 부른다."
+    },
+    {
+     "n": 5,
+     "text": "Mina holds the shoes up to the window. She asks, \"Who could do this?\" The door was locked all night. They look in every corner of the shop. But nobody is there. Otto scratches his head and says, \"Maybe it is a dream.\"",
+     "art": "미나(같은 모습)가 창가에서 갈색 구두 한 켤레를 빛에 비춰 들고 있고, 오토(같은 모습)가 가게 구석과 문을 살펴본다. 문은 잠겨 있다."
+    },
+    {
+     "n": 6,
+     "text": "That afternoon, a lady with a red umbrella comes into the shop. She tries on the shoes, and they fit just right. \"What lovely shoes!\" she says. She pays Otto twice the usual price. Now Otto can buy leather for two pairs.",
+     "art": "빨간 우산을 든 부인 손님이 가게 의자에 앉아 갈색 구두를 신어 보며 기뻐한다. 오토(같은 모습)가 동전을 받고, 미나(같은 모습)가 웃는다."
+    },
+    {
+     "n": 7,
+     "text": "That night, Otto cuts the leather for two pairs. He leaves the pieces on the table again. \"We will see,\" says Mina. In the morning, there are two pairs of shoes on the table. One pair is brown, and one pair is black. Both are perfect.",
+     "art": "아침의 작업 탁자 위에 구두 두 켤레가 나란히 놓여 있다. 한 켤레는 갈색, 한 켤레는 검은색. 오토와 미나(같은 모습)가 놀라서 마주 본다."
+    },
+    {
+     "n": 8,
+     "text": "Two customers buy the shoes before noon. They pay well, and they tell their friends. Now Otto can buy leather for four pairs. Otto cuts at night, and the shoes are ready by morning. Every night it is the same.",
+     "art": "손님 두 명이 새 구두를 들고 가게를 나간다. 탁자 위에 가죽이 네 켤레 몫 쌓여 있고, 오토(같은 모습)가 가위를 들고 있다."
+    },
+    {
+     "n": 9,
+     "text": "Soon the shop is busy all day. Otto and Mina are not poor anymore. They have bread, butter and warm soup on the table. Mina buys a new blue coat for Otto. But one question stays in their minds. Who helps in the night?",
+     "art": "손님으로 북적이는 가게, 선반 가득한 구두. 저녁 식탁에 빵과 버터, 김이 나는 수프. 오토와 미나(같은 모습)가 숟가락을 든 채 고개를 갸웃한다."
+    },
+    {
+     "n": 10,
+     "text": "Otto and Mina do not forget the hard days. They give a pair of shoes to the poor old man at the corner. They give warm socks to the kids by the river. Still, every night, the leather waits on the table. And every morning, the shoes are ready.",
+     "art": "길모퉁이의 가난한 할아버지에게 오토(같은 모습)가 구두 한 켤레를 건네고, 강가의 아이들에게 미나(같은 모습)가 따뜻한 양말을 나눠 준다."
+    },
+    {
+     "n": 11,
+     "text": "One evening, near the winter festival, Mina whispers an idea. \"Tonight, we will stay awake and watch,\" she says. Otto cuts the leather and leaves the pieces on the table. They leave the lamp burning low. Then they hide behind the big curtain in the corner.",
+     "art": "밤, 희미한 등불 아래 가죽 조각이 놓인 작업 탁자. 가게 구석의 큰 커튼 뒤에서 오토와 미나(같은 모습)가 살짝 얼굴만 내밀고 숨어 있다."
+    },
+    {
+     "n": 12,
+     "text": "The clock strikes twelve. The door does not move, but the little window opens. Two tiny elves climb in from the snow! They are no taller than Otto's hand. Their clothes are thin and old, and they have no shoes.",
+     "art": "벽시계가 열두 시를 가리킨다. 작은 창문으로 손바닥만 한 꼬마 요정 둘이 눈을 털며 들어온다. 둘 다 모자 없이 낡고 얇은 옷차림에 맨발이다. 한 요정은 짧은 머리, 한 요정은 곱슬머리."
+    },
+    {
+     "n": 13,
+     "text": "The elves jump onto the table and pick up the leather. Tap, tap, tap go their tiny tools. Their little fingers move as fast as bees. In one hour, the shoes are finished. The elves set the shoes in a neat line. Then they slip out the window into the snow.",
+     "art": "작업 탁자 위에서 꼬마 요정 둘(같은 모습)이 작은 망치와 바늘로 바쁘게 구두를 만든다. 탁자 끝에 다 만든 구두가 한 줄로 가지런히 놓여 있다."
+    },
+    {
+     "n": 14,
+     "text": "Behind the curtain, Mina smiles at Otto. \"The little elves helped our shop so much,\" she whispers. \"But their clothes are so thin, and they have nothing on their toes.\" Otto agrees and thinks of the cold snow. \"We can make new clothes for the elves,\" he says.",
+     "art": "커튼 뒤에서 미나와 오토(같은 모습)가 마주 보며 속삭인다. 커튼 틈으로 눈 내리는 창문이 보인다."
+    },
+    {
+     "n": 15,
+     "text": "The next day, Mina sews two tiny shirts and two pairs of tiny pants. She makes two warm hats from soft blue wool. Otto makes two pairs of shoes, each the size of a bean. That night, they put the gifts on the table instead of leather.",
+     "art": "낮, 미나(같은 모습)가 아주 작은 셔츠 두 벌과 바지 두 벌을 바느질하고, 파란 털실 모자 두 개가 옆에 있다. 오토(같은 모습)가 콩알만 한 구두 두 켤레를 손바닥에 올려 보여 준다."
+    },
+    {
+     "n": 16,
+     "text": "At twelve, the elves climb in again. They look for leather, but they find the gifts. They hold up the shirts and the blue hats. Then they laugh and dress in their new clothes. They dance across the table and sing a happy little song.",
+     "art": "등불 아래 작업 탁자 위에서 꼬마 요정 둘(같은 모습)이 작은 셔츠·바지·파란 털모자·작은 구두를 입고 손을 잡고 춤춘다. 커튼 뒤에서 오토와 미나가 웃으며 본다."
+    },
+    {
+     "n": 17,
+     "text": "The elves try on the tiny shoes, and they fit just right! One elf jumps up and down to test the shoes. The other elf turns around and around in his new hat. They look at their faces in the shiny scissors and laugh.",
+     "art": "꼬마 요정 둘(같은 모습)이 콩알만 한 구두를 신어 본다. 한 요정은 제자리에서 폴짝 뛰고, 다른 요정은 파란 모자를 쓰고 빙글빙글 돈다. 탁자 위 반짝이는 가위에 둘의 얼굴이 비친다."
+    },
+    {
+     "n": 18,
+     "text": "The elves wave goodbye and hop out into the snow. They never come back to the shop. But Otto and Mina are never poor again. Every winter, they leave tiny shoes on the table, just in case. On some winter nights, they hear a tiny song in the snow.",
+     "art": "눈 덮인 밤, 창밖으로 새 옷을 입은 꼬마 요정 둘(같은 모습)이 손을 흔들며 뛰어간다. 따뜻한 가게 안 탁자 위에 아주 작은 구두 한 켤레가 놓여 있고, 오토와 미나(같은 모습)가 창가에서 손을 흔든다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "검은 구두와 갈색 구두가 함께 있는 그림은 어느 것인가요?",
+    "choices": [
+     3,
+     6,
+     13
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "One pair is brown, and one pair is black."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 18,
+    "words": 809,
+    "known_ratio": 0.974,
+    "unknown": [
+     "leather",
+     "elves",
+     "elf"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "그림 형제 1812 제39화 첫 이야기의 흐름을 원전대로 새 말로 다시 썼고 벌거벗은 요정은 얇은 옷·맨발로 순화됨 — 9쪽 문장 순서 하나와 12쪽 그림의 모자만 고친다.",
+    "notes": [
+     "권리: KHM 39(1812) 원전 · 현대 그림책 특유의 장면(이름 붙은 부부·빨간 우산 손님·축제 등)은 새로 만든 것이라 옮긴 흔적 없음.",
+     "9쪽 'Mina buys a new blue coat for Otto.' 가 'Who helps in the night?' 물음 뒤에 붙어 흐름이 끊긴다 — 형편이 나아진 문장들 쪽으로 옮긴다(낱말 그대로·6문장).",
+     "12쪽 그림 요청이 요정에게 뾰족 모자·둥근 모자를 씌우는데, 15~17쪽에서 미나가 만든 새 모자가 선물의 핵심이라 처음엔 모자가 없어야 맞다.",
+     "부부 역할(남편 구두·아내 바느질)은 원전 시대 배경 그대로라 문제 삼지 않음.",
+     "질문: 7쪽(인덱스 6)만 갈색·검은 구두가 함께 있음 — 답이 하나로 정해진다."
+    ],
+    "fixes_applied": 2
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "9쪽 문장 순서가 고쳐져 「형편이 나아짐 → 남은 물음」으로 이어지고, 12쪽 요정 그림에서 모자가 빠져 선물 장면과 맞는다. 그림 형제 1812 원전을 새 말로 쓰고 벌거벗음은 얇은 옷·맨발로 순화했다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-d-2",
+   "kind": "stage4",
+   "theme": "folk_tale",
+   "title": "Kapi and the River Friend",
+   "title_ko": "카피와 강의 친구",
+   "summary_ko": "원숭이 카피는 악어 가하와 로즈애플을 나누며 친구가 된다. 과일을 더 원하는 아내 때문에 가하가 카피를 섬으로 데려가려 하자,\n카피는 꾀를 내어 나무로 돌아오고, 「친구는 친구를 속이지 않는다」는 말로 우정을 다시 세운다.",
+   "new_words": [
+    {
+     "word": "crocodile",
+     "ko": "악어"
+    }
+   ],
+   "source_tale": {
+    "name": "The Monkey and the Crocodile",
+    "origin": "Panchatantra, Book 4 (frame story); also Jataka no. 208 (Sumsumara Jataka), ancient India",
+    "public_domain_basis": "Ancient anonymous texts (c. 300 BCE–300 CE); public domain. Retold from scratch in new words; the wife's wish for the monkey's heart is softened into a wish for endless fruit, and the monkey's 'heart left in the tree' trick becomes 'the sweetest fruit left in the tree'."
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "A wide river runs across a warm, green jungle. On its bank stands a tall rose apple tree. A young monkey named Kapi lives in that tree. Every morning, Kapi eats the sweet pink fruit for breakfast.",
+     "art": "넓은 강이 흐르는 초록 정글, 강가에 분홍 열매가 달린 키 큰 로즈애플 나무. 높은 가지에 원숭이 카피(갈색 털, 긴 꼬리, 밝은 눈)가 앉아 분홍 열매를 먹고 있다."
+    },
+    {
+     "n": 2,
+     "text": "One day, a big crocodile swims slowly up the river. His name is Gaha, and he looks thin and sleepy. He stops under the tree and sighs. Kapi looks down from a high branch. Kapi calls, \"Hello, friend! Would you like some fruit?\"",
+     "art": "강물 위로 큰 악어 가하(짙은 초록, 등에 울퉁불퉁한 비늘, 노란 눈)가 천천히 헤엄쳐 와 나무 아래에서 멈춘다. 높은 가지의 카피(같은 모습)가 내려다보며 손을 흔든다."
+    },
+    {
+     "n": 3,
+     "text": "Kapi throws down three round rose apples. Gaha catches each one in his big mouth. \"This fruit is so sweet and juicy,\" says Gaha. \"Thank you, little friend.\" Kapi laughs and throws down another three. Gaha smiles a wide, happy smile.",
+     "art": "카피(같은 모습)가 나무 위에서 분홍 로즈애플 세 개를 던지고, 물 위의 가하(같은 모습)가 큰 입을 벌려 하나를 받는다."
+    },
+    {
+     "n": 4,
+     "text": "After that day, Gaha visits the tree every afternoon. Kapi drops fruit, and Gaha tells stories about the river. He tells about deep pools, old boats and silver fish. Kapi tells about the birds and the wind in the leaves. Soon they are good friends.",
+     "art": "오후 햇살 속, 나뭇가지의 카피(같은 모습)와 강가 물속의 가하(같은 모습)가 마주 보며 이야기한다. 강에는 낡은 나무배 하나와 은빛 물고기들, 나무 위에는 새들."
+    },
+    {
+     "n": 5,
+     "text": "Some days, the sun is very hot. Then Kapi sits in the shade, and Gaha rests in the cool mud. Some days, the rain comes down hard. Then Kapi hides under the big leaves, and Gaha laughs in the water. Rain or sun, the two friends meet every day.",
+     "art": "두 칸 그림: 왼쪽은 뜨거운 해 아래 그늘진 가지의 카피(같은 모습)와 시원한 진흙에서 쉬는 가하(같은 모습), 오른쪽은 세찬 비 속 큰 잎 아래 숨은 카피와 물속에서 웃는 가하."
+    },
+    {
+     "n": 6,
+     "text": "Every evening, Gaha carries some rose apples home to his wife. She lives on a small island in the middle of the river. She loves the fruit very much. \"This fruit is delicious,\" she says. \"But I want lots and lots and lots!\"",
+     "art": "저녁, 강 한가운데 작은 섬. 가하(같은 모습)가 분홍 로즈애플 몇 개를 입에 물고 오고, 섬의 모래 위에서 가하의 아내 악어(가하보다 작고 연두빛, 눈썹 같은 무늬)가 열매를 먹으며 더 달라고 한다."
+    },
+    {
+     "n": 7,
+     "text": "One night, Gaha's wife thinks of a plan. \"The monkey can live here on our island,\" she says. \"Then the monkey can pick fruit only for me, every day. Bring the monkey here tomorrow, and do not let the monkey go.\"",
+     "art": "달빛 아래 작은 섬. 가하의 아내(같은 모습)가 꾀를 내며 눈을 반짝이고, 가하(같은 모습)가 걱정스러운 얼굴로 듣고 있다."
+    },
+    {
+     "n": 8,
+     "text": "Gaha does not like this plan. Kapi is his friend, and friends do not trick friends. But his wife frowns and complains all night. \"Please, please, I want fruit!\" she says. At last, Gaha sighs and says, \"All right.\"",
+     "art": "밤의 섬, 가하의 아내(같은 모습)가 찡그리며 조르고, 가하(같은 모습)가 고개를 떨군 채 한숨을 쉰다. 하늘에 달이 떠 있다."
+    },
+    {
+     "n": 9,
+     "text": "The next day, Gaha swims to the tree with a big smile. \"Kapi, my wife wants to meet you,\" he says. \"She is making a feast for you on our island. Climb onto my back, and I will carry you across.\"",
+     "art": "아침, 로즈애플 나무 아래 물가. 가하(같은 모습)가 크게 웃는 얼굴로 등을 내밀고, 나뭇가지의 카피(같은 모습)가 귀를 기울인다."
+    },
+    {
+     "n": 10,
+     "text": "Kapi does not know how to swim, but he trusts his friend. He jumps down and sits on Gaha's wide, rough back. Gaha swims out into the river. The water is deep and dark all around. Kapi holds on tight with his hands and his tail.",
+     "art": "넓은 강 위, 카피(같은 모습)가 가하(같은 모습)의 넓고 거친 등에 앉아 두 손과 꼬리로 꼭 붙잡고 있다. 둘레의 물은 깊고 어둡다. 강가의 나무가 멀어진다."
+    },
+    {
+     "n": 11,
+     "text": "At first, the ride is fun. Kapi feels the cool wind on his face. Little fish jump out of the water beside Gaha. Kapi shouts, \"Look, Gaha, a rainbow!\" But Gaha does not look up. Gaha is very quiet today.",
+     "art": "강 위, 가하(같은 모습)의 등에 탄 카피(같은 모습)가 바람을 맞으며 하늘의 무지개를 가리킨다. 옆에서 작은 물고기들이 물 위로 뛰어오른다. 가하는 고개를 숙인 채 조용히 헤엄친다."
+    },
+    {
+     "n": 12,
+     "text": "In the middle of the river, Gaha stops. He feels bad, and the truth comes out. \"Kapi, there is no feast,\" he says. \"My wife wants you on our island forever. You must pick fruit only for her.\"",
+     "art": "강 한가운데 멈춘 가하(같은 모습)가 미안한 얼굴로 고개를 돌려 말하고, 등 위의 카피(같은 모습)가 깜짝 놀란다. 멀리 작은 섬이 보인다."
+    },
+    {
+     "n": 13,
+     "text": "Kapi's heart beats fast. The bank is far away, and the water is deep. But Kapi is clever, and he stays calm. He thinks for a moment. Then he laughs a big, easy laugh.",
+     "art": "가하(같은 모습)의 등 위에서 카피(같은 모습)가 잠시 생각하다가 머리를 긁적이며 크게 웃는다. 양쪽 강가가 모두 멀리 있다."
+    },
+    {
+     "n": 14,
+     "text": "\"Gaha, why not tell me before?\" says Kapi. \"The biggest rose apples are at the very top of my tree. I keep the biggest ones for holidays. Your wife must taste the biggest ones! Take me back, and I will pick a whole basket.\"",
+     "art": "카피(같은 모습)가 손가락으로 멀리 있는 로즈애플 나무 꼭대기를 가리키며 말한다. 나무 꼭대기에 특히 크고 진한 분홍 열매가 달려 있다. 가하(같은 모습)가 귀를 기울인다."
+    },
+    {
+     "n": 15,
+     "text": "Gaha is happy to hear this. He turns around and swims back to the bank. As soon as they reach the shore, Kapi jumps off. Up, up, up he climbs to the highest branch. Gaha waits below with his mouth open.",
+     "art": "강가에 닿자 카피(같은 모습)가 펄쩍 뛰어내려 로즈애플 나무를 높이 올라간다. 물가의 가하(같은 모습)가 입을 벌리고 기다린다."
+    },
+    {
+     "n": 16,
+     "text": "Kapi looks down and shakes his head. \"Gaha, I am up here, and I will stay up here,\" he says. \"Your wife does not want fruit. She wants a monkey to work for her. Friends do not trick friends.\"",
+     "art": "가장 높은 가지에 앉은 카피(같은 모습)가 고개를 저으며 아래를 내려다보고, 물속의 가하(같은 모습)가 올려다본다."
+    },
+    {
+     "n": 17,
+     "text": "Gaha hangs his head. \"You are right, Kapi,\" he says in a low voice. \"I am sorry. I was a bad friend today.\" Gaha looks so sorry that Kapi's anger melts away. \"It is all right, Gaha,\" says Kapi.",
+     "art": "물가의 가하(같은 모습)가 고개를 푹 숙이고 있다. 나뭇가지의 카피(같은 모습)가 부드러운 얼굴로 가하를 내려다본다."
+    },
+    {
+     "n": 18,
+     "text": "So Kapi drops a big pile of rose apples onto the bank. \"This fruit is for your wife,\" he says. \"Tell her to come and ask, the honest way.\" Every afternoon, Gaha still visits the tree. Kapi stays on his branch, and Gaha stays in the water.",
+     "art": "오후, 강가 모래 위에 분홍 로즈애플이 수북이 쌓여 있다. 나뭇가지의 카피(같은 모습)와 물속의 가하(같은 모습)가 다시 웃으며 이야기한다."
+    },
+    {
+     "n": 19,
+     "text": "One afternoon, Gaha's wife comes to the tree too. She looks up at Kapi with a shy smile. She asks, \"Please, may I have some fruit?\" Kapi laughs and drops the biggest rose apple of all. \"Friends do not trick friends,\" says Kapi. \"But friends do share.\"",
+     "art": "오후, 로즈애플 나무 아래 물가에 가하(같은 모습)와 가하의 아내(같은 모습)가 함께 와 있다. 아내가 수줍게 올려다보고, 가지의 카피(같은 모습)가 가장 큰 분홍 열매 하나를 떨어뜨려 준다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "카피가 가하의 등에 앉아 강을 건너는 그림은 어느 것인가요?",
+    "choices": [
+     0,
+     9,
+     16
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 9,
+     "basis": "text",
+     "quote": "He jumps down and sits on Gaha's wide, rough back."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 19,
+    "words": 794,
+    "known_ratio": 0.999,
+    "unknown": [
+     "crocodile"
+    ]
+   },
+   "judge": {
+    "verdict": "fix",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    },
+    "why": "판차탄트라 4권·자타카 208 원전, '심장' 대목을 '열매'로 순하게 바꾸고 화해·나눔으로 끝맺어 좋다 — 14쪽 첫 문장의 시제만 고친다.",
+    "notes": [
+     "권리: 고대 인도 무명 원전 · 원숭이가 꾀로 돌아오는 뼈대만 원전에서 왔고 아내의 화해 장면(19쪽)은 새로 만든 것.",
+     "14쪽 'Gaha, you should tell me first!' 는 지난 일을 나무라는 뜻인데 현재형이라 어색하다(should have told 가 맞지만 범위 밖) — 'why not tell me before?' 로 바꾼다(why·not·tell·me·before 모두 목록 안).",
+     "7쪽 '보내지 마라'는 가둬 두려는 계획이지만 먹는다는 위협이 없고 가하가 스스로 털어놓아 겁의 정도는 낮다.",
+     "18쪽 'the honest way' 는 조금 어른스럽지만 이해 가능 — 그대로 둔다.",
+     "질문: 10쪽(인덱스 9)만 등에 타고 건너는 장면 · 1쪽·17쪽에는 없음."
+    ],
+    "fixes_applied": 1
+   },
+   "rejudge": {
+    "verdict": "pass",
+    "why": "판차탄트라 4권·자타카 208 원전에서 심장 대목을 열매·일손으로 순하게 바꾸고 사과·나눔으로 맺었으며, 14쪽 첫 문장이 「why not tell me before?」 로 고쳐져 시제 어색함이 줄었다.",
+    "scores": {
+     "story": 5,
+     "english": 4,
+     "fit": 5
+    }
+   },
+   "verdict": "pass"
+  },
+  {
+   "id": "own4-d-3",
+   "kind": "stage4",
+   "theme": "folk_tale",
+   "title": "Heungbu and the Little Swallow",
+   "title_ko": "흥부와 작은 제비",
+   "summary_ko": "가난하지만 마음씨 고운 흥부가 다친 제비를 돌보자, 이듬해 제비가 박씨를 물어 온다. 박에서 쌀·옷·집 지을 재료가 쏟아진다.\n욕심난 놀부는 멀쩡한 제비 다리에 천을 감았다가 개구리·진흙·벌을 만나고, 형제는 한 식탁에 둘러앉는다.",
+   "new_words": [
+    {
+     "word": "gourd",
+     "ko": "박"
+    },
+    {
+     "word": "gourds",
+     "ko": "박들"
+    }
+   ],
+   "source_tale": {
+    "name": "Heungbu and Nolbu (Heungbu-jeon)",
+    "origin": "Korean oral folk tale of the Joseon era (also the pansori Heungbuga)",
+    "public_domain_basis": "Anonymous traditional tale, centuries old; public domain. Retold from scratch in new words without following any modern picture-book text or scene order. Nolbu breaking the swallow's leg is changed to wrapping a cloth around a healthy leg; his gourds give frogs, mud and bees as a funny lesson, not harm."
+   },
+   "pages": [
+    {
+     "n": 1,
+     "text": "Long ago in a Korean village, two brothers live side by side. Nolbu, the big brother, is rich, but he never shares. Heungbu, the little brother, is poor, but he is kind. Nolbu lives in a large house with a tall gate. Heungbu lives in a tiny house with a grass roof.",
+     "art": "옛 한국 시골 마을. 왼쪽에 높은 대문이 있는 큰 기와집, 오른쪽에 초가지붕 작은 집. 큰 집 앞에 놀부(검은 갓, 비단 두루마기)가, 작은 집 앞에 흥부(낡은 흰 저고리, 머리띠)가 서 있다."
+    },
+    {
+     "n": 2,
+     "text": "Heungbu's family is large, and the rice jar is often empty. One cold day, Heungbu goes to his brother's gate. \"Brother, may I have a little rice?\" he asks. Nolbu shakes his head and shuts the gate. \"Go away and find your own rice!\"",
+     "art": "추운 날, 높은 대문 앞에서 흥부(같은 모습)가 빈 바가지를 들고 서 있고, 놀부(같은 모습)가 고개를 저으며 대문을 닫는다."
+    },
+    {
+     "n": 3,
+     "text": "Heungbu walks home with empty hands. His kids run to the door to meet their father. Heungbu smiles and hugs each one. \"We have each other,\" he says. \"That is a kind of treasure too.\"",
+     "art": "초가집 문 앞에서 흥부(같은 모습)가 빈손으로 아이들을 안아 준다. 흥부의 아내(흰 치마저고리, 쪽진 머리)가 문가에서 웃는다."
+    },
+    {
+     "n": 4,
+     "text": "Every day, Heungbu works hard for other families in the village. He carries wood and water up the hill. At night, he comes home with a little rice in his bag. His wife cooks it, and everybody gets a small bowl. It is never enough, but they always say thank you.",
+     "art": "흥부(같은 모습)가 등에 나뭇짐을 지고 물동이를 들고 언덕을 오른다. 밤, 초가집 안에서 아내(같은 모습)가 작은 솥에 밥을 짓고, 아이들이 작은 그릇을 하나씩 받는다."
+    },
+    {
+     "n": 5,
+     "text": "In spring, a family of swallows builds a nest under Heungbu's roof. Heungbu loves to watch the busy birds. The baby swallows open their beaks and call for food. Every day, the parents fly back and forth with bugs.",
+     "art": "봄, 초가지붕 처마 밑의 제비 둥지. 아기 제비들이 부리를 벌리고, 어미 제비가 벌레를 물고 날아온다. 마당의 흥부(같은 모습)가 올려다본다."
+    },
+    {
+     "n": 6,
+     "text": "One afternoon, a strong wind shakes the roof. A little swallow slips out of the nest! It drops onto the hard ground and is not able to fly. One of its thin legs is hurt.",
+     "art": "바람 부는 오후, 지붕의 짚이 날린다. 작은 제비 한 마리가 마당 땅바닥에 떨어져 한쪽 다리를 다친 채 앉아 있다."
+    },
+    {
+     "n": 7,
+     "text": "Heungbu gently picks up the little bird. \"Do not worry, little one,\" he says. He ties a soft cloth around its leg. His wife makes a warm bed of cotton in a basket. Every day, the kids bring the swallow tiny bugs.",
+     "art": "흥부(같은 모습)가 두 손에 작은 제비를 들고 다리에 부드러운 천을 감는다. 아내(같은 모습)가 솜을 깐 바구니를 준비하고, 아이들이 지켜본다."
+    },
+    {
+     "n": 8,
+     "text": "Slowly, the little leg gets strong again. One morning, the swallow flies up to the roof! It sings a happy song and circles over Heungbu's head. In autumn, all the swallows fly away to the warm south. \"Goodbye, little friend!\" call the kids.",
+     "art": "가을 하늘, 제비 떼가 남쪽으로 날아간다. 마당의 흥부와 아이들(같은 모습)이 손을 흔든다. 다리가 나은 작은 제비가 맨 뒤에서 흥부 머리 위를 한 바퀴 돈다."
+    },
+    {
+     "n": 9,
+     "text": "Winter passes, and spring returns. One day, a swallow lands on Heungbu's gate. It is the same little swallow, with a tiny mark on its leg! It drops a seed into Heungbu's hand. Then it flies up to its old nest and sings.",
+     "art": "봄, 초가집 사립문 위에 다리에 작은 자국이 있는 제비가 앉아 있다. 흥부(같은 모습)가 내민 손바닥 위에 씨앗 하나가 떨어진다."
+    },
+    {
+     "n": 10,
+     "text": "Heungbu plants the seed beside his house. It grows and grows, and climbs up onto the roof. By autumn, there are three huge gourds on the grass roof. Each gourd is as big as a cow!",
+     "art": "가을, 초가지붕 위에 덩굴이 뒤덮여 있고 소만큼 커다란 흰 박 세 개가 얹혀 있다. 흥부와 아내(같은 모습)가 놀라서 올려다본다."
+    },
+    {
+     "n": 11,
+     "text": "Heungbu and his wife pull down the first gourd. Slowly, slowly, they cut it open. Pop! Rice pours out like a white river. There is enough rice for the whole village!",
+     "art": "마당에서 흥부와 아내(같은 모습)가 큰 박을 반으로 가르자 흰 쌀이 강물처럼 쏟아져 마당 가득 쌓인다. 아이들이 쌀 더미 옆에서 손뼉을 친다."
+    },
+    {
+     "n": 12,
+     "text": "Slowly, slowly, they cut open the second gourd. Pop! Out come warm coats, soft blankets and new shoes. There is a jacket for every child in the family. The kids laugh and try on the clothes.",
+     "art": "두 번째 박에서 따뜻한 외투, 부드러운 이불, 새 신발이 쏟아져 나온다. 아이들이 새 저고리를 입어 보며 웃는다. 흥부와 아내(같은 모습)."
+    },
+    {
+     "n": 13,
+     "text": "Slowly, slowly, they cut open the third gourd. Pop! Out come wood, bricks, tools and a long, strong rope. \"Now we can build a real house,\" says Heungbu. Neighbours come to help, and soon a fine new house stands by the road.",
+     "art": "세 번째 박에서 나무, 벽돌, 연장, 긴 밧줄이 나온다. 이웃들이 함께 새 기와집을 짓고, 길가에 새 집이 완성되어 서 있다. 흥부(같은 모습)가 웃는다."
+    },
+    {
+     "n": 14,
+     "text": "Heungbu shares his rice with every family in the village. He gives coats to the old people and shoes to the kids. News of the magic gourds travels fast from village to village.",
+     "art": "흥부(같은 모습)가 마을 사람들에게 쌀자루를 나눠 주고, 할머니·할아버지에게 외투를, 아이들에게 새 신발을 건넨다."
+    },
+    {
+     "n": 15,
+     "text": "Soon Nolbu hears the story too. He shouts, \"Rice and coats and bricks? I want gourds like that!\" He runs out and looks up at his own roof. There is no nest, and there is no swallow.",
+     "art": "높은 대문 기와집 마당에서 놀부(같은 모습)가 두 팔을 번쩍 들고 소리치다가 자기 집 처마를 올려다본다. 처마 밑에는 둥지도 제비도 없다."
+    },
+    {
+     "n": 16,
+     "text": "Nolbu waits under his roof for a swallow. At last, one young swallow lands near his gate. It is not hurt at all, but Nolbu picks it up. He wraps a big cloth around its strong, healthy leg. Then he lets it go. The swallow flies away with a grumpy look.",
+     "art": "기와집 처마 밑에서 놀부(같은 모습)가 멀쩡한 제비의 다리에 커다란 천을 둘둘 감는다. 천을 감은 제비가 뾰로통한 얼굴로 날아간다."
+    },
+    {
+     "n": 17,
+     "text": "Next spring, the swallow drops a seed at Nolbu's gate. Nolbu plants it, and three huge gourds grow on his roof. \"Slowly, slowly,\" he says, and he cuts open the first gourd. Pop! Out jumps a crowd of noisy frogs! They hop all over his clean floor.",
+     "art": "놀부(같은 모습)가 큰 박을 가르자 시끄러운 개구리 떼가 튀어나와 깨끗한 마루 위를 온통 뛰어다닌다. 놀부가 깜짝 놀라 뒤로 넘어질 듯하다. 지붕에 박 두 개가 더 있다."
+    },
+    {
+     "n": 18,
+     "text": "Pop! The second gourd is full of mud. It covers Nolbu from head to toe. Pop! The third gourd is full of buzzing bees! Nolbu runs out the gate with frogs and bees behind.",
+     "art": "진흙을 머리부터 발끝까지 뒤집어쓴 놀부(같은 모습)가 대문 밖으로 달려 나가고, 뒤로 개구리와 벌 떼가 따라간다. 길가의 마을 사람들이 웃는다."
+    },
+    {
+     "n": 19,
+     "text": "Covered in mud, Nolbu knocks on Heungbu's new door. \"Brother, I am sorry,\" he says. \"I was not kind to you.\" Heungbu laughs and gives his big brother a hug. \"Come in, Brother. There is rice for everybody here.\"",
+     "art": "새 기와집 문 앞에서 진흙투성이 놀부(같은 모습)가 머리를 숙이고, 흥부(같은 모습)가 웃으며 형을 꼭 안아 준다."
+    },
+    {
+     "n": 20,
+     "text": "That night, the whole village laughs and sings at the new house. Then the two brothers eat supper at one long table. Nolbu even helps wash the bowls. Under the new roof, the little swallow builds its nest again. And this time, both brothers watch it together.",
+     "art": "밤, 새 집 안의 긴 상에 흥부 가족과 씻은 얼굴의 놀부(같은 모습)가 함께 앉아 밥을 먹는다. 놀부가 그릇을 씻는다. 처마 밑 둥지에 다리에 작은 자국이 있는 제비가 있고, 두 형제가 함께 올려다본다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "박에서 따뜻한 외투와 새 신발이 나온 그림은 어느 것인가요?",
+    "choices": [
+     10,
+     11,
+     16
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 11,
+     "basis": "text",
+     "quote": "Out come warm coats, soft blankets and new shoes."
+    }
+   },
+   "writer": "Claude Opus 5.5",
+   "check": {
+    "ok": true,
+    "issues": [],
+    "stage": 4,
+    "pages": 20,
+    "words": 817,
+    "known_ratio": 0.986,
+    "unknown": [
+     "gourds",
+     "gourd"
+    ]
+   },
+   "judge": {
+    "verdict": "pass",
+    "scores": {
+     "story": 5,
+     "english": 5,
+     "fit": 5
+    },
+    "why": "조선 구전 흥부전 원전, 제비 다리 꺾기를 멀쩡한 다리에 천 감기로·도깨비/재앙을 개구리·진흙·벌의 우스운 결과로 바꿨고 형제가 한 상에 앉는 따뜻한 끝 — 그대로 낼 수 있다.",
+    "notes": [
+     "권리: 무명 전래 이야기 · 박 세 개(쌀/옷/집 재료)와 놀부의 화해·설거지는 특정 현대 그림책 문장을 옮긴 흔적 없음.",
+     "13쪽 'Neighbours' 는 영국식 철자 — 다른 책이 미국식이면 'Neighbors' 로 맞추는 것을 검토(낱말 범위 확인 후).",
+     "18쪽 벌 떼가 쫓아오는 장면은 우스운 결로 그려지며 다친 표현은 없다.",
+     "질문: 12쪽(인덱스 11)만 박에서 외투·신발이 나옴 · 11쪽은 쌀, 17쪽은 개구리. 14쪽 나눔 장면은 보기에 없다."
+    ],
+    "fixes_applied": 0
+   },
+   "rejudge": null,
+   "verdict": "pass"
+  }
+ ]
+}

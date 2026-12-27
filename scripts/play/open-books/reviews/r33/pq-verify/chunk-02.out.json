@@ -1,0 +1,559 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-pq-verify-r33",
+  "at": "2026-12-27T20:19:10.494Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 자전거 또렷",
+      "fixed": null
+    },
+    {
+      "bookId": "de1b9e34-8577-49f3-98dd-df7f3b0984c6",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 배·흰 돛",
+      "fixed": null
+    },
+    {
+      "bookId": "7e992739-0bd6-4482-8e56-597f9b279442",
+      "verdict": "match",
+      "note": "그림에서 확인: 버터 머리에 주황 고깔모자",
+      "fixed": null
+    },
+    {
+      "bookId": "bb3d43a0-a70a-4810-9f30-5936b2ecaf70",
+      "verdict": "match",
+      "note": "그림에서 확인: 늘어진 꼬리 분홍",
+      "fixed": null
+    },
+    {
+      "bookId": "97e546ff-c82b-4da0-8bce-675718f87812",
+      "verdict": "match",
+      "note": "그림에서 확인: 원숭이가 고개 내민 가방 노랑(연두빛)",
+      "fixed": null
+    },
+    {
+      "bookId": "a88aa714-b35c-4dd2-a9e3-2c523d946d47",
+      "verdict": "match",
+      "note": "그림에서 확인: 알 여섯 개",
+      "fixed": null
+    },
+    {
+      "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+      "verdict": "match",
+      "note": "그림에서 확인: 우산 빨강·초록·노랑 줄",
+      "fixed": null
+    },
+    {
+      "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 옷에 숫자 1",
+      "fixed": null
+    },
+    {
+      "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+      "verdict": "match",
+      "note": "그림에서 확인: 책 속 빨간 꽃",
+      "fixed": null
+    },
+    {
+      "bookId": "a8d094fe-f44c-481b-aa70-d0bddce6214b",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 꽃",
+      "fixed": null
+    },
+    {
+      "bookId": "59654648-761a-4d26-b9c4-b1a053b2749d",
+      "verdict": "match",
+      "note": "그림에서 확인: 머리에 분홍 꽃",
+      "fixed": null
+    },
+    {
+      "bookId": "0ef16b81-746b-4b52-b9e8-34fee9114538",
+      "verdict": "match",
+      "note": "그림에서 확인: 분홍 옷에 하트",
+      "fixed": null
+    },
+    {
+      "bookId": "5edb2f85-d159-4c82-8f39-ce2e61e00136",
+      "verdict": "match",
+      "note": "그림에서 확인: 금빛 리본 신발",
+      "fixed": null
+    },
+    {
+      "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 신발",
+      "fixed": null
+    },
+    {
+      "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+      "verdict": "match",
+      "note": "그림에서 확인: 물 위 집과 배",
+      "fixed": null
+    },
+    {
+      "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+      "verdict": "match",
+      "note": "그림에서 확인: 우리 안 사자",
+      "fixed": null
+    },
+    {
+      "bookId": "c0d363e1-1490-4b9b-9bfa-c97f42dc0d1e",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 열매",
+      "fixed": null
+    },
+    {
+      "bookId": "490fd9f3-d18c-4234-a7bb-988fbfa50bec",
+      "verdict": "match",
+      "note": "그림에서 확인: 수박 세 개",
+      "fixed": null
+    },
+    {
+      "bookId": "9940464d-4438-4ed5-bb1e-23a3f586c95e",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 자동차",
+      "fixed": null
+    },
+    {
+      "bookId": "117cec0b-bd4e-4ef3-8a82-07028fc82df0",
+      "verdict": "match",
+      "note": "그림에서 확인: 보라·파랑 껍데기",
+      "fixed": null
+    },
+    {
+      "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+      "verdict": "match",
+      "note": "그림에서 확인: 파란 목걸이",
+      "fixed": null
+    },
+    {
+      "bookId": "38215e15-e68d-45e1-85d9-31036008d353",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 스웨터",
+      "fixed": null
+    },
+    {
+      "bookId": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+      "verdict": "match",
+      "note": "그림에서 확인: 보라 물뿌리개(확대 확인)",
+      "fixed": null
+    },
+    {
+      "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+      "verdict": "match",
+      "note": "그림에서 확인: 코끼리 주황 셔츠",
+      "fixed": null
+    },
+    {
+      "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 소",
+      "fixed": null
+    },
+    {
+      "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 연",
+      "fixed": null
+    },
+    {
+      "bookId": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 비늘 물고기",
+      "fixed": null
+    },
+    {
+      "bookId": "e4caa924-c01e-4acf-8111-b989d546b359",
+      "verdict": "match",
+      "note": "그림에서 확인: 분홍 상자·빨간 리본",
+      "fixed": null
+    },
+    {
+      "bookId": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 물뿌리개",
+      "fixed": null
+    },
+    {
+      "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 고양이",
+      "fixed": null
+    },
+    {
+      "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 점무늬 찻주전자",
+      "fixed": null
+    },
+    {
+      "bookId": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 물뿌리개",
+      "fixed": null
+    },
+    {
+      "bookId": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+      "verdict": "match",
+      "note": "그림에서 확인: 개가 문 빨간 공책",
+      "fixed": null
+    },
+    {
+      "bookId": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 숫자 5",
+      "fixed": null
+    },
+    {
+      "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+      "verdict": "match",
+      "note": "그림에서 확인: 고양이 두 마리",
+      "fixed": null
+    },
+    {
+      "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 우산",
+      "fixed": null
+    },
+    {
+      "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 헬리콥터",
+      "fixed": null
+    },
+    {
+      "bookId": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 물비누 병",
+      "fixed": null
+    },
+    {
+      "bookId": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 오렌지",
+      "fixed": null
+    },
+    {
+      "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+      "verdict": "fix",
+      "note": "5쪽 장화가 빨강·주황·갈색으로 섞여 답이 하나로 안 갈림 → 6쪽 바닥의 검정 끈 신발(본문 black lace-up shoes)로 바꿈",
+      "fixed": {
+        "page": 6,
+        "en": "What color are the new shoes?",
+        "ko": "새 신발은 무슨 색이에요?",
+        "look_for_ko": "촛불 옆 바닥에 놓인 끈 달린 새 신발의 색(검정)"
+      }
+    },
+    {
+      "bookId": "81d6bbec-84f2-4495-ae80-e98247108071",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 파파야",
+      "fixed": null
+    },
+    {
+      "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 코코넛",
+      "fixed": null
+    },
+    {
+      "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+      "verdict": "match",
+      "note": "그림에서 확인: 파란 셔츠",
+      "fixed": null
+    },
+    {
+      "bookId": "517afe70-3165-4256-9e04-651f4d7b8b32",
+      "verdict": "match",
+      "note": "그림에서 확인: 고양이 셋",
+      "fixed": null
+    },
+    {
+      "bookId": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
+      "verdict": "match",
+      "note": "그림에서 확인: 쥐 넷",
+      "fixed": null
+    },
+    {
+      "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 털실",
+      "fixed": null
+    },
+    {
+      "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+      "verdict": "match",
+      "note": "그림에서 확인: 바위 위 작은 거북",
+      "fixed": null
+    },
+    {
+      "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 개구리",
+      "fixed": null
+    },
+    {
+      "bookId": "0d6f3491-56cc-4553-b223-b70ee5488561",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 개",
+      "fixed": null
+    },
+    {
+      "bookId": "e0574227-4425-4d72-bd59-c9fe9359c81c",
+      "verdict": "match",
+      "note": "그림에서 확인: 초 넷",
+      "fixed": null
+    },
+    {
+      "bookId": "1bf0e555-feb2-407b-b625-b9184e580fca",
+      "verdict": "match",
+      "note": "그림에서 확인: 오른쪽 끝 둥지",
+      "fixed": null
+    },
+    {
+      "bookId": "69985581-b57e-4f1a-ac58-04895ecb524d",
+      "verdict": "match",
+      "note": "그림에서 확인: 집 모양 구름",
+      "fixed": null
+    },
+    {
+      "bookId": "476e897b-0428-4e51-84ca-b9e0dc6404e0",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 호박",
+      "fixed": null
+    },
+    {
+      "bookId": "8e8cb8b5-d267-4f0b-8d74-29aae6151a85",
+      "verdict": "match",
+      "note": "그림에서 확인: 파란 천",
+      "fixed": null
+    },
+    {
+      "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨강·갈색 공",
+      "fixed": null
+    },
+    {
+      "bookId": "3312fca4-2fb3-4056-a1e0-c5c62c2d5ad3",
+      "verdict": "match",
+      "note": "그림에서 확인: 딸기·사과",
+      "fixed": null
+    },
+    {
+      "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 집",
+      "fixed": null
+    },
+    {
+      "bookId": "a12aa0e7-3a23-4e39-a4d2-d30ccbb00fd6",
+      "verdict": "match",
+      "note": "그림에서 확인: 파란 이불",
+      "fixed": null
+    },
+    {
+      "bookId": "0374a2d8-1260-4198-b510-78abe4c318aa",
+      "verdict": "match",
+      "note": "그림에서 확인: 보라·분홍·노랑 층",
+      "fixed": null
+    },
+    {
+      "bookId": "a2b6ac8f-e963-4452-8bae-c62e89db96be",
+      "verdict": "match",
+      "note": "그림에서 확인: 빨간 체리",
+      "fixed": null
+    },
+    {
+      "bookId": "eede8127-0c75-4323-bba4-1f18cacc260c",
+      "verdict": "match",
+      "note": "그림에서 확인: 원숭이 일곱",
+      "fixed": null
+    },
+    {
+      "bookId": "c743fed4-e178-4628-b229-803bf6fce769",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 고양이",
+      "fixed": null
+    },
+    {
+      "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+      "verdict": "match",
+      "note": "그림에서 확인: 공",
+      "fixed": null
+    },
+    {
+      "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+      "verdict": "match",
+      "note": "그림에서 확인: 물고기 둘",
+      "fixed": null
+    },
+    {
+      "bookId": "f940d7c9-3ced-453e-a9bb-a7d3669a12f6",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 쌀 음식",
+      "fixed": null
+    },
+    {
+      "bookId": "317ba182-4ea9-4d94-ae85-348673881866",
+      "verdict": "match",
+      "note": "그림에서 확인: 분홍 풍선",
+      "fixed": null
+    },
+    {
+      "bookId": "7af5ad7b-d782-4ecd-b955-d29e8d4a437a",
+      "verdict": "match",
+      "note": "그림에서 확인: 달팽이 넷",
+      "fixed": null
+    },
+    {
+      "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+      "verdict": "match",
+      "note": "그림에서 확인: 빗자루 쓸기",
+      "fixed": null
+    },
+    {
+      "bookId": "cfc32ab4-0405-4397-9fa7-2d59c52b4491",
+      "verdict": "match",
+      "note": "그림에서 확인: 랑구르 셋",
+      "fixed": null
+    },
+    {
+      "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+      "verdict": "match",
+      "note": "그림에서 확인: 초록 셔츠",
+      "fixed": null
+    },
+    {
+      "bookId": "8a76502b-de68-4487-8b84-3b3cc0772eab",
+      "verdict": "match",
+      "note": "그림에서 확인: 안락의자 위 고양이",
+      "fixed": null
+    },
+    {
+      "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 호랑이 줄무늬 스웨터",
+      "fixed": null
+    },
+    {
+      "bookId": "11838814-3021-46a5-a0f4-d3933d683743",
+      "verdict": "match",
+      "note": "그림에서 확인: 주황 꽃",
+      "fixed": null
+    },
+    {
+      "bookId": "df9fd7ef-7540-4466-a47f-81b4e333d948",
+      "verdict": "match",
+      "note": "그림에서 확인: 부리에 문 물고기",
+      "fixed": null
+    },
+    {
+      "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+      "verdict": "match",
+      "note": "그림에서 확인: 벽시계 8시",
+      "fixed": null
+    },
+    {
+      "bookId": "8fbde1ce-e6b9-443f-83e4-897cb136e331",
+      "verdict": "match",
+      "note": "그림에서 확인: 파란 의자",
+      "fixed": null
+    },
+    {
+      "bookId": "d7fbca52-f443-4171-8950-f715744cf912",
+      "verdict": "match",
+      "note": "그림에서 확인: 빗자루",
+      "fixed": null
+    },
+    {
+      "bookId": "0c68fe20-9803-47f0-8943-9e94e58868f0",
+      "verdict": "match",
+      "note": "그림에서 확인: 파랑·흰 꽃",
+      "fixed": null
+    },
+    {
+      "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+      "verdict": "match",
+      "note": "그림에서 확인: 화분 둘",
+      "fixed": null
+    },
+    {
+      "bookId": "faa7bd67-7748-4ca8-8056-d1510e75fcf0",
+      "verdict": "match",
+      "note": "그림에서 확인: 우주비행사 셋",
+      "fixed": null
+    },
+    {
+      "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+      "verdict": "match",
+      "note": "그림에서 확인: 거꾸로 매달린 원숭이",
+      "fixed": null
+    },
+    {
+      "bookId": "84ec641d-6266-4a10-853a-2b2608da2d21",
+      "verdict": "match",
+      "note": "그림에서 확인: 노란 나비",
+      "fixed": null
+    },
+    {
+      "bookId": "5d8c292f-2cdf-414c-acab-90716d09f4ce",
+      "verdict": "match",
+      "note": "그림에서 확인: 분홍 옷 셋",
+      "fixed": null
+    },
+    {
+      "bookId": "742c1ebb-0e2a-43e3-adb6-ef6e1db14bf9",
+      "verdict": "match",
+      "note": "그림에서 확인: 바구니 자전거·갈매기",
+      "fixed": null
+    },
+    {
+      "bookId": "ed8345b7-e7a4-4f56-8d4b-708889eb758b",
+      "verdict": "match",
+      "note": "그림에서 확인: 벤치 등받이 위 노란 새",
+      "fixed": null
+    },
+    {
+      "bookId": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+      "verdict": "match",
+      "note": "그림에서 확인: 얼룩말·코끼리·기린",
+      "fixed": null
+    },
+    {
+      "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+      "verdict": "match",
+      "note": "그림에서 확인: 흙 묻은 빨간 차",
+      "fixed": null
+    },
+    {
+      "bookId": "8930eb45-b561-4949-8eef-d5e89f31137a",
+      "verdict": "match",
+      "note": "그림에서 확인: 보라 포도",
+      "fixed": null
+    },
+    {
+      "bookId": "73f7a0c5-a99e-4792-ab4c-ed2eaac9c3a1",
+      "verdict": "match",
+      "note": "그림에서 확인: 분홍 장미",
+      "fixed": null
+    },
+    {
+      "bookId": "93be03e1-b575-4266-95a4-160ecf4fef2c",
+      "verdict": "match",
+      "note": "그림에서 확인: 피라미드 셋",
+      "fixed": null
+    },
+    {
+      "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+      "verdict": "match",
+      "note": "그림에서 확인: 흰 자전거·상자",
+      "fixed": null
+    }
+  ]
+}

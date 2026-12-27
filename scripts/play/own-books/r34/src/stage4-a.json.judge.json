@@ -1,0 +1,72 @@
+{ "model": "claude-opus-5-5", "actor": "claude-own-books-judge-r34", "at": "2026-12-28T00:00:00+09:00", "kind": "ai_review",
+  "items": [
+    { "id": "own4-a-1", "verdict": "fix", "scores": { "story": 4, "english": 4, "fit": 5 },
+      "why": "따뜻한 단서 찾기 구성은 좋으나 끝 쪽에서 손님이 내리지 않았는데 '빈 버스'로 돌아가 앞뒤가 맞지 않는다.",
+      "notes": [
+        "7쪽 'happy face' 인형이 'looks a little sad' — 자리 때문이라 읽히지만 살짝 어긋남(그대로 둠).",
+        "17쪽 'runs away from the window' 는 달아난다는 뜻으로 읽힐 수 있어 'runs from' 으로 고침.",
+        "질문: 할아버지가 타는 장면은 그림 3(4쪽) 하나뿐 — 정답 유일."
+      ],
+      "fixes": [
+        { "n": 17, "field": "text",
+          "now": "Nam stops the bus and opens the doors. He gives a long, happy beep. The boy looks down at the bus. Then he sees the gray rabbit in the bus window. His face lights up like a lamp, and he runs away from the window.",
+          "to": "Nam stops the bus and opens the doors. He gives a long, happy beep. The boy looks down at the bus. Then he sees the gray rabbit in the bus window. His face lights up like a lamp, and he runs from the window." },
+        { "n": 19, "field": "text",
+          "now": "The old man, the girl, and her mother wave goodbye. The boy and Bo wave back from the bridge. Then Nam drives the empty bus back to the station. Round and round goes the last bus. Tonight, everybody is home, even a little gray rabbit called Bo.",
+          "to": "The old man, the girl, and her mother wave goodbye. The boy and Bo wave back from the bridge. Then Nam takes everybody home, one by one. At last, he drives the empty bus back to the station. Round and round goes the last bus. Tonight, everybody is home, even a little gray rabbit called Bo." },
+        { "n": 19, "field": "art",
+          "now": "다리 옆에서 남자아이가 토끼 인형의 손을 흔든다. 버스 창에서 할아버지, 여자아이, 엄마가 손을 흔든다. 마지막으로 빈 초록 버스가 밤길을 따라 정류장으로 돌아간다.",
+          "to": "다리 옆에서 남자아이가 토끼 인형의 손을 흔든다. 버스 창에서 할아버지, 여자아이, 엄마가 손을 흔든다. 그림 한쪽 작게: 손님을 다 내려 준 빈 초록 버스가 밤길을 따라 정류장으로 돌아간다(운전석에 같은 모습의 남)." }
+      ] },
+    { "id": "own4-a-2", "verdict": "fix", "scores": { "story": 5, "english": 4, "fit": 4 },
+      "why": "종소리·등불로 함께 이끄는 구성이 좋으나 센 바람 속에 짙은 안개가 끼는 사실 오류와 대화 시제·'There is' 목록 문법을 고친다.",
+      "notes": [
+        "안개는 바람이 잦고 공기가 차고 축축할 때 물 위에 낮게 낀다 — 6쪽·18쪽을 그에 맞춤.",
+        "15~16쪽 동생의 말은 지난 일이라 과거형으로(불규칙 과거형은 낱말 범위 밖이라 listened·used·helped 로).",
+        "질문 보기 16(17쪽)에도 바닷가 등불이 그려져 헷갈릴 수 있어 등불 없는 그림 3(4쪽)으로 바꿈.",
+        "남자아이 자전거는 끝에 다시 안 나오지만 흠은 아님."
+      ],
+      "fixes": [
+        { "n": 1, "field": "text",
+          "now": "Hana is the captain of a little red ferry with a white bell. Every day, she takes people and boxes across the sea. Her ferry goes between three green islands. There is Big Island, Shell Island, and Sun Island. Hana knows every wave and every rock on the way. She loves her job.",
+          "to": "Hana is the captain of a little red ferry with a white bell. Every day, she takes people and boxes across the sea. Her ferry goes between three green islands. They are Big Island, Shell Island, and Sun Island. Hana knows every wave and every rock on the way. She loves her job." },
+        { "n": 6, "field": "text",
+          "now": "Over the water goes the little ferry. At noon, Hana notices a gray cloud in the west. Then another cloud comes, and another, and another. The wind begins to blow hard. The waves grow tall, and the little ferry goes up and down.",
+          "to": "Over the water goes the little ferry. At noon, the wind stops, and the air feels cool and wet. Hana notices a white cloud low on the water. The cloud comes closer and closer. It is not a cloud. It is fog!" },
+        { "n": 6, "field": "art",
+          "now": "한낮, 서쪽 하늘에 회색 구름이 잇달아 몰려온다. 바람이 세게 불고 파도가 높아져 나룻배가 오르내린다. 하나가 하늘을 올려다본다.",
+          "to": "한낮, 바람이 멎어 바다가 잔잔하다. 물 위에 낮게 깔린 하얀 구름 같은 안개가 나룻배 쪽으로 다가온다. 같은 모습의 하나가 그쪽을 바라본다." },
+        { "n": 7, "field": "text",
+          "now": "Soon, a thick fog comes over the sea. Hana does not see the islands anymore. She does not see the shore or the rocks. She does not even see the front of her own ferry! The whole world is white and gray.",
+          "to": "Soon, the thick fog covers the whole sea. Hana does not see the islands anymore. She does not see the shore or the rocks. She does not even see the front of her own ferry! The whole world is white and gray." },
+        { "n": 15, "field": "text",
+          "now": "Over the water goes the little ferry, right to the shore. Hana ties the rope, and everybody on the ferry cheers. A woman with a bell runs to the boat. It is the sister! \"I hear your engine in the fog,\" she says.",
+          "to": "Over the water goes the little ferry, right to the shore. Hana ties the rope, and everybody on the ferry cheers. A woman with a bell runs to the boat. It is the sister! \"I listened for your engine in the fog,\" she says." },
+        { "n": 16, "field": "text",
+          "now": "\"So I ring the school bell,\" she says, \"and my neighbors bring their lamps.\" The two sisters hug on the beach. \"Thank you, all of you,\" says Hana. The woman opens her big pot. \"The soup is still warm,\" she says.",
+          "to": "\"Then I used the school bell,\" she says, \"and my neighbors helped with their lamps.\" The two sisters hug on the beach. \"Thank you, all of you,\" says Hana. The woman opens her big pot. \"The soup is still warm,\" she says." },
+        { "n": 18, "field": "text",
+          "now": "Slowly, the fog goes away. The wind is soft again, and the sun comes out over the sea. Hana can see all three green islands now. She looks at the blue water and smiles.",
+          "to": "Slowly, the fog goes away. The air is warm again, and the sun comes out over the sea. Hana can see all three green islands now. She looks at the blue water and smiles." },
+        { "n": 0, "field": "question",
+          "now": "{\"prompt_ko\":\"바닷가에 등불이 한 줄로 반짝이는 것은 어느 그림이었나요?\",\"choices\":[5,13,16],\"answer\":1,\"evidence\":{\"illustration\":13,\"basis\":\"text\",\"quote\":\"They make a long line of light for the ferry.\"}}",
+          "to": { "prompt_ko": "바닷가에 등불이 한 줄로 반짝이는 것은 어느 그림이었나요?", "choices": [5, 13, 3], "answer": 1, "evidence": { "illustration": 13, "basis": "text", "quote": "They make a long line of light for the ferry." } } }
+      ] },
+    { "id": "own4-a-3", "verdict": "fix", "scores": { "story": 5, "english": 4, "fit": 5 },
+      "why": "첫 기차·터널 두려움 극복이 따뜻하고 잘 이어지나, 지난 일을 묻고 답하는 대화가 현재형이라 어색하다.",
+      "notes": [
+        "13쪽 'I can do it!' 은 해낸 뒤라 어색하고 'brave on a train' 도 부자연스러움 — 낱말 범위 안에서 고침(did 는 범위 밖).",
+        "질문: 소 다섯 마리는 그림 5(6쪽) 하나뿐 — 정답 유일."
+      ],
+      "fixes": [
+        { "n": 13, "field": "text",
+          "now": "Ari counts, \"Eight, nine, ten!\" Then the window is bright again. The train comes out of the tunnel into the sun. Ari says, \"I can do it! I am brave on a train!\" Granny laughs and claps her hands.",
+          "to": "Ari counts, \"Eight, nine, ten!\" Then the window is bright again. The train comes out of the tunnel into the sun. Ari says, \"I am not afraid now! I am brave!\" Granny laughs and claps her hands." },
+        { "n": 17, "field": "text",
+          "now": "Ari runs to Aunt Mia and gives her a big hug. Aunt Mia asks, \"How is your first train ride?\" Ari opens her notebook and shows the pictures. She says, \"Here is the bridge, and here are the five cows. And here is the dark tunnel!\"",
+          "to": "Ari runs to Aunt Mia and gives her a big hug. Aunt Mia asks, \"How was your first train ride?\" Ari opens her notebook and shows the pictures. She says, \"Here is the bridge, and here are the five cows. And here is the dark tunnel!\"" },
+        { "n": 18, "field": "text",
+          "now": "Aunt Mia looks at the black page and laughs. \"Do you like the tunnel?\" she asks. Ari thinks for a moment. Then she says, \"I count to ten, and the dark is not so bad.\" Granny says, \"Ari is very brave on a train.\"",
+          "to": "Aunt Mia looks at the black page and laughs. \"Was the tunnel very dark?\" she asks. Ari thinks for a moment. Then she says, \"I counted to ten, and the dark was not so bad.\" Granny says, \"Ari was very brave on the train.\"" }
+      ] }
+  ] }
