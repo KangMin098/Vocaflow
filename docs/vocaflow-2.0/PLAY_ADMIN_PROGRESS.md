@@ -1387,3 +1387,16 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - 소리 JSONL(보내지 않음): 3,100 + 단계 4 1,189 + 캐릭터 388 = 4,677줄 · 약 22,025초 · 배치 약 $2.48(대화형 $4.96) · `own-books/r34/jsonl-ready` — 위 권리 「아니오」로 Gemini 길은 운영 전 결정 필요.
 - DB 쓰기 0 · 삭제 0 · 책 DB 들이기는 아직(쪽 그림이 먼저).
 - 남은 일: 단계 4 책 DB 들이기(그림 뒤) · 물음 없는 4권(§79) · Gemini 운영 사용 결정(M7).
+
+## 35차(2026-12-28 · 콘텐츠 세션 · 조율 07:55 — 소리는 만들지 않음)
+
+- ① 소리 길 조사(조사만 · 가입·결제·API 0) `PLAY_TTS_OPTIONS_R35.json`: Google Cloud TTS(Neural2·WaveNet) 예 · Chirp 3 HD·Gemini-TTS 모름 · Azure 예(유료 등급만) · Polly 예(FAQ 가 COPPA 대상 앱 허용) · ElevenLabs 아니오(서면 승인 없이는 18세 미만 대상 금지) · OpenAI 예(보호자 동의 · 표시) · 사람 녹음 예(약 $11k~30k). 4,677줄 어림 $0~26 · 구글에 물을 영어 문단 `google_question_en`.
+- ② 음원 장부 `scripts/play/sound/r35/audio-ledger-{rows,summary}.json`: Gemini 장부 4,130(9,661초 · 낭독 2,884 · 낱말 880 · 안내 257 · 문장 109) + 비켜 둔 1,872 + voice-g1 swap 88 · 글 빠짐 0 · 말투 12종.
+- **조율의 「SAPI 낱말 775」는 voice-g1/word 파일이며 장부 sha 775/775 일치 — Gemini(Sulafat)다.** 실제 SAPI 는 1,014파일(글자섬 454 · 확장 316 · 교과 109 · 노래 66 …) · 권리 모름 · 앱에서 Gemini 로 바뀌는 것 88.
+- 이야기 영상 mp4 는 6편(+i-run v2) · 낭독은 이미 있던 Gemini 를 얹음 · 영상 낭독 줄 78 · 출처 모를 파일 283 은 따로 표시.
+- ③ 쪽 그림 요청 `PLAY_PAGE_ART_REQUEST_OWN-R35.json`: 캐릭터 책 쪽마다 refs(주인공 시트 + 친구 시트 29쪽) · 단계 4 11권 사람 → 책마다 동물 표(주인공 열둘의 동물 피함 · Kapi 책은 이미 동물) · 글 그대로(검사기 24/24 OK).
+- ④ 물음 없는 4권: quote = 정답 쪽 글 그대로(The Box 새 물음 · Dragons 물음 말 맞춤 · Amma·Puchku quote 채움) · 그림 12장 열어 봄 · 상시 승인 계획 sha `ccf96c41…` → play_book_bundles 4행 저장(release dev 그대로 · DB 확인 4/4) · 읽은 뒤 한 가지 = 33차 판 모음.
+- ⑤ 섬 4·5 60편 글 ↔ 종이 오림 그림(Claude 한 번 · 477쪽 모두 엶) `PLAY_FIT_CHECK_ISL4-5_R35.json`: 어긋난 쪽 5(l16-u4 과학자 3 · l19-u5 엄마 1 · l24-u1 땅콩 1) · 물음 ok 48 · 답이 둘 6 · 그림이 바로 답 6.
+- 커밋(admin): f4ef4a4016 · a5fd7fb765 · 99e62d6153 · bafbe9032c · 76b9e954b6 · fdccbdc810 · 게시판 §83.
+- DB 쓰기 = ④ 4행뿐(상시 승인 · 기록 APPROVAL_QUEUE) · 삭제 0 · 소리 만들기 0 · voice-g1.json 읽기만.
+- 남은 일: 답이 둘인 물음 6의 choices 바꾸기(그림 고침 전 콘텐츠가 할 수 있음) · 섬 6 첫 유닛 1일 홈 책 백지(§82) · 단계 4 책 DB 들이기(그림 뒤) · M7 소리 길 결정.
