@@ -1,0 +1,49 @@
+{
+  "release": {
+    "id": "story-island-release",
+    "revision": "1",
+    "manifest_sha256": "24a817545c4ffcb4d0ef2dc898c22c4e6ad4e87587113a47b814536cb9da01ae",
+    "state": "draft — 없는 파일이 있어 발행 후보가 아니다(빈 자리로 세운다)"
+  },
+  "base": {
+    "file": "scripts/play/bundle/dev-channel/sentence-island-release.manifest.json",
+    "id": "sentence-island-release",
+    "revision": "1",
+    "manifest_sha256": "f5839b3726e4b673a96eba36c2f27c396c8c8e074d270db93b36547182ae5598"
+  },
+  "added": {
+    "units": 30,
+    "courses": 150,
+    "quizzes": 30
+  },
+  "totals": {
+    "units": 181,
+    "courses": 905,
+    "quizzes": 181,
+    "island6Words": 140
+  },
+  "frequent": {
+    "words": 0,
+    "carried": []
+  },
+  "contrast": {
+    "measured": 0,
+    "unmeasured": []
+  },
+  "assets": {
+    "island6": 1244,
+    "missing": 1244,
+    "byKind": {
+      "audio": 785,
+      "picture": 459
+    },
+    "audioClips": {
+      "total": 785,
+      "missing": 785
+    },
+    "borrowedAudioMissing": 0
+  },
+  "notChecked": [
+    "V0 사전 승인(dictionary_kid_core · kid_safe) — DB 를 읽어야 한다(play-island6-words 가 맞춘다)"
+  ]
+}

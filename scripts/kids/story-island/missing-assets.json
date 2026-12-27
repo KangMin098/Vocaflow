@@ -1,0 +1,5963 @@
+{
+  "manifest_sha256": "24a817545c4ffcb4d0ef2dc898c22c4e6ad4e87587113a47b814536cb9da01ae",
+  "audio": [
+    {
+      "id": "story-island-check-i6-l26-u1-1",
+      "path": "/kids/media/story-island/check-i6-l26-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "furniture"
+    },
+    {
+      "id": "story-island-check-i6-l26-u1-2",
+      "path": "/kids/media/story-island/check-i6-l26-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "alarm"
+    },
+    {
+      "id": "story-island-check-i6-l26-u1-3",
+      "path": "/kids/media/story-island/check-i6-l26-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "furniture"
+    },
+    {
+      "id": "story-island-check-i6-l26-u1-4",
+      "path": "/kids/media/story-island/check-i6-l26-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "alarm"
+    },
+    {
+      "id": "story-island-check-i6-l26-u1-5",
+      "path": "/kids/media/story-island/check-i6-l26-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "furniture"
+    },
+    {
+      "id": "story-island-check-i6-l26-u2-1",
+      "path": "/kids/media/story-island/check-i6-l26-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "float"
+    },
+    {
+      "id": "story-island-check-i6-l26-u2-2",
+      "path": "/kids/media/story-island/check-i6-l26-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "golf"
+    },
+    {
+      "id": "story-island-check-i6-l26-u2-3",
+      "path": "/kids/media/story-island/check-i6-l26-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "valley"
+    },
+    {
+      "id": "story-island-check-i6-l26-u2-4",
+      "path": "/kids/media/story-island/check-i6-l26-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "chest"
+    },
+    {
+      "id": "story-island-check-i6-l26-u2-5",
+      "path": "/kids/media/story-island/check-i6-l26-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pile"
+    },
+    {
+      "id": "story-island-check-i6-l26-u3-1",
+      "path": "/kids/media/story-island/check-i6-l26-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stomach"
+    },
+    {
+      "id": "story-island-check-i6-l26-u3-2",
+      "path": "/kids/media/story-island/check-i6-l26-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shore"
+    },
+    {
+      "id": "story-island-check-i6-l26-u3-3",
+      "path": "/kids/media/story-island/check-i6-l26-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stomach"
+    },
+    {
+      "id": "story-island-check-i6-l26-u3-4",
+      "path": "/kids/media/story-island/check-i6-l26-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shore"
+    },
+    {
+      "id": "story-island-check-i6-l26-u3-5",
+      "path": "/kids/media/story-island/check-i6-l26-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stomach"
+    },
+    {
+      "id": "story-island-check-i6-l26-u4-1",
+      "path": "/kids/media/story-island/check-i6-l26-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "swallow"
+    },
+    {
+      "id": "story-island-check-i6-l26-u4-2",
+      "path": "/kids/media/story-island/check-i6-l26-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "captain"
+    },
+    {
+      "id": "story-island-check-i6-l26-u4-3",
+      "path": "/kids/media/story-island/check-i6-l26-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "swallow"
+    },
+    {
+      "id": "story-island-check-i6-l26-u4-4",
+      "path": "/kids/media/story-island/check-i6-l26-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "captain"
+    },
+    {
+      "id": "story-island-check-i6-l26-u4-5",
+      "path": "/kids/media/story-island/check-i6-l26-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "swallow"
+    },
+    {
+      "id": "story-island-check-i6-l26-u5-1",
+      "path": "/kids/media/story-island/check-i6-l26-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "supper"
+    },
+    {
+      "id": "story-island-check-i6-l26-u5-2",
+      "path": "/kids/media/story-island/check-i6-l26-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "oak"
+    },
+    {
+      "id": "story-island-check-i6-l26-u5-3",
+      "path": "/kids/media/story-island/check-i6-l26-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fry"
+    },
+    {
+      "id": "story-island-check-i6-l26-u5-4",
+      "path": "/kids/media/story-island/check-i6-l26-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wool"
+    },
+    {
+      "id": "story-island-check-i6-l26-u5-5",
+      "path": "/kids/media/story-island/check-i6-l26-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hug"
+    },
+    {
+      "id": "story-island-check-i6-l26-u6-1",
+      "path": "/kids/media/story-island/check-i6-l26-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shine"
+    },
+    {
+      "id": "story-island-check-i6-l26-u6-2",
+      "path": "/kids/media/story-island/check-i6-l26-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hug"
+    },
+    {
+      "id": "story-island-check-i6-l26-u6-3",
+      "path": "/kids/media/story-island/check-i6-l26-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shadow"
+    },
+    {
+      "id": "story-island-check-i6-l26-u6-4",
+      "path": "/kids/media/story-island/check-i6-l26-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "chat"
+    },
+    {
+      "id": "story-island-check-i6-l26-u6-5",
+      "path": "/kids/media/story-island/check-i6-l26-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "battery"
+    },
+    {
+      "id": "story-island-check-i6-l27-u1-1",
+      "path": "/kids/media/story-island/check-i6-l27-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crisp"
+    },
+    {
+      "id": "story-island-check-i6-l27-u1-2",
+      "path": "/kids/media/story-island/check-i6-l27-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crowd"
+    },
+    {
+      "id": "story-island-check-i6-l27-u1-3",
+      "path": "/kids/media/story-island/check-i6-l27-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fog"
+    },
+    {
+      "id": "story-island-check-i6-l27-u1-4",
+      "path": "/kids/media/story-island/check-i6-l27-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bloom"
+    },
+    {
+      "id": "story-island-check-i6-l27-u1-5",
+      "path": "/kids/media/story-island/check-i6-l27-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "asleep"
+    },
+    {
+      "id": "story-island-check-i6-l27-u2-1",
+      "path": "/kids/media/story-island/check-i6-l27-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fog"
+    },
+    {
+      "id": "story-island-check-i6-l27-u2-2",
+      "path": "/kids/media/story-island/check-i6-l27-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "asleep"
+    },
+    {
+      "id": "story-island-check-i6-l27-u2-3",
+      "path": "/kids/media/story-island/check-i6-l27-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crowd"
+    },
+    {
+      "id": "story-island-check-i6-l27-u2-4",
+      "path": "/kids/media/story-island/check-i6-l27-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "glue"
+    },
+    {
+      "id": "story-island-check-i6-l27-u2-5",
+      "path": "/kids/media/story-island/check-i6-l27-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fog"
+    },
+    {
+      "id": "story-island-check-i6-l27-u3-1",
+      "path": "/kids/media/story-island/check-i6-l27-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shut"
+    },
+    {
+      "id": "story-island-check-i6-l27-u3-2",
+      "path": "/kids/media/story-island/check-i6-l27-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "asleep"
+    },
+    {
+      "id": "story-island-check-i6-l27-u3-3",
+      "path": "/kids/media/story-island/check-i6-l27-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crowd"
+    },
+    {
+      "id": "story-island-check-i6-l27-u3-4",
+      "path": "/kids/media/story-island/check-i6-l27-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "glue"
+    },
+    {
+      "id": "story-island-check-i6-l27-u3-5",
+      "path": "/kids/media/story-island/check-i6-l27-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shut"
+    },
+    {
+      "id": "story-island-check-i6-l27-u4-1",
+      "path": "/kids/media/story-island/check-i6-l27-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wide"
+    },
+    {
+      "id": "story-island-check-i6-l27-u4-2",
+      "path": "/kids/media/story-island/check-i6-l27-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "smooth"
+    },
+    {
+      "id": "story-island-check-i6-l27-u4-3",
+      "path": "/kids/media/story-island/check-i6-l27-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "glue"
+    },
+    {
+      "id": "story-island-check-i6-l27-u4-4",
+      "path": "/kids/media/story-island/check-i6-l27-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shut"
+    },
+    {
+      "id": "story-island-check-i6-l27-u4-5",
+      "path": "/kids/media/story-island/check-i6-l27-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wide"
+    },
+    {
+      "id": "story-island-check-i6-l27-u5-1",
+      "path": "/kids/media/story-island/check-i6-l27-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "huge"
+    },
+    {
+      "id": "story-island-check-i6-l27-u5-2",
+      "path": "/kids/media/story-island/check-i6-l27-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "press"
+    },
+    {
+      "id": "story-island-check-i6-l27-u5-3",
+      "path": "/kids/media/story-island/check-i6-l27-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "measure"
+    },
+    {
+      "id": "story-island-check-i6-l27-u5-4",
+      "path": "/kids/media/story-island/check-i6-l27-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pattern"
+    },
+    {
+      "id": "story-island-check-i6-l27-u5-5",
+      "path": "/kids/media/story-island/check-i6-l27-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "huge"
+    },
+    {
+      "id": "story-island-check-i6-l27-u6-1",
+      "path": "/kids/media/story-island/check-i6-l27-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shut"
+    },
+    {
+      "id": "story-island-check-i6-l27-u6-2",
+      "path": "/kids/media/story-island/check-i6-l27-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "measure"
+    },
+    {
+      "id": "story-island-check-i6-l27-u6-3",
+      "path": "/kids/media/story-island/check-i6-l27-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crisp"
+    },
+    {
+      "id": "story-island-check-i6-l27-u6-4",
+      "path": "/kids/media/story-island/check-i6-l27-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "smooth"
+    },
+    {
+      "id": "story-island-check-i6-l27-u6-5",
+      "path": "/kids/media/story-island/check-i6-l27-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "press"
+    },
+    {
+      "id": "story-island-check-i6-l28-u1-1",
+      "path": "/kids/media/story-island/check-i6-l28-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "balance"
+    },
+    {
+      "id": "story-island-check-i6-l28-u1-2",
+      "path": "/kids/media/story-island/check-i6-l28-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "huge"
+    },
+    {
+      "id": "story-island-check-i6-l28-u1-3",
+      "path": "/kids/media/story-island/check-i6-l28-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pattern"
+    },
+    {
+      "id": "story-island-check-i6-l28-u1-4",
+      "path": "/kids/media/story-island/check-i6-l28-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-check-i6-l28-u1-5",
+      "path": "/kids/media/story-island/check-i6-l28-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "balance"
+    },
+    {
+      "id": "story-island-check-i6-l28-u2-1",
+      "path": "/kids/media/story-island/check-i6-l28-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-check-i6-l28-u2-2",
+      "path": "/kids/media/story-island/check-i6-l28-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lift"
+    },
+    {
+      "id": "story-island-check-i6-l28-u2-3",
+      "path": "/kids/media/story-island/check-i6-l28-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pattern"
+    },
+    {
+      "id": "story-island-check-i6-l28-u2-4",
+      "path": "/kids/media/story-island/check-i6-l28-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "balance"
+    },
+    {
+      "id": "story-island-check-i6-l28-u2-5",
+      "path": "/kids/media/story-island/check-i6-l28-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-check-i6-l28-u3-1",
+      "path": "/kids/media/story-island/check-i6-l28-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-check-i6-l28-u3-2",
+      "path": "/kids/media/story-island/check-i6-l28-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lift"
+    },
+    {
+      "id": "story-island-check-i6-l28-u3-3",
+      "path": "/kids/media/story-island/check-i6-l28-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "switch"
+    },
+    {
+      "id": "story-island-check-i6-l28-u3-4",
+      "path": "/kids/media/story-island/check-i6-l28-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "balance"
+    },
+    {
+      "id": "story-island-check-i6-l28-u3-5",
+      "path": "/kids/media/story-island/check-i6-l28-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-check-i6-l28-u4-1",
+      "path": "/kids/media/story-island/check-i6-l28-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "narrow"
+    },
+    {
+      "id": "story-island-check-i6-l28-u4-2",
+      "path": "/kids/media/story-island/check-i6-l28-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stretch"
+    },
+    {
+      "id": "story-island-check-i6-l28-u4-3",
+      "path": "/kids/media/story-island/check-i6-l28-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sheet"
+    },
+    {
+      "id": "story-island-check-i6-l28-u4-4",
+      "path": "/kids/media/story-island/check-i6-l28-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "slip"
+    },
+    {
+      "id": "story-island-check-i6-l28-u4-5",
+      "path": "/kids/media/story-island/check-i6-l28-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "engine"
+    },
+    {
+      "id": "story-island-check-i6-l28-u5-1",
+      "path": "/kids/media/story-island/check-i6-l28-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "disc"
+    },
+    {
+      "id": "story-island-check-i6-l28-u5-2",
+      "path": "/kids/media/story-island/check-i6-l28-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "engine"
+    },
+    {
+      "id": "story-island-check-i6-l28-u5-3",
+      "path": "/kids/media/story-island/check-i6-l28-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stretch"
+    },
+    {
+      "id": "story-island-check-i6-l28-u5-4",
+      "path": "/kids/media/story-island/check-i6-l28-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "slip"
+    },
+    {
+      "id": "story-island-check-i6-l28-u5-5",
+      "path": "/kids/media/story-island/check-i6-l28-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "disc"
+    },
+    {
+      "id": "story-island-check-i6-l28-u6-1",
+      "path": "/kids/media/story-island/check-i6-l28-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "switch"
+    },
+    {
+      "id": "story-island-check-i6-l28-u6-2",
+      "path": "/kids/media/story-island/check-i6-l28-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "disc"
+    },
+    {
+      "id": "story-island-check-i6-l28-u6-3",
+      "path": "/kids/media/story-island/check-i6-l28-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lift"
+    },
+    {
+      "id": "story-island-check-i6-l28-u6-4",
+      "path": "/kids/media/story-island/check-i6-l28-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sheet"
+    },
+    {
+      "id": "story-island-check-i6-l28-u6-5",
+      "path": "/kids/media/story-island/check-i6-l28-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-check-i6-l29-u1-1",
+      "path": "/kids/media/story-island/check-i6-l29-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "port"
+    },
+    {
+      "id": "story-island-check-i6-l29-u1-2",
+      "path": "/kids/media/story-island/check-i6-l29-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wire"
+    },
+    {
+      "id": "story-island-check-i6-l29-u1-3",
+      "path": "/kids/media/story-island/check-i6-l29-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "soil"
+    },
+    {
+      "id": "story-island-check-i6-l29-u1-4",
+      "path": "/kids/media/story-island/check-i6-l29-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "disc"
+    },
+    {
+      "id": "story-island-check-i6-l29-u1-5",
+      "path": "/kids/media/story-island/check-i6-l29-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "port"
+    },
+    {
+      "id": "story-island-check-i6-l29-u2-1",
+      "path": "/kids/media/story-island/check-i6-l29-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "grab"
+    },
+    {
+      "id": "story-island-check-i6-l29-u2-2",
+      "path": "/kids/media/story-island/check-i6-l29-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tank"
+    },
+    {
+      "id": "story-island-check-i6-l29-u2-3",
+      "path": "/kids/media/story-island/check-i6-l29-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "boot"
+    },
+    {
+      "id": "story-island-check-i6-l29-u2-4",
+      "path": "/kids/media/story-island/check-i6-l29-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stream"
+    },
+    {
+      "id": "story-island-check-i6-l29-u2-5",
+      "path": "/kids/media/story-island/check-i6-l29-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "iron"
+    },
+    {
+      "id": "story-island-check-i6-l29-u3-1",
+      "path": "/kids/media/story-island/check-i6-l29-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wrap"
+    },
+    {
+      "id": "story-island-check-i6-l29-u3-2",
+      "path": "/kids/media/story-island/check-i6-l29-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pump"
+    },
+    {
+      "id": "story-island-check-i6-l29-u3-3",
+      "path": "/kids/media/story-island/check-i6-l29-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "laboratory"
+    },
+    {
+      "id": "story-island-check-i6-l29-u3-4",
+      "path": "/kids/media/story-island/check-i6-l29-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "twin"
+    },
+    {
+      "id": "story-island-check-i6-l29-u3-5",
+      "path": "/kids/media/story-island/check-i6-l29-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wrap"
+    },
+    {
+      "id": "story-island-check-i6-l29-u4-1",
+      "path": "/kids/media/story-island/check-i6-l29-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fold"
+    },
+    {
+      "id": "story-island-check-i6-l29-u4-2",
+      "path": "/kids/media/story-island/check-i6-l29-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "twist"
+    },
+    {
+      "id": "story-island-check-i6-l29-u4-3",
+      "path": "/kids/media/story-island/check-i6-l29-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pipe"
+    },
+    {
+      "id": "story-island-check-i6-l29-u4-4",
+      "path": "/kids/media/story-island/check-i6-l29-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bin"
+    },
+    {
+      "id": "story-island-check-i6-l29-u4-5",
+      "path": "/kids/media/story-island/check-i6-l29-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fold"
+    },
+    {
+      "id": "story-island-check-i6-l29-u5-1",
+      "path": "/kids/media/story-island/check-i6-l29-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "leap"
+    },
+    {
+      "id": "story-island-check-i6-l29-u5-2",
+      "path": "/kids/media/story-island/check-i6-l29-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "exit"
+    },
+    {
+      "id": "story-island-check-i6-l29-u5-3",
+      "path": "/kids/media/story-island/check-i6-l29-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ocean"
+    },
+    {
+      "id": "story-island-check-i6-l29-u5-4",
+      "path": "/kids/media/story-island/check-i6-l29-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "leap"
+    },
+    {
+      "id": "story-island-check-i6-l29-u5-5",
+      "path": "/kids/media/story-island/check-i6-l29-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "exit"
+    },
+    {
+      "id": "story-island-check-i6-l29-u6-1",
+      "path": "/kids/media/story-island/check-i6-l29-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tank"
+    },
+    {
+      "id": "story-island-check-i6-l29-u6-2",
+      "path": "/kids/media/story-island/check-i6-l29-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "twist"
+    },
+    {
+      "id": "story-island-check-i6-l29-u6-3",
+      "path": "/kids/media/story-island/check-i6-l29-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ocean"
+    },
+    {
+      "id": "story-island-check-i6-l29-u6-4",
+      "path": "/kids/media/story-island/check-i6-l29-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stream"
+    },
+    {
+      "id": "story-island-check-i6-l29-u6-5",
+      "path": "/kids/media/story-island/check-i6-l29-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "twin"
+    },
+    {
+      "id": "story-island-check-i6-l30-u1-1",
+      "path": "/kids/media/story-island/check-i6-l30-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pin"
+    },
+    {
+      "id": "story-island-check-i6-l30-u1-2",
+      "path": "/kids/media/story-island/check-i6-l30-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "melt"
+    },
+    {
+      "id": "story-island-check-i6-l30-u1-3",
+      "path": "/kids/media/story-island/check-i6-l30-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dive"
+    },
+    {
+      "id": "story-island-check-i6-l30-u1-4",
+      "path": "/kids/media/story-island/check-i6-l30-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "nail"
+    },
+    {
+      "id": "story-island-check-i6-l30-u1-5",
+      "path": "/kids/media/story-island/check-i6-l30-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cotton"
+    },
+    {
+      "id": "story-island-check-i6-l30-u2-1",
+      "path": "/kids/media/story-island/check-i6-l30-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bounce"
+    },
+    {
+      "id": "story-island-check-i6-l30-u2-2",
+      "path": "/kids/media/story-island/check-i6-l30-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "whistle"
+    },
+    {
+      "id": "story-island-check-i6-l30-u2-3",
+      "path": "/kids/media/story-island/check-i6-l30-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "whisper"
+    },
+    {
+      "id": "story-island-check-i6-l30-u2-4",
+      "path": "/kids/media/story-island/check-i6-l30-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cliff"
+    },
+    {
+      "id": "story-island-check-i6-l30-u2-5",
+      "path": "/kids/media/story-island/check-i6-l30-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "mud"
+    },
+    {
+      "id": "story-island-check-i6-l30-u3-1",
+      "path": "/kids/media/story-island/check-i6-l30-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bacon"
+    },
+    {
+      "id": "story-island-check-i6-l30-u3-2",
+      "path": "/kids/media/story-island/check-i6-l30-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pork"
+    },
+    {
+      "id": "story-island-check-i6-l30-u3-3",
+      "path": "/kids/media/story-island/check-i6-l30-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ambulance"
+    },
+    {
+      "id": "story-island-check-i6-l30-u3-4",
+      "path": "/kids/media/story-island/check-i6-l30-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bark"
+    },
+    {
+      "id": "story-island-check-i6-l30-u3-5",
+      "path": "/kids/media/story-island/check-i6-l30-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bacon"
+    },
+    {
+      "id": "story-island-check-i6-l30-u4-1",
+      "path": "/kids/media/story-island/check-i6-l30-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pork"
+    },
+    {
+      "id": "story-island-check-i6-l30-u4-2",
+      "path": "/kids/media/story-island/check-i6-l30-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bacon"
+    },
+    {
+      "id": "story-island-check-i6-l30-u4-3",
+      "path": "/kids/media/story-island/check-i6-l30-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "theater"
+    },
+    {
+      "id": "story-island-check-i6-l30-u4-4",
+      "path": "/kids/media/story-island/check-i6-l30-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "prize"
+    },
+    {
+      "id": "story-island-check-i6-l30-u4-5",
+      "path": "/kids/media/story-island/check-i6-l30-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pork"
+    },
+    {
+      "id": "story-island-check-i6-l30-u5-1",
+      "path": "/kids/media/story-island/check-i6-l30-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "swing"
+    },
+    {
+      "id": "story-island-check-i6-l30-u5-2",
+      "path": "/kids/media/story-island/check-i6-l30-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "label"
+    },
+    {
+      "id": "story-island-check-i6-l30-u5-3",
+      "path": "/kids/media/story-island/check-i6-l30-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crack"
+    },
+    {
+      "id": "story-island-check-i6-l30-u5-4",
+      "path": "/kids/media/story-island/check-i6-l30-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "chip"
+    },
+    {
+      "id": "story-island-check-i6-l30-u5-5",
+      "path": "/kids/media/story-island/check-i6-l30-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tiny"
+    },
+    {
+      "id": "story-island-check-i6-l30-u6-1",
+      "path": "/kids/media/story-island/check-i6-l30-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "label"
+    },
+    {
+      "id": "story-island-check-i6-l30-u6-2",
+      "path": "/kids/media/story-island/check-i6-l30-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scratch"
+    },
+    {
+      "id": "story-island-check-i6-l30-u6-3",
+      "path": "/kids/media/story-island/check-i6-l30-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pork"
+    },
+    {
+      "id": "story-island-check-i6-l30-u6-4",
+      "path": "/kids/media/story-island/check-i6-l30-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tiny"
+    },
+    {
+      "id": "story-island-check-i6-l30-u6-5",
+      "path": "/kids/media/story-island/check-i6-l30-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cotton"
+    },
+    {
+      "id": "story-island-guide-retell",
+      "path": "/kids/media/story-island/guide-retell.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "장면을 하나씩 보고 한 문장으로 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요."
+    },
+    {
+      "id": "story-island-guide-rewrite",
+      "path": "/kids/media/story-island/guide-rewrite.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "그림을 보고 낱말 조각을 차례로 놓아 이야기 한 문장을 써요."
+    },
+    {
+      "id": "story-island-pair-ambulance-pork",
+      "path": "/kids/media/story-island/pair-ambulance-pork.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "ambulance. pork."
+    },
+    {
+      "id": "story-island-pair-asleep-fog",
+      "path": "/kids/media/story-island/pair-asleep-fog.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "asleep. fog."
+    },
+    {
+      "id": "story-island-pair-bacon-bark",
+      "path": "/kids/media/story-island/pair-bacon-bark.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bacon. bark."
+    },
+    {
+      "id": "story-island-pair-bacon-pork",
+      "path": "/kids/media/story-island/pair-bacon-pork.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bacon. pork."
+    },
+    {
+      "id": "story-island-pair-balance-pattern",
+      "path": "/kids/media/story-island/pair-balance-pattern.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "balance. pattern."
+    },
+    {
+      "id": "story-island-pair-balance-stick",
+      "path": "/kids/media/story-island/pair-balance-stick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "balance. stick."
+    },
+    {
+      "id": "story-island-pair-bend-alarm",
+      "path": "/kids/media/story-island/pair-bend-alarm.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bend. alarm."
+    },
+    {
+      "id": "story-island-pair-bin-pipe",
+      "path": "/kids/media/story-island/pair-bin-pipe.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bin. pipe."
+    },
+    {
+      "id": "story-island-pair-bloom-crisp",
+      "path": "/kids/media/story-island/pair-bloom-crisp.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bloom. crisp."
+    },
+    {
+      "id": "story-island-pair-boil-highway",
+      "path": "/kids/media/story-island/pair-boil-highway.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "boil. highway."
+    },
+    {
+      "id": "story-island-pair-boot-grab",
+      "path": "/kids/media/story-island/pair-boot-grab.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "boot. grab."
+    },
+    {
+      "id": "story-island-pair-bow-cotton",
+      "path": "/kids/media/story-island/pair-bow-cotton.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bow. cotton."
+    },
+    {
+      "id": "story-island-pair-bunch-ocean",
+      "path": "/kids/media/story-island/pair-bunch-ocean.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bunch. ocean."
+    },
+    {
+      "id": "story-island-pair-captain-battery",
+      "path": "/kids/media/story-island/pair-captain-battery.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "captain. battery."
+    },
+    {
+      "id": "story-island-pair-carpet-chase",
+      "path": "/kids/media/story-island/pair-carpet-chase.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "carpet. chase."
+    },
+    {
+      "id": "story-island-pair-chat-shine",
+      "path": "/kids/media/story-island/pair-chat-shine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "chat. shine."
+    },
+    {
+      "id": "story-island-pair-chip-swing",
+      "path": "/kids/media/story-island/pair-chip-swing.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "chip. swing."
+    },
+    {
+      "id": "story-island-pair-cliff-bounce",
+      "path": "/kids/media/story-island/pair-cliff-bounce.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cliff. bounce."
+    },
+    {
+      "id": "story-island-pair-clip-nail",
+      "path": "/kids/media/story-island/pair-clip-nail.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "clip. nail."
+    },
+    {
+      "id": "story-island-pair-cough-exit",
+      "path": "/kids/media/story-island/pair-cough-exit.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cough. exit."
+    },
+    {
+      "id": "story-island-pair-crack-theater",
+      "path": "/kids/media/story-island/pair-crack-theater.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "crack. theater."
+    },
+    {
+      "id": "story-island-pair-crowd-asleep",
+      "path": "/kids/media/story-island/pair-crowd-asleep.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "crowd. asleep."
+    },
+    {
+      "id": "story-island-pair-crowd-oak",
+      "path": "/kids/media/story-island/pair-crowd-oak.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "crowd. oak."
+    },
+    {
+      "id": "story-island-pair-desert-tap",
+      "path": "/kids/media/story-island/pair-desert-tap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "desert. tap."
+    },
+    {
+      "id": "story-island-pair-disc-slip",
+      "path": "/kids/media/story-island/pair-disc-slip.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "disc. slip."
+    },
+    {
+      "id": "story-island-pair-dive-pin",
+      "path": "/kids/media/story-island/pair-dive-pin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "dive. pin."
+    },
+    {
+      "id": "story-island-pair-drag-port",
+      "path": "/kids/media/story-island/pair-drag-port.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "drag. port."
+    },
+    {
+      "id": "story-island-pair-dust-chest",
+      "path": "/kids/media/story-island/pair-dust-chest.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "dust. chest."
+    },
+    {
+      "id": "story-island-pair-engine-stretch",
+      "path": "/kids/media/story-island/pair-engine-stretch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "engine. stretch."
+    },
+    {
+      "id": "story-island-pair-fog-asleep",
+      "path": "/kids/media/story-island/pair-fog-asleep.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fog. asleep."
+    },
+    {
+      "id": "story-island-pair-fry-sauce",
+      "path": "/kids/media/story-island/pair-fry-sauce.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fry. sauce."
+    },
+    {
+      "id": "story-island-pair-furniture-shadow",
+      "path": "/kids/media/story-island/pair-furniture-shadow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "furniture. shadow."
+    },
+    {
+      "id": "story-island-pair-glue-crowd",
+      "path": "/kids/media/story-island/pair-glue-crowd.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "glue. crowd."
+    },
+    {
+      "id": "story-island-pair-glue-shut",
+      "path": "/kids/media/story-island/pair-glue-shut.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "glue. shut."
+    },
+    {
+      "id": "story-island-pair-golf-weigh",
+      "path": "/kids/media/story-island/pair-golf-weigh.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "golf. weigh."
+    },
+    {
+      "id": "story-island-pair-hug-bush",
+      "path": "/kids/media/story-island/pair-hug-bush.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "hug. bush."
+    },
+    {
+      "id": "story-island-pair-huge-pattern",
+      "path": "/kids/media/story-island/pair-huge-pattern.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "huge. pattern."
+    },
+    {
+      "id": "story-island-pair-laboratory-pump",
+      "path": "/kids/media/story-island/pair-laboratory-pump.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "laboratory. pump."
+    },
+    {
+      "id": "story-island-pair-lane-swallow",
+      "path": "/kids/media/story-island/pair-lane-swallow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lane. swallow."
+    },
+    {
+      "id": "story-island-pair-leap-stir",
+      "path": "/kids/media/story-island/pair-leap-stir.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "leap. stir."
+    },
+    {
+      "id": "story-island-pair-lift-stick",
+      "path": "/kids/media/story-island/pair-lift-stick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lift. stick."
+    },
+    {
+      "id": "story-island-pair-lift-switch",
+      "path": "/kids/media/story-island/pair-lift-switch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lift. switch."
+    },
+    {
+      "id": "story-island-pair-log-iron",
+      "path": "/kids/media/story-island/pair-log-iron.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "log. iron."
+    },
+    {
+      "id": "story-island-pair-measure-press",
+      "path": "/kids/media/story-island/pair-measure-press.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "measure. press."
+    },
+    {
+      "id": "story-island-pair-melt-steam",
+      "path": "/kids/media/story-island/pair-melt-steam.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "melt. steam."
+    },
+    {
+      "id": "story-island-pair-narrow-sheet",
+      "path": "/kids/media/story-island/pair-narrow-sheet.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "narrow. sheet."
+    },
+    {
+      "id": "story-island-pair-pattern-huge",
+      "path": "/kids/media/story-island/pair-pattern-huge.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pattern. huge."
+    },
+    {
+      "id": "story-island-pair-pile-tap",
+      "path": "/kids/media/story-island/pair-pile-tap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pile. tap."
+    },
+    {
+      "id": "story-island-pair-pole-tin",
+      "path": "/kids/media/story-island/pair-pole-tin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pole. tin."
+    },
+    {
+      "id": "story-island-pair-port-disc",
+      "path": "/kids/media/story-island/pair-port-disc.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "port. disc."
+    },
+    {
+      "id": "story-island-pair-powder-mud",
+      "path": "/kids/media/story-island/pair-powder-mud.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "powder. mud."
+    },
+    {
+      "id": "story-island-pair-prize-theater",
+      "path": "/kids/media/story-island/pair-prize-theater.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "prize. theater."
+    },
+    {
+      "id": "story-island-pair-scratch-whisper",
+      "path": "/kids/media/story-island/pair-scratch-whisper.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "scratch. whisper."
+    },
+    {
+      "id": "story-island-pair-sew-oak",
+      "path": "/kids/media/story-island/pair-sew-oak.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sew. oak."
+    },
+    {
+      "id": "story-island-pair-shade-shore",
+      "path": "/kids/media/story-island/pair-shade-shore.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shade. shore."
+    },
+    {
+      "id": "story-island-pair-shut-glue",
+      "path": "/kids/media/story-island/pair-shut-glue.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shut. glue."
+    },
+    {
+      "id": "story-island-pair-slip-switch",
+      "path": "/kids/media/story-island/pair-slip-switch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "slip. switch."
+    },
+    {
+      "id": "story-island-pair-smooth-wide",
+      "path": "/kids/media/story-island/pair-smooth-wide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "smooth. wide."
+    },
+    {
+      "id": "story-island-pair-soil-wire",
+      "path": "/kids/media/story-island/pair-soil-wire.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "soil. wire."
+    },
+    {
+      "id": "story-island-pair-steam-pipe",
+      "path": "/kids/media/story-island/pair-steam-pipe.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "steam. pipe."
+    },
+    {
+      "id": "story-island-pair-stick-balance",
+      "path": "/kids/media/story-island/pair-stick-balance.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stick. balance."
+    },
+    {
+      "id": "story-island-pair-stomach-bite",
+      "path": "/kids/media/story-island/pair-stomach-bite.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stomach. bite."
+    },
+    {
+      "id": "story-island-pair-stream-tank",
+      "path": "/kids/media/story-island/pair-stream-tank.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stream. tank."
+    },
+    {
+      "id": "story-island-pair-stretch-engine",
+      "path": "/kids/media/story-island/pair-stretch-engine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stretch. engine."
+    },
+    {
+      "id": "story-island-pair-supper-wool",
+      "path": "/kids/media/story-island/pair-supper-wool.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "supper. wool."
+    },
+    {
+      "id": "story-island-pair-switch-lift",
+      "path": "/kids/media/story-island/pair-switch-lift.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "switch. lift."
+    },
+    {
+      "id": "story-island-pair-tiny-label",
+      "path": "/kids/media/story-island/pair-tiny-label.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "tiny. label."
+    },
+    {
+      "id": "story-island-pair-twist-fold",
+      "path": "/kids/media/story-island/pair-twist-fold.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "twist. fold."
+    },
+    {
+      "id": "story-island-pair-valley-float",
+      "path": "/kids/media/story-island/pair-valley-float.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "valley. float."
+    },
+    {
+      "id": "story-island-pair-whistle-bark",
+      "path": "/kids/media/story-island/pair-whistle-bark.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "whistle. bark."
+    },
+    {
+      "id": "story-island-pair-wrap-twin",
+      "path": "/kids/media/story-island/pair-wrap-twin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wrap. twin."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the alarm."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the desert."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can tap."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the furniture."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shadow."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bend."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the desert."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can tap."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the furniture."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the alarm."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the desert."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u1-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u1-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can tap."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the chest."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the golf."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can weigh."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pile."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the valley."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can float."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the golf."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can weigh."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pile."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the dust."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the chest."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u2-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u2-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the golf."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bite."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shade."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shore."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can chat."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shine."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stomach."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shade."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shore."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can chat."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bite."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shade."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u3-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u3-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shore."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can swallow."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can boil."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the highway."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the captain."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the battery."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lane."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can boil."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the highway."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the captain."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can swallow."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can boil."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u4-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u4-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the highway."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sauce."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the supper."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wool."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can sew."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the oak."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hug."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the supper."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wool."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can sew."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bush."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fry."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u5-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u5-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sauce."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shadow."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the valley."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can float."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the captain."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the battery."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hug."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can chat."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shine."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the captain."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the battery."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hug."
+    },
+    {
+      "id": "story-island-scene-i6-l26-u6-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l26-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bush."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bloom."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is crisp."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the fog."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bloom."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is crisp."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bloom."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u1-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u1-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is crisp."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the fog."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the fog."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u2-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u2-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the fog."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u3-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u3-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is smooth."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is wide."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is smooth."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is smooth."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is wide."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is wide."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u4-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u4-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can measure."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can press."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can measure."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can measure."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can press."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can press."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u5-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u5-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is crisp."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can measure."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can press."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bloom."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is smooth."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is wide."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can measure."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can press."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bloom."
+    },
+    {
+      "id": "story-island-scene-i6-l27-u6-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l27-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is crisp."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u1-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u1-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u2-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u2-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the switch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the switch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the switch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u3-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u3-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stretch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is narrow."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sheet."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the engine."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stretch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is narrow."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sheet."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is narrow."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u4-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u4-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sheet."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the engine."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stretch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the engine."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stretch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stretch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u5-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u5-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the engine."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the switch."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is narrow."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sheet."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-scene-i6-l28-u6-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l28-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the soil."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wire."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the port."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the soil."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the soil."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wire."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the port."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wire."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the port."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u1-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u1-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the iron."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the boot."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can grab."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can drag."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stream."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tank."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the boot."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can grab."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can drag."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the log."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the iron."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u2-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u2-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the boot."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pump."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wrap."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the twin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the laboratory."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pump."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wrap."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wrap."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the twin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the laboratory."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the twin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the laboratory."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u3-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u3-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pump."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pipe."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can twist."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fold."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pipe."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can twist."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can twist."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fold."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fold."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u4-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u4-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pipe."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can chase."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can leap."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stir."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can cough."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the exit."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the steam."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can leap."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stir."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can cough."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bunch."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ocean."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u5-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u5-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the carpet."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wire."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stream."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tank."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can twist."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fold."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bunch."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wrap."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the twin."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can twist."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fold."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bunch."
+    },
+    {
+      "id": "story-island-scene-i6-l29-u6-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l29-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ocean."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pin."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the clip."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the nail."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can melt."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bow."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cotton."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the clip."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the nail."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can melt."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dive."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pin."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u1-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u1-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the clip."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tin."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cliff."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bounce."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the powder."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the mud."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the whistle."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cliff."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bounce."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the powder."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bark."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can scratch."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u2-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u2-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can whisper."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bark."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ambulance."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bark."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ambulance."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ambulance."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u3-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u3-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bark."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the prize."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the theater."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the prize."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the prize."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the theater."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the theater."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u4-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u4-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the swing."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crack."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is tiny."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the label."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the chip."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the swing."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crack."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is tiny."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the label."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crack."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is tiny."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u5-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u5-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the label."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d1-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d1-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cotton."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d1-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d1-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can scratch."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d1-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d1-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can whisper."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d2-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d2-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the prize."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d2-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d2-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the theater."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d2-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d2-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is tiny."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d4-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ambulance."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d4-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d4-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the prize."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d5-1",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the theater."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d5-2",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is tiny."
+    },
+    {
+      "id": "story-island-scene-i6-l30-u6-d5-3",
+      "path": "/kids/media/story-island/scene-i6-l30-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the label."
+    },
+    {
+      "id": "story-island-sent-alarm",
+      "path": "/kids/media/story-island/sent-alarm.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the alarm."
+    },
+    {
+      "id": "story-island-sent-ambulance",
+      "path": "/kids/media/story-island/sent-ambulance.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ambulance."
+    },
+    {
+      "id": "story-island-sent-asleep",
+      "path": "/kids/media/story-island/sent-asleep.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is asleep."
+    },
+    {
+      "id": "story-island-sent-bacon",
+      "path": "/kids/media/story-island/sent-bacon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bacon."
+    },
+    {
+      "id": "story-island-sent-balance",
+      "path": "/kids/media/story-island/sent-balance.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can balance."
+    },
+    {
+      "id": "story-island-sent-bark",
+      "path": "/kids/media/story-island/sent-bark.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bark."
+    },
+    {
+      "id": "story-island-sent-battery",
+      "path": "/kids/media/story-island/sent-battery.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the battery."
+    },
+    {
+      "id": "story-island-sent-bend",
+      "path": "/kids/media/story-island/sent-bend.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bend."
+    },
+    {
+      "id": "story-island-sent-bin",
+      "path": "/kids/media/story-island/sent-bin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bin."
+    },
+    {
+      "id": "story-island-sent-bite",
+      "path": "/kids/media/story-island/sent-bite.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bite."
+    },
+    {
+      "id": "story-island-sent-bloom",
+      "path": "/kids/media/story-island/sent-bloom.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bloom."
+    },
+    {
+      "id": "story-island-sent-boil",
+      "path": "/kids/media/story-island/sent-boil.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can boil."
+    },
+    {
+      "id": "story-island-sent-boot",
+      "path": "/kids/media/story-island/sent-boot.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the boot."
+    },
+    {
+      "id": "story-island-sent-bow",
+      "path": "/kids/media/story-island/sent-bow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can bow."
+    },
+    {
+      "id": "story-island-sent-bush",
+      "path": "/kids/media/story-island/sent-bush.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bush."
+    },
+    {
+      "id": "story-island-sent-captain",
+      "path": "/kids/media/story-island/sent-captain.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the captain."
+    },
+    {
+      "id": "story-island-sent-chase",
+      "path": "/kids/media/story-island/sent-chase.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can chase."
+    },
+    {
+      "id": "story-island-sent-chat",
+      "path": "/kids/media/story-island/sent-chat.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can chat."
+    },
+    {
+      "id": "story-island-sent-clip",
+      "path": "/kids/media/story-island/sent-clip.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the clip."
+    },
+    {
+      "id": "story-island-sent-cotton",
+      "path": "/kids/media/story-island/sent-cotton.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cotton."
+    },
+    {
+      "id": "story-island-sent-crack",
+      "path": "/kids/media/story-island/sent-crack.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crack."
+    },
+    {
+      "id": "story-island-sent-crisp",
+      "path": "/kids/media/story-island/sent-crisp.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is crisp."
+    },
+    {
+      "id": "story-island-sent-crowd",
+      "path": "/kids/media/story-island/sent-crowd.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crowd."
+    },
+    {
+      "id": "story-island-sent-desert",
+      "path": "/kids/media/story-island/sent-desert.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the desert."
+    },
+    {
+      "id": "story-island-sent-disc",
+      "path": "/kids/media/story-island/sent-disc.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the disc."
+    },
+    {
+      "id": "story-island-sent-dive",
+      "path": "/kids/media/story-island/sent-dive.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dive."
+    },
+    {
+      "id": "story-island-sent-drag",
+      "path": "/kids/media/story-island/sent-drag.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can drag."
+    },
+    {
+      "id": "story-island-sent-dust",
+      "path": "/kids/media/story-island/sent-dust.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the dust."
+    },
+    {
+      "id": "story-island-sent-engine",
+      "path": "/kids/media/story-island/sent-engine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the engine."
+    },
+    {
+      "id": "story-island-sent-exit",
+      "path": "/kids/media/story-island/sent-exit.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the exit."
+    },
+    {
+      "id": "story-island-sent-float",
+      "path": "/kids/media/story-island/sent-float.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can float."
+    },
+    {
+      "id": "story-island-sent-fog",
+      "path": "/kids/media/story-island/sent-fog.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the fog."
+    },
+    {
+      "id": "story-island-sent-fold",
+      "path": "/kids/media/story-island/sent-fold.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fold."
+    },
+    {
+      "id": "story-island-sent-fry",
+      "path": "/kids/media/story-island/sent-fry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can fry."
+    },
+    {
+      "id": "story-island-sent-furniture",
+      "path": "/kids/media/story-island/sent-furniture.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the furniture."
+    },
+    {
+      "id": "story-island-sent-glue",
+      "path": "/kids/media/story-island/sent-glue.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glue."
+    },
+    {
+      "id": "story-island-sent-golf",
+      "path": "/kids/media/story-island/sent-golf.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the golf."
+    },
+    {
+      "id": "story-island-sent-grab",
+      "path": "/kids/media/story-island/sent-grab.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can grab."
+    },
+    {
+      "id": "story-island-sent-highway",
+      "path": "/kids/media/story-island/sent-highway.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the highway."
+    },
+    {
+      "id": "story-island-sent-hug",
+      "path": "/kids/media/story-island/sent-hug.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hug."
+    },
+    {
+      "id": "story-island-sent-huge",
+      "path": "/kids/media/story-island/sent-huge.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is huge."
+    },
+    {
+      "id": "story-island-sent-label",
+      "path": "/kids/media/story-island/sent-label.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the label."
+    },
+    {
+      "id": "story-island-sent-laboratory",
+      "path": "/kids/media/story-island/sent-laboratory.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the laboratory."
+    },
+    {
+      "id": "story-island-sent-lane",
+      "path": "/kids/media/story-island/sent-lane.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lane."
+    },
+    {
+      "id": "story-island-sent-leap",
+      "path": "/kids/media/story-island/sent-leap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can leap."
+    },
+    {
+      "id": "story-island-sent-lift",
+      "path": "/kids/media/story-island/sent-lift.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lift."
+    },
+    {
+      "id": "story-island-sent-log",
+      "path": "/kids/media/story-island/sent-log.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the log."
+    },
+    {
+      "id": "story-island-sent-measure",
+      "path": "/kids/media/story-island/sent-measure.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can measure."
+    },
+    {
+      "id": "story-island-sent-melt",
+      "path": "/kids/media/story-island/sent-melt.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can melt."
+    },
+    {
+      "id": "story-island-sent-mud",
+      "path": "/kids/media/story-island/sent-mud.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the mud."
+    },
+    {
+      "id": "story-island-sent-narrow",
+      "path": "/kids/media/story-island/sent-narrow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is narrow."
+    },
+    {
+      "id": "story-island-sent-ocean",
+      "path": "/kids/media/story-island/sent-ocean.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ocean."
+    },
+    {
+      "id": "story-island-sent-pattern",
+      "path": "/kids/media/story-island/sent-pattern.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pattern."
+    },
+    {
+      "id": "story-island-sent-pin",
+      "path": "/kids/media/story-island/sent-pin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pin."
+    },
+    {
+      "id": "story-island-sent-pipe",
+      "path": "/kids/media/story-island/sent-pipe.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pipe."
+    },
+    {
+      "id": "story-island-sent-pole",
+      "path": "/kids/media/story-island/sent-pole.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pole."
+    },
+    {
+      "id": "story-island-sent-pork",
+      "path": "/kids/media/story-island/sent-pork.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pork."
+    },
+    {
+      "id": "story-island-sent-port",
+      "path": "/kids/media/story-island/sent-port.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the port."
+    },
+    {
+      "id": "story-island-sent-powder",
+      "path": "/kids/media/story-island/sent-powder.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the powder."
+    },
+    {
+      "id": "story-island-sent-prize",
+      "path": "/kids/media/story-island/sent-prize.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the prize."
+    },
+    {
+      "id": "story-island-sent-scratch",
+      "path": "/kids/media/story-island/sent-scratch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can scratch."
+    },
+    {
+      "id": "story-island-sent-sew",
+      "path": "/kids/media/story-island/sent-sew.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can sew."
+    },
+    {
+      "id": "story-island-sent-shade",
+      "path": "/kids/media/story-island/sent-shade.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shade."
+    },
+    {
+      "id": "story-island-sent-shadow",
+      "path": "/kids/media/story-island/sent-shadow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shadow."
+    },
+    {
+      "id": "story-island-sent-sheet",
+      "path": "/kids/media/story-island/sent-sheet.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sheet."
+    },
+    {
+      "id": "story-island-sent-shine",
+      "path": "/kids/media/story-island/sent-shine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shine."
+    },
+    {
+      "id": "story-island-sent-shore",
+      "path": "/kids/media/story-island/sent-shore.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shore."
+    },
+    {
+      "id": "story-island-sent-shut",
+      "path": "/kids/media/story-island/sent-shut.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shut."
+    },
+    {
+      "id": "story-island-sent-slip",
+      "path": "/kids/media/story-island/sent-slip.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can slip."
+    },
+    {
+      "id": "story-island-sent-smooth",
+      "path": "/kids/media/story-island/sent-smooth.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is smooth."
+    },
+    {
+      "id": "story-island-sent-soil",
+      "path": "/kids/media/story-island/sent-soil.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the soil."
+    },
+    {
+      "id": "story-island-sent-steam",
+      "path": "/kids/media/story-island/sent-steam.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the steam."
+    },
+    {
+      "id": "story-island-sent-stick",
+      "path": "/kids/media/story-island/sent-stick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stick."
+    },
+    {
+      "id": "story-island-sent-stomach",
+      "path": "/kids/media/story-island/sent-stomach.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stomach."
+    },
+    {
+      "id": "story-island-sent-stretch",
+      "path": "/kids/media/story-island/sent-stretch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can stretch."
+    },
+    {
+      "id": "story-island-sent-supper",
+      "path": "/kids/media/story-island/sent-supper.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the supper."
+    },
+    {
+      "id": "story-island-sent-swallow",
+      "path": "/kids/media/story-island/sent-swallow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can swallow."
+    },
+    {
+      "id": "story-island-sent-switch",
+      "path": "/kids/media/story-island/sent-switch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the switch."
+    },
+    {
+      "id": "story-island-sent-tank",
+      "path": "/kids/media/story-island/sent-tank.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tank."
+    },
+    {
+      "id": "story-island-sent-tap",
+      "path": "/kids/media/story-island/sent-tap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can tap."
+    },
+    {
+      "id": "story-island-sent-theater",
+      "path": "/kids/media/story-island/sent-theater.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the theater."
+    },
+    {
+      "id": "story-island-sent-tin",
+      "path": "/kids/media/story-island/sent-tin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tin."
+    },
+    {
+      "id": "story-island-sent-tiny",
+      "path": "/kids/media/story-island/sent-tiny.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is tiny."
+    },
+    {
+      "id": "story-island-sent-twin",
+      "path": "/kids/media/story-island/sent-twin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the twin."
+    },
+    {
+      "id": "story-island-sent-twist",
+      "path": "/kids/media/story-island/sent-twist.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can twist."
+    },
+    {
+      "id": "story-island-sent-valley",
+      "path": "/kids/media/story-island/sent-valley.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the valley."
+    },
+    {
+      "id": "story-island-sent-weigh",
+      "path": "/kids/media/story-island/sent-weigh.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can weigh."
+    },
+    {
+      "id": "story-island-sent-whisper",
+      "path": "/kids/media/story-island/sent-whisper.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can whisper."
+    },
+    {
+      "id": "story-island-sent-whistle",
+      "path": "/kids/media/story-island/sent-whistle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the whistle."
+    },
+    {
+      "id": "story-island-sent-wide",
+      "path": "/kids/media/story-island/sent-wide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is wide."
+    },
+    {
+      "id": "story-island-sent-wool",
+      "path": "/kids/media/story-island/sent-wool.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wool."
+    },
+    {
+      "id": "story-island-sent-wrap",
+      "path": "/kids/media/story-island/sent-wrap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wrap."
+    },
+    {
+      "id": "story-island-words-alarm",
+      "path": "/kids/media/story-island/words/alarm.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "alarm"
+    },
+    {
+      "id": "story-island-words-ambulance",
+      "path": "/kids/media/story-island/words/ambulance.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ambulance"
+    },
+    {
+      "id": "story-island-words-asleep",
+      "path": "/kids/media/story-island/words/asleep.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "asleep"
+    },
+    {
+      "id": "story-island-words-bacon",
+      "path": "/kids/media/story-island/words/bacon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bacon"
+    },
+    {
+      "id": "story-island-words-balance",
+      "path": "/kids/media/story-island/words/balance.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "balance"
+    },
+    {
+      "id": "story-island-words-bark",
+      "path": "/kids/media/story-island/words/bark.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bark"
+    },
+    {
+      "id": "story-island-words-battery",
+      "path": "/kids/media/story-island/words/battery.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "battery"
+    },
+    {
+      "id": "story-island-words-bend",
+      "path": "/kids/media/story-island/words/bend.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bend"
+    },
+    {
+      "id": "story-island-words-bin",
+      "path": "/kids/media/story-island/words/bin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bin"
+    },
+    {
+      "id": "story-island-words-bite",
+      "path": "/kids/media/story-island/words/bite.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bite"
+    },
+    {
+      "id": "story-island-words-bloom",
+      "path": "/kids/media/story-island/words/bloom.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bloom"
+    },
+    {
+      "id": "story-island-words-boil",
+      "path": "/kids/media/story-island/words/boil.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "boil"
+    },
+    {
+      "id": "story-island-words-boot",
+      "path": "/kids/media/story-island/words/boot.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "boot"
+    },
+    {
+      "id": "story-island-words-bounce",
+      "path": "/kids/media/story-island/words/bounce.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bounce"
+    },
+    {
+      "id": "story-island-words-bow",
+      "path": "/kids/media/story-island/words/bow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bow"
+    },
+    {
+      "id": "story-island-words-bunch",
+      "path": "/kids/media/story-island/words/bunch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bunch"
+    },
+    {
+      "id": "story-island-words-bush",
+      "path": "/kids/media/story-island/words/bush.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bush"
+    },
+    {
+      "id": "story-island-words-captain",
+      "path": "/kids/media/story-island/words/captain.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "captain"
+    },
+    {
+      "id": "story-island-words-carpet",
+      "path": "/kids/media/story-island/words/carpet.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "carpet"
+    },
+    {
+      "id": "story-island-words-chase",
+      "path": "/kids/media/story-island/words/chase.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chase"
+    },
+    {
+      "id": "story-island-words-chat",
+      "path": "/kids/media/story-island/words/chat.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chat"
+    },
+    {
+      "id": "story-island-words-chest",
+      "path": "/kids/media/story-island/words/chest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chest"
+    },
+    {
+      "id": "story-island-words-chip",
+      "path": "/kids/media/story-island/words/chip.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chip"
+    },
+    {
+      "id": "story-island-words-cliff",
+      "path": "/kids/media/story-island/words/cliff.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cliff"
+    },
+    {
+      "id": "story-island-words-clip",
+      "path": "/kids/media/story-island/words/clip.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "clip"
+    },
+    {
+      "id": "story-island-words-cotton",
+      "path": "/kids/media/story-island/words/cotton.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cotton"
+    },
+    {
+      "id": "story-island-words-cough",
+      "path": "/kids/media/story-island/words/cough.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cough"
+    },
+    {
+      "id": "story-island-words-crack",
+      "path": "/kids/media/story-island/words/crack.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crack"
+    },
+    {
+      "id": "story-island-words-crisp",
+      "path": "/kids/media/story-island/words/crisp.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crisp"
+    },
+    {
+      "id": "story-island-words-crowd",
+      "path": "/kids/media/story-island/words/crowd.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crowd"
+    },
+    {
+      "id": "story-island-words-desert",
+      "path": "/kids/media/story-island/words/desert.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "desert"
+    },
+    {
+      "id": "story-island-words-disc",
+      "path": "/kids/media/story-island/words/disc.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "disc"
+    },
+    {
+      "id": "story-island-words-dive",
+      "path": "/kids/media/story-island/words/dive.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dive"
+    },
+    {
+      "id": "story-island-words-drag",
+      "path": "/kids/media/story-island/words/drag.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "drag"
+    },
+    {
+      "id": "story-island-words-dust",
+      "path": "/kids/media/story-island/words/dust.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dust"
+    },
+    {
+      "id": "story-island-words-engine",
+      "path": "/kids/media/story-island/words/engine.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "engine"
+    },
+    {
+      "id": "story-island-words-exit",
+      "path": "/kids/media/story-island/words/exit.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "exit"
+    },
+    {
+      "id": "story-island-words-float",
+      "path": "/kids/media/story-island/words/float.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "float"
+    },
+    {
+      "id": "story-island-words-fog",
+      "path": "/kids/media/story-island/words/fog.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fog"
+    },
+    {
+      "id": "story-island-words-fold",
+      "path": "/kids/media/story-island/words/fold.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fold"
+    },
+    {
+      "id": "story-island-words-fry",
+      "path": "/kids/media/story-island/words/fry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fry"
+    },
+    {
+      "id": "story-island-words-furniture",
+      "path": "/kids/media/story-island/words/furniture.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "furniture"
+    },
+    {
+      "id": "story-island-words-glue",
+      "path": "/kids/media/story-island/words/glue.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "glue"
+    },
+    {
+      "id": "story-island-words-golf",
+      "path": "/kids/media/story-island/words/golf.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "golf"
+    },
+    {
+      "id": "story-island-words-grab",
+      "path": "/kids/media/story-island/words/grab.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grab"
+    },
+    {
+      "id": "story-island-words-highway",
+      "path": "/kids/media/story-island/words/highway.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "highway"
+    },
+    {
+      "id": "story-island-words-hug",
+      "path": "/kids/media/story-island/words/hug.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hug"
+    },
+    {
+      "id": "story-island-words-huge",
+      "path": "/kids/media/story-island/words/huge.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "huge"
+    },
+    {
+      "id": "story-island-words-iron",
+      "path": "/kids/media/story-island/words/iron.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "iron"
+    },
+    {
+      "id": "story-island-words-label",
+      "path": "/kids/media/story-island/words/label.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "label"
+    },
+    {
+      "id": "story-island-words-laboratory",
+      "path": "/kids/media/story-island/words/laboratory.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "laboratory"
+    },
+    {
+      "id": "story-island-words-lane",
+      "path": "/kids/media/story-island/words/lane.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lane"
+    },
+    {
+      "id": "story-island-words-leap",
+      "path": "/kids/media/story-island/words/leap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "leap"
+    },
+    {
+      "id": "story-island-words-lift",
+      "path": "/kids/media/story-island/words/lift.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lift"
+    },
+    {
+      "id": "story-island-words-log",
+      "path": "/kids/media/story-island/words/log.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "log"
+    },
+    {
+      "id": "story-island-words-measure",
+      "path": "/kids/media/story-island/words/measure.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "measure"
+    },
+    {
+      "id": "story-island-words-melt",
+      "path": "/kids/media/story-island/words/melt.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "melt"
+    },
+    {
+      "id": "story-island-words-mud",
+      "path": "/kids/media/story-island/words/mud.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mud"
+    },
+    {
+      "id": "story-island-words-nail",
+      "path": "/kids/media/story-island/words/nail.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nail"
+    },
+    {
+      "id": "story-island-words-narrow",
+      "path": "/kids/media/story-island/words/narrow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "narrow"
+    },
+    {
+      "id": "story-island-words-oak",
+      "path": "/kids/media/story-island/words/oak.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "oak"
+    },
+    {
+      "id": "story-island-words-ocean",
+      "path": "/kids/media/story-island/words/ocean.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ocean"
+    },
+    {
+      "id": "story-island-words-pattern",
+      "path": "/kids/media/story-island/words/pattern.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pattern"
+    },
+    {
+      "id": "story-island-words-pile",
+      "path": "/kids/media/story-island/words/pile.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pile"
+    },
+    {
+      "id": "story-island-words-pin",
+      "path": "/kids/media/story-island/words/pin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pin"
+    },
+    {
+      "id": "story-island-words-pipe",
+      "path": "/kids/media/story-island/words/pipe.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pipe"
+    },
+    {
+      "id": "story-island-words-pole",
+      "path": "/kids/media/story-island/words/pole.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pole"
+    },
+    {
+      "id": "story-island-words-pork",
+      "path": "/kids/media/story-island/words/pork.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pork"
+    },
+    {
+      "id": "story-island-words-port",
+      "path": "/kids/media/story-island/words/port.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "port"
+    },
+    {
+      "id": "story-island-words-powder",
+      "path": "/kids/media/story-island/words/powder.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "powder"
+    },
+    {
+      "id": "story-island-words-press",
+      "path": "/kids/media/story-island/words/press.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "press"
+    },
+    {
+      "id": "story-island-words-prize",
+      "path": "/kids/media/story-island/words/prize.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "prize"
+    },
+    {
+      "id": "story-island-words-pump",
+      "path": "/kids/media/story-island/words/pump.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pump"
+    },
+    {
+      "id": "story-island-words-sauce",
+      "path": "/kids/media/story-island/words/sauce.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sauce"
+    },
+    {
+      "id": "story-island-words-scratch",
+      "path": "/kids/media/story-island/words/scratch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "scratch"
+    },
+    {
+      "id": "story-island-words-sew",
+      "path": "/kids/media/story-island/words/sew.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sew"
+    },
+    {
+      "id": "story-island-words-shade",
+      "path": "/kids/media/story-island/words/shade.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shade"
+    },
+    {
+      "id": "story-island-words-shadow",
+      "path": "/kids/media/story-island/words/shadow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shadow"
+    },
+    {
+      "id": "story-island-words-sheet",
+      "path": "/kids/media/story-island/words/sheet.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sheet"
+    },
+    {
+      "id": "story-island-words-shine",
+      "path": "/kids/media/story-island/words/shine.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shine"
+    },
+    {
+      "id": "story-island-words-shore",
+      "path": "/kids/media/story-island/words/shore.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shore"
+    },
+    {
+      "id": "story-island-words-shut",
+      "path": "/kids/media/story-island/words/shut.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shut"
+    },
+    {
+      "id": "story-island-words-slip",
+      "path": "/kids/media/story-island/words/slip.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "slip"
+    },
+    {
+      "id": "story-island-words-smooth",
+      "path": "/kids/media/story-island/words/smooth.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "smooth"
+    },
+    {
+      "id": "story-island-words-soil",
+      "path": "/kids/media/story-island/words/soil.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "soil"
+    },
+    {
+      "id": "story-island-words-steam",
+      "path": "/kids/media/story-island/words/steam.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "steam"
+    },
+    {
+      "id": "story-island-words-stick",
+      "path": "/kids/media/story-island/words/stick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stick"
+    },
+    {
+      "id": "story-island-words-stir",
+      "path": "/kids/media/story-island/words/stir.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stir"
+    },
+    {
+      "id": "story-island-words-stomach",
+      "path": "/kids/media/story-island/words/stomach.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stomach"
+    },
+    {
+      "id": "story-island-words-stream",
+      "path": "/kids/media/story-island/words/stream.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stream"
+    },
+    {
+      "id": "story-island-words-stretch",
+      "path": "/kids/media/story-island/words/stretch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stretch"
+    },
+    {
+      "id": "story-island-words-supper",
+      "path": "/kids/media/story-island/words/supper.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "supper"
+    },
+    {
+      "id": "story-island-words-swallow",
+      "path": "/kids/media/story-island/words/swallow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "swallow"
+    },
+    {
+      "id": "story-island-words-swing",
+      "path": "/kids/media/story-island/words/swing.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "swing"
+    },
+    {
+      "id": "story-island-words-switch",
+      "path": "/kids/media/story-island/words/switch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "switch"
+    },
+    {
+      "id": "story-island-words-tank",
+      "path": "/kids/media/story-island/words/tank.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tank"
+    },
+    {
+      "id": "story-island-words-tap",
+      "path": "/kids/media/story-island/words/tap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tap"
+    },
+    {
+      "id": "story-island-words-theater",
+      "path": "/kids/media/story-island/words/theater.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "theater"
+    },
+    {
+      "id": "story-island-words-tin",
+      "path": "/kids/media/story-island/words/tin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tin"
+    },
+    {
+      "id": "story-island-words-tiny",
+      "path": "/kids/media/story-island/words/tiny.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tiny"
+    },
+    {
+      "id": "story-island-words-twin",
+      "path": "/kids/media/story-island/words/twin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "twin"
+    },
+    {
+      "id": "story-island-words-twist",
+      "path": "/kids/media/story-island/words/twist.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "twist"
+    },
+    {
+      "id": "story-island-words-valley",
+      "path": "/kids/media/story-island/words/valley.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "valley"
+    },
+    {
+      "id": "story-island-words-weigh",
+      "path": "/kids/media/story-island/words/weigh.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "weigh"
+    },
+    {
+      "id": "story-island-words-whisper",
+      "path": "/kids/media/story-island/words/whisper.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "whisper"
+    },
+    {
+      "id": "story-island-words-whistle",
+      "path": "/kids/media/story-island/words/whistle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "whistle"
+    },
+    {
+      "id": "story-island-words-wide",
+      "path": "/kids/media/story-island/words/wide.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wide"
+    },
+    {
+      "id": "story-island-words-wire",
+      "path": "/kids/media/story-island/words/wire.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wire"
+    },
+    {
+      "id": "story-island-words-wool",
+      "path": "/kids/media/story-island/words/wool.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wool"
+    },
+    {
+      "id": "story-island-words-wrap",
+      "path": "/kids/media/story-island/words/wrap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wrap"
+    }
+  ],
+  "borrowedAudio": [],
+  "picture": [
+    "/kids/media/story-island/pics/alarm.webp",
+    "/kids/media/story-island/pics/ambulance.webp",
+    "/kids/media/story-island/pics/asleep.webp",
+    "/kids/media/story-island/pics/bacon.webp",
+    "/kids/media/story-island/pics/balance.webp",
+    "/kids/media/story-island/pics/bark.webp",
+    "/kids/media/story-island/pics/battery.webp",
+    "/kids/media/story-island/pics/bend.webp",
+    "/kids/media/story-island/pics/bin.webp",
+    "/kids/media/story-island/pics/bite.webp",
+    "/kids/media/story-island/pics/bloom.webp",
+    "/kids/media/story-island/pics/boil.webp",
+    "/kids/media/story-island/pics/boot.webp",
+    "/kids/media/story-island/pics/bounce.webp",
+    "/kids/media/story-island/pics/bow.webp",
+    "/kids/media/story-island/pics/bunch.webp",
+    "/kids/media/story-island/pics/captain.webp",
+    "/kids/media/story-island/pics/chat.webp",
+    "/kids/media/story-island/pics/chest.webp",
+    "/kids/media/story-island/pics/cliff.webp",
+    "/kids/media/story-island/pics/clip.webp",
+    "/kids/media/story-island/pics/cotton.webp",
+    "/kids/media/story-island/pics/cough.webp",
+    "/kids/media/story-island/pics/crack.webp",
+    "/kids/media/story-island/pics/crisp.webp",
+    "/kids/media/story-island/pics/crowd.webp",
+    "/kids/media/story-island/pics/desert.webp",
+    "/kids/media/story-island/pics/disc.webp",
+    "/kids/media/story-island/pics/dive.webp",
+    "/kids/media/story-island/pics/drag.webp",
+    "/kids/media/story-island/pics/dust.webp",
+    "/kids/media/story-island/pics/engine.webp",
+    "/kids/media/story-island/pics/float.webp",
+    "/kids/media/story-island/pics/fog.webp",
+    "/kids/media/story-island/pics/fold.webp",
+    "/kids/media/story-island/pics/fry.webp",
+    "/kids/media/story-island/pics/furniture.webp",
+    "/kids/media/story-island/pics/glue.webp",
+    "/kids/media/story-island/pics/highway.webp",
+    "/kids/media/story-island/pics/huge.webp",
+    "/kids/media/story-island/pics/iron.webp",
+    "/kids/media/story-island/pics/laboratory.webp",
+    "/kids/media/story-island/pics/lane.webp",
+    "/kids/media/story-island/pics/lift.webp",
+    "/kids/media/story-island/pics/log.webp",
+    "/kids/media/story-island/pics/measure.webp",
+    "/kids/media/story-island/pics/mud.webp",
+    "/kids/media/story-island/pics/narrow.webp",
+    "/kids/media/story-island/pics/oak.webp",
+    "/kids/media/story-island/pics/ocean.webp",
+    "/kids/media/story-island/pics/pattern.webp",
+    "/kids/media/story-island/pics/pile.webp",
+    "/kids/media/story-island/pics/pipe.webp",
+    "/kids/media/story-island/pics/pork.webp",
+    "/kids/media/story-island/pics/port.webp",
+    "/kids/media/story-island/pics/press.webp",
+    "/kids/media/story-island/pics/prize.webp",
+    "/kids/media/story-island/pics/pump.webp",
+    "/kids/media/story-island/pics/sauce.webp",
+    "/kids/media/story-island/pics/sew.webp",
+    "/kids/media/story-island/pics/shade.webp",
+    "/kids/media/story-island/pics/shadow.webp",
+    "/kids/media/story-island/pics/sheet.webp",
+    "/kids/media/story-island/pics/shine.webp",
+    "/kids/media/story-island/pics/shut.webp",
+    "/kids/media/story-island/pics/slip.webp",
+    "/kids/media/story-island/pics/smooth.webp",
+    "/kids/media/story-island/pics/soil.webp",
+    "/kids/media/story-island/pics/steam.webp",
+    "/kids/media/story-island/pics/stick.webp",
+    "/kids/media/story-island/pics/stir.webp",
+    "/kids/media/story-island/pics/stomach.webp",
+    "/kids/media/story-island/pics/stream.webp",
+    "/kids/media/story-island/pics/stretch.webp",
+    "/kids/media/story-island/pics/supper.webp",
+    "/kids/media/story-island/pics/swallow.webp",
+    "/kids/media/story-island/pics/swing.webp",
+    "/kids/media/story-island/pics/switch.webp",
+    "/kids/media/story-island/pics/tank.webp",
+    "/kids/media/story-island/pics/tap.webp",
+    "/kids/media/story-island/pics/theater.webp",
+    "/kids/media/story-island/pics/tiny.webp",
+    "/kids/media/story-island/pics/twin.webp",
+    "/kids/media/story-island/pics/twist.webp",
+    "/kids/media/story-island/pics/valley.webp",
+    "/kids/media/story-island/pics/weigh.webp",
+    "/kids/media/story-island/pics/whisper.webp",
+    "/kids/media/story-island/pics/whistle.webp",
+    "/kids/media/story-island/pics/wide.webp",
+    "/kids/media/story-island/pics/wire.webp",
+    "/kids/media/story-island/pics/wool.webp",
+    "/kids/media/story-island/pics/wrap.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u1-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u2-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u3-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u4-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u5-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l26-u6-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u1-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u2-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u3-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u4-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u5-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l27-u6-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u1-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u2-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u3-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u4-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u5-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l28-u6-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u1-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u2-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u3-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u4-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u5-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l29-u6-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u1-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u2-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u3-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u4-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u5-d5-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d1-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d1-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d1-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d2-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d2-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d2-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d4-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d4-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d4-3.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d5-1.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d5-2.webp",
+    "/kids/media/story-island/scenes/i6-l30-u6-d5-3.webp",
+    "/kids/media/story-island/words-01.webp",
+    "/kids/media/story-island/words-02.webp",
+    "/kids/media/story-island/words-03.webp",
+    "/kids/media/story-island/words-04.webp",
+    "/kids/media/story-island/words-05.webp",
+    "/kids/media/story-island/words-06.webp",
+    "/kids/media/story-island/words-07.webp"
+  ],
+  "other": []
+}

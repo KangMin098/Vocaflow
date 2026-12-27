@@ -676,3 +676,24 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **목록:** `scripts/kids/sentence-island/missing-assets.json` 의 `picture` — 낱말 그림 54(`/kids/media/sentence-island/pics/<낱말>.webp`) · 낱말판 7(`words-NN.webp`, 4×4 칸 · 섬 4 판과 같은 꼴) · 차례 놓기 장면 102(`scenes/<유닛>-d<날>-<1~3>.webp`). 장면 문장은 소리 목록의 `scene-…` text 와 같다.
 - **조건:** 장면 셋은 같은 인물 · 같은 자리 · 같은 그림체에서 일의 차례만 보인다(첫 장면만 보고 답이 나오지 않게). 글자 · 얼굴 없음(PLAY_VISUAL_STYLE).
 - **상태:** 열림
+
+## 61. 콘텐츠 ← 섬 6 소리 785 (M6 · 52차 앱)
+
+- **왜:** 섬 6 꾸러미(`story-island-release@1` · 키 정렬 sha 24a81754…)가 개발 채널에 섰다. 새 소리 785 개가 모두 없다(빌린 소리 0). 화면은 파일이 다 있는 코스만 보인다.
+- **목록:** 통합 가지 `scripts/kids/story-island/missing-assets.json` 의 `audio`. 차례 놓기 장면 문장 360 · 확인 150 · 낱말 110 · 그림 문장 92 · 책 짝 71 · 한국어 이끎 2(다시 말하기 · 다시 쓰기 — 설계대로 만들지 않음).
+- **할 것:** 영어 클립을 그 path 에 올린다. 섬 3~6 을 한 파일로 모은 목록은 §63.
+- **상태:** 열림
+
+## 62. 디자인 ← 섬 6 그림 459 (M6 · 52차 앱)
+
+- **왜:** 섬 6 그림 낱말과 차례 놓기 · 다시 말하기 · 다시 쓰기 장면 그림이 없다(다시 말하기 · 다시 쓰기는 차례 놓기 장면을 그대로 쓴다).
+- **목록:** `scripts/kids/story-island/missing-assets.json` 의 `picture` — 낱말 그림 92(`/kids/media/story-island/pics/`) · 낱말판 7(`words-NN.webp`) · 장면 360(`scenes/<유닛>-d<날>-<1~3>.webp`). 장면 문장은 소리 목록의 `scene-…` text.
+- **조건:** §60 과 같다(같은 인물 · 같은 자리 · 차례만 보임 · 글자 · 얼굴 없음).
+- **상태:** 열림
+
+## 63. 콘텐츠 ← 섬 3~6 소리 한 파일 (53차 앱)
+
+- **파일:** `docs/vocaflow-2.0/PLAY_AUDIO_TODO_ISLAND3-6.json`(만든 것 `scripts/kids/audio-todo/build.cjs` · 다시 만들면 같다). 입력 섬 3~6 `missing-assets.json` 넷 + `story-island-release` 꾸러미(쓰이는 유닛).
+- **꼴:** 같은 글(lang + text)은 한 줄 — 1,736 줄 · 경로 2,782(안내 ko 11 · 낱말 951 · 문장 774). 줄마다 kind · text · units(쓰이는 유닛 전부) · first(처음 쓰이는 섬·유닛·날) · paths(같은 녹음을 둘 곳 모두). order 가 작을수록 급하다(섬 3 첫 유닛 1일부터).
+- **할 것:** order 차례로 녹음해 paths 마다 같은 파일을 둔다. 확인 문제 소리는 같은 낱말 줄에 묶였다(따로 녹음하지 않는다). §52 · §56 · §59 · §61 소리 목록은 이 파일로 대신한다.
+- **상태:** 열림

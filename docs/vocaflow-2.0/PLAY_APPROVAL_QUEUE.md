@@ -7,7 +7,7 @@
 
 | # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
 |---|---|---|---|---|---|
-| 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 2a978d3236013db5 | Storage 버킷 만들기 + 객체 쓰기 | 계획 · 승인 대기 |
+| 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 46fd6fbde6634b1d | Storage 버킷 만들기 + 객체 쓰기 | **적용됨(53차 · 상시 승인 · v2 6편)** |
 | 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | dc95c9a91f034d4f · a72481c9b9c1952c | 표 2 · RLS · RPC 3 | 독립 검토 대기(33차 변경, 미적용) |
 | 3 | 출시 이력 `play_bundle_release_log` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
 | 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
@@ -19,6 +19,8 @@
 | 10 | M4 섬 4 개발 출시(나눠 올리기) | §10 | 39c2b75c4d278952 | 행 넣기 · dev 고치기 | **적용됨(50차)** |
 | 11 | M5 섬 5 낱말 관문 | §11 | 5edb9c8e5d5ff3cb | 행 넣기 · 고치기 | **적용됨(52차)** |
 | 12 | M5 섬 5 개발 출시(나눠 올리기) | §12 | b1661e05e15e5526 | 행 넣기 · dev 고치기 | **적용됨(52차)** |
+| 13 | M6 섬 6 낱말 관문 | §13 | cc257238ef8820c4 | 고치기 · 행 넣기(core) | **적용됨(52차)** |
+| 14 | M6 섬 6 개발 출시(나눠 올리기) | §14 | 36d0896cd492eebd | 행 넣기 · dev 고치기 | **적용됨(52차)** |
 
 ---
 
@@ -27,7 +29,8 @@
 - **무엇**: 공개 읽기 버킷 `play-story-anim` 하나(10 MB 상한 · `video/mp4` 만). 그 안 `v1/` 에 오늘의 책 앞 「보는 이야기」 6편을 올린다. mp4 는 `apps/web/public` 에 넣지 않는다.
 - **계획 파일**
   - 버킷 SQL `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` — sha256 `b42e69f026676dace12b69e2168254f57b5cb3ca90b24bb8aef734ef621e021c`
-  - 올리기 목록 `docs/vocaflow-2.0/play-approval/r28/play-story-anim-upload.json` — sha256 `2a978d3236013db525c2919d62f386f2e933812c32702153e5a3d2a8e583285f`
+  - 올리기 목록 `docs/vocaflow-2.0/play-approval/r28/play-story-anim-upload.json` — sha256 `46fd6fbde6634b1d2f9b2b92853ea9d4ea4b6ba4e9aab6ea8ac759cc03cc3078`(53차 v2 로 다시 뽑음 · 처음 판 2a978d3236013db5 는 v1 — 올리지 않았다)
+  - 올리기 스크립트 `scripts/play/story-anim-upload.mjs` — sha256 `a2662e6f2ab5f10007e09275f673714348660a9704f89b35dcdfa2c4554857de`(make: stories.json → 목록 · apply: x-upsert false 로 올리고 공개 주소로 다시 받아 sha 대조. 지우기 없음)
 - **SQL 전문**(한 문장)
 
   ```sql
@@ -36,17 +39,17 @@
   on conflict (id) do nothing;
   ```
 
-- **올릴 파일**(원본 `art-src/game/story-anim/` · 객체 `v1/<파일>` · 헤더 `Content-Type: video/mp4` · `Cache-Control: public, max-age=31536000, immutable` · 덮어쓰기 없음)
+- **올릴 파일**(53차 v2 · 원본 `Vocaflow-play-world-b/art-src/game/story-anim/` · 기준 `stories.json`(ceb59d45a5) — 앱 `watch-stories.json` 의 파일·sha·시간표와 같다 · 객체 `v1/<파일>` · 헤더 `Content-Type: video/mp4` · `Cache-Control: public, max-age=31536000, immutable` · 덮어쓰기 없음)
 
   | 이야기 | 파일 | sha256 | 바이트 | 초 |
   |---|---|---|---|---|
-  | unit-fit-move-together | i-run-and-i-sit-2d-v2.mp4 | e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2 | 7,035,816 | 32.0 |
-  | unit-fit-big-small | a-horse-and-a-mouse-2d-v1.mp4 | 42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d | 6,431,571 | 34.1 |
-  | unit-fit-my-family | we-are-a-family-2d-v1.mp4 | a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda | 6,429,867 | 29.8 |
-  | unit-fit-dress-up | my-hat-and-my-shoe-2d-v1.mp4 | 137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f | 5,016,820 | 29.6 |
-  | unit-fit-warm-cold | a-hot-cup-2d-v1.mp4 | 52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea | 4,257,629 | 30.0 |
-  | unit-fit-feelings | rain-or-sun-2d-v1.mp4 | 679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217 | 5,895,266 | 31.4 |
-  | **합** | 6편 | — | **35,066,969** | — |
+  | unit-fit-move-together | i-run-and-i-sit-2d-v3.mp4 | 3e33befe9d7dd5c11c86b389e6fffd4dc90135a8fadc76870ee2715e109d04ed | 5,244,177 | 20.7 |
+  | unit-fit-big-small | a-horse-and-a-mouse-2d-v2.mp4 | 089b554c572daf486c5aaa8dcc0b48d77a27c313bcd4017f5e4b693132e01738 | 7,392,485 | 27.9 |
+  | unit-fit-my-family | we-are-a-family-2d-v2.mp4 | a5181e47e7518dd3e421f616c89cd99e25aa71fda6dd8f49b8298897c6e98364 | 6,528,233 | 25.3 |
+  | unit-fit-dress-up | my-hat-and-my-shoe-2d-v2.mp4 | d417a2517916c93bc1d40a35ff06066e3e7770b8ee20dce087be9216f6e46b62 | 5,533,371 | 25.7 |
+  | unit-fit-warm-cold | a-hot-cup-2d-v2.mp4 | a87d1abc409edf77813ff2dc5a6795d72a493036752bffb8569ec0bdaf2df03f | 4,151,437 | 26.1 |
+  | unit-fit-feelings | rain-or-sun-2d-v2.mp4 | 969b5ab768b33c8f33229ee145a7ad5fe50d6ad6edd6ca4ac408ef59f731aa92 | 6,140,533 | 26.9 |
+  | **합** | 6편 | — | **34,990,236** | — |
 
 - **되돌리기**: (가) 앱 env `PLAY_STORY_VIDEO_BASE` 를 지운다 — 즉시 · 손실 없음 · 앱은 영상 없이 책으로 바로 간다. (나) 객체 지우기 · (다) 버킷 지우기는 Storage API 로(SQL 아님) — **삭제라 따로 명시 승인**.
 - **영향**: 새 버킷 하나 · 새 객체 6개. 기존 버킷·표는 건드리지 않는다. 공개 읽기라 주소를 아는 누구나 영상을 본다(아이 개인정보 없음 · 직접 만든 그림).
@@ -55,6 +58,7 @@
   2. 6편 권리 확인 — 모두 Play 가 직접 만든 2D 영상(외부 소스 아님)임을 승인 때 한 번 확인.
   3. 움직임 공장의 「제안 3」(영상 다시 자르기)을 받을지 결정 — 받으면 파일과 sha 가 바뀌므로 그 뒤에 이 목록을 다시 만든다(M5 이야기 날 32% → 약 24%).
   4. 올린 뒤 공개 주소로 다시 받아 sha 대조 → 개발 서버 env 설정 → 오늘의 책 앞 재생을 브라우저로 확인.
+- **적용 기록(53차 · 2026-12-27 · 상시 승인)**: 앞 검사 버킷 0 · 객체 0. 버킷 SQL 을 `apply-approved-sql.mjs` 로 적용(sha b42e69f0… 대조) → 뒤 검사 `play-story-anim | true | 10485760 | {video/mp4}`. `story-anim-upload.mjs apply` 로 6편 올림(x-upsert false · 원본 sha 먼저 대조) → 공개 주소로 다시 받아 6/6 sha 일치 · storage.objects 6행(video/mp4 · 바이트 목록과 같음). 지운 것 없음. 남은 것: 개발 서버 env `PLAY_STORY_VIDEO_BASE`(= 목록의 public_base) · `PLAY_MOTION_ENABLED=1` 설정과 브라우저 재생 확인은 하지 않았다(PLAY_LATER). 2 의 권리 확인은 Play 직접 제작(world-b 커밋 ceb59d45a5)이라는 기록만 — 사람 확인 아님.
 
 ## 2. 10.4 낱말 읽기 확인 표 `play_decode_checks`
 
@@ -285,3 +289,43 @@
 
 - 1~8 을 `apply-approved-sql.mjs` 로 차례대로 — 여덟 모두 종료 0 · sha 위 표와 같음(finish 안에서 이은 원문 sha = f5839b37… 확인).
 - 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `sentence-island-release@1` · status published · manifest_sha256 f5839b37… · automated_checks · pending · media_missing 2193 · 섬 5 · 코스 755 · `play_active_manifest(eae65f0b…)` = sentence-island-release · 조각 행 phonics 4 + word 6 + sentence 7.
+
+## 13. M6 섬 6 낱말 관문 — 상시 승인으로 적용 (52차 · 2026-12-27)
+
+| 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|
+| `scripts/db/play-island6-words/up.sql`(make.cjs 가 꾸러미에서 만듦) | cc257238ef8820c49c3ac34542904f454ed2e9c726cacb36bc20731b4d83d99f | 섬 6 낱말 140 을 관문(core 층 0 ∩ kid_safe true)에 지나게: 사전 새 행 없음 · core 층 0 아닌 행 → 0(이전 층 evidence.play_story_island) · core 없는 행 → 0 · kid_safe NULL → true(field_provenance.play_island6 표시). 끝에 140 모두 통과를 단언 | `down.sql` df8c20328c9248387ae615fab1835b3dfb792f9d7fdb54744a3de3cd5cc899da(표시한 행만 층 · kid_safe 되돌림 — 고치기만). core 새 행 지우기 `down-delete.sql` 75930a1cd90d15698a26fdb6b3234d0340aaac090a86d9db55e6d6bbfb3c6ed8(삭제 — 따로 승인) |
+
+- **적용 전 실측(SELECT):** 140 가운데 통과 30 · 사전 없음 0 · core 없음 49 · core 층 0 아님 61 · kid_safe NULL 110 · false 0.
+- **판정은 에이전트(사람 검수 아님):** 모두 섬 6 교육과정 그림 낱말의 기본 뜻(무섭거나 어른 말은 표에서 x 로 두어 활동에 싣지 않았다). 사람 확인은 PLAY_LATER.
+- **영향:** 실아이 0. 이 낱말들이 Play 화면 · 공장 · 관리 화면에서 아이 낱말로 보인다.
+
+## 14. M6 섬 6 개발 출시 — 상시 승인으로 적용 (52차 · 2026-12-27)
+
+- 원본: `scripts/play/bundle/dev-channel/release-island6.sql` sha 36d0896cd492eebd7807389681073427dd4e2bf3f38407ceed36ccb39d8165ad(7.0 MB — §8 처럼 나눠 올린다). `story-island-release@1` 꾸러미 행 1(manifest 키 정렬 sha 24a817545c4ffcb4d0ef2dc898c22c4e6ad4e87587113a47b814536cb9da01ae · review automated_checks · independent_review pending · media_missing 3437 = 섬 3~5 의 2193 + 섬 6 소리 785 · 그림 459) + dev 출시 행을 이 꾸러미로 고침. default 는 건드리지 않는다.
+- 적용 전 상태(SELECT): dev `sentence-island-release@1` · default `colors-race-01-release@1` · 조각 표 있음(stage-ddl 은 다시 넣지 않는다) · story 꾸러미 행 0.
+- 걷기 시험: `island6-dev-walk.pglite.test.ts` 4/4(같은 release SQL · 30유닛 150코스 30확인 · 다시 말하기 · 다시 쓰기 55날 · 섬 2 아이 이어 가기).
+
+| 차례 | 파일(`scripts/play/bundle/dev-channel/island6-parts/`) | sha256 |
+|---|---|---|
+| 1 | stage-part-1.sql | 8095d0710d359ede90320b0dd6a8b471722be141c94c448204b9070c2e661c40 |
+| 2 | stage-part-2.sql | c9b23527a78f1641c3aca6dae851ff9f9d46e13900893c71b597a981e351061e |
+| 3 | stage-part-3.sql | 61d721479341e61101054227a456c59daef10a79f8c29e1c0712869d310f2d78 |
+| 4 | stage-part-4.sql | 630c72392ae9c50fd389f8cafc84621d6a616fe4afe9bf1c7dad80da373d8724 |
+| 5 | stage-part-5.sql | 9b18f0186ae71ba45178011de019e2017aea509c3ef70db6848826aae69ee2b8 |
+| 6 | stage-part-6.sql | bc78a196ff2c14868bcdd53769683b822861b1d8a696424e412fa62b9a724375 |
+| 7 | stage-part-7.sql | 3dec0cad3f668e5244178e188b0d45762d510e6b9cd4bcb73a01bb7d9974ae5d |
+| 8 | stage-part-8.sql | 4dff1759ac4b81d3f9762dac679f6049b7c0e6257c3cbf5237e46dfab9652bc9 |
+| 9 | stage-finish.sql | 5ccc428f81ee72b92b553173c86fe92379f69238f618cfe128bdcd5e3fca6c07 |
+
+- 되돌리기: 9 는 `release-island6.rollback.sql` f1dcfd09acfae41b273ce5b2b4ba8a1077459806815b04cb7f9baecf353c395c(dev 를 섬 5 로 — 고치기만). 1~8 조각 행 지우기는 따로 승인(M7).
+
+### §13 적용 기록 (52차)
+
+- `apply-approved-sql.mjs` 로 적용 — 종료 0 · sha 위와 같음 · 안의 단언(140 모두 통과) 지남.
+- 확인 SELECT: 140 모두 통과 · kid_safe 채움 표시 110 · core 층 올림 61 · core 새 행 49 — 적용 전 실측과 같다.
+
+### §14 적용 기록 (52차)
+
+- 1~9 를 `apply-approved-sql.mjs` 로 차례대로 — 아홉 모두 종료 0 · sha 위 표와 같음.
+- 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `story-island-release@1` · published · manifest_sha256 24a81754… · automated_checks · pending · media_missing 3437 · 섬 6 · 코스 905 · `play_active_manifest(eae65f0b…)` = story-island-release · 조각 행 phonics 4 + word 6 + sentence 7 + story 8.

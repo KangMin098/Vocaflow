@@ -116,6 +116,12 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
         for (let u = 4; u <= 6; u++) if (has(2, u)) { const lit = Math.floor(clock * 1.4) % 3 === u - 4; el(2, u).tint = lit || reduced ? 0xffffff : 0xb8a9a9 }
         break
       }
+      case 6: { // 성: 문 두 짝이 열렸다 닫히고 깃발과 깃발 줄이 나부낀다
+        for (const [u, m] of [[2, -1], [3, 1]] as const) if (has(1, u)) { const s = el(1, u), w = s.texture.width * Z; s.scale.x = Z * (1 - 0.72 * big); s.x += m * w * 0.36 * big }
+        for (const u of [1, 2]) if (has(5, u)) el(5, u).skew.y = 0.1 * Math.sin(clock * 4 + u * 1.7) * (amb + big)
+        if (has(5, 6)) { const s = el(5, 6); s.skew.x = 0.07 * Math.sin(clock * 3.2) * (amb + big) }
+        break
+      }
     }
   }
 

@@ -2,6 +2,7 @@
 // 기계 연출 — ItemMachine: 아이가 손잡이를 누르면 물건이 나온다 · CraneWord: up / down 의 뜻을 크레인이 보여 준다 · GearTransition: 활동 사이 톱니문.
 // 무엇을 왜 받는지(금화·보상)는 정하지 않는다. 이미 받은 것을 보여 줄 뿐이다.
 'use client'
+import type { PictureRef } from '../picture'
 import { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { guardedCover } from '../guard'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
@@ -10,7 +11,7 @@ import { buildGearTransition, type GearTransitionHandle } from './gear-transitio
 import { buildMachineScene, type CraneWord as Word, type MachineAssets } from './machine-scene'
 
 /** item = 나올 물건의 그림(투명 배경). line = 그 이름의 검증된 녹음 */
-export function ItemMachine({ assets, item, length = 'full', auto = false, ...rest }: MomentCommon & { assets: MachineAssets; item: string; length?: 'full' | 'short'; /** 누르기를 기다리지 않는다 */ auto?: boolean }) {
+export function ItemMachine({ assets, item, length = 'full', auto = false, ...rest }: MomentCommon & { assets: MachineAssets; item: string | PictureRef; length?: 'full' | 'short'; /** 누르기를 기다리지 않는다 */ auto?: boolean }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildMachineScene(ctx, io, { name: 'item', assets, item }), [assets, item])
   return <MomentShell name="item" build={build} {...(auto ? { first: length === 'short' ? 'item-short' : 'item' } : { first: null, afterTap: length === 'short' ? 'item-short' : 'item', tapLabel: 'Push' })} {...rest} />
 }

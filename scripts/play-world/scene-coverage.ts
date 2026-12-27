@@ -8,13 +8,14 @@ import { join } from 'node:path'
 import { it } from 'vitest'
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
+import { buildPhonicsIsland } from '@/lib/play-content/phonics-island'
 import { WORD_ART } from '../../../game-art/word-art.generated'
 import { UNGRADED, handledWords, meaningScene, planScenes } from '../word-scenes'
 
 it('장면이 나오는 날을 센다', () => {
   const dir = process.env.OUT ?? '.', out: Record<string, unknown> = {}, md: string[] = []
   mkdirSync(dir, { recursive: true })
-  for (const [n, island] of [[1, buildIslandOne()], [2, buildLetterIsland()]] as const) {
+  for (const [n, island] of [[1, buildIslandOne()], [2, buildLetterIsland()], [3, buildPhonicsIsland()]] as const) {
     const rows: Record<string, Record<number, string>> = {}, miss: Record<string, number> = {}, where: Record<string, string[]> = {}
     let days = 0, two = 0, scenes = 0
     for (const c of island.courses) {
@@ -24,7 +25,7 @@ it('장면이 나오는 날을 센다', () => {
       if (plan.length > 1) two++
       scenes += plan.length
       for (const [i, s] of plan) (where[s.word] ??= []).push(`${c.unitId}/${day} 활동 ${i + 1} ${s.scene}`)
-      for (const a of c.activities) if (!UNGRADED.has(a.kind)) for (const w of new Set(handledWords(a).map(x => x.word.toLowerCase()))) if (!meaningScene(w, WORD_ART)) miss[w] = (miss[w] ?? 0) + 1
+      for (const a of c.activities) if (!UNGRADED.has(a.kind)) for (const w of new Set(handledWords(a).map(x => x.word.toLowerCase()))) if (!meaningScene(w, WORD_ART, handledWords(a).find(x => x.word.toLowerCase() === w))) miss[w] = (miss[w] ?? 0) + 1
     }
     out[n] = { total: island.courses.length, days, two, scenes, rows, miss, where }
     md.push(`### 섬 ${n} — ${island.courses.length}일 가운데 ${days}일, 장면 ${scenes}번`, '', '| 유닛 | 1일 | 2일 | 3일 | 4일 | 5일 |', '| --- | --- | --- | --- | --- | --- |',
