@@ -1,0 +1,896 @@
+{
+ "sky-things": [
+  {
+   "n": 1,
+   "text": "I see the sun."
+  },
+  {
+   "n": 2,
+   "text": "I see the moon."
+  },
+  {
+   "n": 3,
+   "text": "I see a star."
+  },
+  {
+   "n": 4,
+   "text": "I see blue rain."
+  },
+  {
+   "n": 5,
+   "text": "Here is my red cup."
+  },
+  {
+   "n": 6,
+   "text": "Here is my book."
+  },
+  {
+   "n": 7,
+   "text": "Is it the moon?"
+  },
+  {
+   "n": 8,
+   "text": "It is my egg!"
+  }
+ ],
+ "colors": [
+  {
+   "n": 1,
+   "text": "I see red, blue, and yellow."
+  },
+  {
+   "n": 2,
+   "text": "I see green, orange, and pink."
+  },
+  {
+   "n": 3,
+   "text": "I see brown, black, and white."
+  },
+  {
+   "n": 4,
+   "text": "The sun is yellow."
+  },
+  {
+   "n": 5,
+   "text": "My hat is green."
+  },
+  {
+   "n": 6,
+   "text": "My egg is white."
+  },
+  {
+   "n": 7,
+   "text": "And Pip is pink!"
+  }
+ ],
+ "numbers": [
+  {
+   "n": 1,
+   "text": "I see one sun."
+  },
+  {
+   "n": 2,
+   "text": "I see two stars."
+  },
+  {
+   "n": 3,
+   "text": "I see three cups."
+  },
+  {
+   "n": 4,
+   "text": "Here are two green hats."
+  },
+  {
+   "n": 5,
+   "text": "Here is one egg."
+  },
+  {
+   "n": 6,
+   "text": "Here are two eggs!"
+  }
+ ],
+ "animals": [
+  {
+   "n": 1,
+   "text": "I see an orange cat."
+  },
+  {
+   "n": 2,
+   "text": "I see a brown dog."
+  },
+  {
+   "n": 3,
+   "text": "I see a yellow bird."
+  },
+  {
+   "n": 4,
+   "text": "I see a black and white cow."
+  },
+  {
+   "n": 5,
+   "text": "Is it a bird?"
+  },
+  {
+   "n": 6,
+   "text": "It is a fish!"
+  },
+  {
+   "n": 7,
+   "text": "And here is my brown bear!"
+  }
+ ],
+ "my-room": [
+  {
+   "n": 1,
+   "text": "Here is my door."
+  },
+  {
+   "n": 2,
+   "text": "Here is my bed."
+  },
+  {
+   "n": 3,
+   "text": "Here is my green bag."
+  },
+  {
+   "n": 4,
+   "text": "Here is my box."
+  },
+  {
+   "n": 5,
+   "text": "I see my box and a cat!"
+  },
+  {
+   "n": 6,
+   "text": "It is my orange cat!"
+  }
+ ],
+ "first-picnic": [
+  {
+   "n": 1,
+   "text": "I see the sun."
+  },
+  {
+   "n": 2,
+   "text": "Here is Pip with a yellow bag."
+  },
+  {
+   "n": 3,
+   "text": "I see three cups."
+  },
+  {
+   "n": 4,
+   "text": "Pip can see the rain."
+  },
+  {
+   "n": 5,
+   "text": "Pip is at the door."
+  },
+  {
+   "n": 6,
+   "text": "One, two, three, four, and one yellow bag!"
+  }
+ ],
+ "body-friends": [
+  {
+   "n": 1,
+   "text": "This is my head."
+  },
+  {
+   "n": 2,
+   "text": "Here are my two eyes."
+  },
+  {
+   "n": 3,
+   "text": "This is my ear."
+  },
+  {
+   "n": 4,
+   "text": "This is my mouth."
+  },
+  {
+   "n": 5,
+   "text": "This is my hand."
+  },
+  {
+   "n": 6,
+   "text": "This is my foot."
+  },
+  {
+   "n": 7,
+   "text": "I see my hand and my foot!"
+  }
+ ],
+ "my-family": [
+  {
+   "n": 1,
+   "text": "This is my mom."
+  },
+  {
+   "n": 2,
+   "text": "This is my dad."
+  },
+  {
+   "n": 3,
+   "text": "My brother is in blue."
+  },
+  {
+   "n": 4,
+   "text": "My sister is in yellow."
+  },
+  {
+   "n": 5,
+   "text": "One, two, three, four in my family."
+  },
+  {
+   "n": 6,
+   "text": "We are five with the baby!"
+  }
+ ],
+ "breakfast": [
+  {
+   "n": 1,
+   "text": "Here is my bread."
+  },
+  {
+   "n": 2,
+   "text": "Here is my rice."
+  },
+  {
+   "n": 3,
+   "text": "Here is my milk."
+  },
+  {
+   "n": 4,
+   "text": "Here is my egg."
+  },
+  {
+   "n": 5,
+   "text": "Here is my water."
+  },
+  {
+   "n": 6,
+   "text": "Is it my cake?"
+  },
+  {
+   "n": 7,
+   "text": "It is our cake!"
+  }
+ ],
+ "move-together": [
+  {
+   "n": 1,
+   "text": "Up, up, up!"
+  },
+  {
+   "n": 2,
+   "text": "I run and run!"
+  },
+  {
+   "n": 3,
+   "text": "Down, down, down!"
+  },
+  {
+   "n": 4,
+   "text": "I sit down."
+  },
+  {
+   "n": 5,
+   "text": "I eat my bread."
+  },
+  {
+   "n": 6,
+   "text": "Here is Mom, and I sleep."
+  }
+ ],
+ "big-small": [
+  {
+   "n": 1,
+   "text": "I see a big horse."
+  },
+  {
+   "n": 2,
+   "text": "I see a big tree."
+  },
+  {
+   "n": 3,
+   "text": "I see a small mouse."
+  },
+  {
+   "n": 4,
+   "text": "I see a red car."
+  },
+  {
+   "n": 5,
+   "text": "Here is a big box."
+  },
+  {
+   "n": 6,
+   "text": "Here is a small box."
+  },
+  {
+   "n": 7,
+   "text": "I see a horse and a mouse!"
+  }
+ ],
+ "everyday-review": [
+  {
+   "n": 1,
+   "text": "Here is the sun!"
+  },
+  {
+   "n": 2,
+   "text": "I run and run!"
+  },
+  {
+   "n": 3,
+   "text": "I see a big tree."
+  },
+  {
+   "n": 4,
+   "text": "I see a big horse."
+  },
+  {
+   "n": 5,
+   "text": "I see a red car."
+  },
+  {
+   "n": 6,
+   "text": "I see a small mouse."
+  },
+  {
+   "n": 7,
+   "text": "I eat my bread."
+  },
+  {
+   "n": 8,
+   "text": "Here is the moon, and I sleep."
+  }
+ ],
+ "dress-up": [
+  {
+   "n": 1,
+   "text": "This is my brown hair."
+  },
+  {
+   "n": 2,
+   "text": "This is my green hat."
+  },
+  {
+   "n": 3,
+   "text": "This is my yellow shoe."
+  },
+  {
+   "n": 4,
+   "text": "I see two yellow shoes."
+  },
+  {
+   "n": 5,
+   "text": "This is my green bag."
+  },
+  {
+   "n": 6,
+   "text": "Here are my hat and my shoe!"
+  }
+ ],
+ "animal-homes": [
+  {
+   "n": 1,
+   "text": "I see a bird and a tree."
+  },
+  {
+   "n": 2,
+   "text": "I see a fish and water."
+  },
+  {
+   "n": 3,
+   "text": "I see a dog and a box."
+  },
+  {
+   "n": 4,
+   "text": "I see a cat and a bed."
+  },
+  {
+   "n": 5,
+   "text": "Here are my two yellow shoes."
+  },
+  {
+   "n": 6,
+   "text": "I see a mouse and my shoe!"
+  }
+ ],
+ "warm-cold": [
+  {
+   "n": 1,
+   "text": "My red cup is hot."
+  },
+  {
+   "n": 2,
+   "text": "I am cold in my blue hat."
+  },
+  {
+   "n": 3,
+   "text": "I see the sun and a hot cup."
+  },
+  {
+   "n": 4,
+   "text": "I see the moon, and I am cold."
+  },
+  {
+   "n": 5,
+   "text": "I see two hot cups."
+  },
+  {
+   "n": 6,
+   "text": "I see Mom and a hot cup!"
+  }
+ ],
+ "feelings": [
+  {
+   "n": 1,
+   "text": "I am happy."
+  },
+  {
+   "n": 2,
+   "text": "I see the sun, and I am happy."
+  },
+  {
+   "n": 3,
+   "text": "I see rain, and I am sad."
+  },
+  {
+   "n": 4,
+   "text": "Mom, I am sad."
+  },
+  {
+   "n": 5,
+   "text": "I see Mom and a cake!"
+  },
+  {
+   "n": 6,
+   "text": "Here is a cake, and I am happy!"
+  }
+ ],
+ "garden-trip": [
+  {
+   "n": 1,
+   "text": "I see a tree, and I am happy."
+  },
+  {
+   "n": 2,
+   "text": "I see a tree and a bird."
+  },
+  {
+   "n": 3,
+   "text": "The bird is yellow."
+  },
+  {
+   "n": 4,
+   "text": "The sun is yellow."
+  },
+  {
+   "n": 5,
+   "text": "My shoe is yellow!"
+  },
+  {
+   "n": 6,
+   "text": "Here is my shoe, and I am happy!"
+  }
+ ],
+ "outside-review": [
+  {
+   "n": 1,
+   "text": "I see the sun and a hot cup."
+  },
+  {
+   "n": 2,
+   "text": "Here is my green hat."
+  },
+  {
+   "n": 3,
+   "text": "Here is my yellow shoe."
+  },
+  {
+   "n": 4,
+   "text": "I see rain."
+  },
+  {
+   "n": 5,
+   "text": "Here is the rain, and I am sad."
+  },
+  {
+   "n": 6,
+   "text": "I am cold."
+  },
+  {
+   "n": 7,
+   "text": "I can run!"
+  },
+  {
+   "n": 8,
+   "text": "I am happy!"
+  }
+ ],
+ "hands-help": [
+  {
+   "n": 1,
+   "text": "This is my arm."
+  },
+  {
+   "n": 2,
+   "text": "I see my arm and my hand."
+  },
+  {
+   "n": 3,
+   "text": "Up, up, my arm is up!"
+  },
+  {
+   "n": 4,
+   "text": "I see my arm and a cup."
+  },
+  {
+   "n": 5,
+   "text": "I see my arm and a cake."
+  },
+  {
+   "n": 6,
+   "text": "Here is my arm, and I am happy!"
+  }
+ ],
+ "feet-go": [
+  {
+   "n": 1,
+   "text": "This is my leg."
+  },
+  {
+   "n": 2,
+   "text": "I see my leg and my foot."
+  },
+  {
+   "n": 3,
+   "text": "My shoe is blue."
+  },
+  {
+   "n": 4,
+   "text": "Here is my leg, and I can run!"
+  },
+  {
+   "n": 5,
+   "text": "Here is a horse with four legs."
+  },
+  {
+   "n": 6,
+   "text": "I sit down."
+  }
+ ],
+ "look-listen": [
+  {
+   "n": 1,
+   "text": "This is my eye."
+  },
+  {
+   "n": 2,
+   "text": "This is my ear."
+  },
+  {
+   "n": 3,
+   "text": "This is my leg."
+  },
+  {
+   "n": 4,
+   "text": "This is my arm."
+  },
+  {
+   "n": 5,
+   "text": "Is this my leg?"
+  },
+  {
+   "n": 6,
+   "text": "It is my foot!"
+  },
+  {
+   "n": 7,
+   "text": "Here are my leg and my foot!"
+  }
+ ],
+ "night-day": [
+  {
+   "n": 1,
+   "text": "I see the sun and the moon."
+  },
+  {
+   "n": 2,
+   "text": "Here is the sun, and I can run."
+  },
+  {
+   "n": 3,
+   "text": "I see the sun and my leg."
+  },
+  {
+   "n": 4,
+   "text": "I see the moon and a star."
+  },
+  {
+   "n": 5,
+   "text": "Here is my bed."
+  },
+  {
+   "n": 6,
+   "text": "Here is the moon, and I sleep."
+  }
+ ],
+ "snack-party": [
+  {
+   "n": 1,
+   "text": "Here is the bread."
+  },
+  {
+   "n": 2,
+   "text": "Milk is in the cup."
+  },
+  {
+   "n": 3,
+   "text": "They eat bread with their hands."
+  },
+  {
+   "n": 4,
+   "text": "They are happy!"
+  },
+  {
+   "n": 5,
+   "text": "I eat bread!"
+  },
+  {
+   "n": 6,
+   "text": "I see milk, and I am happy!"
+  }
+ ],
+ "together-review": [
+  {
+   "n": 1,
+   "text": "Here are Mom and Dad."
+  },
+  {
+   "n": 2,
+   "text": "Here are my brother and my sister."
+  },
+  {
+   "n": 3,
+   "text": "Here is the baby."
+  },
+  {
+   "n": 4,
+   "text": "I can run!"
+  },
+  {
+   "n": 5,
+   "text": "Here is my leg."
+  },
+  {
+   "n": 6,
+   "text": "I can sit."
+  },
+  {
+   "n": 7,
+   "text": "We are a happy family!"
+  }
+ ],
+ "color-room": [
+  {
+   "n": 1,
+   "text": "This is my brown door."
+  },
+  {
+   "n": 2,
+   "text": "Here is my bed."
+  },
+  {
+   "n": 3,
+   "text": "Here is my green bag."
+  },
+  {
+   "n": 4,
+   "text": "Here is my green hat."
+  },
+  {
+   "n": 5,
+   "text": "Here is my yellow shoe."
+  },
+  {
+   "n": 6,
+   "text": "Here is my red cup."
+  },
+  {
+   "n": 7,
+   "text": "I see my leg and a blue shoe!"
+  }
+ ],
+ "count-picnic": [
+  {
+   "n": 1,
+   "text": "I see one white egg."
+  },
+  {
+   "n": 2,
+   "text": "I see two cakes."
+  },
+  {
+   "n": 3,
+   "text": "I see three cups."
+  },
+  {
+   "n": 4,
+   "text": "I see two fish."
+  },
+  {
+   "n": 5,
+   "text": "I see two arms."
+  },
+  {
+   "n": 6,
+   "text": "I see two legs."
+  },
+  {
+   "n": 7,
+   "text": "I eat my bread!"
+  }
+ ],
+ "family-trip": [
+  {
+   "n": 1,
+   "text": "This is my family."
+  },
+  {
+   "n": 2,
+   "text": "Here is our red car."
+  },
+  {
+   "n": 3,
+   "text": "I see Dad and the red car."
+  },
+  {
+   "n": 4,
+   "text": "I see Mom and the baby."
+  },
+  {
+   "n": 5,
+   "text": "I see my brother and my sister."
+  },
+  {
+   "n": 6,
+   "text": "Here is my leg."
+  },
+  {
+   "n": 7,
+   "text": "I can run!"
+  },
+  {
+   "n": 8,
+   "text": "I see my family and our car!"
+  }
+ ],
+ "animal-sounds": [
+  {
+   "n": 1,
+   "text": "This is my ear."
+  },
+  {
+   "n": 2,
+   "text": "I see a dog with brown ears."
+  },
+  {
+   "n": 3,
+   "text": "I see an orange cat."
+  },
+  {
+   "n": 4,
+   "text": "I see a mouse with big ears."
+  },
+  {
+   "n": 5,
+   "text": "I see a brown horse."
+  },
+  {
+   "n": 6,
+   "text": "I see a yellow bird."
+  },
+  {
+   "n": 7,
+   "text": "Here are my ear and my leg!"
+  }
+ ],
+ "opposite-play": [
+  {
+   "n": 1,
+   "text": "I see a big box."
+  },
+  {
+   "n": 2,
+   "text": "I see a small box."
+  },
+  {
+   "n": 3,
+   "text": "I am cold."
+  },
+  {
+   "n": 4,
+   "text": "My red cup is hot."
+  },
+  {
+   "n": 5,
+   "text": "I am sad."
+  },
+  {
+   "n": 6,
+   "text": "I see my arm and my leg."
+  },
+  {
+   "n": 7,
+   "text": "I am happy!"
+  }
+ ],
+ "island-review": [
+  {
+   "n": 1,
+   "text": "I see the yellow sun."
+  },
+  {
+   "n": 2,
+   "text": "I see a tree and a cow."
+  },
+  {
+   "n": 3,
+   "text": "Here is a brown horse."
+  },
+  {
+   "n": 4,
+   "text": "I see blue rain."
+  },
+  {
+   "n": 5,
+   "text": "I see my arm and my hand."
+  },
+  {
+   "n": 6,
+   "text": "I see my leg."
+  },
+  {
+   "n": 7,
+   "text": "I see the moon and a star."
+  },
+  {
+   "n": 8,
+   "text": "I sleep in my bed."
+  }
+ ],
+ "colors-race-01": [
+  {
+   "n": 1,
+   "text": "I can run!"
+  },
+  {
+   "n": 2,
+   "text": "I see a red car."
+  },
+  {
+   "n": 3,
+   "text": "I see a brown horse."
+  },
+  {
+   "n": 4,
+   "text": "I see a yellow bird."
+  },
+  {
+   "n": 5,
+   "text": "I see my leg and a blue shoe."
+  },
+  {
+   "n": 6,
+   "text": "I see two yellow shoes."
+  },
+  {
+   "n": 7,
+   "text": "I can run, and I see a star!"
+  }
+ ]
+}
