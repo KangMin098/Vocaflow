@@ -1,4 +1,5 @@
 // scripts/play-world-c/stage.mjs
+import { throughWindow, windowLayer } from './paper-window.mjs'
 import { expression, driveFor, tuckFins, finishSurface } from './performance.mjs'
 import { armParts, legs } from './hinges.mjs'
 import sharp from 'sharp'
@@ -263,21 +264,27 @@ export function render(scene, t, reduced = false) {
       }
     }
   }
+  if (plan.performance && plan.unit === 'animals' && [5, 6].includes(plan.page)) {
+    return throughWindow(out, windowLayer(plan.page, t, width, height))
+  }
   return plan.performance ? finishSurface(out, plan, t, width) : out
 }
 
 // The curling leaf occludes the next picture until the preceding clip ends.
 // Page turn takes place in the inter-sentence silence only.
-export function turn(frame, old, phase, curved = false) {
+export function turn(frame, old, phase, curved = false, broad = false) {
+  const extra = broad ? width * 0.61 * Math.sin(phase * Math.PI) ** 3 : 0
+  const span = 45 + extra
   const out = Buffer.from(frame)
   for (let y = 0; y < height; y++) {
     const kY = y / height - 0.5
     const edge =
       (1 - smooth(phase)) * (width + 260) -
-      180 +
+      180 -
+      extra / 2 +
       kY * 88 +
       (curved ? Math.sin(phase * Math.PI) * (62 * kY * kY - 34 * kY) : 0)
-    for (let x = 0; x < Math.min(width, edge + 102); x++) {
+    for (let x = 0; x < Math.min(width, edge + span + 57); x++) {
       const d = x - edge,
         k = (y * width + x) * 3
       if (d < 0) {
@@ -286,16 +293,16 @@ export function turn(frame, old, phase, curved = false) {
         out[k + 2] = old[k + 2]
         continue
       }
-      if (d < 45) {
-        const light = 0.77 + 0.23 * Math.sin((Math.PI * d) / 45)
+      if (d < span) {
+        const light = 0.77 + 0.23 * Math.sin((Math.PI * d) / span)
         const grain = curved
           ? (old[k + 1] - old[Math.max(0, k - 6) + 1]) * 0.05 + 2
           : old[k + 1] % 5
-        out[k] = 249 * light + grain
+        out[k] = Math.min(255, 249 * light + grain)
         out[k + 1] = 235 * light + grain
         out[k + 2] = 207 * light + grain
       } else {
-        const shadow = 1 - 0.32 * (1 - smooth((d - 45) / 57))
+        const shadow = 1 - 0.32 * (1 - smooth((d - span) / 57))
         for (let c = 0; c < 3; c++) out[k + c] *= shadow
       }
     }

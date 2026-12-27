@@ -1,4 +1,5 @@
 // scripts/play-world-c/produce.mjs
+import { fishTurn } from './r52-cover.mjs'
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
@@ -112,7 +113,18 @@ for (const [i, l] of layers.entries()) {
   assert.equal(render(l, 0, true), l.plate)
   for (let f = 0; f < span; f++) {
     const frame = render(l, s.sceneStart + f / fps - s.start)
-    const next = i && f < 10 ? turn(frame, old, f / 10, enhanced) : frame
+    const next =
+      i && f < 10
+        ? enhanced && unit === 'animals' && i === 5
+          ? fishTurn(frame, old, f / 10, width, height)
+          : turn(
+              frame,
+              old,
+              f / 10,
+              enhanced,
+              enhanced && unit === 'body-friends' && [4, 5, 6].includes(i)
+            )
+        : frame
     if (!proc.stdin.write(next)) await once(proc.stdin, 'drain')
     if (f === span - 1) old = frame
   }

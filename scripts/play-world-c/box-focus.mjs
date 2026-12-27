@@ -1,6 +1,6 @@
 // scripts/play-world-c/box-focus.mjs
 // Pull focus only after the small box clears the large one. Preserve
-// the existing jump, tracking shot, proportions and original audio packets.
+// the existing jump order, proportions and original audio packets.
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
 import { readFileSync, mkdirSync } from 'node:fs'
@@ -21,6 +21,65 @@ const width = 1152,
   height = 768,
   area = width * height,
   size = area * 1.5
+// The old camera dives from the horse to the mouse, losing the hooves.
+// Reuse the wide shot's existing articulated takes on the same background.
+// Isolate Pip, horse and mouse before compositing the three original beats.
+const wide = process.argv.includes('--wide')
+const takes = wide
+  ? execFileSync(
+      'ffmpeg',
+      [
+        '-v',
+        'error',
+        '-ss',
+        '27.9',
+        '-i',
+        source,
+        '-an',
+        '-pix_fmt',
+        'yuv420p',
+        '-f',
+        'rawvideo',
+        '-',
+      ],
+      { maxBuffer: size * 187 }
+    )
+  : null
+if (wide) assert.equal(takes.length, 186 * size)
+const at = (i) => takes.subarray(i * size, (i + 1) * size)
+function ensemble(frame, n) {
+  if (n < 31 || n >= 129) return
+  const bounce = (start, duration) =>
+    Math.round(130.5 + Math.min(1, Math.max(0, (n - start) / duration)) * 14)
+  // Hold the established scale, ease into and out of the two separate jumps.
+  const horse = at(
+    n < 49
+      ? Math.round(30 - 22 * ease((n - 31) / 18))
+      : n <= 65
+        ? bounce(49.5, 15)
+        : n < 75
+          ? Math.round(146 + 4 * ease((n - 65) / 10))
+          : n < 125
+            ? Math.round(15 + 15 * Math.cos((Math.PI * (n - 75)) / 25))
+            : 129
+  )
+  const idle = at(Math.round(15 + 14 * Math.cos((Math.PI * (n - 31)) / 29)))
+  const mouse =
+    n < 94 ? idle : n < 108 ? at(bounce(94.5, 12.6)) : n < 120 ? at(bounce(108, 10.8)) : at(146)
+  horse.copy(frame)
+  for (const [offset, k] of [
+    [0, 1],
+    [area, 2],
+    [area * 1.25, 2],
+  ]) {
+    const w = width / k
+    for (let y = 400 / k; y < height / k; y++) {
+      const row = offset + y * w
+      if (n < 126) idle.copy(frame, row, row, row + 222 / k)
+      if (y >= 586 / k) mouse.copy(frame, row + 962 / k, row + 962 / k, row + w)
+    }
+  }
+}
 const decode = spawn(
   'ffmpeg',
   [
@@ -123,6 +182,7 @@ for await (const block of decode.stdout) {
     filled += amount
     i += amount
     if (filled === size) {
+      if (wide) ensemble(frame, index - 837)
       await focus(frame, index / 30)
       if (!encode.stdin.write(frame)) await once(encode.stdin, 'drain')
       index++

@@ -10,8 +10,8 @@ const json = (p) => JSON.parse(readFileSync(p))
 const { stories: items } = json(
   'apps/web/src/components/kids/papercut/motion/story-theatre/server/intake.json'
 )
-const { films: earlier } = json('scripts/play-world-c/reviews-35.json')
-const { films } = json('scripts/play-world-c/reviews-42.json')
+const { films: earlier } = json('scripts/play-world-c/reviews-42.json')
+const { films } = json('scripts/play-world-c/reviews-50.json')
 const { sources } = json('scripts/play-world-c/supply-lock.json')
 test('all 15 judgments bind exact movie bytes and retain superseded decisions', () => {
   assert.equal(films.length, 15)
@@ -21,11 +21,18 @@ test('all 15 judgments bind exact movie bytes and retain superseded decisions', 
     assert.equal(record.sha256, item.sha256)
     assert.equal(source.sha256, item.sha256)
     const prior = earlier.find((x) => x.storyId === item.storyId)
+    const original = json('scripts/play-world-c/reviews-35.json').films.find(
+      (x) => x.storyId === item.storyId
+    )
+    assert.equal(prior.priorSha, original.sha256)
+    if (prior.sha256 !== original.sha256) assert.equal(original.sha256, source.previous.sha256)
+    assert.equal(record.interim, source.board50Draft?.sha256)
+    assert.equal(record.strideDraft, source.strideDraft?.sha256)
     assert.equal(record.priorSha, prior.sha256)
     assert.equal(record.intermediateSha, source.intermediate?.sha256 ?? null)
     if (prior.sha256 !== record.sha256) {
-      assert.equal(prior.sha256, source.previous.sha256)
-      assert.notEqual(item.object, source.previous.object)
+      assert.equal(prior.sha256, source.board42.sha256)
+      assert.notEqual(item.object, source.board42.object)
     }
     for (const field of ['bookId', 'bundleId', 'revision', 'elementsSha256'])
       assert.equal(record.edition[field], item[field])
@@ -66,7 +73,7 @@ test('dress-up keeps both shoe rigs and every page turn in silence', () => {
   }
 })
 
-test('no §42 upload from samples, prior editions, one reviewer or missing rights', () => {
+test('no §50 upload from samples, prior editions, one reviewer or missing rights', () => {
   assert.deepEqual(plan(items, films, []).objects, [])
   // No local production MP4 needed for a synthetic planning test.
   const source = 'scripts/play-world-c/delivery.test.mjs'

@@ -118,7 +118,7 @@ export function liftAngles(t) {
   const settle = bell(t - 1.21, 0.17) - 0.32 * bell(t - 1.47, 0.2)
   return [
     -0.18 + 0.09 * first + 0.09 * second + 0.018 * settle,
-    -0.75 + 0.36 * first + 0.39 * second + 0.061 * settle - 0.055 * bell(t - 2.47, 0.24),
+    -1.33 + 0.71 * first + 0.62 * second + 0.061 * settle - 0.09 * bell(t - 2.49, 0.2),
   ]
 }
 export async function armParts(plate, width) {
@@ -223,19 +223,29 @@ export async function legs(plate, width) {
   return (t) => {
     const out = Buffer.from(clean)
     for (const [i, { thigh, shin }] of parts.entries()) {
-      const { a, b, hip, knee, ankle } = runningPose(t, i)
-      const load = ease((ankle[1] - 278) / 20)
-      const cx = ankle[0] + 3,
-        cy = 305
+      const { a, b, hip, knee, sole } = runningPose(t, i)
+      const load = 1 - ease((304 - sole[1]) / 17)
+      const cx = sole[0],
+        cy = 304
       for (let y = (283 * k) | 0; y < 319 * k; y++)
         for (let x = ((cx - 59) * k) | 0; x < (cx + 59) * k; x++) {
-          const shade = 1 - (0.11 + load * 0.29) * bell(x / k - cx, 29) * bell(y / k - cy, 6)
+          const shade =
+            1 -
+            (0.05 + load * 0.48) *
+              bell(x / k - cx, 24 + 6 * (1 - load)) *
+              bell(y / k - cy, 7 - 3 * load)
           for (let j = 0; j < 3; j++) out[(y * width + x) * 3 + j] *= shade
         }
       place(out, thigh, [80, 80], hip, a)
       place(out, shin, [80, 80], knee, b)
     }
-    place(out, shorts, [80, 80], [233, 224], 0.115)
+    place(
+      out,
+      shorts,
+      [80, 80],
+      [runningPose(t, 0).hip[0] + 5, 224 + 0.42 * (runningPose(t, 0).hip[1] - 233)],
+      0.115
+    )
     for (let y = (196 * k) | 0; y < 234 * k; y++)
       for (let x = (185 * k) | 0; x < 297 * k; x++) {
         const i = (y * width + x) * 3
@@ -301,24 +311,72 @@ async function limb(name, near, width) {
       const j = y * info.width + x,
         i = (top + y) * width + left + x
       alpha[i] = data[j * 4 + 3]
-      for (let c = 0; c < 3; c++) plate[3 * i + c] = Math.round(data[4 * j + c] * (near ? 1 : 0.9))
+      for (let c = 0; c < 3; c++) plate[3 * i + c] = Math.round(data[4 * j + c] * (near ? 1 : 0.79))
     }
   return { alpha, plate, k, width, left, right: left + info.width, top, bottom: top + info.height }
 }
-// Stagger the knees by half a cycle. Flex the recovering shin, extend at
-// heel strike, then transfer weight while the opposite knee passes.
+// Heel, compression, push-off, recovery and forward swing in stride phase.
+// Both legs share one pelvis. Solve its height from the lowest point on
+// the rotated paper sole instead of planting the ankle on the ground.
+const keys = [
+  [0, -0.65, -0.13],
+  [0.07, -0.73, 0.24],
+  [0.16, -0.87, 0.8],
+  [0.24, -0.49, 0.88],
+  [0.31, -0.04, 0.95],
+  [0.41, 0.43, 1.41],
+  [0.55, 0.45, 1.62],
+  [0.665, 0.14, 1.69],
+  [0.786, -1.31, 0.99],
+  [0.86, -1.24, -0.13],
+  [0.94, -0.84, -0.16],
+  [1, -0.65, -0.13],
+]
+const contour = [
+  [-15, 37],
+  [-14, 40],
+  [-11, 43],
+  [-7, 44],
+  [12, 44],
+  [18, 42],
+  [21, 38],
+  [21, 34],
+  [17, 30],
+]
+export function stridePhase(t) {
+  const dt = Math.min(2.0455, Math.max(0, t - 1.86))
+  const ramp = 0.18
+  const elapsed =
+    dt < ramp
+      ? (dt * dt) / (2 * ramp)
+      : dt > 2.0455 - ramp
+        ? 2.0455 - ramp - (2.0455 - dt) ** 2 / (2 * ramp)
+        : dt - ramp * 0.5
+  return 0.115 + elapsed / 0.91
+}
+function stride(phase) {
+  const p = phase % 1
+  const i = keys.findIndex((row) => row[0] > p) - 1
+  const [x, a, b] = keys[i],
+    [end, c, d] = keys[i + 1]
+  const u = (p - x) / (end - x),
+    f = u * 0.65 + ease(u) * 0.35
+  const thigh = a + (c - a) * f,
+    shin = b + (d - b) * f
+  const sole = contour
+    .map((point) => rotate(point, [0, 0], shin))
+    .reduce((prev, next) => (prev[1] > next[1] ? prev : next))
+  return { a: thigh, b: shin, sole, reach: 30 * Math.cos(thigh) + sole[1] }
+}
 export function runningPose(t, i) {
-  const phase =
-    2 *
-      Math.PI *
-      (rise(t, 1.81, 2.25) * 0.1 +
-        Math.max(0, Math.min(1.78, t - 2.22)) / 0.91 +
-        rise(t, 3.98, 4.36) * 0.18) +
-    i * Math.PI
-  const a = 0.9 * Math.cos(phase) - 0.19
-  const b = 0.91 * Math.cos(phase - 0.44) + 0.43 + 0.3 * Math.sin(phase)
-  const hip = [i ? 252 : 211, i ? 234 : 232]
+  const phase = stridePhase(t)
+  const pair = [stride(phase), stride(phase + 0.5)]
+  const { a, b, sole } = pair[i]
+  const flight = Math.sin(Math.PI * ease(((phase % 0.5) - 0.31) / 0.19))
+  const plant = 304 - Math.max(pair[0].reach, pair[1].reach)
+  const y = plant + (226 - plant) * flight
+  const hip = [(i ? 236 : 228) + 7 * Math.cos(2 * Math.PI * (phase - 0.12)), y]
   const knee = rotate([hip[0], hip[1] + 30], hip, a)
   const ankle = rotate([knee[0], knee[1] + 34], knee, b)
-  return { a, b, hip, knee, ankle }
+  return { a, b, hip, knee, ankle, sole: [knee[0] + sole[0], knee[1] + sole[1]] }
 }

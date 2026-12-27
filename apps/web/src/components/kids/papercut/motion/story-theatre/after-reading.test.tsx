@@ -9,6 +9,8 @@ import type { TodayBook } from '@/lib/play-content/book-reads'
 import { resetRetellMemory } from '@/lib/play-device/retell-done'
 import editions from './server/editions.json'
 import { planForTodayBook } from './server/after-reading'
+import { todayExtras } from './server/today'
+import { BookEnding } from './BookEnding'
 import { TodayBookTheatre } from './ShadowTheatre'
 vi.mock('@/lib/analytics/client', () => ({ track: vi.fn() }))
 vi.mock('@/lib/play-device/art-mode', async (original) => ({
@@ -41,7 +43,9 @@ vi.mock('next/image', () => ({
 const state = vi.hoisted(() => ({
   island: 5,
   late: false,
-  receipt: null as null | { bookId: string; revision: number },
+  receipt: null as unknown,
+  readAt: '',
+  assigned: true,
   exit: vi.fn(),
 }))
 vi.mock('../../../papercut/PaperTodayBookSteps', async (original) => ({
@@ -54,20 +58,26 @@ vi.mock('../../../papercut/PaperTodayBookSteps', async (original) => ({
     onFinish: (r: { skipped: boolean }) => void
   }) => {
     const edition = editions.find((e) => e.bookId === book.id)!
-    const plan = planForTodayBook(book, edition)
+    const plan =
+      todayExtras(
+        book,
+        state.assigned ? { ...edition, source: 'today', island: state.island } : null,
+        null
+      )?.after ?? null
     return (
-      <TodayBookTheatre
+      <BookEnding
         book={book}
-        completed={state.receipt}
+        receipt={state.receipt}
+        readAt={state.readAt}
         plan={plan}
         fallback={<div data-end="book" />}
-        readFinished={!!state.receipt}
+        readFinished={true}
         island={state.island}
         lateIslandSix={state.late}
         reduced
         priorExposure={false}
         source="today"
-        onExit={(r) => {
+        onPerformed={(r) => {
           state.exit(r)
           onFinish(r)
         }}
@@ -139,6 +149,8 @@ afterEach(() => {
   resetRetellMemory()
   state.exit.mockClear()
   state.receipt = null
+  state.readAt = ''
+  state.assigned = true
 })
 for (const [i, e] of editions.entries()) {
   const m = materials[i]
@@ -163,6 +175,30 @@ for (const [i, e] of editions.entries()) {
     cover: pages[0].image,
     ...retellMaterials({ ...m, retell }),
   }
+  it(m.title + ' exposes a single assigned plan without leaking judgments or write models', () => {
+    const assigned = { ...e, source: 'today' as const, island: 6 }
+    const extras = todayExtras(book, assigned, null)
+    expect(extras?.after?.bookId).toBe(book.id)
+    expect(extras?.watch).toBeNull()
+    const wire = JSON.stringify(extras)
+    expect(wire).not.toMatch(
+      /elementsSha256|bundleId|keywords|questions|allowedSentences|approvedFiles|\.mp4/
+    )
+    for (const other of editions)
+      if (other.bookId !== book.id) expect(wire).not.toContain(other.bookId)
+    for (const line of m.allowed_sentences) expect(wire).not.toContain(line)
+    for (const change of [
+      { source: 'more' as const },
+      { island: null },
+      { island: 1 },
+      { bookId: 'wrong' },
+      { revision: 0 },
+      { elementsSha256: 'wrong' },
+    ]) {
+      expect(todayExtras(book, { ...assigned, ...change }, null)).toBeNull()
+    }
+    expect(todayExtras(book, null, null)).toBeNull()
+  })
   it(m.title + ' binds scene order and ignores stale editions', () => {
     expect(planForTodayBook(book, e)?.bookId).toBe(e.bookId)
     expect(!!planForTodayBook(book, e)?.assembly).toBe(i !== 2)
@@ -212,18 +248,31 @@ for (const [i, e] of editions.entries()) {
           expect(host.textContent).toBe('Finish book')
           expect(state.exit).not.toHaveBeenCalled()
         }
+        const readAt = '2026-12-25T03:01:02.003Z'
+        const finish = { ...base, onPerformed: state.exit, readAt }
+        const saved = { ...receipt, saved: true, readAt, source: 'today' }
+        await act(async () => root.render(<BookEnding {...finish} receipt={null} />))
+        await act(async () => root.render(<BookEnding {...finish} receipt={saved} />))
+        expect(host.textContent).toBe('Finish book')
+        expect(state.exit).not.toHaveBeenCalled()
       } finally {
         await act(async () => root.unmount())
       }
     }
   )
-  for (const [island, late] of [
-    [5, false],
-    [6, false],
-    [6, true],
-    [7, true],
+  for (const [island, late, outcome] of [
+    [5, false, 'ok'],
+    [6, false, 'ok'],
+    [6, true, 'ok'],
+    [7, true, 'ok'],
+    [6, false, 'failed'],
+    [6, false, 'legacy'],
+    [6, false, 'revision'],
+    [6, false, 'unassigned'],
+    [6, false, 'cancel'],
+    [6, false, 'prior'],
   ] as const)
-    it(m.title + ' today ' + island + ' late=' + late, async () => {
+    it(m.title + ' today ' + island + ' late=' + late + ' ' + outcome, async () => {
       state.island = island
       state.late = late
       const host = document.createElement('div')
@@ -231,9 +280,24 @@ for (const [i, e] of editions.entries()) {
       const root = createRoot(host)
       const request = vi.fn()
       vi.stubGlobal('fetch', request)
-      const record = vi.fn(async (id: string) => {
-        state.receipt = { bookId: id, revision: e.revision }
-      })
+      state.assigned = outcome !== 'unassigned'
+      const record = vi.fn(
+        async (id: string, _mode: unknown, _responses: unknown, reading: { readAt?: string }) => {
+          state.readAt = reading.readAt!
+          if (outcome === 'failed') throw new Error('offline')
+          state.receipt =
+            outcome === 'legacy'
+              ? { recorded: true }
+              : {
+                  bookId: id,
+                  revision: outcome === 'revision' ? 99 : e.revision,
+                  saved: true,
+                  source: 'today',
+                  readAt: outcome === 'prior' ? '2021-05-06T07:08:09Z' : reading.readAt,
+                }
+          return state.receipt
+        }
+      )
       const click = async (s: string) => {
         const b = Array.from(host.querySelectorAll('button')).find(
           (b) =>
@@ -280,6 +344,18 @@ for (const [i, e] of editions.entries()) {
           await click(j === pages.length - 1 ? '질문으로' : '다음 쪽')
         }
         expect(record).toHaveBeenCalledTimes(1)
+        if (outcome !== 'ok') {
+          if (outcome === 'cancel') {
+            await click(retell[0].imageAlt)
+            await click('Skip')
+          }
+          expect(host.querySelectorAll('[data-end=book]')).toHaveLength(1)
+          expect(host.querySelector('.c-theatre')).toBeNull()
+          expect(state.exit).not.toHaveBeenCalled()
+          expect(record).toHaveBeenCalledTimes(1)
+          expect(request).not.toHaveBeenCalled()
+          return
+        }
         for (const s of retell) await click(s.imageAlt)
         await click('Play my story')
         await click('Next scene')

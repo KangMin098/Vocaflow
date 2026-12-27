@@ -1,5 +1,6 @@
 // scripts/play-world-c/performance.mjs
 // Coordinates on the book's 480 x 320 registration sheet.
+import { runningPose, stridePhase } from './hinges.mjs'
 const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x))
 const pulse = (t, w) => Math.exp(-((t / w) ** 2))
 
@@ -37,6 +38,23 @@ export function performance(unit, plans) {
       [276, 132, 7],
     ]
     arm.look = -1
+    out[3].eyes = [
+      [148.3, 154.7, 8.7],
+      [226.65, 136.15, 8.1],
+    ]
+    out[4].eyes = [
+      [114.6, 163.9, 8.9],
+      [190.4, 142.55, 8.3],
+    ]
+    out[3].look = out[4].look = 1
+    out[3].blinkAt = 0.49
+    out[4].blinkAt = 0.58
+    out[5].eyes = [
+      [216, 124.5, 7.7],
+      [284.3, 113.4, 7],
+    ]
+    out[5].bones.smile = [253, 142, 252, 144, 30, 19, -0.044, 0, 2]
+    out[5].bones.tail = [332, 221, 350, 212, 50, 60, -0.16, 2, 1, 0.14]
   }
   if (unit === 'feet-go') {
     const run = out[3]
@@ -48,7 +66,12 @@ export function performance(unit, plans) {
       [329, 117, 6.4],
     ]
     run.look = 1
-    run.bones.weight = [249, 241, 251, 183, 108, 80, 0, 0, 4]
+    // Pelvis translation, shoulder counter-rotation and a delayed pompom.
+    // Keep the knees and the sole outside this upper-body skin.
+    run.bones.weight = [232, 232, 245, 100, 285, 170, 0, 0, 1]
+    run.bones.roll = [232, 232, 251, 103, 285, 163, 0.064, 7, 0]
+    run.bones.cap = [232, 63, 235, 31, 59, 42, -0.13, 3, 0]
+    run.bones.elbow = [178, 161, 186, 186, 44, 46, 0.24, 3, 0]
   }
   if (unit === 'body-friends') {
     out[1].blinkAt = 1.78
@@ -71,6 +94,22 @@ export function performance(unit, plans) {
       page.lights = []
     }
   }
+  if (unit === 'my-room') {
+    const [box, cat] = out.slice(4)
+    box.eyes = [
+      [334, 99, 7.8],
+      [398, 99, 7.8],
+    ]
+    box.look = -1
+    box.blinkAt = 2.52
+    cat.eyes = [
+      [191, 97, 9],
+      [270, 97, 9],
+    ]
+    cat.look = -1
+    cat.blinkAt = 0.64
+    cat.bones.tail = [286, 227, 318, 253, 50, 52, -0.14, 2, -3, 0.19]
+  }
   if (unit === 'breakfast') {
     out[4].ground = 274
     out[4].bones = {}
@@ -83,15 +122,13 @@ export function performance(unit, plans) {
 // follows the trunk, small cartilage and paper tips settle more quickly.
 export function driveFor(plan, name, t, lag) {
   const s = t - plan.cue - lag
-  if (plan.action === 'run' && t > 2.04) {
-    const cycle =
-      Math.cos(((t - 2.55) * Math.PI) / 0.44) * ease((t - 2.04) / 0.35) * ease((4.31 - t) / 0.39)
-    if (name === 'weight') return cycle ** 2
-    if (name === 'arm-upper-r') return cycle
-    if (name === 'tail')
-      return (
-        Math.sin(((t - 2.55) * Math.PI) / 0.44) * ease((t - 2.04) / 0.35) * ease((4.31 - t) / 0.39)
-      )
+  if (plan.action === 'run') {
+    if (name === 'weight') return 1.22 * (runningPose(t, 0).hip[1] - 230)
+    if (name === 'roll') return Math.cos(2 * Math.PI * (stridePhase(t) - 0.12))
+    if (name === 'cap') return Math.sin(4 * Math.PI * (stridePhase(t) - 0.09))
+    if (name === 'elbow') return Math.cos(2 * Math.PI * (stridePhase(t) - 0.03))
+    if (name === 'arm-upper-r') return Math.cos(2 * Math.PI * (stridePhase(t) - 0.07))
+    if (name === 'tail') return Math.sin(2 * Math.PI * (stridePhase(t) - 0.14))
   }
   if (name === 'fold') return 1 - ease((t + 0.61) / 0.59)
   if (name === 'float' && plan.page === 5)
@@ -181,14 +218,17 @@ export function tuckFins(grid, cols, rows, step, scale, t) {
 // printed hue and the rim of the glass; never change the quantity.
 export function finishSurface(out, plan, t, width) {
   const k = width / 480
-  const eyes = plan.unit === 'body-friends' && plan.page === 2
+  const eyes = plan.unit === 'body-friends' && [2, 4].includes(plan.page)
   if (eyes) {
-    const focus = pulse(t - 2.08, 0.56)
+    const mouth = plan.page === 4
+    const focus = pulse(t - (mouth ? 1.88 : 2.08), 0.56)
     if (focus > 0.001)
       for (let y = 0; y < out.length / width / 3; y++)
         for (let x = 0; x < width; x++) {
           const dx = Math.min(Math.abs(x / k - 150), Math.abs(x / k - 329))
-          const distance = (dx / 81) ** 2 + ((y / k - 169) / 76) ** 2
+          const distance = mouth
+            ? ((x / k - 240) / 94) ** 2 + ((y / k - 191) / 53) ** 2
+            : (dx / 81) ** 2 + ((y / k - 169) / 76) ** 2
           const factor = 1 - 0.21 * focus * ease((distance - 0.32) / 1.75)
           const i = (y * width + x) * 3
           for (let c = 0; c < 3; c++) out[i + c] = Math.round(out[i + c] * factor)
@@ -220,10 +260,15 @@ export function finishSurface(out, plan, t, width) {
             ease((v - 90 + 14 * (u / span) ** 2) / 7) *
             ease((276 - v - 12 * (u / span) ** 2) / 8)
           const i = (y * width + x) * 3
-          const horizon = ease((v - 155 + u * u * 0.00074 + Math.sin(u * 0.04 + dt * 5) * 1.5) / 6)
+          const sag = 7 * (u / span) ** 2 + Math.sin(u * 0.04 + dt * 5) * 0.9
+          const horizon = ease((v - 147 + sag) / 26)
+          const row = Math.round((v + sag) * k)
+          const tap = (c) => out[(row * width + Math.round(60 * k)) * 3 + c]
           for (let c = 0; c < 3; c++) {
-            const bg = out[(y * width + Math.round(60 * k)) * 3 + c]
-            const reflected = bg * (0.97 - 0.11 * horizon + 0.025 * Math.cos(u * 0.062 + dt * 4))
+            const offset = Math.round(7 * k) * width * 3
+            const centre = (row * width + Math.round(60 * k)) * 3 + c
+            const bg = (out[centre - offset] + 2 * tap(c) + out[centre + offset]) * 0.25
+            const reflected = bg * (0.97 - 0.067 * horizon + 0.025 * Math.cos(u * 0.062 + dt * 4))
             out[i + c] = Math.round(out[i + c] + rim * 0.57 * (reflected - out[i + c]))
           }
           light =

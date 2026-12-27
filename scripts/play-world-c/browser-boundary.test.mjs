@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs'
 
 const root = 'apps/web/src/components/kids/papercut/motion/story-theatre/'
 const ledger = JSON.parse(readFileSync(root + 'server/intake.json'))
-for (const entry of ['playback.ts', 'ShadowTheatre.tsx'])
+for (const entry of ['playback.ts', 'ShadowTheatre.tsx', 'BookEnding.tsx'])
   test('browser production graph: ' + entry, async () => {
     const result = await build({
       entryPoints: [root + entry],
@@ -31,6 +31,12 @@ for (const entry of ['playback.ts', 'ShadowTheatre.tsx'])
         input,
         /story-theatre\/server|watch-stories\.json|intake\.json|scripts\/play-world-c/
       )
+    for (const e of JSON.parse(readFileSync(root + 'server/editions.json'))) {
+      for (const value of [e.bookId, e.bundleId, e.elementsSha256, e.assembly?.text].filter(
+        Boolean
+      ))
+        assert(!js.includes(value))
+    }
     for (const s of ledger.stories) {
       for (const value of [
         s.bookId,
