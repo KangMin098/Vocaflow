@@ -1,4 +1,6 @@
 // scripts/play-world-c/stage.mjs
+import { expression, driveFor, tuckFins, finishSurface } from './performance.mjs'
+import { armParts, legs } from './hinges.mjs'
 import sharp from 'sharp'
 import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
@@ -60,7 +62,7 @@ export async function prepare(page, plan) {
   })
   // Separate water/sky and pinned ground from the moving animal. Extend the
   // background under the silhouette with the nearest clean paper on that row.
-  let matte, background
+  let matte, background, erase
   if (page.story_id === 'unit-fit-animals') {
     const alpha = Buffer.alloc(width * height)
     background = Buffer.from(plate)
@@ -94,13 +96,44 @@ export async function prepare(page, plan) {
             plate[(y * width + left) * 3 + c] * (1 - u) + plate[(y * width + right) * 3 + c] * u
       }
     }
+    if (plan.performance) {
+      // Edge coverage is wider than the coloured core: keep anti-aliased
+      // fibres with the moving silhouette instead of leaving a second outline.
+      erase = await sharp(alpha, { raw: { width, height, channels: 1 } })
+        .greyscale()
+        .erode(3)
+        .raw()
+        .toBuffer()
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          if (!erase[y * width + x]) continue
+          const first = x
+          while (x + 1 < width && erase[y * width + x + 1]) x++
+          const left = Math.max(0, first - 2),
+            right = Math.min(width - 1, x + 2)
+          for (let i = first; i <= x; i++) {
+            const a = (i - left) / (right - left)
+            for (let c = 0; c < 3; c++)
+              background[(y * width + i) * 3 + c] = Math.round(
+                plate[(y * width + left) * 3 + c] * (1 - a) + plate[(y * width + right) * 3 + c] * a
+              )
+          }
+        }
+      }
+    }
     matte = await sharp(alpha, { raw: { width, height, channels: 1 } })
       .blur(0.75)
       .greyscale()
       .raw()
       .toBuffer()
   }
-  return { plate, bones, eyes, plan, matte, background }
+  const action =
+    plan.action === 'raise'
+      ? await armParts(plate, width)
+      : plan.action === 'run'
+        ? await legs(plate, width)
+        : null
+  return { plate, bones, eyes, plan, matte, background, erase, action }
 }
 
 export function pose({ plan, bones, eyes }, t) {
@@ -110,8 +143,12 @@ export function pose({ plan, bones, eyes }, t) {
       s = t - at
     const accent = pulse(s, 0.08, 0.34) - 0.29 * pulse(s, 0.54, 0.28)
     const follow = /tail|fin|ear|wing|crown/i.test(name)
-    const drive = follow ? Math.sin((s + 0.18) * 7.2) * pulse(s, 0, 0.79) : accent
-    const lead = plan.quiet ? 0 : 0.36 * pulse(t, 0.47 + lag, 0.4)
+    const drive = plan.performance
+      ? driveFor(plan, name, t, lag)
+      : follow
+        ? Math.sin((s + 0.18) * 7.2) * pulse(s, 0, 0.79)
+        : accent
+    const lead = plan.performance || plan.quiet ? 0 : 0.36 * pulse(t, 0.47 + lag, 0.4)
     const a = angle * (drive - lead)
     const sin = Math.sin(a),
       cos = Math.cos(a) - 1
@@ -121,6 +158,10 @@ export function pose({ plan, bones, eyes }, t) {
       grid[k] += w * (cos * x + sin * y - shift)
       grid[k + 1] += w * (cos * y - sin * x - lift)
     }
+  }
+  if (plan.performance) {
+    if (plan.unit === 'animals' && plan.page === 5) tuckFins(grid, cols, rows, step, scale, t)
+    return grid
   }
   const gaze = (smooth((t - 0.14) / 0.22) - smooth((t - plan.cue - 0.18) / 0.28)) * (plan.look ?? 0)
   const blink = pulse(t, Math.min(0.96, plan.cue * 0.46), 0.066)
@@ -135,8 +176,10 @@ export function pose({ plan, bones, eyes }, t) {
 // Inverse sampling keeps contiguous paper at joint overlaps. Sample at native
 // output resolution with bilinear interpolation, never resize the whole page.
 export function render(scene, t, reduced = false) {
-  const { plate, plan, matte, background } = scene
-  if (reduced) return plate
+  const { plan, matte, background } = scene
+  if (reduced) return scene.plate
+  const paper = scene.action ? scene.action(t) : scene.plate
+  const plate = plan.performance ? expression({ ...scene, plate: paper }, t, width) : paper
   const grid = pose(scene, t),
     out = Buffer.from(plate)
   for (let y = 0; y < height; y++) {
@@ -160,7 +203,27 @@ export function render(scene, t, reduced = false) {
         const k = (iy * width + ix) * 3,
           j = k + width * 3,
           p = (y * width + x) * 3
-        const alpha = matte ? matte[(iy + (fy > 0.5)) * width + ix + (fx > 0.5)] / 255 : 1
+        let alpha = matte ? matte[(iy + (fy > 0.5)) * width + ix + (fx > 0.5)] / 255 : 1
+        if (plan.performance && matte) {
+          // Leave untouched water, sky and grass fixed. Recover only the narrow
+          // strip revealed by the moving contour from the original paper.
+          const originalAlpha = scene.erase[y * width + x] / 255
+          alpha =
+            ((matte[iy * width + ix] * (1 - fx) + matte[iy * width + ix + 1] * fx) * (1 - fy) +
+              (matte[(iy + 1) * width + ix] * (1 - fx) + matte[(iy + 1) * width + ix + 1] * fx) *
+                fy) /
+            255
+          if (!alpha && !originalAlpha) continue
+          const reveal = Math.min(1, Math.hypot(u, v) / 0.85) * originalAlpha * (1 - alpha)
+          const paper = 1 - alpha - reveal
+          for (let c = 0; c < 3; c++) {
+            const rgb =
+              (plate[k + c] * (1 - fx) + plate[k + c + 3] * fx) * (1 - fy) +
+              (plate[j + c] * (1 - fx) + plate[j + c + 3] * fx) * fy
+            out[p + c] = Math.round(rgb * alpha + background[p + c] * reveal + plate[p + c] * paper)
+          }
+          continue
+        }
         const shade =
           matte && ix >= 6 && iy >= 9 ? 1 - (0.054 * matte[(iy - 9) * width + ix - 6]) / 255 : 1
         for (let c = 0; c < 3; c++) {
@@ -200,15 +263,20 @@ export function render(scene, t, reduced = false) {
       }
     }
   }
-  return out
+  return plan.performance ? finishSurface(out, plan, t, width) : out
 }
 
 // The curling leaf occludes the next picture until the preceding clip ends.
 // Page turn takes place in the inter-sentence silence only.
-export function turn(frame, old, phase) {
+export function turn(frame, old, phase, curved = false) {
   const out = Buffer.from(frame)
   for (let y = 0; y < height; y++) {
-    const edge = (1 - smooth(phase)) * (width + 260) - 180 + (y / height - 0.5) * 88
+    const kY = y / height - 0.5
+    const edge =
+      (1 - smooth(phase)) * (width + 260) -
+      180 +
+      kY * 88 +
+      (curved ? Math.sin(phase * Math.PI) * (62 * kY * kY - 34 * kY) : 0)
     for (let x = 0; x < Math.min(width, edge + 102); x++) {
       const d = x - edge,
         k = (y * width + x) * 3
@@ -220,7 +288,9 @@ export function turn(frame, old, phase) {
       }
       if (d < 45) {
         const light = 0.77 + 0.23 * Math.sin((Math.PI * d) / 45)
-        const grain = old[k + 1] % 5
+        const grain = curved
+          ? (old[k + 1] - old[Math.max(0, k - 6) + 1]) * 0.05 + 2
+          : old[k + 1] % 5
         out[k] = 249 * light + grain
         out[k + 1] = 235 * light + grain
         out[k + 2] = 207 * light + grain

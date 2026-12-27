@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/story-theatre/ShadowTheatre.tsx
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { retellStepsFor, retellWriteFrame, type TodayBook } from '@/lib/play-content/book-reads'
 import './theatre.css'
 
@@ -10,6 +10,7 @@ type Book = Pick<
 >
 type Stage = 'order' | 'show' | 'say' | 'write' | 'bookmark'
 type Props = {
+  fallback?: ReactNode
   book: Book
   island: number
   source: 'today' | 'more' | 'shelf'
@@ -19,6 +20,7 @@ type Props = {
   lateIslandSix?: boolean
   reduced: boolean
   priorExposure: boolean
+  assembly?: { pageImage: string; lineIndex: number }
   question?: { pageImage: string; prompt: string; sceneLines?: readonly string[] }
   // Only provide when the app has a verified starter recording.
   starter?: { play: () => void; stop: () => void }
@@ -32,26 +34,54 @@ type Props = {
     retried: boolean
   }) => void
 }
+// The parent supplies its normal book ending. Missing evidence must not
+// consume a retell attempt or wait on a network response.
+export function TodayBookTheatre({
+  plan,
+  fallback,
+  ...props
+}: Omit<Props, 'assembly' | 'question' | 'fallback'> & {
+  plan: {
+    bookId: string
+    revision: number
+    images: readonly string[]
+    assembly?: Props['assembly']
+  } | null
+  fallback: ReactNode
+}) {
+  const { book } = props
+  if (
+    !plan ||
+    plan.bookId !== book.id ||
+    plan.revision !== book.revision ||
+    !Array.isArray(plan.images) ||
+    plan.images.length !== 3 ||
+    plan.images.some((src, i) => src !== book.retell?.[i]?.image)
+  )
+    return <>{fallback}</>
+  return <ShadowTheatre {...props} fallback={fallback} assembly={plan.assembly} />
+}
+
 export function ShadowTheatre(props: Props) {
   const { book, island, source, readFinished } = props
   if (
-    !readFinished ||
+    readFinished !== true ||
     !book.id ||
     !Number.isSafeInteger(book.revision) ||
     (book.revision ?? 0) < 1 ||
     props.completed?.bookId !== book.id ||
-    props.completed.revision !== book.revision ||
+    props.completed?.revision !== book.revision ||
     !Array.isArray(book.pages) ||
     ![5, 6, 7].includes(island) ||
     !retellStepsFor(book, island, source).includes('order')
   )
-    return null
+    return props.fallback ?? null
   const pages = book.retell!.map((s) =>
     book.pages.filter((p) => p?.image === s.image).length === 1
       ? book.pages.findIndex((p) => p?.image === s.image)
       : -1
   )
-  if (pages.some((p, i) => p < 0 || (i > 0 && p <= pages[i - 1]))) return null
+  if (pages.some((p, i) => p < 0 || (i > 0 && p <= pages[i - 1]))) return props.fallback ?? null
   return (
     <Performance
       key={JSON.stringify([
@@ -60,6 +90,8 @@ export function ShadowTheatre(props: Props) {
         island,
         pages,
         props.lateIslandSix,
+        props.assembly?.pageImage,
+        props.assembly?.lineIndex,
         props.question?.pageImage,
         props.question?.prompt,
         props.priorExposure,
@@ -78,12 +110,16 @@ function Performance({
   starter,
   onExit,
   question,
+  assembly,
 }: Props) {
   const scenes = book.retell!
   const typing = island === 7 || lateIslandSix === true
+  const assemblyOnly = !typing && assembly !== undefined
+  const selectedLine = assemblyOnly ? book.allowedSentences?.[assembly.lineIndex] : undefined
+  const lines = assemblyOnly ? (selectedLine ? [selectedLine] : []) : question?.sceneLines
   const tiles = retellWriteFrame({
     ...book,
-    allowedSentences: book.allowedSentences?.filter((line) => question?.sceneLines?.includes(line)),
+    allowedSentences: book.allowedSentences?.filter((line) => lines?.includes(line)),
   })
   const [stage, setStage] = useState<Stage>('order')
   const [choices] = useState(() => {
@@ -131,21 +167,24 @@ function Performance({
       retried,
     })
   }
-  const target = scenes.findIndex((s) => s.image === question?.pageImage)
+  const target = scenes.findIndex(
+    (s) => s.image === (assemblyOnly ? assembly.pageImage : question?.pageImage)
+  )
   const canWrite =
     target >= 0 &&
-    typeof question?.prompt === 'string' &&
-    /^[A-Za-z][A-Za-z '’,-]*\?$/.test(question.prompt.trim()) &&
-    !book.allowedSentences?.some(
-      (s) => s.trim().toLowerCase() === question.prompt.trim().toLowerCase()
-    ) &&
+    (assemblyOnly ||
+      (typeof question?.prompt === 'string' &&
+        /^[A-Za-z][A-Za-z '’,-]*\?$/.test(question.prompt.trim()) &&
+        !book.allowedSentences?.some(
+          (s) => s.trim().toLowerCase() === question.prompt.trim().toLowerCase()
+        ))) &&
     (typing || !!tiles)
   const text = typing ? draft : words.map((i) => tiles?.pieces[i]).join(' ')
   const chronological = order.every((n, i) => n === i)
   const performed =
     stage === 'bookmark' &&
     book.allowedSentences?.includes(text.trim()) &&
-    question?.sceneLines?.includes(text.trim())
+    lines?.includes(text.trim())
   const line =
     stage === 'order'
       ? 'What happened first?'
@@ -154,7 +193,9 @@ function Performance({
         : stage === 'say'
           ? 'Tell it in your own words.'
           : stage === 'write'
-            ? question?.prompt
+            ? assemblyOnly
+              ? 'Build your sentence.'
+              : question?.prompt
             : 'My bookmark'
   function picture(n: number) {
     const scene = scenes[n]
@@ -314,7 +355,7 @@ function Performance({
                     </button>
                   )}
                   <button type="button" onClick={() => (canWrite ? begin('write') : exit(false))}>
-                    {canWrite ? 'Write it' : 'Done'}
+                    {canWrite ? (assemblyOnly ? 'Build it' : 'Write it') : 'Done'}
                   </button>
                 </div>
               )}

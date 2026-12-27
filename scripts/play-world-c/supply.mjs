@@ -6,7 +6,7 @@ import { evidence, verify, sha, audio } from './audit.mjs'
 
 const json = (p) => JSON.parse(readFileSync(p))
 const lock = readFileSync('scripts/play-world-c/supply-lock.json', 'utf8').replace(/\r\n/g, '\n')
-assert.equal(sha(lock), '0b199f9c52a00d8955c1445618a3e4cb489f2000020e1e44d89111c25365fb49')
+assert.equal(sha(lock), '7f49707733c4e5e91d68c985af079c07282f836f5a9d711aa82ebec91e30ad63')
 const { sources, intakeSha, bucket, bytes_limit } = JSON.parse(lock)
 const pins = json('scripts/play-world-c/dev-editions.json')
 const app = json('apps/web/src/lib/play-content/watch-stories.json')
@@ -59,6 +59,12 @@ for (const f of sources) {
   ]
   assert.equal(sha(JSON.stringify(snapshot)), pin.digest, unit)
   if (unit !== 'my-family') verify(e)
+  if (f.intermediate) {
+    const draft = readFileSync(f.intermediate.source)
+    assert.equal(sha(draft), f.intermediate.sha256)
+    assert.equal(draft.length, f.intermediate.bytes)
+    assert.notEqual(f.intermediate.object, f.object)
+  }
   if (f.previous) {
     const previous = readFileSync(f.previous.source)
     assert.equal(sha(previous), f.previous.sha256)
@@ -122,7 +128,25 @@ for (const f of sources) {
     }))
   } else {
     const m = app.stories.find((s) => s.storyId === t.story_id)
-    assert.equal(m.sha256, f.sha256)
+    assert.equal(m.sha256, f.previous?.sha256 ?? f.sha256)
+    if (f.previous) {
+      const audioPackets = (file) =>
+        sha(
+          execFileSync('ffmpeg', [
+            '-v',
+            'error',
+            '-i',
+            file,
+            '-vn',
+            '-c:a',
+            'copy',
+            '-f',
+            'adts',
+            '-',
+          ])
+        )
+      assert.equal(audioPackets(f.source), audioPackets(f.previous.source))
+    }
     assert.equal(m.bookId, t.book_id)
     assert.equal(m.durationMs, durationMs)
     lines = m.sentences

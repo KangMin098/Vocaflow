@@ -5,10 +5,12 @@ import { mkdirSync, writeFileSync, readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { audio, evidence, verify, sha } from './audit.mjs'
 import { width, height, fps, prepare, render, turn } from './stage.mjs'
+import { performance } from './performance.mjs'
 import { stories } from './stories.mjs'
 
 const [unit, version] = process.argv.slice(2)
-const plans = stories[unit]
+const enhanced = process.argv.includes('--performance')
+const plans = enhanced ? performance(unit, stories[unit]) : stories[unit]
 assert(plans && /^review-v[1-9]\d*$/.test(version))
 const e = evidence(unit)
 verify(e)
@@ -110,7 +112,7 @@ for (const [i, l] of layers.entries()) {
   assert.equal(render(l, 0, true), l.plate)
   for (let f = 0; f < span; f++) {
     const frame = render(l, s.sceneStart + f / fps - s.start)
-    const next = i && f < 10 ? turn(frame, old, f / 10) : frame
+    const next = i && f < 10 ? turn(frame, old, f / 10, enhanced) : frame
     if (!proc.stdin.write(next)) await once(proc.stdin, 'drain')
     if (f === span - 1) old = frame
   }

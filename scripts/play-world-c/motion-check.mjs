@@ -61,6 +61,39 @@ for (const s of stories) {
         if (Math.abs(pixels[k] - pixels[k - area]) >= 6) change++
       max = Math.max(max, change)
     }
+    if (max === 0) {
+      const unit = s.storyId.slice('unit-fit-'.length)
+      const { timeline } = JSON.parse(readFileSync('scripts/play-world-c/' + unit + '.time.json'))
+      const cue = timeline[line.n - 1]
+      assert.equal(cue.id, line.id)
+      assert(cue.accent >= cue.start && cue.accent <= cue.end)
+      const sample = (t) =>
+        execFileSync(
+          'ffmpeg',
+          [
+            '-v',
+            'error',
+            '-ss',
+            String(t),
+            '-i',
+            s.source,
+            '-frames:v',
+            '1',
+            '-pix_fmt',
+            'gray',
+            '-f',
+            'rawvideo',
+            '-',
+          ],
+          { maxBuffer: 8000000 }
+        )
+      const a = sample(cue.start),
+        b = sample(cue.accent)
+      assert(a.length && a.length === b.length)
+      let changed = 0
+      for (let j = 0; j < a.length; j++) if (Math.abs(a[j] - b[j]) >= 6) changed++
+      console.log('native start to accent', unit, line.n, changed)
+    }
     return max
   })
   console.log(s.storyId, probe.nb_frames, motion.join(','))
