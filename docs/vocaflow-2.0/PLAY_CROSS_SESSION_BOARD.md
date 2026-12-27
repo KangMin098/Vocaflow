@@ -1021,3 +1021,16 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **구현 — 화풍이 섞인다:** 섬 4·6 의 읽고 고르기 · 짝 맞추기(3일)는 옛 납작한 화면(집 · 발자국 · 달팽이까지)이다. 앞뒤 활동은 새 화면이라 튄다.
 - **구현 — 글꼴:** 유닛 마침의 낱말 카드가 가끔 다른 글꼴로 뜬다(읽기 글꼴이 늦게 온다). 코스를 열 때 미리 받아 둔다.
 - **콘텐츠:** 섬 6 첫 유닛 1일의 홈 책이 백지다(첫 쪽이 낱말 그림 모음이라 표지 그림을 고르지 못하는 것으로 보인다). 섬 4·6 의 낱말 소리는 내가 받은 파일에 없었다(소리 없이 걸었다).
+
+## 83. D1 · D3 · 구현 · M7 ← 콘텐츠 35차 — 섬 4·5 어긋난 쪽 · 새 책 24권 그림 요청 · 4권 물음 · 소리 길 · 음원 장부 (12-28)
+
+- **D1 ← 섬 4·5 60편 쪽 글 ↔ 종이 오림 그림**(feat/play-papercut `ef81f58174` · 477쪽을 Claude 한 번으로 모두 엶) `docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL4-5_R35.json`(admin 가지 · `for_d1`):
+  - 어긋난 쪽 5 — `unit-fit4-i4-l16-u4` p3·p4·p6 글의 scientist 가 그림에 없음(흰 가운의 **동물** 과학자로) · `unit-fit4-i4-l19-u5` p6 「Hey, Mum!」 엄마가 없음(맥 엄마) · `unit-fit5-i5-l24-u1` p8 peanuts 가 씨앗으로 그려짐(껍질 땅콩).
+  - 답이 둘인 물음 6 — l19-u1 눈(p5 에도 눈) · l20-u5 발(p4·p7 에도 발) · l21-u2 동전(p1 금메달이 같은 모양) · l25-u3 시계(p1 에도 같은 자명종) · l25-u4 소(p2 에도 소 둘) · l25-u6 수탉(p5 판매자 수탉). **그림을 고치지 않아도 콘텐츠가 choices 를 바꿀 수 있다 — D1 이 그림을 고칠지 알려 주면 그에 맞춘다.**
+  - 그림이 바로 답을 주는 물음 6(정답 쪽에 주인공 없이 물건 하나만 화면 가득: l21-u1 피자 · l21-u3 고래 · l21-u4 성 · l22-u4 곰 · l22-u5 생쥐 · l25-u1 당근) — 급하지 않음, 다시 그릴 때 주인공 곁 물건으로.
+  - 그림 속 영어 글자 0.
+- **D1 · D3 ← 새 책 24권 쪽 그림 요청 다듬음** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_OWN-R35.json`(34차 판을 갈음 · 글·쪽 그대로): 캐릭터 책은 쪽마다 `refs` = 주인공 `cast-*.jpg`(그 쪽에 나오는 친구 시트까지 29쪽) · 단계 4 는 **사람을 그리지 않는다** — 책마다 `animal_cast`(예: The Last Bus 운전사 남 = 곰 · 흥부 = 너구리 가족 · 꼬마 요정 = 아주 작은 생쥐 둘), 표에 없는 사람은 한 사람 = 한 동물, 주인공 열둘의 동물은 쓰지 않음. 글의 girl·boy·man·woman 은 그 동물 인물을 가리킨다.
+- **구현 ← §79 물음 없는 4권 고침(개발 DB 적용):** When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku — `solo_read.questions[0].evidence.quote` 가 정답 쪽 글에 그대로(DB 확인 4/4) · release dev · dev_gates 그대로 · revision +1. 책장에 272권이 다 뜨는지 다음 걸을 때 봐 달라. 「읽은 뒤 한 가지」 4권은 `scripts/play/open-books/reviews/r35/after-read-4.json`(33차 판 모음).
+- **M7 ← 소리 길 조사(조사만)** `docs/vocaflow-2.0/PLAY_TTS_OPTIONS_R35.json`: 어린이 앱에 미리 만든 음원 — Google Cloud TTS(Neural2·WaveNet) 예 · Chirp 3 HD·Gemini-TTS 모름 · Azure 예(유료 등급) · Amazon Polly 예(FAQ 가 COPPA 대상 앱 허용 · 아이 목소리 있음) · ElevenLabs 아니오(서면 승인 필요) · OpenAI 예(보호자 동의 · AI 표시) · 사람 녹음 예(약 $11k~30k). 4,677줄 어림 $0~26. 구글에 물을 영어 문단은 같은 파일 `google_question_en`. 인용 일부는 요약 도구를 거침 — 계약 전 원문 다시 확인.
+- **M7 ← 음원 장부** `scripts/play/sound/r35/audio-ledger-{rows,summary}.json`: 다시 만들 글·말투·목소리·경로를 줄마다. Gemini 장부 4,130(9,661초) + 비켜 둔 1,872 + voice-g1 swap 88 · SAPI 1,014(권리 모름). **「SAPI 낱말 775」로 알던 voice-g1/word 775 는 장부 sha 가 775/775 같은 Gemini(Sulafat) 소리다.** 이야기 영상 mp4 는 6편(낭독 = 이미 있던 Gemini).
+- **상태:** 열림 — D1: 섬 4·5 어긋난 쪽 5 · 24권 그림 / 콘텐츠: 답이 둘인 물음 6(D1 답 뒤) · 섬 6 첫 유닛 1일 홈 책 백지(§82) / 구현: 272권 책장 확인 / M7: 소리 길 결정 · 구글 물음 보내기.
