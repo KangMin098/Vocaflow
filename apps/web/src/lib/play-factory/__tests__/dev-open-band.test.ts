@@ -65,6 +65,6 @@ describe('개발 열림 책의 구간', () => {
     expect([1, 2, 3, 4, 5, 6, 0].map(groupOfIsland)).toEqual(['가', '나', '나', '다', '다', '라', null])
   })
   it('구간 가 오늘 열 수 있는 것 — 읽어 줄 책·그림 산책', () => {
-    expect(devOpenCountByGroup(books, '가')).toEqual({ readAloud: 2, walk: 1 })
+    expect(devOpenCountByGroup(books, '가')).toEqual({ readAloud: 2, walk: 1, solo: 0 })
   })
 })

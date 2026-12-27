@@ -1,0 +1,48 @@
+{
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-27T00:00:00+09:00",
+  "kind": "ai_review",
+  "actor": "claude-unit-fit-reviewer-r29",
+  "stories": [
+    {
+      "id": "unit-fit5-i5-l23-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "frame_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "All 9 cards opened: room, blank paper sheets, gold crown, feathered mask, pink dress, red/white drum, robot, paper again, puppy all match their fact sentences; 'Let's ~.' drives p1/3/4/6/7/9; small arc (part not learnt -> learnt); question choices 2,3,4 = crown/mask/dress pages, answer crown, quote on p3."
+    },
+    {
+      "id": "unit-fit5-i5-l24-u3",
+      "picture_match": true,
+      "language_ok": false,
+      "kid_ok": true,
+      "frame_ok": true,
+      "question_ok": true,
+      "verdict": "fail",
+      "why": "p5 'It is a red tomato, not fruit for juice!' is unnatural English (bare 'not fruit for juice') and teaches a doubtful claim (a tomato is a fruit and tomato juice exists); p7 'It is so juicy.' said of the juice itself is odd ('juicy' describes fruit, not juice). Pictures, 'What color is it?' frame (p2-6, p8) and the lemon question (index 2 = p3) are fine."
+    },
+    {
+      "id": "unit-fit5-i5-l24-u4",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "frame_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "Beach, waves, scaled fish, laughing swimming otter (called 'an animal', not misnamed), red ship, sand with spade, child eating bread all match; 'I'm ~ing.' appears p2/p6/p7 (thinner than ideal but repeated and carries the day's actions); question index 4 = p5 red ship, quote exact."
+    },
+    {
+      "id": "unit-fit5-i5-l24-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "frame_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "Seeds with sprout, rain cloud, sun, three growing sprouts, smiling bee, red rose, wind with leaves, pink/yellow/white flower garden all match; review unit recycles 'What day is it?' / 'How is the weather?' across pages (no 'I'm ~ing' line, and p4 'path' is not drawn, both minor); question index 4 = p5 bee, quote 'here is a bee!' is verbatim in p5."
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+ "writer": "claude-opus-5-5",
+ "stories": [
+  {
+   "id": "unit-fit6-i6-l26-u4",
+   "island": 6,
+   "unitNo": 4,
+   "unit": "i6-l26-u4",
+   "title": "Our Captain Was Not a Fan",
+   "title_ko": "우리 선장님은 고속도로를 안 좋아했어요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "family"
+      ]
+     },
+     "text": "Today was a big day for my family. It was our day at the sea!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "Our little red car was ready to go. \"I am your captain today!\" Dad exclaimed."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "road"
+      ]
+     },
+     "text": "Dad was not a fan of the highway. The road was little and quiet. He was always in his lane."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "radio"
+      ]
+     },
+     "text": "Dad put on the radio, but it was very quiet. \"The battery is low!\" Mom exclaimed."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "sing"
+      ]
+     },
+     "text": "So I was the radio! I could sing all the way to the sea."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sea"
+      ]
+     },
+     "text": "After two hours, I could see the sea. It was so blue!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "pot"
+      ]
+     },
+     "text": "For lunch, Dad was ready to boil eggs. The pot was very hot!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "gum"
+      ]
+     },
+     "text": "After lunch, I could have gum. Mom exclaimed, \"Do not swallow it!\" I nodded, and my bubble was big and pink."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "night"
+      ]
+     },
+     "text": "It was late that night. I exclaimed, \"The highway is fast, Captain!\" Dad agreed."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "At home, I was very sleepy. It was a good day!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "풍선껌은 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     6,
+     7
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 7,
+     "basis": "text",
+     "quote": "After lunch, I could have gum."
+    }
+   },
+   "why_pictures": "p1 family=웃는 네 식구 · p2 car=작은 빨간 차(captain 은 아빠 말 속) · p3 road=차선 가운데 줄이 있는 좁은 굽은 길(highway 는 '좋아하지 않았다'로만 · 길을 highway 라 부르지 않음 · lane=그려진 차선) · p4 radio=노란 라디오(battery 는 엄마 외침 속) · p5 sing=노래하는 남자아이(이야기하는 아이 · 음표) · p6 sea=파란 바다 · p7 pot=김이 나는 냄비(hot) · p8 gum=껌 풍선을 부는 남자아이(분홍 큰 풍선) · p9 night=달·별 아래 집(늦은 밤 · highway 는 아이 말 속) · p10 sleep=침대에서 자는 남자아이(졸림)"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u2",
+   "island": 6,
+   "unitNo": 8,
+   "unit": "i6-l27-u2",
+   "title": "A Card Without Glue",
+   "title_ko": "풀 없이 만든 카드",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "paper"
+      ]
+     },
+     "text": "Today I want to make a card for Mom. Why? Because she helps me every day."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cut"
+      ]
+     },
+     "text": "First, I cut the paper. A card must not be too big!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "heart"
+      ]
+     },
+     "text": "After that, I make a big red heart. I want it on the front, because Mom likes red."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "Now I need glue for the heart. I look in my glue box. It is empty!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "sad"
+      ]
+     },
+     "text": "I am sad, because there is no glue. My card can not be ready for Mom."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "tape"
+      ]
+     },
+     "text": "Wait, here is the tape! I do not need glue, because tape can hold things too."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "card"
+      ]
+     },
+     "text": "I put the heart on with tape. Here is my card for Mom!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Mom smiles, because she likes my card. She does not know about the glue."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "Dad helps me every day too. So I want to make a card for Dad. But first, we buy new glue!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "노란 테이프는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     5,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Wait, here is the tape!"
+    }
+   },
+   "why_pictures": "p1 paper=종이 몇 장 · p2 cut=가위가 종이를 자름 · p3 heart=큰 빨간 하트 · p4 box=열린 빈 상자(속이 비어 있음 · 풀은 '필요하다'로만) · p5 sad=눈물 흘리는 아이 · p6 tape=노란 테이프(문제 해결) · p7 card=빨간 하트가 붙은 카드(완성) · p8 mom=웃는 엄마 · p9 dad=웃는 아빠(풀은 '산다'는 다음 계획)"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u3",
+   "island": 6,
+   "unitNo": 15,
+   "unit": "i6-l28-u3",
+   "title": "The Switch Is Too High",
+   "title_ko": "스위치가 너무 높아요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "night"
+      ]
+     },
+     "text": "It is night, and I want the light on. But the switch is too high for me!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "grow"
+      ]
+     },
+     "text": "Look at the three plants. The one at the end is taller than the small one. Plants can grow, so I can grow too!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "ripe"
+      ]
+     },
+     "text": "Here are two bananas. The yellow banana is longer than the green banana. I want to eat it, because it is ripe."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "full"
+      ]
+     },
+     "text": "Here are two glasses. The glass of juice is taller than the empty glass. I want to drink it all!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "big"
+      ]
+     },
+     "text": "The big box is taller than the small box. Can I stand on it to press the switch? No, it is not safe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "little"
+      ]
+     },
+     "text": "Look at the little bird. It is smaller than the big foot. I feel like that little bird!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "father"
+      ]
+     },
+     "text": "Here is Dad. He can lift me up, so I am higher than Dad. Now the switch is not too high!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "light"
+      ]
+     },
+     "text": "I press the switch. The light is on, and it is so bright!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "happy"
+      ]
+     },
+     "text": "I am happy. Tomorrow I can press the switch with Dad again!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "바나나 두 개는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Here are two bananas."
+    }
+   },
+   "why_pictures": "견주기는 모두 한 카드 안의 두 것 · p1 night=밤의 집(스위치는 '너무 높다'는 바람 속) · p2 grow=새싹 셋, 끝의 것이 작은 것보다 확실히 큼 · p3 ripe=노란 바나나가 초록 바나나보다 확실히 김 · p4 full=주스 잔이 빈 잔보다 확실히 높음 · p5 big=큰 상자가 작은 상자보다 확실히 높음 · p6 little=작은 노란 새가 큰 발보다 확실히 작음 · p7 father=아빠 어깨 위 남자아이가 아빠 머리보다 높음(들어 올림 · 스위치와는 견주지 않음) · p8 light=환히 켜진 전구(bright) · p9 happy=웃는 남자아이"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u4",
+   "island": 6,
+   "unitNo": 16,
+   "unit": "i6-l28-u4",
+   "title": "How I Make a Toy Train",
+   "title_ko": "장난감 기차 만드는 법",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "brother"
+      ]
+     },
+     "text": "My little brother wants a train. Here is how I make one for my brother."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "First, I find a box. It can be the back of the train."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "paper"
+      ]
+     },
+     "text": "After that, I roll up a big sheet of paper. It can be the engine. I roll a small sheet too, long and narrow, for the top."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cut"
+      ]
+     },
+     "text": "After that, I cut four circles from a sheet of paper. They are the wheels, and I stick the wheels on with glue."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tape"
+      ]
+     },
+     "text": "After that, I stretch tape across the engine and the box. I press it down, so the engine can not slip off."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "paint"
+      ]
+     },
+     "text": "After that, I paint the engine blue. I paint the top yellow and the box red."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "train"
+      ]
+     },
+     "text": "Here is my train! Look at the blue engine and the yellow top. But it can not go by itself."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "brother"
+      ]
+     },
+     "text": "So my brother can push it. \"I am the engine now!\" he laughs."
+    }
+   ],
+   "question": {
+    "prompt_ko": "완성된 기차는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     6
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is my train!"
+    }
+   },
+   "why_pictures": "p1 brother=남자아이(동생) · p2 box=열린 상자(기차 뒤칸이 될 것) · p3 paper=종이 몇 장(sheet · 말아서 기관차와 굴뚝) · p4 cut=가위가 종이를 자름(바퀴 동그라미) · p5 tape=노란 테이프(가로질러 붙여 눌러 고정) · p6 paint=파란 붓으로 칠하는 아이(기관차 파랑) · p7 train=파란 몸통·노란 굴뚝·빨간 뒤칸·바퀴가 있는 장난감 기차(완성 · 만든 순서와 맞음) · p8 brother=웃는 동생(밀 수 있다 · 기관차 놀이)"
+  }
+ ]
+}

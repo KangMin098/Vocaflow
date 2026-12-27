@@ -1,0 +1,31 @@
+{
+ "id": "north",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/north.webp",
+ "sha256": "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410",
+ "must_show": [
+  "one paper map with ONE blue arrow pointing UP, and a snowy mountain at the top of the map (bottom part of the map empty)"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": false,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "접힌 지도",
+  "위쪽을 가리키는 파란 화살표",
+  "눈 덮인 산"
+ ],
+ "note": "지시 사항의 요소는 갖추었으나, 'north(북쪽)'보다는 'map(지도)', 'mountain(산)', 'up(위)' 같은 쉬운 낱말로 먼저 읽힐 가능성이 높습니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:29:00.141Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

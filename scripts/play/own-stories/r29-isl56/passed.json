@@ -1,0 +1,430 @@
+{
+ "made": "2026-12-27",
+ "writer": "claude-opus-5-5",
+ "reviewer": "claude-opus-5-5 (ai_review · 따로 띄운 검수 하위 작업)",
+ "checker": "unit-fit-check-isl5-6.mts 60/60 OK ★",
+ "passed": [
+  {
+   "id": "unit-fit5-i5-l21-u1",
+   "island": 5,
+   "unit": "i5-l21-u1",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-5a.json"
+  },
+  {
+   "id": "unit-fit5-i5-l21-u2",
+   "island": 5,
+   "unit": "i5-l21-u2",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-5a.json"
+  },
+  {
+   "id": "unit-fit5-i5-l21-u3",
+   "island": 5,
+   "unit": "i5-l21-u3",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-5a.json"
+  },
+  {
+   "id": "unit-fit5-i5-l21-u4",
+   "island": 5,
+   "unit": "i5-l21-u4",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit5-i5-l21-u5",
+   "island": 5,
+   "unit": "i5-l21-u5",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit5-i5-l21-u6",
+   "island": 5,
+   "unit": "i5-l21-u6",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-5a.json"
+  },
+  {
+   "id": "unit-fit5-i5-l22-u1",
+   "island": 5,
+   "unit": "i5-l22-u1",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit5-i5-l22-u2",
+   "island": 5,
+   "unit": "i5-l22-u2",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit5-i5-l22-u3",
+   "island": 5,
+   "unit": "i5-l22-u3",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-5a.json"
+  },
+  {
+   "id": "unit-fit5-i5-l22-u4",
+   "island": 5,
+   "unit": "i5-l22-u4",
+   "file": "stories-isl56-5a.json",
+   "review": "claude56-5a.json"
+  },
+  {
+   "id": "unit-fit5-i5-l22-u5",
+   "island": 5,
+   "unit": "i5-l22-u5",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l22-u6",
+   "island": 5,
+   "unit": "i5-l22-u6",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l23-u1",
+   "island": 5,
+   "unit": "i5-l23-u1",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l23-u2",
+   "island": 5,
+   "unit": "i5-l23-u2",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l23-u3",
+   "island": 5,
+   "unit": "i5-l23-u3",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l23-u5",
+   "island": 5,
+   "unit": "i5-l23-u5",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l23-u6",
+   "island": 5,
+   "unit": "i5-l23-u6",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u1",
+   "island": 5,
+   "unit": "i5-l24-u1",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-5b.json"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u2",
+   "island": 5,
+   "unit": "i5-l24-u2",
+   "file": "stories-isl56-5b.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u5",
+   "island": 5,
+   "unit": "i5-l24-u5",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u1",
+   "island": 5,
+   "unit": "i5-l25-u1",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u2",
+   "island": 5,
+   "unit": "i5-l25-u2",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u3",
+   "island": 5,
+   "unit": "i5-l25-u3",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u4",
+   "island": 5,
+   "unit": "i5-l25-u4",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u5",
+   "island": 5,
+   "unit": "i5-l25-u5",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u6",
+   "island": 5,
+   "unit": "i5-l25-u6",
+   "file": "stories-isl56-5c.json",
+   "review": "claude56-5c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l26-u1",
+   "island": 6,
+   "unit": "i6-l26-u1",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit6-i6-l26-u2",
+   "island": 6,
+   "unit": "i6-l26-u2",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-6a.json"
+  },
+  {
+   "id": "unit-fit6-i6-l26-u3",
+   "island": 6,
+   "unit": "i6-l26-u3",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-6a.json"
+  },
+  {
+   "id": "unit-fit6-i6-l26-u5",
+   "island": 6,
+   "unit": "i6-l26-u5",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-6a.json"
+  },
+  {
+   "id": "unit-fit6-i6-l26-u6",
+   "island": 6,
+   "unit": "i6-l26-u6",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-6a.json"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u1",
+   "island": 6,
+   "unit": "i6-l27-u1",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-6a.json"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u3",
+   "island": 6,
+   "unit": "i6-l27-u3",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u4",
+   "island": 6,
+   "unit": "i6-l27-u4",
+   "file": "stories-isl56-6a.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u5",
+   "island": 6,
+   "unit": "i6-l27-u5",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u6",
+   "island": 6,
+   "unit": "i6-l27-u6",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-6b.json"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u1",
+   "island": 6,
+   "unit": "i6-l28-u1",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-recheck.json"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u2",
+   "island": 6,
+   "unit": "i6-l28-u2",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-6b.json"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u5",
+   "island": 6,
+   "unit": "i6-l28-u5",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-6b.json"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u6",
+   "island": 6,
+   "unit": "i6-l28-u6",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-6b.json"
+  },
+  {
+   "id": "unit-fit6-i6-l29-u1",
+   "island": 6,
+   "unit": "i6-l29-u1",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-6b.json"
+  },
+  {
+   "id": "unit-fit6-i6-l29-u2",
+   "island": 6,
+   "unit": "i6-l29-u2",
+   "file": "stories-isl56-6b.json",
+   "review": "claude56-6b.json"
+  },
+  {
+   "id": "unit-fit6-i6-l29-u3",
+   "island": 6,
+   "unit": "i6-l29-u3",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l29-u4",
+   "island": 6,
+   "unit": "i6-l29-u4",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l29-u5",
+   "island": 6,
+   "unit": "i6-l29-u5",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l29-u6",
+   "island": 6,
+   "unit": "i6-l29-u6",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l30-u1",
+   "island": 6,
+   "unit": "i6-l30-u1",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l30-u2",
+   "island": 6,
+   "unit": "i6-l30-u2",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l30-u3",
+   "island": 6,
+   "unit": "i6-l30-u3",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l30-u4",
+   "island": 6,
+   "unit": "i6-l30-u4",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l30-u5",
+   "island": 6,
+   "unit": "i6-l30-u5",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit6-i6-l30-u6",
+   "island": 6,
+   "unit": "i6-l30-u6",
+   "file": "stories-isl56-6c.json",
+   "review": "claude56-6c.json"
+  },
+  {
+   "id": "unit-fit5-i5-l23-u4",
+   "island": 5,
+   "unit": "i5-l23-u4",
+   "file": "stories-isl56-5-final.json",
+   "review": "claude56-5-final.json"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u3",
+   "island": 5,
+   "unit": "i5-l24-u3",
+   "file": "stories-isl56-5-final.json",
+   "review": "claude56-5-final.json · 두 문장 고침"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u4",
+   "island": 5,
+   "unit": "i5-l24-u4",
+   "file": "stories-isl56-5-final.json",
+   "review": "claude56-5-final.json"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u6",
+   "island": 5,
+   "unit": "i5-l24-u6",
+   "file": "stories-isl56-5-final.json",
+   "review": "claude56-5-final.json"
+  },
+  {
+   "id": "unit-fit6-i6-l26-u4",
+   "island": 6,
+   "unit": "i6-l26-u4",
+   "file": "stories-isl56-6-final.json",
+   "review": "claude56-6-final.json"
+  },
+  {
+   "id": "unit-fit6-i6-l27-u2",
+   "island": 6,
+   "unit": "i6-l27-u2",
+   "file": "stories-isl56-6-final.json",
+   "review": "claude56-6-final.json"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u3",
+   "island": 6,
+   "unit": "i6-l28-u3",
+   "file": "stories-isl56-6-final.json",
+   "review": "claude56-6-final.json"
+  },
+  {
+   "id": "unit-fit6-i6-l28-u4",
+   "island": 6,
+   "unit": "i6-l28-u4",
+   "file": "stories-isl56-6-final.json",
+   "review": "claude56-6-final.json"
+  }
+ ],
+ "count": 60,
+ "note": "19:45 조율로 두 번 탈락 8 을 새로 씀 → Claude 한 번 · 섬 5 l24-u3 두 문장은 검수 지적대로 고침"
+}

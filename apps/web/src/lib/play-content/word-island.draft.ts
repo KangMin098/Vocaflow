@@ -38,15 +38,15 @@ const SPEC_CAP = 24
  * r 관계·동작 말(give·put·front·near) — 그림 없음 · 뜻 판정은 대조 문장 그림에서만(N1).
  */
 const TABLE = `last:마지막:x keep:지키다:x fact:사실:x break:깨다:v type:종류:x film:영화:x crayon:크레용:n lie:눕다:v badminton:배드민턴:n help:돕다:v
-business:일:x news:소식:x focus:집중하다:x address:주소:x discuss:의논하다:x miss:놓치다:x church:교회:n video:영상:x delicious:맛있는:a guess:짐작하다:x
+business:일:x news:소식:x focus:집중하다:x address:주소:x discuss:의논하다:x miss:놓치다:x church:교회:n video:영상:x delicious:맛있는:a guess:알아맞히다:x
 alright:괜찮은:x memory:기억:x issue:문제:x idea:생각:x umbrella:우산:n agree:동의하다:x basketball:농구공:n art:미술:x television:텔레비전:n begin:시작하다:x
-drop:떨어뜨리다:v size:크기:x trip:여행:x file:서류철:x style:모양새:x software:소프트웨어:x speed:빠르기:x gas:가스:x build:짓다:v blood:피:x
-left:왼쪽:x burn:타다:v live:살다:x skin:피부:x plastic:플라스틱:x give:주다:r dialogue:대화:x website:웹사이트:x listen:듣다:v double:두_배:x
+drop:떨어뜨리다:v size:크기:x trip:여행:x file:파일:x style:스타일:x software:소프트웨어:x speed:빠르기:x gas:가스:x build:짓다:v blood:피:x
+left:왼쪽:x burn:불에_타다:v live:살다:x skin:피부:x plastic:플라스틱:x give:주다:r dialogue:대화:x website:웹사이트:x listen:듣다:v double:두_배:x
 right:오른쪽:x true:참인:x laser:레이저:x wear:입다:v recreation:놀이_시간:x ribbon:리본:n learn:배우다:x habit:버릇:x danger:위험:x country:나라:x
 nation:나라:x next:다음:x frog:개구리:n pet:반려동물:n sheep:양:n snake:뱀:n balloon:풍선:n rainbow:무지개:n great:멋진:x group:무리:x
 castle:성:n island:섬:n giraffe:기린:n zebra:얼룩말:n dolphin:돌고래:n whale:고래:n ant:개미:n bug:벌레:n put:놓다:r couple:두_사람:x
 nest:둥지:n leaf:잎:n seed:씨앗:n bean:콩:n lemon:레몬:n melon:멜론:n pear:배(과일):n strawberry:딸기:n scissors:가위:n cousin:사촌:x
-honey:꿀:n pie:파이:n toast:토스트:n tea:차:n snack:간식:n picnic:소풍:n pocket:주머니:n glove:장갑:n favorite:가장_좋아하는:x carry:나르다:v
+honey:꿀:n pie:파이:n toast:토스트:n tea:마시는_차:n snack:간식:n picnic:소풍:n pocket:주머니:n glove:장갑:n favorite:가장_좋아하는:x carry:나르다:v
 week:주:x weekend:주말:x homework:숙제:x subway:지하철:n human:사람:x scarf:목도리:n sweater:스웨터:n jeans:청바지:n move:움직이다:x marry:결혼하다:x
 problem:문제:x question:질문:x second:두_번째:x program:프로그램:x present:선물:n control:조절하다:x design:디자인:x condition:상태:x love:사랑하다:x early:이른:x
 night:밤:n light:빛:n member:회원:x fight:싸우다:x weight:무게:x uniform:교복:n towel:수건:n shower:샤워:n welcome:환영하다:x area:구역:x
@@ -75,10 +75,10 @@ const FREQUENT_TABLE = `deer:사슴 alien:외계인 claw:발톱 sibling:형제�
 dirty:더러운 scientist:과학자 dr:박사님 palm:야자나무 anyone:누구든 onto:~위로 sigh:한숨_쉬다 we're:우리는_~이다 whose:누구의 owl:부엉이 ripe:잘_익은 mummy:엄마
 vulture:대머리독수리 jungle:밀림 baboon:개코원숭이 wow:와 grey:회색 aeroplane:비행기 dragon:용 nobody:아무도_없음 building:건물 disappear:사라지다 shiny:반짝이는 fat:뚱뚱한
 biggest:가장_큰 buffalo:물소 crawl:기어가다 needle:바늘 dove:비둘기 rhino:코뿔소 treasure:보물 computer:컴퓨터 jar:병 puff:훅(바람) squirrel:다람쥐 tummy:배(몸)
-agreed:동의했다 closer:더_가까이 nearby:가까이에 slowly:천천히 easy:쉬운 older:나이가_더_많은 hop:깡충_뛰다 mine:내_것 aunty:이모 sir:선생님(남자) being:~인_것 pea:완두콩
-camel:낙타 hippo:하마 whip:휘젓다 ape:유인원 funny:웃긴 hey:이봐 everybody:모두 lucky:운이_좋은 somewhere:어딘가에 spin:빙글_돌다 meeting:모임 less:더_적게
+agreed:좋다고_했다 closer:더_가까이 nearby:가까이에 slowly:천천히 easy:쉬운 older:나이가_더_많은 hop:깡충_뛰다 mine:내_것 aunty:이모 sir:선생님(남자) being:~인_것 pea:완두콩
+camel:낙타 hippo:하마 whip:휘젓다 ape:큰_원숭이 funny:웃긴 hey:이봐 everybody:모두 lucky:운이_좋은 somewhere:어딘가에 spin:빙글_돌다 meeting:모임 less:더_적게
 cricket:귀뚜라미 sneeze:재채기하다 electricity:전기 villager:마을_사람 important:중요한 crop:농작물 tasty:맛있는 mum:엄마 naughty:장난꾸러기인 rectangle:직사각형 papaya:파파야 taller:키가_더_큰
-o'clock:~시 clap:손뼉_치다 beak:부리 longer:더_긴 spider:거미 thirsty:목마른 bye:안녕(헤어질_때) yam:참마 cluck:꼬꼬 fetch:가져오다 wasn't:~이_아니었다 they're:그들은_~이다
+o'clock:~시 clap:손뼉_치다 beak:부리 longer:더_긴 spider:거미 thirsty:목마른 bye:안녕(헤어질_때) yam:참마 cluck:꼬꼬_울다 fetch:가져오다 wasn't:~이_아니었다 they're:그들은_~이다
 celebrate:축하하다 myself:나_자신 exclaimed:외쳤다 cloth:천`
 /** 그림 아닌 자주 쓰는 낱말의 문장(빈칸 고르기 · 문장 안에 그 낱말이 한 번). */
 export const WORD_ISLAND_FREQUENT_SENTENCES: Readonly<Record<string, string>> = {

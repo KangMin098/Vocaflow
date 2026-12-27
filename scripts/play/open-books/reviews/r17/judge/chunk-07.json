@@ -1,0 +1,1725 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "b9ef7bdf-6fb9-4262-a104-174222254081",
+   "title": "The blacksmith's dilemma",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u2 d5 (#855)",
+   "via": "listen",
+   "pagesSha": "54bea81aef1a1a0ce48cca9bff2bfa992ebd9abee923e8d6b52d17024c17926c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "shop",
+      "page": 2
+     },
+     {
+      "word": "sleep",
+      "page": 7
+     },
+     {
+      "word": "night",
+      "page": 7
+     },
+     {
+      "word": "hair",
+      "page": 11
+     },
+     {
+      "word": "water",
+      "page": 11
+     },
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "tears",
+      "page": 6
+     },
+     {
+      "word": "palace",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Ratshipi",
+     "Kgosi Mogale",
+     "Rapule"
+    ]
+   },
+   "nameCandidates": [
+    "African",
+    "Ratshipi",
+    "Kgosi",
+    "Mogale",
+    "Rapule"
+   ],
+   "pressWords": [
+    "advisors",
+    "blacksmith",
+    "bleed",
+    "displeased",
+    "eventually",
+    "headman",
+    "headmen",
+    "honour",
+    "impossible",
+    "mountainous",
+    "servants",
+    "shaved",
+    "strengthen",
+    "task",
+    "wisest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Once upon a time, in a mountainous African village, there lived a famous blacksmith. The villagers called him Ratshipi - the man of iron and steel.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Ratshipi was known by everyone in the village. Villagers went to his shop every morning to watch him work. He seemed to be able to make anything with his iron and steel.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Kgosi Mogale, the village chief, heard about Ratshipi's work. He sent his servants to bring Ratshipi to the palace.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Ratshipi was happy to hear that Kgosi Mogale wanted to see him. \"I will be very happy to work for the chief,\" he said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "So Ratshipi went to the palace. \"Ratshipi, I have heard about your good work,\" said Kgosi Mogale. \"I want you to do a very special task.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"With your iron and steel, I want you to build a man who can walk, cry real tears and bleed real human blood.\" \"Impossible!\" thought Ratshipi. But no one could say no to the king in this village.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Ratshipi could not sleep that night. How was he going to do this impossible task? He was very scared and very worried.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Suddenly, Ratshipi remembered a wise old man Rapule. Perhaps he could help. But where was Rapule? He had disappeared from the village. People said that it was because he had displeased the chief.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "The next morning, Ratshipi did not go to his shop. He went up the mountains to think. While walking there, he saw a man sitting under a tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "It was old Rapule! \"I am so pleased to see you,\" said Ratshipi. \"I have a big problem.\" He told Rapule the whole story. Rapule thought carefully, and then he said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "\"Tell the chief that you will need a thousand buckets full of tears and a thousand African pots full of hair. With the water, you will make blood. With the hair, you will make a fire to strengthen the steel man.\" \"Thank you, thank you!\" Ratshipi said, running back to the palace.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Ratshipi said, \"Kgosi Mogale, to do what you ask, I will need two things. A thousand buckets full of tears; and a thousand African pots filled with hair from the heads of the villagers.\" Kgosi Mogale agreed. He asked his headmen to tell the villagers.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Cries were heard from every corner of the village. Young and old people cried day and night to fill a thousand buckets with tears. Every villager's head was shaved off and thrown into the pots. But the tears and hair of all the villagers were not enough to fill the buckets and pots.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Eventually, Kgosi Mogale gave up and called Ratshipi back to the palace. \"Ratshipi, you are a wise man, the wisest in the village,\" said Kgosi Mogale. \"Will you do me the honour of being my chief headman?\" Ratshipi smiled.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "\"Only if you let Rapule come back to the village,\" he replied. So Ratshipi became chief headman. And he and Rapule were the advisors of Kgosi Mogale.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b9ef7bdf\\14.png"
+    }
+   ]
+  },
+  {
+   "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+   "title": "Little mouse with fur",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u5 d5 (#780)",
+   "via": "listen",
+   "pagesSha": "05f9d8cfa9215a38774827488d0668f13d86b52a644b7779decc63bf68e031fc",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "naughty",
+      "page": 1
+     },
+     {
+      "word": "cake",
+      "page": 5
+     },
+     {
+      "word": "click",
+      "page": 6
+     },
+     {
+      "word": "desk",
+      "page": 7
+     },
+     {
+      "word": "pencil",
+      "page": 7
+     },
+     {
+      "word": "picture",
+      "page": 6
+     },
+     {
+      "word": "table",
+      "page": 2
+     },
+     {
+      "word": "tail",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Zwane"
+   ],
+   "pressWords": [
+    "bark",
+    "behave",
+    "cable",
+    "crack",
+    "even",
+    "fright",
+    "impress",
+    "log",
+    "meow",
+    "mess",
+    "naughtiness",
+    "pressed",
+    "sprung",
+    "squeak",
+    "stumps",
+    "terrified"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T22:16:19.852Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "A naughty little mouse with fur was sitting on the fence, watching the house of the Zwane family. It was thinking about how it would get inside the house to be naughty! We all know that mice are very naughty.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "The naughty little mouse soon found a way inside the house. It climbed on a table and found a computer. It started chewing the cable. Do you see the naughtiness we are talking about? Just think about long teeth biting on the computer cable!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Suddenly, a voice cried, \"Don't bite that cable! The cable is my tail! You are hurting me!\" The naughty little mouse with fur looked around to see who was speaking. It asked, \"Who are you?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "The computer mouse answered, \"I am the computer mouse. I stay here, this is my home.\" The naughty little mouse with fur laughed. \"How can you say you are a mouse? I am a real mouse. You don't look like me.\" \"I will show you how a real mouse behaves,\" said the naughty little mouse with fur.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "It ran to the kitchen and stole a piece of cheese cake. It said, \"Do you know how to eat cake? You don't even have a mouth!\" While cracking with laughter.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The computer mouse pressed itself. Click, a picture of a large cake appeared on the computer screen. The naughty little mouse with fur was impressed.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "It thought for a moment, and then looked around the desk. It saw a pencil. The naughty little mouse with fur picked up the pencil and started chewing it. What a mess! Little pieces of pencil fell all over the desk. The naughty little mouse was pleased with itself. \"Look at what a real mouse can do to wood!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "The computer mouse pressed itself again. Click. \"Look at what I can do to wood,\" it said. Tree stumps and logs appeared on the computer screen. \"Wow,\" said the naughty little mouse with fur. It was even more impressed.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "The naughty little mouse with fur asked the computer mouse, \"Can you dance?\" The naughty little mouse started to dance.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "It was so busy enjoying itself, that it didn't notice the house cat looking up at the table. The cat sprung on the table! \"Today I am going to show you who I am!\" meowed the cat as it reached for the naughty little mouse.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "The naughty little mouse with fur was terrified and started running. \"Help, help!\" it squeaked. The computer mouse pressed itself. Click, a video of a barking dog appeared on the computer screen. \"Woof, woof!\" The cat got a fright. It jumped off the table and ran away. The naughty little mouse with fur was safe.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "The naughty little mouse with fur hugged the computer mouse. \"Thank you, you saved my life!\" it said to the computer mouse. The little mouse with fur was now behaving.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\8291e988\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+   "title": "Aku and her ice cream",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u1 d5 (#880)",
+   "via": "listen",
+   "pagesSha": "5e7df29f371233817fe39b1285ea1ad795e57509efd51078ce3d20f88fab8318",
+   "bundle": {
+    "revision": 3,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bigger",
+      "page": 4
+     },
+     {
+      "word": "biggest",
+      "page": 4
+     },
+     {
+      "word": "greedy",
+      "page": 9
+     },
+     {
+      "word": "cream",
+      "page": 6
+     },
+     {
+      "word": "bicycle",
+      "page": 6
+     },
+     {
+      "word": "horn",
+      "page": 6
+     },
+     {
+      "word": "soup",
+      "page": 1
+     },
+     {
+      "word": "stool",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Aku",
+     "Abena",
+     "Ajua",
+     "Akwasi"
+    ]
+   },
+   "nameCandidates": [
+    "Abena",
+    "Ajua",
+    "Akwasi",
+    "Aku",
+    "Ajiish"
+   ],
+   "pressWords": [
+    "angrily",
+    "disobey",
+    "fufu",
+    "greedy",
+    "happiness",
+    "harder",
+    "mmmm",
+    "pii",
+    "shone",
+    "smallest",
+    "spat",
+    "spoilt",
+    "stool",
+    "unhappy",
+    "wail",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day, mother was cooking. She called, \"Abena, Ajua, Akwasi, Aku, food is ready! Bring your plates!\" Mother gave each of them some fufu. She gave them some soup. Then she gave them some meat. She said to them, \"Go and sit down and eat.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Aku looked at her fufu. She looked at her soup. Then she looked at her meat. She put her plate down angrily and cried. Mother asked, \"Aku, what is wrong with you?\" \"My meat is the smallest,\" Aku cried. \"But you are the youngest,\" mother said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Aku cried harder. She threw herself on the ground. Mother did not want Aku to cry. She called loudly, \"Abena, Ajua, Akwasi, bring your food quickly!\" The children brought their food. \"Now Aku, pick the meat you like,\" mother said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Aku smiled happily. She looked hard at Akwasi's meat and thought, \"Akwasi's meat is big.\" She looked hard at Ajua's meat, and thought, \"Ajua's meat is bigger.\" She looked hard at Abena's meat. Abena's meat was the biggest. She said to mother, \"I want Abena's meat.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "\"Abena, give your meat to Aku and take hers,\" mother said. Abena was unhappy. But she did not want to disobey mother. So she gave her meat to Aku. \"Mmmm, this meat will be sweet,\" Aku said. She sat on a stool and ate happily.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Pii! Pii! It was the ice cream man outside. He rode a big bicycle with a small horn. Aku loved ice cream. \"Abena, get my bag,\" mother said. \"I want to buy ice cream for all of you.\" Abena brought mother's bag.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Four ice creams, please,\" mother said to the ice cream man. She paid and gave each child an ice cream. \"One, two, three, four,\" counted Aku. She looked at her ice cream. It was small. She looked hard at Akwasi's ice cream. It was smaller than hers.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "She looked harder at Ajua's ice cream. It was the smallest of all. She was happy. \"My ice cream is the biggest,\" she thought. \"Wait,\" she thought. \"I must see Abena's ice cream too.\" She moved closer to Abena. Then she opened her mouth wide and cried.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "\"What is the matter, Aku?\" mother asked. \"Abena's ice cream is bigger than mine,\" she cried. Mother said, \"Aku you are a greedy girl!\" Aku cried harder. She threw herself on the ground. Mother was unhappy. She did not want Aku to cry.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Mother said to Abena, \"Please give your ice cream to Aku and take hers.\" Abena was unhappy, but she did not want to disobey mother. She gave the ice cream to Aku. Aku's eyes shone with happiness. She looked at the big ice cream and smiled.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "\"Mmmm, this ice cream looks good,\" said Aku. She opened her mouth wide and took a big bite. \"Ajiish!\" she shouted suddenly and spat out the ice cream. \"What is the matter now?\" mother asked. \"This ice cream is bitter,\" wailed Aku.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Mother took Aku's ice cream and bit into it. She frowned. \"There is something wrong with this. It is spoilt,\" she said. Then mother added, \"Sorry Aku, you cannot have another one. Now do you see that it is bad to be greedy?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\06886f0b\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+   "title": "How Ant Saved Dove",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u5 d5 (#780)",
+   "via": "listen",
+   "pagesSha": "331fb117c33318d694d76de1821fec73ff7dc42de01c16788513fc93322d4e2d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "drink",
+      "page": 2
+     },
+     {
+      "word": "river",
+      "page": 5
+     },
+     {
+      "word": "water",
+      "page": 3
+     },
+     {
+      "word": "summer",
+      "page": 1
+     },
+     {
+      "word": "tree",
+      "page": 22
+     },
+     {
+      "word": "boy",
+      "page": 18
+     },
+     {
+      "word": "foot",
+      "page": 25
+     },
+     {
+      "word": "hot",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Little Ant",
+     "White Dove",
+     "Wise Squirrel"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "dew",
+    "even",
+    "extremely",
+    "flow",
+    "grab",
+    "kill",
+    "ouch",
+    "quench",
+    "relieve",
+    "safety",
+    "sip",
+    "slingshots",
+    "splash",
+    "startled",
+    "sweep",
+    "tiny",
+    "tufts"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "It was a hot summer day in the forest.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Little Ant had not had anything to drink in a long time.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "\"Just one drop of water would quench my thirst,\" said Little Ant.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "But even the dew had dried up. There was no water to be found.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Then Little Ant remembered a river he had heard of once. It flowed with water all year long.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Little Ant asked his friend, Wise Squirrel, how to get to the river. \"You should not go to the river,\" he said. \"It is big and strong. It will sweep you away.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "But Little Ant was extremely thirsty. \"I will die if I don’t drink some water.\" So Wise Squirrel gave him a map to follow, and wished him luck.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Little Ant walked past tufts of grass and over dry branches.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "He walked until he heard water splashing. It was the river! He could hear waves.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Little Ant took a long sip of cool water.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "He was so happy he did not see a wave coming.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Little Ant tried to grab some grass floating past him. But he was swept away by the water.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "\"Help me someone. Help me please!\" he called.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "\"Quick, climb on,\" said White Dove, holding a branch in her beak.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "Ant was relieved to be on dry ground. But the dove flew away before he could say thank you.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "\"I will stay here until I can thank the dove,\" decided Little Ant. \"I will wait until she comes back to drink.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "As he waited, two boys came to the river. They carried slingshots.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "\"There is a big white dove that comes here to drink,\" said one boy. \"We will have it for supper tonight.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\18.png"
+    },
+    {
+     "illustration": 19,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\19.png"
+    },
+    {
+     "illustration": 20,
+     "text": "\"I cannot let the boys kill White Dove,\" thought Little Ant. \"But I am so tiny, what can I do?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\20.png"
+    },
+    {
+     "illustration": 21,
+     "text": "Just then, White Dove flew down from the tree to drink.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\21.png"
+    },
+    {
+     "illustration": 22,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\22.png"
+    },
+    {
+     "illustration": 23,
+     "text": "Little Ant had an idea.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\23.png"
+    },
+    {
+     "illustration": 24,
+     "text": "He jumped onto one boy’s foot. Little Ant bit that boy as hard as he could.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\24.png"
+    },
+    {
+     "illustration": 25,
+     "text": "The boy jumped. \"Ouch!\" he shouted.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\25.png"
+    },
+    {
+     "illustration": 26,
+     "text": "White Dove was startled and flew away to safety.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\26.png"
+    },
+    {
+     "illustration": 27,
+     "text": ".",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\27.png"
+    },
+    {
+     "illustration": 28,
+     "text": "That was how Little Ant thanked White Dove for saving him.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\c9b8751f\\28.png"
+    }
+   ]
+  },
+  {
+   "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+   "title": "Bohlale's adventure",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u1 d5 (#790)",
+   "via": "listen",
+   "pagesSha": "ff312df6d62092b10f95731b96eaf08968575b8b0c82eca788b316cb63643773",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "mountain",
+      "page": 3
+     },
+     {
+      "word": "river",
+      "page": 3
+     },
+     {
+      "word": "tree",
+      "page": 8
+     },
+     {
+      "word": "drink",
+      "page": 5
+     },
+     {
+      "word": "cave",
+      "page": 11
+     },
+     {
+      "word": "map",
+      "page": 5
+     },
+     {
+      "word": "brave",
+      "page": 3
+     },
+     {
+      "word": "climb",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Bohlale",
+     "Gogo"
+    ]
+   },
+   "nameCandidates": [
+    "Bohlale"
+   ],
+   "pressWords": [
+    "able",
+    "bravery",
+    "bravest",
+    "gogo",
+    "goodnight",
+    "guide",
+    "mooooorning",
+    "nor",
+    "oldest",
+    "raft",
+    "scary",
+    "sibling",
+    "sip",
+    "total",
+    "whisper",
+    "without",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Hello, nice to meet you! My name is Bohlale. I am nine years old. How old are you?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "This is my family. I am the youngest and my Gogo is the oldest. I have one brother. He is two years older than me. I also have a sister. She is three years older than my brother. What are the ages of my brother and sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "My siblings are allowed to go to the mountains to collect fruit, and to go to the river. I would love to do those things as well. Everyone always tells me that I am too young, too small, too weak, and not brave enough yet.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "I wish my family would believe in me! Gogo comes into my room. She kisses me and says, \"Goodnight.\" Then she whispers in my ear, \"Always remember that I believe in you.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "I fall asleep. In my dream, I find a message in a bottle. The message is: \"If you want to be brave, follow the map to the highest mountain. There you will find a special drink. One sip of that drink will make you the bravest girl in the world.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I am not as wise as my Gogo. I am not as strong as my brother nor as brave as my sister. But if I find this drink, then I will be able to do anything. Help me to follow the map, count 50 steps straight ahead. 1, 2, 3,",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "47, 48, 49, 50 steps! Oh no, a river! How will I make it to the other side? I think I will give up because I cannot swim. Look at that leaf floating on the water! I have got an idea.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "I can build a raft! Here are five tree branches. How many more branches do I need to build a raft with eleven branches? After building the raft, I can cross the river without swimming. Where will I go next?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "After 100 steps, I think am lost! Where is the mountain? I will never find the way to the highest mountain. I think I have to give up because I am too small.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "The giraffe can see the mountain because it is very tall. If I climb this tree, I will be as tall as a giraffe! I can see how far away the mountain is.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I climb down from the tree. After 200 steps, I am at the foot of the highest mountain. There is a cave, with scary eyes looking at me! I think I will give up because I am afraid.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Look again carefully, those scary eyes are only fireflies. The fireflies could help to guide me through the cave to the top of the mountain.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Here I am at the top of the mountain! How many steps did I walk in total? I can see the special drink of bravery! I am going to drink it now.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "\"Good mooooorning!\" says Gogo. I wake up suddenly! \"Gogo, I had a dream.\" I tell Gogo about the message and my journey. \"I am still not as wise as you. I am still not as strong as my brother nor as brave as my sister.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "Gogo smiles and says, \"Are you telling me that you are not brave enough? How did you get to the highest mountain? How did you walk through the cave? You do not need that special drink, because you ARE brave!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\099fec28\\14.png"
+    }
+   ]
+  },
+  {
+   "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+   "title": "The Adventures of Mboza and her Rooster",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u5 d5 (#870)",
+   "via": "listen",
+   "pagesSha": "86ee9f316bc0a5c2fbed44a44e1dfa9198657ca71e60b53ff42b033e863f3e69",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "rooster",
+      "page": 3
+     },
+     {
+      "word": "mango",
+      "page": 8
+     },
+     {
+      "word": "chase",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 9
+     },
+     {
+      "word": "stick",
+      "page": 7
+     },
+     {
+      "word": "branch",
+      "page": 9
+     },
+     {
+      "word": "rope",
+      "page": 13
+     },
+     {
+      "word": "bush",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Mboza",
+     "Grandma"
+    ]
+   },
+   "nameCandidates": [
+    "Mboza",
+    "Kho",
+    "Shiih",
+    "Tiing"
+   ],
+   "pressWords": [
+    "aaagh",
+    "chuckled",
+    "consider",
+    "crafty",
+    "dive",
+    "eagerly",
+    "headscarves",
+    "leapt",
+    "ouch",
+    "outsmarting",
+    "scarves",
+    "shiiih",
+    "slaughter",
+    "thorny",
+    "warmly",
+    "whatever",
+    "wouldn't"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Mboza’s school holidays had begun. She traveled with her family to her grandma’s village. Mboza was quite excited about the trip. During each visit, her grandma would give her a special gift. She wondered what gift her grandma would give her this time!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Mboza’s grandma was at the bus station to receive them. She welcomed them warmly. \"Grandma, what gift are you giving me this time?\" Mboza asked eagerly. Her grandma chuckled and said, \"Be patient, Mboza. Wait until we get home.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "When they got home her grandma smiled and said, \"This time, I’ve not prepared a gift for you myself. You’ll have to get it on your own. See that rooster?\" She pointed to a large, colourful rooster.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "\"Mboza, if you catch it, it’s yours!\" Grandma said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "So, Mboza started to chase the rooster. She dived this way and that way, but the rooster kept outsmarting her. Mboza fell down with a CRASH!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Everyone laughed at Mboza. Now, the rooster ran around even faster!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Mboza got up. She wouldn't give up the chase! Next, the rooster ran straight into a thorny bush. Mboza found a long stick. \"Kho! Kho! Kho!\" cried the rooster as it buried into the bush. \"Shiiih! Shiih! Shiiih!\"called Mboza. \"Here, little rooster! Come out!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "\"Clever rooster, come out. I’ll get you!\" The rooster saw that Mboza had a stick. It came out of the bush and flew up a mango tree!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Mboza decided to climb up the mango tree. \"Kho! Kho! Kho!\" cried the rooster. Tiing Tiing! Mangoes fell on Mboza’s head, as the rooster shook the branches. \"Aaagh! My head! OUCH!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "The tree was too high for Mboza to climb. And she was afraid of the mangoes hitting her on the head! \"Kho! Kho! Kho!\" called the rooster happily. It knew it was safe now. Mboza looked up and wondered, How am I going to get that crafty rooster?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "She thought of another plan. I’ll get two headscarves and then climb the tree, she told herself. Mboza grabbed two of grandma's scarves.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Mboza tied the two scarves together and used them to climb the mango tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "\"Kho! Kho! Kho!\" cried the rooster. Mboza threw the scarf-rope towards the rooster. Now, the rooster was frightened.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "\"Kho! Kho! Kho!\" cried the rooster. It leapt off the branch, down towards the ground. But, Mboza wouldn't lose him now! She jumped and caught the rooster.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "\"Grandma!\" called Mboza happily. \"I’ve caught the rooster at last! What should I do with it now?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "\"How wonderful! We could slaughter and eat it,\" suggested Grandma. Mboza considered. \"Let’s not slaughter it today,\" she said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "\"I want to give the rooster another chance to run away,\" Mboza explained. \"That way, I can chase him again tomorrow!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "The family laughed. \"Whatever you say, my dear,\" Grandma said. \"After all, the rooster is your special gift!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\88c8a947\\17.png"
+    }
+   ]
+  },
+  {
+   "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+   "title": "A Book for Puchku",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "book",
+      "page": 5
+     },
+     {
+      "word": "read",
+      "page": 5
+     },
+     {
+      "word": "library",
+      "page": 8
+     },
+     {
+      "word": "school",
+      "page": 5
+     },
+     {
+      "word": "bed",
+      "page": 5
+     },
+     {
+      "word": "bus",
+      "page": 2
+     },
+     {
+      "word": "food",
+      "page": 1
+     },
+     {
+      "word": "help",
+      "page": 14
+     }
+    ],
+    "names": [
+     "Puchku",
+     "Boltu",
+     "Dodla"
+    ]
+   },
+   "nameCandidates": [
+    "Puchku",
+    "Boltu",
+    "Dodla"
+   ],
+   "pressWords": [
+    "ahhhhhhhh",
+    "bookshelf",
+    "cartoon",
+    "chapter",
+    "delight",
+    "helpful",
+    "hiss",
+    "librarian",
+    "nods",
+    "rasgulla",
+    "sari",
+    "shelves",
+    "shh",
+    "sunny",
+    "though",
+    "wail",
+    "whisper",
+    "whoosh"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "\"Puchku! Have a bath!\" \"Puchku! Eat your food!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"Puchku! Go to class!\" \"Puchku! Get on the bus!\" \"Puchku! Do your homework!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "\"Where is Puchku?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Puchku is busy. She has a book to read. Puchku reads all the time — at home, in school, in the park, in bed. Page after page, book after book, one by one, she has read them all.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Why are you always reading Puchku?\" asks Boltu. \"Come, watch a cartoon instead!\" says Dodla.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Books are so much more fun!\" says Puchku. \"Look! You see a circle? And this straight line? Push it in, pull that out, and it becomes a letter. Line up the letters, and you have a word! Words can be wise, words can be funny, words can be sad and words can be sunny. When you put words together, they make sentences. And sentences become stories. Read it and WHOOSH! You are in another world! \"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "But today, Puchku is in a fix. She has run out of books to read! All the books that she could reach in the library, she’s read from Chapter One to The End.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "\"What will I do? No more books to read!\" wails Puchku.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Wait! What’s that over there? Puchku looks up and sees not one, not two, but three more shelves, FULL of books. \"More books!\" Puchku whispers in delight.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "There is still one problem though. She is too short. And the bookshelf is too tall. How can Puchku get up there?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Maybe she can use a washing line? Or Ma’s sari to climb? How about the chairs and tables in the room?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "It would really be helpful, thinks Puchku, to have a giraffe at hand. Even a monkey. Or both!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Puchku has a plan. She calls Boltu and Dodla for help. As quiet as they can, they climb on top of each other. \"Boltu, you’re heavy!\" Dodla complains. \"Told you not to eat that last rasgulla.\" \"It’s not me,\" Boltu hisses. \"It’s Puchku!\" \"Shh! Almost there,\" says Puchku. Just then, it all goes wrong.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "AHHHHHHHH!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "\"What is happening here?\" It is the Very Tall Librarian! She puts Puchku down. Boltu and Dodla run away! Puchku looks up sadly at the book she almost had in her hand. \"Can I help?\" asks the Very Tall Librarian.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "\"I was trying to climb the bookshelf. I have run out of books to read,\" says Puchku, sadly. \"Why didn’t you say so?\" says the Very Tall Librarian. \"As long as I am around, you do not have to climb a bookshelf. May I pick you up?\" Puchku nods.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "\"I will take this, and this, and this one too!\" says Puchku happily. \"Thank you!\" \"Take this one too,\" says the Very Tall Librarian. \"When I was small, I loved this book.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "\"You were small once?\" Puchku asks. \"Oh yes, even smaller than you,\" says the Very Tall Librarian. \"But then I grew, and so will you. Until then, all you need to do is ask for a book and I will be here to give it to you.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\18.png"
+    },
+    {
+     "illustration": 19,
+     "text": "Because Puchku has a new book.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\99a29068\\19.png"
+    }
+   ]
+  },
+  {
+   "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+   "title": "Goodnight, Tinku!",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u5 d5 (#780)",
+   "via": "listen",
+   "pagesSha": "b98d22b3a86fc790c39dff65d7ac77407e6f969eec0b2e3f9b789d87140acc18",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "night",
+      "page": 1
+     },
+     {
+      "word": "moon",
+      "page": 3
+     },
+     {
+      "word": "friend",
+      "page": 4
+     },
+     {
+      "word": "dark",
+      "page": 4
+     },
+     {
+      "word": "sleep",
+      "page": 2
+     },
+     {
+      "word": "owl",
+      "page": 7
+     },
+     {
+      "word": "fox",
+      "page": 6
+     },
+     {
+      "word": "firefly",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Tinku",
+     "Mangu"
+    ]
+   },
+   "nameCandidates": [
+    "Mangu",
+    "Tinku",
+    "Snuggling"
+   ],
+   "pressWords": [
+    "asleep",
+    "calm",
+    "chirp",
+    "chirrrrrp",
+    "except",
+    "few",
+    "lonely",
+    "moonlit",
+    "murmured",
+    "nocturnal",
+    "reply",
+    "rest",
+    "shone",
+    "stroll",
+    "tiny",
+    "toss",
+    "tummy",
+    "upside",
+    "yawned"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "It was a bright moonlit night. All the animals in Mangu's farm were sleeping. Except Tinku!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "“I am not sleepy, Ma,” murmured Tinku. But Ma did not hear him. She was fast asleep. He turned left, and he turned right. He lay on his tummy, and rolled on his back. But he could not sleep!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "So he set off into the night to see what he could find. Up in the sky, Tinku saw the moon, white and round, smiling down at him. He felt very happy. ‘Night is beautiful,’ thought Tinku.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Far away on the top of a tree, there were some tiny lights. One spot of light flew down! “I’m a firefly,” said the spot of light. “I glow in the dark!” “Will you be my friend?” asked Tinku. “Yes, I will!” said the firefly.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Something flew by and hung upside down on a tree. “What is your name, bird?” asked Tinku. “I am not a bird, I am a bat. I can see during the night!” said the bat. “Will you be my friend?” asked Tinku. “Yes, I will!” said the bat.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "A few leaves moved in the bushes. Someone was hiding! “Who are you?” asked Tinku. “I am a fox,” said the fox. “I go strolling out at night.” “Will you be my friend?” asked Tinku. “Yes, I will!” said the fox.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Two shiny eyes looked at him from a tree. “Who are you?” asked Tinku. “I’m an owl,” said the owl. “I hunt for food during the night.” “Will you be my friend?” asked Tinku. “Yes, I will!” said the owl.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“CHIRRRRRP! CHIRRRRRP!” “Who is here?” Tinku asked. “I’m a cricket,” said the cricket. “I chirp when it is dark.” “Will you be my friend?” asked Tinku. “Yes, I will!” said the cricket.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Tinku and his friends jumped and tossed and rolled until Tinku yawned. “I am sleepy. I have to go home now,” said Tinku. He was happy that he had many new friends. Snuggling close to Ma, he said, “Night is not a lonely place, Ma. Night is full of wonderful beings.” “Yes!” replied Ma. “Your new friends are nocturnal, just like wild dogs.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“Nocturnal animals eat, play and work at night. They rest during the day. You must sleep now. Sleep will give you energy to play with your day-time friends tomorrow. Good night, little one!” she said, hugging him tight.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "The bright round moon shone all night long, spreading her calm light all around. And Tinku slept all through the night!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\25a1a127\\10.png"
+    }
+   ]
+  },
+  {
+   "bookId": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+   "title": "A Tiny Seed",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u5 d5 (#810)",
+   "via": "listen",
+   "pagesSha": "6747e09d7e386185183b1454f4d6f01433e55c2601959f50fee517c385195628",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [
+     13
+    ],
+    "premeetWords": [
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "girl",
+      "page": 1
+     },
+     {
+      "word": "garden",
+      "page": 2
+     },
+     {
+      "word": "school",
+      "page": 4
+     },
+     {
+      "word": "trees",
+      "page": 6
+     },
+     {
+      "word": "seeds",
+      "page": 2
+     },
+     {
+      "word": "family",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Wangari"
+    ]
+   },
+   "nameCandidates": [
+    "Kenya",
+    "Africa",
+    "Wangari",
+    "America",
+    "American",
+    "Kenyan",
+    "African",
+    "Nobel",
+    "Dunlop"
+   ],
+   "pressWords": [
+    "audiobook",
+    "dash",
+    "excited",
+    "flow",
+    "million",
+    "mount",
+    "narrow",
+    "persuade",
+    "powerful",
+    "prize",
+    "published",
+    "realized",
+    "slope",
+    "soil",
+    "spade",
+    "storybook",
+    "stretch",
+    "sunset",
+    "tiny",
+    "volunteer"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "In a village on the slopes of Mount Kenya in East Africa, a little girl worked in the fields with her mother. Her name was Wangari.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Wangari loved being outside. In her family’s food garden she broke up the soil with her spade. She pressed tiny seeds into the warm earth.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Her favorite time of day was just after sunset. When it got too dark to see the plants, Wangari knew it was time to go home. She would follow the narrow paths through the fields, crossing rivers as she went.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Wangari was a clever child and couldn’t wait to go to school. But her mother and father wanted her to stay and help them at home. When she was seven years old, her big brother persuaded her parents to let her go to school.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "She liked to learn! Wangari learnt more and more with every book she read. She did so well at school that she was invited to study in the United States of America. Wangari was excited! She wanted to know more about the world.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "At the American university Wangari learnt many new things. She studied plants and how they grow. And she remembered how she grew: playing games with her brothers in the shade of the trees in the beautiful Kenyan forests.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "The more she learnt, the more she realized that she loved the people of Kenya. She wanted them to be happy and free. The more she learnt, the more she remembered her African home.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "When she had finished her studies, she returned to Kenya. But her country had changed. Huge farms stretched across the land. Women had no wood to make cooking fires. The people were poor and the children were hungry.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Wangari knew what to do. She taught the women how to plant trees from seeds. The women sold the trees and used the money to look after their families. The women were very happy. Wangari had helped them to feel powerful and strong.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "As time passed, the new trees grew into forests, and the rivers started flowing again. Wangari’s message spread across Africa. Today, millions of trees have grown from Wangari’s seeds.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Wangari had worked hard. People all over the world took notice, and gave her a famous prize. It is called the Nobel Peace Prize, and she was the first African woman ever to receive it.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Wangari passed away in 2011, but we can think of her every time we see a beautiful tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Many thanks to the volunteers and staff from Book Dash who created and published this storybook and to the Dunlop team for the audiobook recording.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ada1c8d2\\13.png"
+    }
+   ]
+  },
+  {
+   "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+   "title": "Anansi and Vulture",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u4 d5 (#865)",
+   "via": "listen",
+   "pagesSha": "30ee2c579ba698f1ac6e967e68b9d1d1bad06ed6cf2d442c8cdd256b857e196d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "basket",
+      "page": 3
+     },
+     {
+      "word": "money",
+      "page": 3
+     },
+     {
+      "word": "thief",
+      "page": 11
+     },
+     {
+      "word": "hole",
+      "page": 6
+     },
+     {
+      "word": "farm",
+      "page": 1
+     },
+     {
+      "word": "market",
+      "page": 3
+     },
+     {
+      "word": "clever",
+      "page": 2
+     },
+     {
+      "word": "vegetables",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Anansi",
+     "Rabbit",
+     "Vulture"
+    ]
+   },
+   "nameCandidates": [
+    "Anansi"
+   ],
+   "pressWords": [
+    "claim",
+    "decision",
+    "downpour",
+    "drizzle",
+    "eventually",
+    "furious",
+    "generously",
+    "heavily",
+    "homeless",
+    "jealous",
+    "judgement",
+    "least",
+    "maize",
+    "owner",
+    "peaceful",
+    "precious",
+    "summon",
+    "theft",
+    "unguarded",
+    "unhappy"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Anansi the Spider, and Rabbit were friends. They lived in a peaceful village in the mountains. Rabbit owned a big farm with lots of vegetables and fruit. Even though Rabbit shared generously with his friend, Anansi was unhappy and jealous.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "So Anansi thought of a clever plan to take over Rabbit's farm. Soon Rabbit was left poor and homeless. Anansi was the proud owner of all Rabbit's land, vegetables, and fruit.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Anansi went to the market to sell his fruit and vegetables. He made so much money that he filled a big basket with it! With some of the money, he bought maize for his family, and put it on top of the money in the basket.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Anansi happily headed home with his basket on his head, singing. He was thinking about all the things he was going to buy with his money.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "On the way, it started to drizzle. Soon the drizzle turned into a heavy downpour. Anansi the Spider left his basket on the side of the road to shelter under a tree. But from there he kept a close watch on his precious basket.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "It started to rain even more heavily, and Anansi was getting cold and wet. So he ran into a hole. \"I will stay in this hole until the rain stops,\" said Anansi to himself. \"At least my money is protected by the maize I put on top of it.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "A little while later, Vulture was flying around and spotted the basket on the side of the road. He saw that there was money and maize in the basket. So he covered the basket with his wings and waited for the rain to stop.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Anansi saw Vulture sitting on his basket. \"Oh thank you, my friend, for protecting my basket,\" he said to the Vulture. \"Excuse me, Anansi, did I hear you right?\" asked Vulture. \"Your basket? This basket is mine! I found it here on the road side!\" Anansi could not believe his ears! \"It's mine, I tell you!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Furious, Anansi reported the theft to the chief. But Vulture said to the chief and his elders, \"How could anyone leave a basket full of money and maize unguarded on the road?\" \"But I was watching my basket. It's my money and my maize!\" said Anansi. \"I was looking after the basket when you came and said it was yours!\" replied Vulture.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "When the chief and his elders had listened carefully to both sides, they sent Anansi and Vulture away. They discussed the story for a long time. Eventually they reached a decision.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "They summoned Anansi and the Vulture again. \"We believe Vulture's story,\" they said. \"He is not the thief. You were trying to claim something that was not yours.\" Anansi could not believe his ears! He burst into tears.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "The news soon spread that the judgement had gone against Anansi. As he walked away, he heard Rabbit laughing and laughing. Rabbit went back to his farm and grew fruit and vegetables. But Anansi was poor again, with no friends.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\40a33d8e\\11.png"
+    }
+   ]
+  }
+ ]
+}

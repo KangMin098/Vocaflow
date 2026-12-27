@@ -1,0 +1,158 @@
+{
+ "made": "2026-12-27",
+ "writer": "claude-opus-5-5",
+ "review": "Claude 검수(claude-*.json · claude2/3 고침 뒤 · claude4-final) · U18 물음 보기는 검수 지적대로 콘텐츠 세션이 고침(카드 확인)",
+ "count": 30,
+ "passed": [
+  {
+   "id": "unit-fit4-i4-l16-u1",
+   "unit": "i4-l16-u1",
+   "file": "stories-isl4-A.json"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u2",
+   "unit": "i4-l16-u2",
+   "file": "stories-isl4-A.json"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u3",
+   "unit": "i4-l16-u3",
+   "file": "stories-isl4-A.json"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u4",
+   "unit": "i4-l16-u4",
+   "file": "stories-isl4-A.json"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u5",
+   "unit": "i4-l16-u5",
+   "file": "stories-isl4-A.json"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u6",
+   "unit": "i4-l16-u6",
+   "file": "stories-isl4-A.json"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u1",
+   "unit": "i4-l17-u1",
+   "file": "stories-isl4-B.json"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u2",
+   "unit": "i4-l17-u2",
+   "file": "stories-isl4-B.json"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u3",
+   "unit": "i4-l17-u3",
+   "file": "stories-isl4-B.json"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u4",
+   "unit": "i4-l17-u4",
+   "file": "stories-isl4-B.json"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u5",
+   "unit": "i4-l17-u5",
+   "file": "stories-isl4-B.json"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u6",
+   "unit": "i4-l17-u6",
+   "file": "stories-isl4-B.json"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u1",
+   "unit": "i4-l18-u1",
+   "file": "stories-isl4-C.json"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u2",
+   "unit": "i4-l18-u2",
+   "file": "stories-isl4-C.json"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u3",
+   "unit": "i4-l18-u3",
+   "file": "stories-isl4-C.json"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u4",
+   "unit": "i4-l18-u4",
+   "file": "stories-isl4-C.json"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u5",
+   "unit": "i4-l18-u5",
+   "file": "stories-isl4-C.json"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u1",
+   "unit": "i4-l19-u1",
+   "file": "stories-isl4-D.json"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u2",
+   "unit": "i4-l19-u2",
+   "file": "stories-isl4-D.json"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u3",
+   "unit": "i4-l19-u3",
+   "file": "stories-isl4-D.json"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u4",
+   "unit": "i4-l19-u4",
+   "file": "stories-isl4-D.json"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u5",
+   "unit": "i4-l19-u5",
+   "file": "stories-isl4-D.json"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u6",
+   "unit": "i4-l19-u6",
+   "file": "stories-isl4-D.json"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u1",
+   "unit": "i4-l20-u1",
+   "file": "stories-isl4-E.json"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u3",
+   "unit": "i4-l20-u3",
+   "file": "stories-isl4-E.json"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u4",
+   "unit": "i4-l20-u4",
+   "file": "stories-isl4-E.json"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u5",
+   "unit": "i4-l20-u5",
+   "file": "stories-isl4-E.json"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u6",
+   "unit": "i4-l20-u6",
+   "file": "stories-isl4-E.json"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u6",
+   "unit": "i4-l18-u6",
+   "file": "stories-isl4-final.json"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u2",
+   "unit": "i4-l20-u2",
+   "file": "stories-isl4-final.json"
+  }
+ ]
+}

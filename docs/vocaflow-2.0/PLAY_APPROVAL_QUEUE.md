@@ -365,3 +365,25 @@
 - 범위 밖: 그 뒤 섬 4~6 올림이 남긴 조각 21행(word 6 · sentence 7 · story 8 · 약 18 MB)은 승인 범위가 아니어서 두었다 — 지우려면 따로 승인.
 - #15 기록: `scripts/play/bundle/dev-channel/m7-15-record-migration.sql` sha256 `8e01126ab2b316ad8e5ed487f1739245c68b82a98caf88aa360960629988e72d` — schema_migrations 에 한 줄(이미 적용된 마이그레이션). 복구: 그 한 줄 지우기(삭제라 따로 승인).
 - 적용 결과(2026-12-27): 조각 phonics 0 남음 · 전체 21 남음 · 꾸러미 published 그대로 · schema_migrations `20261221100000 play_method_alignment` 한 줄.
+
+## 18. M7 #1 승급 도움 — play_assessment_receipts 칸 셋 · play_expansion_write 바꾸기 (56차 · 2026-12-28 · 상시 승인)
+
+- 까닭: 사용자 결정(M7 1) — 두 번 못 넘으면 도움 화면 한 번, 그 뒤 「도움 받음」 4점 통과.
+- SQL: `supabase/migrations/20261228090000_play_promotion_support.sql` sha256 `7dda332fe426301ef23efb4a33f9762042d6dc03320b52b4d48860bc695916b2` — 칸 더하기(assisted · support_answers · support_completed_at, 기본값) · 검사 제약 하나 · 함수 바꾸기(새 작업 assessment_support · 셋째 시도부터 도움 끝 확인 · assisted 적기).
+- 영향: 기존 행은 기본값(assisted=false · 도움 빈 칸). 다른 작업(favorite · praise · level · placement)은 같은 글. 지우는 것 없음.
+- 복구: `_rollback_20261228090000_play_promotion_support.sql` sha256 `dfb4d2fa403495a2fcd91a8138fa688112ac1e73bd2d08c6ec622bb269e2dc37` — ① 함수를 바꾸기 전 정의로(바꾸기). ② 칸 지우기는 DROP 이라 따로 승인(주석).
+
+## 19. 섬 4~6 유닛 이야기 90편 — 소리 없이 개발 혼자 읽기 (56차 · 2026-12-28 · 상시 승인)
+
+- 무엇: `play_book_bundles` 책마다 새 revision(draft) 1행 넣기(solo_read 층 · bands = 그 섬 구간 · usage_judges AI 한 번) → `setDevRelease(release)` 로 그 행의 elements 에 release 'dev' · dev_gates ['solo_read'] 고치기. 대상 = `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json` 90권만. 지우기 0 · 운영 0.
+- 도구: `scripts/play/open-books/solo-unit-stories-r56.mts`(sha256 `823b17485b53422402e0f0b5fd4f83945299ad70af67c63936e708bc73aadd73`) · 계획 sha `3c62f80202b0dcd0757867b938d95c3e96c62e2229bf0820849d003fed4f3dba`(마른 실행: 90 통과 · 섬 4 30 · 5 30 · 6 30) · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`(앞선 혼자 읽기 층과 같은 관리자).
+- 되돌리기: 책마다 `setDevRelease(<새 행 id>, <sha>, 'unrelease')` — 개발 책장에서 빠진다. 앞 revision 은 그대로 남는다(새 행을 지우는 것은 이 승인 밖). 백업 `scripts/play/open-books/reviews/r56/solo-unit-backup.json`(책 id · 앞 revision · 앞 sha).
+- 결과: (적용 뒤 아래에 적는다)
+- 결과(2026-12-28 적용): saved 90 · released 90 · 거절 0 · 계획 sha 같음. DB 확인 — 섬 4 30/30 · 5 30/30 · 6 30/30 이 release 'dev' + dev_gates ['solo_read'] · bands 3-4 / 5-6 · 다른 발행 표시 0. 백업 파일 `reviews/r56/solo-unit-backup.json`.
+
+## 20. 개발 아이 자리 되돌림(56차 · 12-28 · 상시 승인 · 행 넣기만)
+
+- 까닭: 55차 걷기 때 개발 아이 eae65f0b… 를 story-level-1(755)에 둔 채 끝났다(12-27 19:06Z). 처음 자리 letter-level-1(155)로 되돌린다.
+- SQL(§15 표의 되돌림 행 그대로): `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','letter-level-1','guardian',155);` · sha256 `b5db10f73c394ec85916ff99cc929a2cc648c19d7224d3f57c5defb3122c0e03`
+- 복구: story-level-1 755 행을 같은 꼴로 하나 더 넣는다(§15 표). 행은 지우지 않는다.
+- 결과: 적용 1행 — letter-level-1 · 155 · 2026-12-27 21:40:16Z(가장 최근 배정). 끝.

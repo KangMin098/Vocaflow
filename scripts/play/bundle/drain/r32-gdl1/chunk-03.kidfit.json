@@ -1,0 +1,17 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-kid-fit-r32",
+ "at": "2026-12-28T00:00:00Z",
+ "kind": "ai_review",
+ "items": [
+  { "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a", "title": "Sani and Suri", "verdict": "kids", "why": "잃어버린 고양이를 찾는 반복 그림책, 다시 만나는 따뜻한 결말." },
+  { "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7", "title": "Wild Cat! Wild Cat!", "verdict": "kids", "why": "여러 야생 고양이의 생김새를 소개하는 쉬운 반복 지식 그림책." },
+  { "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246", "title": "Poki Pig", "verdict": "kids", "why": "돼지가 학교에 따라간 소동, 가벼운 꾸중과 소란뿐인 유쾌한 이야기." },
+  { "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790", "title": "The Rooster and the Sun", "verdict": "kids", "why": "수탉과 해의 하루를 문답으로 보여 주는 잔잔한 그림책." },
+  { "bookId": "dbcec802-1462-4b78-b07e-1da596089820", "title": "The Three Little Kittens", "verdict": "kids", "why": "무서운 줄 알았던 개가 친구가 되는 짧은 추격 이야기, 위협 없음." },
+  { "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94", "title": "Chunu and Munu Read", "verdict": "kids", "why": "도서관에서 함께 책을 읽는 즐거움을 그린 그림책(첫 쪽만 빈 쪽)." },
+  { "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604", "title": "Naughty Millipede", "verdict": "kids", "why": "장난꾸러기 노래기가 닭에게 쫓기다 피하는 가벼운 이야기, 다치는 장면 없음." },
+  { "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a", "title": "The Observant Little Snake", "verdict": "kids", "why": "꼬마 뱀이 친구 동물들을 관찰하고 집으로 돌아가는 다정한 이야기." },
+  { "bookId": "f7f2ea63-7e9f-43eb-8a70-ee319d812be3", "title": "Spider, Spider", "verdict": "kids", "why": "거미가 자기를 소개하는 쉬운 지식 그림책, 벌레 잡기 언급 외 겁주는 내용 없음." }
+ ]
+}

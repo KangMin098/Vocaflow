@@ -1,0 +1,651 @@
+{
+ "tool": "@huggingface/transformers 3.7.5 (Whisper ONNX)",
+ "model": "onnx-community/whisper-small.en",
+ "device": "cpu",
+ "items": [
+  {
+   "id": "0a1e221892e59a653c9bf5bcc5edc3ed9e187720f66aa19fd98d720ceac39633",
+   "text": "How many cats?"
+  },
+  {
+   "id": "792286e0690d11250204ea4f483cfcfb10ebe22484462a4ea279b61ded164c79",
+   "text": "How many cats?"
+  },
+  {
+   "id": "6c64abbd0a2bcceb8329d084e65f90f8851f1c5c1953980fba619037f783aefb",
+   "text": "No cats here!"
+  },
+  {
+   "id": "b43bc808bc6d8e2246e282cb5bc2cc4e9431bfb327f1b754353eb6207e1a75cb",
+   "text": "No cats here!"
+  },
+  {
+   "id": "fc28ca77adcd486ca633ff2841a384e0ff1133b8f46b37015cf729d4761688ee",
+   "text": "A black cat is eating red meat."
+  },
+  {
+   "id": "b1dd3d1b51db1547a770f8ab3b03441a4af2ebdcf9ad402108b51c7bac457856",
+   "text": "A black cat is eating red meat."
+  },
+  {
+   "id": "37ad19067258d3f44d87cc37ed85f5a62a92158be4d01940fb668f7c55750a03",
+   "text": "Two, two cats."
+  },
+  {
+   "id": "c13b991264c57dc4c35be9a0e240304728825d25e890bfc8da1495ee4af0db17",
+   "text": "A white cat and a gray cat are sleeping."
+  },
+  {
+   "id": "0c295f1103b37144c0a3b8c18587c7d6e9b0f12301a05bcd6af9436314bcf859",
+   "text": "Three cats are playing in the kitchen."
+  },
+  {
+   "id": "51ff2aef761cc7b45517068cc625f87d3fa0399552d8b30e03480292018cd4f0",
+   "text": "Three cats are playing in the kitchen."
+  },
+  {
+   "id": "1c583d3465a7578fe477cb52d35cb91d7c1f252dd78c2dfa1827456852a6f151",
+   "text": "Four cats are Paul's friends."
+  },
+  {
+   "id": "4c069eb3351e9cad6258bb8748b504addff535f857cbaf42bf746cb7ae5ee8a7",
+   "text": "Five. Five cats."
+  },
+  {
+   "id": "7db252f18abf05f9c60bac78787a7069eab926aff817b981e22c1c8ecc0bbd49",
+   "text": "Five cats chase the dog."
+  },
+  {
+   "id": "032e3737bdf472e90c8762d5b360fbb9b250e22400bdccd4f7dcebf9bbb77238",
+   "text": "Five cats chase the dog."
+  },
+  {
+   "id": "6eb8142de75dc6f025ad0944ac1d2adbb47fc580e877f515df41b73679084d4b",
+   "text": "Six cats waiting for the dog."
+  },
+  {
+   "id": "97f5d7ac2b3a3599d4bb56e1fa54fcb90d749aa81303415509511f548dbb28ea",
+   "text": "Seven cats playing in the compound."
+  },
+  {
+   "id": "6b7f040e3d2e2caf965f12d8e42bae9867de7f5a156a3e8d6b4a541ec198375f",
+   "text": "Eight. Eight cats."
+  },
+  {
+   "id": "d002effd3c4903575d6be2d6a3c331742f5dbe646cea4be8da3812e128b379d1",
+   "text": "eight cats and one dog."
+  },
+  {
+   "id": "c1b2f7c249ef52734f297389d9f46d24c0c3d23ebedf2688e5a9859a4540b1ec",
+   "text": "A kitten is stuck in a tree."
+  },
+  {
+   "id": "b1d533cc6ef6453c01ba0abab24614127d085996e37824645101956f3d201bd3",
+   "text": "I will rescue you."
+  },
+  {
+   "id": "19bef4df2db81fee1192ddc6f591a5160fdc6a7fc08c3477fb9fd0c8c9205ad0",
+   "text": "I will rescue you!"
+  },
+  {
+   "id": "6ed98a918d0b8412b7bf6720a350c0d88084fb4ffb0e232e60343f4991bbfc95",
+   "text": "says Paul."
+  },
+  {
+   "id": "3601b9d3746d2c1c31111ca2a65c65850fa2c4088b3781468ccc74020d1e426f",
+   "text": "Mama, can we keep him?"
+  },
+  {
+   "id": "f20d3d13c40efd6e61868388212af54ac309c65cade18f0eb7b45ef98d7f9f8a",
+   "text": "Mama, can we keep him?"
+  },
+  {
+   "id": "849669e57e52459be333b71e133a42a564eed628f164dfba7f42a6c39499cc51",
+   "text": "Nine. Nine cats."
+  },
+  {
+   "id": "a99925d059e51c5ba55210b7e03e0087c1ca601e080018075374a5b5a4d847cd",
+   "text": "That is too many cats!"
+  },
+  {
+   "id": "961d2dc9973c0136d5356ff659319d04d5663563e94242c989de77613c4af697",
+   "text": "says Mama."
+  },
+  {
+   "id": "19ed6bdff124690b2702c95409b46ab7b6d92d22bfb4a8107854dca7a1cc6fc7",
+   "text": "Cat on a triangle roof."
+  },
+  {
+   "id": "01d9b9fdfe137808b33a89c78f0bdaf62573cea223f0e5fffe7e266f12b903e6",
+   "text": "Cat on a triangle roof."
+  },
+  {
+   "id": "95aed4baa23e1de8bad92b0603a348283243f6c124d2faec61bdd24b9c85ccfe",
+   "text": "cat in a rectangle window."
+  },
+  {
+   "id": "2cd3899232197482428c435ccecfbfdda225fd391808d5bf40c4f063644ebfde",
+   "text": "Cat with a rhombus kite."
+  },
+  {
+   "id": "9d7f5e73183e23e134d173f7226daf45014e4157d23b67bf72aebbcce927b377",
+   "text": "cat with a rhombus kite."
+  },
+  {
+   "id": "7e45e6d838d4b868a2bc7c63a68412babecf8abfd0a81b945dae6b7621a4d57d",
+   "text": "cat on a square board."
+  },
+  {
+   "id": "b6bdcfc5276a76603384fa8015457e5aadc1f12356c186acafd721627755cf40",
+   "text": "Cat on a circle mat."
+  },
+  {
+   "id": "c9d3b7dbfc49a14a15885516d6328a8876a53c94bf8bf263f682222ed59ca675",
+   "text": "Cat in an oval mirror."
+  },
+  {
+   "id": "7cee4a9017cc8a4de11e1bf586ec42abfe614c1f96c349259944db761afe4dcf",
+   "text": "slurp, and ice cream cone for a S-U-N-N-Y cat."
+  },
+  {
+   "id": "05759e68f8e5913333530c83d2580b246a71322443a3a07a78badb7c6e1f1061",
+   "text": "cat near a hexagon honeycomb."
+  },
+  {
+   "id": "341b241b6e32148db8733d1e3d650e488f2f203effc58d9ea89cb691946d6c4a",
+   "text": "Cat on a crescent moon."
+  },
+  {
+   "id": "8fe64496f16040739bfcbf10d7b8d55e859c4dd9616191be8eb7480aac925e65",
+   "text": "Crunch."
+  },
+  {
+   "id": "1e0ce12a0c08753b2207408263ceca9515dd8ea3fbef7a7651831b30b850651a",
+   "text": "Square 3."
+  },
+  {
+   "id": "ab6f4c7a4b1084dcc0476aa41e8e1555975ac5515b9af7a833578df48489da2e",
+   "text": "Oval 5"
+  },
+  {
+   "id": "b9900be9f7a5fe7b5b57684804dc6e1fbbd46f244dd3be1e883a8a43229ad4f6",
+   "text": "Circle."
+  },
+  {
+   "id": "fc21bab1827f7d422531ce59cfa731aa0a6f61076f6a19db10f70e143065c258",
+   "text": "Cylinder 3"
+  },
+  {
+   "id": "ae3f04b7d7ec6f7d4279364e68660c46681715d3fccc58e99f6eeef871e20465",
+   "text": "Cone 4"
+  },
+  {
+   "id": "40e633abe5d986c04ef1d5403e8b8ed000e628452457ca0e62ef53f86d065e28",
+   "text": "CUBE"
+  },
+  {
+   "id": "3055de0a248beef0d454be9d2736756ab24b77d831f537a360b29949addfa873",
+   "text": "Pyramid 5."
+  },
+  {
+   "id": "559294c38e3c6d68d6c3779af20f4b553d6cd3a786fdf8a0e4af0592d5bebd70",
+   "text": "Como Ma'am is showing 1A dance steps for Wednesday's class play."
+  },
+  {
+   "id": "9461292c2e822b46a9f11b8b6a13e6ccb412b1a456fdbc1edf85cb6fbbcb5056",
+   "text": "Como Ma'am is showing 1A Dance Steps for Wednesday's class play."
+  },
+  {
+   "id": "c38aef751add93371f383317fd376e752eb9f6381d03349ac49644b96acaecac",
+   "text": "Lift your left hand high."
+  },
+  {
+   "id": "8feea0dd1602b01b652e355f8656c514cb78b709a4d85b3b128ef18ce1f1ef5e",
+   "text": "Gappu lifts her right hand."
+  },
+  {
+   "id": "a1a07ea3782bf73cf9eea35149a139d7e07f7fba671b3527edf6bb634d26e502",
+   "text": "GAPU CAN'T DANCE!"
+  },
+  {
+   "id": "7b88743a752102d00e87131220b00352f89eb5bd32d33604d892bb28c1803972",
+   "text": "Pippity-pop-pop-boom."
+  },
+  {
+   "id": "694147afeefc99677be516e8ed96cfd03e5fe7a313558c2934a7798500337667",
+   "text": "Run fast around the room."
+  },
+  {
+   "id": "b75a3e6c836dd118990cf6a45ee6094325abf4523ddaab219acb38835c891512",
+   "text": "Run fast around the room!"
+  },
+  {
+   "id": "f69eaba08c58edd6b1474b2bce2c1e7e1eb23928ec5697a18c40eb1af7fa7f86",
+   "text": "GAPU is too slow."
+  },
+  {
+   "id": "1ad9ded231bb46f7a1b7ba6cb22bf31b8a908bb3c9ee27c0a747598833e88d52",
+   "text": "Gappu sits down."
+  },
+  {
+   "id": "3cb9b7e486795dd507cc83036503abba16d5bb14a7971e3ef581ce1c806df3f2",
+   "text": "Dooby-Doo-P, diddly-dinden."
+  },
+  {
+   "id": "e1d7058b4c483c90be51f7bc06bcfb387025f9cd3fbd195a75ad29fab04261db",
+   "text": "Put your right leg in."
+  },
+  {
+   "id": "330eaf92f2317577ddcd581b95fc918c29fbe8fc3a145bc5ec7487c1c2dba14d",
+   "text": "Gappu puts her right leg out."
+  },
+  {
+   "id": "7c615b297236ca3a85868a56e3701de2d6b828c009f83324d6a5624239a5cf3b",
+   "text": "Everyone giggles and points as Gappu gets it wrong."
+  },
+  {
+   "id": "360e0779a1420b8b87dab6a847559fd4f7681cdd4f615ca3b1f4b13d5b9c5201",
+   "text": "But comalmam knows what to do."
+  },
+  {
+   "id": "455cb547211cfe92f6032c4c040012aba2f580c9a8b5468e38d2135fc7cbb0e2",
+   "text": "She tells the class, \"Follow Gappu.\""
+  },
+  {
+   "id": "550b7bef961d7f9c9467f8344a34219d8ce95aaef5ec51460eb345f7fa87acf5",
+   "text": "Some hands low, some hands high."
+  },
+  {
+   "id": "775c25813b9749fa775929aee9f185c3d18b407b9857dcd9a9db501d0fb9d05a",
+   "text": "fast and slow around the room."
+  },
+  {
+   "id": "e0fb7d9383225523ebadd86a81e261e49d605cacd8a39d3ff2c98351a56383ce",
+   "text": "It doesn't matter if you're down or up."
+  },
+  {
+   "id": "5afeb76ebb2e549b28d1918a3261c585e02f1bc662abb4f15f4d1aa6eaabb31b",
+   "text": "Just make sure you join in."
+  },
+  {
+   "id": "791e5ea1384d472351896ad500db11c4049194bc6653a12fd7f806c083a6e39a",
+   "text": "GAPU CAN DANCE!"
+  },
+  {
+   "id": "4c7fdd709a1fa5b5143d92ef796295302d285d081c0cd9960ee51e8ad01fab1f",
+   "text": "And so can you."
+  },
+  {
+   "id": "4608e34aae1eb164fd246cc42b73d6ac1dd77ad96d70120a0c021841b1020c96",
+   "text": "When the last school bell rang, all the children laughed and screamed with joy."
+  },
+  {
+   "id": "caaed16b6180bdfdca038fb28d1fb153111b87384abbfeae494f9850e3ce2118",
+   "text": "Look at the pretty sunflowers!"
+  },
+  {
+   "id": "720e72a2580b2b0325beefdbcf371dff13a07e1eca9aaa24fb908dced6a0023c",
+   "text": "said Appa as they rode through a field."
+  },
+  {
+   "id": "1125fb804990faa6471a60a5af8e58c72afbedd7a01c72787b694284a84e2c21",
+   "text": "They're too yellow."
+  },
+  {
+   "id": "cddd8fb45e9bd945dce20e5d3a3c0b7f53de9eb7d460469478d6657d02ae3230",
+   "text": "They're making my eyes hurt."
+  },
+  {
+   "id": "74d5621678a8190b3987c99293db366094e9eec173efe688240debda17bee1e4",
+   "text": "Look!"
+  },
+  {
+   "id": "1c922e4d34b54f4b689dfb0afd13c4d705234dc85bf1281860a61f944d00a00b",
+   "text": "\"Here, drink some buttermilk,\" said Appa."
+  },
+  {
+   "id": "b061643010b61314f3748ca4c0c36d333cd81841714fba53bdf2dd3ec4c49816",
+   "text": "It'll cool you down."
+  },
+  {
+   "id": "360a8ab907abe7f9268e9603ad0bc28a4926931f9ad5a2aedbbe3ec8ccb2a45c",
+   "text": "I don't want any."
+  },
+  {
+   "id": "c58e64a44fa7a070785638ccaa3d756482878d7c0c367078c06e2770e6792c3d",
+   "text": "Okay."
+  },
+  {
+   "id": "35e3aeca87f9836523807a4fda0bba2ac8a6641d6bdbc239a8b53da7c9b1e265",
+   "text": "It wasn't all that bad."
+  },
+  {
+   "id": "1712fb8b59989e56ea1f1a83e21b511ac679d3323f4d60dc42238a4396e35dfb",
+   "text": "She had another sip."
+  },
+  {
+   "id": "f3d17a03c006ff673ae27a7e9b348cd90cd9ce07c672950dbd8387fa5fad76ea",
+   "text": "In no time, the glass was empty."
+  },
+  {
+   "id": "e08fd5d7d3cedcf7e39848cfe0492410f3c448fc956a74f8c43582e146895298",
+   "text": "In no time, the glass was empty."
+  },
+  {
+   "id": "163ef50f57971d4af39f5d5e308f09b088118e13e832ae54eb372593cea24dea",
+   "text": "asked Appa."
+  },
+  {
+   "id": "44ac15a71240355f71e17a8b8b5ca0520c12b09edbc0563866732d864880b16d",
+   "text": "Just one little bite?"
+  },
+  {
+   "id": "8f7e33449c48f8812eec565114312ff40341c1896068c9e367e08c016f30d250",
+   "text": "said Aku and took a bite."
+  },
+  {
+   "id": "834d868d1394164eb3faefd93fcdb8ad18d0b4475d721d25a92b4e87dd857ed7",
+   "text": "She took another bite."
+  },
+  {
+   "id": "5d9870d17ce344300c010279c810e927a32bbd139527cbcc7d7e6ce8dceb9180",
+   "text": "In no time, the plate was empty."
+  },
+  {
+   "id": "f054b9f8a501eb9bc5d105eb296504e107cd100c56a6c2c4ce97436cb0c4df71",
+   "text": "\"Good girl,\" said Appa."
+  },
+  {
+   "id": "9d8a27fea76a224a25bf1ddb13d09af48ef1a58063b86adf92412188bb6dd426",
+   "text": "Now will you tell me why you're so angry?"
+  },
+  {
+   "id": "9719ad025ecbaf8f5080ab18b2dfa0b97e853127828f2e1c1a2da060a63ccdb7",
+   "text": "Was it something I did?"
+  },
+  {
+   "id": "95e6afe1126f63072c23a1b19b3c89af2262a53d76b11cae8168f09c784facb9",
+   "text": "Did something bad happen in school today?"
+  },
+  {
+   "id": "f650b527d7ea7d1079bb1d3220282f0af129931b274009629644434f0d7abc8c",
+   "text": "\"You're right,\" said Appa."
+  },
+  {
+   "id": "f18e1ebde3150c165ae9665bf095b6d5b31c00e900329cd84cc79bdbc39beebc",
+   "text": "He shouldn't have laughed at you."
+  },
+  {
+   "id": "a498bb3a5803285f7bc5d17409726bad0947fe124d837d88736998feb8532efa",
+   "text": "It fell out of my lunchbox when I tripped over the stupid brick."
+  },
+  {
+   "id": "d6e31d9c98b67f6ccde43c780018b05eb4cf89124e7741384421760cdd42c552",
+   "text": "and Aku drew a crow. This is the very bad crow that flew off with my idly, said Aku."
+  },
+  {
+   "id": "25b0b2ff598c8408c762fa379d6ea1137ae57856809fc693383182c7f8585576",
+   "text": "\"The crow must have been very hungry,\" said Appa."
+  },
+  {
+   "id": "6f5c2f329c39b0160d07dcb2bbc91e0e4615c61c1b2d2aa3ab5ddb86a329b950",
+   "text": "said Aku, and started drawing some more."
+  },
+  {
+   "id": "3421a77ebd2d409ed2f7ebc8d0d1fac0fa49faca7bbb52a29bd0db99c5de4ad1",
+   "text": "and about the bad boy who laughed at her."
+  },
+  {
+   "id": "a19bcef0675729475d1b7390455639e63c8934a6964bd8d0f4215474a1352130",
+   "text": "and about the idly stealing crow."
+  },
+  {
+   "id": "62680e9716c0ada5b29dfc606947758513104cc17616f790c171f3a0afc40843",
+   "text": "and a coup even forgot about being angry."
+  },
+  {
+   "id": "22aaf3a1220afb034efa16b367832aa034792308272186b577849ccd2d5451c0",
+   "text": "9"
+  },
+  {
+   "id": "e2741fa9b5f62b75b899a2d2cec6ea9c03acebe64c9cd81c1ea0a862eb3a5567",
+   "text": "Sing it aloud."
+  },
+  {
+   "id": "5ff8520499aee1419eda604a7f96fd9be6120a253a0cf9b8b88224731323f5f0",
+   "text": "Dance like a monkey."
+  },
+  {
+   "id": "3b18dda93a06af45cb7ab69528ebc21cb539ecc1d1c36595060df26d4f10a000",
+   "text": "Dance like a monkey!"
+  },
+  {
+   "id": "f7c2dafc960b76523ccad45c49dcd25fd1f05d48c51993b3ae7ccc162918fca3",
+   "text": "This is my mom."
+  },
+  {
+   "id": "3245165d99ef1a01ac88a8dc0016a82ed475ac072c8186d8de23f07495c16ae7",
+   "text": "This is my dad."
+  },
+  {
+   "id": "c13021e5796b4bf9a502022e99bbabe6a1de4eed71080aeb219ec8c94a601f14",
+   "text": "My brother is in blue."
+  },
+  {
+   "id": "f78423d6f62fc1ce518f0f45b85244729198c63e17db2a9837f66db19fcd4294",
+   "text": "My sister is in yellow."
+  },
+  {
+   "id": "0d433dfcf06e335e170b1930dc93ff14fd17e77d78853795ecbc4fb89779f595",
+   "text": "One, two, three, four, in my family."
+  },
+  {
+   "id": "fba7d2dac28e542b073d716cc2de90061704e7b12aa7f98d9a74c949a3dad50f",
+   "text": "We are five with the baby!"
+  },
+  {
+   "id": "e0ae72b79094360bb3869a5c8f0408f997e8fc5ed8a7cbb4eef9d0daa7d83510",
+   "text": "This is a red bike."
+  },
+  {
+   "id": "57a4ab20b7ad057aaf84f394dfd1dcdb50c6c8952bfe362f66017716cb86b09f",
+   "text": "Stop. Taxi. Stop."
+  },
+  {
+   "id": "bc145a66a8522524c115bf0e877d5cd611862c4dae086067e3084899c5e9e1b7",
+   "text": "milk."
+  },
+  {
+   "id": "9cfa08deef5ae4eb11cc83bcff97c569f44e305a8a96de5f8677c3610d69ffea",
+   "text": "Can we make the cake?"
+  },
+  {
+   "id": "dce860f8e47c8ec7053a1820f615fde5190a31de840696d1b394e65665c41986",
+   "text": "A cake!"
+  },
+  {
+   "id": "1b96a9048a20c342cd33178d0e4e59a7a2d5267894e2632286eb1512d6e3a54d",
+   "text": "A puppy!"
+  },
+  {
+   "id": "934e1f96eb89b716bf3f33e79bc74714cb677935b766a891e9337463abcbcc90",
+   "text": "Take the bone, puppy."
+  },
+  {
+   "id": "ac6e68664cf5fc1b831ceffcea8a3bfba84311a71c03eb21f157a696e72da347",
+   "text": "Here is my hand."
+  },
+  {
+   "id": "57621cdfe704cddb11aa28c2eebd087cee6ad8ae22f284116882fef55f5d9bd5",
+   "text": "Here is my arm."
+  },
+  {
+   "id": "d4a2661c68152d1f425916f83b666cefcf7e81d3f5a450b1d5d9533f7887b8a8",
+   "text": "Here is a red cup."
+  },
+  {
+   "id": "29dc05c2b0a0975c17e594c6717e9ee126173f431b0eb891775a159b1058dbba",
+   "text": "Here is a book."
+  },
+  {
+   "id": "e259d227c9cd6974ff6003669aa77b4e213154d8caac5a3c9466a900c78b22a7",
+   "text": "Here is a box."
+  },
+  {
+   "id": "fc292984ba2ff4e8fd32e2486d4ed6c09b57ec8dd2cb7e9035bf214628f894c8",
+   "text": "Here is a door."
+  },
+  {
+   "id": "3da24f3e1b97251c9a8a9f496798c01ac1c07f134a40696cf9780926010ff02c",
+   "text": "Here is a cake!"
+  },
+  {
+   "id": "4a9b4f21de27d7b9e4ec4663a287f249c44883fcc155b34742d927e9c76fb43b",
+   "text": "Eat. Eat."
+  },
+  {
+   "id": "e87565b723f57f9cd84ca9d2a237cd79698fc517e85eba0986a90d35380d50b5",
+   "text": "Stop, cat!"
+  },
+  {
+   "id": "11e3bbac225f5450e4f977726686ffa3e503596c715f47feb1e15722d1ecc37e",
+   "text": "swim fish"
+  },
+  {
+   "id": "0c02bdf788563d29a6b28355723fa735a2cd81794324fb07a2c828b8313d9331",
+   "text": "Speak, baby."
+  },
+  {
+   "id": "cb8379164b98feae6fda44c69c53ade9af596e848abd387ee8c3b7b678769901",
+   "text": "The baby is happy."
+  },
+  {
+   "id": "a936477c9270537f9f0decbb49e35991f1bd84a4e851e7dec6f1c75a03af696f",
+   "text": "I think the robot can use the map."
+  },
+  {
+   "id": "45937ea476893476657ddaf129d466f9dbd4213e09832b01070fdac3f66b3805",
+   "text": "They are happy."
+  },
+  {
+   "id": "8b29ca0b40cc58ba1b06e56049ca01a1a7556cf2a9ea919a1c05868e5a4f362f",
+   "text": "I declare war on the annoying Amos Keto."
+  },
+  {
+   "id": "7cd728b77f9a324c7c60bb35257122efcbb31ec29705f8f8e36e97261094a871",
+   "text": "A house!"
+  },
+  {
+   "id": "0d0f788b901aba9d21794ae0e272955ac6710cf5ceea86b8b5c5f5a588632b79",
+   "text": "Rain!"
+  },
+  {
+   "id": "f11a3193a0f7e9249c289e0eb66f577b11cc2c4eb0733eb43f0ca6d621292951",
+   "text": "Close the window."
+  },
+  {
+   "id": "432e79f134aa84944d1f54aed6896c2a3b44d85980c5a5d58fbd6a4a629ec0ab",
+   "text": "I see a man."
+  },
+  {
+   "id": "0dd547e8c5394139d2c4a711078a832d615377f6f88475bc1297f9d68ee00605",
+   "text": "He is happy."
+  },
+  {
+   "id": "b4977aa1bece4c23e82a625fa93b31358cee921a5c8df29893301e622ef4d133",
+   "text": "Here is a map."
+  },
+  {
+   "id": "6e02bfcbab3dbb62dc5d70cf4f153e92ea40f9a9f2c290df743fa066761ec085",
+   "text": "I see a river on the map."
+  },
+  {
+   "id": "422575d6025cb5075f945b8d0a70b2e749efa0fa8f17ce4b67c5edb80839b19a",
+   "text": "Here is a cap."
+  },
+  {
+   "id": "0886c9006dd12c775bdcd2745f3b1fe6d6708bab142f6a17f5194100b0e1452d",
+   "text": "It is red, white, and blue."
+  },
+  {
+   "id": "86805d103df4c6bd6153c1d84502fd6ece15e4d57afb94aa971e0a355de75fdb",
+   "text": "I see a van."
+  },
+  {
+   "id": "be658e424cf27216abd6cd031be67cce39a9c0afb70d27b10a53dd9d9bf92fa8",
+   "text": "It is a blue van."
+  },
+  {
+   "id": "1c7697a8b7aac8917b94567e948cfa793a1ce09483bb4c52069ed72670f6fddc",
+   "text": "I see a man and a van."
+  },
+  {
+   "id": "3a000e7c6fdea3fef8d009a69412f8301c3c5a1150a3f4190c9866fb6bb23097",
+   "text": "I see a boy."
+  },
+  {
+   "id": "99b5c77aaeba64be9ee691da837962ba6a87b8ffea052f93a7844512ce691fe3",
+   "text": "He is mad!"
+  },
+  {
+   "id": "84a0939a95ae04f7b2b404eaeedd034383fafec3db2f52f223a3df31aae080d6",
+   "text": "Bad. Bad."
+  },
+  {
+   "id": "3168ee1f9599fc2b3d09727146d6e4b7abb6d97882e272966e0adb95c9eb3d4b",
+   "text": "The boy is sad."
+  },
+  {
+   "id": "23ade2cf46db3b97a7c821a11c5019598e18f4d806dc219686f4f15f1f1343a9",
+   "text": "Here is a fan."
+  },
+  {
+   "id": "f50b40fbdcbcddb68fe7709c17e84cfec4d7629a05beec8a4d09786232123541",
+   "text": "It is a blue fan."
+  },
+  {
+   "id": "c684612a081a48c15e0bd1a0e83e1f03e125a1860226d441990a1a35587ab888",
+   "text": "I see a bat."
+  },
+  {
+   "id": "305a5fcde74ddbe5925a0fac023c957f61ba93515161aafc2d7635dfcff8c26b",
+   "text": "The bat is happy."
+  },
+  {
+   "id": "20f780fbe5ed82426313dbc161d6c5149a49e2b6db5f2a81caba63b84999ed2f",
+   "text": "I see a man and a cap."
+  },
+  {
+   "id": "d1a81db72d2ba9a3d64e9ca9d8e907a134d242f5943c69ad15e9ec3f51f63402",
+   "text": "The man is happy."
+  },
+  {
+   "id": "95cba8c8820e21e160f145169b6996194e354f153fe6d38a069348590393bfce",
+   "text": "pizza or hot soup."
+  },
+  {
+   "id": "17f3da0e335714361408db0b43f4c7a7086005074f9305d605f056238fcfc718",
+   "text": "I think a car can travel on it."
+  },
+  {
+   "id": "202959e5dfdca39e05a1152b6108ce8cdfc3ddee9e69efca3bafe3fc3b520115",
+   "text": "Try it, brave baby."
+  },
+  {
+   "id": "126aa2757771f033651b4850a33794b446b936d7d012bdd9969f05994f3e897d",
+   "text": "Can the baby sing a song?"
+  },
+  {
+   "id": "cd8ef863fe00386ff687dc0d039ebd047913d47acce548f7e07cb444293b73dd",
+   "text": "It is fun!"
+  },
+  {
+   "id": "5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221",
+   "text": "This is my green bag."
+  },
+  {
+   "id": "e7257333d1a615a3f88a61c0f8b919cc7e852ff766f7d2f9cf658526c938cd7a",
+   "text": "I like the map."
+  }
+ ]
+}

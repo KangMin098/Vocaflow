@@ -1,0 +1,656 @@
+{
+ "model": "claude-opus-5-5",
+ "kind": "ai_review",
+ "reviewed_at": "2026-12-25T06:44:13.501Z",
+ "art_commit": "d19169d23",
+ "manifest_sha256": "9de21ae9585551b09655da555a8af1433407171ddb0678dcbc4105a9ac0d8811",
+ "stories": [
+  {
+   "id": "unit-fit-sky-things",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 4·5·6쪽(파란 빗방울·빨간 컵·빨간 표지 책) 서로 다르고 컵은 5쪽뿐 — 6쪽 책 표지도 빨강이지만 컵이 아니라 정답 하나. 같은 흰 달걀(7·8쪽)과 같은 종이 해·달·별 화법이 이어짐.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 해 하나가 크게, 아래 초록 언덕은 배경."
+    },
+    {
+     "page": 2,
+     "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "남색 밤하늘에 노란 초승달 하나."
+    },
+    {
+     "page": 3,
+     "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "남색 하늘에 노란 별 하나가 크게."
+    },
+    {
+     "page": 4,
+     "sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란 빗방울이 화면 가득, 아래 초록 언덕은 배경."
+    },
+    {
+     "page": 5,
+     "sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "빨간 컵 하나가 앞에 크게."
+    },
+    {
+     "page": 6,
+     "sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "펼친 책 하나가 앞에 크게(표지가 빨강이나 색 낱말 없는 쪽이라 혼동 작음)."
+    },
+    {
+     "page": 7,
+     "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "밤하늘 아래 빛나는 흰 둥근 것 — 달처럼 보이게 한 물음 장면으로 맞음."
+    },
+    {
+     "page": 8,
+     "sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "같은 흰 달걀이 낮 언덕 위에 크게 — 달이 아니라 달걀임이 드러남."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-numbers",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 1·2·3쪽(해 1·별 2·컵 3) 서로 다르고 컵 세 개는 3쪽뿐. 해·컵·달걀 모양이 쪽마다 같음.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 해 하나만 있음(one)."
+    },
+    {
+     "page": 2,
+     "sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 별 두 개만 있음(two)."
+    },
+    {
+     "page": 3,
+     "sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "빨간 컵 세 개만 나란히(three) — 색 낱말 없는 쪽이라 빨강도 무방."
+    },
+    {
+     "page": 4,
+     "sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록 모자 두 개만 있음."
+    },
+    {
+     "page": 5,
+     "sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "흰 달걀 하나만 있음."
+    },
+    {
+     "page": 6,
+     "sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "흰 달걀 두 개만 있음."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-my-room",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 2·3·5쪽(침대·초록 가방·상자와 고양이) 서로 다르고 고양이는 5쪽뿐. 3·4쪽 상자가 5쪽 상자와 같고, 5·6쪽 주황 고양이가 같음.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "나무 문 하나가 크게(노란 손잡이)."
+    },
+    {
+     "page": 2,
+     "sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "침대 하나가 앞에 크게."
+    },
+    {
+     "page": 3,
+     "sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록 가방 하나가 크게."
+    },
+    {
+     "page": 4,
+     "sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "종이 상자 하나가 크게."
+    },
+    {
+     "page": 5,
+     "sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "같은 상자와 주황 줄무늬 고양이가 나란히."
+    },
+    {
+     "page": 6,
+     "sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "같은 주황 고양이 하나가 크게."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-breakfast",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 1·3·5쪽(빵·우유컵·물컵) 서로 다르고 빵은 1쪽뿐. 6·7쪽 같은 케이크와 같은 Pip(초록 모자·노란 조끼), 7쪽에 엄마 추가.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "식빵 한 조각이 크게."
+    },
+    {
+     "page": 2,
+     "sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "청록 그릇에 흰 밥이 크게."
+    },
+    {
+     "page": 3,
+     "sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "흰 우유가 담긴 컵 하나(컵 테 청록은 작은 부분)."
+    },
+    {
+     "page": 4,
+     "sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "흰 달걀 하나만 있음."
+    },
+    {
+     "page": 5,
+     "sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "하늘색 물이 담긴 컵 하나 — 3쪽 우유와 색으로 구분됨."
+    },
+    {
+     "page": 6,
+     "sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 케이크 앞에서 자기를 가리키며 갸웃 — 물음과 맞음."
+    },
+    {
+     "page": 7,
+     "sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip와 엄마가 같은 케이크를 함께 가리킴 — our 가 보임."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-move-together",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 2·4·5쪽(달리기·앉기·빵 먹기) 서로 다르고 빵 먹기는 5쪽뿐. 쪽마다 같은 Pip(초록 모자·노란 조끼·나침반), 6쪽 엄마.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 공중으로 뛰어오름 — up."
+    },
+    {
+     "page": 2,
+     "sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 달리는 옆모습과 속도선."
+    },
+    {
+     "page": 3,
+     "sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 언덕을 미끄러져 내려감 — down 이 보임."
+    },
+    {
+     "page": 4,
+     "sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 풀밭에 앉아 있음."
+    },
+    {
+     "page": 5,
+     "sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 식빵을 입에 대고 먹음."
+    },
+    {
+     "page": 6,
+     "sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 침대에서 눈 감고 자고 옆에 엄마가 서 있음."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-dress-up",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 1·2·3쪽(갈색 머리·초록 모자·노란 신발) 서로 다르고 노란 신발은 3쪽뿐. 2·6쪽 초록 모자, 3·4·6쪽 노란 신발, 3·5쪽 사물 모양이 같음.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "갈색 원숭이가 손으로 머리 위 큰 갈색 머리 소용돌이를 짚음 — hair 가 가리켜짐."
+    },
+    {
+     "page": 2,
+     "sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록 모자 하나가 크게."
+    },
+    {
+     "page": 3,
+     "sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 신발 한 짝이 크게."
+    },
+    {
+     "page": 4,
+     "sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "같은 노란 신발 두 짝(two)."
+    },
+    {
+     "page": 5,
+     "sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "초록 가방 하나가 크게."
+    },
+    {
+     "page": 6,
+     "sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "같은 초록 모자와 노란 신발 한 짝이 나란히."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-warm-cold",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 1·2·3쪽(빨간 뜨거운 컵·파란 모자 Pip·해와 컵) 서로 다르고 파란 모자는 2쪽뿐(4쪽은 선택 밖). 빨간 컵·Pip(파란 모자)·엄마가 쪽마다 같음.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "김 나는 빨간 컵 하나 — hot 이 보임."
+    },
+    {
+     "page": 2,
+     "sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란 털모자 Pip가 팔짱 끼고 떨림 표시 — cold 가 보임."
+    },
+    {
+     "page": 3,
+     "sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 해와 김 나는 빨간 컵."
+    },
+    {
+     "page": 4,
+     "sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "밤 초승달 아래 같은 Pip가 떨며 찡그림."
+    },
+    {
+     "page": 5,
+     "sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "김 나는 빨간 컵 두 개(two)."
+    },
+    {
+     "page": 6,
+     "sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "엄마와 의자 위 김 나는 빨간 컵 하나."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-feelings",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 1·3·5쪽(기쁜 Pip·비구름·엄마와 케이크) 서로 다르고 비구름은 3쪽뿐. Pip·엄마·케이크가 쪽마다 같음.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 두 팔 들고 크게 웃음 — happy."
+    },
+    {
+     "page": 2,
+     "sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "노란 해와 웃는 Pip."
+    },
+    {
+     "page": 3,
+     "sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "회색 구름과 비 아래 눈물 흘리는 Pip — rain·sad."
+    },
+    {
+     "page": 4,
+     "sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "눈물 흘리는 Pip와 옆의 엄마."
+    },
+    {
+     "page": 5,
+     "sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "엄마와 케이크."
+    },
+    {
+     "page": 6,
+     "sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "케이크 옆에서 크게 웃는 Pip."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-hands-help",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 2·4·5쪽(팔과 손·팔과 컵·팔과 케이크) 서로 다르고 케이크는 5쪽뿐. 같은 Pip, 4쪽 컵·5쪽 케이크가 다른 책과 같은 모양.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 한 팔을 옆으로 쭉 뻗음 — arm 이 눈에 띔."
+    },
+    {
+     "page": 2,
+     "sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "팔과 큰 손을 가까이 그림 — arm·hand."
+    },
+    {
+     "page": 3,
+     "sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 한 팔을 위로 번쩍 — arm is up."
+    },
+    {
+     "page": 4,
+     "sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 팔을 뻗어 빨간 컵을 가리킴(색 낱말 없는 쪽)."
+    },
+    {
+     "page": 5,
+     "sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 팔을 뻗어 케이크를 가리킴."
+    },
+    {
+     "page": 6,
+     "sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "팔을 뻗고 크게 웃는 Pip."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit-feet-go",
+   "question_ok": true,
+   "consistent": true,
+   "why": "질문 선택 1·4·5쪽(다리 든 Pip·달리기·말) 서로 다르고 말은 5쪽뿐. 같은 Pip가 쪽마다 이어짐.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 한 다리를 앞으로 들어 보임 — leg."
+    },
+    {
+     "page": 2,
+     "sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 한 발을 앞으로 크게 내디뎌 다리와 발이 앞에 보임."
+    },
+    {
+     "page": 3,
+     "sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "파란 신발 한 짝이 크게."
+    },
+    {
+     "page": 4,
+     "sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 다리를 뻗으며 달림 — run."
+    },
+    {
+     "page": 5,
+     "sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "갈색 말 하나, 다리 네 개가 셀 수 있게 보임."
+    },
+    {
+     "page": 6,
+     "sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip가 풀밭에 앉아 있음 — sit down."
+    }
+   ]
+  }
+ ]
+}

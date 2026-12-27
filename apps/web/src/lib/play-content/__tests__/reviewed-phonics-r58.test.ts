@@ -5,14 +5,14 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import r58 from '../reviewed-phonics-pictures-r58.generated.json'
 import { phonicsIslandWord } from '../phonics-island'
-import { reviewedPhonicsWordPicture } from '../reviewed-phonics-pictures'
+import { reviewedPhonicsBinding, reviewedPhonicsWordPicture } from '../reviewed-phonics-pictures'
 
 describe('섬 3 r58 펠트 그림', () => {
   it('60 낱말 모두 원래 시트 칸 · 같은 뜻에서 r58 그림으로 바뀌고 파일이 있다', () => {
     expect(r58).toHaveLength(60)
     for (const row of r58) {
       const word = phonicsIslandWord(row.word)
-      expect(row.meanings, row.word).toContain(word.ko)
+      expect(reviewedPhonicsBinding(row.word)?.meanings, row.word).toContain(word.ko) // r31 뜻 고침 이름은 같은 그림에 이어진다
       expect(word.picture, row.word).toMatchObject({ src: row.original.src, x: row.original.x, y: row.original.y })
       const shown = reviewedPhonicsWordPicture(word).picture
       expect(shown?.src.startsWith('/kids/media/phonics-island/reviewed-r58/') || shown?.src === row.picture.src, row.word).toBe(true)

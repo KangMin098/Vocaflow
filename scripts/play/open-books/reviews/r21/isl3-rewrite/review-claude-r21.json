@@ -1,0 +1,27 @@
+{
+  "model": "claude-opus-5-5",
+  "judge": "claude",
+  "review_kind": "ai_review",
+  "at": "2026-12-25",
+  "independence_note": "사용자 지시로 글쓴이(같은 세션 claude-opus-5-5)가 직접 판정했다 — ai_work_roles 독립성 규칙(제작 참여자·동일 세션 자기 검수 거부)상 독립 판정이 아니다. 그림 17장은 모두 Read 로 직접 열어 봄.",
+  "stories": [
+    {
+      "id": "unit-fit3-i3-l11-u3",
+      "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true,
+      "verdict": "pass",
+      "why": "해=노랑(hot 은 해의 성질로 허용) · 초록 모자 · 바람(cold 는 물음) · 파란 재킷 · 눈사람+눈송이(cold) · 털 깃 파란 외투 · 해+눈·모자+외투 두 장은 둘 다 보인다만. 날씨→고르기 흐름, 끝 둘 다 고르기. 질문 답 3쪽(index 3) 재킷 유일. 주의: 1·5쪽 날씨 단정은 엄격한 판정자에게 걸릴 수 있음."
+    },
+    {
+      "id": "unit-fit3-i3-l14-u3",
+      "picture_match": true, "language_ok": true, "kid_ok": true, "question_ok": true,
+      "verdict": "pass",
+      "why": "공(무늬 바램 → old 허용 범위) · 공원 초록 나무 · 물이 든 파란 뚜껑 병 · 강아지 · 닫힌 문(Open 은 명령) · 7쪽 Kick … low 는 명령이라 동작 단정 아님 · 8쪽 두 장 둘 다 보인다+물음. 공원 가기 준비→도착→차기 흐름. 질문 index 2 물병 유일. 주의: old 는 그림 근거가 약함."
+    },
+    {
+      "id": "unit-fit3-i3-l14-u5",
+      "picture_match": false, "language_ok": true, "kid_ok": true, "question_ok": true,
+      "verdict": "fail",
+      "why": "2쪽 'My house is in the town.' — 집 카드 한 장뿐이라 동네 안이라는 위치가 그림에 없다(엄격 규칙상 불일치). 나머지(웃는 엄마·흰 구름·빨간 차·노란 버스·빨간 장미·엄마+장미 두 장, 건네기 동작 말 안 함)는 일치하고, 생일→꽃 찾기→찾음→엄마 행복 흐름은 이전 나열 결함을 고쳤다. 질문 index 4 버스 유일."
+    }
+  ]
+}

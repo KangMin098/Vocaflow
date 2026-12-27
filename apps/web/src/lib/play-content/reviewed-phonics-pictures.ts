@@ -27,7 +27,16 @@ type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
 const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt, ...feltBlanks] as readonly Binding[]
 const materialByWord = new Map(materials.map(row => [row.word, row]))
-const byWord = new Map(bindings.map(binding => [binding.word, binding]))
+/** r31 뜻 고침(scripts/play/open-books/reviews/r31/polysemy-review.json): 같은 뜻을 아이 말로 바꾼 것뿐이라 통과한 그림을 그대로 잇는다. */
+const R31_RENAMED_MEANINGS: Readonly<Record<string, readonly [from: string, to: string]>> = {
+  track: ['경주로', '달리기 길'], smile: ['웃다', '방긋 웃다'], case: ['상자', '케이스'], use: ['쓰다', '사용하다'],
+  game: ['놀이', '게임'], first: ['첫째인', '첫 번째의'], number: ['수', '숫자'],
+}
+const withRenamedMeaning = (binding: Binding): Binding => {
+  const rename = R31_RENAMED_MEANINGS[binding.word]
+  return rename && binding.meanings.includes(rename[0]) && !binding.meanings.includes(rename[1]) ? { ...binding, meanings: [...binding.meanings, rename[1]] } : binding
+}
+const byWord = new Map(bindings.map(binding => [binding.word, withRenamedMeaning(binding)]))
 /** The binding the runtime uses for a word (later deliveries win) — for tests that check the shipped picture. */
 export function reviewedPhonicsBinding(word: string): Binding | undefined { return byWord.get(word) }
 

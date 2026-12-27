@@ -1,0 +1,11 @@
+2026-12-25 voice-g1 낱말 색인 적용 (APPROVAL_QUEUE 5 · 조정자 승인 22:40)
+main-serving main · 잠금 claude-voice-index 획득 → 해제
+cherry-pick -x f4555db63 → 5aa2ddcfd (충돌 없음 · voice-g1.json 손대지 않음)
+검증: vitest 4파일 17/17 통과(voice-words · voice · guide-reader-words · guide-premeet) · node --test word-index 3/3 · eslint 변경 파일 0
+DRY-RUN: 넣음 775 · 빠짐 2 {"sha_mismatch":2} · 결과 sha dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460
+  근거 ledger 5349e9058da52a80795eced1cd7a7abdc71f704442873cbb72cc3622dab2560b · queue c37af4b1a782be44a1e46167f24163a9f8c136b6abd9a0bca5024610a9916a4d
+  빠짐 word/drink sha_mismatch · word/go sha_mismatch
+COMMIT: VOICE_PUBLISH_APPROVED=1 --commit --confirm-sha dc9504c7… → 넣음 775 · 같은 sha
+voice-g1-words.json 파일 sha256 f365943a929ecebf936409c7d99e3207084698a5ead84ab5f201bcf7e1ab4dc8 · 커밋 8def30be7 (main)
+효과: wordClipSrc('word/more') → /kids/media/voice-g1/word/more.wav · 'word/give' → .../give.wav · 'word/go' → null · revision voice-g1 = voice-g1.json revision
+wav 파일은 git 밖(apps/web/public/kids/media/voice-g1/word/ 미추적) · 커밋 안 함

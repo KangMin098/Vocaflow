@@ -1,0 +1,544 @@
+{
+ "writer": "Claude Sonnet 5.5",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l19-u1",
+   "unitNo": 19,
+   "unit": "i4-l19-u1",
+   "title": "Winter and Summer",
+   "title_ko": "겨울과 여름",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "snow"
+      ]
+     },
+     "text": "I think it is winter. Look at the snow!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "coat"
+      ]
+     },
+     "text": "I need my coat. Winter is cold."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "soup"
+      ]
+     },
+     "text": "I want hot soup in a dish. I think the pot is hot."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I think it is summer. Look at the sun!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bread"
+      ]
+     },
+     "text": "I want bread. I need a plate."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. I hope the ape wants a plate."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "I need a whip. I want to whip the egg!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "눈은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     3,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "Look at the snow!"
+    }
+   },
+   "why_pictures": "1 눈사람과 눈송이 · 2 파란 코트 · 3 김 나는 수프 · 4 해 · 5 빵 · 6 케이크 — 새 낱말은 I think/I want/I need 로 감쌈 · 7 달걀",
+   "fixed_by": "lead-r29-round3"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u2",
+   "unitNo": 20,
+   "unit": "i4-l19-u2",
+   "title": "Hey, Everybody!",
+   "title_ko": "여러분, 안녕!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "Hey, everybody! I think the monkey is funny."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "elephant"
+      ]
+     },
+     "text": "Look at the elephant. I think it is heavy."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bike"
+      ]
+     },
+     "text": "I see a bike. I see two wheels."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "Look at the bus. I see two wheels."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I want the ball. Come to the court, everybody!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "Hey, I think I am lucky. Look at the star!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "Look at the dog. Hey, I think it is funny!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "자전거는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a bike."
+    }
+   },
+   "why_pictures": "1 웃는 원숭이 · 2 코끼리 · 3 자전거(바퀴 둘) · 4 버스(바퀴 둘 보임) · 5 빨간 공 · 6 별 · 7 개"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u3",
+   "unitNo": 21,
+   "unit": "i4-l19-u3",
+   "title": "The Rocket Is Somewhere",
+   "title_ko": "로켓은 어딘가에",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "I see a robot. I think the robot needs a rocket."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "Look at the moon. I think the rocket is somewhere."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "I see a star. Is the rocket somewhere?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "car"
+      ]
+     },
+     "text": "I see a car. I think the police can help."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "I see a bus. I think the police are in a meeting."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bike"
+      ]
+     },
+     "text": "I see a bike. I think the wheel can spin."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I see a ball. I hope the rocket is somewhere!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "달은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Look at the moon."
+    }
+   },
+   "why_pictures": "1 로봇 · 2 달 · 3 별 · 4 빨간 자동차 · 5 노란 버스 · 6 자전거 · 7 빨간 공"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u4",
+   "unitNo": 22,
+   "unit": "i4-l19-u4",
+   "title": "The Villager and the Gift",
+   "title_ko": "마을 사람과 선물",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "table"
+      ]
+     },
+     "text": "I think this is a restaurant. Look at the table!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "pizza"
+      ]
+     },
+     "text": "I want the pizza. I need a coin."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hamburger"
+      ]
+     },
+     "text": "I see a hamburger. I think the villager wants it."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "man"
+      ]
+     },
+     "text": "I see a man. I think he is a villager."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "radio"
+      ]
+     },
+     "text": "I think the radio needs electricity."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "I think the box is a gift. I need a stamp."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "Look at the moon. I think a cricket can sing at night."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "I hope to see a planet. I see a star!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "상자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I think the box is a gift."
+    }
+   },
+   "why_pictures": "1 탁자 · 2 피자 조각 · 3 햄버거 · 4 웃는 남자 · 5 라디오 · 6 열린 상자 · 7 달 · 8 별"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u5",
+   "unitNo": 23,
+   "unit": "i4-l19-u5",
+   "title": "Mum's Desk",
+   "title_ko": "엄마의 책상",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "notebook"
+      ]
+     },
+     "text": "I see a notebook. I need a diary."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "letter"
+      ]
+     },
+     "text": "I see a letter. I need an important envelope!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "camera"
+      ]
+     },
+     "text": "I see a camera. I want a photo of Mum."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "I see a book. I want a dictionary."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "newspaper"
+      ]
+     },
+     "text": "I see a newspaper. I think Mum wants a magazine."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "Hey, Mum! I think the cake is tasty."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "carrot"
+      ]
+     },
+     "text": "I think a carrot is a crop. I want a puzzle and a mask!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "카메라는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a camera."
+    }
+   },
+   "why_pictures": "1 파란 수첩 · 2 빨간 봉인 봉투 · 3 카메라 · 4 펼친 책 · 5 신문 · 6 케이크 · 7 당근",
+   "fixed_by": "lead-r29-round3"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u6",
+   "unitNo": 24,
+   "unit": "i4-l19-u6",
+   "title": "Everybody Makes a Wish",
+   "title_ko": "모두의 소원",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see the sun. I think it is summer!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "snow"
+      ]
+     },
+     "text": "I think it is winter. Look at the snow!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "notebook"
+      ]
+     },
+     "text": "I see a notebook. I need a diary."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "letter"
+      ]
+     },
+     "text": "I see an envelope. I think it is a wish!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I want the ball. Join the game, everybody!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "I think the robot can spin. It is funny!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "moon"
+      ]
+     },
+     "text": "I want a rocket. I think a rocket can go to the moon."
+    }
+   ],
+   "question": {
+    "prompt_ko": "해는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "I see the sun."
+    }
+   },
+   "why_pictures": "1 해 · 2 눈사람 · 3 수첩 · 4 봉투 · 5 공 · 6 웃는 로봇 · 7 달"
+  }
+ ]
+}

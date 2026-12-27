@@ -1,0 +1,37 @@
+// apps/web/src/components/kids/papercut/motion/cast/MeetMoment.tsx
+// 다음 무리를 만나 한 아이를 고른다. 뽑기가 아니다: 넷이 모두 보이고, 아이가 누른 아이가 된다. 값을 치르거나 잃는 것이 없다.
+// 저장하지 않는다. 고른 이름을 onPick 으로 돌려준다. 고르지 않고 닫히면 부모는 첫째(firstOf)로 둔다.
+'use client'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { sfx, type SfxName } from '@/lib/play-content/sfx'
+import type { Fit } from '../castle/gate-scene'
+import { STAGE } from '../castle/gate-scene'
+import { firstOf, INTRO_NAME, type Group, type Who } from '../grow/cast'
+import { PixiStage, type SceneContext } from '../PixiStage'
+import { buildMeetScene, type MeetHandle } from './meet-scene'
+import '../castle/gate-bridge.css'
+
+export function MeetMoment({ group, before, order, reduced = false, onReady, onPick, onEnd }: {
+  /** 만날 무리(2 = 섬 3 을 마친 뒤 · 3 = 섬 5 를 마친 뒤) */ group: Group
+  /** 지금까지의 주인공들, 앞에서부터(growth 의 journey) */ before: readonly Who[]
+  /** 넷이 서는 차례(보호자가 넣은 나이대에서). 없으면 정한 차례. 고르지 않으면 되는 아이(첫째)는 그대로다 */ order?: readonly Who[]
+  reduced?: boolean; onReady?: () => void
+  /** 고른 아이. 한 번만 부른다 */ onPick: (who: Who) => void
+  onEnd: () => void
+}) {
+  const scene = useRef<MeetHandle | null>(null), [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 }), [open, setOpen] = useState(false), [who, setWho] = useState<Who>(firstOf(group)), closed = useRef(false), alive = useRef(true), p = useRef({ onPick, onEnd, onReady, before, order }); p.current = { onPick, onEnd, onReady, before, order }
+  useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
+  const sound = useRef((n: string) => { sfx(n as SfxName) }).current
+  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await buildMeetScene(ctx, { group, before: p.current.before, order: p.current.order, onFit: setFit }); return s }, [group])
+  const finish = (w: Who) => { if (closed.current) return; closed.current = true; setOpen(false); p.current.onPick(w); void (scene.current?.done(sound) ?? Promise.resolve()).then(() => { if (alive.current) p.current.onEnd() }) }
+  return (
+    <div className="gb-root" data-moment="meet">
+      <PixiStage name="moment-meet" build={mount} reduced={reduced} onReady={() => { p.current.onReady?.(); void scene.current?.enter(sound).then(() => { if (alive.current) setOpen(true) }) }} onFallback={() => { if (!closed.current) { closed.current = true; p.current.onPick(firstOf(group)) } p.current.onEnd() }} />
+      {!open && !closed.current && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
+      <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
+        {open && scene.current?.hits.map(h => <button key={h.who} type="button" className="gb-hit" aria-label={INTRO_NAME[h.who]} aria-pressed={who === h.who} style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }} onClick={() => { setWho(h.who); scene.current?.choose(h.who, sound) }} />)}
+        {open && <button type="button" className="gb-start gb-yes" aria-label="Go" onClick={() => finish(who)}><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 52l16 17 30-36" /></svg></button>}
+      </div>
+    </div>
+  )
+}

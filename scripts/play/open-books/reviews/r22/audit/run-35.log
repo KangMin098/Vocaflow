@@ -1,0 +1,251 @@
+How Many? (b0290d59 r4): 클립 12 · 받음 12 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 12/12 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 1 · 관문 통과
+Sleepy Mr Sloth (00eb751d r4): 클립 37 · 받음 37 · 예상 호출 4+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 37/37 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Let's Count Legs (5d1e94dd r4): 클립 10 · 받음 10 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 10/10 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Can We Count Our Cats? (96630482 r4): 클립 43 · 받음 43 · 예상 호출 5+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 43/43 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Ammachi's Amazing Machines (97ed006c r4): 클립 11 · 받음 11 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 11/11 · 뜻 어긋남 1 · 이름만 0 · 작은 차이 0 · 관문 narration.audit_meaning
+  - p03s4/story name+wrong_sentence: 「said Ammachi.」→「Setamachi」
+Hugs in the City (0dd15a6d r4): 클립 30 · 받음 30 · 예상 호출 3+어긋남 수
+  받아 적기 연결 실패: fetch failed — 다시
+  응답 모델 gemini-3.6-flash
+  들음 30/30 · 뜻 어긋남 0 · 이름만 1 · 작은 차이 0 · 관문 통과
+How Do You Sleep? (60f02f7d r3): 클립 34 · 받음 34 · 예상 호출 4+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 34/34 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+How Do You Eat? (7a0ae43b r3): 클립 42 · 받음 42 · 예상 호출 5+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 42/42 · 뜻 어긋남 1 · 이름만 0 · 작은 차이 0 · 관문 narration.audit_meaning
+  - p05s1/clear wrong_sentence: 「How do you eat, earthworm?」→「」
+Is It a Bird? (dfd4dfa3 r2): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Leg and Me (0e960fb1 r2): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+This Is My Head (41a90264 r2): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+This Is My Arm (2e299f40 r2): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+A Horse and a Mouse (80ccc3b8 r2): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+One, Two, Three (8e6cef95 r2): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Hat and My Shoe (81cd9c89 r2): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Here Is My Box (954f1ec1 r2): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Everyone Eats (4a061fdd r2): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Pip Is Pink (e62cd349 r2): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Sun, the Moon, and My Egg (08e4491e r2): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Feet Go (92a5bd14 r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Family Trip (ff22aaaf r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The King and the Camp (cf08d96a r1): 클립 19 · 받음 19 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 19/19 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Up the Mountain (13901a58 r1): 클립 18 · 받음 18 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 18/18 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Body Friends (4ae43a42 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Is It My Sock? (db4d2372 r1): 클립 12 · 받음 12 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 12/12 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I like (f059859d r1): 클립 10 · 받음 10 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 10/10 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+A Big Zoo (68a59f47 r1): 클립 16 · 받음 16 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 16/16 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Sport at the Store (f97400c6 r1): 클립 18 · 받음 18 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 18/18 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Animal Homes (dd35de6f r1): 클립 11 · 받음 11 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 11/11 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Look Listen (aa6e675e r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I Want a Kind Friend (171ed4d5 r1): 클립 16 · 받음 16 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 16/16 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My school uniform (872bf1ea r1): 클립 10 · 받음 10 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 10/10 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Everyday Review (cc555475 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Animal Sounds (243b112a r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I Run and I Sit (eae9a5ef r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Snack Party (4d9690da r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Family (67792c71 r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Pip and the Yellow Bag (ea20651d r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Day with my doll (8d49c3f5 r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Opposite Play (3e114aa1 r1): 클립 9 · 받음 9 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 9/9 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I Lost My Puppy (b922f2c1 r1): 클립 27 · 받음 27 · 예상 호출 3+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 27/27 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+We Play to Learn (2153c9f3 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Yellow Bus (bb7bde26 r1): 클립 15 · 받음 15 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 15/15 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Feelings (dee511f5 r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Island Review (534940e9 r1): 클립 10 · 받음 10 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 10/10 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Color Room (abd868cd r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I Am Mad (2535b660 r1): 클립 17 · 받음 17 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 17/17 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Garden Trip (e01f10f7 r1): 클립 11 · 받음 11 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 11/11 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Big Small (7c6504d3 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Together Review (e55bd643 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Sun and the Moon (d76c4954 r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Sun and the Moon (e40f918c r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Breakfast (68be4ee1 r1): 클립 11 · 받음 11 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 11/11 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Is This My Leg? (5803ceec r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Pip Snack (0a088dab r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I Can Run (c1d3cc46 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Family and Our Car (15a4b22b r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Is a Toy Inside? (714e1cdf r1): 클립 17 · 받음 17 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 17/17 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Sun and the Moon (c7ccc19d r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Here Is My Bread (cadd01c1 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Big and Small (4494b876 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Mail Is Here! (3abb9dd9 r1): 클립 16 · 받음 16 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 16/16 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Is a Hero Here? (ee85cec3 r1): 클립 15 · 받음 15 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 15/15 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Sun, Rain, and Me (0e8507d4 r1): 클립 8 · 받음 8 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 8/8 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Happy Family (07459d9d r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Bread and Milk (89b03e99 r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I Am a Bee (2c7ebbeb r1): 클립 20 · 받음 20 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 20/20 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Sea and the Snow (b7d6e632 r1): 클립 17 · 받음 17 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 17/17 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Yellow Shoe (47028155 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Yellow Shoe (4ccae302 r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+I See a Mouse and My Shoe (97dcdb55 r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+A Hot Cup (816bd532 r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Woman at the Window (df118222 r1): 클립 17 · 받음 17 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 17/17 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Uncle and a Puppy (08901dc9 r1): 클립 15 · 받음 15 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 15/15 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Is the Ring Here? (a1a4645d r1): 클립 15 · 받음 15 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 15/15 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Pencil and My Page (d1e30ec4 r1): 클립 16 · 받음 16 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 16/16 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Is It a Toy? (f5e160d8 r1): 클립 15 · 받음 15 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 15/15 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+One, Two, Three (2bb7acb0 r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+Rain or Sun, I Am Happy (543fbe82 r1): 클립 6 · 받음 6 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 6/6 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+My Ear (3903538b r1): 클립 7 · 받음 7 · 예상 호출 1+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 7/7 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+The Daughter Can Dance (b3e456ce r1): 클립 18 · 받음 18 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 18/18 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+A Nose Inside the Box (cc1ebcc9 r1): 클립 14 · 받음 14 · 예상 호출 2+어긋남 수
+  응답 모델 gemini-3.6-flash
+  들음 14/14 · 뜻 어긋남 0 · 이름만 0 · 작은 차이 0 · 관문 통과
+{"model":"gemini-3.5-flash","bundles":82,"pass":80,"fail":2,"calls":284,"dry":false}
+EXIT 0

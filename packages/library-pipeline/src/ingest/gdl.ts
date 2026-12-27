@@ -54,6 +54,9 @@ const OWNER_PAGE = /^this\s*book\s*belongs\s*to\b/i
 const FOOTNOTE = /^\*\s*[\p{L}' -]{1,40}\s*:\s/u
 /** 쪽 그림이 아닌 출판사·후원 로고(GDL 생성 EPUB 의 alt: 「Room to Read logo. Screenshot」 · 「The asia foundation logo」). */
 const DECORATIVE_IMAGE = /\blogo\b|screenshot/i
+/** 크레디트(Author/Illustrator)를 찾는 앞쪽 수 — 표지 앞에 로고·단계 쪽이 붙은 책(dogs-day 는 3.xhtml) */
+const CREDIT_PAGES = 4
+const CREDIT_LINE = /\b(?:Author|Illustrator)\s*:/i
 
 async function defaultListBooks(): Promise<GdlListBook[]> {
   const res = await fetch(GDL_BOOKS_URL, { headers: { Accept: 'application/json' } })
@@ -143,8 +146,16 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
   }
   const paragraphs: string[] = []
   const illustrations: BookIllustration[] = []
-  const vocab = bookVocabulary(pages.slice(1, end))
+  // 크레디트 쪽 — 보통 표지(0쪽)지만, 앞 쪽들이 로고·단계 표시인 책은 그 뒤에 있다(dogs-day, 2026-12-25 실측).
+  // 앞 CREDIT_PAGES 쪽(뒷장 앞까지) 중 「Author:」·「Illustrator:」가 처음 나오는 쪽. 없으면 표지.
+  const creditPage = Math.max(
+    0,
+    pages.slice(0, Math.min(CREDIT_PAGES, Math.max(1, end))).findIndex((p) => CREDIT_LINE.test(p.join(' '))),
+  )
+  const vocab = bookVocabulary(pages.slice(1, end).filter((_, k) => k + 1 !== creditPage))
   for (let i = 1; i < end; i++) {
+    // 표지 뒤에 있는 크레디트 쪽은 표지처럼 본문이 아니다
+    if (i === creditPage) continue
     const lines = pages[i] ?? []
     // 「이 책의 주인」 쪽은 그 쪽 그림째 뺀다(문단 · 그림 idx 가 함께 밀리지 않게 쪽 단위로)
     if (OWNER_PAGE.test(lines.join(' '))) continue
@@ -159,7 +170,7 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
   }
   if (!paragraphs.some((p) => p.trim())) throw new Error(`gdl: 본문 쪽 없음 — ${id}`)
 
-  const coverCredits = (pages[0] ?? []).join(' ')
+  const coverCredits = (pages[creditPage] ?? []).join(' ')
   const credit = (role: string) => coverCredits.match(new RegExp(`${role}:\\s*(.+?)(?=\\s+(?:Author|Illustrator|Translator|Editor):|$)`, 'i'))?.[1]?.trim()
   const author =
     credit('Author') ??
@@ -168,7 +179,9 @@ export function gdlRawBook(item: GdlListBook, epub: EpubBook, fetchedAt: Date): 
       .map((c) => c.name)
       .join(', ') ||
       undefined)
-  const storyAttribution = backText.match(/Story Attribution:\s*([\s\S]*?)(?=\s+(?:Other Credits|Images? Attributions?|Illustration Attribution)\b|$)/i)?.[1]?.trim()
+  // 빈 칸(「Story Attribution: Other Credits: Images Attributions:」)은 빈 값 — 콜론 뒤 공백을 캡처 밖에서 먹으면
+  // 뒤 칸 머리말 앞 공백이 사라져 lookahead 가 어긋나고 「Other Credits:」 글자가 값이 됐다(dogs-day 실측). 공백은 trim 으로.
+  const storyAttribution = backText.match(/Story Attribution:([\s\S]*?)(?=\s+(?:Other Credits|Images? Attributions?|Illustration Attribution)\b|$)/i)?.[1]?.trim()
   const credits = ['Author', 'Illustrator', 'Translator']
     .map((r) => (credit(r) ? `${r}: ${credit(r)}` : null))
     .filter(Boolean)

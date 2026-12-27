@@ -1,0 +1,434 @@
+{
+ "writer": "claude-opus-5-5",
+ "stories": [
+  {
+   "id": "unit-fit5-i5-l23-u4",
+   "island": 5,
+   "unitNo": 16,
+   "unit": "i5-l23-u4",
+   "title": "We Can Act!",
+   "title_ko": "우리 연극하자!",
+   "premeet": [
+    "let",
+    "us"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "room"
+      ]
+     },
+     "text": "Here is my room. Let's act in a play here!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "paper"
+      ]
+     },
+     "text": "Here is the paper for the play. But I haven't learnt my part!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "crown"
+      ]
+     },
+     "text": "Here is a gold crown. Let's act like a good king!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mask"
+      ]
+     },
+     "text": "Look at this pretty mask! Let's act like a queen."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "dress"
+      ]
+     },
+     "text": "Here is a pink dress. I want to wear it for the show!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "drum"
+      ]
+     },
+     "text": "Here is a red drum. Let's play it for the show!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "robot"
+      ]
+     },
+     "text": "I think the robot can act by itself. Let's see!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "paper"
+      ]
+     },
+     "text": "I look at the paper again and again. Now I have learnt my part!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "puppy"
+      ]
+     },
+     "text": "I think the puppy wants to act, too. Let's act!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "왕관은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Here is a gold crown."
+    }
+   },
+   "why_pictures": "1 방 카드(침대·창문·책) · 2 종이 카드(대본이라 부르지 않고 paper) · 3 금빛 왕관 · 4 깃털 달린 알록달록 가면(pretty) · 5 분홍 드레스 · 6 빨강·흰 무늬 북 · 7 웃는 로봇(혼자 연극할지는 I think) · 8 종이 카드 다시 · 9 강아지(연극하고 싶은지는 I think)"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u3",
+   "island": 5,
+   "unitNo": 21,
+   "unit": "i5-l24-u3",
+   "title": "A Juicy Mix",
+   "title_ko": "즙 많은 섞기",
+   "premeet": [
+    "color"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "fruit"
+      ]
+     },
+     "text": "Here is my fruit. I want to mix it for a fun activity!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "strawberry"
+      ]
+     },
+     "text": "What color is it? It is a juicy red strawberry!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "lemon"
+      ]
+     },
+     "text": "What color is it? It is a yellow lemon!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "melon"
+      ]
+     },
+     "text": "What color is it? This melon is green and orange!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tomato"
+      ]
+     },
+     "text": "What color is it? It is a red tomato!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "I mix it all into juice. What color is it?"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "It is orange! I like my juice."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "gift"
+      ]
+     },
+     "text": "After that, I receive a gift from Mom. What color is it?"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "gift"
+      ]
+     },
+     "text": "It is red and green. I hope it is not a tomato!"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "Now I am so sleepy. I want to mix juice again tomorrow!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "레몬은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "It is a yellow lemon!"
+    }
+   },
+   "why_pictures": "1 바구니 과일(사과·바나나·포도) · 2 빨간 딸기 · 3 노란 레몬 · 4 겉 초록·속 주황 멜론 · 5 빨간 토마토 · 6·7 주황 주스 · 8·9 빨강 상자에 초록 리본 선물 · 10 잠자는 아이(졸린 마음은 나의 말)",
+   "language_fix": "r29 Claude 검수 지적 두 문장(토마토 「not fruit」 · 「juice is juicy」) 고침"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u4",
+   "island": 5,
+   "unitNo": 22,
+   "unit": "i5-l24-u4",
+   "title": "An Entire Day at the Beach",
+   "title_ko": "바닷가에서 하루 종일",
+   "premeet": [
+    "swimming",
+    "digging",
+    "eating"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "beach"
+      ]
+     },
+     "text": "We've come to the beach for the entire day!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sea"
+      ]
+     },
+     "text": "I'm swimming in the blue sea. Here comes a wave!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "I see a little fish. I can see every scale!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "swim"
+      ]
+     },
+     "text": "Here is an animal that can swim, too! I like its laughter."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "ship"
+      ]
+     },
+     "text": "I wave to the red ship. I hope it can catch fish in a net!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sand"
+      ]
+     },
+     "text": "I'm digging in the sand! After that, I want to roll in it."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "eat"
+      ]
+     },
+     "text": "I'm eating bread for lunch. I'm so happy!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "beach"
+      ]
+     },
+     "text": "Now I am sleepy. I hope I see a parrot here tomorrow!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "빨간 배는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I wave to the red ship."
+    }
+   },
+   "why_pictures": "1 바닷가(모래·바다·파라솔) · 2 파란 바다와 물결 · 3 비늘이 보이는 작은 물고기 · 4 헤엄치며 활짝 웃는 동물(이름 없이 it) · 5 빨간 배(그물은 바람 I hope) · 6 모래 더미에 빨간 삽(파는 중) · 7 빵을 먹는 아이 · 8 바닷가 다시(앵무새는 바람)"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u6",
+   "island": 5,
+   "unitNo": 24,
+   "unit": "i5-l24-u6",
+   "title": "My Little Plant",
+   "title_ko": "나의 작은 식물",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "seed"
+      ]
+     },
+     "text": "What day is it? It is the day I plant my seeds!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "How is the weather? Here comes the rain for my plant."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "How is the weather now? My plant especially likes the sun!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "grow"
+      ]
+     },
+     "text": "I walk around on the path. Whenever I look, the plants grow!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "Buzz, here is a bee! It does not frighten me."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rose"
+      ]
+     },
+     "text": "Here is a red rose. I hope my plant can produce a rose, too!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "wind"
+      ]
+     },
+     "text": "How is the weather? I hope the wind does not pull a branch off!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "garden"
+      ]
+     },
+     "text": "Look at my garden now! Either the pink one or the yellow one is mine!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "벌은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "here is a bee!"
+    }
+   },
+   "why_pictures": "1 흙 속 씨앗 셋(하나는 싹) · 2 비구름과 빗방울 · 3 노란 해 · 4 차례로 크는 싹 셋(plants grow · 길은 나의 걸음) · 5 웃는 벌 · 6 빨간 장미(내 식물 꽃은 바람) · 7 잎이 날리는 바람(가지 걱정은 I hope) · 8 분홍·노랑·흰 꽃 정원(내 것은 어느 쪽인지 모름)"
+  }
+ ]
+}

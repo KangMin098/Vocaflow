@@ -1,0 +1,92 @@
+{
+ "set": "clear",
+ "books": 12,
+ "plan": [
+  {
+   "bookId": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+   "title": "I Want a Kind Friend",
+   "lane": "batch",
+   "before": "ca95cebc83d8",
+   "after": "8e73d65aa8d5"
+  },
+  {
+   "bookId": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "lane": "interactive",
+   "before": "880ef49ac0a0",
+   "after": "02eb55e4cb6f"
+  },
+  {
+   "bookId": "71dccc33-f259-4221-9476-5aaeb37b0829",
+   "title": "The Yellow Bus",
+   "lane": "batch",
+   "before": "910cbad39037",
+   "after": "54b4cd68e92b"
+  },
+  {
+   "bookId": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+   "title": "I Am a Bee",
+   "lane": "batch",
+   "before": "a34d937b6181",
+   "after": "f652aab05154"
+  },
+  {
+   "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+   "title": "Alidu's family visits the zoo",
+   "lane": "batch",
+   "before": "5e293843af16",
+   "after": "a35ed1022fb6"
+  },
+  {
+   "bookId": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+   "title": "The Woman at the Window",
+   "lane": "batch",
+   "before": "782387c20c72",
+   "after": "082c7ff81f4c"
+  },
+  {
+   "bookId": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+   "title": "My Uncle and a Puppy",
+   "lane": "batch",
+   "before": "3d127c86cae1",
+   "after": "794358588995"
+  },
+  {
+   "bookId": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+   "title": "I Am Mad",
+   "lane": "batch",
+   "before": "d2a8d7fa09f8",
+   "after": "ab5f240547aa"
+  },
+  {
+   "bookId": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+   "title": "Up the Mountain",
+   "lane": "batch",
+   "before": "17daeda94bc3",
+   "after": "8e47c535fa96"
+  },
+  {
+   "bookId": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+   "title": "Is It My Sock?",
+   "lane": "batch",
+   "before": "5437cbf33f3a",
+   "after": "6efbcf3a2e08"
+  },
+  {
+   "bookId": "e92773ab-a612-4b87-a91f-926d6a265eba",
+   "title": "A Big Zoo",
+   "lane": "batch",
+   "before": "1ed8c7655bf7",
+   "after": "6514358afc7a"
+  },
+  {
+   "bookId": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "lane": "batch",
+   "before": "16fa6babc8d2",
+   "after": "4f3f5f2d4b34"
+  }
+ ],
+ "plan_sha": "4c0b5f9d37ab7ace317abdc5f4da20158805f127eb317d6b8cc008c080f94c12",
+ "book_ids_sha": "18b421fb9e808c4c200df18d76a8dbcaf9e16d6108b4518f0f16f239a698b1f9"
+}

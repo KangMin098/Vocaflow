@@ -24,6 +24,7 @@ import { buildPhonicsIsland } from '../../../../Vocaflow-play-method/apps/web/sr
 import { CURRICULUM_ISLANDS, CURRICULUM_UNITS } from '../../../../Vocaflow-play-method/apps/web/src/lib/play-content/curriculum-plan'
 import { BANDS, usesOpenSea, narrationComplete } from '../../../../Vocaflow-play-method/apps/web/src/lib/play-factory/band-stock'
 import { loadStockBooks } from '../../../../Vocaflow-play-method/apps/web/src/lib/play-factory/band-stock-server'
+import { addNameEvidence, nameTokens as tokensOfPage, nameWhere, normalizeNameText } from '../../../apps/web/src/lib/play-factory/name-words'
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
@@ -409,24 +410,15 @@ const inDict = (k: string) => dict.has(k) || courseFinal.has(k) || FW_ALL.has(k)
 type Cap = { midCap: number; midLower: number; initCap: number; initLower: number; caps: number; total: number; books: Set<string>; ctx: string[]; forms: Set<string> }
 const capMap = new Map<string, Cap>()
 for (const b of loaded.books) for (const p of b.pages) {
-  const t = p.text.replace(APOS, "'").replace(/[“”«»„]/g, '"')
-  for (const m of t.matchAll(/[A-Za-z']+/g)) {
-    const raw0 = m[0], idx = m.index!
-    const raw = raw0.replace(/^'+|'+$/g, '')
-    if (!raw || !/^[A-Za-z]/.test(raw)) continue
-    const key = raw.toLowerCase().replace(/'s$/, '')
-    // 문장 처음 = 쪽 처음 · 줄 처음 · . ! ? … : 뒤 · 여는 따옴표 바로 뒤(대사 첫 낱말)
-    let initial = raw0.startsWith("'") || t[idx - 1] === '"'
-    let j = idx - 1, nl = false
-    while (j >= 0 && /[\s"'(\[{*_]/.test(t[j])) { if (t[j] === '\n') nl = true; j-- }
-    if (j < 0 || nl || /[.!?…:]/.test(t[j])) initial = true
+  // 자리 판정(문장 처음 = 쪽·줄 처음 · . ! ? … : 뒤 · 여는 따옴표 뒤 · 모두 대문자는 증거 아님 · 열쇠 = 소문자 + 끝 's 뗌)은
+  // 계약 §33 정본 lib(apps/web/src/lib/play-factory/name-words.ts) 를 그대로 쓴다.
+  const t = normalizeNameText(p.text)
+  for (const tok of tokensOfPage(t)) {
+    const { raw, key, index: idx } = tok
     const c = capMap.get(key) ?? { midCap: 0, midLower: 0, initCap: 0, initLower: 0, caps: 0, total: 0, books: new Set<string>(), ctx: [], forms: new Set<string>() }
-    c.total++; c.books.add(b.id); c.forms.add(raw)
-    const isUp = /^[A-Z]/.test(raw)
-    if (raw.length >= 2 && raw === raw.toUpperCase()) c.caps++
-    else if (initial) { if (isUp) c.initCap++; else c.initLower++ }
-    else { if (isUp) c.midCap++; else c.midLower++ }
-    if (isUp && c.ctx.length < 2) c.ctx.push(`${b.title.replace(/ ★$/, '')}: …${t.slice(Math.max(0, idx - 45), idx + raw.length + 35).replace(/\s+/g, ' ')}…`)
+    addNameEvidence(c, tok)
+    c.books.add(b.id); c.forms.add(raw)
+    if (tok.upper && c.ctx.length < 2) c.ctx.push(`${b.title.replace(/ ★$/, '')}: …${t.slice(Math.max(0, idx - 45), idx + raw.length + 35).replace(/\s+/g, ' ')}…`)
     capMap.set(key, c)
   }
 }
@@ -446,10 +438,8 @@ type NameRow = { key: string; tokens: number; books: number; midCap: number; ini
 const nameRows: NameRow[] = [], filtered: (NameRow & { verdict: 'word' | 'name' })[] = [], dictCapMid: { key: string; tokens: number; books: number; midCap: number }[] = []
 for (const [key, c] of capMap) {
   if (key.length < 2 && key !== 'i') continue
-  const anyLower = c.midLower + c.initLower > 0
-  if (anyLower) continue
-  const where: 'mid' | 'initial_only' | null = c.midCap > 0 ? 'mid' : c.initCap > 0 ? 'initial_only' : null
-  if (!where) continue // 모두 대문자(STOP)로만 나옴 — 증거 없음
+  const where = nameWhere(c) // 소문자 1번 이상 · 모두 대문자(STOP)로만 나옴 — 이름 근거 없음(§33)
+  if (!where) continue
   const row: NameRow = { key, tokens: c.total, books: c.books.size, midCap: c.midCap, initCap: c.initCap, caps: c.caps, where, reason: '', forms: [...c.forms].slice(0, 4) }
   const d = inDict(key)
   if (I_FORMS.has(key)) { filtered.push({ ...row, reason: 'I 꼴(늘 대문자인 대명사)', verdict: 'word' }); continue }

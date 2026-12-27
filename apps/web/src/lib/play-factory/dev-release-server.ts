@@ -18,6 +18,7 @@ import { readPlayUsage, usageHasDevUse } from '@/lib/play-content/storyweaver-us
 import { createHash } from 'node:crypto'
 import { clearClips, evalOpenBook, usageMetaOf } from './open-book-eval'
 import type { DevGate, OpenBookKind } from './open-book-gate'
+import { NARRATION_AUDIT_HINT, narrationAuditGate } from './narration-audit'
 
 const VOICE_GUIDE: Readonly<Record<string, string>> = (voiceIndex as { guide?: Record<string, string> }).guide ?? {}
 
@@ -30,21 +31,28 @@ export type DevGateResult = GateResult & { kind: OpenBookKind; gates: DevGate[];
  * 개발 발행 관문(계약 판 11 · 보완 2026-12-22 오전 — 관문). 열기는 읽어 줄 책 관문(조건 일곱) 또는 그림 산책 관문이 정한다.
  * 이끎 관문(devReleaseGate)은 이끎이 있는 읽어 줄 책에만 따로 돌리고, 통과해야 gates 에 'guide' 가 든다 — 이끎 실패는 경고(열기는 막지 않음).
  * verifyFiles = 또렷한 벌 클립 파일을 받아 바이트 해시를 기록 sha256 과 대조(개발 발행 때). 재고·현황판은 기록 해시만.
+ * audit = 낭독 듣기 판정 기록(계약 판 16 · narration-audit.ts) — 읽어 줄 책이면 읽어 줄 책 관문과 이끎 관문 모두 이 기록을 통과해야 한다.
+ * 주지 않으면 narration.audit_missing 으로 실패(기록은 꾸러미 밖 파일 — 부르는 쪽이 읽어 넘긴다).
  */
-export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | 'elements'>, client: SupabaseClient, opts: { verifyFiles?: boolean } = {}): Promise<DevGateResult> {
+export async function devGateFor(row: Pick<BundleRow, 'book_id' | 'revision' | 'elements'> & { elements_sha256?: string }, client: SupabaseClient, opts: { verifyFiles?: boolean; audit?: unknown } = {}): Promise<DevGateResult> {
   const { data: book, error } = await client.from('library_books').select('source,license,age_band,illustrations,curation_metadata').eq('id', row.book_id).single()
   if (error || !book) throw new Error('책을 찾지 못했다')
   const usageDevOk = usageHasDevUse(readPlayUsage(usageMetaOf(await catalogMeta(row.book_id, client), book as { source: string | null; curation_metadata: unknown })))
   const clipFileMismatch = opts.verifyFiles ? await clipFileMismatchOf(row.elements) : undefined
   const open = evalOpenBook(row.elements as unknown as Record<string, unknown>, { license_ok: openBookRightsOk(book.source as string | null, book.license as string | null), age_band: book.age_band as string | null, illustrations: book.illustrations }, usageDevOk, { clipFileMismatch })
-  const gates: DevGate[] = open.ok ? [open.kind] : []
+  // 계약 판 16 — 읽어 줄 책은 듣기 판정 기록이 있어야 열린다(그림 산책은 낭독이 없어 보지 않는다).
+  const audit = open.kind === 'read_aloud' ? narrationAuditGate(opts.audit ?? null, row.elements, row.elements_sha256 ?? bundleSha256(row.elements)) : null
+  const openOk = open.ok && (audit?.ok ?? true)
+  const openReasons = [...open.reasons, ...(audit?.reasons ?? [])]
+  const gates: DevGate[] = openOk ? [open.kind] : []
   let guide: GateResult | null = null
   if (open.kind === 'read_aloud' && row.elements.guide) {
-    guide = await guideGateFor(row, book, client)
-    if (open.ok && guide.ok) gates.push('guide')
+    const g = await guideGateFor(row, book, client)
+    guide = audit && !audit.ok ? { ...g, ok: false, reasons: [...g.reasons, ...audit.reasons] } : g
+    if (openOk && guide.ok) gates.push('guide')
   }
   const warnings = guide && !guide.ok ? guide.reasons.map((r) => `guide:${r}`) : guide?.warnings ?? []
-  return { ok: open.ok, reasons: open.reasons, warnings, kind: open.kind, gates, guide }
+  return { ok: openOk, reasons: openReasons, warnings, kind: open.kind, gates, guide }
 }
 
 /** 또렷한 벌 클립 파일 바이트 해시 ≠ 기록 sha256 인 클립의 문장 id(받지 못한 파일도 다름으로 센다). */
@@ -110,12 +118,17 @@ export async function devReleaseStatus(id: string, client = createAdminClient() 
 /**
  * 개발 발행·해제. expectedSha = 화면이 본 elements_sha256 — 저장 해시가 다르면 거부, 갱신도 같은 해시 조건(경합 시 0행 → 거부).
  * status·revision 은 바꾸지 않는다. 발행은 서버가 관문을 다시 판정한 뒤에만.
+ * opts.audit = 듣기 판정 기록(계약 판 16). 관리 화면(route)은 기록을 읽지 않으므로 읽어 줄 책 발행은 narration.audit_missing 으로 거절된다 —
+ * 기록 파일과 함께 발행하는 길은 scripts/play/open-books/read-aloud-release-r6.mts.
  */
-export async function setDevRelease(id: string, expectedSha: string, action: DevReleaseAction, client = createAdminClient() as unknown as SupabaseClient): Promise<{ id: string; release: 'dev' | 'prod'; sha: string }> {
+export async function setDevRelease(id: string, expectedSha: string, action: DevReleaseAction, client = createAdminClient() as unknown as SupabaseClient, opts: { audit?: unknown } = {}): Promise<{ id: string; release: 'dev' | 'prod'; sha: string }> {
   const row = await rowById(id, client)
-  const gate = action === 'release' ? await devGateFor(row, client, { verifyFiles: true }) : null
+  const gate = action === 'release' ? await devGateFor(row, client, { verifyFiles: true, audit: opts.audit }) : null
   const plan = planDevRelease({ status: row.status, edition_id: row.edition_id, elements: row.elements as unknown as Record<string, unknown>, elements_sha256: row.elements_sha256 }, expectedSha, action, gate)
-  if (!plan.ok) throw new DevReleaseError(plan.error, plan.code === 'conflict' ? 409 : 422)
+  if (!plan.ok) {
+    const auditFail = plan.code === 'gate' && !!gate?.reasons.some((r) => r.startsWith('narration.audit_'))
+    throw new DevReleaseError(auditFail ? `${plan.error} — ${NARRATION_AUDIT_HINT}` : plan.error, plan.code === 'conflict' ? 409 : 422)
+  }
   const elements = plan.elements as unknown as PlayBookBundleElements
   const sha = bundleSha256(elements)
   const { data, error } = await client.from('play_book_bundles').update({ elements, elements_sha256: sha }).eq('id', id).eq('elements_sha256', expectedSha).select('id')

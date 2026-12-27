@@ -1,0 +1,175 @@
+(node:10140) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/workspace/Vocaflow-main-serving/apps/web/src/lib/play-content/narration.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\workspace\Vocaflow-main-serving\apps\web\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+올리기 계획(DRY-RUN) — 벌 clear · 올릴 쪽 113 · 빠진 쪽 41 · 문장 클립 책 18 · 빠진 클립 1
+  빠짐 9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/6: page_sentence_mismatch
+  빠짐 9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/9: page_sentence_mismatch
+  빠짐 e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/3: page_sentence_mismatch
+  빠짐 e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/7: page_sentence_mismatch
+  빠짐 2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/1: page_sentence_mismatch
+  빠짐 2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/2: page_sentence_mismatch
+  빠짐 2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/6: page_sentence_mismatch
+  빠짐 2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/5: page_sentence_mismatch
+  빠짐 9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/5: page_sentence_mismatch, clip_failed:p05s2
+  빠짐 9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/3: page_sentence_mismatch
+  빠짐 e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/9: page_sentence_mismatch
+  빠짐 181d4732-56b7-4ce3-853c-653ae8e84027/clear/8: page_sentence_mismatch
+  빠짐 9792dd5d-edc7-4c98-a512-783da058cfdd/clear/2: page_sentence_mismatch
+  빠짐 d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/9: page_sentence_mismatch
+  빠짐 d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/3: page_sentence_mismatch
+  빠짐 d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/4: page_sentence_mismatch
+  빠짐 94ad4fbb-039b-4a46-b794-a71817916c81/clear/5: page_sentence_mismatch
+  빠짐 94ad4fbb-039b-4a46-b794-a71817916c81/clear/4: page_sentence_mismatch
+  빠짐 48f6e551-59bf-42f5-b39b-22c895a327f6/clear/1: page_sentence_mismatch
+  빠짐 48f6e551-59bf-42f5-b39b-22c895a327f6/clear/5: page_sentence_mismatch
+  빠진 클립 narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p05s2-clear: clip_failed
+  책 11043d47-c851-4943-8a6f-129660a103ec 꾸러미 6aa1364f-2a66-4853-a032-217bb978aa25 r1: 낭독 칸 0 → 7 · 쪽 [2,3,4,5,8,9,10] · narration_v2 클립 0 → 18 · sha 223d7f5594cf → 9e33edebb0c9
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-02-96d865d145cd.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-02-clear.wav (5.07초 · 문장 2)
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-03-94a1fae6bc41.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-03-clear.wav (4.24초 · 문장 2)
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-04-ef24b217ebd1.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-04-clear.wav (3.98초 · 문장 2)
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-05-64a5d35ba57b.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-05-clear.wav (2.78초 · 문장 1)
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-08-b1750239dad9.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-08-clear.wav (4.87초 · 문장 2)
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-09-09ba4096cfb9.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-09-clear.wav (4.18초 · 문장 2)
+    올림 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/clear/page-10-34aea1c663c4.wav ← /kids/media/narr/11043d47-c851-4943-8a6f-129660a103ec/page-10-clear.wav (5.41초 · 문장 2)
+    문장 클립 올림 18개(내용 해시 주소 play-book-audio/11043d47-c851-4943-8a6f-129660a103ec/<벌>/<sha256>.wav)
+  책 181d4732-56b7-4ce3-853c-653ae8e84027 꾸러미 4ee99830-1759-4ace-b52b-cf4283c5e1f6 r1: 낭독 칸 0 → 8 · 쪽 [1,2,3,4,5,6,7,9] · narration_v2 클립 0 → 18 · sha d66888b7e268 → f63847432640
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-01-833255eb48e8.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-01-clear.wav (3.92초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-02-36412d6a8dae.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-02-clear.wav (5.43초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-03-543f628fc18f.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-03-clear.wav (4.93초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-04-9b61e9b75d92.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-04-clear.wav (3.87초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-05-ac4b1b655e05.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-05-clear.wav (3.84초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-06-91bdc9a81b31.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-06-clear.wav (5.36초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-07-fca5d9f89487.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-07-clear.wav (3.83초 · 문장 2)
+    올림 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/clear/page-09-611292055509.wav ← /kids/media/narr/181d4732-56b7-4ce3-853c-653ae8e84027/page-09-clear.wav (6.31초 · 문장 2)
+    문장 클립 올림 18개(내용 해시 주소 play-book-audio/181d4732-56b7-4ce3-853c-653ae8e84027/<벌>/<sha256>.wav)
+  책 185a4d4b-2912-4d71-b8f3-27c760e2883d 꾸러미 0b951ecf-162e-4948-bc58-5daeb38f4d3e r1: 낭독 칸 0 → 4 · 쪽 [1,2,7,8] · narration_v2 클립 0 → 16 · sha f21600f7ee55 → b455eabbf450
+    올림 play-book-audio/185a4d4b-2912-4d71-b8f3-27c760e2883d/clear/page-01-7346b28d4b35.wav ← /kids/media/narr/185a4d4b-2912-4d71-b8f3-27c760e2883d/page-01-clear.wav (4.14초 · 문장 2)
+    올림 play-book-audio/185a4d4b-2912-4d71-b8f3-27c760e2883d/clear/page-02-050809b76dc3.wav ← /kids/media/narr/185a4d4b-2912-4d71-b8f3-27c760e2883d/page-02-clear.wav (3.41초 · 문장 2)
+    올림 play-book-audio/185a4d4b-2912-4d71-b8f3-27c760e2883d/clear/page-07-80bff4c351e2.wav ← /kids/media/narr/185a4d4b-2912-4d71-b8f3-27c760e2883d/page-07-clear.wav (3.53초 · 문장 2)
+    올림 play-book-audio/185a4d4b-2912-4d71-b8f3-27c760e2883d/clear/page-08-1f7ac0610bee.wav ← /kids/media/narr/185a4d4b-2912-4d71-b8f3-27c760e2883d/page-08-clear.wav (5.11초 · 문장 2)
+    문장 클립 올림 12개(내용 해시 주소 play-book-audio/185a4d4b-2912-4d71-b8f3-27c760e2883d/<벌>/<sha256>.wav)
+  책 2138f47b-1369-40f1-bd5b-43f65abca9f1 꾸러미 b5d8542b-8f1d-49aa-9faf-1c79432b0d92 r1: 낭독 칸 3 → 3 · 쪽 [3,4,7] · narration_v2 클립 14 → 14 · sha 02eb55e4cb6f → 868c6e069575
+    올림 play-book-audio/2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/page-03-b6b23760cdce.wav ← /kids/media/narr/2138f47b-1369-40f1-bd5b-43f65abca9f1/page-03-clear.wav (5.41초 · 문장 2)
+    올림 play-book-audio/2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/page-04-acd069d4d6b1.wav ← /kids/media/narr/2138f47b-1369-40f1-bd5b-43f65abca9f1/page-04-clear.wav (4.13초 · 문장 2)
+    올림 play-book-audio/2138f47b-1369-40f1-bd5b-43f65abca9f1/clear/page-07-7d29c7d52c72.wav ← /kids/media/narr/2138f47b-1369-40f1-bd5b-43f65abca9f1/page-07-clear.wav (2.77초 · 문장 2)
+    문장 클립 올림 13개(내용 해시 주소 play-book-audio/2138f47b-1369-40f1-bd5b-43f65abca9f1/<벌>/<sha256>.wav)
+  책 22a38682-0fd3-43bf-a6c7-a2df9290e2ae 꾸러미 bf7464a2-d6e9-4c1b-879f-0c6b0dd6204b r1: 낭독 칸 0 → 8 · 쪽 [1,2,3,4,5,6,7,8] · narration_v2 클립 0 → 15 · sha 0b653592b092 → 01f6f042dbf4
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-01-fb80aebc4755.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-01-clear.wav (5.17초 · 문장 2)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-02-a41a0cbcd67c.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-02-clear.wav (3.45초 · 문장 2)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-03-3968a28b2b67.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-03-clear.wav (4.43초 · 문장 2)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-04-bac98c878e4d.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-04-clear.wav (4.08초 · 문장 2)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-05-2755d844b7e2.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-05-clear.wav (5.48초 · 문장 2)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-06-c0a1d9465df5.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-06-clear.wav (4.5초 · 문장 2)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-07-c8e1418007a5.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-07-clear.wav (3.07초 · 문장 1)
+    올림 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/clear/page-08-80a77cc24120.wav ← /kids/media/narr/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/page-08-clear.wav (5.08초 · 문장 2)
+    문장 클립 올림 15개(내용 해시 주소 play-book-audio/22a38682-0fd3-43bf-a6c7-a2df9290e2ae/<벌>/<sha256>.wav)
+  책 3b47a069-97e9-4288-94ea-56fc26c59a7f 꾸러미 eb49dab9-1657-4dba-8917-157120a66084 r1: 낭독 칸 0 → 8 · 쪽 [1,2,3,4,5,6,7,8] · narration_v2 클립 0 → 15 · sha 9d9e6d449a67 → 353739bfdb49
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-01-301c69503ce8.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-01-clear.wav (2.66초 · 문장 1)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-02-b48ab7a971af.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-02-clear.wav (2.96초 · 문장 2)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-03-d74c065d8014.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-03-clear.wav (3.16초 · 문장 2)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-04-106d5e154243.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-04-clear.wav (3.33초 · 문장 2)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-05-a96dfd5ba69f.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-05-clear.wav (4.07초 · 문장 2)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-06-77f557dcebf7.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-06-clear.wav (3.42초 · 문장 2)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-07-24004739a631.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-07-clear.wav (3.87초 · 문장 2)
+    올림 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/clear/page-08-a171442eb361.wav ← /kids/media/narr/3b47a069-97e9-4288-94ea-56fc26c59a7f/page-08-clear.wav (3.84초 · 문장 2)
+    문장 클립 올림 15개(내용 해시 주소 play-book-audio/3b47a069-97e9-4288-94ea-56fc26c59a7f/<벌>/<sha256>.wav)
+  책 48f6e551-59bf-42f5-b39b-22c895a327f6 꾸러미 9b126d25-adce-4106-b36d-0763559489ec r1: 낭독 칸 0 → 5 · 쪽 [2,3,4,7,8] · narration_v2 클립 0 → 16 · sha 32cab708b6b7 → 9cf5dc86b484
+    올림 play-book-audio/48f6e551-59bf-42f5-b39b-22c895a327f6/clear/page-02-fe0fc97771e5.wav ← /kids/media/narr/48f6e551-59bf-42f5-b39b-22c895a327f6/page-02-clear.wav (4.22초 · 문장 2)
+    올림 play-book-audio/48f6e551-59bf-42f5-b39b-22c895a327f6/clear/page-03-b4f262026908.wav ← /kids/media/narr/48f6e551-59bf-42f5-b39b-22c895a327f6/page-03-clear.wav (3.39초 · 문장 2)
+    올림 play-book-audio/48f6e551-59bf-42f5-b39b-22c895a327f6/clear/page-04-f721b09736ad.wav ← /kids/media/narr/48f6e551-59bf-42f5-b39b-22c895a327f6/page-04-clear.wav (4.89초 · 문장 2)
+    올림 play-book-audio/48f6e551-59bf-42f5-b39b-22c895a327f6/clear/page-07-f0768fa68114.wav ← /kids/media/narr/48f6e551-59bf-42f5-b39b-22c895a327f6/page-07-clear.wav (4.19초 · 문장 2)
+    올림 play-book-audio/48f6e551-59bf-42f5-b39b-22c895a327f6/clear/page-08-68f14bcefc59.wav ← /kids/media/narr/48f6e551-59bf-42f5-b39b-22c895a327f6/page-08-clear.wav (3.29초 · 문장 1)
+    문장 클립 올림 16개(내용 해시 주소 play-book-audio/48f6e551-59bf-42f5-b39b-22c895a327f6/<벌>/<sha256>.wav)
+  책 52a30c16-1250-4b11-89b0-e15f45464cee 꾸러미 5472c540-17ac-41fe-8fc1-90f3a3c96931 r1: 낭독 칸 0 → 7 · 쪽 [1,2,3,4,5,6,7] · narration_v2 클립 0 → 13 · sha 5acefb91f170 → 7d8132ea5527
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-01-6ce9c0a3de98.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-01-clear.wav (4.58초 · 문장 2)
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-02-d5e0a6470faf.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-02-clear.wav (3.92초 · 문장 2)
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-03-141089729d28.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-03-clear.wav (4.3초 · 문장 2)
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-04-bf7dbe1f3ce4.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-04-clear.wav (4.24초 · 문장 2)
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-05-faa4d6c276b8.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-05-clear.wav (5.91초 · 문장 2)
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-06-7a600c69e9fb.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-06-clear.wav (4.95초 · 문장 2)
+    올림 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/clear/page-07-065aa7bd5552.wav ← /kids/media/narr/52a30c16-1250-4b11-89b0-e15f45464cee/page-07-clear.wav (3.16초 · 문장 1)
+    문장 클립 올림 13개(내용 해시 주소 play-book-audio/52a30c16-1250-4b11-89b0-e15f45464cee/<벌>/<sha256>.wav)
+  책 5a487be3-9e43-4535-9898-d63e8ad68a01 꾸러미 b0290d59-319a-475c-885c-085ec3ed08cd r4: 낭독 칸 4 → 15 · 쪽 [1,2,3,4,5,6,7,8,9,10,11,12,13,15] · narration_v2 클립 12 → 24 · sha 279408ce612b → 7a6eb776dea8
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-01-309e28f39d30.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-01-clear.wav (2.98초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-02-c9b07f30bc2c.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-02-clear.wav (6.11초 · 문장 2)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-03-d2644d797d48.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-03-clear.wav (5.38초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-04-774ab918316d.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-04-clear.wav (6.2초 · 문장 2)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-05-622ab618ca2f.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-05-clear.wav (3.55초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-06-965286128940.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-06-clear.wav (8.76초 · 문장 2)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-07-461d28e420a6.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-07-clear.wav (3.24초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-08-6e402f524561.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-08-clear.wav (7.79초 · 문장 2)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-09-5ebde7f401a1.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-09-clear.wav (3.59초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-10-0d7385cee8f9.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-10-clear.wav (9.04초 · 문장 2)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-11-20c70c1fd118.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-11-clear.wav (3.35초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-12-ebc5eec1dff7.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-12-clear.wav (8.47초 · 문장 2)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-13-152e65ca924c.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-13-clear.wav (3.57초 · 문장 1)
+    올림 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/clear/page-15-b7421be55749.wav ← /kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/page-15-clear.wav (9.98초 · 문장 1)
+    문장 클립 올림 24개(내용 해시 주소 play-book-audio/5a487be3-9e43-4535-9898-d63e8ad68a01/<벌>/<sha256>.wav)
+  책 8525f386-85ae-41a6-8ccd-531f882ee21e 꾸러미 80c74d5c-4d42-4379-b335-cb3e9d092898 r1: 낭독 칸 0 → 8 · 쪽 [1,2,3,5,6,7,8,9] · narration_v2 클립 0 → 19 · sha d15d30dba7c8 → e9991255b02b
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-01-200d30c22ef8.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-01-clear.wav (4.7초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-02-499313b5b6d2.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-02-clear.wav (3.31초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-03-5d7f1869816b.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-03-clear.wav (3.7초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-05-a31b30b68aee.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-05-clear.wav (3.26초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-06-9a6f230b046b.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-06-clear.wav (4.26초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-07-025ca100f976.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-07-clear.wav (3.05초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-08-8a8fed991113.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-08-clear.wav (3.75초 · 문장 2)
+    올림 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/clear/page-09-fdcd3ec06484.wav ← /kids/media/narr/8525f386-85ae-41a6-8ccd-531f882ee21e/page-09-clear.wav (2.29초 · 문장 1)
+    문장 클립 올림 19개(내용 해시 주소 play-book-audio/8525f386-85ae-41a6-8ccd-531f882ee21e/<벌>/<sha256>.wav)
+  책 8667fb2b-c736-4dab-af9c-b30e0f86026b 꾸러미 cde988fd-0615-4218-af8f-0c3333057228 r1: 낭독 칸 0 → 6 · 쪽 [1,3,4,5,6,8] · narration_v2 클립 0 → 15 · sha 65303637688d → 25464182dfa8
+    올림 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/clear/page-01-6227d04f6fab.wav ← /kids/media/narr/8667fb2b-c736-4dab-af9c-b30e0f86026b/page-01-clear.wav (4.41초 · 문장 2)
+    올림 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/clear/page-03-b1af5d33be61.wav ← /kids/media/narr/8667fb2b-c736-4dab-af9c-b30e0f86026b/page-03-clear.wav (4.8초 · 문장 2)
+    올림 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/clear/page-04-35f1121d843a.wav ← /kids/media/narr/8667fb2b-c736-4dab-af9c-b30e0f86026b/page-04-clear.wav (2.41초 · 문장 1)
+    올림 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/clear/page-05-7f5df4fc2a1d.wav ← /kids/media/narr/8667fb2b-c736-4dab-af9c-b30e0f86026b/page-05-clear.wav (4.43초 · 문장 2)
+    올림 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/clear/page-06-91a41825a8d6.wav ← /kids/media/narr/8667fb2b-c736-4dab-af9c-b30e0f86026b/page-06-clear.wav (3.6초 · 문장 2)
+    올림 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/clear/page-08-dfb3d8ce7f4c.wav ← /kids/media/narr/8667fb2b-c736-4dab-af9c-b30e0f86026b/page-08-clear.wav (3.65초 · 문장 2)
+    문장 클립 올림 15개(내용 해시 주소 play-book-audio/8667fb2b-c736-4dab-af9c-b30e0f86026b/<벌>/<sha256>.wav)
+  책 94ad4fbb-039b-4a46-b794-a71817916c81 꾸러미 8874908e-98bd-414d-af43-7f44340f5193 r1: 낭독 칸 0 → 7 · 쪽 [1,2,6,7,8,9,10] · narration_v2 클립 0 → 18 · sha ff9f27a0e27a → 060c1eff1821
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-01-ef140d26bae3.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-01-clear.wav (5.13초 · 문장 2)
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-02-35bc4ccafd29.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-02-clear.wav (5.24초 · 문장 2)
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-06-2c81c27bad2d.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-06-clear.wav (6.17초 · 문장 2)
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-07-367cdb627b5c.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-07-clear.wav (4.53초 · 문장 2)
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-08-b59f78fb0794.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-08-clear.wav (2.92초 · 문장 1)
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-09-287f988a060a.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-09-clear.wav (4.18초 · 문장 2)
+    올림 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/clear/page-10-b94e7349c272.wav ← /kids/media/narr/94ad4fbb-039b-4a46-b794-a71817916c81/page-10-clear.wav (3.43초 · 문장 1)
+    문장 클립 올림 18개(내용 해시 주소 play-book-audio/94ad4fbb-039b-4a46-b794-a71817916c81/<벌>/<sha256>.wav)
+  책 9792dd5d-edc7-4c98-a512-783da058cfdd 꾸러미 5e27e07d-7662-4fa7-bb4b-414821e9e656 r1: 낭독 칸 0 → 9 · 쪽 [1,3,4,5,6,7,8,9,10] · narration_v2 클립 0 → 18 · sha 13115966d295 → 123d3e601f1e
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-01-209647ce8228.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-01-clear.wav (1.99초 · 문장 1)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-03-950f20f3550d.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-03-clear.wav (3.65초 · 문장 2)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-04-5b6bcc6e90ba.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-04-clear.wav (4.63초 · 문장 2)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-05-e7004b6ca09c.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-05-clear.wav (6.34초 · 문장 2)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-06-e3e945e20e51.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-06-clear.wav (4.26초 · 문장 2)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-07-f79daa481e97.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-07-clear.wav (4.33초 · 문장 2)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-08-1c4a59502c7d.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-08-clear.wav (4.91초 · 문장 2)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-09-16a7a84be70c.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-09-clear.wav (3.2초 · 문장 1)
+    올림 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/clear/page-10-c7d4e4e71d70.wav ← /kids/media/narr/9792dd5d-edc7-4c98-a512-783da058cfdd/page-10-clear.wav (4.28초 · 문장 2)
+    문장 클립 올림 18개(내용 해시 주소 play-book-audio/9792dd5d-edc7-4c98-a512-783da058cfdd/<벌>/<sha256>.wav)
+  책 9cd66f38-bb3b-4020-b298-19995ceffb0d 꾸러미 96630482-38d0-47f2-867e-06347fa09791 r4: 낭독 칸 1 → 1 · 쪽 [10] · narration_v2 클립 43 → 44 · sha f940d211116a → eb4765ce3ae5
+    올림 play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/clear/page-10-674e6a095846.wav ← /kids/media/narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/page-10-clear.wav (7.43초 · 문장 3)
+    문장 클립 올림 26개(내용 해시 주소 play-book-audio/9cd66f38-bb3b-4020-b298-19995ceffb0d/<벌>/<sha256>.wav)
+  책 d7f4115d-8512-46e9-81df-9c84d20fac0f 꾸러미 f8c42c4c-a147-4bb6-9d12-532b9f5dacad r1: 낭독 칸 0 → 3 · 쪽 [1,2,9] · narration_v2 클립 0 → 18 · sha f1508ce0ef6b → fe9f79165b8f
+    올림 play-book-audio/d7f4115d-8512-46e9-81df-9c84d20fac0f/clear/page-01-b63e05628ecd.wav ← /kids/media/narr/d7f4115d-8512-46e9-81df-9c84d20fac0f/page-01-clear.wav (4.58초 · 문장 2)
+    올림 play-book-audio/d7f4115d-8512-46e9-81df-9c84d20fac0f/clear/page-02-ea27b161391c.wav ← /kids/media/narr/d7f4115d-8512-46e9-81df-9c84d20fac0f/page-02-clear.wav (2.53초 · 문장 2)
+    올림 play-book-audio/d7f4115d-8512-46e9-81df-9c84d20fac0f/clear/page-09-70f704061f21.wav ← /kids/media/narr/d7f4115d-8512-46e9-81df-9c84d20fac0f/page-09-clear.wav (4.77초 · 문장 2)
+    문장 클립 올림 12개(내용 해시 주소 play-book-audio/d7f4115d-8512-46e9-81df-9c84d20fac0f/<벌>/<sha256>.wav)
+  책 d996e1d2-eac7-40fd-aa22-d50d19924e31 꾸러미 869fdef5-00d2-4e78-8246-044f1c8e7638 r1: 낭독 칸 0 → 6 · 쪽 [2,5,6,7,8,10] · narration_v2 클립 0 → 18 · sha af97c9ab2069 → fb16ffe6163f
+    올림 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/page-02-11136e386876.wav ← /kids/media/narr/d996e1d2-eac7-40fd-aa22-d50d19924e31/page-02-clear.wav (3.42초 · 문장 2)
+    올림 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/page-05-daf3c4897f8c.wav ← /kids/media/narr/d996e1d2-eac7-40fd-aa22-d50d19924e31/page-05-clear.wav (2.83초 · 문장 1)
+    올림 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/page-06-ca35935de2ad.wav ← /kids/media/narr/d996e1d2-eac7-40fd-aa22-d50d19924e31/page-06-clear.wav (4.02초 · 문장 2)
+    올림 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/page-07-5b647cbf0337.wav ← /kids/media/narr/d996e1d2-eac7-40fd-aa22-d50d19924e31/page-07-clear.wav (2.49초 · 문장 1)
+    올림 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/page-08-d6c61a05e6c5.wav ← /kids/media/narr/d996e1d2-eac7-40fd-aa22-d50d19924e31/page-08-clear.wav (4.31초 · 문장 2)
+    올림 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/clear/page-10-1aa93fb0d11b.wav ← /kids/media/narr/d996e1d2-eac7-40fd-aa22-d50d19924e31/page-10-clear.wav (6.42초 · 문장 2)
+    문장 클립 올림 18개(내용 해시 주소 play-book-audio/d996e1d2-eac7-40fd-aa22-d50d19924e31/<벌>/<sha256>.wav)
+  책 e04c1db0-5d41-4da7-bd4e-d9d4b382f95a 꾸러미 be5fa93f-6e1b-4772-b2c6-7bdb246d81b9 r1: 낭독 칸 0 → 6 · 쪽 [1,2,4,5,6,8] · narration_v2 클립 0 → 15 · sha f270d11c4cc8 → f92ef20b255b
+    올림 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/page-01-f4be923023b8.wav ← /kids/media/narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/page-01-clear.wav (4.21초 · 문장 2)
+    올림 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/page-02-2ef90e254d85.wav ← /kids/media/narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/page-02-clear.wav (3.62초 · 문장 2)
+    올림 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/page-04-49ef8bd78e18.wav ← /kids/media/narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/page-04-clear.wav (3.48초 · 문장 2)
+    올림 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/page-05-50586a850ff1.wav ← /kids/media/narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/page-05-clear.wav (7.29초 · 문장 2)
+    올림 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/page-06-65a202052145.wav ← /kids/media/narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/page-06-clear.wav (3.83초 · 문장 1)
+    올림 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/clear/page-08-6207ec2d0673.wav ← /kids/media/narr/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/page-08-clear.wav (3.52초 · 문장 1)
+    문장 클립 올림 14개(내용 해시 주소 play-book-audio/e04c1db0-5d41-4da7-bd4e-d9d4b382f95a/<벌>/<sha256>.wav)
+  책 e0662d8c-4d75-4224-ae01-6e21121ad271 꾸러미 f4953d1e-47ea-4588-b5ff-341507e63b49 r1: 낭독 칸 0 → 3 · 쪽 [1,7,8] · narration_v2 클립 0 → 16 · sha 0086cca699d1 → 96270ded4efb
+    올림 play-book-audio/e0662d8c-4d75-4224-ae01-6e21121ad271/clear/page-01-26e9df9bb9b4.wav ← /kids/media/narr/e0662d8c-4d75-4224-ae01-6e21121ad271/page-01-clear.wav (3.01초 · 문장 2)
+    올림 play-book-audio/e0662d8c-4d75-4224-ae01-6e21121ad271/clear/page-07-923c23ae5178.wav ← /kids/media/narr/e0662d8c-4d75-4224-ae01-6e21121ad271/page-07-clear.wav (2.62초 · 문장 2)
+    올림 play-book-audio/e0662d8c-4d75-4224-ae01-6e21121ad271/clear/page-08-2b8bbb98b442.wav ← /kids/media/narr/e0662d8c-4d75-4224-ae01-6e21121ad271/page-08-clear.wav (2.97초 · 문장 2)
+    문장 클립 올림 11개(내용 해시 주소 play-book-audio/e0662d8c-4d75-4224-ae01-6e21121ad271/<벌>/<sha256>.wav)

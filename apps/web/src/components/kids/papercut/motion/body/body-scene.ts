@@ -54,7 +54,7 @@ export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { as
       head: () => { // 나비가 날아와 머리 꼭대기에 앉는다. 핍은 위를 올려다보며 나비가 떨어지지 않게 머리를 살살 갸웃한다. 모자를 벗은 머리다(앱의 head 그림과 같다)
         const fly = new PIXI.Sprite(tex(A.butterfly)); fly.anchor.set(0.5, 0.82); const u = 104 / fly.texture.width; fly.scale.set(u); to.addChild(fly)
         return { act: (k, now) => {
-          base(now); pip.joint('beanie').visible = false; const land = clamp(k / 0.42), sat = clamp((k - 0.4) / 0.12), tilt = sat * Math.sin(clamp((k - 0.5) / 0.5) * TAU * 1.5) * (k < 1 || !reduced ? 1 : 0), h = pip.joint('head')
+          base(now); pip.bare(true); const land = clamp(k / 0.42), sat = clamp((k - 0.4) / 0.12), tilt = sat * Math.sin(clamp((k - 0.5) / 0.5) * TAU * 1.5) * (k < 1 || !reduced ? 1 : 0), h = pip.joint('head')
           h.rotation += 0.17 * tilt; h.y += 16 * hill(k, 0.4, 0.46, 0.48, 0.6); pip.eyes(true, 6 * tilt, -13 * clamp(k / 0.2), 1.06); if (sat > 0.5) pip.mouth('mouthOpen')
           const top = pip.at(to, 'head', 966, 566), e = EASE.inOut(land), flap = sat < 1 ? Math.cos(now * 19) : Math.cos(now * 3.4)
           fly.visible = k > 0; fly.position.set(lerp(px + 330, top.x, e), lerp(GROUND - HEIGHT - 150, top.y, e) - 70 * Math.sin(land * Math.PI) + (1 - sat) * 9 * Math.sin(now * 8)); fly.rotation = 0.17 * tilt - 0.2 * (1 - e); fly.scale.x = u * (sat < 1 ? 0.7 + 0.3 * flap : 0.82 + 0.18 * flap)

@@ -2,7 +2,7 @@
 // 그림 받기 규칙(16차): 커밋 안 바이트만 · sha 대조 · 같은 sha Codex 다시 판정 안 함 · 둘 다 pass 만 받음.
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { codexAllowed, mergeVerdicts, pageEntries, parseWordsTable, recordCodex, resolveCommit, sha256, wordsIsl3Entries } from '../intake.mjs'
+import { codexAllowed, mergeClaudeGemini, mergeVerdicts, pageEntries, parseWordsTable, recordCodex, resolveCommit, sha256, wordsIsl3Entries } from '../intake.mjs'
 
 const C = 'a'.repeat(40)
 /** 가짜 git: show <commit>:<path> 만 파일 표에서, 없으면 throw. rev-parse 는 C. */
@@ -82,4 +82,16 @@ test('merge: 둘 다 pass 만 받음, sha 다른 Claude 판정은 무효', () =>
   assert.deepEqual(m.accepted, ['a'])
   assert.deepEqual(m.held, ['b', 'c', 'd'])
   assert.equal(m.agree, 2)
+})
+
+test('Claude + Gemini 받기(보완 3): 둘 다 pass 받음 · Gemini 만 fail = Codex 대기 · Claude fail 보류 · sha 다르면 보류', () => {
+  const packet = { entries: [{ id: 'a', sha256: 's1', codex: { verdict: 'fail' } }, { id: 'b', sha256: 's2' }, { id: 'c', sha256: 's3' }, { id: 'd', sha256: 's4' }, { id: 'e', sha256: 's5' }] }
+  const claude = { results: [{ id: 'a', sha256: 's1', verdict: 'pass' }, { id: 'b', sha256: 's2', verdict: 'pass' }, { id: 'c', sha256: 's3', verdict: 'fail' }, { id: 'd', sha256: 'zz', verdict: 'pass' }] }
+  const gemini = { results: [{ id: 'a', sha256: 's1', verdict: 'pass' }, { id: 'b', sha256: 's2', verdict: 'fail' }, { id: 'c', sha256: 's3', verdict: 'pass' }, { id: 'd', sha256: 's4', verdict: 'pass' }, { id: 'e', sha256: 's5', verdict: 'pass' }] }
+  const m = mergeClaudeGemini(packet, claude, gemini)
+  assert.deepEqual(m.accepted, ['a'])
+  assert.deepEqual(m.codex_wait, ['b'])
+  assert.deepEqual(m.held, ['c', 'd', 'e'])
+  assert.equal(m.rows[0].graphics, 'fail') // 그래픽 세션 판정은 기록만
+  assert.equal(m.rows.find((r) => r.id === 'e').why, 'claude_missing')
 })

@@ -1,0 +1,168 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-solo-read-judge-r32-c05b",
+ "at": "2026-12-28T00:00:00.000Z",
+ "kind": "ai_review",
+ "items": [
+  {
+   "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+   "pagesSha": "908a4203fcbefd643bdde2df3accf8175428369d7deb8c82b1128717cb07af6b",
+   "pages_seen": 13,
+   "text_picture": { "verdict": "agree", "note": "13쪽 모두 글과 그림 일치(엄마-아기 안기, 학교 가는 길, 아기 침대, 아기 업고 공원, 작은 인형 든 Shanu, 도사 팬, 아빠 어깨, 할아버지 산책, 할머니 이야기, 온 가족 포옹). 7쪽은 발과 고양이 위 작은 Shanu로 '알맞은 크기' 고민을 상징 — 헷갈림 없음. 스톡 사진 워터마크 없음." },
+   "usage": { "verdict": "agree", "note": "따뜻한 가족 이야기 · 반복 구조(too big/too small) · 행복한 결말 · 영어 바름. dosas·frock 등 소수 낯선 낱말은 그림이 받쳐 줌." },
+   "question": { "prompt_ko": "아빠가 Shanu를 어깨에 태운 그림은 무엇인가요?", "choices": [9, 10, 12], "answer": 0, "evidence": { "illustration": 9, "basis": "text", "quote": "small enough for me to carry you on my shoulders" } },
+   "question_note": "10은 할아버지와 산책, 12는 온 가족 포옹 — 어깨에 태운 장면은 9뿐.",
+   "premeet": [
+    { "word": "size", "point_illustration": null },
+    { "word": "carry", "point_illustration": 3 },
+    { "word": "baby", "point_illustration": 2 },
+    { "word": "hug", "point_illustration": 12 },
+    { "word": "school", "point_illustration": null },
+    { "word": "enough", "point_illustration": null },
+    { "word": "lift", "point_illustration": 0 },
+    { "word": "stories", "point_illustration": 11 }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+   "pagesSha": "dae07163fd587ce3f2ade6ccb7171351cda1663bcbaa2c0fd2ffa9dc8e0376e1",
+   "pages_seen": 15,
+   "text_picture": { "verdict": "agree", "note": "15쪽 모두 일치(고양이, 개, 함께 잠, 달·별, 해 보는 창, 가방 메고 학교, 구름 늘어남, 비, 울음과 코끼리, 우산 건넴, 뽀뽀, 함께 걷기, 인사). 6쪽은 '두 구름'인데 그림에 구름 하나 — 사소, 다음 쪽에서 이어짐. 워터마크 없음." },
+   "usage": { "verdict": "agree", "note": "아주 쉬운 반복 문장 · 도움과 친절의 흐름 · 행복한 결말 · 영어 바름. 열린 바다엔 쉬운 편이나 혼자 읽기에 알맞음." },
+   "question": { "prompt_ko": "Cat과 Dog이 가방을 메고 학교에 가는 그림은 무엇인가요?", "choices": [5, 3, 12], "answer": 0, "evidence": { "illustration": 5, "basis": "text", "quote": "Cat and Dog go to school with their bags." } },
+   "question_note": "3은 밤하늘 집, 12는 코끼리에게 뽀뽀 — 맑은 날 가방 메고 걷는 장면은 5뿐.",
+   "premeet": [
+    { "word": "rain", "point_illustration": 8 },
+    { "word": "umbrella", "point_illustration": 11 },
+    { "word": "clouds", "point_illustration": 7 },
+    { "word": "sun", "point_illustration": 4 },
+    { "word": "school", "point_illustration": null },
+    { "word": "sky", "point_illustration": 3 },
+    { "word": "moon", "point_illustration": 3 },
+    { "word": "stars", "point_illustration": 3 }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+   "pagesSha": "f69efc7708d154071c3ebd520edc9639dd763c9a52eb48e3bc862d5f83fa887c",
+   "pages_seen": 15,
+   "text_picture": { "verdict": "agree", "note": "도서관 장면과 각 쪽 책 속 그림이 글과 맞음(돌고 있는 소년, 붉은 꽃, 나비, 곰이 의자에 앉음, 개·토끼 등교, 개/토끼 생각 풍선, 책 안고 기뻐함). 0쪽은 글 없는 도입 그림. 책 속 글자는 흐린 가짜 글씨라 읽기 방해 없음. 워터마크 없음." },
+   "usage": { "verdict": "agree", "note": "책 읽기의 즐거움 · 밝은 결말 · 영어 대체로 바름(everyday 등 사소). 말한 사람 표시가 적어 누가 말하는지 약간 모호하나 흐름은 따라갈 수 있음." },
+   "question": { "prompt_ko": "의자에 앉은 곰 그림을 보고 있는 장면은 무엇인가요?", "choices": [10, 9, 2], "answer": 0, "evidence": { "illustration": 10, "basis": "text", "quote": "Look at this bear sitting on a chair!" } },
+   "question_note": "9는 개와 토끼 등교 그림, 2는 붉은 꽃 그림 — 곰은 10뿐.",
+   "premeet": [
+    { "word": "library", "point_illustration": 0 },
+    { "word": "books", "point_illustration": 0 },
+    { "word": "read", "point_illustration": 1 },
+    { "word": "story", "point_illustration": null },
+    { "word": "pictures", "point_illustration": 4 },
+    { "word": "together", "point_illustration": null },
+    { "word": "flowers", "point_illustration": 2 },
+    { "word": "butterflies", "point_illustration": 3 }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "bookId": "342b1668-ff44-41a2-a0b6-91ec1b461854",
+   "pagesSha": "850af81b265a4ca49f3ed1c70791055c9c8e3e0b494917d919393fd04f10f164",
+   "pages_seen": 15,
+   "text_picture": { "verdict": "reject", "note": "4쪽 글은 '못된 새들이 놀리고 두고 떠났다'인데 그림은 나무 한 그루뿐 — 공작도 새들도 없어 혼자 읽는 아이가 장면을 알 수 없음. 나머지 쪽(올빼미·앵무새·거위·독수리 깃털, 꼬리 부채)은 일치. 10쪽 독수리가 죽은 동물을 먹는 그림. 워터마크 없음." },
+   "usage": { "verdict": "reject", "note": "몰래 깃털을 훔친(stole) 행동이 아무 결과 없이 '가장 아름다운 새'로 보상받고 끝남 — 아이용 메시지로 부적절. 영어 오류: 'see the all the beauty', 'should be able fly'." },
+   "question": { "prompt_ko": "공작이 앵무새 뒤에서 깃털을 노리는 그림은 무엇인가요?", "choices": [8, 9, 12], "answer": 0, "evidence": { "illustration": 8, "basis": "text", "quote": "He did the same with the Parrot." } },
+   "question_note": "9는 거위, 12는 꼬리 손질 — 앵무새는 8뿐.",
+   "premeet": [
+    { "word": "feathers", "point_illustration": 11 },
+    { "word": "birds", "point_illustration": 0 },
+    { "word": "tail", "point_illustration": 12 },
+    { "word": "beautiful", "point_illustration": null },
+    { "word": "dream", "point_illustration": 1 },
+    { "word": "collect", "point_illustration": null },
+    { "word": "wings", "point_illustration": null },
+    { "word": "fly", "point_illustration": 5 }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "bookId": "2d826202-89eb-46bd-953b-2d23942cea25",
+   "pagesSha": "b6d7c51e0620a96188fca9bc1bcc4f200549c232e1f868d14747bfc11c189244",
+   "pages_seen": 17,
+   "text_picture": { "verdict": "reject", "note": "16쪽은 낱말풀이 글('Wonderful Wordslhasso - hello Aaru - aunt...' 띄어쓰기 깨짐)인데 그림은 포옹 장면 연필 밑그림 — 글·그림 모두 본문이 아니고 어긋남. 4쪽 'chungi made of leaves'는 잎사귀만 있어 무엇인지 알 수 없음. 나머지(버스, 이모 포옹, 음식, 물고기, 물장난, 그네, 귀가, 화해 포옹, 과일)는 일치. 워터마크 없음." },
+   "usage": { "verdict": "reject", "note": "이야기는 따뜻하나 Lhasso·Aaru·Aanga·roti·mohi·sukuti·chungi·Aama 등 풀이 없는 네팔어가 본문 곳곳에 나와 혼자 읽는 9~12살 한국 학습자가 막힘. 끝 낱말풀이 쪽은 깨진 글 덩어리." },
+   "question": { "prompt_ko": "강에 물고기가 많이 있는 그림은 무엇인가요?", "choices": [6, 2, 14], "answer": 0, "evidence": { "illustration": 6, "basis": "text", "quote": "There are so many fish in the river" } },
+   "question_note": "2는 음식, 14는 친구와 포옹 — 물고기는 6뿐.",
+   "premeet": [
+    { "word": "friend", "point_illustration": null },
+    { "word": "misses", "point_illustration": null },
+    { "word": "aunt", "point_illustration": 1 },
+    { "word": "village", "point_illustration": 3 },
+    { "word": "visit", "point_illustration": null },
+    { "word": "sad", "point_illustration": 13 },
+    { "word": "sorry", "point_illustration": null },
+    { "word": "river", "point_illustration": 7 }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+   "pagesSha": "bb9677df20f0803b88729c70f0241147009b2eb3e31280a5ba7946d5d6145bb3",
+   "pages_seen": 28,
+   "text_picture": { "verdict": "agree", "note": "28쪽 모두 일치(집 안·마당·위층/아래층 단면, 거리 위/아래, 나무 밑/위, 큰·작은·검은·흰·뚱뚱한·마른·긴·짧은·다리 긴·다리 짧은·깨끗한·더러운 고양이, 침대 밑 찾기, 울음, Suri 귀환). 워터마크 없음." },
+   "usage": { "verdict": "agree", "note": "반의어 짝 반복으로 혼자 읽기 좋음 · 찾기 흐름 · 고양이가 돌아오는 행복한 결말 · 영어 바름." },
+   "question": { "prompt_ko": "Sani가 검은 고양이를 만난 그림은 무엇인가요?", "choices": [14, 15, 23], "answer": 0, "evidence": { "illustration": 14, "basis": "text", "quote": "Sani met a black cat." } },
+   "question_note": "15는 흰 고양이, 23은 쓰레기 옆 주황 고양이 — 검은 고양이는 14뿐.",
+   "premeet": [
+    { "word": "find", "point_illustration": null },
+    { "word": "home", "point_illustration": null },
+    { "word": "tree", "point_illustration": 11 },
+    { "word": "street", "point_illustration": 8 },
+    { "word": "clean", "point_illustration": 22 },
+    { "word": "dirty", "point_illustration": 23 },
+    { "word": "little", "point_illustration": 13 },
+    { "word": "cry", "point_illustration": 26 }
+   ],
+   "verdict": "pass"
+  },
+  {
+   "bookId": "e876fa24-4add-42a1-8804-3a490bcee507",
+   "pagesSha": "cbf63d327ab01e6e3b7fe93cc66e941ead24915bfd0f036cd76c1765de6c57ec",
+   "pages_seen": 12,
+   "text_picture": { "verdict": "agree", "note": "12쪽 모두 글과 일치(비 맞는 두꺼비, 자라 친구, 뛰어나감, 비행기, 카멜레온, 색 바뀜, 하이에나와 불, 덤불 숨기, 등에 불붙은 채 뜀, 연못 첨벙, 바위 밑 새 집, 두꺼비와 개구리). 하이에나 그림체가 표범 같지만 사소. 워터마크 없음." },
+   "usage": { "verdict": "reject", "note": "등에 불이 붙어 타는 장면(7~9쪽 그림에 몸 위 불꽃)·물집·집에 돌아가지 못함 — 혼자 읽는 아이에게 겁주는 장면이 이어지고 결말이 쓸쓸함. 영어 오류: 'go an adventure', 'SPLASH!Mod' 띄어쓰기, pond/puddle 혼용." },
+   "question": { "prompt_ko": "Mod가 나뭇가지 위 카멜레온을 처음 만난 그림은 무엇인가요?", "choices": [4, 3, 10], "answer": 0, "evidence": { "illustration": 4, "basis": "text", "quote": "soon she met a chameleon" } },
+   "question_note": "3은 비행기 보는 Mod, 10은 바위 밑 새 집 — 카멜레온은 4(색 바뀌는 5는 보기에서 뺌).",
+   "premeet": [
+    { "word": "skin", "point_illustration": null },
+    { "word": "dry", "point_illustration": null },
+    { "word": "adventure", "point_illustration": null },
+    { "word": "fire", "point_illustration": 6 },
+    { "word": "pond", "point_illustration": 9 },
+    { "word": "chameleon", "point_illustration": 4 },
+    { "word": "hyena", "point_illustration": 6 },
+    { "word": "rough", "point_illustration": null }
+   ],
+   "verdict": "fail"
+  },
+  {
+   "bookId": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+   "pagesSha": "114a8bf89bf0b297ebe6bc6798972d4f69ae9be6b3c2775c4d5190b9170bf6f4",
+   "pages_seen": 18,
+   "text_picture": { "verdict": "agree", "note": "18쪽 모두 일치(왕관 쓴 염소, 동물 모임, 걱정하는 고양이, 암탉·오리 생각, 새 왕 고양이, 곡식 앞 소, 화난 동물들, 개·양·밭 가는 돼지, 의자에 다리 꼰 염소, 밧줄 든 양, 소 꼬리에 묶여 끌려가는 염소). 워터마크 없음." },
+   "usage": { "verdict": "agree", "note": "유래 이야기 · 흐름 분명 · 영어 바름. 꿈 속 'relatives died' 한 마디와 묶여 끌려가는 결말이 있으나 우화 수준으로 과하지 않음." },
+   "question": { "prompt_ko": "돼지가 밭에서 땅을 파는 그림은 무엇인가요?", "choices": [11, 9, 10], "answer": 0, "evidence": { "illustration": 11, "basis": "text", "quote": "I was often in his garden digging and weeding his maize and millet." } },
+   "question_note": "9는 개, 10은 양 — 땅 파는 돼지는 11뿐.",
+   "premeet": [
+    { "word": "king", "point_illustration": 0 },
+    { "word": "food", "point_illustration": 7 },
+    { "word": "store", "point_illustration": null },
+    { "word": "rule", "point_illustration": null },
+    { "word": "ropes", "point_illustration": 15 },
+    { "word": "tie", "point_illustration": null },
+    { "word": "dream", "point_illustration": null },
+    { "word": "farm", "point_illustration": 0 }
+   ],
+   "verdict": "pass"
+  }
+ ]
+}

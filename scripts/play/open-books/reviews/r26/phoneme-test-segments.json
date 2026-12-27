@@ -1,0 +1,166 @@
+{
+ "made": "2026-12-25",
+ "task": "26차-3 낱소리 합성 가능성 시험 — 시험 몫(test) 3요청 · 14조각",
+ "status": "RUN 2026-12-25 20:04 KST — 26차-3 사용자 지시로 시험 몫 3요청 보냄(main-serving 2dbe9c364 enqueue-probe). 결과 phoneme-test-result.md",
+ "blockers": [
+  "제품 정본이 글자 낱소리 합성을 막는다: PLAY_ADMIN_MASTER_DESIGN.md:96 「글자 낱소리와 챈트는 합성하지 않는다」 · PLAY_TTS_DESIGN.md §13 「합성으로 믿을 수 없다. 새로 필요하면 사람이 하나하나 듣는다」 · CLAUDE_CODE_PLAY_TTS_QUOTA_INSTRUCTION.md 수용 6 「글자 낱소리가 대기열에 들어가면 막힌다」.",
+  "대기열 코드가 막는다: scripts/kids/voice/queue/targets.mjs BLOCKED_KINDS = letter_phoneme · phoneme(§5 독립 검토 6). 다른 kind 로 이름만 바꿔 넣으면 이 막힘을 돌아가는 것이라 하지 않았다.",
+  "공식 넣기 길이 없다: cli.mjs enqueue 는 buildScope(연출표·수·이끎·확인)와 inbox(도서 낭독)만 넣는다. 임의 조각을 넣으려면 queue.json 을 쓰는 코드가 필요하다 — 이번 작업은 queue.json · 대기열 코드를 고치지 않는다(다른 세션이 차례를 바꾸는 중).",
+  "대기열 밖 직접 호출(gemini-tts.mjs 등)은 queue.json days 셈에 안 남아 하루 100 한도 셈이 틀어진다 — 하지 않았다."
+ ],
+ "unblock_needed": [
+  "1. 사용자 결정: 「시험 몫에서만 낱소리 가능성 시험 3요청」 예외를 대화에서 허락(정본 §13 의 「사람이 듣는다」는 AI 배정 규칙에 따라 다른 모델 받아 적기 + 기계 지표 + ai_review 기록으로 대신 — 실제 학습자 화면 쓰기는 별도 판단).",
+  "2. 소리 도구 담당 세션이 targets.mjs 에 명시 규칙을 더한다: kind 'phoneme_probe' 는 lane 'test' 이고 out 이 scripts/kids/voice/checks/ 아래일 때만 허용, 그 밖은 letter_phoneme_blocked. 생산 kind 'phoneme' 막힘은 그대로 둔다(정본 개정 전).",
+  "3. 받아 적기 대조(verify)는 낱소리에 의미가 없다 — 실패로 판정돼 enqueueFixes 가 시험 길에 -t2, -t3 … 재시도를 날마다 만든다(PLEEEEEAASE check7 이 -t6 까지 간 것과 같은 길). 넣을 때 재시도를 만들지 않게(예: item.no_retry 또는 probe 는 verify 생략·fix 미생성) 담당 세션이 처리한다."
+ ],
+ "enqueue_instructions": [
+  "담당 세션만, 위 1~3 뒤에. 대기열 잠금(lock.mjs acquireLock — .run.lock) 을 잡고 queue.json 을 readJsonFile 로 읽는다.",
+  "아래 requests[].segments 를 그대로 assemble(segments, cfg) 에 넣는다 — 요청마다 style 이 하나라 무리(bucket)가 요청 셋으로 갈린다. enqueue(q, requests, at) → writeJsonFile(QUEUE_FILE, q).",
+  "cli.mjs approve 는 대기 중 생산·시험 요청 전부를 한 sha 로 승인한다 — 사용자에게 보이는 범위에 이 3요청이 들어감을 알린다.",
+  "다음 한도 날(2026-12-26 17:00 KST 뒤) run 에서 시험 몫 10 중 check7 -t6(1) 다음 자리에 3요청. 생산·고침 몫은 쓰지 않는다.",
+  "판정: run 의 listenModel 은 가장 새 gemini-*-flash 를 고른다(3.8 가능) — 판정에 쓰지 않는다. 받은 wav 를 gemini-3.5-flash 로 따로 받아 적고 judging 의 지표로 본다."
+ ],
+ "common": {
+  "group": "check",
+  "kind": "phoneme_probe",
+  "lane": "test",
+  "priority": 3,
+  "lang": "en",
+  "voice": "Sulafat",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "requests": [
+  {
+   "variant": "R1-slash-notation",
+   "idea": "파닉스 교재식 /s/ 표기 + 말투 칸에 IPA(말투는 읽히지 않는다). 글자 이름(ess·tee·dee·ay)이 나오는지 본다.",
+   "style": "Phonics teacher modelling ONE isolated English speech sound per line, General American. Each line is a sound in slashes, never a letter name: /s/ = IPA [s], /sh/ = [ʃ], /t/ = [t], /d/ = [d], /a/ = [æ] as in cat. Say only that sound, nothing before or after, no 'uh' vowel. Hold /s/ and /sh/ steadily about one second; /t/ and /d/ are one short crisp release; /a/ is a short clear vowel about half a second.",
+   "segments": [
+    {
+     "id": "probe/phoneme/r1/s",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r1-s.wav",
+     "text": "/s/",
+     "order": 1,
+     "target": "s"
+    },
+    {
+     "id": "probe/phoneme/r1/sh",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r1-sh.wav",
+     "text": "/sh/",
+     "order": 2,
+     "target": "ʃ"
+    },
+    {
+     "id": "probe/phoneme/r1/t",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r1-t.wav",
+     "text": "/t/",
+     "order": 3,
+     "target": "t"
+    },
+    {
+     "id": "probe/phoneme/r1/d",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r1-d.wav",
+     "text": "/d/",
+     "order": 4,
+     "target": "d"
+    },
+    {
+     "id": "probe/phoneme/r1/a",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r1-a.wav",
+     "text": "/a/",
+     "order": 5,
+     "target": "æ"
+    }
+   ]
+  },
+  {
+   "variant": "R2-repeated-sound-spelling",
+   "idea": "늘인 글자(sssss)·되풀이(t t t)로 「글자 이름이 아니라 소리」를 글 자체에 담는다. 앱은 되풀이 가운데 하나를 잘라 쓴다.",
+   "style": "Phonics teacher making speech sounds, not letter names, General American. 'sssss' and 'shhhhh' are one steady hiss held about one second. 't t t' and 'd d d' are three separate crisp releases with a small gap, no vowel after any of them. 'aaa' is the short a in cat, held briefly. Say exactly the sound, nothing else.",
+   "segments": [
+    {
+     "id": "probe/phoneme/r2/s",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r2-s.wav",
+     "text": "sssss",
+     "order": 1,
+     "target": "s"
+    },
+    {
+     "id": "probe/phoneme/r2/sh",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r2-sh.wav",
+     "text": "shhhhh",
+     "order": 2,
+     "target": "ʃ"
+    },
+    {
+     "id": "probe/phoneme/r2/t",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r2-t.wav",
+     "text": "t t t",
+     "order": 3,
+     "target": "t"
+    },
+    {
+     "id": "probe/phoneme/r2/d",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r2-d.wav",
+     "text": "d d d",
+     "order": 4,
+     "target": "d"
+    },
+    {
+     "id": "probe/phoneme/r2/a",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r2-a.wav",
+     "text": "aaa",
+     "order": 5,
+     "target": "æ"
+    }
+   ]
+  },
+  {
+   "variant": "R3-segmented-then-blended",
+   "idea": "섬 3 낱말을 소리로 쪼갠 뒤 잇기(이은 낱말 모양). 쪼갠 소리 부분이 낱소리로 쓸 만한지, 끝 낱말이 바른지 함께 본다.",
+   "style": "Phonics teacher sounding out a word for a 7-year-old, General American: say each sound slowly and separately with a short gap (no letter names, no 'uh' after stop sounds), then blend and say the whole word once, clearly, falling at the end.",
+   "segments": [
+    {
+     "id": "probe/phoneme/r3/ship",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r3-ship.wav",
+     "text": "shhh, ih, p. ship.",
+     "order": 1,
+     "target": "ʃ ɪ p → ship"
+    },
+    {
+     "id": "probe/phoneme/r3/cash",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r3-cash.wav",
+     "text": "k, aa, shhh. cash.",
+     "order": 2,
+     "target": "k æ ʃ → cash"
+    },
+    {
+     "id": "probe/phoneme/r3/stop",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r3-stop.wav",
+     "text": "sss, t, ah, p. stop.",
+     "order": 3,
+     "target": "s t ɑ p → stop"
+    },
+    {
+     "id": "probe/phoneme/r3/drink",
+     "out": "scripts/kids/voice/checks/queue/phoneme-r3-drink.wav",
+     "text": "d, rrr, ih, ng, k. drink.",
+     "order": 4,
+     "target": "d r ɪ ŋ k → drink"
+    }
+   ]
+  }
+ ],
+ "judging": {
+  "transcription": "gemini-3.5-flash 만(3.8/3.7-flash·flash-latest 금지). 물음: 「이 소리는 (a) 글자 이름 (b) 말소리 하나 (c) 낱말 중 무엇이고, 들리는 대로 IPA 로 적어라」. 기대: R1·R2 = (b) + 목표 IPA, R3 = 쪼갠 소리 + 끝 낱말 일치.",
+  "measures": {
+   "duration": "R1/R2 연속음(s·sh) ≥ 0.5초 · 터짐소리(t·d) 한 번 ≤ 0.25초 · 모음 0.25~0.7초.",
+   "trailing_vowel": "터짐 뒤 유성(음높이 잡힘) 틀이 80ms 넘게 이어지면 schwa 붙음(「tuh」) = 실패. t 는 유성 틀 0 이 기대, d 는 터짐 앞뒤 유성 ≤ 60ms.",
+   "leading_vowel": "연속음 s·sh 앞 100ms 안에 음높이 잡힌 틀이 있으면 「es」·「esh」 = 실패.",
+   "voicing": "s·sh 는 무성 — 음높이 잡힌 틀 비율 < 10%.",
+   "spectral_hint": "s 는 4kHz 위 에너지 우세, sh 는 2~4kHz — 둘이 바뀌면 실패.",
+   "tools": "scripts/kids/voice/tts-checks.mjs 의 readWav · frameDb · pitchTrack · findSilences 를 그대로 쓴다."
+  },
+  "pass_rule": "변형마다 5개 중 목표 소리·schwa 없음·글자 이름 아님이 모두 맞은 수. 4/5 이상인 변형만 생산 후보. 둘 다 3/5 이하면 「합성으로 믿을 수 없다」(정본 §13) 판단을 유지하고 소리 없이 둔다."
+ },
+ "blockers_resolved": "26차-3 사용자 지시를 시험 몫 한정 예외로 적용(정본 문서는 고치지 않음) · targets.mjs phoneme_probe(시험 길·checks/ 만) · enqueueFixes 가 probe 다시 넣지 않음"
+}

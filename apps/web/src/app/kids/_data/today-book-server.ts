@@ -97,6 +97,24 @@ export async function learnedWordsOf(completedCourseIds: readonly string[], chil
  * 승인된 책 꾸러미에서 오늘의 책 후보를 읽는다(F2 — fixture 대신 실제 재료). 꾸러미에는 정답이 있어 인증된 클라이언트로 직접 읽지 않고,
  * 보호자 확인 뒤 서버 전용 관리 클라이언트로 읽는다(bundle-server.ts 와 같은 원칙). 조회 실패 시 오늘의 책 추천은 건너뛰고, 다시 읽기 책장은 재시도를 제공한다.
  */
+/** 56차: id 목록을 150 개씩 나눠 묻는다 — 개발 열림 책이 수백 권이라 한 번에 넣으면 주소가 길고, 행 한도(500)에서 최신 개발 판이 잘렸다. */
+const ID_CHUNK = 150
+function chunks<T>(items: readonly T[], size = ID_CHUNK): T[][] {
+  const out: T[][] = []
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size))
+  return out
+}
+/** 개발 발행(release 'dev') 판만 — 책마다 최신 개정이 앞에 온다. 읽지 못한 조각은 건너뛴다(그 책은 승인 판만). */
+export async function devReleaseRows(db: SupabaseClient, devIds: readonly string[]): Promise<ShelfBundleRow[]> {
+  const parts = await Promise.all(chunks(devIds).map(part => db.from('play_book_bundles').select('book_id,status,revision,elements').in('book_id', part).is('edition_id', null).neq('status', 'approved').eq('elements->>release', 'dev').order('revision', { ascending: false }).limit(1000)))
+  return parts.flatMap(part => !part.error && Array.isArray(part.data) ? part.data as ShelfBundleRow[] : []).sort((a, b) => (b.revision ?? 1) - (a.revision ?? 1))
+}
+export async function shelfBooksOf(db: SupabaseClient, ids: readonly string[]): Promise<ShelfBook[]> {
+  const parts = await Promise.all(chunks(ids).map(part => db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', part)))
+  if (parts.some(part => part.error || !Array.isArray(part.data))) throw new Error('books unavailable')
+  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] }))
+}
+
 export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {
   return (await loadBookShelves(failure, nowMs)).today
 }
@@ -115,15 +133,9 @@ export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowM
     // 개발에서만: 열리는 책(§27)의 최신 개정이 승인 전 개발 발행(release:'dev')이면 그 판도 후보로 합친다. 승인 꾸러미는 위 질의에 이미 있다. 읽지 못하면 지금처럼 승인 꾸러미만.
     const devOpen = await devOpenBookIds(env, nowMs)
     const devIds = [...devOpen]
-    if (devIds.length) {
-      const dev = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('book_id', devIds).is('edition_id', null).neq('status', 'approved').order('revision', { ascending: false }).limit(500)
-      if (!dev.error && Array.isArray(dev.data)) rows = withDevOpenRows(rows, readableBundleRows(dev.data as ShelfBundleRow[], env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
-    }
+    if (devIds.length) rows = withDevOpenRows(rows, readableBundleRows(await devReleaseRows(db, devIds), env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
     if (!rows.length) return { today: [], walks: [] }
-    const ids = [...new Set(rows.map(row => row.book_id))]
-    const books = await db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', ids)
-    if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
-    const shelfBooks = (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] }))
+    const shelfBooks = await shelfBooksOf(db, [...new Set(rows.map(row => row.book_id))])
     return { today: todayBookShelf(rows, shelfBooks, { devOpen }), walks: pictureWalkShelf(rows, shelfBooks, word => wordClipSrc(`word/${word}`), { devOpen }) }
   } catch {
     if (failure === 'retry') throw new Error('책장을 불러오지 못했어요.')

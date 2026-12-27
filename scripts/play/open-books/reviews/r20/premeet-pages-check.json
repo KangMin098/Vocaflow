@@ -1,0 +1,49 @@
+{
+ "all": {
+  "books": 712,
+  "pass_without_pages": 712,
+  "fail_with_pages": 49,
+  "pass_without_pages_but_no_page_words": 116,
+  "fail_because_no_page_words": 49,
+  "reasons": {
+   "이름: 쪽 글에 그 꼴로 없다 — <name>": 152
+  },
+  "examples": [
+   {
+    "title": "Akatope",
+    "reason": "이름: 쪽 글에 그 꼴로 없다 — Akatope"
+   },
+   {
+    "title": "How do you sleep?",
+    "reason": "이름: 쪽 글에 그 꼴로 없다 — Pula"
+   },
+   {
+    "title": "Bathtub Safari",
+    "reason": "이름: 쪽 글에 그 꼴로 없다 — Jack"
+   },
+   {
+    "title": "The Lottery",
+    "reason": "이름: 쪽 글에 그 꼴로 없다 — Bobby Martin | 이름: 쪽 글에 그 꼴로 없다 — Harry Jones | 이름: 쪽 글에 그 꼴로 없다 — Dickie Delacroix | 이름: 쪽 글에 그 꼴로 없다 — Mr. Summers | 이름: 쪽 글에 그 꼴로 없다 — Mr. Graves"
+   },
+   {
+    "title": "Tara Finds Her Stars",
+    "reason": "이름: 쪽 글에 그 꼴로 없다 — Tara | 이름: 쪽 글에 그 꼴로 없다 — Prakash"
+   }
+  ]
+ },
+ "dev_open": {
+  "books": 102,
+  "pass_without_pages": 102,
+  "fail_with_pages": 0,
+  "pass_without_pages_but_no_page_words": 13,
+  "fail_because_no_page_words": 0,
+  "reasons": {},
+  "examples": []
+ },
+ "statuses": {
+  "draft": 687,
+  "approved": 23,
+  "in_review": 2
+ },
+ "books_with_premeet_names": 404
+}

@@ -61,13 +61,13 @@ function runAct(ctx: SceneContext, d: Desk, cut: Cut, homeSheet: Parameters<type
 function sitAct(ctx: SceneContext, d: Desk, cut: Cut): Act {
   const SEAT = { x: 480, y: GROUND - 150 * 1.1 }, FLOOR = { x: 880, y: GROUND }, stool = cut('stool', 0.5, 1), own = shade(ctx, 88), foot = shade(ctx, 122); stool.scale.set(stool.scale.x * 1.1); stool.position.set(SEAT.x, GROUND); foot.position.set(SEAT.x, GROUND + 2); d.world.addChild(foot, own, stool, d.pip.view)
   /** 엉덩이 높이(조립 판 기준, 장면 단위): 앉으면 이만큼 내려간다 */
-  const HIP = (1760 - 1430) * 400 / 1608
+  const HIP = (1760 - 1430) * 400 / 1608, deep = () => HIP + ((d.pip.seat() - 290) * 400) / 1770 // 다리가 자란 만큼 더 내려간다
   let from = { x: 200, y: GROUND }, to = from, walk = 1, fold = 0, dangle = 0, swing = 0
   return {
     draw() {
       const t = d.clock(), P = d.pip, J = (n: string) => P.joint(n), x = lerp(from.x, to.x, walk), y = lerp(from.y, to.y, walk); d.breathe(0)
       // 앉은 만큼: 허벅지가 앞으로 나와 짧아 보이고, 걸상에서는 종아리가 늘어지고 바닥에서는 두 발이 앞으로 벌어진다
-      const low = (to === FLOOR ? HIP - 26 : HIP - 14) * fold; P.view.position.set(x, y + low - 120 * arc(walk)); own.position.set(x, GROUND + 2); own.alpha = to === SEAT && walk > 0.5 ? 0 : 1; own.scale.set(1 + 0.3 * fold)
+      const low = (to === FLOOR ? deep() - 26 : deep() - 14) * fold; P.view.position.set(x, y + low - 120 * arc(walk)); own.position.set(x, GROUND + 2); own.alpha = to === SEAT && walk > 0.5 ? 0 : 1; own.scale.set(1 + 0.3 * fold)
       for (const [s, dd] of [['l', 1], ['r', -1]] as const) {
         J(`leg-upper-${s}`).zIndex = fold > 0.3 ? 40 : 1; J(`leg-upper-${s}`).scale.y = 1 - (dangle > 0 ? 0.55 : 0.1) * fold
         if (dangle > 0) { J(`leg-lower-${s}`).scale.y = (1 + 0.45 * fold) / (1 - 0.55 * fold); J(`leg-lower-${s}`).rotation = swing * (d.still ? 0 : 0.28 * Math.sin(t * 5 + (dd > 0 ? 0 : Math.PI))) }

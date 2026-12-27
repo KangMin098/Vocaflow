@@ -1,0 +1,84 @@
+{
+ "at": "2026-12-25T04:21:03.323Z",
+ "scope": "dev 열린 책 중 narration_v2 문장 있는 85권 · clear 958클립 + story 82클립 전부(표본 아님)",
+ "models": {
+  "clear": [
+   "gemini-3.7-flash",
+   "gemini-pro-latest"
+  ],
+  "story": [
+   "gemini-3.7-flash"
+  ]
+ },
+ "rule": "부정어·수 어긋남 · 다른 문장(글 낱말 절반 미만) · 클립 내려받기/sha 문제가 있는 책. 이름 어긋남은 표기 차이가 많아 따로 보고, no_clip 은 제품이 narrationMissing/clearMissing 으로 이미 표시·섬1~2 듣기 제외(계약 §12)하므로 내리기 사유가 아니라 낭독 범위 빈칸으로 따로 센다",
+ "totals": {
+  "clear": {
+   "sentences": 1153,
+   "ok": 953,
+   "kinds": {
+    "negation": 0,
+    "number": 1,
+    "name": 1,
+    "other_text": 0,
+    "wrong_sentence": 5,
+    "no_clip": 195,
+    "non_text_other": 0
+   }
+  },
+  "story": {
+   "sentences": 408,
+   "ok": 79,
+   "kinds": {
+    "negation": 0,
+    "number": 0,
+    "name": 2,
+    "other_text": 0,
+    "wrong_sentence": 2,
+    "no_clip": 326,
+    "non_text_other": 0
+   }
+  }
+ },
+ "plan_sha": "f5cef8efe3d2fec004754e6c98a4807bc3f29cc36ed3f3ab4319bbbd16a79aa0",
+ "books": 3,
+ "rows": [
+  {
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "expected_sha": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "why": [
+    "story p13s6 name+wrong_sentence: 「said Akku, and started drawing some more.」→「You're a real artist.」"
+   ],
+   "book_sha": "92a9710d2beba2d120eeeb5d430786a1574d6179fd291907a7a123165eac1c32"
+  },
+  {
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "title": "Gappu Can't Dance",
+   "expected_sha": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "why": [
+    "clear p08s1 wrong_sentence: 「Dooby doop diddly din din!」→「Put your right leg in」",
+    "clear p08s2 wrong_sentence: 「“Put your right leg in .”」→「Gapu puts her right leg out.」",
+    "clear p10s2 name+wrong_sentence: 「But Komal Ma’am knows what to do.」→「She tells the class, follow Gapu.」",
+    "clear p11s7 wrong_sentence: 「Dooby doop diddly din din!」→「Put your right leg in」"
+   ],
+   "book_sha": "63abe238d7e2eb001d2dd42d6469cfb9a07b021db2887549fb08b9022072d165"
+  },
+  {
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "title": "Cube Cat, Cone Cat",
+   "expected_sha": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "why": [
+    "clear p14s5 number+wrong_sentence: 「PYRAMID 5.」→「Cube」",
+    "story p04s1 wrong_sentence: 「Cat with a RHOMBUS kite」→「Cat on a square board」"
+   ],
+   "book_sha": "728e270a32bc738069268117b050816f77629a2e4c693861c723d0d8be59b74d"
+  }
+ ],
+ "name_only_not_in_plan": [
+  "Hugs in the City p02s1: 「I hugged the neighbor’s cat, Ben.」→「I hugged the neighbor's cat. Then」"
+ ],
+ "apply": "admin apps/web: dev-unrelease.mts --bundle <id> --commit --confirm-sha <책별 sha> 를 책마다(책별 sha = sha256(JSON.stringify([id, expected_sha, \"unrelease\"])))"
+}

@@ -4,6 +4,7 @@
 // 꺼짐 · 계획에 없음 · 그림이 늦음 · 못 그림 → 곧바로 다음으로 간다. 아이의 길을 막지 않는다.
 // 계획에 있던 장면은 나왔는지 · 왜 건너뛰었는지(늦음 · 그림 못 받음 · 틀림 · 이야기 날)를 kids_action 하나로 남긴다(29차 · 닫힌 열거형만).
 'use client'
+import { restCraft, restFor } from '../craft/craft-state'
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { KidsCourse } from '@/components/kids/contracts'
@@ -189,6 +190,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     fit(); window.addEventListener('resize', fit); window.addEventListener('scroll', fit, true)
     return () => { window.removeEventListener('resize', fit); window.removeEventListener('scroll', fit, true) }
   }, [now])
+  // 지은 모습이 뜻을 가리지 않게: 이 낱말의 장면 동안 든 것 · 겹치는 것을 내려놓는다
+  useLayoutEffect(() => { const q = now?.plan; if (!enabled || !q) return; restCraft(restFor(q.scene, q.word, q.scene === 'slot' ? q.template : undefined)); return () => restCraft([]) }, [enabled, now])
   const p = now && art ? {
     reduced: now.reduced, hold: !now.live,
     onReady: () => { built.current = now.index; if (!now.live) return; if (!shown.current) note(now.index, 'shown'); shown.current = true; setReady(true) },

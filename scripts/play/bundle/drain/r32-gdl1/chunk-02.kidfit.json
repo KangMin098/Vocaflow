@@ -1,0 +1,17 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-28T00:00:00.000Z",
+  "kind": "ai_review",
+  "items": [
+    { "bookId": "77355f68-ae57-4499-bc94-c650e812f713", "title": "Bobo Gets Ready", "verdict": "kids", "why": "학교 갈 준비 차례를 쌓아 가는 반복 그림책이다." },
+    { "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c", "title": "Cat & Dog and the Rain", "verdict": "kids", "why": "비 맞은 고양이와 개에게 코끼리가 우산을 빌려주는 다정한 이야기다." },
+    { "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7", "title": "I Am Not Scared Of The Rain", "verdict": "kids", "why": "우산 없이 비를 맞아 감기에 걸린 개가 깨닫는 가벼운 생활 교훈이다." },
+    { "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582", "title": "Who Will Help Me", "verdict": "kids", "why": "심부름을 도운 아이가 케이크를 먹는 반복 구조의 돕기 이야기다." },
+    { "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211", "title": "The New Boy", "verdict": "kids", "why": "장애가 있는 전학생을 놀리는 장면이 짧게 나오지만 친구가 감싸고 함께 노는 포용 이야기다." },
+    { "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1", "title": "Who can help me?", "verdict": "kids", "why": "가족이 함께 도와 책을 만드는 반복 그림책이다." },
+    { "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673", "title": "A Sweet Apple", "verdict": "kids", "why": "아이가 자기 생각대로 색을 칠하고 엄마와 이야기하는 따뜻한 책이다." },
+    { "bookId": "b53acc34-3d53-4644-93b4-88b547f7138e", "title": "Donkey And Ox", "verdict": "kids", "why": "당나귀 말 속에 고기로 잡는다는 말이 한 번 나오지만 장면은 없고 가벼운 속임수 우화다." },
+    { "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa", "title": "Thambu's Kite", "verdict": "kids", "why": "날아간 연을 가족이 줄지어 쫓는 유쾌한 반복 그림책이다." }
+  ]
+}

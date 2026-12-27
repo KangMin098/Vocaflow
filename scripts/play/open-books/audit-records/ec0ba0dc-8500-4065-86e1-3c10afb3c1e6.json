@@ -1,0 +1,47 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+ "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+ "model": "onnx-community/whisper-small.en",
+ "served_models": [
+  "claude-opus-5-5",
+  "onnx-community/whisper-small.en (@huggingface/transformers 3.7.5 (Whisper ONNX))"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "338f1d5e605e2c7ff444e471da7cf898963c59d7cdce979048ea8f79f1c4ac15",
+ "clips_sha": "d000132e1b6c24217e10a586a09f626ef899b91444894f53db33d85a0913957a",
+ "sets": [
+  "clear",
+  "story"
+ ],
+ "clips": 19,
+ "heard": 19,
+ "meaning_changes": [
+  {
+   "id": "p14s5",
+   "set": "clear",
+   "text": "PYRAMID 5.",
+   "heard": "CUBE",
+   "kinds": [
+    "number",
+    "wrong_sentence"
+   ],
+   "judge": "changed · Different shape noun (Cube vs Pyramid) and number 5 missing; confirmed by second recognizer on this 0.73 s clip."
+  }
+ ],
+ "name_only": [],
+ "minor": [
+  {
+   "id": "p09s3",
+   "set": "clear",
+   "text": "slurp An ice cream CONE for a S-U-N-N-Y cat",
+   "heard": "slurp, and ice cream cone for a S-U-N-N-Y cat.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · 'An' heard as 'and' is a one-sound function-word slip; content words identical."
+  }
+ ],
+ "at": "2026-12-27T10:07:46.026Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

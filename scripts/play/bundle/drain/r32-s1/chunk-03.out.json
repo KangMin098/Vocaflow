@@ -1,0 +1,194 @@
+{
+ "items": [
+  {
+   "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+   "opening": {
+    "illustration": 7,
+    "word": "train"
+   },
+   "words": [
+    "wind",
+    "hot",
+    "cool",
+    "window",
+    "train",
+    "glass"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "뜨거운 우유가 식는 그림은?",
+     "choices": [
+      1,
+      4,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "창가의 유리컵이 떨어지는 그림은?",
+     "choices": [
+      2,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "기차가 들어오는 그림은?",
+     "choices": [
+      5,
+      7,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "쪽마다 \"Who makes that happen? Vayu, the wind!\" 를 함께 외쳐요."
+   },
+   "home_mission_ko": "창문을 열고 바람에 무엇이 움직이는지 함께 보기",
+   "talk_card": {
+    "question_ko": "호루라기 소리 뒤에 무엇이 왔나요?",
+    "answer_en": "I hear a train."
+   },
+   "taught": [
+    "wind",
+    "hot",
+    "cool",
+    "milk",
+    "window",
+    "train",
+    "clouds",
+    "lightning"
+   ],
+   "names": [
+    "Vayu"
+   ]
+  },
+  {
+   "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+   "opening": {
+    "illustration": 4,
+    "word": "teacher"
+   },
+   "words": [
+    "teacher",
+    "student",
+    "bag",
+    "bin",
+    "wash",
+    "hand"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "꽃 위에 버려진 봉지와 병이 나오는 그림은?",
+     "choices": [
+      2,
+      7
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "학생들이 손을 씻는 그림은?",
+     "choices": [
+      5,
+      7,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "쓰레기를 쓰레기통에 버리는 그림은?",
+     "choices": [
+      6,
+      0,
+      9
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "줍기→봉투에 담기→쓰레기통에 버리기→손 씻기 순서로 그림을 짚어요."
+   },
+   "home_mission_ko": "집에서 쓰레기 하나를 주워 쓰레기통에 버리기",
+   "talk_card": {
+    "question_ko": "선생님은 기분이 어땠나요?",
+    "answer_en": "The teacher is happy."
+   },
+   "taught": [
+    "students",
+    "teacher",
+    "bags",
+    "bins",
+    "throw",
+    "pick",
+    "wash",
+    "hands"
+   ],
+   "names": [
+    "Bounmy"
+   ]
+  },
+  {
+   "bookId": "fcc0b8c5-79cc-4f97-a257-ea1028925129",
+   "opening": {
+    "illustration": 0,
+    "word": "dad"
+   },
+   "words": [
+    "dad",
+    "mom",
+    "baby",
+    "dog",
+    "hot",
+    "cold"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "아기가 나오는 그림은?",
+     "choices": [
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "할머니가 나오는 그림은?",
+     "choices": [
+      1,
+      3,
+      0
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "추워하는 그림은?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "그림 속 가족을 하나씩 짚으며 \"My dad. My mom.\" 처럼 따라 말해요."
+   },
+   "home_mission_ko": "가족 사진을 보며 dad, mom 을 말해 보기",
+   "talk_card": {
+    "question_ko": "책에 어떤 동물이 나왔나요?",
+    "answer_en": "I see a dog."
+   },
+   "taught": [
+    "mom",
+    "dad",
+    "baby",
+    "granny",
+    "hot",
+    "cold"
+   ],
+   "names": []
+  }
+ ]
+}

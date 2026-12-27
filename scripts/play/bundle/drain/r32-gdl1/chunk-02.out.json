@@ -1,0 +1,139 @@
+{
+  "items": [
+    {
+      "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+      "opening": { "illustration": 4, "word": "bag" },
+      "words": ["bag", "water", "school", "bath", "breakfast", "helmet"],
+      "questions": [
+        { "prompt_ko": "보보가 처음으로 물을 마시는 장면은?", "choices": [3, 0, 1], "answer": 0 },
+        { "prompt_ko": "보보가 학교에 가는 장면은?", "choices": [1, 6], "answer": 1 },
+        { "prompt_ko": "보보가 처음으로 헬멧을 쓰는 장면은?", "choices": [5, 2, 4], "answer": 0 }
+      ],
+      "try": { "kind": "order", "note_ko": "목욕, 옷 입기, 아침 먹기, 물 마시기, 가방 싸기, 헬멧, 학교 차례를 아이와 순서대로 말해 보세요." },
+      "home_mission_ko": "아침에 아이와 학교 갈 준비 차례를 하나씩 말해 보세요.",
+      "talk_card": { "question_ko": "보보는 이제 어디에 가나요?", "answer_en": "It is time to go to school." },
+      "taught": ["bath", "breakfast", "water", "bag", "helmet", "school", "takes", "eats"],
+      "names": ["Bobo"]
+    },
+    {
+      "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+      "opening": { "illustration": 8, "word": "rain" },
+      "words": ["rain", "sun", "moon", "school", "umbrella", "cloud"],
+      "questions": [
+        { "prompt_ko": "코끼리가 우산을 건네주는 장면은?", "choices": [11, 3, 6], "answer": 0 },
+        { "prompt_ko": "구름에서 비가 내리는 장면은?", "choices": [4, 8], "answer": 1 },
+        { "prompt_ko": "하늘에 달과 별이 보이는 장면은?", "choices": [0, 3, 12], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "코끼리가 나오는 장면에서 우산을 아이와 함께 찾아보세요." },
+      "home_mission_ko": "창밖 하늘을 보며 해, 구름, 비를 영어로 말해 보세요.",
+      "talk_card": { "question_ko": "셋은 비 속에서 무엇을 하나요?", "answer_en": "They walk in the rain." },
+      "taught": ["rain", "umbrella", "clouds", "sun", "school", "sky", "moon", "stars"],
+      "names": ["Cat", "Dog", "Elephant"]
+    },
+    {
+      "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+      "opening": { "illustration": 4, "word": "rain" },
+      "words": ["rain", "umbrella", "sick", "school", "wet", "cold"],
+      "questions": [
+        { "prompt_ko": "개가 감기에 걸려 아픈 장면은?", "choices": [9, 0, 7], "answer": 0 },
+        { "prompt_ko": "고양이가 우산을 챙기자고 말하는 장면은?", "choices": [7, 2], "answer": 1 },
+        { "prompt_ko": "개가 비가 시원해서 좋다고 말하는 장면은?", "choices": [0, 7, 10], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "고양이의 말 'Take the umbrella'를 아이와 함께 따라 말해 보세요." },
+      "home_mission_ko": "비 오는 날 아이와 우산을 챙기며 umbrella라고 말해 보세요.",
+      "talk_card": { "question_ko": "우산 없이 비를 맞으면 어떻게 될까요?", "answer_en": "I can get sick in the rain." },
+      "taught": ["umbrella", "rain", "wet", "cold", "sick", "catch", "need", "school"],
+      "names": ["Cat", "Dog"]
+    },
+    {
+      "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+      "opening": { "illustration": 1, "word": "store" },
+      "words": ["cake", "help", "store", "milk", "eat"],
+      "questions": [
+        { "prompt_ko": "엄마가 케이크를 오븐에 굽는 장면은?", "choices": [6, 1, 4], "answer": 0 },
+        { "prompt_ko": "닭장에서 달걀을 찾아올 사람을 묻는 장면은?", "choices": [4, 2], "answer": 1 },
+        { "prompt_ko": "누가 케이크를 먹을지 묻는 장면은?", "choices": [0, 7, 3], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'Not me'와 'I will go'를 아이와 번갈아 말해 보세요." },
+      "home_mission_ko": "집안일 하나를 아이가 I will help라고 말하며 도와 보게 해 주세요.",
+      "talk_card": { "question_ko": "엄마를 돕겠다고 할 때 뭐라고 할까요?", "answer_en": "I will help." },
+      "taught": ["cake", "help", "flour", "eggs", "butter", "milk", "store", "oven"],
+      "names": ["Mama", "Peter", "Josie", "Sam", "Bubu", "Aunty Mary"]
+    },
+    {
+      "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+      "opening": { "illustration": 2, "word": "tree" },
+      "words": ["boy", "new", "tree", "ball", "friend", "teach"],
+      "questions": [
+        { "prompt_ko": "마누가 공을 골대에 넣는 장면은?", "choices": [6, 1, 3], "answer": 0 },
+        { "prompt_ko": "피터가 마누에게 공 차자고 묻는 장면은?", "choices": [0, 3], "answer": 1 },
+        { "prompt_ko": "조가 친구들에게 놀리지 말라고 하는 장면은?", "choices": [5, 2, 7], "answer": 0 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "피터처럼 'Do you want to…?'로 친구에게 같이 놀자고 묻는 말을 따라 해 보세요." },
+      "home_mission_ko": "새 친구에게 같이 놀자고 말하는 방법을 아이와 이야기해 보세요.",
+      "talk_card": { "question_ko": "마누는 누구인가요?", "answer_en": "He is a new boy." },
+      "taught": ["new", "boy", "baskets", "friends", "ball", "kick", "teach", "welcome"],
+      "names": ["Manu", "Peter", "Maria", "Tom", "Joe"]
+    },
+    {
+      "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+      "opening": { "illustration": 0, "word": "book" },
+      "words": ["book", "picture", "paint", "draw", "cut", "glue"],
+      "questions": [
+        { "prompt_ko": "할머니가 그림 붙이기를 돕는 장면은?", "choices": [4, 2, 6], "answer": 0 },
+        { "prompt_ko": "할아버지가 이야기 쓰기를 돕는 장면은?", "choices": [3, 5], "answer": 1 },
+        { "prompt_ko": "드디어 책이 생긴 장면은?", "choices": [1, 7, 4], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "그리기, 색칠, 자르기, 붙이기, 쓰기, 묶기 차례를 아이와 순서대로 말해 보세요." },
+      "home_mission_ko": "종이 몇 장으로 아이와 작은 책을 만들어 보세요.",
+      "talk_card": { "question_ko": "아이는 무엇을 하고 싶었나요?", "answer_en": "I want to read a book." },
+      "taught": ["book", "picture", "draw", "paint", "cut", "glue", "write", "story"],
+      "names": []
+    },
+    {
+      "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+      "opening": { "illustration": 0, "word": "color" },
+      "words": ["sun", "red", "green", "yellow", "apple", "sky"],
+      "questions": [
+        { "prompt_ko": "라자니가 예쁜 꽃을 그린 장면은?", "choices": [4, 0, 6], "answer": 0 },
+        { "prompt_ko": "라자니가 엄마에게 달콤한 사과를 주는 장면은?", "choices": [2, 7], "answer": 1 },
+        { "prompt_ko": "회색 하늘을 칠하는 장면은?", "choices": [1, 5, 3], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "장면마다 라자니가 칠한 해, 잎, 꽃, 하늘, 사과를 아이와 찾아 색을 말해 보세요." },
+      "home_mission_ko": "집에 있는 과일을 보며 무슨 색인지 영어로 말해 보세요.",
+      "talk_card": { "question_ko": "라자니가 칠한 사과는 무슨 색이었나요?", "answer_en": "It is green." },
+      "taught": ["color", "sun", "leaf", "flower", "sky", "apple", "sweet", "mother"],
+      "names": ["Rajani"]
+    },
+    {
+      "bookId": "b53acc34-3d53-4644-93b4-88b547f7138e",
+      "opening": { "illustration": 2, "word": "tired" },
+      "words": ["tired", "rest", "work", "day", "farmer", "donkey"],
+      "questions": [
+        { "prompt_ko": "소가 '음매' 하고 쉬게 된 장면은?", "choices": [7, 1, 4], "answer": 0 },
+        { "prompt_ko": "당나귀가 밭을 갈러 나가는 장면은?", "choices": [3, 8], "answer": 1 },
+        { "prompt_ko": "소가 내일 일하겠다고 말하는 장면은?", "choices": [11, 0, 5], "answer": 0 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "'I am very tired'를 아이와 지친 목소리로 따라 말해 보세요." },
+      "home_mission_ko": "오늘 힘들었던 일과 쉰 일을 아이와 하나씩 말해 보세요.",
+      "talk_card": { "question_ko": "당나귀는 하루 종일 일하고 나서 어땠나요?", "answer_en": "He was very tired." },
+      "taught": ["farmer", "donkey", "home", "rest", "work", "friends", "day", "tomorrow"],
+      "names": []
+    },
+    {
+      "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+      "opening": { "illustration": 1, "word": "away" },
+      "words": ["kite", "run", "family", "everyone", "catch", "stop"],
+      "questions": [
+        { "prompt_ko": "탐부의 연이 날아가 버리는 장면은?", "choices": [1, 10, 4], "answer": 0 },
+        { "prompt_ko": "탐부가 연을 잡는 장면은?", "choices": [2, 11], "answer": 1 },
+        { "prompt_ko": "모두 멈추는데 탐부만 달리는 장면은?", "choices": [9, 10, 0], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "연을 쫓아 누가 누구 뒤를 달리는지 아이와 차례대로 짚어 보세요." },
+      "home_mission_ko": "아이와 달리다 멈추는 놀이를 하며 Stop이라고 말해 보세요.",
+      "talk_card": { "question_ko": "모두 무엇을 하고 있나요?", "answer_en": "Everyone is running." },
+      "taught": ["kite", "runs", "after", "family", "everyone", "catches", "stops", "flies"],
+      "names": ["Thambu", "Appa", "Amma", "Akka", "Chinamma", "Mama"]
+    }
+  ]
+}

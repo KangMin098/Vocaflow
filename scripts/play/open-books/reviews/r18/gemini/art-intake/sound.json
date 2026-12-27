@@ -1,0 +1,32 @@
+{
+ "id": "sound",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/sound.webp",
+ "sha256": "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308",
+ "must_show": [
+  "one radio with three curved sound wave lines and one music note coming out of it"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": false,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "라디오",
+  "음표",
+  "음파 기호"
+ ],
+ "note": "장면 요소는 모두 구현되었으나, 사물과 음표가 돋보여 'sound'보다는 'radio'나 'music'으로 먼저 연상됩니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:32:38.656Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

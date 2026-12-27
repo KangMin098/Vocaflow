@@ -132,6 +132,41 @@ describe('GDL 본문 정리', () => {
     expect(boink.raw_content.split('\n\n')).toEqual(story)
   })
 
+  it('크레디트가 표지 뒤 쪽에 있으면 앞 4쪽에서 찾고 그 쪽은 본문에서 뺀다 · 빈 Story Attribution 은 표기에 안 들어간다(dogs-day 실측)', () => {
+    const dog: GdlListBook = { ...item, title: "Dog's Day", postLink: 'https://content.digitallibrary.io/en/book/dogs-day/' }
+    const pages = [
+      ['Pratham Books'],
+      ['Level 1'],
+      ["Dog's Day Author: Sunando C Illustrator: Sunando C"],
+      ['Dog wakes up.'],
+      ['Dog runs.'],
+      ['Story Attribution: Other Credits: Images Attributions:'],
+      ['This book is CC-BY-4.0 licensed'],
+    ]
+    const raw = gdlRawBook(dog, { ...book(pages), title: "Dog's Day", publisher: 'Pratham Books' }, NOW)
+    expect(raw.attribution).toBe(
+      "“Dog's Day”. Author: Sunando C · Illustrator: Sunando C. Publisher: Pratham Books. " +
+        'Via Global Digital Library (https://content.digitallibrary.io/en/book/dogs-day/) — CC-BY-4.0',
+    )
+    expect(raw.attribution).not.toMatch(/Other Credits/)
+    expect(raw.author).toBe('Sunando C')
+    expect(raw.publication_attribution!.illustrators).toEqual(['Sunando C'])
+    expect(raw.raw_content).not.toMatch(/Author:/)
+    expect(raw.raw_content.split('\n\n')).toContain('Dog wakes up.')
+  })
+
+  it('채워진 Story Attribution 은 그대로 잡는다 · 표지 크레디트는 예전처럼 0쪽에서', () => {
+    const raw = gdlRawBook(
+      item,
+      book([COVER, ['Squirrel ran.'], ['Story Attribution: This story: Chestnuts is written by Trương Mỹ Dung. Other Credits: none']]),
+      NOW,
+    )
+    expect(raw.attribution).toContain('Author: Trương Mỹ Dung')
+    expect(raw.attribution).toContain('This story: Chestnuts is written by Trương Mỹ Dung.')
+    expect(raw.attribution).not.toMatch(/Other Credits/)
+    expect(raw.raw_content).toBe('Squirrel ran.')
+  })
+
   it('앞쪽 절반의 「Did you know」 같은 이야기 쪽은 자르지 않는다', () => {
     const raw = gdlRawBook(item, book([COVER, ['Did you know my cat?'], ['Yes.'], ['No.'], ['Maybe.'], BACK]), NOW)
     expect(raw.raw_content.split('\n\n')).toHaveLength(4)

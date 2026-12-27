@@ -1,0 +1,218 @@
+{
+  "chunk": "02",
+  "model": "claude-opus-5-5",
+  "actor": "claude-r17-c02",
+  "at": "2026-12-24T13:00:00.000Z",
+  "items": [
+    {
+      "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+      "pagesSha": "0138ee204201d9fb2afc3872c091c8ee8974a8f6434ba1f3273967ca30a91955",
+      "pages_seen": 16,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "16쪽 모두 붐비는 정류장·버스 승차·창가 자리·행상·잠든 소년·삼촌 집 찾기가 글과 그대로 맞는다. 12쪽 생각 풍선에 엄마와 동생이 보이고 13쪽 소년이 깊이 잠들어 있다." },
+      "question": { "prompt_ko": "소년이 집에 있는 엄마와 동생을 떠올리는 그림은 어느 것인가요?", "choices": [12, 7, 14], "answer": 0,
+        "evidence": { "illustration": 12, "basis": "text", "quote": "I thought about my mother and brother at home." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "도시로 떠나는 소년의 버스 여행으로 폭력·공포 요소가 없다. 16쪽에 문장이 짧아 들으며 읽기에 알맞다. 다만 hawkers·conductor 같은 낱말은 미리 짚어 주는 편이 좋다." },
+      "premeet": [
+        { "word": "bus", "point_illustration": 0 },
+        { "word": "city", "point_illustration": null },
+        { "word": "journey", "point_illustration": null },
+        { "word": "window", "point_illustration": 4 },
+        { "word": "money", "point_illustration": 7 },
+        { "word": "brother", "point_illustration": 12 },
+        { "word": "uncle", "point_illustration": null },
+        { "word": "asleep", "point_illustration": 13 }
+      ],
+      "names": { "final": [], "note": "본문에 고유 이름이 없다(1인칭 화자)." }
+    },
+    {
+      "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+      "pagesSha": "99352cfc67532a042afce7714bbcf051f00d5cf043c398c9b5d653e844c32d07",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "임신한 엄마, 우는 티누, 젖 먹이기, 트림(6쪽, 글 없음), 친척 방문, 비행기 장난감, 첫 이까지 글과 그림이 일치한다. 그림 안에 본문 글자가 함께 인쇄되어 있다." },
+      "question": { "prompt_ko": "타요와 티누가 비행기 장난감을 가지고 함께 노는 그림은 어느 것인가요?", "choices": [8, 2, 7], "answer": 0,
+        "evidence": { "illustration": 8, "basis": "text", "quote": "They even play together." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "동생이 태어난 오빠의 마음을 다룬 따뜻한 가족 이야기로 부적절한 내용이 없다. 엄마가 젖을 먹이는 장면(4쪽)이 있지만 자연스러운 육아 장면이다." },
+      "premeet": [
+        { "word": "baby", "point_illustration": 1 },
+        { "word": "sister", "point_illustration": 1 },
+        { "word": "family", "point_illustration": 7 },
+        { "word": "friends", "point_illustration": 7 },
+        { "word": "noisy", "point_illustration": 2 },
+        { "word": "quiet", "point_illustration": null },
+        { "word": "hungry", "point_illustration": 4 },
+        { "word": "tooth", "point_illustration": 11 }
+      ],
+      "names": { "final": ["Tayo", "Tinu"], "note": "후보 그대로이다. Mama는 사전 낱말이라 제외했다." }
+    },
+    {
+      "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+      "pagesSha": "165d1fb78b172509fc7e7e86659faa6e896155878cb41f7ff832a7771b186b46",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "기린·치타·산양·코끼리 할아버지 자랑과 원숭이 할아버지의 금니·틀니가 글과 맞다. 6쪽은 인물 없이 추상 물감 그림이지만 말다툼 대사를 표현한 것이라 모순은 아니다." },
+      "question": { "prompt_ko": "할아버지가 잡은 고래를 욕조에 넣어 둔 그림은 어느 것인가요?", "choices": [2, 1, 4], "answer": 0,
+        "evidence": { "illustration": 2, "basis": "text", "quote": "Once he caught a whale and kept it in his bath." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "할아버지 자랑 대결과 틀니 반전의 유머 이야기로 부적절한 내용이 없다. skyscraper·president 등 어려운 낱말이 있어 함께 읽기가 알맞다." },
+      "premeet": [
+        { "word": "gold", "point_illustration": 8 },
+        { "word": "mouth", "point_illustration": 8 },
+        { "word": "cook", "point_illustration": 4 },
+        { "word": "climb", "point_illustration": 3 },
+        { "word": "feast", "point_illustration": 4 },
+        { "word": "birthday", "point_illustration": null },
+        { "word": "enough", "point_illustration": null },
+        { "word": "everyone", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "bundle.names의 Giraffe·Cheetah·Mountain Goat·Elephant·Monkey는 모두 사전 낱말을 인물 이름으로 쓴 것이라 §33 기준(사전 낱말 아님)에 따라 제외했다." }
+    },
+    {
+      "bookId": "78e1b240-246b-44f0-b461-3dce8708eac6",
+      "pagesSha": "5562a032829785fd51f158e2522731c29e64f5a243325d145690cbc5ff2f019d",
+      "pages_seen": 7,
+      "title_pages": [],
+      "text_picture": { "verdict": "fail", "note": "2쪽 글은 집에서 아빠가 동물원 이야기를 하고 알리마가 가고 싶다고 말하는 장면이다. 그런데 그림은 이미 밖에서 아빠가 돈을 내고 아이들이 아이스크림과 풍선을 든 모습이어서 글(4쪽 내용)과 어긋난다. 0쪽과 1쪽은 같은 아침 식사 그림을 되풀이한 것이다." },
+      "question": { "prompt_ko": "알리마와 아부가 코끼리와 사자를 본 그림은 어느 것인가요?", "choices": [5, 3, 0], "answer": 0,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "Alima and Abu saw elephants, lions and many other animals" } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "가족의 동물원 나들이로 내용은 알맞다. 다만 한 쪽에 문장이 길어 함께 읽기로 둔다. 그림·글 불일치(2쪽)는 text_picture에서 따로 표시했다." },
+      "premeet": [
+        { "word": "animals", "point_illustration": 5 },
+        { "word": "zoo", "point_illustration": 5 },
+        { "word": "family", "point_illustration": 0 },
+        { "word": "visit", "point_illustration": null },
+        { "word": "elephants", "point_illustration": 5 },
+        { "word": "lions", "point_illustration": 5 },
+        { "word": "school", "point_illustration": null },
+        { "word": "teacher", "point_illustration": null }
+      ],
+      "names": { "final": ["Manguli", "Alidu", "Mary", "Alima", "Abu", "Kumasi"], "note": "bundle.names에 마을 이름 Manguli와 도시 이름 Kumasi(고유 지명)를 더했다. Dada는 아빠를 부르는 말이라 제외했다." }
+    },
+    {
+      "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+      "pagesSha": "b7f7661800e8f28eb28fd469314bfff55f0f4aa8981df60746bbf5c6398d040c",
+      "pages_seen": 16,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "달팽이가 개구리→쥐→토끼→물소 송아지→사슴→말의 등에 차례로 업혀 가는 장면이 글과 맞다. 「누구지?」 쪽(3·5·7·9·11쪽)은 동물의 일부만 보여 주는 의도된 구성이다. 15쪽에 케이크는 그려져 있지 않지만 모순은 아니다." },
+      "question": { "prompt_ko": "달팽이가 개구리 등에 업혀 가는 그림은 어느 것인가요?", "choices": [2, 6, 10], "answer": 0,
+        "evidence": { "illustration": 2, "basis": "text", "quote": "The frog puts the snail on his back and off they go!" } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together_to_alone", "bands": ["5-6", "open"], "note": "「Who is that? It's ...!」 문형이 되풀이되는 짧은 문장의 책이라 함께 읽다가 혼자 읽기로 넘어가기 좋다. 부적절한 내용이 없다." },
+      "premeet": [
+        { "word": "birthday", "point_illustration": null },
+        { "word": "cousin", "point_illustration": 15 },
+        { "word": "hurry", "point_illustration": null },
+        { "word": "faster", "point_illustration": null },
+        { "word": "deer", "point_illustration": 10 },
+        { "word": "buffalo", "point_illustration": 8 },
+        { "word": "cake", "point_illustration": null },
+        { "word": "party", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "후보 Paladam은 말발굽 소리를 흉내 낸 의성어라 이름이 아니므로 제외했다." }
+    },
+    {
+      "bookId": "f294b56c-a462-4ec5-8b1b-c70bd869cd90",
+      "pagesSha": "39a78ce4e580bc505fa509c7c5f94d4fb70a6ee6a34b1fb18231970039a7a7c6",
+      "pages_seen": 18,
+      "title_pages": [17],
+      "text_picture": { "verdict": "fail", "note": "12쪽 글은 여왕이 기뻐하고 개미들이 환호하는 장면인데, 그림은 딸기를 먹는 개미 한 마리뿐이다. 여왕과 환호 장면은 글 없는 13쪽에 있다. 10쪽 글 「Hey, there's one!」도 식당을 가리키지만, 식당은 9쪽에 있고 10쪽 그림은 접시 위 햄버거라 한 쪽씩 어긋난다. 17쪽은 음식 무늬 면지라 제외했다." },
+      "question": { "prompt_ko": "개미들이 햄버거와 빵을 나르는 그림은 어느 것인가요?", "choices": [11, 8, 3], "answer": 0,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "carrying a burger, carrying a bun." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "책을 좋아하는 개미가 지식으로 무리를 돕는 운율 이야기로 내용은 알맞다. 그림·글 어긋남은 text_picture에서 따로 표시했다." },
+      "premeet": [
+        { "word": "ants", "point_illustration": 0 },
+        { "word": "collect", "point_illustration": 2 },
+        { "word": "read", "point_illustration": 1 },
+        { "word": "queen", "point_illustration": 6 },
+        { "word": "store", "point_illustration": null },
+        { "word": "march", "point_illustration": 8 },
+        { "word": "underground", "point_illustration": 3 },
+        { "word": "hugs", "point_illustration": 14 }
+      ],
+      "names": { "final": [], "note": "bundle.names의 Ant(Little Ant)는 사전 낱말을 인물 이름으로 쓴 것이라 §33 기준에 따라 제외했다. Queen도 같은 이유로 넣지 않았다." }
+    },
+    {
+      "bookId": "6200e80a-0f17-4543-b957-d7bb3834ae3b",
+      "pagesSha": "355b66a1376171f311be08da5097493b09e69bc39f504bd78dc3bb544de68d70",
+      "pages_seen": 7,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "로한을 깨우는 장면, 친구들을 떠올리는 장면, 골목 크리켓 경기가 글과 맞는다. 4·5쪽 글은 셈하기 대사여서 그림(투구·타격)과 모순되지 않는다." },
+      "question": { "prompt_ko": "누나가 아직 자고 있는 로한을 깨우는 그림은 어느 것인가요?", "choices": [0, 2, 6], "answer": 0,
+        "evidence": { "illustration": 0, "basis": "text", "quote": "Rohan, wake up." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "크리켓 팀 11명을 덧셈으로 모으는 이야기로 내용은 알맞다. 다만 「5 + 5 = 10」 같은 수식 낭독과 4쪽의 「F ive」 글자 깨짐이 있어 낭독 원고는 손볼 필요가 있다." },
+      "premeet": [
+        { "word": "team", "point_illustration": null },
+        { "word": "cricket", "point_illustration": 4 },
+        { "word": "need", "point_illustration": null },
+        { "word": "find", "point_illustration": null },
+        { "word": "make", "point_illustration": null },
+        { "word": "ready", "point_illustration": null },
+        { "word": "win", "point_illustration": null },
+        { "word": "people", "point_illustration": 2 }
+      ],
+      "names": { "final": ["Rohan", "Milli", "Meera", "Haseena", "Suraj", "Husain", "Albert", "Pinto", "Mohsin", "Maya"], "note": "후보의 Sneezy는 Quick·Funny 같은 별명 형용사라 제외했고, 빠진 Pinto와 Maya를 더했다. Tall Towers School은 사전 낱말로 된 학교 이름이라 넣지 않았다." }
+    },
+    {
+      "bookId": "30bb63a7-9d9e-4065-8d5e-ae09b9755603",
+      "pagesSha": "08bc909ed68023f593f3d6b391b4486c91fcba0ac79d8fb76cd350049876651c",
+      "pages_seen": 11,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "지각한 아딜과 화난 선생님, 시계 속 시간 계산, 연필·우유·힌디어 책, 강아지와 사탕, 다시 등교 장면이 글과 맞는다." },
+      "question": { "prompt_ko": "아딜이 학교 가는 길에 강아지들과 노는 그림은 어느 것인가요?", "choices": [6, 7, 4], "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "I play with the puppies for five minutes" } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "지각 습관을 시간 계산으로 돌아보는 이야기로 내용은 알맞다. 다만 한 쪽에 문장과 수식이 많아 함께 읽기로 둔다." },
+      "premeet": [
+        { "word": "late", "point_illustration": 0 },
+        { "word": "minute", "point_illustration": null },
+        { "word": "school", "point_illustration": 0 },
+        { "word": "teacher", "point_illustration": 0 },
+        { "word": "friend", "point_illustration": 1 },
+        { "word": "hour", "point_illustration": null },
+        { "word": "ready", "point_illustration": 3 },
+        { "word": "time", "point_illustration": null }
+      ],
+      "names": { "final": ["Adil", "Paro", "Rupal", "Bittu"], "note": "강아지 주인 Bittu를 더했다. Hindi는 언어 이름(사전 낱말)이고 Ma는 엄마를 부르는 말이라 제외했다." }
+    },
+    {
+      "bookId": "01f46367-a8e3-4351-a171-cfa3546cda97",
+      "pagesSha": "b639655b5376d8bd87aad87d06be6b417ea90a41bdc4b935e36e740428e3f2c8",
+      "pages_seen": 16,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "자전거가 없는 눌라, 자전거를 함께 타자는 자이, 연습, 돌에 걸린 사고, 의사, 대회와 결승선까지 글과 그림이 일치한다(5쪽은 글 없는 연습 장면)." },
+      "question": { "prompt_ko": "자이가 돌에 걸려 넘어지는 그림은 어느 것인가요?", "choices": [6, 3, 12], "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Xay hit a rock and fell down." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "나눔과 우정, 포기하지 않는 마음을 다룬 이야기다. 넘어져 다치는 장면이 있으나 가벼운 상처이고 회복되어 부적절하지 않다." },
+      "premeet": [
+        { "word": "bike", "point_illustration": 0 },
+        { "word": "bicycle", "point_illustration": 1 },
+        { "word": "race", "point_illustration": 12 },
+        { "word": "doctor", "point_illustration": 8 },
+        { "word": "friends", "point_illustration": 7 },
+        { "word": "help", "point_illustration": 3 },
+        { "word": "rest", "point_illustration": 8 },
+        { "word": "finish", "point_illustration": 15 }
+      ],
+      "names": { "final": ["Nula", "Xay"], "note": "후보 그대로이다." }
+    },
+    {
+      "bookId": "05848fcb-c6f6-454f-b37b-eb97db980e2f",
+      "pagesSha": "e4ec4bf5808dcd2a674d91fdbbe0e467d240c4b84f79ea89a24b6b1871a03d78",
+      "pages_seen": 11,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "경주 도전, 구경 온 동물들, 출발선, 토끼 꼬리에 매달린 카멜레온, 결승선, 메달을 받는 카멜레온이 글과 맞는다. 7쪽에서는 꼬리 위 카멜레온이 잘 보이지 않지만 모순은 아니다." },
+      "question": { "prompt_ko": "카멜레온이 경주에서 이겨 상을 받는 그림은 어느 것인가요?", "choices": [10, 3, 0], "answer": 0,
+        "evidence": { "illustration": 10, "basis": "text", "quote": "Chameleon stayed to receive the prize" } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "꾀로 자만한 토끼를 이기는 우화로 부적절한 내용이 없다. boasted·skidded·rage 등 어려운 낱말이 있어 함께 읽기가 알맞다." },
+      "premeet": [
+        { "word": "race", "point_illustration": 2 },
+        { "word": "tail", "point_illustration": 4 },
+        { "word": "faster", "point_illustration": null },
+        { "word": "stop", "point_illustration": null },
+        { "word": "start", "point_illustration": null },
+        { "word": "catch", "point_illustration": null },
+        { "word": "signal", "point_illustration": null },
+        { "word": "prize", "point_illustration": 10 }
+      ],
+      "names": { "final": [], "note": "bundle.names의 Chameleon·Rabbit은 사전 낱말을 인물 이름으로 쓴 것이라 §33 기준에 따라 제외했다." }
+    }
+  ]
+}

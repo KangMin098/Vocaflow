@@ -90,6 +90,11 @@ export function handledWords(a: KidsActivity): KidsWord[] {
     default: return []
   }
 }
+/** 장면이 하나도 없는 날에만 쓰는 낱말: 「다른 하나 찾기」에서 찾아낸 것과, 「다시 말하기」에서 말한 장면의 낱말(섬 6 의 유닛 다섯째 날에는 이 둘뿐이다) */
+function spareWords(a: KidsActivity): KidsWord[] {
+  if (a.kind === 'odd-one-out') return a.choices.filter(c => c.word === a.answer)
+  return a.kind === 'say-frame' && a.retell ? a.choices : []
+}
 const SPELLING: ReadonlySet<KidsActivity['kind']> = new Set(['letter-tiles', 'missing-letter', 'spell-pick', 'write-picture', 'read-pick'])
 /**
  * 뜻 장면을 잡지 않는 활동. 28차 조율(00:10) 게시판 14 결정: 맞고 틀림이 없는 활동(카드 보기 · 챈트 · 그림 짝 · 빙고 · 따라 말하기,
@@ -139,5 +144,12 @@ export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>,
       if (free.length) out.set(free[0].index, free[0].plan)
     }
   }
+  if (!out.size) course.activities.slice(0, -1).forEach((a, index) => {
+    const words = spareWords(a), from = ((course.dayInUnit ?? 1) - 1) % Math.max(1, words.length)
+    for (const w of [...words.slice(from), ...words.slice(0, from)]) {
+      const plan = w.audio && out.size < limit && !out.has(index) && !out.has(index - 1) && ![...out.values()].some(o => o.word === w.word.toLowerCase()) ? meaningScene(w.word, art, w) : null
+      if (plan) out.set(index, { ...plan, audio: w.audio })
+    }
+  })
   return out
 }

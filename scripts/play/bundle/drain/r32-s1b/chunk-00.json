@@ -1,0 +1,583 @@
+{
+ "items": [
+  {
+   "bookId": "64cadb30-5c3c-48f1-9809-a28ce8a54c63",
+   "title": "Egg",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": true,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "excluded": "thin_text_20261217_swap9",
+    "stem_loop": "why"
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Egg"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "My egg?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Not my egg."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "My egg."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Our egg."
+    }
+   ],
+   "playWordsInBook": [
+    "egg",
+    "not"
+   ],
+   "storyWordsInBook": [
+    "egg",
+    "not"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "egg",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+   "title": "Dancing",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 5,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I dance when I am happy, I dance when I am sad, I dance when I am lonely, I dance when I am angry."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "My teacher says, \"Sit still! Don't dance about all day.\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "But my mother says, \"Dancing makes you healthy, Dancing makes you tall, One day you'll be a dancer, And surprise them all!\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "And I say, \"One day I'll dance and people will pay just to see me leap and twirl.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"Her dancing is SO good,\" they'll say.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "all",
+    "am",
+    "and",
+    "angry",
+    "be",
+    "but",
+    "dance",
+    "dancing",
+    "day",
+    "good",
+    "happy",
+    "healthy",
+    "i",
+    "is",
+    "just",
+    "make",
+    "mother",
+    "one",
+    "pay",
+    "people",
+    "sad",
+    "say",
+    "see",
+    "sit",
+    "so",
+    "still",
+    "surprise",
+    "teacher",
+    "to",
+    "when",
+    "will",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "all",
+    "and",
+    "angry",
+    "be",
+    "but",
+    "dance",
+    "day",
+    "don't",
+    "good",
+    "happy",
+    "healthy",
+    "i",
+    "i'll",
+    "just",
+    "leap",
+    "lonely",
+    "makes",
+    "me",
+    "mother",
+    "one",
+    "pay",
+    "people",
+    "sad",
+    "say",
+    "says",
+    "see",
+    "sit",
+    "so",
+    "still",
+    "surprise",
+    "tall",
+    "teacher",
+    "them",
+    "to",
+    "twirl",
+    "when",
+    "will",
+    "you",
+    "you'll"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 2
+    },
+    {
+     "word": "all",
+     "page": 2
+    },
+    {
+     "word": "angry",
+     "page": 1
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "but",
+     "page": 3
+    },
+    {
+     "word": "dance",
+     "page": 1
+    },
+    {
+     "word": "day",
+     "page": 2
+    },
+    {
+     "word": "don't",
+     "page": 2
+    },
+    {
+     "word": "good",
+     "page": 5
+    },
+    {
+     "word": "happy",
+     "page": 1
+    },
+    {
+     "word": "healthy",
+     "page": 3
+    },
+    {
+     "word": "i'll",
+     "page": 4
+    },
+    {
+     "word": "just",
+     "page": 4
+    },
+    {
+     "word": "leap",
+     "page": 4
+    },
+    {
+     "word": "lonely",
+     "page": 1
+    },
+    {
+     "word": "makes",
+     "page": 3
+    },
+    {
+     "word": "me",
+     "page": 4
+    },
+    {
+     "word": "mother",
+     "page": 3
+    },
+    {
+     "word": "pay",
+     "page": 4
+    },
+    {
+     "word": "people",
+     "page": 4
+    },
+    {
+     "word": "sad",
+     "page": 1
+    },
+    {
+     "word": "say",
+     "page": 2
+    },
+    {
+     "word": "says",
+     "page": 2
+    },
+    {
+     "word": "sit",
+     "page": 2
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "still",
+     "page": 2
+    },
+    {
+     "word": "surprise",
+     "page": 3
+    },
+    {
+     "word": "teacher",
+     "page": 2
+    },
+    {
+     "word": "them",
+     "page": 3
+    },
+    {
+     "word": "to",
+     "page": 4
+    },
+    {
+     "word": "twirl",
+     "page": 4
+    },
+    {
+     "word": "when",
+     "page": 1
+    },
+    {
+     "word": "will",
+     "page": 4
+    },
+    {
+     "word": "you'll",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+   "title": "Come Back, Cat!",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 2,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "excluded": "rebalance_20261217",
+    "stem_loop": null
+   },
+   "pageCount": 13,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Come back, cat! Play with me."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Sit in your basket. Stay right here!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Come back, cat! That’s way too high."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Come back, cat! Don’t go outside."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": ""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Come back, cat! That’s not yours."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Come back, cat! What have you got?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Come back, cat. That’s not your friend!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Hello, cat! Are you back?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Stay in your basket. It’s nap time now."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Cat?"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": ""
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "are",
+    "back",
+    "cat",
+    "come",
+    "friend",
+    "go",
+    "have",
+    "hello",
+    "here",
+    "high",
+    "in",
+    "it",
+    "not",
+    "now",
+    "outside",
+    "play",
+    "right",
+    "sit",
+    "stay",
+    "that",
+    "time",
+    "too",
+    "way",
+    "what",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "back",
+    "basket",
+    "cat",
+    "come",
+    "friend",
+    "go",
+    "have",
+    "hello",
+    "here",
+    "high",
+    "in",
+    "it",
+    "me",
+    "not",
+    "now",
+    "outside",
+    "play",
+    "right",
+    "sit",
+    "stay",
+    "that",
+    "time",
+    "too",
+    "way",
+    "what",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "back",
+     "page": 1
+    },
+    {
+     "word": "basket",
+     "page": 2
+    },
+    {
+     "word": "come",
+     "page": 1
+    },
+    {
+     "word": "friend",
+     "page": 8
+    },
+    {
+     "word": "go",
+     "page": 4
+    },
+    {
+     "word": "have",
+     "page": 7
+    },
+    {
+     "word": "hello",
+     "page": 9
+    },
+    {
+     "word": "high",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "me",
+     "page": 1
+    },
+    {
+     "word": "not",
+     "page": 6
+    },
+    {
+     "word": "now",
+     "page": 10
+    },
+    {
+     "word": "outside",
+     "page": 4
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "right",
+     "page": 2
+    },
+    {
+     "word": "sit",
+     "page": 2
+    },
+    {
+     "word": "stay",
+     "page": 2
+    },
+    {
+     "word": "that",
+     "page": 3
+    },
+    {
+     "word": "time",
+     "page": 10
+    },
+    {
+     "word": "too",
+     "page": 3
+    },
+    {
+     "word": "way",
+     "page": 3
+    },
+    {
+     "word": "what",
+     "page": 7
+    },
+    {
+     "word": "with",
+     "page": 1
+    }
+   ]
+  }
+ ]
+}

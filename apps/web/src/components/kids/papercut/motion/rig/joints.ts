@@ -5,7 +5,7 @@ import type { SceneContext } from '../PixiStage'
 
 export type RigPart = { parent: string | null; joint: number[]; center: number[]; off: number[]; rot: number; z: number }
 export type RigData = { scale: number; ground: number; height: number; parts: Record<string, RigPart> }
-export type Joints = { root: Container; joint: Record<string, Container>; rest: Record<string, { x: number; y: number; z: number }>; reset: () => void }
+export type Joints = { root: Container; joint: Record<string, Container>; rest: Record<string, { x: number; y: number; z: number; /** 놓인 크기(없으면 1) */ s?: number }>; reset: () => void }
 
 /** middle = 두 발 사이의 x. root 의 원점은 그 아래 땅 */
 export function buildJoints(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name: string) => Sprite, middle: number): Joints {
@@ -19,5 +19,5 @@ export function buildJoints(PIXI: SceneContext['PIXI'], data: RigData, sprite: (
     const hold = new PIXI.Container(), s = sprite(n); s.scale.set(1 / data.scale); s.position.set(d.off[0], d.off[1]); hold.addChild(s); hold.position.set(d.center[0] - d.joint[0], d.center[1] - d.joint[1]); hold.rotation = (d.rot * Math.PI) / 180; hold.zIndex = 0
     me.addChild(hold)
   }
-  return { root, joint, rest, reset() { for (const n of names) { const j = joint[n], r = rest[n]; j.position.set(r.x, r.y); j.rotation = 0; j.scale.set(1); j.visible = true; j.zIndex = r.z } root.position.set(0, 0); root.rotation = 0 } }
+  return { root, joint, rest, reset() { for (const n of names) { const j = joint[n], r = rest[n]; j.position.set(r.x, r.y); j.rotation = 0; j.scale.set(r.s ?? 1); j.visible = true; j.zIndex = r.z } root.position.set(0, 0); root.rotation = 0 } }
 }

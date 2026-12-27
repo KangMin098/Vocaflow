@@ -1,0 +1,2538 @@
+{
+ "items": [
+  {
+   "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+   "title": "Bobo Gets Ready",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Bobo takes a bath."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Bobo takes a bath, then gets dressed."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Bobo takes a bath, gets dressed, then eats breakfast."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Bobo takes a bath, gets dressed, eats breakfast, then drinks water."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Bobo takes a bath, gets dressed, eats breakfast, drinks water, then packs her bag."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Bobo takes a bath, gets dressed, eats breakfast, drinks water, packs her bag, then puts on her helmet."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Bobo takes a bath, gets dressed, eats breakfast, drinks water, packs her bag, puts on her helmet, then goes to school."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "It is time for Bobo to learn now!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "bag",
+    "drink",
+    "eat",
+    "for",
+    "get",
+    "go",
+    "goes",
+    "i",
+    "is",
+    "it",
+    "learn",
+    "now",
+    "on",
+    "put",
+    "school",
+    "take",
+    "then",
+    "time",
+    "to",
+    "water"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "bag",
+    "bath",
+    "breakfast",
+    "drinks",
+    "eats",
+    "for",
+    "gets",
+    "helmet",
+    "it",
+    "learn",
+    "now",
+    "on",
+    "packs",
+    "puts",
+    "school",
+    "takes",
+    "then",
+    "time",
+    "to",
+    "water"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bag",
+     "page": 5
+    },
+    {
+     "word": "bath",
+     "page": 1
+    },
+    {
+     "word": "breakfast",
+     "page": 3
+    },
+    {
+     "word": "drinks",
+     "page": 4
+    },
+    {
+     "word": "eats",
+     "page": 3
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "gets",
+     "page": 2
+    },
+    {
+     "word": "helmet",
+     "page": 6
+    },
+    {
+     "word": "learn",
+     "page": 8
+    },
+    {
+     "word": "now",
+     "page": 8
+    },
+    {
+     "word": "on",
+     "page": 6
+    },
+    {
+     "word": "packs",
+     "page": 5
+    },
+    {
+     "word": "puts",
+     "page": 6
+    },
+    {
+     "word": "school",
+     "page": 7
+    },
+    {
+     "word": "takes",
+     "page": 1
+    },
+    {
+     "word": "then",
+     "page": 2
+    },
+    {
+     "word": "time",
+     "page": 8
+    },
+    {
+     "word": "to",
+     "page": 7
+    },
+    {
+     "word": "water",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+   "title": "Cat & Dog and the Rain",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 15,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Cat."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is Dog."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Cat and Dog sleep. Cat and Dog sleep in a house."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "You can see the moon. You can see the stars. The moon and the stars are in the sky."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Then the sun comes up. Cat and Dog look through the window. Cat and Dog see the sun."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Cat and Dog go to school with their bags."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Then one cloud comes. Then two clouds come."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Then three clouds come."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Cat and Dog see the clouds. Cat and Dog cannot see the sun. Then the rain comes. The rain comes from the clouds. The rain falls on Cat and Dog. The rain falls on their bags."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Cat and Dog cry. Then, Elephant comes by."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Elephant hears Cat and Dog. Elephant sees the rain. Elephant has an umbrella."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Elephant gives the umbrella to Cat and Dog."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Cat smiles. Dog smiles. Cat and Dog give Elephant a kiss."
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Cat and Dog and Elephant walk to school. They walk to school through the rain under the umbrella."
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Bye-bye, Cat. Bye-bye, Dog. Bye-bye, Elephant."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "are",
+    "bag",
+    "by",
+    "bye",
+    "can",
+    "cannot",
+    "cat",
+    "come",
+    "comes",
+    "dog",
+    "fall",
+    "from",
+    "give",
+    "go",
+    "has",
+    "hear",
+    "house",
+    "i",
+    "in",
+    "is",
+    "look",
+    "moon",
+    "on",
+    "one",
+    "rain",
+    "school",
+    "see",
+    "sleep",
+    "star",
+    "sun",
+    "the",
+    "then",
+    "they",
+    "this",
+    "three",
+    "through",
+    "to",
+    "two",
+    "under",
+    "up",
+    "walk",
+    "window",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "and",
+    "bags",
+    "by",
+    "bye",
+    "can",
+    "cannot",
+    "cat",
+    "cloud",
+    "clouds",
+    "come",
+    "comes",
+    "cry",
+    "dog",
+    "elephant",
+    "falls",
+    "from",
+    "give",
+    "gives",
+    "go",
+    "hears",
+    "house",
+    "in",
+    "kiss",
+    "look",
+    "moon",
+    "on",
+    "one",
+    "rain",
+    "school",
+    "see",
+    "sees",
+    "sky",
+    "sleep",
+    "smiles",
+    "stars",
+    "sun",
+    "the",
+    "then",
+    "they",
+    "this",
+    "three",
+    "through",
+    "to",
+    "two",
+    "umbrella",
+    "under",
+    "up",
+    "walk",
+    "window",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 11
+    },
+    {
+     "word": "bags",
+     "page": 6
+    },
+    {
+     "word": "by",
+     "page": 10
+    },
+    {
+     "word": "bye",
+     "page": 15
+    },
+    {
+     "word": "cannot",
+     "page": 9
+    },
+    {
+     "word": "cloud",
+     "page": 7
+    },
+    {
+     "word": "clouds",
+     "page": 7
+    },
+    {
+     "word": "come",
+     "page": 5
+    },
+    {
+     "word": "comes",
+     "page": 5
+    },
+    {
+     "word": "cry",
+     "page": 10
+    },
+    {
+     "word": "falls",
+     "page": 9
+    },
+    {
+     "word": "from",
+     "page": 9
+    },
+    {
+     "word": "give",
+     "page": 12
+    },
+    {
+     "word": "gives",
+     "page": 12
+    },
+    {
+     "word": "go",
+     "page": 6
+    },
+    {
+     "word": "hears",
+     "page": 11
+    },
+    {
+     "word": "house",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "kiss",
+     "page": 13
+    },
+    {
+     "word": "look",
+     "page": 5
+    },
+    {
+     "word": "moon",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 9
+    },
+    {
+     "word": "rain",
+     "page": 9
+    },
+    {
+     "word": "school",
+     "page": 6
+    },
+    {
+     "word": "sees",
+     "page": 11
+    },
+    {
+     "word": "sky",
+     "page": 4
+    },
+    {
+     "word": "sleep",
+     "page": 3
+    },
+    {
+     "word": "smiles",
+     "page": 13
+    },
+    {
+     "word": "stars",
+     "page": 4
+    },
+    {
+     "word": "sun",
+     "page": 5
+    },
+    {
+     "word": "then",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 14
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "through",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 6
+    },
+    {
+     "word": "umbrella",
+     "page": 11
+    },
+    {
+     "word": "under",
+     "page": 14
+    },
+    {
+     "word": "up",
+     "page": 5
+    },
+    {
+     "word": "walk",
+     "page": 14
+    },
+    {
+     "word": "window",
+     "page": 5
+    },
+    {
+     "word": "with",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+   "title": "I Am Not Scared Of The Rain",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "It is time for the cat and dog to go to school."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": ""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Cat says: \"Don’t go just yet. Take the umbrella so that we don’t get wet.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": ""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Dog says: \"Oh dear, Cat! I don’t need an umbrella with this rain. I’m not scared of getting wet.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": ""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Cat says: \"If you don’t use the umbrella, you can catch a cold!\""
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Dog answers: \"It is alright. I like being in the rain. It is nice and cool.\""
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "When Dog arrived at school, he was all wet and did not feel well."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Dog caught a cold and felt sick. He regretted not listening to Cat."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Cat says: \"When it rains, you need to use an umbrella so that you don’t get a cold and get sick.\" Dog answers: \"You are right, dear Cat.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "are",
+    "at",
+    "being",
+    "can",
+    "cat",
+    "catch",
+    "did",
+    "dog",
+    "feel",
+    "felt",
+    "for",
+    "get",
+    "getting",
+    "go",
+    "he",
+    "i",
+    "if",
+    "in",
+    "is",
+    "it",
+    "just",
+    "like",
+    "listening",
+    "m",
+    "need",
+    "nice",
+    "not",
+    "of",
+    "oh",
+    "rain",
+    "right",
+    "say",
+    "school",
+    "sick",
+    "so",
+    "take",
+    "that",
+    "the",
+    "this",
+    "time",
+    "to",
+    "use",
+    "was",
+    "we",
+    "well",
+    "when",
+    "with",
+    "yet",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "alright",
+    "an",
+    "and",
+    "answers",
+    "at",
+    "being",
+    "can",
+    "cat",
+    "catch",
+    "cold",
+    "cool",
+    "dear",
+    "dog",
+    "feel",
+    "for",
+    "get",
+    "go",
+    "he",
+    "i",
+    "if",
+    "in",
+    "it",
+    "just",
+    "like",
+    "need",
+    "nice",
+    "not",
+    "of",
+    "oh",
+    "rain",
+    "rains",
+    "right",
+    "says",
+    "school",
+    "sick",
+    "so",
+    "take",
+    "that",
+    "the",
+    "this",
+    "time",
+    "to",
+    "umbrella",
+    "use",
+    "we",
+    "well",
+    "wet",
+    "when",
+    "with",
+    "yet",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 9
+    },
+    {
+     "word": "alright",
+     "page": 8
+    },
+    {
+     "word": "an",
+     "page": 5
+    },
+    {
+     "word": "answers",
+     "page": 8
+    },
+    {
+     "word": "at",
+     "page": 9
+    },
+    {
+     "word": "being",
+     "page": 8
+    },
+    {
+     "word": "catch",
+     "page": 7
+    },
+    {
+     "word": "cold",
+     "page": 7
+    },
+    {
+     "word": "cool",
+     "page": 8
+    },
+    {
+     "word": "dear",
+     "page": 5
+    },
+    {
+     "word": "feel",
+     "page": 9
+    },
+    {
+     "word": "for",
+     "page": 1
+    },
+    {
+     "word": "get",
+     "page": 3
+    },
+    {
+     "word": "go",
+     "page": 1
+    },
+    {
+     "word": "he",
+     "page": 9
+    },
+    {
+     "word": "if",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 8
+    },
+    {
+     "word": "just",
+     "page": 3
+    },
+    {
+     "word": "like",
+     "page": 8
+    },
+    {
+     "word": "need",
+     "page": 5
+    },
+    {
+     "word": "nice",
+     "page": 8
+    },
+    {
+     "word": "not",
+     "page": 5
+    },
+    {
+     "word": "of",
+     "page": 5
+    },
+    {
+     "word": "oh",
+     "page": 5
+    },
+    {
+     "word": "rain",
+     "page": 5
+    },
+    {
+     "word": "rains",
+     "page": 11
+    },
+    {
+     "word": "right",
+     "page": 11
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "school",
+     "page": 1
+    },
+    {
+     "word": "sick",
+     "page": 10
+    },
+    {
+     "word": "so",
+     "page": 3
+    },
+    {
+     "word": "take",
+     "page": 3
+    },
+    {
+     "word": "that",
+     "page": 3
+    },
+    {
+     "word": "this",
+     "page": 5
+    },
+    {
+     "word": "time",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "umbrella",
+     "page": 3
+    },
+    {
+     "word": "use",
+     "page": 7
+    },
+    {
+     "word": "we",
+     "page": 3
+    },
+    {
+     "word": "well",
+     "page": 9
+    },
+    {
+     "word": "wet",
+     "page": 3
+    },
+    {
+     "word": "when",
+     "page": 9
+    },
+    {
+     "word": "with",
+     "page": 5
+    },
+    {
+     "word": "yet",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+   "title": "Who Will Help Me",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "\"Can you make us a cake, Mama?\" asked the children."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"Who will go to the trade store to buy the flour?\" \"Not me,\" said Peter. \"Not me,\" said Josie. \"Not me,\" said Sam. \"I will go,\" said Bubu."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"Who will go into the chicken house and find some eggs?\" asked Mama. \"Not me,\" said Peter. \"Not me,\" said Josie. \"Not me,\" said Sam."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "\"I will go,\" said Bubu."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"Who will go to Aunty Mary’s to get some butter and milk?\" asked Mama. \"Not me,\" said Peter. \"Not me,\" said Josie. \"Not me,\" said Sam."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "\"I will go,\" said Bubu."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Mama made the cake. She baked it in the oven. It smelt good. \"Mmmmmm\" said all the children."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"Who will help me eat the cake?\" asked Mama. \"I will,\" said Peter. \"I will,\" said Josie. \"I will,\" said Sam. \"No!\" said Mama. \"Bubu will!\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "buy",
+    "can",
+    "children",
+    "eat",
+    "egg",
+    "find",
+    "get",
+    "go",
+    "good",
+    "help",
+    "house",
+    "i",
+    "in",
+    "into",
+    "it",
+    "make",
+    "no",
+    "not",
+    "said",
+    "she",
+    "some",
+    "store",
+    "the",
+    "to",
+    "who",
+    "will",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "aunty",
+    "butter",
+    "buy",
+    "cake",
+    "can",
+    "chicken",
+    "eat",
+    "eggs",
+    "find",
+    "flour",
+    "get",
+    "go",
+    "good",
+    "help",
+    "house",
+    "i",
+    "in",
+    "into",
+    "it",
+    "make",
+    "mama",
+    "me",
+    "milk",
+    "no",
+    "not",
+    "oven",
+    "she",
+    "some",
+    "store",
+    "the",
+    "to",
+    "us",
+    "who",
+    "will",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 7
+    },
+    {
+     "word": "aunty",
+     "page": 5
+    },
+    {
+     "word": "butter",
+     "page": 5
+    },
+    {
+     "word": "buy",
+     "page": 2
+    },
+    {
+     "word": "cake",
+     "page": 1
+    },
+    {
+     "word": "chicken",
+     "page": 3
+    },
+    {
+     "word": "eat",
+     "page": 8
+    },
+    {
+     "word": "eggs",
+     "page": 3
+    },
+    {
+     "word": "find",
+     "page": 3
+    },
+    {
+     "word": "flour",
+     "page": 2
+    },
+    {
+     "word": "get",
+     "page": 5
+    },
+    {
+     "word": "go",
+     "page": 2
+    },
+    {
+     "word": "good",
+     "page": 7
+    },
+    {
+     "word": "help",
+     "page": 8
+    },
+    {
+     "word": "house",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 7
+    },
+    {
+     "word": "into",
+     "page": 3
+    },
+    {
+     "word": "make",
+     "page": 1
+    },
+    {
+     "word": "mama",
+     "page": 1
+    },
+    {
+     "word": "me",
+     "page": 2
+    },
+    {
+     "word": "milk",
+     "page": 5
+    },
+    {
+     "word": "not",
+     "page": 2
+    },
+    {
+     "word": "oven",
+     "page": 7
+    },
+    {
+     "word": "she",
+     "page": 7
+    },
+    {
+     "word": "some",
+     "page": 3
+    },
+    {
+     "word": "store",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "us",
+     "page": 1
+    },
+    {
+     "word": "who",
+     "page": 2
+    },
+    {
+     "word": "will",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+   "title": "The New Boy",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "\"This is Manu. He’s from Rigo,\" said the teacher. \"Please make him feel welcome.\""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Manu looked different. Some children giggled. As he walked to his seat, they saw that he was disabled. He sat next to Peter."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "At lunchtime Manu sat down under a tree. Some children looked at him. They laughed and giggled. Peter saw the new boy. He went over to him."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "\"Hi Manu,\" he said. \"I’m Peter.\" \"Hi,\" said Manu shyly. \"Do you want to kick the ball with me?\" asked Peter."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"I can’t kick,\" said Manu. \"That’s okay,\" said Peter. \"We can shoot some baskets.\" Manu got up and went with Peter. \"He looks different!\" laughed Maria. \"He walks in a different way, too!\" laughed Tom."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Joe came over to Maria and her friends. \"Don’t be unkind,\" he said. \"Manu is just like us.\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Just then they heard shouting and cheering. They looked over at the playground. Manu was shooting baskets. The other boys were counting. 38 – 39 – 40 – 41 – 42"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Then the bell went. \"Manu, you are very good at shooting baskets,\" said Peter. \"Can you teach me to shoot baskets like you do?\" \"Yes,\" said Manu smiling, \"It’s easy.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "at",
+    "be",
+    "boy",
+    "came",
+    "can",
+    "children",
+    "different",
+    "do",
+    "down",
+    "easy",
+    "feel",
+    "friend",
+    "from",
+    "good",
+    "he",
+    "hi",
+    "i",
+    "in",
+    "is",
+    "it",
+    "just",
+    "like",
+    "look",
+    "m",
+    "make",
+    "new",
+    "next",
+    "other",
+    "over",
+    "please",
+    "said",
+    "saw",
+    "seat",
+    "some",
+    "teach",
+    "teacher",
+    "that",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "too",
+    "tree",
+    "under",
+    "up",
+    "very",
+    "walk",
+    "want",
+    "was",
+    "way",
+    "we",
+    "went",
+    "were",
+    "with",
+    "yes",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "as",
+    "at",
+    "ball",
+    "baskets",
+    "be",
+    "bell",
+    "boy",
+    "boys",
+    "can",
+    "different",
+    "do",
+    "down",
+    "easy",
+    "feel",
+    "friends",
+    "from",
+    "good",
+    "he",
+    "hi",
+    "him",
+    "i",
+    "in",
+    "it",
+    "just",
+    "kick",
+    "like",
+    "looks",
+    "make",
+    "me",
+    "new",
+    "next",
+    "okay",
+    "other",
+    "over",
+    "please",
+    "some",
+    "teach",
+    "teacher",
+    "that",
+    "the",
+    "then",
+    "they",
+    "this",
+    "to",
+    "too",
+    "tree",
+    "under",
+    "up",
+    "us",
+    "very",
+    "walks",
+    "want",
+    "way",
+    "we",
+    "welcome",
+    "with",
+    "yes",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "as",
+     "page": 2
+    },
+    {
+     "word": "at",
+     "page": 3
+    },
+    {
+     "word": "ball",
+     "page": 4
+    },
+    {
+     "word": "baskets",
+     "page": 5
+    },
+    {
+     "word": "be",
+     "page": 6
+    },
+    {
+     "word": "bell",
+     "page": 8
+    },
+    {
+     "word": "boy",
+     "page": 3
+    },
+    {
+     "word": "boys",
+     "page": 7
+    },
+    {
+     "word": "do",
+     "page": 4
+    },
+    {
+     "word": "down",
+     "page": 3
+    },
+    {
+     "word": "easy",
+     "page": 8
+    },
+    {
+     "word": "feel",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 6
+    },
+    {
+     "word": "from",
+     "page": 1
+    },
+    {
+     "word": "good",
+     "page": 8
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "hi",
+     "page": 2
+    },
+    {
+     "word": "him",
+     "page": 1
+    },
+    {
+     "word": "in",
+     "page": 5
+    },
+    {
+     "word": "just",
+     "page": 6
+    },
+    {
+     "word": "kick",
+     "page": 4
+    },
+    {
+     "word": "like",
+     "page": 6
+    },
+    {
+     "word": "looks",
+     "page": 5
+    },
+    {
+     "word": "make",
+     "page": 1
+    },
+    {
+     "word": "me",
+     "page": 4
+    },
+    {
+     "word": "new",
+     "page": 3
+    },
+    {
+     "word": "okay",
+     "page": 5
+    },
+    {
+     "word": "other",
+     "page": 7
+    },
+    {
+     "word": "over",
+     "page": 3
+    },
+    {
+     "word": "please",
+     "page": 1
+    },
+    {
+     "word": "some",
+     "page": 2
+    },
+    {
+     "word": "teach",
+     "page": 8
+    },
+    {
+     "word": "teacher",
+     "page": 1
+    },
+    {
+     "word": "that",
+     "page": 2
+    },
+    {
+     "word": "then",
+     "page": 7
+    },
+    {
+     "word": "they",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 5
+    },
+    {
+     "word": "tree",
+     "page": 3
+    },
+    {
+     "word": "under",
+     "page": 3
+    },
+    {
+     "word": "up",
+     "page": 5
+    },
+    {
+     "word": "us",
+     "page": 6
+    },
+    {
+     "word": "very",
+     "page": 8
+    },
+    {
+     "word": "walks",
+     "page": 5
+    },
+    {
+     "word": "want",
+     "page": 4
+    },
+    {
+     "word": "way",
+     "page": 5
+    },
+    {
+     "word": "we",
+     "page": 5
+    },
+    {
+     "word": "welcome",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+   "title": "Who can help me?",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I want to read a book."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I do not have a book."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "I draw, and dad helps paint the picture."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I paint the picture, and mum helps cut the picture."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I cut the picture, and grandma helps glue the picture."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I glue the picture, and grandpa helps write the story."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I write the story, and brother helps staple the pages together."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "I have a book now. Let’s Read the book!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "book",
+    "brother",
+    "cut",
+    "dad",
+    "do",
+    "draw",
+    "have",
+    "help",
+    "i",
+    "let",
+    "mum",
+    "not",
+    "now",
+    "paint",
+    "picture",
+    "read",
+    "story",
+    "the",
+    "to",
+    "together",
+    "want",
+    "write"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "book",
+    "brother",
+    "cut",
+    "dad",
+    "do",
+    "draw",
+    "glue",
+    "grandma",
+    "grandpa",
+    "have",
+    "helps",
+    "i",
+    "let",
+    "mum",
+    "not",
+    "now",
+    "pages",
+    "paint",
+    "picture",
+    "read",
+    "story",
+    "the",
+    "to",
+    "together",
+    "want",
+    "write"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "book",
+     "page": 1
+    },
+    {
+     "word": "brother",
+     "page": 7
+    },
+    {
+     "word": "cut",
+     "page": 4
+    },
+    {
+     "word": "dad",
+     "page": 3
+    },
+    {
+     "word": "do",
+     "page": 2
+    },
+    {
+     "word": "draw",
+     "page": 3
+    },
+    {
+     "word": "glue",
+     "page": 5
+    },
+    {
+     "word": "grandma",
+     "page": 5
+    },
+    {
+     "word": "grandpa",
+     "page": 6
+    },
+    {
+     "word": "have",
+     "page": 2
+    },
+    {
+     "word": "helps",
+     "page": 3
+    },
+    {
+     "word": "let",
+     "page": 8
+    },
+    {
+     "word": "mum",
+     "page": 4
+    },
+    {
+     "word": "not",
+     "page": 2
+    },
+    {
+     "word": "now",
+     "page": 8
+    },
+    {
+     "word": "pages",
+     "page": 7
+    },
+    {
+     "word": "paint",
+     "page": 3
+    },
+    {
+     "word": "picture",
+     "page": 3
+    },
+    {
+     "word": "read",
+     "page": 1
+    },
+    {
+     "word": "story",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "together",
+     "page": 7
+    },
+    {
+     "word": "want",
+     "page": 1
+    },
+    {
+     "word": "write",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+   "title": "A Sweet Apple",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Rajani starts to color."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "“Shouldn’t the sun be yellow, dear?” asks her mother. “But this is the early morning sun, mother,” says Rajani."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Rajani colors a leaf brown. “Shouldn’t the leaf be green, dear?” asks her mother."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "“But this is dry leaf, mother.”"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "“Look, Mother! I painted a beautiful flower.” “Our flowers are red, dear,” says her mother. “But the flowers at my school are yellow, Mother.”"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Rajani paints a gray sky. “Shouldn’t the sky be blue, dear?” asks her mother. “The sky looks dark at night, Mother.”"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Rajani paints an apple. “Shouldn’t that be red?” asks her mother. “This is an unripe apple, Mother.” “Most green apples are sour, dear,” says her mother."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "“Why do you worry, Mother? Here is a sweet apple for you,” says Rajani."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "an",
+    "are",
+    "ask",
+    "at",
+    "be",
+    "beautiful",
+    "blue",
+    "brown",
+    "but",
+    "color",
+    "dark",
+    "do",
+    "early",
+    "for",
+    "green",
+    "here",
+    "i",
+    "is",
+    "look",
+    "morning",
+    "most",
+    "mother",
+    "night",
+    "paint",
+    "red",
+    "say",
+    "school",
+    "start",
+    "sun",
+    "that",
+    "the",
+    "this",
+    "to",
+    "why",
+    "worry",
+    "yellow",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "an",
+    "apple",
+    "apples",
+    "asks",
+    "at",
+    "be",
+    "beautiful",
+    "blue",
+    "brown",
+    "but",
+    "color",
+    "colors",
+    "dark",
+    "dear",
+    "do",
+    "dry",
+    "early",
+    "flower",
+    "flowers",
+    "for",
+    "gray",
+    "green",
+    "here",
+    "i",
+    "leaf",
+    "look",
+    "looks",
+    "morning",
+    "most",
+    "mother",
+    "night",
+    "paints",
+    "red",
+    "says",
+    "school",
+    "sky",
+    "starts",
+    "sun",
+    "sweet",
+    "that",
+    "the",
+    "this",
+    "to",
+    "why",
+    "worry",
+    "yellow",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "an",
+     "page": 7
+    },
+    {
+     "word": "apple",
+     "page": 7
+    },
+    {
+     "word": "apples",
+     "page": 7
+    },
+    {
+     "word": "asks",
+     "page": 2
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "be",
+     "page": 2
+    },
+    {
+     "word": "beautiful",
+     "page": 5
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "color",
+     "page": 1
+    },
+    {
+     "word": "colors",
+     "page": 3
+    },
+    {
+     "word": "dark",
+     "page": 6
+    },
+    {
+     "word": "dear",
+     "page": 2
+    },
+    {
+     "word": "do",
+     "page": 8
+    },
+    {
+     "word": "dry",
+     "page": 4
+    },
+    {
+     "word": "early",
+     "page": 2
+    },
+    {
+     "word": "flower",
+     "page": 5
+    },
+    {
+     "word": "flowers",
+     "page": 5
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "leaf",
+     "page": 3
+    },
+    {
+     "word": "look",
+     "page": 5
+    },
+    {
+     "word": "looks",
+     "page": 6
+    },
+    {
+     "word": "morning",
+     "page": 2
+    },
+    {
+     "word": "most",
+     "page": 7
+    },
+    {
+     "word": "mother",
+     "page": 2
+    },
+    {
+     "word": "night",
+     "page": 6
+    },
+    {
+     "word": "paints",
+     "page": 6
+    },
+    {
+     "word": "says",
+     "page": 2
+    },
+    {
+     "word": "school",
+     "page": 5
+    },
+    {
+     "word": "sky",
+     "page": 6
+    },
+    {
+     "word": "starts",
+     "page": 1
+    },
+    {
+     "word": "sun",
+     "page": 2
+    },
+    {
+     "word": "sweet",
+     "page": 8
+    },
+    {
+     "word": "that",
+     "page": 7
+    },
+    {
+     "word": "this",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "why",
+     "page": 8
+    },
+    {
+     "word": "worry",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "bookId": "b53acc34-3d53-4644-93b4-88b547f7138e",
+   "title": "Donkey And Ox",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 12,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "A farmer had an old ox."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "He had a donkey too. The ox and the donkey were friends."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "In the evening, the ox told the donkey, \"I am very tired today.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The ox told the donkey, \"I did not rest today.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The donkey replied, \"I worked harder than you.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The next day, the ox said,\"Today was a bad day.\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The donkey said, \"When the farmer comes, say, 'Moo!' He will let you rest.\""
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The next morning, the ox cried,'Moo!' The farmer let him rest."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The farmer took the donkey out to plough the land."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "The donkey worked hard all day. He was very tired when he came home."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "The donkey said,\"The farmer said he will kill you for meat.\""
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "The ox said,\"I will work tomorrow. I feel better now.\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "am",
+    "an",
+    "and",
+    "bad",
+    "better",
+    "came",
+    "come",
+    "comes",
+    "day",
+    "did",
+    "evening",
+    "feel",
+    "for",
+    "friend",
+    "had",
+    "hard",
+    "he",
+    "home",
+    "i",
+    "in",
+    "land",
+    "let",
+    "morning",
+    "next",
+    "not",
+    "now",
+    "old",
+    "out",
+    "rest",
+    "said",
+    "say",
+    "than",
+    "the",
+    "tired",
+    "to",
+    "today",
+    "told",
+    "tomorrow",
+    "too",
+    "took",
+    "very",
+    "was",
+    "were",
+    "when",
+    "will",
+    "work",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "an",
+    "and",
+    "bad",
+    "better",
+    "comes",
+    "day",
+    "donkey",
+    "evening",
+    "farmer",
+    "feel",
+    "for",
+    "friends",
+    "hard",
+    "he",
+    "him",
+    "home",
+    "i",
+    "in",
+    "land",
+    "let",
+    "meat",
+    "morning",
+    "next",
+    "not",
+    "now",
+    "old",
+    "out",
+    "rest",
+    "say",
+    "than",
+    "the",
+    "to",
+    "today",
+    "tomorrow",
+    "too",
+    "very",
+    "when",
+    "will",
+    "work",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 10
+    },
+    {
+     "word": "an",
+     "page": 1
+    },
+    {
+     "word": "bad",
+     "page": 6
+    },
+    {
+     "word": "better",
+     "page": 12
+    },
+    {
+     "word": "comes",
+     "page": 7
+    },
+    {
+     "word": "day",
+     "page": 6
+    },
+    {
+     "word": "donkey",
+     "page": 2
+    },
+    {
+     "word": "evening",
+     "page": 3
+    },
+    {
+     "word": "farmer",
+     "page": 1
+    },
+    {
+     "word": "feel",
+     "page": 12
+    },
+    {
+     "word": "for",
+     "page": 11
+    },
+    {
+     "word": "friends",
+     "page": 2
+    },
+    {
+     "word": "hard",
+     "page": 10
+    },
+    {
+     "word": "he",
+     "page": 2
+    },
+    {
+     "word": "him",
+     "page": 8
+    },
+    {
+     "word": "home",
+     "page": 10
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "land",
+     "page": 9
+    },
+    {
+     "word": "let",
+     "page": 7
+    },
+    {
+     "word": "meat",
+     "page": 11
+    },
+    {
+     "word": "morning",
+     "page": 8
+    },
+    {
+     "word": "not",
+     "page": 4
+    },
+    {
+     "word": "now",
+     "page": 12
+    },
+    {
+     "word": "old",
+     "page": 1
+    },
+    {
+     "word": "out",
+     "page": 9
+    },
+    {
+     "word": "rest",
+     "page": 4
+    },
+    {
+     "word": "say",
+     "page": 7
+    },
+    {
+     "word": "than",
+     "page": 5
+    },
+    {
+     "word": "to",
+     "page": 9
+    },
+    {
+     "word": "today",
+     "page": 3
+    },
+    {
+     "word": "tomorrow",
+     "page": 12
+    },
+    {
+     "word": "too",
+     "page": 2
+    },
+    {
+     "word": "very",
+     "page": 3
+    },
+    {
+     "word": "when",
+     "page": 7
+    },
+    {
+     "word": "will",
+     "page": 7
+    },
+    {
+     "word": "work",
+     "page": 12
+    }
+   ]
+  },
+  {
+   "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+   "title": "Thambu's Kite",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 13,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Thambu and his family."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Oh no! Thambu's string breaks. His kite flies away!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Thambu runs after the kite."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Appa runs after Thambu."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Amma runs after Appa."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Akka runs after Amma."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Chinamma runs after Akka."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Mama runs after Chinamma."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Look who is running after Mama!"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Everyone is running. Oh no, oh no! Watch out!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Everyone stops. Thambu doesn't!"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "Pruushhhhh! Praashhhhh! Thambu catches his kite."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "after",
+    "and",
+    "away",
+    "catch",
+    "everyone",
+    "family",
+    "hi",
+    "i",
+    "is",
+    "look",
+    "no",
+    "oh",
+    "out",
+    "run",
+    "running",
+    "stop",
+    "the",
+    "this",
+    "watch",
+    "who"
+   ],
+   "storyWordsInBook": [
+    "after",
+    "and",
+    "away",
+    "breaks",
+    "catches",
+    "doesn't",
+    "everyone",
+    "family",
+    "flies",
+    "kite",
+    "look",
+    "mama",
+    "no",
+    "oh",
+    "out",
+    "runs",
+    "stops",
+    "string",
+    "the",
+    "this",
+    "watch",
+    "who"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 3
+    },
+    {
+     "word": "away",
+     "page": 2
+    },
+    {
+     "word": "breaks",
+     "page": 2
+    },
+    {
+     "word": "catches",
+     "page": 12
+    },
+    {
+     "word": "doesn't",
+     "page": 11
+    },
+    {
+     "word": "everyone",
+     "page": 10
+    },
+    {
+     "word": "family",
+     "page": 1
+    },
+    {
+     "word": "flies",
+     "page": 2
+    },
+    {
+     "word": "kite",
+     "page": 2
+    },
+    {
+     "word": "look",
+     "page": 9
+    },
+    {
+     "word": "mama",
+     "page": 8
+    },
+    {
+     "word": "oh",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 10
+    },
+    {
+     "word": "runs",
+     "page": 3
+    },
+    {
+     "word": "stops",
+     "page": 11
+    },
+    {
+     "word": "string",
+     "page": 2
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "watch",
+     "page": 10
+    },
+    {
+     "word": "who",
+     "page": 9
+    }
+   ]
+  }
+ ]
+}

@@ -60,6 +60,8 @@ export function useKidsAudio(stallTimeoutMs?: number) {
     if (!mounted.current) return
     stop()
     if (document.visibilityState === 'hidden') return
+    // 소리 없이 읽는 책(혼자 읽기 · 소리 대기)의 빈 주소는 실패가 아니다 — 틀 것이 없을 뿐.
+    if (!src) { options?.onEnd?.(true); return }
     let audio: HTMLAudioElement
     // 원어 음성(voice-g1)이 있으면 그 파일을, 없으면 원래 녹음을 튼다. 화면 비교용 activeSrc 는 원래 경로 그대로.
     const voiced = voiceSrc(src)

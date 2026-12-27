@@ -16,12 +16,15 @@ export function feelFace(PIXI: SceneContext['PIXI'], pip: PipRig, word: FeelWord
     g.moveTo(894, 908).quadraticCurveTo(966, 806, 1038, 908).stroke({ ...line, width: 22 })
     for (const x of EYES.slice(0, eyes)) { const t = new PIXI.Graphics().moveTo(0, -46).bezierCurveTo(10, -14, 28, 0, 28, 20).bezierCurveTo(28, 40, 14, 50, 0, 50).bezierCurveTo(-14, 50, -28, 40, -28, 20).bezierCurveTo(-28, 0, -10, -14, 0, -46).fill(0x8fdcf5).stroke({ width: 5, color: 0x4fb4dc }); t.x = x; face.addChild(t); tears.push(t) }
   }
+  // 표정이 여덟 넘는 무리는 제 얼굴로 한다. 그린 눈썹과 입은 쓰지 않고 눈물만 얹는다
+  const own = () => pip.stage() > 1
   const oh = new PIXI.Graphics().ellipse(966, 870, 24, 32).fill(INK); oh.position.set(-HEAD[0], -HEAD[1]); oh.zIndex = 5; head.addChild(oh)
   return (show, t) => {
-    face.visible = show === 'on'; oh.visible = show === 'oh'
+    face.visible = show === 'on'; g.visible = !own(); oh.visible = show === 'oh'
     if (show === 'oh') pip.mouth('none')
     if (show !== 'on') return
-    if (word === 'happy') { pip.joint('eyes-open').visible = false; pip.joint('eyes-closed').visible = false; pip.mouth('mouthOpen') } else pip.mouth('none')
+    if (own()) pip.face(word === 'happy' ? 'laugh' : 'sad')
+    else if (word === 'happy') { pip.mouth('mouthOpen'); pip.joint('eyes-open').visible = false; pip.joint('eyes-closed').visible = false } else pip.mouth('none')
     // 두 눈에서 번갈아 흐른다
     tears.forEach((d, i) => { const k = t > 0 ? (t * (eyes === 1 ? 0.42 : 0.7) + i * 0.5) % 1 : 0.35; d.y = EYE_Y + 62 + 150 * k * k; d.alpha = t > 0 ? Math.min(1, k * 6, (1 - k) * 4) : 1; d.scale.set(0.6 + 0.4 * Math.min(1, k * 4)) })
   }

@@ -1,0 +1,1232 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+   "title": "A Day Out",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "eb60526d302a35c4467bbf61d1cb4f1d64a46aa2fac7e3211da1676deb7c6f7a",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sea",
+      "page": 1
+     },
+     {
+      "word": "cold",
+      "page": 6
+     },
+     {
+      "word": "come",
+      "page": 8
+     },
+     {
+      "word": "eat",
+      "page": 8
+     },
+     {
+      "word": "look",
+      "page": 5
+     },
+     {
+      "word": "wait",
+      "page": 3
+     },
+     {
+      "word": "day",
+      "page": 12
+     },
+     {
+      "word": "good",
+      "page": 12
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "eeee"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I can see the sea!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Wait for me!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Look! Look!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Eeee! It’s cold!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Go away!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Come eat!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Got it!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "I had a good day.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b968a32d\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+   "title": "Who's That Baby?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u4 d5 (#715)",
+   "via": "listen",
+   "pagesSha": "2b69febd02407acba75648115f80f27521a83cfd617dc900ca82ed721b0c93ef",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [
+     0
+    ],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "cute",
+      "page": 10
+     },
+     {
+      "word": "face",
+      "page": 11
+     },
+     {
+      "word": "funny",
+      "page": 11
+     },
+     {
+      "word": "hands",
+      "page": 6
+     },
+     {
+      "word": "nose",
+      "page": 10
+     },
+     {
+      "word": "toes",
+      "page": 3
+     },
+     {
+      "word": "walk",
+      "page": 2
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "wiggly"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Who’s that baby?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "That baby can walk. Just like me.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "My wiggly toes. That baby’s wiggly toes!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Oh? That baby’s gone!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Who’s that baby?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "My waving hands. That baby’s waving hands.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Want to play?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Oh, no! That baby’s gone!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Who is that baby?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "My cute nose. That baby’s cute nose.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I make a funny face. So does that baby.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Oh! That baby is... ME!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e6b25b99\\12.png"
+    }
+   ]
+  },
+  {
+   "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+   "title": "Come stay with me",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "eeba38129af5d55dfc26fe6041876f7f9920e5d7e31321c2d39f1ae9ba5d220b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "tree",
+      "page": 1
+     },
+     {
+      "word": "water",
+      "page": 1
+     },
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "play",
+      "page": 5
+     },
+     {
+      "word": "sleep",
+      "page": 7
+     },
+     {
+      "word": "stay",
+      "page": 3
+     },
+     {
+      "word": "night",
+      "page": 7
+     },
+     {
+      "word": "help",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Tendai",
+     "Busi"
+    ]
+   },
+   "nameCandidates": [
+    "Tendai",
+    "Busi"
+   ],
+   "pressWords": [
+    "bunny",
+    "flute"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Tendai Turtle lives in the water. Tendai’s best friend is Bunny Busi. She lives in a tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Granny Turtle has hurt her shell.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“We have to go to help Granny,” says Mum. “Come stay with me,” calls Busi.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Tendai stays with Bunny Busi in the tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "They play all day.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "They sleep all night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Mum and Dad come back with Granny.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“How are you, Granny?” asks Tendai.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“I am better now,” says Granny with a smile. “We fixed her shell,” answers Mum.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Granny gives Tendai her favourite flute.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Tendai plays the flute and everybody dances.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\469c59e5\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+   "title": "Billy to the Rescue",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "c8020c572158844e379751243e669bcc33972bdd97195029c35350ee4257cbe8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "clean",
+      "page": 4
+     },
+     {
+      "word": "dirty",
+      "page": 4
+     },
+     {
+      "word": "animals",
+      "page": 5
+     },
+     {
+      "word": "plants",
+      "page": 6
+     },
+     {
+      "word": "people",
+      "page": 7
+     },
+     {
+      "word": "need",
+      "page": 5
+     },
+     {
+      "word": "fire",
+      "page": 1
+     },
+     {
+      "word": "thank",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Billy"
+    ]
+   },
+   "nameCandidates": [
+    "Billy"
+   ],
+   "pressWords": [
+    "engine",
+    "firefighter"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Billy is a fire engine.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"Fire! Fire!\" says a firefighter.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "\"Oh no! Let’s go!\" says another.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "But Billy loves being clean and shiny. \"I don’t want to get dirty,\" he says.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "\"Billy, the animals need you,\" say the firefighters.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Billy, the plants need you!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Billy, the people need you!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "\"Please, Billy, we all need you.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "\"Am I that important?\" Billy asks.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "\"Yes, you are! Let’s go then!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "\"Thank you, Billy,\" everyone shouts.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\78765df5\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+   "title": "I Am Not Afraid!",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l21-u2 d5 (#615)",
+   "via": "listen",
+   "pagesSha": "bcd4adb90782a68b4a9f79a2c2f512c1cce5d988e114a511ce3b10d1192ef961",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "afraid",
+      "page": 3
+     },
+     {
+      "word": "alone",
+      "page": 1
+     },
+     {
+      "word": "dark",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 9
+     },
+     {
+      "word": "sister",
+      "page": 7
+     },
+     {
+      "word": "well",
+      "page": 5
+     },
+     {
+      "word": "sound",
+      "page": 6
+     },
+     {
+      "word": "hear",
+      "page": 8
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "creak",
+    "drawing",
+    "footsteps"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I am a big girl. I go out of the house alone.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "It is so dark! Is someone there? Who is it?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Oh, it is only the cat. I am not afraid.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "I can see a big dark thing outside! What is it?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Oh, it is only the well. I am not afraid.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "And that sound! Creak creak creak! What is it?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Only my sister drawing water from the well! I am not afraid.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "I hear footsteps! Who is it? Who is it?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "It is my mother. She has come home from the fields.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "I am a big girl now.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I am not afraid of anything!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e58f42d0\\10.png"
+    }
+   ]
+  },
+  {
+   "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+   "title": "What's Ameena Up To?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l22-u2 d5 (#645)",
+   "via": "listen",
+   "pagesSha": "a4fcb519cffdb825a33914be8c8c702969c01119a60e069f1dccead4cede0f32",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "alien",
+      "page": 7
+     },
+     {
+      "word": "buttons",
+      "page": 4
+     },
+     {
+      "word": "coconut",
+      "page": 1
+     },
+     {
+      "word": "magic",
+      "page": 4
+     },
+     {
+      "word": "needle",
+      "page": 4
+     },
+     {
+      "word": "newspaper",
+      "page": 3
+     },
+     {
+      "word": "puzzle",
+      "page": 3
+     },
+     {
+      "word": "quiet",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Baba",
+     "Aapa",
+     "Ammi",
+     "Daadi",
+     "Ameena"
+    ]
+   },
+   "nameCandidates": [
+    "Aapa",
+    "Ammi",
+    "Daadi",
+    "Ameena"
+   ],
+   "pressWords": [
+    "chutney",
+    "crossword",
+    "huh",
+    "magic"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Baba is making coconut chutney. \"Huh! Where did the coconut shell go?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Aapa wants to paint the sky. \"Oh! Where did the blue paint go?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Ammi is going to solve the crossword puzzle. \"Huh! Where did the newspaper go?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Daadi’s needle moves like magic through the clothes. \"Oh! Where did the buttons go?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "\"The house is too quiet,\" says Baba. \"Ameena must be up to something.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Where is Ameena? Have you seen Ameena?\" asks Ammi. \"Ameena must be up to something,\" says Daadi.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"I am making an alien!\" Ameena smiles. \"Oh! So that is what Ameena was up to!\" says Aapa.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\19efb1ea\\6.png"
+    }
+   ]
+  },
+  {
+   "bookId": "2d7fb852-614a-40ea-ab69-f30aa82a1b9f",
+   "title": "Funny story",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u5 d5 (#720)",
+   "via": "listen",
+   "pagesSha": "42297889bbff4cd2cb508b11a73864fd7848a3a1c14b371773ebe5d57ee6f121",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "donkey",
+      "page": 1
+     },
+     {
+      "word": "grandmother",
+      "page": 2
+     },
+     {
+      "word": "bucket",
+      "page": 3
+     },
+     {
+      "word": "grass",
+      "page": 3
+     },
+     {
+      "word": "milk",
+      "page": 3
+     },
+     {
+      "word": "pot",
+      "page": 2
+     },
+     {
+      "word": "strong",
+      "page": 4
+     },
+     {
+      "word": "sing",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Khotso",
+     "Thabo",
+     "Neo",
+     "Ntate Phakane",
+     "Thabang"
+    ]
+   },
+   "nameCandidates": [
+    "Khotso",
+    "Thabo",
+    "Neo",
+    "Ntate",
+    "Phakane",
+    "Thabang"
+   ],
+   "pressWords": [
+    "get",
+    "plough",
+    "poop",
+    "sweetest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Khotso rides a donkey. His donkey is blue. Khotso and his donkey eat together.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2d7fb852\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Grandmother Thabo is cooking. She is cooking in a black pot. Grandmother Thabo and her cat eat together.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2d7fb852\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Neo's cow is as green as grass. The cow stands on Neo's foot. She drops her bucket of milk.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2d7fb852\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Ntate Phakane has a black horse. His horse is very strong. The horse pulls the plough all by itself.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2d7fb852\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Thabang drives his car. He travels with his dog. Thabang's dog poops in the car!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2d7fb852\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The blue donkey, the green cow, the black horse, and grandmother's cat got into Thabang's car. They started to sing. Who has the sweetest voice?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\2d7fb852\\5.png"
+    }
+   ]
+  },
+  {
+   "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+   "title": "My cat is hiding",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l22-u2 d5 (#645)",
+   "via": "listen",
+   "pagesSha": "759c59be3fc6a8a5fad982d619029431b00a912fb86f13920078dc35a8fcbba1",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "cupboard",
+      "page": 3
+     },
+     {
+      "word": "basket",
+      "page": 6
+     },
+     {
+      "word": "box",
+      "page": 6
+     },
+     {
+      "word": "curtain",
+      "page": 7
+     },
+     {
+      "word": "bed",
+      "page": 2
+     },
+     {
+      "word": "behind",
+      "page": 4
+     },
+     {
+      "word": "window",
+      "page": 5
+     },
+     {
+      "word": "under",
+      "page": 2
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bin",
+    "couch",
+    "cupboard",
+    "yard"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Where is my cat? I can't find my cat. I can't find my cat anywhere.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Where is my cat? Is he under the bed? No, he's running out the room.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Where is my cat? Is he on top of the cupboard? No, he's on the bottom shelf.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Where is my cat? Is he behind the couch? No, he's outside in the yard.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Where is my cat? Is he next to the bin? No, he's jumping out the window.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Where is my cat? Is he in the basket? No, he's in the box.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Where is my cat? Is he outside in the yard? No, he's behind the curtain.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Where is my cat? Here he is! He is hiding in this cupboard!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5bd947a3\\7.png"
+    }
+   ]
+  },
+  {
+   "bookId": "6471807e-d008-4d99-85f2-37687f8c49a7",
+   "title": "Do and don't",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "bb8019c4b2e337d7d18958a1a579d227d23fd60f7cc7f7319dbe1cbabc739d53",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "morning",
+      "page": 1
+     },
+     {
+      "word": "wake",
+      "page": 1
+     },
+     {
+      "word": "brush",
+      "page": 3
+     },
+     {
+      "word": "bath",
+      "page": 3
+     },
+     {
+      "word": "breakfast",
+      "page": 3
+     },
+     {
+      "word": "school",
+      "page": 4
+     },
+     {
+      "word": "class",
+      "page": 5
+     },
+     {
+      "word": "zoo",
+      "page": 5
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "hmm",
+    "idli",
+    "oops",
+    "urgent"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Good Morning! Time to wake up.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "I DON'T want to wake up! I DON'T want to do the big job!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "I DON'T want to brush my teeth! I DON'T want to have a bath! I DON'T want to have idlis for breakfast!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "I DON'T want to go to school!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Hmm... But, today's your class picnic at the zoo!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I DO like idlis with sugar! I DO want to go to school! I DO like singing while I take a bath! I DO want to use my new tooth brush!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Oops! This is urgent! I DO want to go for the big job! Here I come, like a rocket... DO please give way, DON'T stand in my way!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6471807e\\6.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+   "title": "Ali’s Little Star",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "3a7104b1088e670e6ced3675180b41cda8a58927e3d75c7d34903c9aa568ef64",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "star",
+      "page": 1
+     },
+     {
+      "word": "sky",
+      "page": 1
+     },
+     {
+      "word": "shine",
+      "page": 1
+     },
+     {
+      "word": "sleep",
+      "page": 2
+     },
+     {
+      "word": "tomorrow",
+      "page": 2
+     },
+     {
+      "word": "together",
+      "page": 4
+     },
+     {
+      "word": "make",
+      "page": 5
+     },
+     {
+      "word": "happy",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Matsa",
+     "Ali"
+    ]
+   },
+   "nameCandidates": [
+    "Matsa",
+    "Ali"
+   ],
+   "pressWords": [
+    "attention",
+    "beautifully",
+    "mold",
+    "reply",
+    "shine"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Matsa and Ali see stars in the sky. Ali says, \"I want a star just like those in the sky. They shine so beautifully.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Matsa replies, \"Tonight, let's go to sleep. Tomorrow I’ll give one to you.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The next day Ali asks: \"So, where’s the star you said you’ll give me?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Matsa tells Ali, \"Let’s mold a star together. I’ll show you how.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Ali pays attention to molding the stars the way his sister told him. Then, he makes many of them.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Matsa is surprised. She tells Ali, \"You are so good now. You can make all the stars you want.\" Ali smiles and is happy to have his new stars.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Thank you so much for teaching me how to make my own stars!\" Ali tells Matsa.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e4347a16\\6.png"
+    }
+   ]
+  }
+ ]
+}
