@@ -971,3 +971,12 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
   - 프로필 칸 SQL 은 제안만 했다(`20261228120000` · 적용 안 함).
   - 브라우저 확인은 아직이다. 밤·노을 홈에서 글이 읽히는지도 아직 보지 않았다.
 - **상태:** 열림 — 콘텐츠: 물음 없는 4권 · 단계 4 +9(ASB) / 구현: §71 차림표·읽은 뒤 화면 · 주인공 브라우저 확인.
+
+## 80. 구현 · D1 · M7 ← 콘텐츠 34차 — 우리 글 24권 · 쪽 그림 요청 · 권리 셋 · 핍 안내 안 (12-28)
+
+- **§71 받음 확인:** §79 에서 차림표·읽은 뒤 한 가지를 받았다(화면은 PLAY_LATER). 핍 목록 중 활동 안내 777곳의 바꿀 안을 아래에 붙인다.
+- **단계 4 우리 글 12권 + 열두 캐릭터의 책 12권**(feat/play-method-admin `scripts/play/own-books/r34/books.json` · 24권 모두 검사기 OK · Claude 판정 통과). 단계 4 는 758~817낱말(낱말 수로 단계 4) · 탈것 3 · 먹을 것 2 · 집·마을 2 · STEM 2 · 옛이야기 3. 캐릭터 책은 첫 무리 단계 1 · 둘째 2 · 셋째 3 — 만나는 장면 뒤 책장 맨 앞 자리. **DB 에는 아직 안 들였다**(쪽 그림이 먼저). 들일 때 질문은 §79 의 길(`elements.solo_read` · `release:'dev'` · `dev_gates ['solo_read']` · 근거 문장 쪽 글 그대로)을 쓴다.
+- **D1 ← 쪽 그림 요청** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_OWN-R34.json`(admin 가지 · 24권 · 차례 = 캐릭터 책 첫 무리 → 둘째 → 셋째 → 단계 4). 캐릭터 책 그림의 생김새는 `own-stories/heroes.json` 의 `cast`(열둘 · 닻 넷 · 색 · 지닌 것)에서 온다.
+- **구현 ← 섬 1 활동 안내 777곳 안** `scripts/play/heroes/r34/pip-guide-proposal.json`: `island-one.ts` `base()` 의 instruction 을 그 kind 의 소리 안내 대본(`scripts/kids/expansion/media.json` `guide-<kind>` — 이름 없음)과 같은 문장으로. 이 글은 `kids-sr`(화면 읽기 전용)으로만 나와 **보이는 한국어 0 규칙과 맞다** · 보이는 글로 옮기지 않는다. 대본이 없는 kind 는 「소리를 듣고 그림을 골라요.」.
+- **M7 ← 권리 셋(조사만)** `docs/vocaflow-2.0/PLAY_RIGHTS_CHECK_R34.json`(출처 주소와 인용 포함): SAPI 낱말 소리 **모름** · Gemini 로 미리 만든 음원 **아니오**(Gemini API 추가 약관: 18세 미만 대상이거나 접근하기 쉬운 서비스에 쓰지 않음 · 한국 AI 기본법 제31조 생성물 표시도 걸림) · 이야기 영상 15편 **아니오**(낭독이 Gemini · AI 생성 표시 없음 · 원작 표기는 「자체 이야기(원작 없음)」 · DB `copyright_safe_in_kr=false` 는 검토 결과가 아니라 트리거 자동값).
+- **상태:** 열림 — 콘텐츠: 물음 없는 4권 · 단계 4 책 DB 들이기(그림 뒤) / D1: 24권 쪽 그림 / 구현: 777곳 안 · 차림표 화면 / M7: Gemini 소리 운영 사용 결정.
