@@ -241,3 +241,7 @@
 - 선정 `scripts/lcp/sourcing/runs/20261228-play-r32-gdl/drive.mts a|b|c|d` → selection.json sha256: a 8752238f4f14f78e6bf82f8fb0299d47cbdbb3ffc464deee7e85eecee7a48a23 b 0cde732111cff75cc51fb52a618e80f01a625515b05a1d215031380188157ace c 4a834529d993de8c961395f600f2abeba07acede32db58de466b71ce9f33ace5 d d6a1abc1c0a7c9aa8370e8b3b651fb149f0fdf333919fe2c342c1e7d24c51468 
 - 쓰기 ①: `request.mjs commit --dir scripts/lcp/sourcing/runs/20261228-play-r32-gdl/<a|b|c|d> --commit` — library_seed_catalog upsert(이미 있음 · 신규 0 예상) · library_books queued 65행 INSERT. ② 책마다 `scripts/lcp/reprocess-book.mjs <id> --commit`(ingest → 분석 · 그림은 book-reader-assets 에 내용 주소로 올림 · 새 책이라 지워질 앞 챕터 없음).
 - 복구: 새 행은 queued/ready 이며 Play 꾸러미 전에는 화면에 나오지 않음 · 되돌릴 때는 status 를 archived 로 고침(삭제는 따로 승인).
+- **적용 결과(12-28 01:xx)**: library_books queued 65행 INSERT(카탈로그 신규 0). 처리 ready **39**(Level 4 2 · Level 5 1 · Level 1 36). **26권은 GDL 수집기의 책 안 표기 관문(NC·ND·저작권 유보)이 멈춤** — 목록 라이선스는 CC-BY-4.0 이나 책 안 표기가 다름 → 권리 기준대로 들이지 않음(queued 로 남음 · 화면 0 · 정리는 status 바꾸기로 따로). Level 5 는 16 중 15 가 이 관문에 걸림. 삭제 0.
+
+### 12-28 32차 ⑤ GDL·남은 책 43권 아이 적합 판정 + 꾸러미 + 쓰임 초안(23:05 조율 1)
+- 대상: `bundle/drain/r32-gdl1`(Level 1 36) · `r32-gdl4`(Level 4·5 3) · `r32-s4b`(Tok Tok) · `r32-s1b`(Egg · Dancing · Come Back, Cat!) — 같은 길(32차 ②): `kidfit-apply-r32.mts` 계획 sha → `bundle-drain import --commit` → `draft-missing --ids`.
