@@ -5,7 +5,7 @@ const mocks=vi.hoisted(()=>({guardian:vi.fn(),admin:vi.fn(),from:vi.fn(),owned:v
 vi.mock('server-only',()=>({}))
 vi.mock('../profiles',()=>({guardianClient:mocks.guardian,ownedChild:(...args:unknown[])=>mocks.owned(...args)}))
 vi.mock('@/lib/supabase/admin',()=>({createAdminClient:mocks.admin}))
-import {devBundleChannelOpen,loadPlayCatalog} from '../bundle-server'
+import {clearPlayBundleCache,devBundleChannelOpen,loadPlayCatalog} from '../bundle-server'
 import {catalogCourse,catalogQuiz,type PlayBundle} from '../bundles'
 import {loadFactoryBase} from '@/lib/play-factory/admin-catalog'
 import {KIDS_COURSES,KIDS_UNITS} from '../catalog'
@@ -23,12 +23,12 @@ function tables({releases=[{channel:'default',bundle_id:'sound',bundle_revision:
   if(table==='play_bundle_releases') return {select:(columns:string)=>{expect(columns).toBe('channel,bundle_id,bundle_revision');return releaseError?{data:null,error:releaseError}:{data:releases,error:null}}}
   if(table==='play_bundle_release_log') return {select:(columns:string,options:unknown)=>{expect(columns).toBe('channel,bundle_id,bundle_revision');expect(options).toEqual({count:'exact'});const error=logError??(log?null:{code:'PGRST205'});return error?{data:null,error,count:null}:{data:log,error:null,count:logCount===undefined?log!.length:logCount}}}
   expect(table).toBe('play_content_bundles')
-  return {select:()=>({eq:(column:string,value:string)=>{expect([column,value]).toEqual(['status','published']);return bundleError?{data:null,error:bundleError,count:null}:{data:rows,count:count===undefined?rows.length:count,error:null}}})}
+  return {select:()=>({eq:(column:string,value:string)=>{expect([column,value]).toEqual(['status','published']);const res=bundleError?{data:null,error:bundleError,count:null}:{data:rows,count:count===undefined?rows.length:count,error:null};return {...res,in:(column:string,ids:string[])=>{expect(column).toBe('id');return bundleError?res:{...res,data:rows.filter(row=>ids.includes(row.id))}}}}})}
  })
 }
 
 describe('published bundle source isolation',()=>{
- beforeEach(()=>{vi.clearAllMocks();vi.stubEnv('PLAY_BUNDLES_ENABLED','1');mocks.guardian.mockResolvedValue({});mocks.admin.mockReturnValue({from:mocks.from});tables()})
+ beforeEach(()=>{clearPlayBundleCache();vi.clearAllMocks();vi.stubEnv('PLAY_BUNDLES_ENABLED','1');mocks.guardian.mockResolvedValue({});mocks.admin.mockReturnValue({from:mocks.from});tables()})
  afterEach(()=>{vi.unstubAllEnvs()})
  it('only uses legacy authored content while rollout is disabled',async()=>{vi.stubEnv('PLAY_BUNDLES_ENABLED','');expect((await loadPlayCatalog()).courses).toBe(KIDS_COURSES);expect(mocks.admin).not.toHaveBeenCalled()})
  it('requires real cookie authentication before the service reader',async()=>{mocks.guardian.mockRejectedValue(new Error('unauthorized'));await expect(loadPlayCatalog()).rejects.toThrow('unauthorized');expect(mocks.admin).not.toHaveBeenCalled()})
@@ -59,15 +59,15 @@ describe('per-child bundle channel (dev channel)',()=>{
  let rpc:Mock
  /** DB 함수 play_active_manifest 흉내: 명단(listed)에 있고 dev 발행 행(devRelease)이 있으면 dev 꾸러미, 아니면 default. */
  function db({listed=[CHILD],devRelease=true,rows,log}:{listed?:string[];devRelease?:boolean;rows?:Row[];log?:Release[]}={}){
-  rpc=vi.fn(async(name:string,args:{p_child:string})=>{expect(name).toBe('play_active_manifest');return {data:listed.includes(args.p_child)&&devRelease?devManifest:manifest,error:null}})
+  rpc=vi.fn(async(name:string,args:{p_child:string})=>{expect(name).toBe('play_active_bundle_key');const m=listed.includes(args.p_child)&&devRelease?devManifest:manifest;return {data:{id:m.id,revision:m.revision},error:null}})
   mocks.admin.mockReturnValue({from:mocks.from,rpc})
   tables({releases:devRelease?[DEFAULT_ROW,DEV_ROW]:[DEFAULT_ROW],rows:rows??[{id:'sound',revision:'1',manifest,created_by:null},{id:'letter',revision:'1',manifest:devManifest,created_by:null}],log})
  }
  const ids=(history:readonly PlayBundle[]|undefined)=>history?.map(bundle=>`${bundle.id}@${bundle.revision}`)
- beforeEach(()=>{vi.clearAllMocks();vi.stubEnv('PLAY_BUNDLES_ENABLED','1');vi.stubEnv('NODE_ENV','development');vi.stubEnv('VERCEL_ENV','');vi.stubEnv('NEXT_PUBLIC_VERCEL_ENV','');vi.stubEnv('PLAY_DEV_BUNDLE_CHANNEL','dev');mocks.guardian.mockResolvedValue({db:{},guardianId:'g'});owned.mockResolvedValue(undefined);db()})
+ beforeEach(()=>{clearPlayBundleCache();vi.clearAllMocks();vi.stubEnv('PLAY_BUNDLES_ENABLED','1');vi.stubEnv('NODE_ENV','development');vi.stubEnv('VERCEL_ENV','');vi.stubEnv('NEXT_PUBLIC_VERCEL_ENV','');vi.stubEnv('PLAY_DEV_BUNDLE_CHANNEL','dev');mocks.guardian.mockResolvedValue({db:{},guardianId:'g'});owned.mockResolvedValue(undefined);db()})
  afterEach(()=>{vi.unstubAllEnvs()})
  it('gives a non-listed child the default bundle',async()=>{const c=await loadPlayCatalog(OTHER);expect(c.channel).toBe('default');expect(c.bundle).toEqual({id:'sound',revision:'1'})})
- it('gives a listed child the dev bundle in a dev environment with the env flag set',async()=>{const c=await loadPlayCatalog(CHILD);expect(c.channel).toBe('dev');expect(c.bundle).toEqual({id:'letter',revision:'1'});expect(rpc).toHaveBeenCalledWith('play_active_manifest',{p_child:CHILD});expect(owned).toHaveBeenCalledWith({},'g',CHILD)})
+ it('gives a listed child the dev bundle in a dev environment with the env flag set',async()=>{const c=await loadPlayCatalog(CHILD);expect(c.channel).toBe('dev');expect(c.bundle).toEqual({id:'letter',revision:'1'});expect(rpc).toHaveBeenCalledWith('play_active_bundle_key',{p_child:CHILD});expect(owned).toHaveBeenCalledWith({},'g',CHILD)})
  it('never asks for dev without the env flag',async()=>{vi.stubEnv('PLAY_DEV_BUNDLE_CHANNEL','');const c=await loadPlayCatalog(CHILD);expect(c.channel).toBe('default');expect(rpc).not.toHaveBeenCalled()})
  it.each([['NODE_ENV','production'],['VERCEL_ENV','production'],['NEXT_PUBLIC_VERCEL_ENV','production']])('is always default in production (%s) even for a listed child — and the dev-only bundle stays out of history',async(key,value)=>{vi.stubEnv(key,value);const c=await loadPlayCatalog(CHILD);expect(c.channel).toBe('default');expect(rpc).not.toHaveBeenCalled();expect(devBundleChannelOpen(CHILD,{[key]:value,PLAY_DEV_BUNDLE_CHANNEL:'dev'})).toBe(false);expect(ids(c.history)).toEqual(['sound@1']);expect(catalogCourse(c,I2_COURSE,'1')).toBeUndefined();expect(catalogQuiz(c,I2_UNIT,'1')).toBeUndefined()})
  it('falls back to default when there is no dev release row',async()=>{db({devRelease:false});const c=await loadPlayCatalog(CHILD);expect(c.channel).toBe('default');expect(c.bundle).toEqual({id:'sound',revision:'1'})})
