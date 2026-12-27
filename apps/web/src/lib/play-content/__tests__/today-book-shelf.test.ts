@@ -229,6 +229,12 @@ describe('56차 §69 — 혼자 읽기 관문 개발 책은 소리 없는 오늘
     expect(b.questions).toEqual([{ promptAudio: '', prompt: 'I see a bag.', choices: ills.map((ill, i) => ({ image: ill.url, imageAlt: `picture ${i + 1}` })), answer: 'https://s/1.webp', layer: { index: 0, choices: [0, 1, 2] } }])
     expect(JSON.stringify(b)).not.toMatch(/[가-힣]/)
   })
+  it('옛 낭독 칸이 남아도 혼자 읽기 관문만으로 개발 발행된 책은 소리 없는 쪽(열린 바다 21권)', () => {
+    const row = silentRow({ narration: [{ page: 1, audio: 'https://a/1.mp3' }], release: 'dev', dev_gates: ['solo_read'], solo_read: { ...solo_read, bands: ['open'] } })
+    expect(bundleToTodayBook(row, sb, { devOpen: new Set(['u1']), sea: true })).toMatchObject({ silent: true })
+    // 읽어 주기 관문도 지난 책은 소리 길 그대로(혼자 읽기로 내리지 않는다)
+    expect(bundleToTodayBook(silentRow({ narration: [{ page: 1, audio: 'https://a/1.mp3' }], release: 'dev', dev_gates: ['read_aloud', 'solo_read'], solo_read: { ...solo_read, bands: ['open'] } }), sb, { devOpen: new Set(['u1']), sea: true })?.silent).toBeUndefined()
+  })
   it('개발 열림이 아니면(운영) 열리지 않는다', () => {
     expect(bundleToTodayBook(silentRow(), sb)).toBeNull()
     expect(bundleToTodayBook(silentRow(), sb, { devOpen: new Set() })).toBeNull()

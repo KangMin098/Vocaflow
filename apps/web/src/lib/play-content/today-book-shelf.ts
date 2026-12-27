@@ -9,7 +9,7 @@ import { bundleMaterials, checkWordlessLayer, readSeries, readWordCount, type Pl
 import spreads from './biryani-spreads.json'
 import { listenVoiceSet, readNarrationV2 } from './narration'
 import { materialReadiness, type BookQuestion } from './motto'
-import { readReadAloudLayer, readSoloReadLayer, type SoloReadLayer } from '@/lib/play-factory/open-book-gate'
+import { readDevGates, readReadAloudLayer, readSoloReadLayer, type SoloReadLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import { validRetellScenes, type ReaderClip, type TodayBook } from './book-reads'
 import { wordClipSrc } from './voice'
@@ -52,7 +52,10 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const materials = bundleMaterials(e)
   const readiness = materialReadiness(materials)
   // 56차 §69: 혼자 읽기 관문으로 개발 발행된 책(낭독 없음)은 소리 없는 쪽으로 — 개발 열림 책만, 운영은 이 길이 없다.
-  const solo = !e.motto_questions && options.devOpen?.has(row.book_id) && readiness.missing.includes('narration') ? readSoloReadLayer(e) : null
+  // 낭독이 덜 찬 옛 narration 칸이 남은 책도 있어(열린 바다 21권) 「낭독 빠짐」이 아니라 개발 발행 관문(solo_read 만 · read_aloud 없음)으로 가른다.
+  const gates = readDevGates(e)
+  const soloGate = gates.includes('solo_read') && !gates.includes('read_aloud')
+  const solo = !e.motto_questions && options.devOpen?.has(row.book_id) && (soloGate || readiness.missing.includes('narration')) ? readSoloReadLayer(e) : null
   if (solo) return solo.bands.includes(options.sea ? 'open' : SOLO_BAND_OF_LEVEL[level!]) ? silentTodayBook(row, book, e, sorted, solo, level!) : null
   const ready = layerQuestions.length ? !readiness.missing.includes('narration') && !readiness.missing.includes('page_words') : readiness.today
   if (!ready) return null
