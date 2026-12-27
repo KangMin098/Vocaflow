@@ -1,0 +1,8655 @@
+{
+ "scope": "Source inventory only. No visual acceptance.",
+ "books": [
+  {
+   "id": "i3-l11-u1-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "push",
+      "wash"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "finish",
+      "wish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "short",
+      "shy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "fresh",
+      "show"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "shop",
+      "ship"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u1-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "finish",
+      "wish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "short",
+      "shy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "fresh",
+      "show"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "shop",
+      "ship"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "cash",
+      "push"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u1-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "short",
+      "shy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "fresh",
+      "show"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "shop",
+      "ship"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "cash",
+      "push"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "wash",
+      "finish"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u1-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "fresh",
+      "show"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "shop",
+      "ship"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cash",
+      "push"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "wash",
+      "finish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "wish",
+      "short"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u1-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "shop",
+      "ship"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "cash",
+      "push"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "wash",
+      "finish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "wish",
+      "short"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "shy",
+      "fresh"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u2-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "watch",
+      "teach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "touch",
+      "choose"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "change",
+      "rich"
+     ],
+     "holds": [
+      [
+       "rich",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "cheap",
+      "chance"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "chair",
+      "lunch"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u2-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "watch",
+      "teach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "touch",
+      "choose"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "change",
+      "rich"
+     ],
+     "holds": [
+      [
+       "rich",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "cheap",
+      "chance"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "chair",
+      "lunch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u2-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "touch",
+      "choose"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "change",
+      "rich"
+     ],
+     "holds": [
+      [
+       "rich",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "cheap",
+      "chance"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "chair",
+      "lunch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "watch",
+      "teach"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u2-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "change",
+      "rich"
+     ],
+     "holds": [
+      [
+       "rich",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "cheap",
+      "chance"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "chair",
+      "lunch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "watch",
+      "teach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "touch",
+      "choose"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u2-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cheap",
+      "chance"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "chair",
+      "lunch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "watch",
+      "teach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "touch",
+      "choose"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "change",
+      "rich"
+     ],
+     "holds": [
+      [
+       "rich",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u3-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "thing",
+      "month"
+     ],
+     "holds": [
+      [
+       "thing",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "weather",
+      "south"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "north",
+      "earth"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "birth",
+      "mathematics"
+     ],
+     "holds": [
+      [
+       "mathematics",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "thirst",
+      "marathon"
+     ],
+     "holds": [
+      [
+       "thirst",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u3-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "thing",
+      "month"
+     ],
+     "holds": [
+      [
+       "thing",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "weather",
+      "south"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "north",
+      "earth"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "birth",
+      "mathematics"
+     ],
+     "holds": [
+      [
+       "mathematics",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "thirst",
+      "marathon"
+     ],
+     "holds": [
+      [
+       "thirst",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u3-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "weather",
+      "south"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "north",
+      "earth"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "birth",
+      "mathematics"
+     ],
+     "holds": [
+      [
+       "mathematics",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "thirst",
+      "marathon"
+     ],
+     "holds": [
+      [
+       "thirst",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "thing",
+      "month"
+     ],
+     "holds": [
+      [
+       "thing",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u3-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "north",
+      "earth"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "birth",
+      "mathematics"
+     ],
+     "holds": [
+      [
+       "mathematics",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "thirst",
+      "marathon"
+     ],
+     "holds": [
+      [
+       "thirst",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "thing",
+      "month"
+     ],
+     "holds": [
+      [
+       "thing",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "weather",
+      "south"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u3-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "birth",
+      "mathematics"
+     ],
+     "holds": [
+      [
+       "mathematics",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "thirst",
+      "marathon"
+     ],
+     "holds": [
+      [
+       "thirst",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "thing",
+      "month"
+     ],
+     "holds": [
+      [
+       "thing",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "weather",
+      "south"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "north",
+      "earth"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u4-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "bring",
+      "hang"
+     ],
+     "holds": [
+      [
+       "bring",
+       "REPLACE"
+      ],
+      [
+       "hang",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "long",
+      "bath"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "strong",
+      "child"
+     ],
+     "holds": [
+      [
+       "strong",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "wrong",
+      "morning"
+     ],
+     "holds": [
+      [
+       "wrong",
+       "NOT_PRODUCED"
+      ],
+      [
+       "morning",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "clothes",
+      "wish"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u4-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "bring",
+      "hang"
+     ],
+     "holds": [
+      [
+       "bring",
+       "REPLACE"
+      ],
+      [
+       "hang",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "long",
+      "bath"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "strong",
+      "child"
+     ],
+     "holds": [
+      [
+       "strong",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "wrong",
+      "morning"
+     ],
+     "holds": [
+      [
+       "wrong",
+       "NOT_PRODUCED"
+      ],
+      [
+       "morning",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "clothes",
+      "wish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u4-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "long",
+      "bath"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "strong",
+      "child"
+     ],
+     "holds": [
+      [
+       "strong",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "wrong",
+      "morning"
+     ],
+     "holds": [
+      [
+       "wrong",
+       "NOT_PRODUCED"
+      ],
+      [
+       "morning",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "clothes",
+      "wish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "bring",
+      "hang"
+     ],
+     "holds": [
+      [
+       "bring",
+       "REPLACE"
+      ],
+      [
+       "hang",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u4-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "strong",
+      "child"
+     ],
+     "holds": [
+      [
+       "strong",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "wrong",
+      "morning"
+     ],
+     "holds": [
+      [
+       "wrong",
+       "NOT_PRODUCED"
+      ],
+      [
+       "morning",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "clothes",
+      "wish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "bring",
+      "hang"
+     ],
+     "holds": [
+      [
+       "bring",
+       "REPLACE"
+      ],
+      [
+       "hang",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "long",
+      "bath"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u4-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "wrong",
+      "morning"
+     ],
+     "holds": [
+      [
+       "wrong",
+       "NOT_PRODUCED"
+      ],
+      [
+       "morning",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "clothes",
+      "wish"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "bring",
+      "hang"
+     ],
+     "holds": [
+      [
+       "bring",
+       "REPLACE"
+      ],
+      [
+       "hang",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "long",
+      "bath"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "strong",
+      "child"
+     ],
+     "holds": [
+      [
+       "strong",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u5-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "pick",
+      "sick"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "check",
+      "ticket"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "chicken",
+      "collect"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "call",
+      "congratulate"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "come",
+      "college"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u5-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "pick",
+      "sick"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "check",
+      "ticket"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "chicken",
+      "collect"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "call",
+      "congratulate"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "come",
+      "college"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u5-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "check",
+      "ticket"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "chicken",
+      "collect"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "call",
+      "congratulate"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "come",
+      "college"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "pick",
+      "sick"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u5-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "chicken",
+      "collect"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "call",
+      "congratulate"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "come",
+      "college"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "pick",
+      "sick"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "check",
+      "ticket"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u5-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "call",
+      "congratulate"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "come",
+      "college"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "pick",
+      "sick"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "check",
+      "ticket"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "chicken",
+      "collect"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u6-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "push",
+      "wash"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u6-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "push",
+      "wash"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u6-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "push",
+      "wash"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u6-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "push",
+      "wash"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l11-u6-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "track",
+      "kick"
+     ],
+     "holds": [
+      [
+       "kick",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "push",
+      "wash"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "chocolate",
+      "catch"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "grandfather",
+      "think"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "sing",
+      "sandwich"
+     ],
+     "holds": [
+      [
+       "sing",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u1-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "song",
+      "spring"
+     ],
+     "holds": [
+      [
+       "song",
+       "NOT_PRODUCED"
+      ],
+      [
+       "spring",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "wedding",
+      "thank"
+     ],
+     "holds": [
+      [
+       "wedding",
+       "NOT_PRODUCED"
+      ],
+      [
+       "thank",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u1-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "song",
+      "spring"
+     ],
+     "holds": [
+      [
+       "song",
+       "NOT_PRODUCED"
+      ],
+      [
+       "spring",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "wedding",
+      "thank"
+     ],
+     "holds": [
+      [
+       "wedding",
+       "NOT_PRODUCED"
+      ],
+      [
+       "thank",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u1-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "wedding",
+      "thank"
+     ],
+     "holds": [
+      [
+       "wedding",
+       "NOT_PRODUCED"
+      ],
+      [
+       "thank",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "song",
+      "spring"
+     ],
+     "holds": [
+      [
+       "song",
+       "NOT_PRODUCED"
+      ],
+      [
+       "spring",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u1-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "song",
+      "spring"
+     ],
+     "holds": [
+      [
+       "song",
+       "NOT_PRODUCED"
+      ],
+      [
+       "spring",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "wedding",
+      "thank"
+     ],
+     "holds": [
+      [
+       "wedding",
+       "NOT_PRODUCED"
+      ],
+      [
+       "thank",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u1-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "song",
+      "spring"
+     ],
+     "holds": [
+      [
+       "song",
+       "NOT_PRODUCED"
+      ],
+      [
+       "spring",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "wedding",
+      "thank"
+     ],
+     "holds": [
+      [
+       "wedding",
+       "NOT_PRODUCED"
+      ],
+      [
+       "thank",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u2-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "close",
+      "play"
+     ],
+     "holds": [
+      [
+       "play",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "slow",
+      "clean"
+     ],
+     "holds": [
+      [
+       "slow",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "glad",
+      "clever"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "place",
+      "plan"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "class",
+      "clear"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u2-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "close",
+      "play"
+     ],
+     "holds": [
+      [
+       "play",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "slow",
+      "clean"
+     ],
+     "holds": [
+      [
+       "slow",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "glad",
+      "clever"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "place",
+      "plan"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "class",
+      "clear"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u2-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "slow",
+      "clean"
+     ],
+     "holds": [
+      [
+       "slow",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "glad",
+      "clever"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "place",
+      "plan"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "class",
+      "clear"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "close",
+      "play"
+     ],
+     "holds": [
+      [
+       "play",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u2-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "glad",
+      "clever"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "place",
+      "plan"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "class",
+      "clear"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "close",
+      "play"
+     ],
+     "holds": [
+      [
+       "play",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "slow",
+      "clean"
+     ],
+     "holds": [
+      [
+       "slow",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u2-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "place",
+      "plan"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "class",
+      "clear"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "close",
+      "play"
+     ],
+     "holds": [
+      [
+       "play",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "slow",
+      "clean"
+     ],
+     "holds": [
+      [
+       "slow",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "glad",
+      "clever"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u3-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "drive",
+      "print"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "grow",
+      "try"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "cross",
+      "travel"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "pretty",
+      "dry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "bright",
+      "brave"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u3-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "drive",
+      "print"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "grow",
+      "try"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cross",
+      "travel"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "pretty",
+      "dry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "bright",
+      "brave"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u3-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "grow",
+      "try"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "cross",
+      "travel"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "pretty",
+      "dry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "bright",
+      "brave"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "drive",
+      "print"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u3-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cross",
+      "travel"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "pretty",
+      "dry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "bright",
+      "brave"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "drive",
+      "print"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "grow",
+      "try"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u3-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "pretty",
+      "dry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "bright",
+      "brave"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "drive",
+      "print"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "grow",
+      "try"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "cross",
+      "travel"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u4-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "stand",
+      "smile"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "speak",
+      "study"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "start",
+      "stop"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "stay",
+      "story"
+     ],
+     "holds": [
+      [
+       "stay",
+       "NOT_PRODUCED"
+      ],
+      [
+       "story",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "staff",
+      "score"
+     ],
+     "holds": [
+      [
+       "staff",
+       "NOT_PRODUCED"
+      ],
+      [
+       "score",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u4-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "stand",
+      "smile"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "speak",
+      "study"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "start",
+      "stop"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "stay",
+      "story"
+     ],
+     "holds": [
+      [
+       "stay",
+       "NOT_PRODUCED"
+      ],
+      [
+       "story",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "staff",
+      "score"
+     ],
+     "holds": [
+      [
+       "staff",
+       "NOT_PRODUCED"
+      ],
+      [
+       "score",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u4-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "speak",
+      "study"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "start",
+      "stop"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "stay",
+      "story"
+     ],
+     "holds": [
+      [
+       "stay",
+       "NOT_PRODUCED"
+      ],
+      [
+       "story",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "staff",
+      "score"
+     ],
+     "holds": [
+      [
+       "staff",
+       "NOT_PRODUCED"
+      ],
+      [
+       "score",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "stand",
+      "smile"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u4-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "start",
+      "stop"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "stay",
+      "story"
+     ],
+     "holds": [
+      [
+       "stay",
+       "NOT_PRODUCED"
+      ],
+      [
+       "story",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "staff",
+      "score"
+     ],
+     "holds": [
+      [
+       "staff",
+       "NOT_PRODUCED"
+      ],
+      [
+       "score",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "stand",
+      "smile"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "speak",
+      "study"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u4-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "stay",
+      "story"
+     ],
+     "holds": [
+      [
+       "stay",
+       "NOT_PRODUCED"
+      ],
+      [
+       "story",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "staff",
+      "score"
+     ],
+     "holds": [
+      [
+       "staff",
+       "NOT_PRODUCED"
+      ],
+      [
+       "score",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "stand",
+      "smile"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "speak",
+      "study"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "start",
+      "stop"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u5-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "talk",
+      "hunt"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "send",
+      "find"
+     ],
+     "holds": [
+      [
+       "send",
+       "NOT_PRODUCED"
+      ],
+      [
+       "find",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "want",
+      "friend"
+     ],
+     "holds": [
+      [
+       "want",
+       "NOT_PRODUCED"
+      ],
+      [
+       "friend",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "fast",
+      "soft"
+     ],
+     "holds": [
+      [
+       "soft",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "kind",
+      "honest"
+     ],
+     "holds": [
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "honest",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u5-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "talk",
+      "hunt"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "send",
+      "find"
+     ],
+     "holds": [
+      [
+       "send",
+       "NOT_PRODUCED"
+      ],
+      [
+       "find",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "want",
+      "friend"
+     ],
+     "holds": [
+      [
+       "want",
+       "NOT_PRODUCED"
+      ],
+      [
+       "friend",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "fast",
+      "soft"
+     ],
+     "holds": [
+      [
+       "soft",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "kind",
+      "honest"
+     ],
+     "holds": [
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "honest",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u5-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "send",
+      "find"
+     ],
+     "holds": [
+      [
+       "send",
+       "NOT_PRODUCED"
+      ],
+      [
+       "find",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "want",
+      "friend"
+     ],
+     "holds": [
+      [
+       "want",
+       "NOT_PRODUCED"
+      ],
+      [
+       "friend",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "fast",
+      "soft"
+     ],
+     "holds": [
+      [
+       "soft",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "kind",
+      "honest"
+     ],
+     "holds": [
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "honest",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "talk",
+      "hunt"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u5-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "want",
+      "friend"
+     ],
+     "holds": [
+      [
+       "want",
+       "NOT_PRODUCED"
+      ],
+      [
+       "friend",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "fast",
+      "soft"
+     ],
+     "holds": [
+      [
+       "soft",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "kind",
+      "honest"
+     ],
+     "holds": [
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "honest",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "talk",
+      "hunt"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "send",
+      "find"
+     ],
+     "holds": [
+      [
+       "send",
+       "NOT_PRODUCED"
+      ],
+      [
+       "find",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u5-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "fast",
+      "soft"
+     ],
+     "holds": [
+      [
+       "soft",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "kind",
+      "honest"
+     ],
+     "holds": [
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "honest",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "talk",
+      "hunt"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "send",
+      "find"
+     ],
+     "holds": [
+      [
+       "send",
+       "NOT_PRODUCED"
+      ],
+      [
+       "find",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "want",
+      "friend"
+     ],
+     "holds": [
+      [
+       "want",
+       "NOT_PRODUCED"
+      ],
+      [
+       "friend",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u6-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u6-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u6-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u6-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l12-u6-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "pants",
+      "walk"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "drink",
+      "evening"
+     ],
+     "holds": [
+      [
+       "drink",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "fly",
+      "climb"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "draw",
+      "cry"
+     ],
+     "holds": [
+      [
+       "draw",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "spaghetti",
+      "swim"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u1-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "wake",
+      "save"
+     ],
+     "holds": [
+      [
+       "save",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "make",
+      "hate"
+     ],
+     "holds": [
+      [
+       "make",
+       "REPLACE"
+      ],
+      [
+       "hate",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "safe",
+      "late"
+     ],
+     "holds": [
+      [
+       "late",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "same",
+      "case"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "name",
+      "age"
+     ],
+     "holds": [
+      [
+       "name",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u1-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "wake",
+      "save"
+     ],
+     "holds": [
+      [
+       "save",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "make",
+      "hate"
+     ],
+     "holds": [
+      [
+       "make",
+       "REPLACE"
+      ],
+      [
+       "hate",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "safe",
+      "late"
+     ],
+     "holds": [
+      [
+       "late",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "same",
+      "case"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "name",
+      "age"
+     ],
+     "holds": [
+      [
+       "name",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u1-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "make",
+      "hate"
+     ],
+     "holds": [
+      [
+       "make",
+       "REPLACE"
+      ],
+      [
+       "hate",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "safe",
+      "late"
+     ],
+     "holds": [
+      [
+       "late",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "same",
+      "case"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "name",
+      "age"
+     ],
+     "holds": [
+      [
+       "name",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "wake",
+      "save"
+     ],
+     "holds": [
+      [
+       "save",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u1-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "safe",
+      "late"
+     ],
+     "holds": [
+      [
+       "late",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "same",
+      "case"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "name",
+      "age"
+     ],
+     "holds": [
+      [
+       "name",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "wake",
+      "save"
+     ],
+     "holds": [
+      [
+       "save",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "make",
+      "hate"
+     ],
+     "holds": [
+      [
+       "make",
+       "REPLACE"
+      ],
+      [
+       "hate",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u1-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "same",
+      "case"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "name",
+      "age"
+     ],
+     "holds": [
+      [
+       "name",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "wake",
+      "save"
+     ],
+     "holds": [
+      [
+       "save",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "make",
+      "hate"
+     ],
+     "holds": [
+      [
+       "make",
+       "REPLACE"
+      ],
+      [
+       "hate",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "safe",
+      "late"
+     ],
+     "holds": [
+      [
+       "late",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u2-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "like",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "arrive",
+      "decide"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "hike",
+      "nice"
+     ],
+     "holds": [
+      [
+       "hike",
+       "REPLACE"
+      ],
+      [
+       "nice",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "fine",
+      "time"
+     ],
+     "holds": [
+      [
+       "time",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "life",
+      "kind"
+     ],
+     "holds": [
+      [
+       "life",
+       "NOT_PRODUCED"
+      ],
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u2-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "like",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "arrive",
+      "decide"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "hike",
+      "nice"
+     ],
+     "holds": [
+      [
+       "hike",
+       "REPLACE"
+      ],
+      [
+       "nice",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "fine",
+      "time"
+     ],
+     "holds": [
+      [
+       "time",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "life",
+      "kind"
+     ],
+     "holds": [
+      [
+       "life",
+       "NOT_PRODUCED"
+      ],
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u2-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "arrive",
+      "decide"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "hike",
+      "nice"
+     ],
+     "holds": [
+      [
+       "hike",
+       "REPLACE"
+      ],
+      [
+       "nice",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "fine",
+      "time"
+     ],
+     "holds": [
+      [
+       "time",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "life",
+      "kind"
+     ],
+     "holds": [
+      [
+       "life",
+       "NOT_PRODUCED"
+      ],
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "like",
+      "ice"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u2-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "hike",
+      "nice"
+     ],
+     "holds": [
+      [
+       "hike",
+       "REPLACE"
+      ],
+      [
+       "nice",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "fine",
+      "time"
+     ],
+     "holds": [
+      [
+       "time",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "life",
+      "kind"
+     ],
+     "holds": [
+      [
+       "life",
+       "NOT_PRODUCED"
+      ],
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "like",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "arrive",
+      "decide"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u2-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "fine",
+      "time"
+     ],
+     "holds": [
+      [
+       "time",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "life",
+      "kind"
+     ],
+     "holds": [
+      [
+       "life",
+       "NOT_PRODUCED"
+      ],
+      [
+       "kind",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "like",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "arrive",
+      "decide"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "hike",
+      "nice"
+     ],
+     "holds": [
+      [
+       "hike",
+       "REPLACE"
+      ],
+      [
+       "nice",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u3-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "alone",
+      "home"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "note",
+      "phone"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u3-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "alone",
+      "home"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "note",
+      "phone"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u3-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "note",
+      "phone"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "alone",
+      "home"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u3-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "alone",
+      "home"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "note",
+      "phone"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u3-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "alone",
+      "home"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "note",
+      "phone"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u4-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "future",
+      "introduce"
+     ],
+     "holds": [
+      [
+       "future",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "compute",
+      "ice"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u4-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "future",
+      "introduce"
+     ],
+     "holds": [
+      [
+       "future",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "compute",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u4-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "compute",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "future",
+      "introduce"
+     ],
+     "holds": [
+      [
+       "future",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u4-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "future",
+      "introduce"
+     ],
+     "holds": [
+      [
+       "future",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "compute",
+      "ice"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u4-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "future",
+      "introduce"
+     ],
+     "holds": [
+      [
+       "future",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "compute",
+      "ice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u5-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "base",
+      "game"
+     ],
+     "holds": [
+      [
+       "game",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "sale",
+      "date"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "space",
+      "skate"
+     ],
+     "holds": [
+      [
+       "skate",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u5-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "base",
+      "game"
+     ],
+     "holds": [
+      [
+       "game",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "sale",
+      "date"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "space",
+      "skate"
+     ],
+     "holds": [
+      [
+       "skate",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u5-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "sale",
+      "date"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "space",
+      "skate"
+     ],
+     "holds": [
+      [
+       "skate",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "base",
+      "game"
+     ],
+     "holds": [
+      [
+       "game",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u5-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "space",
+      "skate"
+     ],
+     "holds": [
+      [
+       "skate",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "base",
+      "game"
+     ],
+     "holds": [
+      [
+       "game",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "sale",
+      "date"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u5-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "base",
+      "game"
+     ],
+     "holds": [
+      [
+       "game",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "sale",
+      "date"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "space",
+      "skate"
+     ],
+     "holds": [
+      [
+       "skate",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u6-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u6-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u6-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u6-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l13-u6-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "line",
+      "side"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "bake",
+      "take"
+     ],
+     "holds": [
+      [
+       "bake",
+       "REPLACE"
+      ],
+      [
+       "take",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "write",
+      "knife"
+     ],
+     "holds": [
+      [
+       "write",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "telephone",
+      "hope"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "use",
+      "believe"
+     ],
+     "holds": [
+      [
+       "use",
+       "REPLACE"
+      ],
+      [
+       "believe",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u1-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "pay",
+      "gray"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "afraid",
+      "way"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "day",
+      "airplane"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "paint",
+      "fail"
+     ],
+     "holds": [
+      [
+       "paint",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "holiday",
+      "telephone"
+     ],
+     "holds": [
+      [
+       "holiday",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u1-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "pay",
+      "gray"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "afraid",
+      "way"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "day",
+      "airplane"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "paint",
+      "fail"
+     ],
+     "holds": [
+      [
+       "paint",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "holiday",
+      "telephone"
+     ],
+     "holds": [
+      [
+       "holiday",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u1-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "afraid",
+      "way"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "day",
+      "airplane"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "paint",
+      "fail"
+     ],
+     "holds": [
+      [
+       "paint",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "holiday",
+      "telephone"
+     ],
+     "holds": [
+      [
+       "holiday",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "pay",
+      "gray"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u1-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "day",
+      "airplane"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "paint",
+      "fail"
+     ],
+     "holds": [
+      [
+       "paint",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "holiday",
+      "telephone"
+     ],
+     "holds": [
+      [
+       "holiday",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "pay",
+      "gray"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "afraid",
+      "way"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u1-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "paint",
+      "fail"
+     ],
+     "holds": [
+      [
+       "paint",
+       "REPLACE"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "holiday",
+      "telephone"
+     ],
+     "holds": [
+      [
+       "holiday",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "pay",
+      "gray"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "afraid",
+      "way"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "day",
+      "airplane"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u2-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "cream",
+      "meet"
+     ],
+     "holds": [
+      [
+       "meet",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "feel",
+      "need"
+     ],
+     "holds": [
+      [
+       "feel",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "need",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "street",
+      "beef"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "free",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "deep",
+      "compute"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u2-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cream",
+      "meet"
+     ],
+     "holds": [
+      [
+       "meet",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "feel",
+      "need"
+     ],
+     "holds": [
+      [
+       "feel",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "need",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "street",
+      "beef"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "free",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "deep",
+      "compute"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u2-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "feel",
+      "need"
+     ],
+     "holds": [
+      [
+       "feel",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "need",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "street",
+      "beef"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "free",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "deep",
+      "compute"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "cream",
+      "meet"
+     ],
+     "holds": [
+      [
+       "meet",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u2-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "street",
+      "beef"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "free",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "deep",
+      "compute"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "cream",
+      "meet"
+     ],
+     "holds": [
+      [
+       "meet",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "feel",
+      "need"
+     ],
+     "holds": [
+      [
+       "feel",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "need",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u2-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "free",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "deep",
+      "compute"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "cream",
+      "meet"
+     ],
+     "holds": [
+      [
+       "meet",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "feel",
+      "need"
+     ],
+     "holds": [
+      [
+       "feel",
+       "INDEPENDENT_REVIEW_PENDING"
+      ],
+      [
+       "need",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "street",
+      "beef"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u3-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "low",
+      "goal"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "old",
+      "go"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "tomato",
+      "open"
+     ],
+     "holds": [
+      [
+       "open",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "hold",
+      "beach"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u3-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "low",
+      "goal"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "old",
+      "go"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "tomato",
+      "open"
+     ],
+     "holds": [
+      [
+       "open",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "hold",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u3-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "old",
+      "go"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "tomato",
+      "open"
+     ],
+     "holds": [
+      [
+       "open",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "hold",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "low",
+      "goal"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u3-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "tomato",
+      "open"
+     ],
+     "holds": [
+      [
+       "open",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "hold",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "low",
+      "goal"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "old",
+      "go"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u3-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "hold",
+      "beach"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "low",
+      "goal"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "old",
+      "go"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "tomato",
+      "open"
+     ],
+     "holds": [
+      [
+       "open",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u4-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "look",
+      "good"
+     ],
+     "holds": [
+      [
+       "good",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "cool",
+      "poor"
+     ],
+     "holds": [
+      [
+       "poor",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "afternoon",
+      "fool"
+     ],
+     "holds": [
+      [
+       "fool",
+       "CONTEXT_PENDING_VERIFICATION"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "tooth",
+      "school"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "new",
+      "fruit"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u4-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "look",
+      "good"
+     ],
+     "holds": [
+      [
+       "good",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "cool",
+      "poor"
+     ],
+     "holds": [
+      [
+       "poor",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "afternoon",
+      "fool"
+     ],
+     "holds": [
+      [
+       "fool",
+       "CONTEXT_PENDING_VERIFICATION"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "tooth",
+      "school"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "new",
+      "fruit"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u4-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cool",
+      "poor"
+     ],
+     "holds": [
+      [
+       "poor",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "afternoon",
+      "fool"
+     ],
+     "holds": [
+      [
+       "fool",
+       "CONTEXT_PENDING_VERIFICATION"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "tooth",
+      "school"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "new",
+      "fruit"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "look",
+      "good"
+     ],
+     "holds": [
+      [
+       "good",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u4-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "afternoon",
+      "fool"
+     ],
+     "holds": [
+      [
+       "fool",
+       "CONTEXT_PENDING_VERIFICATION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "tooth",
+      "school"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "new",
+      "fruit"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "look",
+      "good"
+     ],
+     "holds": [
+      [
+       "good",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "cool",
+      "poor"
+     ],
+     "holds": [
+      [
+       "poor",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u4-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "tooth",
+      "school"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "new",
+      "fruit"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "look",
+      "good"
+     ],
+     "holds": [
+      [
+       "good",
+       "INDEPENDENT_REVIEW_PENDING"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "cool",
+      "poor"
+     ],
+     "holds": [
+      [
+       "poor",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "afternoon",
+      "fool"
+     ],
+     "holds": [
+      [
+       "fool",
+       "CONTEXT_PENDING_VERIFICATION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u5-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "power",
+      "town"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "sound",
+      "flower"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u5-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "power",
+      "town"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "sound",
+      "flower"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u5-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "sound",
+      "flower"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "power",
+      "town"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u5-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "power",
+      "town"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "sound",
+      "flower"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u5-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "power",
+      "town"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "sound",
+      "flower"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u6-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u6-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u6-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u6-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l14-u6-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "cloud",
+      "hour"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "say",
+      "wait"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "cheese",
+      "see"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "know",
+      "borrow"
+     ],
+     "holds": [
+      [
+       "know",
+       "HOLD_AFTER_CORRECTION"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "textbook",
+      "cook"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u1-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "large",
+      "far"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "apartment",
+      "part"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "market",
+      "low"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u1-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "large",
+      "far"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "apartment",
+      "part"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "market",
+      "low"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u1-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "apartment",
+      "part"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "market",
+      "low"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "large",
+      "far"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u1-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "market",
+      "low"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "large",
+      "far"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "apartment",
+      "part"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u1-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "large",
+      "far"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "apartment",
+      "part"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "market",
+      "low"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u2-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "floor",
+      "store"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "sport",
+      "board"
+     ],
+     "holds": [
+      [
+       "sport",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "corner",
+      "course"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "warm",
+      "hold"
+     ],
+     "holds": [
+      [
+       "warm",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u2-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "floor",
+      "store"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "sport",
+      "board"
+     ],
+     "holds": [
+      [
+       "sport",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "corner",
+      "course"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "warm",
+      "hold"
+     ],
+     "holds": [
+      [
+       "warm",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u2-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "sport",
+      "board"
+     ],
+     "holds": [
+      [
+       "sport",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "corner",
+      "course"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "warm",
+      "hold"
+     ],
+     "holds": [
+      [
+       "warm",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "floor",
+      "store"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u2-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "corner",
+      "course"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "warm",
+      "hold"
+     ],
+     "holds": [
+      [
+       "warm",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "floor",
+      "store"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "sport",
+      "board"
+     ],
+     "holds": [
+      [
+       "sport",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u2-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "warm",
+      "hold"
+     ],
+     "holds": [
+      [
+       "warm",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "floor",
+      "store"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "sport",
+      "board"
+     ],
+     "holds": [
+      [
+       "sport",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "corner",
+      "course"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u3-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "turn",
+      "remember"
+     ],
+     "holds": [
+      [
+       "remember",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "skirt",
+      "first"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "number",
+      "center"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "return",
+      "shirt"
+     ],
+     "holds": [
+      [
+       "return",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "cover",
+      "customer"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u3-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "turn",
+      "remember"
+     ],
+     "holds": [
+      [
+       "remember",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "skirt",
+      "first"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "number",
+      "center"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "return",
+      "shirt"
+     ],
+     "holds": [
+      [
+       "return",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "cover",
+      "customer"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u3-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "skirt",
+      "first"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "number",
+      "center"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "return",
+      "shirt"
+     ],
+     "holds": [
+      [
+       "return",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 4,
+     "words": [
+      "cover",
+      "customer"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "turn",
+      "remember"
+     ],
+     "holds": [
+      [
+       "remember",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u3-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "number",
+      "center"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "return",
+      "shirt"
+     ],
+     "holds": [
+      [
+       "return",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "cover",
+      "customer"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "turn",
+      "remember"
+     ],
+     "holds": [
+      [
+       "remember",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "skirt",
+      "first"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u3-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "return",
+      "shirt"
+     ],
+     "holds": [
+      [
+       "return",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "cover",
+      "customer"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "turn",
+      "remember"
+     ],
+     "holds": [
+      [
+       "remember",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "skirt",
+      "first"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "number",
+      "center"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u4-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "autumn",
+      "fall"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "tall",
+      "football"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "baseball",
+      "voice"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u4-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "autumn",
+      "fall"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "tall",
+      "football"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "baseball",
+      "voice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u4-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "tall",
+      "football"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "baseball",
+      "voice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "autumn",
+      "fall"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u4-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "baseball",
+      "voice"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "autumn",
+      "fall"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "tall",
+      "football"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u4-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "autumn",
+      "fall"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "tall",
+      "football"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "baseball",
+      "voice"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u5-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "lazy",
+      "ready"
+     ],
+     "holds": [
+      [
+       "lazy",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 3,
+     "words": [
+      "party",
+      "money"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "city",
+      "company"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "thirty",
+      "twenty"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "history",
+      "buy"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u5-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "lazy",
+      "ready"
+     ],
+     "holds": [
+      [
+       "lazy",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 2,
+     "words": [
+      "party",
+      "money"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "city",
+      "company"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "thirty",
+      "twenty"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "history",
+      "buy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u5-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "party",
+      "money"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "city",
+      "company"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "thirty",
+      "twenty"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "history",
+      "buy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "lazy",
+      "ready"
+     ],
+     "holds": [
+      [
+       "lazy",
+       "NOT_PRODUCED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u5-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "city",
+      "company"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "thirty",
+      "twenty"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "history",
+      "buy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "lazy",
+      "ready"
+     ],
+     "holds": [
+      [
+       "lazy",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 6,
+     "words": [
+      "party",
+      "money"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u5-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "thirty",
+      "twenty"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "history",
+      "buy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "lazy",
+      "ready"
+     ],
+     "holds": [
+      [
+       "lazy",
+       "NOT_PRODUCED"
+      ]
+     ]
+    },
+    {
+     "page": 5,
+     "words": [
+      "party",
+      "money"
+     ],
+     "holds": []
+    },
+    {
+     "page": 6,
+     "words": [
+      "city",
+      "company"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u6-day-1",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u6-day-2",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u6-day-3",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u6-day-4",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l15-u6-day-5",
+   "pages": [
+    {
+     "page": 1,
+     "words": [
+      "library",
+      "busy"
+     ],
+     "holds": []
+    },
+    {
+     "page": 2,
+     "words": [
+      "hard",
+      "dark"
+     ],
+     "holds": []
+    },
+    {
+     "page": 3,
+     "words": [
+      "forest",
+      "form"
+     ],
+     "holds": []
+    },
+    {
+     "page": 4,
+     "words": [
+      "watermelon",
+      "hurry"
+     ],
+     "holds": []
+    },
+    {
+     "page": 5,
+     "words": [
+      "oil",
+      "point"
+     ],
+     "holds": []
+    }
+   ]
+  }
+ ]
+}
