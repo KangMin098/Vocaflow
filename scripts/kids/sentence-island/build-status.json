@@ -1,0 +1,49 @@
+{
+  "release": {
+    "id": "sentence-island-release",
+    "revision": "1",
+    "manifest_sha256": "f5839b3726e4b673a96eba36c2f27c396c8c8e074d270db93b36547182ae5598",
+    "state": "draft — 없는 파일이 있어 발행 후보가 아니다(빈 자리로 세운다)"
+  },
+  "base": {
+    "file": "scripts/play/bundle/dev-channel/word-island-release.manifest.json",
+    "id": "word-island-release",
+    "revision": "1",
+    "manifest_sha256": "2c4e5d27363acb161dffc7b1a924aabba420d8433e945b9185c4a7958a461305"
+  },
+  "added": {
+    "units": 30,
+    "courses": 150,
+    "quizzes": 30
+  },
+  "totals": {
+    "units": 151,
+    "courses": 755,
+    "quizzes": 151,
+    "island5Words": 175
+  },
+  "frequent": {
+    "words": 98,
+    "carried": []
+  },
+  "contrast": {
+    "measured": 0,
+    "unmeasured": []
+  },
+  "assets": {
+    "island5": 752,
+    "missing": 752,
+    "byKind": {
+      "audio": 589,
+      "picture": 163
+    },
+    "audioClips": {
+      "total": 588,
+      "missing": 588
+    },
+    "borrowedAudioMissing": 1
+  },
+  "notChecked": [
+    "V0 사전 승인(dictionary_kid_core · kid_safe) — DB 를 읽어야 한다(play-island5-words 가 맞춘다)"
+  ]
+}

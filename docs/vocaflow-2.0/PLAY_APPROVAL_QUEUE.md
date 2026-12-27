@@ -15,6 +15,10 @@
 | 6 | **M2 묶음(46차)** — 레벨 경계 고침 · 섬 2 발행(dev) · 개발 아이 · 다 배치 | §6 | 아래 표 | 함수 바꾸기 · 행 넣기 | **적용됨(47차 · 상시 승인)** |
 | 7 | M3 섬 3 낱말 관문 | §7 | b08b155884d7751d | 행 넣기 · 고치기 | **적용됨(49차)** |
 | 8 | M3 섬 3 개발 출시(나눠 올리기) | §8 | caea9868c21fa6e7 | 표 · 행 넣기 · dev 고치기 | **적용됨(50차)** |
+| 9 | M4 섬 4 낱말 관문 | §9 | 7dc58d6a51d9447f | 행 넣기 · 고치기 | **적용됨(50차)** |
+| 10 | M4 섬 4 개발 출시(나눠 올리기) | §10 | 39c2b75c4d278952 | 행 넣기 · dev 고치기 | **적용됨(50차)** |
+| 11 | M5 섬 5 낱말 관문 | §11 | 5edb9c8e5d5ff3cb | 행 넣기 · 고치기 | **적용됨(52차)** |
+| 12 | M5 섬 5 개발 출시(나눠 올리기) | §12 | b1661e05e15e5526 | 행 넣기 · dev 고치기 | **적용됨(52차)** |
 
 ---
 
@@ -242,3 +246,42 @@
 
 - 1~7 을 `apply-approved-sql.mjs` 로 차례대로 — 일곱 모두 종료 0 · sha 위 표와 같음.
 - 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `word-island-release@1` · status published · manifest sha 2c4e5d27…(= 원문) · automated_checks · pending · media_missing 1441 · 섬 4 · 코스 605 · `play_active_manifest(eae65f0b…)` = word-island-release · 조각 행 phonics 4 + word 6.
+
+## 11. M5 섬 5 낱말 관문 — 상시 승인으로 적용 (52차 · 2026-12-27)
+
+| 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|
+| `scripts/db/play-island5-words/up.sql`(make.cjs 가 꾸러미에서 만듦) | 5edb9c8e5d5ff3cbcc1fa54870e771fbadd2b900aed575b0e6e7cb2e81d58195 | 섬 5 낱말 175 를 관문(core 층 0 ∩ kid_safe true)에 지나게: 사전 새 행 9(축약형 3 · chicks higher highest nodded smaller won) · core 층 0 아닌 행 → 0(이전 층 evidence.play_sentence_island) · core 없는 행 → 0 · kid_safe NULL → true(field_provenance.play_island5 표시). 끝에 175 모두 통과를 단언 | `down.sql` 85dba520ea7e03236ca2d60732818a680283fc704d5621b532860d04db7be2b6(표시한 행만 층 · kid_safe 되돌림 — 고치기만). 새 행 지우기 `down-delete.sql` 7d4f08a8dd0b6f7eba02fb9334da4ee8359211b712a9a52814aabe18d6152a5f(삭제 — 따로 승인) |
+
+- **적용 전 실측(SELECT):** 175 가운데 통과 19 · 사전 없음 9 · core 없음 53 · core 층 0 아님 94 · kid_safe NULL 122 · false 0.
+- **판정은 에이전트(사람 검수 아님):** 모두 섬 5 교육과정 · 자주 쓰는 낱말의 기본 뜻. false 를 뒤집는 행은 0. 사람 확인은 PLAY_LATER.
+- **영향:** 실아이 0. `kid_safe` · `kid_v_level` 을 읽는 Play 화면 · 공장 · 관리 화면에서 이 낱말들이 아이 낱말로 보인다.
+
+## 12. M5 섬 5 개발 출시 — 상시 승인으로 적용 (52차 · 2026-12-27)
+
+- 원본: `scripts/play/bundle/dev-channel/release-island5.sql` sha b1661e05e15e55264e85d257e9c28b55cfee1e5604d67d6f17696e15f53ff692(5.9 MB — §8 처럼 나눠 올린다). `sentence-island-release@1` 꾸러미 행 1(manifest 키 정렬 sha f5839b3726e4b673a96eba36c2f27c396c8c8e074d270db93b36547182ae5598 · review automated_checks · independent_review pending · media_missing 2193 = 섬 3 소리 735 + 섬 4 소리 674 · 그림 32 + 섬 5 소리 589 · 그림 163) + dev 출시 행을 이 꾸러미로 고침. default 는 건드리지 않는다.
+- 적용 전 상태(SELECT): dev `word-island-release@1` · default `colors-race-01-release@1` · 조각 표 있음(stage-ddl 은 다시 넣지 않는다).
+- 걷기 시험: `island5-dev-walk.pglite.test.ts` 4/4(같은 release SQL · 30유닛 150코스 30확인 · 차례 놓기 실림 · 섬 2 아이 이어 가기).
+
+| 차례 | 파일(`scripts/play/bundle/dev-channel/island5-parts/`) | sha256 |
+|---|---|---|
+| 1 | stage-part-1.sql | 9e6beb86874a91ed49927532a81629c7499336f3e328f70a01f2f1cce7977180 |
+| 2 | stage-part-2.sql | 2891e4cd305212089c5967470e9d96d11f1d3c89333efca1f9de07c23d452f67 |
+| 3 | stage-part-3.sql | 74f8f62154585e7fe974717303dd2759557108e5010c0845377c8e2c24828dc1 |
+| 4 | stage-part-4.sql | 03cebbf788f029014357361c4d96f6b088d875a466a1733f7fcdbd38d73916d1 |
+| 5 | stage-part-5.sql | 3240a9519a65d6ba0a866f741736e7a04abdf61d19a8a1b7aea3537c11eee8a7 |
+| 6 | stage-part-6.sql | 218881e4e74e328addb8bd8980ea5455e99f7f6d82fa0b918b9d0d67372be945 |
+| 7 | stage-part-7.sql | 9761b0bc8fc6dce2513fa5ab848f8c67907ca2488a2bac5c22d3df551843e893 |
+| 8 | stage-finish.sql | acd7a2bb3a9266deaf8505d59eb9d8f73cf93a215ac80e43ce76be5d1762ab62 |
+
+- 되돌리기: 8 은 `release-island5.rollback.sql` 52b237a0c542a7393483e0b5852d6cba1f22f623b67a7501178dd665cfa94657(dev 를 섬 4 로 — 고치기만). 1~7 조각 행 지우기는 따로 승인(M7).
+
+### §11 적용 기록 (52차)
+
+- `apply-approved-sql.mjs` 로 적용 — 종료 0 · sha 위와 같음 · 안의 단언(175 모두 통과) 지남.
+- 확인 SELECT: 175 모두 통과 · 사전 51,012행(새 9) · kid_safe 채움 표시 122 · core 층 올림 94 · core 새 행 62(core 없음 53 + 새 사전 9) — 적용 전 실측과 같다.
+
+### §12 적용 기록 (52차)
+
+- 1~8 을 `apply-approved-sql.mjs` 로 차례대로 — 여덟 모두 종료 0 · sha 위 표와 같음(finish 안에서 이은 원문 sha = f5839b37… 확인).
+- 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `sentence-island-release@1` · status published · manifest_sha256 f5839b37… · automated_checks · pending · media_missing 2193 · 섬 5 · 코스 755 · `play_active_manifest(eae65f0b…)` = sentence-island-release · 조각 행 phonics 4 + word 6 + sentence 7.

@@ -26,7 +26,7 @@ function stableJson(value) {
 
 const manifestText = readFileSync(resolve(manifestPath), 'utf8')
 const manifest = JSON.parse(manifestText)
-const RELEASES = ['letter-island-release', 'phonics-island-release', 'word-island-release']
+const RELEASES = ['letter-island-release', 'phonics-island-release', 'word-island-release', 'sentence-island-release']
 if (!RELEASES.includes(manifest.id) || String(manifest.revision) !== '1' || String(manifest.schemaVersion) !== '1') {
   throw new Error(`manifest id/revision/schemaVersion 이 틀과 맞지 않는다: ${manifest.id}@${manifest.revision} v${manifest.schemaVersion}`)
 }
