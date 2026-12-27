@@ -21,6 +21,7 @@ import { receiptEvidence, reviewDailyLimit, reviewWords, type WordEvidence } fro
 import { stairOfCourse } from '../receipt-response'
 import { currentStage } from '../day-plan-server'
 import { courseMediaReady } from '../media-gate'
+import { PROMOTION_SUPPORT_AFTER } from '../expansion'
 
 type Manifest = {
   islands: { id: string; levels: { id: string; unitIds: string[] }[] }[]
@@ -52,7 +53,7 @@ type Child = { name: string; accuracy: number; seed: number }
 type DayLog = {
   day: number; child: string; status: string; courseId: string | null; unitId: string | null; island: number | null; stage: string | null
   did: 'course' | 'quiz' | 'promotion' | 'blocked' | 'complete'
-  quiz?: { attempt: number; score: number; passed: boolean }; promotion?: { level: string; score: number; passed: boolean }
+  quiz?: { attempt: number; score: number; passed: boolean }; promotion?: { level: string; score: number; passed: boolean; attempt: number; assisted: boolean }
   book: string | null; bookWhy: string; reviews: number; stepUp?: string
   missing: { audio: number; picture: number }; blocked?: string
 }
@@ -70,7 +71,7 @@ function noBookWhy(slot: string, island: number, learned: string[], read: Set<st
   return `배운 낱말이 모자람(가장 높은 책 ${(best * 100).toFixed(0)}%)`
 }
 
-function walk(child: Child, gate: Gate, maxDays = 2400): { log: DayLog[]; days: number; finished: boolean } {
+function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: number; finished: boolean } {
   const random = rng(child.seed)
   const progress: CurriculumProgress[] = []
   const quizzes: CurriculumQuizReceipt[] = []
@@ -104,10 +105,14 @@ function walk(child: Child, gate: Gate, maxDays = 2400): { log: DayLog[]; days: 
     if (state.status === 'complete') { entry.did = 'complete'; log.push(entry); return { log, days: day, finished: true } }
     const at = new Date(now.getTime() + 10 * 60000).toISOString()
     if (promotionLevel) {
-      const score = [0, 1, 2, 3, 4].filter(() => random() < child.accuracy).length
-      entry.did = 'promotion'; entry.promotion = { level: promotionLevel, score, passed: score >= 4 }
+      // M7 1(56차): 두 번 못 넘으면 도움 화면을 한 번 본 뒤 셋째 시도부터 「도움 받음」 — 유닛 확인처럼 시도마다 +0.15 로 본다(가정).
+      const attempt = failedPromotions + 1
+      const assisted = attempt > PROMOTION_SUPPORT_AFTER
+      const p = assisted ? Math.min(0.95, child.accuracy + 0.15 * (attempt - PROMOTION_SUPPORT_AFTER)) : child.accuracy
+      const score = [0, 1, 2, 3, 4].filter(() => random() < p).length
+      entry.did = 'promotion'; entry.promotion = { level: promotionLevel, score, passed: score >= 4, attempt, assisted }
       if (score >= 4) { promotions.add(promotionLevel); failedPromotions = 0 }
-      // 승급 평가는 도움 없이 같은 다섯 문제를 다시 낸다 — 30번 연속 못 넘으면 막힘으로 적고 멈춘다(걷기 시간을 줄인다).
+      // 안전장치: 30번 연속 못 넘으면 막힘으로 적고 멈춘다(걷기 시간을 줄인다).
       else if (++failedPromotions >= 30) { entry.did = 'blocked'; entry.blocked = `승급 ${promotionLevel} 30번 연속 4점 미만`; log.push(entry); return { log, days: day + 1, finished: false } }
     } else if (state.status === 'quiz' || state.status === 'support') {
       const unit = manifest.units.find(u => u.id === state.unitId)!
@@ -207,9 +212,8 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
     for (const { result } of results['all-media']) {
       const s = summary(result)
       expect(s.finished).toBe(false)
-      // 섬 3 에 닿은 아이만 파일 막힘을 본다(거의 틀림 아이는 그 전에 승급에서 멈춘다).
-      if (result.log.some(d => (d.island ?? 0) >= 3)) expect(s.blocked[0]).toMatch(/i3-l11-u1/)
-      else expect(s.blocked[0]).toMatch(/^승급/)
+      // M7 1 도움 뒤에는 거의 틀리는 아이도 섬 3 에 닿는다 — 셋 모두 같은 자리(소리)에서 멈춘다.
+      expect(s.blocked[0]).toMatch(/i3-l11-u1/)
     }
   })
 
@@ -221,6 +225,17 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
       expect(s.coursesDone).toBe(905)
       expect(s.quizPassed).toBe(181)
       expect(s.promotionPassed).toBe(29)
+    }
+  })
+
+  it('M7 1: 거의 틀리는 아이도 승급 도움 뒤 905 코스를 끝까지 걷는다(파일이 다 왔다고 볼 때)', () => {
+    for (const { child, result } of results['assume-files']) {
+      const s = summary(result)
+      expect(s.finished, child.name).toBe(true)
+      expect(s.coursesDone).toBe(905)
+      expect(s.promotionPassed).toBe(29)
+      // 도움은 셋째 시도부터만 — 첫 두 시도는 「도움 받음」이 아니다.
+      for (const d of result.log) if (d.promotion) expect(d.promotion.assisted).toBe(d.promotion.attempt > PROMOTION_SUPPORT_AFTER)
     }
   })
 

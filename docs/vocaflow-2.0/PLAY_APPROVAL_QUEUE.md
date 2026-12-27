@@ -365,3 +365,10 @@
 - 범위 밖: 그 뒤 섬 4~6 올림이 남긴 조각 21행(word 6 · sentence 7 · story 8 · 약 18 MB)은 승인 범위가 아니어서 두었다 — 지우려면 따로 승인.
 - #15 기록: `scripts/play/bundle/dev-channel/m7-15-record-migration.sql` sha256 `8e01126ab2b316ad8e5ed487f1739245c68b82a98caf88aa360960629988e72d` — schema_migrations 에 한 줄(이미 적용된 마이그레이션). 복구: 그 한 줄 지우기(삭제라 따로 승인).
 - 적용 결과(2026-12-27): 조각 phonics 0 남음 · 전체 21 남음 · 꾸러미 published 그대로 · schema_migrations `20261221100000 play_method_alignment` 한 줄.
+
+## 18. M7 #1 승급 도움 — play_assessment_receipts 칸 셋 · play_expansion_write 바꾸기 (56차 · 2026-12-28 · 상시 승인)
+
+- 까닭: 사용자 결정(M7 1) — 두 번 못 넘으면 도움 화면 한 번, 그 뒤 「도움 받음」 4점 통과.
+- SQL: `supabase/migrations/20261228090000_play_promotion_support.sql` sha256 `7dda332fe426301ef23efb4a33f9762042d6dc03320b52b4d48860bc695916b2` — 칸 더하기(assisted · support_answers · support_completed_at, 기본값) · 검사 제약 하나 · 함수 바꾸기(새 작업 assessment_support · 셋째 시도부터 도움 끝 확인 · assisted 적기).
+- 영향: 기존 행은 기본값(assisted=false · 도움 빈 칸). 다른 작업(favorite · praise · level · placement)은 같은 글. 지우는 것 없음.
+- 복구: `_rollback_20261228090000_play_promotion_support.sql` sha256 `dfb4d2fa403495a2fcd91a8138fa688112ac1e73bd2d08c6ec622bb269e2dc37` — ① 함수를 바꾸기 전 정의로(바꾸기). ② 칸 지우기는 DROP 이라 따로 승인(주석).
