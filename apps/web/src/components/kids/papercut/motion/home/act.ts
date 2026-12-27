@@ -10,6 +10,7 @@ import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { groupOf } from '../grow/cast'
+import { glad } from '../grow/stances'
 import { leadNow } from '../grow/growth'
 import { benchUrl, grounded, groundPair, groundUrl, oneSheet } from '../world/ground'
 
@@ -45,7 +46,7 @@ export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Ba
     breathe: (joy = 0) => {
       pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), flap = reduced ? 1 : Math.sin(clock * 9)
       pip.joint('head').rotation = 0.018 * b + 0.04 * joy * flap; pip.joint('tail').rotation = 0.05 * b + 0.14 * joy * flap
-      if (joy > 0) { for (const [side, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${side}`, true); pip.joint(`arm-upper-${side}`).rotation = d * 1.5 * joy; pip.joint(`arm-lower-${side}`).rotation = d * joy * (0.35 + 0.3 * flap) } if (joy > 0.5) pip.mouth('mouthOpen') }
+      glad(pip, joy, flap)
     },
   }, tex(input.sheet), tex); world.addChild(fx)
   const perform = (s: Step, instant: boolean, hooks: ShellHooks) => { if (!instant && s.sound) hooks.sound(s.sound); if (s.part === 'line') { if (!instant) hooks.say() } else act.perform(`${s.part}.${s.move}`, s.n ?? 1, instant) }

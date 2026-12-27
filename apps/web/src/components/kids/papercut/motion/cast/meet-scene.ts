@@ -21,8 +21,8 @@ const GROUND = 668, FRONT = 730
 /** 장면에 서는 자리: 거쳐 온 아이들은 왼쪽, 다음 무리는 오른쪽에 고르게 */
 export function meetSpots(before: number, next: number): { before: number[]; next: number[] } {
   if (!before) return { before: [], next: Array.from({ length: next }, (_, i) => 640 + (i - (next - 1) / 2) * 268) } // 처음 만날 때는 넷뿐이다
-  const left = before > 1 ? 330 : 230, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
-  return { before: before > 1 ? [92, 268] : [160], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
+  const left = before > 1 ? 352 : 236, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
+  return { before: before > 1 ? [122, 292] : [166], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
 }
 export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void }
 

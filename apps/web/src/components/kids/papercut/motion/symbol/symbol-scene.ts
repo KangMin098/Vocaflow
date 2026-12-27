@@ -13,9 +13,9 @@ import type { SceneContext } from '../PixiStage'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { pipRig } from '../rig/pip-rig'
 import { TRICK_ATLAS, trickActor } from '../grow/trick-actor'
-import { castSheet } from '../grow/cast'
-import { companions } from '../grow/growth'
-import { rest } from '../grow/stances'
+import { castSheet, groupOf } from '../grow/cast'
+import { companions, leadNow } from '../grow/growth'
+import { glad, rest } from '../grow/stances'
 import type { TrickWord } from '../grow/tricks'
 import { SYMBOLS, viewOf, type SymbolIsland } from './plan'
 import sequences from './symbol-sequences.json'
@@ -116,15 +116,15 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   const swap = (on: boolean) => { if (star) { star.view.visible = on; pip.view.visible = shade.visible = !on } }
   const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 290) : null, spot = { x: 1186, y: GROUND + 6 }
   if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
-  const mates = by.map((w, i) => { const h = 206, x = [84, 334][i], y = GROUND - 12, R = pipRig(PIXI, BODY_RIG, body.sprite, h, w); back.addChild(new PIXI.Graphics().ellipse(x, y, 44, 7).fill({ color: 0x2c4a1c, alpha: 0.24 }), R.view); return { R, x, y, k: h / BODY_RIG.height } })
+  const mates = by.map((w, i) => { const h = 206, x = [100, groupOf(leadNow()) === 3 ? 418 : 356][i], y = GROUND - 12, R = pipRig(PIXI, BODY_RIG, body.sprite, h, w); back.addChild(new PIXI.Graphics().ellipse(x, y, 44, 7).fill({ color: 0x2c4a1c, alpha: 0.24 }), R.view); return { R, x, y, k: h / BODY_RIG.height } })
   let joy = 0, clock = 0
   const pose = () => {
-    for (const [i, m] of mates.entries()) { const o = rest(m.R, clock + 1.1 + i, reduced), hop = reduced ? 0 : Math.abs(Math.sin(clock * 6 + i * 1.4)) * 120 * joy; m.R.turn(held ? 0.7 : 0.4); if (joy > 0.05) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { m.R.front(`arm-upper-${s}`, true); m.R.joint(`arm-upper-${s}`).rotation = d * 1.5 * joy } m.R.face('happy') } m.R.view.position.set(m.x + o.x * m.k, m.y + (o.y - hop) * m.k) }
+    for (const [i, m] of mates.entries()) { const o = rest(m.R, clock + 1.1 + i, reduced), hop = reduced ? 0 : Math.abs(Math.sin(clock * 6 + i * 1.4)) * 120 * joy; m.R.turn(held ? 0.7 : 0.4); if (joy > 0.05) { glad(m.R, joy, 0); m.R.face('happy') } m.R.view.position.set(m.x + o.x * m.k, m.y + (o.y - hop) * m.k) }
     if (pal) { pal.pose(clock, { joy, look: held ? -1 : -0.4, still: reduced }); pal.view.y = spot.y - (feet.y - pip.view.y) * 0.8 }
     pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), up = joy
     pip.joint('head').rotation = 0.018 * b + (held ? -0.05 + 0.07 * clamp((carry.x - SHOW.x) / 300) : 0); pip.joint('tail').rotation = 0.05 * b + 0.12 * up * Math.sin(clock * 9)
     if (held) { pip.front('arm-upper-r', true); pip.joint('arm-upper-r').rotation = -1.35; pip.joint('arm-lower-r').rotation = -0.2 + 0.08 * b } // 저기 — 조각을 가리킨다
-    if (up > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.joint(`arm-upper-${s}`).rotation = d * 1.3 * up; pip.joint(`arm-lower-${s}`).rotation = d * up * (0.3 + 0.3 * Math.sin(clock * 9)) } pip.mouth('mouthOpen') }
+    glad(pip, up, Math.sin(clock * 9), 1.3)
   }
 
   // ── 살아 움직임 ──

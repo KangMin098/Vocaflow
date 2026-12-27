@@ -126,6 +126,10 @@
 - 항구: 배 = 주제, 책장 칸의 물결 수 = 단계. 권수 · 읽은 표시 · 남은 수를 두지 않는다.
 - 부엌 · 시장 · 기계방: ![단계 2 · 3](play-design-baseline/benches-2-3.jpg)
 
+### 고른 주인공은 어디서나 그 아이다 (12-28) — ![열한 주인공의 자세](play-design-baseline/hero-poses.jpg)
+- 홈 · 활동 · 책 · 마침에 멈춰 서는 핍은 지금의 「나」다(`cast/hero-pose.ts`). 새 자세를 만들면 열둘 모두 만든다(`grow/make_poses.py`).
+- 셋째 무리는 기뻐도 두 팔을 옆으로 뻗지 않는다(`stances.ts` 의 `glad`).
+
 ### 움직이는 견본 (소리 없음, 12-28)
 만나는 장면 [둘째 무리](play-design-baseline/meet-group-2.mp4) · [셋째 무리](play-design-baseline/meet-group-3.mp4) / 말로 빚기 [첫](play-design-baseline/maker-group-1.mp4) · [둘째](play-design-baseline/maker-group-2.mp4) · [셋째](play-design-baseline/maker-group-3.mp4) / 같은 낱말 jump 를 [세 무리로 나란히](play-design-baseline/word-jump-three-groups.mp4)
 

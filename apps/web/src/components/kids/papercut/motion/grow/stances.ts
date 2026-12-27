@@ -80,6 +80,14 @@ export const clamp = (v: number) => Math.min(1, Math.max(0, v)), hump = (k: numb
 export function moveArm(P: PipRig, s: 'l' | 'r', upper: number, lower: number, on: number): void { const a = P.joint(`arm-upper-${s}`), b = P.joint(`arm-lower-${s}`), k = clamp(on); a.rotation += (upper - a.rotation) * k; b.rotation += (lower - b.rotation) * k }
 /** 손을 판 위의 (x, y) 로 on 만큼 */
 export function moveReach(P: PipRig, s: 'l' | 'r', x: number, y: number, on: number, bend?: 1 | -1): void { if (on <= 0) return; const a = P.joint(`arm-upper-${s}`), b = P.joint(`arm-lower-${s}`), a0 = a.rotation, b0 = b.rotation; const k = clamp(on), hx = s === 'l' ? 714 : 1214; P.reach(s, hx + (x - hx) * k, 1345 + (y - 1345) * k, bend); const a1 = a.rotation, b1 = b.rotation; a.rotation = a0; b.rotation = b0; moveArm(P, s, a1, b1, k * 4) } // 각이 아니라 손이 가는 길을 잇는다: 각을 이으면 팔이 얼굴 앞을 지난다
+/** 장면이 끝나고 기뻐함(joy 0~1 · flap -1~1). 어린 무리는 두 팔을 다 들고, 팔이 긴 셋째 무리는 한 손을 들고 한 손은 가슴이나 허리에 — 두 팔을 옆으로 뻗으면 허수아비로 보인다 */
+export function glad(P: PipRig, joy: number, flap: number, open = 1.5): void {
+  if (joy <= 0) return
+  for (const s of ['l', 'r'] as const) P.front(`arm-upper-${s}`, true)
+  if (P.stage() === 3) { const w = P.who(), up = w === 'wim' ? 'l' : 'r', d = up === 'l' ? 1 : -1; moveArm(P, up, d * (w === 'vox' ? 2.45 : 2), d * (0.32 + 0.12 * flap), joy); P.hand(up, joy > 0.4 ? (w === 'vox' ? 'fist' : 'open') : null); if (w === 'vox') moveReach(P, 'l', 782, 1372, joy); else moveReach(P, up === 'l' ? 'r' : 'l', up === 'l' ? 1010 : 930, 1190, joy, up === 'l' ? -1 : 1); P.hand(up === 'l' ? 'r' : 'l', joy > 0.4 ? (w === 'vox' ? 'fist' : 'soft') : null) }
+  else both((s, d) => { P.joint(`arm-upper-${s}`).rotation = d * open * joy; P.joint(`arm-lower-${s}`).rotation = d * joy * (0.33 + 0.3 * flap) })
+  if (joy > 0.5) P.mouth('mouthOpen')
+}
 /** 가만히 있지 않는 손끝과 꼬리(셋째 무리의 잔움직임) */
 export function nudge(P: PipRig, k: number, t: number): void { if (k <= 0) return; P.joint('tail').rotation += 0.12 * k * Math.sin(t * 3.1); P.joint('arm-lower-r').rotation += 0.03 * k * Math.sin(t * 4.3) }
 
