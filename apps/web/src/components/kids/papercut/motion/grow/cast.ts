@@ -20,11 +20,11 @@ export const BODY_SHEET = '/kids/papercut/body/body-atlas.webp'
 
 /** 몸짓의 결: 같은 동사도 넷이 다르게 한다. 뜻은 같다 */
 export type Temper = 'curious' | 'brave' | 'calm' | 'playful'
-export const TEMPER: Readonly<Record<Who, Temper>> = { pip: 'curious', tug: 'brave', fen: 'calm', zig: 'playful', bix: 'curious', ren: 'calm' }
+export const TEMPER: Readonly<Record<Who, Temper>> = { pip: 'curious', tug: 'brave', fen: 'calm', zig: 'playful', bix: 'curious', rok: 'brave', kol: 'calm', jot: 'playful', ren: 'calm', lum: 'curious', vox: 'brave', wim: 'playful' }
 /** 무리마다 쓸 수 있는 표정. 없는 표정은 가장 가까운 앞의 것으로 */
 export const FACES = ['smile', 'happy', 'sleepy', 'oh', 'surprised', 'laugh', 'sad', 'think', 'proud', 'brave', 'calm', 'whisper'] as const
 export type Face = (typeof FACES)[number]
 const NEAR: Partial<Record<Face, Face>> = { surprised: 'oh', laugh: 'happy', sad: 'oh', think: 'oh', proud: 'happy', brave: 'smile', calm: 'smile', whisper: 'oh' }
 export function faceFor(w: Who, f: Face): Face { let v = f; while (FACES.indexOf(v) >= groupOf(w) * 4) v = NEAR[v] ?? 'smile'; return v }
 /** 읽어 주는 이름(화면에는 쓰지 않는다). 후보 셋 가운데 첫째 */
-export const INTRO_NAME: Readonly<Record<Who, string>> = { pip: 'Pip', tug: 'Tug', fen: 'Fen', zig: 'Zig', bix: 'Bix', ren: 'Ren' }
+export const INTRO_NAME: Readonly<Record<Who, string>> = { pip: 'Pip', tug: 'Tug', fen: 'Fen', zig: 'Zig', bix: 'Bix', rok: 'Rok', kol: 'Kol', jot: 'Jot', ren: 'Ren', lum: 'Lum', vox: 'Vox', wim: 'Wim' }

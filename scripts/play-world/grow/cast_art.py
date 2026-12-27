@@ -4,6 +4,7 @@
 #   Zig  장난스러운 — 아르마딜로: 옆으로 벌어진 뾰족 귀, 겹겹의 등딱지와 머리띠, 바람개비, 크고 동그란 눈
 import numpy as np, math
 import stage_art as A
+import cast_more as M
 from stage_art import Part, smooth
 PAL = {
     'tug': dict(SKIN=(206, 122, 74), SKIN2=(176, 96, 56), GOLD=(236, 226, 204), NAVY=(70, 92, 70), GREEN=(178, 52, 44), CREAM=(208, 62, 50)),
@@ -100,6 +101,7 @@ PAL.update({
 GROUP = {'tug': 1, 'fen': 1, 'zig': 1, 'bix': 2, 'ren': 3}
 def poly(p, P, *a, **k): p.lay(p.poly(smooth(P)), *a, **k)
 def heads2(who):
+    if who in M.HEAD: return M.HEAD[who]()
     """둘째 · 셋째 무리 대표의 머리 조각과 덧조각"""
     S, S2, C = PAL[who]['SKIN'], PAL[who]['SKIN2'], PAL[who]['CREAM']; out = {}; E_ = {}; put = lambda k, p, j: out.__setitem__(k, (p, j)); J = ((632, 600), (608, 720), (640, 840)); two = lambda k, p, j: (put(f'gill-l{k}', p, j), put(f'gill-r{k}', mir(None, p.x0, p.y0, p.x0 + p.w, p.y0 + p.h, p), (1932 - j[0], j[1])))
     def both(name, p, parent, j, z, hang=0): ex(E_, f'{name}-l', p, parent, j, z, hang); ex(E_, f'{name}-r', mir(None, p.x0, p.y0, p.x0 + p.w, p.y0 + p.h, p), parent, (1932 - j[0], j[1]), z, hang)
@@ -156,6 +158,7 @@ def heads2(who):
         q = Part(1180, 220, 1460, 600); q.lay(q.line(smooth([(1236, 570), (1300, 440), (1392, 290)], 12, False), 9), (250, 240, 214), 4, .3); poly(q, [(1290, 470), (1300, 380), (1360, 280), (1420, 246), (1416, 330), (1370, 420)], (36, 126, 120), 11, .3); q.lay(q.line(smooth([(1296, 456), (1344, 360), (1404, 268)], 10, False), 5), (160, 216, 200), 2, 0); ex(E_, 'quill', q, 'head', (1236, 560), -2, .3)
     return out, E_
 def clothes(who, b, n, S):
+    if who in M.CLOTH: return M.CLOTH[who](b, S)
     """몸 위의 옷(torso 뒤에 부른다)"""
     C, ny, h = 963, S['neck'], S['hip']; top = ny + 6; m = (b.o[..., 3] > 150)
     if who in ('tug', 'fen', 'zig'):
@@ -175,6 +178,7 @@ def clothes(who, b, n, S):
         for x, y in ((-122, 196), (122, 196), (-128, 290), (128, 290), (-96, 372), (96, 372)): b.lay(b.poly([(C + x + (15 if i % 2 == 0 else 6) * math.sin(i * np.pi / 4), top + y - (15 if i % 2 == 0 else 6) * math.cos(i * np.pi / 4)) for i in range(8)]), (240, 200, 104), 4, .2, (1, 3), 3)
         b.lay(b.line(smooth([(C - 186, h - 62), (C, h - 44), (C + 186, h - 62)], 14, False), 72), (36, 126, 120), 13, .5, (2, 8), 8); [b.lay(b.line(smooth([(C - 180, h - 78 + i * 22), (C, h - 60 + i * 22), (C + 180, h - 78 + i * 22)], 14, False), 4), (102, 184, 168), 2, 0) for i in range(3)]; b.lay(b.poly(ell(C, h - 48, 40, 36)), (240, 200, 104), 12, .5); b.lay(b.poly(ell(C, h - 48, 22, 19)), (150, 52, 58), 8, .2)
 def extras(who, S):
+    if who in M.EXTRA: return M.extras(who, S)
     """몸에 다는 덧조각"""
     C, ny, h, E_ = 963, S['neck'], S['hip'], {}
     if who == 'bix':
@@ -205,3 +209,5 @@ def shell(p, n, S):
     for i, (g, c) in enumerate(((1.0, (132, 106, 178)), (.84, (246, 196, 64)), (.66, (132, 106, 178)))): cy = (t + h) / 2; p.lay(p.poly(ell(C, cy - 26, 392 * g, ((h - t) / 2 + 60) * (g * .5 + .6))), c, 16, .3, (1, 5), 7)
 
 MOUTH_DY = {'bix': 74}
+PAL.update(M.PAL); MOUTH_DY.update(M.MOUTH_DY)
+GROUP = dict(sorted({**GROUP, **M.GROUP}.items(), key=lambda t: t[1])) # 무리 차례. 무리 안에서는 대표가 첫째

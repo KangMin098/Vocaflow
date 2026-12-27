@@ -58,8 +58,9 @@ def pack(who, ps, out):
     S[S[..., 3] < 3] = 0; Image.fromarray(S).save(f'{PUB}/papercut/grow/cast-{who}.webp', quality=88, method=3); out[who] = {'group': K.GROUP[who], 'mouth': K.MOUTH_DY.get(who, 0), 'top': list(K.PAL[who]['GOLD']), 'frames': fr}; print(who, 'pieces', len(ps) + 2, S.shape)
 FACES = [('smile', {}), ('happy', dict(mouth='mouthOpen')), ('sleepy', dict(eyes='eyes-closed', mouth='mouthChew')), ('oh', dict(mouth='mouthChew')), ('surprised', dict(mouth='mouthChew', brow=-34, size=1.14)), ('laugh', dict(eyes='eyes-happy', mouth='mouthOpen', brow=-12)), ('sad', dict(flip=True, tilt=-.34, brow=4)), ('think', dict(eyes='eyes-half', mouth='mouthChew', tilt=.2)), ('proud', dict(eyes='eyes-happy', brow=-10)), ('brave', dict(tilt=.34, brow=8)), ('calm', dict(eyes='eyes-half')), ('whisper', dict(mouth='mouthChew', brow=-18, tilt=-.14))]
 INFO = {'tug': ('Tug', 'brave', 'cool', ['two curled horns', 'one red feather', 'thick brows', 'cream muzzle'], 'Tug / Bam / Zap', 'jumps big, tries first', 'ram'), 'fen': ('Fen', 'calm', 'cool', ['branch antlers', 'two-leaf sprout', 'half lids', 'three brow spots'], 'Fen / Sol / Nib', 'looks first, moves small', 'deer'), 'zig': ('Zig', 'playful', 'cute', ['ringed shell and tail', 'pinwheel', 'big round eyes', 'pointed ears'], 'Zig / Jig / Bop', 'spins, ends with a joke', 'armadillo'), 'bix': ('Bix', 'curious', 'cute', ['long soft snout', 'goggles on the brow', 'pale cheek patches', 'cream-edged ears'], 'Bix / Tam / Dob', 'sniffs, leans in, points', 'tapir'), 'ren': ('Ren', 'calm', 'cool', ['rosette spots', 'star on the brow band', 'teal almond eyes', 'three-part ringed tail'], 'Ren / Lux / Vel', 'tells with the whole body', 'snow leopard')}
+INFO.update(K.M.INFO)
 def sheet(who, ps):
-    t, n = INFO[who], K.GROUP[who]; W, H = 1980, 1160; im = Image.new('RGB', (W, H), (246, 240, 226)); d = ImageDraw.Draw(im); gy = 1010; k = .44; S = A.SHAPES[n]; Y = lambda y: gy - (1800 - y) * k
+    t, n = INFO[who], K.GROUP[who]; W, H = 1980, 1160; im = Image.new('RGB', (W, H), (246, 240, 226)); d = ImageDraw.Draw(im); gy = 1010; k = .39 if who == 'wim' else .44; S = A.SHAPES[n]; Y = lambda y: gy - (1800 - y) * k
     dome, chin = (235, 990) if n == 1 else (S['chin'] - 755 * S['a'], S['chin'])
     for y, s in ((dome, 'head top'), (chin, 'chin'), (S['hip'], 'hip'), (S['knee'], 'knee'), (1800, 'ground')): d.line([(30, Y(y)), (840, Y(y))], fill=(206, 190, 160), width=2); d.text((34, Y(y) - 22), s, font=FONT(15), fill=(150, 128, 94))
     d.ellipse([270, gy - 14, 590, gy + 16], fill=(224, 212, 188)); g = figure(ps, n, k=k, w=800, h=1010, mdy=K.MOUTH_DY.get(who, 0)); im.paste(g, (30, gy - 998), g); d.text((330, gy + 40), f'group {n}   head : body = 1 : {[0, "1", "1.4", "1.8"][n]}   pieces {len(ps) + 2}', font=FONT(19), fill=(70, 56, 40))
@@ -70,7 +71,7 @@ def sheet(who, ps):
     ext = [q for q in ps if 'extra' in ps[q]]
     if ext: d.text((1290, 640), 'extra pieces that move by themselves' , font=FONT(17), fill=(70, 56, 40)); [d.text((1290 + (i % 3) * 220, 674 + i // 3 * 28), '- ' + q, font=FONT(16, False), fill=(70, 56, 40)) for i, q in enumerate(ext)]
     im.save(f'{DOC}/cast-{who}.jpg', quality=90)
-WD = {'pip': 450, 'tug': 550, 'fen': 440, 'zig': 460, 'bix': 390, 'ren': 420}
+WD = {'pip': 450, 'tug': 550, 'fen': 440, 'zig': 460, 'bix': 390, 'ren': 420, 'rok': 430, 'kol': 520, 'jot': 520, 'lum': 560, 'vox': 560, 'wim': 560}
 def main():
     path = f'{MOT}/grow/cast.json'; out = json.load(open(path)) if ONLY and os.path.exists(path) else {}; al = {'pip': (pip(), 1)}
     for who in K.GROUP:
@@ -79,8 +80,9 @@ def main():
         else: ps = build(who); np.save(f, ps, allow_pickle=True); pack(who, ps, out); sheet(who, ps)
         al[who] = (ps, K.GROUP[who])
     out = {k: v for k, v in out.items() if k in K.GROUP}; json.dump(out, open(path, 'w'), separators=(',', ':'))
-    rows = [[w for w in al if al[w][1] == g] for g in (1, 2, 3)]; N = sum(map(len, rows)); im = Image.new('RGB', (sum(WD.get(w, 400) for w in al) + 60, 940), (220, 235, 200)); d = ImageDraw.Draw(im); x = 30
+    rows = [[w for w in al if al[w][1] == g] for g in (1, 2, 3)]; RW = max(sum(WD.get(w, 400) for w in r) for r in rows) + 60; RH = (760, 800, 900); im = Image.new('RGB', (RW, sum(RH)), (220, 235, 200)); d = ImageDraw.Draw(im); y0 = 0 # 무리마다 한 줄, 아래로 갈수록 높은 수준
     for g, r in enumerate(rows):
-        for w in r: ps, n = al[w]; f = figure(ps, n, k=.33, w=800, h=880, mdy=K.MOUTH_DY.get(w, 0)); c = x + WD.get(w, 400) // 2; d.ellipse([c - 120, 846, c + 120, 870], fill=(188, 208, 164)); im.paste(f, (c - 400, -6), f); d.text((c - 24, 884), 'Pip' if w == 'pip' else INFO[w][0], font=FONT(26), fill=(70, 56, 40)); x += WD.get(w, 400)
+        y0 += RH[g]; x = (RW - sum(WD.get(w, 400) for w in r)) // 2
+        for w in r: ps, n = al[w]; f = figure(ps, n, k=.33, w=800, h=880, mdy=K.MOUTH_DY.get(w, 0)); c = x + WD.get(w, 400) // 2; d.ellipse([c - 120, y0 - 82, c + 120, y0 - 58], fill=(188, 208, 164)); im.paste(f, (c - 400, y0 - 934), f); d.text((c - 24, y0 - 48), 'Pip' if w == 'pip' else INFO[w][0], font=FONT(26), fill=(70, 56, 40)); x += WD.get(w, 400)
     im.save(f'{DOC}/cast-groups.jpg', quality=90)
 if __name__ == '__main__': main()
