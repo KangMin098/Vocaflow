@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/papercut/motion/symbol/SymbolMoment.tsx
-// SymbolGrow: 유닛을 마치면 섬의 상징물에 조각 하나가 붙는다. 레벨의 여섯째면 지어진 데까지가 살아 움직인다(섬 1~5).
+// SymbolGrow: 유닛을 마치면 섬의 상징물에 조각 하나가 붙는다. 레벨의 여섯째면 지어진 데까지가 살아 움직인다(섬 1~6).
 'use client'
 import { useCallback } from 'react'
 import { sfxStep } from '@/lib/play-content/sfx'

@@ -354,7 +354,7 @@
     {"id":"unit-end-symbol-3","kind":"unit-end","island":3,"part":"symbol/SymbolMoment#SymbolGrow","ms":2500,"short":1000,"level":4000},
     {"id":"unit-end-symbol-4","kind":"unit-end","island":4,"part":"symbol/SymbolMoment#SymbolGrow","ms":2500,"short":1000,"level":4000},
     {"id":"unit-end-symbol-5","kind":"unit-end","island":5,"part":"symbol/SymbolMoment#SymbolGrow","ms":2500,"short":1000,"level":4000},
-    {"id":"unit-end-flag-6","kind":"unit-end","island":6,"part":"world/IslandOpening#UnitFlag","ms":2500,"short":1000,"level":4000},
+    {"id":"unit-end-symbol-6","kind":"unit-end","island":6,"part":"symbol/SymbolMoment#SymbolGrow","ms":2500,"short":1000,"level":4000},
     {"id":"island-open","kind":"opening","part":"world/IslandOpening#IslandOpening","ms":6000,"short":1000},
     {"id":"sentence-train","kind":"story","part":"stage/StageMoments#SentenceTrain","ms":1500},
     {"id":"book-popup","kind":"story","part":"stage/StageMoments#BookPopup","ms":2000},
