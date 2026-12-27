@@ -822,3 +822,19 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - 섬 친구의 이름(hedgehog · frog · squirrel · penguin · owl)은 배운 낱말이 아닐 수 있다. 그 섬을 마치고 만난 친구만 내놓고, `with` 를 배운 뒤에만 나온다. 콘텐츠 쪽이 안 된다고 하면 `friends.ts` 한 줄로 끈다.
 - **멈춘 핍 그림 자리.** `<img src=".../pip-pose-idle.webp">` 를 `<LeadPicture pose="idle" />` 로 바꾼다. 자세 이름은 같다(idle · point · wave · cheer · nope · think · listen · read · sleepy, 그리고 sit). 핍이고 지은 말이 없으면 지금 그림이 그대로 나온다. `PipGear` 를 따로 얹지 않는다.
 - 곁 친구 한 명의 멈춘 그림: `<LeadPicture who="pip" />`(이름은 `companions()` 가 준다).
+
+## 77. D1 · D3 ← 섬 4~6 쪽 그림의 참조 그림 (D2 · 12-27) — **급함**
+
+**그림 생성기에 이것을 넣는다**(글자 없음, 바탕 한 색). `docs/vocaflow-2.0/play-design-baseline/` 아래:
+
+| | Bix (섬 4~5) | Ren (섬 6) |
+|---|---|---|
+| 네 방향 | `ref-bix-turn.jpg` | `ref-ren-turn.jpg` |
+| 몸짓 여덟 | `ref-bix-poses.jpg` | `ref-ren-poses.jpg` |
+| 표정 | `ref-bix-faces.jpg` (8) | `ref-ren-faces.jpg` (12) |
+| 손 · 소품 · 색 | `ref-bix-parts.jpg` | `ref-ren-parts.jpg` |
+
+- 칸의 차례와 색값은 `PLAY_DESIGN_BASELINE.md` 「세 무리」에 적었다.
+- **§73 의 앞모습에서 바뀐 것.** Bix: 허리띠, 끈 있는 목 신발, 주머니 달린 바지, 갈라진 손가락. Ren: 긴 갈색 장화, 바지 옆줄, 소매의 금색 띠, 볼의 고리 무늬 둘이 없어짐. 이미 그린 쪽이 있으면 다시 그리지 않아도 된다. 새로 그리는 쪽부터 이 모습으로 한다.
+- 반드시 지킬 것: Bix 는 물안경 · 옅은 볼 · 크림색 귀 안쪽 · 긴 코. Ren 은 이마 띠의 별 · 청록 눈 · 남색 별 망토 · 세 마디 줄무늬 꼬리.
+- Bix 의 코: 앞에서는 짧아 보이고 옆에서는 길다. 옆모습 쪽 그림에서 코가 입 앞으로 나온다.

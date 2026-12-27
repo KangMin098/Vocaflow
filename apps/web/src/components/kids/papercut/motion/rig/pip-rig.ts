@@ -43,6 +43,8 @@ export type PipRig = {
   openHand: (side: Side, on: boolean) => void
   /** 머리에 다른 것을 얹거나 머리를 보여 줄 때: 핍은 털모자를 벗고, 머리칼이 곧 머리인 주인공은 볏만 눕힌다. reset 뒤에 부른다 */
   bare: (on: boolean) => void
+  /** 앉을 때 긴 옷자락이 땅 밑으로 내려가지 않게 접는다(1 = 다 폄). reset 이 다시 편다 */
+  tuck: (v: number) => void
   /** 이 조각을 머리 앞으로 */
   front: (name: string, on: boolean) => void
   /** 조각에 붙은 점(조립 판 좌표)이 지금 to 안의 어디인가 */
@@ -142,13 +144,13 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, worn, data }, k => { sized = k; made.root.scale.set((group === 1 ? 1 : stageScale(group)) * k) }, dressed), stage: () => group, who: () => now, become,
     board(x, y) { const [bx, by] = boardTo(group, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
     seat: () => seatOf(group) * sized,
-    reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0 }); show(); if (extra.size) cloaks(); rig.openHand('l', false); rig.openHand('r', false) },
+    reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0 }); show(); if (extra.size) cloaks(); rig.openHand('l', false); rig.openHand('r', false); rig.tuck(1) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { mood.open = open; mood.dx = dx; mood.dy = dy; mood.size = size; mood.eyes = null; show() },
     mouth(m) { mood.mouth = m; mood.flip = false; show() },
     face(f) {
-      const v = faceFor(now, f); mood.open = v !== 'sleepy'; mood.eyes = v === 'laugh' || v === 'proud' ? 'happy' : v === 'think' || v === 'calm' ? 'half' : null; mood.size = v === 'surprised' ? 1.14 : v === 'oh' && f === 'surprised' ? 1.1 : 1; mood.flip = v === 'sad'
-      mood.mouth = v === 'happy' || v === 'laugh' ? 'mouthOpen' : v === 'sleepy' || v === 'oh' || v === 'surprised' || v === 'think' || v === 'whisper' ? 'mouthChew' : 'mouthSmile'; mood.lift = { surprised: -34, laugh: -12, sad: 4, proud: -10, brave: 8, whisper: -18, happy: -10 }[v as string] ?? 0; mood.tilt = { sad: -0.34, think: 0.2, brave: 0.34, whisper: -0.14 }[v as string] ?? 0; show()
+      const v = faceFor(now, f); mood.open = v !== 'sleepy'; mood.eyes = v === 'laugh' || v === 'proud' ? 'happy' : v === 'think' || v === 'calm' ? 'half' : null; mood.size = v === 'surprised' ? 1.26 : v === 'sad' ? 0.94 : v === 'oh' && f === 'surprised' ? 1.1 : 1; mood.flip = v === 'sad'
+      mood.mouth = v === 'happy' || v === 'laugh' || v === 'surprised' ? 'mouthOpen' : v === 'sleepy' || v === 'oh' || v === 'think' || v === 'whisper' ? 'mouthChew' : 'mouthSmile'; mood.lift = { surprised: -46, laugh: -22, sad: 2, think: -16, proud: -10, brave: 8, whisper: -18, happy: -10 }[v as string] ?? 0; mood.tilt = { sad: 0.5, think: 0.16, brave: -0.34, whisper: 0.14 }[v as string] ?? 0; show()
     },
     turn(v) { mood.turn = v; for (const k of ['l', 'r'] as const) for (const i of [1, 2, 3]) joints[`gill-${k}${i}`].x = rest[`gill-${k}${i}`].x - 22 * v; joints.beanie.x = rest.beanie.x + 8 * v; show() },
     reach(side, x, y, bend = side === 'l' ? -1 : 1) {
@@ -157,6 +159,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     },
     openHand(side, on) { palms[side].visible = on },
     bare(on) { if (now === 'pip') joints.beanie.visible = !on; else { const k = extra.get('crest'); if (k) k.pin.visible = !on && !hatted } },
+    tuck(v) { for (const n of ['cloak', 'wing-low-l', 'wing-low-r', 'coat-l', 'coat-r']) { const e = extra.get(n); if (e) e.pin.scale.y = v } },
     front(n, on) { joints[n].zIndex = on ? 50 : rest[n].z },
     at(to, n, x, y) { const p = onPart(group, n, x, y); return to.toLocal({ x: p[0], y: p[1] }, joints[n]) },
   }

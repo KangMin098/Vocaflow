@@ -21,7 +21,7 @@ export function stance(P: PipRig, n: Stance): Off {
     case 'nope': P.reach('l', 900, 1230, 1); P.reach('r', 1026, 1230, -1); up('l'); up('r'); J('head').rotation = -0.1; P.face('sad'); break
     case 'think': up('r'); P.reach('r', 1060, 972, 1); J('head').rotation = 0.1; P.face('think'); break
     case 'listen': up('r'); P.reach('r', 1330, 800, 1); P.openHand('r', true); J('head').rotation = 0.14; P.turn(0.4); P.face('oh'); break
-    case 'read': up('l'); up('r'); P.reach('l', 760, 1250, -1); P.reach('r', 1166, 1250, 1); P.eyes(true, 0, 12); break
+    case 'read': up('l'); up('r'); P.reach('l', 770, 1268, 1); P.reach('r', 1156, 1268, -1); P.eyes(true, 0, 12); break
     case 'sleepy': J('head').rotation = 0.16; J('head').y += 14; P.face('sleepy'); break
     case 'sit': return sitting(P)
     case 'idle': break
@@ -29,7 +29,7 @@ export function stance(P: PipRig, n: Stance): Off {
   return off
 }
 /** 땅에 앉기: 두 다리를 앞으로 */
-export function sitting(P: PipRig): Off { P.reset(); both((s, d) => { P.joint(`leg-upper-${s}`).rotation = d * 1.3; P.joint(`leg-lower-${s}`).rotation = -d * 0.12; P.reach(s, 963 - d * 150, 1400, s === 'l' ? -1 : 1) }); P.joint('tail').rotation = 0.2; return { x: 0, y: P.seat(), r: 0 } }
+export function sitting(P: PipRig): Off { P.reset(); both((s, d) => { P.joint(`leg-upper-${s}`).rotation = d * 1.3; P.joint(`leg-lower-${s}`).rotation = -d * 0.12; P.reach(s, 963 - d * 150, 1400, s === 'l' ? -1 : 1) }); P.joint('tail').rotation = 0.2; P.tuck(0.56); return { x: 0, y: P.seat(), r: 0 } }
 
 /** 걷기 시트의 열여섯 칸을 관절로. 0~7 걸음 · 8 움츠림 · 9~12 뛰어오름과 내려옴 · 13 · 14 내려앉음 · 15 서기. fast = 달리기 */
 export function step(P: PipRig, cell: number, fast = false): Off {
