@@ -12,7 +12,8 @@ import { track } from '@/lib/analytics/client'
 import { reducedMotion } from '../../PapercutRoot'
 import { moveArt } from '../life/move-art'
 import type { SlotScene } from '../thing/ThingMoment'
-import type { BeastSpec, RideSpec, WearSpec } from '../thing/parts'
+import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from '../thing/parts'
+import { useArrival } from './passage'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
 const P = '/kids/papercut'
@@ -21,7 +22,7 @@ const WEATHER = { atlas: `${P}/weather/weather-atlas.webp`, sky: `${P}/weather/s
 const MARKET = { atlas: `${P}/market/market-atlas.webp`, kitchen: `${P}/market/kitchen-bg.webp`, market: `${P}/market/market-bg.webp`, ...PIP }
 const MACHINE = { atlas: `${P}/machine/machine-atlas.webp`, bg: `${P}/machine/machine-bg.webp`, ...PIP }
 const ANIMAL = { atlas: `${P}/animals/animals-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, ...PIP }
-const BODY = { atlas: `${P}/body/body-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, butterfly: `${P}/prop-butterfly.webp` }
+const BODY = { atlas: `${P}/body/body-atlas.webp`, sky: WEATHER.sky, field: WEATHER.field, butterfly: `${P}/prop-butterfly.webp`, footprint: `${P}/prop-footprint.webp` }
 const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.webp`, pip: BODY.atlas }
 const FEEL = { pip: BODY.atlas, things: COLOR.atlas, sky: WEATHER.sky, field: WEATHER.field }, SIZE = { pip: BODY.atlas, things: COLOR.atlas, bg: COLOR.bg }
 const FOOD = { pip: BODY.atlas, food: `${P}/home/food-atlas.webp`, kitchen: MARKET.kitchen }, HOME = { pip: BODY.atlas, home: `${P}/home/home-atlas.webp`, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
@@ -57,11 +58,12 @@ export function slotScene(s: Slot): SlotScene | null {
   if (s.template === 'beast') return { template: 'beast', assets: BEAST, spec: s.spec as BeastSpec }
   if (s.template === 'wear') return { template: 'wear', assets: WEAR, spec: s.spec as WearSpec }
   if (s.template === 'snack') return { template: 'snack', assets: SNACK }
+  if (s.template === 'puppet') return { template: 'puppet', assets: PLACE, spec: s.spec as PuppetSpec }
   return s.template === 'place' ? { template: 'place', assets: PLACE } : null
 }
 /** 그 틀이 받는 무대 그림. 부품 시트는 낱말 그림이 대신하므로 받지 않는다 */
 const SLOT_ART: Readonly<Record<Slot['template'], string[]>> = {
-  ride: [RIDE.pip, RIDE.home, RIDE.sky, RIDE.field], beast: [BEAST.pip, BEAST.home, BEAST.sky, BEAST.field], wear: [WEAR.pip, WEAR.room], snack: [SNACK.pip, SNACK.kitchen], place: Object.values(PLACE), item: [MACHINE.atlas, MACHINE.bg, ...Object.values(PIP)],
+  ride: [RIDE.pip, RIDE.home, RIDE.sky, RIDE.field], beast: [BEAST.pip, BEAST.home, BEAST.sky, BEAST.field], wear: [WEAR.pip, WEAR.room], snack: [SNACK.pip, SNACK.kitchen], place: Object.values(PLACE), puppet: Object.values(PLACE), item: [MACHINE.atlas, MACHINE.bg, ...Object.values(PIP)],
 }
 
 type Art = Readonly<Record<string, string>>
@@ -74,7 +76,7 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   if (s.scene === 'slot') return { code: s.template === 'item' ? 'machine' : 'thing', images: [...SLOT_ART[s.template], s.picture.src] }
   if (s.scene === 'weather') return { code: 'weather', images: [WEATHER.atlas, WEATHER.sky, WEATHER.field, ...(s.word === 'snow' ? [WEATHER.snowField] : []), ...pip, ...(['rain', 'snow', 'wind'].includes(s.word) ? [] : pic(s.word))] }
   if (s.scene === 'animal') return { code: 'animals', images: [ANIMAL.atlas, ANIMAL.sky, ANIMAL.field, ...pip, ...pic(s.word)] }
-  if (s.scene === 'body') return { code: 'body', images: [BODY.atlas, BODY.sky, BODY.field, ...(s.word === 'eye' ? [BODY.butterfly] : []), ...(s.word === 'ear' ? pic('mouse') : [])] }
+  if (s.scene === 'body') return { code: 'body', images: [BODY.atlas, BODY.sky, BODY.field, ...(s.word === 'eye' || s.word === 'head' ? [BODY.butterfly] : s.word === 'foot' ? [BODY.footprint] : []), ...(s.word === 'ear' ? pic('mouse') : [])] }
   if (s.scene === 'color') return { code: 'color', images: Object.values(COLOR) }
   if (s.scene === 'feel') return { code: 'state', images: Object.values(FEEL) }
   if (s.scene === 'size') return { code: 'state', images: Object.values(SIZE) }
@@ -176,6 +178,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     timers.current.push(setTimeout(() => { if (shown.current) return; if (warm.current === index) timers.current.push(setTimeout(giveUp, SCENE_GRACE_MS)); else giveUp() }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
   }), [note, plan, quiet, settle])
   const skip = useCallback((index: number) => { setNow(n => (n && !n.live && n.index === index ? null : n)); if (plan.has(index)) note(index, quiet ? 'story' : 'wrong') }, [note, plan, quiet])
+  // 새 섬의 첫 수업이면 그 앞에 섬이 열리는 장면(day/passage.tsx)
+  const arrival = useArrival(course, enabled, activityIndex, quiet)
   // 앱 틀 안의 fixed 는 화면이 아니라 그 틀에 붙을 수 있다(아이가 화면을 밀면 어긋난다). 보이는 화면에 맞춰 놓는다
   const frame = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -230,5 +234,5 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       </div>
     </div>
   ) : null
-  return { show, skip, clear, layer }
+  return { show, skip, clear, layer: <>{arrival}{layer}</> }
 }

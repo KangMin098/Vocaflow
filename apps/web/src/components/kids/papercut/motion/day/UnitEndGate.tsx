@@ -10,8 +10,9 @@ import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { reducedMotion } from '../../PapercutRoot'
 import { releaseHold } from '../../game-art/hold'
 import type { FlagInput } from '../world/island-scene'
-import { SYMBOLS, hasSymbol, pieceNumber, type SymbolIsland } from '../symbol/plan'
+import { PIECES, SYMBOLS, hasSymbol, pieceNumber, type SymbolIsland } from '../symbol/plan'
 import { friendArt, friendOf } from '../rig/friend-rig'
+import { ARRIVAL_WAIT_MS, loadPassage, MELT_MS, passageImages, passagesAfter, PassageRun } from './passage'
 import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
 
 const P = '/kids/papercut'
@@ -35,6 +36,9 @@ const SAY_LIMIT_MS = 5000
 /** 다 본 뒤 잠깐 머무는 시간 */
 const REST_MS = 700
 
+/** 서른째 조각이면 그 섬을 다 마친 것이다 */
+const islandDone = (symbol: { n: number } | null) => symbol?.n === PIECES
+
 async function plan(course: KidsCourse) {
   const [table, art] = await loadPlan()
   const place = unitPlace(course.unitId ?? '', table.CURRICULUM_UNITS)
@@ -48,6 +52,7 @@ export function prefetchUnitEnd(course: KidsCourse): void {
   void Promise.all([plan(course), import('pixi.js')]).then(([p]) => {
     if (!p) return
     void (p.symbol ? loadSymbol() : loadFlag()).catch(() => undefined)
+    if (islandDone(p.symbol)) { void loadPassage().catch(() => undefined); for (const src of passageImages(passagesAfter(p.place.islandNo))) { const img = new Image(); img.src = src } }
     for (const src of p.symbol ? [...Object.values(symbolAssets(p.symbol.island)).map(a => (typeof a === 'string' ? a : a.atlas)), ...(p.said ? [p.said.picture] : [])] : [SEA.bg, ...SEA.waves, ...SEA.clouds, SEA.boat, SEA.pipSheet, SEA.pipSit, SEA.pipCheer, ...FLAGS, islandArt(p.place.islandNo), ...(p.said ? [p.said.picture] : [])]) { const img = new Image(); img.src = src }
   }).catch(() => undefined)
 }
@@ -58,7 +63,7 @@ export function UnitEndGate({ course, enabled, short = false, children }: { cour
   const { play } = useKidsAudio(4000)
   const frame = useRef<HTMLDivElement>(null)
   const ready = useRef(false), rest = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const finish = useCallback(() => setState('done'), [])
+  const finish = useCallback(() => setState('done'), []), [sailing, setSailing] = useState(false), [behind, setBehind] = useState(false), [sunk, setSunk] = useState(false), afloat = useRef(false)
   const waiting = state !== 'done'
   useEffect(() => {
     if (state !== 'ask') return
@@ -78,21 +83,26 @@ export function UnitEndGate({ course, enabled, short = false, children }: { cour
     return () => { clearTimeout(late); if (rest.current) clearTimeout(rest.current) }
   }, [finish, waiting])
   if (state === 'done') return <>{children}</>
+  const passage = state !== 'ask' && islandDone(state.symbol)
   const line = state === 'ask' ? undefined : state.line
   const show = {
     line: line && { text: line.text, play: () => new Promise<void>(res => { setTimeout(res, SAY_LIMIT_MS); void play(line.audio, { rate: 1, onEnd: () => res() }) }) },
     onReady: () => {
       // 앞 종이 장면(마지막 활동 · 한 번 더)은 떠날 때 붙잡기로 최고 층에 남는다. 이 틀은 종이 장면이 아니라 그것을 걷지 않아 붙잡기 상한(약 3.8초) 동안
       // 깃발(약 4.8초)이 가려졌다(26차 /dev/play-day). 깃발이 그려질 준비가 되면 걷는다 — 그 전까지는 붙잡은 앞 장면이 빈 바탕을 가린다.
-      ready.current = true; releaseHold(frame.current)
+      ready.current = true; releaseHold(frame.current); setTimeout(() => setBehind(true), 900) // 상징물이 돌기 시작한 뒤 한가할 때 바다를 세운다
     },
-    onEnd: () => { rest.current = setTimeout(finish, REST_MS) },
+    onEnd: () => { rest.current = setTimeout(passage ? () => { setSailing(true); setTimeout(() => setSunk(true), MELT_MS + 60); rest.current = setTimeout(() => { if (!afloat.current) finish() }, ARRIVAL_WAIT_MS) } : finish, REST_MS) },
   }
   return (
     <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
-      {state !== 'ask' && (state.symbol
+      {/* 섬을 다 마친 날: 다 지은 상징물이 옅어지며 바다가 드러난다. 떠나는 장면은 그 뒤에 미리 서 있다 */}
+      {passage && behind && <PassageRun steps={passagesAfter(state.flag.islandNo)} go={sailing} length={short ? 'short' : 'full'} reduced={state.reduced} onReady={() => { afloat.current = true }} onEnd={finish} />}
+      <div aria-hidden={sailing || undefined} style={{ position: 'absolute', inset: 0, zIndex: 9, opacity: sailing ? 0 : 1, transition: state !== 'ask' && state.reduced ? 'none' : `opacity ${MELT_MS}ms ease`, pointerEvents: sailing ? 'none' : 'auto' }}>
+      {state !== 'ask' && !sunk && (state.symbol
         ? <SymbolGrow assets={symbolAssets(state.symbol.island)} island={state.symbol.island} n={state.symbol.n} picture={state.flag.picture} length={state.length} reduced={state.reduced} {...show} />
         : <UnitFlag assets={SEA} island={islandArt(state.flag.islandNo)} flag={state.flag} length={state.length} reduced={state.reduced} {...show} />)}
+      </div>
     </div>
   )
 }

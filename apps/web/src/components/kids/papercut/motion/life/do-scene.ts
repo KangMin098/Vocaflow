@@ -31,7 +31,7 @@ function runAct(ctx: SceneContext, d: Desk, cut: Cut, homeSheet: Parameters<type
   for (const [i, c] of (['crownA', 'pine', 'crownB', 'crownA'] as const).entries()) {
     const box = new PIXI.Container(), stem = tree('trunk', 0.5, 1), top = tree(c, 0.5, 1), k = c === 'pine' ? 0.5 : 0.9; stem.scale.y *= k; top.y = c === 'pine' ? -84 : -300 * k + 116; box.addChild(stem, top); box.scale.set(0.74); box.y = GROUND - 46; far.addChild(box); passing.push({ s: box, at: 940 + i * 600, layer: 1 })
   }
-  for (let i = 0; i < 5; i++) { const s = cut('bush', 0.5, 1); s.y = GROUND + 92; s.scale.set(s.scale.x * 1.2); near.addChild(s); passing.push({ s, at: 200 + i * 480, layer: 1.5 }) }
+  for (let i = 0; i < 5; i++) { const s = cut('bush', 0.5, 1); s.y = GROUND + 146; s.scale.set(s.scale.x * 1.2); near.addChild(s); passing.push({ s, at: 200 + i * 480, layer: 1.5 }) }
   // 뒤로 흐르는 바람 줄: 걷는 것이 아니라 달리는 것으로 보이게
   const wind = new PIXI.Graphics(); d.world.addChild(far, wind, own, d.pip.view, near)
   let go = 0, way = 0, step = 0, last = 0, puff = 0
@@ -41,8 +41,8 @@ function runAct(ctx: SceneContext, d: Desk, cut: Cut, homeSheet: Parameters<type
       if (!d.still) { way += dt * 820 * go; step += dt * 15 * go }
       for (const q of passing) { const x = ((((q.at - way * q.layer) + 600) % SPAN) + SPAN) % SPAN - 600; q.s.x = x }
       const s = d.still ? 0.9 : Math.sin(step), up = d.still ? 0.6 : Math.abs(Math.cos(step)), P = d.pip, J = (n: string) => P.joint(n)
-      P.view.position.set(X, GROUND - 26 * up * go); P.view.rotation = 0.2 * go; own.position.set(X, GROUND + 2); own.scale.set(1 - 0.2 * up * go)
-      wind.clear(); if (go > 0.3) for (let i = 0; i < 6; i++) { const k = d.still ? 0.3 : (t * 1.9 + i * 0.37) % 1, y = GROUND - 330 + i * 56, x = X - 130 - 260 * k - (i % 3) * 36; wind.moveTo(x, y).lineTo(x - 90 - (i % 2) * 50, y).stroke({ width: 7, color: 0xffffff, alpha: 0.85 * arc(k) * go, cap: 'round' }) }
+      P.view.position.set(X, GROUND - 26 * up * go); P.view.rotation = 0.25 * go; own.position.set(X, GROUND + 2); own.scale.set(1 - 0.2 * up * go)
+      wind.clear(); if (go > 0.3) for (let i = 0; i < 6; i++) { const k = d.still ? 0.3 : (t * 1.9 + i * 0.37) % 1, y = GROUND - 330 + i * 56, x = X - 130 - 260 * k - (i % 3) * 36; wind.moveTo(x, y).lineTo(x - 90 - (i % 2) * 50, y).stroke({ width: 9, color: 0xffffff, alpha: 0.6 * arc(k) * go, cap: 'round' }) }
       if (go > 0) { // 옆으로 달리는 종이 인형: 두 다리가 앞뒤로 크게 벌어지고 팔은 굽혀 반대로 흔든다
         J('leg-upper-l').rotation = 1.05 * s * go; J('leg-upper-r').rotation = -1.05 * s * go
         J('leg-lower-l').rotation = (0.25 + 0.75 * Math.max(0, s)) * go; J('leg-lower-r').rotation = (0.25 + 0.75 * Math.max(0, -s)) * go
@@ -51,7 +51,7 @@ function runAct(ctx: SceneContext, d: Desk, cut: Cut, homeSheet: Parameters<type
         J('head').rotation = -0.14 * go + 0.03 * s; J('tail').rotation = -0.25 * go + 0.12 * s * go
         for (const [i, n] of ['1', '2', '3'].entries()) { J(`gill-l${n}`).rotation = (0.12 + 0.05 * Math.sin(step * 2 + i)) * go; J(`gill-r${n}`).rotation = (0.2 + 0.05 * Math.sin(step * 2 + i)) * go }
         if (go > 0.6) P.mouth('mouthOpen')
-        const n = Math.floor(step / Math.PI); if (!d.still && go > 0.5 && n !== puff) { puff = n; for (let i = 0; i < 6; i++) { const b = bits('dust'); b.scale.set(b.scale.x * (0.6 + 0.7 * d.rnd())); d.toss(b, X - 60 - 60 * d.rnd(), GROUND - 4 - 18 * d.rnd(), -260 - 120 * d.rnd(), -60 - 50 * d.rnd(), 80, 0.6) } }
+        const n = Math.floor(step / Math.PI); if (!d.still && go > 0.5 && n !== puff) { puff = n; for (let i = 0; i < 6; i++) { const b = bits('dust'); b.scale.set(b.scale.x * (0.7 + 0.8 * d.rnd())); d.toss(b, X - 60 - 60 * d.rnd(), GROUND - 4 - 18 * d.rnd(), -260 - 120 * d.rnd(), -60 - 50 * d.rnd(), 80, 0.6) } }
       }
     },
     perform(move, _n, instant) { if (move === 'pip.run') d.over(instant, 0.6, k => { go = k }, EASE.inOut) },

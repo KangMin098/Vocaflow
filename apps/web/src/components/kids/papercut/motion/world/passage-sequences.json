@@ -1,0 +1,39 @@
+{
+  "leave": { "seq": "leave", "ms": 5400, "skippable": true, "steps": [
+    { "at": 200, "part": "pip", "move": "wave", "sound": "chirp" },
+    { "at": 1450, "part": "boat", "move": "cast", "sound": "water" },
+    { "at": 3150, "part": "clouds", "move": "breathe", "sound": "paper-swish" },
+    { "at": 3560, "part": "pip", "move": "point", "sound": "lift" } ] },
+  "leave-short": { "seq": "leave-short", "ms": 1500, "skippable": true, "steps": [
+    { "at": 0, "part": "boat", "move": "cast", "sound": "water" },
+    { "at": 700, "part": "pip", "move": "point" } ] },
+  "arrive": { "seq": "arrive", "ms": 5600, "skippable": true, "steps": [
+    { "at": 0, "part": "boat", "move": "near", "sound": "water" },
+    { "at": 1350, "part": "clouds", "move": "gather" },
+    { "at": 1720, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 2150, "part": "isle", "move": "rise", "sound": "grow" },
+    { "at": 2820, "part": "isle", "move": "land", "sound": "drop" },
+    { "at": 3350, "part": "pip", "move": "cheer", "sound": "finish" } ] },
+  "arrive-short": { "seq": "arrive-short", "ms": 1300, "skippable": true, "steps": [
+    { "at": 0, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 120, "part": "isle", "move": "rise" },
+    { "at": 480, "part": "isle", "move": "land" },
+    { "at": 700, "part": "pip", "move": "cheer" } ] },
+  "sea": { "seq": "sea", "ms": 6000, "skippable": true, "steps": [
+    { "at": 0, "part": "clouds", "move": "gather" },
+    { "at": 0, "part": "boat", "move": "near", "sound": "water" },
+    { "at": 380, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 800, "part": "isle", "move": "rise", "sound": "grow" },
+    { "at": 1450, "part": "isle", "move": "land", "sound": "drop" },
+    { "at": 1700, "part": "light", "move": "dusk" },
+    { "at": 2550, "part": "light", "move": "on", "sound": "chime" },
+    { "at": 3050, "part": "light", "move": "sweep", "sound": "paper-swish" },
+    { "at": 4900, "part": "pip", "move": "cheer", "sound": "finish" } ] },
+  "sea-short": { "seq": "sea-short", "ms": 1900, "skippable": true, "steps": [
+    { "at": 0, "part": "clouds", "move": "part", "sound": "swish" },
+    { "at": 60, "part": "isle", "move": "rise" },
+    { "at": 200, "part": "light", "move": "dusk" },
+    { "at": 520, "part": "light", "move": "on" },
+    { "at": 700, "part": "light", "move": "sweep", "sound": "chime" },
+    { "at": 1300, "part": "pip", "move": "cheer" } ] }
+}
