@@ -49,3 +49,15 @@
 8. 남은 것: 섬 3 나머지 빈 칸(195−61) · 섬 6 낱말 · 섬 2 이야기 쪽 그림 · 섬 1 옛 쪽.
 9. 막힌 것: 없음(확장 끊김은 Codex 로 우회).
 10. 지시 18:40: 검토 표 등록은 register-reviewed 규칙(서로 다른 두 모델 판정 영수증)을 따른다.
+
+### D1 기록 (2026-12-27 19:20)
+1. 18:20 이후 시트: 섬 6 낱말 시트 12장 + 다시 그림 3장 + 섬 3 다시 그림 1장 = 16장 (Codex CLI) 을 만들어 커밋했다 — 게시판에 적지 않아 안 보였을 뿐.
+2. 섬 6 낱말 그림 106/106 완료(`media/story-island/pics/`) · 판정 Opus 96/106=91% 통과, 탈락 10 은 다시 그려 눈 확인.
+3. 섬 3: 62낱말 그림 · 검토 표 묶음 r58 = 60낱말(Opus+Sonnet 두 모델 통과) · believe·money 는 두 번째 탈락이라 PLAY_LATER.
+4. 커밋: eeef2bd366 · b671b99668 · 29ba570727 · 18dde62b3a · 95a41578dd · a095ce5684
+5. 도구: Codex CLI gpt-6.3-astra(`words-isl6/run-sheet.sh`) · 시트 1장 약 1분 · ChatGPT 웹은 확장 끊김으로 못 씀(재시도 실패 뒤 전환).
+6. 섬 6 은 106 전부 이 세션이 냈다 — D3 이 이을 나머지 없음.
+7. 섬 3 남은 빈 칸은 D3(words-isl3b) 몫 — 이 세션은 더 안 그림.
+8. 이제: 섬 2 유닛 맞춤 이야기 16편(first-picnic · everyday-review · animal-homes · garden-trip · outside-review · look-listen · night-day · snack-party · together-review · color-room · count-picnic · family-trip · animal-sounds · opposite-play · island-review · colors-race-01) 쪽 그림 — 첫 쪽 기준으로 인물·무대·빛을 맞춰 한 편씩.
+9. 그다음 섬 3 이야기 · 섬 1 옛 쪽.
+10. 막힌 것: 없음.
