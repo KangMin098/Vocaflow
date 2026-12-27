@@ -1,0 +1,1742 @@
+{
+ "items": [
+  {
+   "bookId": "7a79ffcf-49e9-4e6c-9594-fb85cdf61432",
+   "title": "My Vocabulary Book",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "My eye."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Animal hoof."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "My dress."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My father's torch."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "My soda bottle."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "My mother's oven."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "My school flag."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Our granary."
+    }
+   ],
+   "playWordsInBook": [
+    "animal",
+    "dress",
+    "eye",
+    "father",
+    "mother",
+    "school"
+   ],
+   "storyWordsInBook": [
+    "animal",
+    "bottle",
+    "dress",
+    "eye",
+    "flag",
+    "oven",
+    "school"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bottle",
+     "page": 5
+    },
+    {
+     "word": "dress",
+     "page": 3
+    },
+    {
+     "word": "eye",
+     "page": 1
+    },
+    {
+     "word": "flag",
+     "page": 7
+    },
+    {
+     "word": "oven",
+     "page": 6
+    },
+    {
+     "word": "school",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "8178ca5c-26f6-441c-a3ec-020074a7d2e1",
+   "title": "Can you see them?",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Can you see the ant?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Can you see the snail?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Can you see the mouse?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Can you see the bird?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Can you see the lizard?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Can you see the cat?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Can you see the hen?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Can you see the dog?"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Can you see the pig?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Can you see the goat?"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Can you see them all?"
+    }
+   ],
+   "playWordsInBook": [
+    "all",
+    "bird",
+    "can",
+    "cat",
+    "dog",
+    "see",
+    "the",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "all",
+    "ant",
+    "bird",
+    "can",
+    "cat",
+    "dog",
+    "goat",
+    "hen",
+    "lizard",
+    "mouse",
+    "pig",
+    "see",
+    "snail",
+    "the",
+    "them",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 11
+    },
+    {
+     "word": "lizard",
+     "page": 5
+    },
+    {
+     "word": "snail",
+     "page": 2
+    },
+    {
+     "word": "them",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "bookId": "8c6d750d-c9cf-4b89-94fb-34bf1821d68e",
+   "title": "Fruits",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Fruits, fruits, fruits."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Fruit is sweet to eat."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "People eat different types of fruits."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "One may eat mangoes, another may eat pineapples."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "We also enjoy oranges."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Children enjoy apples."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Birds enjoy corn."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Oh fruits are good for health. People, animals and birds like fruits so much."
+    }
+   ],
+   "playWordsInBook": [
+    "also",
+    "and",
+    "animal",
+    "another",
+    "are",
+    "bird",
+    "children",
+    "different",
+    "eat",
+    "enjoy",
+    "for",
+    "good",
+    "i",
+    "is",
+    "like",
+    "much",
+    "of",
+    "oh",
+    "one",
+    "orange",
+    "people",
+    "so",
+    "to",
+    "type",
+    "we"
+   ],
+   "storyWordsInBook": [
+    "also",
+    "and",
+    "animals",
+    "another",
+    "apples",
+    "birds",
+    "corn",
+    "different",
+    "eat",
+    "enjoy",
+    "for",
+    "fruit",
+    "fruits",
+    "good",
+    "like",
+    "mangoes",
+    "may",
+    "much",
+    "of",
+    "oh",
+    "one",
+    "oranges",
+    "people",
+    "so",
+    "sweet",
+    "to",
+    "types",
+    "we"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "also",
+     "page": 5
+    },
+    {
+     "word": "animals",
+     "page": 8
+    },
+    {
+     "word": "another",
+     "page": 4
+    },
+    {
+     "word": "apples",
+     "page": 6
+    },
+    {
+     "word": "birds",
+     "page": 7
+    },
+    {
+     "word": "corn",
+     "page": 7
+    },
+    {
+     "word": "eat",
+     "page": 2
+    },
+    {
+     "word": "enjoy",
+     "page": 5
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "fruit",
+     "page": 1
+    },
+    {
+     "word": "fruits",
+     "page": 1
+    },
+    {
+     "word": "good",
+     "page": 8
+    },
+    {
+     "word": "like",
+     "page": 8
+    },
+    {
+     "word": "mangoes",
+     "page": 4
+    },
+    {
+     "word": "may",
+     "page": 4
+    },
+    {
+     "word": "much",
+     "page": 8
+    },
+    {
+     "word": "of",
+     "page": 3
+    },
+    {
+     "word": "oh",
+     "page": 8
+    },
+    {
+     "word": "oranges",
+     "page": 5
+    },
+    {
+     "word": "people",
+     "page": 3
+    },
+    {
+     "word": "so",
+     "page": 8
+    },
+    {
+     "word": "sweet",
+     "page": 2
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "types",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "95a814fd-e791-434a-803c-2693c3561684",
+   "title": "We Have Fun",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "We have fun while we are going to our school."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "We have fun while we are cleaning our classroom."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "We have fun while we are learning our lessons."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "We have fun while we are playing in the playground."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "We have fun while we are learning our lessons, we enjoy ourselves at school."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "We have fun while we are on our way back home."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": ""
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "We enjoy ourselves at home."
+    }
+   ],
+   "playWordsInBook": [
+    "are",
+    "at",
+    "back",
+    "enjoy",
+    "fun",
+    "going",
+    "have",
+    "home",
+    "in",
+    "learning",
+    "on",
+    "school",
+    "the",
+    "to",
+    "way",
+    "we",
+    "while"
+   ],
+   "storyWordsInBook": [
+    "at",
+    "back",
+    "classroom",
+    "enjoy",
+    "fun",
+    "going",
+    "have",
+    "home",
+    "in",
+    "lessons",
+    "on",
+    "school",
+    "the",
+    "to",
+    "way",
+    "we",
+    "while"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "back",
+     "page": 6
+    },
+    {
+     "word": "classroom",
+     "page": 2
+    },
+    {
+     "word": "enjoy",
+     "page": 5
+    },
+    {
+     "word": "fun",
+     "page": 1
+    },
+    {
+     "word": "going",
+     "page": 1
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "home",
+     "page": 6
+    },
+    {
+     "word": "in",
+     "page": 4
+    },
+    {
+     "word": "lessons",
+     "page": 3
+    },
+    {
+     "word": "on",
+     "page": 6
+    },
+    {
+     "word": "school",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "way",
+     "page": 6
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "while",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "967a834a-01d8-4cff-9514-86f30837df5e",
+   "title": "The Big Juicy Apple",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 9,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Tiny shoot begins to show, A tiny plant begins to grow."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Reaching higher towards the sun, Reaching higher until it's done."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Now it's a big tree, leafy and green, Spreading it's branches so it can be seen."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The branches are strong now, sturdy and steady, The tree needs some fruit now. The branches are ready."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The apples are picked by my fumbling hands, And put into big baskets to eat or make jams."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The apples are picked by my fumbling hands, And put into big baskets to eat or make jams."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "This juicy, red apple looks delicious and fresh, Inside of the skin is bright yellow flesh."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Just one bite to taste it, sweet, juicy, cool, That one little taste is making me drool!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "My apple is finished. I ate it so fast, I must get another, and it won't be my last!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "another",
+    "are",
+    "be",
+    "big",
+    "by",
+    "can",
+    "done",
+    "eat",
+    "get",
+    "green",
+    "hand",
+    "i",
+    "inside",
+    "into",
+    "is",
+    "it",
+    "just",
+    "last",
+    "little",
+    "look",
+    "make",
+    "making",
+    "must",
+    "need",
+    "now",
+    "of",
+    "one",
+    "or",
+    "put",
+    "ready",
+    "red",
+    "seen",
+    "show",
+    "so",
+    "some",
+    "strong",
+    "sun",
+    "that",
+    "the",
+    "this",
+    "to",
+    "tree",
+    "until",
+    "yellow"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "another",
+    "apple",
+    "apples",
+    "baskets",
+    "be",
+    "begins",
+    "big",
+    "bite",
+    "branches",
+    "bright",
+    "by",
+    "can",
+    "cool",
+    "delicious",
+    "eat",
+    "fast",
+    "fresh",
+    "fruit",
+    "get",
+    "green",
+    "grow",
+    "hands",
+    "higher",
+    "i",
+    "inside",
+    "into",
+    "it",
+    "jams",
+    "juicy",
+    "just",
+    "last",
+    "little",
+    "looks",
+    "make",
+    "me",
+    "must",
+    "needs",
+    "now",
+    "of",
+    "one",
+    "or",
+    "plant",
+    "put",
+    "ready",
+    "red",
+    "show",
+    "skin",
+    "so",
+    "some",
+    "strong",
+    "sun",
+    "sweet",
+    "taste",
+    "that",
+    "the",
+    "this",
+    "tiny",
+    "to",
+    "towards",
+    "tree",
+    "until",
+    "won't",
+    "yellow"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "another",
+     "page": 9
+    },
+    {
+     "word": "apple",
+     "page": 5
+    },
+    {
+     "word": "apples",
+     "page": 5
+    },
+    {
+     "word": "baskets",
+     "page": 5
+    },
+    {
+     "word": "be",
+     "page": 3
+    },
+    {
+     "word": "begins",
+     "page": 1
+    },
+    {
+     "word": "bite",
+     "page": 8
+    },
+    {
+     "word": "branches",
+     "page": 3
+    },
+    {
+     "word": "bright",
+     "page": 7
+    },
+    {
+     "word": "by",
+     "page": 5
+    },
+    {
+     "word": "cool",
+     "page": 8
+    },
+    {
+     "word": "delicious",
+     "page": 7
+    },
+    {
+     "word": "eat",
+     "page": 5
+    },
+    {
+     "word": "fast",
+     "page": 9
+    },
+    {
+     "word": "fresh",
+     "page": 7
+    },
+    {
+     "word": "fruit",
+     "page": 4
+    },
+    {
+     "word": "get",
+     "page": 9
+    },
+    {
+     "word": "grow",
+     "page": 1
+    },
+    {
+     "word": "hands",
+     "page": 5
+    },
+    {
+     "word": "higher",
+     "page": 2
+    },
+    {
+     "word": "inside",
+     "page": 7
+    },
+    {
+     "word": "into",
+     "page": 5
+    },
+    {
+     "word": "jams",
+     "page": 5
+    },
+    {
+     "word": "juicy",
+     "page": 7
+    },
+    {
+     "word": "just",
+     "page": 8
+    },
+    {
+     "word": "last",
+     "page": 9
+    },
+    {
+     "word": "little",
+     "page": 8
+    },
+    {
+     "word": "looks",
+     "page": 7
+    },
+    {
+     "word": "make",
+     "page": 5
+    },
+    {
+     "word": "me",
+     "page": 8
+    },
+    {
+     "word": "must",
+     "page": 9
+    },
+    {
+     "word": "needs",
+     "page": 4
+    },
+    {
+     "word": "now",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 7
+    },
+    {
+     "word": "plant",
+     "page": 1
+    },
+    {
+     "word": "put",
+     "page": 5
+    },
+    {
+     "word": "ready",
+     "page": 4
+    },
+    {
+     "word": "show",
+     "page": 1
+    },
+    {
+     "word": "skin",
+     "page": 7
+    },
+    {
+     "word": "so",
+     "page": 3
+    },
+    {
+     "word": "some",
+     "page": 4
+    },
+    {
+     "word": "strong",
+     "page": 4
+    },
+    {
+     "word": "sun",
+     "page": 2
+    },
+    {
+     "word": "sweet",
+     "page": 8
+    },
+    {
+     "word": "taste",
+     "page": 8
+    },
+    {
+     "word": "that",
+     "page": 8
+    },
+    {
+     "word": "this",
+     "page": 7
+    },
+    {
+     "word": "tiny",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "towards",
+     "page": 2
+    },
+    {
+     "word": "tree",
+     "page": 3
+    },
+    {
+     "word": "until",
+     "page": 2
+    },
+    {
+     "word": "won't",
+     "page": 9
+    }
+   ]
+  },
+  {
+   "bookId": "9d091cab-b07c-4b25-bda5-25271c079df0",
+   "title": "The Moon and the Cap",
+   "slate": {
+    "at": "2026-12-16T21:23:09.195Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217-c",
+    "excluded": "rebalance_20261217",
+    "stem_loop": null
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "All of us went to the Dasara fair."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Papa bought Chintu fancy glasses. Mother bought me a bright blue cap. The baby got sugar candy."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "On the way home, a very strong wind came. It blew my cap away."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My cap got stuck on a branch of the old Pipal tree."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "I cried a lot. And I did not eat my dinner."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Later that night, the moon came up. It looked at my cap on the old Pipal tree."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "It tried on my cap. The moon smiled happily. I had to smile too."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "After school the next day, my mother gave me a shiny new red cap. \"The moon sent it,\" she said."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "That night, both the moon and I wore our caps and smiled. We were happy."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Do you think the sun needs a hat?"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Guess which cap I am wearing today!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "all",
+    "am",
+    "and",
+    "at",
+    "away",
+    "baby",
+    "blue",
+    "both",
+    "came",
+    "day",
+    "did",
+    "dinner",
+    "do",
+    "eat",
+    "gave",
+    "glass",
+    "guess",
+    "had",
+    "happily",
+    "happy",
+    "hat",
+    "home",
+    "i",
+    "it",
+    "later",
+    "lot",
+    "moon",
+    "mother",
+    "need",
+    "new",
+    "next",
+    "night",
+    "not",
+    "of",
+    "old",
+    "on",
+    "red",
+    "said",
+    "school",
+    "she",
+    "strong",
+    "sun",
+    "that",
+    "the",
+    "think",
+    "to",
+    "today",
+    "too",
+    "tree",
+    "up",
+    "very",
+    "way",
+    "we",
+    "went",
+    "were",
+    "which",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "all",
+    "and",
+    "at",
+    "away",
+    "baby",
+    "blue",
+    "both",
+    "branch",
+    "bright",
+    "candy",
+    "cap",
+    "caps",
+    "day",
+    "dinner",
+    "do",
+    "eat",
+    "fair",
+    "glasses",
+    "guess",
+    "happily",
+    "happy",
+    "hat",
+    "home",
+    "i",
+    "it",
+    "later",
+    "lot",
+    "me",
+    "moon",
+    "mother",
+    "needs",
+    "new",
+    "next",
+    "night",
+    "not",
+    "of",
+    "old",
+    "on",
+    "papa",
+    "red",
+    "school",
+    "she",
+    "shiny",
+    "smile",
+    "strong",
+    "sugar",
+    "sun",
+    "that",
+    "the",
+    "think",
+    "to",
+    "today",
+    "too",
+    "tree",
+    "up",
+    "us",
+    "very",
+    "way",
+    "we",
+    "which",
+    "wind",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 8
+    },
+    {
+     "word": "all",
+     "page": 1
+    },
+    {
+     "word": "at",
+     "page": 6
+    },
+    {
+     "word": "away",
+     "page": 3
+    },
+    {
+     "word": "baby",
+     "page": 2
+    },
+    {
+     "word": "both",
+     "page": 9
+    },
+    {
+     "word": "branch",
+     "page": 4
+    },
+    {
+     "word": "bright",
+     "page": 2
+    },
+    {
+     "word": "candy",
+     "page": 2
+    },
+    {
+     "word": "cap",
+     "page": 2
+    },
+    {
+     "word": "caps",
+     "page": 9
+    },
+    {
+     "word": "day",
+     "page": 8
+    },
+    {
+     "word": "dinner",
+     "page": 5
+    },
+    {
+     "word": "do",
+     "page": 10
+    },
+    {
+     "word": "eat",
+     "page": 5
+    },
+    {
+     "word": "fair",
+     "page": 1
+    },
+    {
+     "word": "glasses",
+     "page": 2
+    },
+    {
+     "word": "guess",
+     "page": 11
+    },
+    {
+     "word": "happily",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 9
+    },
+    {
+     "word": "hat",
+     "page": 10
+    },
+    {
+     "word": "home",
+     "page": 3
+    },
+    {
+     "word": "later",
+     "page": 6
+    },
+    {
+     "word": "lot",
+     "page": 5
+    },
+    {
+     "word": "me",
+     "page": 2
+    },
+    {
+     "word": "moon",
+     "page": 6
+    },
+    {
+     "word": "mother",
+     "page": 2
+    },
+    {
+     "word": "needs",
+     "page": 10
+    },
+    {
+     "word": "new",
+     "page": 8
+    },
+    {
+     "word": "night",
+     "page": 6
+    },
+    {
+     "word": "not",
+     "page": 5
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "old",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "papa",
+     "page": 2
+    },
+    {
+     "word": "school",
+     "page": 8
+    },
+    {
+     "word": "she",
+     "page": 8
+    },
+    {
+     "word": "shiny",
+     "page": 8
+    },
+    {
+     "word": "smile",
+     "page": 7
+    },
+    {
+     "word": "strong",
+     "page": 3
+    },
+    {
+     "word": "sugar",
+     "page": 2
+    },
+    {
+     "word": "sun",
+     "page": 10
+    },
+    {
+     "word": "that",
+     "page": 6
+    },
+    {
+     "word": "think",
+     "page": 10
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "today",
+     "page": 11
+    },
+    {
+     "word": "too",
+     "page": 7
+    },
+    {
+     "word": "tree",
+     "page": 4
+    },
+    {
+     "word": "up",
+     "page": 6
+    },
+    {
+     "word": "us",
+     "page": 1
+    },
+    {
+     "word": "very",
+     "page": 3
+    },
+    {
+     "word": "way",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 9
+    },
+    {
+     "word": "wind",
+     "page": 3
+    }
+   ]
+  },
+  {
+   "bookId": "a490d67e-8d62-44ea-920c-add2b80afb33",
+   "title": "The cooking game",
+   "slate": {
+    "at": "2026-12-16T15:46:55.106Z",
+    "stem": false,
+    "type": "story",
+    "shelf": "이야기",
+    "stage": 1,
+    "review": "ai_review",
+    "approval": "play-curation-20261217",
+    "excluded": "rebalance_20261217",
+    "stem_loop": null
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Once upon a time, Rabbit and Monkey were friends. One day, in a time of famine, Rabbit invited Monkey over to play."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Rabbit said, \"Let's play cooking each other!\" Monkey asked, \"How can we do that?\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Rabbit answered, \"First, we have to make a fire.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Rabbit continued, \"We fill a pot with water, and then put it on the fire.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "\"I will get in first. When I beat on the lid of the pot, you open it. Then I will get out.\" Rabbit explained. Monkey agreed."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "So, Rabbit got in the pot first."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "When the water started to warm up, Rabbit knocked, and Monkey opened the lid."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "When it was Monkey's turn, Rabbit put a big stone on the lid of the pot and sat on top of it as well!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "When the water started to boil, Monkey knocked, but Rabbit didn't open the lid."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Monkey died, and Rabbit ate his best friend!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "agreed",
+    "and",
+    "best",
+    "big",
+    "but",
+    "can",
+    "cooking",
+    "day",
+    "do",
+    "each",
+    "fill",
+    "first",
+    "friend",
+    "get",
+    "have",
+    "hi",
+    "how",
+    "i",
+    "in",
+    "it",
+    "let",
+    "make",
+    "of",
+    "on",
+    "once",
+    "one",
+    "open",
+    "other",
+    "out",
+    "over",
+    "play",
+    "put",
+    "said",
+    "so",
+    "that",
+    "the",
+    "then",
+    "time",
+    "to",
+    "top",
+    "turn",
+    "up",
+    "was",
+    "water",
+    "we",
+    "well",
+    "were",
+    "when",
+    "will",
+    "with",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "agreed",
+    "and",
+    "as",
+    "best",
+    "big",
+    "boil",
+    "but",
+    "can",
+    "day",
+    "didn't",
+    "do",
+    "each",
+    "fill",
+    "fire",
+    "first",
+    "friend",
+    "friends",
+    "get",
+    "have",
+    "how",
+    "i",
+    "in",
+    "it",
+    "make",
+    "monkey",
+    "of",
+    "on",
+    "once",
+    "one",
+    "open",
+    "other",
+    "out",
+    "over",
+    "play",
+    "pot",
+    "put",
+    "rabbit",
+    "so",
+    "stone",
+    "that",
+    "the",
+    "then",
+    "time",
+    "to",
+    "top",
+    "turn",
+    "up",
+    "upon",
+    "warm",
+    "water",
+    "we",
+    "well",
+    "when",
+    "will",
+    "with",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "agreed",
+     "page": 5
+    },
+    {
+     "word": "as",
+     "page": 8
+    },
+    {
+     "word": "best",
+     "page": 10
+    },
+    {
+     "word": "boil",
+     "page": 9
+    },
+    {
+     "word": "but",
+     "page": 9
+    },
+    {
+     "word": "day",
+     "page": 1
+    },
+    {
+     "word": "didn't",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 2
+    },
+    {
+     "word": "each",
+     "page": 2
+    },
+    {
+     "word": "fill",
+     "page": 4
+    },
+    {
+     "word": "fire",
+     "page": 3
+    },
+    {
+     "word": "friend",
+     "page": 1
+    },
+    {
+     "word": "friends",
+     "page": 1
+    },
+    {
+     "word": "get",
+     "page": 5
+    },
+    {
+     "word": "have",
+     "page": 3
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "make",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 4
+    },
+    {
+     "word": "once",
+     "page": 1
+    },
+    {
+     "word": "open",
+     "page": 5
+    },
+    {
+     "word": "other",
+     "page": 2
+    },
+    {
+     "word": "out",
+     "page": 5
+    },
+    {
+     "word": "over",
+     "page": 1
+    },
+    {
+     "word": "play",
+     "page": 1
+    },
+    {
+     "word": "pot",
+     "page": 4
+    },
+    {
+     "word": "put",
+     "page": 4
+    },
+    {
+     "word": "so",
+     "page": 6
+    },
+    {
+     "word": "stone",
+     "page": 8
+    },
+    {
+     "word": "that",
+     "page": 2
+    },
+    {
+     "word": "then",
+     "page": 4
+    },
+    {
+     "word": "time",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "top",
+     "page": 8
+    },
+    {
+     "word": "turn",
+     "page": 8
+    },
+    {
+     "word": "up",
+     "page": 7
+    },
+    {
+     "word": "upon",
+     "page": 1
+    },
+    {
+     "word": "warm",
+     "page": 7
+    },
+    {
+     "word": "water",
+     "page": 4
+    },
+    {
+     "word": "we",
+     "page": 2
+    },
+    {
+     "word": "well",
+     "page": 8
+    },
+    {
+     "word": "when",
+     "page": 5
+    },
+    {
+     "word": "will",
+     "page": 5
+    },
+    {
+     "word": "with",
+     "page": 4
+    }
+   ]
+  }
+ ]
+}

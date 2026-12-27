@@ -1,0 +1,54 @@
+{ "items": [
+{ "bookId": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+  "opening": { "illustration": 9, "word": "water" },
+  "words": ["water", "food", "animal", "house", "sick"],
+  "questions": [
+    { "prompt_ko": "농장에서 아픈 식물을 찾는 드론 쪽은?", "choices": [2, 8, 5], "answer": 0 },
+    { "prompt_ko": "물속을 탐험하는 드론 쪽은?", "choices": [4, 9, 1], "answer": 1 },
+    { "prompt_ko": "물건을 집까지 배달하는 드론 쪽은?", "choices": [5, 7], "answer": 0 }
+  ],
+  "try": { "kind": "hidden_picture", "note_ko": "삽화 속 드론의 프로펠러를 아이와 함께 찾아 세어 보세요." },
+  "home_mission_ko": "밖에서 하늘을 나는 것을 찾아 아이와 이야기해 보세요.",
+  "talk_card": { "question_ko": "드론은 무엇을 날라 줄 수 있나요?", "answer_en": "It can carry food and water." },
+  "taught": ["pilot", "farm", "farmers", "animals", "weather", "ocean", "cameras", "medicine"],
+  "names": [] },
+{ "bookId": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+  "opening": { "illustration": 1, "word": "tree" },
+  "words": ["tree", "tea", "bird", "mother", "walk", "village"],
+  "questions": [
+    { "prompt_ko": "원숭이가 코코넛을 던져 준 장면은?", "choices": [8, 15, 3], "answer": 0 },
+    { "prompt_ko": "코끼리 하티가 불불리를 태워 준 장면은?", "choices": [5, 12, 19], "answer": 1 },
+    { "prompt_ko": "앵무새가 잎과 씨를 손바닥에 놓아 준 장면은?", "choices": [20, 0, 7], "answer": 0 }
+  ],
+  "try": { "kind": "order", "note_ko": "불불리가 길에서 만난 친구 순서(앵무새 → 원숭이 → 코끼리)를 아이와 말해 보세요." },
+  "home_mission_ko": "집에 있는 차나 향신료 냄새를 아이와 함께 맡아 보세요.",
+  "talk_card": { "question_ko": "세 정글의 잎을 섞으면 무엇이 되나요?", "answer_en": "It is tea." },
+  "taught": ["jungles", "tea", "smell", "parrot", "journey", "village", "peace", "coconuts"],
+  "names": ["Bulbuli", "Totaram", "Bandaroo", "Hathi", "Koyal"] },
+{ "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+  "opening": { "illustration": 4, "word": "ten" },
+  "words": ["ten", "five", "small", "big", "animal"],
+  "questions": [
+    { "prompt_ko": "코끼리가 던진 창이 넷에서 떨어진 장면은?", "choices": [6, 13, 2], "answer": 0 },
+    { "prompt_ko": "작은 영양이 다섯 더하기 다섯은 열이라고 외친 장면은?", "choices": [10, 14, 1], "answer": 1 },
+    { "prompt_ko": "동물들이 영양을 보고 웃은 장면은?", "choices": [12, 5, 8], "answer": 0 }
+  ],
+  "try": { "kind": "repeat", "note_ko": "동물들처럼 열까지 함께 소리 내어 세어 보세요." },
+  "home_mission_ko": "물건 열 개를 다섯 개씩 두 묶음으로 나눠 세어 보세요.",
+  "talk_card": { "question_ko": "영양은 어떻게 열을 셌나요?", "answer_en": "Five and five is ten." },
+  "taught": ["count", "king", "biggest", "strong", "tiny", "queen", "crowd", "wise"],
+  "names": ["Leopard", "Elephant", "Boar", "Ape", "Antelope"] },
+{ "bookId": "ec67e1c7-3f8a-4a15-b9c4-1911846b25ba",
+  "opening": { "illustration": 1, "word": "brother" },
+  "words": ["horse", "school", "garden", "moon", "song", "mother"],
+  "questions": [
+    { "prompt_ko": "할아버지와 함께 말을 탄 장면은?", "choices": [2, 10, 7], "answer": 0 },
+    { "prompt_ko": "알베르티나가 시험을 치른 장면은?", "choices": [9, 5, 0], "answer": 1 },
+    { "prompt_ko": "병원에서 간호사로 일한 장면은?", "choices": [8, 3, 11], "answer": 0 }
+  ],
+  "try": { "kind": "repeat", "note_ko": "책에 되풀이되는 노래 한 줄을 아이와 함께 따라 불러 보세요." },
+  "home_mission_ko": "가족에게 힘이 되는 말 한마디를 아이와 함께 정해 보세요.",
+  "talk_card": { "question_ko": "알베르티나는 어떤 동물을 탔나요?", "answer_en": "I can ride a horse." },
+  "taught": ["strong", "brave", "school", "horses", "nurse", "family", "garden", "hospital"],
+  "names": ["Albertina", "Ntsiki", "Nontsikelelo", "Monikazi", "Mcengi", "Velaphi", "Qudalele", "Nomyaleko", "Qingqiwe", "Shishi", "Bonilizwe", "Betty", "Walter Sisulu", "Max"] }
+] }

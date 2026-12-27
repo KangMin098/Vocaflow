@@ -1,0 +1,209 @@
+{
+ "writer": "claude-opus-5-5",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l18-u6",
+   "unitNo": 18,
+   "unit": "i4-l18-u6",
+   "title": "I Need a Scarf",
+   "title_ko": "목도리가 필요해요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "snow"
+      ]
+     },
+     "text": "Look, I see the snow! I need a scarf."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "coat"
+      ]
+     },
+     "text": "I see a blue coat. I need a sweater and jeans."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "I see a green hat. I think it is mine!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "I see a yellow bus. I want to go on the subway."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "mountain"
+      ]
+     },
+     "text": "I see a green mountain. I hope I see a squirrel."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "I see a cup. I want soup in a bowl."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "I see a bed. I need a lamp and my blanket."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see my cat. I think the cat wants my scarf!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "모자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a green hat."
+    }
+   },
+   "why_pictures": "p1 눈송이·눈사람 카드(눈) · p2 파란 외투 · p3 초록 모자 · p4 노란 버스 · p5 초록 산 · p6 컵 · p7 침대(파란 이불 보임 → my blanket) · p8 주황 고양이. 되짚기 낱말 scarf·sweater·jeans·mine·subway·squirrel·bowl·lamp·blanket 은 need/want/think/hope 로만 감쌈 — 그림에 있다고 말하지 않음.",
+   "question_fix": "r29 Claude 검수 지적(첫 쪽 눈사람도 모자) → 보기 0 을 1(코트)·5(컵)로 · 두 카드 모자 없음 확인"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u2",
+   "unitNo": 26,
+   "unit": "i4-l20-u2",
+   "title": "A Picture of the Palace",
+   "title_ko": "궁궐 그림",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "I see a red clock. I want to go to the palace at ten o'clock."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bus"
+      ]
+     },
+     "text": "I see a yellow bus. I hope I see a high tower."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a yellow bird. Its beak is orange."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "pencil"
+      ]
+     },
+     "text": "I see a pencil. I want to draw a picture of the palace."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a big tree. I hope the tower is high."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "camera"
+      ]
+     },
+     "text": "I see a blue camera. I want a picture of the high tower."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "boy"
+      ]
+     },
+     "text": "I see a happy boy. I want to clap!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see the sun. I hope the day is longer!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see my dog. I want to show the dog my picture!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "카메라는 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     5,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a blue camera."
+    }
+   },
+   "why_pictures": "p1 빨간 테 시계(바늘이 10시 무렵) · p2 노란 버스 · p3 노란 새, 짧은 주황 부리(길이는 말하지 않음) · p4 연필 · p5 큰 나무 · p6 파란 카메라 · p7 웃는 소년(손 든 모습 — 손뼉은 말하는 이의 바람) · p8 해 · p9 강아지 얼굴. palace·tower·picture·o'clock·clap·longer 는 want/hope 로만 감쌈."
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 // 재고(band-stock-server)·개발 발행(dev-release-server)·스크립트가 같이 쓴다. 쓰기·네트워크 없음(파일 해시는 부르는 쪽이 넘긴다).
 import { readWordCount, type WordCountBasis } from './book-bundle'
 import { narrationStateOf } from './band-stock'
-import { readAloudGate, readReadAloudLayer, readWalkLayer, walkGate, type GatePage, type OpenBookKind, type OpenGateResult } from './open-book-gate'
+import { readAloudGate, readReadAloudLayer, readSoloReadLayer, readWalkLayer, soloReadGate, walkGate, type GatePage, type OpenBookKind, type OpenGateResult } from './open-book-gate'
 import { bookPagesSha, readAloudQuestionsSha, walkLayerSha } from './open-book-sha'
 import { readPremeet } from './story-words'
 import { readNarrationV2 } from '@/lib/play-content/narration'
@@ -51,7 +51,10 @@ export function clearClips(elements: unknown): { id: string; url: string; sha256
 
 export interface OpenBookEval extends OpenGateResult { kind: OpenBookKind }
 
-/** 관문 판정 — 글 없는 책은 그림 산책, 그 밖은 읽어 줄 책. clipFileMismatch 를 주면 파일 해시까지 본다. */
+/**
+ * 관문 판정 — 글 없는 책은 그림 산책, 그 밖은 읽어 줄 책. clipFileMismatch 를 주면 파일 해시까지 본다.
+ * 계약 판 19 §46: 읽어 줄 책 관문을 못 넘고 혼자 읽기 층(elements.solo_read)이 있으면 혼자 읽기 관문 결과를 낸다(읽어 줄 책이 통과하면 그것이 먼저).
+ */
 export function evalOpenBook(elements: Record<string, unknown>, book: OpenBookRow, usageDevOk: boolean, opts: { clipFileMismatch?: string[]; wordClip?: (id: string | undefined) => string | null } = {}): OpenBookEval {
   const ills = sortedIlls(book.illustrations)
   const pages: GatePage[] = ills.map((i) => ({ text: (i.alt ?? '').trim(), image: typeof i.url === 'string' && /^https?:\/\//.test(i.url) }))
@@ -65,20 +68,26 @@ export function evalOpenBook(elements: Record<string, unknown>, book: OpenBookRo
   const layer = readReadAloudLayer(elements)
   const premeet = readPremeet(elements).words
   const clip = opts.wordClip ?? ((id) => wordClipSrc(id))
-  return {
-    kind: 'read_aloud',
-    ...readAloudGate({
-      ...common,
-      narration: narrationStateOf(elements),
-      narrationTextMismatch: narrationTextMismatch(elements, ills),
-      ...(opts.clipFileMismatch ? { clipFileMismatch: opts.clipFileMismatch } : {}),
-      layer,
-      questionsSha: layer ? readAloudQuestionsSha(layer.questions) : null,
-      pagesSha: bookPagesSha(ills.map((i) => ({ text: i.alt ?? '', url: i.url ?? '' }))),
-      premeetWords: premeet.map((w) => w.word),
-      premeetWithClip: premeet.filter((w) => clip(w.clips?.[0]) || clip(w.clips?.[1])).map((w) => w.word),
-    }),
+  const pagesSha = bookPagesSha(ills.map((i) => ({ text: i.alt ?? '', url: i.url ?? '' })))
+  const aloud = readAloudGate({
+    ...common,
+    narration: narrationStateOf(elements),
+    narrationTextMismatch: narrationTextMismatch(elements, ills),
+    ...(opts.clipFileMismatch ? { clipFileMismatch: opts.clipFileMismatch } : {}),
+    layer,
+    questionsSha: layer ? readAloudQuestionsSha(layer.questions) : null,
+    pagesSha,
+    premeetWords: premeet.map((w) => w.word),
+    premeetWithClip: premeet.filter((w) => clip(w.clips?.[0]) || clip(w.clips?.[1])).map((w) => w.word),
+  })
+  const solo = aloud.ok ? null : readSoloReadLayer(elements)
+  if (solo) {
+    return {
+      kind: 'solo_read',
+      ...soloReadGate({ kidsRightsOk: common.kidsRightsOk, pages, excluded, layer: solo, questionsSha: readAloudQuestionsSha(solo.questions), pagesSha, premeetWords: premeet.map((w) => w.word) }),
+    }
   }
+  return { kind: 'read_aloud', ...aloud }
 }
 
 /**

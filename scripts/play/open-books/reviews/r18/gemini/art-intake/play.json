@@ -1,0 +1,33 @@
+{
+ "id": "play",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/play.webp",
+ "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+ "must_show": [
+  "two children (a girl and a boy) playing in a yard, tossing one red ball to each other"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "여자아이",
+  "남자아이",
+  "빨간 공",
+  "잔디"
+ ],
+ "note": "아이 둘이 잔디 위에서 공을 주고받으며 노는 모습이 제시 단어 'play'를 명확하게 잘 전달합니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:32:02.164Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

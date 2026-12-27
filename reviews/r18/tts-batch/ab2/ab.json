@@ -1,0 +1,156 @@
+{
+ "requests": 4,
+ "segments": 55,
+ "passed": 41,
+ "split_fail": 0,
+ "rows": [
+  {
+   "id": "f60efbcc03354b61",
+   "title": "Animals of Uganda",
+   "n": 14,
+   "pass": 13,
+   "secs": 78.9,
+   "how": "exact",
+   "fails": [
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p06s2-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "They eat grasses and live near rivers and lakes."
+    }
+   ]
+  },
+  {
+   "id": "f6dc69cc215d244d",
+   "title": "Thato’s Birthday Surprise",
+   "n": 14,
+   "pass": 13,
+   "secs": 102.6,
+   "how": "aligned",
+   "fails": [
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p05s1-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "On Wednesday, Thato thinks, \"Maybe I will get a rocket ship to whiz up to the moon.\""
+    }
+   ]
+  },
+  {
+   "id": "f8feae2e8602b52b",
+   "title": "The Storybook Princess",
+   "n": 14,
+   "pass": 3,
+   "secs": 62.5,
+   "how": "aligned",
+   "fails": [
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.16s/word"
+     ],
+     "heard": "Once upon a time,"
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s3-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "lakes and ponds dried out."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "A crow flew to find water. It saw a jar half full of water"
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev",
+      "pace:0.23s/word"
+     ],
+     "heard": "and it drank the water in the jar."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "Chamnan interrupts. Then the crow carried pebbles one by one,"
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "But wouldn't the crow get tired, Dad?"
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s5-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev",
+      "pace:0.09s/word"
+     ],
+     "heard": "His father asks."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s6-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "I want to, Chomnan says,"
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p06s1-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "but I want to hear another story."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p06s3-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "I know this one already."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p07s1-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "Will you interrupt me again? I promise I won't. Chomnan's father opens the book again and starts reading another story. Once, the sun and the wind made a bet. Dad, why is the sun so hot?"
+    }
+   ]
+  },
+  {
+   "id": "fa16b9cbf9fcb776",
+   "title": "A Book for Puchku",
+   "n": 13,
+   "pass": 12,
+   "secs": 68.3,
+   "how": "exact",
+   "fails": [
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p08s3-clear",
+     "reasons": [
+      "single_transcript_mismatch"
+     ],
+     "heard": "wails Puchku."
+    }
+   ]
+  }
+ ]
+}

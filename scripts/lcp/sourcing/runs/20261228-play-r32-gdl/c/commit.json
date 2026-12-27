@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-27T14:53:45.555Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "chunu and munu read|",
+      "title": "Chunu and Munu Read",
+      "source": "gdl",
+      "source_id": "chunu-and-munu-read",
+      "book_id": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+      "state": "신규"
+    },
+    {
+      "key": "my pets|",
+      "title": "My Pets",
+      "source": "gdl",
+      "source_id": "my-pets",
+      "book_id": "4d8d4d57-46d8-4501-8e33-3ba546936b83",
+      "state": "신규"
+    },
+    {
+      "key": "spider spider|",
+      "title": "Spider, Spider",
+      "source": "gdl",
+      "source_id": "spider-spider",
+      "book_id": "f7f2ea63-7e9f-43eb-8a70-ee319d812be3",
+      "state": "신규"
+    },
+    {
+      "key": "sani and suri|",
+      "title": "Sani and Suri",
+      "source": "gdl",
+      "source_id": "sani-and-suri",
+      "book_id": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+      "state": "신규"
+    },
+    {
+      "key": "little monkey and a fish|",
+      "title": "A Little Monkey and a Fish",
+      "source": "gdl",
+      "source_id": "a-little-monkey-and-a-fish",
+      "book_id": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+      "state": "신규"
+    },
+    {
+      "key": "bobo gets ready|",
+      "title": "Bobo Gets Ready",
+      "source": "gdl",
+      "source_id": "bobo-gets-ready",
+      "book_id": "77355f68-ae57-4499-bc94-c650e812f713",
+      "state": "신규"
+    },
+    {
+      "key": "peacock who wished to fly|",
+      "title": "The Peacock Who Wished to Fly",
+      "source": "gdl",
+      "source_id": "the-peacock-who-wished-to-fly",
+      "book_id": "342b1668-ff44-41a2-a0b6-91ec1b461854",
+      "state": "신규"
+    },
+    {
+      "key": "i am not scared of the rain|",
+      "title": "I Am Not Scared Of The Rain",
+      "source": "gdl",
+      "source_id": "i-am-not-scared-of-the-rain",
+      "book_id": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+      "state": "신규"
+    },
+    {
+      "key": "lost duckling|",
+      "title": "The Lost Duckling",
+      "source": "gdl",
+      "source_id": "the-lost-duckling",
+      "book_id": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+      "state": "신규"
+    },
+    {
+      "key": "little chick and little duck|",
+      "title": "Little Chick and Little Duck",
+      "source": "gdl",
+      "source_id": "little-chick-and-little-duck",
+      "book_id": "c2071cb7-a4e5-473f-815c-141d4c897a5f",
+      "state": "신규"
+    },
+    {
+      "key": "three little kittens|",
+      "title": "The Three Little Kittens",
+      "source": "gdl",
+      "source_id": "the-three-little-kittens",
+      "book_id": "dbcec802-1462-4b78-b07e-1da596089820",
+      "state": "신규"
+    },
+    {
+      "key": "missing a friend|",
+      "title": "Missing a Friend",
+      "source": "gdl",
+      "source_id": "missing-a-friend",
+      "book_id": "2d826202-89eb-46bd-953b-2d23942cea25",
+      "state": "신규"
+    },
+    {
+      "key": "new boy|",
+      "title": "The New Boy",
+      "source": "gdl",
+      "source_id": "the-new-boy",
+      "book_id": "a21c10de-af36-42a0-b783-f2d8441ae211",
+      "state": "신규"
+    },
+    {
+      "key": "wild cat wild cat|",
+      "title": "Wild Cat! Wild Cat!",
+      "source": "gdl",
+      "source_id": "wild-cat-wild-cat",
+      "book_id": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+      "state": "신규"
+    },
+    {
+      "key": "one big cake|",
+      "title": "One Big Cake",
+      "source": "gdl",
+      "source_id": "one-big-cake",
+      "book_id": "27630120-af55-4a9a-9996-b34a391a85dd",
+      "state": "신규"
+    },
+    {
+      "key": "if animals could dance|",
+      "title": "If Animals Could Dance",
+      "source": "gdl",
+      "source_id": "if-animals-could-dance",
+      "book_id": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+      "state": "신규"
+    },
+    {
+      "key": "thambu s kite|",
+      "title": "Thambu's Kite",
+      "source": "gdl",
+      "source_id": "thambus-kite",
+      "book_id": "c371792e-5934-441c-a177-d9d8620fbcfa",
+      "state": "신규"
+    },
+    {
+      "key": "grandma s soup|",
+      "title": "Grandma's Soup",
+      "source": "gdl",
+      "source_id": "grandmas-soup",
+      "book_id": "25771599-5a81-4533-a7ff-5a714de7c62e",
+      "state": "신규"
+    },
+    {
+      "key": "can i eat the mango|",
+      "title": "Can I Eat the Mango?",
+      "source": "gdl",
+      "source_id": "can-i-eat-the-mango",
+      "book_id": "67f53a8e-7de6-40d4-8027-1ec5f5f93881",
+      "state": "신규"
+    },
+    {
+      "key": "observant little snake|",
+      "title": "The Observant Little Snake",
+      "source": "gdl",
+      "source_id": "the-observant-little-snake",
+      "book_id": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+      "state": "신규"
+    }
+  ]
+}

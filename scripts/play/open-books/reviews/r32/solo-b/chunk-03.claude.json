@@ -1,0 +1,208 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-solo-read-judge-r32-c03b",
+  "at": "2026-12-28T00:00:00.000Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+      "pagesSha": "91060cb664ec468f97b89351985670220da27b43745eca4a863fa39f3d029c51",
+      "pages_seen": 13,
+      "text_picture": { "verdict": "agree", "note": "13쪽 모두 글과 그림이 맞다. 연줄 끊김(1)·탐부→아빠→엄마→누나→치남마→삼촌→개 순서의 쫓기(2~8)·모두 달림(9)·웅덩이 앞 멈춤(10)·물 튀기며 연 잡기(11)가 글 차례와 일치. 마지막 쪽(12)은 글 없는 맺음 그림. 그림 속 겹친 글자 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "아이용 · 밝은 끝맺음 · 'X runs after Y' 반복 구조로 혼자 읽기 쉬움. 영어 바름. 글 없는 쪽 1/13." },
+      "question": {
+        "prompt_ko": "탐부가 연을 잡은 그림은 무엇인가요?",
+        "choices": [3, 11, 10],
+        "answer": 1,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "Thambu catches his kite." }
+      },
+      "question_note": "3=아빠가 탐부를 쫓음(연 없음), 10=웅덩이로 뛰어드는 탐부(연 안 보임) — 정답 하나.",
+      "premeet": [
+        { "word": "kite", "point_illustration": 1 },
+        { "word": "runs", "point_illustration": 2 },
+        { "word": "after", "point_illustration": null },
+        { "word": "family", "point_illustration": 0 },
+        { "word": "everyone", "point_illustration": 9 },
+        { "word": "catches", "point_illustration": 11 },
+        { "word": "stops", "point_illustration": null },
+        { "word": "flies", "point_illustration": 1 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+      "pagesSha": "09da41c606b7e673d6ff3ccdf5d73cb3b7f79555e6fee9ca0791cf23c584a72c",
+      "pages_seen": 13,
+      "text_picture": { "verdict": "agree", "note": "글 있는 쪽(0,1,3,5,8,10,11,12)이 그림과 맞다: 다친 오리 발견·돌봄·고양이가 봄·다시 다침·친구들이 돌봄·엄마 오리와 만남·집으로·작별 손짓. 글 없는 쪽(2,4,6,7,9)은 앞뒤 장면을 잇는다(4=고양이 습격). 11은 작은 타원 그림이지만 두 오리가 걸어가 글과 맞다. 겹친 글자 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "고양이 습격(4)·쓰러진 오리(5)는 가벼운 위기 장면이지만 잔혹하지 않고 회복·엄마와 재회로 따뜻하게 끝난다. 'But, he was hurt again.' 쉼표는 사소. 글 없는 쪽 5/13로 과반 아님." },
+      "question": {
+        "prompt_ko": "엄마 오리가 아기 오리를 찾은 그림은 무엇인가요?",
+        "choices": [0, 10, 3],
+        "answer": 1,
+        "evidence": { "illustration": 10, "basis": "text", "quote": "the mother found her little duckling" }
+      },
+      "question_note": "0=길에 혼자 있는 아기 오리, 3=창문의 고양이와 아기 오리 — 엄마 오리는 10에만 있다.",
+      "premeet": [
+        { "word": "hurt", "point_illustration": 5 },
+        { "word": "friends", "point_illustration": 8 },
+        { "word": "mother", "point_illustration": 10 },
+        { "word": "home", "point_illustration": null },
+        { "word": "goodbye", "point_illustration": 12 },
+        { "word": "little", "point_illustration": null },
+        { "word": "away", "point_illustration": null },
+        { "word": "back", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "dbcec802-1462-4b78-b07e-1da596089820",
+      "pagesSha": "5a3d0e657accd4696eb035198bd7a63089b696cd1a55cbcfa5eb25dd5cb9cb4c",
+      "pages_seen": 13,
+      "text_picture": { "verdict": "agree", "note": "13쪽 모두 맞다: 개와 만남(0)·겁먹음(1)·달아남(2)·개가 따라옴(3)·더 빨리(4)·새와 부딪힘(5)·남자아이와 부딪힘(7)·나무판 쪽으로(9)·나무판 끝에서 겁먹음(10)·웃는 개(11)·함께 놂(12). 겹친 글자 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "아이용 · 쫓기는 긴장이 '친구가 되었다'는 반전으로 밝게 끝남. 영어 바름. 모든 쪽에 글." },
+      "question": {
+        "prompt_ko": "아기 고양이들이 작은 남자아이와 부딪힌 그림은 무엇인가요?",
+        "choices": [5, 7, 0],
+        "answer": 1,
+        "evidence": { "illustration": 7, "basis": "text", "quote": "The little kittens run into a little boy." }
+      },
+      "question_note": "5=새와 부딪힘, 0=먼 풍경의 개와 고양이 — 남자아이는 7에만 있다.",
+      "premeet": [
+        { "word": "kittens", "point_illustration": 1 },
+        { "word": "run", "point_illustration": 4 },
+        { "word": "follows", "point_illustration": 3 },
+        { "word": "faster", "point_illustration": null },
+        { "word": "help", "point_illustration": null },
+        { "word": "happy", "point_illustration": 11 },
+        { "word": "friend", "point_illustration": null },
+        { "word": "surprise", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+      "pagesSha": "c2ef3f10ffb7025e179d1344fb97a3207ba5471622c0e49a994596a1a7ebef79",
+      "pages_seen": 14,
+      "text_picture": { "verdict": "agree", "note": "새(0)·잠자리(1)·나비(2)·셋 모음(3)·구름(5)·연(6)·세 아이(7,8)·아이들과 새/잠자리/나비(9)·구름 속 아이들(10)·연과 아이들(11)·날개 단 아이들 상상(12) 모두 글과 맞다. 4 'Of course!'는 꽃 그림이라 연결이 약하지만 글과 어긋나는 대상을 말하지 않는다. 13은 글 없는 맺음 그림(여러 물건 모음). 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "정보+상상 흐름이 분명하고 반복 구조로 혼자 읽기 좋다. 'imagination !' 띄어쓰기 사소. 글 없는 쪽 1/14." },
+      "question": {
+        "prompt_ko": "날개가 없는데 하늘을 나는 연이 있는 그림은 무엇인가요?",
+        "choices": [1, 6, 5],
+        "answer": 1,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Kites do not have wings. Kites fly." }
+      },
+      "question_note": "1=잠자리, 5=구름 — 연은 6에만 있다(보기 밖 11에도 있으나 보기에 없음).",
+      "premeet": [
+        { "word": "wings", "point_illustration": 2 },
+        { "word": "fly", "point_illustration": 0 },
+        { "word": "birds", "point_illustration": 0 },
+        { "word": "butterflies", "point_illustration": 2 },
+        { "word": "clouds", "point_illustration": 5 },
+        { "word": "kites", "point_illustration": 6 },
+        { "word": "imagination", "point_illustration": null },
+        { "word": "without", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+      "pagesSha": "e1e008ad8bd88d0f448453a30517e5647875a62500afe9732156242498d87089",
+      "pages_seen": 15,
+      "text_picture": { "verdict": "agree", "note": "푸투가 연못에서 헤엄(0)·놀람(1)·이빨 큰 구투 등장(2)·달아남(3)·구투가 따라옴(4)·둘 다 뛰어오름(5)·푸투 잠수(6)·구투 잠수(7)·수초에 숨음(8)·못 찾는 구투(9)·나옴(10)·물고기 떼와 구투 쪽으로(11)·떼가 큰 물고기 모양이 되어 구투가 놀람(12) 모두 맞다. 13은 글 없는 떼 그림, 14는 평화로운 연못. 겹친 글자 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "추격 긴장은 있으나 무섭지 않고 작은 물고기들이 힘을 합쳐 이기는 밝은 결말. 영어 바름. 글 없는 쪽 1/15." },
+      "question": {
+        "prompt_ko": "푸투가 수초 속에 숨은 그림은 무엇인가요?",
+        "choices": [8, 5, 2],
+        "answer": 0,
+        "evidence": { "illustration": 8, "basis": "text", "quote": "Putu hides." }
+      },
+      "question_note": "5=물 위로 뛰어오름, 2=구투가 다가옴 — 숨은 장면은 8뿐.",
+      "premeet": [
+        { "word": "swims", "point_illustration": 0 },
+        { "word": "hides", "point_illustration": 8 },
+        { "word": "dives", "point_illustration": 7 },
+        { "word": "pond", "point_illustration": null },
+        { "word": "leaps", "point_illustration": 5 },
+        { "word": "follows", "point_illustration": null },
+        { "word": "eat", "point_illustration": null },
+        { "word": "find", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "70c07231-3bde-4232-8956-5b1ce3a07f16",
+      "pagesSha": "eda7c77bb9d44e575e9a9aa669769ec1aab69fbcd410ec26b3f4f12aa4f8ec47",
+      "pages_seen": 15,
+      "text_picture": { "verdict": "reject", "note": "8 'Let’s get medicine.' 그림은 'PAINT SHOP' 간판과 페인트 통 가게다 — 글은 약을 말하고 그림은 페인트를 보여 혼자 읽는 아이가 medicine=페인트로 잘못 연결한다(그림 속 글자 'PAINT SHOP'도 글과 충돌). 또 10·13·14가 똑같은 트랙터 그림이고 14 글 'Tractor is well again.'이 10을 되풀이해 끝 쪽 차례가 섞인 듯하다. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "아이용 · 아픈 친구를 돕고 파티로 밝게 끝남. 'This is Lorry .' 띄어쓰기·'tractor’s' 소문자는 사소. 글 없는 쪽 없음." },
+      "question": {
+        "prompt_ko": "아픈 트랙터가 있는 그림은 무엇인가요?",
+        "choices": [3, 1, 4],
+        "answer": 0,
+        "evidence": { "illustration": 3, "basis": "text", "quote": "their sick friend, Tractor" }
+      },
+      "question_note": "1=스쿠터 혼자, 4=달리는 스쿠터 — 체온계 문 트랙터는 3에만 있다.",
+      "premeet": [
+        { "word": "sick", "point_illustration": 3 },
+        { "word": "friends", "point_illustration": 2 },
+        { "word": "medicine", "point_illustration": null },
+        { "word": "careful", "point_illustration": null },
+        { "word": "well", "point_illustration": null },
+        { "word": "celebrate", "point_illustration": null },
+        { "word": "party", "point_illustration": 12 },
+        { "word": "fast", "point_illustration": 4 }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+      "pagesSha": "080e8dee07ef3e29071234e6f658eaef0a3611c7183a1d0a32c48d9c9ae8da22",
+      "pages_seen": 5,
+      "text_picture": { "verdict": "agree", "note": "여러 기분으로 춤추는 소녀(0)·교실 선생님(1)·춤추는 소녀와 엄마(2)·무대 공연과 관객(3)·광고판의 무용수(4) 모두 글과 맞다. 1의 칠판·지도 글자는 배경일 뿐 읽기를 방해하지 않는다. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "아이용 · 꿈을 향한 긍정적 흐름. 4 글 끝에 남은 따옴표(say.\")는 사소한 오탈자. 모든 쪽에 글, 5쪽으로 짧지만 흐름 있음." },
+      "question": {
+        "prompt_ko": "선생님이 소녀에게 가만히 앉으라고 하는 그림은 무엇인가요?",
+        "choices": [1, 2, 3],
+        "answer": 0,
+        "evidence": { "illustration": 1, "basis": "text", "quote": "My teacher says, \"Sit still!" }
+      },
+      "question_note": "2=엄마와 춤, 3=무대 공연 — 교실·선생님은 1뿐.",
+      "premeet": [
+        { "word": "dance", "point_illustration": 0 },
+        { "word": "happy", "point_illustration": 0 },
+        { "word": "sad", "point_illustration": null },
+        { "word": "angry", "point_illustration": null },
+        { "word": "teacher", "point_illustration": 1 },
+        { "word": "mother", "point_illustration": 2 },
+        { "word": "healthy", "point_illustration": null },
+        { "word": "surprise", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "f7f2ea63-7e9f-43eb-8a70-ee319d812be3",
+      "pagesSha": "92e747c19998734a9e7a2c4c48bc3028880b65af7c69fa4d39e886c0bbe88410",
+      "pages_seen": 8,
+      "text_picture": { "verdict": "agree", "note": "벽의 숨은 거미(0)·눈 여덟 개(1)·거미줄에 매달림(2)·벽 위 거미(3)·밤에 잠든 아이와 거미(4)·파리 잡기(5)·접시 위 거미(6)·관찰 활동(7) 대체로 맞다. 다만 Spider-Man은 2 글에 나오고 그림은 3(만화책)에 있어 한 쪽 어긋남. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "reject", "note": "영어 오류: 'as big as a dinner plates'(관사+복수), 'Although I have eight eyes.' 문장 조각. 또 3에 타사 상표 캐릭터 Spider-Man(Marvel) 만화가 그려져 있고 글도 Spider-Man을 말함 — 타사 캐릭터 노출로 열린 바다 혼자 읽기 책에 알맞지 않다." },
+      "question": {
+        "prompt_ko": "거미가 파리를 잡은 그림은 무엇인가요?",
+        "choices": [5, 1, 7],
+        "answer": 0,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "I catch pests like mosquitoes, insects, and flies!" }
+      },
+      "question_note": "1=거미 얼굴 확대, 7=아이들이 거미 흉내 — 파리는 5에만 있다.",
+      "premeet": [
+        { "word": "spider", "point_illustration": 1 },
+        { "word": "eyes", "point_illustration": 1 },
+        { "word": "legs", "point_illustration": 1 },
+        { "word": "crawl", "point_illustration": null },
+        { "word": "wall", "point_illustration": 0 },
+        { "word": "night", "point_illustration": null },
+        { "word": "catch", "point_illustration": 5 },
+        { "word": "insects", "point_illustration": 5 }
+      ],
+      "verdict": "fail"
+    }
+  ]
+}

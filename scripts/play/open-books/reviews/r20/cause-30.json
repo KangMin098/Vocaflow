@@ -1,0 +1,337 @@
+{
+ "at": "2026-12-25T01:54:28.314Z",
+ "batch_segments": 3736,
+ "batch_pass": 2470,
+ "fails": 1266,
+ "all": {
+  "pace": 278,
+  "text": 383,
+  "neighbour": 605
+ },
+ "text_sub": {
+  "spelling_or_name": 148,
+  "words_missing_or_added": 170,
+  "one_word": 65
+ },
+ "sample30": {
+  "neighbour": 16,
+  "text": 7,
+  "pace": 7
+ },
+ "sample30_text_sub": {
+  "one_word": 1,
+  "words_missing_or_added": 2,
+  "spelling_or_name": 4
+ },
+ "neighbour_by_len": {
+  "1-3": {
+   "fails": 24,
+   "neighbour": 1
+  },
+  "4-8": {
+   "fails": 88,
+   "neighbour": 13
+  },
+  "9-15": {
+   "fails": 1114,
+   "neighbour": 591
+  },
+  "16+": {
+   "fails": 40,
+   "neighbour": 0
+  }
+ },
+ "sample30_rows": [
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "“And spend less than two minutes buying sweets.",
+   "heard": "I play with the puppies for five minutes, Adele says.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "one_word",
+   "text": "What did you do at 10 o’clock yesterday?",
+   "heard": "What did you do at 10:00 yesterday?",
+   "reasons": [
+    "transcript_mismatch"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "words_missing_or_added",
+   "text": "She does not like this silly game.",
+   "heard": "Jinu makes a face. She does not like this silly game.",
+   "reasons": [
+    "transcript_mismatch"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "spelling_or_name",
+   "text": "She called, \"Abena, Ajua, Akwasi, Aku, food is ready!",
+   "heard": "She called, \"Abena, Adjoa, Akwasi, Aku, food is ready.",
+   "reasons": [
+    "transcript_mismatch"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "words_missing_or_added",
+   "text": "“We are trying to reach the biscuit jar,” Micki said.",
+   "heard": "We are trying to reach the biscuit jar,",
+   "reasons": [
+    "transcript_mismatch",
+    "pace:0.17s/word"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "“Happy Birthday Maya,” they sang and clapped.",
+   "heard": "Happy birthday, Maya! they sang, and clapped.",
+   "reasons": [
+    "pace:1.52s/word"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "Into the mouth of a monster After a terrible fight.",
+   "heard": "That's where I think the sun goes at night,",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev",
+    "pace:0.24s/word"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "Jeenu makes a face.",
+   "heard": "It is a circle.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "Will you wake me up?\"",
+   "heard": "Will you wake me up",
+   "reasons": [
+    "pace:0.24s/word"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "Bye, babies!",
+   "heard": "Bye, babies.",
+   "reasons": [
+    "drift_pitch:6.7st"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "They practiced biking every day after school.",
+   "heard": "Zay helped Nula practice biking.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "spelling_or_name",
+   "text": "Shiih!",
+   "heard": "Shh!",
+   "reasons": [
+    "transcript_mismatch"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "shouted Kavya.",
+   "heard": "How did you count so fast?",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:next"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "She asked me to fetch the big shopping basket she always carried to the market.",
+   "heard": "The day before Christmas, my mother woke me up earlier than usual.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "I asked her.",
+   "heard": "Mother, are we going to the market?",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "She paid and gave each child an ice cream.",
+   "heard": "Four ice creams, please,",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev",
+    "pace:0.18s/word"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "I want a banana!",
+   "heard": "I want a banana.",
+   "reasons": [
+    "drift_pace:1.50"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "Abena's meat was the biggest.",
+   "heard": "She looked hard at Abena's meat.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "she tells him.",
+   "heard": "I am a big girl.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "Is he next to the bin?",
+   "heard": "Is he next to the bin?",
+   "reasons": [
+    "pace:0.25s/word"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "\"Hooray!”",
+   "heard": "You can now wear this and reach school on time, her class cheered.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev",
+    "single_word_too_long"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "He flew away with it.",
+   "heard": "a hawk snatched the fish.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "Eat your food!\"",
+   "heard": "Go to class.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:next"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "Chomnan asks: “Why are his older siblings normal?”",
+   "heard": "\"Because his family is poor.\"",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "Will it look like me?",
+   "heard": "Is our baby a boy or a girl?",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev",
+    "neighbour_sentence:next"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "She can see dragons.",
+   "heard": "She can see dragons.",
+   "reasons": [
+    "drift_pace:1.58"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "spelling_or_name",
+   "text": "Ratshipi said, running back to the palace.",
+   "heard": "Rachipee said, running back to the palace.",
+   "reasons": [
+    "transcript_mismatch"
+   ]
+  },
+  {
+   "c": "neighbour",
+   "sub": null,
+   "text": "\"I will show you how a real mouse behaves,\" said the naughty little mouse with fur.",
+   "heard": "You don't look like me.",
+   "reasons": [
+    "transcript_mismatch",
+    "neighbour_sentence:prev"
+   ]
+  },
+  {
+   "c": "pace",
+   "sub": null,
+   "text": "\"Germs?\"",
+   "heard": "Germs?",
+   "reasons": [
+    "drift_pitch:6.3st"
+   ]
+  },
+  {
+   "c": "text",
+   "sub": "spelling_or_name",
+   "text": "He sent his servants to bring Ratshipi to the palace.",
+   "heard": "He sent his servants to bring Rachipi to the palace.",
+   "reasons": [
+    "transcript_mismatch"
+   ]
+  }
+ ]
+}

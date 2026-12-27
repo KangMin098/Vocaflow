@@ -1,0 +1,71 @@
+{
+ "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+ "pages_seen": 12,
+ "title_pages": {
+  "verdict": "agree",
+  "note": "제목 및 판권 페이지 없이 12장 모두 본문 이야기로 구성되어 맞다."
+ },
+ "text_picture": {
+  "verdict": "pass",
+  "note": "인형을 두고 다투는 모습부터 병원 방문, 세차로 보상하기, 사과와 화해까지 모든 장면이 글과 일치한다."
+ },
+ "question": {
+  "verdict": "agree",
+  "note": "본문에서 의사 선생님의 제안으로 아벨이 차를 닦아 갚으려는 장면(9쪽)을 정확히 묻고 있다."
+ },
+ "usage": {
+  "verdict": "agree",
+  "bands": [
+   "5-6",
+   "open"
+  ],
+  "mode": "together",
+  "note": "갈등 해결과 책임을 다룬 교육적인 내용이며, 분량과 대화 구성상 함께 읽기에 적합하다."
+ },
+ "premeet": [
+  {
+   "word": "arm",
+   "verdict": "agree",
+   "note": "1쪽에서 잡아당기는 인형의 팔이 뚜렷하게 보인다."
+  },
+  {
+   "word": "doctor",
+   "verdict": "agree",
+   "note": "3쪽에서 흰 가운을 입은 의사의 모습이 처음 명확히 나타난다."
+  },
+  {
+   "word": "car",
+   "verdict": "agree",
+   "note": "9쪽에서 진흙이 묻은 큰 자동차가 잘 보인다."
+  },
+  {
+   "word": "clean",
+   "verdict": "agree",
+   "note": "9쪽에서 차를 닦기 위해 양동이와 천을 든 모습이 행동을 잘 보여준다."
+  },
+  {
+   "word": "pay",
+   "verdict": "agree",
+   "note": "지불하다는 추상적인 개념이므로 null 지정이 적절하다."
+  },
+  {
+   "word": "sorry",
+   "verdict": "agree",
+   "note": "사과하는 감정 표현이므로 null 지정이 알맞다."
+  },
+  {
+   "word": "angry",
+   "verdict": "agree",
+   "note": "1쪽에서 화가 난 아벨과 누이의 표정이 잘 드러난다."
+  },
+  {
+   "word": "sister",
+   "verdict": "agree",
+   "note": "0쪽에서 아벨의 여동생 메리가 인형을 안고 있는 모습이 명확하다."
+  }
+ ],
+ "names": {
+  "verdict": "agree",
+  "note": "본문에 등장하는 고유 인명 Abel과 Meri가 빠짐없이 올바르게 추출되었다."
+ }
+}

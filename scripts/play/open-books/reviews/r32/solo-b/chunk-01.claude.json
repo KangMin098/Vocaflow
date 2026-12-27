@@ -1,0 +1,168 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-solo-read-judge-r32-c01b",
+  "at": "2026-12-28T00:00:00.000Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+      "pagesSha": "3696b4b26d35bae8a517c32a11a34705e3118a05447509ab58546f4ffabb0e98",
+      "pages_seen": 8,
+      "text_picture": { "verdict": "agree", "note": "8쪽 모두 글과 그림이 맞음: 빨간 해(0·1) · 갈색 잎(2) · 떨어지는 잎과 마른 잎 그림(3) · 노란 꽃과 빨간 꽃 화분(4) · 회색 구름 하늘(5) · 초록 사과(6) · 빨간 사과를 건넴(7). 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "엄마와 딸의 따뜻한 대화형 이야기, 흐름 분명, 그림만 있는 쪽 없음. 3쪽 'this is dry leaf' 관사 빠짐은 대사 속 사소한 흠으로 봄." },
+      "question": { "prompt_ko": "라자니가 나뭇잎을 갈색으로 칠하는 그림은 무엇인가요?", "choices": [2, 6, 4], "answer": 0, "evidence": { "illustration": 2, "basis": "text", "quote": "Rajani colors a leaf brown." } },
+      "question_note": "보기 6(초록 사과)·4(노란 꽃)는 서로 분명히 다른 장면.",
+      "premeet": [
+        { "word": "color", "point_illustration": 0 },
+        { "word": "sun", "point_illustration": 1 },
+        { "word": "leaf", "point_illustration": 2 },
+        { "word": "flower", "point_illustration": 4 },
+        { "word": "sky", "point_illustration": 5 },
+        { "word": "apple", "point_illustration": 6 },
+        { "word": "sweet", "point_illustration": null },
+        { "word": "mother", "point_illustration": 1 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+      "pagesSha": "70ba246d8b307ba7242d477c18016f845db037c2ba256e2dbc3af6493761e956",
+      "pages_seen": 8,
+      "text_picture": { "verdict": "agree", "note": "케이크 부탁(0) · 가게에서 밀가루 삼(1) · 닭장을 가리키는 엄마와 손 든 아이들(2) · 달걀 둥지(3) · 아이들이 놀며 거절(4) · 이웃집으로 걸어감(5) · 오븐(6) · 케이크 먹기(7) 모두 맞음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "'작은 빨간 암탉' 형 반복 이야기, 돕는 사람이 보상받는 결말. 아이용·영어 바름." },
+      "question": { "prompt_ko": "가게에서 밀가루를 사는 그림은 무엇인가요?", "choices": [1, 6, 3], "answer": 0, "evidence": { "illustration": 1, "basis": "text", "quote": "Who will go to the trade store to buy the flour?" } },
+      "question_note": "밀가루 봉지(FLOUR)는 1쪽에만 보임.",
+      "premeet": [
+        { "word": "cake", "point_illustration": 7 },
+        { "word": "help", "point_illustration": null },
+        { "word": "flour", "point_illustration": 1 },
+        { "word": "eggs", "point_illustration": 3 },
+        { "word": "butter", "point_illustration": null },
+        { "word": "milk", "point_illustration": null },
+        { "word": "store", "point_illustration": 1 },
+        { "word": "oven", "point_illustration": 6 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+      "pagesSha": "0fde7e720bcea55f80b595fdc65ab48e989ff9929937d3955a210dcb4c08e781",
+      "pages_seen": 9,
+      "text_picture": { "verdict": "agree", "note": "목욕(0) · 옷 입기(1) · 아침 식사(2) · 물 마시기(3) · 가방 싸기(4) · 헬멧 쓰기(5) · 오토바이로 학교(6) · 교실(7) 차례대로 맞음. 8쪽은 글 없는 무늬 면지(1쪽뿐). 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "누적 반복 문장으로 아침 차례를 보여 주는 쉬운 이야기. 아이용·영어 바름." },
+      "question": { "prompt_ko": "보보가 헬멧을 쓰는 그림은 무엇인가요?", "choices": [5, 0, 2], "answer": 0, "evidence": { "illustration": 5, "basis": "text", "quote": "then puts on her helmet." } },
+      "question_note": "보기 0(목욕)·2(아침 식사)에는 헬멧 쓰는 모습 없음.",
+      "premeet": [
+        { "word": "bath", "point_illustration": 0 },
+        { "word": "breakfast", "point_illustration": 2 },
+        { "word": "water", "point_illustration": null },
+        { "word": "bag", "point_illustration": 4 },
+        { "word": "helmet", "point_illustration": 5 },
+        { "word": "school", "point_illustration": 6 },
+        { "word": "takes", "point_illustration": null },
+        { "word": "eats", "point_illustration": 2 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+      "pagesSha": "cb4cd74a19597b3994fb941316e73e5b903dacb9bcf25e9653988df4f9f8c341",
+      "pages_seen": 9,
+      "text_picture": { "verdict": "agree", "note": "백로 한 다리(0) · 말 두 다리(1) · 코끼리 코(2) · 수달 수염(3) · 닭 날개(4) · 뱀 꼬리(5) · 부엉이(6) · 모두 함께(7) 맞음. 8쪽 글이 '..' 로 남은 찌꺼기 — 헷갈림은 작지만 발행 전 지우기 권함. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "동물마다 몸의 부분으로 춤추는 반복 정보 흐름, 밝은 결말. 아이용·영어 바름." },
+      "question": { "prompt_ko": "코끼리가 코로 춤추는 그림은 무엇인가요?", "choices": [2, 5, 0], "answer": 0, "evidence": { "illustration": 2, "basis": "text", "quote": "If an elephant could dance, it would dance with its trunk." } },
+      "question_note": "보기 5(뱀)·0(백로)에는 코끼리 없음.",
+      "premeet": [
+        { "word": "dance", "point_illustration": 1 },
+        { "word": "animals", "point_illustration": 7 },
+        { "word": "leg", "point_illustration": 0 },
+        { "word": "trunk", "point_illustration": 2 },
+        { "word": "tail", "point_illustration": 5 },
+        { "word": "wings", "point_illustration": 4 },
+        { "word": "chicken", "point_illustration": 4 },
+        { "word": "owl", "point_illustration": 6 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+      "pagesSha": "b29b4e6ab4cb484999d6e08939c22e537f69d6e61ce65b008ce70e4076f41c2d",
+      "pages_seen": 9,
+      "text_picture": { "verdict": "agree", "note": "생각하는 아이(0·1) · 그리기와 아빠 칠하기(2) · 칠하기와 엄마 가위질(3) · 오리기와 할머니 풀칠(4) · 붙이기와 할아버지 쓰기(5) · 쓰기와 형 종이 묶기(6) · 책 들어 보임(7) · 책 캐릭터(8, 글 없음) 맞음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "가족이 함께 책을 만드는 누적 이야기, 따뜻한 결말. 'Let's Read' 대문자는 사소함." },
+      "question": { "prompt_ko": "할머니가 그림을 붙이는 그림은 무엇인가요?", "choices": [4, 2, 6], "answer": 0, "evidence": { "illustration": 4, "basis": "text", "quote": "grandma helps glue the picture." } },
+      "question_note": "보기 2(아빠)·6(형)에는 할머니 없음.",
+      "premeet": [
+        { "word": "book", "point_illustration": 8 },
+        { "word": "picture", "point_illustration": 3 },
+        { "word": "draw", "point_illustration": 2 },
+        { "word": "paint", "point_illustration": 3 },
+        { "word": "cut", "point_illustration": 3 },
+        { "word": "glue", "point_illustration": 4 },
+        { "word": "write", "point_illustration": 5 },
+        { "word": "story", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+      "pagesSha": "3cfc9a0b14678bf0ece95e0873f51d2014f3b3eed04a65e8618414c03a07d42c",
+      "pages_seen": 10,
+      "text_picture": { "verdict": "agree", "note": "게와 물고기(0) · 게 눈(1) · 갈라진 꼬리(2) · 게 다리(3) · 물고기들(4) · 옆걸음 게(5) · 헤엄치는 물고기(6) · 게에게 오는 물고기(7) · 함께 놂(8) · 바닷속 탐험(9) 맞음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "두 친구의 생김새 비교 정보와 우정 이야기. 아이용·영어 바름." },
+      "question": { "prompt_ko": "물고기의 갈라진 꼬리가 크게 보이는 그림은 무엇인가요?", "choices": [2, 5, 1], "answer": 0, "evidence": { "illustration": 2, "basis": "text", "quote": "Fish has a forked tail." } },
+      "question_note": "보기 5·1은 게만 나오는 장면.",
+      "premeet": [
+        { "word": "friends", "point_illustration": null },
+        { "word": "swim", "point_illustration": 7 },
+        { "word": "legs", "point_illustration": 3 },
+        { "word": "tail", "point_illustration": 2 },
+        { "word": "eyes", "point_illustration": 1 },
+        { "word": "sea", "point_illustration": 9 },
+        { "word": "together", "point_illustration": null },
+        { "word": "play", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+      "pagesSha": "e46df400d71570f831e2f2c9aa4ca56c566763861997f18c80c687bca6cd3873",
+      "pages_seen": 10,
+      "text_picture": { "verdict": "agree", "note": "노래기(0·1) · 개에게 다가감(2) · 놀라 달아나는 개(3) · 숨 고르는 개(4) · 닭에게 다가감(5) · 날개 편 닭(6) · 쫓는 닭(7) · 몸을 만 노래기(8) · 나무 위로(9) 맞음. 3·4쪽은 한 장면씩 앞서거나 뒤지나 혼동 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "장난꾸러기 노래기가 닭에게 혼나고 피하는 짧은 이야기, 잔인하지 않음. 영어 바름." },
+      "question": { "prompt_ko": "노래기가 몸을 공처럼 만 그림은 무엇인가요?", "choices": [8, 2, 9], "answer": 0, "evidence": { "illustration": 8, "basis": "text", "quote": "rolls himself into a ball." } },
+      "question_note": "보기 2(개 앞)·9(나무 오름)에는 몸을 만 모습 없음.",
+      "premeet": [
+        { "word": "legs", "point_illustration": 1 },
+        { "word": "walks", "point_illustration": null },
+        { "word": "scares", "point_illustration": null },
+        { "word": "chicken", "point_illustration": 5 },
+        { "word": "chases", "point_illustration": 7 },
+        { "word": "ball", "point_illustration": null },
+        { "word": "rolls", "point_illustration": null },
+        { "word": "tree", "point_illustration": 9 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+      "pagesSha": "d2983e831a23b94f55c044207b8ca0b0a27b4d1d9ad2af0dad6eaf5667923cce",
+      "pages_seen": 10,
+      "text_picture": { "verdict": "agree", "note": "청소(0) · 음식 준비(1) · 선물 만들기(2) · 확성기로 맞이 준비(3) · 얼굴 칠하기(4) · 북 든 아이들(5, 노래 준비) · 손님 도착과 환영 현수막(6) · 선물 주기(7) · 함께 춤(8) · 음식 나눔(9) 맞음. 현수막 글자는 그림 속이라 읽기 방해 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "손님 맞이 준비에서 잔치까지 흐름 분명, 밝은 결말. 영어 바름." },
+      "question": { "prompt_ko": "얼굴에 물감을 칠해 주는 그림은 무엇인가요?", "choices": [4, 1, 8], "answer": 0, "evidence": { "illustration": 4, "basis": "text", "quote": "Who will paint our faces?" } },
+      "question_note": "보기 1(음식 준비)·8(춤)에는 얼굴 칠하는 모습 없음.",
+      "premeet": [
+        { "word": "welcome", "point_illustration": null },
+        { "word": "gift", "point_illustration": 7 },
+        { "word": "dance", "point_illustration": 8 },
+        { "word": "share", "point_illustration": null },
+        { "word": "food", "point_illustration": 9 },
+        { "word": "clean", "point_illustration": 0 },
+        { "word": "sing", "point_illustration": null },
+        { "word": "greet", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    }
+  ]
+}

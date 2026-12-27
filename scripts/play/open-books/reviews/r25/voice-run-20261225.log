@@ -1,0 +1,7 @@
+(node:5400) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/workspace/Vocaflow-main-serving/apps/web/src/lib/play-content/narration.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\workspace\Vocaflow-main-serving\apps\web\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+한도 날 2026-12-25 · 보낼 차례 91 · 받아 적기 gemini-3.8-flash · 차례 책 끝내기(finish-books-r10+isl2-r11+isl2isl3-r13+isl3-r13b+narration80-r17 · 99a69c22fb2e) · 생산·고침 몫 한 줄 · 같은 날 다시 2회까지
+2026-12-25 · 요청 92(생산 70·고침 20·시험 2) · 받아 적기 268 · 만든 942초 · 통과 조각 204 · 실패 조각 42 · 남은 요청 501 · 예상 끝 2027-01-13
+하루 낭독 완성(두 벌·모든 문장) 책 수: 아직 0 · 누적 0 · 미완 22

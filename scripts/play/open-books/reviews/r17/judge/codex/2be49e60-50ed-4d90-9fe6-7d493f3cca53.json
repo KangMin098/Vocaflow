@@ -1,0 +1,71 @@
+{
+  "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+  "pages_seen": 12,
+  "title_pages": {
+    "verdict": "agree",
+    "note": "12쪽 모두 이야기가 진행되며 제목이나 판권만 있는 쪽은 없다."
+  },
+  "text_picture": {
+    "verdict": "pass",
+    "note": "각 동물 할아버지의 재주와 원숭이 할아버지의 금니, 틀니를 꺼내는 반전이 글과 일치한다. 6쪽의 추상적인 색채 표현도 말다툼 장면과 모순되지 않는다."
+  },
+  "question": {
+    "verdict": "agree",
+    "note": "질문이 자연스럽고 2번 삽화에만 욕조에 들어간 고래가 보인다. 인용문과 정답 그림도 정확히 일치한다."
+  },
+  "usage": {
+    "verdict": "agree",
+    "bands": [
+      "5-6",
+      "open"
+    ],
+    "mode": "together",
+    "note": "반복되는 문장과 익살스러운 반전이 있어 들으며 읽기에 적합하다. 어려운 어휘와 틀니에 관한 유머는 함께 읽으며 이해하도록 돕는 것이 좋다."
+  },
+  "premeet": [
+    {
+      "word": "gold",
+      "verdict": "agree",
+      "note": "8번 삽화에서 원숭이 할아버지의 치아 사이에 노란 금니가 보인다."
+    },
+    {
+      "word": "mouth",
+      "verdict": "agree",
+      "note": "8번 삽화에서 원숭이 할아버지의 입과 치아가 드러나 있다."
+    },
+    {
+      "word": "cook",
+      "verdict": "agree",
+      "note": "4번 삽화의 요리사 복장과 거품기, 완성된 음식이 요리하는 상황을 보여 준다."
+    },
+    {
+      "word": "climb",
+      "verdict": "agree",
+      "note": "3번 삽화에서 산양 할아버지가 가파른 산봉우리에 한 발을 올리고 있다."
+    },
+    {
+      "word": "feast",
+      "verdict": "agree",
+      "note": "4번 삽화에서 코끼리 할아버지가 여러 층으로 쌓은 음식과 디저트를 들고 있어 잔칫상을 연상할 수 있다."
+    },
+    {
+      "word": "birthday",
+      "verdict": "agree",
+      "note": "4번 삽화에 풍선과 음식이 있지만 생일임을 분명히 보여 주는 단서는 부족해 null이 적절하다."
+    },
+    {
+      "word": "enough",
+      "verdict": "agree",
+      "note": "충분하다는 의미는 이야기의 맥락으로 이해해야 하므로 null이 적절하다."
+    },
+    {
+      "word": "everyone",
+      "verdict": "agree",
+      "note": "11번 삽화에 여러 동물이 등장하지만 모두라는 범위를 특정 사물처럼 가리키기 어려워 null이 적절하다."
+    }
+  ],
+  "names": {
+    "verdict": "agree",
+    "note": "Giraffe, Cheetah, Mountain Goat, Elephant, Monkey는 동물 종류를 나타내는 사전 낱말이며 별도의 고유 이름은 없다."
+  }
+}

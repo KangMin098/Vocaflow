@@ -1,0 +1,209 @@
+{
+ "plan_sha": "061daef7cbeff3d6ab4db7ac153077be71ae004e61be430f0ddd03fb066e8eb5",
+ "at": "2026-12-27T15:27:49.224Z",
+ "bundles": [
+  {
+   "id": "88fbecd7-1248-45c4-9569-f54c0e30c158",
+   "book_id": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "69543178495ceffb311c4615854870b32fa0ab5b42f762b4e1b283f5707f6c9c"
+  },
+  {
+   "id": "ffb1e7b7-f388-465c-938b-282b063e2ac0",
+   "book_id": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "2f0f4259fa927deef9cd9ccadb86eb3f6aefb8963670286d5dfb18ffed4bc540"
+  },
+  {
+   "id": "325c78c7-a2ef-471e-b4b5-7cf3ba9ac982",
+   "book_id": "27630120-af55-4a9a-9996-b34a391a85dd",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "5b6a80ffa15b4cfff3ed3a84aee1a5566a5e918935657c77e6a35a3ef40269ca"
+  },
+  {
+   "id": "5d0a6610-d049-4ff5-8f0b-f62208aa1fb7",
+   "book_id": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "547c060f61ae23f689e4022e1597984056640ffcc30df57b300f2a1ba6702b5c"
+  },
+  {
+   "id": "f5b36e03-cb68-4e21-8fb9-d0024dfeefb8",
+   "book_id": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "430b160c3f4f172dad911645167aeea760b0f3f1af00309997078dbdaa4de844"
+  },
+  {
+   "id": "809068a7-1c84-4835-b9af-a0726a6a362c",
+   "book_id": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "62e739e7f33ac0c149d133bcd83bbe8e6d043fa630e308d01a7b2d85e5e421bb"
+  },
+  {
+   "id": "a5cd638d-ee63-4655-9fd9-237983c99c0b",
+   "book_id": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "ea6ebec82d0992e8db2c17fd749b379ba5447c462ff0ef0446ca812c18c34a60"
+  },
+  {
+   "id": "46941e52-9da3-4001-9bfb-cc9694eb533e",
+   "book_id": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "23c20e36af35f928f789ba8b28766dbb15af22acbf28f195dbbe450b5ad2a51b"
+  },
+  {
+   "id": "f8395047-e539-4c23-be81-07043d3011af",
+   "book_id": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "075e2e503b282b0d2d40f5f14322a0b1e0ea6f81a213b24a2e3a89b966a9a014"
+  },
+  {
+   "id": "55e71f7a-04e8-4edf-a17d-f843ea6c948e",
+   "book_id": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "d283199d6725aaa8332513f03799655f42929257b0b371a14b00f33b1fe80372"
+  },
+  {
+   "id": "1b26e2e3-b963-438a-b87c-0b9ee6ecc379",
+   "book_id": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "3a750e996545fb268f87abe49e8d2626b7b00dc2223705d8e28c48845c0a4656"
+  },
+  {
+   "id": "b27e8458-9034-432e-88a9-40344c715762",
+   "book_id": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "83c5e7d5248e8c0cbc533e77934274e9c9bf04c3b7bb60c10c8f44cf3f684996"
+  },
+  {
+   "id": "14c6ee62-634b-458c-a9f6-b70eaa7521c4",
+   "book_id": "77355f68-ae57-4499-bc94-c650e812f713",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "7684d88f582211b9777348cb2797578fceb128acb8d70a185cd1caa2ec6acbb2"
+  },
+  {
+   "id": "4b019dd1-afc2-4f09-b646-763cf320ee22",
+   "book_id": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "7f7dcd1fbefdc7a09fabf541bf141bb57aa3b3969ab4ab9cfacece93b5d7332b"
+  },
+  {
+   "id": "dc4c8275-a121-419e-a7f9-bd36c20a291e",
+   "book_id": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "eec298d772b79bf3108da42d1cf4c85aea9497fd7fc57d96959f7df0ee623d85"
+  },
+  {
+   "id": "0bef9e54-0594-4d41-af1e-0633f02aea76",
+   "book_id": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "194ac378e0a15121107eabb42fdd4baec7dc4328d6d03ca877ce28e90a7ebf90"
+  },
+  {
+   "id": "cada3026-381a-4095-a86c-9eb72f6865bb",
+   "book_id": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "d98aeb6c657283b6b128ac30658e97fbedb1c5617e63e146fb5a987c00e49478"
+  },
+  {
+   "id": "d28e0cff-04b3-47c4-aeea-a23291ecb1cf",
+   "book_id": "a21c10de-af36-42a0-b783-f2d8441ae211",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "f07004ef62b90c3d218f89936dd22f830af6604ae69f124aec2a80c60a9b1c08"
+  },
+  {
+   "id": "8c054253-b4e6-4d74-aa8b-bb6f509e664f",
+   "book_id": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "677bc786cba23536e5111d295d2805c5d327d5ed1bff380aef1f4ccd5723102a"
+  },
+  {
+   "id": "83ceaee7-e21a-4e07-9a6d-518bfb67faa9",
+   "book_id": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "98b37d5430b35b8022921160bec5db109e88ef073040bb7e9785851bfae13fb7"
+  },
+  {
+   "id": "a4fb143d-076a-45ea-9db7-f5274a23a836",
+   "book_id": "c371792e-5934-441c-a177-d9d8620fbcfa",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "68b600ea2b052947a8b2fa7b6b09ea7a4e9434a37899a5f636a42c5d148960bc"
+  },
+  {
+   "id": "bd010d27-cc73-4a1c-9d20-2c4bfaba5ad5",
+   "book_id": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "dd555fe490913c607f8a66f9128fbfd0028f1fe40739e626f45d53eddbc2ce19"
+  },
+  {
+   "id": "56eac449-5b70-46a4-8fa5-bd06444736ed",
+   "book_id": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "2d6b52ab2fd23aefdd1c1f8c692749614dd2a6c45c7a7116f5397df5cbb05b62"
+  },
+  {
+   "id": "0af4da84-9388-419d-9d5a-cd893d7b0925",
+   "book_id": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "3d11879261adf3f30e52cd6bb6c1f4948140fef22ac7ec8f4b01a13dc33cd2a3"
+  },
+  {
+   "id": "b63f3e99-8bbe-4c11-8856-dad81332e13e",
+   "book_id": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "17d2bf83fdd247de94290a61ab615c735283537939b1994158b6e32f4fb84679"
+  },
+  {
+   "id": "7b63f752-441e-46cf-9d60-38ecc5792a44",
+   "book_id": "dbcec802-1462-4b78-b07e-1da596089820",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "59b6eb49f9127c9e21241812aa2077148d3510377b644884ccf9254e4b14a27b"
+  },
+  {
+   "id": "ff2cf5f2-2949-4cb3-9433-01ae3b71e636",
+   "book_id": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "2da16b653bb2b6b6d19373a6d4415a577518ae5743403927de6c2904aa69b5b5"
+  },
+  {
+   "id": "bb4fd4d6-65db-42ff-9f25-023ad4765dc9",
+   "book_id": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "7f93d3d6d1c21a401af6e60f5c21c6c7eb23b5370ab907c044788ffbfdaa771b"
+  },
+  {
+   "id": "509b298d-2714-4ad1-ac3b-2f9c0a46e865",
+   "book_id": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+   "revision": 1,
+   "status": "draft",
+   "elements_sha256": "41bff0679068ea82427479b1b435cb3dbf2cf0c719cf14c0eb3bbd9d166f75c7"
+  }
+ ]
+}

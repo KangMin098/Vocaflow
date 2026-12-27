@@ -1,0 +1,125 @@
+{
+ "items": [
+  {
+   "bookId": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+   "opening": {
+    "illustration": 0,
+    "word": "animal"
+   },
+   "words": [
+    "animal",
+    "cat",
+    "cow",
+    "dog",
+    "sheep",
+    "food"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "동물들이 고양이를 새 왕으로 뽑는 장면은?",
+     "choices": [
+      5,
+      1,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "소가 염소를 꼬리에 묶어 끌고 가는 장면은?",
+     "choices": [
+      9,
+      16
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "양이 염소에게 털을 주었다고 말하는 장면은?",
+     "choices": [
+      10,
+      11,
+      3
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "염소가 왕인 장면, 고양이가 새 왕이 된 장면, 소가 염소를 끌고 가는 장면을 차례로 놓아 봐요."
+   },
+   "home_mission_ko": "집에서 동물 흉내를 내며 차례로 왕 놀이를 해 보세요.",
+   "talk_card": {
+    "question_ko": "동물들은 왕의 창고에 무엇을 가져왔어?",
+    "answer_en": "Food for the store."
+   },
+   "taught": [
+    "king",
+    "food",
+    "store",
+    "rule",
+    "ropes",
+    "tie",
+    "dream",
+    "farm"
+   ],
+   "names": [
+    "Igodhoobe"
+   ]
+  },
+  {
+   "bookId": "e876fa24-4add-42a1-8804-3a490bcee507",
+   "opening": {
+    "illustration": 0,
+    "word": "water"
+   },
+   "words": [
+    "water",
+    "river",
+    "skin",
+    "fire",
+    "pond",
+    "home"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "카멜레온의 몸 색이 바뀌는 장면은?",
+     "choices": [
+      4,
+      5,
+      3
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "모드가 연못에 풍덩 뛰어든 장면은?",
+     "choices": [
+      9,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 작은 두꺼비 모드가 어디 있는지 찾아 손가락으로 가리켜 봐요."
+   },
+   "home_mission_ko": "집에서 젖은 것과 마른 것을 하나씩 찾아 만져 보세요.",
+   "talk_card": {
+    "question_ko": "모드는 처음에 어디에 살았어?",
+    "answer_en": "In the water."
+   },
+   "taught": [
+    "skin",
+    "dry",
+    "adventure",
+    "fire",
+    "pond",
+    "chameleon",
+    "hyena",
+    "rough"
+   ],
+   "names": [
+    "Mod"
+   ]
+  }
+ ]
+}

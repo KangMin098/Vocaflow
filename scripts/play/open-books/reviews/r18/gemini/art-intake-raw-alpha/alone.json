@@ -1,0 +1,32 @@
+{
+ "id": "alone",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/alone.webp",
+ "sha256": "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d",
+ "must_show": [
+  "one dog sitting all alone in the front yard of a house, no people"
+ ],
+ "items": {
+  "shows": false,
+  "word_from_picture": false,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "강아지",
+  "잔디밭",
+  "울타리",
+  "풀"
+ ],
+ "note": "집(house)이 보이지 않고 강아지만 크게 부각되어 있어 'alone'보다는 'dog'나 'puppy'로 먼저 인식됩니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:29:36.653Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

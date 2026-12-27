@@ -1,0 +1,34 @@
+# 27차-5 후속 (1) 섬 2·3 「대기열에 없는 빠진 문장」 15개 — 까닭 확인 · 넣기 안 함
+# 2026-12-25 21:58:21 +0900 · 읽기만 · 대기열/장부 쓰기 0
+run.lock: 없음(비어 있음)
+live queue.json sha256 c37af4b1a782be44a1e46167f24163a9f8c136b6abd9a0bca5024610a9916a4d (사본 snap2 와 같음: yes)
+ledger.json sha256 5349e9058da52a80795eced1cd7a7abdc71f704442873cbb72cc3622dab2560b · book-order.json sha256 ae9f30aa3c2bc3c630cf7494da49d8c492467a90c754a0a696e27021d0b51063
+
+결론: 15문장 모두 '빠진 것'이 아니다. 각 문장의 clear 열쇠(글+목소리+말투+모델)가 이미 다른 책의 대기(queued) 요청에 들어 있다.
+  담기(enqueue/dedupe)는 대기·전송 중인 열쇠를 새 요청에서 빼므로 enqueue 를 돌려도 0건이 들어간다(queue.mjs enqueue: live 열쇠 제외).
+  그 요청이 통과하면 장부 열쇠로 이 책도 고른다(publish.mjs selectSentenceClips keys). 따라서 넣지 않음 — 넣을 것이 없다.
+  27차-5 첫 보고의 '대기열에 없음 15'는 내 도구가 조각 id 로 세서 생긴 잘못이다(열쇠로 고쳐 다시 셈 — band-da-ra-eta.* 갱신).
+
+공식 경로 확인: cli.mjs enqueue 는 --dry 가 없고 narration-directions.json 전체 범위(buildScope)를 넣으며 잠금을 잡지 않는다 → 이 15문장에 쓸 경로가 아님.
+  문장 하나 다시 넣기 경로 requeue-sentence.mjs 는 고침 길 priority 0(맨 앞) + 장부 클립 옆칸 이동이라 '보통 차례 · 생산 길' 지시와 다르고, 이미 대기 중 열쇠면 스스로 거절한다.
+
+책 · 문장 · 글 → 같은 열쇠를 든 대기 요청(그 책 · 길 · 차례 rank · 대화형 차례 #)
+- My Aunt and Her Album (e04c1db0, rank 2502) p03s1 "I ask." → 28cae87633be93b8-t2 Annoying mosquito · fix · rank 4098 · #432 · keys 차례 4098
+- I Introduce My Robot (df15f4d7, rank 2616) p05s1 "This is a camera." → 817659191ed86b5f Stop and Smile! · production · rank 2610 · #34
+- I Want to Play a Game (d5e46d90, rank 2617) p03s1 "This is a yellow shoe." → 2fea1b8fef4425a2 We Plan to Travel · production · rank 2612 · #36
+- I Want to Play a Game (d5e46d90, rank 2617) p08s1 "The moon and a star!" → cf81d59e791c0ef6 I Introduce My Robot · production · rank 2616 · #51
+- I Want to Draw Autumn (69981517, rank 2628) p03s1 "I see a green tree." → 56dd0c6fd42172b1 Is the Market Far? · production · rank 2625 · #74
+- I Want to Draw Autumn (69981517, rank 2628) p08s1 "Paper and a pencil!" → ded5aa10ec7068df Can I Draw It? · production · rank 2609 · #29
+- Party Day (eb9244ad, rank 2629) p02s2 "I want a party!" → 8a48fc774d7ca956 Party Day · production · rank 2629 · #82
+- Party Day (eb9244ad, rank 2629) p04s1 "I see a cake." → a45bc3e1b3d67570 Lunch at the Beach · production · rank 2620 · #66
+- An Autumn Party (3c5453c7, rank 2630) p01s1 "I see a yellow sun." → 3dae0c3d05005f8a I Want to Draw Autumn · production · rank 2628 · #79
+- An Autumn Party (3c5453c7, rank 2630) p02s2 "Can we go to the market?" → 56dd0c6fd42172b1 Is the Market Far? · production · rank 2625 · #74
+- An Autumn Party (3c5453c7, rank 2630) p07s2 "Hurry, hurry!" → 4a86c446d68a8c58 Hurry, Hurry! · fix · rank 2627 · #88
+- Is the Puppy Home Alone? (0a9fbe85, rank 2615) p01s1 "A puppy!" → 25630b893f5c90fd We Make a Cake · fix · rank 2613 · #56
+- Is the Puppy Home Alone? (0a9fbe85, rank 2615) p03s1 "A bone!" → e32cdc5a67f7b6ed We Make a Cake · production · rank 2613 · #43
+- Is the Puppy Home Alone? (0a9fbe85, rank 2615) p05s1 "Toys!" → 5f54eaff29528352 A Clean Place to Play · production · rank 2608 · #25
+- A Gray Day (01f5718c, rank 2619) p04s1 "Paper and a pencil!" → ded5aa10ec7068df Can I Draw It? · production · rank 2609 · #29
+
+한 가지 어긋남(차례): My Aunt and Her Album p03s1 「I ask.」 의 열쇠가 book-order keys 에서 4098(담은 요청 Annoying mosquito 고침의 책 차례)이라 섬 2 책 차례 2502 로 당겨지지 않는다 → 대화형 차례 #432.
+  모의(5일 통과율): 그대로 섬 2 30편 clear 모두 01-04 / 01-06(2000번) · keys 를 2502 로 고치면 12-27 / 12-31(2000번). 고침은 book-order.json(런타임 · 이 세션 읽기만) 쓰기라 하지 않음 — 승인 항목 E 로 올림.
+넣은 요청: 0

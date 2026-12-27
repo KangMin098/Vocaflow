@@ -120,6 +120,23 @@ export function isLetsReadBackMatterText(text: string, i: number, n: number): bo
 const isBackCoverImage = (p: LetsReadPage) => /(?:^|\/)back\.(?:jpe?g|png|gif|webp)$/i.test(p.imageUrl ?? '') || /^back\./i.test(p.imageName ?? '')
 
 const httpUrl = (u: string | null | undefined) => (typeof u === 'string' && /^https?:\/\//.test(u.trim()) ? u.trim() : null)
+/**
+ * 원 출판 주소 — 책 한 권을 가리키는 주소만 받는다. 경로가 없거나 「/」뿐이고 질의도 해시 경로도 없는 주소
+ * (사이트 첫 화면 자리표시 「https://africanstorybook.org/#」)는 원천이 준 값이라도 원 출판 주소가 아니다
+ * (I Like, 2026-12-25 실측) → null(표기의 「originally published at」 구절과 sources 의 (original) 항목이 빠진다).
+ */
+export const bookUrl = (u: string | null | undefined): string | null => {
+  const s = httpUrl(u)
+  if (!s) return null
+  let url: URL
+  try {
+    url = new URL(s)
+  } catch {
+    return null
+  }
+  const siteRoot = (url.pathname === '' || url.pathname === '/') && !url.search && url.hash.replace(/^#\/?/, '') === ''
+  return siteRoot ? null : s
+}
 
 const names = (d: LetsReadDetail, role: string) =>
   [...new Set((d.collaboratorsByRole?.[role] ?? []).map((p) => tidyText(p?.name ?? '')).filter(Boolean))]
@@ -190,7 +207,7 @@ export function letsReadRawBook(detail: LetsReadDetail, fetchedAt: Date): RawBoo
   }
 
   const source_url = letsReadSourceUrl(id)
-  const original = httpUrl(detail.originalUrl ?? detail.masterBookMetaData?.originalUrl)
+  const original = bookUrl(detail.originalUrl ?? detail.masterBookMetaData?.originalUrl)
   const originalElsewhere = original && !/letsreadasia\.org/i.test(original) ? original : null
   const credit = [
     `${title} (English)`,

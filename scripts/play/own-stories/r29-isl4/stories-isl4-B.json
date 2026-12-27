@@ -1,0 +1,579 @@
+{
+ "writer": "Claude Sonnet 5.5",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l17-u1",
+   "unitNo": 7,
+   "unit": "i4-l17-u1",
+   "title": "Whose Ribbon",
+   "title_ko": "누구 리본일까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I want a ribbon."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "I see a hat. Whose hat is it?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "pig"
+      ]
+     },
+     "text": "I see a pig. I hope I see a ribbon."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bear"
+      ]
+     },
+     "text": "I see a bear. I hope I see a mummy."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see a red apple. I hope it is ripe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I hope I see an owl."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see a dog. I want to wear a ribbon!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "빨간 사과는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I see a red apple."
+    }
+   },
+   "why_pictures": "고양이·모자·돼지·곰·빨간 사과·새 카드. 새 낱말은 I want/I think/Look 로 감싸고 그림에 없는 것을 있다고 말하지 않음."
+  },
+  {
+   "id": "unit-fit4-i4-l17-u2",
+   "unitNo": 8,
+   "unit": "i4-l17-u2",
+   "title": "My Jungle Pet",
+   "title_ko": "나의 정글 애완동물",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I want a pet. I like a dog."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I want a pet frog."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "pig"
+      ]
+     },
+     "text": "I see a pig. I hope I see a sheep."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "I see a monkey. I hope I see a baboon."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I hope I see a vulture."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I see a ball. I want a balloon."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "I see a fish. I hope I see a snake."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. I hope I see a jungle."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "I see the sun. Wow, I hope I see a rainbow."
+    }
+   ],
+   "question": {
+    "prompt_ko": "공은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a ball."
+    }
+   },
+   "why_pictures": "개·고양이·돼지·원숭이·새·공·집 카드. 새 낱말은 want/think/hope 로 감쌈."
+  },
+  {
+   "id": "unit-fit4-i4-l17-u3",
+   "unitNo": 9,
+   "unit": "i4-l17-u3",
+   "title": "I Hope I See",
+   "title_ko": "용일까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. I hope I see a castle."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "boat"
+      ]
+     },
+     "text": "I see a boat. I hope I see an island."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "I see a fish. I hope I see a whale and a dolphin."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "I see a bee. I hope I see a bug and an ant."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "rabbit"
+      ]
+     },
+     "text": "I see a rabbit. I hope I see a zebra and a giraffe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I hope I see an aeroplane."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I hope I see a grey dragon. Nobody is afraid!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "배는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I see a boat."
+    }
+   },
+   "why_pictures": "집·배·물고기·벌·토끼·새·고양이 카드. 새 낱말은 모두 물음(Is it ...?)이나 I think 로만 씀."
+  },
+  {
+   "id": "unit-fit4-i4-l17-u4",
+   "unitNo": 10,
+   "unit": "i4-l17-u4",
+   "title": "Big and Small",
+   "title_ko": "크고 작은 것",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a tree. I hope I see a seed."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. I want a tall building."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "pig"
+      ]
+     },
+     "text": "I see a pig. I think a pig is fat."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "star"
+      ]
+     },
+     "text": "I see a star. I think it is shiny."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see an apple. I like a pear and a lemon."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. I want a strawberry and a melon."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I hope I see a nest and a leaf."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "I see a fish. I think a bean can disappear!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a cake."
+    }
+   },
+   "why_pictures": "나무·집·돼지·별·사과·케이크·새·물고기 카드. 성질은 I think 로 감싸거나 일반 말."
+  },
+  {
+   "id": "unit-fit4-i4-l17-u5",
+   "unitNo": 11,
+   "unit": "i4-l17-u5",
+   "title": "The Picnic",
+   "title_ko": "소풍",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. I want a picnic."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bear"
+      ]
+     },
+     "text": "I see a bear. I think a bear likes honey."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "I see a bee. I think a bee can carry honey."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I want tea and toast."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see an apple. I want a pie and a snack."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cow"
+      ]
+     },
+     "text": "I see a cow. I hope I see a buffalo."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. I want the biggest snack!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "sock"
+      ]
+     },
+     "text": "I see a sock. I need a glove and a needle."
+    }
+   ],
+   "question": {
+    "prompt_ko": "소는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     5
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see a cow."
+    }
+   },
+   "why_pictures": "집·곰·벌·고양이·사과·소·케이크·양말 카드. 새 낱말은 want/think/need 로 감쌈.",
+   "fixed_by": "lead-r29-round3"
+  },
+  {
+   "id": "unit-fit4-i4-l17-u6",
+   "unitNo": 12,
+   "unit": "i4-l17-u6",
+   "title": "My Pet Frog",
+   "title_ko": "나의 애완 개구리",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I hope I see an owl."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "I want to wear the hat. Whose hat is it?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bear"
+      ]
+     },
+     "text": "I see a bear. I want a pet."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. I want a strawberry and a pie."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see an apple. I think it is ripe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "monkey"
+      ]
+     },
+     "text": "Look at the monkey. I hope I see a baboon."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I see a ball. I want a balloon and a ribbon."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. I want a castle and a pet frog."
+    }
+   ],
+   "question": {
+    "prompt_ko": "모자는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     7
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I want to wear the hat."
+    }
+   },
+   "why_pictures": "새·모자·곰·케이크·사과·원숭이·공·집 카드. 새 낱말은 생각·마음 말로만 되짚음."
+  }
+ ]
+}

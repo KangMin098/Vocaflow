@@ -1,0 +1,32 @@
+{
+ "id": "oil",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/oil.webp",
+ "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+ "must_show": [
+  "one yellow oil bottle pouring a thin stream of oil into a frying pan"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "노란 식용유 병",
+  "팬으로 따르는 기름 줄기",
+  "프라이팬"
+ ],
+ "note": "노란 기름병에서 프라이팬으로 기름을 붓는 장면이 명확하여 낱말 oil이 잘 연상됩니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:32:49.243Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

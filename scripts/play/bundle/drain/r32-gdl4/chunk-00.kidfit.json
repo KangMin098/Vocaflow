@@ -1,0 +1,26 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-kid-fit-r32",
+ "at": "2026-12-27T15:09:50.139Z",
+ "kind": "ai_review",
+ "items": [
+  {
+   "bookId": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+   "title": "Goat, The False King",
+   "verdict": "kids",
+   "why": "왕 자리를 고집하는 염소를 동물들이 끌고 가는 유래 민담 — 밧줄로 묶는 장면은 가볍고 폭력이 없다."
+  },
+  {
+   "bookId": "bf187212-35f0-4bb9-9b6b-f079fd267f21",
+   "title": "Nonkungu And The Imbulu",
+   "verdict": "not_kids",
+   "why": "꼬리 달린 괴물이 아이를 속이고 끝에 사람들이 괴물을 구덩이에 산 채로 묻어 죽이는 장면으로 끝난다."
+  },
+  {
+   "bookId": "e876fa24-4add-42a1-8804-3a490bcee507",
+   "title": "Mod the Toad",
+   "verdict": "kids",
+   "why": "모험 떠난 두꺼비가 등을 데어 거친 피부가 된 유래 이야기 — 불은 짧고 다친 곳이 낫는다."
+  }
+ ]
+}

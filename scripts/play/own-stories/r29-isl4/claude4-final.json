@@ -1,0 +1,26 @@
+{
+  "model": "claude-opus-5-5",
+  "reviewed_at": "2026-12-27T00:00:00+09:00",
+  "kind": "ai_review",
+  "actor": "claude-unit-fit-reviewer-r29",
+  "stories": [
+    {
+      "id": "unit-fit4-i4-l18-u6",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": false,
+      "verdict": "fail",
+      "why": "물음 「모자는 어느 그림에 있었나요?」: 보기 0(1쪽 snow 카드)의 눈사람이 파란 실크햇을 쓰고 있어 보기 0과 보기 2(3쪽 초록 모자)가 둘 다 맞음 — 정답이 하나가 아님. 쪽 글 자체는 그림과 맞음(1쪽 눈송이·눈사람, 2쪽 파란 외투, 3쪽 초록 모자, 4쪽 노란 버스, 5쪽 초록 산, 6쪽 컵, 7쪽 침대, 8쪽 고양이; 그림에 없는 것은 need/want/think/hope 로만 말함)."
+    },
+    {
+      "id": "unit-fit4-i4-l20-u2",
+      "picture_match": true,
+      "language_ok": true,
+      "kid_ok": true,
+      "question_ok": true,
+      "verdict": "pass",
+      "why": "사실 문장 모두 그림과 맞음(빨간 시계, 노란 버스, 노란 새·주황 부리, 연필, 큰 나무, 파란 카메라, 손 든 웃는 소년, 해, 강아지). palace·tower·o'clock·clap·longer 는 want/hope 안에만 있음. 물음 보기 2·5·7(새·카메라·소년)은 서로 다르고 카메라는 6쪽(index 5)에만 있음; answer 1 → choices[1]=5 = evidence.illustration, 인용 「I see a blue camera.」 6쪽 글에 그대로 있음."
+    }
+  ]
+}

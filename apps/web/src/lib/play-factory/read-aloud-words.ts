@@ -67,13 +67,19 @@ export interface ListenReadChoice {
   pressWords: string[]
 }
 
-/** 섬 4~6 책의 읽기 모양. 섬 1~3 은 지금 읽어 주기 규칙 그대로라 mode null(이 함수로 바꾸지 않는다). */
-export function listenReadChoice(input: { lemmas: readonly string[]; known: ReadonlySet<string>; premeet?: readonly string[]; names?: readonly string[]; island: number; hasClear: boolean }): ListenReadChoice {
+/**
+ * 섬 4~6 책의 읽기 모양. 섬 1~3 은 지금 읽어 주기 규칙 그대로라 mode null(이 함수로 바꾸지 않는다).
+ * 계약 판 15: pressWords(꾸러미 elements.listen_read.press_words · readListenRead)를 주면 계산 대신 그 목록을 쓴다 —
+ * 비율 = (뜻 낱말 수 − 그 목록 수) / 뜻 낱말 수. 주지 않으면(null·undefined) 판 14 계산 그대로.
+ */
+export function listenReadChoice(input: { lemmas: readonly string[]; known: ReadonlySet<string>; premeet?: readonly string[]; names?: readonly string[]; island: number; hasClear: boolean; pressWords?: readonly string[] | null }): ListenReadChoice {
   const names = new Set((input.names ?? []).flatMap((n) => { const w = n.trim().toLowerCase(); return [w, lemmaOf(w)] }))
   const lemmas = input.lemmas
   const pm = new Set((input.premeet ?? []).map((w) => w.toLowerCase()))
-  const pressWords = lemmas.filter((l) => !input.known.has(l) && !pm.has(l) && !names.has(l))
-  const ratio = lemmas.length ? (lemmas.length - pressWords.length) / lemmas.length : null
+  const pressWords = input.pressWords
+    ? [...new Set(input.pressWords.map((w) => w.trim().toLowerCase()).filter(Boolean))]
+    : lemmas.filter((l) => !input.known.has(l) && !pm.has(l) && !names.has(l))
+  const ratio = lemmas.length ? Math.max(0, lemmas.length - pressWords.length) / lemmas.length : null
   if (input.island < LISTEN_READ_MIN_ISLAND || ratio === null) return { mode: null, ratio, pressWords }
   if (ratio >= SOLO_READ_THRESHOLD) return { mode: 'solo', ratio, pressWords }
   if (ratio >= LISTEN_READ_THRESHOLD && input.hasClear) return { mode: 'listen_read', ratio, pressWords }

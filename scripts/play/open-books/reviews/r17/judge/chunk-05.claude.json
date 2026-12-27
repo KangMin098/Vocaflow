@@ -1,0 +1,209 @@
+{
+  "chunk": "05",
+  "model": "claude-opus-5-5",
+  "actor": "claude-r17-c05",
+  "at": "2026-12-24T13:00:00.000Z",
+  "items": [
+    {
+      "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+      "pagesSha": "af1b74cba8a024a9fe2e6e172c54c2cd026cdcd60b5cb10143393fa54da08b66",
+      "pages_seen": 19,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "할머니 방문 여정(차, 잠, 축복, 나비·새, 나무·호수, 소 방목, 시장, 포옹)이 각 쪽 그림과 맞는다. 14쪽은 돈 세기 대신 컵을 건네는 장면이라 '돈'이 보이지 않지만 인물·장소는 맞아 모순으로 보지 않았다." },
+      "question": { "prompt_ko": "할머니의 소들이 이웃의 농작물을 먹어 버린 그림은 어느 것인가요?", "choices": [12, 10, 8], "answer": 0,
+        "evidence": { "illustration": 12, "basis": "text", "quote": "Odongo took grandmother's cows to graze. They ate a neighbour's crops." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "짧은 문장의 따뜻한 가족 방문 이야기로 문제 소재가 없다. 19쪽으로 다소 길지만 한 쪽 한두 문장이라 들으며 읽기에 무리가 없다." },
+      "premeet": [],
+      "names": { "final": ["Odongo", "Apiyo"], "note": "자동 후보 두 이름이 본문의 아이 이름과 일치한다." }
+    },
+    {
+      "bookId": "24021eb1-fe4f-4e06-8515-9a7ba7cdda74",
+      "pagesSha": "b1cdf07f4e1c9275edc76aa93784f30ce398588ed183a582019b5140d748d0d4",
+      "pages_seen": 12,
+      "title_pages": [0],
+      "text_picture": { "verdict": "pass", "note": "침대 밑 '호랑이'(사실은 노란·검은 스웨터)를 무서워하다 엄마가 꺼내 주는 흐름이 그림과 맞는다. 10쪽 물, 11쪽 진짜 호랑이 꿈은 그림에 없지만 모순은 아니다." },
+      "question": { "prompt_ko": "엄마가 침대 밑에서 꺼낸 것이 호랑이가 아니라 스웨터였다는 것을 알게 된 그림은 어느 것인가요?", "choices": [9, 2, 6], "answer": 0,
+        "evidence": { "illustration": 9, "basis": "text", "quote": "Hey, this is no tiger. This is my thick yellow and black sweater." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "밤에 잠깐 무서워하지만 오해가 풀리고 엄마 품에서 끝나는 안전한 이야기다. 'Oh my God!'는 감탄 표현일 뿐 종교 권유가 아니다." },
+      "premeet": [
+        { "word": "bed", "point_illustration": 1 },
+        { "word": "night", "point_illustration": 1 },
+        { "word": "under", "point_illustration": null },
+        { "word": "light", "point_illustration": 6 },
+        { "word": "sleep", "point_illustration": null },
+        { "word": "water", "point_illustration": null },
+        { "word": "tigers", "point_illustration": 2 },
+        { "word": "dream", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "Anupa Lal·Suvidha Mistry는 표지(0쪽)의 지은이·그린이 이름이라 이야기 이름에서 뺐다. 'Ma'는 사전 낱말(엄마)이라 넣지 않았다." }
+    },
+    {
+      "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+      "pagesSha": "7a0e0715bc64b51f2b8761db2e43b77a5b031706a7e93428716bbc81dae69c1f",
+      "pages_seen": 14,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "아만다 가족, 가게·공원에서의 질문, 수건 머리, 검은 물감, 함께 웃는 장면이 각 쪽 그림과 맞는다. 7쪽은 본문 text가 비어 있으나 그림 속에 'Why do you look so different?'가 인쇄되어 있고, 12쪽은 글 없는 장식 쪽이다." },
+      "question": { "prompt_ko": "아만다가 얼굴에 검은 물감을 바른 그림은 어느 것인가요?", "choices": [9, 8, 1], "answer": 0,
+        "evidence": { "illustration": 9, "basis": "text", "quote": "I run home and get some black paint. I smear it on my face." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "피부색이 다른 가족을 긍정적으로 받아들이는 이야기로 문제 소재가 없다. 주인공이 우는 장면이 있으나 가족의 사랑으로 해결된다." },
+      "premeet": [
+        { "word": "colour", "point_illustration": null },
+        { "word": "hair", "point_illustration": 0 },
+        { "word": "heart", "point_illustration": 11 },
+        { "word": "smile", "point_illustration": 0 },
+        { "word": "people", "point_illustration": 2 },
+        { "word": "paint", "point_illustration": 9 },
+        { "word": "face", "point_illustration": 0 },
+        { "word": "teacher", "point_illustration": null }
+      ],
+      "names": { "final": ["Amanda", "Porsha"], "note": "자동 후보와 같다. Porsha는 개 이름이다." }
+    },
+    {
+      "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+      "pagesSha": "0b3fdf51ec293f233b0e6189d4535e90fb5ba049044d97abd968da416d1708ea",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "생일 초대 친구(발레리나 지망 휠체어 친구, 합창 친구, 고양이 친구, 분홍 컵케이크 친구)가 각 쪽 그림에 맞게 나온다. 모순 없음." },
+      "question": { "prompt_ko": "복슬복슬한 새끼 고양이를 키우는 친구를 초대하자고 말하는 그림은 어느 것인가요?", "choices": [6, 2, 8], "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Can we invite Susheela? She's got fluffy kittens, just like me." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "다양한 친구의 공통점을 찾는 따뜻한 이야기이며 'just like me' 반복이 있다. 대화문이 길어 혼자 읽기보다 함께 읽기로 두었다." },
+      "premeet": [
+        { "word": "birthday", "point_illustration": null },
+        { "word": "party", "point_illustration": null },
+        { "word": "invite", "point_illustration": null },
+        { "word": "friends", "point_illustration": 2 },
+        { "word": "dance", "point_illustration": 2 },
+        { "word": "music", "point_illustration": 4 },
+        { "word": "special", "point_illustration": null },
+        { "word": "kittens", "point_illustration": 6 }
+      ],
+      "names": { "final": ["Rahah", "Zerina", "Sikelele", "Susheela", "Yongnam"], "note": "자동 후보 다섯 이름이 모두 본문의 사람 이름이다." }
+    },
+    {
+      "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+      "pagesSha": "f1478f4e2497c6786dc973815a7d5f81a9758099acddfd529b2d4f20f6d777d0",
+      "pages_seen": 9,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "기린·코끼리·악어·사자·관두루미·물소·얼룩말·혹멧돼지와 영양·물고기와 개구리가 각 쪽 설명과 맞는다. 0쪽 기린은 나뭇잎을 먹는 대신 물을 마시고 있으나 동물·특징(긴 목)은 일치한다." },
+      "question": { "prompt_ko": "엄마 혹멧돼지가 새끼들과 함께 있는 그림은 어느 것인가요?", "choices": [7, 5, 6], "answer": 0,
+        "evidence": { "illustration": 7, "basis": "text", "quote": "There is a mother warthog with her babies." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "우간다 동물 소개 정보책으로 이야기 줄거리는 없지만 그림과 문장이 잘 맞는다. 사자·악어 이빨 그림, 마지막 쪽 'Which one would you eat?' 정도는 문제 소재로 보지 않았다." },
+      "premeet": [
+        { "word": "giraffe", "point_illustration": 0 },
+        { "word": "elephants", "point_illustration": 1 },
+        { "word": "crocodile", "point_illustration": 2 },
+        { "word": "lions", "point_illustration": 3 },
+        { "word": "legs", "point_illustration": 0 },
+        { "word": "warthog", "point_illustration": 7 },
+        { "word": "grasses", "point_illustration": 0 },
+        { "word": "trunks", "point_illustration": 1 }
+      ],
+      "names": { "final": ["Uganda"], "note": "Uganda는 본문에 나오는 고유 지명(나라 이름)이라 넣었다. 기존 bundle.names는 비어 있었다." }
+    },
+    {
+      "bookId": "1e608cea-13ac-4a16-ad77-a5b918f9dd91",
+      "pagesSha": "c06f13213986f343aa3c10cff3b56a58b13ac64ee6021518b94e8781a82abd93",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "개가 울타리를 넘어 이웃 정원으로 갔다 돌아오는 반복과 마지막 소파 장면이 그림과 맞는다. 0쪽 개는 노란 집 창문 안에 작게 보이고, 소녀·할머니는 손·다리 일부만 나오지만 모순은 없다." },
+      "question": { "prompt_ko": "할머니 집 정원에서 개가 지루해서 하품하는 그림은 어느 것인가요?", "choices": [7, 3, 11], "answer": 0,
+        "evidence": { "illustration": 7, "basis": "text", "quote": "the old lady sat down in her rocking chair and Black Dog got really bored." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "'He bounced... and bounced' 반복이 있으나 쪽마다 문장이 길어 함께 읽기로 두었다. 꼬리를 당기는 장면은 가벼워 문제 소재로 보지 않았다." },
+      "premeet": [
+        { "word": "bounce", "point_illustration": 2 },
+        { "word": "garden", "point_illustration": 3 },
+        { "word": "girl", "point_illustration": null },
+        { "word": "lady", "point_illustration": null },
+        { "word": "house", "point_illustration": 0 },
+        { "word": "human", "point_illustration": 1 },
+        { "word": "game", "point_illustration": 10 },
+        { "word": "lucky", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "bundle.names의 'Black Dog'는 대문자로 이름처럼 쓰이지만 사전 낱말(black, dog)의 조합이라 §33 기준에 따라 뺐다. 다른 고유 이름은 없다." }
+    },
+    {
+      "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+      "pagesSha": "b0774fd75d56036d21f595b6a94fe0f196af293aee5a02a392b233b00c78c681",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "강 건너기, 열매 따기, 물고기 잡기, 매가 물고기를 채 감, 깃털, 결혼식에서 황소를 받음, 귀가가 그림과 맞는다. 5쪽 그림은 혼자 강을 건너다 열매가 쏟아지는 장면이라 다음 쪽 사건을 미리 보여 주지만 모순은 아니다." },
+      "question": { "prompt_ko": "매가 아카델리의 물고기를 낚아채 간 그림은 어느 것인가요?", "choices": [8, 7, 9], "answer": 0,
+        "evidence": { "illustration": 8, "basis": "text", "quote": "As Akadeli walked home, a hawk snatched the fish." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "친구들의 놀림과 거짓말 뒤 행운이 이어지는 민담으로 문제 소재가 없다. 길이·난도도 적당하다." },
+      "premeet": [
+        { "word": "fruits", "point_illustration": 1 },
+        { "word": "ripe", "point_illustration": 1 },
+        { "word": "basket", "point_illustration": 0 },
+        { "word": "feather", "point_illustration": 9 },
+        { "word": "river", "point_illustration": 0 },
+        { "word": "cry", "point_illustration": 6 },
+        { "word": "alone", "point_illustration": null },
+        { "word": "lucky", "point_illustration": null }
+      ],
+      "names": { "final": ["Akadeli", "Lucy", "Acharait", "Mary"], "note": "자동 후보 네 이름이 모두 본문의 소녀 이름이다." }
+    },
+    {
+      "bookId": "e1f57771-2ec4-4dda-bbbd-bb151ab9b872",
+      "pagesSha": "62005879715faee0bc09970fb0ac8e6a02289e547c247272dbffef36e07e79e4",
+      "pages_seen": 10,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "졸린 아침, 양치, 긴 목·긴 다리·센 팔·튼튼한 이·둥근 배·큰 귀 상상, 엄마의 외침이 각 쪽 그림과 맞는다. 모순 없음." },
+      "question": { "prompt_ko": "샴이 자기 다리가 나무만큼 길어지는 상상을 하는 그림은 어느 것인가요?", "choices": [3, 2, 6], "answer": 0,
+        "evidence": { "illustration": 3, "basis": "text", "quote": "What if my legs were as tall as trees?" } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "'What if...' 반복의 유쾌한 상상 운율 그림책이다. 반복이 있으나 낱말(skinny, bold, wander 등) 수준이 있어 함께 읽기로 두었다." },
+      "premeet": [
+        { "word": "arms", "point_illustration": 4 },
+        { "word": "legs", "point_illustration": 3 },
+        { "word": "trees", "point_illustration": 2 },
+        { "word": "ears", "point_illustration": 7 },
+        { "word": "belly", "point_illustration": 6 },
+        { "word": "neck", "point_illustration": 2 },
+        { "word": "brush", "point_illustration": 1 },
+        { "word": "bounce", "point_illustration": 6 }
+      ],
+      "names": { "final": ["Shyam"], "note": "'Waking'은 문장 첫 낱말이라 뺐다. 'Amma'는 '엄마'를 뜻하는 호칭이고 pressWords에 사전 낱말로 올라 있어 이름에서 뺐다(bundle.names에는 있었음)." }
+    },
+    {
+      "bookId": "98f28883-74ec-4356-8666-dc444f22f4ab",
+      "pagesSha": "b4243540aae6dec7564069ef891ac428a6f272a73cedb0494dff3f55a06c0e2d",
+      "pages_seen": 8,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "강가의 토끼, 풀 먹는 털 많은 하마, 발을 밟힘, 불에게 부탁, 털이 타는 하마, 물속에서 우는 하마, 기뻐하는 토끼가 그림과 맞는다. 모순 없음." },
+      "question": { "prompt_ko": "불이 하마의 털을 태우기 시작한 그림은 어느 것인가요?", "choices": [5, 1, 3], "answer": 0,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "The flames began to burn Hippo's hair." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "하마에 털이 없는 이유를 설명하는 유래담이다. 토끼가 복수로 불을 시켜 하마를 태우고 기뻐하며 끝나 교훈이 약하므로, 함께 읽을 때 토끼의 행동을 짚어 주는 안내가 필요하다." },
+      "premeet": [
+        { "word": "fire", "point_illustration": 4 },
+        { "word": "hippo", "point_illustration": 1 },
+        { "word": "grass", "point_illustration": 0 },
+        { "word": "burn", "point_illustration": 4 },
+        { "word": "river", "point_illustration": 0 },
+        { "word": "hair", "point_illustration": 1 },
+        { "word": "cry", "point_illustration": 6 },
+        { "word": "fear", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "Rabbit·Hippo·Fire는 대문자로 쓰였지만 사전 낱말이라 이름으로 넣지 않았다." }
+    },
+    {
+      "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+      "pagesSha": "8d9f03a73ed916ae3f6369968aa2bc310c5e891b45d2f6c07803e93e967c3820",
+      "pages_seen": 16,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "심부름 길에 축구를 하다 돈을 잃고 혼나는 흐름이 그림과 맞는다. 4쪽 그림 말풍선은 'Ah! Mpira!'(현지어)로 본문 'Ah! Football!'과 표기만 다르며 의미는 같다." },
+      "question": { "prompt_ko": "가게에 가서야 할머니의 돈이 없어진 것을 알고 우는 그림은 어느 것인가요?", "choices": [11, 8, 2], "answer": 0,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "Grandmother's money was gone! I started to cry." } },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "허락 없이 놀면 안 된다는 생활 교훈 이야기로 문제 소재가 없다. 문장이 짧고 16쪽 분량도 적당하다." },
+      "premeet": [
+        { "word": "play", "point_illustration": 0 },
+        { "word": "friend", "point_illustration": 0 },
+        { "word": "shop", "point_illustration": 2 },
+        { "word": "grandmother", "point_illustration": 13 },
+        { "word": "money", "point_illustration": null },
+        { "word": "dirty", "point_illustration": 11 },
+        { "word": "ask", "point_illustration": null },
+        { "word": "ball", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Chuma"], "note": "자동 후보와 같다. 'Mpira'는 그림 말풍선에만 있고 본문 text에는 없어 넣지 않았다." }
+    }
+  ]
+}

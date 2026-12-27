@@ -1,0 +1,97 @@
+{
+  "picks": [
+    {
+      "key": "puppy s story|",
+      "why": "[32차 열린 바다 · GDL Level 1 → Play stage 1] 강아지가 어느 날 고양이처럼 야옹 하고 울어 봤다. 왜 그랬을까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/puppys-story/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "아이 적합·쪽 그림 맞음은 꾸러미 단계에서 Claude 한 번 판정"
+      ]
+    },
+    {
+      "key": "poki pig|",
+      "why": "[32차 열린 바다 · GDL Level 1 → Play stage 1] 돼지 포키가 텔루를 따라 학교에 왔다! 아이들과 선생님은 어떻게 할까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/poki-pig/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "아이 적합·쪽 그림 맞음은 꾸러미 단계에서 Claude 한 번 판정"
+      ]
+    },
+    {
+      "key": "who will help me|",
+      "why": "[32차 열린 바다 · GDL Level 1 → Play stage 1] 아이들이 엄마에게 케이크를 만들어 달라고 했다. 누가 엄마를 도와줄까? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/who-will-help-me/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "아이 적합·쪽 그림 맞음은 꾸러미 단계에서 Claude 한 번 판정"
+      ]
+    },
+    {
+      "key": "rooster and the sun|",
+      "why": "[32차 열린 바다 · GDL Level 1 → Play stage 1] 할 일이 너무 많은 수탉이 해를 깨워 빛을 달라고 해요. 그래서 아침이 오게 되었을까요? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/the-rooster-and-the-sun/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "아이 적합·쪽 그림 맞음은 꾸러미 단계에서 Claude 한 번 판정"
+      ]
+    },
+    {
+      "key": "naughty millipede|",
+      "why": "[32차 열린 바다 · GDL Level 1 → Play stage 1] 다른 동물들을 겁주며 다니는 장난꾸러기 노래기. 그러다 누군가 노래기를 겁주면 어떻게 될까요? · 카탈로그 책별 라이선스 판정 pass",
+      "rights_basis": {
+        "author": "GDL contributors",
+        "author_death_year": null,
+        "death_year_source_url": "",
+        "license": "CC-BY-4.0",
+        "source_url": "https://content.digitallibrary.io/en/book/naughty-millipede/"
+      },
+      "cautions": [
+        "AI 선정(ai_review) — 사람 검수 아님",
+        "아이 적합·쪽 그림 맞음은 꾸러미 단계에서 Claude 한 번 판정"
+      ]
+    }
+  ],
+  "runners_up": [
+    {
+      "key": "magozwe|",
+      "title": "Magozwe",
+      "reason": "GDL Level 4 · 카탈로그 cautions 무거운 주제(죽음·자살·전쟁 등)"
+    },
+    {
+      "key": "my hero is you|",
+      "title": "My Hero is You",
+      "reason": "GDL Level 4 · 다른 판과 중복(앞 GDL 묶음에서도 대표 판 아님으로 뺌)"
+    },
+    {
+      "key": "the absent boy|",
+      "title": "The Absent Boy",
+      "reason": "GDL Level 5 · 카탈로그 cautions 무거운 주제"
+    }
+  ],
+  "override_reason": "GDL 카탈로그에 인기 신호가 없어 점수가 동률 — 원천 Level(단계 4 = Level 4·5, 단계 1 = Level 1) 과 이야기 책 기준으로 골랐다."
+}

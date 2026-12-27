@@ -1,0 +1,162 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "bookId",
+  "pages_seen",
+  "title_pages",
+  "text_picture",
+  "question",
+  "usage",
+  "premeet",
+  "names"
+ ],
+ "properties": {
+  "bookId": {
+   "type": "string"
+  },
+  "pages_seen": {
+   "type": "integer"
+  },
+  "title_pages": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "note"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "agree",
+      "reject"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "text_picture": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "note"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "pass",
+      "fail"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "question": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "note"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "agree",
+      "reject"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "usage": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "bands",
+    "mode",
+    "note"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "agree",
+      "reject"
+     ]
+    },
+    "bands": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "1-2",
+       "3-4",
+       "5-6",
+       "open"
+      ]
+     }
+    },
+    "mode": {
+     "enum": [
+      "together",
+      "together_to_alone"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "premeet": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "word",
+     "verdict",
+     "note"
+    ],
+    "properties": {
+     "word": {
+      "type": "string"
+     },
+     "verdict": {
+      "enum": [
+       "agree",
+       "reject"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "names": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "verdict",
+    "note"
+   ],
+   "properties": {
+    "verdict": {
+     "enum": [
+      "agree",
+      "reject"
+     ]
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  }
+ }
+}

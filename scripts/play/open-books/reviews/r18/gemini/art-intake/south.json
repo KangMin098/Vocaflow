@@ -1,0 +1,32 @@
+{
+ "id": "south",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/south.webp",
+ "sha256": "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec",
+ "must_show": [
+  "one paper map with ONE red arrow pointing DOWN, and a sun over sand at the bottom of the map (top part of the map empty)"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "접힌 지도",
+  "빨간색 아래 화살표",
+  "모래밭과 해"
+ ],
+ "note": "지도 아래쪽을 가리키는 붉은 화살표와 하단의 해·모래 요소가 남쪽(south)을 잘 나타냅니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:31:48.091Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

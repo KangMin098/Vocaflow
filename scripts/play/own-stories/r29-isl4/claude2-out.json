@@ -1,0 +1,15 @@
+{"model":"claude-sonnet-5-5","reviewed_at":"2026-12-27T00:00:00Z","kind":"ai_review","actor":"claude-unit-fit-reviewer-r29","stories":[
+{"id":"unit-fit4-i4-l16-u1","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":""},
+{"id":"unit-fit4-i4-l17-u1","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":""},
+{"id":"unit-fit4-i4-l17-u2","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":""},
+{"id":"unit-fit4-i4-l17-u3","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"p7 'Nobody is afraid!' is weak but not contradicted by the cat card."},
+{"id":"unit-fit4-i4-l17-u5","picture_match":true,"language_ok":false,"kid_ok":false,"question_ok":true,"verdict":"fail","why":"p7 cake card: 'I think it is the biggest snack!' is a superlative with nothing compared; picture cannot support it and it is hard for the age."},
+{"id":"unit-fit4-i4-l18-u1","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"p7 'the computer is on the subway' is odd but only a hope."},
+{"id":"unit-fit4-i4-l18-u3","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":""},
+{"id":"unit-fit4-i4-l18-u4","picture_match":false,"language_ok":true,"kid_ok":true,"question_ok":false,"verdict":"fail","why":"p4 train: 'an older train' is a comparative with no second thing. Question evidence.quote 'I think the train is older.' does not appear verbatim in the text (p4 says 'I see the train.')."},
+{"id":"unit-fit4-i4-l19-u1","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":false,"verdict":"fail","why":"Question asks for a snowman (눈사람) but the quote 'Look at the snow!' names snow, not a snowman; prompt and evidence do not match. Ask about snow (눈)."},
+{"id":"unit-fit4-i4-l19-u3","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":""},
+{"id":"unit-fit4-i4-l19-u5","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":"p2 calls the letter card an envelope; the picture shows a sealed envelope, accepted."},
+{"id":"unit-fit4-i4-l19-u6","picture_match":true,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"pass","why":""},
+{"id":"unit-fit4-i4-l20-u1","picture_match":false,"language_ok":true,"kid_ok":true,"question_ok":true,"verdict":"fail","why":"p5 boy+tree: 'I think the tree is taller.' states a size relation between the two separate cards, which the cards do not show."}
+]}

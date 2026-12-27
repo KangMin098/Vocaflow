@@ -1,0 +1,375 @@
+{
+ "items": [
+  {
+   "bookId": "23056e1a-02d5-450f-b4a3-423e0d327057",
+   "opening": {
+    "illustration": 0,
+    "word": "tree"
+   },
+   "words": [
+    "green",
+    "tree",
+    "book",
+    "leaves"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "초록색 책이 나오는 장면은?",
+     "choices": [
+      2,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "원숭이도 초록색일 수 있는지 묻는 장면은?",
+     "choices": [
+      1,
+      3
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림 속 초록색 나무, 잎, 책을 하나씩 찾아 짚어 봐요."
+   },
+   "home_mission_ko": "집에서 초록색 물건 세 가지 찾아보기",
+   "talk_card": {
+    "question_ko": "나무는 무슨 색인가요?",
+    "answer_en": "The tree is green."
+   },
+   "taught": [
+    "tree",
+    "leaves",
+    "book"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "257ee571-37ca-4fe7-8a66-0fa9e0901e15",
+   "opening": {
+    "illustration": 1,
+    "word": "drink"
+   },
+   "words": [
+    "drink",
+    "garden",
+    "bird",
+    "car",
+    "red",
+    "fun"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "약을 샌드위치에 올려 먹어 보려는 장면은?",
+     "choices": [
+      3,
+      5,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "약을 새 둥지에 숨기려는 장면은?",
+     "choices": [
+      5,
+      7
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "약을 마시면 나아진다는 말을 듣는 장면은?",
+     "choices": [
+      1,
+      7,
+      11
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "샌드위치, 정원, 새 둥지, 그리고 직접 마셔 보기까지 알렉스가 한 일을 차례대로 말해 봐요."
+   },
+   "home_mission_ko": "싫어하는 음식을 한 입 먹어 보고 서로 칭찬해 주기",
+   "talk_card": {
+    "question_ko": "알렉스는 마지막에 약을 어떻게 했나요?",
+    "answer_en": "I can drink it."
+   },
+   "taught": [
+    "medicine",
+    "drink",
+    "hide",
+    "garden",
+    "nest",
+    "sandwich",
+    "proud",
+    "taste"
+   ],
+   "names": [
+    "Alex",
+    "Jett",
+    "Bongi"
+   ]
+  },
+  {
+   "bookId": "2906deca-444e-414c-b82c-3ae6cc33a317",
+   "opening": {
+    "illustration": 3,
+    "word": "red"
+   },
+   "words": [
+    "red",
+    "yellow",
+    "blue",
+    "green",
+    "dress",
+    "pink"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "빨간 승합차가 나오는 장면은?",
+     "choices": [
+      3,
+      5,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아기가 노란 의자를 좋아하는 장면은?",
+     "choices": [
+      4,
+      7,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "친구와 초록 사과를 좋아하는 장면은?",
+     "choices": [
+      10,
+      11
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 빨강, 노랑, 파랑, 초록 물건을 찾아 색 이름을 말해 봐요."
+   },
+   "home_mission_ko": "가족에게 좋아하는 색을 물어보고 그 색 물건 찾기",
+   "talk_card": {
+    "question_ko": "무슨 색을 좋아하나요?",
+    "answer_en": "I like pink."
+   },
+   "taught": [
+    "dress",
+    "apple",
+    "chair",
+    "tomatoes",
+    "baby",
+    "sister",
+    "school",
+    "van"
+   ],
+   "names": [
+    "Dinah",
+    "Jjajja",
+    "Dan",
+    "Jane"
+   ]
+  },
+  {
+   "bookId": "2c8240df-6a0d-4137-ac98-70230057eac0",
+   "opening": {
+    "illustration": 1,
+    "word": "big"
+   },
+   "words": [
+    "big",
+    "four",
+    "blue",
+    "eat",
+    "mother",
+    "father"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "에니의 큰 귀 두 개가 나오는 장면은?",
+     "choices": [
+      1,
+      2,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "에니가 바나나를 먹는 장면은?",
+     "choices": [
+      3,
+      4,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "에니가 엄마 아빠와 함께 사는 장면은?",
+     "choices": [
+      5,
+      6
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"He has two big ears.\" 처럼 따라 말하며 귀와 다리를 몸으로 짚어 봐요."
+   },
+   "home_mission_ko": "아이에게 자기 나이와 좋아하는 색을 영어로 말해 보게 하기",
+   "talk_card": {
+    "question_ko": "에니가 가장 좋아하는 색은 무엇인가요?",
+    "answer_en": "It is blue."
+   },
+   "taught": [
+    "ears",
+    "legs",
+    "bananas",
+    "favourite",
+    "colour",
+    "lives",
+    "mother",
+    "father"
+   ],
+   "names": [
+    "Ennie"
+   ]
+  },
+  {
+   "bookId": "4ed95c0b-9261-490f-a603-e0fe6d77622c",
+   "opening": {
+    "illustration": 4,
+    "word": "biggest"
+   },
+   "words": [
+    "biggest",
+    "butterfly",
+    "parrot",
+    "owl",
+    "fly",
+    "smaller"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "코뿔새가 가장 크다고 하는 장면은?",
+     "choices": [
+      4,
+      5
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "나비가 가장 작다고 하는 장면은?",
+     "choices": [
+      5,
+      4,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "앵무새가 올빼미보다 작다고 하는 장면은?",
+     "choices": [
+      3,
+      1
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "나비, 딱정벌레, 종달새, 앵무새, 올빼미, 코뿔새를 작은 것부터 큰 것 차례로 말해 봐요."
+   },
+   "home_mission_ko": "집에 있는 물건 세 개를 작은 것부터 큰 것 순서로 놓아 보기",
+   "talk_card": {
+    "question_ko": "코뿔새는 어떤 새인가요?",
+    "answer_en": "It is the biggest."
+   },
+   "taught": [
+    "butterfly",
+    "smaller",
+    "biggest",
+    "owl",
+    "parrot",
+    "fly",
+    "than"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "594ccde3-8659-4613-9bbc-b6879b449878",
+   "opening": {
+    "illustration": 0,
+    "word": "where"
+   },
+   "words": [
+    "bed",
+    "door",
+    "bag",
+    "case",
+    "under",
+    "behind"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "침대 밑을 찾아보는 장면은?",
+     "choices": [
+      3,
+      5,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "가방 안을 찾아보는 장면은?",
+     "choices": [
+      4,
+      5,
+      8
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "마침내 쥐를 찾은 장면은?",
+     "choices": [
+      6,
+      9,
+      7
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 쥐가 숨어 있는지 함께 찾아보며 \"Where is it?\" 하고 물어봐요."
+   },
+   "home_mission_ko": "인형을 숨기고 \"Where is it?\" 찾기 놀이 하기",
+   "talk_card": {
+    "question_ko": "쥐는 어디에 있었나요?",
+    "answer_en": "It is in the case."
+   },
+   "taught": [
+    "rat",
+    "bed",
+    "door",
+    "bag",
+    "case",
+    "under",
+    "behind",
+    "cupboard"
+   ],
+   "names": []
+  }
+ ]
+}

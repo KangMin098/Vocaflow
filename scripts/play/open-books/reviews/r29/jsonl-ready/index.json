@@ -1,0 +1,87 @@
+{
+ "made": "2026-12-27T11:07:48.154Z",
+ "model": "gemini-3.8-flash-tts",
+ "parts": [
+  {
+   "file": "part-01.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 460,
+   "dollars_batch": 0.05,
+   "dollars_interactive": 0.1
+  },
+  {
+   "file": "part-02.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 460,
+   "dollars_batch": 0.05,
+   "dollars_interactive": 0.1
+  },
+  {
+   "file": "part-03.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 460,
+   "dollars_batch": 0.05,
+   "dollars_interactive": 0.1
+  },
+  {
+   "file": "part-04.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 460,
+   "dollars_batch": 0.05,
+   "dollars_interactive": 0.1
+  },
+  {
+   "file": "part-05.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 460,
+   "dollars_batch": 0.05,
+   "dollars_interactive": 0.1
+  },
+  {
+   "file": "part-06.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 553,
+   "dollars_batch": 0.06,
+   "dollars_interactive": 0.12
+  },
+  {
+   "file": "part-07.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 672,
+   "dollars_batch": 0.08,
+   "dollars_interactive": 0.15
+  },
+  {
+   "file": "part-08.jsonl",
+   "lines": 200,
+   "requests": 200,
+   "segments": 200,
+   "seconds": 679,
+   "dollars_batch": 0.08,
+   "dollars_interactive": 0.15
+  },
+  {
+   "file": "part-09.jsonl",
+   "lines": 154,
+   "requests": 154,
+   "segments": 154,
+   "seconds": 512,
+   "dollars_batch": 0.06,
+   "dollars_interactive": 0.12
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "plan_sha": "0cb11cfcec240e31ea84f26ae92773a47c0707cdc348f9c082653a6cd67d0468",
+ "pass": [
+  {
+   "id": "bb7bde26-a77c-4324-9de9-84c383ee0bbb",
+   "bookId": "71dccc33-f259-4221-9476-5aaeb37b0829",
+   "title": "The Yellow Bus",
+   "sha": "54b4cd68e92bc1860496e63f2d7f8298aa6ae47639c431f544e077d434852172"
+  },
+  {
+   "id": "2535b660-ec93-485f-9a1a-d2f5d0cae81e",
+   "bookId": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+   "title": "I Am Mad",
+   "sha": "ab5f240547aaeea3fa2b0b7bfefcdb26cb030ceaa8913508f04900c1b463b87e"
+  },
+  {
+   "id": "db4d2372-8f7c-4351-8028-cbd9ba6d0e52",
+   "bookId": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+   "title": "Is It My Sock?",
+   "sha": "6efbcf3a2e0843bd5d0901b60d0a155d02ec21692d8dd649f0c7577dd7e37d9b"
+  },
+  {
+   "id": "b5d8542b-8f1d-49aa-9faf-1c79432b0d92",
+   "bookId": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "sha": "02eb55e4cb6f9ab36129fd7c077b62424de72191744a57411424d349dd33bcdc"
+  },
+  {
+   "id": "171ed4d5-5773-401c-b14f-fc3f53c15d97",
+   "bookId": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+   "title": "I Want a Kind Friend",
+   "sha": "8e73d65aa8d58c7463e074f7a42bca646d5ad324b98b2c8eefd6c99ee7ccc295"
+  },
+  {
+   "id": "f97400c6-5471-4d01-a30d-ee7a963f50f7",
+   "bookId": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "sha": "4f3f5f2d4b347bce885ec8fcf6dd95867e40cc7d86d3f3d86091ef2a325c3917"
+  },
+  {
+   "id": "2c7ebbeb-00bd-4557-b6c6-0810cf2b4e97",
+   "bookId": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+   "title": "I Am a Bee",
+   "sha": "f652aab05154f9b15df1e2eda3225bf7003bb9b2a87ad7733621f2bc916b5812"
+  },
+  {
+   "id": "08901dc9-4290-4fd5-8a68-51629c445a9b",
+   "bookId": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+   "title": "My Uncle and a Puppy",
+   "sha": "7943585889950ec938d14d507e7c4c6cbd87f680b8353cab3e9148462803e427"
+  },
+  {
+   "id": "df118222-71b2-4100-830e-f56bcdb1458e",
+   "bookId": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+   "title": "The Woman at the Window",
+   "sha": "082c7ff81f4cb3385134a675ff0956cfec8afa93ed73cf5a549beb7173ed0d48"
+  },
+  {
+   "id": "13901a58-a28b-4403-a3c2-035639d02458",
+   "bookId": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+   "title": "Up the Mountain",
+   "sha": "8e47c535fa96dc34d0bc75087ce283d7d3d22a401a52c8f34f75386e5860e27e"
+  },
+  {
+   "id": "68a59f47-a524-4b90-9aec-d874c0b11fcb",
+   "bookId": "e92773ab-a612-4b87-a91f-926d6a265eba",
+   "title": "A Big Zoo",
+   "sha": "6514358afc7a8f3442a018f302c676a829636e87edf083ce6662d49cdd0b7dba"
+  }
+ ],
+ "lines": [
+  "✓ 71dccc33 The Yellow Bus r1",
+  "✓ a4a4a546 I Am Mad r1",
+  "✓ dc60408b Is It My Sock? r1",
+  "✓ 2138f47b The Elephant and Me r1",
+  "✓ 01e6b2ee I Want a Kind Friend r1",
+  "✓ eca71449 My Sport at the Store r1",
+  "✓ 73e487d1 I Am a Bee r1",
+  "✓ a1e1cd9e My Uncle and a Puppy r1",
+  "✓ a0173a12 The Woman at the Window r1",
+  "✓ d5de8a7e Up the Mountain r1",
+  "✓ e92773ab A Big Zoo r1"
+ ]
+}

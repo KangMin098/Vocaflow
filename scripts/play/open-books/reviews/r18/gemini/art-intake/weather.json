@@ -1,0 +1,33 @@
+{
+ "id": "weather",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/weather.webp",
+ "sha256": "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7",
+ "must_show": [
+  "one weather chart board with THREE boxes side by side, all three visible: a sun, a cloud, rain drops"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "날씨 차트 판",
+  "해",
+  "구름",
+  "빗방울"
+ ],
+ "note": "해, 구름, 빗방울 아이콘이 나란히 배치되어 'weather'라는 단어를 직관적으로 잘 나타냅니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:31:41.493Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

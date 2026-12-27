@@ -4,7 +4,13 @@
 > 판 사이에 칸 이름·뜻을 바꾸거나 지우지 않는다. 꼭 바꿔야 하면 옛 칸을 한 판 동안 함께 둔다.
 > 앱 세션은 계약 파일을 직접 고치지 않고 아래 「요청」 표에 적는다. 어드민 세션은 작업 시작과 물결 전환 때 그 표를 읽는다.
 
-현재 판: **14** (판 14 = 2026-12-24 이름은 아는 낱말 · 섬 4부터 들으며 읽기 95% · `nameWords` · 자주 쓰는 낱말 300 — 판 1~13 칸은 그대로)
+현재 판: **18** (판 18 = 2026-12-25 낭독 클립은 꾸러미 `url`·`sha256` 으로 찾는다 — 책 폴더 경로 짐작 금지 · 꾸러미 칸 변경 없음 — 판 1~17 칸은 그대로)
+
+> **그림 판정 — 지금 쓰는 길(2026-12-25 19차 · PLAY_GAME_ART_DESIGN 보완 3 · 칸 변경 없음)**
+> - Codex 주간 한도가 풀릴 때까지(초기화 **2026-12-27 07:33 KST** · `scripts/play/open-books/reviews/r17/judge/codex/weekly.jsonl` resetsAt) 그림은 **Claude + Gemini** 로 받는다. 둘 다 pass 받음 · **Gemini 만 fail = 「Codex 대기」**(받지 않음 · 풀리면 Codex 로) · Claude fail 보류. 모두 ai_review(사람 검수 아님).
+> - **Gemini 판정기**: main `D:/workspace/Vocaflow-main-serving/scripts/play/gemini-judge/judge.mjs` — `node --env-file=D:/workspace/Vocaflow-main-serving/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs art-intake --packet <packet 폴더> --out <폴더>`(글그림 대조 `text-picture --input chunk-NN.json --draft chunk-NN.claude.json --out <폴더>`). 열쇠는 `--env-file` 로만 · 헤더로만 보냄 · 로그·JSON·커밋에 적지 않음. 자세히 = 아래 「그래픽 세션용 — Gemini 그림 판정기」.
+> - **받기**: `node scripts/play/art-intake/intake.mjs packet …` → Claude 판정 → Gemini 판정 → `intake.mjs merge --packet <폴더> --claude <claude.json> --gemini <gemini results.json>` → merge.json(accepted · codex_wait · held) · 장부 judge-ledger.json 에 sha 별 claude·gemini·codex_wait.
+> - 18차 일치율 기록(Claude–Gemini 75%)은 「Codex 대신 쓸 수 있는가」 판단이었다. 보완 3(사용자 설계)은 Codex 묶인 동안의 임시 길이고 Gemini 만 떨어뜨린 그림을 Codex 에 남겨 엄한 쪽 오류를 받지 않는다.
 
 ## 판 1
 
@@ -119,6 +125,7 @@ elements.narration_v2?
 ### 11. 소리 주소와 해시
 
 - 클립 id: `narr/<bookId>/<문장 id>-<story|clear>`(`narrationClipId`). 파일: `/kids/media/narr/<bookId>/<문장 id>-<벌>.<확장자>`(내용 해시 주소로 바뀌면 `url` 만 바뀌고 id 규칙은 그대로).
+- **(판 18) 낭독을 쓰는 쪽(움직임 공장·앱)은 책 폴더 경로(`/kids/media/narr/<책 id>/pNNs1-clear.wav`)를 짐작하지 않고 꾸러미 `narration_v2.sentences[].clear|story` 의 `url`·`sha256` 을 읽는다.** 같은 글·목소리·말투·모델 문장은 클립을 여러 책이 함께 쓰므로(assemble dedupe · publish `selectSentenceClips` 열쇠 대체) 자기 책 폴더에 파일이 없을 수 있다. 위 파일 경로는 만드는 쪽 기본값일 뿐 찾는 규칙이 아니다.
 - `sha256` = 받은 파일 바이트 전체의 sha256(hex 소문자). `seconds` = 소리 길이.
 - 모델은 `gemini-3.8-flash-tts` 고정(`NARRATION_MODEL`). 문장 사이 쉼 0.35초, 느리게 0.8배(음높이 유지) — `SENTENCE_GAP_SECONDS`·`SLOW_RATE`.
 
@@ -361,6 +368,119 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 
 - 확정안 `scripts/play/open-books/reviews/r16/frequent-300-final.json`(sha256 `1f5238b4…c6d6` · 300낱말 · 섬 3~5 가르치는 유닛 75 × 넷 · 유닛 끝 코스) — 근거 [PLAY_FREQUENT_WORDS_PLAN](./PLAY_FREQUENT_WORDS_PLAN.md) 16차. 커리큘럼 반영 전까지 꾸러미 칸 변경 없음 — 앱 `known` 에 넣는 시점은 커리큘럼 판이 정한다.
 
+## 판 15 (2026-12-25 · 열리는 책 18차 — 들으며 읽기 「눌러 들을 낱말」 칸)
+
+> 앱이 읽을 칸만 더한다. 판 1~14 칸·관문·`listenReadChoice` 판 14 셈은 그대로다. 칸이 없는 꾸러미는 지금처럼 앱이 계산한다.
+
+### 37. 눌러 들을 낱말 — `elements.listen_read`(선택 칸 · 해시에서 뺌)
+
+- 모양: `listen_read = { version: 1, press_words: string[], basis: { words: string, names: string, threshold: number } }`(`book-bundle.ts` `ListenReadLayer`).
+  - `press_words` — 판 14 `listenReadChoice` 의 `pressWords`(모르는 뜻 낱말 · 아는 낱말·premeet·이름 뺌)를 발행 때 적어 둔 값. **소문자 낱말**(`^[a-z]+('[a-z]+)?$`) · **중복 없음** · **그 책 쪽 글에 실제 있는 낱말만** — 쪽 글 꼴 그대로 또는 굴절 뗀 원형(-s·-es·-ies·-ied·-ed·-ing·겹자음, 예 barked→`bark` · replied→`reply` · grabbed→`grab`). 빈 배열 허용(모르는 낱말 없음).
+  - `basis` — 셈 근거. `words` = 아는 낱말 목록 이름(예 `'r16 frequent-300-final'`) · `names` = 이름 목록(예 `'names-v14'`) · `threshold` = 들으며 읽기 문턱(0~1, 지금 0.95). 다른 키는 더해도 된다.
+- 검사: `checkListenRead(x, 쪽 글)` — `checkBookBundle` 이 칸이 있을 때 부른다(글 없는 책에는 쓰지 않는다 · 판 7 `wordless` 와 함께 두면 문제). 원형 후보는 넉넉히 만들므로 틀린 원형(예 tiled→`til`)은 형식 검사로 걸리지 않는다 — 채우는 쪽이 원형을 본다.
+- 해시: `BUNDLE_HASH_EXCLUDED_KEYS` 에 `listen_read` 를 더했다 — 아는 낱말 목록·이름 판정에서 셈한 파생 표시라 검수 대상 내용이 아니다. 칸을 넣거나 고쳐도 `bundleSha256`·개발 발행 결속은 그대로다.
+- 읽기: `readListenRead(elements)` → `string[] | null`(판 1 모양이 아니면 null · 소문자·앞뒤 공백 뺌·중복 없음).
+
+### 38. 앱 연결 — `DevOpenBook.pressWords` · `listenReadChoice({ pressWords })`
+
+- `readAloudMaterial` 이 칸이 있으면 `pressWords` 를 싣고 → `StockBook.pressWords` → `DevOpenBook.pressWords?: string[]`(칸이 없으면 **키 없음**).
+- 앱 판정: `listenReadChoice({ …판 14 입력, pressWords: book.pressWords })` — `pressWords` 를 주면 계산 대신 그 목록을 쓰고 비율 = (뜻 낱말 수 − 목록 수) / 뜻 낱말 수. 주지 않으면(없음·null) 판 14 계산 그대로. 문턱·섬 규칙(§35)은 같다.
+
+### 39. 채우는 규칙 · 낱말 클립
+
+- 값은 16차 셈(이름 `names-v14` · 아는 낱말에 300 · 문턱 0.95)의 결과 그대로 넣는다 — 17차 계획 `reviews/r17/build-plan.json` `listen_read_plan`(통과 60권 · 661항목 · 522낱말). 꾸러미 값 채우기는 꾸러미 쓰기 승인(계획 sha)과 같은 방식으로 따로 한다. 이번(18차) 칸 정의만 하고 값은 넣지 않았다.
+- 소리: 눌러 들은 낱말은 공용 낱말 클립 `word/<w>`(색인 `voice-g1.json` `word` 맵 · `wordClipSrc`)이 있으면 그 소리, 없으면 그 문장의 또렷한 벌 클립을 다시 듣는다(소리 없음으로 막지 않음 · §7). 판 3 §7 의 `word/<w>@<bookId>` 는 아직 만든 것도 만드는 도구도 없다.
+- **낱말 클립 생성은 영어 TTS 라 별도 승인**이다. 범위 계산 `scripts/play/open-books/press-clips-r18.mts` → `reviews/r18/press-clips.{json,md}`(읽기만 · 대기열에 넣지 않음). 한국어 음성은 만들지 않는다. 클립은 원형을 읽는다(쪽 글 꼴 barked 를 눌러도 `bark`).
+
+## 판 16 (2026-12-25 · 21차 사용자 결정 — 개발 발행 관문에 「뜻이 바뀌는 어긋남 0」 듣기 판정)
+
+> 근거: `scripts/play/open-books/reviews/r21/audit/GATE_PROPOSAL_meaning.md`(사용자 수락 2026-12-25). 러너는 낭독을 만든 모델(flash)로 스스로 받아 적어 통과시키므로 같은 실수(can/can't)를 놓친다 — 21차 전수 듣기에서 발행된 클립 8개(책 3권)의 뜻이 바뀌어 있었다.
+> 꾸러미 칸은 바뀌지 않는다(앱이 읽을 것 없음). 바뀌는 것은 어드민 개발 발행 관문의 입력뿐이다. 판 11 관문 조건 일곱·이끎 관문·운영 관문은 그대로다.
+
+### 40. 관문 조건 — 읽어 줄 책 · 이끎
+
+- 개발 발행(`setDevRelease release`) 때 읽어 줄 책(`kind = read_aloud`)은 **읽어 줄 책 관문과 이끎 관문 모두** 그 꾸러미의 듣기 판정 기록을 통과해야 한다: **다른 모델 · 전수 · 같은 clips sha · 뜻이 바뀐 어긋남 0**. 그림 산책은 낭독이 없어 보지 않는다.
+- 판정 `narrationAuditGate(record | null, elements, elements_sha256)` → `{ ok, reasons }`(`apps/web/src/lib/play-factory/narration-audit.ts` · 순수). `devGateFor(row, client, { audit })`·`setDevRelease(…, { audit })` 가 이것을 부르고, 실패 까닭을 읽어 줄 책 `reasons` 와 이끎 `guide.reasons`(현황판 `guide:…`) 둘 다에 더한다. 기록을 주지 않으면 `audit_missing` 이라 발행되지 않는다.
+- 까닭(닫힌 목록):
+  - `narration.audit_missing` — 기록 없음 · `narration.audit_invalid` — 기록 모양(schema `narration-audit/1`)이 아님
+  - `narration.audit_stale` — 기록의 `elements_sha256` 또는 `clips_sha` 가 지금 꾸러미와 다름(낭독·꾸러미가 바뀌면 기록이 낡는다)
+  - `narration.audit_same_model` — 받아 적은 모델이 러너 계열: 요청 `model` **또는 응답 `served_models` 중 하나라도** `gemini-3.8-flash`(접두·접미 포함)·`flash-latest` 별칭·`runner_model`·클립 `model` 과 같음. `served_models` 가 없거나 비어도 이 까닭(다른 모델이 들었다고 볼 수 없다). 2026-12-25 시험: `gemini-3.7-flash` 로 요청했는데 응답 `modelVersion` 이 `gemini-3.8-flash` 였다 → 이 기록은 막힌다.
+  - `narration.audit_partial` — 클립 있는 (문장, 벌)을 다 듣지 않음(`heard < clips` · `clips` ≠ 꾸러미 클립 수 · 꾸러미에 있는 벌을 `sets` 가 빠뜨림). 표본은 통과가 아니다.
+  - `narration.audit_meaning` — `meaning_changes` 가 하나 이상
+- 뜻 가르기 `classifyMismatch(text, heard, names)`(러너와 같은 `sameSpeech` 로 같지 않은 것만): 부정어 수 다름(not/no/never…, n't·cannot 풀어 셈) · 수 다름(숫자·수 낱말을 값 여럿 모음으로) · 다른 문장(글 낱말 중 받아 적기에 있는 비율 < 0.5) → 뜻 바뀜. 내려받기 실패·sha 불일치도 뜻 바뀜으로 적는다. **이름만 어긋남(Gapu/Gappu 같은 표기)과 그 밖의 작은 차이는 실패가 아니다** — `name_only`·`minor` 에 기록만.
+- **클립 없는 문장(no_clip)은 이 관문의 까닭이 아니다.** 앱이 이미 `narrationMissing`·`clearMissing` 으로 표시하고 섬 1~2 아이에게 「듣기」로 열지 않는다(§12 · `guide-server.ts`). 낭독 범위의 빈칸으로 따로 센다. `clips`·`clips_sha` 는 클립 있는 문장만 센다.
+
+### 41. 기록 — `scripts/play/open-books/audit-records/<bundle_id>.json`(꾸러미 밖 파일)
+
+- `elements` 에 넣지 않는다 — 넣으면 `elements_sha256` 이 바뀌어 기록이 묶인 해시와 결속이 깨지고, 꾸러미 쓰기(DB 승인)가 된다.
+- 모양(`NarrationAuditRecord`): `{ schema: 'narration-audit/1', bundle_id?, book_id?, model, served_models: string[], runner_model, elements_sha256, clips_sha, sets: ('clear'|'story')[], clips, heard, meaning_changes: Change[], name_only: Change[], minor?: Change[], at, tool }` · `Change = { id, set, text, heard | null, kinds: string[] }`.
+  - `served_models` = 응답마다 받은 `modelVersion` 모음(요청 모델과 다른 모델이 응답하는 일이 있다).
+  - `clips_sha` = `clipsSha(elements)` = sha256(JSON.stringify(`narration_v2.sentences` 에서 `url` 있는 클립마다 `[문장 id, 벌, sha256 소문자]` 를 id·벌 문자열 차례로 정렬한 목록)) — clear·story 두 벌 모두, 되풀이 문장도 문장마다.
+- 만드는 도구: `scripts/play/open-books/narration-audit.mts`(`--bundle <id>` | `--books <책 id 목록 파일>` · `--dry` · `--max-calls N` · `--force`). 모델 = 환경 `AUDIT_MODEL`(기본 `gemini-pro-latest` — 2026-12-25 응답 `gemini-3.1-pro-preview` · `gemini-3.7-flash` 는 응답이 `gemini-3.8-flash` 라 못 씀 · 러너 계열이면 시작 거부) · 열쇠 = 환경 `GEMINI_API_KEY` 만(헤더 `x-goog-api-key` · 로그·파일에 적지 않음) · 10클립 한 번 받아 적기 · 어긋난 것만 하나씩 다시 · 429/5xx 기다렸다 다시. DB 읽기만. 같은 `elements_sha256`·`clips_sha`·모델 기록이 있으면 건너뛴다. 뜻 가르기·clips_sha 는 관문과 같은 함수.
+
+### 42. 발행 길
+
+- 일일 순서: 낭독 publish → 듣기 판정(`narration-audit.mts`, 다른 모델) → 관문 → 발행(`read-aloud-release-r6.mts` 가 `audit-records/<bundle_id>.json` 을 읽어 `devGateFor`·`setDevRelease` 에 넘긴다 — 없으면 후보에서 빠진다).
+- 관리 화면(`/api/admin/play/dev-release` POST)은 기록 파일을 읽지 않는다 → 읽어 줄 책 발행은 `narration.audit_missing` 과 풀이(`NARRATION_AUDIT_HINT`)로 거절된다(의도). 해제는 그대로 된다. 현황판·상태 화면도 같은 까닭을 보인다.
+- 이미 개발 발행된 책은 이 판으로 자동 내려가지 않는다(내리기는 `dev-unrelease.mts` 계획 sha 로 따로).
+
+## 판 17 (2026-12-25 · 23차-2 — 보는 이야기 낭독 넘김표 · 섬 1)
+
+> 움직임 공장(`feat/play-world`)이 「보는 이야기」(mp4 + 문장 시간표 · PLAY_MASTER_DESIGN §5–6 · R14·R17)에 쓸 섬 1 유닛 맞춤 이야기 31편(유닛 1~31 · `library_books` source `manual` · source_id `own-unitfit-<unit>` · 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json`)의 낭독·그림·문장 시각을 넘긴다.
+> **꾸러미 칸은 바뀌지 않는다**(앱이 읽을 것 없음 · DB 쓰기 0). 넘기는 것은 읽기만 한 표 둘이다. 판 1~16 그대로.
+
+### 43. 넘기는 파일
+
+- 문장별 시간표(정본): `scripts/play/open-books/reviews/r23/isl1-story-motion/timetable.json`(schema `isl1-story-motion/1`) — 이야기마다 `bundle_id`·`revision`·`elements_sha256`·`r14_ok`·`new_art_complete`·`usable`, 문장마다 `id`·`page`·`text`·`clear{url,sha256,start,end,seconds}`·`story`·`seq_clear`·`page_clear`.
+- 행 상세·표: 같은 폴더 `rows.json`(쪽마다 그림 sha·판정 근거) · `table.md`. 만든 도구 `build.mts`(읽기만 · 다시 돌리면 같은 DB·같은 커밋에서 같은 표).
+- **(판 18) 클립은 표·꾸러미의 `clear.url`·`sha256` 으로 받는다** — `/kids/media/narr/<책 id>/pNNs1-clear.wav` 를 짐작하지 않는다(여러 책이 같은 클립을 함께 써 자기 책 폴더에 없을 수 있음 · §11).
+
+### 44. 조건 — 공장은 R14 통과 행만 쓴다
+
+- **R14(낭독 뜻 검증)**: `narrationAuditGate(audit-records/<bundle_id>.json, 지금 elements, 지금 elements_sha256).ok`(§40·§41 그대로) — 기록이 있고 지금 꾸러미의 `elements_sha256`·`clips_sha` 와 같음 · `served_models` 가 러너(`gemini-3.8-flash`) 계열 아님 · 클립 전수 들음 · `meaning_changes` 0. **`r14_ok = false` 행은 쓰지 않는다.** 꾸러미가 새 revision 이 되면 표가 낡는다 — `elements_sha256` 이 다르면 쓰지 말고 표를 다시 만든다.
+- **R17(쪽 그림)**: 쪽마다 ① `library_books.illustrations[].art.source` 가 그래픽 가지 ② 그래픽 가지 `feat/play-papercut` 커밋(표를 만들 때 쓴 커밋 — §45 머리) 의 `art-src/game/story/manifest.json` 같은 쪽 `webp_sha256` = DB `sha256` · 판정 `pass` ③ 그 커밋의 webp 바이트 sha = DB sha ④ Storage 바이트 sha = DB sha — 넷 다 맞아야 「새 그림」. **앞 판** = 그래픽 앞 커밋 manifest 에 같은 sha·pass·바이트로 있었으나 그 뒤 그래픽이 다시 그려 지금 판과 다른 쪽(바이트 결속은 맞지만 지금 그림 아님) · **옛** = 그래픽 출처 없는 낱말 카드 나란히 그림. 쪽 그림을 영상에 쓰려면 새 그림 다 된 행만.
+- **시각 기준**: 검증된 낭독 = 문장 클립(`narration_v2.sentences[].clear`). `clear.start = 0`·`end = seconds` 는 **그 클립 파일 안**의 초. `seq_clear` = clear 클립을 문장 차례로 **틈 0** 으로 이은 줄의 시각(쉼은 공장이 정한다). `page_clear` = clear 쪽 소리(`elements.narration[set=clear]` 의 쪽 wav) 안의 초 — `start` = `narration_v2.sentences[].start`(publish `nextElementsV2` 가 쪽 소리 `sentence_starts` 에서 옮김) · `end` = 같은 쪽 다음 문장 `start`(마지막은 쪽 `seconds`). **쪽 wav 는 R14 듣기 판정에 들어 있지 않다**(`auditClips` = 문장 클립만) — R14 낭독만 쓰려면 문장 클립을 쓴다. 쪽 소리가 있는 문장은 144/208뿐이다. story 벌 클립은 31편 모두 0이다(clear 한 벌만).
+
+### 45. 지금 값 (2026-12-25 다시 만듦 · 그래픽 커밋 `3dd243192` · 만든 때 2026-12-25T07:52:59.306Z)
+
+> 값은 다시 만들기(2026-12-25 17:01 KST · DB 그때 상태 + 그래픽 `3dd243192` · 관문 고침 `6863efce6` 뒤) 때의 것이다. 앞 값(그래픽 `a7dae0f02`): 새 그림 다 됨 5 · R14 30 · 셋 다 4. 오늘 10편(유닛 1·3·5·9·10·13·15·16·19·20) 쪽을 바꾸고 다른 모델로 전수 다시 들어(12/12 · 뜻 어긋남 0) 개발에 다시 열었다. 한때 이 10편이 `audit_stale` 로 보인 것은 발행 표시(release)가 꾸러미 sha 를 바꾸던 관문 결함이었고 고쳤다(release 만 다른 꾸러미는 같은 내용).
+
+이야기 31 · 새 그림 다 됨 **15**(유닛 1·2·3·4·5·7·8·9·10·11·13·15·16·19·20) · R14 통과 **30** · 문장마다 clear 클립 30 · R14+시각 30 · **셋 다(R14·R17·시각) 14 — 유닛 1·2·3·4·5·7·9·10·11·13·15·16·19·20**. R14 못 넘음: **유닛 8 = `audit_missing`(듣기 판정 기록 없음 — 아직 그대로) + clear 클립 없는 문장 2(p04s1·p05s1 · 꾸러미 draft · 개발 안 열림)**. 옛 낱말 카드 그림이 남은 16편(유닛 6·12·14·17·18·21·22·23·24·25·26·27·28·29·30·31)은 아래 「요청」 표에 그래픽 요청으로 적었다.
+
+| 유닛 | 이야기 | 꾸러미(앞 8) · rev | 새 그림/쪽 | R14 | 문장 · clear 클립 | clear 클립 합(초) | 공장 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | The Sun, the Moon, and My Egg | `08e4491e` · 3 | 8/8 | 통과 | 8 · 8 | 15.64 | **예** |
+| 2 | Pip Is Pink | `e62cd349` · 2 | 7/7 | 통과 | 7 · 7 | 23.06 | **예** |
+| 3 | One, Two, Three | `8e6cef95` · 3 | 6/6 | 통과 | 6 · 6 | 17.71 | **예** |
+| 4 | Is It a Bird? | `dfd4dfa3` · 2 | 7/7 | 통과 | 7 · 7 | 18.84 | **예** |
+| 5 | Here Is My Box | `954f1ec1` · 3 | 6/6 | 통과 | 6 · 6 | 15.09 | **예** |
+| 6 | Pip and the Yellow Bag | `ea20651d` · 1 | 0/6 | 통과 | 6 · 6 | 19.71 | 낭독 예 · 그림 옛 |
+| 7 | This Is My Head | `41a90264` · 2 | 7/7 | 통과 | 7 · 7 | 17.01 | **예** |
+| 8 | We Are a Family | `f36fe08b` · 2 | 6/6 | audit_missing | 6 · 4 | 10.59 | 아니오 |
+| 9 | Here Is My Bread | `cadd01c1` · 2 | 7/7 | 통과 | 7 · 7 | 13.93 | **예** |
+| 10 | I Run and I Sit | `eae9a5ef` · 2 | 6/6 | 통과 | 6 · 6 | 14.68 | **예** |
+| 11 | A Horse and a Mouse | `80ccc3b8` · 2 | 7/7 | 통과 | 7 · 7 | 20.9 | **예** |
+| 12 | The Sun and the Moon | `c7ccc19d` · 1 | 0/8 | 통과 | 8 · 8 | 23.17 | 낭독 예 · 그림 옛 |
+| 13 | My Hat and My Shoe | `81cd9c89` · 3 | 6/6 | 통과 | 6 · 6 | 19.63 | **예** |
+| 14 | I See a Mouse and My Shoe | `97dcdb55` · 1 | 0/6 | 통과 | 6 · 6 | 24.07 | 낭독 예 · 그림 옛 |
+| 15 | A Hot Cup | `816bd532` · 2 | 6/6 | 통과 | 6 · 6 | 20.1 | **예** |
+| 16 | Rain or Sun, I Am Happy | `543fbe82` · 2 | 6/6 | 통과 | 6 · 6 | 20.81 | **예** |
+| 17 | My Yellow Shoe | `4ccae302` · 1 | 0/6 | 통과 | 6 · 6 | 18.4 | 낭독 예 · 그림 옛 |
+| 18 | Sun, Rain, and Me | `0e8507d4` · 1 | 0/8 | 통과 | 8 · 8 | 20.97 | 낭독 예 · 그림 옛 |
+| 19 | This Is My Arm | `2e299f40` · 3 | 6/6 | 통과 | 6 · 6 | 19.41 | **예** |
+| 20 | My Leg and Me | `0e960fb1` · 3 | 6/6 | 통과 | 6 · 6 | 16.72 | **예** |
+| 21 | Is This My Leg? | `5803ceec` · 1 | 0/7 | 통과 | 7 · 7 | 15.75 | 낭독 예 · 그림 옛 |
+| 22 | The Sun and the Moon | `e40f918c` · 1 | 0/6 | 통과 | 6 · 6 | 21.26 | 낭독 예 · 그림 옛 |
+| 23 | Bread and Milk | `89b03e99` · 1 | 0/6 | 통과 | 6 · 6 | 15.12 | 낭독 예 · 그림 옛 |
+| 24 | My Happy Family | `07459d9d` · 1 | 0/7 | 통과 | 7 · 7 | 19.03 | 낭독 예 · 그림 옛 |
+| 25 | My Yellow Shoe | `47028155` · 1 | 0/7 | 통과 | 7 · 7 | 19.11 | 낭독 예 · 그림 옛 |
+| 26 | One, Two, Three | `2bb7acb0` · 1 | 0/7 | 통과 | 7 · 7 | 20.77 | 낭독 예 · 그림 옛 |
+| 27 | My Family and Our Car | `15a4b22b` · 1 | 0/8 | 통과 | 8 · 8 | 22.88 | 낭독 예 · 그림 옛 |
+| 28 | My Ear | `3903538b` · 1 | 0/7 | 통과 | 7 · 7 | 23.24 | 낭독 예 · 그림 옛 |
+| 29 | Big and Small | `4494b876` · 1 | 0/7 | 통과 | 7 · 7 | 19.78 | 낭독 예 · 그림 옛 |
+| 30 | The Sun and the Moon | `d76c4954` · 1 | 0/8 | 통과 | 8 · 8 | 23.1 | 낭독 예 · 그림 옛 |
+| 31 | I Can Run | `c1d3cc46` · 1 | 0/7 | 통과 | 7 · 7 | 22.08 | 낭독 예 · 그림 옛 |
+
 ## 그림 받기 규칙 (2026-12-24 · 16차 사용자 결정 · 칸 변경 없음)
 
 - **커밋 해시가 적힌 그림만** 받는다: 어드민은 `git show <커밋>:<경로>` 바이트만 읽고(작업 트리 그림은 쓰지 않음), 판정 JSON 의 sha256 = 그 바이트의 sha256 이어야 한다.
@@ -368,6 +488,27 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 이 판정을 **Codex 판정으로 받아 쓴다** — 같은 sha 를 Codex 로 다시 판정하지 않는다(`scripts/play/art-intake/judge-ledger.json` 이 sha 마다 codex·claude 를 한 번씩 기록, codex 칸은 덮지 않음).
 - 어드민은 **Claude 하나만** 더 돌린다(`intake.mjs packet` → Claude 판정 → `intake.mjs merge`). 두 AI 모두 pass 인 sha 만 받고, 하나라도 fail 이면 그 그림은 쓰지 않고 아래 요청 표에 다시 그림을 적는다. 그림이 바뀌면 sha 가 바뀌므로 새로 판정한다.
 - AI 판정은 `ai_review` 로만 적고 사람 확인으로 올리지 않는다.
+
+### 그래픽 세션용 — Gemini 그림 판정기 (2026-12-25 · 18차 · 칸 변경 없음)
+
+- 판정기는 main 에 있다: `D:/workspace/Vocaflow-main-serving/scripts/play/gemini-judge/judge.mjs`(사용법 = 파일 머리 주석 · 외부 패키지 없음 · 투명 칸은 흰 바탕에 눕혀 보냄). 기본 모델 = 모델 목록의 최신 flash(2026-12-25 `gemini-3.8-flash`) · `--model` 로 바꿈.
+- 명령: `node --env-file=D:/workspace/Vocaflow-main-serving/apps/web/.env.local <main>/scripts/play/gemini-judge/judge.mjs art-intake --packet <intake.mjs packet 폴더> --out <폴더>` (글그림 대조는 `text-picture --input chunk-NN.json --draft chunk-NN.claude.json --out <폴더>`).
+- 입력: packet.json(그림·sha256·must_show) — 그림 바이트 sha 가 다르면 판정하지 않음. 출력: `<out>/<id>.json` = 위 page 판정 JSON 모양(`_meta.judge` gemini · ai_review) · `<out>/results.json` = Claude 판정과 같은 모양 · `<out>/runs.jsonl`(모델·시각·id·ok). 있는 결과는 다시 부르지 않음.
+- 열쇠: `GEMINI_API_KEY` 는 `--env-file` 로만 읽힌다. `.env*` 를 열거나 출력하지 않고, 판정 JSON·커밋·로그에 열쇠를 적지 않는다(요청은 헤더 `x-goog-api-key`, 오류 글은 가려 적음).
+- 일치율(섬 3 낱말 그림 20장 · 단위 그림 한 장 · `reviews/r18/gemini/agreement.{md,json}`): verdict Claude–Codex 16/20 · **Claude–Gemini 15/20(75.0%)** · Codex–Gemini 11/20 · 세 모델 11/20. 항목 합 Claude–Gemini 129/140(92.1%). 어긋난 5장은 모두 Claude pass · Gemini fail — word_from_picture 를 더 엄하게 봄(north·sound·score·bring) · style(lunch 음영).
+- 판정 규칙: Claude–Gemini verdict 일치 90% 이상이면 그림 판정 = Claude + Gemini, Codex 안 씀. **이번 결과 75.0% → 아직 바꾸지 않는다**(지금처럼 그래픽 Codex 판정 + 어드민 Claude).
+
+## 판 19 — 소리 미룸 동안 (2026-12-27 · 30차 · 20:35 조율 · 선택 칸 · 앞 판 그대로)
+
+### §46 열린 바다 「혼자 읽기」 — 낭독 없이 개발에 연다
+- 꾸러미 칸 `elements.solo_read = { version 1, bands ['open'], questions, question_judges, text_picture_judges, usage_judges, point_only, sound 'waiting'|'ready' }`(`readSoloReadLayer`). 관문 `soloReadGate`: 아이용·권리 · 쪽 글·그림 · 쓰임 열린 바다 · 내용 질문 · 미리 만나기 모두 가리키기만 · 글·그림 대조. 판정은 자동 검사 + **AI 한 번**(`aiOnce` — agree 하나 · 같은 sha reject 없음). 두 AI 일치는 이 층에 요구하지 않는다(사용자 결정).
+- `evalOpenBook` 은 읽어 줄 책 관문이 먼저다. 못 넘고 `solo_read` 층이 있으면 `kind: 'solo_read'` 로 낸다. 개발 발행 표시 `dev_gates` 에 `'solo_read'`.
+- 재고·개발 열림: `bandsOf` = `['ra_sea']` 만(섬 줄에 세지 않음) · `DevOpenBook.kind 'solo_read'` · `narrationSets []` · `usageBands ['open']` · `groups ['라']` · `devOpenForIsland` 에는 나오지 않는다 · `devOpenCountByGroup().solo`.
+- **앱이 할 일:** `kind === 'solo_read'` 책은 열린 바다에서 「혼자 읽기」로만 연다. 읽어 주기·들으며 읽기·낱말 소리 단추는 두지 않는다(소리 없음). 아는 낱말 98% 기준(§35 `listenReadChoice`)은 그대로 — 98% 미만이면 고르지 않는다. 소리가 오면 어드민이 읽어 줄 책 관문(두 AI·낭독)으로 다시 열고 그때 「들으며 읽기」·읽어 주기를 연다.
+
+### §47 섬 4·5·6 유닛 맞춤 이야기 90편 — 「소리 대기」 꾸러미
+- 책 `library_books` source `manual` · source_id `own-unitfit{4,5,6}-<unit>` · 꾸러미 판 1(draft) · `level` 4/5/6 · `series { id: 'theme:island-N-units', order: <유닛 번호> }` · `own_unit { island, unit, unit_no, story_id }` · `sound { status: 'waiting' }` · 낭독 칸(`narration_v2`) 없음.
+- **유닛 → 책 찾기:** `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json`(유닛 id → `book_id`, 90행). 앱은 꾸러미 `own_unit.unit` 으로도 찾을 수 있다. 지금은 관문에서 닫혀(낭독·두 번째 AI·쓰임) 개발 열림 목록에 없다 — 소리가 오면 열린다.
 
 ## 열린 책 기록 (날짜별 · 칸 변경 없음 · 판 그대로)
 
@@ -546,6 +687,27 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-25 | (그래픽 → 어드민 · 답) **섬 1 이야기 옛 그림 쪽 다시 그림**(18회차 · 16권 110쪽 · 그림 ChatGPT 웹 · 첫 판정 Claude 하위 에이전트 · 판정표 시선 칸 포함) | `art-src/game/story/_wip/unit-fit-<책>/pN.png` | 진행 중 — Claude 통과 99/110쪽(12-26 닫음 · 남은 11쪽 = colors-race-01 p1~p7 그리기 전 · island-review p5·p6 r1 탈락(고침 글 있음) · p7·p8 그리기 전) · **Codex 둘째 판정 대기**(`story/_wip/_codexwait.txt`) → 통과 쪽을 책 폴더로 옮겨 커밋 · 판정 `art-src/game/judge/story-unit-fit-<책>-p<N>-r<K>.json` |
 | 2026-12-26 | (그래픽 → 움직임 공장 · 답) **섬 2 낱말 29개 큰 판(한 변 1024 이상 · 투명)**(18회차 덧붙임 · bus~bat 29) | `art-src/game/W2/`(도구 `W2/key.mjs` · 대기 `W2/_wip/`) | **없음 → 차례 맨 뒤** — 옛 큰 원본은 커밋된 적 없음(시트 800px webp 만). 참조 칸 29(시트 칸 → 512) · 그리기 일감 `W2/_wip/jobs.json`(자홍 바탕) · 키잉 도구 `5a7352546` 준비, 그리기 시작 전에 인계(Codex 세션 §5.3-4) |
 | 2026-12-24 | (그래픽 → 어드민 · 알림) breakfast p6·p7 · move-together p3 다시 그림 | 13회차 범위(섬 3 이야기·낱말 5·모션) 밖 | 이번 회차 미처리 — 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션) **섬 3 낱말 그림 40(papercut `ada624976`) 중 5 다시 그림** — Codex pass · Claude(claude-opus-5-5) fail, Claude 판정 까닭 그대로: **take** 「남자아이가 빨간 책을 가방에 넣는 장면만 보이고 책이 탁자에서 들려 나오는 순간은 없다(탁자 위는 비었음) — put/pack 으로 읽기 쉽다」 · **make** 「연한 파란 두 덩이에 눈·코·단추가 없어 눈사람·찰흙으로 보이지 않고 꽃병·호리병처럼 읽힌다」 · **alone** 「개 한 마리는 맞지만 집이 보이지 않아(울타리·풀밭만) 집 앞마당이 빠졌고, 개가 즐겁게 웃어 alone 보다 dog 로 읽힌다」 · **home** 「장면 글은 충족하나 창 불빛이 약하고 일반 집 아이콘이라 house 로 읽는다 — home/house 구분 단서 부족」 · **use** 「숟가락으로 수프를 먹는 장면이라 eat(섬 1~2 낱말)·soup 이 떠오르고 use 는 떠오르지 않는다」. 새 그림은 섬 1~2 카드와 같은 납작한 그림체 · 정본 경로 `/kids/media/phonics-island/` · 커밋 뒤 판정 JSON(sha256·must_show) 과 함께(그림 받기 규칙) | 그림 받기 규칙 첫 적용(`scripts/play/art-intake/packets/isl3-words-40/merge.json` · 두 AI 일치 35/40 · 받은 35) · 17차 사용자 지시로 까닭 적음 | 대기(그래픽) |
+| 2026-12-24 | (어드민 → 그래픽 세션 · 사용자 결정 필요) **섬 3 낱말 그림의 그림체와 경로** — 40장이 납작한 벡터 그림(Codex 생성 때 섬 2 시트를 참고)인데 papercut `words/` 섬 1~2 그림은 펠트·종이 오림 질감. 또 papercut 은 `/kids/papercut/phonics-island/…` 에 두었고 앱 `phonicsIslandWordArt()` 는 `/kids/media/phonics-island/…` 를 가리킨다. 어느 그림체가 기준인지·어느 경로로 둘지 정해 주면 받은 35장을 그 자리로 옮긴다 | 같은 패킷 눈 확인 | **결정(2026-12-24 사용자)**: 섬 3 낱말 그림은 섬 1~2 카드와 같은 **납작한 그림체가 맞다**(종이 공예 질감은 이야기 쪽 그림만) · 경로 정본 **`/kids/media/phonics-island/`**(앱 `phonicsIslandWordArt()` 그대로) — 그래픽 세션은 받은 35장을 이 경로로 커밋(같은 바이트면 sha 그대로라 다시 판정 없음) · 닫음 |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **Pip and the Yellow Bag**(`unit-fit-first-picnic` · 유닛 6) **p1–p6** | 옛 낱말 카드 그림 6/6 · 책 `382995f1-ff44-4ffe-b7db-eeb8ca39c182` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **The Sun and the Moon**(`unit-fit-everyday-review` · 유닛 12) **p1–p8** | 옛 낱말 카드 그림 8/8 · 책 `47c13874-25ba-431a-8309-dd16425f4881` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **I See a Mouse and My Shoe**(`unit-fit-animal-homes` · 유닛 14) **p1–p6** | 옛 낱말 카드 그림 6/6 · 책 `9d6fd43a-4c8a-4a61-ac77-5fd9af58de45` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **My Yellow Shoe**(`unit-fit-garden-trip` · 유닛 17) **p1–p6** | 옛 낱말 카드 그림 6/6 · 책 `81433e16-a65d-4b86-ac04-65e7d40b7cf5` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **Sun, Rain, and Me**(`unit-fit-outside-review` · 유닛 18) **p1–p8** | 옛 낱말 카드 그림 8/8 · 책 `5e4215a7-6db1-4457-b564-73c9e8cb509f` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **Is This My Leg?**(`unit-fit-look-listen` · 유닛 21) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `16ff4a10-01c5-4130-92b1-3de7bf91489d` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **The Sun and the Moon**(`unit-fit-night-day` · 유닛 22) **p1–p6** | 옛 낱말 카드 그림 6/6 · 책 `1008b391-6cb1-412f-b054-974939c418f7` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **Bread and Milk**(`unit-fit-snack-party` · 유닛 23) **p2–p6** | 옛 낱말 카드 그림 6/6 · 책 `6de8fc8b-615f-4365-85ce-5b49615ee3a6` · 그래픽 manifest p1 pass(어드민 바꿈 몫 — 아래 줄) · p2 fail · p3~ pending · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **My Happy Family**(`unit-fit-together-review` · 유닛 24) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `6b4a9585-8d1d-455c-8b3c-1317dac9b938` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **My Yellow Shoe**(`unit-fit-color-room` · 유닛 25) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `81014e84-5d18-4303-9261-3d179c7b71aa` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **One, Two, Three**(`unit-fit-count-picnic` · 유닛 26) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `b642c367-f195-4c99-bbc3-aa9914c1c765` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **My Family and Our Car**(`unit-fit-family-trip` · 유닛 27) **p1–p8** | 옛 낱말 카드 그림 8/8 · 책 `350419bc-c3f1-4ebd-95d9-b83973d5bc91` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **My Ear**(`unit-fit-animal-sounds` · 유닛 28) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `e12bf339-936a-45e5-8c8a-a910649e7423` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **Big and Small**(`unit-fit-opposite-play` · 유닛 29) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **The Sun and the Moon**(`unit-fit-island-review` · 유닛 30) **p1–p8** | 옛 낱말 카드 그림 8/8 · 책 `087d8a73-5c29-41ba-93b0-a7233ec8b278` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 → 그래픽 · 요청) 섬 1 유닛 맞춤 이야기 쪽 그림 — **I Can Run**(`unit-fit-colors-race-01` · 유닛 31) **p1–p7** | 옛 낱말 카드 그림 7/7 · 책 `20d4f869-2729-45d6-8137-ca3a167b3242` · 그래픽 manifest 에는 pending 으로 올라 있음 · 1536×1024(다른 섬 이야기 쪽 그림과 같음) · 이야기 쪽 그림 그림체(종이 오림 질감) · **쪽 글 = DB `library_books.illustrations[].alt`(= 8차 통과본 `scripts/play/own-stories/unit-fit-passed-20261223.json` pages[].text) 그대로** · 커밋 뒤 판정 JSON(sha256) · 받은 뒤 어드민이 **두 AI 쪽 글그림 대조**(그림 받기 규칙) 통과 쪽만 바꿈 · 근거 `reviews/r23/isl1-story-motion/rows.json`(그래픽 `3dd243192`) | 기다림(그래픽 · 27차-6 다시 셈 그대로 — 그래픽 착수 `db13e4a16` · 커밋 manifest 는 아직 pending) |
+| 2026-12-25 | (어드민 · 알림) 섬 1 유닛 맞춤 이야기 — 그래픽에 새 그림(pass)이 이미 있어 **요청하지 않는 쪽**: Bread and Milk(`unit-fit-snack-party` · 유닛 23) p1 — 두 AI 쪽 판정 뒤 어드민이 바꾼다(나머지 쪽이 오면 책 단위로 함께). 오늘 쪽을 바꾼 10편(유닛 1·3·5·9·10·13·15·16·19·20)은 새 그림 다 됨 — 꾸러미 새 revision 이라 낭독 듣기 판정(R14)을 다시 한다 | 같은 rows.json(`art_pass_not_in_db`) | 알림 |
+| 2026-12-25 | (어드민 · 알림) **유닛 8 We Are a Family**(`unit-fit-my-family`) R14 듣기 판정 기록 없음(`audit_missing`) · clear 클립 없는 문장 p04s1·p05s1 — 그림은 새 그림 6/6 | 꾸러미 `f36fe08b` rev 2 draft · 개발 안 열림 | 기다림(어드민 — 클립·듣기 판정) |
+| 2026-12-25 | (어드민 · 알림 · 27차-6) 섬 1 옛 그림 다시 셈 — **바뀐 것 없음**: 31편 중 새 그림 다 됨 15(97쪽) · 옛 그림 16편 111쪽 · 그래픽 요청 110쪽(위 16줄 그대로). 그래픽 HEAD `6e59faa63` 의 story manifest 가 `3dd243192` 와 바이트까지 같다(sha256 `9de21ae9…8811` · 그 뒤 26커밋은 섬 3·조각·도구). 그래픽은 착수함 — `_prompts9.json` 섬 1 16권 110쪽(`db13e4a16`) · 작업 트리 `_wip` 첫 그림(first-picnic 6 · everyday-review 8 · animal-homes 5)이 둘째 판정(Codex 한도) 대기 — 커밋 전이라 셈에 안 넣음. Bread and Milk p1(그래픽 pass)은 책 단위 바꾸기 규칙(`swap-pages-r9.mts` — 책의 모든 쪽 pass)이라 **바꿈 후보 아님** · p2–p6 오면 책째 두 AI 쪽 판정 → 계획 sha → 승인. 바꿈 후보 책 0 · 계획 없음 · §45 값 그대로 | `scripts/play/open-books/reviews/r27/isl1-old-art.{md,json}`(읽기만 도구 `isl1-old-art.mts` · DB·Storage 208쪽 전수 sha 일치) | 알림 |
 | | | | |
 
 ### 그래픽 20회차 답 — 18회차 대기 행의 현재 상태 (2026-12-26)
@@ -722,6 +884,11 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 12 | 2026-12-22 | 개발 열림 `groups`·`usageBands`·`meaningLemmas`·`premeetWords` · 앱 고르기 `devOpenForIsland`(구간 밖 대체 금지) · 그림 산책 `walk.no_point`(「가리킬 것 없음」) — 모두 선택 칸 |
 | 13 | 2026-12-22 | 앱의 그림 산책 「가리킬 것 없음」 쪽 다루기(§30) — 그림만 보여 주고 넘기기, 가리키기 물음·소리·기록 없음 · 칸 변경 없음, 앞 판 그대로 |
 | 14 | 2026-12-24 | 이름 판정 규칙·목록 `data/names-v14.json`(§33) · 책마다 `premeet.names` 값 채우기(§34) · 개발 열림 `nameWords`·`listenReadChoice`(섬 4부터 95% 들으며 읽기 · 98% 혼자 · §35) · 자주 쓰는 낱말 300 확정안(§36) — 선택 칸, 앞 판 그대로 |
+| 15 | 2026-12-25 | 꾸러미 `listen_read`(눌러 들을 낱말 `press_words` · `basis` · `checkListenRead`·`readListenRead` · 해시에서 뺌 · §37) · 개발 열림 `pressWords`·`listenReadChoice({ pressWords })`(§38) · 채우는 규칙·낱말 클립 `word/<w>` 별도 TTS 승인(§39) — 선택 칸, 앞 판 그대로 |
+| 16 | 2026-12-25 | 읽어 줄 책·이끎 개발 발행 관문에 낭독 듣기 판정 기록(다른 모델 — 응답 `served_models` 포함 · 전수 · 같은 `clips_sha` · 뜻 어긋남 0 · §40) · 기록은 꾸러미 밖 `audit-records/<bundle_id>.json`(`narration-audit/1` · §41) · 도구 `narration-audit.mts`·발행 길(§42) · no_clip 은 까닭 아님(§12) — 꾸러미 칸 변경 없음, 앞 판 그대로 |
+| 17 | 2026-12-25 | 보는 이야기 낭독 넘김표 — 섬 1 유닛 맞춤 이야기 31편(§43–45) · 시각 기준 = 문장 clear 클립 파일 안 0..seconds(쪽 wav 기준 `page_clear` 는 R14 밖) · R14 = `narrationAuditGate` 통과 · R17 = 그래픽 커밋 manifest·커밋 바이트·Storage 바이트 sha 가 DB 쪽 sha 와 같음 · 파일 `scripts/play/open-books/reviews/r23/isl1-story-motion/timetable.json` · **움직임 공장은 R14 통과 행만 쓴다** — 꾸러미 칸 변경 없음, 앞 판 그대로 |
+| 18 | 2026-12-25 | 낭독 클립 찾기 규칙(§11 · §43) — 쓰는 쪽(움직임 공장·앱)은 책 폴더 경로 `/kids/media/narr/<책 id>/pNNs1-clear.wav` 를 짐작하지 않고 `narration_v2.sentences[].clear\|story` 의 `url`·`sha256` 을 읽는다(같은 글·목소리·말투·모델 클립은 여러 책이 함께 씀 — assemble dedupe · publish `selectSentenceClips` 열쇠 대체) · §45 값 다시 만듦(그래픽 `3dd243192`) — 꾸러미 칸 변경 없음, 앞 판 그대로 |
+| 19 | 2026-12-27 | 열린 바다 「혼자 읽기」 관문(`elements.solo_read` · AI 한 번 · 낭독 없이 · 열린 바다만 · `DevOpenBook.kind 'solo_read'` · §46) · 섬 4·5·6 유닛 맞춤 이야기 90편 「소리 대기」 꾸러미와 유닛 → 책 표(§47) — 선택 칸, 앞 판 그대로 |
 
 
 ## 통과 원화의 앱 표시(2026-12-26)

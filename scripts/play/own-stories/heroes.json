@@ -1,0 +1,12 @@
+{
+ "about": "이야기 주인공 이름의 한 곳(31·32차 · PLAY_CHARACTER_GROWTH_DESIGN §13.3 · D2 결정 12-27 23:05). name 만 바꾸고 apply-hero-r31.mts 를 돌리면 글·꾸러미(질문 포함)·소리 목록이 따라 바뀐다. applied = 지금 글에 들어가 있는 이름(글은 1인칭이라 null). look = 쪽 그림 설명에 들어가는 생김새(기준 시트 feat/play-world docs/vocaflow-2.0/play-design-baseline/ · 앞모습뿐).",
+ "tiers": {
+  "tier1": { "islands": [1, 2, 3], "who": "핍(첫 무리)", "name": "Pip", "applied": null, "ready": true, "sheet": "play-design-baseline/pip-stages.jpg", "look": null, "role": "아기 — 듣고 따라 한다" },
+  "tier2": { "islands": [4, 5], "who": "둘째 무리 대표 Bix(맥)", "name": "Bix", "applied": null, "ready": true, "sheet": "play-design-baseline/cast-bix.jpg",
+   "look": "Bix(맥 · 사람 아님) — 닻: 길고 부드러운 주둥이 · 이마에 올린 고글 · 옅은 볼 무늬 · 크림색 테 귀 / 몸 #986A7A · 진한 몸 #724E5E · 웃옷 #E8D4AC 에 초록 조끼와 주황 목수건 · 바지 #76543A · 신 #C45430 · 허리에 돋보기 / 머리:몸 1:1.4",
+   "role": "탐험가 — 읽고 찾아낸다(킁킁 냄새 맡기 · 몸 기울여 들여다보기 · 손가락으로 가리키기)" },
+  "tier3": { "islands": [6], "who": "셋째 무리 대표 Ren(눈표범)", "name": "Ren", "applied": null, "ready": true, "sheet": "play-design-baseline/cast-ren.jpg",
+   "look": "Ren(눈표범 · 사람 아님) — 닻: 장미 무늬 반점 · 이마 띠의 별 · 청록 아몬드 눈 · 세 마디 고리 꼬리 / 몸 #E8DED6 · 진한 몸 #BAACB0 · 별무늬 빨간 웃옷 #96343A · 남색 망토 · 청록 허리띠 · 바지 #3A364E · 신 #70462E · 테 #F0CE78 · 허리에 별 달린 빨간 이야기책 주머니 / 머리:몸 1:1.8",
+   "role": "이야기꾼 — 지어내고 들려준다(온몸으로 이야기하기 · 차분하고 멋있게)" }
+ }
+}

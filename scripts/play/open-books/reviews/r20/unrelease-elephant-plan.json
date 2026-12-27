@@ -1,0 +1,11 @@
+{
+ "action": "unrelease",
+ "bundle_id": "b5d8542b-8f1d-49aa-9faf-1c79432b0d92",
+ "book_id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+ "title": "The Elephant and Me",
+ "expected_sha": "56bbe2e76e5d54e51d7df31f79e3a62e19b00bda18de38fd18494a9d8f1db5d2",
+ "why": "p07s1 「He can sleep.」 클립을 flash·pro 둘 다 「He can't sleep.」로 받아 적음(뜻 뒤집힘)",
+ "then": "p07s1 한 문장 고침 요청(대기열 fix 길) → 새 클립 publish → 관문 → 다시 발행",
+ "rollback": "setDevRelease(bundle_id, <내린 뒤 sha>, release) — 관문 다시 통과해야 함",
+ "plan_sha": "f85615dfc5da5e56974d5cf242f1ebfbbc2611d15d384d4667335813cca6231b"
+}

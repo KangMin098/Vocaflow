@@ -1,0 +1,77 @@
+{
+ "model_requested": "gemini-3.5-flash",
+ "served": [
+  "gemini-3.6-flash"
+ ],
+ "out": [
+  {
+   "file": "phoneme-recut-r1-a.wav",
+   "ipa": "ɑː",
+   "type": "vowel"
+  },
+  {
+   "file": "phoneme-recut-r1-d.wav",
+   "ipa": "/d/",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r1-s.wav",
+   "ipa": "sː",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r1-sh.wav",
+   "ipa": "ʃː",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r1-t.wav",
+   "error": "parse"
+  },
+  {
+   "file": "phoneme-recut-r2-a.wav",
+   "ipa": "æ",
+   "type": "vowel"
+  },
+  {
+   "file": "phoneme-recut-r2-d1.wav",
+   "ipa": "dʊ",
+   "type": "consonant_plus_vowel"
+  },
+  {
+   "file": "phoneme-recut-r2-d2.wav",
+   "ipa": "də",
+   "type": "consonant_plus_vowel"
+  },
+  {
+   "file": "phoneme-recut-r2-d3.wav",
+   "ipa": "diː",
+   "type": "letter_name"
+  },
+  {
+   "file": "phoneme-recut-r2-s.wav",
+   "ipa": "s",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r2-sh.wav",
+   "ipa": "ʃː",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r2-t1.wav",
+   "ipa": "/t/",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r2-t2.wav",
+   "ipa": "k",
+   "type": "isolated_consonant"
+  },
+  {
+   "file": "phoneme-recut-r2-t3.wav",
+   "ipa": "tʰ",
+   "type": "isolated_consonant"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{ "model": "claude-opus-5-5", "actor": "claude-kid-fit-r32", "at": "2026-12-27T00:00:00Z", "kind": "ai_review", "items": [
+  { "bookId": "82a84042-1839-456e-b7cd-1c21f38b4536", "title": "The Baby Book", "verdict": "not_kids", "why": "보호자용 성교육 책으로 성행위·출산·성폭력을 자세히 다루며 아이 혼자 읽는 이야기가 아니다." },
+  { "bookId": "9345746f-d83d-4463-93f5-b1de1c5b8e60", "title": "Drones in our Modern World", "verdict": "kids", "why": "드론의 쓰임을 소개하는 아이용 지식책으로, 군사 드론 언급은 한 문단 설명에 그친다." },
+  { "bookId": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b", "title": "Jungle Brew", "verdict": "kids", "why": "다투는 세 정글을 소녀가 화해시키는 모험 이야기로, 전쟁은 비유일 뿐이다." },
+  { "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a", "title": "Who can count to ten?", "verdict": "kids", "why": "작은 영양이 지혜로 이기는 동물 민담으로, 왕의 죽음은 마지막에 한 줄 언급뿐이다." },
+  { "bookId": "ec67e1c7-3f8a-4a15-b9c4-1911846b25ba", "title": "Together We’re Strong", "verdict": "kids", "why": "알베르티나 시술루의 어린이 전기로, 경찰 수색·투옥이 담담하고 짧게 나온다." }
+] }

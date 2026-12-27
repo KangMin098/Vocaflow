@@ -1,0 +1,30 @@
+{
+ "id": "shirt",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/shirt.webp",
+ "sha256": "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc",
+ "must_show": [
+  "one blue shirt with buttons and a collar"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": false
+ },
+ "verdict": "fail",
+ "seen": [
+  "깃과 단추가 달린 파란색 셔츠",
+  "배경 줄무늬 노이즈"
+ ],
+ "note": "단추와 칼라가 있는 파란색 셔츠가 명확히 표현되었으나, 외곽 및 배경에 디지털 글리치와 줄무늬 노이즈가 있어 스타일 조건을 충족하지 못합니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:30:00.804Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

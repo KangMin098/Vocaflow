@@ -1,0 +1,130 @@
+{
+ "items": [
+  {
+   "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+   "opening": { "illustration": 0, "word": "cat" },
+   "words": ["cat", "find", "tree", "big", "black", "white"],
+   "questions": [
+    { "prompt_ko": "산이가 나무 꼭대기를 살펴보는 장면은?", "choices": [11, 4, 26], "answer": 0 },
+    { "prompt_ko": "수리가 산이를 찾아온 장면은?", "choices": [26, 27, 12], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "여러 고양이 그림 속에서 수리를 찾아보아요." },
+   "home_mission_ko": "집 안에서 큰 것과 작은 것을 하나씩 찾아보아요.",
+   "talk_card": { "question_ko": "어떤 고양이를 보았니?", "answer_en": "I see a black cat." },
+   "taught": ["find", "home", "tree", "street", "clean", "dirty", "little", "cry"],
+   "names": ["Sani", "Suri"]
+  },
+  {
+   "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+   "opening": { "illustration": 7, "word": "fish" },
+   "words": ["cat", "fish", "mountain", "house", "high", "world"],
+   "questions": [
+    { "prompt_ko": "갈기가 있는 사자가 나온 장면은?", "choices": [1, 0, 5], "answer": 0 },
+    { "prompt_ko": "물고기 잡기를 좋아하는 고양이 장면은?", "choices": [3, 7], "answer": 1 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "쪽마다 나오는 'Like the ...!'를 함께 따라 말해 보아요." },
+   "home_mission_ko": "집 고양이 사진을 보고 야생 고양이와 다른 점을 말해 보아요.",
+   "talk_card": { "question_ko": "어떤 고양이가 좋아?", "answer_en": "I like the cat." },
+   "taught": ["wild", "cats", "spots", "manes", "mountains", "desert", "jungle", "ears"],
+   "names": []
+  },
+  {
+   "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+   "opening": { "illustration": 0, "word": "school" },
+   "words": ["school", "home", "desk", "teacher", "girl", "children"],
+   "questions": [
+    { "prompt_ko": "포키가 교실 의자에 올라앉은 장면은?", "choices": [3, 7, 0], "answer": 0 },
+    { "prompt_ko": "텔루가 포키 꼬리를 잡은 장면은?", "choices": [5, 7], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "포키가 학교에 따라갔다가 집으로 돌아오는 순서를 맞춰 보아요." },
+   "home_mission_ko": "학교에 데려가고 싶은 것을 하나 말해 보아요.",
+   "talk_card": { "question_ko": "포키는 어디에 가고 싶었니?", "answer_en": "I want to go to school." },
+   "taught": ["school", "pigs", "stay", "follow", "classroom", "teacher", "desk", "home"],
+   "names": ["Poki", "Telu"]
+  },
+  {
+   "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+   "opening": { "illustration": 1, "word": "sun" },
+   "words": ["sun", "morning", "moon", "star", "bed", "house"],
+   "questions": [
+    { "prompt_ko": "수탉이 세수하는 장면은?", "choices": [3, 4, 5], "answer": 0 },
+    { "prompt_ko": "달과 별이 나온 장면은?", "choices": [9, 1, 6], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "해가 묻는 'What are you doing?'을 함께 따라 해요." },
+   "home_mission_ko": "아침에 일어나서 하는 일을 하나 말해 보아요.",
+   "talk_card": { "question_ko": "밤에 해는 어디에 있니?", "answer_en": "The sun is behind the mountain." },
+   "taught": ["rooster", "sun", "morning", "light", "sleeps", "dark", "moon", "stars"],
+   "names": []
+  },
+  {
+   "bookId": "dbcec802-1462-4b78-b07e-1da596089820",
+   "opening": { "illustration": 0, "word": "dog" },
+   "words": ["dog", "run", "little", "bird", "boy", "friend"],
+   "questions": [
+    { "prompt_ko": "아기 고양이들이 작은 새와 부딪친 장면은?", "choices": [5, 7, 0], "answer": 0 },
+    { "prompt_ko": "개가 웃으며 다가온 장면은?", "choices": [1, 11], "answer": 1 }
+   ],
+   "try": { "kind": "order", "note_ko": "고양이들이 만난 차례를 떠올려요: 개, 새, 남자아이." },
+   "home_mission_ko": "새로 사귀고 싶은 친구를 이야기해 보아요.",
+   "talk_card": { "question_ko": "개는 고양이들에게 무엇이 되었니?", "answer_en": "The dog is a new friend." },
+   "taught": ["kittens", "run", "follows", "faster", "help", "happy", "friend", "surprise"],
+   "names": []
+  },
+  {
+   "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+   "opening": { "illustration": 1, "word": "library" },
+   "words": ["library", "book", "picture", "story", "read", "dog"],
+   "questions": [
+    { "prompt_ko": "빨간 꽃을 보는 장면은?", "choices": [2, 3, 10], "answer": 0 },
+    { "prompt_ko": "의자에 앉은 곰 그림을 보는 장면은?", "choices": [9, 10], "answer": 1 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "그림 속에서 나비, 꽃, 곰을 찾아보아요." },
+   "home_mission_ko": "좋아하는 책 한 권을 함께 읽어요.",
+   "talk_card": { "question_ko": "도서관에서 무엇을 하니?", "answer_en": "I read a book in the library." },
+   "taught": ["library", "books", "read", "story", "pictures", "together", "flowers", "butterflies"],
+   "names": ["Chunu", "Munu"]
+  },
+  {
+   "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+   "opening": { "illustration": 2, "word": "dog" },
+   "words": ["dog", "red", "tree", "run", "walk", "leg"],
+   "questions": [
+    { "prompt_ko": "닭이 노래기를 쫓는 장면은?", "choices": [7, 4, 9], "answer": 0 },
+    { "prompt_ko": "노래기가 공처럼 몸을 만 장면은?", "choices": [8, 1], "answer": 0 }
+   ],
+   "try": { "kind": "order", "note_ko": "개는 도망가고, 닭은 쫓아오고, 노래기는 나무로! 순서를 맞춰요." },
+   "home_mission_ko": "노래기처럼 몸을 공처럼 동그랗게 말아 보아요.",
+   "talk_card": { "question_ko": "노래기는 무슨 색이야?", "answer_en": "It is red." },
+   "taught": ["legs", "walks", "scares", "chicken", "chases", "ball", "rolls", "tree"],
+   "names": []
+  },
+  {
+   "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+   "opening": { "illustration": 6, "word": "cat" },
+   "words": ["cat", "fish", "tree", "swim", "long", "friend"],
+   "questions": [
+    { "prompt_ko": "고양이가 나무에 오르는 장면은?", "choices": [6, 4, 8], "answer": 0 },
+    { "prompt_ko": "물고기가 헤엄치는 장면은?", "choices": [8, 1], "answer": 0 }
+   ],
+   "try": { "kind": "repeat", "note_ko": "꼬마 뱀처럼 'I also swim.'을 따라 말해요." },
+   "home_mission_ko": "가족과 함께 토끼, 고양이, 물고기 흉내를 내 보아요.",
+   "talk_card": { "question_ko": "물고기는 무엇을 하니?", "answer_en": "The fish swim." },
+   "taught": ["slithers", "hole", "legs", "watches", "climb", "swim", "fast", "friends"],
+   "names": []
+  },
+  {
+   "bookId": "f7f2ea63-7e9f-43eb-8a70-ee319d812be3",
+   "opening": { "illustration": 3, "word": "wall" },
+   "words": ["wall", "leg", "eye", "night", "catch", "eight"],
+   "questions": [
+    { "prompt_ko": "거미가 벽을 기어오르는 장면은?", "choices": [3, 4, 0], "answer": 0 },
+    { "prompt_ko": "밤에 간식을 찾으러 가는 장면은?", "choices": [4, 6], "answer": 0 }
+   ],
+   "try": { "kind": "hidden_picture", "note_ko": "잘 숨어 있는 거미를 그림 속에서 찾아보아요." },
+   "home_mission_ko": "집 둘레에서 거미를 찾아 건드리지 말고 살펴보아요.",
+   "talk_card": { "question_ko": "거미는 벽에서 무엇을 할 수 있니?", "answer_en": "It can walk up a wall." },
+   "taught": ["spider", "eyes", "legs", "crawl", "wall", "night", "catch", "insects"],
+   "names": []
+  }
+ ]
+}

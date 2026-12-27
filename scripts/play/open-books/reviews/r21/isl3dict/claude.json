@@ -1,0 +1,2104 @@
+{
+ "kind": "ai_review",
+ "judge": "claude",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-25",
+ "rubric": "RUBRIC.md",
+ "independent_of": "gemini (written before gemini output was read)",
+ "results": [
+  {
+   "word": "afraid",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「무서워하는」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "afternoon",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「오후」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "age",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「나이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "airplane",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「비행기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "alone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「혼자인」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "apartment",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「아파트」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "arrive",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「도착하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "autumn",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가을」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "bake",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「굽다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "base",
+   "kid_safe": "yes",
+   "level0_ok": "unsure",
+   "reason": "앱 뜻 「바탕」은 추상적이고 흔한 뜻(야구 베이스·기지)과 갈려 아이 기본 뜻이 분명하지 않다."
+  },
+  {
+   "word": "baseball",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「야구공」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "bath",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「목욕」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "beach",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「바닷가」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "beef",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「소고기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "believe",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「믿다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "birth",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「태어남」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "board",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「판자」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "borrow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「빌리다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "brave",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「용감한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "bright",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「밝은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "bring",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가져오다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "busy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「바쁜」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "buy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「사다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "call",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「부르다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "case",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「상자」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cash",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가게 놀이·물건 사기 말 · 걸리는 뜻 없음."
+  },
+  {
+   "word": "catch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「잡다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "center",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가운데」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "chair",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「의자」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "chance",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「기회」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "change",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「바꾸다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cheap",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「값싼」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "check",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「확인하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cheese",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「치즈」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "chicken",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「닭」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "child",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「아이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "chocolate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「초콜릿」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "choose",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「고르다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "city",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「도시」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "class",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「수업」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "clean",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「깨끗한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "clear",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「맑은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "clever",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「영리한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "climb",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「오르다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "close",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「닫다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "clothes",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「옷」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cloud",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「구름」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "collect",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「모으다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "college",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「대학」 · 초등 교과 기본 낱말 목록에 드는 생활 말."
+  },
+  {
+   "word": "come",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「오다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "company",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「회사」 · 부모가 다니는 곳으로 아이도 아는 말."
+  },
+  {
+   "word": "compute",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "「계산하다」는 아이 책·일상에서 count·add 로 말하고 compute 는 어른·컴퓨터 쪽 말이라 첫걸음 기본 층에 맞지 않다."
+  },
+  {
+   "word": "congratulate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "축하 인사말 · 생일 장면에 쓰인다."
+  },
+  {
+   "word": "cook",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「요리하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cool",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「시원한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "corner",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「모퉁이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "course",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「경주 길」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cover",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「덮개」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cream",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「크림」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cross",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「건너다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「울다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "customer",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가게 놀이의 「손님」 역 · 기본 뜻."
+  },
+  {
+   "word": "dark",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「어두운」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "date",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「날짜」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "day",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「날」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "decide",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「정하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "deep",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「깊은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "draw",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「그리다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "drink",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「마시다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "drive",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「운전하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "dry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「마른」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "earth",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「지구」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "evening",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「저녁」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fail",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「실패하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fall",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「떨어지다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "far",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「멀리」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fast",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「빠른」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "feel",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「느끼다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "find",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「찾다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fine",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「괜찮은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "finish",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「끝내다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "first",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「첫째인」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "floor",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「바닥」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "flower",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「꽃」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「날다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fool",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "우화·민담의 「바보」 · 차별·비하어 아님."
+  },
+  {
+   "word": "football",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「축구공」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "forest",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「숲」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "form",
+   "kid_safe": "yes",
+   "level0_ok": "unsure",
+   "reason": "앱 뜻 「모양」보다 「서식·형태」 쓰임이 흔해 아이 기본 뜻으로 확신이 없다."
+  },
+  {
+   "word": "free",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「자유로운」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fresh",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「신선한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "friend",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「친구」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "fruit",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「과일」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "future",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「미래」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "game",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「놀이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "glad",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「기쁜」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "go",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "goal",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「골대」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "good",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「좋은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "grandfather",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「할아버지」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "gray",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「회색」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "grow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「자라다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hang",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「걸다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hard",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「단단한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "감정어 hate 는 §3 yes · 아이 말에도 흔하다."
+  },
+  {
+   "word": "hike",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「산을 걷다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "history",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "초등 교과 말 · 추상적이지만 기본 뜻."
+  },
+  {
+   "word": "hold",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「잡다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "holiday",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「휴일」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "home",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「집」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "honest",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「정직한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hope",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「바라다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hour",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「시간(한 시간)」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hunt",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동물 사냥 이야기에 흔한 동사 · 무기 살상어 아님."
+  },
+  {
+   "word": "hurry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「서두르다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "ice",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「얼음」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "introduce",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「소개하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "kick",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「차다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "kind",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「친절한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "knife",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "부엌 칼(식사 도구) 뜻이 흔하다 · 무기 살상 뜻이 주가 아님."
+  },
+  {
+   "word": "know",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「알다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "large",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「큰」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "late",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「늦은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "lazy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「게으른」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "library",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「도서관」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "life",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「삶」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "like",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「좋아하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "line",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「줄」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "long",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「긴」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "look",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「보다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "low",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「낮은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "lunch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「점심」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "make",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「만들다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "marathon",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「마라톤」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "market",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「시장」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "mathematics",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "초등 교과 이름 · 길지만 기본 뜻."
+  },
+  {
+   "word": "meet",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「만나다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "money",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「돈」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "month",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「달(한 달)」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "morning",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「아침」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "name",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「이름」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "need",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「필요하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "new",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「새것인」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "nice",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「좋은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "north",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「북쪽」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "note",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「쪽지」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "number",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「수」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "oil",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「기름」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "old",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「오래된」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "open",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「열다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "paint",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「칠하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "pants",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「바지」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "part",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「부분」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "party",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「파티」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "pay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「돈을 내다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "phone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「전화기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "pick",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「고르다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "place",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「장소」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "plan",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「계획」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "point",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가리키다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "poor",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가난한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "power",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「힘」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "pretty",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「예쁜」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "print",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「인쇄하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "push",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「밀다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "ready",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「준비된」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "remember",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「기억하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "return",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「돌아오다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "rich",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「부자인」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "safe",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「안전한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sale",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「팔기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "same",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「같은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sandwich",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「샌드위치」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "save",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「구하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "say",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「말하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "school",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「학교」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "score",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「점수」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "see",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「보다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "send",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「보내다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "ship",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「배」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "shirt",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「셔츠」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "shop",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가게」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "short",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「짧은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "show",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「보여 주다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "shy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「수줍은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sick",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「아픈」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "side",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「옆」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sing",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「노래하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "skate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「스케이트를 타다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "skirt",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「치마」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "slow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「느린」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "smile",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「웃다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "soft",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「부드러운」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "song",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「노래」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sound",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「소리」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "south",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「남쪽」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "space",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「우주」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "spaghetti",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「스파게티」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "speak",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「말하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sport",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「운동」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "spring",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「봄」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "staff",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "「직원」은 어른 직장 말이고 아이 그림책에서 거의 안 나온다 — 기본 층으로 올리지 않는다."
+  },
+  {
+   "word": "stand",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「서다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "start",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「시작하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "stay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「머무르다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "stop",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「멈추다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "store",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가게」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "story",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「이야기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "street",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「거리」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "strong",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「힘센」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "study",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「공부하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "swim",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「헤엄치다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "take",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가져가다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "talk",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「이야기하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "tall",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「키가 큰」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "teach",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가르치다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "telephone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「전화기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "textbook",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「교과서」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "thing",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「물건」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "think",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「생각하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "thirst",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「목마름」 · thirsty 의 뿌리말로 기본 뜻."
+  },
+  {
+   "word": "thirty",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「서른」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "ticket",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「표」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "time",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「시간」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "tomato",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「토마토」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "tooth",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "touch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「만지다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "town",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「마을」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "track",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「경주로」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "travel",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「여행하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "try",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「해 보다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "turn",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「돌다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "twenty",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「스물」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "use",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「쓰다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "voice",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「목소리」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "wait",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「기다리다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "wake",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「깨다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "walk",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「걷다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "want",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「원하다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "warm",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「따뜻한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "wash",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「씻다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "watch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「보다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "watermelon",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「수박」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "way",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「길」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "weather",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「날씨」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "wedding",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가족 행사 말(§3 marry 와 같음)."
+  },
+  {
+   "word": "wish",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「소원을 빌다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "write",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「쓰다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "wrong",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「틀린」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "me",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "me — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "them",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "them — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "him",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "him — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "don't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "don't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "oh",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「오」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "more",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「더 많은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "us",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "us — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "i'm",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "i'm — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "everyone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「모든 사람」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "these",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "these — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "teacher",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「교사」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "can't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "can't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "best",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「최고의」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "something",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「어떤 것」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "through",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「~을 통해」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "different",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「다른」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "mama",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「엄마」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "colour",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「색」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "birthday",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「생일」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "special",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「특별한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "beautiful",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「아름다운」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "didn't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "didn't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "really",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「정말」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "mr",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "부름말(Mr) · 책 속 어른 호칭."
+  },
+  {
+   "word": "i'll",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "i'll — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "you're",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "you're — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "ma",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "엄마 부름말(구어) · 그림책 대사에 흔하다."
+  },
+  {
+   "word": "sometimes",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「때때로」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "most",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「대부분의」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "crocodile",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「악어」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "goat",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「염소」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "turtle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「거북이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hen",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「암탉」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "outside",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「밖에」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "grandpa",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「할아버지」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "scold",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「꾸짖다」 · 아이 이야기의 흔한 장면."
+  },
+  {
+   "word": "tortoise",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「거북이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "those",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "those — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "mango",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「망고」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "papa",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「아빠」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "mistake",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「실수」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "everything",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「모든 것」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "angry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「화난」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "butterfly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「나비」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "grandma",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「할머니」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "better",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「더 잘」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "bigger",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「더 큰」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "snail",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「달팽이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "lay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "알을 낳다·놓다 — 그림책에서 흔한 뜻 · 비전문가 뜻은 드묾."
+  },
+  {
+   "word": "quickly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「빨리」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "later",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「나중에」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "suddenly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「갑자기」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "anything",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「무엇이든」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "himself",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「그 자신」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "horn",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「뿔」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "finally",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「마침내」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "crow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「까마귀」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "feather",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「깃털」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "pumpkin",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「호박」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "couldn't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "couldn't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "firefly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「반딧불이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "creature",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「생물」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "feeling",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「감정」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "someone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「누군가」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "cannot",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「~할 수 없다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "dear",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「소중한·친애하는」 · 편지·대사에 흔하다."
+  },
+  {
+   "word": "grandmother",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「할머니」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "coconut",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「코코넛」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "sparrow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「참새」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "herself",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「그녀 자신」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "won't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "won't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "golden",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「금빛의」 · 동화 말."
+  },
+  {
+   "word": "enjoy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「즐기다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "trunk",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "코끼리 코 · 나무 몸통 — 그림책 뜻."
+  },
+  {
+   "word": "splash",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「튀기다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "flap",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "flap — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "eagle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「독수리」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "ha",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "웃음·놀람 소리 · 그림책에 흔하다."
+  },
+  {
+   "word": "doesn't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "doesn't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "bicycle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「자전거」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "favourite",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「가장 좋아하는」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "kitten",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「새끼 고양이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "bucket",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「양동이」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "warthog",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아프리카 그림책 동물(9권) · 동물 이름."
+  },
+  {
+   "word": "yard",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「마당」 뜻이 흔하다."
+  },
+  {
+   "word": "happily",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「행복하게」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "everywhere",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「어디에나」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "hungry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「배고픈」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "die",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "죽음 사실 서술은 KID_SAFE §3 yes · 그림책에 자주 나온다(24권)."
+  },
+  {
+   "word": "i've",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "i've — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "okay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「괜찮은」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "glow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「빛나다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "wonderful",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「훌륭한」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "carefully",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「주의 깊게」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "roar",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「으르렁거리다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "loudly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「큰 소리로」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "farmer",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「농부」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "giggle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「키득거리다」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  },
+  {
+   "word": "aren't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "aren't — 그림책에 자주 나오는 기능어·줄임꼴로 걸리는 뜻이 없다(사전 행 없음)."
+  },
+  {
+   "word": "faster",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "「더 빠른」 — 아이 일상·그림책에서 만나는 기본 뜻이고 걸리는 뜻이 없다."
+  }
+ ]
+}

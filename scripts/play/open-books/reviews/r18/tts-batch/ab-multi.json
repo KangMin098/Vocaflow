@@ -1,0 +1,429 @@
+{
+ "requests": 4,
+ "segments": 55,
+ "passed": 6,
+ "split_fail": 0,
+ "rows": [
+  {
+   "id": "f60efbcc03354b61",
+   "title": "Animals of Uganda",
+   "n": 14,
+   "pass": 1,
+   "secs": 45.3,
+   "how": "aligned",
+   "fails": [
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p03s5-clear",
+     "reasons": [
+      "too_short",
+      "pace:0.02s/word",
+      "too_quiet"
+     ],
+     "heard": "It eats fish and other animals."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p03s6-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "What color is the crocodile?"
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p04s1-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "This is a lion."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p04s2-clear",
+     "reasons": [
+      "drift_pace:0.74"
+     ],
+     "heard": "It has big, sharp teeth."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p04s3-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "Male lions have a mane."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p04s4-clear",
+     "reasons": [
+      "drift_pace:0.59"
+     ],
+     "heard": "Where is the mane on this lion?"
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p05s1-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "This is the crested crane."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p05s2-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "It is the symbol of Uganda."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p05s3-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": ""
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p05s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "It has long legs and a crown."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p06s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "What are the colors of the crested crane?"
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p06s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev",
+      "neighbour_sentence:next",
+      "pace:0.19s/word"
+     ],
+     "heard": "These are water buffalo. They eat grasses and live near rivers and lakes."
+    },
+    {
+     "id": "narr/f1dba5bd-f22a-46a5-a143-316ff485a52b/p06s3-clear",
+     "reasons": [
+      "drift_pace:1.62"
+     ],
+     "heard": "What does a water buffalo have growing on its head?"
+    }
+   ]
+  },
+  {
+   "id": "f6dc69cc215d244d",
+   "title": "Thato’s Birthday Surprise",
+   "n": 14,
+   "pass": 3,
+   "secs": 82.6,
+   "how": "aligned",
+   "fails": [
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p01s2-clear",
+     "reasons": [
+      "drift_pace:1.42"
+     ],
+     "heard": "That's seven whole days."
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p03s1-clear",
+     "reasons": [
+      "pace:0.12s/word"
+     ],
+     "heard": "On Monday, Thato thinks, \"Maybe I will get giant wings so I can fly high in the sky like a bird.\""
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p04s1-clear",
+     "reasons": [
+      "neighbour_sentence:prev",
+      "neighbour_sentence:next"
+     ],
+     "heard": "On Tuesday, Thato thinks, \"Maybe I will have a birthday cake as big as a house.\""
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p05s1-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "On Wednesday, Thato thinks, \"Maybe I will get a rocket ship to whiz up to the moon.\""
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p06s1-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "On Thursday, Thato thinks, \"Maybe I will get fins so I can swim under the water like a fish.\""
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p07s1-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "On Friday, Thato thinks, \"Maybe I will get magic soccer boots and score a thousand goals.\""
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p08s1-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "Saturday"
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p09s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev",
+      "pace:0.22s/word"
+     ],
+     "heard": "On Saturday, Thato thinks, maybe I will get a key that opens a box filled with treasure."
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p09s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev",
+      "neighbour_sentence:next"
+     ],
+     "heard": "On Sunday, it is Thato's birthday."
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p10s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "Mama smiles and says, come and see your surprise."
+    },
+    {
+     "id": "narr/e0574227-4425-4d72-bd59-c9fe9359c81c/p10s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "It is the best present ever. Thato's big brother, Kutsai, has come to visit all the way from the big city."
+    }
+   ]
+  },
+  {
+   "id": "f8feae2e8602b52b",
+   "title": "The Storybook Princess",
+   "n": 14,
+   "pass": 0,
+   "secs": 60.1,
+   "how": "exact",
+   "fails": [
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p03s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next"
+     ],
+     "heard": "\"I want to,\" Chamnan says, \"but I want to hear a different story. I know this story already.\""
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p03s5-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next"
+     ],
+     "heard": "His father begins another story."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next"
+     ],
+     "heard": "\"Once upon a time, lakes and ponds dried out."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next",
+      "pace:0.22s/word"
+     ],
+     "heard": "A crow flew to find water."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s3-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next"
+     ],
+     "heard": "It saw a jar half full of water, and it drank the water in the jar.\""
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p04s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next"
+     ],
+     "heard": "Chamnan interrupts, \"Then the crow carried pebbles one by one."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next",
+      "pace:0.22s/word"
+     ],
+     "heard": "But wouldn't the crow get tired, Dad?\""
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next",
+      "pace:0.16s/word"
+     ],
+     "heard": "his father asks."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next",
+      "pace:2.35s/word"
+     ],
+     "heard": "\"I want to,\" Chamnan says, \"but I want to hear another story. I know this one already.\""
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s5-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.13s/word"
+     ],
+     "heard": "\"Will you interrupt me again?\""
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p05s6-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.24s/word"
+     ],
+     "heard": "I promise I won't."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p06s1-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "Chamnan's father opens the book again and starts reading another story."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p06s3-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:next"
+     ],
+     "heard": "Once, the sun and the wind made a bet."
+    },
+    {
+     "id": "narr/333b1000-334b-4550-853e-aa6bac2b3b1e/p07s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "pace:0.10s/word"
+     ],
+     "heard": "Dad, why is the sun so hot?"
+    }
+   ]
+  },
+  {
+   "id": "fa16b9cbf9fcb776",
+   "title": "A Book for Puchku",
+   "n": 13,
+   "pass": 2,
+   "secs": 42.6,
+   "how": "aligned",
+   "fails": [
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p08s1-clear",
+     "reasons": [
+      "pace:0.11s/word",
+      "too_quiet"
+     ],
+     "heard": "What will I do?"
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p08s2-clear",
+     "reasons": [
+      "neighbour_sentence:prev"
+     ],
+     "heard": "No more books to read,"
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p08s3-clear",
+     "reasons": [
+      "pace:0.98s/word"
+     ],
+     "heard": "wails Puchku."
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p09s2-clear",
+     "reasons": [
+      "single_transcript_mismatch"
+     ],
+     "heard": "What's that over there?"
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p09s3-clear",
+     "reasons": [
+      "transcript_mismatch"
+     ],
+     "heard": "Puchku looks up, and sees not one, not two, but three more shelves,"
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p09s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "full of books."
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p09s5-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "More books,"
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p10s1-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "Puchku whispers in delight."
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p10s2-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "There is still one problem though."
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p10s3-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "She is too short,"
+    },
+    {
+     "id": "narr/99a29068-b598-42c1-a4f2-b0eeda53e930/p10s4-clear",
+     "reasons": [
+      "transcript_mismatch",
+      "neighbour_sentence:prev"
+     ],
+     "heard": "and the bookshelf is too tall. How can Puchku get up there?"
+    }
+   ]
+  }
+ ]
+}

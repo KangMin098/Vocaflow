@@ -1,0 +1,130 @@
+{
+  "items": [
+    {
+      "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+      "opening": { "illustration": 0, "word": "school" },
+      "words": ["school", "dance", "food", "sing", "share", "clean"],
+      "questions": [
+        { "prompt_ko": "손님들도 함께 춤추는 장면은 어디일까요?", "choices": [8, 2, 4], "answer": 0 },
+        { "prompt_ko": "다 같이 음식을 나눠 먹는 장면을 골라 보세요.", "choices": [5, 9, 3], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "청소·선물 만들기·노래·손님 맞이 그림을 일이 일어난 차례대로 짚어 보세요." },
+      "home_mission_ko": "손님이 온다면 집에서 무엇을 준비할지 함께 정해 보세요.",
+      "talk_card": { "question_ko": "손님이 오면 무엇을 하고 싶어?", "answer_en": "We dance and sing." },
+      "taught": ["welcome", "gift", "dance", "share", "food", "clean", "sing", "greet"],
+      "names": []
+    },
+    {
+      "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+      "opening": { "illustration": 0, "word": "fish" },
+      "words": ["fish", "friend", "swim", "sea", "leg", "play"],
+      "questions": [
+        { "prompt_ko": "물고기가 꼬리를 흔들며 헤엄치는 장면은?", "choices": [6, 3, 1], "answer": 0 },
+        { "prompt_ko": "게와 물고기가 함께 신나게 노는 장면은?", "choices": [2, 8, 5], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "그림에서 게의 다리를 함께 세어 보고, 물고기 꼬리 모양도 찾아보세요." },
+      "home_mission_ko": "게처럼 옆으로 걸어 보고, 물고기처럼 헤엄치는 흉내를 내 보세요.",
+      "talk_card": { "question_ko": "바다에 가면 무엇을 하고 싶어?", "answer_en": "I like to swim in the sea." },
+      "taught": ["friends", "swim", "legs", "tail", "eyes", "sea", "together", "play"],
+      "names": ["Crab", "Fish"]
+    },
+    {
+      "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+      "opening": { "illustration": 1, "word": "up" },
+      "words": ["up", "down", "table", "step", "big", "slowly"],
+      "questions": [
+        { "prompt_ko": "아이가 의자를 밟고 탁자 위까지 올라간 장면은?", "choices": [5, 1, 3], "answer": 0 },
+        { "prompt_ko": "아빠가 웃으며 내려오는 법을 배우라고 하는 장면은?", "choices": [0, 7, 10], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "아이가 \"올라갈 수 있어\"와 \"못 내려가\"를 되풀이하는 쪽에서 함께 따라 말해 보세요." },
+      "home_mission_ko": "계단을 천천히 오르고 내려오며 위·아래를 말해 보세요.",
+      "talk_card": { "question_ko": "높은 데서 어떻게 내려와?", "answer_en": "I get down slowly." },
+      "taught": ["climb", "down", "up", "chair", "table", "steps", "afraid", "slowly"],
+      "names": ["Sonu", "Papa"]
+    },
+    {
+      "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+      "opening": { "illustration": 0, "word": "big" },
+      "words": ["big", "small", "baby", "carry", "size", "school"],
+      "questions": [
+        { "prompt_ko": "할머니에게 이야기를 들을 만큼 작다고 하는 장면은?", "choices": [11, 0, 5], "answer": 0 },
+        { "prompt_ko": "온 가족이 따뜻하게 꼭 안아 주는 장면은?", "choices": [3, 12, 7], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "\"너무 커!\" \"너무 작아!\"가 나올 때마다 크게, 작게 몸짓하며 따라 말해 보세요." },
+      "home_mission_ko": "우리 아이가 할 수 있을 만큼 큰 일, 작은 일을 하나씩 찾아보세요.",
+      "talk_card": { "question_ko": "너는 무엇을 할 만큼 컸어?", "answer_en": "I am big enough to go to school." },
+      "taught": ["size", "carry", "baby", "hug", "school", "enough", "lift", "stories"],
+      "names": ["Shanu", "Ammi", "Abbu", "Dadu", "Dadi"]
+    },
+    {
+      "bookId": "5e243995-6578-46fa-87fd-29fe51543552",
+      "opening": { "illustration": 3, "word": "bird" },
+      "words": ["bird", "small", "water", "home", "strong", "window"],
+      "questions": [
+        { "prompt_ko": "아이가 작은 새에게 쌀과 물을 주는 장면은?", "choices": [5, 1, 9], "answer": 0 },
+        { "prompt_ko": "새가 물소 등에 와서 앉은 장면은?", "choices": [7, 9, 2], "answer": 1 }
+      ],
+      "try": { "kind": "hidden_picture", "note_ko": "둥지에서 떨어진 작은 새와 둥지를 그림에서 찾아보세요." },
+      "home_mission_ko": "창밖에서 새소리가 들리는지 함께 귀 기울여 보세요.",
+      "talk_card": { "question_ko": "다 나은 새는 어떤 모습이야?", "answer_en": "It is a strong bird." },
+      "taught": ["nest", "weak", "strong", "feeds", "fly", "buffalo", "returns", "mom"],
+      "names": ["Bouavanh"]
+    },
+    {
+      "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+      "opening": { "illustration": 0, "word": "bird" },
+      "words": ["bird", "fly", "wings", "without", "yes"],
+      "questions": [
+        { "prompt_ko": "날개 없는 연이 하늘을 나는 장면은?", "choices": [6, 1, 5], "answer": 0 },
+        { "prompt_ko": "나비가 날개로 나는 장면은?", "choices": [0, 2, 7], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "\"날개가 있어요, 날아요\"가 되풀이되는 쪽에서 팔을 펴고 함께 따라 말해 보세요." },
+      "home_mission_ko": "눈을 감고 상상 속에서 어디로 날아가고 싶은지 이야기해 보세요.",
+      "talk_card": { "question_ko": "날개 없이도 날 수 있을까?", "answer_en": "Yes, I can!" },
+      "taught": ["wings", "fly", "birds", "butterflies", "clouds", "kites", "imagination", "without"],
+      "names": ["Tithi", "Anu", "Kushum"]
+    },
+    {
+      "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+      "opening": { "illustration": 5, "word": "tree" },
+      "words": ["seed", "water", "tree", "need", "sister", "grow"],
+      "questions": [
+        { "prompt_ko": "누나의 콩 씨앗이 싹을 잘 틔운 장면은?", "choices": [6, 0, 3], "answer": 0 },
+        { "prompt_ko": "남자아이가 싹 난 화분을 보여 주는 장면은?", "choices": [2, 10, 5], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "씨앗 심기, 그늘과 햇빛에 심기, 싹 틔우기 그림을 차례대로 짚어 보세요." },
+      "home_mission_ko": "콩이나 씨앗 하나를 햇빛 드는 곳에 심고 물을 주어 보세요.",
+      "talk_card": { "question_ko": "씨앗이 자라게 하려면 무엇을 해 줄까?", "answer_en": "I can water it." },
+      "taught": ["seed", "sunlight", "soil", "water", "plants", "grow", "shade", "bean"],
+      "names": ["Sone", "Noud", "Grandpa"]
+    },
+    {
+      "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+      "opening": { "illustration": 3, "word": "cat" },
+      "words": ["cat", "friend", "home", "mother", "little", "goodbye"],
+      "questions": [
+        { "prompt_ko": "고양이를 보고 아기 오리가 도망가는 장면은?", "choices": [3, 0, 11], "answer": 0 },
+        { "prompt_ko": "엄마 오리가 아기 오리를 찾은 장면은?", "choices": [8, 10, 12], "answer": 1 }
+      ],
+      "try": { "kind": "order", "note_ko": "다친 오리 발견, 돌봐 주기, 엄마 만나기, 작별 인사 그림을 차례대로 짚어 보세요." },
+      "home_mission_ko": "아픈 친구를 어떻게 돌봐 줄 수 있을지 함께 이야기해 보세요.",
+      "talk_card": { "question_ko": "아기 오리와 엄마는 마지막에 어디로 갔어?", "answer_en": "They went back home." },
+      "taught": ["hurt", "friends", "mother", "home", "goodbye", "little", "away", "back"],
+      "names": ["Tharul", "Ducky"]
+    },
+    {
+      "bookId": "70c07231-3bde-4232-8956-5b1ce3a07f16",
+      "opening": { "illustration": 2, "word": "friend" },
+      "words": ["friend", "sick", "hello", "careful", "well", "thank"],
+      "questions": [
+        { "prompt_ko": "트랙터가 친구들에게 아프다고 말하는 장면은?", "choices": [7, 0, 12], "answer": 0 },
+        { "prompt_ko": "친구들이 모여 파티를 하는 장면은?", "choices": [4, 12, 1], "answer": 1 }
+      ],
+      "try": { "kind": "repeat", "note_ko": "\"Oh no!\" \"Be careful!\" \"Thank you!\" 같은 짧은 외침을 그림을 보며 따라 말해 보세요." },
+      "home_mission_ko": "고마운 사람에게 \"고마워\"라고 말하는 날로 정해 보세요.",
+      "talk_card": { "question_ko": "아픈 친구에게 뭐라고 말해 줄까?", "answer_en": "You will be well again." },
+      "taught": ["sick", "friends", "medicine", "careful", "well", "celebrate", "party", "fast"],
+      "names": ["Lorry", "Scooter", "Tractor"]
+    }
+  ]
+}
