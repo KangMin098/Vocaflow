@@ -25,6 +25,8 @@ export function Workshop({ round, build, reduced, onLeave, onNext, machine = fal
   const action = useRef<HTMLButtonElement>(null)
   const options = useRef<HTMLDivElement>(null)
   const { picked, result } = view
+  const cargo = view.skill === 'position'
+  const title = view.skill === 'order' ? 'Sentence train' : view.prompt
   function select(piece: string) {
     if (busy || !round.pick(piece)) return
     setBusy(true)
@@ -50,19 +52,23 @@ export function Workshop({ round, build, reduced, onLeave, onNext, machine = fal
       })}
       onReady={() => setBusy(false)} onFallback={() => setFailed(true)} />
     <button className="wb-exit" onClick={onLeave}>Back</button>
-    <p className="wb-clue">{failed ? 'Scene unavailable' : view.prompt}</p>
+    <p className="wb-clue">
+      {failed ? 'Scene unavailable' : view.skill === 'sequence' ?
+        title.split(' / ').map(t => <span key={t}>{t}</span>) : title}
+    </p>
+    {view.skill === 'order' && <span className="wb-sr">{view.prompt.replaceAll('-', ' ')}</span>}
     <div className="wb-track" role="region" ref={rack} aria-label="Drop here" />
     <div aria-live="polite" className="wb-order">
-      {picked.map((word, i) => <span key={word} ref={node => { labels.current[i] = node }}
-        className={machine ? 'wb-bead wb-' + word : 'wb-text'}>{word}</span>)}
+      {!cargo && picked.map((word, i) => <span key={word} ref={node => { labels.current[i] = node }}
+        className={machine ? 'wb-bead wb-' + word : 'wb-text'} style={!machine && word.length > 8 ? {fontSize:'1.85cqw'} : undefined}>{word}</span>)}
     </div>
     {view.canHelp && !view.hint && <button className="wb-help" onClick={() => { round.help(); update(round.view()) }}>Hint</button>}
     <div ref={options} className="wb-rack">
       {!result && view.choices.map(word => {
         const used = picked.includes(word)
         const disabled = busy || used || (view.hint !== undefined && word !== view.hint)
-        return <button key={word} aria-label={word} aria-disabled={disabled}
-          className={'wb-piece' + (machine ? ' wb-' + word : '') + (used ? ' wb-used' : '') + (view.hint === word ? ' wb-hint' : '')}
+        return <button key={word} aria-label={cargo ? 'ball ' + word + ' the box' : word} aria-disabled={disabled}
+          className={'wb-piece' + (machine || cargo ? ' wb-' + word : '') + (used ? ' wb-used' : '') + (view.hint === word ? ' wb-hint' : '')}
           onPointerDown={e => {
             if (!e.isPrimary || disabled || e.button !== 0) return
             drag.current = { x: e.clientX, y: e.clientY, id: e.pointerId, moved: false }
@@ -85,7 +91,8 @@ export function Workshop({ round, build, reduced, onLeave, onNext, machine = fal
             if (!d.moved || (rect && e.clientX >= rect.left && e.clientX <= rect.right &&
               e.clientY >= rect.top && e.clientY <= rect.bottom)) select(word)
           }}
-          onClick={e => { if (!e.detail && !disabled) select(word) }}>{machine ? <span aria-hidden /> : word}</button>
+          onClick={e => { if (!e.detail && !disabled) select(word) }}>{machine ? <span aria-hidden /> : cargo ?
+            <span aria-hidden className="wb-box"><i /></span> : word}</button>
       })}
       {result && <button ref={action} disabled={busy} onClick={() => {
         if (result.right) onNext(round.answers)

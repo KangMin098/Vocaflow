@@ -9,6 +9,7 @@ export type Ask = {
   tests: readonly string[]
 }
 export type Attempt = {
+  skill: Skill
   ask: string
   picked: string
   firstTry: boolean
@@ -39,6 +40,8 @@ export function checkAsk(input: Ask, expected: Ask) {
   return others
 }
 
+export type Skill = 'order' | 'position' | 'sequence' | 'colour'
+
 export class PracticeRound {
   private readonly random
   private readonly history: Attempt[] = []
@@ -49,7 +52,7 @@ export class PracticeRound {
   readonly prompt: string
   readonly count: number
 
-  constructor(ask: Ask, pieces: readonly string[], seed: number) {
+  constructor(ask: Ask, pieces: readonly string[], seed: number, readonly skill: Skill) {
     this.goal = ask.goal
     this.prompt = ask.say
     this.count = this.goal.split('|').length
@@ -63,7 +66,7 @@ export class PracticeRound {
     const last = this.history.at(-1)
     const complete = this.selected.length === this.count
     return {
-      prompt: this.prompt, choices: this.choices.slice(), picked: this.selected.slice(),
+      skill: this.skill, prompt: this.prompt, choices: this.choices.slice(), picked: this.selected.slice(),
       result: complete ? last : undefined,
       hint: this.assisted && !complete ? this.goal.split('|')[this.selected.length] : undefined,
       canHelp: !complete && this.history.length >= 2 && !this.selected.length,
@@ -77,7 +80,7 @@ export class PracticeRound {
     if (this.selected.length === this.count) {
       const picked = this.selected.join('|')
       this.history.push(Object.freeze({
-        ask: this.prompt, picked, firstTry: !this.history.length, heardFull: false,
+        skill: this.skill, ask: this.prompt, picked, firstTry: !this.history.length, heardFull: false,
         hinted: this.assisted, right: picked === this.goal, practice: true,
       }))
     }
@@ -90,21 +93,39 @@ export class PracticeRound {
   }
 }
 
-const clues = { in: 'Inside.', on: 'At the top.', under: 'Below.' }
-export type Relation = keyof typeof clues
-const line = (key: string) => 'the ball|is ' + key + '|the box'
-export function stationAsk(key: Relation): Ask {
-  if (!Object.hasOwn(clues, key)) throw Error('Unknown relation')
-  return {
-    say: 'Where is the ball? ' + clues[key], clip: null, goal: line(key),
-    contrast: Object.keys(clues).filter(k => k !== key).map(line), tests: [key],
-  }
+export const relations = ['in', 'on'] as const
+export type Relation = typeof relations[number]
+export const sentence = (key: Relation) => 'The ball is ' + key + ' the box.'
+// Vary both boundaries without changing the taught sentence or splitting words.
+const cuts = [[1,3],[1,4],[2,4],[2,5],[3,4],[3,5]] as const
+function cars(key: Relation, split: number) {
+  const [a,b] = cuts[split]
+  const words = sentence(key).slice(0,-1).toLowerCase().split(' ')
+  return [words.slice(0,a), words.slice(a,b), words.slice(b)].map(part => part.join(' '))
 }
-
+export function stationAsk(key: Relation, skill: 'position' | 'order', split = 2): Ask {
+  if (!relations.includes(key) || !Number.isInteger(split) || !cuts[split]) throw Error('Unknown cargo')
+  const other = key === 'in' ? 'on' : 'in'
+  if (skill === 'position') return { say: sentence(key), goal: key, contrast: other, clip: null, tests: [key] }
+  if (skill !== 'order') throw Error('Unknown station task')
+  // A scene ID is never printed as a model sentence. It identifies the order ticket in the trace.
+  return { say: 'ball-' + key + '-box', goal: cars(key,split).join('|'), contrast: cars(other,split).join('|'),
+    tests: [key], clip: null }
+}
 export function trainRound(input: Ask, seed: number) {
-  const expected = stationAsk(input.tests[0] as Relation)
-  const others = checkAsk(input, expected)
-  // Always shuffle from the same lexical order, independent of the goal.
-  const pieces = [...expected.goal.split('|'), ...others.map(s => s.split('|')[1])].sort()
-  return new PracticeRound(expected, pieces, seed)
+  const key = input.tests[0] as Relation
+  const split = cuts.findIndex((_, i) => cars(key,i).join('|') === input.goal)
+  const skill = split < 0 ? 'position' : 'order'
+  const expected = stationAsk(key,skill,Math.max(split,0))
+  const [other] = checkAsk(input,expected)
+  const pieces = [...new Set((input.goal + '|' + other).split('|'))].sort()
+  return new PracticeRound(expected,pieces,seed,skill)
+}
+export function drawTrain(skill: 'position' | 'order', random: () => number) {
+  const key = relations[Math.floor(random()*relations.length)]
+  const ask = stationAsk(key,skill,Math.floor(random()*cuts.length))
+  return trainRound(ask,Math.floor(random()*0x100000000))
+}
+export function assembled(parts: readonly string[]) {
+  return relations.find(key => parts.join(' ') === sentence(key).slice(0,-1).toLowerCase())
 }

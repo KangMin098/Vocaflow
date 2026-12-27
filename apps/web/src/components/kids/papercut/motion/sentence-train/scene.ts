@@ -7,7 +7,8 @@ import { friendArt, friendRig } from '../rig/friend-rig'
 import { makeStageKit } from '../stage/kit'
 import { SYMBOLS } from '../symbol/plan'
 import { carriage, parcel, clamp } from './motion'
-import type { PracticeRound } from './round'
+import { paperParts } from './paper'
+import { assembled, type PracticeRound } from './round'
 
 export type Board = {
   current: () => ReturnType<PracticeRound['view']>
@@ -40,7 +41,19 @@ export const station: Builder = async (ctx, board) => {
   const { PIXI, reduced } = ctx
   const { world, urls, resize, tex, kit, paper, bg } = await workshop(ctx, 'castle/castle-bg.webp',
     [friendArt('penguin'), base + 'castle/castle-atlas.webp', base + 'symbol/station-atlas.webp'])
-  bg.tint = 0xffd3ac
+  bg.tint = 0xffca9c
+  const { plank, pin: rivet, shadow, dock, canopy } = paperParts(ctx,paper)
+  const horizon = new PIXI.Graphics()
+  for (let i=0;i<9;i++) horizon.circle(937,199,70+9*i).fill({color:0xffdf8b,alpha:0.10})
+  horizon.circle(937,199,68).fill({texture:paper,color:0xffdf82})
+  for (let i=0;i<3;i++) {
+    const h=248+i*39
+    horizon.moveTo(-20,h).bezierCurveTo(190,h-142,453,h+92,726,h-19)
+      .bezierCurveTo(980,h-136,1090,h-32,1320,h-88).lineTo(1320,368).lineTo(-20,368)
+      .fill({texture:paper,color:[0xce9070,0x966c66,0x657768][i]})
+  }
+  world.addChild(horizon)
+  canopy(world,0,1280,20)
   const conductor = friendRig(PIXI, 'penguin', tex(3), 202)
   const chest = makeKit(PIXI, cutFrames(PIXI, tex(4)), new Tweens(reduced))
   const body = chest.sprite('boxBody'), lid = chest.sprite('boxLid')
@@ -56,6 +69,8 @@ export const station: Builder = async (ctx, board) => {
     bank.rect(0, y, 1280, 800 - y).fill({ texture: paper, color, textureSpace: 'global' })
   }
   world.addChild(bank)
+  shadow(world,197,338,145,17)
+  shadow(world,1081,347,167,21)
   // Station, signal and tunnel are scenery only. No colour changes on a partial answer.
   SYMBOLS[5].pieces.forEach((p, i) => {
     if (i < 6 || (i >= 12 && i < 18)) return
@@ -67,16 +82,10 @@ export const station: Builder = async (ctx, board) => {
     cut.position.set((i < 12 ? 255 : i < 24 ? 184 : 781) + p.cx * scale, 367 + p.cy * scale)
     world.addChild(cut)
   })
-  const timber = new PIXI.Graphics()
-  for (const y of [547, 591, 745, 789]) {
-    timber.rect(0, y, 1280, 7).fill(0x482d32).rect(0,y+7,1280,3).fill(0x996344)
-    for (let x = 24; x < 1280; x += 112) {
-      timber.circle(x, y+24, 6).fill(0x482d32).circle(x-1, y+22, 4).fill(0xc89156)
-    }
-  }
-  world.addChild(timber)
-  const sling = new PIXI.Graphics()
-  world.addChild(sling)
+  dock(world,584)
+  plank(world,-5,360,1290,23,0xd69b5e)
+  for(let x=26;x<1280;x+=92) rivet(world,x,374,5)
+  for(const y of [538,560]) plank(world,-20,y,1320,18,0x915037)
   for (const x of [10, 298, 1030, 1270]) {
     const bush = kit.sprite(x < 200 || x > 1150 ? 'bushA' : 'bushB', 0.5, 1)
     bush.tint = 0xf3c594
@@ -84,8 +93,15 @@ export const station: Builder = async (ctx, board) => {
     world.addChild(bush)
   }
   conductor.view.position.set(440, 341)
-  world.addChild(new PIXI.Graphics().ellipse(445, 338, 92, 13).ellipse(794, 333, 83, 11)
-    .fill({ color: 0x442232, alpha: 0.34 }), conductor.view, opening, ball, body, lid)
+  shadow(world,442,340,91,16)
+  shadow(world,793,337,76,12)
+  const contact = shadow(world,793,233,33,6)
+  world.addChild(conductor.view, opening, ball, body, lid)
+  const steam = [0,1,2].map(() => {
+    const puff = kit.sprite('puff')
+    world.addChild(puff)
+    return puff
+  })
   for (let x = 0; x < 1280; x += 160) {
     const rail = kit.sprite('rail', 0, 0)
     rail.position.set(x, 493)
@@ -109,46 +125,55 @@ export const station: Builder = async (ctx, board) => {
       group.addChild(wheel)
       return wheel
     })
+    const rod = plank(group,-55,-30,110,9,0xeaac62,4)
+    rivet(rod,7,4,5)
+    rivet(rod,103,4,5)
     world.addChild(group)
-    return { group, wheels, spring, pin }
+    return { group, wheels, spring, pin, rod }
   })
   let n = 0, age = 0, notified = false
   return { urls, resize, tick(dt, now) {
-    const { picked, result } = board.current()
+    const { picked, result, skill, prompt } = board.current()
     if (n !== picked.length) { n = picked.length; age = 0; notified = false }
     age += dt
     const done = !!result?.right
-    const valid = picked[0] === 'the ball' && picked[2] === 'the box'
-    const show = valid && (reduced || age >= 0.42)
-    const pose = parcel(picked[1], age - 0.42, reduced)
+    const reading = skill === 'position'
+    const chosen = reading ? picked[0] : assembled(picked)
+    const showingOrder = !reading && (!result || !chosen)
+    const relation = showingOrder ? prompt.split('-')[1] : chosen
+    const show = !!relation && (showingOrder || reduced || age >= 0.42)
+    const pose = parcel(relation, age - 0.42, reduced || showingOrder)
+    contact.visible = show && relation === 'on' && (reduced || showingOrder || age > 0.95)
     ball.visible = show
     ball.position.set(pose.x, pose.y)
     ball.rotation = reduced ? 0 : (pose.x - 793) / 35
-    body.position.set(793, 335 - (show ? pose.lift : 0))
-    sling.clear()
-    if (show && pose.lift) {
-      for (const x of [738,848]) {
-        sling.moveTo(x, 0).lineTo(x, body.y).stroke({ color: 0x643935, width: 6 })
-        sling.moveTo(x-1, 0).lineTo(x-1, body.y).stroke({ color: 0xf7cd89, width: 2 })
-      }
-      sling.roundRect(727,body.y-4,132,10,4).fill(0x614036)
-    }
+    body.position.set(793,335)
     opening.visible = show && pose.open > 0
     const angle = show ? pose.open * 1.68 : 0
     lid.rotation = angle
     lid.position.set(851 - 58 * Math.cos(angle), body.y - 74 - 58 * Math.sin(angle))
-    conductor.pose(now, { still: reduced, look: n ? 1 : 0, nod: reduced ? 0 : Math.sin(Math.PI * clamp(age / 0.5)),
+    conductor.pose(now, { still: reduced, look: reduced ? 0 : result && !done ? -1.6 : n ? 1.3 : 0,
+      nod: reduced || !n ? 0 : Math.sin(Math.PI * clamp(age / 0.5)) + (result && !done ? 0.46 : 0),
       joy: done && (reduced || age > 0.5) ? 0.85 : 0 })
-    cars.forEach(({ group, wheels, spring, pin }, i) => {
+    steam.forEach((puff,i)=>{
+      const k=clamp((age-0.52-i*0.21)/0.84)
+      puff.visible=done && !reduced && k>0 && k<1
+      puff.position.set(989-82*k+45*i,282-91*k)
+      puff.rotation=-0.7*k
+      puff.scale.set(kit.unit*(0.38+k*0.52))
+      puff.alpha=1-k
+    })
+    cars.forEach(({ group, wheels, spring, pin, rod }, i) => {
       const engine = i === 3
-      group.visible = engine || i < n
+      group.visible = engine || (!reading && i < n)
       const state = carriage(i, engine || i < n - 1 ? (done ? Math.max(age, 0.43) : 0.43) : age, done, reduced)
       group.position.set(state.x + (engine ? 58 : 0), state.y)
       wheels.forEach(w => { w.rotation = state.rotation })
+      rod.position.set(-55+11*Math.cos(state.rotation),-30+11*Math.sin(state.rotation))
       spring.visible = engine ? n === 3 : i > 0
       spring.scale.x = 1 - 0.42 * state.compression
       pin.visible = state.locked
-      if (!engine) board.label(i, group.x, group.y - 93)
+      if (!engine && !reading) board.label(i, group.x, group.y - 93)
     })
     if (!notified && n && (reduced || age >= (done ? 2.3 : result ? 1.05 : 0.43))) {
       notified = true

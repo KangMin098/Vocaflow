@@ -13,13 +13,12 @@ export function carriage(i: number, age: number, depart: boolean, reduced: boole
   }
 }
 
-export function parcel(key: string, age: number, reduced: boolean) {
+export function parcel(key: string | undefined, age: number, reduced: boolean) {
   const t = reduced ? 1 : clamp(age / 0.6)
-  const top = key === 'is on' ? 201 : key === 'is in' ? 265 : 301
+  const top = key === 'on' ? 201 : 265
   const settle = Math.sin(Math.PI * clamp((t - 0.72) / 0.28))
   return {
-    x: 793 - 260 * (1 - t), y: top - (key === 'is under' ? 9 : 112) * Math.sin(t * Math.PI) - settle * 9,
-    lift: key === 'is under' ? 90 * clamp(t * 2) : 0,
-    open: key === 'is in' ? clamp(t * 2) : 0,
+    x: 793 - 260 * (1 - t), y: top - 96 * Math.sin(t * Math.PI) - settle * 9,
+    open: key === 'in' ? clamp(t * 2) : 0,
   }
 }
