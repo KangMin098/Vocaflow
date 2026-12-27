@@ -1,7 +1,16 @@
+# art-src/game/thing/make_things.py
 # 섬 2 낱말의 배우 그림 — 앱이 이미 쓰는 낱말 그림 시트(/kids/media/letter-island/words-*.webp)에서 한 칸씩 오려, 흰 종이 테두리와 그림자를 둘러 종이 딱지로 만든다.
 # 새로 그리거나 받은 그림이 아니다. 아이가 카드에서 본 그 그림이다. 문은 종이 모양을 코드로 그린다(앱의 door 그림과 같은 초록 아치문).
 # 돌리기: STORY_DIR=… python make_things.py <out dir> [apps/web/public 자리]   things-src.json = 낱말 → 시트 · 칸
 import os,sys
+# 새 낱말 시트만 만들 때는 Pillow로 충분하다. 기존 몸통·활·문은 아래 원래 방법을 유지한다.
+from pathlib import Path
+CARD_GROUPS = {'meal': 'juice jam soup salad glass bottle'}
+if '--cards' in sys.argv:
+    from card_sheet import make_sheet
+    name = sys.argv[sys.argv.index('--cards') + 1]
+    make_sheet(name, CARD_GROUPS[name], Path(sys.argv[1]), Path(__file__).resolve().parents[3] / 'apps/web/public')
+    sys.exit(0)
 _h=os.path.dirname(os.path.abspath(__file__)); _m=next(p for p in (_h+'/../machine/make_machine.py',_h+'/make_machine.py') if os.path.exists(p))
 _src=open(_m,encoding='utf8').read(); exec(_src.split('\nART=dict(')[0])
 PUB=sys.argv[2] if len(sys.argv)>2 else _h+'/../../../apps/web/public'; SRC=json.load(open(_h+'/things-src.json'))

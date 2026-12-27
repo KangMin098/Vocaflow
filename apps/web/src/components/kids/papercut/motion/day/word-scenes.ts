@@ -7,7 +7,7 @@
 //   · 마지막 활동 뒤에는 넣지 않는다 — 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
 //   · 앱은 첫 응답이 틀린 활동 뒤에는 띄우지 않는다(KidsApp advance). 맞고 틀림이 없는 활동 뒤에는 띄운다(게시판 14 의 답).
 //   · 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
-import { isBeast, isRide, isSnack, isTune, isWear, type BeastWord, type RideWord, type SnackWord, type TuneWord, type WearWord } from '../thing/parts'
+import { isMeal, type MealWord, isBeast, isRide, isSnack, isTune, isWear, type BeastWord, type RideWord, type SnackWord, type TuneWord, type WearWord } from '../thing/parts'
 import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
 
 export type CountTo = 1 | 2 | 3 | 4 | 5
@@ -24,6 +24,7 @@ export type WordScene =
   | { scene: 'snack'; word: SnackWord }
   | { scene: 'beast'; word: BeastWord }
   | { scene: 'door'; word: 'door' }
+  | { scene: 'meal'; word: MealWord }
   | { scene: 'tune'; word: TuneWord }
   | { scene: 'wear'; word: WearWord }
   | { scene: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' }
@@ -77,6 +78,7 @@ export function meaningScene(raw: string, art: Art): WordScene | null {
   if (isRide(word)) return { scene: 'ride', word }
   if (isSnack(word)) return { scene: 'snack', word }
   if (isBeast(word)) return { scene: 'beast', word }
+  if (isMeal(word)) return { scene: 'meal', word }
   if (isTune(word)) return { scene: 'tune', word }
   if (isWear(word)) return { scene: 'wear', word }
   if (BIG_COUNTS.has(word)) return { scene: 'number', word: word as 'six' }
@@ -116,7 +118,7 @@ const SPELLING: ReadonlySet<KidsActivity['kind']> = new Set(['letter-tiles', 'mi
 export const UNGRADED: ReadonlySet<KidsActivity['kind']> = new Set(['trace', 'book'])
 type Option = { index: number; plan: PlannedScene; rank: number }
 
-/** 한 활동 뒤에 놓을 수 있는 장면들. rank 0 = 뜻 · 글자, 1 = 물건 기계(뜻이 옅다) */
+/** 한 활동 뒤에 놓을 수 있는 장면들. */
 export function sceneOptions(a: KidsActivity, art: Art): PlannedScene[] {
   if (UNGRADED.has(a.kind)) return []
   if (a.kind === 'word-change') {
@@ -138,9 +140,13 @@ export const SCENES_PER_COURSE = 2
 const LATE = new Set(['sit', 'sad', 'leg', 'mouse', 'rice'])
 /** 코스 하나의 계획: 활동 번호(0부터) → 그 활동을 마친 뒤의 장면 */
 export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>, art: Art, limit = SCENES_PER_COURSE): ScenePlan {
-  const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({ index, plan, rank: course.dayInUnit === 1 && LATE.has(plan.word) ? 0 : plan.scene === 'item' ? 2 : 1 })))
+  // 새 후보를 기존 순환에 섞으면 이미 유일한 날에 서던 말(sun 등)이 밀린다.
+  // 먼저 기존 계획을 그대로 잡고 그 뒤 남는 자리를 채운다.
+  const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({
+    index, plan, rank: plan.scene === 'meal' ? 3 : course.dayInUnit === 1 && LATE.has(plan.word) ? 0 : plan.scene === 'item' ? 2 : 1,
+  })))
   const out = new Map<number, PlannedScene>()
-  for (const rank of [0, 1, 2]) {
+  for (const rank of [0, 1, 2, 3]) {
     const seen = [...new Set(options.filter(o => o.rank === rank).map(o => o.plan.word))]
     // 같은 유닛의 다섯 날에 같은 낱말만 되풀이되지 않게 날마다 두 칸씩 밀어 고른다.
     // 둘째 날부터는 낱말을 가나다(알파벳) 차례로 세워 민다 — 날마다 활동 차례가 달라 나온 차례로 밀면 어제와 똑같은 짝이 다시 나왔다(29차 150일 걷기: 23일).

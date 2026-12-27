@@ -1,0 +1,21 @@
+/* apps/web/src/components/kids/papercut/motion/day/course-game.module.css */
+.offer :global(.pg-offer) {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  padding-inline: 16px;
+  box-shadow: 0 4px 0 #b89161, 0 8px 20px #452d2930;
+}
+.dialog {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: none;
+  margin: 0;
+  background: #15374b;
+}
+.dialog::backdrop { background: #15374b; }
+.dialog :global(.pg-close) { z-index: 10; }

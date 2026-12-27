@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/papercut/motion/thing/parts.ts
-// 섬 2 낱말의 틀 다섯(탈것 · 먹을 것 · 동물 · 소리 나는 것 · 입고 쓰는 것)과 문. 배우는 앱의 낱말 그림을 오려 종이 딱지로 만든 것이다: art-src/game/thing/make_things.py
+// 섬 2 낱말의 틀(탈것 · 먹을 것 · 동물 · 소리 나는 것 · 입고 쓰는 것 · 담긴 것)과 문. 배우는 앱의 낱말 그림을 오려 종이 딱지로 만든 것이다: art-src/game/thing/make_things.py
 // 낱말을 더하려면 그 파일의 GROUPS 와 things-src.json 에 한 칸을 넣고, 아래 표에 그 낱말의 몸짓을 적는다.
 import type { Texture } from 'pixi.js'
 import type { PartSpec, Sequence } from '../castle/sequence'
@@ -7,6 +7,7 @@ import { cutter } from '../home/parts'
 import type { SceneContext } from '../PixiStage'
 import beast from './beast-atlas.json'
 import door from './door-atlas.json'
+import meal from './meal-atlas.json'
 import ride from './ride-atlas.json'
 import snack from './snack-atlas.json'
 import tune from './tune-atlas.json'
@@ -19,7 +20,15 @@ export type SnackWord = keyof typeof snack.frames
 export type BeastWord = keyof typeof beast.frames
 export type TuneWord = Exclude<keyof typeof tune.frames, 'bow'>
 export type WearWord = Exclude<keyof typeof wear.frames, 'helmetOn'>
+export const MEALS = { juice: 'sip', jam: 'spread', soup: 'scoop', salad: 'toss', glass: 'rim', bottle: 'uncap' } as const satisfies Record<keyof typeof meal.frames, string>
+export type MealWord = keyof typeof MEALS
+/** 그릇 두 개는 내용물과 구별되는지 독립 판정 전까지 개발 화면에서만 본다. */
+export const isMeal = (word: string): word is Exclude<MealWord, 'glass' | 'bottle'> =>
+  Object.hasOwn(MEALS, word) && word !== 'glass' && word !== 'bottle'
+export const cutMeal = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<MealWord>(PIXI, sheet, meal)
+
 export const THING_PARTS = {
+  meal: { moves: ['show'], uses: ['learn', 'story', 'event'] },
   ride: { moves: ['start', 'go', 'hop'], uses: ['learn', 'story', 'event'] },
   snack: { moves: ['take', 'bite', 'wave'], uses: ['learn', 'story', 'event'] },
   beast: { moves: ['come', 'play'], uses: ['learn', 'story', 'event'] },

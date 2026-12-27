@@ -1,0 +1,61 @@
+/* apps/web/src/components/kids/papercut/motion/stamp/stamp.module.css */
+.game {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background: #125450 url('/kids/papercut/map-sea-bg7.webp') 12% center / cover;
+}
+.stage {
+  position: relative;
+  width: min(100vw, 150dvh);
+  aspect-ratio: 3 / 2;
+  box-shadow: 0 0 0 6px #ffe4a1, 0 18px 42px #0a302e80;
+}
+.game button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  min-width: 48px;
+  min-height: 48px;
+  cursor: pointer;
+  padding: 0;
+  color: #123f47;
+  background: #ffedc1;
+  border: 3px solid #fff8df;
+  border-radius: 50%;
+  box-shadow: 0 5px #b96a36, 0 9px 12px #51281659;
+  touch-action: manipulation;
+}
+.game button:focus-visible { outline: 4px solid #102c4a; outline-offset: 5px; }
+.game .stamp {
+  top: 61%;
+  width: 18%;
+  height: 33%;
+  transform: translateX(-50%);
+  border-radius: 22%;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  touch-action: none;
+  cursor: grab;
+}
+.game .stamp:active { cursor: grabbing; }
+.game .stamp[data-hint="true"] { box-shadow: 0 0 0 5px #fff4b8, 0 0 0 9px #12635e; }
+.game .stamp:disabled { pointer-events: none; }
+.game .go, .listen, .stage p {
+  top: 82%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.game .go, .stage p {
+  margin: 0;
+  font: 800 clamp(22px, 2.7vw, 40px)/1.2 'Baloo 2', sans-serif;
+  padding: .32em .78em;
+  border-radius: 35% / 50%;
+  background: #ffedc1;
+}
+.game .listen { width: 13%; aspect-ratio: 1; box-shadow: none; background: transparent; border: 0; }
+.close { top: 12px; right: 12px; }

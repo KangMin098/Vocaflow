@@ -4,8 +4,9 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
+import { playLength } from '../crane/recordings'
 import { PixiStage } from '../PixiStage'
-import { GateRound, SPEECH_END_MS, type Answer, type AskView, type Say, type Slot } from './gate-logic'
+import { GateRound, SPEECH_END_MS, type Answer, type AskKind, type AskView, type Say, type Slot } from './gate-logic'
 import { buildGateScene, STAGE, type Fit, type GateAssets, type GateSceneHandle, type HitBox } from './gate-scene'
 import './gate-bridge.css'
 
@@ -14,19 +15,22 @@ export type GateBridgeProps = {
   /** 낱말 소리 파일(검증된 녹음만). 없으면 던진다 → 그 자리는 소리 없이 글자를 보여 주지 않고 놀이를 열지 않는다 */
   loadClip: (say: Say) => Promise<ArrayBuffer>
   seed: number
+  firstKind?: AskKind
+  onUnavailable?: () => void
   reduced?: boolean
   onDone?: (answers: Answer[]) => void
 }
 type Phase = 'loading' | 'ready' | 'watch' | 'listen' | 'choose' | 'act' | 'rest' | 'error'
 
-export function GateBridge({ assets, loadClip, seed, reduced = false, onDone }: GateBridgeProps) {
+export function GateBridge({ assets, loadClip, seed, firstKind, reduced = false, onDone, onUnavailable }: GateBridgeProps) {
   const [phase, setPhase] = useState<Phase>('loading')
+  useEffect(() => { if (phase === 'error') onUnavailable?.() }, [phase, onUnavailable])
   const [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 })
   const [hits, setHits] = useState<HitBox[]>([])
   const [word, setWord] = useState<Say | null>(null)
   const [speaking, setSpeaking] = useState(false)
   const scene = useRef<GateSceneHandle | null>(null)
-  const round = useRef(new GateRound(seed))
+  const round = useRef(new GateRound(seed, firstKind))
   const view = useRef<AskView | null>(null)
   const audio = useRef<{ ctx: AudioContext; clips: Map<Say, AudioBuffer> } | null>(null)
   const raw = useRef<Map<Say, ArrayBuffer>>(new Map())
@@ -45,25 +49,49 @@ export function GateBridge({ assets, loadClip, seed, reduced = false, onDone }: 
   }, [loadClip])
   useEffect(() => { if (stageReady && clipsReady) setPhase(p => (p === 'loading' ? 'ready' : p)) }, [stageReady, clipsReady])
 
-  /** 말이 끝나면 풀린다(뒤의 빈 소리는 기다리지 않는다) */
+  // 앞서 잰 음절 길이로 선택을 열지 않는다. 재생이 멎은 경우에는 마침으로 복귀한다.
   const speak = useCallback(async (say: Say) => {
     const a = audio.current
     const buf = a?.clips.get(say)
-    if (!a || !buf) return
-    speakingRef.current = true; setSpeaking(true)
-    if (a.ctx.state !== 'running') await a.ctx.resume().catch(() => undefined)
-    const src = a.ctx.createBufferSource(); src.buffer = buf; src.connect(a.ctx.destination); src.start()
-    await new Promise(r => setTimeout(r, SPEECH_END_MS[say] + 60))
-    speakingRef.current = false
-    if (alive.current) setSpeaking(false)
+    if (!a || !buf || !alive.current) return false
+    speakingRef.current = true
+    setSpeaking(true)
+    let timer: number | undefined
+    try {
+      const play = async () => {
+        if (a.ctx.state !== 'running') await a.ctx.resume()
+        if (!alive.current || a !== audio.current || a.ctx.state !== 'running') return false
+        const duration = playLength(buf)
+        const src = a.ctx.createBufferSource()
+        src.buffer = buf
+        src.connect(a.ctx.destination)
+        return new Promise<boolean>(resolve => {
+          src.onended = () => {
+            src.disconnect()
+            resolve(a.ctx.state === 'running' && a === audio.current && !document.hidden)
+          }
+          src.start(0, 0, duration)
+        })
+      }
+      return await Promise.race([play(), new Promise<false>(resolve => {
+        timer = window.setTimeout(() => resolve(false), 7000)
+      })])
+    } catch {
+      return false
+    } finally {
+      window.clearTimeout(timer)
+      speakingRef.current = false
+      if (alive.current) setSpeaking(false)
+    }
   }, [])
 
   const listen = useCallback(async () => {
     const say = round.current.say()
     if (!say) return
     setPhase('listen')
-    await speak(say)
+    const heard = await speak(say)
     if (!alive.current) return
+    if (!heard) { setPhase('error'); return }
     scene.current?.hint(round.current.hint())
     setPhase('choose')
   }, [speak])
@@ -143,7 +171,7 @@ export function GateBridge({ assets, loadClip, seed, reduced = false, onDone }: 
       </div>
       {phase === 'watch' && plays.current >= 1 && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       {phase === 'ready' && (
-        <button type="button" className="gb-start" aria-label="Play" onClick={() => void begin()}>
+        <button type="button" className="gb-start" aria-label="Play" onClick={() => void begin().catch(() => { if (alive.current) setPhase('error') })}>
           <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M36 24 L78 50 L36 76 Z" /></svg>
         </button>
       )}

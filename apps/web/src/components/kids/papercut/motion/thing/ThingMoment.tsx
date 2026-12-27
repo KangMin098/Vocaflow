@@ -4,7 +4,8 @@
 import { useCallback } from 'react'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
-import type { BeastWord, RideWord, SnackWord, TuneWord, WearWord } from './parts'
+import { buildMealScene, type MealAssets } from './meal-scene'
+import type { MealWord, BeastWord, RideWord, SnackWord, TuneWord, WearWord } from './parts'
 import { buildTuneScene, buildWearScene, type TuneAssets, type WearAssets } from './play-scene'
 import { buildBeastScene, buildDoorScene, buildRideScene, buildSnackScene, type BeastAssets, type DoorAssets, type RideAssets, type SnackAssets } from './thing-scene'
 
@@ -23,6 +24,10 @@ export function BeastWordScene({ assets, word, ...rest }: MomentCommon & { asset
 export function DoorWordScene({ assets, ...rest }: MomentCommon & { assets: DoorAssets }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildDoorScene(ctx, io, { assets }), [assets])
   return <MomentShell name="door-door" build={build} first="door" {...rest} />
+}
+export function MealWordScene({ assets, word, ...rest }: MomentCommon & { assets: MealAssets; word: MealWord }) {
+  const build = useCallback((ctx: SceneContext, io: ShellIO) => buildMealScene(ctx, io, { assets, word }), [assets, word])
+  return <MomentShell name={`meal-${word}`} build={build} first="meal" {...rest} />
 }
 export function TuneWordScene({ assets, word, ...rest }: MomentCommon & { assets: TuneAssets; word: TuneWord }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildTuneScene(ctx, io, { assets, word }), [assets, word])

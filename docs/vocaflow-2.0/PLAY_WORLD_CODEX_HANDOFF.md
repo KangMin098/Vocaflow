@@ -2,7 +2,7 @@
 
 > 2026-12-26 · 움직임 공장 세션(Claude)이 씀. 사용자 지시(12-26 11:37): 이 세션의 일을 Codex desktop 으로 넘겨 계속한다.
 > **`PLAY_CODEX_HANDOVER.md` 와 달라지는 점:** 그 문서는 움직임 공장이 Claude 로 남는다고 적었다. 이제 이 세션도 Codex 다. 공통 규칙(§1)은 그대로 따르고, 역할과 판정은 이 문서 §2 · §5 를 본다.
-> 읽는 차례: `AGENTS.md` → `Vocaflow-main-serving/docs/vocaflow-2.0/PLAY_CODEX_HANDOVER.md` §1 → 이 문서 → `PLAY_WORLD_PROGRESS.md` 의 묶음 X.
+> 읽는 차례: `AGENTS.md` → `D:/workspace/projects/vocaflow/main/docs/vocaflow-2.0/PLAY_CODEX_HANDOVER.md` §1 → 이 문서 → `PLAY_WORLD_PROGRESS.md` 의 묶음 X.
 
 ## 1. 한눈에
 
@@ -10,7 +10,7 @@
 
 | 무엇 | 지금 |
 | --- | --- |
-| 작업 공간 · 가지 | `D:/workspace/Vocaflow-play-world` · `feat/play-world` |
+| 작업 공간 · 가지 | `D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-world` · `feat/play-world` |
 | 끝낸 묶음 | A ~ X. 묶음 X = `18c920302` |
 | 통합 | A ~ W 는 통합 가지에 있다. **X 와 이 인수인계 커밋은 아직이다**(게시판 5) |
 | 섬 1 | 150일 모두 장면이 나온다(298번). 장면 없는 낱말 2개(hair · white — 까닭이 있어 만들지 않음) |
@@ -83,7 +83,7 @@
 
 ## 5. 판정이 바뀐다
 
-- 지금까지는 Claude 가 만들고 다른 Claude 모델 둘에게 뜻을 물었다. **이제 Codex 가 만든 것은 Codex 가 판정하지 않는다.** Gemini 판정기(`Vocaflow-main-serving/scripts/play/gemini-judge`)를 쓴다. Gemini 는 낭독 몫이 먼저이니 남은 양을 보고 쓴다. 못 쓰면 「뜻 판정 받지 않음」으로 적고 넘어간다. 통과로 적지 않는다.
+- 지금까지는 Claude 가 만들고 다른 Claude 모델 둘에게 뜻을 물었다. **이제 Codex 가 만든 것은 Codex 가 판정하지 않는다.** Gemini 판정기(`D:/workspace/projects/vocaflow/main/scripts/play/gemini-judge`)를 쓴다. Gemini 는 낭독 몫이 먼저이니 남은 양을 보고 쓴다. 못 쓰면 「뜻 판정 받지 않음」으로 적고 넘어간다. 통과로 적지 않는다.
 - 판정은 모두 `ai_review` 이고 사람 검수로 세지 않는다. 실제로 답한 모델 이름을 적는다.
 - `PLAY_CODEX_HANDOVER.md` §1.4 와 §5.2 는 Codex 가 그린 것의 둘째 판정을 이 세션에 맡길 수 있다고 적었다. 이 세션이 Codex 가 되면 그 길은 없어진다(게시판 17).
 
