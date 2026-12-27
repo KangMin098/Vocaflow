@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "think",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "word": "thirst",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "word": "ticket",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "word": "touch",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 5,
+   "word": "town",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 6,
+   "word": "track",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 7,
+   "word": "turn",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 8,
+   "word": "wait",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 9,
+   "word": "wake",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+[
+  {"n":1,"word":"knife","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":2,"word":"large","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":3,"word":"late","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":4,"word":"life","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":5,"word":"like","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":6,"word":"long","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":7,"word":"look","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":8,"word":"low","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":true,"fix":""},
+  {"n":9,"word":"mathematics","shows_meaning":true,"text_free":true,"no_human_face":true,"no_lookalike":true,"felt_style":true,"clean_edge":true,"pass":false,"fix":"Remove the ruler's measurement marks; keep the tools free of symbols."}
+]
