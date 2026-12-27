@@ -2,7 +2,7 @@
 // 장면들이 서는 뒤(하늘 한 장 + 땅 한 장) — 아이가 지금 걷는 섬에 맞춰 바뀐다(PLAY_DESIGN_BASELINE 「세계도 함께 오른다」).
 // 섬 1~3 은 지금 그림 그대로, 섬 4 밀밭 · 섬 5 기차역 마을 · 섬 6 책으로 쌓은 성. 크기와 물끝이 같아 장면은 주소만 바꿔 든다.
 // 뜻 장면에서 뒤는 움직이지 않는다. 그림은 scripts/play-world/grow/make_ground.py 가 짓는다.
-import type { Sprite, Texture } from 'pixi.js'
+import type { Container, Sprite, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import { growthNow } from '../grow/growth'
 
@@ -21,13 +21,25 @@ export function grounded<T extends object>(assets: T, island = islandNow()): T {
   for (const k of ['sky', 'field', 'room'] as const) if (typeof out[k] === 'string') out[k] = groundUrl(out[k], k, island)
   return out as T
 }
-/** 하늘 그림에서 땅에 가려지는 아래쪽은 그리지 않는다(화면을 두 번 칠하지 않게) */
 /** 섬을 알아보게 하는 큰 것(풍차 · 역 · 성). 뜻 장면에는 두지 않는다 — 낱말의 그림과 헷갈린다. 유닛 마침 · 말로 빚기 · 재주에서만 */
 export const groundMark = (skyUrl: string): string | null => (/\/world\/ground\d-sky\.webp$/.test(skyUrl) ? skyUrl.replace('-sky.webp', '-mark.webp') : null)
+/** 하늘 그림에서 땅에 가려지는 아래쪽은 그리지 않는다(화면을 두 번 칠하지 않게) */
 export const SKY_CUT = 700
 export function groundPair(PIXI: SceneContext['PIXI'], skyTex: Texture, fieldTex: Texture, markTex?: Texture | null): { sky: Sprite; field: Sprite; mark: Sprite | null } {
   const f = skyTex.frame, k = f.height / 900, sky = new PIXI.Sprite(new PIXI.Texture({ source: skyTex.source, frame: new PIXI.Rectangle(f.x, f.y, f.width, SKY_CUT * k) })), field = new PIXI.Sprite(fieldTex), mark = markTex ? new PIXI.Sprite(new PIXI.Texture({ source: markTex.source, frame: new PIXI.Rectangle(0, 200 * (markTex.height / 900), markTex.width, 400 * (markTex.height / 900)) })) : null
   sky.anchor.set(0.5, 558 / SKY_CUT); field.anchor.set(0.5, (558 - 380) / 520)
   mark?.anchor.set(0.5, 358 / 400)
   return { sky, field, mark }
+}
+
+/** 움직이지 않는 뒤 여러 장을 화면 크기 한 장으로 찍어 둔다. 자리를 다시 잡을 때(resize)마다 print 를 부르고, 장면이 끝나면 clear.
+ *  색이 바뀌거나 움직이는 층은 넣지 않는다. layers 는 이미 root 에 이어 붙어 있어야 한다 */
+export function oneSheet({ PIXI, app, root }: Pick<SceneContext, 'PIXI' | 'app' | 'root'>, layers: readonly Container[]): { print: (w: number, h: number) => void; clear: () => void } {
+  const at = Math.min(...layers.map(l => root.getChildIndex(l))), box = new PIXI.Container(); box.addChild(...layers); root.addChildAt(box, at)
+  let shot: { s: Sprite; t: Texture } | null = null
+  const clear = () => { const o = shot; shot = null; if (o) { o.s.destroy(); o.t.destroy(true) } }
+  return { clear, print(w, h) {
+    clear(); box.visible = true; if (w < 1 || h < 1) return
+    const t = app.renderer.generateTexture({ target: box, frame: new PIXI.Rectangle(0, 0, w, h), resolution: app.renderer.resolution }); box.visible = false; shot = { t, s: new PIXI.Sprite(t) }; root.addChildAt(shot.s, at)
+  } }
 }

@@ -13,7 +13,7 @@ import type { SceneContext } from '../PixiStage'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
 import sequences from './body-sequences.json'
 import { BODY_RIG, makeBodyKit } from './parts'
-import { grounded, groundPair } from '../world/ground'
+import { grounded, groundPair, oneSheet } from '../world/ground'
 
 export const BODY_WORDS = ['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'] as const
 export type BodyWord = (typeof BODY_WORDS)[number]
@@ -39,7 +39,7 @@ export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { as
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(29), kit = makeBodyKit(PIXI, tex(A.atlas))
   const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), stage = new PIXI.Container(), fx = new PIXI.Container()
-  root.addChild(sky, field, world); world.addChild(stage, fx)
+  root.addChild(sky, field, world); const flat = oneSheet(ctx, [sky, field]); world.addChild(stage, fx)
   const px = word === 'ear' ? 262 : 404
 
   /** 배우 한 벌을 to 안에 세운다. 무대에 하나, 돋보기 안에 하나 */
@@ -147,14 +147,14 @@ export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { as
     let q = Math.max(w / 1500, h / 900, fit.scale * 1.05), y = fit.y + 548 * fit.scale
     if (y - 558 * q > 0) y = 558 * q
     if (y + 342 * q < h) q = Math.max(q, (h - y) / 342)
-    for (const s of [sky, field]) { s.scale.set(q); s.position.set(w / 2, y) }
+    for (const s of [sky, field]) { s.scale.set(q); s.position.set(w / 2, y) } flat.print(w, h)
     io.onFit(fit)
   }
   const s0 = size(); relayout(s0.w, s0.h); draw(0)
   let player: SequencePlayer | null = null
   return {
     urls, used: kit.used, ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
-    shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null },
+    shed(f) { off.add(f) }, resize: relayout, destroy() { flat.clear(); tw.clear(); player = null },
     tick(dt) {
       clock += dt; tw.advance(dt); player?.advance(dt); draw(dt)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life > 0.7) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += 520 * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.alpha = 1 - (b.life / 0.7) ** 2 }

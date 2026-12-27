@@ -20,7 +20,7 @@ import type { TrickWord } from '../grow/tricks'
 import { SYMBOLS, viewOf, type SymbolIsland } from './plan'
 import sequences from './symbol-sequences.json'
 import { airNow, fallOf, gradeOf, isDark, worldTier } from '../world/air'
-import { grounded, groundMark, groundPair } from '../world/ground'
+import { grounded, groundMark, groundPair, oneSheet } from '../world/ground'
 
 /** atlas = 그 섬의 조각 한 장(<이름>-atlas). 핍은 관절 핍(body-atlas), 갈고리와 색종이는 기계 부품(machine-atlas) */
 export type SymbolAssets = { atlas: string; pip: string; machine: string; sky: string; field: string; /** 그 섬의 친구(있는 섬만) */ friend?: FriendInput }
@@ -52,7 +52,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
   const { sky, field, mark } = groundPair(PIXI, tex(A.sky), tex(A.field), peak ? tex(peak) : null)
   const world = new PIXI.Container(), back = new PIXI.Container(), site = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
-  root.addChild(sky, ...(mark ? [mark] : []), field, world); world.addChild(back, site, front, fx)
+  root.addChild(sky, ...(mark ? [mark] : []), field, world); const flat = oneSheet(ctx, mark ? [sky, mark, field] : [sky, field]); world.addChild(back, site, front, fx)
 
   // ── 상징물: 붙은 조각은 제자리에, 새 조각은 갈고리에 ──
   const view = viewOf(plan, n, SITE), at = (i: number) => ({ x: SITE.x + (plan.pieces[i].cx - view.x) * view.zoom, y: GROUND + (plan.pieces[i].cy - view.y) * view.zoom })
@@ -200,7 +200,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
     let z = Math.max(w / 1500, h / 900, fit.scale * 1.05), y = fit.y + 548 * fit.scale
     if (y - 558 * z > 0) y = 558 * z
     if (y + 342 * z < h) z = Math.max(z, (h - y) / 342)
-    for (const s of mark ? [sky, mark, field] : [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) }
+    for (const s of mark ? [sky, mark, field] : [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) } flat.print(w, h)
     io.onFit(fit)
   }
   const s0 = size(); relayout(s0.w, s0.h)
@@ -210,7 +210,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   let player: SequencePlayer | null = null
   return {
     urls, used: () => ['symbol', ...tools.used()], ambient: reduced ? [] : ['breath', 'symbol'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
-    shed(f) { off.add(f); if (f === 'particles') fall?.thin() }, resize: relayout, destroy() { tw.clear(); player = null; shape?.destroy(true); fall?.destroy() },
+    shed(f) { off.add(f); if (f === 'particles') fall?.thin() }, resize: relayout, destroy() { flat.clear(); tw.clear(); player = null; shape?.destroy(true); fall?.destroy() },
     tick(dt) {
       clock += dt; draw(); star?.tick(dt); tw.advance(dt); player?.advance(dt); shade.alpha = Math.max(0.3, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }

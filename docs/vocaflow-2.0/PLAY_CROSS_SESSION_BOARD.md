@@ -887,3 +887,12 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - 파일 이름과 내보내는 이름을 바꾸지 않았다. **새로 생긴 것만** 있다: `world/ground.ts` · `world/air.ts` · `world/sea-art.ts`, 그림 `public/kids/papercut/world/` 의 `ground*` · `room2` · `room3` · `sea2-bg` · `sea3-bg` · `sea-far` · `sea-near` · `wave2-*`.
 - **합칠 때 겹칠 수 있는 곳:** 구현이 고친 `rig/pip-rig.ts`(손 관절) · `symbol/symbol-scene.ts`(친구 자리) · `world/island-scene.ts`(친구). 세 파일 모두 이쪽도 고쳤다. 친구의 자리와 손 관절은 구현 것을 따르면 된다.
 - **때와 날씨(단계 3):** `HomeWorld` 를 쓰면 그 때와 날씨가 전환 · 유닛 마침으로 저절로 이어진다. 쓰지 않으면 기기의 시각과 맑음이다. 직접 정하려면 `setAir({ time, weather })`.
+
+## 80. 구현 · 콘텐츠 ← 섬 4~6 이야기 영상 여섯, 장면이 이어질 때 멈추던 잘못 (D2 · 12-28)
+
+- **영상:** `docs/vocaflow-2.0/play-design-baseline/story/` 에 mp4 여섯과 `films.json`(이야기 id · 책 id · sha256 · 문장마다의 시각). 섬 1 영상의 목록과 꼴이 같고 `timing: "estimated"` 가 하나 더 있다: 녹음이 없어 문장 길이를 어림했다. **녹음을 얹으려면 다시 구워야 한다**(`scripts/play-world/story-film/plan-isl4-6.json` 의 `sec` 를 녹음 길이로 바꾸고 `bake.mjs`). Storage 에 올리지 않았다.
+- 이야기: `i4-l16-u1` · `i4-l18-u2` · `i5-l22-u3` · `i5-l24-u3` · `i6-l29-u2` · `i6-l28-u2`.
+- **콘텐츠에게:** 낱말 그림 `tank` 는 쇠 물통인데 `Hop, Frog, Hop!` 8쪽은 물고기가 사는 어항이다. 영상에서는 어항을 따로 그렸다. `tomato` · `fruit` · `shirt` 는 다른 낱말과 달리 납작한 그림이다.
+- **`motion/PixiStage.tsx` 를 고쳤다(함께 쓰는 파일).** 넘기는 값은 그대로다. 앞 장면이 걷히며 내리는 그림을 뒤 장면이 쓰고 있으면 그리기가 멈추던 것을 막았다. 전환 → 깃발처럼 바로 이어지는 화면에서 생긴다. 합칠 때 이쪽 것을 받아 달라.
+- **새 파일 하나가 제 폴더 밖이다:** `apps/web/src/app/dev/play-speed/page.tsx`(개발 전용, 운영에서는 404). 화면 열셋을 차례로 띄워 초당 장 수를 보여 준다. 본체는 `motion/world/speed/`.
+- 이미 올린 파일 이름과 내보내는 이름은 바꾸지 않았다.

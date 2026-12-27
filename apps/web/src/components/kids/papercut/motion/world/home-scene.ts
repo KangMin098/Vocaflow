@@ -57,23 +57,25 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
   const veil = new PIXI.Graphics().rect(0, 0, HOME.w, HOME.h).fill(weather === 'snow' ? 0xdfe8f4 : 0x7f8fae); veil.alpha = WL.veil; if (WL.veil) sky.addChild(veil)
 
   // ── 먼 언덕과 마친 섬의 상징물 ──
-  const tint = (c: number) => (tier === 3 ? dimmed(c, WL.dim) : 0xffffff), back = slice(full(U.back), 190, 620); back.tint = tint(L.back); world.addChild(back)
+  const tint = (c: number) => (tier === 3 ? dimmed(c, WL.dim) : 0xffffff), back = slice(full(U.back), tier === 3 ? 206 : 338, 620); back.tint = tint(L.back); world.addChild(back)
   const far = new PIXI.Container(); world.addChild(far); let sails: Sprite | null = null
   mark.forEach((u, i) => {
     const m = MARKS[i], s = sp(u, 0.5, 1), k = m.h / s.texture.height, c = new PIXI.Container(); c.position.set(m.x, m.y); c.scale.set(k)
     // 또렷한 그림자 한 겹: 같은 꼴을 오른쪽 아래로 밀어 눕힌다
     const sh = sp(u, 0.5, 1); sh.tint = 0x1d3a3c; sh.alpha = tier === 3 ? 0.22 : 0.3; sh.position.set(13, 7); c.addChild(sh, s); s.tint = tint(tier === 3 ? L.back : 0xffffff)
-    if (i === 3) { sails = sp(U.sails); sails.tint = s.tint; sails.position.set((0.6169 - 0.5) * s.texture.width, -s.texture.height * (1 - 0.1763)); sails.scale.set(1.5); c.addChild(sails) }
+    if (i === 3) { sails = sp(U.sails); sails.tint = s.tint; sails.position.set((0.6169 - 0.5) * s.texture.width, -s.texture.height * (1 - 0.1763)); sails.scale.set(1.5); if (L.lamp && tier === 3) c.addChild(sails); else { sails.position.set(m.x + sails.x * k, m.y + sails.y * k); sails.scale.set(1.5 * k) } }
     if (tier === 3 && L.lamp) glow(c, 0, -s.texture.height * 0.3, 150, 0xffb648, 0.32 * L.lamp)
     far.addChild(c)
   })
+  // 등불이 없는 때는 먼 언덕과 상징물도 한 장이다(도는 날개만 따로)
+  if (!(tier === 3 && L.lamp)) { const flat = slice(bake(back, far), tier === 3 ? 206 : 60, 620); world.addChild(flat); if (sails) world.addChild(sails) }
   const mist = Array.from({ length: tier === 3 ? 4 : 0 }, (_, i) => { const s = sp(U.light); s.position.set(200 + i * 420, 430 + (i % 2) * 34); s.width = 900; s.height = 130; s.tint = time === 'night' ? 0x9db4e6 : 0xfff4e4; s.alpha = L.mist * 0.7; world.addChild(s); return { s, x: 200 + i * 420, v: i % 2 ? 7 : -5 } })
 
   // ── 땅 ──
   const mid = full(U.mid); mid.tint = tint(L.ground); const land: Container[] = [mid]
   if (tier === 3) { const k = full(w('home3-key')), c = full(w('home3-cool')); c.tint = L.cool[0]; c.alpha = L.cool[1]; k.tint = L.key[0]; k.alpha = L.key[1] * WL.key; k.blendMode = 'add'; land.push(c, k)
     if (weather === 'snow') { const s = full(w('home3-key')), t = full(w('home3-key')); s.alpha = 0.95; t.alpha = 0.5; s.tint = t.tint = dimmed(time === 'night' ? 0xaec2f0 : 0xf4f8ff, 1); land.push(s, t) } }
-  world.addChild(slice(tier === 3 ? bake(...land) : mid, 360, HOME.h))
+  world.addChild(slice(tier === 3 ? bake(...land) : mid, 380, HOME.h))
   // 구름 그림자가 언덕을 지난다
   const shades = clouds.slice(0, 3).map((c, i) => { const s = sp(U.light); s.width = 620; s.height = 150; s.position.set(c.x, 610 + i * 120); s.tint = tier === 3 ? 0x12305a : 0x1f5a2a; s.alpha = (tier === 3 ? 0.22 : 0.3) * (time === 'night' && tier === 3 ? 0.4 : 1); world.addChild(s); return { s, x: c.x - 160 + i * 90, v: c.v * 2.2 } })
   const things = new PIXI.Container(); world.addChild(things)
@@ -97,9 +99,9 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
 
   // ── 주인공과 곁 친구 ──
   const kit = people.length ? makeBodyKit(PIXI, tex(bodies[0])) : null
-  const walkers = people.map((who, i) => { const h = i ? 176 - i * 8 : 250, x = i ? 560 + (i - 1) * 104 : 330, y = i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { r.view.tint = tint(dimmed(L.ground, 1.12)) } things.addChild(r.view); return { r, i, x, y } })
+  const walkers = people.map((who, i) => { const h = i ? 176 - i * 8 : 250, x = i ? 560 + (i - 1) * 104 : 330, y = i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y } })
 
-  const front = slice(full(U.front), 640, HOME.h); front.tint = tint(L.near); front.width = HOME.w * 1.03; const front0 = -HOME.w * 0.015; world.addChild(front)
+  const front = slice(full(U.front), 718, HOME.h); front.tint = tint(L.near); front.width = HOME.w * 1.03; const front0 = -HOME.w * 0.015; world.addChild(front)
   const fly = sp(U.fly); fly.scale.set(46 / fly.texture.width); fly.tint = tint(L.ground); const gulls = [0, 1].map(i => { const s = sp(U.gull); s.scale.set((i ? 42 : 60) / s.texture.width); s.tint = tint(L.back); sky.addChild(s); return s }); if (!input.clear && (!L.lamp || tier === 2) && (weather === 'clear' || weather === 'breeze')) world.addChild(fly)
   const flies = Array.from({ length: tier === 3 && L.lamp >= 1 && weather !== 'rain' && weather !== 'snow' ? 16 : 0 }, () => ({ s: glow(world, 0, 0, 15, 0xe8ff8a, 0.9), x: 160 + rnd() * 1200, y: 560 + rnd() * 380, p: rnd() * TAU, f: 0.3 + rnd() * 0.5 }))
 

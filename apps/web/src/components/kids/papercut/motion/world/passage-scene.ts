@@ -246,10 +246,12 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const relayout = (w: number, h: number) => { W = w; H = h; fit = fitStage(w, h); shoot(); io.onFit(fit) }
   const s0 = size(); relayout(s0.w, s0.h); draw(0)
   let player: SequencePlayer | null = null
+  // 비치지 않는 큰 빛 · 어둠은 그리지 않는다(투명해도 화면을 한 번 더 칠한다)
+  const unseen: Container[] = [rays, dusk, halo, ...beams.map(o => o.b)]
   return {
     urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(gift ? ['friend'] : []), ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat', ...(tier > 1 ? ['depth'] : []), ...(tier === 3 ? ['air'] : [])], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length + (fall?.count() ?? 0) }),
     shed(f) { off.add(f); if (f === 'particles') fall?.thin() }, resize: relayout, destroy() { tw.clear(); player = null; art.destroy(); fall?.destroy() },
-    tick(dt) { clock += dt; calm = ambientScale(io.listening(), reduced); tw.advance(dt); player?.advance(dt); draw(dt) },
+    tick(dt) { clock += dt; calm = ambientScale(io.listening(), reduced); tw.advance(dt); player?.advance(dt); draw(dt); for (const q of unseen) q.visible = q.alpha > 0.004 },
     play(asked, hooks) { const name = meets && asked.startsWith('leave') ? asked.replace('leave', 'leave-meet') : asked; sounds = hooks; quick = name.endsWith('-short') ? 0.42 : 1; if (quick < 1 && kind !== 'leave') { at = was = PLACE.rest } return new Promise<void>(res => { const q = PASSAGE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }

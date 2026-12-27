@@ -11,7 +11,7 @@ import type { SceneContext } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { groupOf } from '../grow/cast'
 import { leadNow } from '../grow/growth'
-import { grounded, groundPair, groundUrl } from '../world/ground'
+import { grounded, groundPair, groundUrl, oneSheet } from '../world/ground'
 
 export type Ease = (t: number) => number
 export type Act = { draw: () => void; perform: (move: string, n: number, instant: boolean) => void }
@@ -33,7 +33,7 @@ export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Ba
   const { PIXI, root, size, reduced } = ctx, B = input.back, W = B.kind === 'field' ? grounded(B) : B, backs = B.kind === 'field' ? [(W as Extract<Back, { kind: 'field' }>).sky, (W as Extract<Back, { kind: 'field' }>).field] : [B.kind === 'room' ? groundUrl(B.url, 'room') : B.url], urls = [input.sheet, input.pip, ...backs, ...(input.more ?? [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(input.pip))
-  const bg = B.kind === 'field' ? (p => [p.sky, p.field])(groundPair(PIXI, tex(backs[0]), tex(backs[1]))).map(s => root.addChild(s)) : backs.map(u => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(0.5, 0.62); root.addChild(s); return s })
+  const bg = B.kind === 'field' ? (p => [p.sky, p.field])(groundPair(PIXI, tex(backs[0]), tex(backs[1]))).map(s => root.addChild(s)) : backs.map(u => { const s = new PIXI.Sprite(tex(u)); s.anchor.set(0.5, 0.62); root.addChild(s); return s }), flat = oneSheet(ctx, bg)
   const world = new PIXI.Container(), fx = new PIXI.Container(); root.addChild(world)
   // 멀리서 바라보는 장면(키 250 아래)에서는 머리가 작은 둘째 · 셋째 무리를 조금 크게 세워 얼굴이 읽히게 한다
   const far = input.height <= 250 ? [1, 1.12, 1.22][groupOf(leadNow()) - 1] : 1, pip = pipRig(PIXI, BODY_RIG, kit.sprite, input.height * far), off = new Set<Feature>(), bits: { s: Sprite; vx: number; vy: number; g: number; life: number; max: number }[] = []
@@ -54,14 +54,14 @@ export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Ba
     let z = Math.max(w / 1500, h / 900, fit.scale * 1.05), y = fit.y + LINE[B.kind] * fit.scale
     if (y - 558 * z > 0) y = 558 * z
     if (y + 342 * z < h) z = Math.max(z, (h - y) / 342)
-    for (const s of bg) { s.scale.set(z); s.position.set(w / 2, y) }
+    for (const s of bg) { s.scale.set(z); s.position.set(w / 2, y) } flat.print(w, h)
     io.onFit(fit)
   }
   const s0 = size(); relayout(s0.w, s0.h); act.draw()
   let player: SequencePlayer | null = null
   return {
     urls, used: kit.used, ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
-    shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null },
+    shed(f) { off.add(f) }, resize: relayout, destroy() { flat.clear(); tw.clear(); player = null },
     tick(dt) {
       clock += dt; tw.advance(dt); player?.advance(dt); act.draw()
       for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.life += dt; if (p.life > p.max) { p.s.destroy(); bits.splice(i, 1); continue } p.vy += p.g * dt; p.s.x += p.vx * dt; p.s.y += p.vy * dt; p.s.alpha = 1 - (p.life / p.max) ** 4 }

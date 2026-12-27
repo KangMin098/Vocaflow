@@ -1,17 +1,18 @@
 // films.ts — 섬 1 이야기 아홉 편의 장면표. 글과 길이는 narration-plan.json 을 따르고, 여기에는 무엇이 어디서 어떻게 움직이는지만 적는다.
 // 장면 종류 넷: sky(하늘에 떠오른다) · set(떨어져 놓인다) · count(낱말마다 하나씩) · cast(인물). stay = 앞 장면과 같은 자리(카메라가 옮겨 가지 않고 이어진다)
 import type { PuppetAct } from '../../../apps/web/src/components/kids/papercut/motion/thing/puppet-scene'
-export type Bg = 'day' | 'night' | 'room' | 'sea'
-export type Pose = 'stand' | 'wave' | 'arm' | 'hand' | 'up' | 'show' | 'happy' | 'leg' | 'foot' | 'run' | 'sit' | 'wonder' | 'host'
+import type { Face } from '../../../apps/web/src/components/kids/papercut/motion/grow/cast'
+export type Bg = 'day' | 'night' | 'room' | 'sea' | 'isle4' | 'isle5' | 'isle6' | 'night6' | 'room2' | 'room3'
+export type Pose = 'stand' | 'wave' | 'arm' | 'hand' | 'up' | 'show' | 'happy' | 'leg' | 'foot' | 'run' | 'sit' | 'wonder' | 'host' | 'look' | 'drag'
 export type Item = {
   art: string; kind: 'sky' | 'set' | 'cast'; x?: number; y?: number; h?: number
   /** 나오는 때(문장 안의 낱말 차례, 0 부터). 없으면 문장 앞에서 */ word?: number
   /** 그 문장에서 하는 짓 */ act?: PuppetAct; actAt?: number
   /** 나오는 길 */ from?: 'below' | 'left' | 'right' | 'pop' | 'none'
   /** 몇 장면 뒤까지 남는가(같은 자리에서) */ keep?: number
-  glow?: boolean; front?: boolean; /** 딱딱해서 눌림이 적다 */ hard?: boolean
+  glow?: boolean; over?: true; front?: boolean; /** 딱딱해서 눌림이 적다 */ hard?: boolean
 }
-export type Shot = { bg: Bg; stay?: true; items: Item[]; pip?: Pose; pipX?: number; pipH?: number; cam?: { x?: number; y?: number; z?: number }; rain?: true; swap?: true; focus?: 'eyes' | 'ear' | 'mouth' }
+export type Shot = { bg: Bg; stay?: true; items: Item[]; pip?: Pose; pipX?: number; pipH?: number; cam?: { x?: number; y?: number; z?: number }; rain?: true; snow?: true; /** 바람 줄기가 지나간다 */ gust?: true; /** 주인공의 얼굴(그 무리에 없는 표정이면 가까운 것으로) */ mood?: Face; swap?: true; focus?: 'eyes' | 'ear' | 'mouth' }
 const three = (a: string, b: string, c: string, w: number[], h = 330): Item[] => [a, b, c].map((art, i) => ({ art, kind: 'set', x: 300 + i * 468, h, word: w[i], from: 'pop', act: 'leap' }))
 export const FILMS: Record<string, Shot[]> = {
   'sky-things': [
