@@ -145,3 +145,10 @@
 - **영향:** 실아이 0. 함수 하나 · 행 4.
 - **적용 뒤 확인(SELECT):** dev 출시 행 = letter-island-release@1 · default 행 불변 · `play_active_manifest(아이)` id = letter-island-release · 그 아이 배치 start_ordinal 155.
 - **승인 전 다시 잴 것:** 위 sha 를 `sha256sum` 으로.
+
+### §6 적용 기록 — 상시 승인(2026-12-27 사용자: 개발 프로젝트의 삭제 아닌 쓰기는 묶음 파일에 적은 뒤 묻지 않고 적용)
+
+- A → B → C → D 를 `scripts/db/apply-approved-sql.mjs`(관리 API · 앞뒤 체크포인트)로 차례대로 적용. 넷 모두 종료 0 · sha 위 표와 같음.
+- A: DB 본문 md5 `dc9a285ccb00d8985799489f03574e11` = 파일 본문(대조 통과).
+- 확인 SELECT: 출시 행 default `colors-race-01-release@1`(불변) · dev `letter-island-release@1` · 꾸러미 status published · review kind automated_checks · independent_review pending · manifest sha 3c473d16… · `play_active_manifest(eae65f0b…)` = letter-island-release · dev 명단 1명 · D 의 사후 검사(배치 확인) 통과.
+- 되돌리기: A 는 down.sql(함수 본문). B·C·D 는 행 지우기라 상시 승인 밖 — 필요하면 따로 묻는다.
