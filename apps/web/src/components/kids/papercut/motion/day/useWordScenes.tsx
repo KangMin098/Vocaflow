@@ -10,6 +10,7 @@ import type { KidsCourse } from '@/components/kids/contracts'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { track } from '@/lib/analytics/client'
 import { reducedMotion } from '../../PapercutRoot'
+import { moveArt } from '../life/move-art'
 import type { SlotScene } from '../thing/ThingMoment'
 import type { BeastSpec, RideSpec, WearSpec } from '../thing/parts'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
@@ -25,6 +26,7 @@ const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.w
 const FEEL = { pip: BODY.atlas, things: COLOR.atlas, sky: WEATHER.sky, field: WEATHER.field }, SIZE = { pip: BODY.atlas, things: COLOR.atlas, bg: COLOR.bg }
 const FOOD = { pip: BODY.atlas, food: `${P}/home/food-atlas.webp`, kitchen: MARKET.kitchen }, HOME = { pip: BODY.atlas, home: `${P}/home/home-atlas.webp`, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
 const LIFE = `${P}/life/life-atlas.webp`, DO = { pip: BODY.atlas, life: LIFE, home: HOME.home, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
+const MOVE = { ...DO, machine: MACHINE.atlas, weather: WEATHER.atlas, meal: `${P}/thing/meal-atlas.webp`, ball: '/kids/care-ball.webp' }
 const T = (n: string) => `${P}/thing/${n}-atlas.webp`, TUNE = { pip: BODY.atlas, tune: T('tune'), room: COLOR.bg }, WEAR = { pip: BODY.atlas, wear: T('wear'), room: COLOR.bg }, RIDE = { pip: BODY.atlas, ride: T('ride'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, SNACK = { pip: BODY.atlas, snack: T('snack'), kitchen: MARKET.kitchen }, BEAST = { pip: BODY.atlas, beast: T('beast'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, DOOR = { pip: BODY.atlas, door: T('door'), room: COLOR.bg }
 const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const load = {
@@ -37,6 +39,7 @@ const BodyWordScene = dynamic(() => load.body().then(m => m.BodyWordScene), { ss
 const ColorWordScene = dynamic(() => load.color().then(m => m.ColorWordScene), { ssr: false })
 const FeelWordScene = dynamic(() => load.state().then(m => m.FeelWordScene), { ssr: false }), SizeWordScene = dynamic(() => load.state().then(m => m.SizeWordScene), { ssr: false })
 const FoodWordScene = dynamic(() => load.home().then(m => m.FoodWordScene), { ssr: false }), HomeWordScene = dynamic(() => load.home().then(m => m.HomeWordScene), { ssr: false }), NumberWordScene = dynamic(() => load.home().then(m => m.NumberWordScene), { ssr: false })
+const MoveWordScene = dynamic(() => load.life().then(m => m.MoveWordScene), { ssr: false })
 const DoWordScene = dynamic(() => load.life().then(m => m.DoWordScene), { ssr: false }), FamilyWordScene = dynamic(() => load.life().then(m => m.FamilyWordScene), { ssr: false })
 const MEAL = { pip: BODY.atlas, meal: T('meal'), kitchen: MARKET.kitchen }
 const MealWordScene = dynamic(() => load.thing().then(m => m.MealWordScene), { ssr: false })
@@ -78,6 +81,7 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   if (s.scene === 'food' || s.scene === 'number') return { code: 'home', images: Object.values(FOOD) }
   if (s.scene === 'home') return { code: 'home', images: [HOME.pip, HOME.home, ...(s.word !== 'tree' ? [HOME.room] : [HOME.sky, HOME.field])] }
   if (s.scene === 'do') return { code: 'life', images: [DO.pip, DO.life, ...(s.word === 'run' ? [DO.home, DO.sky, DO.field] : [DO.room])] }
+  if (s.scene === 'move') return { code: 'life', images: moveArt(MOVE, s.word) }
   if (s.scene === 'family') return { code: 'life', images: [DO.pip, DO.life, DO.room, ...pic('mom', 'dad', 'baby', 'brother', ...(s.word === 'sister' ? ['sister'] : []))] }
   if (s.scene === 'ride') return { code: 'thing', images: Object.values(RIDE) }
   if (s.scene === 'snack') return { code: 'thing', images: Object.values(SNACK) }
@@ -184,6 +188,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'number' && <NumberWordScene key={now.key} assets={FOOD} word={s.word} {...p} />}
       {s.scene === 'home' && <HomeWordScene key={now.key} assets={HOME} word={s.word} {...p} />}
       {s.scene === 'do' && <DoWordScene key={now.key} assets={DO} word={s.word} {...p} />}
+      {s.scene === 'move' && <MoveWordScene key={now.key} assets={MOVE} word={s.word} {...p} />}
       {s.scene === 'family' && <FamilyWordScene key={now.key} assets={family} word={s.word} {...p} />}
       {s.scene === 'ride' && <RideWordScene key={now.key} assets={RIDE} word={s.word} {...p} />}
       {s.scene === 'snack' && <SnackWordScene key={now.key} assets={SNACK} word={s.word} {...p} />}

@@ -9,6 +9,7 @@
 //   · 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
 import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
 import type { PictureRef } from '../picture'
+import type { MoveWord } from '../life/parts'
 import { meaningEntry, type MeaningEntry, type SlotTemplate } from '../registry'
 import type { BeastWord, MealWord, RideWord, SnackWord, TuneWord, WearWord } from '../thing/parts'
 import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
@@ -32,6 +33,7 @@ export type WordScene =
   | { scene: 'wear'; word: WearWord }
   | { scene: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' }
   | { scene: 'do'; word: 'run' | 'sit' | 'eat' }
+  | { scene: 'move'; word: MoveWord }
   | { scene: 'family'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' }
   | { scene: 'crane'; word: 'up' | 'down' }
   | { scene: 'oven'; word: 'bread' | 'cake' }

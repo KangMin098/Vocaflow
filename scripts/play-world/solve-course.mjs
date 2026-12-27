@@ -14,7 +14,8 @@ async function act(p, a, st) {
   const S = 'main.kids-course button', want = w => click(p, S, w)
   switch (a.kind) {
     case 'picture-card': case 'chant': for (const w of a.words) { await want(`${w.ko} 듣기`); await p.waitForTimeout(150) } return
-    case 'listen': case 'listen-find': case 'word-find': case 'read-pick': case 'rhyme-match': case 'odd-one-out': case 'sentence-blank': { const ans = a.kind === 'rhyme-match' || a.kind === 'odd-one-out' ? a.choices.find(c => c.word === a.answer) : a.target; if (!(await want(ans.ko))) await want(`${ans.ko} 그림`); return }
+    case 'listen': case 'listen-find': case 'word-find': case 'read-pick': case 'rhyme-match': case 'odd-one-out': case 'sentence-blank': { const ans = a.kind === 'rhyme-match' || a.kind === 'odd-one-out' ? a.choices.find(c => c.word === a.answer) : a.target; if (!(await want(ans.ko)) && !(await want(`${ans.ko} 그림`))) await want(ans.word); return } // 섬 3: 그림 없는 낱말은 글자만 보인다
+    case 'word-sort': for (const id of a.answer) { await want(`${a.groups.find(g => g.id === id)?.ko} 바구니`); await p.waitForTimeout(250) } return
     case 'picture-match': case 'word-bingo': case 'listen-order': for (const w of a.sequence) { await want(w.ko); await p.waitForTimeout(220) } return
     case 'listen-color': await want(`${a.palette.find(x => x.id === a.answer)?.ko} 물감`); return
     case 'sound-compare': await want(a.pair[0].word === a.pair[1].word ? '같은 소리' : '다른 소리'); return
