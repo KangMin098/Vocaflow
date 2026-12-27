@@ -11,7 +11,8 @@ for (const w of argv[0].split(',')) {
 Handmade needle-felt and thick cut-paper miniature, real volume and fibres, warm key light from the upper left, NOT flat vector, NOT glossy plastic. Same style, material, volume and light as the reference sheets. Rules: no text, no letters, no numbers, no humans, no scenery or grass patch, nothing flat, no brand or other-franchise characters, no cast ground shadow. ONE single picture only, centred, filling about 88% of the square 1:1 image, large and detailed so it stays crisp at 1024 px. BACKGROUND: fully transparent (real alpha channel), no white backing, no halo. THE PICTURE: ${table[w]}`
   const t0 = Date.now()
   const r = spawnSync('codex', ['exec', '--skip-git-repo-check', '-s', 'read-only', '-C', HERE, ...['s1', 's2', 's3'].flatMap((s) => ['-i', path.join(HERE, 'ref', s + '.jpg')]), '-'], { input: prompt, shell: true, encoding: 'utf8', maxBuffer: 1 << 28 })
-  const imgs = walk(path.join(CX, 'generated_images')).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => ({ f, t: fs.statSync(f).mtimeMs })).filter((x) => x.t >= t0).sort((a, b) => b.t - a.t)
+  const sid = /session id: (\S+)/.exec((r.stderr || '') + (r.stdout || ''))?.[1]
+  const imgs = walk(path.join(CX, 'generated_images', sid || '_none')).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => ({ f, t: fs.statSync(f).mtimeMs })).filter((x) => x.t >= t0).sort((a, b) => b.t - a.t)
   const out = path.join(HERE, 'raw', `${w}.t${k}.png`)
   if (imgs.length) fs.copyFileSync(imgs[0].f, out)
   fs.appendFileSync(path.join(HERE, 'gen-runs.jsonl'), JSON.stringify({ at: new Date(t0).toISOString(), word: w, try: k, sec: +((Date.now() - t0) / 1000).toFixed(1), exit: r.status, saved: imgs.length ? path.basename(out) : null }) + '\n')

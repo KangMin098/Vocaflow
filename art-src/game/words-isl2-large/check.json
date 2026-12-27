@@ -174,5 +174,19 @@
   "problems": [],
   "src": "1254x1254",
   "out": "1024x1024"
+ },
+ "train.t2": {
+  "ok": false,
+  "problems": [
+   "투명 바탕 아님"
+  ],
+  "src": "1536x1024",
+  "out": "1024x1024"
+ },
+ "train.t3": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
  }
 }
