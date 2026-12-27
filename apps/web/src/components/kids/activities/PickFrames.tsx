@@ -32,9 +32,10 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
   const hinting = out.length >= 2 || (out.length > 0 && options.length - out.length <= 1)
   const island = usePaperIslandId()
   const art = useGameArtSwitch()
-  const material = useReviewedLetterMaterial(kind === 'word-change' && art && island === 'phonics-island')
+  const useMaterial = (kind === 'word-change' || kind === 'sentence-blank') && art && island === 'phonics-island'
+  const material = useReviewedLetterMaterial(useMaterial)
   const state = (value: string) => solved ? (value === answer ? 'solved' : 'idle') : hinting && value === answer ? 'hint' : out.includes(value) ? 'out' : 'idle'
-  return <div className={`kids-choice-scene kids-activity-board ${className}${material.ready ? ' pc-change-ready' : ''}`} onPointerDownCapture={kind === 'word-change' ? material.lockIfNotReady : undefined} onKeyDownCapture={kind === 'word-change' ? material.lockIfNotReady : undefined} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
+  return <div className={`kids-choice-scene kids-activity-board ${className}${material.ready ? ' pc-change-ready' : ''}`} onPointerDownCapture={useMaterial ? material.lockIfNotReady : undefined} onKeyDownCapture={useMaterial ? material.lockIfNotReady : undefined} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
     <button ref={promptButton} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label="다시 듣기" onClick={() => { if (listenIsHelp && first.current === null) heard.current = true; play(promptAudio) }}>{prompt}<Volume2 size={32} aria-hidden="true" /></button>{extra}
     <div className="kids-choices">{options.map(option => <button key={option.value} className={`kids-answer ${state(option.value) === 'hint' ? 'kids-hint' : ''}`} data-choice-state={state(option.value)} aria-label={option.label} disabled={solved || out.includes(option.value)} onClick={() => choose(option.value)}>{option.content}{solved && option.value === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}</div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hinting ? '반짝이는 답을 눌러 봐요.' : out.length ? '고른 것을 접었어요. 다시 듣고 남은 것 중에서 골라 봐요.' : instruction}</p>
@@ -75,12 +76,23 @@ export function ReadPickActivity({ activity, ...props }: Props & { activity: OfK
 /** 빈칸 낱말: 책 문장 한 줄에서 낱말 하나를 비우고 그림 보기 중에서 고른다. 문장 낭독이 단서다. */
 export function SentenceBlankActivity({ activity, ...props }: Props & { activity: OfKind<'sentence-blank'> }) {
   const [solved, setSolved] = useState(false)
+  const phonics = usePaperIslandId() === 'phonics-island'
   const raw = activity.text.split(/\s+/).filter(Boolean)
   // 겉 낱말 — 빈칸은 보이는 낱말 하나(don’t 통째). 굽은 따옴표도 낱말 안 글자로 본다(word-tokens 규칙).
   const sentence = <span className="kids-sentence-text" lang="en">{raw.map((token, index) => <span key={index} data-blank={index === activity.blank || undefined}>{index === activity.blank && !solved ? token.replace(/[a-zA-Z'‘’ʼ]+/, '____') : token}{' '}</span>)}</span>
   return <PickScene {...props} onSolved={() => setSolved(true)} id={activity.id} kind="sentence-blank" className="kids-sentence-blank" answer={activity.target.word} promptAudio={activity.audio} instruction={activity.instruction}
       prompt={<span className="kids-card-art kids-sentence-prompt" aria-hidden="true"><Ear size={48} />{sentence}</span>}
-      options={activity.choices.map(word => ({ ...pictureOption(word), content: <span className="kids-card-art" aria-hidden="true"><Figure word={word} size={110} /><span className="kids-spelling-small" lang="en">{word.word}</span></span> }))} />
+      options={activity.choices.map(word => {
+        const textOnly = phonics && !word.picture && word.kind === 'shape' && word.value === 'box'
+        return {
+          value: word.word,
+          label: textOnly ? word.word : pictureOption(word).label,
+          content: <span className="kids-card-art" aria-hidden="true">
+            {!textOnly && <Figure word={word} size={110} />}
+            <span className={textOnly ? 'pc-sentence-option' : 'kids-spelling-small'} lang="en">{word.word}</span>
+          </span>,
+        }
+      })} />
 }
 
 /**

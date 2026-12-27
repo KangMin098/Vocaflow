@@ -4,6 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { expectedActivityResponse, type KidsActivity, type KidsWord } from '../contracts'
+import { PaperIslandContext } from '../papercut/screen-context'
 import { KidsActivityView } from '../Activities'
 import { sentencePictureActivity, spellPickActivity } from '@/lib/play-content/letter-frames'
 import { scoredWords } from '@/app/kids/_data/word-memory'
@@ -62,6 +63,25 @@ describe('pick views help ladder', () => {
     act(() => buttons.find(button => button.getAttribute('aria-label') === '철자 d o g')!.click())
     act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button')!.click())
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ kind: 'spell-pick', firstCorrect: false, assisted: false }))
+  })
+  it('shows phonics words in place of anonymous boxes without changing the first choice', () => {
+    const choices: KidsWord[] = ['best', 'different', 'through'].map(word => ({ ...kid(word), value: 'box' }))
+    const activity: KidsActivity = {
+      id: 'test-blank', kind: 'sentence-blank', instruction: '고르기', instructionAudio: guide,
+      text: 'You are my best friend.', audio: guide, blank: 3, target: choices[0], choices,
+    }
+    const onComplete = vi.fn()
+    act(() => root.render(<PaperIslandContext.Provider value="phonics-island">
+      <KidsActivityView activity={activity} play={vi.fn()} stopAudio={vi.fn()} onComplete={onComplete} />
+    </PaperIslandContext.Provider>))
+    const buttons = [...host.querySelectorAll<HTMLButtonElement>('.kids-answer')]
+    expect(buttons.map(b => b.getAttribute('aria-label'))).toEqual(choices.map(w => w.word))
+    expect(host.querySelectorAll('.pc-sentence-option')).toHaveLength(3)
+    expect(host.querySelector('.kids-answer svg')).toBeNull()
+    act(() => buttons[1].click())
+    act(() => buttons[0].click())
+    act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button')!.click())
+    expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ firstCorrect: false, firstResponse: ['different'] }))
   })
   it('sentence-picture answers on the matching scene', () => {
     const activity = sentencePictureActivity(page(1), [page(2), page(3)], 'p1', guide)!

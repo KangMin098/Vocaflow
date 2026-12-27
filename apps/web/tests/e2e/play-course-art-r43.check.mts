@@ -7,6 +7,11 @@ const web = path.resolve(import.meta.dirname, '../..'), root = path.resolve(web,
 const { chromium } = req('@playwright/test'), { build } = req(req.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
 const read = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 const factory = read('output/course-r43/current-factory.json').manifest
+const accepted = new Set(['r43','r44','r45'].flatMap(version =>
+  read('apps/web/src/lib/play-content/reviewed-phonics-pictures-'+version+'.generated.json').map((item:any)=>item.word)))
+const books = new Set(read('art-src/game/quality-r42/word-books.json').books
+  .filter((b:any)=>b.pages.every((p:any)=>p.holds.every(([word]:string[])=>accepted.has(word))))
+  .map((b:any)=>b.id))
 const sharp = req('sharp')
 const stories = read('apps/web/src/lib/play-content/reviewed-story-art.generated.json')
 const legacy = req('typescript').transpileModule(readFileSync(path.join(web,'src/components/kids/papercut/story-books.ts'),'utf8'),{compilerOptions:{module:req('typescript').ModuleKind.CommonJS}}).outputText
@@ -22,8 +27,11 @@ for(const [id,pages] of Object.entries({...Object.fromEntries(data.STORY_BOOKS.m
  const base=Object.values(selections).find((s:any)=>s.activity.kind==='book')
  selections[id]={...base,activity,expected:pages,activities:base.activities.map((a:any)=>a.kind==='book'?activity:a)}
 }
-const targets:Record<string,string>={"sing":"i3-l11-u4-day-3-activity-1","hike":"i3-l13-u4-day-3-activity-1","borrow":"i3-l14-u3-day-1-activity-1","compute":"i3-l13-u4-day-1-activity-5","fail":"i3-l14-u1-day-3-activity-1","hope":"i3-l13-u3-day-1-activity-1","like":"i3-l13-u2-day-1-activity-1","print":"i3-l12-u3-day-2-activity-3","sale":"i3-l13-u5-day-1-activity-5","history":"i3-l15-u5-day-2-activity-2","old":"i3-l14-u3-day-1-activity-5","hold":"i3-l14-u3-day-3-activity-1","see":"i3-l14-u6-day-4-activity-2","free":"i3-l14-u2-day-3-activity-1","look":"i3-l14-u4-day-1-activity-1","hard":"i3-l15-u1-day-1-activity-1","hurry":"i3-l15-u3-day-1-activity-1","power":"i3-l14-u5-day-1-activity-1","sing2":"i3-l11-u6-day-4-activity-2"}
-if(['priority','changes'].includes(process.argv[2]||'')){
+const mode = process.argv[2] || 'screens'
+const targets: Record<string,string> = mode === 'new-art' ? {"draw":"i3-l12-u3-day-1-activity-1","write":"i3-l13-u2-day-1-activity-1","paint":"i3-l14-u1-day-5-activity-2","use":"i3-l13-u4-day-3-activity-2","skate":"i3-l13-u5-day-2-activity-2","open":"i3-l14-u6-day-1-activity-1","warm":"i3-l15-u2-day-5-activity-2","thank":"i3-l12-u1-day-3-activity-2","story":"i3-l12-u4-day-3-activity-2","time":"i3-l13-u2-day-3-activity-2","soft":"i3-l12-u5-day-3-activity-2"} :
+  mode === 'sentences' ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-blank').map((a:any)=>[a.id,a.id]))) :
+  {"sing":"i3-l11-u4-day-3-activity-1","hike":"i3-l13-u4-day-3-activity-1","borrow":"i3-l14-u3-day-1-activity-1","compute":"i3-l13-u4-day-1-activity-5","fail":"i3-l14-u1-day-3-activity-1","hope":"i3-l13-u3-day-1-activity-1","like":"i3-l13-u2-day-1-activity-1","print":"i3-l12-u3-day-2-activity-3","sale":"i3-l13-u5-day-1-activity-5","history":"i3-l15-u5-day-2-activity-2","old":"i3-l14-u3-day-1-activity-5","hold":"i3-l14-u3-day-3-activity-1","see":"i3-l14-u6-day-4-activity-2","free":"i3-l14-u2-day-3-activity-1","look":"i3-l14-u4-day-1-activity-1","hard":"i3-l15-u1-day-1-activity-1","hurry":"i3-l15-u3-day-1-activity-1","power":"i3-l14-u5-day-1-activity-1","sing2":"i3-l11-u6-day-4-activity-2"}
+if(['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
  for(const [key,id] of Object.entries(targets)){
   const course=factory.courses.find((c:any)=>c.activities.some((a:any)=>a.id===id))
   const index=course.activities.findIndex((a:any)=>a.id===id)
@@ -53,8 +61,7 @@ let browser: any
 const results: any[] = [], failures: string[] = [], errors: string[] = [], missing: string[] = [], writes: string[] = []
 try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'] })
-  const mode = process.argv[2] || 'screens'
-  const items = Object.entries(selections).filter(([key,s]) => mode==='changes'?['sing','sing2','hike'].includes(key):mode==='priority'?!!targets[key]:mode==='screens'?!targets[key]&&s.activity.kind!=='book':mode==='story-final'?['unit-fit-family-trip','unit-fit-together-review','unit-fit-sky-things'].includes(key):mode==='stories'?!!s.expected:mode==='words'?key.startsWith('word-')&&read('art-src/game/quality-r42/word-books.json').books.some((b:any)=>b.id===s.courseId&&b.pages.every((p:any)=>!p.holds.length)):s.activity.kind!=='book')
+  const items = Object.entries(selections).filter(([key,s]) => mode==='changes'?['sing','sing2','hike'].includes(key):['priority','new-art','sentences'].includes(mode)?!!targets[key]:mode==='screens'?!targets[key]&&s.activity.kind!=='book':mode==='story-final'?['unit-fit-family-trip','unit-fit-together-review','unit-fit-sky-things'].includes(key):mode==='stories'?!!s.expected:mode==='words'?key.startsWith('word-')&&books.has(s.courseId):s.activity.kind!=='book')
   for (const [width,height] of [[1024,768],[1180,820]]) {
     const context=await browser.newContext({viewport:{width,height},hasTouch:true,reducedMotion:width===1024?'reduce':'no-preference'})
     await context.route('**/*',(route:any)=>{
@@ -67,7 +74,7 @@ try {
       return route.fulfill({body:readFileSync(file),contentType:({'.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.wav':'audio/wav'} as Record<string,string>)[path.extname(file)]||'application/octet-stream'})
     })
     const queue=[...items]
-    await Promise.all(Array.from({length:2},async()=>{
+    await Promise.all(Array.from({length:4},async()=>{
       const page=await context.newPage()
       page.setDefaultTimeout(5000)
       page.on('pageerror',(error:any)=>errors.push(String(error)))
@@ -80,7 +87,16 @@ try {
           if(await page.evaluate(()=>document.characterSet)!=='UTF-8') throw Error('Encoding mismatch')
           await page.getByRole('button',{name:'안내 듣고 활동 시작',exact:true}).tap()
           await page.waitForFunction(()=>!document.querySelector('[data-pc-held="true"],.pc-invite'))
-          if(s.activity.kind==='word-change')await page.locator('.pc-change-ready').waitFor()
+          if(['sentence-blank','word-change'].includes(s.activity.kind))await page.locator('.pc-change-ready').waitFor()
+          if(mode==='sentences'){
+            const words = await page.locator('.kids-answer').allTextContents()
+            if(JSON.stringify(words)!==JSON.stringify(s.activity.choices.map((w:any)=>w.word)))failures.push(key+' incorrect labels')
+            const invalid = await page.locator('.pc-sentence-option').evaluateAll((nodes:HTMLElement[])=>nodes.some(el=>{
+              const b=el.getBoundingClientRect(), box=el.closest('button')!.getBoundingClientRect()
+              return b.left<box.left||b.right>box.right||b.top<box.top||b.bottom>box.bottom
+            }))
+            if(invalid)failures.push(key+' clipped text')
+          }
           const pages=s.activity.kind==='book'?s.activity.pages:[null]
           for(const [i,p] of pages.entries()){
             if(p)await page.locator('.pb-page[data-page="'+i+'"]').waitFor()
@@ -100,6 +116,7 @@ try {
               }).map(el=>el.className)
               return {backgrounds,src:image?.getAttribute('src'),line:document.querySelector('.pb-line')?.textContent?.trim(),bad,trail:document.querySelectorAll('.pc-foot').length}
             })
+            if(mode==='new-art'&&!info.backgrounds.some((url:string)=>url.endsWith('/reviewed-r45/'+key+'.webp')))failures.push(key+' artwork not visible')
             if(p?.wordArt && !info.backgrounds.length) failures.push(key+' no word pictures')
             if(s.expected&&(info.src!==s.expected[i].src||info.line!==s.expected[i].text))failures.push(key+' page mismatch '+i)
             if(info.bad.length)failures.push(key+' '+width+' '+i+' '+info.bad)
@@ -107,15 +124,23 @@ try {
             await page.screenshot({path:path.join(out,file),quality:92,type:'jpeg'})
             files.push(file)
             results.push({key,width,i,file,...info})
-            if(s.activity.kind==='word-change'){
-              const wrong=s.activity.choices.find((x:any)=>x.letter!==s.activity.answer).letter
-              for(const [choice,state] of [[wrong,'retry'],[s.activity.answer,'solved']]){
-                const button=page.getByRole('button',{name:'글자 '+choice,exact:true})
+            if(s.activity.kind==='word-change'||(mode==='sentences'&&key.includes('i3-l11-u4-day-5'))){
+              const sentence = mode==='sentences'
+              const answer = sentence?s.activity.target.word:s.activity.answer
+              const options = s.activity.choices.map((x:any)=>sentence?x.word:x.letter)
+              const wrong=options.find((value:string)=>value!==answer)
+              for(const [choice,state] of [[wrong,'retry'],[answer,'solved']]){
+                const button=page.locator('.kids-choices .kids-answer').nth(options.indexOf(choice))
                 await button.tap()
-                await page.locator('.kids-word-change[data-state="'+state+'"]').waitFor()
+                await page.locator('.pc-change-ready[data-state="'+state+'"]').waitFor()
+                if(sentence) {
+                  const blank=await page.locator('.kids-sentence-text [data-blank]').textContent()
+                  if(!blank?.includes(state==='retry'?'____':answer))failures.push(key+' incorrect sentence feedback')
+                } else {
                 const spelling=page.locator('.kids-change-prompt .kids-spelling')
                 if(await spelling.textContent()!==(state==='retry'?s.activity.from.word:s.activity.target.word))failures.push(key+' wrong spelling')
                 if(await spelling.evaluate((el:HTMLElement)=>el.offsetHeight>el.offsetWidth))failures.push(key+' wrapped spelling')
+                }
                 await page.evaluate(async()=>{await Promise.all(document.getAnimations().filter(a=>a.playState==='running'&&a.effect?.getComputedTiming().iterations!==Infinity).map(a=>a.finished.catch(()=>{})))})
                 await page.screenshot({path:path.join(out,width+'-'+key+'-'+state+'.jpg'),quality:92,type:'jpeg'})
               }

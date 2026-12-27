@@ -26,7 +26,7 @@
     flex: none;
     font-size: clamp(42px, 5vw, 62px);
   }
-  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-prompt {
+  .pc-root[data-course-material] :is(.kids-word-change, .kids-sentence-blank).pc-change-ready .kids-prompt {
     width: auto;
     max-width: 76vw;
     padding: 22px 28px;
@@ -57,4 +57,20 @@
     box-shadow: none;
     filter: drop-shadow(2px 4px 2px #71462b38);
   }
+  .pc-root[data-course-material] .kids-sentence-blank.pc-change-ready .kids-choices .kids-answer {
+    width: min(24vw, 254px);
+    min-height: 158px;
+    padding: 10px;
+    background: #fff3da url('/kids/papercut/paper-grain.webp') center / 320px;
+    background-blend-mode: soft-light;
+    color: #103c38;
+    border: 4px solid #155b54;
+    border-radius: 26px;
+    box-shadow: inset 0 0 0 3px #efb947, 0 5px 0 #103c38, 1px 10px 12px #51341040;
+  }
+}
+.pc-root .kids-sentence-blank .pc-sentence-option {
+  font-size: clamp(19px, 2.35vw, 30px);
+  font-weight: 800;
+  white-space: nowrap;
 }

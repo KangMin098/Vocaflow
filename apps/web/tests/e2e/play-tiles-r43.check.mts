@@ -18,7 +18,7 @@ if (Object.keys(bundle.metafile.inputs).some(file => file.replaceAll('\\', '/').
 const css = readFileSync(path.join(root, 'packages/design-tokens/src/tokens.css'), 'utf8') + ["kids.css","kids-tablet.css","kids-guardian.css","kids-delight.css","kids-world.css","play-board.css","kids-course-trail.css","kids-home-dock.css","play-library.css","play-screens.css","play-landscape.css","play-motion.css","play-rotate.css"].map(file => readFileSync(path.join(web, 'src/components/kids', file), 'utf8')).join('\n') + bundle.outputFiles.filter((file: any) => file.path.endsWith('.css')).map((file: any) => file.text).join('\n')
 const js = bundle.outputFiles.find((file: any) => file.path.endsWith('.js')).text
 const html = () => `<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0}*{box-sizing:border-box}${css}</style></head><body><div id="root"></div><script>window.process={env:{NODE_ENV:'development'}};</script><script>${js.replace(/<\/script/g, '<\\/script')}</script></body></html>`
-const out = path.join(root, 'output/course-r43/tiles-final'), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
+const out = path.join(root, process.argv[2]==='revision'?'output/course-r43/tiles-r45':'output/course-r43/tiles-final'), origin = 'http://quality-r41.localhost', lock = 'D:/workspace/.play-browser.lock'
 mkdirSync(out, { recursive: true })
 for(let attempt=0;;attempt++){
   try {
@@ -36,7 +36,7 @@ const results: any[] = [], failures: string[] = [], errors: string[] = [], missi
 try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'] })
   for (const [width, height, reduced] of [[1180, 820, false], [1024, 768, true]] as const) {
-    const queue=Object.entries(selections).filter(([key])=>!process.argv[2]||key.includes(process.argv[2]))
+    const queue=Object.entries(selections).filter(([key])=>process.argv[2]==='revision'?['soft','use','thank','time','story'].includes(selections[key].activity.target.word):!process.argv[2]||key.includes(process.argv[2]))
     await Promise.all(Array.from({length:3},async()=>{
     while(queue.length){
       const [key,selection]=queue.shift()!
@@ -146,6 +146,7 @@ try {
     }
     }))
   }
+  if(process.argv[2]==='revision'&&(results.length!==50||new Set(expectedMissing).size!==10||results.some(r=>!r.picture?.src.includes('/reviewed-r45/'+r.word+'.webp'))))failures.push('incomplete revision or missing picture')
   if(!process.argv[2]&&(results.length!==300||new Set(expectedMissing).size!==60)) failures.push('incomplete matrix')
   if (errors.length || missing.length || writes.length) failures.push('Unexpected page error, missing file or attempted write')
 } catch (error) { failures.push(String(error)) }
