@@ -1,0 +1,66 @@
+{
+  "input_sha256": "ee9584c36294ea57e0ce44f6471ce001b6c8f993dfe942ce5791839f5e22d6e2",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "spring",
+      "png_sha256": "d53dff5f5bf4eb2ac80db2a55386ad906426fbea540c9ea3d5071986580ea7e9",
+      "webp_sha256": "5816a40d8648cc5f924b2f53c322ae3c5eed90a43613feaa76dd38c956f5c95c",
+      "verdict": "PASS",
+      "reason": "새싹과 꽃봉오리, 꽃 핀 나무로 봄 풍경이 읽힌다."
+    },
+    {
+      "word": "want",
+      "png_sha256": "a10074289dd68fd7a81ed2a8e6e415d382b9d27d05e99e53e7063350af3b69dd",
+      "webp_sha256": "d654a5c32e138af5334a4e1c758478c93e01d9dc4558ef0686bbff8e8e96cda1",
+      "verdict": "PASS",
+      "reason": "여러 장난감 중 비행기를 떠올리고 손을 뻗어 원하는 대상이 보인다."
+    },
+    {
+      "word": "late",
+      "png_sha256": "117e0db715ae38cf5073e0b67e05252054ba1ba7ce5376a487a9cf8a8b387105",
+      "webp_sha256": "e87568b107c50e97188fc48325465c01813bedcd53390a6dadf3c99fcd0d1aad",
+      "verdict": "HOLD",
+      "reason": "친구들이 떠난 뒤 달려오는 순서는 보이나 테이블·동물·배경의 굵은 평면 윤곽과 단색 표현이 여전히 R41의 종이 재료와 깊이 하한에 미달한다."
+    },
+    {
+      "word": "save",
+      "png_sha256": "adeae203652bbd356eb11ebf79a77bf0346f3137748d6098762d53d9f6bd2d47",
+      "webp_sha256": "59ffa6bec56485b3fa5fc6a70a1d328902e5a095298190a55b580f6c594e4002",
+      "verdict": "PASS",
+      "reason": "물에 빠진 동물에게 구명환을 던진 뒤 붙잡아 줄을 당기는 전후가 보인다."
+    },
+    {
+      "word": "feel",
+      "png_sha256": "19034b6d3577fd571166f2b6acaa6812e0df2b104a53b162cfc1cdd3fb05f934",
+      "webp_sha256": "efbb21cecccc4e2aba005b44508c8a294d0a88eef5e72bb46af419122cca4622",
+      "verdict": "PASS",
+      "reason": "손이 컵에 가까워진 뒤 온기 반응이 강조되며 재료와 입체감이 이전보다 명확하다."
+    },
+    {
+      "word": "find",
+      "png_sha256": "228e0d1cda5858d7d39681bbe9ef63ec05c071f18f85fdfd68cd3ad81d3fc3e2",
+      "webp_sha256": "e1f325f8c385cf7ac55e309a89d20a1fdf40b14cd473cd12be2e325b5dc6c67b",
+      "verdict": "PASS",
+      "reason": "잎 아래 열쇠를 발견해 집어 드는 두 장면과 입체 재질이 읽힌다."
+    },
+    {
+      "word": "good",
+      "png_sha256": "dbfaadd5c6b1ec061156f9e1ec154329c0ddc8b9e5e0782ed2444ba8f58cc6b5",
+      "webp_sha256": "8e8e063b1d5246d364f0dc3b7a45a6aae7920a8097d5df78f35d2a6f4269d284",
+      "verdict": "PASS",
+      "reason": "물이 제대로 나오는 물뿌리개와 새는 물뿌리개가 비교되며 별이 잘 작동하는 쪽을 강조한다."
+    },
+    {
+      "word": "hate",
+      "png_sha256": "df4c2361ff3b811988ad4dae71ecdb37660b2f86628298d9b76f10d739b6903b",
+      "webp_sha256": "0ba3568d9f7edcbe31a6a990b644be0946694ac00f6f177afc019674d3da0419",
+      "verdict": "PASS",
+      "reason": "같은 브로콜리를 두 차례 몸짓으로 강하게 거부하는 모습과 입체 재질이 읽힌다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG와 WebP 직접 확인 및 110px 밝은·145px 어두운 배경 판독. 실제 앱 표시는 별도다."
+}

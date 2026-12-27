@@ -7,7 +7,7 @@ const web = path.resolve(import.meta.dirname, '../..'), root = path.resolve(web,
 const { chromium } = req('@playwright/test'), { build } = req(req.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
 const read = (file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'))
 const factory = read('output/course-r43/current-factory.json').manifest
-const accepted = new Set(['r43','r44','r45','r46'].flatMap(version =>
+const accepted = new Set(['r43','r44','r45','r46','r48'].flatMap(version =>
   read('apps/web/src/lib/play-content/reviewed-phonics-pictures-'+version+'.generated.json').map((item:any)=>item.word)))
 const books = new Set(read('art-src/game/quality-r42/word-books.json').books
   .filter((b:any)=>b.pages.every((p:any)=>p.holds.every(([word]:string[])=>accepted.has(word))))
@@ -28,16 +28,16 @@ for(const [id,pages] of Object.entries({...Object.fromEntries(data.STORY_BOOKS.m
  selections[id]={...base,activity,expected:pages,activities:base.activities.map((a:any)=>a.kind==='book'?activity:a)}
 }
 const mode = process.argv[2] || 'screens'
-const extra = read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r46.generated.json')
+const extra = mode==='context'?read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r48.generated.json'):read('apps/web/src/lib/play-content/reviewed-phonics-pictures-r46.generated.json')
 const sceneSources = read('apps/web/src/lib/play-content/sentence-picture-sources.json')
 const direct = mode === 'pictures'
 const sentences = mode === 'sentences' || mode === 'sentences-final'
-const targets: Record<string,string> = mode === 'extra' ? read('art-src/game/quality-r46/targets.json') :
+const targets: Record<string,string> = mode === 'context'?read('art-src/game/quality-r48/targets.json'):mode === 'extra' ? read('art-src/game/quality-r46/targets.json') :
   direct ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-picture').map((a:any)=>[a.id,a.id]))) :
   mode === 'new-art' ? {"draw":"i3-l12-u3-day-1-activity-1","write":"i3-l13-u2-day-1-activity-1","paint":"i3-l14-u1-day-5-activity-2","use":"i3-l13-u4-day-3-activity-2","skate":"i3-l13-u5-day-2-activity-2","open":"i3-l14-u6-day-1-activity-1","warm":"i3-l15-u2-day-5-activity-2","thank":"i3-l12-u1-day-3-activity-2","story":"i3-l12-u4-day-3-activity-2","time":"i3-l13-u2-day-3-activity-2","soft":"i3-l12-u5-day-3-activity-2"} :
   sentences ? Object.fromEntries(factory.courses.flatMap((c:any)=>c.activities.filter((a:any)=>a.kind==='sentence-blank').map((a:any)=>[a.id,a.id]))) :
   {"sing":"i3-l11-u4-day-3-activity-1","hike":"i3-l13-u4-day-3-activity-1","borrow":"i3-l14-u3-day-1-activity-1","compute":"i3-l13-u4-day-1-activity-5","fail":"i3-l14-u1-day-3-activity-1","hope":"i3-l13-u3-day-1-activity-1","like":"i3-l13-u2-day-1-activity-1","print":"i3-l12-u3-day-2-activity-3","sale":"i3-l13-u5-day-1-activity-5","history":"i3-l15-u5-day-2-activity-2","old":"i3-l14-u3-day-1-activity-5","hold":"i3-l14-u3-day-3-activity-1","see":"i3-l14-u6-day-4-activity-2","free":"i3-l14-u2-day-3-activity-1","look":"i3-l14-u4-day-1-activity-1","hard":"i3-l15-u1-day-1-activity-1","hurry":"i3-l15-u3-day-1-activity-1","power":"i3-l14-u5-day-1-activity-1","sing2":"i3-l11-u6-day-4-activity-2"}
-if(direct||sentences||mode==='extra'||['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
+if(direct||sentences||mode==='context'||mode==='extra'||['priority','changes','new-art','sentences'].includes(process.argv[2]||'')){
  for(const [key,id] of Object.entries(targets)){
   const course=factory.courses.find((c:any)=>c.activities.some((a:any)=>a.id===id))
   const index=course.activities.findIndex((a:any)=>a.id===id)
@@ -67,7 +67,20 @@ let browser: any
 const results: any[] = [], failures: string[] = [], errors: string[] = [], missing: string[] = [], writes: string[] = []
 try {
   browser = await chromium.launch({ channel: 'chrome', args: ['--mute-audio','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows'] })
-  const items = Object.entries(selections).filter(([key,s]) => mode==='changes'?['sing','sing2','hike'].includes(key):direct||sentences||mode==='extra'||['priority','new-art'].includes(mode)?!!targets[key]:mode==='refit'?['listen','repeat','odd-one-out','word-bingo','word-change','sentence-picture','picture-match'].includes(key):['screens','stage'].includes(mode)?!targets[key]&&s.activity.kind!=='book':mode==='story-final'?['unit-fit-family-trip','unit-fit-together-review','unit-fit-sky-things'].includes(key):mode==='stories'?!!s.expected:['entries','words'].includes(mode)?key.startsWith('word-i3-')&&books.has(s.courseId):s.activity.kind!=='book')
+  const previousBooks = new Set<string>(mode === 'more-books'
+    ? read('art-src/game/quality-r47/wordbooks.json').ids : [])
+  const items = Object.entries(selections).filter(([key, s]) => {
+    if (mode === 'changes') return ['sing','sing2','hike'].includes(key)
+    if (direct || sentences || ['context','extra','priority','new-art'].includes(mode)) return !!targets[key]
+    if (['words','entries','more-books'].includes(mode)) {
+      return key.startsWith('word-i3-') && books.has(s.courseId) && !previousBooks.has(s.courseId)
+    }
+    if (mode === 'refit') return ['listen','repeat','odd-one-out','word-bingo','word-change','sentence-picture','picture-match'].includes(key)
+    if (['screens','stage'].includes(mode)) return !targets[key] && s.activity.kind !== 'book'
+    if (mode === 'story-final') return ['unit-fit-family-trip','unit-fit-together-review','unit-fit-sky-things'].includes(key)
+    if (mode === 'stories') return !!s.expected
+    return s.activity.kind !== 'book'
+  })
   for (const [width,height] of [[1024,768],[1180,820]]) {
     if(mode==='entries'&&width!==1180)continue
     const context=await browser.newContext({viewport:{width,height},hasTouch:true,reducedMotion:width===1024?'reduce':'no-preference'})
@@ -94,7 +107,7 @@ try {
           if(await page.evaluate(()=>document.characterSet)!=='UTF-8') throw Error('Encoding mismatch')
           await page.getByRole('button',{name:'안내 듣고 활동 시작',exact:true}).tap()
           await page.waitForFunction(()=>!document.querySelector('[data-pc-held="true"],.pc-invite'))
-          if(mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
+          if(mode==='context'||mode==='refit'||mode==='stage'&&["picture-card","initial","final","chant","sound-compare","rhyme-match","odd-one-out","missing-letter","read-pick","word-bingo","read-match","spell-pick","listen-order","word-sort","picture-match"].includes(s.activity.kind))await page.locator('.pc-root[data-phonics-material]').waitFor()
           if(['sentence-blank','sentence-picture','word-change'].includes(s.activity.kind))await page.locator('.pc-change-ready').waitFor()
           if(sentences){
             const words = await page.locator('.kids-answer').allTextContents()
@@ -105,6 +118,7 @@ try {
             }))
             if(invalid)failures.push(key+' clipped text')
           }
+          let seenTarget=false
           const pages=s.activity.kind==='book'?s.activity.pages:[null]
           for(const [i,p] of (mode==='entries'?pages.slice(0,1):pages).entries()){
             if(p)await page.locator('.pb-page[data-page="'+i+'"]').waitFor()
@@ -133,6 +147,7 @@ try {
               const expected = s.activity.choices.map((x:any)=>sceneSources.find((r:any)=>r.refs.includes(key)&&r.src===x.image&&r.alt===x.imageAlt)?.display||x.image)
               if(JSON.stringify(info.scenes)!==JSON.stringify(expected))failures.push(key+' scene mismatch')
             }
+            if(mode==='context'&&info.backgrounds.includes(extra.find((r:any)=>r.word===key.replace('-listen','')).picture.src))seenTarget=true
             if(mode==='extra'&&!info.backgrounds.includes(extra.find((r:any)=>r.word===key).picture.src))failures.push(key+' missing new source')
             if(mode==='new-art'&&!info.backgrounds.some((url:string)=>url.endsWith('/reviewed-r45/'+key+'.webp')))failures.push(key+' artwork not visible')
             if(p?.wordArt && !info.backgrounds.length) failures.push(key+' no word pictures')
@@ -175,6 +190,7 @@ try {
               await page.waitForFunction((n:number)=>window.__reuseTest.pages.includes(n),i)
             }
           }
+          if(mode==='context'&&!seenTarget)failures.push(key+' missing lesson image')
           if(mode!=='entries'&&s.activity.kind==='book')await page.waitForFunction(()=>window.__reuseTest.attempts.length===1)
         }catch(err){failures.push(width+' '+key+' '+String(err).slice(0,210))}
         if(files.length>1){
