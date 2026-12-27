@@ -14,6 +14,7 @@ import { ArtScene, artSceneAttrs, useGameArtOn, useLayer } from './game-art/cont
 import { useRegisterActiveScene } from './game-art/active-scene'
 import { Footprint, HornBird, PipFigure } from './art'
 import './paper-book.css'
+import './paper-book-word-art.css'
 
 export interface PaperBookSpot { x: number; y: number; word: KidsWord; active: boolean; onPress: () => void }
 
@@ -62,7 +63,7 @@ function PaperBookScene({ image, imageAlt, page, pageCount, spots, showWordArt, 
   // 21차: 들으며 읽기 — 누를 낱말이 있는 쪽은 낱말마다 단추 여백이 붙어 글 띠가 세 줄로 늘었다(960×600 에서 화면 밖 · 나팔새와 겹침).
   const pressLine = sentences?.some(sentence => sentence.tokens.some(token => token.press)) || undefined
   return (
-    <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined} data-book-art={storyArt ? 'story' : undefined}>
+    <div ref={self} className="pb-scene kids-activity-board" {...artSceneAttrs('book', artOn)} data-game-art={stage ? 'on' : undefined} data-narrating={narrating || undefined} data-book-art={storyArt ? 'story' : undefined} data-word-art={showWordArt && spots.length === 2 && tokens.length === 0 && !sentences?.length ? 'pair' : undefined}>
       {stage && <img className="pb-stage" src={stage.src} width={stage.w} height={stage.h} alt="" aria-hidden="true" draggable={false} data-game-layer={stage.key} onPointerDown={event => wobble(event.currentTarget, 'paper-tick')} />}
       <div className="pb-book" data-papercut-book="reading">
         <span className="pb-cover" aria-hidden="true" />

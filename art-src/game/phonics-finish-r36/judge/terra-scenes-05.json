@@ -1,0 +1,209 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "ea04342088f38b8236516ea9416f408d4053dbf9761622fad33afca97c4c962f",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "원본 PNG·WebP 및 145px 밝고 어두운 표시, 현재 뜻과 보기 맥락의 독립 원화·품질 판정. 앱과 책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "dark",
+      "meaning": "어두운",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/dark.png",
+      "source_png_sha256": "b88b40d2eac32166c782005c0c884b9059927fa7e52a9c33e584fab405d769e8",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/dark.webp",
+      "input_sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139",
+      "verdict": "PASS",
+      "reason": "같은 방에서 불이 켜진 상태와 꺼진 어두운 상태를 대조하고 어두운 쪽을 강조한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 방에서 불이 켜진 상태와 꺼진 어두운 상태를 대조하고 어두운 쪽을 강조한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 색면의 평면 학습 그림이며 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 대상의 윤곽과 연결이 선명하며 눈에 띄는 손상이나 주제를 가리는 겹침은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 불이 켜진 방과 어두운 방이 분명히 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "day",
+      "meaning": "날",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/day.png",
+      "source_png_sha256": "f58247596eb5d248b58d3285d038026b22ecbee77e9f583afbaa45dde9a594eb",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/day.webp",
+      "input_sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3",
+      "verdict": "PASS",
+      "reason": "같은 풍경에서 해→달→다음 해로 이어지는 한 주기를 보여 승인된 하루라는 뜻을 나타낸다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 풍경에서 해→달→다음 해로 이어지는 한 주기를 보여 승인된 하루라는 뜻을 나타낸다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 색면의 평면 학습 그림이며 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 대상의 윤곽과 연결이 선명하며 눈에 띄는 손상이나 주제를 가리는 겹침은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 해·달·다음 해 및 흐름 화살표가 식별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "evening",
+      "meaning": "저녁",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/evening.png",
+      "source_png_sha256": "142fc513ff5fc2ee153fd113a28b53abf73db367e576e6ace3eabf0c53f6ae49",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/evening.webp",
+      "input_sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637",
+      "verdict": "PASS",
+      "reason": "지평선에 닿는 해와 켜진 등불이 저녁 풍경을 나타낸다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "지평선에 닿는 해와 켜진 등불이 저녁 풍경을 나타낸다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 색면의 평면 학습 그림이며 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 대상의 윤곽과 연결이 선명하며 눈에 띄는 손상이나 주제를 가리는 겹침은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 해가 수평선에 닿는 모습과 불 켜진 등불이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "fail",
+      "meaning": "실패하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "source_png_sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fail.webp",
+      "input_sha256": "aef3aa570fe5005c367660f87c49410db1caac51b5ccda0aa2e6464e0e9fb135",
+      "verdict": "HOLD",
+      "reason": "첫 공이 골대 폭 안의 그물 앞에 겹쳐 있고 결과의 공도 양쪽 기둥 사이 앞쪽에 보인다. 골대를 빗나간 결과가 시각적으로 특정되지 않아 슬픈 표정만으로 실패를 단정하기 어렵다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "첫 공이 골대 폭 안의 그물 앞에 겹쳐 있고 결과의 공도 양쪽 기둥 사이 앞쪽에 보인다. 골대를 빗나간 결과가 시각적으로 특정되지 않아 슬픈 표정만으로 실패를 단정하기 어렵다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 색면의 평면 학습 그림이며 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 대상의 윤곽과 연결이 선명하며 눈에 띄는 손상이나 주제를 가리는 겹침은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "145px 밝은·어두운 배경에서 시도와 낙담은 보이지만 결과 공의 골대 밖 위치가 분명하지 않다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "HOLD"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/dark.png",
+      "sha256": "b88b40d2eac32166c782005c0c884b9059927fa7e52a9c33e584fab405d769e8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/dark.webp",
+      "sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/day.png",
+      "sha256": "f58247596eb5d248b58d3285d038026b22ecbee77e9f583afbaa45dde9a594eb"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/day.webp",
+      "sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/evening.png",
+      "sha256": "142fc513ff5fc2ee153fd113a28b53abf73db367e576e6ace3eabf0c53f6ae49"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/evening.webp",
+      "sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.webp",
+      "sha256": "aef3aa570fe5005c367660f87c49410db1caac51b5ccda0aa2e6464e0e9fb135"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

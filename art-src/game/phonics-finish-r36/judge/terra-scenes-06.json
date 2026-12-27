@@ -1,0 +1,255 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "881729590b5ef52c876a641a1309de6004e3b4b32a1b831c3645d86f9c1b3ac5",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "5건 PNG·WebP, 145px 양 배경 및 실제 보기 맥락의 원화·품질 독립 판정. 앱·책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "finish",
+      "meaning": "끝내다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/finish.png",
+      "source_png_sha256": "fb0575a650f5e7612037d8805ae296022f2502614513fed2f9caf958c991c9a9",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/finish.webp",
+      "input_sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab",
+      "verdict": "PASS",
+      "reason": "같은 곰이 마지막 퍼즐 조각을 끼우기 전과 네 칸을 채운 후를 보여 주며 완료된 쪽을 강조한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 곰이 마지막 퍼즐 조각을 끼우기 전과 네 칸을 채운 후를 보여 주며 완료된 쪽을 강조한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "인물과 소품의 연결 및 외곽을 읽을 수 있으며 두 배경 합성에서 의미를 가리는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 마지막 퍼즐 조각과 완성된 퍼즐이 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP의 해시와 투명 알파를 확인했고 변환 후 주요 대상은 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 발견하지 못했다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "fresh",
+      "meaning": "신선한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.png",
+      "source_png_sha256": "7136aff95b73892a7afe34aa749c558df2bac71bdc8dbd6fa02850914c784c30",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.webp",
+      "input_sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94",
+      "verdict": "PASS",
+      "reason": "같은 종류의 싱싱한 채소와 시든 채소를 대조하고 싱싱한 쪽을 강조한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 종류의 싱싱한 채소와 시든 채소를 대조하고 싱싱한 쪽을 강조한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "인물과 소품의 연결 및 외곽을 읽을 수 있으며 두 배경 합성에서 의미를 가리는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 싱싱한 잎과 처진 잎의 차이가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP의 해시와 투명 알파를 확인했고 변환 후 주요 대상은 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 발견하지 못했다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "push",
+      "meaning": "밀다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/push.png",
+      "source_png_sha256": "7cdb0005bedf96aedace9a9f10367802e0932867cdd4bcf3f903710f7d569425",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/push.webp",
+      "input_sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4",
+      "verdict": "PASS",
+      "reason": "동물이 상자에 앞발을 대고 몸 바깥 방향으로 미는 동작과 이전 상태가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "동물이 상자에 앞발을 대고 몸 바깥 방향으로 미는 동작과 이전 상태가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "인물과 소품의 연결 및 외곽을 읽을 수 있으며 두 배경 합성에서 의미를 가리는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 동물의 앞발이 상자에 닿고 몸을 밀어내는 자세가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP의 해시와 투명 알파를 확인했고 변환 후 주요 대상은 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 발견하지 못했다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "show",
+      "meaning": "보여 주다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/show.png",
+      "source_png_sha256": "dfe5e1a111a8e7822eab9c413c4c80552837f1e14181b9197b03c857bd4f9741",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/show.webp",
+      "input_sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b",
+      "verdict": "PASS",
+      "reason": "개가 그림을 들어 토끼 쪽으로 펼쳐 보이고 토끼가 반응하는 장면이 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "개가 그림을 들어 토끼 쪽으로 펼쳐 보이고 토끼가 반응하는 장면이 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "인물과 소품의 연결 및 외곽을 읽을 수 있으며 두 배경 합성에서 의미를 가리는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 다른 동물에게 든 그림과 상대의 반응이 구분된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP의 해시와 투명 알파를 확인했고 변환 후 주요 대상은 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 발견하지 못했다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "shy",
+      "meaning": "수줍은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/shy.png",
+      "source_png_sha256": "7253eb2cbc7cbd169aeadf61871dbb0b2ef7698e834973ab23e0736b1dfaf995",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/shy.webp",
+      "input_sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d",
+      "verdict": "PASS",
+      "reason": "낯선 동물 앞에 살짝 숨은 토끼가 이후 인사하는 전후가 보여 수줍음을 나타낸다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "낯선 동물 앞에 살짝 숨은 토끼가 이후 인사하는 전후가 보여 수줍음을 나타낸다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이 기준 원화와 조화된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "인물과 소품의 연결 및 외곽을 읽을 수 있으며 두 배경 합성에서 의미를 가리는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 숨은 토끼와 이후 인사하는 토끼가 구분된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP의 해시와 투명 알파를 확인했고 변환 후 주요 대상은 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 발견하지 못했다."
+        }
+      },
+      "overall_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/finish.png",
+      "sha256": "fb0575a650f5e7612037d8805ae296022f2502614513fed2f9caf958c991c9a9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/finish.webp",
+      "sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.png",
+      "sha256": "7136aff95b73892a7afe34aa749c558df2bac71bdc8dbd6fa02850914c784c30"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.webp",
+      "sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/push.png",
+      "sha256": "7cdb0005bedf96aedace9a9f10367802e0932867cdd4bcf3f903710f7d569425"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/push.webp",
+      "sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/show.png",
+      "sha256": "dfe5e1a111a8e7822eab9c413c4c80552837f1e14181b9197b03c857bd4f9741"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/show.webp",
+      "sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/shy.png",
+      "sha256": "7253eb2cbc7cbd169aeadf61871dbb0b2ef7698e834973ab23e0736b1dfaf995"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/shy.webp",
+      "sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

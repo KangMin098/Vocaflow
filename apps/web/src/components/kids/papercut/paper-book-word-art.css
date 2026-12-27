@@ -1,0 +1,19 @@
+/* apps/web/src/components/kids/papercut/paper-book-word-art.css */
+/* Two-picture vocabulary pages give action and comparison scenes room to read. */
+/* Touch feedback must preserve the hotspot's structural centering, including reduced motion. */
+.pc-root .pb-scene .pb-spot:active {
+  translate: -50% -50%;
+}
+.pc-root .pb-scene[data-word-art='pair'] .pb-spot[data-art] {
+  width: min(44%, 260px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.pc-root .pb-scene[data-word-art='pair'] .pb-spot[data-art] > .kids-word-art {
+  width: 100%;
+  height: 100%;
+}
+.pc-root .pb-scene[data-word-art='pair'] .pb-spot[data-art] .kids-word-picture {
+  min-width: 100%;
+  min-height: 100%;
+}

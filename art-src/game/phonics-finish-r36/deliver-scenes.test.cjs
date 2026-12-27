@@ -44,3 +44,16 @@ test('independence, input SHA and exact nonduplicate coverage are mandatory', ()
   reviews[1].items.push({ word: 'borrow' });
   assert.throws(() => exactReviewPair(reviews, input, ['borrow']), /coverage/);
 });
+test('exact reuse must keep the reviewed file path and no simultaneous duplicates', () => {
+  const f = fixture();
+  f.row.reuse_picture = { src: '/wrong.webp', x: 0, y: 0, columns: 1, rows: 1 };
+  f.row.reuse_collision_check = { simultaneous_duplicate_groups: [] };
+  assert.throws(() => acceptScene(f.row, f.semantic, f.quality, f.read, 'policy'), /reuse/);
+  f.row.reuse_picture.src = '/reviewed.webp';
+  f.files['apps/web/public/reviewed.webp'] = f.files['runtime.webp'];
+  f.row.candidates[1].path = 'apps/web/public/reviewed.webp';
+  for (const vote of [...f.semantic, ...f.quality.map(r => r.vote)]) vote.input_webp = f.row.candidates[1].path;
+  assert.equal(acceptScene(f.row, f.semantic, f.quality, f.read, 'policy'), true);
+  f.row.reuse_collision_check.simultaneous_duplicate_groups.push('actual choice group');
+  assert.throws(() => acceptScene(f.row, f.semantic, f.quality, f.read, 'policy'), /collision/);
+});

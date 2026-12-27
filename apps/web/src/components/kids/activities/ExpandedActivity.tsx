@@ -10,6 +10,7 @@ import { ListenMoveScene } from './ListenMoveScene'
 import { ListenFindScene } from './ListenFindScene'
 import { ListenColorScene } from './ListenColorScene'
 import { startCueSrc } from '@/lib/play-content/guide-cue'
+import './expanded-picture-layout.css'
 
 type Expanded = Exclude<KidsActivityProps['activity'], { kind: 'listen' | 'initial' | 'final' | 'case-match' | 'trace' | 'repeat' | 'book' | 'missing-letter' | 'letter-tiles' | 'spell-pick' | 'sentence-picture' | 'rhyme-match' | 'read-pick' | 'scene-order' | 'sentence-blank' | 'odd-one-out' | 'word-change' | 'sentence-build' | 'read-match' | 'word-sort' | 'sight-pop' | 'listen-story' | 'read-alone' | 'say-picture' | 'say-frame' | 'write-picture' | 'write-frame' }>
 
