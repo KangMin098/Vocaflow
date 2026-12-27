@@ -1,0 +1,98 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": true,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": true,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": true,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Use the warm peach studio and wooden floor from page 1 instead of a blue landscape."
+  },
+  {
+   "n": 5,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Match page 1's camera distance and warm studio staging."
+  },
+  {
+   "n": 6,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Match page 1's camera distance and warm studio staging."
+  },
+  {
+   "n": 7,
+   "matches_text": true,
+   "nothing_extra": true,
+   "text_free": true,
+   "no_human": true,
+   "hero_ok": true,
+   "stage_consistent": false,
+   "felt_style": true,
+   "full_bleed": true,
+   "pass": false,
+   "fix": "Match page 1's camera distance and framing."
+  }
+ ]
+}
