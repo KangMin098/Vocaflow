@@ -11,7 +11,8 @@
 | 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | dc95c9a91f034d4f · a72481c9b9c1952c | 표 2 · RLS · RPC 3 | 독립 검토 대기(33차 변경, 미적용) |
 | 3 | 출시 이력 `play_bundle_release_log` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
 | 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
-| 5 | 섬 2 개발 채널 열기 단계표 | `scripts/play/bundle/dev-channel/*` | 아래 표 | 단계 배포 | 1·2·2b 적용됨 · 3 막힘 |
+| 5 | 섬 2 개발 채널 열기 단계표 | `scripts/play/bundle/dev-channel/*` | 아래 표 | 단계 배포 | 1·2·2b 적용됨 · 3~5 는 §6 묶음 |
+| 6 | **M2 묶음(46차)** — 레벨 경계 고침 · 섬 2 발행(dev) · 개발 아이 · 다 배치 | §6 | 아래 표 | 함수 바꾸기 · 행 넣기 | **승인 대기(한 번에)** |
 
 ---
 
@@ -128,3 +129,19 @@
 - `bat`의 뜻을 박쥐, `top`의 뜻을 팽이로 바꿔 기존 그림과 맞추었다. 원본 대비 섬 2 낱말 뜻 30곳과 그림책 대체 설명 10곳만 바뀌었고, 코스 생성기도 같은 뜻으로 고쳤다. 원본 manifest와 그림판은 보존했다. 관련 이야기 문맥과 두 이미지의 의미는 39차 진행 기록 참조.
 - 이 세션이 수정 후보를 제작했다. 기존 SHA의 불합격 및 이전 AI 검수는 새 SHA의 판정이 아니며, 제작과 다른 검수자가 실제 그림 파일 SHA와 새 manifest SHA에 묶어 5축을 새로 확인해야 한다. 실제 이야기 그림·음성·아이 화면은 미확인. 지금은 `release.sql`·그 SHA·사용자 발행 승인 모두 없으며, 개발 아이 배정은 별도 범위다.
 - 40차 추가 확인: 수정 후보의 섬 2 낱말 228개 전부에 개발 DB상 V0·kid_safe=true 표시가 있다(읽기 전용). 동음이의어의 뜻별 안전이나 5축 독립 검수의 통과는 아니다. 퀴즈 보기의 고정된 세 순환 패턴을 화면 시작 시 문항별 섞기로 보완했다. 이 세션은 후보와 화면 수정 제작자이므로 해당 결과의 독립 검수를 대체하지 않는다.
+## 6. M2 섬 2 개발 채널 — 한 번에 묻는 묶음 (46차 · 2026-12-27)
+
+> PLAY_RUN_ORDER(12-27): 섬 2 는 독립 검수를 기다리지 않고 자동 검사와 시험으로 대신한다. 그래서 `review` 는 `kind: automated_checks` · `independent_review: pending` 으로 **그대로** 적는다(AI · 사람 검수로 세지 않는다).
+> 모두 개발 프로젝트 `jajenrevcbmrpaliomxv` 만. 삭제 · DROP 없음. 차례: A → B → C → D. 같은 넷을 격리 PostgreSQL 에 그대로 넣은 걷기 시험(`island2-dev-walk.pglite.test.ts`)이 통과했다.
+
+| 차례 | 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|---|
+| A | `scripts/db/play-level-boundary/up.sql` | 843d77def11cfbdb450550d748df71bfc71f60680f1cd6e999baa9ba3ac1cd98 | `play_require_level_boundary` 본문만 바꿈: 레벨 첫 코스에만 승급 확인 | `down.sql` 0ce6429b1ec5a378e543a6d13b96b8fd57f9863c21384f882d5465946452356d(원래 본문) |
+| B | `scripts/play/bundle/dev-channel/release.sql` | ee78b665e0d794af25a75622019c9530fea735ba3adfcb39199ba5d92909835e | `letter-island-release@1` 꾸러미 행 1(manifest 키 정렬 sha 3c473d16634def4b68e4e87a87507244b1c25b1be9b955187e8464fb084d73d9 · 파일 8a3beaac…) + dev 출시 행 1. default 불변 | dev 출시 행 지우기만 가능(**삭제 — 따로 승인**). **꾸러미 행은 영구**(불변 트리거) |
+| C | `dev-children.sql` | 129d045e4b2f3a0766a7b646718f3f7e78432decf809cf3f1d16a849dc87f302 | 개발 아이 1명(`eae65f0b…`)을 dev 채널 명단에 | `dev-children.rollback.sql` 2fb9239b…(행 지우기 — 따로 승인) |
+| D | `assign-da.sql` | 6b28df6b1570a91b259ed0c5bbcd2e82acb3a718f469b6f12cf56338724921b0 | 그 아이를 `letter-level-1`(start 155)에 보호자 배치 | `assign-da.rollback.sql` 30ec039f…(행 지우기 — 따로 승인) |
+
+- **A 가 왜 필요한가:** 고치기 전 함수는 레벨 첫 유닛의 1~5일 모두에 앞 레벨 승급을 요구한다. D 로 배치한 아이는 1일(=base)만 하고 2일째 `Level promotion assessment required` 로 막힌다(걷기 시험으로 재현). 섬 1 기본 채널 아이는 레벨 1 에서 시작하고, 앞 레벨 승급을 보고 들어서는 아이는 이미 영수증이 있어 영향이 없다.
+- **영향:** 실아이 0. 함수 하나 · 행 4.
+- **적용 뒤 확인(SELECT):** dev 출시 행 = letter-island-release@1 · default 행 불변 · `play_active_manifest(아이)` id = letter-island-release · 그 아이 배치 start_ordinal 155.
+- **승인 전 다시 잴 것:** 위 sha 를 `sha256sum` 으로.
