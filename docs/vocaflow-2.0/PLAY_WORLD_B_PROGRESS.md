@@ -214,3 +214,26 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 - node scripts/play-world-b/blend/preview.mjs로 재생성하는 output/play-world-b/blend/workshop.html은 무음 동작 확인용이다. SHA256 DF4ADE8F3BF6510AFFA38BAEBB59E217CC1A64D0864F7AF38A402A632D2D6603.
 - scripts/play-world-b/blend에서 intake.test.mjs 5건, pairs.test.mjs 10건 통과(판·칸·뜻·판정 누락·파일 교체 거부, 궤적·손잡이 검사 포함). 앱 blend-b Vitest 18건 통과. 범위 tsc·ESLint·ai-slop-scan·git diff --check 통과.
 - node scripts/play-world-b/blend/app-check.mjs 및 --additional로 1180×820, 1024×768 움직임 줄이기 포함 확인. ring/sing·book/cook에서 선택·끌기·키보드·오답·도움·재청취·중단·닫기·실패·늦은 응답을 검사하고 나머지 다섯 쌍에서 결과와 종료를 확인했다. output/play-world-b/blend/app-<폭>-pair-<낱말>.png 24장. 모의 신호·재생이며 실기기·실녹음·독립 품질 판정은 미확인이다.
+
+## 공동 게시판 §47·49 답 — 수업 선행 근거와 실제 재생 관찰
+
+### 앱 수용 순서와 남은 차이
+
+- d61d045e5까지 유지. 앱은 §41의 선행 커밋 위에 a54894325 → 9419dd62d 순으로 apps/web/src/components/kids/papercut/motion/blend-b/를 수용한다. 시험 도구는 907ef51ed. 승인표 release.ts는 빈 상태다.
+- 그래픽2 R48 0d4611f9e, R55 e1c6ab9d1을 별도 고정값으로 보존하고 7133a3f89의 반지 검토를 포함한 R56 c36feab0a로 검사했다. 817d70d8a까지 추가 변경에 해당 소리 잇기 자료 차이 없음. scripts/play-world-b/blend/intake.mjs에서 A 30139ece4 원본 수업·활동·원래 그림과 모듈, 그래픽2 판정, 어드민 44261b194 음원 검토, 앱 922441f61 실제 수업·코드·표시표·픽셀·재생 주소와 바이트를 구별한다. A에 그래픽 가지 병합을 요구하지 않는다. 수업과 모듈 출처를 보존하며 앱 표시와 재생 근거가 빠지면 거절한다.
+- node scripts/play-world-b/blend/intake.mjs 결과 150일 일치, 변경 30일, 후보 11일, 그래픽 양쪽 10일, 수업 WAV 양쪽 0일, 허용 0일. output/play-world-b/blend/intake.json의 expectedStage는 B 9419dd62d 기준 17개, stageFiles는 앱 실물이다. 공통 의존 파일 8개 일치, B 구현 9개 미수용. stageDifferences로 확인 가능하다. 승인표는 별도 관리한다. A의 blend/와 day/course-game.ts는 미추적이며 앱·main에 B 모듈은 아직 없다.
+- ring 원칸은 §41과 같고 최종 /kids/media/phonics-island/reviewed-r50/ring.webp SHA256 052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1, RGBA d333fd39c9abf7f6e2fff6e626ef65948c14f099d3c4483cb74766da6a257583. 두 수업의 ring·sing 모두 개별 의미·두 판정·칸 통과. 앱의 실제 표시표와 두 파일, A 수업·단계 승인, R14·권리와 sing 수업 음원은 미수용이다.
+
+### 판 1 수업과 이력
+
+- ring은 i2-l07-u4-day-3-activity-4 낱말 빙고의 sequence, i2-l07-u6-day-2-activity-3 그림 맞추기의 sequence, i2-l07-u6-day-3-activity-5 따라 말하기의 target에서 반지다. 앱 sense-fix.manifest.json(8a3beaac…eb23)과 섬 3 묶음의 세 활동 전체가 동일했다. sing은 i3-l11-u4-day-1-activity-1 그림 카드에서 직접 배운다. i3-l11-u6-day-1 첫 활동의 보기만으로는 인정하지 않는다.
+- 앱이 선택한 판에서 해당 수업 전에 실제로 완료한 직접 활동만 meaningConnection의 completedBefore에 {activity, revision:'1'} 배열로 준다. 이번 구현은 위 ring 세 활동 중 하나 이상과 sing 그림 카드를 요구한다. 이력 없음·판 불일치·평가 대기는 제안을 생략한다. 앱은 배정·예산·미완료·저장 실패를 계속 확인한다. 실제 아이 완료 자료는 확인되지 않았다.
+- i3-l11-u4-day-3 활동 1은 첫 소리 교체, i3-l11-u6-day-4 활동 2는 이후 복습이다. 본 수업 k/s와 놀이 r/s 및 각 이력을 구별한다. 끝 e 세 쌍과 ar은 계속 보류한다.
+
+### M6와 동작 시험
+
+- node scripts/play-world-b/blend/app-check.mjs --recording으로 A·앱 양쪽 실제 /kids/media/letter-island/words/ring.wav(§41 SHA) 일치 후 Chrome에서 B의 실제 listen을 실행했다. 완청 2회, 재생 중 중단 1회, 해시 불일치 시 재생 전 거부 1회. 미디어 요소 진단이며 실제 아이 청취가 아니다. /kids/media/phonics-island/words/sing.wav와 대응 swap이 없어 voice-g1/word/sing.wav를 대신 쓰지 않았다.
+- Meaning의 선택 속성 onPlayback과 onPresentation은 performance.now() 기준이다. 앱에서 같은 창 시작값을 빼고 A의 질문·선택 재생과 B의 결과를 중복 없이 합친다. measure.mjs의 compareWindow는 같은 수업·활동·판, condition의 device·material·responseMs 일치, 전경 300000ms와 실제 검증된 음원별 src·sha256이 필요하다. events는 완청·재청취·중단·실패를 구분하며 presentation은 겹친 구간을 합산한다. 초기 대기·재생·무음·연출 시간을 따로 낸다. 두 실제 경로의 완청 기록이 없어 M6는 미측정이다.
+- --stage에서 1180×820과 1024×768 움직임 줄이기, 수업별 모의 완료 신호와 모의 음원으로 이력 누락·미승인·평가 대기 시 요청 0, 시범 거절, 오답 동작 후 retry-mill, 실패·Esc·지연 응답, 첫 반응·두 오답·도움·끌기·키보드·종료, 재생 4회와 연출 4구간 분리 확인. 실제 A·앱 진입과 책 복귀는 미확인이다.
+- 반지 승강축·방석 접촉 여덟 시점, 다람쥐 입·눈·양팔·꼬리의 엇갈린 반응, try의 도약 준비와 손 뻗기, fail의 발사대·골대 충돌·바닥 반동을 구현했다. 발사대와 멈춘 공의 겹침을 고치고 궤적 1,001점과 정지 화면을 확인했다. 그래픽2 검토 요청은 §41 여섯 쌍과 output/play-world-b/blend/app-{1180,1024}-{ring,result,pair-try,pair-fail}.png 및 workshop.html이다. 독립 R41 판정과 아이의 의미 구별은 미확인이다.
+- intake.test.mjs 7건, pairs.test.mjs 새 궤적 1건, Vitest 이력·오디오 범위 11건 통과. 범위 tsc, 앱·도구 ESLint, ai-slop-scan, diff --check 통과. B의 DB 변경 0행, Storage 변경 0객체. 앱 인수·main 통합·실기기 확인 대기.
