@@ -108,7 +108,9 @@ describe('island 5 dev channel walk (exact release SQL, isolated PostgreSQL)', (
     }
     const review = await db.query<{ kind: string; pending: string; missing: number }>("SELECT review->>'kind' kind, review->>'independent_review' pending, (review->>'media_missing')::int missing FROM public.play_content_bundles WHERE id='sentence-island-release'")
     // 꾸러미 전체의 빠진 파일 = 섬 3 소리 + 섬 4 소리 · 그림 + 섬 5 소리(빌린 소리 포함) · 그림.
-    expect(review.rows[0]).toEqual({ kind: 'automated_checks', pending: 'pending', missing: island3Missing.audio.length + island4Missing.audio.length + island4Missing.picture.length + missingAssets.audio.length + missingAssets.borrowedAudio.length + missingAssets.picture.length })
+    // 출시 때 센 빠진 파일 수는 그대로 남고, 그 뒤 파일이 오면 지금 목록은 줄어든다(54차 — 섬 4·5·6 그림이 왔다). 그래서 지금 목록 이하인지만 본다.
+    expect(review.rows[0]).toMatchObject({ kind: 'automated_checks', pending: 'pending' })
+    expect(review.rows[0].missing).toBeGreaterThanOrEqual(island3Missing.audio.length + island4Missing.audio.length + island4Missing.picture.length + missingAssets.audio.length + missingAssets.borrowedAudio.length + missingAssets.picture.length)
   })
 
   it('30 island 5 units, five courses each with a book, unique quiz answers; every missing file is on the request list', () => {

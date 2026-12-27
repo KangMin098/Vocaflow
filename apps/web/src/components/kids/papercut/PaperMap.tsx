@@ -415,7 +415,7 @@ function Poke({ className, style, label, children, sound = 'paper-tick' }: { cla
 const standI = (i: number, extra?: CSSProperties): CSSProperties => ({ ...extra, ['--pc-stand-i' as string]: i })
 const atPt = (p: Pt, extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${p.x}%`, top: `${p.y}%` })
 
-export function PaperMap({ islands, units, courses, currentUnitId, completedUnitIds, openSeaBooks, play, startHref, onClose }: PaperMapProps) {
+export function PaperMap({ islands, units, courses, currentUnitId, completedUnitIds, openSeaBooks, openSeaOpen = false, onOpenSea, play, startHref, onClose }: PaperMapProps) {
   const nav = usePlayNav()
   const [inside, setInside] = useState<number | null>(null)
   const [peek, setPeek] = useState<number | null>(null)
@@ -627,7 +627,8 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         <GameSea
           paused={diving}
           islands={ISLAND_NAMES.map((name, index) => ({ name, ready: isReady(islands, index), here: index === here, peek: peek === index, peekN }))}
-          openSea={openSeaBooks > 0}
+          openSea={openSeaBooks > 0 || openSeaOpen}
+          {...(onOpenSea ? { onOpenSea: (el: HTMLElement) => { wobble(el, 'paper-swish'); onOpenSea() } } : {})}
           pipState={peek !== null ? 'shake' : 'idle'}
           // 배 출발 소리는 녹음 파일이 있는 swish — 합성 paper-swish 는 소리 마디를 그 자리에서 만들어 누른 프레임이 무거웠다(측정 ×4: 30ms)
           onSailStart={(index, el) => { wobble(el.querySelector('.pm-island-shape'), 'swish', true); warmSoon(index) }}
@@ -814,7 +815,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
   const wake: [number, number][] = [HOME_SHORE, ...SPOTS.slice(0, here + 1).map(([x, y]) => [x - 2, y + 13] as [number, number]), boatAt]
   return (
     <ArtOff><div ref={seaRef} className="pm-root pm-sea" data-map-view="sea" role="region" aria-label="바다 지도">
-      <div className="pm-spread" aria-hidden="true" data-open-sea={openSeaBooks > 0}>
+      <div className="pm-spread" aria-hidden="true" data-open-sea={openSeaBooks > 0 || openSeaOpen}>
         <SeaBands />
       </div>
       <div className="pc-layer pc-layer-far">

@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "airport",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "word": "bench",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "word": "block",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "word": "blow",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 5,
+   "word": "branch",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 6,
+   "word": "calendar",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 7,
+   "word": "cinema",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 8,
+   "word": "cottage",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 9,
+   "word": "dentist",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  }
+ ]
+}

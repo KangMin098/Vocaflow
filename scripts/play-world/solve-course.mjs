@@ -23,6 +23,8 @@ async function act(p, a, st) {
     case 'trace': { const r = await p.$('.kids-trace-pad'); if (!r) return; const f = await r.boundingBox(); await p.mouse.move(f.x+f.width*.4, f.y+f.height*.3); await p.mouse.down(); await p.mouse.move(f.x+f.width*.6, f.y+f.height*.7, {steps:6}); await p.mouse.up(); return }
     case 'letter-tiles': case 'write-picture': for (const l of a.target.word) { await want(`글자 ${l}`); await p.waitForTimeout(250) } return
     case 'read-match': for (const w of a.words) { await want(`${w.ko} 그림`); await p.waitForTimeout(350) } return
+    case 'sentence-build': case 'scene-order': { const many = a.kind === 'sentence-build' ? a.pieces : a.scenes; for (let i = 0; i < many.length; i++) { await p.evaluate(at => { const e = document.querySelectorAll('main.kids-course .kids-choices button.kids-answer')[at]; e?.click() }, a.shown.indexOf(i)); await p.waitForTimeout(300) } return }
+    case 'sentence-picture': { const alt = a.choices.find(c => c.image === a.answer)?.imageAlt; if (!(await want(alt))) await p.evaluate(at => document.querySelectorAll('main.kids-course button.kids-answer')[at]?.click(), a.choices.findIndex(c => c.image === a.answer)); return }
     case 'repeat': return // 다음 단추가 처음부터 있다
     default: // 글자 고르기: 이름에 정답 글자가 든 단추
       if (a.answer) await p.evaluate(ans => { const e = [...document.querySelectorAll('main.kids-course button.kids-answer, main.kids-course button.pc-standee')].find(b => !b.disabled && ((b.getAttribute('aria-label') ?? '') + ' ' + b.textContent).split(/[^A-Za-z]+/).includes(ans)); e?.click() }, a.answer)
@@ -40,10 +42,13 @@ for (const key of keys) {
     outcomes.push(...(data.match(/\bscene_(?:shown|late|art|wrong|story)\b/g) ?? []))
     return route.fulfill({ status: 204 })
   })
+  if (process.env.GAME) { const quiet = Buffer.concat([Buffer.from('524946462408000057415645666d74201000000001000100401f0000803e0000020010006461746100080000', 'hex'), Buffer.alloc(2048)]); await p.route(/\.(wav|mp3|m4a)(\?|$)/, r => r.fulfill({ status: 200, contentType: 'audio/wav', body: r.request().method() === 'HEAD' ? '' : quiet })) }
+  if (process.env.GAME) await p.route(/\/scenes\/.*\.webp/, r => r.fulfill({ status: 200, contentType: 'image/webp', path: 'apps/web/public/kids/media/word-island/contrast/dog-runs-back.webp' })) // stand-in: 아직 없는 장면 그림
   p.on('pageerror', e => errs.push(e.message.slice(0,160)))
-  let idx = 0, tries = 0, done = false, stuck = ''; const T = Date.now()
+  let idx = process.env.RESUME ? Math.max(0, c.activities.findIndex(a => a.kind === 'book')) : 0, tries = 0, done = false, stuck = ''; const T = Date.now()
   try {
-    await p.goto(`${BASE}/dev/play-day?unit=${unit}&day=${day}`, { waitUntil:'load', timeout:120000 }); await p.waitForSelector('main.kids-course', { timeout:60000 }); await p.waitForTimeout(1500)
+    await p.goto(`${BASE}/dev/play-day?unit=${unit}&day=${day}${process.env.RESUME ? '&resume=book' : ''}`, { waitUntil:'load', timeout:120000 }); await p.waitForSelector('main.kids-course', { timeout:60000 });
+    if (process.env.VOYAGE && day === '1') { await p.locator('[data-arrival][data-phase="on"]').waitFor({ timeout: 8000 }); outcomes.push('arrive'); await p.waitForTimeout(3700); await p.screenshot({ path: `${SHOTS}/${unit}-arrive.jpg`, type: 'jpeg', quality: 82 }); await p.locator('[data-arrival]').waitFor({ state: 'detached', timeout: 12000 }); if (process.env.ARRIVE_ONLY) { console.log(key, 'OK', outcomes.join(',')); await p.close(); continue } } await p.waitForTimeout(1500)
     while (idx <= last && Date.now() - T < 520000) {
       const kind = await p.evaluate(() => document.querySelector('main.kids-course')?.getAttribute('data-scene'))
       await p.evaluate(() => document.querySelector('button[aria-label="Skip Pip\'s demo"]')?.click())
@@ -75,8 +80,17 @@ for (const key of keys) {
     }
     // 마지막 뜻 장면 뒤의 활동과 장면이 없는 날도 실제 마침 화면까지 확인한다.
     if (idx > last && last >= 0) {
+      if (process.env.VOYAGE) for (const t = Date.now(); Date.now() - t < 40000;) {
+        const now = await p.evaluate(() => { const e = document.querySelector('[data-unit-end]'); if (!e) return document.querySelector('[data-papercut-screen="complete"], main.kids-complete') ? 'complete' : null; const v = e.querySelector('[data-passage][data-on]'), m = e.querySelector('[data-moment^="symbol"]'); return m && !e.querySelector('[aria-hidden="true"] [data-moment^="symbol"]') ? m.getAttribute('data-moment') : v ? `passage-${v.getAttribute('data-passage')}` : null })
+        if (now && outcomes.at(-1) !== now) { outcomes.push(now); if (now !== 'complete') { await p.waitForTimeout(now.startsWith('passage') ? 4100 : 2600); await p.screenshot({ path: `${SHOTS}/${unit}-${now}.jpg`, type: 'jpeg', quality: 82 }) } }
+        if (now === 'complete') break
+        await p.waitForTimeout(200)
+      }
       await p.locator('[data-papercut-screen="complete"], main.kids-complete').first().waitFor({ state: 'visible', timeout: 30_000 })
       done = true
+      // VOYAGE=1: 마침 화면 앞의 큰 순간(상징물 · 떠남 · 열린 바다)을 차례대로 적고 한 장씩 남긴다
+      // GAME=1 이면 마침 화면의 놀이 단추를 눌러 첫 화면까지 본다(아직 없는 녹음은 소리 없는 답으로 대신한다)
+      if (process.env.GAME) { const g = p.locator('[data-course-game]').first(); await g.waitFor({ state: 'visible', timeout: 20_000 }); await p.screenshot({ path: `${SHOTS}/finish-${unit}-${day}.jpg`, type: 'jpeg', quality: 80 }); await g.click(); await p.waitForTimeout(2500); await p.screenshot({ path: `${SHOTS}/game-${unit}-${day}.jpg`, type: 'jpeg', quality: 80 }); outcomes.push('game_open') }
     } else if (!stuck) stuck = last < 0 ? '빈 코스' : '시간 초과'
   } catch (e) { stuck = '실행 오류'; errs.push('X ' + e.message.slice(0,160)) }
   const bad = seen.filter(s => s.plan !== s.got); fs.appendFileSync(OUT, JSON.stringify({ key, sec: Math.round((Date.now()-T)/1000), done, stuck, errs, bad, outcomes, seen }) + '\n')

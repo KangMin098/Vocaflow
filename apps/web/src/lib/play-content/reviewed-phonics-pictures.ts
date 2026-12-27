@@ -18,13 +18,14 @@ import contextRepairs from './reviewed-phonics-pictures-r48.generated.json'
 import finalScenes from './reviewed-phonics-pictures-r50.generated.json'
 import companionArt from './reviewed-phonics-pictures-r56.generated.json'
 import bookScenes from './reviewed-phonics-pictures-r54.generated.json'
+import feltBlanks from './reviewed-phonics-pictures-r58.generated.json'
 import restrictionReuse from './reviewed-phonics-restriction-reuse.generated.json'
 
 export type DisplayPicture = { src: string; x: number; y: number; columns: number; rows: number }
 export type PictureCue = 'payment' | 'route' | 'distance' | 'voice'
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
-const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt] as readonly Binding[]
+const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt, ...feltBlanks] as readonly Binding[]
 const materialByWord = new Map(materials.map(row => [row.word, row]))
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 /** The binding the runtime uses for a word (later deliveries win) — for tests that check the shipped picture. */

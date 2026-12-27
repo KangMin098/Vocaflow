@@ -6,8 +6,9 @@ import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { buildMealScene, type MealAssets } from './meal-scene'
 import type { PictureRef } from '../picture'
-import type { MealWord, BeastSpec, BeastWord, RideSpec, RideWord, SnackWord, TuneWord, WearSpec, WearWord } from './parts'
+import type { MealWord, BeastSpec, BeastWord, PuppetSpec, RideSpec, RideWord, SnackWord, TuneWord, WearSpec, WearWord } from './parts'
 import { buildPlaceScene, type PlaceAssets } from './place-scene'
+import { buildPuppetScene } from './puppet-scene'
 import { buildTuneScene, buildWearScene, type TuneAssets, type WearAssets } from './play-scene'
 import { buildBeastScene, buildDoorScene, buildRideScene, buildSnackScene, type BeastAssets, type DoorAssets, type RideAssets, type SnackAssets } from './thing-scene'
 
@@ -47,6 +48,7 @@ export type SlotScene =
   | { template: 'wear'; assets: WearAssets; spec: WearSpec }
   | { template: 'snack'; assets: SnackAssets }
   | { template: 'place'; assets: PlaceAssets }
+  | { template: 'puppet'; assets: PlaceAssets; spec: PuppetSpec }
 export function SlotWordScene({ slot, word, picture, ...rest }: MomentCommon & { slot: SlotScene; word: string; picture: PictureRef }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => {
     switch (slot.template) {
@@ -54,6 +56,7 @@ export function SlotWordScene({ slot, word, picture, ...rest }: MomentCommon & {
       case 'beast': return buildBeastScene(ctx, io, { assets: slot.assets, word, picture, spec: slot.spec })
       case 'wear': return buildWearScene(ctx, io, { assets: slot.assets, word, picture, spec: slot.spec })
       case 'snack': return buildSnackScene(ctx, io, { assets: slot.assets, word, picture })
+      case 'puppet': return buildPuppetScene(ctx, io, { assets: slot.assets, word, picture, spec: slot.spec })
       case 'place': return buildPlaceScene(ctx, io, { assets: slot.assets, word, picture })
     }
   }, [slot, word, picture])

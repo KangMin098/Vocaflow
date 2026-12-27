@@ -23,3 +23,41 @@
 
 ## 받아서 오리는 법
 화면에 그림을 꽉 채워 위 반·아래 반·투명도(밝기로) 석 장을 찍어 `raw/<시트>-0 · -1 · -m.jpg` → `python3 cut_felt.py raw cells-felt.json scenes.txt <출력>`. 배경은 `wide.py`, 투명한 땅은 `home.py`. 내려받기가 되면 원본 PNG 를 바로 쓰는 편이 낫다.
+
+## D1 진행 기록 (2026-12-27 오후 · Claude)
+- 모델·설정: ChatGPT Astra 6.3 · 생각 가벼움(Light). 시트 한 장 약 5~8분(스스로 고쳐 다시 그림). 내려받기는 blob 앵커로 되고 .tmp 가 완전한 PNG 다(이름 바뀌기 전에도 복사 가능). 오리기는 `cut_png.py`(원본 알파) · 시트 재조립은 `rebuild_sheets.py`. opencv-python-headless 가 필요하다.
+- 1번 끝: 낱말 12 + 다시 그림 5 + f01 아홉 → 173/173 (`0d05f78f10`). 다른 모델(Opus) 판정 19/25 = 76%.
+- 3번 진행: 대조 장면 1묶음 9/37 (`3919305336`). 프롬프트는 `r58-contrast-prompts.json`(2~5묶음). 2묶음 생성 중이었다.
+- 탈락 6 (한 번 다시 그릴 것): villager(곰 → 수달로) · tasty(수달 전체, 팔 안 잘리게) · beak(부리가 크게 보이게) · little(코끼리 발이 칸 안에) · mat(바닥·문 빼고 매트만) · church(뾰족탑·작은 십자).
+- 섬 5·6 낱말·쪽·지도·조각은 아직 시작 못 했다. 섬 3 의 빠진 그림 70은 납작한 그림체 기준의 `words-isl3/r58-list.mjs`(커밋 안 함)를 만들었으나 기준이 펠트로 바뀌어 쓰지 않는다 — 펠트로 새로 만들어야 한다.
+
+### D1 진행 기록 2 (2026-12-27 저녁)
+- 섬 3: 61/61 그림(phonics-island/pics) 커밋. 판정(Opus) 51/61 통과 → 탈락 10 중 8 다시 그림 커밋, textbook·thank 는 마지막 시트 대기.
+- 섬 4 대조 장면 37/37 완료(contrast/). 낱말 탈락 6(villager·tasty·beak·little·mat·church)은 마지막 시트로 한 번 다시 그림.
+- 설정: ChatGPT 6.3 Astra Light · 장당 5~8분 · 섬 3 첫 시도 통과율 84%(51/61) — Light 로 낮춘 뒤에도 10%p 하락 없음.
+- 아직: 섬 5·6 낱말(유닛 목록 대기) · 섬 6 상징물 조각 30.
+- (18:25) 멈춘 까닭: 브라우저 확장 연결 끊김(두 번 재시도 실패) → Codex CLI 그림 생성으로 전환(`art-src/game/words-isl3/_codex-sheet.sh`, 생성 그림은 `$CODEX_HOME/generated_images`). 탈락 낱말 8 다시 그림 커밋. 섬 3 61/61 · 섬 4 낱말 173 · 대조 37/37 완료.
+
+### D1 기록 (2026-12-27 18:45) — 14:57 이후 묶음
+1. 만든 수: 섬 4 낱말 173/173(새 25 + 다시 6) · 대조 장면 37/37 · 섬 3 빈 칸 낱말 61 + 다시 10 = 61장 · 시트 PNG 원본 18장 보관.
+2. 장당 시간: ChatGPT 웹 시트 5~8분(자체 검수 재생성 포함) · Codex CLI 시트 약 1분.
+3. 첫 시도 통과율: 섬 4 새 낱말 19/25=76% · 섬 3 51/61=84% (다른 모델=Opus 1회).
+4. 커밋: 0d05f78f10 · 3919305336 · 4d15f4e5bf · c6bee76705 · fa27142b6d · 92eada9fb9 · 42ce8e9c80 · 31dc8c4c35 · 4cc6ded123 · 3a00d8298d · 80d01ff4bb · 9f9accf635 · d06a13fdfe · 7d69cdae23
+5. 도구: ChatGPT 웹 6.3 Astra Light(낮춘 뒤 통과율 하락 10%p 넘지 않음) · 확장 끊긴 뒤 Codex CLI 6.3 astra medium · 자르기 cut_png.py · 판정 Opus 서브에이전트.
+6. 다시 그림 후 판정: 섬 3·4 다시 그린 16장은 내 눈 확인만 — 다른 모델 재판정은 아직 없음.
+7. 낱말 그림 경로: 섬 3=papercut/phonics-island/pics · 섬 4=media/word-island/pics. 섬 3 은 검토 표 등록 전(요청 1번 진행 중).
+8. 남은 것: 섬 3 나머지 빈 칸(195−61) · 섬 6 낱말 · 섬 2 이야기 쪽 그림 · 섬 1 옛 쪽.
+9. 막힌 것: 없음(확장 끊김은 Codex 로 우회).
+10. 지시 18:40: 검토 표 등록은 register-reviewed 규칙(서로 다른 두 모델 판정 영수증)을 따른다.
+
+### D1 기록 (2026-12-27 19:20)
+1. 18:20 이후 시트: 섬 6 낱말 시트 12장 + 다시 그림 3장 + 섬 3 다시 그림 1장 = 16장 (Codex CLI) 을 만들어 커밋했다 — 게시판에 적지 않아 안 보였을 뿐.
+2. 섬 6 낱말 그림 106/106 완료(`media/story-island/pics/`) · 판정 Opus 96/106=91% 통과, 탈락 10 은 다시 그려 눈 확인.
+3. 섬 3: 62낱말 그림 · 검토 표 묶음 r58 = 60낱말(Opus+Sonnet 두 모델 통과) · believe·money 는 두 번째 탈락이라 PLAY_LATER.
+4. 커밋: eeef2bd366 · b671b99668 · 29ba570727 · 18dde62b3a · 95a41578dd · a095ce5684
+5. 도구: Codex CLI gpt-6.3-astra(`words-isl6/run-sheet.sh`) · 시트 1장 약 1분 · ChatGPT 웹은 확장 끊김으로 못 씀(재시도 실패 뒤 전환).
+6. 섬 6 은 106 전부 이 세션이 냈다 — D3 이 이을 나머지 없음.
+7. 섬 3 남은 빈 칸은 D3(words-isl3b) 몫 — 이 세션은 더 안 그림.
+8. 이제: 섬 2 유닛 맞춤 이야기 16편(first-picnic · everyday-review · animal-homes · garden-trip · outside-review · look-listen · night-day · snack-party · together-review · color-room · count-picnic · family-trip · animal-sounds · opposite-play · island-review · colors-race-01) 쪽 그림 — 첫 쪽 기준으로 인물·무대·빛을 맞춰 한 편씩.
+9. 그다음 섬 3 이야기 · 섬 1 옛 쪽.
+10. 막힌 것: 없음.

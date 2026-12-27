@@ -1,0 +1,31 @@
+/* apps/web/src/components/kids/papercut/motion/train/train.module.css */
+.game { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; background: #0b4f4e; }
+.stage { position: relative; width: min(100vw, 150dvh); aspect-ratio: 3 / 2; overflow: hidden; container-type: inline-size; background: url('/kids/papercut/rail/valley.webp') center / cover; box-shadow: 0 0 0 6px #ffe4a1, 0 18px 42px #0a302e80; }
+.stage button { cursor: pointer; touch-action: none; }
+.stage button:focus-visible { outline: 4px solid #102c4a; outline-offset: 4px; }
+.train { position: absolute; left: 75.2%; top: 38.4%; width: 23.4%; aspect-ratio: 1; }
+.engine { position: absolute; inset: 0; background: url('/kids/papercut/rail/engine.webp') 0 0 / 300% 200%; }
+.steam { position: absolute; left: 82%; top: 8%; }
+.steam i { position: absolute; width: 4cqw; aspect-ratio: 1.4; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e3eef2); opacity: 0; }
+.train[data-go], .car[data-go] { animation: leave 2.4s cubic-bezier(.6, 0, .9, .6) .35s forwards; }
+.train[data-go] .steam i { animation: puff 1s ease-out infinite; }
+.steam i:nth-child(2) { animation-delay: .3s !important; }
+.steam i:nth-child(3) { animation-delay: .6s !important; }
+.car { position: absolute; aspect-ratio: 420 / 330; padding: 0; border: 0; border-radius: 12%; transform: translate(-50%, -100%); background: url('/kids/papercut/train/cars.webp') 0 0 / 300% 200%; filter: drop-shadow(0 .4cqw .3cqw #2b1d1059); transition: left .42s cubic-bezier(.3, 1.2, .5, 1), top .42s cubic-bezier(.3, 1.2, .5, 1), width .42s; }
+.car span { position: absolute; left: 13%; right: 13%; top: 20%; height: 37%; display: grid; place-items: center; font: 700 2.7cqw/1 'Andika', sans-serif; color: #1d2f4a; }
+.car span[data-long] { font-size: 2.3cqw; }
+.car[data-wrong] { animation: shake .46s; }
+.car[data-hint] { filter: drop-shadow(0 0 .5cqw #fff3a8) drop-shadow(0 0 1.1cqw #ffd84d); }
+.car:disabled { cursor: default; }
+.stage button.go { position: absolute; left: 50%; top: 79%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .3em; padding: .3em 1em; font: 800 clamp(24px, 3.2cqw, 46px)/1.2 'Baloo 2', sans-serif; color: #123f47; background: #ffedc1; border: 4px solid #fff8df; border-radius: 999px; box-shadow: 0 6px #b96a36, 0 10px 14px #51281659; }
+.go svg { width: 1em; height: 1em; }
+.stage .listen { position: absolute; left: 41.1%; top: 4.4%; width: 15.6%; height: 11%; display: grid; place-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: #8a4b1d; }
+.listen svg { width: 4.6cqw; height: 4.6cqw; }
+.listen[data-busy] svg { animation: pulse .7s ease-in-out infinite alternate; }
+@keyframes leave { to { transform: translate(calc(-50% + 110cqw), -100%); } }
+.train[data-go] { animation-name: leaveEngine; }
+@keyframes leaveEngine { to { transform: translateX(110cqw); } }
+@keyframes puff { 0% { opacity: .95; transform: translate(-50%, 0) scale(.5); } 100% { opacity: 0; transform: translate(-190%, -190%) scale(1.7); } }
+@keyframes shake { 25% { transform: translate(-56%, -100%) rotate(-3deg); } 50% { transform: translate(-44%, -100%) rotate(3deg); } 75% { transform: translate(-53%, -100%); } }
+@keyframes pulse { to { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .car { transition: none; } .car[data-wrong], .listen[data-busy] svg { animation: none; } .train[data-go], .car[data-go] { animation: none; } .train[data-go] .steam i { animation: none; opacity: .9; } }

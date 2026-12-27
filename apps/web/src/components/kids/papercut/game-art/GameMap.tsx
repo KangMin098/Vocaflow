@@ -131,7 +131,7 @@ const PIP_SHEET = () => {
   return a ? { url: a.src, cols: 4, rows: 4, walk: [0, 1, 2, 3, 4, 5, 6, 7], anchor: [0.5, 0.94] as const, fig: 0.865 } : undefined
 }
 
-export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onBoat, onHome, onPoke, listening = false, paused = false }: {
+export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onBoat, onHome, onPoke, onOpenSea, listening = false, paused = false }: {
   islands: readonly SeaIsland[]
   /** 섬으로 당겨 들어가는 동안: 바다 물결 그리기를 멈춘다(섬 화면이 그 위에서 커지는 동안 프레임 예산을 섬에 준다) */
   paused?: boolean
@@ -144,6 +144,8 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
   onBoat: (el: HTMLElement) => void
   onHome: (el: HTMLElement) => void
   onPoke: (el: HTMLElement) => void
+  /** 열린 바다가 열렸을 때 누르면 — 없으면 흔들림만 */
+  onOpenSea?: (el: HTMLElement) => void
   /** 영어 소리가 나는 중 — 배경 움직임 절반 */
   listening?: boolean
 }) {
@@ -246,7 +248,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
           )
         })}
         <li className="gm-island-spot gm-open-sea" style={spotStyle(6)} data-open-sea={openSea}>
-          <button type="button" tabIndex={-1} className="pm-poke gm-island gm-poke pc-touch" aria-label={openSea ? '열린 바다' : '열린 바다 구름 속'} data-reacts="wobble" onClick={e => onPoke(e.currentTarget.firstElementChild as HTMLElement)}>
+          <button type="button" tabIndex={-1} className="pm-poke gm-island gm-poke pc-touch" aria-label={openSea ? '열린 바다' : '열린 바다 구름 속'} data-reacts="wobble" onClick={e => { const art = e.currentTarget.firstElementChild as HTMLElement; if (openSea && onOpenSea) onOpenSea(art); else onPoke(art) }}>
             <span className="gm-island-art" aria-hidden="true"><IslandLandmark island={6} raster="open" size={200} className="gm-open-sea-art" /></span>
             {!openSea && (
               <span className="pm-clouds gm-clouds" aria-hidden="true">

@@ -22,6 +22,7 @@ import contextRepairs from '../reviewed-phonics-pictures-r48.generated.json'
 import finalScenes from '../reviewed-phonics-pictures-r50.generated.json'
 import companionArt from '../reviewed-phonics-pictures-r56.generated.json'
 import bookScenes from '../reviewed-phonics-pictures-r54.generated.json'
+import feltBlanks from '../reviewed-phonics-pictures-r58.generated.json'
 import restrictionReuse from '../reviewed-phonics-restriction-reuse.generated.json'
 import { PaperBook } from '@/components/kids/papercut/PaperBook'
 import unavailable from '../word-book-audio-only.json'
@@ -30,8 +31,10 @@ import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const previous = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt]
-const all = previous.map(entry => {
+const previous = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt, ...feltBlanks]
+// 같은 낱말은 뒤에 온 묶음이 이긴다(런타임 byWord 와 같다 — r58 이 앞 묶음 낱말을 펠트 그림으로 바꾼다)
+const latest = [...new Map(previous.map(entry => [entry.word, entry] as const)).values()]
+const all = latest.map(entry => {
   const row = materials.find(m => m.word === entry.word)
   return row ? { ...entry, picture: { ...entry.picture, src: row.display } } : entry
 })
@@ -123,7 +126,7 @@ describe('reviewed phonics picture reuse', () => {
     const host = document.createElement('div'), root = createRoot(host)
     document.body.append(host)
     const heard: string[] = []
-    const spots = ['name', 'late'].map((key, index) => {
+    const spots = ['believe', 'late'].map((key, index) => {
       const entry = unavailable.find(row => row.word === key)!
       const word = authored(entry)
       return { x: 25 + index * 50, y: 50, active: false, word, onPress: () => heard.push(word.audio) }
@@ -134,10 +137,10 @@ describe('reviewed phonics picture reuse', () => {
         onBack={() => {}} onReadAloud={() => {}} next={null} status={null} />))
       const buttons = host.querySelectorAll<HTMLButtonElement>('.pb-spot')
       expect(buttons).toHaveLength(2)
-      expect(buttons[0].querySelector('.pb-audio-only')?.textContent).toBe('name')
+      expect(buttons[0].querySelector('.pb-audio-only')?.textContent).toBe('believe')
       expect(buttons[1].querySelector<HTMLElement>('.kids-word-picture')?.style.backgroundImage).toContain('late.webp')
       await act(async () => buttons.forEach(button => button.click()))
-      expect(heard).toEqual(['/authored/name.wav', '/authored/late.wav'])
+      expect(heard).toEqual(['/authored/believe.wav', '/authored/late.wav'])
     } finally { await act(async () => root.unmount()); host.remove() }
   })
   it('retains all existing image behavior when the binding is not accepted', () => {

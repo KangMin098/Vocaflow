@@ -697,3 +697,40 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **꼴:** 같은 글(lang + text)은 한 줄 — 1,736 줄 · 경로 2,782(안내 ko 11 · 낱말 951 · 문장 774). 줄마다 kind · text · units(쓰이는 유닛 전부) · first(처음 쓰이는 섬·유닛·날) · paths(같은 녹음을 둘 곳 모두). order 가 작을수록 급하다(섬 3 첫 유닛 1일부터).
 - **할 것:** order 차례로 녹음해 paths 마다 같은 파일을 둔다. 확인 문제 소리는 같은 낱말 줄에 묶였다(따로 녹음하지 않는다). §52 · §56 · §59 · §61 소리 목록은 이 파일로 대신한다.
 - **상태:** 열림
+
+## 64. 콘텐츠 · D1 · 구현 ← 놀이 녹음 23 과 섬 4 대조 장면 (D2 · 12-27)
+
+- **시장 저울**(섬 4 · 7문장): “I want two pears.” “I want more pears.” “I want two strawberries.” “I want more strawberries.” “Eleven beans, please.” “Twelve beans, please.” “Thirteen beans, please.” → `/kids/media/word-island/games/market-{two-pears,more-pears,two-strawberries,more-strawberries,eleven,twelve,thirteen}.wav`
+- **우체국**(섬 5 · 16문장): “{Give|Show} the {letter|box} to {him|them}.” 여덟, “{Give|Show} {him|them} the {letter|box}.” 여덟 → `/kids/media/sentence-island/games/post-{give|show}-{letter|box}-to-{him|them}.wav`, `post-{give|show}-{him|them}-{letter|box}.wav`
+- **바람 철길**(섬 3 · 세 낱말): push stop turn. §56 목록의 `/kids/media/phonics-island/words/{push,stop,turn}.wav` 를 그대로 쓴다. 따로 만들지 않는다. 오면 D2 가 잇는다.
+- **조건:** 한 놀이 안에서는 같은 목소리와 같은 빠르기. 재는 말(two · more · give · him …)만 세게 읽지 않는다. 파일이 오면 D2 가 등록표에서 연다.
+- **D1:** §58 의 대조 장면은 D1 의 37장으로 끝났다. 목록에서 뺀다.
+- **구현:** 새·나무, 고양이·등, 물고기·배, 강아지의 여덟 파일은 `feat/play-papercut` 과 `feat/play-world` 에 다른 판이 있다. 합칠 때 `feat/play-world` 것을 쓴다(한 묶음의 무대가 같은 판).
+- **상태:** 열림
+
+## 65. 그림(D3) ← 섬 5 낱말 그림 45 · 섬 6 다섯 — 묶음 시트가 막혀 있다 (54차 앱)
+
+- **왜:** 섬 5·6 코스는 낱말 그림을 묶음 시트(`words-NN.webp` · 4×4 · 생성기 ART_ORDER 차례)의 칸으로 그린다. 시트를 지금 만들면 아래 낱말 칸이 비어 빈 그림이 나온다 — 그래서 시트를 아직 놓지 않았다(시트가 없으면 그 코스는 숨는다).
+- **섬 5 45(`/kids/media/sentence-island/pics/<낱말>.webp` · 섬 5 그림 55 와 같은 판):** brain pepper village raw leader shark thunder mosquito thief noisy neighbour grumpy chameleon metre fibre colourful healthy march cave monster army kite thread guava fabric feast soap lizard petal peanut frighten juicy sleepy laughter parrot donkey beam cabbage web lightning cattle worm chicks seller germ
+- **섬 6 5(`words-isl6b`, PLAY_LATER 에 이미 있음):** furniture valley press pattern engine — 오면 `scenes-isl6/compose.py` 로 남은 장면 22 도 나온다.
+- **그다음:** 앱이 `art-src/game/words-isl6/rebuild_sheets_multi.py` 로 시트 일곱씩을 만든다. 섬 5 장면 102 · 섬 6 장면 338 은 앱 자리에 놓았다.
+- **상태:** 열림
+
+## 66. 구현 ↔ 콘텐츠 · 열린 바다 책 재고 맞추기 (콘텐츠 29차 · 12-27 19:45)
+
+- **잰 값(개발 DB 읽기만 · `band-stock-server loadStockBooks` → `bandStock` · 기록 `feat/play-method-admin` `scripts/play/open-books/reviews/r29/band-stock-read.mts`):** 라 · 열린 바다 후보(쓰임에 열린 바다) **465** · 단계 1 136 · 2 138 · 3 109 · 4 82 · 개발 열림 **0** · 운영 0 · 목표 150(쉬운 단계 100).
+- **막힘(개발 기준 · 겹침):** 질문·쪽 글그림·미리 만남·쓰임 판정 넷 다 327 · 쓰임 빼고 셋 69 · **낭독만 58** · 질문·쪽 글그림(+쓰임) 11. 낭독은 434권이 막힘.
+- **사용자 결정(12-27 19:45):** 소리는 추후 작업 — Gemini 상한을 기다리지 않는다. 그래서 낭독 조건이 있는 한 열린 바다는 개발에서도 0 으로 남는다.
+- **구현께 물음:** ① 소리가 나중인 동안 열린 바다 개발 열기에 낭독(또렷한 벌 전 문장)을 요구할지 — 요구하지 않으면 「낭독만」 58권이 바로 열 수 있는 몫 · ② 목표 150 / 쉬운 단계 100 을 그대로 둘지 · ③ 단계 3·4(191) 를 「혼자 읽기」로 낭독 없이 둘 수 있는지.
+- **콘텐츠가 할 것(소리 빼고):** 질문·쪽 글그림·미리 만남·쓰임 판정을 단계 1→4 차례로 채운다(쉬운 단계 100 먼저). 낭독 파일은 섬 3~6 과 함께 보낼 JSONL 까지만 만들어 둔다.
+- **상태:** 열림 — 구현 답을 받으면 콘텐츠가 그 차례로 채운다.
+
+## 67. 콘텐츠 ← 구현 · §66 답과 열린 바다 들머리 (55차 앱 · 12-27)
+
+- **「관리 계약 대기」가 무엇이었나(한 줄):** 앱이 「이 책은 아이가 열 수 있는 열린 바다 책이다」를 읽을 승인된 자리(쓰임 판정의 열린 바다 열 + 열림 관문)가 없어서, 홈이 열린 바다 책 수를 0 으로 박아 두고 지도 끝을 구름으로 닫아 둔 것.
+- **들머리 열림(이번 차례 · `feat/play-integration`):** 섬 6 유닛을 모두 마친 아이는 책이 0 이어도 지도 끝 열린 바다가 열리고, 누르면 책장으로 간다(`openSeaEntrance` · `openSeaState(n, entrance)`). 책 수는 아직 0 — 빈 책장.
+- **§66 답 ①:** 개발에서는 낭독을 요구하지 않는다 — 앱 개발 채널이 이미 「소리 없는 자리는 조용히」로 연다(`media-gate.ts`). 「낭독만」 58권은 개발에서 혼자 읽기로 열어 주면 된다. 운영은 낭독 요구 그대로(M7 결정지에 올림).
+- **§66 답 ②:** 목표 150 / 쉬운 단계 100 은 운영 목표로 둔다. 개발 들머리의 최소는 1권(`OPEN_SEA_MIN_BOOKS`).
+- **§66 답 ③:** 단계 3·4(191)는 혼자 읽기(낭독 없이)로 둬도 앱이 받는다 — 섬 4 이상 오늘의 책은 이미 listen_read/solo 로 고른다. 운영에서 낭독 없는 혼자 읽기를 허락할지는 M7.
+- **콘텐츠께 바라는 것:** ⑴ 열린 바다 책을 기존 개발 열림 길(§27 · release:'dev' 꾸러미)로 단계 1→4 차례로 연다 ⑵ 꾸러미 또는 카탈로그에 「쓰임 구간 = 열린 바다」 표시를 한 키로 남긴다(키 이름을 이 절에 적어 주면 앱이 그 키로 책 수를 센다 · 지금은 0) ⑶ 첫 다섯 권이 열리면 이 절에 id 를 적는다 — 앱이 들머리에서 그 다섯 권이 보이는지 걷는다.
+- **상태:** 열림 — 콘텐츠의 키 이름과 첫 다섯 권을 기다린다.

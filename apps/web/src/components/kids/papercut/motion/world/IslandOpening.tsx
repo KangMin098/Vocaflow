@@ -6,6 +6,7 @@ import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { flagsBefore } from './flag-spots'
 import { buildIslandScene, type FlagInput, type IslandAssets } from './island-scene'
+import { buildPassageScene, type PassageAssets, type PassageKind } from './passage-scene'
 
 export function IslandOpening({ assets, island, length = 'full', ...rest }: MomentCommon & { assets: IslandAssets; /** 열린 섬의 그림(map-island-N) */ island: string; length?: 'full' | 'short' }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildIslandScene(ctx, io, { assets, island }), [assets, island])
@@ -16,4 +17,9 @@ export function UnitFlag({ assets, island, flag, length = 'full', ...rest }: Mom
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildIslandScene(ctx, io, { assets, island, flag }), [assets, island, flag])
   const name = flagsBefore(flag.unitInLevel).levelEnds ? 'level-flags' : 'unit-flag'
   return <MomentShell name={name} build={build} first={length === 'short' ? `${name}-short` : name} captionTop={690} {...rest} />
+}
+/** 섬에서 섬으로: 떠남(leave) · 닿음(arrive) · 열린 바다(sea). from = 떠나는 섬의 그림, to = 다음 섬의 그림. 언제 어느 것을 트는지는 부모가 정한다 */
+export function IslandPassage({ assets, kind, from, to, berthed, length = 'full', ...rest }: MomentCommon & { assets: PassageAssets; kind: PassageKind; from?: string; to: string; berthed?: boolean; length?: 'full' | 'short' }) {
+  const build = useCallback((ctx: SceneContext, io: ShellIO) => buildPassageScene(ctx, io, { assets, kind, from, to, berthed }), [assets, berthed, from, kind, to])
+  return <MomentShell name={`passage-${kind}`} build={build} first={length === 'short' ? `${kind}-short` : kind} {...rest} />
 }
