@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/papercut/motion/blend-b/session.ts
-export type Word = 'ring' | 'sing'
+export type Word = keyof typeof spelling
 type AudioFile = { src: string; sha256: string }
-export type Lesson = { course: string; revision: string; activity: string; audio: Record<Word, AudioFile> }
+export type Lesson = { course: string; revision: string; activity: string; audio: Record<string, AudioFile> }
 export type Completion = {
   course: string
   revision: string
@@ -33,21 +33,63 @@ export type Response = {
   picked: Word
   right: boolean
 }
-const days = new Map([
-  ['i3-l11-u4-day-3', 1],
-  ['i3-l11-u6-day-4', 2],
-])
-const pair: Word[] = ['ring', 'sing']
-const other = (w: Word) => (w === 'ring' ? 'sing' : 'ring')
-const source = {
-  ring: '/kids/media/letter-island/words/ring.wav',
-  sing: '/kids/media/phonics-island/words/sing.wav',
+export const lessonPairs = {
+  'i3-l11-u4-day-3': ['ring', 'sing'],
+  'i3-l11-u6-day-4': ['ring', 'sing'],
+  'i3-l11-u1-day-3': ['ship', 'shop'],
+  'i3-l12-u1-day-3': ['pick', 'sick'],
+  'i3-l12-u3-day-3': ['try', 'dry'],
+  'i3-l14-u1-day-3': ['tail', 'fail'],
+  'i3-l14-u4-day-3': ['book', 'cook'],
+  'i3-l15-u1-day-3': ['park', 'dark'],
+} as const
+export const spelling = {
+  ring: ['r', 'i', 'ng'],
+  sing: ['s', 'i', 'ng'],
+  book: ['b', 'oo', 'k'],
+  cook: ['c', 'oo', 'k'],
+  ship: ['sh', 'i', 'p'],
+  shop: ['sh', 'o', 'p'],
+  pick: ['p', 'i', 'ck'],
+  sick: ['s', 'i', 'ck'],
+  try: ['t', 'r', 'y'],
+  dry: ['d', 'r', 'y'],
+  tail: ['t', 'ai', 'l'],
+  fail: ['f', 'ai', 'l'],
+  park: ['p', 'ar', 'k'],
+  dark: ['d', 'ar', 'k'],
+} as const
+export const descriptions: Record<Word, string> = {
+  ring: 'Jewellery',
+  sing: 'Animal at a microphone',
+  book: 'Turning pages',
+  cook: 'Stirring soup',
+  ship: 'Boat at sea',
+  shop: 'Fruit store',
+  pick: 'Choosing fruit',
+  sick: 'Feeling ill',
+  try: 'Attempting a jump',
+  dry: 'Clothes without water',
+  tail: 'Back of the animal',
+  fail: 'Missing the basket',
+  park: 'Trees and a swing',
+  dark: 'Lights out',
+}
+function words(course: string): readonly [Word, Word] {
+  return lessonPairs[course as keyof typeof lessonPairs]
+}
+export function courseClip(word: Word) {
+  if (word === 'book') return '/kids/media/curriculum/book.wav'
+  const island = ['ring', 'tail', 'park'].includes(word) ? 'letter' : 'phonics'
+  return '/kids/media/' + island + '-island/words/' + word + '.wav'
 }
 export type Source = Pick<Completion, 'course' | 'revision' | 'activity'>
 export function releasedLesson({ course, revision, activity }: Source, approved: readonly Lesson[]) {
-  const slot = days.get(course)
+  if (!Object.hasOwn(lessonPairs, course)) return null
+  const slot = course === 'i3-l11-u6-day-4' ? 2 : 1
   if (!slot || revision !== '1' || activity !== course + '-activity-' + slot) return null
   const rows = approved.filter((c) => c.course === course && c.revision === revision && c.activity === activity)
+  const pair = words(course)
   const lesson = rows[0]
   if (
     rows.length !== 1 ||
@@ -56,7 +98,8 @@ export function releasedLesson({ course, revision, activity }: Source, approved:
         /^\/kids\/media\/(?:[\w-]+\/)+[\w-]+\.wav$/.test(lesson.audio?.[w]?.src) &&
         /^[0-9a-f]{64}$/.test(lesson.audio[w].sha256)
     ) ||
-    lesson.audio.ring.sha256 === lesson.audio.sing.sha256
+    lesson.audio[pair[0]].sha256 === lesson.audio[pair[1]].sha256 ||
+    lesson.audio[pair[0]].src === lesson.audio[pair[1]].src
   )
     return null
   return lesson
@@ -74,14 +117,17 @@ export function receive(course: string, event: Completion, approved: readonly Le
     return null
   const lesson = releasedLesson(event, approved)
   if (!lesson) return null
+  const pair = words(course)
+  const at = pair[0] === 'ship' ? 1 : 0
+  const letter = (word: Word) => spelling[word][at]
   const a = event.attempt,
     ask = a?.ask,
-    word = ask?.say
+    word = pair.find((w) => w === ask?.say)
   if (
-    (word !== 'ring' && word !== 'sing') ||
-    ask.clip !== source[word] ||
-    ask.goal !== word[0] ||
-    ask.contrast !== other(word)[0] ||
+    !word ||
+    ask.clip !== courseClip(word) ||
+    ask.goal !== letter(word) ||
+    ask.contrast !== letter(pair[0] === word ? pair[1] : pair[0]) ||
     !Array.isArray(ask.tests) ||
     ask.tests.length !== 1 ||
     ask.tests[0] !== ask.goal ||
@@ -90,21 +136,21 @@ export function receive(course: string, event: Completion, approved: readonly Le
     typeof a.hinted !== 'boolean'
   )
     return null
-  const made = pair.find((w) => w[0] === a.picked)
+  const made = pair.find((w) => letter(w) === a.picked)
   if (
     !made ||
     event.selectedWord !== made ||
-    event.selectedClip !== source[made] ||
+    event.selectedClip !== courseClip(made) ||
     event.completed !== (made === word)
   )
     return null
-  return { lesson, made, retry: made !== word, priorHelp: !a.firstTry || a.hinted || event.replays > 0 }
+  return { pair, lesson, made, retry: made !== word, priorHelp: !a.firstTry || a.hinted || event.replays > 0 }
 }
 export type Entry = NonNullable<ReturnType<typeof receive>>
 type Phase = 'loading' | 'result' | 'prompt' | 'listening' | 'choose' | 'react' | 'retry' | 'done' | 'closed'
 export class MeaningSession {
   phase: Phase = 'loading'
-  choices: Word[] = [...pair]
+  choices: Word[]
   active: Word | null = null
   private goal: Word | null = null
   private count = 0
@@ -114,7 +160,9 @@ export class MeaningSession {
   constructor(
     readonly entry: Entry,
     private random: () => number = Math.random
-  ) {}
+  ) {
+    this.choices = [...entry.pair]
+  }
   get hint() {
     return this.phase === 'choose' && this.helped ? this.goal : null
   }
@@ -131,6 +179,7 @@ export class MeaningSession {
     }
   }
   private shuffle() {
+    const { pair } = this.entry
     this.choices = this.random() < 0.5 ? [...pair] : [...pair].reverse()
   }
   settle() {
@@ -140,7 +189,7 @@ export class MeaningSession {
         return 'retry-mill'
       }
       this.active = null
-      this.goal = this.random() < 0.5 ? 'ring' : 'sing'
+      this.goal = this.entry.pair[this.random() < 0.5 ? 0 : 1]
       this.shuffle()
       this.phase = 'prompt'
     } else if (this.phase === 'react') {

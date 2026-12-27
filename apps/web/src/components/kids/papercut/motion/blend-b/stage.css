@@ -25,6 +25,7 @@
   gap: 10px;
   cursor: pointer;
   touch-action: none;
+  -webkit-tap-highlight-color: transparent;
   user-select: none;
   min-width: 68px;
   min-height: 68px;

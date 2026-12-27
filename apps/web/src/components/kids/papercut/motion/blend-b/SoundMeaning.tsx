@@ -2,6 +2,9 @@
 'use client'
 import { useEffect, useRef, useState, useCallback, type PointerEvent } from 'react'
 import { Volume2, ArrowRight, X, Lightbulb, RotateCcw } from 'lucide-react'
+import { Kitchen } from './Kitchen'
+import { spelling, descriptions } from './session'
+import { Workshop } from './Workshop'
 import { Instrument } from './Instrument'
 import { accepted } from './release'
 import { listen } from './listen'
@@ -58,7 +61,8 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
     () => typeof window === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches
   )
   const [images, setImages] = useState(false)
-  const [rig, setRig] = useState(false)
+  const paperScene = entry.pair[0] !== 'ring'
+  const [rig, setRig] = useState(paperScene)
   const keyboard = useRef(false)
   const ended = useRef(false),
     playing = useRef<AbortController>()
@@ -139,7 +143,7 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
           if (game.settle() === 'retry-mill') leave('retry-mill')
           else update()
         },
-        reduced ? 450 : 1450
+        reduced ? 600 : paperScene ? 1900 : 1450
       )
       return () => clearTimeout(id)
     }
@@ -151,7 +155,7 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
     panel.current
       ?.querySelector<HTMLButtonElement>(phase === 'choose' ? '.bChoice' : '.bControl')
       ?.focus({ preventScroll: true })
-  }, [game, phase, images, rig, leave, reduced])
+  }, [game, phase, images, rig, leave, reduced, paperScene])
   async function hear() {
     if (drag.current) return
     const request = game.begin()
@@ -199,9 +203,9 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
           <Volume2 size={42} aria-label={phase === 'loading' ? 'Loading' : 'Listening'} />
         ) : game.active ? (
           <strong aria-live="polite">
-            <span>{game.active[0]}</span>
-            <span>i</span>
-            <span>ng</span>
+            {spelling[game.active].map((part) => (
+              <span key={part}>{part}</span>
+            ))}
           </strong>
         ) : (
           <button
@@ -219,7 +223,7 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
           <button
             type="button"
             key={word}
-            aria-label={word === 'sing' ? 'Animal at a microphone' : 'Jewellery'}
+            aria-label={descriptions[word]}
             disabled={!ready}
             className={
               'bChoice' + (game.hint === word ? ' bHelp' : '') + (single && game.active !== word ? ' bOff' : '')
@@ -257,15 +261,21 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
               if (!e.detail) choose(i)
             }}
           >
-            <Instrument
-              word={word}
-              active={game.active === word}
-              quiet={!game.active}
-              reduced={reduced}
-              atlas={art + 'friends/squirrel-atlas.webp'}
-              onReady={() => setRig(true)}
-              onError={() => leave('unavailable')}
-            />
+            {word === 'book' || word === 'cook' ? (
+              <Kitchen word={word} active={game.active === word} reduced={reduced} />
+            ) : word !== 'sing' && word !== 'ring' ? (
+              <Workshop word={word} active={game.active === word} reduced={reduced} />
+            ) : (
+              <Instrument
+                word={word}
+                active={game.active === word}
+                quiet={!game.active}
+                reduced={reduced}
+                atlas={art + 'friends/squirrel-atlas.webp'}
+                onReady={() => setRig(true)}
+                onError={() => leave('unavailable')}
+              />
+            )}
           </button>
         ))}
       </div>
