@@ -1,0 +1,92 @@
+{
+  "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+  "bundle_id": "e62cd349-880e-436f-9483-640fa0ab0930",
+  "revision": 2,
+  "elements_sha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "I see red, blue, and yellow.",
+      "sceneStart": 0,
+      "start": 0.5333333333333333,
+      "end": 5.080416666666666,
+      "sceneEnd": 5.533333333333333,
+      "sha256": "deeecf9b48b4022f9fc839e69bbbe2033a67379766c7b160b4f9d866406041e6",
+      "art": "443a29ab3b96c08257fbaddecee2155a7581308c976a21b8d9f6c85a5b086697",
+      "accent": 1.7433333333333332
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "I see green, orange, and pink.",
+      "sceneStart": 5.533333333333333,
+      "start": 6.066666666666666,
+      "end": 10.553875,
+      "sceneEnd": 11,
+      "sha256": "23bc3bad3889cbf757d9869ad372af5e0543b8c31958cb4067e4a635e4ac9dcd",
+      "art": "4ed494b1509abdeae6716e40eeb43b95f783eb99f3b34d416a67c07bf4b01c2d",
+      "accent": 7.226666666666667
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "I see brown, black, and white.",
+      "sceneStart": 11,
+      "start": 11.533333333333333,
+      "end": 15.875583333333333,
+      "sceneEnd": 16.333333333333332,
+      "sha256": "5896cda6c3243fe5fe3bafe93c2a2f6bb819a1616d5d7183a61af70411b54030",
+      "art": "c3fff5e197cfdaaa08da676e521e5427f9a5721445c88001465c86977defaeca",
+      "accent": 12.783333333333333
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "The sun is yellow.",
+      "sceneStart": 16.333333333333332,
+      "start": 16.866666666666667,
+      "end": 18.897916666666667,
+      "sceneEnd": 19.366666666666667,
+      "sha256": "7196b84ea8647a57f9877b077a40342d49768f816285d073788f2f6b7d6f4325",
+      "art": "7e4a6e40baabf6036b8a68b29069d2639eabbfb01c3a69f7d8f6a92159d745c1",
+      "accent": 18.246666666666666
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "My hat is green.",
+      "sceneStart": 19.366666666666667,
+      "start": 19.9,
+      "end": 22.23175,
+      "sceneEnd": 22.7,
+      "sha256": "0952f334e982a20d8dbdecc428024f8c745f95d902cbfb49cf93dc3900e83c43",
+      "art": "943097ad6e21113aaa3b5f0cdd0ea73393c025a8179c3be36d00a78caccf3947",
+      "accent": 21.58
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "My egg is white.",
+      "sceneStart": 22.7,
+      "start": 23.233333333333334,
+      "end": 26.10333333333333,
+      "sceneEnd": 26.566666666666666,
+      "sha256": "9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554",
+      "art": "865a45d5513e4b69c1c05e0be81c086bc88541037b2abe5d31575a04ffac6055",
+      "accent": 25.283333333333335
+    },
+    {
+      "page": 7,
+      "id": "p07s1",
+      "text": "And Pip is pink!",
+      "sceneStart": 26.566666666666666,
+      "start": 27.1,
+      "end": 29.55,
+      "sceneEnd": 30,
+      "sha256": "03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85",
+      "art": "a738428ff1fa558d46d7dea60336e6ff0514d890bd3a3091ad0bb55a173fa215",
+      "accent": 28.970000000000002
+    }
+  ]
+}

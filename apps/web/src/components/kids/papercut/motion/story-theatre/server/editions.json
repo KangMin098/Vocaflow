@@ -1,0 +1,190 @@
+[
+  {
+    "bookId": "8709cf4e-468e-4798-84bc-07c4f1a6661e",
+    "bundleId": "4a061fdd-a661-4df8-9ddd-281eac8ac584",
+    "revision": 2,
+    "elementsSha256": "48e6e93ec769375ef96c1c65fdad4b5686ca43cd8ce9e31c99f9bd0c1366548c",
+    "illustrations": [
+      2,
+      8,
+      12
+    ],
+    "printedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "keywords": [
+      [
+        "cow",
+        "grass"
+      ],
+      [
+        "elephant",
+        "sugarcane"
+      ],
+      [
+        "lion",
+        "meat"
+      ]
+    ],
+    "assembly": {
+      "scene": 0,
+      "line": 0,
+      "keyword": "cow",
+      "text": "This is Cow."
+    }
+  },
+  {
+    "bookId": "022d4269-e51f-41d3-a3f0-a69b397521ee",
+    "bundleId": "40855012-d29e-490c-a138-ef37ea30d302",
+    "revision": 1,
+    "elementsSha256": "6512c20a821a7ac2ddbeef4a1ce05284216b69675bf0a8b2765095aa06f2a60c",
+    "illustrations": [
+      3,
+      11,
+      18
+    ],
+    "printedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "keywords": [
+      [
+        "drove",
+        "animals"
+      ],
+      [
+        "eggs",
+        "vegetables"
+      ],
+      [
+        "hugged",
+        "goodbye"
+      ]
+    ],
+    "assembly": {
+      "scene": 0,
+      "line": 1,
+      "keyword": "animals",
+      "text": "They drove past wild animals."
+    }
+  },
+  {
+    "bookId": "e80f3e14-cf74-468b-b099-71b92a52f2e2",
+    "bundleId": "91668585-2e72-4675-8ca9-1363b986f6e7",
+    "revision": 2,
+    "elementsSha256": "200e993aba4a2999147b88fb84ba5707fc92249b5fc6bb61d1e2a45e81be807e",
+    "illustrations": [
+      1,
+      13,
+      17
+    ],
+    "printedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20
+    ],
+    "keywords": [
+      [
+        "mamma",
+        "sparrow",
+        "lunchbox"
+      ],
+      [
+        "headmaster",
+        "elephant",
+        "bench"
+      ],
+      [
+        "hurray",
+        "snake",
+        "sparrow"
+      ]
+    ],
+    "assembly": null
+  },
+  {
+    "bookId": "5ca10461-9486-4fc5-8c0d-209a5a0dbea4",
+    "bundleId": "63623a23-5a4c-4160-9062-8945c48d9e71",
+    "revision": 2,
+    "elementsSha256": "e2191621322664181e7b14dfc01512ee98ca88d872037aa2615974267523d59a",
+    "illustrations": [
+      2,
+      6,
+      10
+    ],
+    "printedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "keywords": [
+      [
+        "chicken"
+      ],
+      [
+        "cow"
+      ],
+      [
+        "gecko"
+      ]
+    ],
+    "assembly": {
+      "scene": 0,
+      "line": 1,
+      "keyword": "chicken",
+      "text": "This is the chicken's voice."
+    }
+  }
+]

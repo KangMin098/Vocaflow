@@ -1,0 +1,80 @@
+{
+  "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+  "bundle_id": "2e299f40-080c-4ed7-952f-747a3f737144",
+  "revision": 3,
+  "elements_sha256": "ea64278e6c4023162b3e160455212310906e9f0e5f5e88111232a2fba3c361ff",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "This is my arm.",
+      "sceneStart": 0,
+      "start": 0.9666666666666667,
+      "end": 2.966,
+      "sceneEnd": 3.7666666666666666,
+      "sha256": "f11556dee8afdb9b9cbfb41eefd2d7ff9e005f646f14a3e1961790308edc506e",
+      "art": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
+      "accent": 2.256666666666667
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "I see my arm and my hand.",
+      "sceneStart": 3.7666666666666666,
+      "start": 4.733333333333333,
+      "end": 8.589958333333334,
+      "sceneEnd": 9.4,
+      "sha256": "5ad862c9fb7430c393cd2ceedd44426b4e593e55944e52b7164a359aa9d500ac",
+      "art": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
+      "accent": 7.933333333333334
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "Up, up, my arm is up!",
+      "sceneStart": 9.4,
+      "start": 10.366666666666667,
+      "end": 13.704916666666668,
+      "sceneEnd": 14.5,
+      "sha256": "ec4bfc08f41f5a6d572e234c79e51fd5aa591eb0f72970d026f65c0aaa046808",
+      "art": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
+      "accent": 13.116666666666667
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "I see my arm and a cup.",
+      "sceneStart": 14.5,
+      "start": 15.466666666666667,
+      "end": 18.23925,
+      "sceneEnd": 19.033333333333335,
+      "sha256": "e3bbb5e954ec42b27cd75a22403a159c65cbdfb598b170d2f39f1a06a4138666",
+      "art": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
+      "accent": 17.616666666666667
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "I see my arm and a cake.",
+      "sceneStart": 19.033333333333335,
+      "start": 20,
+      "end": 22.90925,
+      "sceneEnd": 23.7,
+      "sha256": "eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218",
+      "art": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
+      "accent": 22.240000000000002
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "Here is my arm, and I am happy!",
+      "sceneStart": 23.7,
+      "start": 24.666666666666668,
+      "end": 29.196666666666665,
+      "sceneEnd": 30,
+      "sha256": "1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861",
+      "art": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
+      "accent": 28.526666666666667
+    }
+  ]
+}
