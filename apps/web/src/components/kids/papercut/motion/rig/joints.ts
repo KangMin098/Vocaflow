@@ -3,7 +3,7 @@
 import type { Container, Sprite } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 
-export type RigPart = { parent: string | null; joint: number[]; center: number[]; off: number[]; rot: number; z: number }
+export type RigPart = { parent: string | null; joint: number[]; center: number[]; off: number[]; rot: number; z: number; /** 그림의 너비 · 높이 배율(없으면 그대로) */ grow?: readonly [number, number] }
 export type RigData = { scale: number; ground: number; height: number; parts: Record<string, RigPart> }
 export type Joints = { root: Container; joint: Record<string, Container>; rest: Record<string, { x: number; y: number; z: number }>; reset: () => void }
 
@@ -16,7 +16,7 @@ export function buildJoints(PIXI: SceneContext['PIXI'], data: RigData, sprite: (
     // 몸통보다 뒤에 있는 것(꼬리·다리)은 몸 그림 뒤로
     const z = d.parent === 'body' || d.parent === 'head' ? d.z - data.parts[d.parent].z : 1
     me.position.set(x, y); me.zIndex = z; rest[n] = { x, y, z }; (d.parent ? joint[d.parent] : root).addChild(me)
-    const hold = new PIXI.Container(), s = sprite(n); s.scale.set(1 / data.scale); s.position.set(d.off[0], d.off[1]); hold.addChild(s); hold.position.set(d.center[0] - d.joint[0], d.center[1] - d.joint[1]); hold.rotation = (d.rot * Math.PI) / 180; hold.zIndex = 0
+    const hold = new PIXI.Container(), s = sprite(n); s.scale.set((d.grow?.[0] ?? 1) / data.scale, (d.grow?.[1] ?? 1) / data.scale); s.position.set(d.off[0], d.off[1]); hold.addChild(s); hold.position.set(d.center[0] - d.joint[0], d.center[1] - d.joint[1]); hold.rotation = (d.rot * Math.PI) / 180; hold.zIndex = 0
     me.addChild(hold)
   }
   return { root, joint, rest, reset() { for (const n of names) { const j = joint[n], r = rest[n]; j.position.set(r.x, r.y); j.rotation = 0; j.scale.set(1); j.visible = true; j.zIndex = r.z } root.position.set(0, 0); root.rotation = 0 } }

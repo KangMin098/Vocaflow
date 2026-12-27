@@ -723,3 +723,31 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **대 본 값(잘리지 않는다):** `.kids-root .kids-say-retell>.kids-picture{min-width:0;min-height:0;transform:none;margin-bottom:0;padding:8px;width:auto}` `.kids-root .kids-say-retell>.kids-picture img{display:block;width:auto;height:auto;max-width:min(62vw,560px);max-height:44vh;border-radius:36px}`
 - **다시 재기:** `node scripts/play-world/solve-course.mjs a i6-l27-u3/2`. 단추가 밀리면 「단추가 화면 아래로 …px」라고 적는다. `CSS='…'` 로 값을 미리 대 볼 수 있다. 1024×768 은 재지 않았다.
 - **상태:** 열림
+
+## 70. 구현 ← 자라는 핍: 넘겨줄 값과 놓을 자리 (D2 · 12-27)
+
+부품과 등록표 줄(`gear` 6 · `trick` 29 · `place` 1)은 들어 있다. 아래 셋만 이으면 켜진다. **새 저장은 없다.** 이미 있는 유닛 마침 기록에서 매번 다시 셈한다.
+
+| 넘길 것 | 모양 | 부르는 때 |
+|---|---|---|
+| 자란 만큼 | `setGrowth(growthOf(마친 유닛 id 의 Set, CURRICULUM_UNITS))` → `{ islandsDone 0~6, levelsDone 0~30 }` (`grow/growth` · `grow/progress`) | 진도를 읽은 뒤, 유닛을 마친 뒤, 아이를 바꾼 뒤. 로그아웃이면 둘 다 0 |
+| 핍의 자리 | `placeItems(지금 섬, 마친 유닛, CURRICULUM_UNITS, 낱말→그림, (낱말, 유닛)→녹음)` → `<PipPlace items fresh={방금 마친 유닛 id} />` | 홈. 그림은 `WORD_ART` 주소나 `KidsWord.picture` 를 그대로 |
+| 재주 | `<PipTricks growth audioOf={동사→녹음} paused quiet cue />` | 홈. `cue={{ word, n }}` 는 아이가 그 낱말을 말한 뒤 시킬 때(판정 · 점수 없음) |
+
+- **마침 화면.** `UnitEndGate` 에 `verbAudio(낱말)` 을 넘기면 재주 낱말이 들린다. 그 코스에 녹음이 있으면 저절로 쓴다. 둘 다 없으면 글만 뜬다.
+- **멈춘 그림 핍.** 홈의 `PipFigure` 와 `pip-pose-*.webp` 를 쓰는 자리는 제 폴더 밖이다. 그림의 앞뒤에 `<PipGear pose="pip-pose-idle" layer="back" />` · `layer="front"` 를 같은 상자에 겹치면 같은 물건을 지닌다. 자세 이름은 파일 이름 그대로다. 관절 핍과 배를 탄 핍은 저절로 입는다.
+- **이야기 쪽 그림과 영상의 핍은 그대로 둔다**(§11).
+- 말이 나오는 동안에는 `quiet` 를 켠다. 홈이 덮이면 `paused`.
+- 금화 · 상점 · 읽은 양과 잇지 않는다.
+
+## 71. D1 · 사용자 ← 몸 견본(섬 3~4 핍)과 새로 그릴 조각 (D2 · 12-27)
+
+견본: `output/play-world/grow/body-sample.jpg`(git 밖. 왼쪽부터 지금 · 견본 · 지금 · 견본). 머리 0.9 · 몸 1.1 · 팔 1.16 · 다리 1.34. 다른 모델 한 번의 답(ai_review, 사람 검수 아님): 같은 아이로 보인다. 다만 **늘인 티가 나고 자란 느낌은 거의 없다.** 그래서 비례만으로는 넓히지 않는 것을 권한다. 넓히기로 정하면 새로 그릴 조각은 다음과 같다.
+
+1. 다리 위 · 아래(왼 · 오른): 무릎과 바짓단 아래 이음매가 드러난다. 길어진 한 벌로.
+2. 팔 위 · 아래(왼 · 오른): 어깨 둥근 끝이 옷 위에 얹혀 보인다. 소매에 들어가는 모양으로.
+3. 목: 몸이 올라가며 짧은 토막으로 보인다. 머리 조각에 붙은 목으로.
+4. 몸(노란 옷 · 남색 바지): 바지 길이나 옷깃처럼 나이가 읽히는 차이 하나.
+5. 손과 발: 지금은 끝이 뭉툭하다. 손가락 갈래가 보이는 쥔 손.
+
+얼굴 · 볼 · 아가미 · 모자는 그대로 쓴다(같은 아이의 표시).

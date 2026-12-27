@@ -2,6 +2,8 @@
 // 움직임 등록표를 읽는 곳. 앱은 registry.json 의 한 줄 한 줄을 이 함수들로만 읽는다.
 // 새 낱말 장면 = 등록표 한 줄(틀 template · 낱말 word · 그림 picture · 몸짓 spec). 앱 코드는 고치지 않는다. 새 틀이나 새 놀이만 아래 PARTS 에 부품 파일을 한 줄 더한다.
 import data from './registry.json'
+import type { Keepsake } from './grow/growth'
+import type { TrickWord } from './grow/tricks'
 import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from './thing/parts'
 
 type Base = { id: string; part: string; /** 길이(ms). 아이가 끝내는 놀이는 null */ ms: number | null; island?: number; note?: string }
@@ -21,7 +23,11 @@ export type MeaningEntry = Base & {
 }
 export type GameEntry = Base & { kind: 'game'; /** 유닛 id 의 앞부분. 'sound' = 섬 1 */ units: string[]; /** 거짓이면 아직 아이에게 열지 않는다 */ open: boolean; offer?: string; why?: string }
 export type OtherEntry = Base & { kind: 'letters' | 'transition' | 'unit-end' | 'opening' | 'story'; scene?: string; place?: string; short?: number; level?: number }
-export type MotionEntry = MeaningEntry | GameEntry | OtherEntry
+/** 자라는 핍(grow): 섬마다 지닌 것 · 레벨마다 재주 · 핍의 자리 */
+export type GearEntry = Base & { kind: 'gear'; island: number; keepsake: Keepsake }
+export type TrickEntry = Base & { kind: 'trick'; level: number; word: TrickWord; /** 이 레벨에서 처음 생겼다 */ fresh: boolean }
+export type PlaceEntry = Base & { kind: 'place' }
+export type MotionEntry = MeaningEntry | GameEntry | OtherEntry | GearEntry | TrickEntry | PlaceEntry
 
 export const MOTIONS = data.entries as unknown as readonly MotionEntry[]
 const meanings = new Map(MOTIONS.flatMap(e => (e.kind === 'meaning' ? [[e.word, e] as const] : [])))
@@ -39,6 +45,7 @@ const PARTS: Readonly<Record<string, () => Promise<Record<string, unknown>>>> = 
   'thing/ThingMoment': () => import('./thing/ThingMoment'), 'letters/LetterMoment': () => import('./letters/LetterMoment'), 'stage/StageMoments': () => import('./stage/StageMoments'), 'castle/PaperMoment': () => import('./castle/PaperMoment'), 'symbol/SymbolMoment': () => import('./symbol/SymbolMoment'), 'world/IslandOpening': () => import('./world/IslandOpening'),
   'castle/GateBridge': () => import('./castle/GateBridge'), 'crane/CraneOrder': () => import('./crane/CraneOrder'), 'stamp/StampShop': () => import('./stamp/StampShop'), 'blend/SoundMill': () => import('./blend/SoundMill'), 'castle-room/CastleRoom': () => import('./castle-room/CastleRoom'),
   'market-scale/MarketScale': () => import('./market-scale/MarketScale'), 'post/ForestPost': () => import('./post/ForestPost'), 'train/SentenceTrainGame': () => import('./train/SentenceTrainGame'), 'shadow/ShadowPlay': () => import('./shadow/ShadowPlay'), 'rail/WindRail': () => import('./rail/WindRail'), 'room/RoomGame': () => import('./room/RoomGame'),
+  'grow/PipGear': () => import('./grow/PipGear'), 'grow/PipTricks': () => import('./grow/PipTricks'), 'grow/PipPlace': () => import('./grow/PipPlace'),
 }
 /** 등록표의 part('파일#이름')에 적힌 부품을 받는다 */
 export async function loadPart(part: string): Promise<unknown> {
