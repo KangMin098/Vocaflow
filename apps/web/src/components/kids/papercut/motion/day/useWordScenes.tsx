@@ -108,7 +108,10 @@ export const SCENE_LIMIT_MS = 12_000
 const SAY_LIMIT_MS = 4000
 const REST_MS = 500
 
-type Showing = { key: number; plan: PlannedScene; reduced: boolean; index: number }
+/** 데워진 뒤 이만큼 지나, 활동하는 동안 한가한 틈에 다음 장면을 세워 멈춰 둔다(앞 화면이 넘어가는 움직임과 겹치지 않게) */
+export const SCENE_BUILD_AFTER_MS = 900
+/** live = 거짓이면 보이지 않게 세워 둔 다음 장면 */
+type Showing = { key: number; plan: PlannedScene; reduced: boolean; index: number; live: boolean }
 /** 계획된 장면 하나의 결과. shown 말고는 건너뛴 까닭 */
 export type SceneOutcome = 'shown' | 'late' | 'art' | 'wrong' | 'story'
 export const SCENE_ACTION = { shown: 'scene_shown', late: 'scene_late', art: 'scene_art', wrong: 'scene_wrong', story: 'scene_story' } as const satisfies Record<SceneOutcome, string>
@@ -126,6 +129,7 @@ export type WordScenesHandle = {
 export function useWordScenes(course: KidsCourse, enabled: boolean, activityIndex: number, quiet = false): WordScenesHandle {
   const [art, setArt] = useState<Art | null>(null), [now, setNow] = useState<Showing | null>(null), [ready, setReady] = useState(false)
   const { play, stop } = useKidsAudio(SAY_LIMIT_MS)
+  const built = useRef(-1), tried = useRef(new Set<number>()), [hot, setHot] = useState<number | null>(null)
   const done = useRef<(() => void) | null>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), shown = useRef(false), key = useRef(0), failed = useRef(new Set<number>())
   useEffect(() => { if (!enabled) return; let live = true; void import('../../game-art/word-art.generated').then(m => { if (live) setArt(m.WORD_ART) }, () => undefined); return () => { live = false } }, [enabled])
   const plan = useMemo<ScenePlan>(() => (enabled && art ? planScenes(course, art) : new Map()), [art, course, enabled])
@@ -137,28 +141,41 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     let live = true
     const { code, images } = sceneAssets(next, art)
     if (code === 'letters') { const desk = deskFor(course); if ('friend' in desk) images.push(desk.friend.atlas) }
-    const heat = () => Promise.all([load[code](), import('pixi.js').then(PIXI => PIXI.Assets.load(images))]).then(() => { failed.current.delete(at); if (live) warm.current = at }, () => { failed.current.add(at) })
+    const heat = () => Promise.all([load[code](), import('pixi.js').then(PIXI => PIXI.Assets.load(images))]).then(() => { failed.current.delete(at); if (live) { warm.current = at; setHot(at) } }, () => { failed.current.add(at) })
     void heat()
     const again = setTimeout(() => void heat(), REWARM_MS)
     return () => { live = false; clearTimeout(again) }
   }, [activityIndex, at, art, course, plan, quiet])
+  // 그날의 뒤 장면도 이어서 받아 둔다(내려받기만 — 풀기와 세우기는 차례가 왔을 때)
+  useEffect(() => {
+    if (!art || quiet || hot === null) return
+    for (const [i, s] of plan) if (i > hot) { const { code, images } = sceneAssets(s, art); void load[code]().catch(() => undefined); for (const src of images) { const img = new Image(); img.src = src } }
+  }, [art, hot, plan, quiet])
+  // 다음 장면을 미리 세운다. 느린 기기에서 늦던 것은 그림이 아니라 무대 세우기였다(×4 느리게: 2초를 넘겨 건너뛰었다). 한 장면에 한 번만
+  useEffect(() => {
+    const next = hot === null || hot !== at ? undefined : plan.get(hot)
+    if (hot === null || !next || quiet || now || tried.current.has(hot)) return
+    const t = setTimeout(() => { tried.current.add(hot); setNow(n => n ?? { key: ++key.current, plan: next, reduced: reducedMotion(), index: hot, live: false }) }, SCENE_BUILD_AFTER_MS)
+    return () => clearTimeout(t)
+  }, [at, hot, now, plan, quiet])
   const note = useCallback((index: number, outcome: SceneOutcome) => {
     const kind = course.activities[index]?.kind
     if (kind) track({ name: 'kids_action', props: { action: SCENE_ACTION[outcome], activity: kind } })
   }, [course])
   const settle = useCallback(() => { timers.current.forEach(clearTimeout); timers.current = []; const f = done.current; done.current = null; f?.() }, [])
   useEffect(() => () => settle(), [settle])
-  const clear = useCallback(() => { stop(); setNow(null); setReady(false); shown.current = false }, [stop])
+  const clear = useCallback(() => { stop(); built.current = -1; setNow(null); setReady(false); shown.current = false }, [stop])
   const show = useCallback((index: number) => new Promise<void>(res => {
     const next = plan.get(index)
     if (!next || done.current) { res(); return }
     if (quiet) { note(index, 'story'); res(); return }
-    done.current = res; shown.current = false; setReady(false)
-    setNow({ key: ++key.current, plan: next, reduced: reducedMotion(), index })
+    done.current = res; shown.current = false; setReady(false); tried.current.add(index)
+    setNow(n => (n && n.index === index ? { ...n, live: true } : { key: ++key.current, plan: next, reduced: reducedMotion(), index, live: true }))
+    if (built.current === index) { note(index, 'shown'); shown.current = true; setReady(true) }
     const giveUp = () => { if (!shown.current) { note(index, failed.current.has(index) ? 'art' : 'late'); setNow(null); settle() } }
     timers.current.push(setTimeout(() => { if (shown.current) return; if (warm.current === index) timers.current.push(setTimeout(giveUp, SCENE_GRACE_MS)); else giveUp() }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
   }), [note, plan, quiet, settle])
-  const skip = useCallback((index: number) => { if (plan.has(index)) note(index, quiet ? 'story' : 'wrong') }, [note, plan, quiet])
+  const skip = useCallback((index: number) => { setNow(n => (n && !n.live && n.index === index ? null : n)); if (plan.has(index)) note(index, quiet ? 'story' : 'wrong') }, [note, plan, quiet])
   // 앱 틀 안의 fixed 는 화면이 아니라 그 틀에 붙을 수 있다(아이가 화면을 밀면 어긋난다). 보이는 화면에 맞춰 놓는다
   const frame = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
@@ -169,13 +186,16 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     return () => { window.removeEventListener('resize', fit); window.removeEventListener('scroll', fit, true) }
   }, [now])
   const p = now && art ? {
-    reduced: now.reduced, onReady: () => { if (!shown.current) note(now.index, 'shown'); shown.current = true; setReady(true) }, onEnd: () => { timers.current.push(setTimeout(settle, REST_MS)) },
+    reduced: now.reduced, hold: !now.live,
+    onReady: () => { built.current = now.index; if (!now.live) return; if (!shown.current) note(now.index, 'shown'); shown.current = true; setReady(true) },
+    // 미리 세우다 못 그렸으면 조용히 걷는다. 차례가 오면 처음부터 다시 한다
+    onEnd: () => { if (now.live) timers.current.push(setTimeout(settle, REST_MS)); else { built.current = -1; setNow(null) } },
     line: { text: now.plan.word, play: () => new Promise<void>(r => { setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }) }) },
   } : null
   const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(art ?? {}) }), [art])
   const slot = useMemo(() => (s?.scene === 'slot' ? slotScene(s) : null), [s])
   const layer = enabled && now && s && p ? (
-    <div ref={frame} data-word-scene={s.scene} data-word={s.word} data-ready={ready ? '' : undefined} style={{ position: 'fixed', left: 0, top: 0, width: '100%', height: '100%', zIndex: 55, opacity: ready ? 1 : 0, transition: now.reduced ? 'none' : 'opacity .2s', pointerEvents: ready ? 'auto' : 'none' }}>
+    <div ref={frame} data-word-scene={now.live ? s.scene : undefined} data-word-next={now.live ? undefined : s.word} data-word={s.word} data-ready={ready ? '' : undefined} aria-hidden={now.live ? undefined : true} style={{ visibility: now.live ? undefined : 'hidden', position: 'fixed', left: 0, top: 0, width: '100%', height: '100%', zIndex: 55, opacity: ready ? 1 : 0, transition: now.reduced ? 'none' : 'opacity .2s', pointerEvents: ready ? 'auto' : 'none' }}>
       {/* .kids-course > div 를 가운데 모음 격자로 바꾸는 앱 규칙(play-screens.css)이 있어, 안쪽 틀을 자리로 못 박는다 — 안 그러면 장면 크기가 0 이 된다 */}
       <div style={{ position: 'absolute', inset: 0 }}>
       {s.scene === 'weather' && (s.word === 'rain' || s.word === 'snow' || s.word === 'wind' ? <WeatherWord key={now.key} assets={WEATHER} word={s.word} {...p} /> : <WeatherWord key={now.key} assets={WEATHER} word={s.word} picture={a[s.word]} {...p} />)}
