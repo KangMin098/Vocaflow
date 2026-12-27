@@ -22,11 +22,6 @@ async function executeExact(name:string,sql:string) {
 }
 async function child() { const id=`${String(serial++).padStart(8,'0')}-0000-4000-8000-000000000000`;await db.query('INSERT INTO public.kids_child_profiles(id,guardian_id) VALUES($1,$2)',[id,guardian]);return id }
 const correctAnswers=(unit:number)=>manifest.quizzes[unit].questions.map(question=>({questionId:question.id,choiceWord:question.answer}))
-async function writeCourse(id:string,ordinal:number,index:number) {
- const course=manifest.courses[ordinal],activity=course.activities[index-1]
- const response={activityId:activity.id,kind:activity.kind,firstResponse:null,assisted:false,correct:null}
- return db.query('SELECT public.play_curriculum_write($1,$2,$3,$4,$5,$6,NULL,$7::jsonb,NULL)',[guardian,id,'course',ordinal,course.revision,index,JSON.stringify(response)])
-}
 async function priorCourses(id:string,count:number) {
  for(let ordinal=0;ordinal<count;ordinal++) {
   const course=manifest.courses[ordinal]

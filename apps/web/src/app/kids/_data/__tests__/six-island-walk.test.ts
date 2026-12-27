@@ -16,7 +16,7 @@ import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } 
 import { pictureWalkOffer, pictureWalkShelf } from '@/lib/play-content/picture-walk'
 import { bundleRelease } from '@/lib/play-factory/release-marker'
 import { bookPickIsland, stageOf, STAGE_INFO } from '@/lib/play-content/stages'
-import { projectCurriculum, kstDate, type CurriculumProgress, type CurriculumQuizReceipt } from '../curriculum'
+import { projectCurriculum, type CurriculumProgress, type CurriculumQuizReceipt } from '../curriculum'
 import { receiptEvidence, reviewDailyLimit, reviewWords, type WordEvidence } from '../word-memory'
 import { stairOfCourse } from '../receipt-response'
 import { currentStage } from '../day-plan-server'
