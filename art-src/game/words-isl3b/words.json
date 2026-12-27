@@ -1,0 +1,805 @@
+{
+ "folder": "art-src/game/words-isl3b/pics",
+ "count": 133,
+ "note": "D1 review table not touched; word·file·sha only",
+ "words": [
+  {
+   "word": "afraid",
+   "file": "art-src/game/words-isl3b/pics/afraid.webp",
+   "sha256": "ed4a120754d78ac8608dd58af6aba342ada8a5b449e5253981579f3ae65a7fcc",
+   "size": "480x480"
+  },
+  {
+   "word": "afternoon",
+   "file": "art-src/game/words-isl3b/pics/afternoon.webp",
+   "sha256": "1031ec0b6828f4f74ec342fce7bbe55120fee7427a4c3cbf1136d6d4a1a83680",
+   "size": "480x480"
+  },
+  {
+   "word": "age",
+   "file": "art-src/game/words-isl3b/pics/age.webp",
+   "sha256": "bdf9c03bf579e405b6144e0c9529ed45f1f383c4e66c7e1bfd98357f5396486a",
+   "size": "480x480"
+  },
+  {
+   "word": "arrive",
+   "file": "art-src/game/words-isl3b/pics/arrive.webp",
+   "sha256": "2fa92fb5eb3c835818e068dffd6ea94f4648212c65b9a57090384fde2d174231",
+   "size": "480x480"
+  },
+  {
+   "word": "autumn",
+   "file": "art-src/game/words-isl3b/pics/autumn.webp",
+   "sha256": "84cac445309cc4fa309e4ad70339b7d2cb3ab16e837c0e1f149cde3fd0bb6e02",
+   "size": "480x480"
+  },
+  {
+   "word": "baseball",
+   "file": "art-src/game/words-isl3b/pics/baseball.webp",
+   "sha256": "d716370f170a12655f65980e4ceb8e4957bddb6de58bee535f68eed2a8a4f014",
+   "size": "480x480"
+  },
+  {
+   "word": "birth",
+   "file": "art-src/game/words-isl3b/pics/birth.webp",
+   "sha256": "af467f1253b76249b49b57aa06076ca05a7c784d8c07471667cf17e285fd379d",
+   "size": "480x480"
+  },
+  {
+   "word": "board",
+   "file": "art-src/game/words-isl3b/pics/board.webp",
+   "sha256": "ac5061b6adec0ca62805a48b29bd8aa94b6c1ee6277076ef4f78040f0dbb14aa",
+   "size": "480x480"
+  },
+  {
+   "word": "borrow",
+   "file": "art-src/game/words-isl3b/pics/borrow.webp",
+   "sha256": "4d478aeb4ef706565d17f50cca98ae4dbf9f92c61fcbfbe57ec86bdfd1a3a216",
+   "size": "480x480"
+  },
+  {
+   "word": "busy",
+   "file": "art-src/game/words-isl3b/pics/busy.webp",
+   "sha256": "d5eff5e19d98a53c5494f22f9a7fce5af5c3f6808df84eab4215cd2e40847dbc",
+   "size": "480x480"
+  },
+  {
+   "word": "buy",
+   "file": "art-src/game/words-isl3b/pics/buy.webp",
+   "sha256": "804078ca9eea35ada8ecded25bcc73b54f97041b5818097453a0a2003ff07438",
+   "size": "480x480"
+  },
+  {
+   "word": "call",
+   "file": "art-src/game/words-isl3b/pics/call.webp",
+   "sha256": "432ed6306c862c28285df404fd304ce7f94032f001dcf003feb306a138c8fc46",
+   "size": "480x480"
+  },
+  {
+   "word": "chance",
+   "file": "art-src/game/words-isl3b/pics/chance.webp",
+   "sha256": "32a49082adbdf46dfabfe407e02d269243480b6726c33a1c7a9d4dafad34f5af",
+   "size": "480x480"
+  },
+  {
+   "word": "change",
+   "file": "art-src/game/words-isl3b/pics/change.webp",
+   "sha256": "b0be136f3172b332d47100847362167f9dfaa16648754beae0c480e590df82c4",
+   "size": "480x480"
+  },
+  {
+   "word": "cheap",
+   "file": "art-src/game/words-isl3b/pics/cheap.webp",
+   "sha256": "d6d2c9ea4ddda301a6c79c0b98d34c342359121c98626aef256779c81a84f623",
+   "size": "480x480"
+  },
+  {
+   "word": "check",
+   "file": "art-src/game/words-isl3b/pics/check.webp",
+   "sha256": "22d8a808887096a3e15a7ca3229bbdb22c53a076803b2040d9b6a8f2bec60191",
+   "size": "480x480"
+  },
+  {
+   "word": "cheese",
+   "file": "art-src/game/words-isl3b/pics/cheese.webp",
+   "sha256": "a78df0f1fcac42c7598d73196161983191f4b958bd97b7ad5d450540f3e419b1",
+   "size": "480x480"
+  },
+  {
+   "word": "chicken",
+   "file": "art-src/game/words-isl3b/pics/chicken.webp",
+   "sha256": "326d3e00348a3c5131c2b9eef013158525e392d8eff42fdc286b8572ba7b83a8",
+   "size": "480x480"
+  },
+  {
+   "word": "chocolate",
+   "file": "art-src/game/words-isl3b/pics/chocolate.webp",
+   "sha256": "c6f916cd9223a834603b54128130d8b27b236f2138e4c87b0725b67912202652",
+   "size": "480x480"
+  },
+  {
+   "word": "city",
+   "file": "art-src/game/words-isl3b/pics/city.webp",
+   "sha256": "5f401132c13cf817a00db6fbcf256e6c32506fd8170a978644523c4a3eea2c1f",
+   "size": "480x480"
+  },
+  {
+   "word": "class",
+   "file": "art-src/game/words-isl3b/pics/class.webp",
+   "sha256": "a302f5639ae403165fce85b7b2afef54d7636e6d7f3bed2c679c49baff3ab20f",
+   "size": "480x480"
+  },
+  {
+   "word": "clever",
+   "file": "art-src/game/words-isl3b/pics/clever.webp",
+   "sha256": "14db715e5f461fe026f2a765df737cc24be8e532ee5dfc702cf69935ad656b17",
+   "size": "480x480"
+  },
+  {
+   "word": "climb",
+   "file": "art-src/game/words-isl3b/pics/climb.webp",
+   "sha256": "188f97a175f5da1b3ebe9d2a80f1644e17f20006da6584d870a933af7c4df474",
+   "size": "480x480"
+  },
+  {
+   "word": "close",
+   "file": "art-src/game/words-isl3b/pics/close.webp",
+   "sha256": "e47cfcf23e6077ffe0cf2ca578799fc000f81fce5c97201a19558268f50bda4c",
+   "size": "480x480"
+  },
+  {
+   "word": "clothes",
+   "file": "art-src/game/words-isl3b/pics/clothes.webp",
+   "sha256": "fed6e3cb8e54532dbf6b98c06b77529903d1af4a9d138c66aa287ba3120726f5",
+   "size": "480x480"
+  },
+  {
+   "word": "collect",
+   "file": "art-src/game/words-isl3b/pics/collect.webp",
+   "sha256": "7323eb5f3004e3c13006ed139d5364c29ed02562cd1d6db38bf52b122a523798",
+   "size": "480x480"
+  },
+  {
+   "word": "college",
+   "file": "art-src/game/words-isl3b/pics/college.webp",
+   "sha256": "91f51272c364a55ce68a33380abf3ed244b21d0fa5ad9bb20802a1077d421684",
+   "size": "480x480"
+  },
+  {
+   "word": "come",
+   "file": "art-src/game/words-isl3b/pics/come.webp",
+   "sha256": "184c371c0db2320ee583701805d56ae07b020a664628cf953fe7e938798e9ff6",
+   "size": "480x480"
+  },
+  {
+   "word": "company",
+   "file": "art-src/game/words-isl3b/pics/company.webp",
+   "sha256": "d217712c92926441fc95da537fe0520c70d212988256ff9d5e148139a5d4a396",
+   "size": "480x480"
+  },
+  {
+   "word": "compute",
+   "file": "art-src/game/words-isl3b/pics/compute.webp",
+   "sha256": "075573edb1032fc514b9fc8aca185bf7e517277e1afe279d7b5e2d11630ef35b",
+   "size": "480x480"
+  },
+  {
+   "word": "congratulate",
+   "file": "art-src/game/words-isl3b/pics/congratulate.webp",
+   "sha256": "dc53683814509c845b6928a6d5a7a0e10eee649f325b83aaf6b1802b8e8cf5eb",
+   "size": "480x480"
+  },
+  {
+   "word": "cool",
+   "file": "art-src/game/words-isl3b/pics/cool.webp",
+   "sha256": "6a19e6f9691cd5688135825da905adb08e3982f68b2acb642779d308203040c3",
+   "size": "480x480"
+  },
+  {
+   "word": "cover",
+   "file": "art-src/game/words-isl3b/pics/cover.webp",
+   "sha256": "2a540709f016fb0ad373f8c1cd1baef46e3eb0048e49ddf0f60757d37c506b99",
+   "size": "480x480"
+  },
+  {
+   "word": "cry",
+   "file": "art-src/game/words-isl3b/pics/cry.webp",
+   "sha256": "198df8454fa1a7098888d12d03f2d588553b60ec2462234159ff42bfd35a5fae",
+   "size": "480x480"
+  },
+  {
+   "word": "customer",
+   "file": "art-src/game/words-isl3b/pics/customer.webp",
+   "sha256": "133f1e5e5a9697e6d29537ed546e21b99330c4318af32888310891b44b223f9e",
+   "size": "480x480"
+  },
+  {
+   "word": "dark",
+   "file": "art-src/game/words-isl3b/pics/dark.webp",
+   "sha256": "1d14e7e1b4d743d098641293990b584dd629cb0de4fa05eb44ffaf7e7da90d90",
+   "size": "480x480"
+  },
+  {
+   "word": "day",
+   "file": "art-src/game/words-isl3b/pics/day.webp",
+   "sha256": "da87622e06ec664b88b3e6115370804b6e3b79fe04ab2dbfc90d3e842889ec09",
+   "size": "480x480"
+  },
+  {
+   "word": "decide",
+   "file": "art-src/game/words-isl3b/pics/decide.webp",
+   "sha256": "3bccde183d71160f07fa8ebeef929685d5724c1c09fa1c73e0627a844e4c8e46",
+   "size": "480x480"
+  },
+  {
+   "word": "drive",
+   "file": "art-src/game/words-isl3b/pics/drive.webp",
+   "sha256": "4b31bdc976179eaf7ddbec827dafd93e3f9bdb85e7e06202903b5cce2d76c5be",
+   "size": "480x480"
+  },
+  {
+   "word": "earth",
+   "file": "art-src/game/words-isl3b/pics/earth.webp",
+   "sha256": "a9f3ed86544f5ee895bf56e906343eb238da5446100d7276b4a634a5ee3deb6c",
+   "size": "480x480"
+  },
+  {
+   "word": "evening",
+   "file": "art-src/game/words-isl3b/pics/evening.webp",
+   "sha256": "2f50590211b49c00b317ccaad505730e1a2c52b90a5fa828fe810c0be4c97555",
+   "size": "480x480"
+  },
+  {
+   "word": "fail",
+   "file": "art-src/game/words-isl3b/pics/fail.webp",
+   "sha256": "9e30b0a61972313df64632ac85aec197863c447ff293992ad033f519b5bd410f",
+   "size": "480x480"
+  },
+  {
+   "word": "fall",
+   "file": "art-src/game/words-isl3b/pics/fall.webp",
+   "sha256": "c453835263e96547420756866b9f760b363cab6fa8bfeadff4f272cb76507f30",
+   "size": "480x480"
+  },
+  {
+   "word": "far",
+   "file": "art-src/game/words-isl3b/pics/far.webp",
+   "sha256": "37fed963ff2881f0d71d7659dca7c9ee25deb803b1c1fd15d601012b422ffaeb",
+   "size": "480x480"
+  },
+  {
+   "word": "fast",
+   "file": "art-src/game/words-isl3b/pics/fast.webp",
+   "sha256": "bd29cd4c4300227b20707464e519c0bf20fa0d18a5cd5af08c257f6fa446b4f5",
+   "size": "480x480"
+  },
+  {
+   "word": "feel",
+   "file": "art-src/game/words-isl3b/pics/feel.webp",
+   "sha256": "847a87d88e7ce5fd8f84a43384db515073183fc69f30d33b01e99bf0ed3d31ad",
+   "size": "480x480"
+  },
+  {
+   "word": "find",
+   "file": "art-src/game/words-isl3b/pics/find.webp",
+   "sha256": "bffff71766d7fb6e072884c5337f4310ed0cb821b981582452b57cbf96f346a7",
+   "size": "480x480"
+  },
+  {
+   "word": "fine",
+   "file": "art-src/game/words-isl3b/pics/fine.webp",
+   "sha256": "cbb92341d01c2b7c770012ff68262795bebd5d35520a8d5a2015a3eacd820788",
+   "size": "480x480"
+  },
+  {
+   "word": "finish",
+   "file": "art-src/game/words-isl3b/pics/finish.webp",
+   "sha256": "b4c8f755af61da3ffa4494402b850f888b1e149c69841243c3b53b75fd5fda1f",
+   "size": "480x480"
+  },
+  {
+   "word": "flower",
+   "file": "art-src/game/words-isl3b/pics/flower.webp",
+   "sha256": "85f39ad434df87c6482c278671bce6322764c86b32e90858e65b2affb16b96c4",
+   "size": "480x480"
+  },
+  {
+   "word": "fly",
+   "file": "art-src/game/words-isl3b/pics/fly.webp",
+   "sha256": "663fd1a9fa3efdd665c29091df3c3015815232f9eb09d27ba6989922a5cfef47",
+   "size": "480x480"
+  },
+  {
+   "word": "forest",
+   "file": "art-src/game/words-isl3b/pics/forest.webp",
+   "sha256": "5c63b8a1fa228d9f4144d5434f1605a2b7e569cb6c1e6bd8af4436ef56b80ecf",
+   "size": "480x480"
+  },
+  {
+   "word": "free",
+   "file": "art-src/game/words-isl3b/pics/free.webp",
+   "sha256": "76d54d7bd19ccc954bbe1efb17520514dc6f283e98eaafb2a8b2752de90c8fa7",
+   "size": "480x480"
+  },
+  {
+   "word": "fresh",
+   "file": "art-src/game/words-isl3b/pics/fresh.webp",
+   "sha256": "ebd73a7784822728c74c432c8ff7ed58de756250654807da6b30882d8e24dce4",
+   "size": "480x480"
+  },
+  {
+   "word": "future",
+   "file": "art-src/game/words-isl3b/pics/future.webp",
+   "sha256": "3415f957e63a57fd9244722acfafb01dc053644ed84c124b6415eab204f538ec",
+   "size": "480x480"
+  },
+  {
+   "word": "go",
+   "file": "art-src/game/words-isl3b/pics/go.webp",
+   "sha256": "ece5e50e60b6b3317cb32e4c6aad70caa4135986198d14694a48b2fb68142842",
+   "size": "480x480"
+  },
+  {
+   "word": "good",
+   "file": "art-src/game/words-isl3b/pics/good.webp",
+   "sha256": "41d47d73759024d5bb636cf7eed6299d4d8002ff92b9962c67f2ce056ac8c70a",
+   "size": "480x480"
+  },
+  {
+   "word": "grandfather",
+   "file": "art-src/game/words-isl3b/pics/grandfather.webp",
+   "sha256": "8697bdf8c98ef873798d126063d67c6e1497f02b2b01e2636fc53d07f9536b9c",
+   "size": "480x480"
+  },
+  {
+   "word": "gray",
+   "file": "art-src/game/words-isl3b/pics/gray.webp",
+   "sha256": "69d34b66aa2a6c66710a33b89d69649ef6b673a66b0297b062e569cf98b60d87",
+   "size": "480x480"
+  },
+  {
+   "word": "hang",
+   "file": "art-src/game/words-isl3b/pics/hang.webp",
+   "sha256": "6853b6a765a7bf031f33969dda798b7b44f6f5ef3e5d88231055ecc577cd563f",
+   "size": "480x480"
+  },
+  {
+   "word": "hard",
+   "file": "art-src/game/words-isl3b/pics/hard.webp",
+   "sha256": "224745e5f62f6bffb71be4322a9c6fbeaad7b7d77294e6c4216390a139d4c158",
+   "size": "480x480"
+  },
+  {
+   "word": "hate",
+   "file": "art-src/game/words-isl3b/pics/hate.webp",
+   "sha256": "bb78b09d9753afd5acb5d6a796e0d69a07835c8a66ddcd8c8aecb0ad4fa7c730",
+   "size": "480x480"
+  },
+  {
+   "word": "history",
+   "file": "art-src/game/words-isl3b/pics/history.webp",
+   "sha256": "3006f683b4b4fc73c12b7a09f793563ee2c8009c31173eb97d6b36913bf8767d",
+   "size": "480x480"
+  },
+  {
+   "word": "hold",
+   "file": "art-src/game/words-isl3b/pics/hold.webp",
+   "sha256": "57288e11e605b86daef8813a5b82a073f067e34743c8143479a6f0bf10244b10",
+   "size": "480x480"
+  },
+  {
+   "word": "holiday",
+   "file": "art-src/game/words-isl3b/pics/holiday.webp",
+   "sha256": "1428dafd2432df5a06eb4499b09530ab85e346a87352ab42a574b2d420a8714c",
+   "size": "480x480"
+  },
+  {
+   "word": "honest",
+   "file": "art-src/game/words-isl3b/pics/honest.webp",
+   "sha256": "ac156bc0a595b4831118fa5ad424bae943ab0a90ff36648647cad752b56b2f90",
+   "size": "480x480"
+  },
+  {
+   "word": "hope",
+   "file": "art-src/game/words-isl3b/pics/hope.webp",
+   "sha256": "377ce090951c2043b653a48fbd33c6f18d44b6c8d530528810b0028c7e312ba1",
+   "size": "480x480"
+  },
+  {
+   "word": "hunt",
+   "file": "art-src/game/words-isl3b/pics/hunt.webp",
+   "sha256": "cb58867f54045d94ef98dd64bb361e92aed6c57742dd6ae0ccbbc86cc50347df",
+   "size": "480x480"
+  },
+  {
+   "word": "hurry",
+   "file": "art-src/game/words-isl3b/pics/hurry.webp",
+   "sha256": "0db71583e63a82219904430c8b937ebfe7be80a1ab379bcf4d8316bcb62aa27a",
+   "size": "480x480"
+  },
+  {
+   "word": "ice",
+   "file": "art-src/game/words-isl3b/pics/ice.webp",
+   "sha256": "1fc6b267a18ccb50efd4771929012dc821ff7de7c40c9e2a8618a320cfef39a0",
+   "size": "480x480"
+  },
+  {
+   "word": "introduce",
+   "file": "art-src/game/words-isl3b/pics/introduce.webp",
+   "sha256": "2b635df4a6a7e2b76d1f9ded315c70ad8c1b3f091fa9bc4c5b455aab165b3230",
+   "size": "480x480"
+  },
+  {
+   "word": "kind",
+   "file": "art-src/game/words-isl3b/pics/kind.webp",
+   "sha256": "9a710d32b215841df297bef11ec0c743d44acee2e7bb1923740cf3a059ef28f1",
+   "size": "480x480"
+  },
+  {
+   "word": "knife",
+   "file": "art-src/game/words-isl3b/pics/knife.webp",
+   "sha256": "c85aa58b0dffcbbdeb39637c7e57e9d61950f5228635d1bf523f68b737ed05d0",
+   "size": "480x480"
+  },
+  {
+   "word": "large",
+   "file": "art-src/game/words-isl3b/pics/large.webp",
+   "sha256": "3d41d40761a3fcc2a98d09b0212f2bdfe4c1c84c1da09dd6a06b9520be7744c9",
+   "size": "480x480"
+  },
+  {
+   "word": "late",
+   "file": "art-src/game/words-isl3b/pics/late.webp",
+   "sha256": "20c8d12176920446b18a8452e95833abfde65b9e7cdef238c9b23e4cebee2558",
+   "size": "480x480"
+  },
+  {
+   "word": "life",
+   "file": "art-src/game/words-isl3b/pics/life.webp",
+   "sha256": "cd08b50e49fc95984b09a15b2bf2b1a4faf53ea65921878d67f161424f47c5e5",
+   "size": "480x480"
+  },
+  {
+   "word": "like",
+   "file": "art-src/game/words-isl3b/pics/like.webp",
+   "sha256": "99d4e79f2ecf87fc8282452265a7b3c019fc25d1ff4a1753dd1b5a8fa076f164",
+   "size": "480x480"
+  },
+  {
+   "word": "long",
+   "file": "art-src/game/words-isl3b/pics/long.webp",
+   "sha256": "8183b3b11e9755757399177d87ecae06314aa866dfb095bc97dafb3ce942c8ee",
+   "size": "480x480"
+  },
+  {
+   "word": "look",
+   "file": "art-src/game/words-isl3b/pics/look.webp",
+   "sha256": "d42956329778c70d6f85c4bb98cdab0d5968ff46c46741c74cebc3c92ac74899",
+   "size": "480x480"
+  },
+  {
+   "word": "low",
+   "file": "art-src/game/words-isl3b/pics/low.webp",
+   "sha256": "7e6a888651f76c891f7124940e8d7fd4f373006281ef8d3936c6e61057cfd083",
+   "size": "480x480"
+  },
+  {
+   "word": "mathematics",
+   "file": "art-src/game/words-isl3b/pics/mathematics.webp",
+   "sha256": "ec31ef329030dddf654039ac2329e8b3df479cc233cbb85b1ec5419a348313e9",
+   "size": "480x480"
+  },
+  {
+   "word": "meet",
+   "file": "art-src/game/words-isl3b/pics/meet.webp",
+   "sha256": "267d0b13c6cc3daf7ea842284c6caad899227ed294b9c4996374fe0b15d1e4d1",
+   "size": "480x480"
+  },
+  {
+   "word": "morning",
+   "file": "art-src/game/words-isl3b/pics/morning.webp",
+   "sha256": "89c74da79cd545e04082f390a87ce1894b3015d787f1a09e1d22ab295fcf28d4",
+   "size": "480x480"
+  },
+  {
+   "word": "need",
+   "file": "art-src/game/words-isl3b/pics/need.webp",
+   "sha256": "affba8b4fe0e55e163dbba3d64d611462dfa51ee8a9aea328754c88cb1b125ae",
+   "size": "480x480"
+  },
+  {
+   "word": "new",
+   "file": "art-src/game/words-isl3b/pics/new.webp",
+   "sha256": "e1459bbc04a321a21a11a0d69968af21c89c6cd388d497d9a8aa1d2fa3a1c65d",
+   "size": "480x480"
+  },
+  {
+   "word": "nice",
+   "file": "art-src/game/words-isl3b/pics/nice.webp",
+   "sha256": "ba132dfedab891a4c9c2fd5f89db76e3351bb1fa168d18818cde2c26f638a90d",
+   "size": "480x480"
+  },
+  {
+   "word": "old",
+   "file": "art-src/game/words-isl3b/pics/old.webp",
+   "sha256": "29400521439637b7827f43287ea57e730c2035b5ca5ff2bb92a9ea39f0f64bbd",
+   "size": "480x480"
+  },
+  {
+   "word": "open",
+   "file": "art-src/game/words-isl3b/pics/open.webp",
+   "sha256": "5a21733b9744adec4ffa78516a9a32951512693e71ebab9f848bc66606b39919",
+   "size": "480x480"
+  },
+  {
+   "word": "place",
+   "file": "art-src/game/words-isl3b/pics/place.webp",
+   "sha256": "a9497616841ae6c132ff251b86526043dedfe06cf6c9ae27c37fe3785ca363ea",
+   "size": "480x480"
+  },
+  {
+   "word": "plan",
+   "file": "art-src/game/words-isl3b/pics/plan.webp",
+   "sha256": "559fac533f5b6fccdabe82f5430dc0191c6f3678b277fd355298fd66909c74c0",
+   "size": "480x480"
+  },
+  {
+   "word": "power",
+   "file": "art-src/game/words-isl3b/pics/power.webp",
+   "sha256": "0d4deefc47d9ce65672ce241bfdf09fbeca9d980c6bd441500b3e23c2435f2b7",
+   "size": "480x480"
+  },
+  {
+   "word": "print",
+   "file": "art-src/game/words-isl3b/pics/print.webp",
+   "sha256": "6231dbb0a5cd3f85c1cac6a1021c6ece13461d18508c883e56a326983a7272c9",
+   "size": "480x480"
+  },
+  {
+   "word": "push",
+   "file": "art-src/game/words-isl3b/pics/push.webp",
+   "sha256": "c62b593a75112717c4220a7543689457ee545efe78b39ad1f5dea8698fc9c540",
+   "size": "480x480"
+  },
+  {
+   "word": "ready",
+   "file": "art-src/game/words-isl3b/pics/ready.webp",
+   "sha256": "a7c511124581c5deaafd4fc6df418350959129f9db8759ac3b9940210e9db6c1",
+   "size": "480x480"
+  },
+  {
+   "word": "remember",
+   "file": "art-src/game/words-isl3b/pics/remember.webp",
+   "sha256": "c4afb9dc6b72fb5daa9f4512d624166332b8522a2b9e5d5b7700aa2e1ee3555f",
+   "size": "480x480"
+  },
+  {
+   "word": "return",
+   "file": "art-src/game/words-isl3b/pics/return.webp",
+   "sha256": "bbe91b65d28ceaf09afb40bb0e7c303f19bd3374a6c9333abaaddd1b54bf8678",
+   "size": "480x480"
+  },
+  {
+   "word": "safe",
+   "file": "art-src/game/words-isl3b/pics/safe.webp",
+   "sha256": "09640122ad649cb27a9cbc1b5961c33278b2fc331dd09c2394c006dc3272cde7",
+   "size": "480x480"
+  },
+  {
+   "word": "save",
+   "file": "art-src/game/words-isl3b/pics/save.webp",
+   "sha256": "5ddacebd03cdd676bfd90a5e890ceffb7613cc589b92dd188445083336d13f0c",
+   "size": "480x480"
+  },
+  {
+   "word": "say",
+   "file": "art-src/game/words-isl3b/pics/say.webp",
+   "sha256": "5ee136802f5d25a16642f78457dea64162a63f1b0e2e5937e2c27d6dee62ba4f",
+   "size": "480x480"
+  },
+  {
+   "word": "school",
+   "file": "art-src/game/words-isl3b/pics/school.webp",
+   "sha256": "64c114cfa1cc63e63a6f2e9f4aaf1101138fcb92d49fd85ddf09738f1e6c073d",
+   "size": "480x480"
+  },
+  {
+   "word": "see",
+   "file": "art-src/game/words-isl3b/pics/see.webp",
+   "sha256": "78b368f5098508d9eaae16a77ea8afc2226899fb43d71ba087543ec868c7ec3f",
+   "size": "480x480"
+  },
+  {
+   "word": "send",
+   "file": "art-src/game/words-isl3b/pics/send.webp",
+   "sha256": "58831b32718a960e71352743871085ecf92a3f71c8e7253c8a771e92039b19a3",
+   "size": "480x480"
+  },
+  {
+   "word": "shop",
+   "file": "art-src/game/words-isl3b/pics/shop.webp",
+   "sha256": "3d83fa6a4e3f2819b0116912fa96a753ebfe877001307d6a30502f1480be3dbf",
+   "size": "480x480"
+  },
+  {
+   "word": "show",
+   "file": "art-src/game/words-isl3b/pics/show.webp",
+   "sha256": "6d03f8ecea569e3df23ab0a33e949201bf80ef61325f7df88611b11274fc1068",
+   "size": "480x480"
+  },
+  {
+   "word": "shy",
+   "file": "art-src/game/words-isl3b/pics/shy.webp",
+   "sha256": "4d6cabe1f333856bb49e46c41107b7abf4352202277a4ddb9e89a0e29a018183",
+   "size": "480x480"
+  },
+  {
+   "word": "sick",
+   "file": "art-src/game/words-isl3b/pics/sick.webp",
+   "sha256": "059690d0a052b90726ce57e76f65253a476f08d16284c6344cc5dac438548369",
+   "size": "480x480"
+  },
+  {
+   "word": "slow",
+   "file": "art-src/game/words-isl3b/pics/slow.webp",
+   "sha256": "3918b5e364624d1d34f01cce77a6bf9b3c757b519c3940bb5237b20dea0eaed4",
+   "size": "480x480"
+  },
+  {
+   "word": "soft",
+   "file": "art-src/game/words-isl3b/pics/soft.webp",
+   "sha256": "0e9f74fa67768d1099511320793002cd841dd1bed839518bd3b940f7571e9c3c",
+   "size": "480x480"
+  },
+  {
+   "word": "space",
+   "file": "art-src/game/words-isl3b/pics/space.webp",
+   "sha256": "e3bf22f371298f57a2701bdd9045aafb857f9797bee222f38ad3a0ed6f34feed",
+   "size": "480x480"
+  },
+  {
+   "word": "staff",
+   "file": "art-src/game/words-isl3b/pics/staff.webp",
+   "sha256": "d502858fe442a4b3273b4a2c76258a6fa71aeb420b1dc0f45797c70293115c90",
+   "size": "480x480"
+  },
+  {
+   "word": "stay",
+   "file": "art-src/game/words-isl3b/pics/stay.webp",
+   "sha256": "f316fb38a3e6abd4905c48f8faf057c724151a8b6730e0ad862d9516aeec473b",
+   "size": "480x480"
+  },
+  {
+   "word": "street",
+   "file": "art-src/game/words-isl3b/pics/street.webp",
+   "sha256": "fcef31db6ac941d7a7eaf698f2c9e6eded8bd70481c428681bc0a573bb34126b",
+   "size": "480x480"
+  },
+  {
+   "word": "strong",
+   "file": "art-src/game/words-isl3b/pics/strong.webp",
+   "sha256": "29e41a934eacc3eb0cc5b3b372c208d2d5b7db9efe448842109906590450e99a",
+   "size": "480x480"
+  },
+  {
+   "word": "talk",
+   "file": "art-src/game/words-isl3b/pics/talk.webp",
+   "sha256": "e756950c54b61189c4a315eacfb276e0fed8c53edd4b9fe0f74a27c4b859e740",
+   "size": "480x480"
+  },
+  {
+   "word": "tall",
+   "file": "art-src/game/words-isl3b/pics/tall.webp",
+   "sha256": "582d5c42791780c2e3b98e476c0c03af595f43b9206c0604dd8b18223f09c0e9",
+   "size": "480x480"
+  },
+  {
+   "word": "teach",
+   "file": "art-src/game/words-isl3b/pics/teach.webp",
+   "sha256": "5895d29eed1c11a8ab0aea4d5f8b84f94c68e3209e7b5302381cd8c17e65295b",
+   "size": "480x480"
+  },
+  {
+   "word": "thing",
+   "file": "art-src/game/words-isl3b/pics/thing.webp",
+   "sha256": "0bb50d6ebbc6bdc446424e47570cad618b627a2ba9b62edd6c06a8255ea7225d",
+   "size": "480x480"
+  },
+  {
+   "word": "think",
+   "file": "art-src/game/words-isl3b/pics/think.webp",
+   "sha256": "6492299dc66129d3ba02cc971a8c43f9311937d1bad36f56132a7bb7dcbfc34e",
+   "size": "480x480"
+  },
+  {
+   "word": "thirst",
+   "file": "art-src/game/words-isl3b/pics/thirst.webp",
+   "sha256": "02668ed0b05ade6edd0135902fdfa01e5072a5a866017798e29bb604e8f75f35",
+   "size": "480x480"
+  },
+  {
+   "word": "ticket",
+   "file": "art-src/game/words-isl3b/pics/ticket.webp",
+   "sha256": "2971446851f2aaee511c486b2a458f94196fd1d278e2cfece4239d62951ca6c2",
+   "size": "480x480"
+  },
+  {
+   "word": "touch",
+   "file": "art-src/game/words-isl3b/pics/touch.webp",
+   "sha256": "591cbf94feee6d9f148285b3fb88f5ab6f3230b6187b338596d82039857027da",
+   "size": "480x480"
+  },
+  {
+   "word": "town",
+   "file": "art-src/game/words-isl3b/pics/town.webp",
+   "sha256": "ad43d35c1ec2a14ab8abeb107383f7e11f04f8adad00861a0b53f212f2f0950c",
+   "size": "480x480"
+  },
+  {
+   "word": "track",
+   "file": "art-src/game/words-isl3b/pics/track.webp",
+   "sha256": "b4251d62d8fda1ea8b3f847e53a64f9b1cb49a04d69fd60fc137bc87a0e80938",
+   "size": "480x480"
+  },
+  {
+   "word": "turn",
+   "file": "art-src/game/words-isl3b/pics/turn.webp",
+   "sha256": "35ca3a587b8f5e6439abd5e2dec7738ef478e83a3558947b1d363fa36ceae572",
+   "size": "480x480"
+  },
+  {
+   "word": "wait",
+   "file": "art-src/game/words-isl3b/pics/wait.webp",
+   "sha256": "182b7faf5ca0a3b72e86c4d7c5077daff60bbe5ae33a920d2fb33d3008878698",
+   "size": "480x480"
+  },
+  {
+   "word": "wake",
+   "file": "art-src/game/words-isl3b/pics/wake.webp",
+   "sha256": "e00e195284234ac4188b4d8587e9ac391e3843e174edf96251bef357b27eec54",
+   "size": "480x480"
+  },
+  {
+   "word": "warm",
+   "file": "art-src/game/words-isl3b/pics/warm.webp",
+   "sha256": "660d6f8de4d7397b4603e6b85ef9cecd86f2c47d370a4d66d8cf5032dce6f0d6",
+   "size": "480x480"
+  },
+  {
+   "word": "watch",
+   "file": "art-src/game/words-isl3b/pics/watch.webp",
+   "sha256": "628e8086b94aa0e635efc3706c536ca06a780928c9d95f9bd80ada8bc9ae1182",
+   "size": "480x480"
+  },
+  {
+   "word": "way",
+   "file": "art-src/game/words-isl3b/pics/way.webp",
+   "sha256": "8515a860e8a1bafbc03402fade694a62bc94ae775a55f6388adb91c782ce99ac",
+   "size": "480x480"
+  },
+  {
+   "word": "wedding",
+   "file": "art-src/game/words-isl3b/pics/wedding.webp",
+   "sha256": "a2cbd541baf2cf658f557b2fbaab27a204bf213b96b91b790bfe35cb6308abf8",
+   "size": "480x480"
+  },
+  {
+   "word": "wish",
+   "file": "art-src/game/words-isl3b/pics/wish.webp",
+   "sha256": "c18cce77a175c4cfc38844bde4085bfef62c6f6fb85b5b493e2fcc52f1e2afb4",
+   "size": "480x480"
+  },
+  {
+   "word": "wrong",
+   "file": "art-src/game/words-isl3b/pics/wrong.webp",
+   "sha256": "721bd17d0e90a12b196845f2fc5ce07dc385c9b519e292fb75f5052921760c2f",
+   "size": "480x480"
+  },
+  {
+   "word": "lazy",
+   "file": "art-src/game/words-isl3b/pics/lazy.webp",
+   "sha256": "38c0657a81e3640bab2ede3fc71403d6ba7fc8aacf2f67e642d6807a3fe3f785",
+   "size": "480x480"
+  }
+ ]
+}
