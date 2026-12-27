@@ -26,8 +26,10 @@ describe('island 2 sense correction candidate', () => {
       if (object.word === 'bat' && object.ko === '방망이') { object.ko = '박쥐'; count.bat++ }
       if (object.word === 'top' && object.ko === '꼭대기') { object.ko = '팽이'; count.top++ }
       if (typeof object.imageAlt === 'string') {
-        if (object.imageAlt.includes('방망이')) { object.imageAlt = object.imageAlt.replaceAll('방망이', '박쥐'); count.altBat++ }
-        if (object.imageAlt.includes('꼭대기')) { object.imageAlt = object.imageAlt.replaceAll('꼭대기', '팽이'); count.altTop++ }
+        let alt = object.imageAlt
+        if (alt.includes('방망이')) { alt = alt.replaceAll('방망이', '박쥐'); count.altBat++ }
+        if (alt.includes('꼭대기')) { alt = alt.replaceAll('꼭대기', '팽이'); count.altTop++ }
+        object.imageAlt = alt
       }
       for (const item of Object.values(object)) correct(item)
     }
