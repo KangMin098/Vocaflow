@@ -1,0 +1,252 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "e837637b7dfd8776548d6632b5b819590a3bf1d11dd134304c12aae49f32c2ef",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-08-r2 보정 후보의 의미와 원화 품질을 독립 판정했다. 승인 설계의 뜻 및 실제 보기와 연결해 여섯 축 각각을 판정했다. 앱과 책 전체, 사용자 수용은 별도 범위다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "1254px 원본 PNG 4개, 512px WebP 4개를 직접 열었다. 두 형식 모두 크림색과 짙은 남색 바탕에서 각각 140·145px로 읽어 보고 512px WebP도 두 배경에 합성해 확인했다. 입력에 결속된 이전 편집 대상과 공통 참조를 열어 대조했다. 승인 설계의 정의·대조·최소 장면·실사용 및 공동 보기와 좌표가 일치한다.",
+  "delivery_check": "입력·설계·품질 기준, 후보 8개와 참조 6개의 해시를 확인했다. 원본과 표시본 모두 투명·불투명 픽셀이 있다. 432×432 축소 후 사방 40px 투명 여백을 더한 무손실 WebP를 메모리에서 대조했으며 제출 파일과 바이트, 디코딩한 RGBA 모두 일치한다. transparent_margin_ltrb_px는 512px 표시본에서 알파 1 이상인 부분 바깥 여백을 좌상우하 순서로 기록했다. 판정은 현재 파일 SHA에 결속되며 향후 배포는 검토 범위에서 제외했다.",
+  "items": [
+    {
+      "word": "collect",
+      "meaning": "모으다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.png",
+      "source_png_sha256": "690c53c6ff404a2235aa2c45bd05c99d69b07794e6c1c6ad0f4ee48ae2dd1b52",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.webp",
+      "input_sha256": "c7058c024b879cd6828239a3593843c0d519f717ebe02db03135713502a1d082",
+      "runtime_sha256": "c7058c024b879cd6828239a3593843c0d519f717ebe02db03135713502a1d082",
+      "verdict": "PASS",
+      "reason": "위에서는 도토리 세 개가 떨어져 있고 오른쪽 바구니가 비었다. 아래에서는 풀밭이 비고 같은 바구니 안에 도토리 세 개가 모였다. 다람쥐가 한 개를 잡는 동작에 한정되지 않아 chicken·call과 함께 보여도 모으는 결과가 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위에서는 도토리 세 개가 떨어져 있고 오른쪽 바구니가 비었다. 아래에서는 풀밭이 비고 같은 바구니 안에 도토리 세 개가 모였다. 다람쥐가 한 개를 잡는 동작에 한정되지 않아 chicken·call과 함께 보여도 모으는 결과가 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "다람쥐 꼬리의 말린 줄무늬와 밤색 선, 같은 모양의 금색 바구니가 상하에서 이어진다. 넓은 연두 바탕과 옅은 접지 그림자가 평면 카드에 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "바닥의 각 도토리에는 모자와 꼭지가 하나씩 있다. 바구니 앞에 둘, 뒤에 하나가 보이고 도토리 모자 세 개가 독립적이다. 손잡이 양끝이 바구니 테두리 안으로 연결된다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px에서 넓게 떨어진 세 열매와 빈 바구니가 아래의 한 바구니로 모인다. 빨간 선이 바구니에만 둘러져 결과 위치를 찾기 쉽다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "어두운 배경에서 손잡이 안쪽의 배경이 투명하다. 바구니 아래 얇은 흰 선이 빨간 강조 테두리를 따라 이어지고 바깥 잔디와 화살표 사이에 얼룩은 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 다람쥐와 도토리, 바구니를 그렸다. 바구니의 짧은 가로 무늬는 두 장면에 반복되고 문자·숫자·로고·인물·불필요한 연산 기호가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        53,
+        51,
+        48
+      ]
+    },
+    {
+      "word": "come",
+      "meaning": "오다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.png",
+      "source_png_sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.webp",
+      "input_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310",
+      "runtime_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310",
+      "verdict": "PASS",
+      "reason": "오른쪽에서 앉은 채 부르는 강아지를 향해 왼쪽 고양이가 달려간다. 아래에서는 두 동물이 같은 잔디에 서고 강아지 앞발이 고양이 곁에 닿는다. 부르는 주체와 움직여 오는 주체가 구분돼 같은 평가의 call·congratulate 및 climb·fly와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "오른쪽에서 앉은 채 부르는 강아지를 향해 왼쪽 고양이가 달려간다. 아래에서는 두 동물이 같은 잔디에 서고 강아지 앞발이 고양이 곁에 닿는다. 부르는 주체와 움직여 오는 주체가 구분돼 같은 평가의 call·congratulate 및 climb·fly와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "회색 고양이 줄무늬와 강아지의 갈색 귀를 상하에서 이어 간다. 밝은 입가와 둥근 색면, 얕은 잔디 그림자가 참조 카드의 색과 형태에 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "윗줄과 아랫줄 강아지 모두 어깨에서 내민 앞발 하나, 땅을 짚은 앞발 하나, 둥글게 접은 뒷다리가 분리된다. 이전에 가슴 아래 있던 여분의 발이 사라졌다. 고양이의 뛰는 발과 멈춘 발도 이어진다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "양 바탕의 140·145px에서 처음의 떨어진 두 잔디와 아래 나란히 선 두 동물이 구별된다. 고양이의 접근 방향과 움직임의 끝이 크게 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "아래 노란 선이 고양이의 귀와 꼬리까지 감싼다. 512px에서 줄무늬와 수염이 유지되며 화살표 주변과 잔디 아래에 떼어진 색 덩어리가 없다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "고양이와 강아지, 필요한 이동선과 호응 표시로 한정된다. 사람 얼굴이나 숫자, 인쇄 글자, 상표, 타사 캐릭터 고유 요소가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        49,
+        49,
+        53,
+        46
+      ]
+    },
+    {
+      "word": "compute",
+      "meaning": "계산하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.png",
+      "source_png_sha256": "42ce51c3dbc655a960771b61a52bb18d7980be135d4989158e9d0d8a85db9cd2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.webp",
+      "input_sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e",
+      "runtime_sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e",
+      "verdict": "PASS",
+      "reason": "두 접시에 나뉜 빨간 구슬 세 개와 노란 두 개가 아래 한 접시의 앞줄 세 개·뒷줄 두 개가 된다. 같은 동물이 그 합을 가리켜 색과 수량을 추적할 수 있다. 두 묶음을 합한 결과를 직접 셀 수 있어 use·ice, fine·time, deep·cheese와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "두 접시에 나뉜 빨간 구슬 세 개와 노란 두 개가 아래 한 접시의 앞줄 세 개·뒷줄 두 개가 된다. 같은 동물이 그 합을 가리켜 색과 수량을 추적할 수 있다. 두 묶음을 합한 결과를 직접 셀 수 있어 use·ice, fine·time, deep·cheese와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "참조 수영 동물의 파란색과 밝은 주둥이를 사용한다. 구슬 위쪽에 같은 방향의 작은 흰 빛을 주고 정돈된 큰 색면을 유지한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "앞발이 식탁 위에 놓이고 아래에서 한 발이 결과를 향한다. 위와 아래에 구슬 수와 색이 정확히 보존된다. 아래쪽 빨간 세 구와 노란 두 구의 윤곽이 분리된다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 바탕에서 각각의 세 알과 두 알, 합쳐진 다섯 알을 직접 셀 수 있다. 강조선이 구슬을 침범하지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본의 윗식탁 아래부터 아랫장면의 머리와 접시 위에 걸쳤던 회백색 안개가 새 파일의 양 배경에서 보이지 않는다. 화살표와 결과 강조선의 흰 가장자리는 도형에 붙어 있다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "산술 결과를 구슬 개수와 위치로 나타냈다. 답을 쓰는 문자·숫자·연산자, 사람이나 상표, 타사 캐릭터를 식별할 단서가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        52,
+        54,
+        53,
+        47
+      ]
+    },
+    {
+      "word": "fail",
+      "meaning": "실패하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.png",
+      "source_png_sha256": "c2e0386f502174afd0a80d863168fdf3134a23ea0909948fc77847612d38452b",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.webp",
+      "input_sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08",
+      "runtime_sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08",
+      "verdict": "PASS",
+      "reason": "왼쪽에서 발을 찬 뒤 공이 골문 쪽으로 날아간다. 오른쪽의 그물은 비었고 공 전체가 오른쪽 기둥을 지나 틈을 두고 잔디에 떨어졌다. 실망한 표정 이외에 실패 원인이 보여 paint·holiday와 같은 평가에서 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "왼쪽에서 발을 찬 뒤 공이 골문 쪽으로 날아간다. 오른쪽의 그물은 비었고 공 전체가 오른쪽 기둥을 지나 틈을 두고 잔디에 떨어졌다. 실망한 표정 이외에 실패 원인이 보여 paint·holiday와 같은 평가에서 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "같은 갈색 귀와 무늬를 가진 강아지, 파란 골대와 녹색 잔디를 유지했다. 공의 흑백 면과 둥근 표정 처리도 참조와 일관된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "왼쪽에는 차는 다리와 지지하는 다리가 나뉜다. 오른쪽은 기둥과 공의 검은 외곽선 사이에 공간이 있고 그물에 두 번째 공이 없다. 짧은 궤적이 오른쪽 골대 바깥으로 이어진다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 배경의 140·145px에서 오른쪽 기둥, 빗나간 공, 빈 그물이 따로 보인다. 빨간 결과 테두리 안에서 강아지의 표정과 공의 위치가 분리된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "표시 파일에서 오른쪽 붉은 선이 끊기지 않고 그 안의 공 외곽이 전부 보인다. 512px 남색과 크림색에서 잔디와 선 바깥의 투명 공간에 안개가 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 강아지와 무지 골대에 축구공을 그렸다. 주의선이 공에 모이고 점수나 연산자·글자·사람 얼굴·로고가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        43,
+        88,
+        49,
+        110
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.png",
+      "sha256": "690c53c6ff404a2235aa2c45bd05c99d69b07794e6c1c6ad0f4ee48ae2dd1b52"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.webp",
+      "sha256": "c7058c024b879cd6828239a3593843c0d519f717ebe02db03135713502a1d082"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.png",
+      "sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.webp",
+      "sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.png",
+      "sha256": "42ce51c3dbc655a960771b61a52bb18d7980be135d4989158e9d0d8a85db9cd2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.webp",
+      "sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.png",
+      "sha256": "c2e0386f502174afd0a80d863168fdf3134a23ea0909948fc77847612d38452b"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.webp",
+      "sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.png",
+      "sha256": "7087c51b0f6669bb614fa8788e14b6fe3cba659fa73ae1730fdaefb081dc432a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.png",
+      "sha256": "a62db2843c6b83d3d907dc6b5202b2f0aac92559a2f689dedd56630b7b760a2a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.png",
+      "sha256": "f6516f2b8969843f6b6c95fda33159c673ae59d72781a2509b9332ac770f681d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8"
+    }
+  ]
+}

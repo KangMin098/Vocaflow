@@ -1,0 +1,241 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "scope": "보정 원화와 512 WebP 독립 검토. 기존 판정 보존, 앱과 책 전체 판정 아님.",
+  "input_sha256": "14214052476c9f742e58288d58db4ed3faac15de83521b44579e0f9fdaa6fd9d",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "items": [
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.png",
+      "source_png_sha256": "c667b1a7eb4cc8f77ea9d7c44c92db74dbc29b49774c8aa4ff797342872d9844",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.webp",
+      "input_sha256": "969ab3e23a9974a35dd93a7416891ad3d094cdf088494f440c1595c4efef2482",
+      "verdict": "PASS",
+      "reason": "같은 누르는 동작에서 돌의 형태와 눌린 스펀지를 비교하고 돌을 지목한다. 작은 배경 합성에서도 주체가 선명하다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 누르는 동작에서 돌의 형태와 눌린 스펀지를 비교하고 돌을 지목한다. 작은 배경 합성에서도 주체가 선명하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "선명한 색과 둥근 외곽의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "같은 누르는 동작에서 돌의 형태와 눌린 스펀지를 비교하고 돌을 지목한다. 작은 배경 합성에서도 주체가 선명하다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝고 어두운 배경에서 직접 확인했다. 같은 누르는 동작에서 돌의 형태와 눌린 스펀지를 비교하고 돌을 지목한다. 작은 배경 합성에서도 주체가 선명하다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 각각 보았고 해시와 크기, 0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "실제 사람 얼굴·문자·숫자·로고 또는 특정 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "hurry",
+      "meaning": "서두르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.png",
+      "source_png_sha256": "f7239343eec785f77661e57ba85bb1557cf498dfa77e834e1643bda0ede37daa",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.webp",
+      "input_sha256": "0a855ab1af2bafbb3481d31b743a915075ecb7a7a0572dece4a8118274d462a3",
+      "verdict": "PASS",
+      "reason": "떠나는 차와 시계, 급하게 짐을 넣는 강아지로 시간에 쫓기는 행동이 읽힌다. 밝고 어두운 합성에서 이전 배경 얼룩이 두드러지지 않는다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "떠나는 차와 시계, 급하게 짐을 넣는 강아지로 시간에 쫓기는 행동이 읽힌다. 밝고 어두운 합성에서 이전 배경 얼룩이 두드러지지 않는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "선명한 색과 둥근 외곽의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "떠나는 차와 시계, 급하게 짐을 넣는 강아지로 시간에 쫓기는 행동이 읽힌다. 밝고 어두운 합성에서 이전 배경 얼룩이 두드러지지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝고 어두운 배경에서 직접 확인했다. 떠나는 차와 시계, 급하게 짐을 넣는 강아지로 시간에 쫓기는 행동이 읽힌다. 밝고 어두운 합성에서 이전 배경 얼룩이 두드러지지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 각각 보았고 해시와 크기, 0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "실제 사람 얼굴·문자·숫자·로고 또는 특정 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "power",
+      "meaning": "힘",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.png",
+      "source_png_sha256": "123d2e51fea3f288cdfd5effeafd895df91b376adc695c78aa2883c465f43a29",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.webp",
+      "input_sha256": "445892b311aeee77b405c04e70f050f369c35ce590f13d9593c468b8c358fc61",
+      "verdict": "PASS",
+      "reason": "소가 왼쪽으로 끄는 수레의 힘 화살표가 왼쪽을 가리켜 진행 방향과 일치한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "소가 왼쪽으로 끄는 수레의 힘 화살표가 왼쪽을 가리켜 진행 방향과 일치한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "선명한 색과 둥근 외곽의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "소가 왼쪽으로 끄는 수레의 힘 화살표가 왼쪽을 가리켜 진행 방향과 일치한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝고 어두운 배경에서 직접 확인했다. 소가 왼쪽으로 끄는 수레의 힘 화살표가 왼쪽을 가리켜 진행 방향과 일치한다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 각각 보았고 해시와 크기, 0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "실제 사람 얼굴·문자·숫자·로고 또는 특정 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.png",
+      "source_png_sha256": "b42bbd7a35381ffc9e6e625722df7e735c1330a4bf8ec9deba7dd838d991c0b0",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.webp",
+      "input_sha256": "13b207e6b6d7cd51c8725bb727f86dc1ff76ea9a12d0423c04f7ff7a8e2fb657",
+      "verdict": "HOLD",
+      "reason": "위 장면에서 빨간 공을 넣은 곳은 파란 상자인데 아래 장면에서 부엉이 날개 끝은 노란 상자 쪽을 향한다. 파란 상자를 정확히 지목했다는 근거가 성립하지 않는다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "위 장면에서 빨간 공을 넣은 곳은 파란 상자인데 아래 장면에서 부엉이 날개 끝은 노란 상자 쪽을 향한다. 파란 상자를 정확히 지목했다는 근거가 성립하지 않는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "선명한 색과 둥근 외곽의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "위 장면에서 빨간 공을 넣은 곳은 파란 상자인데 아래 장면에서 부엉이 날개 끝은 노란 상자 쪽을 향한다. 파란 상자를 정확히 지목했다는 근거가 성립하지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "145px 밝고 어두운 배경에서 직접 확인했다. 위 장면에서 빨간 공을 넣은 곳은 파란 상자인데 아래 장면에서 부엉이 날개 끝은 노란 상자 쪽을 향한다. 파란 상자를 정확히 지목했다는 근거가 성립하지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 각각 보았고 해시와 크기, 0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "실제 사람 얼굴·문자·숫자·로고 또는 특정 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "rich",
+      "meaning": "부자인",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.png",
+      "source_png_sha256": "f1f6c6263d526499814f06d885f02aa6098b5d0e70268b0c2ce2327d8c4cb726",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.webp",
+      "input_sha256": "3f78972d70e22f8287f78f17455ac6e1355440392c4b5cb2e94a443ee561dde7",
+      "verdict": "HOLD",
+      "reason": "아래 왼쪽 거래 전과 오른쪽 거래 후 손에 쥔 동전 두 더미가 같은 높이로 보이는데 상인 손에는 동전 두 개가 새로 생긴다. 지불로 보유 자원이 줄고도 남는 연속성이 표현되지 않는다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "아래 왼쪽 거래 전과 오른쪽 거래 후 손에 쥔 동전 두 더미가 같은 높이로 보이는데 상인 손에는 동전 두 개가 새로 생긴다. 지불로 보유 자원이 줄고도 남는 연속성이 표현되지 않는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "선명한 색과 둥근 외곽의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "아래 왼쪽 거래 전과 오른쪽 거래 후 손에 쥔 동전 두 더미가 같은 높이로 보이는데 상인 손에는 동전 두 개가 새로 생긴다. 지불로 보유 자원이 줄고도 남는 연속성이 표현되지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "145px 밝고 어두운 배경에서 직접 확인했다. 아래 왼쪽 거래 전과 오른쪽 거래 후 손에 쥔 동전 두 더미가 같은 높이로 보이는데 상인 손에는 동전 두 개가 새로 생긴다. 지불로 보유 자원이 줄고도 남는 연속성이 표현되지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 각각 보았고 해시와 크기, 0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "실제 사람 얼굴·문자·숫자·로고 또는 특정 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.png",
+      "sha256": "c667b1a7eb4cc8f77ea9d7c44c92db74dbc29b49774c8aa4ff797342872d9844"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.webp",
+      "sha256": "969ab3e23a9974a35dd93a7416891ad3d094cdf088494f440c1595c4efef2482"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.png",
+      "sha256": "f7239343eec785f77661e57ba85bb1557cf498dfa77e834e1643bda0ede37daa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.webp",
+      "sha256": "0a855ab1af2bafbb3481d31b743a915075ecb7a7a0572dece4a8118274d462a3"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.png",
+      "sha256": "123d2e51fea3f288cdfd5effeafd895df91b376adc695c78aa2883c465f43a29"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.webp",
+      "sha256": "445892b311aeee77b405c04e70f050f369c35ce590f13d9593c468b8c358fc61"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.png",
+      "sha256": "b42bbd7a35381ffc9e6e625722df7e735c1330a4bf8ec9deba7dd838d991c0b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.webp",
+      "sha256": "13b207e6b6d7cd51c8725bb727f86dc1ff76ea9a12d0423c04f7ff7a8e2fb657"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.png",
+      "sha256": "f1f6c6263d526499814f06d885f02aa6098b5d0e70268b0c2ce2327d8c4cb726"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.webp",
+      "sha256": "3f78972d70e22f8287f78f17455ac6e1355440392c4b5cb2e94a443ee561dde7"
+    }
+  ]
+}

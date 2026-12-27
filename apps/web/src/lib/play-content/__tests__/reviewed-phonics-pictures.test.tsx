@@ -11,13 +11,15 @@ import contextReuse from '../reviewed-phonics-pictures-r35.generated.json'
 import diagrams from '../reviewed-phonics-pictures-r36.generated.json'
 import scenes from '../reviewed-phonics-pictures-r37.generated.json'
 import unitScenes from '../reviewed-phonics-pictures-r38.generated.json'
+import contextScenes from '../reviewed-phonics-pictures-r39.generated.json'
+import repairedScenes from '../reviewed-phonics-pictures-r40.generated.json'
 import restrictionReuse from '../reviewed-phonics-restriction-reuse.generated.json'
 import { KidsFigure } from '@/components/kids/KidsFigure'
 import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...restrictionReuse]
+const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse]
 const authored = (entry: (typeof all)[number]): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
   it('replaces every approved blank in real learning and assessment figures without editing data', async () => {

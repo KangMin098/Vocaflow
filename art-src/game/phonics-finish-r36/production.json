@@ -193,7 +193,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "동물 A가 물건을 돌려주겠다고 약속하고 동물 B가 그 말을 사실로 받아들여 물건을 맡기는 인과 두 장면. 기다리는 소망이나 이미 아는 정답은 제외한다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "HOLD_AFTER_CORRECTION",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -335,7 +335,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 차용자가 원래 주인에게서 책을 잠시 받아 사용하고 같은 책을 그 주인에게 돌려주는 세 장면. 돈/영구 소유의 단서는 넣지 않는다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -820,7 +820,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "동물이 손발로 사다리를 올라가는 장면",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -974,7 +974,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "흩어진 도토리→한 바구니에 모은 전후 장면",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1114,7 +1114,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "부르는 동물 쪽으로 다른 동물이 이동하는 두 위치",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1254,7 +1254,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "두 묶음 구슬을 합쳐 결과를 세는 동작",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1602,7 +1602,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "공 넣기를 시도했으나 공이 골대 밖에 있는 결과",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1699,7 +1699,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "컵을 마시기 전 온기에 손을 대어 감각 반응이 일어나는 전후. 입은 컵에 닿지 않으며 단순 기쁨·냄새와 구별되는 손/온기 관계를 강조한다.",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1723,10 +1723,31 @@
           ]
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept feel, Korean sense 느끼다. Exact semantic boundary: 촉감/온도 같은 감각을 느끼다. Required distinction: 단순 마시기·감정 상태 하나와 구별. Required visual evidence: 컵을 마시기 전 온기에 손을 대어 감각 반응이 일어나는 전후. 입은 컵에 닿지 않으며 단순 기쁨·냄새와 구별되는 손/온기 관계를 강조한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept feel, Korean sense 느끼다. Exact semantic boundary: 촉감/온도 같은 감각을 느끼다. Required distinction: 단순 마시기·감정 상태 하나와 구별. Required visual evidence: 컵을 마시기 전 온기에 손을 대어 감각 반응이 일어나는 전후. 입은 컵에 닿지 않으며 단순 기쁨·냄새와 구별되는 손/온기 관계를 강조한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Keep the existing mug; show the animal touching its outside with one paw before drinking. Upper: paw approaches warm mug, mouth clearly away; lower: paw contacts warm side and animal senses warmth. Make hand-to-cup contact and heat cues primary; no sipping, smelling or generic happy-only expression.",
       "production_model_variant": null,
-      "calls": 0,
-      "intent": "edit"
+      "calls": 1,
+      "intent": "edit",
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-af0b5e86-d72a-450f-a0f4-298d518192f3.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.png",
+          "sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.webp",
+          "sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "find",
@@ -1735,7 +1756,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "가려진 열쇠를 발견해 꺼내는 전후 장면",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1744,11 +1765,86 @@
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+          "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185",
+          "size": [
+            1254,
+            1254
+          ],
+          "role": "edit_target"
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept find, Korean sense 찾다. Exact semantic boundary: 찾던 대상을 발견하다. Required distinction: 찾는 과정만·보내기와 구별. Required visual evidence: 가려진 열쇠를 발견해 꺼내는 전후 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: precise-object-edit. Third attachment is the existing edit target. First two are style-only references. Keep the existing discovery illustration exactly, including leaf, key and animal in both panels. Remove only the unintended diffuse semi-transparent yellow/gray haze around the TOP three yellow reaction rays and adjacent ear, especially corresponding to runtime512 positions x232..315,y55..111. Retain the three deliberate solid yellow rays, crisp antialiased edges and transparent gaps; no glows, smoke, fog, shadows in empty space, new shapes or anatomy changes. Finished transparent square at least1024px. No humans or human faces, words, letters, digits, brands, logos, recognizable third-party characters or watermark. Preserve polished flat2D shapes and colored outlines, clean alpha edges, no glow or accidental fringe.",
       "production_model_variant": null,
-      "calls": 0
+      "calls": 2,
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-075fd026-d877-46a6-9798-37fa5d68257a.png",
+      "production_tool": "image_gen",
+      "previous_attempts": [
+        {
+          "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept find, Korean sense 찾다. Exact semantic boundary: 찾던 대상을 발견하다. Required distinction: 찾는 과정만·보내기와 구별. Required visual evidence: 가려진 열쇠를 발견해 꺼내는 전후 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Two clear sequential panels only. Upper: same small ordinary animal searches beneath a broad leaf where one key is partly hidden. Lower: same animal lifts THAT leaf and holds up THAT single found key. Keep identities, positions and key count consistent. Highlight discovery outcome, not merely scanning.",
+          "references": [
+            {
+              "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+              "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+            },
+            {
+              "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+              "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+            }
+          ],
+          "candidates": [
+            {
+              "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+              "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185",
+              "size": [
+                1254,
+                1254
+              ]
+            },
+            {
+              "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.webp",
+              "sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "calls": 1,
+          "reviews": [
+            {
+              "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-15.json",
+              "sha256": "587dc96043b05ae7791509988f3a805f36aa7c8195455cc3ecea427960249ec1"
+            },
+            {
+              "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-15.json",
+              "sha256": "25ec94be3539c01d54b4db21dba93482778a7aacdbe970e2e6a3eaa48002f990"
+            }
+          ],
+          "reason": "One bounded repair for independent six-axis HOLD; preserve original."
+        }
+      ],
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.png",
+          "sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.webp",
+          "sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "fine",
@@ -1757,7 +1853,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "넘어진 뒤 다치지 않고 괜찮다고 몸짓하는 동물",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -1920,7 +2016,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "열린 새장에서 밖으로 날아가는 새",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2006,7 +2102,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "현재 묘목과 앞으로 자랄 나무를 이어 보이는 시각 자료",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2030,10 +2126,31 @@
           ]
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept future, Korean sense 미래. Exact semantic boundary: 현재 이후에 올 미래. Required distinction: 현재 시각·날짜·과거와 구별. Required visual evidence: 현재 묘목과 앞으로 자랄 나무를 이어 보이는 시각 자료. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Reuse ONLY the existing green seedling and soil mound from the edit target. Omit the unrelated calendar and hourglass. Show that same present seedling and its larger future tree with a clear later-directed relationship; preserve the seedling colors and identity.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept future, Korean sense 미래. Exact semantic boundary: 현재 이후에 올 미래. Required distinction: 현재 시각·날짜·과거와 구별. Required visual evidence: 현재 묘목과 앞으로 자랄 나무를 이어 보이는 시각 자료. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Reuse ONLY the existing green seedling and soil mound from the edit target. Omit the unrelated calendar and hourglass. Show that same present seedling and its larger future tree with a clear later-directed relationship; preserve the seedling colors and identity. Specific production boundary: Reuse only the existing seedling subject from the attached target. Remove calendar, clock and hourglass entirely. Large current seedling on left, clear flow arrow to the SAME plant as a mature tree on right. Keep distinctive leaf color and pot/ground context continuous. No extra time symbols or glyphs.",
       "production_model_variant": null,
-      "calls": 0,
-      "intent": "edit"
+      "calls": 1,
+      "intent": "edit",
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-e9f99538-0ff9-44af-9e6f-ed4cbc39a81c.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.png",
+          "sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.webp",
+          "sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "good",
@@ -2042,7 +2159,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 목적의 두 도구 중 기대한 기능을 제대로 수행하는 도구와 그 결과만 긍정 지목한다. 사과 선호·웃음·좋아함과 구별한다.",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2053,23 +2170,98 @@
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
         },
         {
-          "path": "output/phonics-finish/r36/edit-targets/good.png",
-          "sha256": "0e817039c22feade5435d1c36ed4c48884dff926260a636a398b5e8fd1a054da",
-          "role": "edit_target",
-          "source": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
-          "source_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
-          "crop": [
-            0,
-            0,
-            400,
-            400
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+          "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa",
+          "size": [
+            1254,
+            1254
+          ],
+          "role": "edit_target"
+        }
+      ],
+      "prompt": "Use case: precise-object-edit. Third attachment is the existing edit target. First two are style-only references. Keep exactly the existing two functional watering-can comparison scenes, both ordinary animal identities, can shapes, water paths, plants and flat colors. The GOOD target is the intact working watering can in the UPPER scene. Remove yellow highlight outline and yellow reaction rays around the upper flowerpot/leaves. Instead give the UPPER INTACT WATERING CAN a clear narrow warm-colored target outline and a single pictorial pointing arrow directed at that can. The lower broken can remains unhighlighted and visibly spills water from its bottom, away from its plant. Preserve physical water-flow evidence and actual tool geometry. Do not highlight the animal smile, healthy plant or attractiveness as the target. No extra panels or new props. Finished transparent square at least1024px. No humans or human faces, words, letters, digits, brands, logos, recognizable third-party characters or watermark. Preserve polished flat2D shapes and colored outlines, clean alpha edges, no glow or accidental fringe.",
+      "production_model_variant": null,
+      "calls": 2,
+      "intent": "edit",
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-42d853c2-bb4d-4f85-9ba5-ab37be8ed7ae.png",
+      "production_tool": "image_gen",
+      "previous_attempts": [
+        {
+          "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept good, Korean sense 좋은. Exact semantic boundary: 긍정적으로 좋다고 평가되는. Required distinction: 기분 좋음만·예쁜 외모와 구별. Required visual evidence: 같은 목적의 두 도구 중 기대한 기능을 제대로 수행하는 도구와 그 결과만 긍정 지목한다. 사과 선호·웃음·좋아함과 구별한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Reuse the ordinary blue otter identity from the target, but REMOVE the apple and preference gesture. Compare two tools for the SAME practical task: a usable pencil makes a clean drawn circle while a broken pencil cannot complete that circle. Highlight only the tool that performs its function. No smiling-at-fruit scene. Specific production boundary: Reuse the existing ordinary blue otter identity, remove the apple. Same-purpose comparison: intact watering can accurately waters a plant, while an otherwise comparable can with a clearly broken bottom spills water away from its dry plant. Same amount of water and same plant type. Highlight only the functioning tool and successful watered plant, not an expression of preference or attractiveness. One large balanced comparison scene.",
+          "references": [
+            {
+              "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+              "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+            },
+            {
+              "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+              "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+            },
+            {
+              "path": "output/phonics-finish/r36/edit-targets/good.png",
+              "sha256": "0e817039c22feade5435d1c36ed4c48884dff926260a636a398b5e8fd1a054da",
+              "role": "edit_target",
+              "source": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+              "source_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+              "crop": [
+                0,
+                0,
+                400,
+                400
+              ]
+            }
+          ],
+          "candidates": [
+            {
+              "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+              "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa",
+              "size": [
+                1254,
+                1254
+              ]
+            },
+            {
+              "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.webp",
+              "sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963",
+              "size": [
+                512,
+                512
+              ]
+            }
+          ],
+          "calls": 1,
+          "reviews": [
+            {
+              "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-15.json",
+              "sha256": "587dc96043b05ae7791509988f3a805f36aa7c8195455cc3ecea427960249ec1"
+            },
+            {
+              "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-15.json",
+              "sha256": "25ec94be3539c01d54b4db21dba93482778a7aacdbe970e2e6a3eaa48002f990"
+            }
+          ],
+          "reason": "One bounded repair for independent six-axis HOLD; preserve original."
+        }
+      ],
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.png",
+          "sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.webp",
+          "sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461",
+          "size": [
+            512,
+            512
           ]
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept good, Korean sense 좋은. Exact semantic boundary: 긍정적으로 좋다고 평가되는. Required distinction: 기분 좋음만·예쁜 외모와 구별. Required visual evidence: 같은 목적의 두 도구 중 기대한 기능을 제대로 수행하는 도구와 그 결과만 긍정 지목한다. 사과 선호·웃음·좋아함과 구별한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Reuse the ordinary blue otter identity from the target, but REMOVE the apple and preference gesture. Compare two tools for the SAME practical task: a usable pencil makes a clean drawn circle while a broken pencil cannot complete that circle. Highlight only the tool that performs its function. No smiling-at-fruit scene.",
-      "production_model_variant": null,
-      "calls": 0,
-      "intent": "edit"
+      "technical_ok": true
     },
     {
       "word": "hang",
@@ -2078,7 +2270,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "동물이 손에 든 옷을 고리에 매달고 손을 떼도 매달려 있는 전후. 걸린 옷만 있는 기존 결과 그림은 clothes와 구별되지 않아 제외한다.",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2102,10 +2294,31 @@
           ]
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept hang, Korean sense 걸다. Exact semantic boundary: 물건을 매달아 걸다. Required distinction: 물건 자체·들고 있음과 구별. Required visual evidence: 동물이 손에 든 옷을 고리에 매달고 손을 떼도 매달려 있는 전후. 걸린 옷만 있는 기존 결과 그림은 clothes와 구별되지 않아 제외한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept hang, Korean sense 걸다. Exact semantic boundary: 물건을 매달아 걸다. Required distinction: 물건 자체·들고 있음과 구별. Required visual evidence: 동물이 손에 든 옷을 고리에 매달고 손을 떼도 매달려 있는 전후. 걸린 옷만 있는 기존 결과 그림은 clothes와 구별되지 않아 제외한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. The THIRD attached image is an existing edit target, not just style inspiration. Preserve its usable subject/colors and ordinary animal identity. Add or reorganize only the missing action, comparison or before/after relationship above. Do not redraw a second competing version of already usable subject art. First two attachments remain style-only references. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Keep the existing clothes subject, but show the SAME blue garment held by an animal in an upper panel, then hooked on a wall peg in a lower panel while the animal hands are visibly away. Hook carries garment weight. Same single garment, no wardrobe display or duplicate garment mysteriously added.",
       "production_model_variant": null,
-      "calls": 0,
-      "intent": "edit"
+      "calls": 1,
+      "intent": "edit",
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-ebb59a24-2c21-4989-8381-93029635cfb3.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.png",
+          "sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.webp",
+          "sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "hard",
@@ -2114,7 +2327,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 힘으로 눌렀을 때 모양이 유지되는 돌과 눌리는 부드러운 물체를 비교하고 돌 쪽만 지목한다. 망치질 장면 하나는 부족하다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2225,7 +2438,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 대상이 다시 제시돼도 동물이 지속적으로 강하게 거부하는 두 장면. 순간적 악취 회피·화남만으로 대신하지 않는다.",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2236,9 +2449,30 @@
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept hate, Korean sense 싫어하다. Exact semantic boundary: 대상/행동을 강하게 싫어하다. Required distinction: 단순 화난 표정·슬픔과 구별. Required visual evidence: 같은 대상이 다시 제시돼도 동물이 지속적으로 강하게 거부하는 두 장면. 순간적 악취 회피·화남만으로 대신하지 않는다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept hate, Korean sense 싫어하다. Exact semantic boundary: 대상/행동을 강하게 싫어하다. Required distinction: 단순 화난 표정·슬픔과 구별. Required visual evidence: 같은 대상이 다시 제시돼도 동물이 지속적으로 강하게 거부하는 두 장면. 순간적 악취 회피·화남만으로 대신하지 않는다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Two sequential moments with the same ordinary animal and SAME offered broccoli dish. In both, animal strongly rejects that same identifiable object with a clear pushing-away or crossed-paw refusal gesture and turned-away head. No stink cloud, smell-only reaction, sadness-only face, villain/evil framing or damaged food. Keep repeated refusal readable and make no claim about morality.",
       "production_model_variant": null,
-      "calls": 0
+      "calls": 1,
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-8e2c0ac8-cf57-4137-bdce-36b2ef9e386a.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/hate.png",
+          "sha256": "21afb6bb04194735c6350e952ea6e7988dea640ca4e99e7b0671f0104ac921fa",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/hate.webp",
+          "sha256": "70c87a04e38ed10f6250d47d5fd03964ca3dc96bbfb45fa42f871d268ed59d2a",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "history",
@@ -2247,7 +2481,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 장소의 옛 모습→현재 모습 순서",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2290,7 +2524,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "두 발로 컵을 움직이지 않고 잡고 있는 동물",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2333,7 +2567,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "닫힌 학교와 나들이 준비가 대조되는 달력 맥락",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2344,9 +2578,30 @@
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept holiday, Korean sense 휴일. Exact semantic boundary: 일상 학습/일을 쉬는 휴일. Required distinction: 파티·해가 떠 있는 날 모두를 휴일로 보지 않음. Required visual evidence: 닫힌 학교와 나들이 준비가 대조되는 달력 맥락. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept holiday, Korean sense 휴일. Exact semantic boundary: 일상 학습/일을 쉬는 휴일. Required distinction: 파티·해가 떠 있는 날 모두를 휴일로 보지 않음. Required visual evidence: 닫힌 학교와 나들이 준비가 대조되는 달력 맥락. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Show a large pictorial weekly calendar with seven blank cells and no characters, numbers or glyphs; school routine cells use tiny school silhouettes while a final rest-day cell is highlighted by a plain sun. Below, same school is visibly closed and an ordinary animal with picnic basket heads out for a leisure outing. Focus on rest from routine, not a party or just daylight. No readable signs.",
       "production_model_variant": null,
-      "calls": 0
+      "calls": 1,
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-1d966083-efbc-42ec-a419-d09b2b204ab1.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.png",
+          "sha256": "edb0eb8fcd8bb12ac037a655ac9ff1df744614d9ab92fa73ecfee21488accd8d",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/holiday.webp",
+          "sha256": "b139fe473b63521936a57fd91df05d1ba3e8d47ec75cc15c3b29fb9d92cd2ff8",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "honest",
@@ -2355,7 +2610,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "깨진 화분을 자신이 깼다고 몸짓으로 알리는 전후 장면",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2366,9 +2621,30 @@
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept honest, Korean sense 정직한. Exact semantic boundary: 사실을 숨기지 않고 정직하게 행동하는. Required distinction: 친절함·기쁜 표정·가난과 구별. Required visual evidence: 깨진 화분을 자신이 깼다고 몸짓으로 알리는 전후 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept honest, Korean sense 정직한. Exact semantic boundary: 사실을 숨기지 않고 정직하게 행동하는. Required distinction: 친절함·기쁜 표정·가난과 구별. Required visual evidence: 깨진 화분을 자신이 깼다고 몸짓으로 알리는 전후 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Two broad sequential panels. Upper: ordinary otter accidentally knocks over ONE potted plant and it breaks. Lower: SAME otter openly points to its own chest and then to THAT broken pot while explaining to a larger ordinary fox; show responsibility rather than hiding. Keep the broken pieces and plant consistent. No letters, question marks, accusing hands or human actors.",
       "production_model_variant": null,
-      "calls": 0
+      "calls": 1,
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-157464b0-c15d-480a-933c-319e0f8f9554.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/honest.png",
+          "sha256": "e3208c890d9ede3d9a09bf0b91dc6c030b1327182eb882933f3f12c9baed8ccc",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/honest.webp",
+          "sha256": "31e8617b8df3bbe60d1ab798114c8c8c2cbfe9d8d266140ad5bb236ab69d2d7d",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "hope",
@@ -2377,7 +2653,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "가뭄 속 식물을 보고 비를 바라는 동물의 생각 장면",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2432,7 +2708,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "떠나려는 차와 급히 짐을 챙기는 동물",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2529,7 +2805,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "손 닿지 않는 물건을 다른 동물에게 건네 돕는 장면",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2540,9 +2816,30 @@
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept kind, Korean sense 친절한. Exact semantic boundary: 타인을 배려하여 친절한. Required distinction: 친구 관계·외모·머리 좋음과 구별. Required visual evidence: 손 닿지 않는 물건을 다른 동물에게 건네 돕는 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept kind, Korean sense 친절한. Exact semantic boundary: 타인을 배려하여 친절한. Required distinction: 친구 관계·외모·머리 좋음과 구별. Required visual evidence: 손 닿지 않는 물건을 다른 동물에게 건네 돕는 장면. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: A small ordinary animal cannot reach a single jar on a high shelf; another ordinary animal takes that SAME jar down and hands it to the smaller animal. Make the small animal reaching unsuccessfully and the helper action clear in one compact before/after pair. Highlight helper, not the object alone or a generic friendship hug.",
       "production_model_variant": null,
-      "calls": 0
+      "calls": 1,
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-820e8d44-012d-4134-aee9-e1e3ec61769b.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/kind.png",
+          "sha256": "dd6ba92201d4a614a1c4eb50cf073f01062a941217b79c18d27c745219bb4afa",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/kind.webp",
+          "sha256": "6d3b1be5e94dc0a5c33ea32db19f4f36bd3414ae365d02d0a77f402f33e7877e",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "know",
@@ -2551,7 +2848,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "이미 학습한 사실을 묻는 상대와 망설임 없이 정확한 대상을 알려 주는 동물의 관계를 보인다. 전구 아이디어만으로 대신하지 않는다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "HOLD_AFTER_CORRECTION",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2662,7 +2959,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "친구들이 떠난 모임 장소에 뒤늦게 도착하는 동물",
-      "status": "NOT_PRODUCED",
+      "status": "INDEPENDENT_REVIEW_PENDING",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2673,9 +2970,30 @@
           "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
         }
       ],
-      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept late, Korean sense 늦은. Exact semantic boundary: 정해진 시각보다 늦은. Required distinction: 그냥 저녁·느린 동물과 구별. Required visual evidence: 친구들이 떠난 모임 장소에 뒤늦게 도착하는 동물. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation.",
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept late, Korean sense 늦은. Exact semantic boundary: 정해진 시각보다 늦은. Required distinction: 그냥 저녁·느린 동물과 구별. Required visual evidence: 친구들이 떠난 모임 장소에 뒤늦게 도착하는 동물. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard. Acceptance exclusions are constraints, not extra scenes to illustrate. Draw ONLY the explicitly required positive visual evidence. Do not add an extra panel showing a rejected interpretation. Never render math operators, equality signs, plus/minus signs, crossed-out written symbols or punctuation. Only pictorial flow arrows and a simple target outline may be used as marks. Avoid tiny detail and fit one concept in one card. Finish standard: polished custom educational illustration with precise consistent colored outlines, clean solid fills, optical balance and deliberate negative space. Crisp alpha edges with no accidental white fringe, colored haze, noise, plastic rendering or clipping. Anatomy, paw contacts, props and overlaps must be intentional and readable. Keep each recurring actor in the SAME relative left/right position across comparison panels, with consistent size, clothing and colors. For transfers, make the giver, receiver, actual receiving contact and direction unambiguous; use a simple pictorial directional arrow only when needed. At 145px the concept must remain readable without hunting for tiny details. Keep the required evidence prominent and omit decorative storytelling unrelated to the word. Object continuity: keep the identity, colors and EXACT count of the same tracked objects across before/after scenes. Do not conjure or lose an extra object unless the required definition explicitly changes the quantity. For a static comparison do not add an arrow implying time or transformation. Specific production boundary: Two sequential panels of SAME meeting place with a clearly recognizable table and decorations. Upper: friends have finished their meeting and walk away together. Lower: the target ordinary animal arrives only after they have left, finding the same empty meeting table and departing friends at a distance. Focus on arriving after the agreed gathering, not evening light or a slow body type. No written clock digits or text.",
       "production_model_variant": null,
-      "calls": 0
+      "calls": 1,
+      "raw_output": "D:\\cx\\generated_images\\01a2b1cc-cd60-7903-aca8-a0f8c9d1520f\\exec-9e62244e-b201-43f4-8685-0a1479df18db.png",
+      "production_tool": "image_gen",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/late.png",
+          "sha256": "0b1aa03fc69c1f4c105b1badba4554c0d7e8ea59d500f9c950b94616ea999e71",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/late.webp",
+          "sha256": "96f1e16800f10bd91c014670bc314e7c921ea11e34232158b0c7aabab72223c4",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true
     },
     {
       "word": "lazy",
@@ -2728,7 +3046,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 동물이 같은 대상에 반복적으로 긍정 반응해 선호가 지속됨을 보여준다. 한 번의 고르기/필요 충족과 구별한다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2783,7 +3101,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "대상을 향해 눈과 몸을 돌리는 동물; see와 같은 그림 금지",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -2996,7 +3314,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 물건의 새 상태/오래 사용해 닳은 상태 비교",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -3073,7 +3391,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "떠나기 전의 동물이 아직 가지 않은 경로를 지도 위에서 정한 뒤 그 순서에 따라 출발하는 전후. 이미 다녀온 경로·지도 물건 단독은 제외한다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -3152,7 +3470,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "무거운 수레를 움직이는 동물과 힘의 방향",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -3249,7 +3567,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "글자 없는 도형 원본이 프린터에서 종이로 나오는 장면",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -3379,7 +3697,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "같은 필수품 가격을 기준으로 충분한 보유 자원이 지속되는 상황을 보여준다. 낮은 가격 cheap나 도덕적 가치/행복과 연결하지 않는다.",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "HOLD_AFTER_CORRECTION",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -3476,7 +3794,7 @@
       ],
       "method": "exact-reuse",
       "minimum_art": "동물 판매자가 물건을 건네고 동전을 받는 거래",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
@@ -3549,7 +3867,7 @@
       ],
       "method": "scene-art",
       "minimum_art": "앞에 나타난 대상을 눈으로 알아차리는 동물; look와 그림 공유 금지",
-      "status": "INDEPENDENT_REVIEW_PENDING",
+      "status": "DELIVERED",
       "references": [
         {
           "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",

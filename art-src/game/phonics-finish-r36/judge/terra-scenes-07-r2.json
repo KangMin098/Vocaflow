@@ -1,0 +1,175 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "d5630e9fc3e56bf8b38d55b506d3c25a0d15059e3978348667da9fc50a62a312",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "보정된 PNG·WebP와 145px 밝고 어두운 표시 및 실제 보기 맥락의 독립 원화·품질 판정. 앱·책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "believe",
+      "meaning": "믿다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.png",
+      "source_png_sha256": "d2de35e4f4dffeb14740c65ecf977909211852280ba6c983b94ac2d993e1e7d4",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.webp",
+      "input_sha256": "8f2de13eca7ea9e0e39f291e467fb2b01cf65bd54d790ad6b517c288f2ea7b28",
+      "verdict": "PASS",
+      "reason": "큰 그림의 말풍선에서 여우가 토끼에게 책을 돌려주는 약속을 나타내고, 이후 토끼가 책을 맡기는 관계가 보인다. 말풍선 속 반환 약속의 두 동물과 책·방향이 145px에서 매우 작아 주체와 전달 관계를 안정적으로 구별하기 어렵다. 이 작은 단서가 믿고 맡기는 의미를 특정하는 핵심이다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "큰 그림의 말풍선에서 여우가 토끼에게 책을 돌려주는 약속을 나타내고, 이후 토끼가 책을 맡기는 관계가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "145px 밝은·어두운 배경에서 말풍선 속 반환 약속의 두 동물과 책·방향이 145px에서 매우 작아 주체와 전달 관계를 안정적으로 구별하기 어렵다. 이 작은 단서가 믿고 맡기는 의미를 특정하는 핵심이다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "HOLD"
+    },
+    {
+      "word": "borrow",
+      "meaning": "빌리다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.png",
+      "source_png_sha256": "8ab7df10d1774bc1d5c97a146df36a2d5459a76e12a82876d1b6f0db4a6819f2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.webp",
+      "input_sha256": "25aeab9a3800f73f13580e7a2efa4ddd5bb0a9a5d0572c61387ab3dd7646b999",
+      "verdict": "PASS",
+      "reason": "위 화살표는 여우에서 파란 동물 쪽, 아래 화살표는 반대 방향이며 가운데 같은 동물이 책을 읽는다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위 화살표는 여우에서 파란 동물 쪽, 아래 화살표는 반대 방향이며 가운데 같은 동물이 책을 읽는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 상단과 하단의 반대 방향 화살표와 가운데 책 읽기가 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "climb",
+      "meaning": "오르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.png",
+      "source_png_sha256": "862aa934c77edd3c745d0e0543d3b0f3c2bc701a9de451017448f448e713a495",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.webp",
+      "input_sha256": "114e0985c60722144b7b30c9a8ad818289f637e322cbd7b3c31b9c8375863aea",
+      "verdict": "PASS",
+      "reason": "동물이 사다리 앞에서 발판에 올라가는 전후가 구별되며 사다리 안쪽 배경도 연결된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "동물이 사다리 앞에서 발판에 올라가는 전후가 구별되며 사다리 안쪽 배경도 연결된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 사다리와 발판에 오른 동물이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.png",
+      "sha256": "d2de35e4f4dffeb14740c65ecf977909211852280ba6c983b94ac2d993e1e7d4"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.webp",
+      "sha256": "8f2de13eca7ea9e0e39f291e467fb2b01cf65bd54d790ad6b517c288f2ea7b28"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.png",
+      "sha256": "8ab7df10d1774bc1d5c97a146df36a2d5459a76e12a82876d1b6f0db4a6819f2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.r2.webp",
+      "sha256": "25aeab9a3800f73f13580e7a2efa4ddd5bb0a9a5d0572c61387ab3dd7646b999"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.png",
+      "sha256": "862aa934c77edd3c745d0e0543d3b0f3c2bc701a9de451017448f448e713a495"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.r2.webp",
+      "sha256": "114e0985c60722144b7b30c9a8ad818289f637e322cbd7b3c31b9c8375863aea"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.png",
+      "sha256": "7f4acde3797968c845ade5afa4c06ba0002ad74ff8f562edd4575b2964362fe9"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

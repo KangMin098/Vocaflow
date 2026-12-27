@@ -1,0 +1,356 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "8c6b69e6fd619783ee77b77faeffd5203cff000dcb27d48947d6c681054408e1",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-13-reuse의 기존 승인 그림 세 후보를 새 뜻의 학습 및 평가 보기와 대조했다. 이미지 생성과 제작에 참여하지 않은 독립 AI 검토이며 원화 재사용에 한정한다. 앱 표시나 책 전체 수용은 범위에서 제외한다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "세 납품 PNG와 공개 WebP를 모두 직접 열었다. 각각 140·145px로 축소해 크림색과 짙은 남색 배경에서 확인했다. 512px 표시본도 두 배경에 올려 대조했다. 설계의 학습·평가 내역, 뜻·대조·최소 장면·원래 좌표와 입력이 세 항목 모두 일치한다. 같은 그룹에 일치 그림이 겹치는지는 원래 단어와 제안 단어 양쪽 기록에서 대조했다.",
+  "delivery_check": "입력·품질 기준·설계와 납품표 두 개의 SHA-256을 확인했다. 승인 원본, 납품 PNG, 기존 공개 WebP, 후보 좌표와 파일이 일치한다. 1254px PNG와 512px WebP에서 실제 투명·불투명 픽셀을 확인했다. 원본을 메모리에서 432px로 축소해 사방에 40px 투명 여백을 더하고 무손실 WebP로 검증한 파일 바이트와 디코딩 RGBA가 세 표시본에 모두 일치했다. transparent_margin_ltrb_px는 512px 그림에서 알파값 1 이상인 픽셀 범위 바깥 여백을 좌상우하로 적었다.",
+  "items": [
+    {
+      "word": "life",
+      "meaning": "삶",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/age.png",
+      "source_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+      "input_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "runtime_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "verdict": "PASS",
+      "reason": "정본 ‘삶’은 같은 동물의 생애 흐름이다. 두 귀의 주황 무늬와 줄무늬 꼬리가 같은 작은 새끼, 다 자란 고양이, 허리를 굽히고 지팡이를 짚은 노년의 고양이가 한 방향으로 이어진다. 한 시기나 생일만 강조하지 않아 태어나 자라고 늙는 전체 흐름을 읽을 수 있다. time·knife, future·use 평가에서도 시간 일반이나 미래 한 구간과 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "정본 ‘삶’은 같은 동물의 생애 흐름이다. 두 귀의 주황 무늬와 줄무늬 꼬리가 같은 작은 새끼, 다 자란 고양이, 허리를 굽히고 지팡이를 짚은 노년의 고양이가 한 방향으로 이어진다. 한 시기나 생일만 강조하지 않아 태어나 자라고 늙는 전체 흐름을 읽을 수 있다. time·knife, future·use 평가에서도 시간 일반이나 미래 한 구간과 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "세 시기 모두 주황과 크림색 면을 같은 갈색 선으로 둘렀다. 둥근 귀 안쪽, 밝은 입가와 간결한 앞발을 유지하면서 몸통 비례와 털빛을 달리했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "세 몸이 각 잔디 위에 따로 놓인다. 가운데 발과 꼬리가 분리되고 오른쪽 고양이의 앞발이 지팡이 손잡이에 닿는다. 두 화살표가 얼굴과 몸을 가리지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px의 양 바탕에서 왼쪽 아기, 가운데 커진 몸, 오른쪽 굽은 자세와 지팡이가 이어진다. 작은 이마 주름까지 찾아야 하는 부담이 없고 특정 나이에만 강조 표시가 붙지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px 두 바탕에서 지팡이와 귀가 끝까지 보이고 수염 주변과 세 바닥 아래 배경이 깨끗하다. 좌우 표시 범위와 투명 여백을 확보했다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 고양이와 무늬 없는 지팡이, 순서 화살표에 한정한다. 그림 속 연령 숫자, 글자·상표·사람 얼굴·수학 기호·특정 타사 캐릭터 고유 요소가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        57,
+        131,
+        58,
+        118
+      ]
+    },
+    {
+      "word": "meet",
+      "meaning": "만나다",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/come.png",
+      "source_png_sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/come.webp",
+      "input_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310",
+      "runtime_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310",
+      "verdict": "HOLD",
+      "reason": "윗장면은 오른쪽에 앉아 부르는 강아지와 속도선을 달고 뛰어오는 고양이다. 아래에서도 강아지의 자세가 같고 고양이에게만 노란 강조가 붙는다. 서로 웃고 강아지 앞발이 닿지만 고양이가 인사를 돌려주거나 두 동물이 서로 다가오는 변화가 없다. meet·introduce·cheese 및 meet·feel·beach에서 다른 보기와 구별돼도 정본의 상호 접근과 마주 인사보다 come의 한쪽 이동이 더 분명하다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "윗장면은 오른쪽에 앉아 부르는 강아지와 속도선을 달고 뛰어오는 고양이다. 아래에서도 강아지의 자세가 같고 고양이에게만 노란 강조가 붙는다. 서로 웃고 강아지 앞발이 닿지만 고양이가 인사를 돌려주거나 두 동물이 서로 다가오는 변화가 없다. meet·introduce·cheese 및 meet·feel·beach에서 다른 보기와 구별돼도 정본의 상호 접근과 마주 인사보다 come의 한쪽 이동이 더 분명하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "회색 줄무늬 고양이와 갈색 귀 강아지를 두 장면에 같은 비율과 둥근 선으로 유지한다. 흰 배와 연두 바닥이 단순한 색면으로 나뉜다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "고양이와 강아지의 다리가 자연스럽게 이어지고 강아지의 내민 앞발과 고양이 턱이 구별된다. 꼬리와 잔디, 전후 화살표가 서로 잘리지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px 두 배경 모두에서 속도선은 고양이 뒤에만 있고 아래 노란 테두리도 고양이만 둘러싼다. 두 동물이 가까워진 결과는 읽히지만 한쪽이 불러 다른 쪽이 오는 행동에 초점이 고정된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px 표시 파일에서 수염과 앞발 경계가 분리되고 잔디 사이가 투명하다. 아래 강조선의 흰 가장자리는 외곽을 따르며 투명 공간에 잔여 띠가 없다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 고양이와 강아지의 이동 장면이다. 진행선과 반응선 외에 얼굴 문양으로 쓴 문자, 숫자, 상표, 사람 얼굴이나 수학 기호가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        49,
+        49,
+        53,
+        46
+      ]
+    },
+    {
+      "word": "staff",
+      "meaning": "직원",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "source_png_sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "input_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "runtime_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "verdict": "PASS",
+      "reason": "두 장면 모두 초록 앞치마를 입은 올빼미만 차양 아래 계산대 안쪽에서 일한다. 위에서 손님이 내민 돈을 받고 아래에서는 동전을 쥔 채 상품을 건넨다. 작업복을 입지 않은 손님은 계산대 밖에 서 있다. 작업복·고정된 일자리·접객 업무로 가게 직원과 고객, 친구, 가게 건물 자체를 구별할 수 있다. 학습의 speak·study 및 평가의 story·score와 구분된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "두 장면 모두 초록 앞치마를 입은 올빼미만 차양 아래 계산대 안쪽에서 일한다. 위에서 손님이 내민 돈을 받고 아래에서는 동전을 쥔 채 상품을 건넨다. 작업복을 입지 않은 손님은 계산대 밖에 서 있다. 작업복·고정된 일자리·접객 업무로 가게 직원과 고객, 친구, 가게 건물 자체를 구별할 수 있다. 학습의 speak·study 및 평가의 story·score와 구분된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "빨강·크림색 차양과 갈색 계산대, 파란 두 동물이 비슷한 색과 광도를 유지한다. 초록 작업복과 빨간 상품이 각각 다른 면에 자리해 역할과 소품이 나뉜다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "판매자 날개 끝이 아래의 봉투 손잡이에 닿고 다른 날개는 동전을 받친다. 손님의 앞발이 봉투 옆을 받치며 창구를 기준으로 둘의 위치가 유지된다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "양 배경 140·145px에서 빨간 봉투가 먼저 눈에 들어오지만 두 장면 모두 앞치마 입은 올빼미의 상반신이 계산대 뒤로 크게 보인다. 동전의 세부를 확대하지 않아도 차양·계산대와 건네는 날개로 일하는 쪽을 찾을 수 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px에서 차양, 손잡이와 날개 경계가 유지된다. 아래 흰색과 노란색 외곽선은 하나의 연속된 강조 테두리다. 상점 바깥에서 색 안개나 잘림이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "앞치마와 봉투에는 상표가 없고 동전에도 숫자와 문구가 없다. 사람 얼굴, 회사 표지, 타사 캐릭터 고유 요소나 가격 기호가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        65,
+        43,
+        62,
+        43
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/age.png",
+      "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+      "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/come.png",
+      "sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r39/come.webp",
+      "sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "art-src/game/phonics-finish-r36/scenes-delivery.json",
+      "sha256": "363249b86cd72a87d456ba38d65120f1964f1c5fdcd5623d665872fb5cfe81df"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/scenes-delivery-r39.json",
+      "sha256": "c1cce70e81bf3fd5f3ed60b1c4f6f9b36cc89d457218b9a7e088d98b0eada878"
+    }
+  ],
+  "reuse": {
+    "method": "EXACT_APPROVED_REUSE",
+    "production_calls": 0,
+    "simultaneous_duplicate_groups": [],
+    "evidence": "설계서의 대상과 원 낱말, 동일 그림을 쓰는 낱말의 표시 묶음을 각각 확인했다. 원·대상 간 중복은 세 경우 모두 0건이다. meet/meet의 소리 비교는 같은 낱말의 발음 쌍이며 그림을 함께 보여 주지 않는다. meet의 단독 판정은 상호 동작 부족으로 보류했다.",
+    "items": [
+      {
+        "word": "life",
+        "source_word": "age",
+        "source_binding": {
+          "src": "/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_originals": [
+          {
+            "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+            "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89"
+          },
+          {
+            "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+            "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+          }
+        ],
+        "shared_with": [
+          "age"
+        ],
+        "display_group_checks": [
+          {
+            "word": "life",
+            "total": 12,
+            "reuse_overlap": 0
+          },
+          {
+            "word": "age",
+            "total": 8,
+            "reuse_overlap": 0
+          }
+        ],
+        "actual_uses": 15,
+        "visible_uses": 13,
+        "assessment_groups": [
+          [
+            "life",
+            "kind",
+            "ice"
+          ],
+          [
+            "life",
+            "future",
+            "use"
+          ],
+          [
+            "time",
+            "knife",
+            "life"
+          ],
+          [
+            "telephone",
+            "life",
+            "pay"
+          ]
+        ],
+        "verdict": "PASS"
+      },
+      {
+        "word": "meet",
+        "source_word": "come",
+        "source_binding": {
+          "src": "/kids/media/phonics-island/pics/reviewed-r39/come.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_originals": [
+          {
+            "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.png",
+            "sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2"
+          },
+          {
+            "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.webp",
+            "sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310"
+          }
+        ],
+        "shared_with": [
+          "come"
+        ],
+        "display_group_checks": [
+          {
+            "word": "meet",
+            "total": 10,
+            "reuse_overlap": 0
+          },
+          {
+            "word": "come",
+            "total": 17,
+            "reuse_overlap": 0
+          }
+        ],
+        "actual_uses": 13,
+        "visible_uses": 10,
+        "assessment_groups": [
+          [
+            "meet",
+            "introduce",
+            "cheese"
+          ],
+          [
+            "meet",
+            "feel",
+            "beach"
+          ]
+        ],
+        "verdict": "HOLD"
+      },
+      {
+        "word": "staff",
+        "source_word": "buy",
+        "source_binding": {
+          "src": "/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 1,
+          "rows": 1
+        },
+        "source_originals": [
+          {
+            "path": "art-src/game/phonics-finish-r36/_wip/scenes/buy.png",
+            "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044"
+          },
+          {
+            "path": "art-src/game/phonics-finish-r36/_wip/scenes/buy.webp",
+            "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+          }
+        ],
+        "shared_with": [
+          "buy",
+          "sale"
+        ],
+        "display_group_checks": [
+          {
+            "word": "staff",
+            "total": 9,
+            "reuse_overlap": 0
+          },
+          {
+            "word": "buy",
+            "total": 13,
+            "reuse_overlap": 0
+          },
+          {
+            "word": "sale",
+            "total": 12,
+            "reuse_overlap": 0
+          }
+        ],
+        "actual_uses": 10,
+        "visible_uses": 9,
+        "assessment_groups": [
+          [
+            "story",
+            "staff",
+            "score"
+          ]
+        ],
+        "verdict": "PASS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "14214052476c9f742e58288d58db4ed3faac15de83521b44579e0f9fdaa6fd9d",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-14-r2의 원화 다섯 후보와 각각의 WebP를 제작에 참여하지 않은 검토자가 독립적으로 판정했다. 뜻과 보기, 보정 목표 및 여섯 품질 축을 현 입력에 결속했다. 앱 화면·책 전체·학습 결과는 수용 범위에서 제외했다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "입력의 1254px PNG 5개와 512px WebP 5개를 직접 열었다. 원본과 변환본 모두 140·145px에서 크림색과 짙은 남색 두 바탕으로 확인했다. 512px 표시 파일도 양 바탕에 합성해 확인했다. 초콜릿·수영과 각 편집 대상, 기준 설계의 실사용·학습과 평가 묶음·뜻·대조·최소 장면·원래 좌표를 대조했다.",
+  "delivery_check": "입력 SHA와 정책·승인 설계·원본·WebP·참조 파일의 SHA-256을 대조했다. 실제 완전 투명·불투명 픽셀이 모두 있다. 원본을 432px로 줄인 뒤 투명 여백 40px씩을 더해 메모리에서 재구성한 무손실 WebP와 다섯 후보가 각각 인코딩 바이트와 디코딩 RGBA까지 일치했다. transparent_margin_ltrb_px는 표시 파일 알파 1 이상 영역 바깥 좌상우하 여백이다. 원본 후보와 표시 파일을 묶은 판정으로 실제 배포는 독립 범위다.",
+  "items": [
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.png",
+      "source_png_sha256": "c667b1a7eb4cc8f77ea9d7c44c92db74dbc29b49774c8aa4ff797342872d9844",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.webp",
+      "input_sha256": "969ab3e23a9974a35dd93a7416891ad3d094cdf088494f440c1595c4efef2482",
+      "runtime_sha256": "969ab3e23a9974a35dd93a7416891ad3d094cdf088494f440c1595c4efef2482",
+      "verdict": "PASS",
+      "reason": "수달이 양 앞발로 동시에 누른다. 같은 압력 표시 아래서 돌은 넓은 윗면과 각진 형상을 유지하고 노란 스펀지는 앞발 아래가 깊게 들어간다. 붉은 테두리는 돌에만 붙는다. far·dark와 money·library가 등장하는 평가에서 색의 어두움과 단단한 성질을 구별할 수 있다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "수달이 양 앞발로 동시에 누른다. 같은 압력 표시 아래서 돌은 넓은 윗면과 각진 형상을 유지하고 노란 스펀지는 앞발 아래가 깊게 들어간다. 붉은 테두리는 돌에만 붙는다. far·dark와 money·library가 등장하는 평가에서 색의 어두움과 단단한 성질을 구별할 수 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "참조 수달의 푸른 몸과 밝은 입가, 회색 돌의 각진 색면을 유지한다. 왼쪽 회색과 오른쪽 노랑에 같은 면 조명과 둥근 선 처리가 이어진다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "양 앞발이 각 물체의 윗면에 닿고 스펀지의 곡선이 발 밑에서 눌린다. 왼쪽 힘 표시와 화살표 옆 빈 공간에 이전 회색 점이 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 양 바탕에서 돌의 윗면과 스펀지의 굽은 윗면이 읽힌다. 빨간 화살표 끝이 돌 안을 짚고 다른 물체를 건드리지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "이전 회색 점 중심 비율 (0.074,0.407)과 (0.039,0.958) 주변 13×13px 영역의 알파 최댓값이 새 PNG에서 각각 0이다. 512px의 같은 상대 위치에도 어두운 바탕과 밝은 바탕에서 점이 남지 않는다. 돌의 흰 선은 빨간 강조선을 따른다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 수달과 무지 돌·스펀지 형태다. 비교에 필요한 지목 화살표와 압력 표시 이외에 문자·숫자·연산자·상표·사람 얼굴·타사 캐릭터 고유 특징이 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        109,
+        41,
+        60
+      ]
+    },
+    {
+      "word": "hurry",
+      "meaning": "서두르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.png",
+      "source_png_sha256": "f7239343eec785f77661e57ba85bb1557cf498dfa77e834e1643bda0ede37daa",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.webp",
+      "input_sha256": "0a855ab1af2bafbb3481d31b743a915075ecb7a7a0572dece4a8118274d462a3",
+      "runtime_sha256": "0a855ab1af2bafbb3481d31b743a915075ecb7a7a0572dece4a8118274d462a3",
+      "verdict": "PASS",
+      "reason": "마감 시각 가까운 시계의 붉은 영역과 출발하는 자동차가 연결된다. 아래 강아지가 땀을 흘리고 옷을 열린 가방에 밀어 넣는다. 시간이 부족한 원인과 서두르는 행동이 함께 보여 oil·busy 및 ready·party의 평가에서 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "마감 시각 가까운 시계의 붉은 영역과 출발하는 자동차가 연결된다. 아래 강아지가 땀을 흘리고 옷을 열린 가방에 밀어 넣는다. 시간이 부족한 원인과 서두르는 행동이 함께 보여 oil·busy 및 ready·party의 평가에서 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "푸른 시계와 가방, 빨간 차, 갈색 강아지의 큰 면이 분리된다. 강아지의 둥근 귀와 입가, 얕은 색 단계가 기준 카드와 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "두 앞발과 노란 옷이 닿고 가방 안쪽에는 접은 분홍 옷이 남는다. 가방 뚜껑이 뒤로 기울며 앞뒤가 구분된다. 시계와 자동차 사이가 맑고 동물의 얼굴을 가리는 겹침이 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "크림색과 짙은 남색의 140·145px에서 시계의 빨간 구간, 연기를 남기는 차와 강아지가 챙기는 옷이 동시에 읽힌다. 배경색 변화로 급히 챙기는 원인이 사라지지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "이전의 시계 오른쪽과 화살표 위아래, 차 아래부터 가방 위까지 이어진 회백색 안개가 512px 양 바탕에서 사라졌다. 512px에서 경계로부터 분리된 영역을 5px 간격으로 검사했을 때 잔여 저농도 알파 최댓값은 1/255다. 자동차 뒤쪽의 두 연기 도형은 실선 경계 안에 남는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "시계에 눈금만 있고 숫자·상표·글씨가 없다. 무표기 자동차와 가방, 일반 강아지를 그렸으며 사람 얼굴·수학 기호·타사 고유 캐릭터가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        62,
+        47,
+        53,
+        49
+      ]
+    },
+    {
+      "word": "power",
+      "meaning": "힘",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.png",
+      "source_png_sha256": "123d2e51fea3f288cdfd5effeafd895df91b376adc695c78aa2883c465f43a29",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.webp",
+      "input_sha256": "445892b311aeee77b405c04e70f050f369c35ce590f13d9593c468b8c358fc61",
+      "runtime_sha256": "445892b311aeee77b405c04e70f050f369c35ce590f13d9593c468b8c358fc61",
+      "verdict": "PASS",
+      "reason": "위 소가 세 돌을 실은 수레 앞에서 땀을 흘리며 버틴다. 아래는 왼쪽으로 발을 내딛고 뒤쪽인 오른쪽에 먼지와 운동선이 생긴다. 수레 옆 붉은 화살표도 왼쪽이라 멍에를 통해 당기는 힘과 움직이는 방향이 맞는다. sound·town, cloud·hour, voice·oil 평가에서 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위 소가 세 돌을 실은 수레 앞에서 땀을 흘리며 버틴다. 아래는 왼쪽으로 발을 내딛고 뒤쪽인 오른쪽에 먼지와 운동선이 생긴다. 수레 옆 붉은 화살표도 왼쪽이라 멍에를 통해 당기는 힘과 움직이는 방향이 맞는다. sound·town, cloud·hour, voice·oil 평가에서 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "같은 갈색 소와 노란 멍에, 무거운 회색 돌 세 개의 색면을 두 장면에 유지한다. 뿔의 밝은 부분과 짙은 윤곽이 대상별로 구별된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "멍에와 수레 연결대가 이어지며 아래 소의 네 다리가 걷는 자세로 바뀐다. 바퀴 축과 판자 경계, 바깥으로 올라온 짐 세 개가 전후에 대응한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 두 배경에서 왼쪽으로 향한 소의 머리와 빨간 화살촉이 같은 방향이다. 장면 순서용 파란 아래 화살표와 수레 위의 힘 표시가 서로 떨어져 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px에서 새 빨간 화살표의 왼쪽 머리와 흰 가장자리가 또렷하다. 기존 오른쪽 화살촉이나 흰색 얼룩이 남지 않는다. 오른쪽 운동선과 뿔까지 표시 영역에 들어온다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 소와 무지 나무 수레다. 장면 전환과 힘 방향을 전하는 그림 화살표가 쓰였고 글자·숫자·사람 얼굴·로고·전기나 연산 기호가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        50,
+        49,
+        40
+      ]
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.png",
+      "source_png_sha256": "b42bbd7a35381ffc9e6e625722df7e735c1330a4bf8ec9deba7dd838d991c0b0",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.webp",
+      "input_sha256": "13b207e6b6d7cd51c8725bb727f86dc1ff76ea9a12d0423c04f7ff7a8e2fb657",
+      "runtime_sha256": "13b207e6b6d7cd51c8725bb727f86dc1ff76ea9a12d0423c04f7ff7a8e2fb657",
+      "verdict": "HOLD",
+      "reason": "위에서는 수달이 공을 왼쪽의 열린 파란 상자에 넣고, 아래는 공을 감춘 채 같은 두 상자를 닫아 기억할 사실을 제시한다. 그러나 아래 부엉이의 날개 끝은 파란 뚜껑에 닿지 않고 오른쪽 노란 뚜껑의 왼쪽 모서리 바로 위에 머문다. 노란 강조선의 중심도 두 상자 사이에 있다. see·hour 및 hold·borrow 보기와 달라 보여도 배운 위치를 정확히 알고 지목하는 답이 하나로 정해지지 않는다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "위에서는 수달이 공을 왼쪽의 열린 파란 상자에 넣고, 아래는 공을 감춘 채 같은 두 상자를 닫아 기억할 사실을 제시한다. 그러나 아래 부엉이의 날개 끝은 파란 뚜껑에 닿지 않고 오른쪽 노란 뚜껑의 왼쪽 모서리 바로 위에 머문다. 노란 강조선의 중심도 두 상자 사이에 있다. see·hour 및 hold·borrow 보기와 달라 보여도 배운 위치를 정확히 알고 지목하는 답이 하나로 정해지지 않는다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 부엉이와 파란 수달의 색, 얼굴과 둥근 선이 이어진다. 빨간 공과 파랑·노랑 상자의 대비가 유지된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "위에서 앞발이 공에 닿고 열린 뚜껑 양쪽에 공간이 있다. 아래 상자 두 개의 순서와 색이 유지된다. 수달의 말풍선과 부엉이 날개가 분리되고 상자끼리 겹치지 않는다. 정답 지목의 문제는 뜻 축에 기록했다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px 크림색과 남색에서 아래 날개가 노란 상자 위에 있고 세 강조 막대는 두 뚜껑 사이에 몰린다. 눈을 감은 표정 외에 올바른 파란 상자만을 짚는 단서가 없다. 학습자가 날개 방향을 추정해야 한다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px에서 양 장면의 푸른 테두리와 말풍선 꼬리가 온전하다. 두 뚜껑 사이의 배경이 유지되고 형식 변환으로 지목 위치가 변하지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 동물과 공, 상자 두 개다. 공만 든 말풍선이며 정답 글자·물음표·숫자·인물·연산자·상표가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        46,
+        40,
+        45
+      ]
+    },
+    {
+      "word": "rich",
+      "meaning": "부자인",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.png",
+      "source_png_sha256": "f1f6c6263d526499814f06d885f02aa6098b5d0e70268b0c2ce2327d8c4cb726",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.webp",
+      "input_sha256": "3f78972d70e22f8287f78f17455ac6e1355440392c4b5cb2e94a443ee561dde7",
+      "runtime_sha256": "3f78972d70e22f8287f78f17455ac6e1355440392c4b5cb2e94a443ee561dde7",
+      "verdict": "HOLD",
+      "reason": "위의 같은 포장 빵 한 개와 동전 두 개가 기준 가격이다. 위 수달은 두 더미에 다섯 층씩 들고, 아래 거래 직전과 직후에 모두 네 층씩 두 더미를 들고 있다. 판매자는 두 개를 받았는데 이 지불 전후에 구매자 보유량이 그대로다. 정본의 같은 가격에 충분한 자원이 계속 남는 증거를 확인할 수 없고, 지정한 여덟 개에서 여섯 개로 줄어드는 구조가 없다. chair·cheap 및 choose·change 평가에서도 사재기나 거래 자체로 해석될 수 있다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "위의 같은 포장 빵 한 개와 동전 두 개가 기준 가격이다. 위 수달은 두 더미에 다섯 층씩 들고, 아래 거래 직전과 직후에 모두 네 층씩 두 더미를 들고 있다. 판매자는 두 개를 받았는데 이 지불 전후에 구매자 보유량이 그대로다. 정본의 같은 가격에 충분한 자원이 계속 남는 증거를 확인할 수 없고, 지정한 여덟 개에서 여섯 개로 줄어드는 구조가 없다. chair·cheap 및 choose·change 평가에서도 사재기나 거래 자체로 해석될 수 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "파란 구매자, 갈색 판매자, 황금빛 동전과 필수품 선반이 단순한 면과 일정한 조명으로 표현된다. 가게 차양과 빵 포장의 색은 좌우에서 같다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "동전의 테두리는 세 장면에서 층별로 갈라지고 판매자의 두 손에 대금이 놓인다. 각각의 손과 물건은 자연스럽게 연결되지만 하단 왼쪽 구매자의 네 층 두 더미가 오른쪽에도 남는다. 두 동전의 이동과 보유량이 연결되지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px에서 재고 선반과 큰 동전은 보이나 아래 좌우 구매자가 같은 높이의 더미를 든다. 빵을 받은 뒤 줄어든 보유분을 읽을 수 없다. 작은 장면을 확대해도 하단 전후의 동전 수가 같다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "변환본에서 오른쪽 말풍선의 두 동전, 아래 가격의 근거인 빵과 금화 더미의 윤곽이 남는다. 밝은색과 어두운색 합성에서 두 거래 사이에 회색 안개가 보이지 않는다. 표시 크기 변경이 동전 수 문제를 만들지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "빵과 동전을 그림으로 나타내고 숫자나 가격표를 쓰지 않았다. 무지 금화와 동물 가게이며 사람 얼굴·문자·연산자·상표·기존 캐릭터의 고유 특징이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        51,
+        40,
+        46
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.png",
+      "sha256": "c667b1a7eb4cc8f77ea9d7c44c92db74dbc29b49774c8aa4ff797342872d9844"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.r2.webp",
+      "sha256": "969ab3e23a9974a35dd93a7416891ad3d094cdf088494f440c1595c4efef2482"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.png",
+      "sha256": "f7239343eec785f77661e57ba85bb1557cf498dfa77e834e1643bda0ede37daa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.r2.webp",
+      "sha256": "0a855ab1af2bafbb3481d31b743a915075ecb7a7a0572dece4a8118274d462a3"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.png",
+      "sha256": "123d2e51fea3f288cdfd5effeafd895df91b376adc695c78aa2883c465f43a29"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.r2.webp",
+      "sha256": "445892b311aeee77b405c04e70f050f369c35ce590f13d9593c468b8c358fc61"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.png",
+      "sha256": "b42bbd7a35381ffc9e6e625722df7e735c1330a4bf8ec9deba7dd838d991c0b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.webp",
+      "sha256": "13b207e6b6d7cd51c8725bb727f86dc1ff76ea9a12d0423c04f7ff7a8e2fb657"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.png",
+      "sha256": "f1f6c6263d526499814f06d885f02aa6098b5d0e70268b0c2ce2327d8c4cb726"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.webp",
+      "sha256": "3f78972d70e22f8287f78f17455ac6e1355440392c4b5cb2e94a443ee561dde7"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+      "sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+      "sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+      "sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+      "sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+      "sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2"
+    }
+  ]
+}

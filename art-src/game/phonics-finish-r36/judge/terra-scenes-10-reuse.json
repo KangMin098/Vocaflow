@@ -1,0 +1,67 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "af29eee794e4b48b355e7c913733d88b5ae21b7d24f79bf3b5147f1b3d23b186",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "원본 PNG·WebP, 145px 양 배경 및 실제 보기 맥락의 독립 원화·품질 검토. sale은 기존 buy 납품 바이트 재사용이며 새 제작이 아니다. 앱·책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "sale",
+      "meaning": "팔기",
+      "source_png": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "source_png_sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "input_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "verdict": "PASS",
+      "reason": "판매자인 부엉이가 동전을 받고 가방을 손님에게 건네는 거래가 보여 팔기 뜻과 맞는다. 현재 입력의 각 보기에서 buy와 함께 표시되는 그룹은 없다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "판매자인 부엉이가 동전을 받고 가방을 손님에게 건네는 거래가 보여 팔기 뜻과 맞는다. 현재 입력의 각 보기에서 buy와 함께 표시되는 그룹은 없다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 색면과 둥근 외곽의 평면 학습 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣·소품 연결이 읽히고 배경 합성에서 두드러진 잔여물이나 의미를 막는 겹침은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 바탕에서 동전 전달과 판매자의 물건 전달이 구분된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 알파를 확인했고 주요 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자·숫자·상표 및 불필요한 수학 기호가 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/scenes-delivery.json",
+      "sha256": "363249b86cd72a87d456ba38d65120f1964f1c5fdcd5623d665872fb5cfe81df"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

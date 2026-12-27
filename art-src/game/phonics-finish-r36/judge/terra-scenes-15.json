@@ -1,0 +1,241 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "scope": "신규·보정 원화 및 변환품의 독립 의미/품질 검토. 앱과 책 전체 수용은 별도.",
+  "input_sha256": "3c8dea2833879fed4c005442b64e2ac647f1c2c76de83c17a3719bf5bf1e32bd",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "items": [
+    {
+      "word": "feel",
+      "meaning": "느끼다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/feel.png",
+      "source_png_sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/feel.webp",
+      "input_sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e",
+      "verdict": "PASS",
+      "reason": "손을 컵에 대기 전후와 김·손의 접촉 반응이 보여 마시거나 단순히 기뻐하는 장면과 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "손을 컵에 대기 전후와 김·손의 접촉 반응이 보여 마시거나 단순히 기뻐하는 장면과 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "단순한 색면과 둥근 외곽선의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "사물의 모양과 행동 접촉이 보이며 작은 크기에서 거슬리는 알파 찌꺼기는 두드러지지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 손을 컵에 대기 전후와 김·손의 접촉 반응이 보여 마시거나 단순히 기뻐하는 장면과 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "find",
+      "meaning": "찾다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+      "source_png_sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/find.webp",
+      "input_sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894",
+      "verdict": "PASS",
+      "reason": "잎 아래 일부 가려진 열쇠가 다음 장면에서 손에 들려 발견 결과가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "잎 아래 일부 가려진 열쇠가 다음 장면에서 손에 들려 발견 결과가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "단순한 색면과 둥근 외곽선의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "사물의 모양과 행동 접촉이 보이며 작은 크기에서 거슬리는 알파 찌꺼기는 두드러지지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 잎 아래 일부 가려진 열쇠가 다음 장면에서 손에 들려 발견 결과가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "future",
+      "meaning": "미래",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/future.png",
+      "source_png_sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/future.webp",
+      "input_sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520",
+      "verdict": "PASS",
+      "reason": "현재 작은 싹에서 앞으로 자란 나무로 향하는 순서와 나무 강조가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "현재 작은 싹에서 앞으로 자란 나무로 향하는 순서와 나무 강조가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "단순한 색면과 둥근 외곽선의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "사물의 모양과 행동 접촉이 보이며 작은 크기에서 거슬리는 알파 찌꺼기는 두드러지지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 현재 작은 싹에서 앞으로 자란 나무로 향하는 순서와 나무 강조가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+      "source_png_sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/good.webp",
+      "input_sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963",
+      "verdict": "HOLD",
+      "reason": "위에서는 물뿌리개가 작동하고 아래에서는 물이 새지만, 긍정 강조가 작동하는 도구가 아니라 화분에만 있다. 좋은 도구의 기능보다 좋은 식물이나 식물 돌보기가 대상으로 읽힐 수 있다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "위에서는 물뿌리개가 작동하고 아래에서는 물이 새지만, 긍정 강조가 작동하는 도구가 아니라 화분에만 있다. 좋은 도구의 기능보다 좋은 식물이나 식물 돌보기가 대상으로 읽힐 수 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "단순한 색면과 둥근 외곽선의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "사물의 모양과 행동 접촉이 보이며 작은 크기에서 거슬리는 알파 찌꺼기는 두드러지지 않는다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 위에서는 물뿌리개가 작동하고 아래에서는 물이 새지만, 긍정 강조가 작동하는 도구가 아니라 화분에만 있다. 좋은 도구의 기능보다 좋은 식물이나 식물 돌보기가 대상으로 읽힐 수 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "hang",
+      "meaning": "걸다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hang.png",
+      "source_png_sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hang.webp",
+      "input_sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e",
+      "verdict": "PASS",
+      "reason": "손에 든 같은 셔츠가 다음 장면에서 손을 놓고 고리에 매달려 있다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "손에 든 같은 셔츠가 다음 장면에서 손을 놓고 고리에 매달려 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "단순한 색면과 둥근 외곽선의 평면 교육 그림이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "사물의 모양과 행동 접촉이 보이며 작은 크기에서 거슬리는 알파 찌꺼기는 두드러지지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 배경을 직접 확인했다. 손에 든 같은 셔츠가 다음 장면에서 손을 놓고 고리에 매달려 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본 PNG와 512 WebP를 직접 확인했고 입력 SHA·크기·0~255 알파가 일치한다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고 및 특정 엔터테인먼트 캐릭터는 보이지 않는다."
+        }
+      }
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.png",
+      "sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/feel.webp",
+      "sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+      "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.webp",
+      "sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.png",
+      "sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/future.webp",
+      "sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+      "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.webp",
+      "sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.png",
+      "sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hang.webp",
+      "sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e"
+    }
+  ]
+}

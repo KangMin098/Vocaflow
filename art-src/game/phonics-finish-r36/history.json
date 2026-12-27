@@ -72,6 +72,258 @@
       "source_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
       "status": "HOLD_PRESERVED",
       "not_delivery": true
+    },
+    {
+      "word": "collect",
+      "path": "art-src/game/phonics-finish-r36/history/collect.r1.png",
+      "sha256": "7087c51b0f6669bb614fa8788e14b6fe3cba659fa73ae1730fdaefb081dc432a",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/collect.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-04.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "collect",
+      "path": "art-src/game/phonics-finish-r36/history/collect.r1.webp",
+      "sha256": "baf5ea12aafb3655566f55337f2b728e97962eb71c8a7071e3811c85cc608dab",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/collect.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-04.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "come",
+      "path": "art-src/game/phonics-finish-r36/history/come.r1.png",
+      "sha256": "a62db2843c6b83d3d907dc6b5202b2f0aac92559a2f689dedd56630b7b760a2a",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/come.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-04.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "come",
+      "path": "art-src/game/phonics-finish-r36/history/come.r1.webp",
+      "sha256": "2828aab4ed4c36d3be4990f0b2278d744fff63620904abe3890d4447b0011db1",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/come.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-04.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "compute",
+      "path": "art-src/game/phonics-finish-r36/history/compute.r1.png",
+      "sha256": "f6516f2b8969843f6b6c95fda33159c673ae59d72781a2509b9332ac770f681d",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/compute.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-04.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "compute",
+      "path": "art-src/game/phonics-finish-r36/history/compute.r1.webp",
+      "sha256": "bfee3b1b190c731bb90114bccc3e51b2b55f8a63706396d60b59aa0a536c4e39",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/compute.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-04.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "fail",
+      "path": "art-src/game/phonics-finish-r36/history/fail.r1.png",
+      "sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-05.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "fail",
+      "path": "art-src/game/phonics-finish-r36/history/fail.r1.webp",
+      "sha256": "aef3aa570fe5005c367660f87c49410db1caac51b5ccda0aa2e6464e0e9fb135",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/fail.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-05.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "hard",
+      "path": "art-src/game/phonics-finish-r36/history/hard.r1.png",
+      "sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "hard",
+      "path": "art-src/game/phonics-finish-r36/history/hard.r1.webp",
+      "sha256": "d8c05c9ab3deec413733189e19e68b7d390476fc67c5d6129d6d22f235831a3a",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/hard.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "power",
+      "path": "art-src/game/phonics-finish-r36/history/power.r1.png",
+      "sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "power",
+      "path": "art-src/game/phonics-finish-r36/history/power.r1.webp",
+      "sha256": "a799e937c1d8c7f7b09363b40b806a860f4a8452277d24b77025673c5497e82f",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/power.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "know",
+      "path": "art-src/game/phonics-finish-r36/history/know.r1.png",
+      "sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "know",
+      "path": "art-src/game/phonics-finish-r36/history/know.r1.webp",
+      "sha256": "58acf0beb6866de716ff66a1cf1b7583cf464c1a02072dfdb7979e2fef4d38e9",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/know.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "rich",
+      "path": "art-src/game/phonics-finish-r36/history/rich.r1.png",
+      "sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "rich",
+      "path": "art-src/game/phonics-finish-r36/history/rich.r1.webp",
+      "sha256": "01162be0fab87923acddfa415f7ee0d3ae8b19dafb59862b861e09cd4b72fb2c",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/rich.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "hurry",
+      "path": "art-src/game/phonics-finish-r36/history/hurry.r1.png",
+      "sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "hurry",
+      "path": "art-src/game/phonics-finish-r36/history/hurry.r1.webp",
+      "sha256": "1b1fa4894c930e8cafe58fa54e982994ef999bba299199a67c7265c624252849",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-11.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "believe",
+      "path": "art-src/game/phonics-finish-r36/history/believe.r2.png",
+      "sha256": "d2de35e4f4dffeb14740c65ecf977909211852280ba6c983b94ac2d993e1e7d4",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-07-r2.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "believe",
+      "path": "art-src/game/phonics-finish-r36/history/believe.r2.webp",
+      "sha256": "8f2de13eca7ea9e0e39f291e467fb2b01cf65bd54d790ad6b517c288f2ea7b28",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/believe.r2.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-07-r2.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "know",
+      "path": "art-src/game/phonics-finish-r36/history/know.r2.png",
+      "sha256": "b42bbd7a35381ffc9e6e625722df7e735c1330a4bf8ec9deba7dd838d991c0b0",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-14-r2.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "know",
+      "path": "art-src/game/phonics-finish-r36/history/know.r2.webp",
+      "sha256": "13b207e6b6d7cd51c8725bb727f86dc1ff76ea9a12d0423c04f7ff7a8e2fb657",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/know.r2.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-14-r2.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "rich",
+      "path": "art-src/game/phonics-finish-r36/history/rich.r2.png",
+      "sha256": "f1f6c6263d526499814f06d885f02aa6098b5d0e70268b0c2ce2327d8c4cb726",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-14-r2.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "rich",
+      "path": "art-src/game/phonics-finish-r36/history/rich.r2.webp",
+      "sha256": "3f78972d70e22f8287f78f17455ac6e1355440392c4b5cb2e94a443ee561dde7",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/rich.r2.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-14-r2.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "find",
+      "path": "art-src/game/phonics-finish-r36/history/find.r1.png",
+      "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-15.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "find",
+      "path": "art-src/game/phonics-finish-r36/history/find.r1.webp",
+      "sha256": "687b4c5e523e3580dca35f6d016c77e4600784ab01b371a107a8040b26e9e894",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/find.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-15.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "good",
+      "path": "art-src/game/phonics-finish-r36/history/good.r1.png",
+      "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-15.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "good",
+      "path": "art-src/game/phonics-finish-r36/history/good.r1.webp",
+      "sha256": "f8dd19cd59fa46f5e8bca8d7501654696dca6f10d1f06d0c95bdbaf2ebed7963",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/good.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-15.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
     }
   ]
 }
