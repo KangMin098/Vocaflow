@@ -211,3 +211,10 @@
 - 복구: 발행 뒤는 `dev-unrelease.mts --bundle <id>` · 앞 elements 는 새 revision 으로 다시 저장.
 - 개발 발행 계획 `read-aloud-release-r6.mts --only r30/solo-release-ids-3.txt` sha `fbaf7e5166872fe7d737fd1a3a603d20464433004c2d92460063715840b9a86c` · 82/82 통과.
 - **적용 결과(12-27 23:xx)**: 새 revision 82 · 개발 발행 82(삭제 0). 혼자 읽기 개발 열림 합계 **237**(단계 1 51 · 2 87 · 3 70 · 4 29).
+
+### 12-27 32차 ① 섬 6 유닛 이야기 한 편 주인공 됨됨이 고침(23:05 조율 3)
+- 검토: 섬 4~6 90편을 Claude 한 번(`reviews/r32/persona-review.json` · 지시 `own-stories/_PERSONA_FIT_R32_PROMPT.md`) — 그대로 89 · 고침 1. 섬 6 l29-u2 제안(my hand)은 섬 4·5 판정과 맞춰 받지 않음.
+- 고침: `unit-fit6-i6-l30-u5` 쪽 1 「Hello! I am a girl, and I am ten.」→「Hello! I am ten. Here is a girl, and we are friends.」(새 낱말 0 · 검사기 OK · 다시 판정 agree `reviews/r32/persona-judge.json`).
+- 계획 `apply-persona-r32.mts --fixes r32/persona-fixes.json --judge r32/persona-judge.json` · **계획 sha `cf462d488ddf4c61c046435a6042f04b72c9dc874f7a24c1a96c3d2f431122e0`**.
+- 쓰기: `library_books` 1행 illustrations[0].alt · word_count 98→101 UPDATE · `play_book_bundles` 새 revision(draft · 앞 revision·sha 같을 때만 · 쪽 sha 판정 배열 1에 새 판정 한 줄 덧붙임 · word_count) · 소리 목록 `r30/isl6/narration-requests.json` 쪽 1 줄 2→3. 발행 상태 아님(draft). 삭제 0.
+- 복구: 계획 파일의 before(alt · word_count)로 되쓰고 앞 elements 를 새 revision 으로 다시 저장 · 소리 목록은 git 앞 판.
