@@ -7,7 +7,7 @@
 
 | # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
 |---|---|---|---|---|---|
-| 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 2a978d3236013db5 | Storage 버킷 만들기 + 객체 쓰기 | 계획 · 승인 대기 |
+| 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 46fd6fbde6634b1d | Storage 버킷 만들기 + 객체 쓰기 | **적용됨(53차 · 상시 승인 · v2 6편)** |
 | 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | dc95c9a91f034d4f · a72481c9b9c1952c | 표 2 · RLS · RPC 3 | 독립 검토 대기(33차 변경, 미적용) |
 | 3 | 출시 이력 `play_bundle_release_log` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
 | 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
@@ -29,7 +29,8 @@
 - **무엇**: 공개 읽기 버킷 `play-story-anim` 하나(10 MB 상한 · `video/mp4` 만). 그 안 `v1/` 에 오늘의 책 앞 「보는 이야기」 6편을 올린다. mp4 는 `apps/web/public` 에 넣지 않는다.
 - **계획 파일**
   - 버킷 SQL `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` — sha256 `b42e69f026676dace12b69e2168254f57b5cb3ca90b24bb8aef734ef621e021c`
-  - 올리기 목록 `docs/vocaflow-2.0/play-approval/r28/play-story-anim-upload.json` — sha256 `2a978d3236013db525c2919d62f386f2e933812c32702153e5a3d2a8e583285f`
+  - 올리기 목록 `docs/vocaflow-2.0/play-approval/r28/play-story-anim-upload.json` — sha256 `46fd6fbde6634b1d2f9b2b92853ea9d4ea4b6ba4e9aab6ea8ac759cc03cc3078`(53차 v2 로 다시 뽑음 · 처음 판 2a978d3236013db5 는 v1 — 올리지 않았다)
+  - 올리기 스크립트 `scripts/play/story-anim-upload.mjs` — sha256 `a2662e6f2ab5f10007e09275f673714348660a9704f89b35dcdfa2c4554857de`(make: stories.json → 목록 · apply: x-upsert false 로 올리고 공개 주소로 다시 받아 sha 대조. 지우기 없음)
 - **SQL 전문**(한 문장)
 
   ```sql
@@ -38,17 +39,17 @@
   on conflict (id) do nothing;
   ```
 
-- **올릴 파일**(원본 `art-src/game/story-anim/` · 객체 `v1/<파일>` · 헤더 `Content-Type: video/mp4` · `Cache-Control: public, max-age=31536000, immutable` · 덮어쓰기 없음)
+- **올릴 파일**(53차 v2 · 원본 `Vocaflow-play-world-b/art-src/game/story-anim/` · 기준 `stories.json`(ceb59d45a5) — 앱 `watch-stories.json` 의 파일·sha·시간표와 같다 · 객체 `v1/<파일>` · 헤더 `Content-Type: video/mp4` · `Cache-Control: public, max-age=31536000, immutable` · 덮어쓰기 없음)
 
   | 이야기 | 파일 | sha256 | 바이트 | 초 |
   |---|---|---|---|---|
-  | unit-fit-move-together | i-run-and-i-sit-2d-v2.mp4 | e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2 | 7,035,816 | 32.0 |
-  | unit-fit-big-small | a-horse-and-a-mouse-2d-v1.mp4 | 42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d | 6,431,571 | 34.1 |
-  | unit-fit-my-family | we-are-a-family-2d-v1.mp4 | a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda | 6,429,867 | 29.8 |
-  | unit-fit-dress-up | my-hat-and-my-shoe-2d-v1.mp4 | 137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f | 5,016,820 | 29.6 |
-  | unit-fit-warm-cold | a-hot-cup-2d-v1.mp4 | 52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea | 4,257,629 | 30.0 |
-  | unit-fit-feelings | rain-or-sun-2d-v1.mp4 | 679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217 | 5,895,266 | 31.4 |
-  | **합** | 6편 | — | **35,066,969** | — |
+  | unit-fit-move-together | i-run-and-i-sit-2d-v3.mp4 | 3e33befe9d7dd5c11c86b389e6fffd4dc90135a8fadc76870ee2715e109d04ed | 5,244,177 | 20.7 |
+  | unit-fit-big-small | a-horse-and-a-mouse-2d-v2.mp4 | 089b554c572daf486c5aaa8dcc0b48d77a27c313bcd4017f5e4b693132e01738 | 7,392,485 | 27.9 |
+  | unit-fit-my-family | we-are-a-family-2d-v2.mp4 | a5181e47e7518dd3e421f616c89cd99e25aa71fda6dd8f49b8298897c6e98364 | 6,528,233 | 25.3 |
+  | unit-fit-dress-up | my-hat-and-my-shoe-2d-v2.mp4 | d417a2517916c93bc1d40a35ff06066e3e7770b8ee20dce087be9216f6e46b62 | 5,533,371 | 25.7 |
+  | unit-fit-warm-cold | a-hot-cup-2d-v2.mp4 | a87d1abc409edf77813ff2dc5a6795d72a493036752bffb8569ec0bdaf2df03f | 4,151,437 | 26.1 |
+  | unit-fit-feelings | rain-or-sun-2d-v2.mp4 | 969b5ab768b33c8f33229ee145a7ad5fe50d6ad6edd6ca4ac408ef59f731aa92 | 6,140,533 | 26.9 |
+  | **합** | 6편 | — | **34,990,236** | — |
 
 - **되돌리기**: (가) 앱 env `PLAY_STORY_VIDEO_BASE` 를 지운다 — 즉시 · 손실 없음 · 앱은 영상 없이 책으로 바로 간다. (나) 객체 지우기 · (다) 버킷 지우기는 Storage API 로(SQL 아님) — **삭제라 따로 명시 승인**.
 - **영향**: 새 버킷 하나 · 새 객체 6개. 기존 버킷·표는 건드리지 않는다. 공개 읽기라 주소를 아는 누구나 영상을 본다(아이 개인정보 없음 · 직접 만든 그림).
@@ -57,6 +58,7 @@
   2. 6편 권리 확인 — 모두 Play 가 직접 만든 2D 영상(외부 소스 아님)임을 승인 때 한 번 확인.
   3. 움직임 공장의 「제안 3」(영상 다시 자르기)을 받을지 결정 — 받으면 파일과 sha 가 바뀌므로 그 뒤에 이 목록을 다시 만든다(M5 이야기 날 32% → 약 24%).
   4. 올린 뒤 공개 주소로 다시 받아 sha 대조 → 개발 서버 env 설정 → 오늘의 책 앞 재생을 브라우저로 확인.
+- **적용 기록(53차 · 2026-12-27 · 상시 승인)**: 앞 검사 버킷 0 · 객체 0. 버킷 SQL 을 `apply-approved-sql.mjs` 로 적용(sha b42e69f0… 대조) → 뒤 검사 `play-story-anim | true | 10485760 | {video/mp4}`. `story-anim-upload.mjs apply` 로 6편 올림(x-upsert false · 원본 sha 먼저 대조) → 공개 주소로 다시 받아 6/6 sha 일치 · storage.objects 6행(video/mp4 · 바이트 목록과 같음). 지운 것 없음. 남은 것: 개발 서버 env `PLAY_STORY_VIDEO_BASE`(= 목록의 public_base) · `PLAY_MOTION_ENABLED=1` 설정과 브라우저 재생 확인은 하지 않았다(PLAY_LATER). 2 의 권리 확인은 Play 직접 제작(world-b 커밋 ceb59d45a5)이라는 기록만 — 사람 확인 아님.
 
 ## 2. 10.4 낱말 읽기 확인 표 `play_decode_checks`
 
