@@ -8,7 +8,12 @@ import type { PlayCourseData } from '@/lib/play-port/course'
 /** 어떤 동작이든 받아 주고 아무것도 저장하지 않는 입구 */
 const PORT = new Proxy({}, { get: () => async () => undefined }) as unknown as PlayCommands
 
-export function PlayDayDev({ course, motion, storyBookId }: { course: KidsCourse; motion: boolean; storyBookId?: string }) {
-  const data = { view: 'player', key: course.id, childId: '', course, rewardsEnabled: false, initialProgress: 0, ...(motion ? { motion: { gate: false, ...(storyBookId ? { storyBookId } : {}) } } : {}) } as Exclude<PlayCourseData, { view: 'redirect' }>
-  return <div className="kids-root"><PlayCourseView data={data} port={PORT} /></div>
+export function PlayDayDev({ course, motion, storyBookId, gate = false, initialProgress = 0 }: {
+  course: KidsCourse; motion: boolean; storyBookId?: string; gate?: boolean; initialProgress?: number
+}) {
+  const data: Extract<PlayCourseData, { view: 'player' }> = {
+    view: 'player', key: course.id, childId: '', course, rewardsEnabled: false, initialProgress,
+    ...(motion ? { motion: { gate, ...(storyBookId ? { storyBookId } : {}) } } : {}),
+  }
+  return <div className="kids-root"><PlayCourseView key={course.id} data={data} port={PORT} /></div>
 }

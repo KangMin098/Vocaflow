@@ -2,14 +2,15 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 
+import { RoomGame } from '@/components/kids/papercut/motion/room/RoomGame'
 import type { SpokenLine } from '@/components/kids/papercut/motion/castle/PaperMoment'
 import { AnimalWord } from '@/components/kids/papercut/motion/animals/AnimalMoment'
 import { ANIMALS, type AnimalName } from '@/components/kids/papercut/motion/animals/animals-scene'
 import { BodyWordScene } from '@/components/kids/papercut/motion/body/BodyMoment'
 import { BODY_WORDS, type BodyWord } from '@/components/kids/papercut/motion/body/body-scene'
 import { ColorWordScene } from '@/components/kids/papercut/motion/color/ColorMoment'
-import { BeastWordScene, DoorWordScene, RideWordScene, SnackWordScene } from '@/components/kids/papercut/motion/thing/ThingMoment'
-import { BEASTS, RIDES, isSnack, type BeastWord, type RideWord, type SnackWord } from '@/components/kids/papercut/motion/thing/parts'
+import { MealWordScene, BeastWordScene, DoorWordScene, RideWordScene, SnackWordScene, TuneWordScene, WearWordScene } from '@/components/kids/papercut/motion/thing/ThingMoment'
+import { MEALS, type MealWord, BEASTS, RIDES, TUNES, WEARS, isSnack, type BeastWord, type RideWord, type SnackWord, type TuneWord, type WearWord } from '@/components/kids/papercut/motion/thing/parts'
 import { DoWordScene, FamilyWordScene } from '@/components/kids/papercut/motion/life/LifeMoment'
 import { FoodWordScene, HomeWordScene, NumberWordScene } from '@/components/kids/papercut/motion/home/HomeMoment'
 import { FeelWordScene, SizeWordScene } from '@/components/kids/papercut/motion/state/StateMoment'
@@ -52,7 +53,7 @@ const isl2 = (w: string) => clip(w, voiceSrc(`/kids/media/letter-island/words/${
 const spell = (w: string) => ({ units: w.split(''), picture: w === 'map' ? '/kids/icons/map.webp' : `${P}/words/${w}.webp` })
 const letterWord = (w: string) => clip(w, voiceSrc(`/kids/media/letter-island/words/${w}.wav`))
 const HORSE = clip('I see a big horse.', '/kids/media/narr/b5f483d0-292d-4297-be6d-2c16bd661f02/p01s1-clear.wav')
-type Kind = { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'feel'; word: 'happy' | 'sad' } | { id: 'size'; word: 'big' | 'small' } | { id: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' } | { id: 'home'; word: 'bed' | 'tree' | 'sleep' } | { id: 'ride'; word: RideWord } | { id: 'snack'; word: SnackWord } | { id: 'beast'; word: BeastWord } | { id: 'door' } | { id: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' } | { id: 'do'; word: 'run' | 'sit' | 'eat' } | { id: 'kin'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
+type Kind = { id: 'meal'; word: MealWord } | { id: 'room' } | { id: 'tune'; word: TuneWord } | { id: 'wear'; word: WearWord } | { id: 'item'; word: string } | { id: 'crane'; word: 'up' | 'down' } | { id: 'island'; n: number } | { id: 'bake'; word: 'bread' | 'cake' } | { id: 'count'; n: CountTo } | { id: 'more' } | { id: 'give' } | { id: 'in' } | { id: 'sky'; word: 'sun' | 'moon' | 'star' | 'hot' | 'cold' } | { id: 'air'; word: 'rain' | 'snow' | 'wind' } | { id: 'build'; word: string } | { id: 'swap'; a: string; b: string } | { id: 'animal'; word: AnimalName } | { id: 'body'; word: BodyWord } | { id: 'symbol'; island: SymbolIsland; n: number } | { id: 'color'; word: ColorWord } | { id: 'feel'; word: 'happy' | 'sad' } | { id: 'size'; word: 'big' | 'small' } | { id: 'food'; word: 'egg' | 'milk' | 'water' | 'rice' } | { id: 'home'; word: 'bed' | 'tree' | 'sleep' } | { id: 'ride'; word: RideWord } | { id: 'snack'; word: SnackWord } | { id: 'beast'; word: BeastWord } | { id: 'door' } | { id: 'number'; word: 'six' | 'seven' | 'eight' | 'nine' | 'ten' } | { id: 'do'; word: 'run' | 'sit' | 'eat' } | { id: 'kin'; word: 'mom' | 'dad' | 'baby' | 'brother' | 'sister' | 'family' } | { id: 'train' } | { id: 'book'; way: 'open' | 'close' }
 
 export function PlayMachineDev() {
   const [view, setView] = useState<{ key: number; kind: Kind }>({ key: 0, kind: { id: 'item', word: 'hat' } })
@@ -74,6 +75,7 @@ export function PlayMachineDev() {
   return (
     <main style={{ position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column', background: '#21364a' }}>
       <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
+        {k.id === 'room' && <RoomGame key={view.key} seed={view.key} reduced={reduced} onReady={common.onReady} />}
         {k.id === 'item' && <ItemMachine key={view.key} assets={MACHINE} item={`${P}/words/${k.word}.webp`} line={word(k.word)} {...common} />}
         {k.id === 'crane' && <CraneWord key={view.key} assets={MACHINE} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'bake' && <OvenBake key={view.key} assets={MARKET} item={`${P}/words/${k.word}.webp`} line={word(k.word)} {...common} />}
@@ -94,6 +96,9 @@ export function PlayMachineDev() {
         {k.id === 'ride' && <RideWordScene key={view.key} assets={RIDE} word={k.word} line={isl2(k.word)} {...common} />}
         {k.id === 'snack' && <SnackWordScene key={view.key} assets={SNACK} word={k.word} line={isl2(k.word)} {...common} />}
         {k.id === 'beast' && <BeastWordScene key={view.key} assets={BEAST} word={k.word} line={isl2(k.word)} {...common} />}
+        {k.id === 'meal' && <MealWordScene key={view.key} assets={{ pip: BODY.atlas, meal: TH('meal'), kitchen: MARKET.kitchen }} word={k.word} line={isl2(k.word)} {...common} />}
+        {k.id === 'tune' && <TuneWordScene key={view.key} assets={{ pip: BODY.atlas, tune: TH('tune'), room: COLOR.bg }} word={k.word} line={isl2(k.word)} {...common} />}
+        {k.id === 'wear' && <WearWordScene key={view.key} assets={{ pip: BODY.atlas, wear: TH('wear'), room: COLOR.bg }} word={k.word} line={isl2(k.word)} {...common} />}
         {k.id === 'door' && <DoorWordScene key={view.key} assets={DOOR} line={word('door')} {...common} />}
         {k.id === 'food' && <FoodWordScene key={view.key} assets={FOOD} word={k.word} line={word(k.word)} {...common} />}
         {k.id === 'number' && <NumberWordScene key={view.key} assets={FOOD} word={k.word} line={word(k.word)} {...common} />}
@@ -122,6 +127,10 @@ export function PlayMachineDev() {
         {(Object.keys(RIDES) as RideWord[]).map(w => button(`탈것 ${w}`, { id: 'ride', word: w }))}
         {['banana', 'carrot', 'apple', 'pizza', 'cookie', 'candy', 'meat', 'hamburger', 'grape', 'potato', 'doughnut'].filter(isSnack).map(w => button(`먹기 ${w}`, { id: 'snack', word: w }))}
         {(Object.keys(BEASTS) as BeastWord[]).map(w => button(`동물 ${w}`, { id: 'beast', word: w }))}
+        {(Object.keys(MEALS) as MealWord[]).map(w => button(`담긴 것 ${w}`, { id: 'meal', word: w }))}
+        {(Object.keys(TUNES) as TuneWord[]).map(w => button(`소리 ${w}`, { id: 'tune', word: w }))}
+        {(Object.keys(WEARS) as WearWord[]).map(w => button(`입기 ${w}`, { id: 'wear', word: w }))}
+        {button('방 꾸미기', { id: 'room' })}
         {button('문 door', { id: 'door' })}
         {(['egg', 'milk', 'water', 'rice'] as const).map(w => button(`먹을 것 ${w}`, { id: 'food', word: w }))}
         {(['six', 'seven', 'eight', 'nine', 'ten'] as const).map(w => button(`큰 수 ${w}`, { id: 'number', word: w }))}

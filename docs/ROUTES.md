@@ -664,3 +664,10 @@ CSAT 데스크톱 판면(2026-09-18): `/csat`의 기출 구조 비교와 `/csat/
 ### everyEn Play 이용 시간 API (2026-12-07)
 
 `POST /api/kids/usage`: 로그인한 보호자의 자녀 이용 시간 영수증 전송. 같은 Origin·JSON·4KB 이하·정확한 필드만 허용하며 응답은 `no-store`다. `begin`은 `{childId, operation:'begin', sessionId}`, `tick`은 `{childId, operation:'tick', sessionId, sequence, active}`. 세션/자녀 ID는 UUID이고 tick 순번은 1~1,000,000의 정수, active는 불리언이다. begin은 `{sessionId,nextSequence}`, tick은 서버 원기록에서 계산한 `KidsTimeBudget`을 반환한다. 시각과 이용 초는 클라이언트에서 받지 않는다. 인증·자녀 소유권·멱등 확인은 everyEn Play 서버 액션과 동일하다. JSON/필드 오류는 400, Origin/저장 거부는 일반화된 403이며 GET 변경은 없다. `KIDS_REWARDS_ENABLED` 기본 OFF.
+
+- `/dev/play-stamp`는 섬 2 첫소리 도장 놀이의 개발 전용 견본이다. 운영에서는 404이며 진도와 보상을 저장하지 않는다.
+- `/dev/play-blend`는 섬 3 입구에서 앞소리와 끝소리를 구별하는 소리 잇기 기계 견본이다. 개발 전용이며 운영에서는 404, 진도·보상 저장 없음.
+- `/dev/play-rail`은 섬 3의 push·stop·turn 조작 견본이다. 글자로만 지시하며 진도·보상 저장 없음. 운영에서는 404.
+- `/dev/play-post`는 섬 4 우편 배달의 받는 친구와 동작을 구별하는 개발 전용 견본이다. 운영에서는 404이며 진도·보상을 저장하지 않는다.
+- `/dev/play-castle-room`은 섬 4 성 방 꾸미기 개발 견본이다. 장난감 상자와 가구 배치를 나눠서 연습한다. 운영에서는 404이며 진도·보상을 저장하지 않는다.
+- `/dev/play-market-scale`은 섬 4 시장 저울 개발 견본이다. 과일 주문과 콩 세기를 따로 연다. 운영에서는 404이며 진도·보상을 저장하지 않는다.

@@ -4,7 +4,8 @@
 // 2) next dev 를 띄운 뒤: COURSES=courses.json BASE=http://127.0.0.1:3000 SHOTS=<그림 둘 폴더> node solve-course.mjs <이름> <유닛/날> …   예: numbers/3 my-family/1
 // 여러 개를 나란히 돌리면 그림이 2초 안에 준비되지 않아 장면을 건너뛰는 날이 있다(앱의 규칙). 빠진 날은 하나씩 다시 돌린다.
 // Playwright 를 쓰므로 이 PC 에서는 D:/workspace/.play-browser.lock 규칙을 지킨다. 크롬 자리는 CHROME 으로 바꾼다.
-import { chromium } from 'playwright'
+import { createRequire } from 'node:module'
+const { chromium } = createRequire(new URL('../../apps/web/package.json', import.meta.url))('@playwright/test')
 import fs from 'fs'
 const C = JSON.parse(fs.readFileSync(process.env.COURSES ?? 'courses.json','utf8')), [,,TAG,...keys] = process.argv, SHOTS = process.env.SHOTS ?? '.', BASE = process.env.BASE ?? 'http://127.0.0.1:3000', OUT = `${SHOTS}/solve-${TAG}.jsonl`
 const b = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required'] })
@@ -27,16 +28,38 @@ async function act(p, a, st) {
   }
 }
 for (const key of keys) {
-  const [unit, day] = key.split('/'), c = C[key], last = Math.max(...c.plan.map(x => x.i)), errs = [], seen = [], p = await b.newPage({ viewport: { width: 1180, height: 820 } })
+  const [unit, day] = key.split('/'), c = C[key], last = c.activities.length - 1, errs = [], seen = [], p = await b.newPage({ viewport: { width: 1180, height: 820 } })
+  // SLOW=6 이면 느린 기기를 흉내 낸다(중앙 처리 장치만 여섯 배 느리게 — 실제 패드를 잰 것이 아니다)
+  if (process.env.SLOW) await (await p.context().newCDPSession(p)).send('Emulation.setCPUThrottlingRate', { rate: +process.env.SLOW })
+  if (process.env.NET) { const n = await p.context().newCDPSession(p); await n.send('Network.enable'); await n.send('Network.emulateNetworkConditions', { offline: false, latency: 120, downloadThroughput: +process.env.NET * 125000, uploadThroughput: 125000 }) } // NET=6 이면 초당 6메가비트
+  // 개발 코스의 통계는 저장하지 않고, 장면이 빠진 까닭만 남긴다.
+  const outcomes = []
+  await p.route('**/api/analytics/event', route => {
+    const data = route.request().postData() ?? ''
+    outcomes.push(...(data.match(/\bscene_(?:shown|late|art|wrong|story)\b/g) ?? []))
+    return route.fulfill({ status: 204 })
+  })
   p.on('pageerror', e => errs.push(e.message.slice(0,160)))
-  let idx = 0, tries = 0, stuck = ''; const T = Date.now()
+  let idx = 0, tries = 0, done = false, stuck = ''; const T = Date.now()
   try {
     await p.goto(`${BASE}/dev/play-day?unit=${unit}&day=${day}`, { waitUntil:'load', timeout:120000 }); await p.waitForSelector('main.kids-course', { timeout:60000 }); await p.waitForTimeout(1500)
-    while (idx <= last && Date.now() - T < 260000) {
+    while (idx <= last && Date.now() - T < 520000) {
       const kind = await p.evaluate(() => document.querySelector('main.kids-course')?.getAttribute('data-scene'))
       await p.evaluate(() => document.querySelector('button[aria-label="Skip Pip\'s demo"]')?.click())
       if (await p.evaluate(() => { const e = document.querySelector('button[aria-label="안내 듣고 활동 시작"]'); if (!e || e.disabled) return false; e.click(); return true })) { await p.waitForTimeout(900); if (++tries > 60) { stuck = '시작 단추'; break } continue }
       if (kind !== c.activities[idx].kind) { await p.waitForTimeout(300); if (++tries > 60) { stuck = `${idx} ${c.activities[idx].kind} ≠ ${kind}`; break } continue }
+      // 책의 '다음'은 마지막 쪽을 제외하면 활동이 아니라 쪽을 넘긴다.
+      if (kind === 'book') {
+        const book = 'main.kids-course .pb-page, main.kids-course .kids-book-picture'
+        const page = await p.locator(book).first().getAttribute('data-page', { timeout: 8000 })
+        if (page === null) throw new Error('책 쪽 번호 없음')
+        if (Number(page) < c.activities[idx].pages.length - 1) {
+          if (!(await click(p, 'main.kids-course .kids-next', null))) throw new Error('책 넘기기 불가')
+          await p.waitForFunction(([sel, previous]) => document.querySelector(sel)?.getAttribute('data-page') === String(Number(previous) + 1), [book, page], { timeout: 8000 })
+          continue
+        }
+      }
+      if (process.env.PACE && await p.evaluate(() => { const e = document.querySelector('main.kids-course .kids-next'); return !!e && !e.disabled })) await p.waitForTimeout(+process.env.PACE) // 아이는 도구처럼 곧바로 넘기지 않는다
       const next = await p.evaluate(() => { const e = document.querySelector('main.kids-course .kids-next'); if (!e || e.disabled) return false; e.click(); return true })
       if (!next) { await act(p, c.activities[idx], tries); await p.waitForTimeout(700); if (++tries > 25) { stuck = `${idx} ${c.activities[idx].kind} 풀지 못함`; break } continue }
       // 넘어가는 동안: 뜻 장면이 떴는가
@@ -49,9 +72,16 @@ for (const key of keys) {
       }
       const plan = c.plan.find(x => x.i === idx); seen.push({ i: idx, kind, plan: plan ? `${plan.scene}:${plan.word}` : null, got: word, ms: first, shots: n }); idx++
     }
-  } catch (e) { errs.push('X ' + e.message.slice(0,160)) }
-  const bad = seen.filter(s => s.plan !== s.got); fs.appendFileSync(OUT, JSON.stringify({ key, sec: Math.round((Date.now()-T)/1000), done: idx > last, stuck, errs, bad, seen }) + '\n')
-  console.log(key, Math.round((Date.now()-T)/1000)+'s', idx > last ? 'OK' : 'STUCK ' + stuck, 'plan', c.plan.map(x => x.word).join(','), 'bad', JSON.stringify(bad), errs.length ? errs : '')
+    // 마지막 뜻 장면 뒤의 활동과 장면이 없는 날도 실제 마침 화면까지 확인한다.
+    if (idx > last && last >= 0) {
+      await p.locator('[data-papercut-screen="complete"], main.kids-complete').first().waitFor({ state: 'visible', timeout: 30_000 })
+      done = true
+    } else if (!stuck) stuck = last < 0 ? '빈 코스' : '시간 초과'
+  } catch (e) { stuck = '실행 오류'; errs.push('X ' + e.message.slice(0,160)) }
+  const bad = seen.filter(s => s.plan !== s.got); fs.appendFileSync(OUT, JSON.stringify({ key, sec: Math.round((Date.now()-T)/1000), done, stuck, errs, bad, outcomes, seen }) + '\n')
+  const passed = done && !bad.length && !errs.length
+  if (!passed) process.exitCode = 1
+  console.log(key, Math.round((Date.now()-T)/1000)+'s', passed ? 'OK' : done ? 'CHECK' : 'STUCK ' + stuck, 'plan', c.plan.map(x => x.word).join(','), 'bad', JSON.stringify(bad), outcomes.join(','), errs.length ? errs : '')
   await p.close()
 }
 await b.close()

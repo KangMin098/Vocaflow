@@ -28,10 +28,12 @@ export class GateRound {
   private at = 0
   private tries = 0
   readonly answers: Answer[] = []
-  constructor(seed: number) {
+  constructor(seed: number, first?: AskKind) {
     const rnd = seeded(seed * 2654435761)
     for (let i = 0; i < 8; i++) rnd()
-    this.asks = shuffled(KINDS, rnd).map((kind, index) => {
+    const kinds = shuffled(KINDS, rnd)
+    if (first) kinds.unshift(...kinds.splice(kinds.indexOf(first), 1))
+    this.asks = kinds.map((kind, index) => {
       const pair = PAIRS[kind]
       const options = (rnd() < 0.5 ? [pair[0], pair[1]] : [pair[1], pair[0]]) as [Say, Say]
       return { index, kind, options, goal: rnd() < 0.5 ? 0 : 1 }

@@ -23,7 +23,7 @@ const COLOR = { atlas: `${P}/color/color-atlas.webp`, bg: `${P}/color/color-bg.w
 const FEEL = { pip: BODY.atlas, things: COLOR.atlas, sky: WEATHER.sky, field: WEATHER.field }, SIZE = { pip: BODY.atlas, things: COLOR.atlas, bg: COLOR.bg }
 const FOOD = { pip: BODY.atlas, food: `${P}/home/food-atlas.webp`, kitchen: MARKET.kitchen }, HOME = { pip: BODY.atlas, home: `${P}/home/home-atlas.webp`, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
 const LIFE = `${P}/life/life-atlas.webp`, DO = { pip: BODY.atlas, life: LIFE, home: HOME.home, room: COLOR.bg, sky: WEATHER.sky, field: WEATHER.field }
-const T = (n: string) => `${P}/thing/${n}-atlas.webp`, RIDE = { pip: BODY.atlas, ride: T('ride'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, SNACK = { pip: BODY.atlas, snack: T('snack'), kitchen: MARKET.kitchen }, BEAST = { pip: BODY.atlas, beast: T('beast'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, DOOR = { pip: BODY.atlas, door: T('door'), room: COLOR.bg }
+const T = (n: string) => `${P}/thing/${n}-atlas.webp`, TUNE = { pip: BODY.atlas, tune: T('tune'), room: COLOR.bg }, WEAR = { pip: BODY.atlas, wear: T('wear'), room: COLOR.bg }, RIDE = { pip: BODY.atlas, ride: T('ride'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, SNACK = { pip: BODY.atlas, snack: T('snack'), kitchen: MARKET.kitchen }, BEAST = { pip: BODY.atlas, beast: T('beast'), home: HOME.home, sky: WEATHER.sky, field: WEATHER.field }, DOOR = { pip: BODY.atlas, door: T('door'), room: COLOR.bg }
 const DESK = { atlas: `${P}/letters/letters-atlas.webp`, bg: `${P}/letters/desk-bg.webp`, ...PIP }
 const load = {
   weather: () => import('../weather/WeatherMoment'), market: () => import('../market/MarketMoment'), machine: () => import('../machine/MachineMoment'), letters: () => import('../letters/LetterMoment'), animals: () => import('../animals/AnimalMoment'), body: () => import('../body/BodyMoment'), color: () => import('../color/ColorMoment'), state: () => import('../state/StateMoment'), home: () => import('../home/HomeMoment'), life: () => import('../life/LifeMoment'), thing: () => import('../thing/ThingMoment'),
@@ -36,6 +36,9 @@ const ColorWordScene = dynamic(() => load.color().then(m => m.ColorWordScene), {
 const FeelWordScene = dynamic(() => load.state().then(m => m.FeelWordScene), { ssr: false }), SizeWordScene = dynamic(() => load.state().then(m => m.SizeWordScene), { ssr: false })
 const FoodWordScene = dynamic(() => load.home().then(m => m.FoodWordScene), { ssr: false }), HomeWordScene = dynamic(() => load.home().then(m => m.HomeWordScene), { ssr: false }), NumberWordScene = dynamic(() => load.home().then(m => m.NumberWordScene), { ssr: false })
 const DoWordScene = dynamic(() => load.life().then(m => m.DoWordScene), { ssr: false }), FamilyWordScene = dynamic(() => load.life().then(m => m.FamilyWordScene), { ssr: false })
+const MEAL = { pip: BODY.atlas, meal: T('meal'), kitchen: MARKET.kitchen }
+const MealWordScene = dynamic(() => load.thing().then(m => m.MealWordScene), { ssr: false })
+const TuneWordScene = dynamic(() => load.thing().then(m => m.TuneWordScene), { ssr: false }), WearWordScene = dynamic(() => load.thing().then(m => m.WearWordScene), { ssr: false })
 const RideWordScene = dynamic(() => load.thing().then(m => m.RideWordScene), { ssr: false }), SnackWordScene = dynamic(() => load.thing().then(m => m.SnackWordScene), { ssr: false }), BeastWordScene = dynamic(() => load.thing().then(m => m.BeastWordScene), { ssr: false }), DoorWordScene = dynamic(() => load.thing().then(m => m.DoorWordScene), { ssr: false })
 const CraneWord = dynamic(() => load.machine().then(m => m.CraneWord), { ssr: false }), ItemMachine = dynamic(() => load.machine().then(m => m.ItemMachine), { ssr: false })
 const WordBuild = dynamic(() => load.letters().then(m => m.WordBuild), { ssr: false }), WordSwap = dynamic(() => load.letters().then(m => m.WordSwap), { ssr: false })
@@ -60,6 +63,9 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
   if (s.scene === 'ride') return { code: 'thing', images: Object.values(RIDE) }
   if (s.scene === 'snack') return { code: 'thing', images: Object.values(SNACK) }
   if (s.scene === 'beast') return { code: 'thing', images: Object.values(BEAST) }
+  if (s.scene === 'meal') return { code: 'thing', images: Object.values(MEAL) }
+  if (s.scene === 'tune') return { code: 'thing', images: Object.values(TUNE) }
+  if (s.scene === 'wear') return { code: 'thing', images: Object.values(WEAR) }
   if (s.scene === 'door') return { code: 'thing', images: Object.values(DOOR) }
   if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
   if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
@@ -68,6 +74,12 @@ export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof loa
 
 /** 이보다 오래 준비가 안 되면 보여 주지 않고 넘어간다 */
 export const SCENE_WAIT_MS = 2000
+/** 코드와 그림이 다 준비돼 무대만 세우면 되는데 기기가 느린 때에는 이만큼 더 기다린다(길어야 3.5초. 그래도 안 되면 건너뛴다) */
+export const SCENE_GRACE_MS = 1500
+/** 앞 장면의 늦은 정리(PixiStage: 0.9초 뒤 · 늦어도 4초 안)가 같은 그림을 내릴 수 있어, 그 뒤에 한 번 더 데운다(남아 있으면 아무 일도 없다) */
+const REWARM_MS = 5200
+/** 지금 활동부터 가장 가까운 장면 자리 */
+export const nextSceneAt = (plan: ScenePlan, from: number): number | null => { const at = [...plan.keys()].filter(i => i >= from); return at.length ? Math.min(...at) : null }
 /** 무슨 일이 있어도 이만큼이면 넘어간다 */
 export const SCENE_LIMIT_MS = 12_000
 const SAY_LIMIT_MS = 4000
@@ -94,16 +106,19 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
   const done = useRef<(() => void) | null>(null), timers = useRef<ReturnType<typeof setTimeout>[]>([]), shown = useRef(false), key = useRef(0), failed = useRef(new Set<number>())
   useEffect(() => { if (!enabled) return; let live = true; void import('../../game-art/word-art.generated').then(m => { if (live) setArt(m.WORD_ART) }, () => undefined); return () => { live = false } }, [enabled])
   const plan = useMemo<ScenePlan>(() => (enabled && art ? planScenes(course, art) : new Map()), [art, course, enabled])
-  // 그 활동에 들어서면 코드와 그림을 미리 받는다
+  // 다음 장면의 코드와 그림을 앞선 활동에서부터 데운다: 받아 두기만 하지 않고 바로 그릴 수 있게 풀어 둔다(Assets). 띄울 때 남는 일은 무대를 세우는 것뿐이다
+  const at = nextSceneAt(plan, activityIndex), warm = useRef<number | null>(null)
   useEffect(() => {
-    const next = plan.get(activityIndex)
-    if (!next || !art || quiet) return
+    const next = at === null ? undefined : plan.get(at)
+    if (at === null || !next || !art || quiet) return
+    let live = true
     const { code, images } = sceneAssets(next, art)
     if (code === 'letters') { const desk = deskFor(course); if ('friend' in desk) images.push(desk.friend.atlas) }
-    const lost = () => { failed.current.add(activityIndex) }
-    void Promise.all([load[code](), import('pixi.js')]).catch(lost)
-    for (const src of images) { const img = new Image(); img.onerror = lost; img.src = src }
-  }, [activityIndex, art, course, plan, quiet])
+    const heat = () => Promise.all([load[code](), import('pixi.js').then(PIXI => PIXI.Assets.load(images))]).then(() => { failed.current.delete(at); if (live) warm.current = at }, () => { failed.current.add(at) })
+    void heat()
+    const again = setTimeout(() => void heat(), REWARM_MS)
+    return () => { live = false; clearTimeout(again) }
+  }, [activityIndex, at, art, course, plan, quiet])
   const note = useCallback((index: number, outcome: SceneOutcome) => {
     const kind = course.activities[index]?.kind
     if (kind) track({ name: 'kids_action', props: { action: SCENE_ACTION[outcome], activity: kind } })
@@ -117,7 +132,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     if (quiet) { note(index, 'story'); res(); return }
     done.current = res; shown.current = false; setReady(false)
     setNow({ key: ++key.current, plan: next, reduced: reducedMotion(), index })
-    timers.current.push(setTimeout(() => { if (!shown.current) { note(index, failed.current.has(index) ? 'art' : 'late'); setNow(null); settle() } }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
+    const giveUp = () => { if (!shown.current) { note(index, failed.current.has(index) ? 'art' : 'late'); setNow(null); settle() } }
+    timers.current.push(setTimeout(() => { if (shown.current) return; if (warm.current === index) timers.current.push(setTimeout(giveUp, SCENE_GRACE_MS)); else giveUp() }, SCENE_WAIT_MS), setTimeout(settle, SCENE_LIMIT_MS))
   }), [note, plan, quiet, settle])
   const skip = useCallback((index: number) => { if (plan.has(index)) note(index, quiet ? 'story' : 'wrong') }, [note, plan, quiet])
   // 앱 틀 안의 fixed 는 화면이 아니라 그 틀에 붙을 수 있다(아이가 화면을 밀면 어긋난다). 보이는 화면에 맞춰 놓는다
@@ -152,6 +168,9 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'ride' && <RideWordScene key={now.key} assets={RIDE} word={s.word} {...p} />}
       {s.scene === 'snack' && <SnackWordScene key={now.key} assets={SNACK} word={s.word} {...p} />}
       {s.scene === 'beast' && <BeastWordScene key={now.key} assets={BEAST} word={s.word} {...p} />}
+      {s.scene === 'meal' && <MealWordScene key={now.key} assets={MEAL} word={s.word} {...p} />}
+      {s.scene === 'tune' && <TuneWordScene key={now.key} assets={TUNE} word={s.word} {...p} />}
+      {s.scene === 'wear' && <WearWordScene key={now.key} assets={WEAR} word={s.word} {...p} />}
       {s.scene === 'door' && <DoorWordScene key={now.key} assets={DOOR} {...p} />}
       {s.scene === 'crane' && <CraneWord key={now.key} assets={MACHINE} word={s.word} {...p} />}
       {s.scene === 'item' && <ItemMachine key={now.key} assets={MACHINE} item={a[s.word]} auto {...p} />}

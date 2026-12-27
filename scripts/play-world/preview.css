@@ -1,0 +1,31 @@
+/* scripts/play-world/preview.css */
+body { background: #fcf6e9; }
+.library { max-width: 1180px; margin: auto; padding: 28px 4vw 54px; font: 17px/1.5 'Malgun Gothic',sans-serif; color: #243b34; word-break: keep-all; }
+.library header { display:flex; align-items:center; justify-content:space-between; color:#226559; }
+.library header strong {font: bold 30px 'Baloo 2',sans-serif}
+.library header span, .library small {font-size: 15px}
+.library h1 { font-size: 33px; margin: 25px 0 4px; }
+.library p { margin: 0 0 20px; }
+.library a { display:block; font-size:21px; font-weight: bold; text-decoration:none; color:inherit; }
+.library nav,.library section { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.library nav a {background:#175a52;color:#fff8da; padding:18px 22px; border-radius:20px; border-bottom:5px solid #113831}
+.library nav a:first-child { background:#6f3e34; border-color:#4b2926 }
+.library small {display:block;font-weight:500}
+.library section {grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:24px}
+.library img { width:100%; aspect-ratio:2/1; object-fit:cover; display:block; border-radius:19px; margin-bottom:8px; background:#e0eddf; }
+.library a:hover { text-decoration:underline; }
+.back { position:fixed; left:12px;top:12px;z-index:46;font:700 36px/48px Georgia,serif; background:#fff6db; border-radius:50%; width:48px; text-align:center; color:#283933; box-shadow:0 3px 5px #35190055;text-decoration:none }
+.library a:focus-visible, .back:focus-visible { outline:4px solid #c54e13;outline-offset:3px }
+
+.pg-offer.example-market { bottom: 46%; right: 12%; color: #194641; background:#fff4c8; border: 3px solid #f4cb77; box-shadow:0 5px 0 #ad612d, 0 10px 18px #692a1b40; cursor:pointer }
+
+/* The preview list has no next paper scene to release a captured frame. */
+[data-pc-held] { display: none !important; }
+.kids-root .pc-root .pc-complete[data-art-on='on'] .pc-complete-met {
+  bottom: 2cqh; gap: 3vmin;
+}
+.kids-root .pc-root .pc-complete[data-art-on='on'] .pc-complete-met-word {
+  --pc-cut-size: min(3.05vw,4.3vmin); padding: 1vmin 1.5vmin 1.2vmin;
+}
+.kids-root .pc-root .pc-complete .pc-complete-action-home { bottom: 12cqh; }
+.kids-root .pc-root .pg-offer, .kids-root .pg-offer { bottom: 46%; right: 12%; cursor:pointer; }

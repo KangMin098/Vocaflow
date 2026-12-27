@@ -1,0 +1,27 @@
+{
+  "learn": {
+    "seq": "after-review", "ms": 940, "skippable": true,
+    "steps": [
+      { "at": 0, "part": "harbor.pip", "move": "wave", "cycles": 2 },
+      { "at": 95, "part": "harbor.face", "move": "farewell" },
+      { "at": 70, "part": "harbor.boat", "move": "sail", "toX": -265, "toY": 199, "scale": 0.52 }
+    ]
+  },
+  "story": {
+    "seq": "two-parcels", "ms": 2010, "skippable": true,
+    "steps": [
+      { "at": 0, "part": "harbor.pip", "move": "wave", "cycles": 3 },
+      { "at": 185, "part": "harbor.face", "move": "farewell" },
+      { "at": 230, "part": "harbor.boat", "move": "sail", "toX": 574, "toY": 189, "scale": 0.43 }
+    ]
+  },
+  "transition": {
+    "seq": "to-pencil-island", "ms": 800, "skippable": true,
+    "steps": [
+      { "at": 0, "part": "harbor.pip", "move": "wave", "cycles": 1 },
+      { "at": 50, "part": "harbor.face", "move": "farewell" },
+      { "at": 0, "part": "harbor.boat", "move": "sail", "toX": -248, "toY": 206, "scale": 0.57 },
+      { "at": 320, "part": "destination", "move": "reveal" }
+    ]
+  }
+}

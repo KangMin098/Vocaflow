@@ -19,21 +19,28 @@ import { notFound } from 'next/navigation'
 
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
+import { gateOffered } from '@/lib/play-content/motion-places'
 import { WATCH_STORIES } from '@/lib/play-content/watch-story'
 
 import { PlayDayDev } from './day'
 
 export const dynamic = 'force-dynamic'
 
-export default function Page({ searchParams }: { searchParams: { unit?: string; day?: string; motion?: string; story?: string } }) {
+export default function Page({ searchParams }: { searchParams: { unit?: string; day?: string; motion?: string; story?: string; resume?: string } }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const unit = searchParams.unit ?? 'my-room', { courses } = unit.startsWith('i2-') ? buildLetterIsland() : buildIslandOne()
+  const unit = searchParams.unit ?? 'my-room', { courses, units } = unit.startsWith('i2-') ? buildLetterIsland() : buildIslandOne()
   const own = courses.filter(c => c.unitId === unit), last = own[own.length - 1]
   if (!last) notFound()
   const whole = own.find(c => String(c.dayInUnit) === searchParams.day)
   // ?story=1: 오늘의 책에 보는 이야기가 있는 날로 본다(M5 — 뜻 장면 0 · 유닛 마침 짧은 판)
   const story = searchParams.story === '1' ? WATCH_STORIES[0].bookId : undefined
-  if (whole) return <PlayDayDev motion={searchParams.motion !== 'off'} course={whole} storyBookId={story} />
+  if (whole) {
+    // 정규 순서로 전날까지 마친 경우. 실제 앱과 같은 판정으로, 마지막 활동을 마친 다음에만 권한다.
+    const previous = courses.slice(0, courses.indexOf(whole)).map(c => c.id)
+    const gate = gateOffered(units, previous, whole.id)
+    const initialProgress = searchParams.resume === 'book' ? Math.max(0, whole.activities.findIndex(a => a.kind === 'book')) : 0
+    return <PlayDayDev motion={searchParams.motion !== 'off'} course={whole} storyBookId={story} gate={gate} initialProgress={initialProgress} />
+  }
   const listens = own.flatMap(c => c.activities).filter(a => a.kind === 'listen').slice(0, 2)
   return <PlayDayDev motion={searchParams.motion !== 'off'} course={{ ...last, activities: listens }} storyBookId={story} />
 }
