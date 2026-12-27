@@ -1,0 +1,22 @@
+{ "model": "claude-opus-5-5", "reviewed_at": "2026-12-27T00:00:00+09:00", "kind": "ai_review", "actor": "claude-unit-fit-reviewer-r29", "stories": [
+  { "id": "unit-fit5-i5-l22-u5", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "그림 8쪽 모두 확인 — 액자 속 해·산·바다, 회색 생쥐, 웃는 유령, 빨간 풍선, 개미 한 마리, 열린 상자, 빨간 선물. What is this ~? / Is this ~? 가 쪽마다 뼈대. 물음 choices[0]=쪽2 생쥐, 인용 그대로." },
+  { "id": "unit-fit5-i5-l22-u6", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "김 나는 빨간 냄비·물컵·당근·감자·소금통·토마토·수프·고양이 얼굴 일치. 레벨 22 되짚기(What is this? · Can you help me? · add) 흐름 자연스러움. choices[1]=쪽4 감자, 인용 그대로." },
+  { "id": "unit-fit5-i5-l23-u1", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "사과 1·비스킷 2·씨앗 3·동전 4(쌓인 3+세운 1)·빨간 실 바늘 1 — 수가 카드와 맞음. How many ~? 가 쪽2~6 뼈대. 케이크 나이·사탕은 I think. choices[1]=쪽5 동전, 인용 그대로." },
+  { "id": "unit-fit5-i5-l23-u2", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "어린 강아지·빨간 공·파란 헬멧·빨간 자전거·비구름·초록 스웨터·빨간 목도리 일치. I am ~ 가 되풀이(powerful·full of excitement·sad·warm·happy again), 슬픔에서 기쁨으로 끝남. choices[1]=쪽4 자전거, 인용 그대로." },
+  { "id": "unit-fit5-i5-l23-u3", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "종이·피자 조각·김 나는 수프·비스킷 둘·케이크·큰 쿠키 하나·빈 탁자 일치. Do you like ~? 가 쪽1~6 뼈대. 쪽5 'a smaller one' 은 바람 문장 속 가상의 케이크라 그림 사실 견주기 아님으로 봄(경계 사례). choices[0]=쪽2 피자, 인용 그대로." },
+  { "id": "unit-fit5-i5-l23-u4", "picture_match": false, "language_ok": false, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail",
+    "why": "쪽1 'Look at the state of my room!' 은 영어에서 '방이 엉망이다' 라는 뜻인데 그림은 정돈된 방 — 그림과 어긋남. 쪽6 'I think it can not stay on by itself!' — 'can not' 표기 어색(cannot/can't), 모자가 무엇 위에 안 붙어 있는지 뜻이 불분명. frame 은 We can act! 로 함께 하자는 뜻을 살렸다고 봄(let/us 미학습, together 는 학습됨 — 'We can act together!' 가능)." },
+  { "id": "unit-fit5-i5-l23-u5", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "시계(시각 단정 안 함)·침대·샤워기(거품 낀 수달)·달걀·토스트·우유 쟁반·초록 가방·노란 버스 일치. What time is it? → It is time to/for ~ 되풀이, 삐삐 반전으로 끝남. choices[0]=쪽2 침대, 인용 그대로." },
+  { "id": "unit-fit5-i5-l23-u6", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "과일·채소 가게, 분홍 리본, 빨간 목도리, 사탕, 동전 넷, 선물, 시계, 강아지 일치. 레벨 23 문형(Do you like · How many · I am · time · beep) 되짚기. choices[1]=쪽5 동전, 인용 그대로." },
+  { "id": "unit-fit5-i5-l24-u1", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+    "why": "흙 속 씨앗·물컵·자라는 싹 셋·분홍 튤립 있는 정원·벌·초록 콩·도토리 든 다람쥐 일치(땅콩은 고르기/I think). What day is it? 되풀이 — 요일 낱말 미학습이라 '~ day' 놀이 대답은 범위 안. choices[1]=쪽5 벌, 인용 그대로." },
+  { "id": "unit-fit5-i5-l24-u2", "picture_match": true, "language_ok": false, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail",
+    "why": "쪽9 'I think our town is famous for weather!' 는 자연스럽지 않은 영어(무슨 날씨로 유명한지 빠짐). 쪽8 'I see snow! Can you hit a target?' 은 눈뭉치 말 없이 과녁이 튀어나와 앞뒤가 이어지지 않음. 그림(날씨 칸·해·파란 코트·비+우산·빨간 우산·바람·눈사람)은 일치." }
+] }

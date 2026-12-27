@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "reviewed_at": "2026-12-27T19:00:00+09:00",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {"id": "unit-fit5-i5-l21-u1", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass", "why": "그림 8장 모두 카드 이름 그대로(주황 고양이 얼굴·노란 새·양·피자 조각 초록 피망·당근·버스·택시·의사). lamb·museum 등 새 낱말은 I like 로만. 물음 choices[1]=3 = 피자 쪽, 인용 일치."},
+  {"id": "unit-fit5-i5-l21-u2", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass", "why": "금메달·토끼거북 경주·동전 네 개(셋 쌓임+하나) 정확·식당·김 나는 수프·케이크·일기장. I have 뼈대 되풀이. 물음 choices[1]=2 = 동전 쪽, 인용 일치."},
+  {"id": "unit-fit5-i5-l21-u3", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass", "why": "This is ~ 가 8쪽 모두 뼈대. 집(대문 없음→want)·여자아이·개·피아노·지도·고래·비구름·침대 모두 그림과 맞음. 물음 choices[1]=5 = 고래 쪽."},
+  {"id": "unit-fit5-i5-l21-u4", "picture_match": false, "language_ok": false, "kid_ok": true, "frame_ok": false, "question_ok": true, "verdict": "fail", "why": "6쪽 'It is a rhyme.' — 노래하는 아이 그림에 대해 rhyme(동요 운율)이라는 사실 말을 하며 그림에 없고 어색함. 3쪽 'Is the fox a thief? No, it is OK!' 도 부자연스러운 대답. 유닛 문형 'It is ~.'(모습 말하기)가 모습(색·크기 등)을 말하는 데 한 번도 안 쓰이고 1·4·5쪽은 문형이 아예 없어 뼈대가 약함."},
+  {"id": "unit-fit5-i5-l21-u5", "picture_match": true, "language_ok": false, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail", "why": "1쪽 'I can go if she can allow it!' — 부자연스러운 영어(자연스러운 말은 'if she allows it' / 'if she says yes'). 나머지 그림·I can 뼈대·물음(choices[1]=2 기차)은 맞음."},
+  {"id": "unit-fit5-i5-l21-u6", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass", "why": "해·아침 쟁반(달걀·토스트·우유 정확)·농장·개구리·꽃밭·벤치 있는 공원(한 카드 안)·성·밤 하늘 집. I have/want/can/need 되짚기, 아침→밤 흐름. 물음 choices[1]=3 = 개구리 쪽."},
+  {"id": "unit-fit5-i5-l22-u1", "picture_match": false, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail", "why": "4쪽 'Can you throw it higher?' — 견주는 말 -er 인데 그 쪽 그림은 하늘 카드 하나뿐이라 견주는 둘이 그림에 없음(규칙 위반). 7쪽 'Can you frown? Look at my face!' 도 웃는 얼굴 카드라 찡그린 얼굴을 기대하게 해 그림과 어긋남."},
+  {"id": "unit-fit5-i5-l22-u2", "picture_match": true, "language_ok": false, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail", "why": "7쪽 'It is not a chameleon, but it is not grumpy.' — not ~ but not ~ 짝이 논리가 맞지 않는 어색한 영어. 나머지(강아지와 개집·집·오리·빨간 풍선·조종사·친구·아기·네 식구, I want 뼈대, 물음 choices[1]=2 오리)는 맞음."},
+  {"id": "unit-fit5-i5-l22-u3", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass", "why": "There is ~ 7쪽 모두 뼈대. 무지개·가는 초록 뱀·큰 건물·파란 양말·빨간 사과·우유 한 잔·밥 그릇 그림과 맞음. 물음 answer 0 → choices[0]=1 = 뱀 쪽, 인용 일치."},
+  {"id": "unit-fit5-i5-l22-u4", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass", "why": "Where is ~? 물음과 Here it is 대답이 1·4·6·9쪽 되풀이, 쿠키 찾기 흐름이 마지막 쿠키 쪽에서 풀림. 빈 상자·쥐·개미 한 마리·개·뼈·곰 얼굴·샐러드·수프·쿠키 그림과 맞음. 물음 choices[1]=5 = 곰 쪽."}
+ ]
+}

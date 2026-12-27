@@ -1,0 +1,18 @@
+{
+ "model": "claude-opus-5-5",
+ "reviewed_at": "2026-12-27T12:00:00+09:00",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {"id":"unit-fit5-i5-l24-u3","picture_match":true,"language_ok":false,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"fail","why":"8쪽 'It is night, and the boy is sleepy. I hope my gift is under the tree.' — 한 쪽 안에서 3인칭(the boy)과 1인칭(I)이 섞여 화자가 누구인지 흐려진다(9쪽 'I receive a gift'로 이어져 더 혼란). 색 묻고 답하기(Is the lemon red? No, it is yellow!) 뼈대와 그림 색은 맞다."},
+  {"id":"unit-fit5-i5-l24-u4","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":false,"question_ok":true,"verdict":"fail","why":"유닛 문형 'I'm ~ing.'(지금 하는 일 말하기)의 뜻이 남지 않는다 — 9쪽 대부분이 'Here is X / Look at X' 소개이고, 지금 내가 하는 동작을 말하는 문장이 뼈대로 되풀이되지 않는다(1쪽 We've come, 7쪽 I want to roll 정도뿐)."},
+  {"id":"unit-fit5-i5-l24-u5","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""},
+  {"id":"unit-fit5-i5-l24-u6","picture_match":false,"language_ok":false,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"fail","why":"6쪽 'Yes, it is snow! Its arms are branches.' — 앞 쪽(바람)에 물음이 없는데 'Yes'로 시작하고, 그림 속 눈사람을 'snow'라 불러 놓고 'Its arms'라 해 그림 이름이 어긋나고 말이 안 된다. 8~9쪽 'The boy is sleepy' 뒤 'What do I want tomorrow?'도 화자가 섞인다."},
+  {"id":"unit-fit5-i5-l25-u1","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""},
+  {"id":"unit-fit5-i5-l25-u2","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""},
+  {"id":"unit-fit5-i5-l25-u3","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""},
+  {"id":"unit-fit5-i5-l25-u4","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""},
+  {"id":"unit-fit5-i5-l25-u5","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""},
+  {"id":"unit-fit5-i5-l25-u6","picture_match":true,"language_ok":true,"kid_ok":true,"frame_ok":true,"question_ok":true,"verdict":"pass","why":""}
+ ]
+}
