@@ -6,7 +6,8 @@
  "body-friends": {
   "3": "Show Pip’s ear clearly in the established stage and outfit; remove the oversized brown ear-like form. Keep exactly the same stage and palette as page 1.",
   "6": "Keep Pip’s foot, but match the established stage lighting and camera distance. Keep exactly the same stage and palette as page 1.",
-  "7": "Match the established stage and camera distance while keeping Pip’s hand and foot visible. Keep exactly the same stage and palette as page 1."
+  "7": "Match the established stage and camera distance while keeping Pip’s hand and foot visible. Keep exactly the same stage and palette as page 1.",
+  "5": "Match page 1’s closer framing and seamless warm backdrop. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "breakfast": {
   "6": "Remove the cake; the sentence only asks whether it is Pip’s cake. Keep exactly the same stage and palette as page 1.",
@@ -16,10 +17,17 @@
   "4": "Use the warm peach studio and wooden floor from page 1 instead of a blue landscape. Keep exactly the same stage and palette as page 1."
  },
  "everyday-review": {
-  "6": "Remove Pip's companion axolotl; the sentence only mentions a small mouse. Keep exactly the same stage and palette as page 1."
+  "6": "Remove Pip's companion axolotl; the sentence only mentions a small mouse. Keep exactly the same stage and palette as page 1.",
+  "2": "Remove the sun; the sentence mentions Pip running, not the sun. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "4": "Remove Pip; the sentence only mentions a big horse. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "5": "Remove Pip; the sentence only mentions a red car. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "7": "Match the wider camera distance used on the neighboring pages. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "8": "Match the neighboring pages’ brighter stage lighting while keeping the moon and sleeping pose. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "garden-trip": {
-  "6": "Match page 1's camera distance and framing; Pip and the shoe are oversized and the tree is missing. Keep exactly the same stage and palette as page 1."
+  "6": "Match page 1's camera distance and framing; Pip and the shoe are oversized and the tree is missing. Keep exactly the same stage and palette as page 1.",
+  "4": "Match page 1's softer lighting and camera distance. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "5": "Use page 1's camera distance and stage framing. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "hands-help": {
   "4": "Use the same framing and scale as page 1; Pip is larger and the cup table makes the scene feel less consistent. Keep exactly the same stage and palette as page 1.",
@@ -34,21 +42,64 @@
   "6": "Remove the unmentioned bed. Keep exactly the same stage and palette as page 1."
  },
  "my-family": {
-  "5": "Replace the blue-shirt and yellow-dress characters with the correctly dressed family members; remove the extra character. Keep exactly the same stage and palette as page 1."
+  "5": "Replace the blue-shirt and yellow-dress characters with the correctly dressed family members; remove the extra character. Keep exactly the same stage and palette as page 1.",
+  "6": "Show five family members including the baby, and give Pip the green striped beanie, yellow vest, and navy shorts. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "numbers": {
-  "2": "Match the bright blue sky and green rolling hills of the other pages; remove the dark blue backdrop. Keep exactly the same stage and palette as page 1."
+  "2": "Match the bright blue sky and green rolling hills of the other pages; remove the dark blue backdrop. Keep exactly the same stage and palette as page 1.",
+  "1": "Remove the red page number in the corner. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "3": "Remove the red page number in the corner. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "4": "Remove the red page number in the corner. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "5": "Remove the red page number in the corner. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "6": "Remove the red page number in the corner. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "outside-review": {
   "7": "Match the neighboring pages' sun and layered green hills. Keep exactly the same stage and palette as page 1.",
-  "8": "Match the neighboring pages' sun and layered green hills. Keep exactly the same stage and palette as page 1."
+  "8": "Match the neighboring pages' sun and layered green hills. Keep exactly the same stage and palette as page 1.",
+  "2": "Match page 1's camera distance; the hat is shown much larger. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "3": "Match page 1's camera distance; the shoe is shown much larger. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "sky-things": {
   "2": "Remove Pip and match page 1’s stage lighting and colours. Keep exactly the same stage and palette as page 1.",
   "3": "Remove Pip and match page 1’s stage lighting and colours. Keep exactly the same stage and palette as page 1.",
-  "7": "Show a moon instead of an egg and match page 1’s stage. Keep exactly the same stage and palette as page 1."
+  "7": "Show a moon instead of an egg and match page 1’s stage. Keep exactly the same stage and palette as page 1.",
+  "1": "Remove Pip; the sentence only mentions the sun. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "4": "Remove Pip; the sentence only mentions blue rain. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "5": "Remove Pip; the sentence only mentions a red cup. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "6": "Remove Pip; the sentence only mentions a book. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  },
  "warm-cold": {
-  "4": "Match the warm peach tabletop stage and lighting of page 1. Keep exactly the same stage and palette as page 1."
+  "4": "Match the warm peach tabletop stage and lighting of page 1. Keep exactly the same stage and palette as page 1.",
+  "6": "Remove the extra adult axolotl; show Pip with Mom and a hot cup, keeping Pip’s established outfit. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "big-small": {
+  "3": "Match the wider, full-stage camera framing used on page 1. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "4": "Match page 1’s wider camera distance and stage framing. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "5": "Add Pip in the correct outfit and match page 1’s wider stage framing. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "6": "Add Pip in the correct outfit and match page 1’s wider stage framing. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "first-picnic": {
+  "1": "Remove Pip so the page shows only the sun. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "my-room": {
+  "5": "Remove the cat; show Pip in the green-striped beanie, pink leaf, yellow vest, and navy shorts. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "6": "Show only the orange cat; remove the extra character and keep Pip out of this page. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "night-day": {
+  "1": "Remove the sentence lettering. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "opposite-play": {
+  "3": "Match page 1’s wider camera distance. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "4": "Match page 1’s stage and wider camera distance. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "5": "Match page 1’s wider camera distance. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "6": "Match page 1’s wider camera distance. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "7": "Match page 1’s wider camera distance. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "snack-party": {
+  "3": "Show the three characters eating bread with their hands; remove the extra yellow food props. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts.",
+  "4": "Keep the happy characters but remove the cups, which the sentence does not mention. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
+ },
+ "together-review": {
+  "5": "Remove Pip’s extra arm and leg; show only the leg being identified. Keep exactly the same stage and palette as page 1; Pip wears the green striped beanie, yellow vest and navy shorts."
  }
 }
