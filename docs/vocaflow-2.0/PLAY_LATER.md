@@ -31,7 +31,7 @@
 - (50차) papercut R24 계약(`art-src/game/runtime-r24.json`)의 이야기 그림 해시가 R42 교체 뒤 낡았다 — 앱 시험은 파일 존재로 대신 본다. 계약 파일 갱신은 D1 몫.
 - (50차) 섬 4 kid_safe 164 · 사전 새 행 11 은 에이전트 판정이다 — 사람 확인(섬 3 113 과 함께). 되돌리기 down.sql 은 표시 키(field_provenance.play_island4)로 목록 없이 돈다.
 - (50차) `PaperHome` 화면 읽기 제목 · 놀이 그림(`home-layers` · `use-activity-stage`)이 letter/phonics 만 알고 섬 4 는 기본값(소리 섬)으로 떨어진다 — 섬 4 화면 짜기 때 word-island 를 더한다(디자인 줄).
-- (50차) 섬 4 그림 문장 고르기 칸의 imageAlt 가 한국어(`<뜻> 그림`)다 — 섬 3 과 같은 꼴. 아이 화면 한국어 0 과 맞는지(화면 읽기 전용 글) M7 결정지에.
+- (50차) 섬 4 그림 문장 고르기 칸의 imageAlt 가 한국어(`<뜻> 그림`)다 — 섬 3 과 같은 꼴. 아이 화면 한국어 0 과 맞는지(화면 읽기 전용 글) M7 결정지에. → **닫음(55차)**: 화면 읽기 전용(`kids-sr`)으로만 쓰이고 보이는 자리에 없음을 확인 · EnKo 규칙 안(M7 결정 3).
 - (52차) 섬 5 kid_safe 122 · 사전 새 행 9 는 에이전트 판정이다 — 사람 확인(섬 3 · 4 와 함께). 되돌리기 down.sql 은 표시 키(field_provenance.play_island5)로 목록 없이 되돌린다.
 - (52차) 섬 5 자주 쓰는 낱말에서 spear · wound 를 뺐다(아이 그림책 뜻이 다치는 장면) — 섬 3 die 제외와 함께 M7 결정지에.
 - (52차) 섬 5 는 관계 말 대조 칸이 없다(관계 말은 섬 4 에서 끝남) — 섬 5 문장에서 관계 말을 다시 잴지 M6 뒤에 본다.
@@ -58,3 +58,7 @@
 - 2026-12-27 D1: 섬 2 유닛 맞춤 이야기 쪽 그림 — 「통과 이야기 없음(snack-party 1/6)」의 판정표 출처를 찾지 못해 보류. 어느 목록·판정이 기준인지 알려 주면 이어 간다.
 - (54차) 섬 5·6 `missing-assets.json` 은 묶음 시트 파일이 없을 때만 그림을 빠짐으로 센다 — 시트 칸이 비는 낱말(섬 5 45)은 세지 않는다. 시트를 만들 때 빈 칸이 0 인지 `rebuild_sheets_multi.py` 출력으로 본다(빈 칸이 있으면 놓지 않는다). build-release 가 칸 낱말까지 세게 고치는 것은 다음.
 - (55차) 섬 2 snack-party p2~p6: papercut 가지의 다시 그림(Codex)이 R24 바이트 계약을 깨서 합칠 때 검수된 바이트로 되돌렸다. 다시 그림은 검수를 거쳐 새 이름(-r43 등)으로 들인다.
+- (55차) 섬 3~6 한국어 이끎(5 포함) 소리 11줄 · 경로 14: `scripts/kids/audio-todo/generate-guides.ps1`(SAPI Heami · 섬 1~2 와 같은 방식)을 만들어 두었으나 이 세션의 권한 판정이 PowerShell 실행을 막았다 — 사용자가 한 번 돌리면 된다. 개발은 소리 없는 자리를 조용히 둔다.
+- (55차) 섬 6 묶음 시트: manifest 칸 차례로 다시 만들면 110 중 105 — 빈 칸 5(furniture · valley · press · pattern · engine). furniture 가 첫 코스 첫 칸이라 섬 6 첫날이 개발에서도 「준비 중」. 다섯 그림이 오면 `rebuild_sheets_multi.py`(칸 차례는 manifest 에서 · 출력 빈 칸 0 확인) 뒤 놓는다. 섬 5 는 빈 칸 45(게시판 §65).
+- (55차) papercut 보는 이야기 `story-theatre/server/intake.json` 이 Storage 에 없는 옛 파일(2d-v1 · -r2/-r3 9)을 가리킨다. 지금은 `approvals.json` 이 비어 꺼진 길이라 해 없음 — 켜기 전에 `watch-stories.json`(버킷 6/6 일치)과 맞춘다.
+- (55차) 개발 시각 옮기기(shift-day) 뒤 `/api/kids/usage` begin · tick 일부 403(65/129) — 화면 영향 없음. 옮긴 세션의 sequence/시각 검사로 보임, 조사 미완.

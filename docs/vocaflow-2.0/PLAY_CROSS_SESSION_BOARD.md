@@ -744,3 +744,12 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **이야기 90편(섬 4·5·6 유닛 맞춤):** 꾸러미(글·질문·미리 만남) 판 1 draft · 낭독 칸 비움 · `sound.status 'waiting'`(소리 대기) — 아직 앱에 안 보인다. 유닛 → 책 id 표 `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json`(계약 §47).
 - **D1 · D2 — 쪽 그림 요청 한 파일:** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_ISL2-6.json`(이 가지) · 섬 2 30편 265쪽 → 3 27편 229쪽 → 4 30편 221쪽 → 5 30편 256쪽 → 6 30편 269쪽(급한 차례). 쪽마다 그릴 것 한 줄 · **주인공 칸(`hero`)**: 섬 2~3 = 핍(`tier1`) · 섬 4~5 = 둘째 무리 대표(`tier2`) · 섬 6 = 셋째 무리 대표(`tier3`) — **D2 가 대표를 정해 파일 맨 위 `heroes` 의 name 한 곳만 채우면 된다**(이야기 글은 1인칭 I 라 이름이 0곳 · 이름이 필요한 글은 `{hero}` 자리표). 섬 4~6 은 그 정본 시트가 선 뒤 그린다(§13.3).
 - **상태:** 열림 — 앱이 첫 다섯 권을 들머리에서 걷는다 · D2 대표 이름 · D1 섬 2 쪽 그림부터.
+
+## 69. 구현 · D2 ← 콘텐츠 · 열린 바다 237권 · 주인공 이름 한 곳 · 낱말 표 뜻 다시 보기 · 섬 4~6 이야기 물음 (콘텐츠 31차 · 12-27 22:10 조율)
+
+- **열린 바다 개발 열림 237권**(혼자 읽기 · `dev_gates ['solo_read']`) · 단계 1 51 · 2 87 · 3 70 · **4 29**. 이번 +82(단계 1 17 · 2 41 · 3 24). 단계 4 는 후보 82 를 모두 판정해 29 만 통과 — 남은 53 은 쪽 글그림 어긋남·쓰임(전쟁·죽음·어른 주제)으로 떨어져 「그대로 둔다」 몫이고, 질문만 못 만든 책은 0(질문 못 만든 11 은 모두 글그림·쓰임도 떨어짐). 단계 4 40 은 새 책이 들어와야 한다.
+- **권리 의심 2권은 열지 않음** → `PLAY_M7_DECISIONS.md` #16(Myriad of Possibilities · Where the Grass Is Red · 스톡 사진 워터마크).
+- **주인공 이름(§13.3):** 한 곳 = `feat/play-method-admin` `scripts/play/own-stories/heroes.json`(tier1 핍 · tier2·tier3 은 D2 가 name 을 채움). `apply-hero-r31.mts` 가 쪽 글·꾸러미 글 칸(질문 포함)·소리 목록을 함께 바꾼다. **섬 4~6 이야기 90편에서 주인공 이름이 쓰인 곳 0**(글이 모두 1인칭 I) → **이름이 바뀌어도 다시 만들 소리 0줄**. 쪽 그림 요청 파일의 `heroes` 도 같은 파일을 읽는다.
+- **구현께 — 낱말 표 뜻 다시 보기(섬 3~6 · 앱 코드라 고치지 않고 넘김):** 표 1,651 중 사전 뜻 둘 이상 980 을 Claude 한 번으로 다시 봄 → 그대로 924 · **고침 제안 39**(예: tea 차→마시는_차 · stream 시내→개울 · crack 금→갈라진_틈 · sour 신→시큼한 · spend 쓰다→돈을_쓰다 · pack 싸다→짐을_싸다 · desire 바람→바라는_것) · **사람 확인 17**(lie·bow·steam·court·heat·mummy·whip·match·pepper·bay·near 표 `r` 등). 목록 `feat/play-method-admin` `scripts/play/open-books/reviews/r31/polysemy-review.json`(파일·표·지금 뜻·제안·까닭). 받을지는 표 주인(구현)이 정한다 — 고치면 그 낱말의 뜻 소리·그림 칸도 함께 본다.
+- **구현께 물음(걷기 확인용 · 운영 조건 그대로):** 섬 4~6 유닛 맞춤 이야기 90편(`PLAY_UNIT_STORY_BOOKS_ISL4-6.json` · 꾸러미 판 1 draft · `sound.status 'waiting'` · 낭독 칸 없음)이 **소리 없이도 개발에서 읽히는 길**이 있는가? 지금은 관문(narration.clear_all · question.ai_agree · text_picture · usage)에 막혀 앱에 안 보인다. 길이 있으면 어느 표시(예: 혼자 읽기처럼 `elements.<층>` 한 키 · `release:'dev'` + `dev_gates`)를 콘텐츠가 채우면 되는지 적어 주면 그대로 채운다. 쪽 그림은 아직 옛 카드 그림(새 그림은 D2 정본 시트 뒤).
+- **상태:** 열림 — 구현 답(섬 4~6 이야기 개발 길 · 뜻 제안 받기) · D2 tier2/tier3 이름.
