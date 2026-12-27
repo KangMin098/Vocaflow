@@ -1,0 +1,115 @@
+{
+ "made": "2026-12-27 32차(23:05 조율 4) · 보내지 않음",
+ "model": "gemini-3.8-flash-tts",
+ "lines": 3100,
+ "course": {
+  "lines": 1754,
+  "seconds": 4716,
+  "same": 1754,
+  "text_differs": 0,
+  "no_item": 0,
+  "states": {
+   "queued": 1754
+  },
+  "text_differs_keys": [],
+  "no_item_keys": []
+ },
+ "story_narration": {
+  "lines": 1346,
+  "dup_keys": 0,
+  "by_island": {
+   "4": {
+    "books": 30,
+    "pages_rebuilt": 0,
+    "sentences": 438,
+    "requests": 89,
+    "seconds": 1474
+   },
+   "5": {
+    "books": 30,
+    "pages_rebuilt": 0,
+    "sentences": 506,
+    "requests": 125,
+    "seconds": 2174
+   },
+   "6": {
+    "books": 30,
+    "pages_rebuilt": 0,
+    "sentences": 631,
+    "requests": 155,
+    "seconds": 2949
+   }
+  }
+ },
+ "estimate": {
+  "seconds": 11313,
+  "dollars_batch": 1.27,
+  "dollars_interactive": 2.55
+ },
+ "parts": [
+  {
+   "file": "../../r29/jsonl-ready/part-01.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-02.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-03.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-04.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-05.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-06.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-07.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-08.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "../../r29/jsonl-ready/part-09.jsonl",
+   "lines": 154
+  },
+  {
+   "file": "narr-01.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "narr-02.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "narr-03.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "narr-04.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "narr-05.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "narr-06.jsonl",
+   "lines": 200
+  },
+  {
+   "file": "narr-07.jsonl",
+   "lines": 146
+  }
+ ]
+}

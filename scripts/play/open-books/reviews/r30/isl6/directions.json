@@ -1,5 +1,5 @@
 {
- "source": "play-open-books-r30 unit-fit (fixed ids)",
+ "source": "play-open-books-r30 unit-fit (fixed ids) · 32차 DB 쪽 글로 맞춤",
  "directions": [
   {
    "schema": "vocaflow/play-narration@2",
@@ -5661,8 +5661,16 @@
     {
      "id": "p01s2",
      "page": 1,
-     "text": "I am a girl, and I am ten.",
-     "say_text": "I am a girl, and I am ten.",
+     "text": "I am ten.",
+     "say_text": "I am ten.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "Here is a girl, and we are friends.",
+     "say_text": "Here is a girl, and we are friends.",
      "kind": "statement",
      "speaker": "narrator"
     },
