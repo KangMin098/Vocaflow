@@ -1374,3 +1374,16 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - 낱말 표 한 장 `docs/vocaflow-2.0/PLAY_WORD_SHEET_CHECK.html` + `scripts/play/words/r33/word-sheet.json`: 537(판정 509 + 새 행 20 + 사람 확인 17 중 목록 밖 8) · Claude 한 번 꼭 보기 23 · 한 번 보기 81 · 괜찮음 433 · 뜻 제안 4(anymore · pipe · steam · stomach). 표(앱 코드)는 고치지 않음.
 - 고침: export-r30 `--only` 가 줄바꿈 목록을 못 나누던 정규식(`[s,]`→`[\s,]`) — 지난 실행은 쉼표 목록이라 결과 영향 없음.
 - DB 쓰기 0 · 삭제 0 · 남은 일: 단계 4 +9(ASB 재개) · 핍 활동 안내·화면 글 바꾸기는 구현 몫(게시판 §71).
+
+## 34차(2026-12-28 · 콘텐츠 세션 · 조율 06:15 — 소리 추후 · Gemini 없이)
+
+- 단계 4 우리 글 12권(작가 Claude 4 · `own-books/_STAGE4_WRITE_R34_PROMPT.md`): 탈것 3 · 먹을 것 2 · 집·마을 2 · STEM 2 · 옛이야기 3(그림 형제 KHM 39 · 판차탄트라/자타카 208 · 흥부 구전 — 무서운 대목 순화) · 758~817낱말 · 아는 비율 0.973~1.0.
+- 열두 캐릭터의 책 12권: 첫 무리 단계 1(75~84낱말 · 섬 3 끝 낱말) · 둘째 단계 2(156~179 · 섬 3 끝 = 만나는 때) · 셋째 단계 3(351~400 · 섬 5 끝) · premeet 책마다 0~2(지닌 것).
+- heroes.json `cast` 열둘(닻 넷 · 색 · 지닌 것 · 몸짓 — 시트 cast-*.jpg · make_cast INFO·PAL). tiers 는 그대로.
+- 검사기 `own-books-check-r34.mjs` 24/24 OK · 판정 Claude 한 번: 첫 통과 4 · 고침 20 → 편집 줄임 5(`fix-overrides.json`) → 다시 판정 20/20 통과 = **24권 통과** · `own-books/r34/books.json`.
+- 쪽 그림 요청 `PLAY_PAGE_ART_REQUEST_OWN-R34.json`(24권 · 캐릭터 책은 heroes cast look 붙임).
+- 권리 셋(조사만) `PLAY_RIGHTS_CHECK_R34.json`: SAPI **모름**(Windows 사용권에 합성 소리 배포 조항 없음) · Gemini TTS **아니오**(API 추가 약관 「18세 미만 대상·접근 서비스에 쓰지 않음」) · 영상 15편 **아니오**(낭독 Gemini · AI 생성 표시 없음 · 원작 표기 = 자체).
+- 섬 1 활동 안내 777곳 안 `heroes/r34/pip-guide-proposal.json`: kind 마다 소리 안내 대본(guide-<kind>, 이름 없음) 그대로 · 글은 화면 읽기 전용(kids-sr)이라 보이는 한국어 0 규칙과 맞음.
+- 소리 JSONL(보내지 않음): 3,100 + 단계 4 1,189 + 캐릭터 388 = 4,677줄 · 약 22,025초 · 배치 약 $2.48(대화형 $4.96) · `own-books/r34/jsonl-ready` — 위 권리 「아니오」로 Gemini 길은 운영 전 결정 필요.
+- DB 쓰기 0 · 삭제 0 · 책 DB 들이기는 아직(쪽 그림이 먼저).
+- 남은 일: 단계 4 책 DB 들이기(그림 뒤) · 물음 없는 4권(§79) · Gemini 운영 사용 결정(M7).
