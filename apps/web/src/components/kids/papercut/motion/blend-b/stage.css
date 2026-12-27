@@ -1,0 +1,160 @@
+/* apps/web/src/components/kids/papercut/motion/blend-b/stage.css */
+.bWorld {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: center/cover;
+  font:
+    700 24px Georgia,
+    serif;
+  color: #482615;
+  container-type: size;
+}
+.bWorld * {
+  box-sizing: border-box;
+}
+.blendB.bWorld button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  min-width: 68px;
+  min-height: 68px;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.blendB.bWorld button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.blendB.bWorld button:focus-visible,
+.bWorld .bHelp {
+  outline: 5px solid #fff8d7;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 13px #12465d;
+}
+.bWorld .bHelp::after {
+  content: '';
+  position: absolute;
+  bottom: -5%;
+  width: 34px;
+  height: 34px;
+  transform: rotate(45deg);
+  background: #fff2c1;
+  border: 7px solid #11485c;
+}
+.bLeaves {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: center/cover;
+}
+.blendB.bWorld button:not(.bChoice),
+.bDock {
+  border: 4px solid #76401c;
+  background: radial-gradient(ellipse at 34% 12%, #fffeda, #fbd58b 57%, #dc8847);
+  border-radius: 50px;
+  box-shadow:
+    inset 0 4px #fff8c6,
+    inset 0 -5px #bd682d,
+    0 5px #58271c,
+    0 12px 12px #4c211975;
+}
+.blendB.bWorld .bClose {
+  position: absolute;
+  z-index: 5;
+  top: 4%;
+  right: 5%;
+}
+.bDock {
+  position: absolute;
+  inset: 4% 39% auto;
+  min-height: 84px;
+  height: 15%;
+  display: grid;
+  place-items: center;
+  background:
+    repeating-linear-gradient(4deg, #8841200a 0 1px, transparent 1px 6px),
+    linear-gradient(142deg, #edab53, #ffdd9c, #bb652c);
+}
+.bDock::before,
+.bDock::after {
+  content: '';
+  position: absolute;
+  top: -7cqh;
+  left: 16%;
+  width: 15px;
+  height: 8cqh;
+  background: repeating-linear-gradient(35deg, #724326, #ffdf89 7px, #ac602f 10px);
+  z-index: -1;
+}
+.bDock::after {
+  left: auto;
+  right: 16%;
+}
+.bDock strong {
+  font:
+    700 7.2cqh Georgia,
+    serif;
+  text-shadow: 0 2px #fff9c4;
+}
+.blendB.bWorld .bDock button {
+  width: 69%;
+  color: #fff9d5;
+  background: linear-gradient(#388475, #124c48);
+  border-color: #5d3422;
+  box-shadow:
+    inset 0 3px #a0d7a9,
+    inset 0 -5px #13393b,
+    0 4px #733721;
+}
+.bFloor {
+  position: absolute;
+  inset: 22% 12% 27%;
+  display: flex;
+  justify-content: space-around;
+}
+.blendB.bWorld .bChoice {
+  position: relative;
+  box-shadow: none;
+  width: 46%;
+  background: none;
+  border: none;
+  border-radius: 42%;
+}
+.blendB.bWorld .bChoice.bOff {
+  display: none;
+}
+.bActions {
+  position: absolute;
+  inset: auto 0 5%;
+  display: flex;
+  justify-content: center;
+  z-index: 3;
+}
+.blendB.bWorld .bActions button {
+  padding: 8px 28px;
+}
+.blendB.bWorld button:not(.bChoice):active {
+  filter: brightness(0.9);
+}
+
+.bLight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 44% 26%, #fff7ae29, transparent 51%, #56200c30 90%),
+    linear-gradient(120deg, transparent 14%, #fffbcc30 24%, transparent 44%);
+}

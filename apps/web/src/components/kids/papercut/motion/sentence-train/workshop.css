@@ -1,0 +1,66 @@
+/* apps/web/src/components/kids/papercut/motion/sentence-train/workshop.css */
+.wb-stage {
+  position:relative; width:100%; height:100%; overflow:hidden; container-type:size;
+  background:#704734; isolation:isolate; color:#42233a;
+  font:700 2.4cqw/1.15 var(--pc-font, 'Trebuchet MS', sans-serif);
+}
+.wb-stage button,.wb-clue,.wb-bead {
+  color:inherit; font:inherit; font-size:2.15cqw; border:0;
+  background:#fff1cc url('/kids/papercut/stage/paper.webp') center / 180px;
+  background-blend-mode:multiply; border-radius:45% 49% 39% 42% / 42% 46% 55% 51%;
+  box-shadow: inset 0 3px #fff7, 0 5px #ce9259, 0 10px 8px #49233855;
+  padding:0 2cqw; min-height:64px; min-width:72px;
+}
+.wb-stage button { cursor:pointer; touch-action:none; user-select:none }
+.wb-stage button:focus-visible,.wb-stage .wb-hint { outline:5px solid #302241; outline-offset:6px }
+.wb-stage .wb-hint:before { content:'Hint'; position:absolute; bottom:115%; font-size:1.7cqw; background:#fff3db; padding:6px 14px; border-radius:50% }
+.wb-clue,.wb-exit,.wb-help { position:absolute; top:6%; margin:0; display:grid; place-items:center }
+.wb-exit { left:3% }
+.wb-help { right:3% }
+.wb-clue { left:50%; transform:translateX(-50%); min-height:8cqh; white-space:nowrap; padding:0 4cqw; font-size:2.6cqw }
+.wb-track { position:absolute; inset:18% 4% 27%; pointer-events:none }
+.wb-rack { position:absolute; inset:78% 0 5%; display:flex; align-items:center; justify-content:center; gap:2.3cqw }
+.wb-stage .wb-piece { position:relative; width:17cqw; height:11.8cqh; padding:0; font-size:2.15cqw; white-space:nowrap }
+.wb-stage .wb-piece:active { z-index:2; cursor:grabbing }
+.wb-stage .wb-used { visibility:hidden }
+.wb-text,.wb-bead { position:absolute; pointer-events:none; transform:translate(-50%,-50%); white-space:nowrap; font-size:2.25cqw }
+.wb-bead { display:grid; place-items:center; min-height:6cqh; font-size:1.9cqw }
+
+.wb-stage button, .wb-clue, .wb-stage .wb-bead {
+  border-radius: 1.5cqw;
+  box-shadow: inset 0 3px #fff8, inset 0 -5px #ac713321, 0 4px #e0a451, 0 7px #914c2d, 2px 13px 9px #2d142a66;
+}
+.wb-stage button:focus-visible { outline-color:#fff4bf; box-shadow:0 0 0 6px #352132 }
+.wb-stage button.wb-hint { outline-color:#f9cc68 }
+.wb-clue { display:flex; gap:2cqw; justify-content:center; border-radius:1cqw; border:3px solid #af6337 }
+.wb-clue span+span { border-left:2px dashed #a67c53; padding-left:2cqw }
+.wb-clue::before,.wb-clue::after,.wb-piece::before,.wb-piece::after {
+  content:""; position:absolute; top:40%; left:6%; width:.62cqw; height:.62cqw;
+  background:#a1663e; border-radius:50%; box-shadow:inset 1px 2px #653729, 1px 2px #fff6cb;
+}
+.wb-clue::after,.wb-piece::after { left:auto; right:6% }
+.wb-stage .wb-piece.wb-hint:before { top:auto; bottom:115%; left:20%; height:auto; width:auto; background:#ffdf82 }
+.wb-stage .wb-piece:has(> span:not(.wb-box)) {
+  width:9cqw; height:9cqw; border-radius:50%;
+  box-shadow:inset 4px 4px 4px #fff5, inset -7px -8px 1px #42162a30, 0 5px #4f3028, 0 8px 0 6px #ce8d43, 0 11px 6px 9px #25192b80;
+}
+.wb-stage .wb-brown { background-color:#98532d }
+.wb-stage .wb-white { background-color:#fffefa }
+.wb-stage .wb-green { background-color:#329761 }
+.wb-stage .wb-bead { padding:0 .7cqw; min-width:6.4cqw; min-height:5cqh; font-size:1.6cqw; background-color:#fff2d9 }
+.wb-piece span:not(.wb-box) { display:block; margin:auto; width:3.6cqw; height:3.6cqw; background:#fff6d7; box-shadow:0 3px #3a173c66 }
+.wb-brown span { border-radius:50% }
+.wb-piece.wb-white span:not(.wb-box) { background:#38515b; border-radius:12% }
+.wb-green span { clip-path:polygon(50% 0,100% 100%,0 100%) }
+.wb-box,.wb-box i,.wb-box::after { position:absolute; display:block; left:50%; transform:translateX(-50%) }
+.wb-box { width:5cqw; height:3cqh; bottom:22%; background:#723523; border-radius:15% }
+.wb-box::after { content:""; bottom:-.6cqh; width:100%; height:3cqh; background:#d47833; border-radius:10%; border-bottom:4px solid #8c4735 }
+.wb-box i { width:2.4cqw; height:2.4cqw; border-radius:50%; background:#218581; box-shadow:inset -.4cqw -.25cqw #16615e,inset .42cqw .4cqw #7fc6a2; bottom:1.1cqh }
+.wb-on .wb-box i { bottom:3.35cqh }
+.wb-on .wb-box::after { border-top:5px solid #a75322; bottom:-.3cqh }
+.wb-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.wb-clue { width:46cqw; box-sizing:border-box; font-size:2.3cqw; padding-inline:2cqw }
+.wb-clue span { width:17cqw; text-align:center }
+.wb-stage .wb-piece { font-size:2cqw; font-variant-ligatures:none }
+.wb-stage .wb-piece.wb-hint { outline:5px solid #ffdd7b }
+.wb-stage .wb-piece.wb-hint::before { left:50%; transform:translateX(-50%); border-radius:16px; box-shadow:0 3px #8d5027 }
