@@ -351,3 +351,10 @@
 - SQL: `scripts/play/bundle/dev-channel/active-key.sql` sha256 `5e1cd26b33f1fb1c718dbec897fcc1b21828f0f26d86baffd0728abc7dbd2b99` — 함수 하나 만들기(같은 고르기 · id·revision 만) · service_role 만 실행.
 - 영향: 새 함수 하나. 표 · 행 · 기존 함수는 그대로. 쓰기 함수들은 계속 play_active_manifest.
 - 복구: `active-key.rollback.sql` sha256 `efd9081d939cb274142f031d16b5679b2740629536c8d3f6f624236928608ffe`(DROP — 삭제라 따로 승인). 앱은 함수가 없으면 옛 RPC 로 돌아가므로 그대로 둬도 된다.
+- §15 더함: 섬마다 하루 보기 전에 `scripts/play/walk-days/shift-day-da.sql`(sha256 `ec3836139739fcd89815e53e6e6c4216cd4bcc3f68140883d076c3d933a43c70` · 같은 아이 · 기록 시각을 하루 앞으로 · 고치기만)을 한 번씩 돌린다(오늘 이미 코스를 마쳐 새 코스가 안 열림). 복구: 시각만 당겨진 것이라 되돌림 없음(12-24 승인 때와 같음).
+
+### §15 · §16 적용 결과 (55차 · 2026-12-27 22:48 KST)
+
+- §16 `play_active_bundle_key` 적용 · 확인: 개발 아이 → story-island-release rev 1, 다른 아이 → colors-race-01-release. 앱 홈 timeout 사라짐(책장 다시 시도 버튼 90초 0회).
+- §15 배정 넣기 다섯 모두 적용(개발 아이 eae65f0b… 한 명): phonics 305(12:21Z) · word 455(13:08Z) · sentence 605(13:32Z) · story 755(13:38Z) · letter 155 되돌림(13:48Z — 마지막 배정이 처음과 같음).
+- shift-day 세 번(phonics · word · sentence 앞) — 마지막 마침 시각 2026-12-24 07:45Z. 삭제 0.
