@@ -1,0 +1,52 @@
+{
+  "input_sha256": "51791bb0e26279ceb42f4c41cee083a80cca255119516d8c30329964c7aa2eda",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "kick",
+      "png_sha256": "0a11af7f5b1fb8e5a707d3ad0638487c6770a257e86ca8038d7243caccda2c02",
+      "webp_sha256": "1670f8a7998d1d58958e8586ec9f325a8f7d12a1c1d83acaa120fc8f21a576eb",
+      "verdict": "HOLD",
+      "reason": "오른쪽 발이 공의 왼쪽에 닿아 오른쪽으로 차는 동작인데 공 오른쪽의 파란 속도선은 반대쪽 이동을 암시한다. 방향 단서가 충돌한다."
+    },
+    {
+      "word": "bring",
+      "png_sha256": "4331757e1ada520a1918997a8edeebfffce7df1941537d78ab076ae8ea8dcafd",
+      "webp_sha256": "046b12cf72549b139e0c483758b4986e717ba38ec45d1b5d72575f1cb149c64b",
+      "verdict": "PASS",
+      "reason": "위에서 물건을 든 수달이 기다리는 곰 쪽으로 이동하고 아래에서 같은 물건을 도착 지점에 내민다. 전후 방향과 받는 대상이 보인다."
+    },
+    {
+      "word": "morning",
+      "png_sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e",
+      "webp_sha256": "1d31efb1ff209cfc4e38fc4a63fa855531444fd33519d739f9dcd3eea3cf5155",
+      "verdict": "PASS",
+      "reason": "막 깨어난 자세와 낮은 해 및 밝은 하늘이 함께 아침 맥락을 전달한다."
+    },
+    {
+      "word": "strong",
+      "png_sha256": "d19b0a09c0de2e9f6159e54cae0553d6bf9295458f316ca676142a59e70e79a5",
+      "webp_sha256": "ec5bb12781a7a05f1ec9a0da11fe9c0c0a966de4a6c489a4e52576eefa8f1afc",
+      "verdict": "PASS",
+      "reason": "양손으로 큰 바위를 받치고 선 자세가 힘센 뜻을 전달한다."
+    },
+    {
+      "word": "wrong",
+      "png_sha256": "1a6c77ad4f7df4fac7b817932b0f75aa8ebf48b09977ecc8463f88979c543f90",
+      "webp_sha256": "410a708d1f0ea3b3ced6ea37225c104ec1602fbfe3deba869585d14490134d66",
+      "verdict": "PASS",
+      "reason": "수달이 원형 구멍 앞에 삼각형 블록을 대고 있으며 옆의 삼각형 구멍과 모양 불일치가 보인다."
+    },
+    {
+      "word": "hang",
+      "png_sha256": "92be9ee28b6a1b918ae19e0c2b57383236aa7bad9ce8320dec790a2782b493ed",
+      "webp_sha256": "fb8d792e8e7bda428aa8c353f137eb993d3e5722e48d818977d6dc75219aa00e",
+      "verdict": "HOLD",
+      "reason": "앞뒤 장면과 고리에 걸린 옷으로 뜻은 전달되나 기존 평면 아이콘은 R41 참조의 입체 재료·방향광·그림자 완성도에 미달한다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG와 WebP 직접 확인 및 145px 밝고 어두운 배경 합성 확인. 앱 수용은 별도."
+}

@@ -1,0 +1,165 @@
+{
+  "input_sha256": "558a8b123dc13b02340d56b35ff19f28c81eff9d4b25e7c4343bf70c9adc9623",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "items": [
+    {
+      "word": "sing",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "1일차 카드, 3일차 ring을 sing으로 바꾸는 시작 화면·글자 조각·따라 말하기, 책 다섯 권과 퀴즈 다섯째 보기에서 노래하는 수달과 음표를 볼 수 있다. 마이크와 안내 단추가 입을 가리지 않는다.",
+      "display_count": 22,
+      "minimum_width": 110
+    },
+    {
+      "word": "bring",
+      "webp_sha256": "046b12cf72549b139e0c483758b4986e717ba38ec45d1b5d72575f1cb149c64b",
+      "verdict": "PASS",
+      "reason": "상자가 곰 쪽에 이르는 두 장면이 첫소리 문제와 3일차 네 보기, 4일차 철자 선택, 책의 hang 옆 왼쪽에서 같은 순서로 보인다. 축소해도 이동 화살표와 상자가 남는다.",
+      "display_count": 18,
+      "minimum_width": 125
+    },
+    {
+      "word": "morning",
+      "webp_sha256": "1d31efb1ff209cfc4e38fc4a63fa855531444fd33519d739f9dcd3eea3cf5155",
+      "verdict": "PASS",
+      "reason": "그림 보기와 책 오른쪽, 퀴즈 세 번째 문항에서 낮은 해와 침대가 함께 남는다. 왼쪽 wrong 그림과 닿지 않는다.",
+      "display_count": 14,
+      "minimum_width": 125
+    },
+    {
+      "word": "strong",
+      "webp_sha256": "ec5bb12781a7a05f1ec9a0da11fe9c0c0a966de4a6c489a4e52576eefa8f1afc",
+      "verdict": "PASS",
+      "reason": "그루터기 오른쪽과 다섯째 날 strong 세 보기, 책 왼쪽, 퀴즈 둘째 문항에 바위를 든 수달이 보인다. 머리 위 바위와 양팔의 접점이 카드 안에 있다.",
+      "display_count": 28,
+      "minimum_width": 110
+    },
+    {
+      "word": "wrong",
+      "webp_sha256": "410a708d1f0ea3b3ced6ea37225c104ec1602fbfe3deba869585d14490134d66",
+      "verdict": "PASS",
+      "reason": "따라 말하기, 책의 왼쪽, 퀴즈 셋째 문항의 가운데에 빨간 삼각 조각과 빈 삼각 홈이 같이 보인다. 5일차 활동 6에서는 시작 시 보기에서 확인했다. 이후 순서의 제시 전환은 검토 범위 밖이다.",
+      "display_count": 22,
+      "minimum_width": 110
+    },
+    {
+      "word": "hang",
+      "webp_sha256": "2b87ed84887c711e15fc5eeadb1a82ae9c89d8c5b9257e0d9a09006e68eb2d76",
+      "verdict": "PASS",
+      "reason": "bring 옆 오른쪽과 네 칸 선택의 왼쪽 아래, 따라 말하기 및 퀴즈 첫 문항에서 손에 든 셔츠와 가운데 고리에 매달린 셔츠가 모두 나타난다. 수달의 손과 셔츠의 분리가 유지된다.",
+      "display_count": 16,
+      "minimum_width": 125
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "artwork_connection": "PASS",
+  "layout_verdict": "PASS",
+  "scope": "i3-l11-u4 다섯 날의 초기 활동과 책 그림 쪽, 퀴즈 보기를 점검했다. 1180×820 일반 및 1024×768 동작 줄이기에서 각 62장씩 모음 11개를 직접 보고 일부를 다시 크게 열었다. 원화 독립 판정과 분리했다.",
+  "layout_reason": "두 규격에서 여섯 그림의 뜻 단서와 보기 경계가 분리된다. 단어책의 위쪽 진행 띠와 양옆 넘김, 글자판, 보기 손가락은 대상 그림을 가리지 않는다. 31개 활동과 다섯 권 각 여섯 쪽, 퀴즈 다섯 보기 화면을 해상도별로 대조했다.",
+  "issues": [
+    "양쪽 규격의 5일차 활동 5에서 best·different·through, 활동 7에서 different·through·something 위에 같은 갈색 네모가 총 세 개씩 반복된다. 영문은 읽히지만 서로 다른 보기 그림 단서가 같아 R41의 화면 전체 완성도를 보류한다. 여섯 확인 대상의 그림 대응과는 별개다."
+  ],
+  "limitations": [
+    "kick과 hike는 이 단원의 갤러리에서만 보인다. 해당 수업 수용을 부여하지 않았다.",
+    "보고서상 퀴즈 음성 5종이 두 크기에서 누락되었다. 재생과 본문 낭독 동기화, 실기기 터치·마이크·실계정, 모든 학습 응답과 전체 책 내용은 미검증이다.",
+    "브라우저 검사 결과를 참조했다. 실제 기기 검사는 수행하지 않았다."
+  ],
+  "audio_state": "EXTERNAL_PENDING",
+  "missing_quiz_audio": [
+    "/kids/media/phonics-island/check-i3-l11-u4-1.wav",
+    "/kids/media/phonics-island/check-i3-l11-u4-2.wav",
+    "/kids/media/phonics-island/check-i3-l11-u4-3.wav",
+    "/kids/media/phonics-island/check-i3-l11-u4-4.wav",
+    "/kids/media/phonics-island/check-i3-l11-u4-5.wav"
+  ],
+  "whole_book_accepted": false,
+  "report": {
+    "path": "output/course-r43/units/i3-l11-u4/results.json",
+    "sha256": "e54310186aa236f9dfceabc23d585686a1245ecd271487d9a3977fa1407ffd82"
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-0.jpg",
+      "sha256": "db20a3cc8a5670333e543fc6db274072c525339ccc65a7832b585232fbd16e7d"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-12.jpg",
+      "sha256": "933364629050432ae58feeb5d927099da3d5cc0e897c377d3b0b5eb9a1d3d6a3"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-24.jpg",
+      "sha256": "b9664272c2ac41d6ecb890901b78902a4b710ae13876b9203523bc7af067ab9e"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-36.jpg",
+      "sha256": "d76a825465125ae2fc294ee92fb2382f49ee6883dfaab71c4adb01d7c9db5100"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-48.jpg",
+      "sha256": "c6bd5fe46251014cb84784c7b8f3b89cbed6c4d92cd174f27ff0365c7ecd8b8c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-60.jpg",
+      "sha256": "0a91425f27409e836535e8bbd1a7306d4bb8a4e5875bfd20e173f385518d9277"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-72.jpg",
+      "sha256": "bad43b3d379fa008820b13186cf242a730daac9bb320022b2848e8a9bee6bff7"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-84.jpg",
+      "sha256": "5d94287a6ee77ed3d8682eb6a8841ba19786153af0902dfe60a8c52a73f6e778"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-96.jpg",
+      "sha256": "829bd213924a87e205d12be1a3a606755ce2dd73043dcfa93b2e3d847a2c11b2"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-108.jpg",
+      "sha256": "2ff703035f443e66c732c602033ff381b2e4c5c0bd1082e123ffb21939b5aa51"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-120.jpg",
+      "sha256": "39f96d8f474ec7c8d381435b9e38e4617848e5ff993fbd2f312e432bfc7ff624"
+    }
+  ],
+  "direct_screens": [
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-3.jpg",
+      "sha256": "0bd86ef8032bd854383aa462a23691dd11d86266fe5a511b82f2a88cc1262650"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-5.jpg",
+      "sha256": "1cde554dcfc535dd00ffc332dde4570dc18fdbde59d5e3fc3e1b4f316b2f7278"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-1.jpg",
+      "sha256": "dbc064f4b7b87cd4e27e4d23909b43fe5abc1515a21ec0135664141f02fe2857"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-4.jpg",
+      "sha256": "b0eb1f1dcfcd8879824c142d77e900cf01974017617061eeeecfb8d25cb35f13"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-3.jpg",
+      "sha256": "63308e9ae7f6cccf0ece2814623a286903855fa9a132cca61957a87528871153"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-2.jpg",
+      "sha256": "24b91589e93b38efdfb443099775e12d1dcd5641fe8d56198cf584b40a8ae6ac"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-7.jpg",
+      "sha256": "c176d4d27b6b71b8306c344b9ea606859e2e36933502fee57ac418c5460d3889"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-2.jpg",
+      "sha256": "7fe32d4e61d2a67eb89f6b2e22234fd816c0f79c2760ff0b76690c55ff73c651"
+    }
+  ],
+  "capture_hashes_verified": 124,
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+}

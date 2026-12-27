@@ -1,0 +1,128 @@
+{
+  "input_sha256": "10ac95659de09dab4a1b8888a24d71705fc158d1229c8a3c69e0be8f41766e81",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "items": [
+    {
+      "word": "kick",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "첫날 운 맞추기 셋째 보기, 둘째 날 리듬 카드, 셋째 날 k_ck 빈칸, 넷째 날 듣기 순서와 다섯째 날 철자 보기에 모두 같은 강아지가 나온다. 다섯 권의 track 오른쪽과 퀴즈 둘째 문항에서도 발과 공의 접점이 보인다. 작은 보기에서도 공이 잘리지 않고 듣기 기호가 동작과 떨어져 있다.",
+      "display_count": 22,
+      "minimum_width": 120
+    },
+    {
+      "word": "sing",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "첫날 읽기와 듣기 보기, 넷째 날 ring의 첫 글자를 바꾸는 목표 그림, 다섯째 날 낱말 연결, 다섯 권의 sandwich 왼쪽 및 퀴즈 첫 문항에 노래하는 수달이 보인다. 1024에서도 세 음표와 벌린 입이 철자와 분리된다.",
+      "display_count": 20,
+      "minimum_width": 110
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "artwork_connection": "PASS",
+  "layout_verdict": "PASS",
+  "scope": "R44 i3-l11-u6의 5일간 35개 활동 첫 상태, 낱말 책 5권 각 5쪽과 퀴즈 5문항의 표시를 두 해상도에서 확인했다. 모음 11개를 모두 직접 열었다. 두 크기별 실제 화면 60장과 대조 갤러리 1장을 구분했다.",
+  "layout_reason": "1180×820 일반과 1024×768 동작 축소에서 두 단어 그림이 흰 카드와 책의 각 영역에 들어간다. 진행 띠와 책 방향 버튼, 안내·음성 제어, 보기와 철자가 발·공 및 음표를 가리지 않는다. 다섯째 날의 네 그림 고르기에서 세 입력 칸과 보기 윗변도 떨어진다.",
+  "issues": [
+    "매일의 문장 빈칸 총 8회(1일차 4·7, 2일차 7, 3일차 4·7, 4일차 3·7, 5일차 7)에 보기별로 동일한 갈색 사각형이 반복된다. 문장과 단어는 읽히지만 보기 그림에 뜻의 차이가 없어 전체 화면을 보류한다.",
+    "4일차 활동 1의 Look at the chocolate. 왼쪽 오답 보기에는 축구공을 차는 사람 얼굴이 두 크기 모두 남아 R41 제한에 걸린다. 이 보기는 4일차 활동 4의 강아지 kick과 다른 화면이다."
+  ],
+  "limitations": [
+    "갤러리 두 화면에서만 보인 hike·bring·morning·strong·wrong·hang은 U6의 실제 활동 연결 판정에서 제외했다.",
+    "로컬 브라우저의 그림 표시만 확인했다. 실제 단말 터치·녹음·실계정·채점·낭독 동기화와 전체 책 내용은 미검증이다. 퀴즈 검사 음성 5종이 보고서에서 누락됐다."
+  ],
+  "audio_state": "EXTERNAL_PENDING",
+  "missing_quiz_audio": [
+    "/kids/media/phonics-island/check-i3-l11-u6-1.wav",
+    "/kids/media/phonics-island/check-i3-l11-u6-2.wav",
+    "/kids/media/phonics-island/check-i3-l11-u6-3.wav",
+    "/kids/media/phonics-island/check-i3-l11-u6-4.wav",
+    "/kids/media/phonics-island/check-i3-l11-u6-5.wav"
+  ],
+  "whole_book_accepted": false,
+  "report": {
+    "path": "output/course-r43/units/i3-l11-u6/results.json",
+    "sha256": "4caee18d0b55fa1da7cbcdca0ff225e3f34942cf361f1d9d62615123728d0051"
+  },
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-0.jpg",
+      "sha256": "0d24da0cc6df50af30610b114ecf28a84586d63c5cb5e915fc5ed9a461f31d34"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-12.jpg",
+      "sha256": "11a302ac25dddbdad08e2058e9c222a770f16d586ad505f8a9a872aa51ee7d3b"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-24.jpg",
+      "sha256": "6fa753ecb23cbbcd7d8679501295433eba8d101c1b394746a2de5fb3f9c82824"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-36.jpg",
+      "sha256": "9f792c77c9a24f03c57f15a8f8f8bf0b314d4f671f72f9a6705a7690463c5410"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-48.jpg",
+      "sha256": "5b2afa3a820f9116a0f6ef75d7ee347b6363bad2956e9149fe5d0df07b1fe546"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-60.jpg",
+      "sha256": "05ceace2c9412d6dbaf404b7f021efb55ea72573d43a3ba63c465b7178f1db61"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-72.jpg",
+      "sha256": "1461d4bac76b60cce0cbaf2e7254db6b1d6b0b38503d4ff92193438de35c933c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-84.jpg",
+      "sha256": "bcdf9372941d6e011e11b29842b59ae9b87b93fd4be54ac15c885f0d1e89429c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-96.jpg",
+      "sha256": "c2832119d564101945a147526dcadc879b03ccbb9b6a04d43c1f7ad396412456"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-108.jpg",
+      "sha256": "e1ffc5cadc8361ab00fb7f21250733fabd193f5342fb8d97cf6471e03ba67519"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/grid-120.jpg",
+      "sha256": "58f86b09e92e3468bc442e9c93eb6c6b0e6e36c53f9e8ed28798585ce44cc41c"
+    }
+  ],
+  "direct_screens": [
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1180x820-normal-i3-l11-u6-day-3-activity-2.jpg",
+      "sha256": "7b303394a5e9f1979dea0beff9d6c877647f606dc446fabfcd2e6b287f0b8902"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1024x768-reduced-i3-l11-u6-day-4-activity-2.jpg",
+      "sha256": "dfae68bb49e742ce86730547c5318d65cfeaed01b140f5a2db320441cfd4de84"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1024x768-reduced-i3-l11-u6-day-5-activity-6.jpg",
+      "sha256": "a710a42c36c472c86da8ceebcad52b95ecd8ca9eba3acb6e739cb9d64dd78ed0"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1024x768-reduced-i3-l11-u6-day-4-activity-1.jpg",
+      "sha256": "97c895588e3429fc50d6f3f79ce619e47109712bd2885daa2625c018bba2941c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u6/1180x820-normal-quiz-0.jpg",
+      "sha256": "c0f58b67845b758d124cd9e0e27b50e7234a85098f5f364a3231d671d014d618"
+    }
+  ],
+  "capture_hashes_verified": 122,
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "baseline": "d20873f11f7a7a5999e8733fd19aba342e3d5c4a",
+  "source_scope": "R44 입력 당시의 소스에 한정한다. 현재 작업본을 메모리에서만 읽고 R45 activityScenes 가져오기와 배열 추가를 제외하니 당시 resolver SHA가 재현되었다. 이후 바뀐 조각 검사기·PickFrames·글자 바꾸기 CSS는 입력 baseline 바이트로 확인했다.",
+  "resolver_at_capture": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+    "sha256": "4d50cb7c62612cb2fefe0efe938f0b771301cb1eacab482798dc86281246bb0f"
+  },
+  "source_hashes_verified": 14
+}

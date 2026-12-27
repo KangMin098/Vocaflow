@@ -1,0 +1,822 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "unit": "i3-l11-u4",
+  "scope": "Authored activity and page display, quiz choices, not audio or whole book approval",
+  "sources": [
+    {
+      "path": "apps/web/tests/e2e/play-unit-r43.check.mts",
+      "sha256": "a63bc366fd284cf35d6eb3f996db9c738036710f0f6173e68d4f126f9234d791"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "4d50cb7c62612cb2fefe0efe938f0b771301cb1eacab482798dc86281246bb0f"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r44.generated.json",
+      "sha256": "7006f981aa55e095f1e874abd45dfcdfc2b2aa0659bd5587875dcf65132f5dee"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json",
+      "sha256": "144b985b7b08d7abf124dcdcc1a75aba4829adfe64323217320314474c5fa732"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-tiles-r43.check.mts",
+      "sha256": "c0313269a73f863e5e5f6a11efd0337a2e3df3b13f2086809af12f973390da5d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-material-r41.css",
+      "sha256": "7222d75166c9425ff9c8e7a001c3677cb87cebb109de7769520106b7c9778ce2"
+    },
+    {
+      "path": "art-src/game/quality-r43/unit-next.json",
+      "sha256": "51791bb0e26279ceb42f4c41cee083a80cca255119516d8c30329964c7aa2eda"
+    },
+    {
+      "path": "art-src/game/quality-r43/unit-r2.json",
+      "sha256": "cbad165000d607f0d3ec9f9b989b0e134a5aa8fe0f449d4794d84ad833ab4468"
+    },
+    {
+      "path": "art-src/game/quality-r43/sol-next.json",
+      "sha256": "06d3509fd58c6f20885e149cd95cca48ff97d2450799f3e32e2d7c842191ae7f"
+    },
+    {
+      "path": "art-src/game/quality-r43/terra-next.json",
+      "sha256": "1a6cf01cacabaeacaba1fa8785959033cbb5220ac3e16b60086501cd3c303e0d"
+    },
+    {
+      "path": "art-src/game/quality-r43/terra-r2.json",
+      "sha256": "12add1c5d947f74e8baec7e709a24d1769a33e13327414c2315197c35d9c1acf"
+    },
+    {
+      "path": "art-src/game/quality-r43/sol-r2.json",
+      "sha256": "28543b5ee1feb23e8bb3b45420b2bc71478f2749be76e987cba96491d083c36d"
+    }
+  ],
+  "art": [
+    {
+      "word": "kick",
+      "meanings": [
+        "차다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/kick.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r43/kick-r2.png",
+        "sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/kick.webp",
+        "sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810"
+      }
+    },
+    {
+      "word": "bring",
+      "meanings": [
+        "가져오다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/bring.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r43/bring.png",
+        "sha256": "4331757e1ada520a1918997a8edeebfffce7df1941537d78ab076ae8ea8dcafd"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/bring.webp",
+        "sha256": "046b12cf72549b139e0c483758b4986e717ba38ec45d1b5d72575f1cb149c64b"
+      }
+    },
+    {
+      "word": "morning",
+      "meanings": [
+        "아침"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/morning.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r43/morning.png",
+        "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/morning.webp",
+        "sha256": "1d31efb1ff209cfc4e38fc4a63fa855531444fd33519d739f9dcd3eea3cf5155"
+      }
+    },
+    {
+      "word": "strong",
+      "meanings": [
+        "힘센"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/strong.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r43/strong.png",
+        "sha256": "d19b0a09c0de2e9f6159e54cae0553d6bf9295458f316ca676142a59e70e79a5"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/strong.webp",
+        "sha256": "ec5bb12781a7a05f1ec9a0da11fe9c0c0a966de4a6c489a4e52576eefa8f1afc"
+      }
+    },
+    {
+      "word": "wrong",
+      "meanings": [
+        "틀린"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/wrong.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r43/wrong.png",
+        "sha256": "1a6c77ad4f7df4fac7b817932b0f75aa8ebf48b09977ecc8463f88979c543f90"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/wrong.webp",
+        "sha256": "410a708d1f0ea3b3ced6ea37225c104ec1602fbfe3deba869585d14490134d66"
+      }
+    },
+    {
+      "word": "hang",
+      "meanings": [
+        "걸다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/hang.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r43/hang-r2.png",
+        "sha256": "0e024b06d58be89a143c16b562c60a184d5c9bc3e64107eb80d4cde77d91e7b8"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/hang.webp",
+        "sha256": "2b87ed84887c711e15fc5eeadb1a82ae9c89d8c5b9257e0d9a09006e68eb2d76"
+      }
+    }
+  ],
+  "report": {
+    "path": "output/course-r43/units/i3-l11-u4/results.json",
+    "sha256": "e54310186aa236f9dfceabc23d585686a1245ecd271487d9a3977fa1407ffd82"
+  },
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-0.jpg",
+        "sha256": "db20a3cc8a5670333e543fc6db274072c525339ccc65a7832b585232fbd16e7d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-1.jpg",
+          "sha256": "80c466f1309d44a88f441bb38fe81c95e7932e89908ac8c66d3c155202205049"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-2.jpg",
+          "sha256": "24b91589e93b38efdfb443099775e12d1dcd5641fe8d56198cf584b40a8ae6ac"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-3.jpg",
+          "sha256": "a45449b64d7fd1d67fd3a0001bde5346292c47ada937c0de8517176ba62f5788"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-4.jpg",
+          "sha256": "7d2ea8938eb30cc7f5f0cfbb6bae79953c9701f004322bd10ed77fdc71bf5d67"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-5.jpg",
+          "sha256": "29f380dcf4b6975a3be31775fb56ef36a2220b925793d6ed1382ee95864daf2a"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-0.jpg",
+          "sha256": "67219b66d88c6f4b8277f679082c5ef7d9a34566091aa9a417f3956328711e3b"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-1.jpg",
+          "sha256": "dbc064f4b7b87cd4e27e4d23909b43fe5abc1515a21ec0135664141f02fe2857"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-2.jpg",
+          "sha256": "b21d623f5a225a2030399c9139c1d99fc83866ff1b6d45002f689da89e8680ff"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-3.jpg",
+          "sha256": "8caf3ca3a1599d5ec9df8f6a7df1ffce1aeedb230d724ab110b6c5ed627aaa2d"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-4.jpg",
+          "sha256": "569c5e70773f5e11b6b777e0207a5ea9e631137ecebf9ba8a1ad2ab9e54e1eec"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-5.jpg",
+          "sha256": "6b414773ebbcef51e434a47121271750ab83e44d7fe4c4c7f66b3de770745c64"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-1.jpg",
+          "sha256": "0f02c3b659adab0b52f1a3413a2d2ee190f3314787a233c68b1adc6676fd28a4"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-12.jpg",
+        "sha256": "933364629050432ae58feeb5d927099da3d5cc0e897c377d3b0b5eb9a1d3d6a3"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-2.jpg",
+          "sha256": "a7f9c49e8f9b82c317a66580132391134d3ad1cd6ffcb0e5f68775496f1da92c"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-3.jpg",
+          "sha256": "96cb7ccfa7ca0c47394d443248c9680e3467164833361d8287bd036bc057e6be"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-4.jpg",
+          "sha256": "b055487a0a15e932ad939c25590130428c98e7d0fa93f66b66ab1ba889726da7"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-5.jpg",
+          "sha256": "0331446d0bb8b1f108731a3bbbde1d77d83f89ddcc24f91068a779620be767b8"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-6-page-0.jpg",
+          "sha256": "9e66454324b2a2f93934723e6615e20e3bf3a5cb54f3c5d0b89c710139cedddc"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-6-page-1.jpg",
+          "sha256": "3da830fd81822eb415426f892ec03372e22575736a944d2d94a592714ac800e2"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-6-page-2.jpg",
+          "sha256": "28b95bf6b6bbda493184569d2acc7067564945e24022d112e20b4662160531d1"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-6-page-3.jpg",
+          "sha256": "ae05841397cf537610463ea6bd1e9d7bfc812f2c56d45183facfe86005279ac1"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-6-page-4.jpg",
+          "sha256": "b1af39afaa7875779117ae6e35254b5faf7ab47d1a0dcd1571e025e1b71c3870"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-2-activity-6-page-5.jpg",
+          "sha256": "07908f9e94de9ded60c1599dd32eea4def3d16fe419171b0a372b40081a17fa1"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-1.jpg",
+          "sha256": "8938921dbe0acea84ca48dd0f7bc859b22e7545331b36bcd3fad61fcaa4072e6"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-2.jpg",
+          "sha256": "7c09439cfacdb8b89e3fde6109e89847f6da88695b0f8b830e2f5964a0f0a5ba"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-24.jpg",
+        "sha256": "b9664272c2ac41d6ecb890901b78902a4b710ae13876b9203523bc7af067ab9e"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-3.jpg",
+          "sha256": "2d9f7fe2ce4d1c284ed425f2ff1a550a6c63fb28f36d8404d17c82ef45926e11"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-4.jpg",
+          "sha256": "6c56c956a615bbd96ac9ec616ea9d973d6a42fc0a667d9d6a5db0700ab232ea3"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-5.jpg",
+          "sha256": "d4463f532d8dcbd4c3f17412d162792b2a221c8fa2830cfdb284b48c5304c75e"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-6-page-0.jpg",
+          "sha256": "3260118ef43b8a246981acc7505c247b16e29b272069dc0b70025d7a4a190eef"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-6-page-1.jpg",
+          "sha256": "2ad845c5aa0f40a3b55e68d60ccfe8ab56254f14b29599f5d27b0daa2b827398"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-6-page-2.jpg",
+          "sha256": "992aa63e69e68d7910cd42c1cf8a41945729c34387d2220e52e8717e330eb1ef"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-6-page-3.jpg",
+          "sha256": "b2e7aa977828a92c200bf2858cb71657075553a80732369ab9aadc80e0e66055"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-6-page-4.jpg",
+          "sha256": "e32e9aa88bd06c997f1ccec05e46486ff22fdc38b548d0ea185f4062da9bdda1"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-3-activity-6-page-5.jpg",
+          "sha256": "7581f574099b2cafe85512f354c2f9bc63bf898ae01beba00b4be27cd86d5224"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-1.jpg",
+          "sha256": "4b783dc220dcf48581e75a837b04602820f19c5253f5d785031e00c5977b09ca"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-2.jpg",
+          "sha256": "99141aee8d993843a1ce3a79d309905d535a4fab473bc7b803f76cb84d4e95ca"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-3.jpg",
+          "sha256": "c115f9b9116b3319607ce8706cfff23313c49604186139d0deeba7dd88824862"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-36.jpg",
+        "sha256": "d76a825465125ae2fc294ee92fb2382f49ee6883dfaab71c4adb01d7c9db5100"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-4.jpg",
+          "sha256": "21129f1dc97052f43d9e9bcab2834a399e66018b77d58dad18278522d15162e2"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-5.jpg",
+          "sha256": "776345bee41182c1088cb75fbbba4f53fe407ac4ce9a6868a1b73cdc0de8e51b"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-6-page-0.jpg",
+          "sha256": "fbd81b622360385dec8bf990def9e21ad8aa41907fa74395e971e7070bd77785"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-6-page-1.jpg",
+          "sha256": "d6a1996c288f781ebde8f38f614139bb2f267bae4e4e9484efea24dadf8421ad"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-6-page-2.jpg",
+          "sha256": "d485c42feb4b77fb82b5271e79bfcd5bdfa7ebaca5a45af5ee4faa85a80ef8d3"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-6-page-3.jpg",
+          "sha256": "4db8ed5b77565235d52baf624c98aa53c3c22808d7dd10c2df4c4e17e68048d7"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-6-page-4.jpg",
+          "sha256": "a34c3306aaa1e6d582fa50f0869d49c9f0263e96b41e38df642f083f47c86b8f"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-4-activity-6-page-5.jpg",
+          "sha256": "e290b75bbfa9ff20d7c5d12632f2bd81afdb5ac07fce29aca06c0299faaf6e94"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-1-page-0.jpg",
+          "sha256": "4620a4101f9d26f3f72ffa0b291bb83ce1ef5357c77fe0b9e047bb5c517c44e2"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-1-page-1.jpg",
+          "sha256": "5c375abd2e6f3ba755ba11970a5f1e4676310cb1cbf2b59842c70c97cd7923e3"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-1-page-2.jpg",
+          "sha256": "6a9fc44d3a1552721aadce9e891537f512aae305e4e8cf1525f1780344cfbc91"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-1-page-3.jpg",
+          "sha256": "74f25f8c4017237b07e74c2035da1a2e5ccf432d45367b6fee16a2a91e56563d"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-48.jpg",
+        "sha256": "c6bd5fe46251014cb84784c7b8f3b89cbed6c4d92cd174f27ff0365c7ecd8b8c"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-1-page-4.jpg",
+          "sha256": "7a674e002f35241d1c5e3c3a9074a2560ac597571e4637e7555c389ae98b99cb"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-1-page-5.jpg",
+          "sha256": "873d78d77f5665f62148f14f8e0c20b2f9ecfdb3b99438b58ac0f8576a731fc8"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-2.jpg",
+          "sha256": "5995235b6feb46d5588496654fc5a66c5c2fe98d85db955b3e6b514ca600140c"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-3.jpg",
+          "sha256": "0bd86ef8032bd854383aa462a23691dd11d86266fe5a511b82f2a88cc1262650"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-4.jpg",
+          "sha256": "ee8314d1ee8fee22c2b6710231064656b8d87dbff6e4b6a254f6ad3786f7b83e"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-5.jpg",
+          "sha256": "1cde554dcfc535dd00ffc332dde4570dc18fdbde59d5e3fc3e1b4f316b2f7278"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-6.jpg",
+          "sha256": "b6e65863857b74edb1547f4ac90881d8b60d38a7272e2e5bf90e36c128ef3373"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-7.jpg",
+          "sha256": "73a5358d67eeaf436c48b0de4a8b52c38f58bddd72d0aed9e22e95971bd5ac58"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-quiz-0.jpg",
+          "sha256": "46af36ee96fe3f6f6476c60c477efadb3a340d88d630ab0543d06c896d53e7fd"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-quiz-1.jpg",
+          "sha256": "2f3c8300dab726e5399262eec9bb0518a49b70436a2d71c073a0f1c5f8e002ef"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-quiz-2.jpg",
+          "sha256": "0bec1a819b6e4e10c04bc345fd8ac304035b5d4f966596f8fa71274f5087f371"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-quiz-3.jpg",
+          "sha256": "cb29c287928790509d072ed0220a422617fe557757c3bd8e02f457c4c0709719"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-60.jpg",
+        "sha256": "0a91425f27409e836535e8bbd1a7306d4bb8a4e5875bfd20e173f385518d9277"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-quiz-4.jpg",
+          "sha256": "42482c469cf3a63abaaa1f5b6c274aa524bbcebba49a407af363572da481629b"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-gallery.jpg",
+          "sha256": "1fc66c4e5f0dcd4621b6238a82aa1044b9dcf71ae83a949d1a2b4f3812d3056f"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-1.jpg",
+          "sha256": "0908fda51127d42653f5549058d7b4dbfcc4c01077c51f833b71a3503cb58dd9"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-2.jpg",
+          "sha256": "ba22ca9f908ef518edbfca94059e31bcb880070ff1e1cfacecb46e254ac853ca"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-3.jpg",
+          "sha256": "247f38fd3cbee9384babb2a3fbf64cc9dfc2e2b8eea18aec587a9420b52f4146"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-4.jpg",
+          "sha256": "390b0827d83fa7298ad165a54a964dd5968dd7b5e6853f7c465fca912b7be2fe"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-5.jpg",
+          "sha256": "611cece6f17ba36e0848b28ee06c250a04cdfb74d5af4ff0c3db4a95eab9fdcc"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-6-page-0.jpg",
+          "sha256": "b69dce691b475f1cd39a1417099c67c31b326335ec5f44466fbb7dc97b3545af"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-6-page-1.jpg",
+          "sha256": "b2f6a9ce6aa031d35b92f0911a4c79ae10703737ea4f96fd6edf115876688632"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-6-page-2.jpg",
+          "sha256": "c6af5eeb89c420013cbae2a69dffd913a27df690bdbb6ad206c9cd2a25d9f45e"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-6-page-3.jpg",
+          "sha256": "1d56ae780b222b8e0d8ad78344b9e0c1d18f1e9c8bbe1fef2e18871f73978afc"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-6-page-4.jpg",
+          "sha256": "656b36c56971effe107f175a35f70ad75f9429b15b880b036b121f3b34bace56"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-72.jpg",
+        "sha256": "bad43b3d379fa008820b13186cf242a730daac9bb320022b2848e8a9bee6bff7"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-1-activity-6-page-5.jpg",
+          "sha256": "173aec9b1e2a050a082d23916e2206d0a4cabfd96120ed769ec65943c6739cec"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-1.jpg",
+          "sha256": "d7f737dda58e3b595cc6ab5fdf8bbc0ccbef8590bab7de077bf52189a4de9939"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-2.jpg",
+          "sha256": "f8d21bfec7b503651aea568b8554af6952b542fd53f54d1767368e400991a0e1"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-3.jpg",
+          "sha256": "a16454d94fb5d14d8d356a7229288819130f01e73488a1e6e7ff26ab4ef9d89a"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-4.jpg",
+          "sha256": "e7c8aac92b326c20570c1c3dc81292eabda19c74a7cc2c97b5077b2853362cf0"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-5.jpg",
+          "sha256": "812043a0deaaa4b1030ca432afd4b4bbf2349b09b6f5a510989c59e63bc4d695"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-6-page-0.jpg",
+          "sha256": "cdcd916c9d8d6ef1bd16e0864d3ada46a980093d82235183b406685c511ec96a"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-6-page-1.jpg",
+          "sha256": "93662eef3c07e8179baa97207aae0f45c2f09c94d708842d12a90cadade7f8db"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-6-page-2.jpg",
+          "sha256": "d46d0adda74a277cb15156b8e5d8299a05707eeeb6585bd3fee95b4855de12d0"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-6-page-3.jpg",
+          "sha256": "598cbc8a03a04db459c7d2e8cfa39f16c5705f4c883dee0e92f8f5cfa60bbc7a"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-6-page-4.jpg",
+          "sha256": "c37c85abe8d74d899b253c8643561c924aebca948c265fc392f4cbbbe2e7136d"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-2-activity-6-page-5.jpg",
+          "sha256": "2cb5855140eb429623ed13b12a1185208e73f21b67988ca75fd6c40bcb5b8e6c"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-84.jpg",
+        "sha256": "5d94287a6ee77ed3d8682eb6a8841ba19786153af0902dfe60a8c52a73f6e778"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-1.jpg",
+          "sha256": "dfae68bb49e742ce86730547c5318d65cfeaed01b140f5a2db320441cfd4de84"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-2.jpg",
+          "sha256": "7fe32d4e61d2a67eb89f6b2e22234fd816c0f79c2760ff0b76690c55ff73c651"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-3.jpg",
+          "sha256": "fb1c47de9788d950c5eaff4ecc4bf5d8a09f12c565f2b88a3fa364c08999c36a"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-4.jpg",
+          "sha256": "b0eb1f1dcfcd8879824c142d77e900cf01974017617061eeeecfb8d25cb35f13"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-5.jpg",
+          "sha256": "d2045a2cba7f83f6d760eaa77a291f9fd931d3b568eedd7e5d5918120ba9f9a7"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-6-page-0.jpg",
+          "sha256": "07b498063fc155deba5f461cc28102c47831db66cc2557dc741bb075f95ad08a"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-6-page-1.jpg",
+          "sha256": "6a349938f6683761b0e262c9b9f570335e239d7929698f4a5f19f508fe2d0674"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-6-page-2.jpg",
+          "sha256": "38f4329624ada00acf4d92c0614317841e113ab00e6740a3f10f392ddce2778f"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-6-page-3.jpg",
+          "sha256": "8b57410f09470ae5a447f4467916d576a17415bcf4cfdc362b12c56b9da41f60"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-6-page-4.jpg",
+          "sha256": "6b52f7fd1394a57e03fe7dc2f3ba04f3d074d74f7b77df0212b56d57abb9c828"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-3-activity-6-page-5.jpg",
+          "sha256": "02128559e4602fc288c78bd930e25a33cb1bf4d0204cddad9db38ea2638fe404"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-1.jpg",
+          "sha256": "0236193b75f3d71a5337934a9f2a6cb66c1ceea7baf4bc00dddcb0fb255bebf7"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-96.jpg",
+        "sha256": "829bd213924a87e205d12be1a3a606755ce2dd73043dcfa93b2e3d847a2c11b2"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-2.jpg",
+          "sha256": "2b0ffe5941c38b499211c08a7c177731c2377892e24490abbeb62607b592b238"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-3.jpg",
+          "sha256": "89d5da2b77310d9e9d5bd74537c86a6cffaedd99361e0e6cd03b84197f9557e2"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-4.jpg",
+          "sha256": "d0085e84f6e2b7a5ab7fc5f996b2062f347d1552fd3025d0d0080e62d36b2aff"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-5.jpg",
+          "sha256": "b670b01a1ae25456fbfd90e1116c70506f571d641e136c52f11b9decde546fb5"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-6-page-0.jpg",
+          "sha256": "f29db70d2da596b1d0a890a30003bd5fbfbfcfe03bf34be7662148e825e04190"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-6-page-1.jpg",
+          "sha256": "870863c3d48339d17e6144c776b4f6cf04f63b276d0e3569af4536318f7568eb"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-6-page-2.jpg",
+          "sha256": "b89a866efc3c580e0af48f5bbb7ab29f1e18ac06b98f58fa497767e4e73f2d61"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-6-page-3.jpg",
+          "sha256": "be1e23ae9b934c4ddd3685655c5f3b85f9ebdfe51bdde6a577cccaba3f68d9f9"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-6-page-4.jpg",
+          "sha256": "5030cfc4285bd5d12d38922e9d178a539443225e62b4543e9aebfd20046e40cc"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-4-activity-6-page-5.jpg",
+          "sha256": "3bbee7fd5ac180ca0837d949911703690ab4a6dd1ccef980206de15cda939bb7"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-1-page-0.jpg",
+          "sha256": "24fe1e75a4510c83e59a3819a5e49135be8414c03cb6d3cb71a96fcfa747261b"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-1-page-1.jpg",
+          "sha256": "ad24695b1fe9f22830ffaf983bda1cd7081d9aed76077ab1e68903f7e5271517"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-108.jpg",
+        "sha256": "2ff703035f443e66c732c602033ff381b2e4c5c0bd1082e123ffb21939b5aa51"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-1-page-2.jpg",
+          "sha256": "1acdd8d66b6bb0f9367a1c2b1516b02b57159e790c34f5b84451b9a71e68d2e2"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-1-page-3.jpg",
+          "sha256": "050746ae43598a21b0900b140af60b8fdbf8afc2696ee9755e4db2b0953931cd"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-1-page-4.jpg",
+          "sha256": "066c7c3d8ffa7b9128bade3189e67681bc9807a562a917f203e6f16454a21245"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-1-page-5.jpg",
+          "sha256": "c27d52beeaef57e724a3407872aac0956546056ed5aa3b49add9010864f1396c"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-2.jpg",
+          "sha256": "3cb10244dd1b5a5235a878cd9d4b9d8c09e423cd227d3188206b3b9fba456ee8"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-3.jpg",
+          "sha256": "63308e9ae7f6cccf0ece2814623a286903855fa9a132cca61957a87528871153"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-4.jpg",
+          "sha256": "e582a0673d96ef29ab980c9c027becbd3965e43fe4d0ac4508e1a0a9b5af34c5"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-5.jpg",
+          "sha256": "97b5144547b13a7b7cea37128272c6eaeb523c2f46105500a8549bf248cc659e"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-6.jpg",
+          "sha256": "e3a5a4b54f9becaf5464b327b5d9d3961a96c135e4b4d73fd56d00cf79fca94b"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-i3-l11-u4-day-5-activity-7.jpg",
+          "sha256": "c176d4d27b6b71b8306c344b9ea606859e2e36933502fee57ac418c5460d3889"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-quiz-0.jpg",
+          "sha256": "5ba53dbf15e76520a9fa01d877195b1c35f14f7537ab53b721d482103709fac0"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-quiz-1.jpg",
+          "sha256": "8a8f7e44caf8d4c8c3b951da3608195e573467a06f6c85b26576ab2cdd3829d2"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/units/i3-l11-u4/grid-120.jpg",
+        "sha256": "39f96d8f474ec7c8d381435b9e38e4617848e5ff993fbd2f312e432bfc7ff624"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-quiz-2.jpg",
+          "sha256": "07b78b430c59761ca0758ad571af7a5354833c954587350aafac6b61a5c52801"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-quiz-3.jpg",
+          "sha256": "f69862e59ec4253dab98fc0fd200fd3f45583d9aaf56f4134f390b0889cda243"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-quiz-4.jpg",
+          "sha256": "e278a68914551a14f45515ca25314853ae94be55c2c5ccc76f9dde8354ab0bf2"
+        },
+        {
+          "path": "output/course-r43/units/i3-l11-u4/1024x768-reduced-gallery.jpg",
+          "sha256": "9c258b5208e9b00568ee7693d6a1ecfe2a85d5c135ed6c1beded1daa88ea0b4b"
+        }
+      ]
+    }
+  ]
+}
