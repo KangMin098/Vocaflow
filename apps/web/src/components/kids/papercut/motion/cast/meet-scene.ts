@@ -2,7 +2,8 @@
 // 다음 무리를 만나는 장면(섬 3 · 5 를 마친 뒤, PLAY_CHARACTER_GROWTH_DESIGN §13) — 지금 주인공이 앞장서 오고, 다음 넷이 저마다의 걸음과 인사로 따라 들어와 선다.
 // 처음부터 첫째가 한 발 나와 있어 아무것도 고르지 않고 넘어가도 된다. 다른 아이를 누르면 그 아이가 나와 인사한다. 글도 시계도 재촉도 없다.
 // 앞선 주인공은 떠나지 않는다: 마지막에 새 주인공과 손을 맞잡고, 뒤에도 곁 친구로 나온다.
-import type { Container, Graphics, Texture } from 'pixi.js'
+import { buildHomeScene } from '../world/home-scene'
+import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage, type Fit, type HitBox } from '../castle/gate-scene'
 import { EASE, Tweens } from '../castle/tweens'
@@ -25,8 +26,15 @@ export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; ente
 
 export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
   const { PIXI, root, size, reduced } = ctx, next = castOf(input.group), sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
+  // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금의 들판. 홈을 세우지 못하면 들판에서 만난다
+  const hill = new PIXI.Container(), place = input.group > 1 ? await buildHomeScene({ ...ctx, root: hill }, { tier: input.group as 2 | 3, marks: 0, time: 'day', clear: true }).catch(() => null) : null
   await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
-  const sky = new PIXI.Sprite(tex(SKY)), field = new PIXI.Sprite(tex(FIELD)), world = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520); world.sortableChildren = true; root.addChild(sky, field, world)
+  const sky = new PIXI.Sprite(tex(SKY)), field = new PIXI.Sprite(tex(FIELD)), world = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
+  // 고르는 것은 앞의 넷이다: 뒤는 옅은 종이 한 장 너머로 물린다
+  const haze = new PIXI.Graphics().rect(0, 0, 10, 10).fill(0xf6fbff); haze.alpha = 0.34; if (place) hill.addChild(haze)
+  // 이 순간의 움직임은 여섯 아이의 것이다. 뒤는 한 장으로 찍어 두고 다시 그리지 않는다
+  let shot: { s: Sprite; t: Texture } | null = null
+  const print = (w: number, h: number) => { if (!place) return; shot?.s.destroy(); shot?.t.destroy(true); hill.visible = true; const t = ctx.app.renderer.generateTexture({ target: hill, frame: new PIXI.Rectangle(0, 0, w, h), resolution: ctx.app.renderer.resolution }); hill.visible = false; shot = { t, s: new PIXI.Sprite(t) }; root.addChildAt(shot.s, 0) }
   type Actor = { who: Who; P: PipRig; box: Container; shade: Graphics; x: number; from: number; h: number; walk: number; at: number; out: number; hi: number; t0: number; face: 1 | -1 }
   const make = (who: Who, x: number, from: number, h: number, i: number): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.035).fill({ color: 0x2c4a1c, alpha: 0.28 }); box.addChild(shade, R.view); world.addChild(box); return { who, P: R, box, shade, x, from, h, walk: 0, at: 0, out: 0, hi: -1, t0: i * 0.83, face: 1 } }
   // 거쳐 온 아이는 왼쪽에서, 다음 무리는 그 뒤를 따라 같은 쪽에서 걸어 들어와 지나쳐 선다
@@ -48,10 +56,10 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   }
   const greet = (a: Actor, s = 0.9) => { if (reduced) { a.hi = -1; return Promise.resolve() } a.hi = 0; return tw.run(s, k => { a.hi = k >= 1 ? -1 : k }, EASE.linear) }
   const walk = (a: Actor, x: number, s: number, late = 0) => { const x0 = a.at; if (reduced) { a.at = x; a.walk = 1; return Promise.resolve() } return tw.run(s, k => { a.walk = k <= 0 ? 0.001 : k; a.at = x0 + (x - x0) * k }, EASE.linear, late) }
-  const relayout = (w: number, h: number) => { const f = fitStage(w, h); world.scale.set(f.scale); world.position.set(f.x, f.y); const y = f.y + 470 * f.scale; let z = Math.max(w / 1500, h / 900, f.scale); if (y - 558 * z > 0) z = y / 558; if (y + 342 * z < h) z = Math.max(z, (h - y) / 342); for (const s of [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) } input.onFit(f) }
+  const relayout = (w: number, h: number) => { const f = fitStage(w, h); world.scale.set(f.scale); world.position.set(f.x, f.y); const y = f.y + 470 * f.scale; let z = Math.max(w / 1500, h / 900, f.scale); if (y - 558 * z > 0) z = y / 558; if (y + 342 * z < h) z = Math.max(z, (h - y) / 342); for (const s of [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) } place?.resize?.(w, h); haze.scale.set(w / 10, h / 10); print(w, h); input.onFit(f) }
   for (const a of all) a.at = a.from; const s0 = size(); relayout(s0.w, s0.h); draw()
   return {
-    urls: [SKY, FIELD], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: 0 }), resize: relayout, destroy() { tw.clear() },
+    urls: [SKY, FIELD, ...(place?.urls ?? [])], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: 0 }), resize: relayout, shed: f => place?.shed?.(f), destroy() { tw.clear(); shot?.t.destroy(true); place?.destroy?.() },
     hits: four.map(a => ({ who: a.who, box: { x: a.x - 105, y: GROUND - 370, w: 210, h: 430 } })),
     tick(dt) { clock += dt; tw.advance(dt); draw() },
     async enter(sound) {

@@ -49,7 +49,10 @@ export type Fit = { x: number; y: number; sx: number; sy: number }
 const G = gear.pieces as unknown as Record<Piece, { c: number[]; h: number; joint: string }>
 /** 물건 조각의 가운데(그 단계의 판)와 배율. 머리에 얹는 것은 단계 1 의 판 그대로 */
 export function fitGear(s: Stage, n: Piece): Fit {
-  const p = G[n], [x, y] = p.c; if (s === 1 || p.joint !== 'body') return { x, y, sx: 1, sy: 1 }
+  const p = G[n], [x, y] = p.c
+  // 둘째 · 셋째 무리는 이마의 물건(물안경 · 띠 · 보석)이 누구인지를 말한다. 모자는 작게, 정수리에 얹는다
+  if (n === 'cap' && s > 1) return { x: x + 26, y: y - 92, sx: 0.66, sy: 0.66 }
+  if (s === 1 || p.joint !== 'body') return { x, y, sx: 1, sy: 1 }
   const S = STAGES[s], tall = p.h / gear.scale, wide = 963 + (x - 963) * 0.94
   switch (n) {
     case 'cordL': case 'cordR': case 'conch': return { x: wide, y: S.compass + (y - COMPASS) * 0.9, sx: 0.94, sy: 0.92 }

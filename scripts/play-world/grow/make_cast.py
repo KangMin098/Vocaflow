@@ -88,3 +88,10 @@ def main():
         for w in r: ps, n = al[w]; f = figure(ps, n, k=.33, w=800, h=880, mdy=K.MOUTH_DY.get(w, 0)); c = x + WD.get(w, 400) // 2; d.ellipse([c - 120, y0 - 82, c + 120, y0 - 58], fill=(188, 208, 164)); im.paste(f, (c - 400, y0 - 934), f); d.text((c - 24, y0 - 48), 'Pip' if w == 'pip' else INFO[w][0], font=FONT(26), fill=(70, 56, 40)); x += WD.get(w, 400)
     im.save(f'{DOC}/cast-groups.jpg', quality=90)
 if __name__ == '__main__': main()
+# 끝으로 표(cast.json)와 그림이 맞는지 본다. 둘을 따로 돌리면 어긋날 수 있다
+import json as _j; from PIL import Image as _I
+for _k, _v in _j.load(open(f'{sys.argv[2]}/grow/cast.json')).items():
+    _a = np.pad(np.array(_I.open(f'{sys.argv[1]}/papercut/grow/cast-{_k}.webp').convert('RGBA'))[..., 3], 1)
+    for _n, _f in _v['frames'].items():
+        x, y, w, h = _f['x'], _f['y'], _f['w'], _f['h']; edge = [_a[y + 1:y + h + 1, x], _a[y + 1:y + h + 1, x + w + 1], _a[y, x + 1:x + w + 1], _a[y + h + 1, x + 1:x + w + 1]]
+        if max(int(e.max()) for e in edge) > 60: sys.exit(f'{_k}/{_n}: cast.json 과 그림이 어긋났다. {_k} 를 다시 짓는다')
