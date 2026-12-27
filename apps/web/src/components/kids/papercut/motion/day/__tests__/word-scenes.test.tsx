@@ -21,7 +21,7 @@ import { ANIMALS } from '../../animals/animals-scene'
 import { BODY_WORDS } from '../../body/body-scene'
 import { COLOR_WORDS } from '../../color/parts'
 import { FRIENDS } from '../../rig/friend-rig'
-import { deskFor, nextSceneAt, sceneAssets, SCENE_GRACE_MS, SCENE_WAIT_MS, useWordScenes } from '../useWordScenes'
+import { deskFor, nextSceneAt, sceneAssets, SCENE_BUILD_AFTER_MS, SCENE_GRACE_MS, SCENE_WAIT_MS, useWordScenes } from '../useWordScenes'
 
 const one = buildIslandOne(), two = buildLetterIsland(), all = [...one.courses, ...two.courses]
 describe('낱말 → 장면 계획', () => {
@@ -76,6 +76,15 @@ describe('띄우고 걷기 — 길을 막지 않는다', () => {
     it('이야기 날에는 띄우지 않고 scene_story', async () => { await mountQuiet(); await h.show(0); expect(host.innerHTML).toBe(''); h.skip(0); expect(tracked.list).toEqual([{ action: 'scene_story', activity: kind }, { action: 'scene_story', activity: kind }]) })
     it('꺼져 있으면 아무것도 남기지 않는다', async () => { await mount(false); await h.show(0); h.skip(0); expect(tracked.list).toEqual([]) })
     it('남기는 값은 이벤트 검사를 통과한다', async () => { const { kidsPropsValid } = await import('@/lib/analytics/events'); for (const action of ['scene_shown', 'scene_late', 'scene_art', 'scene_wrong', 'scene_story']) expect(kidsPropsValid('kids_action', { action, activity: kind })).toBe(true) })
+  })
+  it('활동하는 동안 다음 장면을 보이지 않게 세워 두고, 부르면 기다림 없이 튼다', async () => {
+    pixi.load = () => Promise.resolve(); await mount(true); expect(host.querySelector('[data-word-next]')).toBeNull(); await act(async () => { await new Promise(r => setTimeout(r, SCENE_BUILD_AFTER_MS + 40)) })
+    expect(host.querySelector('[data-word-next=sun]')).not.toBeNull(); expect(host.querySelector('[data-word-scene]')).toBeNull(); expect((stub.props as unknown as { hold: boolean }).hold).toBe(true); expect(tracked.list).toEqual([])
+    await act(async () => { void h.show(0) }); expect(host.querySelector('[data-word-scene=weather][data-ready]')).not.toBeNull(); expect((stub.props as unknown as { hold: boolean }).hold).toBe(false); expect(tracked.list.map(x => x.action)).toEqual(['scene_shown'])
+  })
+  it('세워 둔 장면은 틀리면 걷고, 미리 세우다 못 그리면 조용히 걷는다', async () => {
+    pixi.load = () => Promise.resolve(); await mount(true); const wait = () => act(async () => { await new Promise(r => setTimeout(r, SCENE_BUILD_AFTER_MS + 40)) }); await wait(); await act(async () => h.skip(0)); expect(host.innerHTML).toBe('')
+    await act(async () => root.unmount()); root = createRoot(host); tracked.list = []; await mount(true); await wait(); await act(async () => stub.props!.onEnd()); expect(host.innerHTML).toBe(''); expect(tracked.list).toEqual([]); await wait(); expect(host.innerHTML).toBe('')
   })
   it('보는 중에 나가도 풀린다',async () => { await mount(true); let over = false; await act(async () => { void h.show(0).then(() => { over = true }) }); await act(async () => root.unmount()); await act(async () => undefined); expect(over).toBe(true); root = createRoot(host) })
   it('다음 장면은 앞선 활동에서부터 데운다: 지금 자리부터 가장 가까운 장면', () => { const c = all.find(q => planScenes(q, WORD_ART).size === 2)!, plan = planScenes(c, WORD_ART), [a, b] = [...plan.keys()].sort((x, y) => x - y); expect(nextSceneAt(plan, 0)).toBe(a); expect(nextSceneAt(plan, a)).toBe(a); expect(nextSceneAt(plan, a + 1)).toBe(b); expect(nextSceneAt(plan, b + 1)).toBeNull() })

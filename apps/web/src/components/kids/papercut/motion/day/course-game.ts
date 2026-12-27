@@ -6,6 +6,8 @@ import type { MillLesson, Piece } from '../blend/round'
 import { PAIRS, type AskKind } from '../castle/gate-logic'
 import { cargoPairs, type CargoKind } from '../crane/orders'
 import type { BoxLesson } from '../castle-room/round'
+import { trainLesson, type TrainLesson } from '../train/round'
+import { shadowLesson, type ShadowLesson } from '../shadow/round'
 
 export type CourseGame =
   | { kind: 'Bridge'; firstKind?: AskKind }
@@ -13,6 +15,8 @@ export type CourseGame =
   | { kind: 'Stamp'; lesson: StampLesson }
   | { kind: 'Mill'; lesson: MillLesson; activity?: string }
   | { kind: 'Room'; lesson: BoxLesson }
+  | { kind: 'Train'; lesson: TrainLesson }
+  | { kind: 'Theatre'; lesson: ShadowLesson }
 
 // 보기에만 끼어 있던 낱말을 새 물음으로 승격하지 않는다.
 function taught(course: KidsCourse) {
@@ -166,6 +170,9 @@ export function courseGame(course: KidsCourse, gate: boolean, knownBefore?: read
       return { kind: 'Room', lesson }
     return null
   }
+  // 섬 5: 그 수업이 다룬 문장을 칸으로 잇는다 · 섬 6: 그 수업의 장면 셋을 막에 건다(채점 없음)
+  if (/^i5-/.test(id)) { const lesson = trainLesson(course); return lesson.length ? { kind: 'Train', lesson } : null }
+  if (/^i6-/.test(id)) { const lesson = shadowLesson(course); return lesson ? { kind: 'Theatre', lesson } : null }
   if (!gate || !soundUnits.has(id)) return null
   const game = soundGame(course)
   // 이전 앱은 gate만 보낸다. 이력을 제공하면 빈 목록도 구분하고, 빠진 복습을 추측하지 않는다.

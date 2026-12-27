@@ -37,6 +37,7 @@ export const THING_PARTS = {
   tune: { moves: ['hit', 'end'], uses: ['learn', 'story', 'event'] },
   wear: { moves: ['on', 'turn'], uses: ['learn', 'story', 'growth'] },
   place: { moves: ['rise', 'arrive', 'cheer'], uses: ['learn', 'story', 'event'] },
+  puppet: { moves: ['come', 'act', 'cheer'], uses: ['learn', 'story', 'event'] },
 } as const satisfies Record<string, PartSpec>
 export const THING_CATALOG: Record<string, PartSpec> = { ...THING_PARTS, line: { moves: ['say'], uses: ['learn', 'event'] } }
 
@@ -70,3 +71,6 @@ export const cutDoor = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<ke
 export const isRide = (w: string): w is RideWord => w in ride.frames
 export const isSnack = (w: string): w is SnackWord => w in snack.frames
 export const isBeast = (w: string): w is BeastWord => w in beast.frames
+
+/** 인형극의 짓(puppet-scene.ts 의 ACTS)과 키. flip = 반대쪽을 보게 */
+export type PuppetSpec = { act: import('./puppet-scene').PuppetAct; h?: number; flip?: true; /** 그림 가장자리에서 반듯이 잘린 팔의 끝을 흐리게 푼다 */ fade?: 'left' | 'top' }

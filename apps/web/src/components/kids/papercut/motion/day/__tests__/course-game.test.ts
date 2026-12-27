@@ -43,6 +43,7 @@ it('600일을 순서대로 걷는다. 대상과 대조 모두 오늘 쓴 낱말�
       if (i < 2) gameMedia(game).forEach(url => media.add(url))
       if (game.kind === 'Bridge' || game.kind === 'Harbor') { expect(i).toBe(0); continue }
       if (game.kind === 'Room') { expect(i).toBe(3); continue }
+      if (game.kind === 'Train' || game.kind === 'Theatre') continue
       const words = new Set(course.activities.flatMap(activityWords).map(w => w.word))
       const pairs = game.kind === 'Stamp' ? game.lesson.pairs : game.lesson
       for (const [a, b] of pairs) {

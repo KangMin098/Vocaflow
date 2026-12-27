@@ -697,3 +697,13 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **꼴:** 같은 글(lang + text)은 한 줄 — 1,736 줄 · 경로 2,782(안내 ko 11 · 낱말 951 · 문장 774). 줄마다 kind · text · units(쓰이는 유닛 전부) · first(처음 쓰이는 섬·유닛·날) · paths(같은 녹음을 둘 곳 모두). order 가 작을수록 급하다(섬 3 첫 유닛 1일부터).
 - **할 것:** order 차례로 녹음해 paths 마다 같은 파일을 둔다. 확인 문제 소리는 같은 낱말 줄에 묶였다(따로 녹음하지 않는다). §52 · §56 · §59 · §61 소리 목록은 이 파일로 대신한다.
 - **상태:** 열림
+
+## 64. 콘텐츠 · D1 · 구현 ← 놀이 녹음 23 과 섬 4 대조 장면 (D2 · 12-27)
+
+- **시장 저울**(섬 4 · 7문장): “I want two pears.” “I want more pears.” “I want two strawberries.” “I want more strawberries.” “Eleven beans, please.” “Twelve beans, please.” “Thirteen beans, please.” → `/kids/media/word-island/games/market-{two-pears,more-pears,two-strawberries,more-strawberries,eleven,twelve,thirteen}.wav`
+- **우체국**(섬 5 · 16문장): “{Give|Show} the {letter|box} to {him|them}.” 여덟, “{Give|Show} {him|them} the {letter|box}.” 여덟 → `/kids/media/sentence-island/games/post-{give|show}-{letter|box}-to-{him|them}.wav`, `post-{give|show}-{him|them}-{letter|box}.wav`
+- **바람 철길**(섬 3 · 세 낱말): push stop turn. §56 목록의 `/kids/media/phonics-island/words/{push,stop,turn}.wav` 를 그대로 쓴다. 따로 만들지 않는다. 오면 D2 가 잇는다.
+- **조건:** 한 놀이 안에서는 같은 목소리와 같은 빠르기. 재는 말(two · more · give · him …)만 세게 읽지 않는다. 파일이 오면 D2 가 등록표에서 연다.
+- **D1:** §58 의 대조 장면은 D1 의 37장으로 끝났다. 목록에서 뺀다.
+- **구현:** 새·나무, 고양이·등, 물고기·배, 강아지의 여덟 파일은 `feat/play-papercut` 과 `feat/play-world` 에 다른 판이 있다. 합칠 때 `feat/play-world` 것을 쓴다(한 묶음의 무대가 같은 판).
+- **상태:** 열림

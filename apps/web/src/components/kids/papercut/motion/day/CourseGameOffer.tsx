@@ -3,7 +3,7 @@
 
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Anchor, Cog, House, Stamp, X } from 'lucide-react'
+import { Anchor, Cog, Drama, House, Stamp, TrainFront, X } from 'lucide-react'
 import type { KidsCourse } from '@/components/kids/contracts'
 import { voiceSrc } from '@/lib/play-content/voice'
 import type { MillConnection } from '../blend/SoundMill'
@@ -16,11 +16,15 @@ const Harbor = dynamic(() => import('../crane/CraneOrder').then(m => m.CraneOrde
 const PrintShop = dynamic(() => import('../stamp/StampShop').then(m => m.StampShop), { ssr: false })
 const Mill = dynamic(() => import('../blend/SoundMill').then(m => m.SoundMill), { ssr: false })
 const Room = dynamic(() => import('../castle-room/CastleRoom').then(m => m.CastleRoom), { ssr: false })
-const icons = { Harbor: Anchor, Stamp, Mill: Cog, Room: House }
+const Train = dynamic(() => import('../train/SentenceTrainGame').then(m => m.SentenceTrainGame), { ssr: false })
+const Theatre = dynamic(() => import('../shadow/ShadowPlay').then(m => m.ShadowPlay), { ssr: false })
+const icons = { Harbor: Anchor, Stamp, Mill: Cog, Room: House, Train: TrainFront, Theatre: Drama }
 
 export function gameMedia(game: CourseGame): string[] {
   if (game.kind === 'Room') return ['/kids/papercut/castle-room/tower.webp',
     '/kids/papercut/castle-room/furniture.webp', '/kids/papercut/friends/squirrel-atlas.webp', ...game.lesson.map(p => voiceSrc(boxClip(p)))]
+  if (game.kind === 'Train') return ['rail/valley', 'rail/engine', 'train/cars'].map(n => `/kids/papercut/${n}.webp`).concat(game.lesson.map(l => voiceSrc(l.audio)))
+  if (game.kind === 'Theatre') return ['/kids/papercut/castle-room/tower.webp', '/kids/papercut/castle/pip-sit.webp', ...game.lesson.scenes.flatMap(s => [s.image, voiceSrc(s.audio)])]
   if (game.kind === 'Stamp' || game.kind === 'Mill') {
     const stamp = game.kind === 'Stamp'
     const cards = stamp ? game.lesson.pairs.flat() : game.lesson.flat()
@@ -83,6 +87,8 @@ function OptionalGame({ game, connection }: { game: Exclude<CourseGame, { kind: 
         {game.kind === 'Harbor' && <Harbor firstKind={game.firstKind} onExit={close} />}
         {game.kind === 'Stamp' && <PrintShop lesson={game.lesson} onExit={close} />}
         {game.kind === 'Mill' && <Mill connection={connection} lesson={game.lesson} onExit={close} />}
+        {game.kind === 'Train' && <Train lesson={game.lesson} onExit={close} />}
+        {game.kind === 'Theatre' && <Theatre lesson={game.lesson} onExit={close} />}
         {game.kind === 'Room' && <Room lesson={game.lesson} onExit={close} />}
         <button type="button" aria-label="Close game" className="pg-close" onClick={close}><X size={34} /></button>
       </>}
