@@ -1,0 +1,37 @@
+/* apps/web/src/components/kids/papercut/motion/sentence-train/workshop.css */
+.wb-stage {
+  position:relative; width:100%; height:100%; overflow:hidden; container-type:size;
+  background:#704734; isolation:isolate; color:#42233a;
+  font:700 2.4cqw/1.15 var(--pc-font, 'Trebuchet MS', sans-serif);
+}
+.wb-stage button,.wb-clue,.wb-bead {
+  color:inherit; font:inherit; font-size:2.15cqw; border:0;
+  background:#fff1cc url('/kids/papercut/stage/paper.webp') center / 180px;
+  background-blend-mode:multiply; border-radius:45% 49% 39% 42% / 42% 46% 55% 51%;
+  box-shadow: inset 0 3px #fff7, 0 5px #ce9259, 0 10px 8px #49233855;
+  padding:0 2cqw; min-height:64px; min-width:72px;
+}
+.wb-stage button { cursor:pointer; touch-action:none; user-select:none }
+.wb-stage button:focus-visible,.wb-stage .wb-hint { outline:5px solid #302241; outline-offset:6px }
+.wb-stage .wb-hint:before { content:'Hint'; position:absolute; bottom:115%; font-size:1.7cqw; background:#fff3db; padding:6px 14px; border-radius:50% }
+.wb-clue,.wb-exit,.wb-help { position:absolute; top:4%; margin:0; display:grid; place-items:center }
+.wb-exit { left:3% }
+.wb-help { right:3% }
+.wb-clue { left:50%; transform:translateX(-50%); min-height:10cqh; white-space:nowrap; padding:0 4cqw; font-size:2.6cqw }
+.wb-track { position:absolute; inset:18% 4% 27%; pointer-events:none }
+.wb-rack { position:absolute; inset:76% 0 6%; display:flex; align-items:center; justify-content:center; gap:2.3cqw }
+.wb-stage .wb-piece { position:relative; width:15cqw; height:13cqh; padding:0; font-size:2.45cqw; white-space:nowrap }
+.wb-stage .wb-piece:active { z-index:2; cursor:grabbing }
+.wb-stage .wb-used { visibility:hidden }
+.wb-text,.wb-bead { position:absolute; pointer-events:none; transform:translate(-50%,-50%); white-space:nowrap; font-size:2.25cqw }
+.wb-bead { display:grid; place-items:center; min-height:6cqh; font-size:1.9cqw }
+.wb-stage .wb-red { background-color:#e85b48 }
+.wb-stage .wb-blue { background-color:#4488cd }
+.wb-stage .wb-green { background-color:#51ad72 }
+.wb-stage .wb-bead { background-color:#fff3d9 }
+.wb-piece span { display:block; margin:auto; width:4cqw; height:4cqw; background:#fff6d7; box-shadow:0 3px #3a173c66 }
+.wb-red span { border-radius:50% }
+.wb-blue span { border-radius:12% }
+.wb-green span { clip-path:polygon(50% 0,100% 100%,0 100%) }
+.wb-stage .wb-bead { padding:0 .65cqw; min-width:6.4cqw; min-height:5.2cqh; font-size:1.7cqw }
+.wb-stage .wb-piece:has(span) { border-radius:50%; width:12cqw; height:15cqh }
