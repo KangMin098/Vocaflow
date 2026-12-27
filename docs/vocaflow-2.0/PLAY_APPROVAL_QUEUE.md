@@ -358,3 +358,10 @@
 - §16 `play_active_bundle_key` 적용 · 확인: 개발 아이 → story-island-release rev 1, 다른 아이 → colors-race-01-release. 앱 홈 timeout 사라짐(책장 다시 시도 버튼 90초 0회).
 - §15 배정 넣기 다섯 모두 적용(개발 아이 eae65f0b… 한 명): phonics 305(12:21Z) · word 455(13:08Z) · sentence 605(13:32Z) · story 755(13:38Z) · letter 155 되돌림(13:48Z — 마지막 배정이 처음과 같음).
 - shift-day 세 번(phonics · word · sentence 앞) — 마지막 마침 시각 2026-12-24 07:45Z. 삭제 0.
+
+## 17. M7 #14 · #15 — 사용자 승인(2026-12-27 · 끝 질문에서 「둘 다 승인」)
+
+- #14 삭제(명시 승인): `scripts/play/bundle/dev-channel/m7-14-delete-phonics-parts.sql` sha256 `f78bdc090f8501a9fc64f85c434d2c8bcb69bb54651341640054ecb0716c05d3` — phonics-island-release rev 1 조각 1~4(3,473,351자). 꾸러미는 published · 바꿀 수 없음 트리거로 잠겨 조각을 다시 읽지 않는다. 복구: `scripts/play/bundle/dev-channel/island3-parts/stage-part-1~4.sql` 을 다시 돌리면 같은 조각이 다시 생긴다(꾸러미는 그대로).
+- 범위 밖: 그 뒤 섬 4~6 올림이 남긴 조각 21행(word 6 · sentence 7 · story 8 · 약 18 MB)은 승인 범위가 아니어서 두었다 — 지우려면 따로 승인.
+- #15 기록: `scripts/play/bundle/dev-channel/m7-15-record-migration.sql` sha256 `8e01126ab2b316ad8e5ed487f1739245c68b82a98caf88aa360960629988e72d` — schema_migrations 에 한 줄(이미 적용된 마이그레이션). 복구: 그 한 줄 지우기(삭제라 따로 승인).
+- 적용 결과(2026-12-27): 조각 phonics 0 남음 · 전체 21 남음 · 꾸러미 published 그대로 · schema_migrations `20261221100000 play_method_alignment` 한 줄.
