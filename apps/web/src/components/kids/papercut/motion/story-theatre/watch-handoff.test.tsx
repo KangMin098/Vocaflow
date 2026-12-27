@@ -4,8 +4,10 @@ import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { beforeEach, afterEach, it, expect, vi } from 'vitest'
 import { PlayWatchStory } from '../day/PlayWatchStory'
-import { selectStory, type Day } from './playback'
-import intake from './intake.json'
+import { type Day } from './playback'
+import intake from './server/intake.json'
+import { forSelectedBook } from './server/select'
+import { selectStory } from './release.fixture'
 
 vi.mock('../../../KidsJourney', () => ({ KidsHoldExit: () => null }))
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
@@ -40,8 +42,10 @@ afterEach(() => {
   vi.restoreAllMocks()
   finish.mockReset()
 })
-function mount(changes: Partial<Day> = {}, base: string | null = '/v1') {
-  const entry = selectStory(selected, accepted, { ...day, ...changes })
+function mount(changes: Partial<Day> = {}, base: string | null = '/v1', liveList = false) {
+  const entry = liveList
+    ? forSelectedBook(selected, { ...day, ...changes })
+    : selectStory(selected, accepted, { ...day, ...changes })
   act(() =>
     root.render(
       entry?.mode === 'movie' ? (
@@ -93,4 +97,12 @@ it('failure cannot manufacture hearing', () => {
 it('early exit keeps only speech through escape', () => {
   play(2, 'Escape')
   expect(finish).toHaveBeenCalledWith({ watchedFull: false, listenedSeconds: 1 })
+})
+
+it('no approved file renders the book without a video or request', () => {
+  const request = vi.spyOn(globalThis, 'fetch')
+  expect(mount({}, '/v1', true)).toBeNull()
+  expect(host.querySelector('[data-target="book"]')).toBeTruthy()
+  expect(request).not.toHaveBeenCalled()
+  expect(HTMLMediaElement.prototype.play).not.toHaveBeenCalled()
 })

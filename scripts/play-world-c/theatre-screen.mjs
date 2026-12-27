@@ -10,9 +10,9 @@ const bundle = await build({
   import {createRoot} from 'react-dom/client'
   import {ShadowTheatre} from './src/components/kids/papercut/motion/story-theatre/ShadowTheatre'
   const pages=['cat','dog','bird'].map((name,i)=>({image:'/kids/media/'+name+'.webp',imageAlt:name,keywords:[name]}))
-  const book={id:'screen-fixture',pages,retell:pages,patterns:[{frame:'I see ___.',slot:['a cat']}],allowedSentences:['I see a cat.']}
-  createRoot(document.querySelector('main')).render(<ShadowTheatre book={book} island={6} source="today" readFinished={true}
-    question={{pageImage:pages[0].image,prompt:'What do you see?'}} priorExposure={false} reduced={innerWidth===1024} onExit={()=>document.body.dataset.exited='true'}/>)
+  const book={id:'screen-fixture',revision:1,pages,retell:pages,patterns:[{frame:'I see ___.',slot:['a cat']}],allowedSentences:['I see a cat.']}
+  createRoot(document.querySelector('main')).render(<ShadowTheatre book={book} island={6} source="today" readFinished={true} completed={{bookId:book.id,revision:1}}
+    question={{sceneLines:book.allowedSentences,pageImage:pages[0].image,prompt:'What do you see?'}} priorExposure={false} reduced={innerWidth===1024} onExit={()=>document.body.dataset.exited='true'}/>)
 `,
     loader: 'tsx',
     resolveDir: process.cwd() + '/apps/web',

@@ -1,7 +1,10 @@
 // apps/web/src/components/kids/papercut/motion/story-theatre/playback.test.ts
 import { describe, it, expect } from 'vitest'
-import { finishStory, selectStory } from './playback'
-import intake from './intake.json'
+import { finishStory } from './playback'
+import approvals from './server/approvals.json'
+import intake from './server/intake.json'
+import { forSelectedBook } from './server/select'
+import { selectStory } from './release.fixture'
 import { watchResult } from '../../../../../lib/play-content/watch-story'
 
 const day = {
@@ -22,7 +25,7 @@ it('separates reviewed inventory from approval and catches aggregate drift', () 
     current.filter((s) => s.storyId !== 'unit-fit-numbers').flatMap((s) => s.sentences)
   ).toHaveLength(54)
   expect(intake.stories).toHaveLength(15)
-  expect(intake.approvedFiles).toEqual([])
+
   expect(intake.stories.every((s) => !s.approved)).toBe(true)
   expect(intake.stories.flatMap((s) => s.sentences)).toHaveLength(97)
   expect(intake.stories.flatMap((s) => s.sentences).filter((s) => s.clipSha256)).toHaveLength(95)
@@ -131,3 +134,87 @@ for (const item of intake.stories)
       }
     })
   })
+it('empty release list returns no playable payload, even on opt-in', () => {
+  for (const item of intake.stories)
+    expect(forSelectedBook(item, { ...day, learningSeconds: 300 })).toBeNull()
+})
+it('serializes only WatchStory and WatchSentence fields', () => {
+  for (const item of intake.stories.filter((s) => s.audioMatch)) {
+    const result = selectStory(
+      item,
+      { ...item, publicRights: true, independentPass: true, verifiedGetSha256: item.sha256 },
+      { ...day, learningSeconds: 300 }
+    )
+    expect(Object.keys(result!.story).sort()).toEqual([
+      'bookId',
+      'bytes',
+      'durationMs',
+      'file',
+      'sentences',
+      'sha256',
+      'storyId',
+      'title',
+    ])
+    for (const s of result!.story.sentences)
+      expect(Object.keys(s).sort()).toEqual([
+        'n',
+        'sceneEndMs',
+        'sceneStartMs',
+        'speechEndMs',
+        'speechStartMs',
+        'text',
+      ])
+    for (const clip of item.sentences) {
+      for (const margin of [0, 49, 50, 51, 100]) {
+        const ranges = [
+          [clip.speechStartMs + margin, clip.speechEndMs - margin],
+          [0, clip.sceneStartMs],
+          [clip.sceneEndMs, item.durationMs],
+        ] as const
+        expect(
+          finishStory(result!.story, {
+            playedMs: ranges,
+            displayedMs: item.durationMs,
+            reachedEnd: true,
+          })
+        ).toMatchObject(watchResult(item, ranges, true))
+      }
+    }
+  }
+})
+
+it('rejects incomplete release evidence and duplicate reviews even when flags are true', () => {
+  const item = intake.stories.find((s) => s.storyId === 'unit-fit-numbers')!
+  const review = { model: 'fixture-a', ref: 'test-1', sha256: item.sha256, pass: true }
+  const next = { ...review, model: 'fixture-b', ref: 'test-2' }
+  const file = {
+    ...item,
+    publicRights: true,
+    independentPass: true,
+    verifiedGetSha256: item.sha256,
+    verifiedGetBytes: item.bytes,
+    mime: 'video/mp4',
+    rangeVerified: true,
+    rightsRef: 'test',
+    reviews: [review, next],
+  }
+  const list: unknown[] = approvals.approvedFiles
+  try {
+    list.push(file)
+    expect(forSelectedBook(item, day)?.mode).toBe('movie')
+    for (const change of [
+      { rightsRef: '' },
+      { verifiedGetBytes: 0 },
+      { mime: 'text/html' },
+      { rangeVerified: false },
+      { reviews: [review, review] },
+      { reviews: [review, { ...next, model: null }] },
+      { reviews: [review, { ...next, sha256: '' }] },
+    ]) {
+      list[0] = { ...file, ...change }
+      expect(forSelectedBook(item, day)).toBeNull()
+    }
+  } finally {
+    list.pop()
+  }
+})

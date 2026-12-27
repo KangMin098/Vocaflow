@@ -79,3 +79,28 @@
 - ShadowTheatre.tsx는 오늘의 책을 다 읽은 뒤 같은 책에서 순서가 검증되는 세 그림으로만 연다. 5는 차례 놓기와 놓은 차례 공연, 6·열린 바다는 그림을 움직이며 말하고 선택한 경우에만 기존 검증 첫머리 듣기, 이후 그림과 질문에 답한다. 6 후반 여부는 앱 교육과정의 lateIslandSix로 받고 열린 바다와 함께 직접 입력한다. 앞 구간은 기존 retellWriteFrame의 섞은 조각을 쓴다. 쓰기 재료나 질문이 없으면 억지로 만들지 않는다. 장면에 연결된 허용 문장만 다시 공연하며 다른 글도 수정 없이 화면 책갈피에 둔다. 글은 종료 시 사라지고 녹음·채점·서버 전송 없음. assisted는 도움·재시도·선행 노출·조각 사용 구분용이며 말하기 성공 판정이 아니다.
 - Node 38개, Vitest 6파일 93개 통과. watch-handoff.test.tsx는 가상 수용 자료와 기존 PlayWatchStory에서 정상·거절·실패·탈출·재진입을 시험한다. 범위 TypeScript, ESLint, 스타일 스캔, 공급 검증 통과. node scripts/play-world-c/theatre-screen.mjs는 가로 1180×820·1024×768에서 실제 Chrome 격리 컴포넌트로 5단계·64px 버튼·Tab·터치·종료를 검사했다. 작은 화면은 줄인 동작이다. 장면 그림은 기존 원화를 사용한 시험용 구성으로 실제 섬 6 책 배정과 다르다.
 - 앱 실제 연결·실계정·실제 기기·일일 M5 실측·학습 효과·영상 공개 권리·제작과 독립된 R41 판정은 미확인이다. §32가 앱 수용과 로컬 통합을 담당한다. C의 도구·자료·전용 컴포넌트·시험과 이 기록만 같은 커밋에 담는다.
+
+## §35 답변 · §33 공동 지시 · 2026-12-27
+
+### 앱 §38, 어드민 §37에 전달
+
+- c02461504 이후 C 전용 경로만 변경. apps/web/src/components/kids/papercut/motion/story-theatre/server/intake.json은 비공개 검토 후보 15편 69,105,338바이트다. 승인·적용 목록 server/approvals.json은 0편이다. 신규 업로드 0건, 중복 업로드 금지. 공급 경로는 C 작업 폴더 기준 source, 목적지는 play-story-anim의 object, video/mp4, 10,485,760바이트 이하. scripts/play-world-c/supply-lock.json에서 기존 목록의 지문과 교체 전 두 원본을 추적한다. MP4와 중간물은 C 로컬에 보존한다. 원본을 덮어쓰지 않았다.
+- node scripts/play-world-c/supply.mjs로 고정 입력과 원본 영상을 대조한다. A 미추적 파일 의존 제거. 개발 DB 재조회에서 15권의 책·꾸러미·판본·내용·상태·문장 ID와 시각·그림·질문 정답 쪽 지문이 dev-editions.json과 일치했다. 기존 6권 37문장과 C 9권 60문장, 총 97문장. 14권 dev 및 R14. 95개 clear 음원의 SHA와 실제 AAC 정렬 대조, 표본 상관 최저 0.9990. my-family 판 2 f36fe08b는 4·5쪽 clear 없음, release 및 R14 없음. 어드민이 같은 판을 재확인할 때까지 제외. 영상의 소리로 누락을 채우지 않는다.
+- adminCommit 44261b1942, artCommit 922441f610. scripts/play-world-c/reviews-35.json과 server/intake.json을 storyId와 동영상 SHA로 결합하면 판정 시점, 판본, 원화·낭독 SHA와 R14, 시간표, 질문 쪽을 추적할 수 있다. 원화는 apps/web/public/kids/papercut/story/<storyId>/p<쪽>.webp, 낭독 출처는 audit.mjs의 고정 어드민 자료와 clear. 기존 원화 판정이나 녹음 허용만으로 영상 공개 권리를 부여하지 않았다.
+- 제작자가 MP4에서 복호한 영어를 청취하고 장면별 시각과 대조했다. 독립 검토자 A·B는 영상 표본만 판정했다. 선택 모델과 실제 응답명(null·null)을 분리했다. 실제 화면, 두 판정자의 연속 동작·소리 동기 확인과 공개 권리 모두 미완료. 독립 판정 통과 0편. 앱의 SQL·업로드 승인 대상으로 제출할 객체 없음. 이후 해당 SHA의 권리와 양쪽 판정이 충족되는 소량부터 앱이 승인 범위를 확인한다. 동일 바이트 생략, 다른 바이트 중단. GET 바이트·MIME·SHA·Range와 중간 재생을 확인한 뒤에만 승인 목록에 등록한다.
+
+### 그래픽과 동작
+
+- numbers 검토판 3 보존. 4판에서 눌린 모자·알의 개수는 복원됐으나 22·27초 수평 경계가 보였다. 5판 외곽 잔상과 6판 배경 빛 번짐을 수정했다. 7판은 접점 고정, 시차가 있는 굽힘과 원화 마스크 안의 반사광, 접지 그림자를 사용했다. A·B는 달걀 1→2와 윤곽을 재확인했다. 30초 900프레임, 기존 numbers.time.json 유지. art-src/game/story-c-numbers/review-v7/numbers.mp4 → v1/numbers-r3-4a36267b27896735.mp4, 2,015,323바이트.
+- dress-up의 원화는 1쪽 머리 근접, 2쪽 모자 단독, 4쪽 신발 한 켤레다. 잘린 얼굴 합성과 신발 겹침을 제거하고 손목·머리카락·모자챙·양쪽 끈·가방 손잡이를 분리했다. 두 검토자가 2·4쪽 재확인. 신발 발화 종료 18.608초, 가방 전환 19.4초. art-src/game/story-c-next/dress-up-review-v1/dress-up.mp4 → v1/dress-up-r3-08cfb16fb9f1a60b.mp4, 3,571,847바이트. 30초 시간표 dress-up.time.json. 두 교체판 모두 공개 보류.
+- 움직임 후보 | animals 판 2 5·6쪽 | 새와 물고기의 구별 | 19.9~24.66초 원화 자체에 펼친 날개처럼 보이는 지느러미가 있다. 질문에서 답을 예고하지 않도록 그대로 보존했다. B가 정체성 혼동으로 FAIL. A에 원화 의도와 두 쪽의 일관성 재판정 요청 | art-src/game/story-c-next/animals-review-v2/animals.mp4, 서버 원장 참조.
+- node scripts/play-world-c/motion-check.mjs로 15편 13,719프레임을 디코딩했다. 축소 후 인접 프레임의 밝기 차 6 이상인 픽셀이 없던 breakfast 4쪽, colors 6쪽, sky-things 7쪽은 원래 해상도에서 발화 시작과 강조 시점 사이 각각 46,420·62,835·111,782픽셀 변화가 있었다. 변화량으로 동작의 자연스러움을 판정하지 않는다. 달리기 접지, 빵과 입 접촉, 팔꿈치 전환 등 표본으로 부족한 부분은 파일별 보류 사유에 남겼다.
+
+### 독서·표현 연결과 개발 재현
+
+- 앱 서버는 선택한 오늘의 책과 같은 bookId, bundleId, revision, elementsSha256 및 현재 Day로 server/select.ts의 forSelectedBook만 호출한다. 허용 목록이 비었거나 중복, 거절, 이미 노출, 독립 확인, 독서 시작 후, M5 초과, 자료 불일치면 null로 즉시 책을 연다. 화면에는 승인된 단일 WatchStory와 mode만 보낸다. C의 playback.ts와 ShadowTheatre.tsx는 브라우저 번들에서 원장과 과거 6편 카탈로그를 가져오지 않는다. 앱의 기존 PlayWatchStory에서 참조하는 watch-story.ts 값 가져오기는 앱 통합 시 별도 점검이 필요하다.
+- 재생 전 시청 표시 금지. 실패·스킵·중단은 책 또는 홈으로 돌아간다. finishStory에는 실제 들린 playedMs 구간만 주고 무음·반복 포함 화면 표시량은 displayedMs로 따로 준다. numbers는 발화 17.712875초에서 17초 산입, 연출 30초. 노출 뒤 같은 내용은 연습. 영상만으로 독서·숙달·별·최초 응답을 기록하지 않는다.
+- 개발 DB의 retell 3장인 dev 네 권은 Everyone Eats r2(2·8·12쪽), Visiting grandmother r1(3·11·18), Same Same or Different r2(1·13·17), Whose Voice is This? r2(2·6·10). 그림별 원본 쪽 매칭은 모두 1건이다. URL을 쪽별 시험 경로로 대체하고 실제 키워드·대체문·문형으로 retellStepsFor를 실행했다. 4권 모두 섬 5 차례, 6·7 말하기 가능. 세 번째 책은 조각 문형 불충족. 네 권의 한국어 선택형 질문을 영어 쓰기에 전용하지 않았다. 검증된 장면별 영어 질문이 없어 실제 쓰기 배정은 보류한다. 책 level 2로 학습자 섬을 추정하지 않는다.
+- 실제 오늘의 책을 다 읽은 뒤에만 readFinished와 해당 완독 기록 completed의 bookId·revision, 학습자의 island·lateIslandSix·priorExposure를 전달한다. 같은 그림 반복·원본 순서 불명·다른 판·추가 책은 생략한다. 섬 5는 차례까지, 섬 6 전반은 말하기 뒤 장면에 허용된 조각, 후반과 열린 바다는 자기 문장 입력. 질문이 없으면 말하기에서 종료한다. 도움·다시 시도·선행 노출·조각 사용 구분. 원문 대체문이 정답 문장으로 노출되지 않도록 긴 문장 대신 그림 식별자를 사용한다. 녹음·서버 전송·자동 채점 없음.
+- node scripts/play-world-c/theatre-screen.mjs는 공용 브라우저 잠금이 비었을 때 C 전용 Chrome 격리 화면을 열어 1180×820 일반·1024×768 움직임 줄이기에서 5단계와 64px 터치, Tab, 복귀를 확인한다. cat·dog·bird 순서와 질문은 시험 전용이다. 실제 학습자 배정, 앱 전체 수업·실기기·학습 효과와 로컬 main 수용은 확인하지 않았다.
+- Node 43개, Vitest 6파일 99개 통과. 범위 타입 오류 0, 웹 및 스크립트 ESLint, 스타일 스캔과 공급 대조 통과. watch-handoff.test.tsx는 시험 승인과 실제 빈 목록에서 정상·거절·실패·재진입·미디어 요청 0건을 분리한다. 커밋은 이 §35 기록과 C 전용 변경을 함께 담는다.

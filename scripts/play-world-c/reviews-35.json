@@ -1,0 +1,135 @@
+{
+  "standard": "R41",
+  "referenceSha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "selectedModels": [
+    "gpt-6.1-terra",
+    "gpt-6.2-astra"
+  ],
+  "servedModels": [
+    null,
+    null
+  ],
+  "independentAudio": false,
+  "actualApp": false,
+  "rightsConfirmed": false,
+  "scope": "A 정지 표본, B 2초 간격 표본. 시점별 메모는 B 기준. 제작자 청취와 분리. 판본·원화·음원·R14는 server/intake.json의 storyId와 sha256으로 결합.",
+  "films": [
+    {
+      "storyId": "unit-fit-move-together",
+      "sha256": "e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "19.05–21.96 빵이 입을 가림. A 물린 자국 확인, A·B 접촉 순간 보류."
+    },
+    {
+      "storyId": "unit-fit-big-small",
+      "sha256": "42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "23.95–26.63 왼쪽 아래 작은 상자보다 중앙 큰 상자가 강함."
+    },
+    {
+      "storyId": "unit-fit-my-family",
+      "sha256": "a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "4·5쪽 clear 없음. 발화가 들려도 판본 근거로 대체 불가."
+    },
+    {
+      "storyId": "unit-fit-dress-up",
+      "sha256": "08cfb16fb9f1a60b158b68e298866aff18173380d7b9efef8b832517b1865cfe",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "5–9 모자 단독, 15–19 노란 신발 두 짝 분리. A·B 원화 대조. 다음 전환 19.4.",
+      "previous": {
+        "sha256": "137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f",
+        "first": "HOLD",
+        "second": "FAIL",
+        "reason": "5.3–8.9 얼굴 잘림, 14.4–17.6 신발 겹침"
+      }
+    },
+    {
+      "storyId": "unit-fit-warm-cold",
+      "sha256": "52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "10.3–14.3 컵과 해, 21.3–24.3 두 컵 구분."
+    },
+    {
+      "storyId": "unit-fit-feelings",
+      "sha256": "679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "10.9–14.9 비와 표정, 26.1–30.2 케이크와 미소 대응."
+    },
+    {
+      "storyId": "unit-fit-animals",
+      "sha256": "46319bec09be59f1eea4701b8fb49cb0ab9d76f739f32c575a2702f0368e6803",
+      "first": "HOLD",
+      "second": "FAIL",
+      "evidence": "19.90–24.66 p5 펼친 부속이 새처럼 읽혀 p6 물고기와 혼동. 원화 단계의 질문 의도 재판정 필요."
+    },
+    {
+      "storyId": "unit-fit-body-friends",
+      "sha256": "6d819ef3db0d43ce8f365ad603f690fd36b6e39431441b20a13ab94b45c7d02f",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "4.8–7.66 두 눈과 13.37–16.06 입 강조 구분 재검토."
+    },
+    {
+      "storyId": "unit-fit-breakfast",
+      "sha256": "54faae10f73ebb224832d319a2dc798a413a295a1162236b3d7fd1d9097372b2",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "18.77–20.45 물이 하늘색 음료처럼 보임. 22.77–28.95 주체 구분."
+    },
+    {
+      "storyId": "unit-fit-colors",
+      "sha256": "3308a1f485882b3d7080102e1d5fbd466d5564a58357cb49a4ae7a783bdabb4e",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "0.53–15.88 세 색 동시 제시. 개별 강조 시점 독립 확인 보류."
+    },
+    {
+      "storyId": "unit-fit-feet-go",
+      "sha256": "2eb3bf7d913a5a3e610da76942655c111a66a510784f193639dac4564e617b88",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "15.9–19.82 달리기 착지·무릎 회복 미확인. 22.03–25.44 네 다리 구분."
+    },
+    {
+      "storyId": "unit-fit-hands-help",
+      "sha256": "646d4c8c074c46ff821cb73ef9cf41afd66fd325b18c3f4617637fede7496dae",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "10.37–13.70 팔 올림 전환 보류. 컵과 케이크는 만지는 문장 아님."
+    },
+    {
+      "storyId": "unit-fit-my-room",
+      "sha256": "b9de6fd08822ee3d04cf32bd48ee5506d0525b6585694751c315cc586667d089",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "19.8–23.93 상자와 고양이, 26.4–28.84 고양이 단독 식별."
+    },
+    {
+      "storyId": "unit-fit-numbers",
+      "sha256": "4a36267b27896735775feaf4c5dae92d62bf123ef553255a0a4b5c1d300451df",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "20–29 달걀 수평선·윤곽 및 수량 확인. A 달걀 1→2, B 전 장면 수량과 그림자 확인.",
+      "previous": {
+        "sha256": "cfedddcd6eb91d3457a443dc673cdc7eeeb528f1100bf07b9256fc0f5613e346",
+        "first": "HOLD",
+        "second": "FAIL",
+        "reason": "16·26–27초 모자·알 납작해짐"
+      }
+    },
+    {
+      "storyId": "unit-fit-sky-things",
+      "sha256": "21a5ddab644f65f07f7a656a6e19cbc839e24b4961c7dbbc9b727b8b719676f5",
+      "first": "HOLD",
+      "second": "HOLD",
+      "evidence": "24.07–25.59 밤의 달걀, 27.4–29.23 낮의 달걀로 질문과 답 분리."
+    }
+  ]
+}

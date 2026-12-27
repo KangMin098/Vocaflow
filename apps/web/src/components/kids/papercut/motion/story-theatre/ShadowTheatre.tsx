@@ -14,6 +14,7 @@ type Props = {
   island: number
   source: 'today' | 'more' | 'shelf'
   readFinished: boolean
+  completed: { bookId: string; revision: number } | null
   // From the curriculum, never inferred from book difficulty.
   lateIslandSix?: boolean
   reduced: boolean
@@ -21,19 +22,51 @@ type Props = {
   question?: { pageImage: string; prompt: string; sceneLines?: readonly string[] }
   // Only provide when the app has a verified starter recording.
   starter?: { play: () => void; stop: () => void }
-  onExit: (result: { skipped: boolean; assisted: boolean; replayed: boolean }) => void
+  onExit: (result: {
+    skipped: boolean
+    assisted: boolean
+    replayed: boolean
+    starterUsed: boolean
+    priorExposure: boolean
+    tilesUsed: boolean
+    retried: boolean
+  }) => void
 }
 export function ShadowTheatre(props: Props) {
   const { book, island, source, readFinished } = props
   if (
     !readFinished ||
+    !book.id ||
+    !Number.isSafeInteger(book.revision) ||
+    (book.revision ?? 0) < 1 ||
+    props.completed?.bookId !== book.id ||
+    props.completed.revision !== book.revision ||
+    !Array.isArray(book.pages) ||
     ![5, 6, 7].includes(island) ||
     !retellStepsFor(book, island, source).includes('order')
   )
     return null
-  const pages = book.retell!.map((s) => book.pages.findIndex((p) => p.image === s.image))
+  const pages = book.retell!.map((s) =>
+    book.pages.filter((p) => p?.image === s.image).length === 1
+      ? book.pages.findIndex((p) => p?.image === s.image)
+      : -1
+  )
   if (pages.some((p, i) => p < 0 || (i > 0 && p <= pages[i - 1]))) return null
-  return <Performance key={JSON.stringify([book.id, book.revision, island, pages])} {...props} />
+  return (
+    <Performance
+      key={JSON.stringify([
+        book.id,
+        book.revision,
+        island,
+        pages,
+        props.lateIslandSix,
+        props.question?.pageImage,
+        props.question?.prompt,
+        props.priorExposure,
+      ])}
+      {...props}
+    />
+  )
 }
 
 function Performance({
@@ -48,7 +81,10 @@ function Performance({
 }: Props) {
   const scenes = book.retell!
   const typing = island === 7 || lateIslandSix === true
-  const tiles = retellWriteFrame(book)
+  const tiles = retellWriteFrame({
+    ...book,
+    allowedSentences: book.allowedSentences?.filter((line) => question?.sceneLines?.includes(line)),
+  })
   const [stage, setStage] = useState<Stage>('order')
   const [choices] = useState(() => {
     const shuffled = [
@@ -71,6 +107,8 @@ function Performance({
   const [draft, setDraft] = useState('')
   const [help, setHelp] = useState(false)
   const [replayed, setReplayed] = useState(false)
+  const [retried, setRetried] = useState(false)
+  const [tilesUsed, setTilesUsed] = useState(false)
   const [failed, setFailed] = useState(false)
   const finished = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
@@ -83,10 +121,25 @@ function Performance({
     if (finished.current) return
     finished.current = true
     stop?.()
-    onExit({ skipped, assisted: help || priorExposure || replayed || words.length > 0, replayed })
+    onExit({
+      skipped,
+      assisted: help || priorExposure || replayed || tilesUsed || retried,
+      replayed,
+      starterUsed: help,
+      priorExposure,
+      tilesUsed,
+      retried,
+    })
   }
   const target = scenes.findIndex((s) => s.image === question?.pageImage)
-  const canWrite = target >= 0 && !!question?.prompt.trim() && (typing || !!tiles)
+  const canWrite =
+    target >= 0 &&
+    typeof question?.prompt === 'string' &&
+    /^[A-Za-z][A-Za-z '’,-]*\?$/.test(question.prompt.trim()) &&
+    !book.allowedSentences?.some(
+      (s) => s.trim().toLowerCase() === question.prompt.trim().toLowerCase()
+    ) &&
+    (typing || !!tiles)
   const text = typing ? draft : words.map((i) => tiles?.pieces[i]).join(' ')
   const chronological = order.every((n, i) => n === i)
   const performed =
@@ -105,12 +158,16 @@ function Performance({
             : 'My bookmark'
   function picture(n: number) {
     const scene = scenes[n]
-    // Keep the curated page URL and alt, including imported books.
+    // Imported alt can contain the full narration. Use short picture labels only.
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={scene.image}
-        alt={scene.imageAlt}
+        alt={
+          /^[a-zA-Z -]{1,24}$/.test(scene.imageAlt)
+            ? scene.imageAlt
+            : 'Picture ' + String.fromCharCode(65 + choices.indexOf(n))
+        }
         draggable={false}
         onError={() => setFailed(true)}
       />
@@ -172,7 +229,10 @@ function Performance({
                 <button
                   type="button"
                   disabled={!order.length}
-                  onClick={() => setOrder(order.slice(0, -1))}
+                  onClick={() => {
+                    setRetried(true)
+                    setOrder(order.slice(0, -1))
+                  }}
                 >
                   Undo
                 </button>
@@ -199,6 +259,7 @@ function Performance({
                     type="button"
                     onClick={() => {
                       setReplayed(true)
+                      setRetried(true)
                       setOrder([])
                       begin('order')
                     }}
@@ -278,7 +339,10 @@ function Performance({
                             type="button"
                             key={i}
                             disabled={words.includes(i)}
-                            onClick={() => setWords([...words, i])}
+                            onClick={() => {
+                              setTilesUsed(true)
+                              setWords([...words, i])
+                            }}
                           >
                             {tiles.pieces[i]}
                           </button>
@@ -286,7 +350,10 @@ function Performance({
                         <button
                           type="button"
                           disabled={!words.length}
-                          onClick={() => setWords(words.slice(0, -1))}
+                          onClick={() => {
+                            setRetried(true)
+                            setWords(words.slice(0, -1))
+                          }}
                         >
                           Undo
                         </button>
@@ -306,7 +373,13 @@ function Performance({
               )}
               {stage === 'bookmark' && (
                 <div className="ct-row">
-                  <button type="button" onClick={() => begin('write')}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRetried(true)
+                      begin('write')
+                    }}
+                  >
                     Edit
                   </button>
                   <button type="button" onClick={() => exit(false)}>

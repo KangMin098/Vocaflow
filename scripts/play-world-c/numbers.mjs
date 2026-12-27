@@ -1,4 +1,5 @@
 // scripts/play-world-c/numbers.mjs
+import { bendPaper } from './relief.mjs'
 import sharp from 'sharp'
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
@@ -7,6 +8,7 @@ import assert from 'node:assert/strict'
 import { audio, evidence, verify, sha } from './audit.mjs'
 
 // Bounds in the 480 x 320 composition. Hinge times relative to the clear clip.
+const continuous = process.argv[2] === 'review-v7'
 const scenes = [
   [5.5, 240, [[92, 387, 1.1]]],
   [
@@ -99,6 +101,15 @@ async function prepare(page, i) {
     assert(top < foot - 100)
     return { left, right, cue, mask, top, foot }
   })
+  if (continuous) {
+    for (const actor of actors)
+      actor.matte = await sharp(actor.mask, { raw: { width: W, height: H, channels: 1 } })
+        .blur(8)
+        .greyscale()
+        .raw()
+        .toBuffer()
+    return { original, actors, duration, i }
+  }
   // Rebuild the covered stage with horizontal paper grain from the same page.
   for (let y = 0; y < Math.min(H, foot + 42); y++) {
     for (let x = 0; x < W; x++) {
@@ -142,6 +153,7 @@ async function prepare(page, i) {
 // Two linked paper folds. Each section turns about its own crease. Projected
 // length, light, contact and the near lip follow the same fold angle.
 function frame(scene, time, reduced) {
+  if (continuous) return reduced ? scene.original : bendPaper(scene, time, W)
   const { actors, original, base } = scene
   const last = actors.at(-1).cue
   if (reduced || time >= last + 0.85) return original

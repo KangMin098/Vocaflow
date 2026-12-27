@@ -5,12 +5,9 @@ import assert from 'node:assert/strict'
 import { evidence, verify, sha, audio } from './audit.mjs'
 
 const json = (p) => JSON.parse(readFileSync(p))
-const intake = readFileSync(
-  '../Vocaflow-play-world/docs/vocaflow-2.0/play-world/story-intake-20261227.json'
-)
-const intakeSha = 'f71b02bc02ae806325be693dceb485be8a1ba30bc4db76e5a45c56243fd7a5f4'
-assert.equal(sha(intake), intakeSha)
-const { legacy, review, bucket, bytes_limit } = JSON.parse(intake)
+const lock = readFileSync('scripts/play-world-c/supply-lock.json', 'utf8').replace(/\r\n/g, '\n')
+assert.equal(sha(lock), '0b199f9c52a00d8955c1445618a3e4cb489f2000020e1e44d89111c25365fb49')
+const { sources, intakeSha, bucket, bytes_limit } = JSON.parse(lock)
 const pins = json('scripts/play-world-c/dev-editions.json')
 const app = json('apps/web/src/lib/play-content/watch-stories.json')
 const stories = []
@@ -37,7 +34,7 @@ function correlation(decoded, wav, ms) {
   return +best.toFixed(4)
 }
 
-for (const f of [...legacy.files, ...review.files]) {
+for (const f of sources) {
   const unit = f.unit ?? f.storyId.slice(9)
   const e = evidence(unit),
     { t, row, pages } = e
@@ -62,6 +59,12 @@ for (const f of [...legacy.files, ...review.files]) {
   ]
   assert.equal(sha(JSON.stringify(snapshot)), pin.digest, unit)
   if (unit !== 'my-family') verify(e)
+  if (f.previous) {
+    const previous = readFileSync(f.previous.source)
+    assert.equal(sha(previous), f.previous.sha256)
+    assert.equal(previous.length, f.previous.bytes)
+    assert.notEqual(f.previous.object, f.object)
+  }
   const bytes = readFileSync(f.source)
   assert.equal(sha(bytes), f.sha256)
   assert.equal(bytes.length, f.bytes)
@@ -89,7 +92,7 @@ for (const f of [...legacy.files, ...review.files]) {
     { maxBuffer: 3000000 }
   )
   let lines
-  if (f.unit) {
+  if (f.time_source) {
     const raw = readFileSync(f.time_source)
     // Check both checkout and LF-normalised Git bytes on Windows.
     assert(
@@ -159,7 +162,7 @@ for (const f of [...legacy.files, ...review.files]) {
     })
   )
   assert.equal(sentences.at(-1).sceneEndMs, durationMs)
-  const object = f.object ?? f.proposed_object
+  const object = f.object
   const audioMatch = sentences.every((s) => s.correlation >= 0.98)
   console.log(unit, sentences.length, audioMatch ? 'match' : sentences.map((s) => s.correlation))
   stories.push({
@@ -199,8 +202,7 @@ const output = {
   adminCommit: '44261b1942eff23a5d2b16693564b5995c076d3b',
   artCommit: '922441f6103d21e7f525372c951828a9192663c2',
   stories,
-  approvedFiles: [],
 }
-const path = 'apps/web/src/components/kids/papercut/motion/story-theatre/intake.json'
+const path = 'apps/web/src/components/kids/papercut/motion/story-theatre/server/intake.json'
 if (process.argv.includes('--generate')) writeFileSync(path, JSON.stringify(output, null, 2) + '\n')
 else assert.deepEqual(json(path), output)

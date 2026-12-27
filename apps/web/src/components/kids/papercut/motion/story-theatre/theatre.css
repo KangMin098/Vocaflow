@@ -64,7 +64,10 @@
   cursor: pointer;
 }
 .c-theatre button:disabled {
-  opacity: 0.48;
+  opacity: 1;
+  color: #635647;
+  background: #e2d3b7;
+  border-color: #9b805c;
   cursor: default;
   box-shadow: none;
 }
@@ -83,14 +86,24 @@
   margin: 0;
   border-radius: 15px;
   color: var(--card);
-  background: #173b37;
-  box-shadow: inset 0 5px 12px #08151380;
+  background: var(--paper), linear-gradient(#143c3b, #295956);
+  background-blend-mode: multiply;
+  border: 4px solid #975432;
+  box-shadow:
+    0 5px #673a20,
+    0 11px 15px #46210855,
+    inset 0 0 0 2px #e4b877,
+    inset 0 5px 12px #08151380;
 }
 .ct-strip li {
   width: clamp(136px, 17vw, 212px);
   aspect-ratio: 3/2;
   display: grid;
   place-items: center;
+  background: #102f2d66;
+  box-shadow:
+    inset 0 4px 8px #081c2080,
+    0 1px #ffdd9955;
   border: 2px dashed #f1d59c;
   border-radius: 12px;
 }
@@ -106,6 +119,14 @@
   padding: 6px;
   width: clamp(164px, 21vw, 258px);
   aspect-ratio: 3/2;
+}
+.c-theatre .ct-card:disabled img {
+  opacity: 0.38;
+}
+.c-theatre button:enabled:active {
+  box-shadow:
+    inset 0 3px 5px #74461b52,
+    0 2px #87522d;
 }
 .ct-light {
   position: relative;
@@ -226,4 +247,39 @@
   padding: 10px 22px;
   border-radius: 12px;
   box-shadow: 0 4px #b4703b;
+}
+
+/* Folded paper wings flank the lit screen without covering the book plate. */
+.ct-light::before,
+.ct-light::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background:
+    var(--paper), linear-gradient(174deg, #fff0c525, transparent 48%, #30140d50),
+    repeating-linear-gradient(100deg, #671f20, #aa3e2f 11%, #d46546 17%, #983127 24%, #531d20 30%);
+  background-blend-mode: multiply, normal, normal;
+  clip-path: polygon(0 0, 100% 0, 87% 22%, 63% 46%, 42% 61%, 70% 100%, 0 100%);
+  box-shadow: inset 0 10px 18px #361008a8;
+}
+.ct-light::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.ct-light .ct-slide img {
+  width: auto;
+  max-width: 96%;
+  margin: auto;
+  box-sizing: border-box;
+  border: 4px solid #fff0c8;
+  box-shadow:
+    0 3px #ba8648,
+    0 5px #86532a;
+}
+.ct-light figcaption {
+  max-width: 77%;
+  z-index: 1;
+  border-radius: 8px;
 }
