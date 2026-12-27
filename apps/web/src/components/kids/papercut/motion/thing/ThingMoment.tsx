@@ -5,7 +5,9 @@ import { useCallback } from 'react'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { buildMealScene, type MealAssets } from './meal-scene'
-import type { MealWord, BeastWord, RideWord, SnackWord, TuneWord, WearWord } from './parts'
+import type { PictureRef } from '../picture'
+import type { MealWord, BeastSpec, BeastWord, RideSpec, RideWord, SnackWord, TuneWord, WearSpec, WearWord } from './parts'
+import { buildPlaceScene, type PlaceAssets } from './place-scene'
 import { buildTuneScene, buildWearScene, type TuneAssets, type WearAssets } from './play-scene'
 import { buildBeastScene, buildDoorScene, buildRideScene, buildSnackScene, type BeastAssets, type DoorAssets, type RideAssets, type SnackAssets } from './thing-scene'
 
@@ -36,4 +38,24 @@ export function TuneWordScene({ assets, word, ...rest }: MomentCommon & { assets
 export function WearWordScene({ assets, word, ...rest }: MomentCommon & { assets: WearAssets; word: WearWord }) {
   const build = useCallback((ctx: SceneContext, io: ShellIO) => buildWearScene(ctx, io, { assets, word }), [assets, word])
   return <MomentShell name={`wear-${word}`} build={build} first="wear" {...rest} />
+}
+
+/** 앱 그림을 끼우는 틀. 무엇을 끼울지는 등록표(motion/registry.json)가 정한다 */
+export type SlotScene =
+  | { template: 'ride'; assets: RideAssets; spec: RideSpec }
+  | { template: 'beast'; assets: BeastAssets; spec: BeastSpec }
+  | { template: 'wear'; assets: WearAssets; spec: WearSpec }
+  | { template: 'snack'; assets: SnackAssets }
+  | { template: 'place'; assets: PlaceAssets }
+export function SlotWordScene({ slot, word, picture, ...rest }: MomentCommon & { slot: SlotScene; word: string; picture: PictureRef }) {
+  const build = useCallback((ctx: SceneContext, io: ShellIO) => {
+    switch (slot.template) {
+      case 'ride': return buildRideScene(ctx, io, { assets: slot.assets, word, picture, spec: slot.spec })
+      case 'beast': return buildBeastScene(ctx, io, { assets: slot.assets, word, picture, spec: slot.spec })
+      case 'wear': return buildWearScene(ctx, io, { assets: slot.assets, word, picture, spec: slot.spec })
+      case 'snack': return buildSnackScene(ctx, io, { assets: slot.assets, word, picture })
+      case 'place': return buildPlaceScene(ctx, io, { assets: slot.assets, word, picture })
+    }
+  }, [slot, word, picture])
+  return <MomentShell name={`${slot.template}-${word}`} build={build} first={slot.template} {...rest} />
 }

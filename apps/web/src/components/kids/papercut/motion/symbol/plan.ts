@@ -1,14 +1,14 @@
 // apps/web/src/components/kids/papercut/motion/symbol/plan.ts
 // 섬 상징물 — 유닛 하나를 마치면 한 조각이 붙어, 섬 하나(유닛 서른)를 마치면 다 지어진다. 화면을 모르는 셈만 있다.
-// 섬 1 큰 소라 · 섬 2 블록 탑 · 섬 3 실로폰 다리 · 섬 4 낱말 풍차 · 섬 5 종이 기차역. 섬 6 은 이미 성이 있다(castle/PaperMoment).
+// 섬 1 큰 소라 · 섬 2 블록 탑 · 섬 3 실로폰 다리 · 섬 4 낱말 풍차 · 섬 5 종이 기차역 · 섬 6 종이 성(문 · 다리 · 안뜰 · 탑 · 잔치).
 import symbols from './symbols.json'
 
-export type SymbolIsland = 1 | 2 | 3 | 4 | 5
+export type SymbolIsland = 1 | 2 | 3 | 4 | 5 | 6
 export type Piece = { x: number; y: number; w: number; h: number; /** 가운데 자리. 원점은 다 지은 모습의 바닥 가운데 */ cx: number; cy: number }
 export type SymbolPlan = { name: string; w: number; h: number; pieces: Piece[] }
 export const SYMBOLS = symbols as unknown as Record<`${SymbolIsland}`, SymbolPlan>
 export const PIECES = 30
-export const hasSymbol = (island: number): island is SymbolIsland => island >= 1 && island <= 5
+export const hasSymbol = (island: number): island is SymbolIsland => island >= 1 && island <= 6
 /** 이 유닛까지 마치면 몇 조각인가: 섬 안의 차례(레벨 1~5 · 유닛 1~6) → 1~30 */
 export function pieceNumber(levelOrder: number, unitInLevel: number): number { return ((levelOrder - 1) % 5) * 6 + unitInLevel }
 

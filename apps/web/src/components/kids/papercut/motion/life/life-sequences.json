@@ -17,6 +17,12 @@
     { "at": 1880, "part": "pip", "move": "bite", "n": 2, "sound": "paper-tick" },
     { "at": 2880, "part": "pip", "move": "bite", "n": 3, "sound": "paper-tick" },
     { "at": 3900, "part": "pip", "move": "cheer", "sound": "lift" } ] },
+  "move": { "seq": "move", "ms": 4300, "skippable": true, "steps": [
+    { "at": 0, "part": "line", "move": "say" },
+    { "at": 880, "part": "pip", "move": "start", "sound": "swish" },
+    { "at": 1180, "part": "pip", "move": "beat", "n": 1, "sound": "lift" },
+    { "at": 2180, "part": "pip", "move": "beat", "n": 2, "sound": "lift" },
+    { "at": 3180, "part": "pip", "move": "beat", "n": 3, "sound": "lift" } ] },
   "member": { "seq": "member", "ms": 3600, "skippable": true, "steps": [
     { "at": 0, "part": "line", "move": "say" },
     { "at": 880, "part": "kin", "move": "step", "sound": "swish" },

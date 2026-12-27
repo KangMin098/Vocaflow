@@ -9,13 +9,16 @@ import sequences from './life-sequences.json'
 
 export const LIFE_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 export type DoWord = 'run' | 'sit' | 'eat'
+/** 몸짓 틀(move-scene.ts)의 낱말 */
+export const MOVE_WORDS = ['walk', 'jump', 'swim', 'climb', 'push', 'kick', 'catch', 'sing', 'cry', 'fall', 'drink'] as const
+export type MoveWord = (typeof MOVE_WORDS)[number]
 export type Kin = 'mom' | 'dad' | 'baby' | 'brother' | 'sister'
 export type FamilyWord = Kin | 'family'
 export const LIFE_PARTS = {
   kin: { moves: ['step', 'hop', 'gather'], uses: ['learn', 'story', 'event'] },
   frame: { moves: ['close'], uses: ['learn', 'story', 'event'] },
 } as const satisfies Record<string, PartSpec>
-export const LIFE_CATALOG: Record<string, PartSpec> = { ...LIFE_PARTS, pip: { moves: ['run', 'stride', 'sit', 'stand', 'swing', 'bite', 'cheer'], uses: ['learn', 'story', 'event'] }, line: { moves: ['say'], uses: ['learn', 'event'] } }
+export const LIFE_CATALOG: Record<string, PartSpec> = { ...LIFE_PARTS, pip: { moves: ['start', 'beat', 'run', 'stride', 'sit', 'stand', 'swing', 'bite', 'cheer'], uses: ['learn', 'story', 'event'] }, line: { moves: ['say'], uses: ['learn', 'event'] } }
 export type LifeArt = keyof typeof atlas.frames
 export const cutLife = (PIXI: SceneContext['PIXI'], sheet: Texture) => cutter<LifeArt>(PIXI, sheet, atlas)
 
