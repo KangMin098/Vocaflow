@@ -1,0 +1,1694 @@
+{
+  "intakeSha": "f71b02bc02ae806325be693dceb485be8a1ba30bc4db76e5a45c56243fd7a5f4",
+  "bucket": "play-story-anim",
+  "contentType": "video/mp4",
+  "overwrite": false,
+  "adminCommit": "44261b1942eff23a5d2b16693564b5995c076d3b",
+  "artCommit": "922441f6103d21e7f525372c951828a9192663c2",
+  "stories": [
+    {
+      "storyId": "unit-fit-move-together",
+      "title": "I Run and I Sit",
+      "bookId": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+      "bundleId": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
+      "revision": 2,
+      "elementsSha256": "9d2ba960e355ebd740e7812adba3a046d2a160ee4204b93d7ecf67ec79313866",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-anim/i-run-and-i-sit-2d-v2.mp4",
+      "sourceGroup": "legacy",
+      "object": "v1/i-run-and-i-sit-2d-v2.mp4",
+      "file": "i-run-and-i-sit-2d-v2.mp4",
+      "bytes": 7035816,
+      "sha256": "e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2",
+      "durationMs": 32000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "Up, up, up!",
+          "sceneStartMs": 0,
+          "speechStartMs": 600,
+          "speechEndMs": 2366,
+          "sceneEndMs": 4400,
+          "id": "p01s1",
+          "artSha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e",
+          "clipSha256": "e128d8cd6fbf366e2d817ca86ac7e88cc309b04c45f2a9b5359a1df413fb1aba",
+          "correlation": 1
+        },
+        {
+          "n": 2,
+          "text": "I run and run!",
+          "sceneStartMs": 4400,
+          "speechStartMs": 5000,
+          "speechEndMs": 7020,
+          "sceneEndMs": 9800,
+          "id": "p02s1",
+          "artSha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28",
+          "clipSha256": "4758b3515a8867b14e0854bc03f51043dc550cc3da0284e230890f7e9cd16331",
+          "correlation": 1
+        },
+        {
+          "n": 3,
+          "text": "Down, down, down!",
+          "sceneStartMs": 9800,
+          "speechStartMs": 10350,
+          "speechEndMs": 12757,
+          "sceneEndMs": 14400,
+          "id": "p03s1",
+          "artSha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1",
+          "clipSha256": "d0d59ba83cb244f64926c9976436f62b70b628243fabc89129d4c2791a1d7297",
+          "correlation": 0.9999
+        },
+        {
+          "n": 4,
+          "text": "I sit down.",
+          "sceneStartMs": 14400,
+          "speechStartMs": 15000,
+          "speechEndMs": 16306,
+          "sceneEndMs": 18600,
+          "id": "p04s1",
+          "artSha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038",
+          "clipSha256": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+          "correlation": 0.9995
+        },
+        {
+          "n": 5,
+          "text": "I eat my bread.",
+          "sceneStartMs": 18600,
+          "speechStartMs": 19050,
+          "speechEndMs": 21956,
+          "sceneEndMs": 24600,
+          "id": "p05s1",
+          "artSha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164",
+          "clipSha256": "9afec3ad22faf1e57fe999094a0b9aec59bd15a321143dd568479be24ece94fb",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Here is Mom, and I sleep.",
+          "sceneStartMs": 24600,
+          "speechStartMs": 25350,
+          "speechEndMs": 29611,
+          "sceneEndMs": 32000,
+          "id": "p06s1",
+          "artSha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420",
+          "clipSha256": "f731e560c01f6dbb3d3d6459442402ee3fb241e0bf6237bf8a6ca5a0440102fc",
+          "correlation": 0.9999
+        }
+      ],
+      "questionPages": [
+        4,
+        5,
+        6
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "ba9624e6b71d032ee24545c1ad8b9f03d9cfa92327576749e07f2fb0325014be",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-big-small",
+      "title": "A Horse and a Mouse",
+      "bookId": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+      "bundleId": "80ccc3b8-83f8-4a1a-bb2d-a7c6d78790f4",
+      "revision": 2,
+      "elementsSha256": "4dd6383b64948c2569391d2164a90da0077c2a4842f68ec0d7a9a47043694096",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-anim/a-horse-and-a-mouse-2d-v1.mp4",
+      "sourceGroup": "legacy",
+      "object": "v1/a-horse-and-a-mouse-2d-v1.mp4",
+      "file": "a-horse-and-a-mouse-2d-v1.mp4",
+      "bytes": 6431571,
+      "sha256": "42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d",
+      "durationMs": 34100,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "I see a big horse.",
+          "sceneStartMs": 0,
+          "speechStartMs": 600,
+          "speechEndMs": 3739,
+          "sceneEndMs": 4800,
+          "id": "p01s1",
+          "artSha256": "6962159c7f446da8e2360dbe6ddc663a51f5d947cc6c78427938260e5eff4052",
+          "clipSha256": "c17131e109697658a86c6a0d0d30f1d13456497aceb871ab79507041a45a7bbe",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "I see a big tree.",
+          "sceneStartMs": 4800,
+          "speechStartMs": 5400,
+          "speechEndMs": 8118,
+          "sceneEndMs": 9400,
+          "id": "p02s1",
+          "artSha256": "88bf8a1d1bda3cd7c288dedf34450544eeac131533fe7b05fb6f2ec3114a38d2",
+          "clipSha256": "739d345a7b73b82264bd85e02925b0ba66c13026c94316df40bfd4fdccc66112",
+          "correlation": 0.9998
+        },
+        {
+          "n": 3,
+          "text": "I see a small mouse.",
+          "sceneStartMs": 9400,
+          "speechStartMs": 9950,
+          "speechEndMs": 13074,
+          "sceneEndMs": 14100,
+          "id": "p03s1",
+          "artSha256": "897a60acdef7998444f76886c1849a38e0156cb44e74b9e61e161a6e794354c6",
+          "clipSha256": "0d3d7eb64368cc5860a60dd90383226f97f3a495655844ade37e0aed7c99b4d2",
+          "correlation": 0.9999
+        },
+        {
+          "n": 4,
+          "text": "I see a red car.",
+          "sceneStartMs": 14100,
+          "speechStartMs": 14700,
+          "speechEndMs": 17374,
+          "sceneEndMs": 18700,
+          "id": "p04s1",
+          "artSha256": "1cd0fafdae375d925d8624e8d385505465a5c786f3ce1bda1ec3db649d17c7a3",
+          "clipSha256": "67bc5600863faa0812416dcf31fcb63601940cda7b9dfdff0c77027e71bb6fac",
+          "correlation": 0.9999
+        },
+        {
+          "n": 5,
+          "text": "Here is a big box.",
+          "sceneStartMs": 18700,
+          "speechStartMs": 19250,
+          "speechEndMs": 22390,
+          "sceneEndMs": 23400,
+          "id": "p05s1",
+          "artSha256": "82a86a651165f196756cc7c06c09fcdd70db548cdaf5160b9f9cdb57d7479024",
+          "clipSha256": "79ebaf1500bf7d5ed26510c442110ea4296d98968cf1532161d49db24f0795ad",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Here is a small box.",
+          "sceneStartMs": 23400,
+          "speechStartMs": 23950,
+          "speechEndMs": 26627,
+          "sceneEndMs": 27900,
+          "id": "p06s1",
+          "artSha256": "b3b985d8900c703de45cdde1a2e2a009f1ad91feb295e6e522a1c11512537c7a",
+          "clipSha256": "de132c4d1e050559b21bc932719df443662d97766c5e426bcea9202d66c72166",
+          "correlation": 0.9999
+        },
+        {
+          "n": 7,
+          "text": "I see a horse and a mouse!",
+          "sceneStartMs": 27900,
+          "speechStartMs": 28500,
+          "speechEndMs": 31931,
+          "sceneEndMs": 34100,
+          "id": "p07s1",
+          "artSha256": "741f8d390d543a465284db4d856b0db8d7e80a14bd629461d6ac3d950c73018a",
+          "clipSha256": "f1d20ceffeb8b6e6973f5bd2634e55e445a2d7062c6959fedd83b5c66b6ca1be",
+          "correlation": 0.9999
+        }
+      ],
+      "questionPages": [
+        2,
+        4,
+        3
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "e266de809bfe13eef542f330a1f03806e044ae27b9398b7d4306268d3e74d9dd",
+        "heard": 7
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-my-family",
+      "title": "We Are a Family",
+      "bookId": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+      "bundleId": "f36fe08b-a9d0-4ad4-94cb-1f2e1c19b69a",
+      "revision": 2,
+      "elementsSha256": "ea2a4b279a5b2414d8347db245e56162210b76013fb3d67d9258625167243cef",
+      "status": "draft",
+      "release": null,
+      "source": "art-src/game/story-anim/we-are-a-family-2d-v1.mp4",
+      "sourceGroup": "legacy",
+      "object": "v1/we-are-a-family-2d-v1.mp4",
+      "file": "we-are-a-family-2d-v1.mp4",
+      "bytes": 6429867,
+      "sha256": "a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda",
+      "durationMs": 29800,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "This is my mom.",
+          "sceneStartMs": 0,
+          "speechStartMs": 550,
+          "speechEndMs": 2891,
+          "sceneEndMs": 4300,
+          "id": "p01s1",
+          "artSha256": "c1c3e778af44a4edb4d68e5144685dfb965db606ae16c1fb3d23a89f071e0337",
+          "clipSha256": "f7c2dafc960b76523ccad45c49dcd25fd1f05d48c51993b3ae7ccc162918fca3",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "This is my dad.",
+          "sceneStartMs": 4300,
+          "speechStartMs": 4900,
+          "speechEndMs": 7297,
+          "sceneEndMs": 8600,
+          "id": "p02s1",
+          "artSha256": "6e5a71f89ebc4b2a0f20c33388b919d2def9f0e2c462784d55e568db9ab2af25",
+          "clipSha256": "3245165d99ef1a01ac88a8dc0016a82ed475ac072c8186d8de23f07495c16ae7",
+          "correlation": 0.9998
+        },
+        {
+          "n": 3,
+          "text": "My brother is in blue.",
+          "sceneStartMs": 8600,
+          "speechStartMs": 9150,
+          "speechEndMs": 12208,
+          "sceneEndMs": 13400,
+          "id": "p03s1",
+          "artSha256": "da943943edd43e65a2c205791f187814000171c5112ef3c0e49ac79b8b841162",
+          "clipSha256": "c13021e5796b4bf9a502022e99bbabe6a1de4eed71080aeb219ec8c94a601f14",
+          "correlation": 0.9999
+        },
+        {
+          "n": 4,
+          "text": "My sister is in yellow.",
+          "sceneStartMs": 13400,
+          "speechStartMs": 13950,
+          "speechEndMs": 17020,
+          "sceneEndMs": 18200,
+          "id": "p04s1",
+          "artSha256": "a41b401634749bb2e3b1ca2bfa1466972b750812e4f7fd90fe270fb3a2801506",
+          "clipSha256": null,
+          "correlation": null
+        },
+        {
+          "n": 5,
+          "text": "One, two, three, four in my family.",
+          "sceneStartMs": 18200,
+          "speechStartMs": 18800,
+          "speechEndMs": 24467,
+          "sceneEndMs": 25100,
+          "id": "p05s1",
+          "artSha256": "56afdca76b5926642223f8503a8e09db48a24ae08bd9644db7af1be5d681d863",
+          "clipSha256": null,
+          "correlation": null
+        },
+        {
+          "n": 6,
+          "text": "We are five with the baby!",
+          "sceneStartMs": 25100,
+          "speechStartMs": 25700,
+          "speechEndMs": 28486,
+          "sceneEndMs": 29800,
+          "id": "p06s1",
+          "artSha256": "f47de7cdca13284423071724a64bdb95f63a9044c1ef295ebaf4fbb0d5787976",
+          "clipSha256": "fba7d2dac28e542b073d716cc2de90061704e7b12aa7f98d9a74c949a3dad50f",
+          "correlation": 1
+        }
+      ],
+      "questionPages": [
+        2,
+        6,
+        4
+      ],
+      "r14": null,
+      "audioMatch": false,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-dress-up",
+      "title": "My Hat and My Shoe",
+      "bookId": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+      "bundleId": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+      "revision": 3,
+      "elementsSha256": "f70d43057ec25de3524bbbd4426b2b610fe23441755c893614f6260ff626aeb8",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-anim/my-hat-and-my-shoe-2d-v1.mp4",
+      "sourceGroup": "legacy",
+      "object": "v1/my-hat-and-my-shoe-2d-v1.mp4",
+      "file": "my-hat-and-my-shoe-2d-v1.mp4",
+      "bytes": 5016820,
+      "sha256": "137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f",
+      "durationMs": 29600,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "This is my brown hair.",
+          "sceneStartMs": 0,
+          "speechStartMs": 600,
+          "speechEndMs": 3663,
+          "sceneEndMs": 4700,
+          "id": "p01s1",
+          "artSha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
+          "clipSha256": "4f12f4bc51247d6369166735ee89b8b0418338b9fcdc74361e571425b3b76c2c",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "This is my green hat.",
+          "sceneStartMs": 4700,
+          "speechStartMs": 5250,
+          "speechEndMs": 8867,
+          "sceneEndMs": 9700,
+          "id": "p02s1",
+          "artSha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
+          "clipSha256": "bbba8f66689fa1d5ae387788eee2587b1b2007307f18e9856253ee01c576ad9a",
+          "correlation": 0.9997
+        },
+        {
+          "n": 3,
+          "text": "This is my yellow shoe.",
+          "sceneStartMs": 9700,
+          "speechStartMs": 10250,
+          "speechEndMs": 12806,
+          "sceneEndMs": 13900,
+          "id": "p03s1",
+          "artSha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
+          "clipSha256": "e0345a4d3d0a85194b45aef8c4671a9511c9b04ee26f193e24e3794e47af1032",
+          "correlation": 0.9997
+        },
+        {
+          "n": 4,
+          "text": "I see two yellow shoes.",
+          "sceneStartMs": 13900,
+          "speechStartMs": 14350,
+          "speechEndMs": 17592,
+          "sceneEndMs": 18900,
+          "id": "p04s1",
+          "artSha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
+          "clipSha256": "76b5fc819ccb7fb7e1cc0937ff4f57136449d15ae5a64d40d971d6ccbc8105b8",
+          "correlation": 0.9997
+        },
+        {
+          "n": 5,
+          "text": "This is my green bag.",
+          "sceneStartMs": 18900,
+          "speechStartMs": 19450,
+          "speechEndMs": 22657,
+          "sceneEndMs": 23700,
+          "id": "p05s1",
+          "artSha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
+          "clipSha256": "5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Here are my hat and my shoe!",
+          "sceneStartMs": 23700,
+          "speechStartMs": 24450,
+          "speechEndMs": 28386,
+          "sceneEndMs": 29600,
+          "id": "p06s1",
+          "artSha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
+          "clipSha256": "9f18d0f81ab55866b40b2840f68b1353af80b76661311721f411b2d6f9cc4e0b",
+          "correlation": 0.9999
+        }
+      ],
+      "questionPages": [
+        5,
+        1,
+        2
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "658abe741441aa952056f4b221ee488abf574a6b41c2f8e1a46349f923e06b1e",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-warm-cold",
+      "title": "A Hot Cup",
+      "bookId": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+      "bundleId": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
+      "revision": 2,
+      "elementsSha256": "5802d8bb7342c56f2495367142aa012244d0315652016f2551f5563fbe1a7b54",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-anim/a-hot-cup-2d-v1.mp4",
+      "sourceGroup": "legacy",
+      "object": "v1/a-hot-cup-2d-v1.mp4",
+      "file": "a-hot-cup-2d-v1.mp4",
+      "bytes": 4257629,
+      "sha256": "52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "My red cup is hot.",
+          "sceneStartMs": 0,
+          "speechStartMs": 550,
+          "speechEndMs": 3752,
+          "sceneEndMs": 4800,
+          "id": "p01s1",
+          "artSha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee",
+          "clipSha256": "6690acfd5270c5d3ab6edc5d48eb9cbe1532edde3e387e4f50d927df682bd6d4",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "I am cold in my blue hat.",
+          "sceneStartMs": 4800,
+          "speechStartMs": 5350,
+          "speechEndMs": 8821,
+          "sceneEndMs": 9800,
+          "id": "p02s1",
+          "artSha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1",
+          "clipSha256": "739cfe237d19d96b47781006a61f9ce690ddfd9106a11764025cd5bf10980116",
+          "correlation": 0.9999
+        },
+        {
+          "n": 3,
+          "text": "I see the sun and a hot cup.",
+          "sceneStartMs": 9800,
+          "speechStartMs": 10300,
+          "speechEndMs": 14284,
+          "sceneEndMs": 15400,
+          "id": "p03s1",
+          "artSha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf",
+          "clipSha256": "3c8acffe5f2ec7766275faa945ff9d4d8c394265ddfc5286b9f35854a22fc774",
+          "correlation": 0.9998
+        },
+        {
+          "n": 4,
+          "text": "I see the moon, and I am cold.",
+          "sceneStartMs": 15400,
+          "speechStartMs": 15950,
+          "speechEndMs": 19667,
+          "sceneEndMs": 20800,
+          "id": "p04s1",
+          "artSha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f",
+          "clipSha256": "4266a6106a21b7b75815ef2d93fb19181735bc60c79748e2f735628e0bec3c3a",
+          "correlation": 1
+        },
+        {
+          "n": 5,
+          "text": "I see two hot cups.",
+          "sceneStartMs": 20800,
+          "speechStartMs": 21300,
+          "speechEndMs": 24303,
+          "sceneEndMs": 25400,
+          "id": "p05s1",
+          "artSha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3",
+          "clipSha256": "cec7406e19839c3f93ae33f27b9deb81eab07b0590c731c45fa49baa5a70a6bf",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "I see Mom and a hot cup!",
+          "sceneStartMs": 25400,
+          "speechStartMs": 26000,
+          "speechEndMs": 28735,
+          "sceneEndMs": 30000,
+          "id": "p06s1",
+          "artSha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12",
+          "clipSha256": "5465d75d782cdeac25427ef4345e8cc73242c6e70ed661f71722b974487ff48f",
+          "correlation": 1
+        }
+      ],
+      "questionPages": [
+        4,
+        3,
+        6
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "f1221bec5fe89de5fb684f57f447790c338c13a83802348a0691e0bd1824f4f3",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-feelings",
+      "title": "Rain or Sun, I Am Happy",
+      "bookId": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+      "bundleId": "543fbe82-b1be-41e5-867d-6efe77081037",
+      "revision": 2,
+      "elementsSha256": "e8413cbac196c3d45e913340ad6062916dbdc387ff3ea193fd5c2668d1427940",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-anim/rain-or-sun-2d-v1.mp4",
+      "sourceGroup": "legacy",
+      "object": "v1/rain-or-sun-2d-v1.mp4",
+      "file": "rain-or-sun-2d-v1.mp4",
+      "bytes": 5895266,
+      "sha256": "679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217",
+      "durationMs": 31400,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "I am happy.",
+          "sceneStartMs": 0,
+          "speechStartMs": 600,
+          "speechEndMs": 2706,
+          "sceneEndMs": 4000,
+          "id": "p01s1",
+          "artSha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015",
+          "clipSha256": "08e7467d96d280fdf220232d218fd4eb3d5875cc805aedcaf95924bc27bf00d7",
+          "correlation": 0.9998
+        },
+        {
+          "n": 2,
+          "text": "I see the sun, and I am happy.",
+          "sceneStartMs": 4000,
+          "speechStartMs": 4450,
+          "speechEndMs": 9211,
+          "sceneEndMs": 10300,
+          "id": "p02s1",
+          "artSha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35",
+          "clipSha256": "ed1a35f51ce9be12c047cd7fce91b2522d3a1e94666fac6f17d35591b5140c34",
+          "correlation": 0.9997
+        },
+        {
+          "n": 3,
+          "text": "I see rain, and I am sad.",
+          "sceneStartMs": 10300,
+          "speechStartMs": 10900,
+          "speechEndMs": 14857,
+          "sceneEndMs": 15700,
+          "id": "p03s1",
+          "artSha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03",
+          "clipSha256": "555ee7cc3e05cdffb56b2cadf413c2a77d822d637f1a547820a267754d6c8f0f",
+          "correlation": 0.9998
+        },
+        {
+          "n": 4,
+          "text": "Mom, I am sad.",
+          "sceneStartMs": 15700,
+          "speechStartMs": 16250,
+          "speechEndMs": 18790,
+          "sceneEndMs": 20300,
+          "id": "p04s1",
+          "artSha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e",
+          "clipSha256": "b65147d6f01c1fd99434fe1693f876e5779b91ea4c00b8968b46b65e8f590581",
+          "correlation": 0.9999
+        },
+        {
+          "n": 5,
+          "text": "I see Mom and a cake!",
+          "sceneStartMs": 20300,
+          "speechStartMs": 20900,
+          "speechEndMs": 24225,
+          "sceneEndMs": 25500,
+          "id": "p05s1",
+          "artSha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071",
+          "clipSha256": "8ff92d68c84817832110f50e998798fa1a2b1fbd986297b66603b62836b36c03",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Here is a cake, and I am happy!",
+          "sceneStartMs": 25500,
+          "speechStartMs": 26100,
+          "speechEndMs": 30210,
+          "sceneEndMs": 31400,
+          "id": "p06s1",
+          "artSha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e",
+          "clipSha256": "12aa75a740a41b49c5d4bad4306b6f4540d4158728c2b1cfa2319897a3c979e9",
+          "correlation": 0.9999
+        }
+      ],
+      "questionPages": [
+        3,
+        5,
+        2
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "e2e4ac1a1441a3e6522776f63141a30cc2e46abc5a87be6b5d3215b77bc9958f",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-animals",
+      "title": "Is It a Bird?",
+      "bookId": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+      "bundleId": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+      "revision": 2,
+      "elementsSha256": "8ee0e82330480fb18f951b8e04396a6a8cb8f1fec1ad47281b817e7fe74c4c52",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/animals-review-v2/animals.mp4",
+      "sourceGroup": "C",
+      "object": "v1/animals-r2-46319bec09be59f1.mp4",
+      "file": "animals-r2-46319bec09be59f1.mp4",
+      "bytes": 5778429,
+      "sha256": "46319bec09be59f1eea4701b8fb49cb0ab9d76f739f32c575a2702f0368e6803",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "I see an orange cat.",
+          "sceneStartMs": 0,
+          "speechStartMs": 866.6666666666667,
+          "speechEndMs": 3886.2916666666665,
+          "sceneEndMs": 4600,
+          "id": "p01s1",
+          "artSha256": "b5568e2efa0d13e6aeafa6718485cae04e60ef2e7f6f1828c273306faf0ff5dd",
+          "clipSha256": "f6b992147065ae375da245536ef4c018d8e0df113f8c242b9d67c99cb84b6e04",
+          "correlation": 0.9997
+        },
+        {
+          "n": 2,
+          "text": "I see a brown dog.",
+          "sceneStartMs": 4600,
+          "speechStartMs": 5466.666666666667,
+          "speechEndMs": 8514.291666666666,
+          "sceneEndMs": 9233.333333333332,
+          "id": "p02s1",
+          "artSha256": "15125b01f45891b766af24d97f215c495e64f2cfbc2d994025820f56b3477e54",
+          "clipSha256": "dd22cce6df2a8e83b404ab129ddadf1736b49b7eef129cb22a6b83c399b038d7",
+          "correlation": 0.9999
+        },
+        {
+          "n": 3,
+          "text": "I see a yellow bird.",
+          "sceneStartMs": 9233.333333333332,
+          "speechStartMs": 10100,
+          "speechEndMs": 13123.5,
+          "sceneEndMs": 13866.666666666668,
+          "id": "p03s1",
+          "artSha256": "07118163380d02189ad29ec037884698d89b1e67fd4b3e1ae787b9fed06114ff",
+          "clipSha256": "2d1bd07f50d9c9b9caca7ee7bc39f165a6d9c5d94bf9b82c3342f9e6536e1bed",
+          "correlation": 0.9998
+        },
+        {
+          "n": 4,
+          "text": "I see a black and white cow.",
+          "sceneStartMs": 13866.666666666668,
+          "speechStartMs": 14733.333333333332,
+          "speechEndMs": 18315.458333333332,
+          "sceneEndMs": 19033.333333333336,
+          "id": "p04s1",
+          "artSha256": "ccaadf18c706a7cbb79e35f2b7418ec0ed8ace07257fa5181c35e8181ad6a154",
+          "clipSha256": "0bd062a8ecfd0f1463faeaa54b999002b99b81490b7baf93935a5b1de79c3ccd",
+          "correlation": 0.9999
+        },
+        {
+          "n": 5,
+          "text": "Is it a bird?",
+          "sceneStartMs": 19033.333333333336,
+          "speechStartMs": 19900,
+          "speechEndMs": 21330,
+          "sceneEndMs": 22066.666666666668,
+          "id": "p05s1",
+          "artSha256": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d",
+          "clipSha256": "573cbfc3c713dd76ab66ecf871f72c27274a92aed0fda833a17f8fa788976073",
+          "correlation": 0.9998
+        },
+        {
+          "n": 6,
+          "text": "It is a fish!",
+          "sceneStartMs": 22066.666666666668,
+          "speechStartMs": 22933.333333333332,
+          "speechEndMs": 24664.125,
+          "sceneEndMs": 25400,
+          "id": "p06s1",
+          "artSha256": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2",
+          "clipSha256": "41acc86ce0de96d9a5938d79e60adcc881a66c63b3d586fe0443884843c59bde",
+          "correlation": 0.9993
+        },
+        {
+          "n": 7,
+          "text": "And here is my brown bear!",
+          "sceneStartMs": 25400,
+          "speechStartMs": 26266.666666666664,
+          "speechEndMs": 29279.75,
+          "sceneEndMs": 30000,
+          "id": "p07s1",
+          "artSha256": "4d759e9710566c1e1ae700595383d2608a2f2850fd45d15ae0924934c2a3b12d",
+          "clipSha256": "5af95043c576edaeed4ac1d84be6f699b6abe718da4176cf382b31eae8027fdd",
+          "correlation": 0.9998
+        }
+      ],
+      "questionPages": [
+        1,
+        6,
+        7
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "16fe221c98655920d91959104ca945ce325b359ef649d674e3485d83a77237ba",
+        "heard": 7
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-body-friends",
+      "title": "This Is My Head",
+      "bookId": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+      "bundleId": "41a90264-4611-4687-9355-d65511dbab5d",
+      "revision": 2,
+      "elementsSha256": "55f2a6d62948c3685d35d216246daab7ee9108c2b27ddc93472d7963bd615068",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/body-friends-review-v1/body-friends.mp4",
+      "sourceGroup": "C",
+      "object": "v1/body-friends-r2-6d819ef3db0d43ce.mp4",
+      "file": "body-friends-r2-6d819ef3db0d43ce.mp4",
+      "bytes": 4880481,
+      "sha256": "6d819ef3db0d43ce8f365ad603f690fd36b6e39431441b20a13ab94b45c7d02f",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "This is my head.",
+          "sceneStartMs": 0,
+          "speechStartMs": 1000,
+          "speechEndMs": 2930.041666666667,
+          "sceneEndMs": 3800,
+          "id": "p01s1",
+          "artSha256": "a9f5bd2d57df431b0335092c3cc7707e9631d36e19fa7ec48a7f6c692c1509a7",
+          "clipSha256": "eba554646764e5d83c381e57362610757f384e84c1a9790cf7dffde03ca47d90",
+          "correlation": 0.9991
+        },
+        {
+          "n": 2,
+          "text": "Here are my two eyes.",
+          "sceneStartMs": 3800,
+          "speechStartMs": 4800,
+          "speechEndMs": 7663.625,
+          "sceneEndMs": 8533.333333333334,
+          "id": "p02s1",
+          "artSha256": "70c5a8070b610b68dd5f3a8dabcac1a8861b1d9843c61e1cf8192575c9b5133e",
+          "clipSha256": "67f54e242311a79f7fa0649d4741f079cbfe3672669adad5d96a1151839debea",
+          "correlation": 0.9998
+        },
+        {
+          "n": 3,
+          "text": "This is my ear.",
+          "sceneStartMs": 8533.333333333334,
+          "speechStartMs": 9533.333333333334,
+          "speechEndMs": 11512.75,
+          "sceneEndMs": 12366.666666666668,
+          "id": "p03s1",
+          "artSha256": "491412b01d865803b25b2e3c793d2786a6091a0dcc8948cb3eecb682f838783f",
+          "clipSha256": "c9cfc9a0f44f3cee1bd2677030b345b10183cec9cda411e94c23ab91ca4be435",
+          "correlation": 0.9998
+        },
+        {
+          "n": 4,
+          "text": "This is my mouth.",
+          "sceneStartMs": 12366.666666666668,
+          "speechStartMs": 13366.666666666668,
+          "speechEndMs": 16062.5,
+          "sceneEndMs": 16933.333333333332,
+          "id": "p04s1",
+          "artSha256": "673beb232d4ebb01673c6b66faddafb49ac33483ca8a2d7ef071296307a2ef40",
+          "clipSha256": "712b9bed0ca7ce9fe9fa90d7dca36787fd3cfb59dbd9b6ccef3b33e48947f1ee",
+          "correlation": 0.9997
+        },
+        {
+          "n": 5,
+          "text": "This is my hand.",
+          "sceneStartMs": 16933.333333333332,
+          "speechStartMs": 17933.333333333332,
+          "speechEndMs": 19943.416666666668,
+          "sceneEndMs": 20800,
+          "id": "p05s1",
+          "artSha256": "25d28d141445dec759e3716d89dda8e0bc9a8dfe251db7a50c8b41d13647e72d",
+          "clipSha256": "48e927e7cc4be0bbe1a024087b40688c7cdfa27137e4e3a9da12740609623a38",
+          "correlation": 0.9998
+        },
+        {
+          "n": 6,
+          "text": "This is my foot.",
+          "sceneStartMs": 20800,
+          "speechStartMs": 21800,
+          "speechEndMs": 23728.833333333336,
+          "sceneEndMs": 24600,
+          "id": "p06s1",
+          "artSha256": "7ca79d3fc9ccfd0e8da872223109789e00c665fbaa89b69f728ee3c7eaf170b0",
+          "clipSha256": "af9e62e09089024bd8bfb1d5e15bbf603f092e1fd0139ebe603aa42a2b4a6bd8",
+          "correlation": 0.9996
+        },
+        {
+          "n": 7,
+          "text": "I see my hand and my foot!",
+          "sceneStartMs": 24600,
+          "speechStartMs": 25600,
+          "speechEndMs": 29203.666666666668,
+          "sceneEndMs": 30000,
+          "id": "p07s1",
+          "artSha256": "be84cece7d8e696fc3b0afb594486ec2d6b3976558df698cd2afb2e3974b9fe7",
+          "clipSha256": "2130177854954aabf4117be8984abedcd64bf049a11b5e3e91184ac474af008c",
+          "correlation": 0.9999
+        }
+      ],
+      "questionPages": [
+        4,
+        6,
+        3
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "ff19443d2cbd48a53261ff2be78fbe2e1906e1e30e9e1ec3c5b92dc34d72b188",
+        "heard": 7
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-breakfast",
+      "title": "Here Is My Bread",
+      "bookId": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+      "bundleId": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+      "revision": 2,
+      "elementsSha256": "d44dd83657207f7575829b02c02cbf3aa37f62643f683af6eb82f42baaeb7681",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/breakfast-review-v2/breakfast.mp4",
+      "sourceGroup": "C",
+      "object": "v1/breakfast-r2-54faae10f73ebb22.mp4",
+      "file": "breakfast-r2-54faae10f73ebb22.mp4",
+      "bytes": 2931471,
+      "sha256": "54faae10f73ebb224832d319a2dc798a413a295a1162236b3d7fd1d9097372b2",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "Here is my bread.",
+          "sceneStartMs": 0,
+          "speechStartMs": 1233.3333333333335,
+          "speechEndMs": 2982.3333333333335,
+          "sceneEndMs": 4033.333333333333,
+          "id": "p01s1",
+          "artSha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
+          "clipSha256": "7eb71aa198ceec827e25c71ea5cb6aa679f9523c95318c5813c9bbb42e2c58f7",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "Here is my rice.",
+          "sceneStartMs": 4033.333333333333,
+          "speechStartMs": 5266.666666666667,
+          "speechEndMs": 7590.625,
+          "sceneEndMs": 8666.666666666666,
+          "id": "p02s1",
+          "artSha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
+          "clipSha256": "547d26cdad2be8b9bb412cf88fac6f0f6a4adf2d45b398a7c0dfaff61427cbba",
+          "correlation": 0.9998
+        },
+        {
+          "n": 3,
+          "text": "Here is my milk.",
+          "sceneStartMs": 8666.666666666666,
+          "speechStartMs": 9900,
+          "speechEndMs": 12056.25,
+          "sceneEndMs": 13133.333333333332,
+          "id": "p03s1",
+          "artSha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
+          "clipSha256": "e327699a9f1d6679c85c7af69853cd2f669bd69dc96cffd649f568b6210a578a",
+          "correlation": 1
+        },
+        {
+          "n": 4,
+          "text": "Here is my egg.",
+          "sceneStartMs": 13133.333333333332,
+          "speechStartMs": 14366.666666666668,
+          "speechEndMs": 16472.25,
+          "sceneEndMs": 17533.333333333336,
+          "id": "p04s1",
+          "artSha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
+          "clipSha256": "83aa754141ed98c441b3fc88fc0a7007a8400b8454fa27d213e92123de7c29c1",
+          "correlation": 0.9996
+        },
+        {
+          "n": 5,
+          "text": "Here is my water.",
+          "sceneStartMs": 17533.333333333336,
+          "speechStartMs": 18766.666666666664,
+          "speechEndMs": 20452.708333333332,
+          "sceneEndMs": 21533.333333333336,
+          "id": "p05s1",
+          "artSha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
+          "clipSha256": "5d3d8145dd7e21854b38b9fce36736c81581b76d588ffc35181af5b9ec646b6c",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Is it my cake?",
+          "sceneStartMs": 21533.333333333336,
+          "speechStartMs": 22766.666666666664,
+          "speechEndMs": 24745.333333333336,
+          "sceneEndMs": 25800,
+          "id": "p06s1",
+          "artSha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
+          "clipSha256": "63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75",
+          "correlation": 0.9998
+        },
+        {
+          "n": 7,
+          "text": "It is our cake!",
+          "sceneStartMs": 25800,
+          "speechStartMs": 27033.333333333336,
+          "speechEndMs": 28952.166666666668,
+          "sceneEndMs": 30000,
+          "id": "p07s1",
+          "artSha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
+          "clipSha256": "942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f",
+          "correlation": 0.9998
+        }
+      ],
+      "questionPages": [
+        3,
+        2,
+        4
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "8367c49aecc49c274afe322548656d7e9eb86c3fdf829992e64489c6a9afcfc4",
+        "heard": 7
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-colors",
+      "title": "Pip Is Pink",
+      "bookId": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+      "bundleId": "e62cd349-880e-436f-9483-640fa0ab0930",
+      "revision": 2,
+      "elementsSha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/colors-review-v2/colors.mp4",
+      "sourceGroup": "C",
+      "object": "v1/colors-r2-3308a1f485882b3d.mp4",
+      "file": "colors-r2-3308a1f485882b3d.mp4",
+      "bytes": 3892300,
+      "sha256": "3308a1f485882b3d7080102e1d5fbd466d5564a58357cb49a4ae7a783bdabb4e",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "I see red, blue, and yellow.",
+          "sceneStartMs": 0,
+          "speechStartMs": 533.3333333333334,
+          "speechEndMs": 5080.416666666666,
+          "sceneEndMs": 5533.333333333333,
+          "id": "p01s1",
+          "artSha256": "443a29ab3b96c08257fbaddecee2155a7581308c976a21b8d9f6c85a5b086697",
+          "clipSha256": "deeecf9b48b4022f9fc839e69bbbe2033a67379766c7b160b4f9d866406041e6",
+          "correlation": 0.9998
+        },
+        {
+          "n": 2,
+          "text": "I see green, orange, and pink.",
+          "sceneStartMs": 5533.333333333333,
+          "speechStartMs": 6066.666666666666,
+          "speechEndMs": 10553.875,
+          "sceneEndMs": 11000,
+          "id": "p02s1",
+          "artSha256": "4ed494b1509abdeae6716e40eeb43b95f783eb99f3b34d416a67c07bf4b01c2d",
+          "clipSha256": "23bc3bad3889cbf757d9869ad372af5e0543b8c31958cb4067e4a635e4ac9dcd",
+          "correlation": 0.9998
+        },
+        {
+          "n": 3,
+          "text": "I see brown, black, and white.",
+          "sceneStartMs": 11000,
+          "speechStartMs": 11533.333333333334,
+          "speechEndMs": 15875.583333333334,
+          "sceneEndMs": 16333.333333333332,
+          "id": "p03s1",
+          "artSha256": "c3fff5e197cfdaaa08da676e521e5427f9a5721445c88001465c86977defaeca",
+          "clipSha256": "5896cda6c3243fe5fe3bafe93c2a2f6bb819a1616d5d7183a61af70411b54030",
+          "correlation": 0.9999
+        },
+        {
+          "n": 4,
+          "text": "The sun is yellow.",
+          "sceneStartMs": 16333.333333333332,
+          "speechStartMs": 16866.666666666668,
+          "speechEndMs": 18897.916666666668,
+          "sceneEndMs": 19366.666666666668,
+          "id": "p04s1",
+          "artSha256": "7e4a6e40baabf6036b8a68b29069d2639eabbfb01c3a69f7d8f6a92159d745c1",
+          "clipSha256": "7196b84ea8647a57f9877b077a40342d49768f816285d073788f2f6b7d6f4325",
+          "correlation": 0.9998
+        },
+        {
+          "n": 5,
+          "text": "My hat is green.",
+          "sceneStartMs": 19366.666666666668,
+          "speechStartMs": 19900,
+          "speechEndMs": 22231.75,
+          "sceneEndMs": 22700,
+          "id": "p05s1",
+          "artSha256": "943097ad6e21113aaa3b5f0cdd0ea73393c025a8179c3be36d00a78caccf3947",
+          "clipSha256": "0952f334e982a20d8dbdecc428024f8c745f95d902cbfb49cf93dc3900e83c43",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "My egg is white.",
+          "sceneStartMs": 22700,
+          "speechStartMs": 23233.333333333336,
+          "speechEndMs": 26103.333333333332,
+          "sceneEndMs": 26566.666666666668,
+          "id": "p06s1",
+          "artSha256": "865a45d5513e4b69c1c05e0be81c086bc88541037b2abe5d31575a04ffac6055",
+          "clipSha256": "9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554",
+          "correlation": 0.9996
+        },
+        {
+          "n": 7,
+          "text": "And Pip is pink!",
+          "sceneStartMs": 26566.666666666668,
+          "speechStartMs": 27100,
+          "speechEndMs": 29550,
+          "sceneEndMs": 30000,
+          "id": "p07s1",
+          "artSha256": "a738428ff1fa558d46d7dea60336e6ff0514d890bd3a3091ad0bb55a173fa215",
+          "clipSha256": "03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85",
+          "correlation": 0.9998
+        }
+      ],
+      "questionPages": [
+        5,
+        6,
+        2
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "aef34e4d3d1df261c285e6b1142ba28819e36ce05ba6abe2a83e09ce09df249d",
+        "heard": 7
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-feet-go",
+      "title": "My Leg and Me",
+      "bookId": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+      "bundleId": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+      "revision": 3,
+      "elementsSha256": "3444f4660ae3af2f01d8364ff710c3f994f478451a7a3afcda904eb419cf4b75",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/feet-go-review-v1/feet-go.mp4",
+      "sourceGroup": "C",
+      "object": "v1/feet-go-r3-2eb3bf7d913a5a3e.mp4",
+      "file": "feet-go-r3-2eb3bf7d913a5a3e.mp4",
+      "bytes": 4278928,
+      "sha256": "2eb3bf7d913a5a3e610da76942655c111a66a510784f193639dac4564e617b88",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "This is my leg.",
+          "sceneStartMs": 0,
+          "speechStartMs": 1200,
+          "speechEndMs": 3069.0833333333335,
+          "sceneEndMs": 4066.6666666666665,
+          "id": "p01s1",
+          "artSha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
+          "clipSha256": "af33a4593226beffcbf1eda17c5cd323cd19a314d2642eabe630a22da5205683",
+          "correlation": 0.9991
+        },
+        {
+          "n": 2,
+          "text": "I see my leg and my foot.",
+          "sceneStartMs": 4066.6666666666665,
+          "speechStartMs": 5266.666666666667,
+          "speechEndMs": 9235.666666666666,
+          "sceneEndMs": 10233.333333333332,
+          "id": "p02s1",
+          "artSha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
+          "clipSha256": "742091b4d31fe5a017881b016b33ff2acca3548a52afc8968632a01ab4da8b30",
+          "correlation": 0.9999
+        },
+        {
+          "n": 3,
+          "text": "My shoe is blue.",
+          "sceneStartMs": 10233.333333333332,
+          "speechStartMs": 11433.333333333334,
+          "speechEndMs": 13684.666666666666,
+          "sceneEndMs": 14700,
+          "id": "p03s1",
+          "artSha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
+          "clipSha256": "4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5",
+          "correlation": 0.9999
+        },
+        {
+          "n": 4,
+          "text": "Here is my leg, and I can run!",
+          "sceneStartMs": 14700,
+          "speechStartMs": 15900,
+          "speechEndMs": 19819.25,
+          "sceneEndMs": 20833.333333333332,
+          "id": "p04s1",
+          "artSha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
+          "clipSha256": "d4ffd105276fdecf06dc3a3c95fc8cfcfb7651f52f3d31536853c3d7b3fd2eb9",
+          "correlation": 0.9999
+        },
+        {
+          "n": 5,
+          "text": "Here is a horse with four legs.",
+          "sceneStartMs": 20833.333333333332,
+          "speechStartMs": 22033.333333333336,
+          "speechEndMs": 25437.25,
+          "sceneEndMs": 26466.666666666664,
+          "id": "p05s1",
+          "artSha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
+          "clipSha256": "07ee3cfe5cbf3d6c4408a7ae5283d6ea9db40cba53128507c87d5a02b06cb431",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "I sit down.",
+          "sceneStartMs": 26466.666666666664,
+          "speechStartMs": 27666.666666666668,
+          "speechEndMs": 28972.458333333332,
+          "sceneEndMs": 30000,
+          "id": "p06s1",
+          "artSha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
+          "clipSha256": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+          "correlation": 0.9998
+        }
+      ],
+      "questionPages": [
+        5,
+        6,
+        4
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "a09e81b23b467a9d9f40acc3413b200f62cc539f86f3a22f1b2a6c9800384430",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-hands-help",
+      "title": "This Is My Arm",
+      "bookId": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+      "bundleId": "2e299f40-080c-4ed7-952f-747a3f737144",
+      "revision": 3,
+      "elementsSha256": "ea64278e6c4023162b3e160455212310906e9f0e5f5e88111232a2fba3c361ff",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/hands-help-review-v2/hands-help.mp4",
+      "sourceGroup": "C",
+      "object": "v1/hands-help-r3-646d4c8c074c46ff.mp4",
+      "file": "hands-help-r3-646d4c8c074c46ff.mp4",
+      "bytes": 4158797,
+      "sha256": "646d4c8c074c46ff821cb73ef9cf41afd66fd325b18c3f4617637fede7496dae",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "This is my arm.",
+          "sceneStartMs": 0,
+          "speechStartMs": 966.6666666666666,
+          "speechEndMs": 2966,
+          "sceneEndMs": 3766.6666666666665,
+          "id": "p01s1",
+          "artSha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
+          "clipSha256": "f11556dee8afdb9b9cbfb41eefd2d7ff9e005f646f14a3e1961790308edc506e",
+          "correlation": 0.9998
+        },
+        {
+          "n": 2,
+          "text": "I see my arm and my hand.",
+          "sceneStartMs": 3766.6666666666665,
+          "speechStartMs": 4733.333333333333,
+          "speechEndMs": 8589.958333333334,
+          "sceneEndMs": 9400,
+          "id": "p02s1",
+          "artSha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
+          "clipSha256": "5ad862c9fb7430c393cd2ceedd44426b4e593e55944e52b7164a359aa9d500ac",
+          "correlation": 0.9998
+        },
+        {
+          "n": 3,
+          "text": "Up, up, my arm is up!",
+          "sceneStartMs": 9400,
+          "speechStartMs": 10366.666666666668,
+          "speechEndMs": 13704.916666666668,
+          "sceneEndMs": 14500,
+          "id": "p03s1",
+          "artSha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
+          "clipSha256": "ec4bfc08f41f5a6d572e234c79e51fd5aa591eb0f72970d026f65c0aaa046808",
+          "correlation": 0.9997
+        },
+        {
+          "n": 4,
+          "text": "I see my arm and a cup.",
+          "sceneStartMs": 14500,
+          "speechStartMs": 15466.666666666666,
+          "speechEndMs": 18239.25,
+          "sceneEndMs": 19033.333333333336,
+          "id": "p04s1",
+          "artSha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
+          "clipSha256": "e3bbb5e954ec42b27cd75a22403a159c65cbdfb598b170d2f39f1a06a4138666",
+          "correlation": 0.9997
+        },
+        {
+          "n": 5,
+          "text": "I see my arm and a cake.",
+          "sceneStartMs": 19033.333333333336,
+          "speechStartMs": 20000,
+          "speechEndMs": 22909.25,
+          "sceneEndMs": 23700,
+          "id": "p05s1",
+          "artSha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
+          "clipSha256": "eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218",
+          "correlation": 0.9998
+        },
+        {
+          "n": 6,
+          "text": "Here is my arm, and I am happy!",
+          "sceneStartMs": 23700,
+          "speechStartMs": 24666.666666666668,
+          "speechEndMs": 29196.666666666664,
+          "sceneEndMs": 30000,
+          "id": "p06s1",
+          "artSha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
+          "clipSha256": "1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861",
+          "correlation": 0.9998
+        }
+      ],
+      "questionPages": [
+        4,
+        2,
+        5
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "74fc99ff2ed141e92d9cb734c3faa4b5ff6b5022bee7a33571cd1a40d74005ec",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-my-room",
+      "title": "Here Is My Box",
+      "bookId": "a674b938-46e9-47fd-bc27-786ca062b036",
+      "bundleId": "954f1ec1-1db4-45ff-bd97-483093181559",
+      "revision": 3,
+      "elementsSha256": "40d63c6ae40e9f42f976f87d35e78de3f768567db6ef13d9536ed5be6b4389ca",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/my-room-review-v1/my-room.mp4",
+      "sourceGroup": "C",
+      "object": "v1/my-room-r3-b9de6fd08822ee3d.mp4",
+      "file": "my-room-r3-b9de6fd08822ee3d.mp4",
+      "bytes": 3262776,
+      "sha256": "b9de6fd08822ee3d04cf32bd48ee5506d0525b6585694751c315cc586667d089",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "Here is my door.",
+          "sceneStartMs": 0,
+          "speechStartMs": 1333.3333333333333,
+          "speechEndMs": 3327.0416666666665,
+          "sceneEndMs": 4466.666666666667,
+          "id": "p01s1",
+          "artSha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
+          "clipSha256": "788a1f9703c4c864b337caf0dbeb90f7445efb46641e2f454c9cab28f5e1038f",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "Here is my bed.",
+          "sceneStartMs": 4466.666666666667,
+          "speechStartMs": 5800,
+          "speechEndMs": 7950,
+          "sceneEndMs": 9100,
+          "id": "p02s1",
+          "artSha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
+          "clipSha256": "64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76",
+          "correlation": 0.9999
+        },
+        {
+          "n": 3,
+          "text": "Here is my green bag.",
+          "sceneStartMs": 9100,
+          "speechStartMs": 10433.333333333334,
+          "speechEndMs": 12808.583333333332,
+          "sceneEndMs": 13966.666666666666,
+          "id": "p03s1",
+          "artSha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
+          "clipSha256": "ab50a4c538b995957b6bb4a0ec49b062a18a47709bf45d244893c25536c15843",
+          "correlation": 0.9998
+        },
+        {
+          "n": 4,
+          "text": "Here is my box.",
+          "sceneStartMs": 13966.666666666666,
+          "speechStartMs": 15300,
+          "speechEndMs": 17304.5,
+          "sceneEndMs": 18466.666666666664,
+          "id": "p04s1",
+          "artSha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
+          "clipSha256": "55c3b939d6345d7d841328188be5e17be489b2e9ed58e84e713ed1c59e516b7e",
+          "correlation": 0.9997
+        },
+        {
+          "n": 5,
+          "text": "I see my box and a cat!",
+          "sceneStartMs": 18466.666666666664,
+          "speechStartMs": 19800,
+          "speechEndMs": 23932.041666666668,
+          "sceneEndMs": 25066.666666666668,
+          "id": "p05s1",
+          "artSha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
+          "clipSha256": "253cc202869d428eed21e05bc2f189c1296dee076e88c3e26dd957d7e8a990bd",
+          "correlation": 0.9998
+        },
+        {
+          "n": 6,
+          "text": "It is my orange cat!",
+          "sceneStartMs": 25066.666666666668,
+          "speechStartMs": 26400,
+          "speechEndMs": 28840.833333333332,
+          "sceneEndMs": 30000,
+          "id": "p06s1",
+          "artSha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
+          "clipSha256": "06b0e9fedc944e067d6a7ef0e9553a8f7d44dc18817bb520031ecc0af920c0a1",
+          "correlation": 0.9996
+        }
+      ],
+      "questionPages": [
+        1,
+        3,
+        5
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "73c86ca9ba71075a0bbf5c8f397b12a285e2a9a4c26f4ea7f4eaae2da45c7a17",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-numbers",
+      "title": "One, Two, Three",
+      "bookId": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+      "bundleId": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+      "revision": 3,
+      "elementsSha256": "fa2349b81f1761a62725eb76d22bf18bbfa9ecc33cd21541aaf1d11f678dc84f",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-numbers/review-v3/numbers.mp4",
+      "sourceGroup": "C",
+      "object": "v1/numbers-r3-cfedddcd6eb91d34.mp4",
+      "file": "numbers-r3-cfedddcd6eb91d34.mp4",
+      "bytes": 3134336,
+      "sha256": "cfedddcd6eb91d3457a443dc673cdc7eeeb528f1100bf07b9256fc0f5613e346",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "I see one sun.",
+          "sceneStartMs": 0,
+          "speechStartMs": 650,
+          "speechEndMs": 4153.875,
+          "sceneEndMs": 5500,
+          "id": "p01s1",
+          "artSha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
+          "clipSha256": "0be202b2abc64213d892bb16fafc7950ebfab8d4f0aba025eaabb0006012be35",
+          "correlation": 0.9999
+        },
+        {
+          "n": 2,
+          "text": "I see two stars.",
+          "sceneStartMs": 5500,
+          "speechStartMs": 6150,
+          "speechEndMs": 9034,
+          "sceneEndMs": 10500,
+          "id": "p02s1",
+          "artSha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
+          "clipSha256": "c38b28014a92bc6f40a4408be2db039f2b33d4d10922ebe95c26cc5f2e4f5f11",
+          "correlation": 0.9997
+        },
+        {
+          "n": 3,
+          "text": "I see three cups.",
+          "sceneStartMs": 10500,
+          "speechStartMs": 11150,
+          "speechEndMs": 13630.916667,
+          "sceneEndMs": 15000,
+          "id": "p03s1",
+          "artSha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
+          "clipSha256": "6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd",
+          "correlation": 0.9998
+        },
+        {
+          "n": 4,
+          "text": "Here are two green hats.",
+          "sceneStartMs": 15000,
+          "speechStartMs": 15650,
+          "speechEndMs": 19178.583333,
+          "sceneEndMs": 20500,
+          "id": "p04s1",
+          "artSha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
+          "clipSha256": "17ac68c13f138186bd441fb5b940d27a2fa8051346894f4d5ff34461b0014200",
+          "correlation": 0.9998
+        },
+        {
+          "n": 5,
+          "text": "Here is one egg.",
+          "sceneStartMs": 20500,
+          "speechStartMs": 21150,
+          "speechEndMs": 23425.5,
+          "sceneEndMs": 25000,
+          "id": "p05s1",
+          "artSha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
+          "clipSha256": "a15e149fd3dc03782fcdeb09b4cdc14af3f31182c5474cbdf0c98ab0663dd792",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Here are two eggs!",
+          "sceneStartMs": 25000,
+          "speechStartMs": 25650,
+          "speechEndMs": 28690,
+          "sceneEndMs": 30000,
+          "id": "p06s1",
+          "artSha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
+          "clipSha256": "e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22",
+          "correlation": 0.9999
+        }
+      ],
+      "questionPages": [
+        4,
+        3,
+        2
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "4f789d4eb67c5d808e499937b74ac44310633404551247b51de5f03cf190531c",
+        "heard": 6
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    },
+    {
+      "storyId": "unit-fit-sky-things",
+      "title": "The Sun, the Moon, and My Egg",
+      "bookId": "09153631-171d-4fcd-9961-f96d77b0f49c",
+      "bundleId": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+      "revision": 3,
+      "elementsSha256": "be5e4c77db5ff0d6e499e389c43afa57071c2a05dcb2f8359b1710966fc51895",
+      "status": "draft",
+      "release": "dev",
+      "source": "art-src/game/story-c-next/sky-things-review-v1/sky-things.mp4",
+      "sourceGroup": "C",
+      "object": "v1/sky-things-r3-21a5ddab644f65f0.mp4",
+      "file": "sky-things-r3-21a5ddab644f65f0.mp4",
+      "bytes": 4284837,
+      "sha256": "21a5ddab644f65f07f7a656a6e19cbc839e24b4961c7dbbc9b727b8b719676f5",
+      "durationMs": 30000,
+      "sentences": [
+        {
+          "n": 1,
+          "text": "I see the sun.",
+          "sceneStartMs": 0,
+          "speechStartMs": 966.6666666666666,
+          "speechEndMs": 2991.9583333333335,
+          "sceneEndMs": 3833.3333333333335,
+          "id": "p01s1",
+          "artSha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
+          "clipSha256": "c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3",
+          "correlation": 0.9997
+        },
+        {
+          "n": 2,
+          "text": "I see the moon.",
+          "sceneStartMs": 3833.3333333333335,
+          "speechStartMs": 4800,
+          "speechEndMs": 6821.5,
+          "sceneEndMs": 7666.666666666667,
+          "id": "p02s1",
+          "artSha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
+          "clipSha256": "3b57f8001595c289be827d79df2efde52f14ac2c4e697f069cceca8354d93a99",
+          "correlation": 0.9999
+        },
+        {
+          "n": 3,
+          "text": "I see a star.",
+          "sceneStartMs": 7666.666666666667,
+          "speechStartMs": 8633.333333333332,
+          "speechEndMs": 10706.625,
+          "sceneEndMs": 11533.333333333334,
+          "id": "p03s1",
+          "artSha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
+          "clipSha256": "305aa101f28537900abdd38c2f5b568487a7e15c3fccb40ab6805f0051103756",
+          "correlation": 0.9996
+        },
+        {
+          "n": 4,
+          "text": "I see blue rain.",
+          "sceneStartMs": 11533.333333333334,
+          "speechStartMs": 12500,
+          "speechEndMs": 14705.708333333334,
+          "sceneEndMs": 15533.333333333334,
+          "id": "p04s1",
+          "artSha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
+          "clipSha256": "004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e",
+          "correlation": 0.9998
+        },
+        {
+          "n": 5,
+          "text": "Here is my red cup.",
+          "sceneStartMs": 15533.333333333334,
+          "speechStartMs": 16500,
+          "speechEndMs": 18794.5,
+          "sceneEndMs": 19633.333333333332,
+          "id": "p05s1",
+          "artSha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
+          "clipSha256": "e92142d6a6b18daa633be775684aaacaea4eea16339b23ac3e8bb57f9f131402",
+          "correlation": 0.9999
+        },
+        {
+          "n": 6,
+          "text": "Here is my book.",
+          "sceneStartMs": 19633.333333333332,
+          "speechStartMs": 20600,
+          "speechEndMs": 22255.666666666668,
+          "sceneEndMs": 23100,
+          "id": "p06s1",
+          "artSha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
+          "clipSha256": "ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af",
+          "correlation": 0.9999
+        },
+        {
+          "n": 7,
+          "text": "Is it the moon?",
+          "sceneStartMs": 23100,
+          "speechStartMs": 24066.666666666668,
+          "speechEndMs": 25592.833333333336,
+          "sceneEndMs": 26433.333333333332,
+          "id": "p07s1",
+          "artSha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
+          "clipSha256": "726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925",
+          "correlation": 0.9999
+        },
+        {
+          "n": 8,
+          "text": "It is my egg!",
+          "sceneStartMs": 26433.333333333332,
+          "speechStartMs": 27400,
+          "speechEndMs": 29230,
+          "sceneEndMs": 30000,
+          "id": "p08s1",
+          "artSha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
+          "clipSha256": "cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6",
+          "correlation": 0.9997
+        }
+      ],
+      "questionPages": [
+        5,
+        6,
+        8
+      ],
+      "r14": {
+        "model": [
+          "gemini-3.6-flash"
+        ],
+        "clipsSha": "0fac8684a92c49bae512ecd9cb16bcac97078a1c62ffa817f93000bbccf94685",
+        "heard": 8
+      },
+      "audioMatch": true,
+      "videoReview": "NEW_FLOOR_PENDING",
+      "publicRights": "unconfirmed",
+      "approved": false
+    }
+  ],
+  "approvedFiles": []
+}

@@ -77,7 +77,9 @@ test('skip and finish carry only listening time and prior exposure', () => {
       assert.deepEqual(leave(movie, s, dest), {
         destination: dest,
         book_id: base.t.book_id,
-        listened: Math.min(s, 30),
+        listened: s === 31 ? 17 : s === 2 ? 1 : 0,
+        watchedFull: s === 31,
+        presentationSeconds: Math.min(s, 30),
         practiceOnly: s > 0,
       })
 })
@@ -127,6 +129,8 @@ for (const [label, mutate] of Object.entries({
         destination,
         book_id: base.t.book_id,
         listened: 0,
+        watchedFull: false,
+        presentationSeconds: 2,
         practiceOnly: true,
       })
     }
@@ -139,4 +143,30 @@ test('missing book or policy, stale book clip and malformed exit', () => {
   current.sentences[1].clear.sha256 = '0'.repeat(64)
   assert.equal(offer(movie, current, day), 'book')
   assert.equal(leave(null, undefined, 'unknown').destination, 'book')
+})
+
+test('board 29: 60 total, 54 after numbers, reuse requests counted independently', () => {
+  const counts = Object.keys(requests).map(
+    (u) =>
+      JSON.parse(readFileSync(new URL('./' + u + '.time.json', import.meta.url))).timeline.length
+  )
+  assert.deepEqual(counts.sort(), [6, 6, 6, 6, 7, 7, 7, 7, 8])
+  assert.equal(counts.reduce((n, x) => n + x, 0) - movie.timeline.length, 54)
+  assert.equal(Object.values(requests).flatMap(Object.values).length, 19)
+})
+test('board 29: skip silence and repeated ranges independently of wall time', () => {
+  const playedMs = [
+    [23000, 24500],
+    [0, 2000],
+    [0, 2000],
+    [0, 2000],
+  ]
+  const result = leave(movie, { playedMs, displayedMs: 7500, reachedEnd: false }, 'home')
+  assert.equal(result.listened, 1)
+  assert.equal(result.presentationSeconds, 7.5)
+  assert.equal(result.watchedFull, false)
+  assert.equal(result.destination, 'home')
+  assert.equal(leave(movie, { playedMs: [], displayedMs: 5000, audioFailed: true }).listened, 0)
+  assert.equal(leave(movie, 0.5).listened, 0)
+  assert.equal(leave(movie, 30).listened, 17)
 })

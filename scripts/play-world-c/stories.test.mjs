@@ -69,7 +69,9 @@ for (const unit of Object.keys(requests))
       assert.deepEqual(leave(movie, 1, dest, e.t), {
         destination: dest,
         book_id: e.t.book_id,
-        listened: 1,
+        listened: 0,
+        watchedFull: false,
+        presentationSeconds: 1,
         practiceOnly: true,
       })
   })

@@ -1,4 +1,9 @@
 // scripts/play-world-c/reading.mjs
+import { require as loadTS } from 'tsx/cjs/api'
+const { finishStory } = loadTS(
+  '../../apps/web/src/components/kids/papercut/motion/story-theatre/playback.ts',
+  import.meta.url
+)
 import { createHash } from 'node:crypto'
 import { isDeepStrictEqual } from 'node:util'
 import { readFileSync } from 'node:fs'
@@ -73,16 +78,39 @@ export function offer(movie, book, day) {
   return day.reduced ? 'still-pages' : 'movie'
 }
 
-export function leave(movie, seconds, destination = 'book', book = movie) {
+// A number is a continuous prefix in seconds. Seeking callers pass Playback.
+export function leave(movie, progress, destination = 'book', book = movie) {
   const ref = checked(movie, book)
-  const listened =
-    ref && Number.isFinite(seconds)
-      ? Math.max(0, Math.min(seconds, ref.timeline.at(-1).sceneEnd))
-      : 0
+  const story = ref
+    ? {
+        durationMs: ref.timeline.at(-1).sceneEnd * 1000,
+        sentences: ref.timeline.map((s) => ({
+          speechStartMs: s.start * 1000,
+          speechEndMs: s.end * 1000,
+        })),
+      }
+    : null
+  const prefix = Number.isFinite(progress)
+    ? Math.min(story?.durationMs ?? Infinity, Math.max(0, progress * 1000))
+    : 0
+  const playback =
+    progress && typeof progress === 'object'
+      ? progress
+      : {
+          displayedMs: prefix,
+          playedMs: prefix ? [[0, prefix]] : [],
+          reachedEnd: !!story && prefix === story.durationMs,
+        }
+  const { listenedSeconds, watchedFull, presentationSeconds, practiceOnly } = finishStory(
+    story,
+    playback
+  )
   return {
     destination: destination === 'home' ? 'home' : 'book',
     book_id: edition(book)?.book_id ?? null,
-    listened,
-    practiceOnly: !Number.isFinite(seconds) || seconds > 0,
+    listened: listenedSeconds,
+    watchedFull,
+    presentationSeconds,
+    practiceOnly,
   }
 }

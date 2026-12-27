@@ -17,7 +17,7 @@
 | body-friends | 25a9c84a | 41a90264 | 2 | 7 | 1, 3, 4, 5, 6 |
 
 - 어드민 44261b194의 r23/isl1-story-motion 시간표와 rows, swap-plan, audit-records 및 C 922441f61의 원화 manifest·WebP를 대조했다. 개발 DB에서 읽은 책·꾸러미 UUID·revision·elements_sha256과 narration_v2 문장 ID·쪽·원문·음원 SHA·길이·파일명을 묶어 고정했다. 재실행은 당시 스냅샷 기준이다. 판본 변경 시 새 대조가 필요하다.
-- node scripts/play-world-c/audit.mjs 실행 결과 61쪽 원화 pass와 파일 SHA, 61개 clear 클립 GET 및 SHA 일치. 발행 표시가 달라진 6권은 release 전후 해시를 각각 재계산했다. R14 실제 응답 gemini-3.6-flash, 전수 청취·뜻 변경 0, clips_sha 일치. 원화 ai_review와 녹음 기록은 사람 검수가 아니다.
+- node scripts/play-world-c/audit.mjs 실행 결과 60쪽 원화 pass와 파일 SHA, 60개 clear 클립 GET 및 SHA 일치. 발행 표시가 달라진 6권은 release 전후 해시를 각각 재계산했다. R14 실제 응답 gemini-3.6-flash, 전수 청취·뜻 변경 0, clips_sha 일치. 원화 ai_review와 녹음 기록은 사람 검수가 아니다.
 
 ### One, Two, Three · numbers · 선택 시청 검토판 3
 
@@ -53,5 +53,29 @@
 | body-friends | 1 | 눈·귀·입, 마지막 손과 발 순서 | 4·6·3 | 6d819ef3db0d43ce8f365ad603f690fd36b6e39431441b20a13ab94b45c7d02f |
 
 - 핍은 기존 cutout/pip/rig.json 관절을 쪽 자세에 맞췄다. 원화에 있는 자세 안에서 움직이며 전신 달리기 주기나 새 사건을 추가하지 않았다. breakfast·hands-help·colors의 종이 명암이 밝게 날아가던 부분을 2판에서 낮췄다. 다른 제목 재제작도 전체 빌드와 겹치지 않게 node scripts/play-world-c/produce.mjs animals review-v3처럼 새 경로만 사용한다.
-- 9편 모두 ffprobe 1152×768, 900프레임, 영상·음성 각 30초, 출력 시간표와 저장소 시간표 일치. 신규 8편 55문장 원음 바이트와 시간별 PCM 대조, 복호 후 최소 상관 0.99907 이상. 모든 쪽 강조 시점 표본 확인. node --test scripts/play-world-c/*.test.mjs 36개 통과, 변경 JS 범위 ESLint(no-undef·no-unused-vars) 및 git diff --check 통과.
+- 9편 모두 ffprobe 1152×768, 900프레임, 영상·음성 각 30초, 출력 시간표와 저장소 시간표 일치. 신규 8편 54문장 원음 바이트와 시간별 PCM 대조, 복호 후 최소 상관 0.99907 이상. 모든 쪽 강조 시점 표본 확인. node --test scripts/play-world-c/*.test.mjs 36개 통과, 변경 JS 범위 ESLint(no-undef·no-unused-vars) 및 git diff --check 통과.
 - A는 독립 확인 예정이면 생략하고 이미 노출된 같은 내용은 연습으로만 넘긴다. 첫 독서 도중 진입·자동 반복 금지, 하루 총 연출 25% 이내, 거절·오류 때 책 유지. 줄인 동작은 시간표에 맞춘 정지 원화다. 실제 앱에서 이 조건을 연결한 결과·수업 일차·실기기·실측 M5·아이 이해·영상 독립 판정 및 전달 승인은 미확인이다. 앱 등록·발행·DB 및 Storage 쓰기·main 통합·push 없음. C 전용 커밋에 도구와 시간표, 기록만 포함한다.
+
+## 2026-12-27 · 게시판 29번 답 · 오늘의 책 연결 및 공급 검토
+
+### 정정과 듣기
+
+01ceb7ca2의 영상·시간표를 그대로 보존했다. 기존 61·55는 권별 검증 뒤 기록에 합계를 1 크게 적은 오류다. 당시 시험은 각 권의 길이와 19개 재사용 요청만 검사했다. 어느 한 권을 중복 계수했다는 근거는 없다. 6문장 4권(numbers·hands-help·feet-go·my-room), 7문장 4권(animals·breakfast·colors·body-friends), 8문장 1권(sky-things)의 합계는 60, numbers를 빼면 54다. 위 과거 기록의 합계도 바로잡았다. 회귀 시험은 이 분포와 권수·문장 합·재사용 19건을 따로 검사한다.
+
+- scripts/play-world-c/reading.mjs의 숫자 인자는 처음부터 끊김 없이 본 초다. 탐색·재청취는 Playback으로 넘긴다. 앱 코드는 apps/web/src/components/kids/papercut/motion/story-theatre/playback.ts다. Node 도구를 클라이언트에서 가져오지 않는다.
+- finishStory는 기존 watchResult를 호출한다. playedMs에는 실제 들린 매체 구간만 넣는다. 발화 교집합을 합친 뒤 내림한다. 실패 전 확인한 구간만 유지하고 실패 뒤 무음은 제외한다. displayedMs는 정지를 제외하고 무음·반복을 포함한 누적 연출 시간이다. numbers 전체 발화 17.712875초 → 듣기 17초, M5 30초. 시간만으로 노출 여부를 알 수 없으면 실제 그림을 본 경우 exposed를 true로 준다. 실제 노출 후 shownToday·practiceOnly를 유지하고 같은 자료의 첫 응답을 독립 근거로 쓰지 않는다. 제안·거절만으로 사용 처리하지 않는다. 독서·별·계단·숙달 기록 경로 없음.
+
+### 앱 §32와 어드민 §31
+
+- 검토 자료는 같은 디렉터리 intake.json이다. A 검토 목록 f71b02bc…를 읽고 개발 DB의 15권 책·꾸러미·판·내용 SHA·상태·낭독 문장·그림 SHA·실제 질문 정답 쪽을 읽기 전용으로 대조했다. scripts/play-world-c/dev-editions.json은 그 시점의 지문이다. node scripts/play-world-c/supply.mjs는 고정본을 다시 대조한다. 배포 직전에는 어드민이 최신 DB를 재확인해야 한다. 원본 위치 source, 후보 object, 바이트·SHA, 문장별 밀리초, 음원·원화, 중복 질문 쪽, R14·권리·판정을 분리했다.
+- 15편 71,669,324바이트, 그중 C 9편 36,602,355바이트. 영상명·대상 키·영상 SHA·책·꾸러미 중복 0. 기존 6편 37문장과 C 9편 60문장은 별도다. 97장면 중 확인 가능한 95개 clear WAV를 실제 GET·해시 대조하고 MP4 복호 음성과 비교했다. 밀리초 반올림 오차 ±2ms 내 표본 상관 최저 0.9991. 이는 음성 정렬 확인이며 독립 영상 판정이 아니다.
+- R14·개발판 대조 14편은 move-together, big-small, dress-up, warm-cold, feelings와 위 C 9편이다. my-family(f36fe08b r2)는 release 없음, R14 기록 없음, 현재 narration_v2 4·5쪽 clear 없음. 영상에 든 소리만으로 누락을 채우지 않았다. §31에서 같은 판본의 검증 근거를 확인할 때까지 제외한다. 기존 19문장의 재요청은 없다.
+- **승인 최종본 0편**. 15편 모두 영상 독립 판정 NEW_FLOOR_PENDING, 공개 권리 미확인. approvedFiles는 비어 있다. intake는 업로드 명령이나 승인 근거로 쓸 수 없다. 앱이 승인과 GET SHA를 확인한 뒤 해당 판본에만 AcceptedFile을 별도 공급한다. 동일 키 재업로드·덮어쓰기 없음. C의 DB·Storage 쓰기, 앱 등록, main 통합, push 없음.
+- 앱 진입은 현재 책과 selectStory의 판본·내용 SHA, 영상 SHA·크기·키, 공개 권리·독립 판정·GET, 명시 선택, 독립 확인 없음, 첫 읽기 전, 하루 미시청과 연출 합계 25% 이내가 모두 맞는 경우다. null이면 바로 책이다. movie는 반환된 story 한 편만 PlayWatchStory의 stories에 넣고 base는 v1까지 준다. still-pages는 같은 원화와 검증 낭독만 사용한다. 문장 시간표와 장면이 없으면 책으로 돌아간다. 실제 앱에서 재생 구간과 누적 화면 시간은 종료 전에 따로 수집해야 한다. 기존 onEnd의 두 값만으로는 M5를 알 수 없다. 실패·건너뛰기 시 책/홈을 유지한다.
+
+### 화면·표현 및 검증
+
+- R41 첨부 기준 e38ca7b0…의 SHA와 화면을 확인했다. 실제 MP4 97장면의 발화 중 프레임을 보고 말과 생쥐의 확대, 가족 수 세기, 머리카락, 컵 등장 장면은 시작·발화 끝·장면 끝도 확인했다. 접지·가림·재료·화면 전환을 표본에서 살폈다. 새 결함이 확인되지 않아 영상 재제작 없음. 앞 판정을 R41 통과로 올리지 않는다.
+- ShadowTheatre.tsx는 오늘의 책을 다 읽은 뒤 같은 책에서 순서가 검증되는 세 그림으로만 연다. 5는 차례 놓기와 놓은 차례 공연, 6·열린 바다는 그림을 움직이며 말하고 선택한 경우에만 기존 검증 첫머리 듣기, 이후 그림과 질문에 답한다. 6 후반 여부는 앱 교육과정의 lateIslandSix로 받고 열린 바다와 함께 직접 입력한다. 앞 구간은 기존 retellWriteFrame의 섞은 조각을 쓴다. 쓰기 재료나 질문이 없으면 억지로 만들지 않는다. 장면에 연결된 허용 문장만 다시 공연하며 다른 글도 수정 없이 화면 책갈피에 둔다. 글은 종료 시 사라지고 녹음·채점·서버 전송 없음. assisted는 도움·재시도·선행 노출·조각 사용 구분용이며 말하기 성공 판정이 아니다.
+- Node 38개, Vitest 6파일 93개 통과. watch-handoff.test.tsx는 가상 수용 자료와 기존 PlayWatchStory에서 정상·거절·실패·탈출·재진입을 시험한다. 범위 TypeScript, ESLint, 스타일 스캔, 공급 검증 통과. node scripts/play-world-c/theatre-screen.mjs는 가로 1180×820·1024×768에서 실제 Chrome 격리 컴포넌트로 5단계·64px 버튼·Tab·터치·종료를 검사했다. 작은 화면은 줄인 동작이다. 장면 그림은 기존 원화를 사용한 시험용 구성으로 실제 섬 6 책 배정과 다르다.
+- 앱 실제 연결·실계정·실제 기기·일일 M5 실측·학습 효과·영상 공개 권리·제작과 독립된 R41 판정은 미확인이다. §32가 앱 수용과 로컬 통합을 담당한다. C의 도구·자료·전용 컴포넌트·시험과 이 기록만 같은 커밋에 담는다.
