@@ -16,6 +16,8 @@ def walk(x):
         for v in x: walk(v)
 walk(b)
 words=[l.split('|')[0] for l in open('r58-scenes.txt',encoding='utf8') if '|' in l]+['know']
+SKIP={'believe','money'}  # 두 번째 탈락(다른 모델 판정) — PLAY_LATER
+words=[w for w in words if w not in SKIP]
 out=[];dst=ROOT+'apps/web/public/kids/media/phonics-island/reviewed-r58';os.makedirs(dst,exist_ok=True)
 for w in words:
     src=ROOT+f'apps/web/public/kids/papercut/phonics-island/pics/{w}.webp'
