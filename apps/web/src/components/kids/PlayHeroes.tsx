@@ -38,10 +38,16 @@ function hand(store: HeroStore, growth: Growth, done: readonly string[]): void {
   setGrowth({ islandsDone: growth.islandsDone, levelsDone: growth.levelsDone, picks: store.picks, ...(store.me ? { me: store.me } : {}) })
   setCraft(store.say ?? '', { words: doneWords(new Set(done), CURRICULUM_UNITS), friends: friendWords(growth.islandsDone), pictureOf: heroPictureOf })
 }
+/** 57차: 자란 만큼(무리)을 셀 유닛 — 마친 유닛 + 지금 유닛 앞의 유닛. 레벨을 골라 섬 4 에 바로 선 아이도 코스 화면(heroesAtCourse)과 같은 무리가 된다.
+ *  지은 말의 낱말(doneWords)은 실제로 마친 유닛만 쓴다 */
+export function placedDone(done: readonly string[], currentUnitId?: string | null): string[] {
+  const at = currentUnitId ? CURRICULUM_UNITS.findIndex(u => u.id === currentUnitId) : -1
+  return at < 0 ? [...done] : [...new Set([...CURRICULUM_UNITS.slice(0, at).map(u => u.id), ...done])]
+}
 /** 앱을 열 때(홈). 아이가 없으면(로그아웃 · 미리보기) 둘 다 0 */
-export function heroesAtOpen(child: string | null, done: readonly string[] | null, band: AgeBand | null = null): { store: HeroStore; growth: Growth } {
+export function heroesAtOpen(child: string | null, done: readonly string[] | null, band: AgeBand | null = null, currentUnitId?: string | null): { store: HeroStore; growth: Growth } {
   if (!child || !done) { session = null; hand(EMPTY_HEROES, ZERO, []); return { store: EMPTY_HEROES, growth: ZERO } }
-  const store = readHeroes(deviceMemory(), child), growth = growthOf(new Set(done), CURRICULUM_UNITS)
+  const store = readHeroes(deviceMemory(), child), growth = growthOf(new Set(placedDone(done, currentUnitId)), CURRICULUM_UNITS)
   session = { child, done, band }; hand(store, growth, done); return { store, growth }
 }
 /** 코스 화면을 홈을 거치지 않고 연 때 — 같은 아이의 값이 이미 있으면 그대로 */
@@ -61,11 +67,11 @@ export function heroesAtUnitEnd(child: string, unitId: string | null | undefined
 }
 
 /** 홈: 열 때 값을 넘기고, 처음 · 이미 지난 무리의 만남을 한 번 띄운다 */
-export function useHomeHeroes(child: string | null, done: readonly string[] | undefined, schoolGrade?: number | null) {
-  const band = ageBandOf(schoolGrade), key = done?.join(','), [store, setStore] = useState<HeroStore>(EMPTY_HEROES), [growth, setLocal] = useState<Growth>(ZERO), [meet, setMeet] = useState<Group | null>(null)
+export function useHomeHeroes(child: string | null, done: readonly string[] | undefined, schoolGrade?: number | null, currentUnitId?: string | null) {
+  const band = ageBandOf(schoolGrade), key = `${done?.join(',')}|${currentUnitId ?? ''}`, [store, setStore] = useState<HeroStore>(EMPTY_HEROES), [growth, setLocal] = useState<Growth>(ZERO), [meet, setMeet] = useState<Group | null>(null)
   const now = useRef(store); now.current = store
   useEffect(() => {
-    const opened = heroesAtOpen(child, done ?? null, band); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? meetOnOpen(opened.growth.islandsDone, opened.store) : null)
+    const opened = heroesAtOpen(child, done ?? null, band, currentUnitId); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? meetOnOpen(opened.growth.islandsDone, opened.store) : null)
   }, [child, key, band]) // eslint-disable-line react-hooks/exhaustive-deps -- done 은 key 로 본다
   useEffect(() => watchGrowth(() => setLocal(growthNow())), [])
   const save = useCallback((change: Partial<HeroStore>) => {

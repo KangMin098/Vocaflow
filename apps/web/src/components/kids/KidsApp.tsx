@@ -198,7 +198,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     if (score.passed) markDecodePass(decodeChild)
   }
   // 레벨마다 다른 주인공(§13 · 게시판 §78): 마친 유닛에서 단계를 셈해 장면에 넘기고, 고른 아이 · 「나」 · 지은 말은 이 기기에만 둔다
-  const heroes = useHomeHeroes(expansion?.childId ?? null, expansion?.completedUnitIds, expansion?.schoolGrade)
+  const heroes = useHomeHeroes(expansion?.childId ?? null, expansion?.completedUnitIds, expansion?.schoolGrade, expansion?.currentUnitId)
   const heroDone = expansion?.completedUnitIds.join(',')
   const heroWords = useMemo(() => doneWords(new Set(heroDone ? heroDone.split(',') : []), CURRICULUM_UNITS), [heroDone])
   const heroAudio = useMemo(() => { const clips = new Map<string, string>(); for (const w of [...(expansion?.words ?? []), ...(course?.activities.flatMap(activity => activityWords(activity)) ?? [])]) if (w.audio && !clips.has(w.word.toLowerCase())) clips.set(w.word.toLowerCase(), w.audio); return (word: string) => clips.get(word.toLowerCase()) }, [course, expansion?.words])
