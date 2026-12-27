@@ -14,3 +14,4 @@
 - **2026-12-27 19:40 D3 맡은 것(게시판 대신 여기)**: 섬 3 낱말 그림 남은 133(`words-isl3b`) · 섬 2 큰 판 29(`words-isl2-large`) · 섬 6 차례 놓기 장면 360(`scenes-isl6`, D1 의 낱말 그림 106 위에 합성 — D1 은 장면을 하지 않는다고 확인) · 섬 6 낱말 그림 5(engine furniture pattern press valley, `words-isl6b` — D1 의 106 에 빠져 있었다). Codex 사용량 60% 중단 조건은 사용자가 없앴다(19:30).
 - 섬 6 장면: 338/360 합성·커밋. 나머지 22 는 위 다섯 낱말 그림이 나오면 `python compose.py` 한 번.
 - 섬 6 낱말판 `words-NN.webp` 7장은 앱 목록 차례(STORY_ISLAND_ART_ORDER)가 있어야 맞게 짠다 — 아직 안 했다.
+- **섬 2 큰 그림 29(`words-isl2-large`, 2026-12-27)**: 29장 그림 33분(한 장 약 68초). 자동 검사 28/29 통과(`train` 만 원본 1774×887 — 짧은 변 1024 미만, 정사각으로 한 번 다시 그린다). 다른 모델(gpt-6-luna, ai_review) 29/29 통과. 1024² 투명 webp 는 `pics/`, 원본 raw 는 커밋에 넣지 않았다. 재현: `gen.mjs` → `post.py` → `judge.mjs`.
