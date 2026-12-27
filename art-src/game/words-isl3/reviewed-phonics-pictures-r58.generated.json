@@ -1218,5 +1218,25 @@
       "columns": 1,
       "rows": 1
     }
+  },
+  {
+    "word": "know",
+    "meanings": [
+      "알다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-12.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/reviewed-r58/know.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    }
   }
 ]
