@@ -2,18 +2,12 @@
 /* Preserve the authored Pixi camera, landing points and touch rectangles. */
 @media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
   .gb-root[data-phase] { isolation: isolate; }
-  .gb-root[data-phase]::before,
   .gb-root[data-phase]::after {
     content: '';
     position: absolute;
     inset: 0;
     pointer-events: none;
     z-index: 1;
-  }
-  .gb-root[data-phase]::before {
-    background: url('/kids/papercut/map-cloud-a.webp') 21% 10% / 14% auto no-repeat,
-      url('/kids/papercut/map-cloud-b.webp') 92% 3% / 11% auto no-repeat;
-    filter: drop-shadow(1px 6px 3px #23537633);
   }
   .gb-root[data-phase]::after {
     background: url('/kids/papercut/prop-flower.webp') 1% 101% / 7% auto no-repeat,

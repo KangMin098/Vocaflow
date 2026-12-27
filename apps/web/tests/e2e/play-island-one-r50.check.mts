@@ -7,12 +7,12 @@ const web = path.resolve(import.meta.dirname, '../..'), root = path.resolve(web,
 const { chromium } = req('@playwright/test'), { build } = req(req.resolve('esbuild', { paths: [path.join(root, 'node_modules/.pnpm/node_modules')] }))
 // Compile the owner's actual components in memory. No change to their worktree or bundle.
 const owner = path.resolve(root,'../Vocaflow-play-world/apps/web')
-const change = JSON.parse(readFileSync(path.join(root,'art-src/game/quality-r53/gate.json'),'utf8'))
 const response = JSON.parse(readFileSync(path.join(root,'art-src/game/quality-r53/response.json'),'utf8'))
 const gate = {name:'gate-contact',setup(b:any){
   b.onLoad({filter:/(gate-scene[.]ts|GateBridge[.]tsx|CraneOrder[.]tsx)$/},({path:file}:{path:string})=>{
     let contents=readFileSync(file,'utf8').replaceAll('\r\n','\n')
-    const patch=response[path.basename(file)]||change
+    if (path.basename(file)==='gate-scene.ts') return {contents:readFileSync(path.join(web,'src/components/kids/papercut/motion/castle/gate-scene.ts'),'utf8'),loader:'ts'}
+    const patch=response[path.basename(file)]
     for (const [before,after] of patch.edits) {
       if(contents.split(before).length!==2)throw Error('Review changed gate source')
       contents=contents.replace(before,after)
@@ -73,7 +73,7 @@ try {
       if(url.pathname==='/test.js')return route.fulfill({contentType:'text/javascript',body:js})
       // The receiving owner does not yet have the graphics branch's CSS dependencies.
       const local=path.resolve(web,'public','.'+url.pathname)
-      const file=url.pathname.startsWith('/kids/papercut/')&&css.includes(url.pathname)&&existsSync(local)
+      const file=url.pathname.startsWith('/kids/papercut/')&&(css.includes(url.pathname)||url.pathname.startsWith('/kids/papercut/quality-r56/'))&&existsSync(local)
         ? local : path.resolve(owner,'public','.'+url.pathname)
       if(/^\/(kids|audio\/play-sfx)\//.test(url.pathname)&&existsSync(file))return route.fulfill({path:file})
       missing.push(url.pathname);return route.fulfill({status:404})

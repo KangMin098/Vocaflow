@@ -50,23 +50,44 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const tw = new Tweens(reduced)
-  const kit = makeKit(PIXI, cutFrames(PIXI, tex(A.atlas)), tw)
+  let frames = cutFrames(PIXI, tex(A.atlas))
+  let landscape = tex(A.bg)
+  let water = A.waves.map(tex)
+  // Keep the original stage if the optional material set is not cached or is incomplete.
+  try {
+    const [valley, body, lid, stone, ...river] = await Promise.all([
+      'valley', 'body', 'lid', 'masonry', 'river-1', 'river-2', 'river-3',
+    ].map(name =>
+      PIXI.Assets.load<Texture>('/kids/papercut/quality-r56/' + name + '.webp')))
+    if (stone.width === tex(A.atlas).width && stone.height === tex(A.atlas).height &&
+        river.every((layer, i) => layer.width === 512 && layer.height === (i === 2 ? 312 : 90)) &&
+        valley.width === 1500 && valley.height === 900 &&
+        body.width === frames.boxBody.width && body.height === frames.boxBody.height &&
+        lid.width === frames.boxLid.width && lid.height === frames.boxLid.height) {
+      frames = cutFrames(PIXI, stone)
+      water = river
+      landscape = valley
+      frames.boxBody = body
+      frames.boxLid = lid
+    }
+  } catch { /* The base scene is already loaded. */ }
+  const kit = makeKit(PIXI, frames, tw)
   const rnd = seeded(11)
 
   // ── 바탕(화면을 채움) · 장면(네모 맞춤) ──
-  const bg = new PIXI.Sprite(tex(A.bg)); bg.anchor.set(0.5, 0.62)
+  const bg = new PIXI.Sprite(landscape); bg.anchor.set(0.5, 0.62)
   const world = new PIXI.Container()
   root.addChild(bg, world)
   const back = new PIXI.Container(), banks = new PIXI.Container(), props = new PIXI.Container(), actors = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
   world.addChild(back, banks, props, actors, front, fx)
 
-  const waves: TilingSprite[] = A.waves.map((u, i) => {
-    const t = new PIXI.TilingSprite({ texture: tex(u), width: 3600, height: 87 }); t.tilePosition.y = -1.5
+  const waves: TilingSprite[] = water.map((texture, i) => {
+    const t = new PIXI.TilingSprite({ texture, width: 3600, height: texture.height - 3 }); t.tilePosition.y = -1.5
     t.position.set(-1160, 648 + i * 44)
     ;(i === 0 ? back : front).addChild(t)
     return t
   })
-  front.addChild(new PIXI.Graphics().rect(-1160, 812, 3600, 1600).fill(0x358dbb)) // 물 아래(세로로 긴 화면)
+  front.addChild(new PIXI.Graphics().rect(-1160, 722 + water[2].height, 3600, 1600).fill(landscape === tex(A.bg) ? 0x358dbb : 0x176779)) // 물 아래(세로로 긴 화면)
   for (const i of [0, 1, 2]) { const p = kit.sprite('pier', 0.5, 0); p.position.set(PLANK_X(i) + 33.75, GROUND + 22); banks.addChild(p) }
   const bankL = kit.sprite('bankL', 1, 0), bankR = kit.sprite('bankR', 0, 0)
   bankL.position.set(534, GROUND); bankR.position.set(776, GROUND)
@@ -76,6 +97,8 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
   castle.view.position.set(DOOR.x, GROUND + 6)
   const lanterns = [makeLantern(kit), makeLantern(kit)]
   lanterns[0].view.position.set(500, GROUND + 6); lanterns[1].view.position.set(812, GROUND + 6)
+  props.addChild(new PIXI.Graphics()
+    .ellipse(DOOR.x + 7, GROUND + 4, 187, 11).fill({ color: 0x352309, alpha: 0.24 }))
   props.addChild(castle.view, lanterns[0].view, lanterns[1].view)
 
   const planks: Sprite[] = [0, 1, 2, 3].map(n => { const p = kit.sprite('plank', 0.43, 0); p.position.set(PLANK_X(n), GROUND); p.scale.set(p.scale.x * 0.89, p.scale.y); p.visible = false; props.addChild(p); return p })
@@ -146,7 +169,11 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
     view.position.set(x, y)
     if (say === 'up') { const l = kit.sprite('ledge', 0.5, 160 / 214); l.scale.set(l.scale.x * 0.84); view.addChild(l) }
     glow.y = -box.height / 2
-    view.addChild(box.view)
+    const contact = new PIXI.Graphics()
+      .ellipse(5, -1, 65, 9).fill({ color: 0x47331f, alpha: 0.18 })
+      .ellipse(1, -2, 55, 5).fill({ color: 0x382011, alpha: 0.36 })
+    contact.scale.set(scale)
+    view.addChild(contact, box.view)
     // 누를 자리는 크기와 상관없이 같은 크기(작은 상자가 누르기 어렵지 않게)
     const mid = y - Math.max(box.height, 60) / 2
     return { view, glow, from: { x, y: y - 50 * scale }, stand: say === 'up' ? { x: x - 34, y } : say === 'down' ? { x: x - 96, y } : { x: x - 46 - 58 * scale, y: GROUND }, hit: { x: x - 76, y: mid - 76, w: 152, h: 152 }, open: box.open }
@@ -268,9 +295,9 @@ export async function buildGateScene(ctx: SceneContext, input: { assets: GateAss
       if (say !== 'sit') pip.set('stand')
       if (right) {
         const p = kit.sprite('plank', 0.43, 0.5)
-        p.position.set(o.from.x, o.from.y); fx.addChild(p)
+        p.position.set(o.from.x, o.from.y); actors.addChildAt(p, actors.getChildIndex(pip.view))
         const base = p.scale.x
-        await tw.run(0.32, k => { p.scale.set(base * (0.3 + 0.9 * k)); p.y = o.from.y - 74 * k }, EASE.back)
+        await tw.run(0.32, k => { p.scale.set(base * (0.3 + 0.9 * k)); p.x = o.from.x + 30 * k; p.y = o.from.y - 85 * k }, EASE.back)
         await hooks.reveal()
         const n = laid++, x0 = p.x, y0 = p.y, x1 = PLANK_X(n), y1 = GROUND + 19
         if (pip.body.texture === tex(A.pipSit)) pip.set('stand')
