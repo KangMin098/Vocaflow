@@ -236,6 +236,14 @@
 - **지킬 것:** `goal` 과 `contrast` 는 **들려준 문장에서 tests 의 말 하나만 바꾼** 장면이다(N1). 보기 자리는 판마다 섞는다(R16 · `choice-order.ts` 와 같은 씨앗 규칙). `tests` 에 없는 낱말은 들리는 말로만 적는다(N2 — 섬 4 초안의 `wordIslandMeasures` 와 같은 칸 `judge`·`tests`·`heard`).
 - **나오는 것:** §9 대로 `{ ask, picked, firstTry, heardFull, hinted }` → 지금 영수증으로 `activityId`=판 id·ask 차례, `firstCorrect`=firstTry, `assisted`=hinted. heardFull 은 지금 영수증에 칸이 없어 보내지 않는다(새 칸은 따로 승인).
 - **섬 4 에 넣을 자리(제안):** 가르치는 유닛 4일 1번째 · 되짚기 3일 1번째의 문장 그림 고르기 칸을 관계 말이 있는 유닛에서 틀 8 한 판으로 바꾸면 대조 판정이 유닛마다 1 → 3~5 가 되어 섬 5 로 밀리는 말이 없어진다. 초안 코드는 아직 이 칸을 문장 그림 고르기로 둔다 — 공장이 틀 8 을 내면 바꾼다.
+- **상태:** 열림(제안 · 공장 답 기다림)
+
+## 55. 콘텐츠 ← 섬 2 이야기 낭독 세 문장 (M2 · 46차 앱)
+
+- **왜:** 섬 2 이야기 30편 중 3편에 또렷한 낭독이 한 문장씩 없다(개발 DB 읽기 확인 34차 · 46차 그대로). 섬이 서는 조건이 「소리 빠짐 0」이다.
+- **할 것:** `i2-l06-u2` p03s1 · `i2-l09-u3` p09s2 · `i2-l10-u1` p07s1 낭독을 만들고 낭독 뜻 전수 판정(R14)을 거쳐 올린다.
+- **앱은 기다리지 않는다:** 코스 꾸러미 쪽 소리 · 그림 파일은 빠짐 0(걷기 시험). 이야기 세 문장은 빈 자리로 두고 섬 2 를 세운다.
+- **상태:** 열림
 - **상태:** 답함(12-26). 문자열 하나와 배열 모두 받는다. 목표·중복·빈 배열을 대조로 쓸 수 없다. 각 보기에서 같은 물건의 자리만 바꾼다. 성문 다리의 쌍은 그대로 둔다. 공장 가지 설계 §9에 반영한다.
 - **틀 8 견본** · 개발 화면 전용. 상자와 공을 그대로 두고 네 관계를 한 번씩 묻는다. 물음과 보기를 따로 섞는다. 녹음 전에는 영어 글로만 보여 주고 듣기 판정이나 저장은 하지 않는다. 섬 4 활동 교체는 보류한다.
 - **어드민 녹음 요청** · “Put the ball in the box.” / “Put the ball on the box.” / “Put the ball under the box.” / “Put the ball behind the box.” (4문장, 견본용. 낭독 대기열에 직접 넣지 않음.)
@@ -633,16 +641,6 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **상태:** 기다림
 - **답:**
 
-## 55. 콘텐츠 ← 섬 2 이야기 낭독 세 문장 (M2 · 46차 앱)
-
-- **왜:** 섬 2 이야기 30편 중 3편에 또렷한 낭독이 한 문장씩 없다(개발 DB 읽기 확인 34차 · 46차 그대로). 섬이 서는 조건이 「소리 빠짐 0」이다.
-- **할 것:** `i2-l06-u2` p03s1 · `i2-l09-u3` p09s2 · `i2-l10-u1` p07s1 낭독을 만들고 낭독 뜻 전수 판정(R14)을 거쳐 올린다.
-- **앱은 기다리지 않는다:** 코스 꾸러미 쪽 소리 · 그림 파일은 빠짐 0(걷기 시험). 이야기 세 문장은 빈 자리로 두고 섬 2 를 세운다.
-- **상태:** 열림
-- **상태:** 답함(12-26). 문자열 하나와 배열 모두 받는다. 목표·중복·빈 배열을 대조로 쓸 수 없다. 각 보기에서 같은 물건의 자리만 바꾼다. 성문 다리의 쌍은 그대로 둔다. 공장 가지 설계 §9에 반영한다.
-- **틀 8 견본** · 개발 화면 전용. 상자와 공을 그대로 두고 네 관계를 한 번씩 묻는다. 물음과 보기를 따로 섞는다. 녹음 전에는 영어 글로만 보여 주고 듣기 판정이나 저장은 하지 않는다. 섬 4 활동 교체는 보류한다.
-- **어드민 녹음 요청** · “Put the ball in the box.” / “Put the ball on the box.” / “Put the ball under the box.” / “Put the ball behind the box.” (4문장, 견본용. 낭독 대기열에 직접 넣지 않음.)
-
 ## 56. 콘텐츠 ← 섬 3 소리 735 (M3 · 49차 앱)
 
 - **왜:** 섬 3 꾸러미(`phonics-island-release@1` · 키 정렬 sha e1ff9f49…)의 소리 파일 735 개가 모두 없다. 화면은 파일이 다 있는 코스만 보이므로(load-course) 소리가 서야 아이가 섬 3 을 걷는다. 그림 70 은 디자인 가지 합침으로 모두 섰다.
@@ -693,7 +691,7 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **조건:** §60 과 같다(같은 인물 · 같은 자리 · 차례만 보임 · 글자 · 얼굴 없음).
 - **상태:** 열림
 
-## 61. 콘텐츠 · D1 · 구현 ← 놀이 녹음 23 과 섬 4 대조 장면 (D2 · 12-27)
+## 64. 콘텐츠 · D1 · 구현 ← 놀이 녹음 23 과 섬 4 대조 장면 (D2 · 12-27)
 
 - **시장 저울**(섬 4 · 7문장): “I want two pears.” “I want more pears.” “I want two strawberries.” “I want more strawberries.” “Eleven beans, please.” “Twelve beans, please.” “Thirteen beans, please.” → `/kids/media/word-island/games/market-{two-pears,more-pears,two-strawberries,more-strawberries,eleven,twelve,thirteen}.wav`
 - **우체국**(섬 5 · 16문장): “{Give|Show} the {letter|box} to {him|them}.” 여덟, “{Give|Show} {him|them} the {letter|box}.” 여덟 → `/kids/media/sentence-island/games/post-{give|show}-{letter|box}-to-{him|them}.wav`, `post-{give|show}-{him|them}-{letter|box}.wav`

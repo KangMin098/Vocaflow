@@ -43,6 +43,7 @@ for (const key of keys) {
     return route.fulfill({ status: 204 })
   })
   if (process.env.GAME) { const quiet = Buffer.concat([Buffer.from('524946462408000057415645666d74201000000001000100401f0000803e0000020010006461746100080000', 'hex'), Buffer.alloc(2048)]); await p.route(/\.(wav|mp3|m4a)(\?|$)/, r => r.fulfill({ status: 200, contentType: 'audio/wav', body: r.request().method() === 'HEAD' ? '' : quiet })) }
+  if (process.env.GAME) await p.route(/\/scenes\/.*\.webp/, r => r.fulfill({ status: 200, contentType: 'image/webp', path: 'apps/web/public/kids/media/word-island/contrast/dog-runs-back.webp' })) // stand-in: 아직 없는 장면 그림
   p.on('pageerror', e => errs.push(e.message.slice(0,160)))
   let idx = 0, tries = 0, done = false, stuck = ''; const T = Date.now()
   try {

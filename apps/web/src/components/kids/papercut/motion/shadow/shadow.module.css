@@ -6,7 +6,7 @@
 .stage[data-dark]::before { opacity: 1; }
 .stage button { cursor: pointer; touch-action: manipulation; }
 .stage button:focus-visible { outline: 4px solid #102c4a; outline-offset: 4px; }
-.listen { position: absolute; left: 26%; top: 4%; width: 48%; height: 13%; min-height: 48px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #8a4b1d; z-index: 2; }
+.stage .listen { position: absolute; left: 26%; top: 4%; width: 48%; height: 13%; min-height: 48px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: #8a4b1d; z-index: 2; }
 .listen svg { width: 5cqw; height: 5cqw; }
 .listen[data-busy] svg { animation: pulse .7s ease-in-out infinite alternate; }
 .screen { position: absolute; left: 17.5%; top: 21.5%; width: 65%; height: 33%; display: flex; gap: 2%; padding: 1.6%; box-sizing: border-box; border-radius: 1.6cqw; background: linear-gradient(#fffaf0, #fbeccb); border: .9cqw solid #a8642f; box-shadow: inset 0 0 0 .3cqw #e0a55e, 0 .8cqw 1.4cqw #4a240f66; z-index: 1; }
