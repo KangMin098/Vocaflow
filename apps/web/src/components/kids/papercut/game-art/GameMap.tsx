@@ -18,6 +18,8 @@ import { useTimelineSounds } from '../motion/cue-sounds'
 import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, type FlagPicture, type IslandNo } from '../art'
 import { reducedMotion, wobble } from '../PapercutRoot'
 import { gameAsset } from './context'
+import { heroPoseUrl, useLeadWho } from '../motion/cast/hero-pose'
+import type { Who } from '../motion/grow/cast'
 import { SEA7_ASPECT, SEA7_SLOTS } from './sea7-slots'
 import { WordToys, type WordToySpec } from './WordToys'
 import { wordArt } from './word-art'
@@ -129,6 +131,12 @@ export const DIVE_MS = DIVE_NORMAL_MS
 const PIP_SHEET = () => {
   const a = gameAsset('pip-sheet-walk')
   return a ? { url: a.src, cols: 4, rows: 4, walk: [0, 1, 2, 3, 4, 5, 6, 7], anchor: [0.5, 0.94] as const, fig: 0.865 } : undefined
+}
+/** 섬 지도 위를 걷는 「나」 — 핍이면 핍 그림(깜박임 · 걷기 시트까지), 다른 주인공이면 구운 자세 그림(깜박임 · 시트는 핍 것이라 뺀다) */
+export function mapLeadArt(who: Who): { idle: string; point?: string; blink?: string; walkA: string; walkB: string; sheet?: NonNullable<ReturnType<typeof PIP_SHEET>> } {
+  if (who !== 'pip') return { idle: heroPoseUrl(who, 'idle'), point: heroPoseUrl(who, 'point'), walkA: heroPoseUrl(who, 'walk-a'), walkB: heroPoseUrl(who, 'walk-b') }
+  const src = (key: string, fallback: string) => gameAsset(key)?.src ?? gameAsset(fallback)?.src ?? ''
+  return { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle'), sheet: PIP_SHEET() }
 }
 
 export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onBoat, onHome, onPoke, onOpenSea, listening = false, paused = false }: {
@@ -427,6 +435,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
   /** 장면 층 그리기 멈춤(숨겨 데우는 동안 · 당기는 동안). 멈춰도 첫 그림 한 장은 그려 텍스처를 올려 둔다. */
   paused?: boolean
 }) {
+  const who = useLeadWho()
   // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
   const lay = layout ?? (bgName === 'island1-path-map' ? ISLAND1_LAYOUT : null)
   const seenKey = lay?.stage === 'island3' ? `${SEEN_KEY}:island3` : SEEN_KEY
@@ -518,7 +527,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
       nodes: nodes.map(n => { const [x, y] = spot(n); return { id: n.id, x, y, state: n.state } }),
       // 자리 지름 = 길 폭의 1.2배(ROUND2 §2) — 잰 폭(그림 너비 %)을 화면 높이 % 로(그림 3:2)
       nodeSize: lay ? lay.nodePct * 1.5 : 7.2,
-      pip: { idle: src('pip-pose-idle', 'pip-pose-point'), point: gameAsset('pip-pose-point')?.src, blink: gameAsset('pip-eyes-closed')?.src, walkA: src('pip-pose-walk-a', 'pip-pose-walk-b'), walkB: src('pip-pose-walk-b', 'pip-pose-idle'), sheet: PIP_SHEET() },
+      pip: mapLeadArt(who),
       walk: (late ? walk.slice(-1) : walk).map(([x, y]) => ({ x, y })),
       listening: () => listeningRef.current,
       gates: lay ? lay.gates.map(([x, y]) => ({ x, y })) : undefined,
@@ -536,7 +545,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
     return handle
   // 자리 상태·길이 바뀌면 장면을 다시 짓는다
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [bg, late, nodes.map(n => `${n.id}:${n.state}`).join('|')])
+  }, [bg, late, who, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
     <GameStage bg={bg} className={`gm-island1${lay?.stage === 'island3' ? ' gm-island3' : ''}`} label={lay?.label ?? '소리 섬 길 그림'} canvas={canvas}>
       {stageOn && <PixiStage key={lay?.stage === 'island3' ? `${walkKey}:${nodes.map(n => n.state).join(',')}` : undefined} name={lay?.stage ?? 'island1'} build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}

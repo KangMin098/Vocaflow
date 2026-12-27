@@ -2,7 +2,8 @@
 // 27차 /dev/play-day: 섬 2 마침 화면의 책 표지가 비었다 — 섬 2 책 쪽 그림은 낱말 그림을 올리는 빈 무대(book-stage.webp)였다.
 // 낱말 그림을 올리는 쪽(wordArt)은 그 쪽 낱말의 종이 그림을 표지 후보로 쓰고, 그림이 없으면 건너뛴다.
 import { describe, expect, it } from 'vitest'
-import { bookPageCovers, parseCell, spriteCell } from '../PaperComplete'
+import { bookPageCovers, homeBookCover, parseCell, spriteCell } from '../PaperComplete'
+import { buildStoryIsland } from '@/lib/play-content/story-island.draft'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import { WORD_ART } from '../game-art/word-art.generated'
 import reviewed from '@/lib/play-content/reviewed-story-art.generated.json'
@@ -41,5 +42,23 @@ describe('bookPageCovers', () => {
     expect(covers.every(list => list.every(src => !src.includes('book-stage')))).toBe(true)
     // 실제로 낱말 그림 표지가 서는 책의 비율(빈 목록이면 덮인 책 그림)
     expect(covers.every(list => list.length > 0)).toBe(true)
+  })
+})
+
+// 게시판 §82: 섬 6 첫 유닛 1일의 홈 책이 백지였다 — 섬 6 낱말 그림은 모두 4×4 그림판 칸이라 「통째 그림만」 고르던 홈이 표지를 못 골랐다.
+describe('homeBookCover', () => {
+  const cell = spriteCell({ src: '/s.webp', x: 1, y: 2, columns: 4, rows: 4 } as never)
+  it('prefers a whole picture, else a sprite cell, else null', () => {
+    expect(homeBookCover([cell, '/whole.webp'])).toBe('/whole.webp')
+    expect(homeBookCover([cell])).toBe(cell)
+    expect(homeBookCover([])).toBeNull()
+  })
+  it('gives island 6 unit 1 day 1 a cover', () => {
+    const day1 = buildStoryIsland().courses.find(c => c.unitId === 'i6-l26-u1' && c.dayInUnit === 1)!
+    const book = day1.activities.find(a => a.kind === 'book')
+    expect(book).toBeTruthy()
+    const cover = homeBookCover(bookPageCovers((book as Extract<typeof book, { kind: 'book' }>)!.pages, s => s))
+    expect(cover).toBeTruthy()
+    expect(parseCell(cover!)).not.toBeNull()
   })
 })

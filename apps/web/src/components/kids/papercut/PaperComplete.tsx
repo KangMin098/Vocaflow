@@ -129,6 +129,11 @@ export function parseCell(src: string): { url: string; x: number; y: number; col
   return columns > 1 && rows > 1 && x < columns && y < rows ? { url: m[1], x, y, columns, rows } : null
 }
 
+/** 홈 「오늘의 책」 표지 하나 — 통째 그림을 먼저, 없으면 그림판 한 칸(섬 6 처럼 모든 쪽이 낱말 그림판이면 백지였다 · 게시판 §82). 없으면 null */
+export const homeBookCover = (covers: readonly string[]): string | null => covers.find(src => !parseCell(src)) ?? covers.find(src => !!parseCell(src)) ?? null
+/** 그림판 한 칸을 칸 크기 그대로 보이는 배경 자르기(표지 · 홈 책이 같이 쓴다) */
+export const cellStyle = (cell: NonNullable<ReturnType<typeof parseCell>>) => ({ width: '82%', aspectRatio: '1', backgroundImage: `url(${cell.url})`, backgroundSize: `${cell.columns * 100}% ${cell.rows * 100}%`, backgroundPosition: `${cell.x / (cell.columns - 1) * 100}% ${cell.y / (cell.rows - 1) * 100}%` })
+
 /** 가운데 책 표지 — 후보를 차례로 읽어 보고, 그림을 못 읽으면 다음 후보로. 다 없으면 null(덮인 책 그림). */
 export function coverCandidates(bookCover: string | null, fallbacks: readonly string[] = []): string[] {
   const all = [bookCover, ...fallbacks].filter((src): src is string => !!src && src.trim() !== '')
@@ -147,7 +152,7 @@ function Cover({ src, onFail, on }: { src: string; onFail: () => void; on?: bool
   const cell = parseCell(src)
   // 그림판 한 칸(섬 2 낱말 그림): 종이 바탕 가운데 정사각 칸으로 오려 보인다. 못 읽었는지는 숨긴 <img> 로 안다.
   if (cell) return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover" data-cover-cell="" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fbf4e4' }}>
-    <span aria-hidden="true" style={{ width: '82%', aspectRatio: '1', backgroundImage: `url(${cell.url})`, backgroundSize: `${cell.columns * 100}% ${cell.rows * 100}%`, backgroundPosition: `${cell.x / (cell.columns - 1) * 100}% ${cell.y / (cell.rows - 1) * 100}%` }} />
+    <span aria-hidden="true" style={cellStyle(cell)} />
     <img src={cell.url} alt="" hidden style={{ display: 'none' }} onError={onFail} />
   </span>
   return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover"><img className="pc-complete-cover-img" src={src} alt="" draggable={false} onError={onFail} /></span>

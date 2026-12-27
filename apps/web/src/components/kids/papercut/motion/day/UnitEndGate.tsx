@@ -18,6 +18,7 @@ import { friendArt, friendOf } from '../rig/friend-rig'
 import type { Group, Who } from '../grow/cast'
 import { ARRIVAL_WAIT_MS, loadPassage, MELT_MS, passageImages, passagesAfter, PassageRun } from './passage'
 import { endsUnit, unitFlagLength, unitPlace, unitWord } from './unit-end'
+import '../../fonts/play-fonts.css'
 
 const P = '/kids/papercut'
 const loadFlag = () => import('../world/IslandOpening').then(m => m.UnitFlag)
@@ -58,9 +59,16 @@ async function plan(course: KidsCourse) {
   const trick = symbol && level && place ? trickAtEnd(level, place.unitInLevel) : null
   return place ? { place, symbol, trick, said: unitWord(course, art.WORD_ART) } : null
 }
+/** 낱말 카드(.gb-word · 읽기 글꼴 Andika 700)의 글꼴 — 늦게 오면 다른 글꼴로 떴다가 바뀌었다(게시판 §82). 받을 때까지 기다리되 FONT_WAIT_MS 를 넘기지 않는다 */
+export const FONT_WAIT_MS = 600
+export function readFont(fonts: Pick<FontFaceSet, 'load'> | undefined = typeof document === 'undefined' ? undefined : document.fonts, wait = FONT_WAIT_MS): Promise<void> {
+  if (!fonts) return Promise.resolve()
+  return Promise.race([fonts.load("700 78px 'Andika'", 'Aa').then(() => undefined, () => undefined), new Promise<void>(res => { setTimeout(res, wait) })])
+}
 /** 마지막 활동에 들어갈 때 부른다 — 깃발 장면의 코드와 그림을 미리 받아 빈 화면을 없앤다. 유닛의 마지막 날이 아니면 아무것도 받지 않는다. */
 export function prefetchUnitEnd(course: KidsCourse): void {
   if (!endsUnit(course)) return
+  void readFont()
   void Promise.all([plan(course), import('pixi.js')]).then(([p]) => {
     if (!p) return
     void (p.symbol ? loadSymbol() : loadFlag()).catch(() => undefined)
@@ -82,7 +90,7 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAft
   useEffect(() => {
     if (state !== 'ask') return
     let live = true
-    plan(course).then(p => {
+    Promise.all([plan(course), readFont()]).then(([p]) => {
       if (!live) return
       if (!p) { finish(); return }
       let storage: Storage | null = null

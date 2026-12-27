@@ -6,6 +6,7 @@
 import './paper-home.css'
 import './home-island-layers.css'
 import Image from 'next/image'
+import { cellStyle, parseCell } from './PaperComplete'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
@@ -195,6 +196,13 @@ function HouseDoor() {
   )
 }
 
+/** 표지 그림 — 그림판 한 칸(섬 6 낱말 그림)은 종이 바탕 가운데 정사각 칸으로 오린다(마침 화면 표지와 같은 자르기) */
+function BookFace({ src }: { src: string }) {
+  const cell = parseCell(src)
+  if (!cell) return <Image src={src} alt="" width={240} height={300} />
+  return <span data-cover-cell="" aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fbf4e4' }}><span style={cellStyle(cell)} /></span>
+}
+
 /** 오늘의 책 — 표지가 25° 열린 오린 종이 책(뒤판 · 책장 가장자리 · 표지 그림) */
 function TodayBook({ cover }: { cover: string | null }) {
   const blank = useLayer('prop-bookblank')
@@ -204,7 +212,7 @@ function TodayBook({ cover }: { cover: string | null }) {
       <span className="ph-tbook ph-tbook-art" data-papercut-book="today">
         <img className="ph-tbook-blank" src={blank.src} alt="" aria-hidden="true" data-game-layer={blank.key} draggable={false} />
         <span className="ph-tbook-art-front">
-          {cover ? <Image src={cover} alt="" width={240} height={300} /> : null}
+          {cover ? <BookFace src={cover} /> : null}
         </span>
       </span>
     )
@@ -217,7 +225,7 @@ function TodayBook({ cover }: { cover: string | null }) {
       <span className="ph-tbook-page ph-tbook-page-1" />
       <span className="ph-tbook-cover">
         <span className="ph-tbook-face ph-tbook-front">
-          {cover ? <Image src={cover} alt="" width={240} height={300} /> : <span className="ph-tbook-plain" />}
+          {cover ? <BookFace src={cover} /> : <span className="ph-tbook-plain" />}
           <span className="ph-tbook-spine" />
         </span>
         <span className="ph-tbook-face ph-tbook-inside"><SpreadPicture side="left" /></span>
@@ -621,7 +629,8 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
           )}
 
           {/* 보완 10.4: 섬 3 끝(또는 유닛 넷 뒤 다시) 「New words!」 표지 — 권할 때만 서고, 길·책·코스는 그대로 열려 있다 */}
-          {onNewWords && <span className="ph-at ph-place ph-newwords" style={at(27, 50, '10vmin')}><NewWordsSign onOpen={() => { hopThen(); onNewWords() }} /></span>}
+          {/* 지금 돌이 있으면 주인공(45vmin · 18%)이 (27, 50) 을 덮는다(게시판 §82) — 그때는 주인공 오른쪽 아래 풀밭(지난 돌 ≤ 11% · 앞 돌 ≥ 37% 사이)에 선다 */}
+          {onNewWords && <span className="ph-at ph-place ph-newwords" style={currentStone >= 0 ? at(24, 7, '10vmin') : at(27, 50, '10vmin')}><NewWordsSign onOpen={() => { hopThen(); onNewWords() }} /></span>}
           {shopOpen && onShop && (
             <span className="ph-at ph-place ph-shop" style={at(64, 1, '15vmin')}>
               <button type="button" className="ph-btn pc-touch" aria-label="금화 쓰는 곳" data-destination="shop" onClick={event => place(event, onShop)}>
