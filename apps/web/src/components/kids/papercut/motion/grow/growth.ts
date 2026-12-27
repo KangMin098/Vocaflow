@@ -27,6 +27,7 @@ export const growthNow = (): Growth => now
 export function setGrowth(next: Growth): void {
   const g = { islandsDone: whole(next.islandsDone, 6), levelsDone: whole(next.levelsDone, 30) }
   if (g.islandsDone === now.islandsDone && g.levelsDone === now.levelsDone) return
-  now = g; for (const f of [...listeners]) f()
+  now = g; if (typeof Image !== 'undefined' && g.islandsDone >= 3) for (const n of ['atlas', 'walk', 'sit', 'cheer']) { const i = new Image(); i.src = `/kids/papercut/grow/pip-${g.islandsDone >= 5 ? 3 : 2}-${n}.webp` } // 그 단계의 몸을 미리 받는다
+  for (const f of [...listeners]) f()
 }
 export const watchGrowth = (f: () => void): (() => void) => { listeners.add(f); return () => { listeners.delete(f) } }

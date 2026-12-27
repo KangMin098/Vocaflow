@@ -8,6 +8,10 @@ import { GEAR, GEAR_ATLAS } from '../gear'
 import gear from '../gear-atlas.json'
 import { KEEPSAKES, ownedKeepsakes, restingKeepsakes, wornKeepsakes } from '../growth'
 import { growthOf, placeItems, trickAtEnd } from '../progress'
+import { BODY_RIG } from '../../body/parts'
+import { PASSAGE_SEQUENCES } from '../../world/passage-scene'
+import { boardTo, onPart, PARTS_DRAWN, STAGES, stageAtlas, stageOf, stageSheets, stillPip } from '../stages'
+import { POSES } from '../still-gear'
 import { TRICK_ATLAS } from '../trick-actor'
 import { learnedTricks, LEVEL_TRICKS, TRICKS } from '../tricks'
 
@@ -34,4 +38,21 @@ describe('마친 유닛에서 다시 셈하기', () => {
     const done = all(u => u.levelOrder <= 7), items = placeItems(2, done, T, w => `/x/${w}.webp`), words = new Set(T.filter(u => u.island === 2 && u.levelOrder <= 7).flatMap(u => u.newWords))
     expect(items).toHaveLength(12); expect(items.map(i => i.floor)).toEqual([...Array(6).fill(0), ...Array(6).fill(1)]); for (const i of items) { expect(i.words.length, i.unitId).toBeGreaterThan(0); for (const w of i.words) expect(words.has(w.word), w.word).toBe(true) }
   })
+})
+describe('몸의 단계', () => {
+  it('마친 섬 수에서 셈한다: 0~2 → 1 · 3~4 → 2 · 5~ → 3', () => { expect([0, 1, 2, 3, 4, 5, 6].map(stageOf)).toEqual([1, 1, 1, 2, 2, 3, 3]) })
+  it('조각 이름과 관절 이름이 단계 1 과 같고, 그림이 있다', () => {
+    for (const s of [2, 3] as const) {
+      expect(Object.keys(STAGES[s].frames).sort()).toEqual([...PARTS_DRAWN].sort()); for (const n of Object.keys(STAGES[s].joint)) expect(BODY_RIG.parts[n], n).toBeTruthy()
+      for (const u of [stageAtlas(s), ...Object.values(stageSheets(s)), ...['idle', 'cheer', 'wave', 'read', 'point', 'listen', 'nope', 'sleepy', 'think', 'walk-a', 'walk-b'].map(p => stillPip(p, s))]) { expect(u).toContain(`pip-${s}-`); expect(existsSync(join(process.cwd(), 'public', u)), u).toBe(true) }
+      for (const n of Object.keys(POSES)) expect(STAGES[s].poses[n], n).toBeTruthy()
+    }
+    expect(stillPip('idle', 1)).toBe('/kids/papercut/pip-pose-idle.webp')
+  })
+  it('비례: 머리:몸이 1:1.4 와 1:1.8 이다', () => { for (const [s, r] of [[2, 1.4], [3, 1.8]] as const) expect((1800 - STAGES[s].chin) / (755 * STAGES[s].head)).toBeCloseTo(r, 2) })
+  it('단계 1 의 좌표는 그대로이고, 자란 몸에서도 손 · 입 · 발이 제자리에 온다', () => {
+    expect(boardTo(1, 700, 900)).toEqual([700, 900]); expect(onPart(1, 'arm-lower-l', 714, 1346)).toEqual([714 - 736, 1346 - 1208])
+    for (const s of [2, 3] as const) { const S = STAGES[s], [x, y] = onPart(s, 'arm-lower-r', 1214, 1344), j = S.joint['arm-lower-r']; expect(x + j[0]).toBeCloseTo(S.hand.r[0], 0); expect(y + j[1]).toBeCloseTo(S.hand.r[1], 0); expect(boardTo(s, 963, 1800)[1]).toBeCloseTo(1800, 5); expect(boardTo(s, 963, 990)[1]).toBeLessThan(S.chin + 6) }
+  })
+  it('자람의 순간은 섬을 떠나는 장면보다 길지 않다', () => { expect(PASSAGE_SEQUENCES['leave-grow'].ms).toBe(PASSAGE_SEQUENCES.leave.ms); expect(PASSAGE_SEQUENCES['leave-grow-short'].ms).toBe(PASSAGE_SEQUENCES['leave-short'].ms) })
 })

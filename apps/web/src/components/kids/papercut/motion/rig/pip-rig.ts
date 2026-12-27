@@ -1,9 +1,10 @@
 // apps/web/src/components/kids/papercut/motion/rig/pip-rig.ts
 // 관절 핍 — 조각 그림을 관절에 매달아 어깨·팔꿈치·엉덩이·무릎·목을 따로 돌린다. 몸 낱말뿐 아니라 어느 장면에서나 쓴다.
 // 좌표는 조각을 조립한 판(2006×2006) 그대로다. 자세는 날마다가 아니라 프레임마다 새로 준다: reset() → 자세 → 그림. 그래서 앞 자세가 남지 않는다.
-import type { Container, Sprite } from 'pixi.js'
+import type { Container, Sprite, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import { wearGear, type Worn } from '../grow/gear'
+import { boardTo, onPart, PARTS_DRAWN, seatOf, stageAtlas, stageNow, stageScale, STAGES, type GrownStage, type Stage } from '../grow/stages'
 import { buildJoints, type RigData } from './joints'
 
 export type { RigData } from './joints'
@@ -42,6 +43,14 @@ export type PipRig = {
   at: (to: Container, name: string, x: number, y: number) => P
   /** 섬을 마치며 건네받아 지닌 것(grow/gear). 장면은 손대지 않아도 저절로 입는다 */
   worn: Worn
+  /** 지금 몸의 단계 */
+  stage: () => Stage
+  /** 단계를 바꾼다(자람의 순간). 그림이 와 있으면 그 자리에서, 아니면 온 뒤에 바뀐다 */
+  grow: (to: Stage) => Promise<void>
+  /** 단계 1 의 판 위 한 점이 지금 몸에서는 view 안의 어디인가(발 사이 땅이 원점) */
+  board: (x: number, y: number) => P
+  /** 땅에 앉을 때 내려가는 만큼 */
+  seat: () => number
 }
 
 /** h = 장면 단위 키. view 의 원점은 두 발 사이 땅 */
@@ -52,20 +61,45 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   for (const m of ['mouthSmile', 'mouthOpen', 'mouthChew'] as const) { const s = sprite(m), k = m === 'mouthOpen' ? 1.75 : 1.6; s.scale.set(s.scale.x * k); s.position.set(PIP_AT.mouth[0] - head[0], PIP_AT.mouth[1] - head[1] + (m === 'mouthOpen' ? 14 : 0)); s.zIndex = 1; joints.head.addChild(s); mouths[m] = s }
   for (const side of ['l', 'r'] as const) { const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s }
   const eyes = { open: joints['eyes-open'], closed: joints['eyes-closed'] }, mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
+  // ── 몸의 단계: 관절과 이름은 그대로 두고 팔 · 다리 · 몸 그림과 관절 자리만 갈아 끼운다 ──
+  let now: Stage = 1, gone = false
+  const first = Object.fromEntries(Object.entries(rest).map(([n, r]) => [n, { ...r }])), isJoint = new Set<Container>(Object.values(joints)), old = PARTS_DRAWN.map(n => joints[n].children.find(c => !isJoint.has(c) && !Object.values(palms).includes(c as Sprite))!), palmAt = (['l', 'r'] as const).map(k => ({ x: palms[k].x, y: palms[k].y, s: palms[k].scale.y })), fresh: Sprite[] = [], moved = new Map<Container, { x: number; y: number }>()
+  view.once('destroyed', () => { gone = true })
+  /** 장면이 관절에 직접 단 것(입는 것 · 악기 · 막대)을 그 몸의 자리로 옮긴다. 한 번만 */
+  const carry = () => { if (now === 1) return; for (const n of PARTS_DRAWN) for (const c of joints[n].children) { if (moved.has(c) || c.label?.startsWith('gear-') || c.label === 'own' || isJoint.has(c)) continue; const j = data.parts[n].joint, at = onPart(now, n, c.x + j[0], c.y + j[1]); moved.set(c, { x: c.x, y: c.y }); c.position.set(at[0], at[1]) } }
+  for (const c of [...old, ...Object.values(palms)]) c.label = 'own'
+  const shape = (to: Stage, sheet?: Texture) => {
+    for (const s of fresh.splice(0)) s.destroy(); for (const [c, p] of moved) if (!c.destroyed) c.position.set(p.x, p.y); moved.clear(); now = to
+    for (const [n, r] of Object.entries(first)) rest[n] = { ...r }
+    for (const o of old) o.visible = to === 1
+    made.root.scale.set(to === 1 ? 1 : stageScale(to))
+    if (to > 1 && sheet) {
+      const S = STAGES[to as GrownStage]
+      for (const n of [...PARTS_DRAWN, 'head', 'tail']) { const d = data.parts[n], up = d.parent ? S.joint[d.parent] : [PIP_AT.middle, 1800], me = S.joint[n]; rest[n] = { ...rest[n], x: me[0] - up[0], y: me[1] - up[1], z: /lower/.test(n) ? -1 : rest[n].z } }
+      rest.head.s = S.head
+      for (const n of PARTS_DRAWN) { const f = S.frames[n], s = new PIXI.Sprite(new PIXI.Texture({ source: sheet.source, frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h) })); s.anchor.set(0.5); s.scale.set(1 / data.scale); s.position.set(f.cx - S.joint[n][0], f.cy - S.joint[n][1]); s.label = 'own'; joints[n].addChildAt(s, 0); fresh.push(s) }
+    }
+    for (const [i, k] of (['l', 'r'] as const).entries()) { const e = to === 1 ? null : STAGES[to as GrownStage]; palms[k].position.set(e ? (e.hand[k][0] - e.joint[`arm-lower-${k}`][0]) * 0.84 : palmAt[i].x, e ? (e.hand[k][1] - e.joint[`arm-lower-${k}`][1]) * 0.84 : palmAt[i].y) }
+    rig.worn.refit()
+  }
+  const grow = async (to: Stage) => { if (to === now) return; if (to === 1) { shape(1); return } const url = stageAtlas(to), t = PIXI.Assets.get<Texture>(url) ?? (await PIXI.Assets.load<Texture>(url)); if (!gone && !view.destroyed) shape(to, t) }
   const rig: PipRig = {
-    view, joint: n => joints[n], worn: wearGear(PIXI, { view, joint: n => joints[n], data }),
-    reset() { rig.worn.sway(); made.reset(); rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false) },
+    view, joint: n => joints[n], worn: wearGear(PIXI, { view, joint: n => joints[n], stage: () => now, data }), stage: () => now, grow,
+    board(x, y) { const [bx, by] = boardTo(now, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
+    seat: () => seatOf(now),
+    reset() { rig.worn.sway(); carry(); made.reset(); rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { eyes.open.visible = open; eyes.closed.visible = !open; for (const e of [eyes.open, eyes.closed]) { e.scale.set(size); e.position.set(dx + mid[0] * (1 - size), dy + mid[1] * (1 - size)) } },
     mouth(m) { for (const k of Object.keys(mouths) as Drawn[]) mouths[k].visible = k === m },
     reach(side, x, y, bend = side === 'l' ? -1 : 1) {
-      const s = data.parts[`arm-upper-${side}`].joint, e = data.parts[`arm-lower-${side}`].joint, q = PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
-      const r = reachAngles(v(s), v(e), v(q), { x, y }, bend); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower
+      const S = now === 1 ? null : STAGES[now], s = S ? S.joint[`arm-upper-${side}`] : data.parts[`arm-upper-${side}`].joint, e = S ? S.joint[`arm-lower-${side}`] : data.parts[`arm-lower-${side}`].joint, q = S ? S.hand[side] : PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
+      const r = reachAngles(v(s), v(e), v(q), v(boardTo(now, x, y)), bend); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower
     },
     openHand(side, on) { palms[side].visible = on },
     front(n, on) { joints[n].zIndex = on ? 50 : rest[n].z },
-    at(to, n, x, y) { const j = data.parts[n].joint; return to.toLocal({ x: x - j[0], y: y - j[1] }, joints[n]) },
+    at(to, n, x, y) { const p = onPart(now, n, x, y); return to.toLocal({ x: p[0], y: p[1] }, joints[n]) },
   }
+  const stage = stageNow(); if (stage > 1) { const have = PIXI.Assets.get<Texture>(stageAtlas(stage as GrownStage)); if (have) shape(stage, have); else void grow(stage).catch(() => undefined) }
   rig.reset()
   return rig
 }

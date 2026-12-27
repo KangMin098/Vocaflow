@@ -5,6 +5,17 @@
     { "at": 1700, "part": "boat", "move": "cast", "sound": "water" },
     { "at": 3300, "part": "clouds", "move": "breathe", "sound": "paper-swish" },
     { "at": 3680, "part": "pip", "move": "point", "sound": "lift" } ] },
+  "leave-grow": { "seq": "leave-grow", "ms": 5400, "skippable": true, "steps": [
+    { "at": 0, "part": "friend", "move": "give", "sound": "lift" },
+    { "at": 900, "part": "pip", "move": "grow", "sound": "swish" },
+    { "at": 2880, "part": "boat", "move": "cast", "sound": "water" },
+    { "at": 3850, "part": "clouds", "move": "breathe", "sound": "paper-swish" },
+    { "at": 4250, "part": "pip", "move": "point", "sound": "lift" } ] },
+  "leave-grow-short": { "seq": "leave-grow-short", "ms": 1500, "skippable": true, "steps": [
+    { "at": 0, "part": "friend", "move": "give" },
+    { "at": 480, "part": "pip", "move": "grow", "sound": "grow" },
+    { "at": 480, "part": "boat", "move": "cast", "sound": "water" },
+    { "at": 900, "part": "pip", "move": "point" } ] },
   "leave-short": { "seq": "leave-short", "ms": 1500, "skippable": true, "steps": [
     { "at": 0, "part": "friend", "move": "give" },
     { "at": 0, "part": "boat", "move": "cast", "sound": "water" },

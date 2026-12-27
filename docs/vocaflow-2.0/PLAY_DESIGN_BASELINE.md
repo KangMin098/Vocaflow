@@ -25,6 +25,11 @@
 3. 상징물은 정면 · 서른 조각 · 아래에서 위로 쌓이는 차례. 다 붙이면 섬 그림의 그 건물과 같다. **섬 6(책의 성)이 비어 있다.**
 4. 인물은 정면, 팔다리는 이음매에서 둥글게 끝난다. 눈 · 입은 따로. 관절 자리를 `json` 에 적는다.
 5. 두 배 크기로 그려 줄인다. 색을 바꿔 쓸 조각은 흰색으로 그린다.
+### 핍의 세 단계 (12-27, `PLAY_CHARACTER_GROWTH_DESIGN.md` §2) — ![세 단계](play-design-baseline/pip-stages.jpg)
+- **단계 1 듣는 핍(섬 1~3):** 지금의 핍. 머리:몸 1:1. 민소매 노란 옷, 남색 반바지, 맨발.
+- **단계 2 읽는 핍(섬 4~5):** 1:1.4. 반소매에 크림색 단, 무릎 바지, 초록 운동화, 손가락. 정본: `play-design-baseline/pip-stage-2.jpg`.
+- **단계 3 이야기하는 핍(섬 6 · 열린 바다):** 1:1.8. 긴소매와 팔꿈치 헝겊, 허리띠, 긴 바지, 초록 장화. 정본: `play-design-baseline/pip-stage-3.jpg`.
+- **닻(늘 같다):** 몸 `#FA94A0`, 아가미 양쪽 셋 `#F7677A`, 볼 `#F76262`, 눈 `#342622`(눈 사이 = 얼굴 너비의 0.34), 초록 모자의 조개 장식과 흰 줄 둘, 가슴의 나침반.
 
 ## 4. 뜻 장면 틀 — ![장면](play-design-baseline/scene.jpg)
 1. 새 낱말은 `motion/registry.json` 한 줄: 틀(`template`) · 낱말 · 그림(`picture`) · 몸짓(`spec`). 앱 코드는 고치지 않는다. 줄 넣기: `node scripts/play-world/register-word.mjs place 5 airport hotel`.

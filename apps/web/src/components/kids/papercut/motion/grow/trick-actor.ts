@@ -30,13 +30,13 @@ export function trickActor(PIXI: SceneContext['PIXI'], art: { pip: Texture; prop
   const puff = (x: number) => { opt.hit?.(); if (opt.reduced) return; for (let i = 0; i < 9; i++) { const s = kit.sprite('dust'); s.scale.set(s.scale.x * U * 5 * (0.5 + 0.7 * rnd())); s.position.set(x + (rnd() - 0.5) * 300 * U, -10 * U); dust.addChild(s); const d = i % 2 ? 1 : -1; bits.push({ s, vx: d * (420 + 520 * rnd()) * U, vy: -(160 + 240 * rnd()) * U, life: 0 }) } }
   let span = 1, clock = 0, now: TrickWord | null = null, k = 0, done: (() => void) | null = null, struck = 0, frozen: TrickWord | null = null
   const draw = () => {
-    pip.reset(); for (const s of ['l', 'r']) pip.joint(`arm-upper-${s}`).scale.set(1); pip.joint('body').scale.set(1); pip.joint('head').scale.set(1)
+    pip.reset(); for (const s of ['l', 'r']) pip.joint(`arm-upper-${s}`).scale.set(1); pip.joint('body').scale.set(1)
     for (const s of made.values()) s.visible = false
     const t = opt.reduced ? 0.4 : clock, b = opt.reduced ? 0 : Math.sin(t * 2.3), w = now ?? frozen
     // 쉬는 숨: 재주가 도는 동안에도 밑에 깔린다
     pip.joint('head').rotation = 0.02 * b; pip.joint('tail').rotation = 0.08 * Math.sin(t * 1.8); for (const [i, n] of ['1', '2', '3'].entries()) { pip.joint(`gill-l${n}`).rotation = 0.05 * Math.sin(t * 2.6 + i); pip.joint(`gill-r${n}`).rotation = -0.05 * Math.sin(t * 2.6 + i + 0.4) }
     if (t % 3.7 > 3.56) pip.eyes(false)
-    let q = { x: 0, y: 0, r: 0, sx: 1, sy: 1, ...(w ? poseTrick(pip, w, now ? k : STILL_AT[w] ?? 0.5, t, (n, a) => { const s = get(n); (a.behind ? back : front).addChild(s); s.visible = true; s.position.set(a.x * U, a.y * U); s.scale.set((a.w * U) / s.texture.width); s.rotation = a.r ?? 0; s.alpha = a.alpha ?? 1 }) : {}) }
+    let q = { x: 0, y: 0, r: 0, sx: 1, sy: 1, ...(w ? poseTrick(pip, w, now ? k : STILL_AT[w] ?? 0.5, t, (n, a) => { const s = get(n); (a.behind ? back : front).addChild(s); s.visible = true; { const m = n === 'door' || n === 'water' ? 0 : Math.max(0, Math.min(1, (-a.y - 250) / 250)), at = pip.board(963 + a.x, 1800 + a.y); s.position.set((a.x + (at.x - a.x) * m) * U, (a.y + (at.y - a.y) * m) * U) } s.scale.set((a.w * U) / s.texture.width); s.rotation = a.r ?? 0; s.alpha = a.alpha ?? 1 }) : {}) }
     if (!w) q = { ...q, sy: 1 + 0.008 * b }
     const base = h / BODY_RIG.height; pip.view.scale.set(base * q.sx, base * q.sy); pip.view.rotation = q.r; pip.view.position.set(q.x * U, q.y * U)
     const up = Math.max(0, Math.min(1, -q.y / 620)); own.position.set(q.x * U, 0); own.scale.set((1 - 0.4 * up) * Math.max(0.5, Math.abs(q.sx))); own.alpha = 1 - 0.55 * up
