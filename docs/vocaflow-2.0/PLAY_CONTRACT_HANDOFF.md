@@ -498,6 +498,18 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 - 일치율(섬 3 낱말 그림 20장 · 단위 그림 한 장 · `reviews/r18/gemini/agreement.{md,json}`): verdict Claude–Codex 16/20 · **Claude–Gemini 15/20(75.0%)** · Codex–Gemini 11/20 · 세 모델 11/20. 항목 합 Claude–Gemini 129/140(92.1%). 어긋난 5장은 모두 Claude pass · Gemini fail — word_from_picture 를 더 엄하게 봄(north·sound·score·bring) · style(lunch 음영).
 - 판정 규칙: Claude–Gemini verdict 일치 90% 이상이면 그림 판정 = Claude + Gemini, Codex 안 씀. **이번 결과 75.0% → 아직 바꾸지 않는다**(지금처럼 그래픽 Codex 판정 + 어드민 Claude).
 
+## 판 19 — 소리 미룸 동안 (2026-12-27 · 30차 · 20:35 조율 · 선택 칸 · 앞 판 그대로)
+
+### §46 열린 바다 「혼자 읽기」 — 낭독 없이 개발에 연다
+- 꾸러미 칸 `elements.solo_read = { version 1, bands ['open'], questions, question_judges, text_picture_judges, usage_judges, point_only, sound 'waiting'|'ready' }`(`readSoloReadLayer`). 관문 `soloReadGate`: 아이용·권리 · 쪽 글·그림 · 쓰임 열린 바다 · 내용 질문 · 미리 만나기 모두 가리키기만 · 글·그림 대조. 판정은 자동 검사 + **AI 한 번**(`aiOnce` — agree 하나 · 같은 sha reject 없음). 두 AI 일치는 이 층에 요구하지 않는다(사용자 결정).
+- `evalOpenBook` 은 읽어 줄 책 관문이 먼저다. 못 넘고 `solo_read` 층이 있으면 `kind: 'solo_read'` 로 낸다. 개발 발행 표시 `dev_gates` 에 `'solo_read'`.
+- 재고·개발 열림: `bandsOf` = `['ra_sea']` 만(섬 줄에 세지 않음) · `DevOpenBook.kind 'solo_read'` · `narrationSets []` · `usageBands ['open']` · `groups ['라']` · `devOpenForIsland` 에는 나오지 않는다 · `devOpenCountByGroup().solo`.
+- **앱이 할 일:** `kind === 'solo_read'` 책은 열린 바다에서 「혼자 읽기」로만 연다. 읽어 주기·들으며 읽기·낱말 소리 단추는 두지 않는다(소리 없음). 아는 낱말 98% 기준(§35 `listenReadChoice`)은 그대로 — 98% 미만이면 고르지 않는다. 소리가 오면 어드민이 읽어 줄 책 관문(두 AI·낭독)으로 다시 열고 그때 「들으며 읽기」·읽어 주기를 연다.
+
+### §47 섬 4·5·6 유닛 맞춤 이야기 90편 — 「소리 대기」 꾸러미
+- 책 `library_books` source `manual` · source_id `own-unitfit{4,5,6}-<unit>` · 꾸러미 판 1(draft) · `level` 4/5/6 · `series { id: 'theme:island-N-units', order: <유닛 번호> }` · `own_unit { island, unit, unit_no, story_id }` · `sound { status: 'waiting' }` · 낭독 칸(`narration_v2`) 없음.
+- **유닛 → 책 찾기:** `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json`(유닛 id → `book_id`, 90행). 앱은 꾸러미 `own_unit.unit` 으로도 찾을 수 있다. 지금은 관문에서 닫혀(낭독·두 번째 AI·쓰임) 개발 열림 목록에 없다 — 소리가 오면 열린다.
+
 ## 열린 책 기록 (날짜별 · 칸 변경 없음 · 판 그대로)
 
 > 앱은 지금처럼 `loadDevOpenBooks()`(§27·§32)와 `devOpenForIsland` 로 고른다. 이 표는 그 결과를 사람이 확인하는 사본이다(DB 가 정본).
@@ -659,3 +671,4 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 16 | 2026-12-25 | 읽어 줄 책·이끎 개발 발행 관문에 낭독 듣기 판정 기록(다른 모델 — 응답 `served_models` 포함 · 전수 · 같은 `clips_sha` · 뜻 어긋남 0 · §40) · 기록은 꾸러미 밖 `audit-records/<bundle_id>.json`(`narration-audit/1` · §41) · 도구 `narration-audit.mts`·발행 길(§42) · no_clip 은 까닭 아님(§12) — 꾸러미 칸 변경 없음, 앞 판 그대로 |
 | 17 | 2026-12-25 | 보는 이야기 낭독 넘김표 — 섬 1 유닛 맞춤 이야기 31편(§43–45) · 시각 기준 = 문장 clear 클립 파일 안 0..seconds(쪽 wav 기준 `page_clear` 는 R14 밖) · R14 = `narrationAuditGate` 통과 · R17 = 그래픽 커밋 manifest·커밋 바이트·Storage 바이트 sha 가 DB 쪽 sha 와 같음 · 파일 `scripts/play/open-books/reviews/r23/isl1-story-motion/timetable.json` · **움직임 공장은 R14 통과 행만 쓴다** — 꾸러미 칸 변경 없음, 앞 판 그대로 |
 | 18 | 2026-12-25 | 낭독 클립 찾기 규칙(§11 · §43) — 쓰는 쪽(움직임 공장·앱)은 책 폴더 경로 `/kids/media/narr/<책 id>/pNNs1-clear.wav` 를 짐작하지 않고 `narration_v2.sentences[].clear\|story` 의 `url`·`sha256` 을 읽는다(같은 글·목소리·말투·모델 클립은 여러 책이 함께 씀 — assemble dedupe · publish `selectSentenceClips` 열쇠 대체) · §45 값 다시 만듦(그래픽 `3dd243192`) — 꾸러미 칸 변경 없음, 앞 판 그대로 |
+| 19 | 2026-12-27 | 열린 바다 「혼자 읽기」 관문(`elements.solo_read` · AI 한 번 · 낭독 없이 · 열린 바다만 · `DevOpenBook.kind 'solo_read'` · §46) · 섬 4·5·6 유닛 맞춤 이야기 90편 「소리 대기」 꾸러미와 유닛 → 책 표(§47) — 선택 칸, 앞 판 그대로 |

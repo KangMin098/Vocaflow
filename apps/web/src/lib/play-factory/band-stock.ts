@@ -125,8 +125,9 @@ export function walkUnmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
   return unmetLegacy(b, env).filter((c) => c !== 'narration')
 }
 
-/** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. */
+/** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. 혼자 읽기 책(계약 판 19 §46)은 열린 바다에만. */
 export function bandsOf(b: StockBook): BandKey[] {
+  if (b.open?.kind === 'solo_read') return ['ra_sea']
   const out: BandKey[] = []
   const def = BANDS.find((d) => b.island != null && d.islands.includes(b.island))
   if (def) out.push(def.key)
@@ -225,7 +226,9 @@ export type BandGroup = BandDef['group']
  * groups = 섬 단계로 정한 구간(가·나·다·라 · 열린 바다 쓰임이면 라 포함) · usageBands = 쓰임 판정 구간(확정 또는 두 AI 일치).
  */
 export type DevOpenBook = {
-  bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>; kind: 'read_aloud' | 'picture_walk'
+  bookId: string; title: string; island: number | null; bands: ReturnType<typeof bandsOf>; narrationSets: ReturnType<typeof narrationSets>
+  /** 계약 판 19 §46: 'solo_read' = 낭독 없이 혼자 읽기만(열린 바다 · 들으며 읽기·읽어 주기는 소리가 온 뒤) */
+  kind: 'read_aloud' | 'picture_walk' | 'solo_read'
   groups: BandGroup[]; usageBands: IslandBand[]; meaningLemmas: string[]; premeetWords: string[]
   /** 계약 판 14(선택) — 이름 낱말(소문자). 적합도에서 뺀다(listenReadChoice). 앞 판 앱은 읽지 않아도 된다. */
   nameWords: string[]
@@ -240,8 +243,9 @@ export function devOpenOf(books: StockBook[]): DevOpenBook[] {
   return books
     .filter((b) => (isWordless(b) ? walkUnmet(b, 'dev') : unmet(b, 'dev')).length === 0)
     .map((b) => ({
-      bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: narrationSets(b.narration), kind: isWordless(b) ? 'picture_walk' : 'read_aloud',
-      groups: groupsOf(b), usageBands: devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
+      bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: b.open?.kind === 'solo_read' ? [] : narrationSets(b.narration),
+      kind: isWordless(b) ? 'picture_walk' : b.open?.kind === 'solo_read' ? 'solo_read' : 'read_aloud',
+      groups: groupsOf(b), usageBands: b.open?.kind === 'solo_read' ? ['open'] : devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
       ...(b.pressWords ? { pressWords: b.pressWords } : {}),
     }))
 }
@@ -262,7 +266,7 @@ export function devOpenForIsland(books: readonly DevOpenBook[], island: number):
 }
 
 /** 구간마다 오늘 열 수 있는 것 — 읽어 줄 책·그림 산책 수(대시보드 맨 위). */
-export function devOpenCountByGroup(books: readonly DevOpenBook[], group: BandGroup): { readAloud: number; walk: number } {
+export function devOpenCountByGroup(books: readonly DevOpenBook[], group: BandGroup): { readAloud: number; walk: number; solo: number } {
   const inG = books.filter((b) => b.groups.includes(group))
-  return { readAloud: inG.filter((b) => b.kind === 'read_aloud').length, walk: inG.filter((b) => b.kind === 'picture_walk').length }
+  return { readAloud: inG.filter((b) => b.kind === 'read_aloud').length, walk: inG.filter((b) => b.kind === 'picture_walk').length, solo: inG.filter((b) => b.kind === 'solo_read').length }
 }

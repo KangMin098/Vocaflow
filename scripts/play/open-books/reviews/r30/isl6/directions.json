@@ -1,0 +1,6005 @@
+{
+ "source": "play-open-books-r30 unit-fit (fixed ids)",
+ "directions": [
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "6faeac0f-62ab-4cc1-897f-e349681fed23",
+   "title": "Who Is in My Story?",
+   "flavor": "call_response",
+   "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Who is in my story?",
+     "say_text": "Who is in my story?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Here is a girl.",
+     "say_text": "Here is a girl.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "She wants to go to the desert.",
+     "say_text": "She wants to go to the desert.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a clock.",
+     "say_text": "Here is a clock.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Tap, tap!",
+     "say_text": "Tap, tap!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "Can this clock ring an alarm?",
+     "say_text": "Can this clock ring an alarm?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "The girl and the clock are in my story.",
+     "say_text": "The girl and the clock are in my story.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I hope the alarm can wake her up.",
+     "say_text": "I hope the alarm can wake her up.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Who is in my story now?",
+     "say_text": "Who is in my story now?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "Here is a camel.",
+     "say_text": "Here is a camel.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "I think it can walk in the desert.",
+     "say_text": "I think it can walk in the desert.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at the sun.",
+     "say_text": "Look at the sun.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I think the desert is very hot.",
+     "say_text": "I think the desert is very hot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I hope the camel can bend down.",
+     "say_text": "I hope the camel can bend down.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "The girl wants to sit in its shadow.",
+     "say_text": "The girl wants to sit in its shadow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a table.",
+     "say_text": "Here is a table.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Do we need furniture in the desert?",
+     "say_text": "Do we need furniture in the desert?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "No!",
+     "say_text": "No!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Who is this?",
+     "say_text": "Who is this?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "It is a cat.",
+     "say_text": "It is a cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "Can the cat come too?",
+     "say_text": "Can the cat come too?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Who is in my story now?",
+     "say_text": "Who is in my story now?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+     "refrain_of": "p04s1"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I see a girl and a cat.",
+     "say_text": "I see a girl and a cat.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "Tap, tap!",
+     "say_text": "Tap, tap!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle.",
+     "refrain_of": "p02s2"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "Who is at the door?",
+     "say_text": "Who is at the door?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p10s3",
+     "page": 10,
+     "text": "I think it is a dog!",
+     "say_text": "I think it is a dog!",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    }
+   ],
+   "refrains": [
+    "p04s1",
+    "p02s2"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "786a3d9c-519a-4e4d-8094-1a46b8fd393b",
+   "title": "Where Is the Chest?",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Where is my story?",
+     "say_text": "Where is my story?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I think it is in a valley.",
+     "say_text": "I think it is in a valley.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "Here is a mountain.",
+     "say_text": "Here is a mountain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "What time is it?",
+     "say_text": "What time is it?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I think it is morning.",
+     "say_text": "I think it is morning.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "Look at the sun!",
+     "say_text": "Look at the sun!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a river.",
+     "say_text": "Here is a river.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I want to float in the river.",
+     "say_text": "I want to float in the river.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at the boat!",
+     "say_text": "Look at the boat!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "A boat can float.",
+     "say_text": "A boat can float.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I hope we find a chest in the valley.",
+     "say_text": "I hope we find a chest in the valley.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Here is a box.",
+     "say_text": "Here is a box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "It is not a chest!",
+     "say_text": "It is not a chest!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see a pile of sand.",
+     "say_text": "I see a pile of sand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Is the chest in the pile?",
+     "say_text": "Is the chest in the pile?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a rock.",
+     "say_text": "Here is a rock.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Can we weigh it?",
+     "say_text": "Can we weigh it?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "I think it is heavy.",
+     "say_text": "I think it is heavy.",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a red ball.",
+     "say_text": "Here is a red ball.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I want to play golf in the valley!",
+     "say_text": "I want to play golf in the valley!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "What time is it now?",
+     "say_text": "What time is it now?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "It is night.",
+     "say_text": "It is night.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "I see the moon.",
+     "say_text": "I see the moon.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "Where is the chest?",
+     "say_text": "Where is the chest?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "I think it is under the dust.",
+     "say_text": "I think it is under the dust.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p10s3",
+     "page": 10,
+     "text": "We can look again in the morning!",
+     "say_text": "We can look again in the morning!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "15a0b87b-9d02-429b-984e-bce124f9fb47",
+   "title": "First the Beach",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "First, we go to the beach.",
+     "say_text": "First, we go to the beach.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I like the shore!",
+     "say_text": "I like the shore!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Look at the sun.",
+     "say_text": "Look at the sun.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It can shine and shine.",
+     "say_text": "It can shine and shine.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "After that, I want shade.",
+     "say_text": "After that, I want shade.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Here is an umbrella.",
+     "say_text": "Here is an umbrella.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "After that, I see my friends.",
+     "say_text": "After that, I see my friends.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I like to chat with my friends.",
+     "say_text": "I like to chat with my friends.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "After that, my stomach is not happy.",
+     "say_text": "After that, my stomach is not happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Here is an apple.",
+     "say_text": "Here is an apple.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "I want a big bite.",
+     "say_text": "I want a big bite.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "After that, we play in the sand.",
+     "say_text": "After that, we play in the sand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I see a pile of sand.",
+     "say_text": "I see a pile of sand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a yellow bird.",
+     "say_text": "Here is a yellow bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I think it wants a bite of my apple!",
+     "say_text": "I think it wants a bite of my apple!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "First the shore, after that shade, a chat and a bite.",
+     "say_text": "First the shore, after that shade, a chat and a bite.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "What a fun day!",
+     "say_text": "What a fun day!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d5e007e1-bc1f-4116-95d0-221023d81ad1",
+   "title": "Our Captain Was Not a Fan",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Today was a big day for my family.",
+     "say_text": "Today was a big day for my family.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It was our day at the sea!",
+     "say_text": "It was our day at the sea!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Our little red car was ready to go.",
+     "say_text": "Our little red car was ready to go.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "\"I am your captain today!\"",
+     "say_text": "\"I am your captain today!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "Dad exclaimed.",
+     "say_text": "Dad exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Dad was not a fan of the highway.",
+     "say_text": "Dad was not a fan of the highway.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "The road was little and quiet.",
+     "say_text": "The road was little and quiet.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "He was always in his lane.",
+     "say_text": "He was always in his lane.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Dad put on the radio, but it was very quiet.",
+     "say_text": "Dad put on the radio, but it was very quiet.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "\"The battery is low!\"",
+     "say_text": "\"The battery is low!\"",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "Mom exclaimed.",
+     "say_text": "Mom exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "So I was the radio!",
+     "say_text": "So I was the radio!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I could sing all the way to the sea.",
+     "say_text": "I could sing all the way to the sea.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "After two hours, I could see the sea.",
+     "say_text": "After two hours, I could see the sea.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It was so blue!",
+     "say_text": "It was so blue!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "For lunch, Dad was ready to boil eggs.",
+     "say_text": "For lunch, Dad was ready to boil eggs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "The pot was very hot!",
+     "say_text": "The pot was very hot!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "After lunch, I could have gum.",
+     "say_text": "After lunch, I could have gum.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Mom exclaimed, \"Do not swallow it!\"",
+     "say_text": "Mom exclaimed, \"Do not swallow it!\"",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "I nodded, and my bubble was big and pink.",
+     "say_text": "I nodded, and my bubble was big and pink.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "It was late that night.",
+     "say_text": "It was late that night.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I exclaimed, \"The highway is fast, Captain!\"",
+     "say_text": "I exclaimed, \"The highway is fast, Captain!\"",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "Dad agreed.",
+     "say_text": "Dad agreed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "At home, I was very sleepy.",
+     "say_text": "At home, I was very sleepy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "It was a good day!",
+     "say_text": "It was a good day!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "c4fc5552-6f41-478f-8db9-44598951696e",
+   "title": "Tell It Again",
+   "flavor": "feelings",
+   "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my story again.",
+     "say_text": "Here is my story again.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "First, here is a sheep.",
+     "say_text": "First, here is a sheep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I like the sheep.",
+     "say_text": "I like the sheep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I want a wool hat!",
+     "say_text": "I want a wool hat!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a needle.",
+     "say_text": "Here is a needle.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Mom can sew a hat for me.",
+     "say_text": "Mom can sew a hat for me.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is Mom.",
+     "say_text": "Here is Mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "She is happy.",
+     "say_text": "She is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "I hug Mom.",
+     "say_text": "I hug Mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "After that, it is time for supper.",
+     "say_text": "After that, it is time for supper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Here is a pan.",
+     "say_text": "Here is a pan.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see an egg and a pan.",
+     "say_text": "I see an egg and a pan.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I want Dad to fry the egg.",
+     "say_text": "I want Dad to fry the egg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a tomato.",
+     "say_text": "Here is a tomato.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I want tomato sauce on my egg!",
+     "say_text": "I want tomato sauce on my egg!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "After supper, we go out.",
+     "say_text": "After supper, we go out.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Is this a bush?",
+     "say_text": "Is this a bush?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "No, it is a tree!",
+     "say_text": "No, it is a tree!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Look at the tree.",
+     "say_text": "Look at the tree.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I hope we find an oak too.",
+     "say_text": "I hope we find an oak too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "Can I tell it again?",
+     "say_text": "Can I tell it again?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "Wool, sew, supper, fry, sauce and a hug!",
+     "say_text": "Wool, sew, supper, fry, sauce and a hug!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "c1a800fc-a780-42ac-9d95-6e305bfff4aa",
+   "title": "My Story Map",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my story map.",
+     "say_text": "Here is my story map.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "First, a camel!",
+     "say_text": "First, a camel!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "I think it can walk in the desert.",
+     "say_text": "I think it can walk in the desert.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a clock.",
+     "say_text": "Here is a clock.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Tap, tap!",
+     "say_text": "Tap, tap!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "I hope the alarm can wake me up.",
+     "say_text": "I hope the alarm can wake me up.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a boat.",
+     "say_text": "Here is a boat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I want it to float down the river in the valley.",
+     "say_text": "I want it to float down the river in the valley.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a box.",
+     "say_text": "Here is a box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I hope we find a chest too.",
+     "say_text": "I hope we find a chest too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "After that, the beach!",
+     "say_text": "After that, the beach!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I like the shore.",
+     "say_text": "I like the shore.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "I want the sun to shine.",
+     "say_text": "I want the sun to shine.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a ship.",
+     "say_text": "Here is a ship.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I want to be the captain.",
+     "say_text": "I want to be the captain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a radio.",
+     "say_text": "Here is a radio.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I think it needs a new battery.",
+     "say_text": "I think it needs a new battery.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a needle.",
+     "say_text": "Here is a needle.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I want to sew a wool hat.",
+     "say_text": "I want to sew a wool hat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Here is a pot.",
+     "say_text": "Here is a pot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "It is hot.",
+     "say_text": "It is hot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "Can we boil eggs for supper?",
+     "say_text": "Can we boil eggs for supper?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "At supper, I hug Mom.",
+     "say_text": "At supper, I hug Mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "That is my story map!",
+     "say_text": "That is my story map!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "181cab0e-087a-4a2c-a266-ffdf8034bf34",
+   "title": "The Boy and the Fog",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a boy.",
+     "say_text": "Here is a boy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "He is happy.",
+     "say_text": "He is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "He wants to see the roses bloom.",
+     "say_text": "He wants to see the roses bloom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Now the boy is sad.",
+     "say_text": "Now the boy is sad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I think there is fog out there.",
+     "say_text": "I think there is fog out there.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Look at the rose!",
+     "say_text": "Look at the rose!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Can a rose bloom in the fog?",
+     "say_text": "Can a rose bloom in the fog?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is an apple.",
+     "say_text": "Here is an apple.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I think it is crisp.",
+     "say_text": "I think it is crisp.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "The boy likes crisp apples.",
+     "say_text": "The boy likes crisp apples.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "The boy is happy again.",
+     "say_text": "The boy is happy again.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "The fog can not take his apple!",
+     "say_text": "The fog can not take his apple!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here are two friends.",
+     "say_text": "Here are two friends.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I think a crowd wants to see the rose too.",
+     "say_text": "I think a crowd wants to see the rose too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "The boy is sad.",
+     "say_text": "The boy is sad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "He does not like a big crowd.",
+     "say_text": "He does not like a big crowd.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Look, the rose is red!",
+     "say_text": "Look, the rose is red!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I hope it can bloom for the boy.",
+     "say_text": "I hope it can bloom for the boy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "At night, the boy is asleep.",
+     "say_text": "At night, the boy is asleep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "He can sleep with a smile.",
+     "say_text": "He can sleep with a smile.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "0e5be467-75e7-4e1a-aeab-9d65087e1a41",
+   "title": "A Card Without Glue",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Today I want to make a card for Mom.",
+     "say_text": "Today I want to make a card for Mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Why?",
+     "say_text": "Why?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "Because she helps me every day.",
+     "say_text": "Because she helps me every day.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "First, I cut the paper.",
+     "say_text": "First, I cut the paper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "A card must not be too big!",
+     "say_text": "A card must not be too big!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "After that, I make a big red heart.",
+     "say_text": "After that, I make a big red heart.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I want it on the front, because Mom likes red.",
+     "say_text": "I want it on the front, because Mom likes red.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Now I need glue for the heart.",
+     "say_text": "Now I need glue for the heart.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I look in my glue box.",
+     "say_text": "I look in my glue box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "It is empty!",
+     "say_text": "It is empty!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "I am sad, because there is no glue.",
+     "say_text": "I am sad, because there is no glue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "My card can not be ready for Mom.",
+     "say_text": "My card can not be ready for Mom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Wait, here is the tape!",
+     "say_text": "Wait, here is the tape!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I do not need glue, because tape can hold things too.",
+     "say_text": "I do not need glue, because tape can hold things too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "I put the heart on with tape.",
+     "say_text": "I put the heart on with tape.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Here is my card for Mom!",
+     "say_text": "Here is my card for Mom!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Mom smiles, because she likes my card.",
+     "say_text": "Mom smiles, because she likes my card.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "She does not know about the glue.",
+     "say_text": "She does not know about the glue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Dad helps me every day too.",
+     "say_text": "Dad helps me every day too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "So I want to make a card for Dad.",
+     "say_text": "So I want to make a card for Dad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "But first, we buy new glue!",
+     "say_text": "But first, we buy new glue!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d8085aed-d858-4af0-a818-57eb4d172450",
+   "title": "Rain at the Window",
+   "flavor": "call_response",
+   "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is rain.",
+     "say_text": "Here is rain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It is wet out there!",
+     "say_text": "It is wet out there!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Look at the window.",
+     "say_text": "Look at the window.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It is open!",
+     "say_text": "It is open!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "The rain can come in.",
+     "say_text": "The rain can come in.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "What can we do?",
+     "say_text": "What can we do?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "We can shut the window.",
+     "say_text": "We can shut the window.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a door.",
+     "say_text": "Here is a door.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "Is it open too?",
+     "say_text": "Is it open too?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "No, the door is shut.",
+     "say_text": "No, the door is shut.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Where is the cat?",
+     "say_text": "Where is the cat?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I think the cat is out in the rain!",
+     "say_text": "I think the cat is out in the rain!",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Look at the door.",
+     "say_text": "Look at the door.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It is shut, but the cat wants to come in.",
+     "say_text": "It is shut, but the cat wants to come in.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is an umbrella.",
+     "say_text": "Here is an umbrella.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I can go out and find the cat.",
+     "say_text": "I can go out and find the cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is the cat!",
+     "say_text": "Here is the cat!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "It comes in, and I shut the door.",
+     "say_text": "It comes in, and I shut the door.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Now I can sleep.",
+     "say_text": "Now I can sleep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "de9797dd-1d02-49da-8ee0-f0604a4e4f4a",
+   "title": "Is It Smooth?",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "\"Look at the road!\"",
+     "say_text": "\"Look at the road!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I exclaimed.",
+     "say_text": "I exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "\"It is not wide, but I like it.\"",
+     "say_text": "\"It is not wide, but I like it.\"",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Dad nodded.",
+     "say_text": "Dad nodded.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "\"I want a wide road, but this one is fun.\"",
+     "say_text": "\"I want a wide road, but this one is fun.\"",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "\"Here is a stone!\"",
+     "say_text": "\"Here is a stone!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I exclaimed.",
+     "say_text": "I exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p01s2"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "\"Is it smooth?\"",
+     "say_text": "\"Is it smooth?\"",
+     "kind": "yesno",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Mom nodded.",
+     "say_text": "Mom nodded.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "\"I think it is smooth.\"",
+     "say_text": "\"I think it is smooth.\"",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "\"Look at the river!\"",
+     "say_text": "\"Look at the river!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Dad exclaimed.",
+     "say_text": "Dad exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "\"I think it is wide.\"",
+     "say_text": "\"I think it is wide.\"",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "\"Here is a bridge!\"",
+     "say_text": "\"Here is a bridge!\"",
+     "kind": "exclaim",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Mom exclaimed.",
+     "say_text": "Mom exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "\"Can we go on it?\"",
+     "say_text": "\"Can we go on it?\"",
+     "kind": "yesno",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Dad nodded.",
+     "say_text": "Dad nodded.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p02s1"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "\"Yes, we can!\"",
+     "say_text": "\"Yes, we can!\"",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "That night, my stone was with me.",
+     "say_text": "That night, my stone was with me.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "\"It is my smooth stone!\"",
+     "say_text": "\"It is my smooth stone!\"",
+     "kind": "exclaim",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "I exclaimed.",
+     "say_text": "I exclaimed.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p01s2"
+    }
+   ],
+   "refrains": [
+    "p01s2",
+    "p02s1"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "81ab0f51-427a-4f32-9d61-09438ea28b2f",
+   "title": "My Diary Day",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my diary.",
+     "say_text": "Here is my diary.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Today I want to write about my day!",
+     "say_text": "Today I want to write about my day!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "In the morning, I see sugar in a bowl.",
+     "say_text": "In the morning, I see sugar in a bowl.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I need to measure it for a cake.",
+     "say_text": "I need to measure it for a cake.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is the cake!",
+     "say_text": "Here is the cake!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I like the pattern on top.",
+     "say_text": "I like the pattern on top.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "After lunch, I see a red scarf.",
+     "say_text": "After lunch, I see a red scarf.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I like the pattern of lines on it.",
+     "say_text": "I like the pattern of lines on it.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a pink button.",
+     "say_text": "Here is a pink button.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I want to press it.",
+     "say_text": "I want to press it.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "But it is not a bell!",
+     "say_text": "But it is not a bell!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "At the zoo, I see a zebra.",
+     "say_text": "At the zoo, I see a zebra.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I like its black and white pattern.",
+     "say_text": "I like its black and white pattern.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is an elephant.",
+     "say_text": "Here is an elephant.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I know elephants are huge.",
+     "say_text": "I know elephants are huge.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "I want to measure one!",
+     "say_text": "I want to measure one!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Look at my map.",
+     "say_text": "Look at my map.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I want to measure the road home.",
+     "say_text": "I want to measure the road home.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Now I close my diary.",
+     "say_text": "Now I close my diary.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I press the little lock, and it is shut!",
+     "say_text": "I press the little lock, and it is shut!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "f0b17c8e-4768-4db3-9b86-ca9b6f39453e",
+   "title": "Why Am I Glad?",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "He is asleep.",
+     "say_text": "He is asleep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "I am quiet because he needs to sleep.",
+     "say_text": "I am quiet because he needs to sleep.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "The window is wide open.",
+     "say_text": "The window is wide open.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I want to shut it because I feel cold.",
+     "say_text": "I want to shut it because I feel cold.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a red rose.",
+     "say_text": "Here is a red rose.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I am glad because it is in bloom.",
+     "say_text": "I am glad because it is in bloom.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a red apple.",
+     "say_text": "Here is a red apple.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I want it because I think it is crisp.",
+     "say_text": "I want it because I think it is crisp.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at this stone.",
+     "say_text": "Look at this stone.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I like it because I think it is smooth.",
+     "say_text": "I like it because I think it is smooth.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I see paper and scissors.",
+     "say_text": "I see paper and scissors.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I need glue, because I want a card with a pattern.",
+     "say_text": "I need glue, because I want a card with a pattern.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is the park.",
+     "say_text": "Here is the park.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I am happy because there is no huge crowd!",
+     "say_text": "I am happy because there is no huge crowd!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Now I see my bed.",
+     "say_text": "Now I see my bed.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I am sleepy because it was a huge day.",
+     "say_text": "I am sleepy because it was a huge day.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "7ade447b-0a61-41df-9e96-4043c3891025",
+   "title": "Who Can Balance?",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is an owl.",
+     "say_text": "This is an owl.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It can balance on a stick.",
+     "say_text": "It can balance on a stick.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "This is a little yellow bird.",
+     "say_text": "This is a little yellow bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It can balance on two legs.",
+     "say_text": "It can balance on two legs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is a giraffe.",
+     "say_text": "This is a giraffe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Look at its long neck.",
+     "say_text": "Look at its long neck.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "I think it can see far!",
+     "say_text": "I think it can see far!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "This is a monkey.",
+     "say_text": "This is a monkey.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "Look at its long tail.",
+     "say_text": "Look at its long tail.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "I think the tail helps it balance.",
+     "say_text": "I think the tail helps it balance.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This is an ape.",
+     "say_text": "This is an ape.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "It is big and strong.",
+     "say_text": "It is big and strong.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "I know an ape can use a stick to get food.",
+     "say_text": "I know an ape can use a stick to get food.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "This is a squirrel.",
+     "say_text": "This is a squirrel.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Look at its big tail.",
+     "say_text": "Look at its big tail.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "I think the tail helps it balance too.",
+     "say_text": "I think the tail helps it balance too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "This is a cat.",
+     "say_text": "This is a cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I know a cat can balance on a wall.",
+     "say_text": "I know a cat can balance on a wall.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "This is my puppy.",
+     "say_text": "This is my puppy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "It can't balance on a stick.",
+     "say_text": "It can't balance on a stick.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "But it can fetch one!",
+     "say_text": "But it can fetch one!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "title": "What Can the Wind Lift?",
+   "flavor": "nature",
+   "line": "Picture book about nature for a 7-year-old: interested and gently amazed, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is the sun.",
+     "say_text": "Here is the sun.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It is yellow and bright.",
+     "say_text": "It is yellow and bright.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "This is the wind.",
+     "say_text": "This is the wind.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "Look!",
+     "say_text": "Look!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "It can lift a leaf up high.",
+     "say_text": "It can lift a leaf up high.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a green leaf.",
+     "say_text": "Here is a green leaf.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I think the wind can lift it too.",
+     "say_text": "I think the wind can lift it too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is the rain.",
+     "say_text": "Here is the rain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It comes from a cloud.",
+     "say_text": "It comes from a cloud.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at the seeds.",
+     "say_text": "Look at the seeds.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "One seed can grow and lift up a little green plant!",
+     "say_text": "One seed can grow and lift up a little green plant!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a tree.",
+     "say_text": "Here is a tree.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Can the wind lift a tree?",
+     "say_text": "Can the wind lift a tree?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "No, I think it is too heavy!",
+     "say_text": "No, I think it is too heavy!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "In winter, there is snow.",
+     "say_text": "In winter, there is snow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I want to lift the snow and make a ball.",
+     "say_text": "I want to lift the snow and make a ball.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "After the rain, here is a rainbow.",
+     "say_text": "After the rain, here is a rainbow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Who can lift a rainbow?",
+     "say_text": "Who can lift a rainbow?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "Not me!",
+     "say_text": "Not me!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "5482ab47-211f-44f5-a249-173b465647c4",
+   "title": "The Switch Is Too High",
+   "flavor": "counting",
+   "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "It is night, and I want the light on.",
+     "say_text": "It is night, and I want the light on.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "But the switch is too high for me!",
+     "say_text": "But the switch is too high for me!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Look at the three plants.",
+     "say_text": "Look at the three plants.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "The one at the end is taller than the small one.",
+     "say_text": "The one at the end is taller than the small one.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "Plants can grow, so I can grow too!",
+     "say_text": "Plants can grow, so I can grow too!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here are two bananas.",
+     "say_text": "Here are two bananas.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "The yellow banana is longer than the green banana.",
+     "say_text": "The yellow banana is longer than the green banana.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "I want to eat it, because it is ripe.",
+     "say_text": "I want to eat it, because it is ripe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here are two glasses.",
+     "say_text": "Here are two glasses.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "The glass of juice is taller than the empty glass.",
+     "say_text": "The glass of juice is taller than the empty glass.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "I want to drink it all!",
+     "say_text": "I want to drink it all!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "The big box is taller than the small box.",
+     "say_text": "The big box is taller than the small box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Can I stand on it to press the switch?",
+     "say_text": "Can I stand on it to press the switch?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "No, it is not safe.",
+     "say_text": "No, it is not safe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Look at the little bird.",
+     "say_text": "Look at the little bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It is smaller than the big foot.",
+     "say_text": "It is smaller than the big foot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "I feel like that little bird!",
+     "say_text": "I feel like that little bird!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is Dad.",
+     "say_text": "Here is Dad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "He can lift me up, so I am higher than Dad.",
+     "say_text": "He can lift me up, so I am higher than Dad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "Now the switch is not too high!",
+     "say_text": "Now the switch is not too high!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I press the switch.",
+     "say_text": "I press the switch.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "The light is on, and it is so bright!",
+     "say_text": "The light is on, and it is so bright!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I am happy.",
+     "say_text": "I am happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Tomorrow I can press the switch with Dad again!",
+     "say_text": "Tomorrow I can press the switch with Dad again!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "title": "How I Make a Toy Train",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "My little brother wants a train.",
+     "say_text": "My little brother wants a train.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Here is how I make one for my brother.",
+     "say_text": "Here is how I make one for my brother.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "First, I find a box.",
+     "say_text": "First, I find a box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It can be the back of the train.",
+     "say_text": "It can be the back of the train.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "After that, I roll up a big sheet of paper.",
+     "say_text": "After that, I roll up a big sheet of paper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "It can be the engine.",
+     "say_text": "It can be the engine.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "I roll a small sheet too, long and narrow, for the top.",
+     "say_text": "I roll a small sheet too, long and narrow, for the top.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "After that, I cut four circles from a sheet of paper.",
+     "say_text": "After that, I cut four circles from a sheet of paper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "They are the wheels, and I stick the wheels on with glue.",
+     "say_text": "They are the wheels, and I stick the wheels on with glue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "After that, I stretch tape across the engine and the box.",
+     "say_text": "After that, I stretch tape across the engine and the box.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I press it down, so the engine can not slip off.",
+     "say_text": "I press it down, so the engine can not slip off.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "After that, I paint the engine blue.",
+     "say_text": "After that, I paint the engine blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I paint the top yellow and the box red.",
+     "say_text": "I paint the top yellow and the box red.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is my train!",
+     "say_text": "Here is my train!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Look at the blue engine and the yellow top.",
+     "say_text": "Look at the blue engine and the yellow top.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "But it can not go by itself.",
+     "say_text": "But it can not go by itself.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "So my brother can push it.",
+     "say_text": "So my brother can push it.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "\"I am the engine now!\"",
+     "say_text": "\"I am the engine now!\"",
+     "kind": "exclaim",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "he laughs.",
+     "say_text": "he laughs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "10b08213-1d30-4acd-9de8-cd2b5135e584",
+   "title": "Come to My Disc Party!",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a card for you.",
+     "say_text": "Here is a card for you.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Please come to my party!",
+     "say_text": "Please come to my party!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "The party is at the park.",
+     "say_text": "The party is at the park.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "We can throw a disc on the grass.",
+     "say_text": "We can throw a disc on the grass.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Look at the clock.",
+     "say_text": "Look at the clock.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Please come after lunch.",
+     "say_text": "Please come after lunch.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is our party table.",
+     "say_text": "Here is our party table.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I see a cake and three balloons.",
+     "say_text": "I see a cake and three balloons.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "My dog will come too.",
+     "say_text": "My dog will come too.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I hope it can catch a disc!",
+     "say_text": "I hope it can catch a disc!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Wear good shoes, because we will run fast.",
+     "say_text": "Wear good shoes, because we will run fast.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "First, we will stretch our legs.",
+     "say_text": "First, we will stretch our legs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "After that, we will throw the disc.",
+     "say_text": "After that, we will throw the disc.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "You do not need a gift.",
+     "say_text": "You do not need a gift.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Do you have a disc?",
+     "say_text": "Do you have a disc?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "Just bring it!",
+     "say_text": "Just bring it!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "6d8e3e0a-117c-4083-8a0f-b4b20fa9dd4b",
+   "title": "How Things Help Us",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "This is a red car.",
+     "say_text": "This is a red car.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I know a car needs an engine.",
+     "say_text": "I know a car needs an engine.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "This is a truck.",
+     "say_text": "This is a truck.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I think it can lift many boxes.",
+     "say_text": "I think it can lift many boxes.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "This is a bike.",
+     "say_text": "This is a bike.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "You need balance to ride a bike or catch a disc.",
+     "say_text": "You need balance to ride a bike or catch a disc.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a road.",
+     "say_text": "Here is a road.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "A road can be wide, or it can be narrow.",
+     "say_text": "A road can be wide, or it can be narrow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "This is a lamp.",
+     "say_text": "This is a lamp.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Press the switch, and you get light!",
+     "say_text": "Press the switch, and you get light!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "This is a shoe.",
+     "say_text": "This is a shoe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "A good shoe helps you not slip.",
+     "say_text": "A good shoe helps you not slip.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here are three sheets of paper.",
+     "say_text": "Here are three sheets of paper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "You can write on a sheet.",
+     "say_text": "You can write on a sheet.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a leg.",
+     "say_text": "Here is a leg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Before you run or throw a disc, stretch your legs.",
+     "say_text": "Before you run or throw a disc, stretch your legs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "This is a puppy.",
+     "say_text": "This is a puppy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Can it catch a disc or a stick?",
+     "say_text": "Can it catch a disc or a stick?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "I think so!",
+     "say_text": "I think so!",
+     "kind": "exclaim",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "8950cce7-64b4-44d7-b3fc-23b8e20401eb",
+   "title": "A Letter for Dad",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a letter for Dad.",
+     "say_text": "Here is a letter for Dad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I write it at home.",
+     "say_text": "I write it at home.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Dad, how are you?",
+     "say_text": "Dad, how are you?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I hope your ship is safe at the port.",
+     "say_text": "I hope your ship is safe at the port.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I see a ship on the water.",
+     "say_text": "I see a ship on the water.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I think about your ship every day.",
+     "say_text": "I think about your ship every day.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at our seeds in the soil.",
+     "say_text": "Look at our seeds in the soil.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "One seed can grow now!",
+     "say_text": "One seed can grow now!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is our garden.",
+     "say_text": "Here is our garden.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "The flowers are pretty.",
+     "say_text": "The flowers are pretty.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "I hope the soil helps the flowers grow.",
+     "say_text": "I hope the soil helps the flowers grow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is your radio.",
+     "say_text": "Here is your radio.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I think a wire is bad.",
+     "say_text": "I think a wire is bad.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "Can you fix the wire?",
+     "say_text": "Can you fix the wire?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a stamp with a flower.",
+     "say_text": "Here is a stamp with a flower.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "It is for this letter.",
+     "say_text": "It is for this letter.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "From your son.",
+     "say_text": "From your son.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I will wait for you at the port!",
+     "say_text": "I will wait for you at the port!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "13f1b73c-6609-493d-88b6-9f49ca9ccdae",
+   "title": "Hop, Frog, Hop!",
+   "flavor": "bedtime",
+   "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a frog.",
+     "say_text": "Here is a frog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Hop, frog, hop!",
+     "say_text": "Hop, frog, hop!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "Can you hop onto a log?",
+     "say_text": "Can you hop onto a log?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a dog, not a frog.",
+     "say_text": "Here is a dog, not a frog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "It can not hop onto a log!",
+     "say_text": "It can not hop onto a log!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a river.",
+     "say_text": "Here is a river.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I hope to see a stream.",
+     "say_text": "I hope to see a stream.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "I want to sit and eat ice cream!",
+     "say_text": "I want to sit and eat ice cream!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is my bag.",
+     "say_text": "Here is my bag.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is so heavy, I drag, drag, drag!",
+     "say_text": "It is so heavy, I drag, drag, drag!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is my hand.",
+     "say_text": "Here is my hand.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "Can I grab the sand?",
+     "say_text": "Can I grab the sand?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "Grab, grab, grab!",
+     "say_text": "Grab, grab, grab!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is my shoe.",
+     "say_text": "Here is my shoe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "But where is my boot?",
+     "say_text": "But where is my boot?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "I hope it is not in the fruit!",
+     "say_text": "I hope it is not in the fruit!",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is my shirt.",
+     "say_text": "Here is my shirt.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Where is the iron?",
+     "say_text": "Where is the iron?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "I want to look as good as a lion!",
+     "say_text": "I want to look as good as a lion!",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a fish.",
+     "say_text": "Here is a fish.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I hope it is in a nice tank.",
+     "say_text": "I hope it is in a nice tank.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "A fish can not swim in a bank!",
+     "say_text": "A fish can not swim in a bank!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Good night, frog.",
+     "say_text": "Good night, frog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Good night, dog.",
+     "say_text": "Good night, dog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "I hope you sleep on a soft log!",
+     "say_text": "I hope you sleep on a soft log!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "4f91c16c-ce5c-4fc2-b476-6ff85d926fe4",
+   "title": "The King Wants a Laboratory",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Long ago, there was a king.",
+     "say_text": "Long ago, there was a king.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Look at his gold crown!",
+     "say_text": "Look at his gold crown!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is his castle.",
+     "say_text": "Here is his castle.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "\"I want a laboratory in my castle,\" says the king.",
+     "say_text": "\"I want a laboratory in my castle,\" says the king.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a scientist.",
+     "say_text": "Here is a scientist.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "\"I can make a laboratory for you,\" says the scientist.",
+     "say_text": "\"I can make a laboratory for you,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at this tire.",
+     "say_text": "Look at this tire.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "\"First, I need a pump,\" says the scientist.",
+     "say_text": "\"First, I need a pump,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is the prince.",
+     "say_text": "Here is the prince.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "\"My twin and I can help!\"",
+     "say_text": "\"My twin and I can help!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "he says.",
+     "say_text": "he says.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Look at the red and green gift.",
+     "say_text": "Look at the red and green gift.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "\"We wrap the pump for the king,\" says the prince.",
+     "say_text": "\"We wrap the pump for the king,\" says the prince.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "The king asks, \"What is in it?\"",
+     "say_text": "The king asks, \"What is in it?\"",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "The twins say, \"A pump!\"",
+     "say_text": "The twins say, \"A pump!\"",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "\"I want a laboratory, not a pump!\"",
+     "say_text": "\"I want a laboratory, not a pump!\"",
+     "kind": "exclaim",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "says the king.",
+     "say_text": "says the king.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "\"First, a pump,\" says the scientist.",
+     "say_text": "\"First, a pump,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "The king smiles.",
+     "say_text": "The king smiles.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "\"After that, a laboratory!",
+     "say_text": "\"After that, a laboratory!",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "I can wait,\" he says.",
+     "say_text": "I can wait,\" he says.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "8f67181a-7b60-4c7e-aad1-abf46daa57b3",
+   "title": "What I See, What I Think",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Look at the paper.",
+     "say_text": "Look at the paper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "It is blue and white.",
+     "say_text": "It is blue and white.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "That is what I see.",
+     "say_text": "That is what I see.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "I think I can fold it into a bird.",
+     "say_text": "I think I can fold it into a bird.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "That is what I think!",
+     "say_text": "That is what I think!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a robot.",
+     "say_text": "Here is a robot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Its face is happy.",
+     "say_text": "Its face is happy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "That is what I see.",
+     "say_text": "That is what I see.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p01s3"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "I think the robot can twist and fold.",
+     "say_text": "I think the robot can twist and fold.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I think it can fix a pipe too!",
+     "say_text": "I think it can fix a pipe too!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a red dragon.",
+     "say_text": "Here is a red dragon.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I see fire!",
+     "say_text": "I see fire!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "That is what I see.",
+     "say_text": "That is what I see.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p01s3"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "I think the dragon can make a pipe hot.",
+     "say_text": "I think the dragon can make a pipe hot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I hope it is a kind dragon.",
+     "say_text": "I hope it is a kind dragon.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Look at the blue towel.",
+     "say_text": "Look at the blue towel.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I can fold a towel.",
+     "say_text": "I can fold a towel.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "That is what I know.",
+     "say_text": "That is what I know.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "\"No, robot!",
+     "say_text": "\"No, robot!",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Do not put my paper in the bin.",
+     "say_text": "Do not put my paper in the bin.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "I want to fold it!\"",
+     "say_text": "I want to fold it!\"",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I want to fold and twist the paper.",
+     "say_text": "I want to fold and twist the paper.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Can it be a bird?",
+     "say_text": "Can it be a bird?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "I think so!",
+     "say_text": "I think so!",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    }
+   ],
+   "refrains": [
+    "p01s3"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "1d9d1241-9ed6-46dc-965e-4771d7dd7801",
+   "title": "A New End for the Cat",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a cat.",
+     "say_text": "Here is a cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "\"I want to chase a mouse!\"",
+     "say_text": "\"I want to chase a mouse!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "says the cat.",
+     "say_text": "says the cat.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a little grey mouse.",
+     "say_text": "Here is a little grey mouse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "\"Where is the exit?\"",
+     "say_text": "\"Where is the exit?\"",
+     "kind": "wh",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "asks the mouse.",
+     "say_text": "asks the mouse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "\"I can leap on the carpet,\" says the cat.",
+     "say_text": "\"I can leap on the carpet,\" says the cat.",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "\"Here I come!\"",
+     "say_text": "\"Here I come!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at the red pot with steam.",
+     "say_text": "Look at the red pot with steam.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "\"Cough, cough!\"",
+     "say_text": "\"Cough, cough!\"",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s3",
+     "page": 4,
+     "text": "says the cat.",
+     "say_text": "says the cat.",
+     "kind": "statement",
+     "speaker": "narrator",
+     "refrain_of": "p01s3"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "\"Now I can go to the ocean!\"",
+     "say_text": "\"Now I can go to the ocean!\"",
+     "kind": "exclaim",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "says the mouse.",
+     "say_text": "says the mouse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "That is one end.",
+     "say_text": "That is one end.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a new end.",
+     "say_text": "Here is a new end.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Look at the hot soup!",
+     "say_text": "Look at the hot soup!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "\"I can stir the soup,\" says the cat.",
+     "say_text": "\"I can stir the soup,\" says the cat.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "\"No chase today!\"",
+     "say_text": "\"No chase today!\"",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "\"Here is a bunch of grapes for you,\" says the mouse.",
+     "say_text": "\"Here is a bunch of grapes for you,\" says the mouse.",
+     "kind": "statement",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I see a cat and a mouse.",
+     "say_text": "I see a cat and a mouse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I like the new end!",
+     "say_text": "I like the new end!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [
+    "p01s3"
+   ],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "eaa069f6-14cc-449a-bf80-48aa81c44a8d",
+   "title": "A Day in the Laboratory",
+   "flavor": "call_response",
+   "line": "Call-and-response picture book for a 7-year-old: curious asking, happy answering, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Today I go to a laboratory.",
+     "say_text": "Today I go to a laboratory.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Here is a scientist!",
+     "say_text": "Here is a scientist!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Look at the red pot.",
+     "say_text": "Look at the red pot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I see steam.",
+     "say_text": "I see steam.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s3",
+     "page": 2,
+     "text": "\"Stir it, please,\" says the scientist.",
+     "say_text": "\"Stir it, please,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "\"I need a pump, a pipe, and a wire,\" says the scientist.",
+     "say_text": "\"I need a pump, a pipe, and a wire,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Here is a tire.",
+     "say_text": "Here is a tire.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I ask, \"Can I use the pump?\"",
+     "say_text": "I ask, \"Can I use the pump?\"",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at the water.",
+     "say_text": "Look at the water.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I think it is from a stream.",
+     "say_text": "I think it is from a stream.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "I hope it is not from the ocean!",
+     "say_text": "I hope it is not from the ocean!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a red gift.",
+     "say_text": "Here is a red gift.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "\"Can you wrap one for my twin?\"",
+     "say_text": "\"Can you wrap one for my twin?\"",
+     "kind": "yesno",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "asks the scientist.",
+     "say_text": "asks the scientist.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a bunch of grapes.",
+     "say_text": "Here is a bunch of grapes.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Put it in the bin?",
+     "say_text": "Put it in the bin?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p07s3",
+     "page": 7,
+     "text": "No, I want to eat the grapes!",
+     "say_text": "No, I want to eat the grapes!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Look, a little mouse!",
+     "say_text": "Look, a little mouse!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I think it wants to leap to the exit.",
+     "say_text": "I think it wants to leap to the exit.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "\"Do not chase it,\" says the scientist.",
+     "say_text": "\"Do not chase it,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "\"It is our friend.\"",
+     "say_text": "\"It is our friend.\"",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "What a day!",
+     "say_text": "What a day!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "80743106-3c9d-4ba0-9f08-9ea9ff317e2e",
+   "title": "Who Can Do This Job?",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    },
+    {
+     "id": "c3",
+     "name": "인물 3",
+     "voice": "Zephyr"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is a doctor.",
+     "say_text": "Here is a doctor.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "\"I help kids every day,\" says the doctor.",
+     "say_text": "\"I help kids every day,\" says the doctor.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a nurse.",
+     "say_text": "Here is a nurse.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "\"I need a pin and a clip for my job,\" she says.",
+     "say_text": "\"I need a pin and a clip for my job,\" she says.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a pilot.",
+     "say_text": "Here is a pilot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "\"I can fly a plane up high!\"",
+     "say_text": "\"I can fly a plane up high!\"",
+     "kind": "exclaim",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "says the pilot.",
+     "say_text": "says the pilot.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at this animal swim!",
+     "say_text": "Look at this animal swim!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "\"I can dive too,\" it says.",
+     "say_text": "\"I can dive too,\" it says.",
+     "kind": "statement",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at the needle.",
+     "say_text": "Look at the needle.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I want to make a dress with cotton.",
+     "say_text": "I want to make a dress with cotton.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a scientist.",
+     "say_text": "Here is a scientist.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "\"I can melt ice in my laboratory,\" says the scientist.",
+     "say_text": "\"I can melt ice in my laboratory,\" says the scientist.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Look at the green bow on the red gift.",
+     "say_text": "Look at the green bow on the red gift.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I can make a bow like that!",
+     "say_text": "I can make a bow like that!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a house.",
+     "say_text": "Here is a house.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I know a job: nail wood and build a house!",
+     "say_text": "I know a job: nail wood and build a house!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Here is a boy.",
+     "say_text": "Here is a boy.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "\"What job do I want?\"",
+     "say_text": "\"What job do I want?\"",
+     "kind": "wh",
+     "speaker": "c3",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "he asks.",
+     "say_text": "he asks.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "\"I want a job with pins, clips, and nails!\"",
+     "say_text": "\"I want a job with pins, clips, and nails!\"",
+     "kind": "exclaim",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "he says.",
+     "say_text": "he says.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s3",
+     "page": 10,
+     "text": "\"Or I can dive!\"",
+     "say_text": "\"Or I can dive!\"",
+     "kind": "exclaim",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "80627327-0164-4b6e-b161-39431ba14846",
+   "title": "Come and See Our Town",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Hello!",
+     "say_text": "Hello!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Here is our town.",
+     "say_text": "Here is our town.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s3",
+     "page": 1,
+     "text": "Look at the park first.",
+     "say_text": "Look at the park first.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is a red ball.",
+     "say_text": "Here is a red ball.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "You can bounce a ball in the park.",
+     "say_text": "You can bounce a ball in the park.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is a dog.",
+     "say_text": "Here is a dog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "Dogs can bark and scratch.",
+     "say_text": "Dogs can bark and scratch.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "Please be kind to dogs!",
+     "say_text": "Please be kind to dogs!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at the green hill.",
+     "say_text": "Look at the green hill.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "It is not a cliff, so it is safe.",
+     "say_text": "It is not a cliff, so it is safe.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at the rain.",
+     "say_text": "Look at the rain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "After rain, you can find mud on the hill.",
+     "say_text": "After rain, you can find mud on the hill.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s3",
+     "page": 5,
+     "text": "Bring your boots!",
+     "say_text": "Bring your boots!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is the hospital.",
+     "say_text": "Here is the hospital.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "Please whisper here.",
+     "say_text": "Please whisper here.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a yellow bus.",
+     "say_text": "Here is a yellow bus.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Wait at the pole for the bus.",
+     "say_text": "Wait at the pole for the bus.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is the store.",
+     "say_text": "Here is the store.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "You can get milk powder in a tin.",
+     "say_text": "You can get milk powder in a tin.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Look at the police car.",
+     "say_text": "Look at the police car.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Do you need help?",
+     "say_text": "Do you need help?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "Blow a whistle!",
+     "say_text": "Blow a whistle!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p10s1",
+     "page": 10,
+     "text": "Here is a map.",
+     "say_text": "Here is a map.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p10s2",
+     "page": 10,
+     "text": "Have fun in our town!",
+     "say_text": "Have fun in our town!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "8bdefc0a-5cb5-4d2b-a8e3-360271f73ae3",
+   "title": "Away We Go!",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [
+    {
+     "id": "c1",
+     "name": "인물 1",
+     "voice": "Puck"
+    },
+    {
+     "id": "c2",
+     "name": "인물 2",
+     "voice": "Leda"
+    }
+   ],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my family.",
+     "say_text": "Here is my family.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Today we go far away!",
+     "say_text": "Today we go far away!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "First, we eat breakfast.",
+     "say_text": "First, we eat breakfast.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I see an egg, toast, and milk.",
+     "say_text": "I see an egg, toast, and milk.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "\"Is there bacon?\"",
+     "say_text": "\"Is there bacon?\"",
+     "kind": "yesno",
+     "speaker": "c1",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I ask.",
+     "say_text": "I ask.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s3",
+     "page": 3,
+     "text": "\"No bacon today,\" says Mom.",
+     "say_text": "\"No bacon today,\" says Mom.",
+     "kind": "statement",
+     "speaker": "c2",
+     "style": "Answering happily in its own voice."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "After that, we get in the red car.",
+     "say_text": "After that, we get in the red car.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "Off we go!",
+     "say_text": "Off we go!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "We see a hospital.",
+     "say_text": "We see a hospital.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I hope we see an ambulance!",
+     "say_text": "I hope we see an ambulance!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Look, the sea!",
+     "say_text": "Look, the sea!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "It is so blue.",
+     "say_text": "It is so blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a restaurant.",
+     "say_text": "Here is a restaurant.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "Dad wants pork for lunch.",
+     "say_text": "Dad wants pork for lunch.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "I ask, \"Can I have bacon?\"",
+     "say_text": "I ask, \"Can I have bacon?\"",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "Dad says, \"Bacon is pork too!\"",
+     "say_text": "Dad says, \"Bacon is pork too!\"",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Now we are home.",
+     "say_text": "Now we are home.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "No ambulance today, but it is a good day.",
+     "say_text": "No ambulance today, but it is a good day.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "d9a0a204-3e85-49c2-9c43-f73f06096b65",
+   "title": "Where Does Rain Go?",
+   "flavor": "nature",
+   "line": "Picture book about nature for a 7-year-old: interested and gently amazed, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Look at the rain.",
+     "say_text": "Look at the rain.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Rain is water from a cloud.",
+     "say_text": "Rain is water from a cloud.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is the sun.",
+     "say_text": "Here is the sun.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I know the sun can make water warm.",
+     "say_text": "I know the sun can make water warm.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Look at the water.",
+     "say_text": "Look at the water.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I know warm water can go up into the sky.",
+     "say_text": "I know warm water can go up into the sky.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Up in the sky, it can be a cloud.",
+     "say_text": "Up in the sky, it can be a cloud.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "After that, it comes down as rain!",
+     "say_text": "After that, it comes down as rain!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Look at the snow!",
+     "say_text": "Look at the snow!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "If it is cold, water can be snow.",
+     "say_text": "If it is cold, water can be snow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Here is a rainbow.",
+     "say_text": "Here is a rainbow.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I see red, orange, yellow, green, and blue.",
+     "say_text": "I see red, orange, yellow, green, and blue.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is a scientist.",
+     "say_text": "Here is a scientist.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I want to show what I know at the theater!",
+     "say_text": "I want to show what I know at the theater!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Look at this gold medal.",
+     "say_text": "Look at this gold medal.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I hope I win a prize at the theater.",
+     "say_text": "I hope I win a prize at the theater.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "What prize do I want?",
+     "say_text": "What prize do I want?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "I think a cup of rain water is fun!",
+     "say_text": "I think a cup of rain water is fun!",
+     "kind": "exclaim",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "dc3739ac-f1ec-49f6-af84-6b6b71328c48",
+   "title": "This Is Me",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Hello!",
+     "say_text": "Hello!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "I am a girl, and I am ten.",
+     "say_text": "I am a girl, and I am ten.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "Here is my family.",
+     "say_text": "Here is my family.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "We are a family of four.",
+     "say_text": "We are a family of four.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "I like the park.",
+     "say_text": "I like the park.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "I like to swing there!",
+     "say_text": "I like to swing there!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "Look at this ant!",
+     "say_text": "Look at this ant!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I like tiny bugs.",
+     "say_text": "I like tiny bugs.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is an egg.",
+     "say_text": "Here is an egg.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I can crack an egg for breakfast.",
+     "say_text": "I can crack an egg for breakfast.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Look at the cookie.",
+     "say_text": "Look at the cookie.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I see chips on it!",
+     "say_text": "I see chips on it!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s3",
+     "page": 6,
+     "text": "I like chip cookies.",
+     "say_text": "I like chip cookies.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Here is my blue notebook.",
+     "say_text": "Here is my blue notebook.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I want to put a label on it.",
+     "say_text": "I want to put a label on it.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "My name can go on the label.",
+     "say_text": "My name can go on the label.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "What is my name?",
+     "say_text": "What is my name?",
+     "kind": "wh",
+     "speaker": "narrator",
+     "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+    },
+    {
+     "id": "p08s3",
+     "page": 8,
+     "text": "Ask me!",
+     "say_text": "Ask me!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "I hope we can be friends.",
+     "say_text": "I hope we can be friends.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Do you like to swing too?",
+     "say_text": "Do you like to swing too?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  },
+  {
+   "schema": "vocaflow/play-narration@2",
+   "book_id": "3ea0414b-11c2-44f7-a420-17cbe081dd76",
+   "title": "My Diary Day",
+   "flavor": "everyday",
+   "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+   "narrator": "warm",
+   "pace": "normal",
+   "characters": [],
+   "sentences": [
+    {
+     "id": "p01s1",
+     "page": 1,
+     "text": "Here is my pink diary.",
+     "say_text": "Here is my pink diary.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p01s2",
+     "page": 1,
+     "text": "Today I write about my day.",
+     "say_text": "Today I write about my day.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s1",
+     "page": 2,
+     "text": "First, breakfast.",
+     "say_text": "First, breakfast.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p02s2",
+     "page": 2,
+     "text": "I want bacon, but I see an egg and toast.",
+     "say_text": "I want bacon, but I see an egg and toast.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s1",
+     "page": 3,
+     "text": "Here is my dog.",
+     "say_text": "Here is my dog.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p03s2",
+     "page": 3,
+     "text": "It can bark and scratch!",
+     "say_text": "It can bark and scratch!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p04s1",
+     "page": 4,
+     "text": "After that, we go to the park.",
+     "say_text": "After that, we go to the park.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p04s2",
+     "page": 4,
+     "text": "I like to swing there.",
+     "say_text": "I like to swing there.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s1",
+     "page": 5,
+     "text": "Here is a hospital.",
+     "say_text": "Here is a hospital.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p05s2",
+     "page": 5,
+     "text": "I see no ambulance, so I whisper, \"Good!\"",
+     "say_text": "I see no ambulance, so I whisper, \"Good!\"",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p06s1",
+     "page": 6,
+     "text": "Look at this gold medal.",
+     "say_text": "Look at this gold medal.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p06s2",
+     "page": 6,
+     "text": "I hope I win a prize at the theater!",
+     "say_text": "I hope I win a prize at the theater!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p07s1",
+     "page": 7,
+     "text": "Look at the green bow on the gift.",
+     "say_text": "Look at the green bow on the gift.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p07s2",
+     "page": 7,
+     "text": "I want to wrap it for my tiny sister.",
+     "say_text": "I want to wrap it for my tiny sister.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s1",
+     "page": 8,
+     "text": "Here is a blue notebook.",
+     "say_text": "Here is a blue notebook.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p08s2",
+     "page": 8,
+     "text": "I can put a label on it for my sister.",
+     "say_text": "I can put a label on it for my sister.",
+     "kind": "statement",
+     "speaker": "narrator"
+    },
+    {
+     "id": "p09s1",
+     "page": 9,
+     "text": "Pork for dinner?",
+     "say_text": "Pork for dinner?",
+     "kind": "yesno",
+     "speaker": "narrator",
+     "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+    },
+    {
+     "id": "p09s2",
+     "page": 9,
+     "text": "Yes!",
+     "say_text": "Yes!",
+     "kind": "exclaim",
+     "speaker": "narrator",
+     "style": "A happy little exclamation, bright but gentle."
+    },
+    {
+     "id": "p09s3",
+     "page": 9,
+     "text": "That is the end of my day.",
+     "say_text": "That is the end of my day.",
+     "kind": "statement",
+     "speaker": "narrator"
+    }
+   ],
+   "refrains": [],
+   "say_as": [],
+   "grade": "B",
+   "status": "draft",
+   "drafted_by": "auto",
+   "island": 6,
+   "own_story": true
+  }
+ ]
+}

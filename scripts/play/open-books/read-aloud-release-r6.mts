@@ -33,7 +33,8 @@ for (let from = 0; ; from += 500) {
 }
 const latest = new Map<string, Row>()
 for (const r of rows) if (!latest.has(r.book_id)) latest.set(r.book_id, r)
-const cand = [...latest.values()].filter((r) => r.elements.read_aloud && ['draft', 'in_review'].includes(r.status) && r.elements.release === undefined)
+// 30차(계약 판 19 §46): 혼자 읽기 층(solo_read)이 있는 책도 후보 — 관문 kind 가 solo_read 면 그 관문으로 발행(낭독 듣기 기록 없음)
+const cand = [...latest.values()].filter((r) => (r.elements.read_aloud || r.elements.solo_read) && ['draft', 'in_review'].includes(r.status) && r.elements.release === undefined)
 // 19·20차 4번 규칙: --only <책 id 목록 파일(줄마다)> — 그 책만 후보(유닛 맞춤·구간 가·나만 바로 발행 · 다·라는 그 섬 코스가 서기 전 발행 안 함)
 const only = val('only') ? new Set(fs.readFileSync(val('only')!, 'utf8').split(/\r?\n/).map((x) => x.trim()).filter(Boolean)) : null
 if (only) cand.splice(0, cand.length, ...cand.filter((r) => only.has(r.book_id)))
@@ -48,7 +49,7 @@ const reasons = new Map<string, number>()
 for (const r of cand) {
   const g = await devGateFor(r as never, db, { verifyFiles: true, audit: auditOf(r.id) })
   const title = r.book?.title ?? r.book_id.slice(0, 8)
-  if (g.ok && g.kind === 'read_aloud') { const f = fits.get(r.book_id); pass.push({ id: r.id, bookId: r.book_id, title, sha: r.elements_sha256, ...(fits.size ? { first_course: f?.first ?? null, first_unit: f?.unitNo ?? null } : {}) }); lines.push(`✓ ${r.book_id.slice(0, 8)} ${title} r${r.revision}${courseOf(r.book_id)}`) }
+  if (g.ok && (g.kind === 'read_aloud' || g.kind === 'solo_read')) { const f = fits.get(r.book_id); pass.push({ id: r.id, bookId: r.book_id, title, sha: r.elements_sha256, ...(fits.size ? { first_course: f?.first ?? null, first_unit: f?.unitNo ?? null } : {}) }); lines.push(`✓ ${r.book_id.slice(0, 8)} ${title} r${r.revision}${courseOf(r.book_id)}`) }
   else { for (const x of g.reasons) reasons.set(x.split(':')[0], (reasons.get(x.split(':')[0]) ?? 0) + 1); lines.push(`· ${r.book_id.slice(0, 8)} ${title}: ${g.reasons.slice(0, 4).join(', ')}`) }
 }
 const sha = createHash('sha256').update(JSON.stringify(pass.map((p) => [p.id, p.sha]).sort())).digest('hex') // 처음 코스는 sha 밖(표시용)

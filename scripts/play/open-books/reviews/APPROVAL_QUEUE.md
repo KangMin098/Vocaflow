@@ -158,3 +158,47 @@
 - 계획 `read-aloud-release-r6.mts --only r29/books-20261227.txt` sha256 `017f2286830e7a51d66506cd49d85ea8b2fa7e6b8a9fbcb6b0f0035270c2b2ba` · 통과 3(We Are a Family r2 · Hands Help r1 · The Man and the Map r1) · 10권은 narration.clear_all(쪽 낭독 미완 · 다음 낭독 뒤).
 - 쓰기: setDevRelease — 꾸러미 3행 elements_sha256 조건 UPDATE(삭제 0). 복구: `dev-unrelease.mts --bundle <id>`(계획 sha 확인 뒤 --commit).
 - 적용 결과(12-27 19:xx): 개발 발행 3(We Are a Family r2 · Hands Help r1 · The Man and the Map r1) · 삭제 0.
+
+### 12-27 30차 ① 섬 4·5·6 유닛 맞춤 이야기 90편 — 쪽 그림 올리기 + 책 행 넣기(20:35 조율 2)
+- 원고: `own-stories/unit-fit{4,5,6}-passed-20261227.json`(r29 Claude 한 번 통과본 · sha cd0e52f4… · 01494eb3… · cedc2bda…).
+- 계획(쓰기 0으로 만든 것 · `build-unit-fit.mts --round play-open-books-r30 --island N --prefix own-unitfitN-`):
+  - `r30/isl4/insert.sql` `51d1f2b6dd0c6b140090ab6103a515ebad903541c6cd849080b64ffe6b652a37` · `r30/isl5/insert.sql` `cc45a9ec9e0652d22197e43ff4de63c9d76d4186fa6f0f3a9d6b43687c785b75` · `r30/isl6/insert.sql` `71b37e483d2d749f40dc849889676ff0c58855b63d40219a4bc197a4ce1d22c8` — `library_books` 30행씩 INSERT(source manual · status ready · 발행 아님 · 고정 id · ON CONFLICT DO NOTHING).
+  - 쪽 그림 `r30/isl{4,5,6}/uploads.json`(sha 2b0dac19… · 66925ea5… · 8e2391ec…) — Storage `book-reader-assets/own-stories/unit-fitN-*/<webp sha>.webp` 새 객체 687개(1.41+1.86+2.04MB · 같은 그림 재사용 포함) · 내용 해시 주소라 덮기 없음 · `upload-pages.mjs` 가 이미 있는 것은 건너뜀.
+- 영향: 새 행 90 · 새 객체 ≤687. 고침·삭제 0. 적용 전 DB 확인: own-unitfit4/5/6 행 0.
+- 복구: 행은 `r30/isl{4,5,6}/rollback.sql`(sha 1b45bc31… · 9908de36… · beed7bc1… · **DELETE — 상시 승인 밖, 쓸 때 따로 승인**). 지우지 않고 감추려면 `status` 를 `archived` 로 고친다(행 고치기). 객체는 남겨도 무해(어디서도 안 가리킴).
+- **적용 결과(12-27 21:1x)**: `upload-pages.mjs --commit` 섬 4 올림 220·있음 1 · 섬 5 233·23 · 섬 6 234·35 · 실패 0. 책 행 = insert.sql 과 같은 행(`build-unit-fit --rows-out` 의 rows.json)을 supabase-js `upsert(onConflict source,source_id · ignoreDuplicates)`(= ON CONFLICT DO NOTHING)로 넣음 → 30·30·30 넣음. 고침·삭제 0.
+
+### 12-27 30차 ② 섬 4·5·6 이야기 90편 꾸러미(글·질문·미리 만남 · 「소리 대기」)
+- 계획 `own-stories/pack-unit-fit-r30.mts` → `r30/unit-fit-pack-plan.json` · **계획 sha `dcf487dc7265abc4f7bfb9fe75fcd8a804faa7f82fe5a438ffcab3f8cc8f5546`**(두 번 돌려 같음) · 90/90 꾸러미 검사 통과.
+- 쓰기: `play_book_bundles` 새 행 90(판 1 · draft · 제출·발행 아님 · 제작자 `cc8cf2ed…`) — 이미 꾸러미가 있는 책은 건너뜀. 고침·삭제 0.
+- 꾸러미 칸: level 4/5/6 · series `theme:island-N-units`(order = 유닛 번호) · `own_unit {island, unit, unit_no, story_id}` · premeet(가리키기만) · read_aloud 질문 1(Claude 한 번) · `sound.status 'waiting'`(낭독 칸 없음).
+- 관문: 90권 모두 개발에서 닫힘(narration.clear_all · question.ai_agree · text_picture · usage) — 소리가 오고 두 번째 AI·쓰임 판정이 붙을 때 연다. 앱에 지금 보이지 않는다.
+- 복구: 새 행만 생겼으므로 그 행을 `archived` 로 고치면 감춰진다(행 고치기). 행 지우기는 상시 승인 밖.
+- **적용 결과(12-27 21:2x)**: 꾸러미 90행 씀(sha 계획과 같음 · 건너뜀 0 · 삭제 0).
+
+### 12-27 30차 ③ 열린 바다 「낭독만」 58권 → 혼자 읽기 층(게시판 §67 답 ①)
+- 계획 `open-books/solo-from-aloud-r30.mts` · **계획 sha `642cd5e452b14e17320fc33acc9271b2ba99c1ab99caf156a988fdd2fada6848`** · 후보 58(열린 바다 쓰임 · 낭독만 막힘) · 통과 58(단계 1 13 · 2 23 · 3 19 · 4 3). 새 판정 없음 — 지금 read_aloud 층(두 AI)·쓰임 두 AI 를 solo_read 로 옮김.
+- 쓰기: `play_book_bundles` 책마다 새 revision(draft) 58행 — 앞 revision·sha 가 계획과 같을 때만. 고침·삭제 0(옛 revision 그대로).
+- 복구: 새 revision 은 발행 전이면 앱에 안 보인다. 발행 뒤는 `dev-unrelease.mts`. 앞 elements 로 되돌리려면 앞 revision elements 를 새 revision 으로 저장(삭제 없음).
+- **적용 결과(12-27 21:4x)**: 새 revision 58행 씀(sha 계획과 같음 · 삭제 0). 개발 발행은 아래 ⑤ 에서.
+
+### 12-27 30차 ④ 열린 바다 1묶음 75권 — 혼자 읽기 층 새로 채움(Claude 한 번 · 20:35 조율 1)
+- 계획 `open-books/build-r30.mts --export r30/export`(150권 판정 · 단계 1~4 고르게 고름) · **계획 sha `a535a22b7fcdb5c1f6824c04f75a91a865dc5295781cf03d8a5ffa0ca241bda6`**(두 번 돌려 같음) · 통과 75(단계 1 21 · 2 23 · 3 20 · 4 11) · 떨어짐 75(claude_fail 73 · text_picture 52 · usage 55 · same_title 2 · question.none 9 — 겹침).
+- 판정: 쪽 그림 512px 를 모두 본 Claude 한 번(`claude-solo-read-judge-r30`) — 글그림 맞춤·열린 바다 쓰임·질문(인용 그대로)·미리 만남 가리키기. 자동 검사 = 꾸러미 검사 + evalOpenBook solo_read ok.
+- 쓰기: `play_book_bundles` 책마다 새 revision(draft) 75행 — 앞 revision·sha 가 계획과 같을 때만. 고침·삭제 0.
+- 복구: ③ 과 같음(발행 전이면 안 보임 · 앞 elements 를 새 revision 으로 다시 저장).
+- **적용 결과(12-27 21:5x)**: 새 revision 75행 씀(sha 계획과 같음 · 삭제 0).
+
+### 12-27 30차 ⑤ 혼자 읽기 133권 개발 발행(③ 58 + ④ 75 · 게시판 §67 요청 ⑴ · 단계 1→4 차례)
+- 계획 `read-aloud-release-r6.mts --only r30/solo-release-ids.txt`(단계 1→4 · 제목 차례) · **계획 sha `50f895cf9ff0b35957fd18e5c5eab78a304e5e61f7eee0d1b848eef936ee3c95`** · 후보 133 · 통과 133(관문 kind solo_read).
+- 쓰기: setDevRelease — 꾸러미 133행 elements_sha256 조건 UPDATE(release 'dev' · dev_gates ['solo_read']). 삭제 0.
+- 복구: `dev-unrelease.mts --bundle <id>`(계획 sha 확인 뒤 --commit).
+- **적용 결과(12-27 22:0x)**: 개발 발행 133(release 'dev' · dev_gates ['solo_read'] · 삭제 0).
+
+### 12-27 30차 ⑥ 열린 바다 2묶음 22권 — 혼자 읽기 층(Claude 한 번) + 개발 발행
+- 판정 대상: 단계 4 가 모자라 `r30/export2` 청크 28~33(단계 3 14 · 4 43 · 57권)만 Claude 한 번. 청크 16~27(120권)은 판정하지 않음(claude_none · 다음 차례 몫).
+- 계획 `build-r30.mts --export r30/export2` · **계획 sha `6ba22b14518da1e8b6eaadea951c83d65313093f05a72678d1173d56ff860bab`** · 통과 22(단계 3 7 · 4 15) · 이미 혼자 읽기인 책·같은 제목은 뺌(same_title 5).
+- 쓰기 ①: `play_book_bundles` 새 revision(draft) 22행(앞 revision·sha 같을 때만). ② 그 22권 setDevRelease(elements_sha256 조건 UPDATE). 삭제 0.
+- 복구: 발행 뒤는 `dev-unrelease.mts --bundle <id>` · 앞 elements 는 새 revision 으로 다시 저장.
+- 개발 발행 계획 `read-aloud-release-r6.mts --only r30/solo-release-ids-2.txt` sha `ba68c9c5b3aa8204de14f37f7a5b788303cea714a57526e9c17bec23b668ce10` · 22/22 통과.
+- **적용 결과(12-27 22:1x)**: 새 revision 22행 · 개발 발행 22(삭제 0). 혼자 읽기 개발 열림 합계 **155**(단계 1 34 · 2 46 · 3 46 · 4 29).
