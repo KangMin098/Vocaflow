@@ -329,3 +329,25 @@
 
 - 1~9 를 `apply-approved-sql.mjs` 로 차례대로 — 아홉 모두 종료 0 · sha 위 표와 같음.
 - 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `story-island-release@1` · published · manifest_sha256 24a81754… · automated_checks · pending · media_missing 3437 · 섬 6 · 코스 905 · `play_active_manifest(eae65f0b…)` = story-island-release · 조각 행 phonics 4 + word 6 + sentence 7 + story 8.
+
+## 15. 섬 3~6 브라우저 하루 보기 — 개발 아이 레벨 옮기기 (55차 · 2026-12-27 · 상시 승인)
+
+- 대상: 개발 DB `play_level_assignments` 에 행 넣기만(지우기 없음). 아이 `eae65f0b…`(검사2차-다초2 · 개발 채널 명단의 유일한 아이) · 보호자 `4820844c…`. 보호자가 「레벨 고르기」로 넣는 행과 같은 꼴(`source guardian` · `start_ordinal` = 그 레벨 첫 코스 차례).
+- 차례: 섬 3 → 섬 4 → 섬 5 → 섬 6 을 하나씩 넣고 그때마다 브라우저로 하루를 본 뒤, 끝에 섬 2(letter-level-1 · 155 · 그 전 자리)로 되돌리는 행을 하나 더 넣는다.
+- 영향: 그 아이의 다음 코스 자리만 바뀐다. 이미 쌓인 진행 · 확인 기록은 그대로. 운영 0.
+- 복구: 마지막 되돌림 행(아래 다섯째)으로 그 전 자리로 돌아간다. 행 자체를 지우는 것은 삭제라 하지 않는다.
+
+| # | SQL | sha256 |
+|---|---|---|
+| phonics-level-1 | `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','phonics-level-1','guardian',305);` | 80d80a71232acd23a5643aad23da01d39addf91dd51357b917085aaed3436917 |
+| word-level-1 | `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','word-level-1','guardian',455);` | 183489d4b585db57beed8948a6aceb49edf2436bad14d6d5b5bbe03a2fc33506 |
+| sentence-level-1 | `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','sentence-level-1','guardian',605);` | f4067bcdd5a7bb0f7a613a14694722863df61f6dd1e4acd3b1e3db7030c079a9 |
+| story-level-1 | `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','story-level-1','guardian',755);` | 9eed84812d0d7a554039458a7956690814349b410f28eb27ad6f92a48cc3d94a |
+| letter-level-1 | `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','letter-level-1','guardian',155);` | b5db10f73c394ec85916ff99cc929a2cc648c19d7224d3f57c5defb3122c0e03 |
+
+## 16. 화면 꾸러미 고르기를 가볍게 — play_active_bundle_key (55차 · 2026-12-27 · 상시 승인)
+
+- 까닭: 섬 3 브라우저 보기에서 개발 아이 홈이 「발행한 코스를 확인하지 못했어요」로 깨졌다. 원인 `play_active_manifest` RPC 가 7.5 MB 본문을 돌려주다 statement timeout(57014).
+- SQL: `scripts/play/bundle/dev-channel/active-key.sql` sha256 `5e1cd26b33f1fb1c718dbec897fcc1b21828f0f26d86baffd0728abc7dbd2b99` — 함수 하나 만들기(같은 고르기 · id·revision 만) · service_role 만 실행.
+- 영향: 새 함수 하나. 표 · 행 · 기존 함수는 그대로. 쓰기 함수들은 계속 play_active_manifest.
+- 복구: `active-key.rollback.sql` sha256 `efd9081d939cb274142f031d16b5679b2740629536c8d3f6f624236928608ffe`(DROP — 삭제라 따로 승인). 앱은 함수가 없으면 옛 RPC 로 돌아가므로 그대로 둬도 된다.
