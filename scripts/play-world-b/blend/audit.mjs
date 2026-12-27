@@ -19,10 +19,22 @@ export function media(src) {
   if(!/^\/kids\/media\/(?:[\w-]+\/)+[\w-]+\.(?:svg|webp|wav)$/.test(src)) throw Error('Invalid media reference')
   return 'apps/web/public'+src
 }
+// R43 stores the source digest in a separate cell receipt. Never infer one from current bytes.
+export function withCellReceipt(binding,receipt) {
+  const b=binding
+  if(!receipt && !['sing','hike','ring'].includes(b.word))return b
+  const invalid={...b,source_sha256:null}
+  if(!receipt || !b.picture?.src || receipt.word!==b.word || receipt.scope!=='cell'||
+     receipt.file!==media(b.picture.src) || !isDeepStrictEqual(receipt.frame,b.picture) ||
+     !isDeepStrictEqual(receipt.original,b.original) || !isDeepStrictEqual(b.meanings,[receipt.ko]) ||
+     !/^[a-f0-9]{64}$/.test(receipt.sheetSha256)|| !/^[a-f0-9]{64}$/.test(receipt.cellSha256) ||
+     (b.source_sha256!==undefined && b.source_sha256!==receipt.sheetSha256))return invalid
+  return {...b,source_sha256:receipt.sheetSha256}
+}
 export function snapshot(folder,ref='HEAD') {
   const git=(...args)=>execFileSync('git',['-C',local(folder),...args],{maxBuffer:32*1024*1024,windowsHide:true})
   const commit=git('rev-parse','--verify',ref+'^{commit}').toString().trim()
-  const paths=new Set(git('ls-tree','-r','--name-only',commit,'apps/web','scripts/kids/phonics-island/phonics-island-release.bundle.json','scripts/play/reviews/blend').toString().split('\n'))
+  const paths=new Set(git('ls-tree','-r','--name-only',commit,'apps/web','scripts/kids/phonics-island/phonics-island-release.bundle.json','scripts/play/reviews/blend','art-src/game/quality-r48/cells.json').toString().split('\n'))
   const cache=new Map()
   const read=path=>{
     if(!paths.has(path))return null
@@ -33,16 +45,21 @@ export function snapshot(folder,ref='HEAD') {
   const mapping=read(lib+'reviewed-phonics-pictures.ts')
   const refs=[...(mapping?.toString()??'').matchAll(/from '\.\/(reviewed-phonics-[\w.-]+\.json)'/g)]
   if(mapping && !refs.length) throw Error('Unknown picture map')
-  return {commit,read,data,bindings:refs.flatMap(m=>data(lib+m[1]))}
+  const bindings=refs.flatMap(m=>data(lib+m[1])).map(b=>{
+    const path='scripts/play/reviews/blend/'+b.word+'.picture.json'
+    return withCellReceipt(b,paths.has(path)?data(path):null)
+  })
+  return {commit,read,data,bindings}
 }
-export function generate() {
+export function manifest() {
   const built=buildSync({absWorkingDir:root,entryPoints:[lib+'phonics-island.ts'],tsconfig:'apps/web/tsconfig.json',
     platform:'node',conditions:['react-server'],bundle:true,format:'cjs',write:false})
   const mod={exports:{}}
   // Execute only B's course generator. All cross-worktree inputs are data.
   new Function('module','require','exports',built.outputFiles[0].text)(mod,createRequire(import.meta.url),mod.exports)
-  return mod.exports.buildPhonicsIsland().courses
+  return mod.exports.buildPhonicsIsland()
 }
+export function generate(){return manifest().courses}
 export async function inspect(bytes,picture,expected) {
   if (!bytes || !picture) return {picture,ink:false,error:'missing'}
   const hash=digest(bytes)

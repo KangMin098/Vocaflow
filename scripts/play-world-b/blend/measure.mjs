@@ -38,7 +38,7 @@ export function compareWindow(lesson, game, baseline) {
         e.start < last ||
         e.end <= e.start ||
         e.start >= 300000 ||
-        !['ring', 'sing'].includes(e.word) ||
+        !Object.hasOwn(lesson.audio, e.word) ||
         !lesson.audio[e.word] ||
         e.sha256 !== lesson.audio[e.word].sha256 ||
         e.src !== lesson.audio[e.word].src ||

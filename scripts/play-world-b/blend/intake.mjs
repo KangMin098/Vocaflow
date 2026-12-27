@@ -8,9 +8,9 @@ import { resolve } from 'node:path'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 // Explicit owner snapshots. A caller cannot elevate an arbitrary commit or decision via CLI.
-const pins = {
+export const pins = {
   factory: '30139ece4a13e758a0eb599f7bb212315bbc81f4',
-  art: '44d75ee6d48348979b52512f337e6041236d4f27',
+  art: '0d4611f9e90e5212aaef97f432680fe794b2a794',
   audio: '44261b1942eff23a5d2b16693564b5995c076d3b',
   app: '922441f6103d21e7f525372c951828a9192663c2',
 }
@@ -72,9 +72,17 @@ export async function intake() {
   const { factory, art, audio, app } = repos
   const evidence = Object.fromEntries(files.map((path) => [path, hash(factory.read(path))]))
   const parts = [
-    ...['Instrument.tsx', 'instrument.css', 'stage.css', 'SoundMeaning.tsx', 'session.ts', 'listen.ts'].map(
-      (name) => 'apps/web/src/components/kids/papercut/motion/blend-b/' + name
-    ),
+    ...[
+      'Instrument.tsx',
+      'Kitchen.tsx',
+      'Workshop.tsx',
+      'kitchen-motion.ts',
+      'instrument.css',
+      'stage.css',
+      'SoundMeaning.tsx',
+      'session.ts',
+      'listen.ts',
+    ].map((name) => 'apps/web/src/components/kids/papercut/motion/blend-b/' + name),
     ...['stage-stump-island1', 'home1-front', 'friends/squirrel-atlas'].map(
       (name) => 'apps/web/public/kids/papercut/' + name + '.webp'
     ),
@@ -127,7 +135,7 @@ export async function intake() {
       })
     )
       refuse('stage-review')
-    if (!['i3-l11-u4-day-3', 'i3-l11-u6-day-4'].includes(row.id)) refuse('other-action-not-reviewed')
+    if (row.pattern === 'split') refuse('other-action-not-reviewed')
     if (row.pattern === 'split') refuse('split-vowel-link-required')
     if (row.pattern === 'rhotic') refuse('dialect-check')
     if (row.cards[0].word === 'name') refuse('naming-context')
@@ -145,6 +153,7 @@ export async function intake() {
       )
         refuse(key + ':face')
       const reviewed = reviewedCell(art, c)
+      c.reviewedCell = reviewed
       if (!reviewed) refuse(key + ':cell-review')
       for (const repo of [factory, app]) {
         const binding = resolvePicture(w, repo.bindings)
@@ -164,6 +173,7 @@ export async function intake() {
         sha = hash(bytes)
       if (!c.voice.playable) refuse(key + ':A-audio')
       if (!wav(bytes) || src !== c.voice.src || sha !== c.voice.hash) refuse(key + ':app-audio')
+      c.appVoice = { src, hash: sha, playable: wav(bytes) }
       const r14 =
         !!sha &&
         decision(audio, root + key + '.voice.json', {

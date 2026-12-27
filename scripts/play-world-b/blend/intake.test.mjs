@@ -1,9 +1,10 @@
 // scripts/play-world-b/blend/intake.test.mjs
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { frameEvidence, reviewedCell } from './intake.mjs'
+import { pins, frameEvidence, reviewedCell } from './intake.mjs'
 import { compareWindow } from './measure.mjs'
-import { snapshot, wav } from './audit.mjs'
+import { resolvePicture } from './scope.mjs'
+import { snapshot, wav, withCellReceipt, inspect, media } from './audit.mjs'
 
 test('release evidence outside apps/web is visible in the pinned app commit', () => {
   const repo = snapshot('../Vocaflow-play-integration', '922441f6103d21e7f525372c951828a9192663c2')
@@ -113,4 +114,43 @@ test('silent PCM and constant offset cannot open the hearing step', () => {
   assert.equal(wav(b), false)
   b[50] = 1
   assert.equal(wav(b), true)
+})
+
+test('R43: bind both original cells and reviewed RGBA to exact bytes and both independent judgments', async () => {
+  const repo = snapshot('../Vocaflow-play-papercut', pins.art)
+  const raw = repo.data('apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json')
+  for (const word of ['sing', 'hike']) {
+    const b = raw.find((x) => x.word === word)
+    const proof = repo.data('scripts/play/reviews/blend/' + word + '.picture.json')
+    const w = { word, ko: proof.ko, picture: b.original }
+    const resolve = (receipt, binding = b) => resolvePicture(w, [withCellReceipt(binding, receipt)])
+    const entry = resolve(proof)
+    assert.equal(entry.expected, proof.sheetSha256)
+    const bytes = repo.read(media(entry.picture.src))
+    const display = await inspect(bytes, entry.picture, entry.expected)
+    const card = { ...w, original: { picture: b.original }, display }
+    assert.equal(display.cellHash, proof.cellSha256)
+    assert.equal(reviewedCell(repo, card), true)
+    for (const change of [
+      { original: { ...b.original, x: 9 } },
+      { ko: '다른 뜻' },
+      { word: 'wrong' },
+      { file: 'other.webp' },
+      { frame: { ...b.picture, x: 2 } },
+      { sheetSha256: null },
+      { cellSha256: null },
+    ])
+      assert.equal(resolve({ ...proof, ...change }), null)
+    assert.equal(resolve(null), null)
+    assert.equal(resolve(proof, { ...b, source_sha256: '0'.repeat(64) }), null)
+    assert.equal(
+      (await inspect(Buffer.concat([bytes, Buffer.of(0)]), entry.picture, entry.expected)).error,
+      'image-hash'
+    )
+    for (const who of ['sol', 'terra']) {
+      const missing = { read: (path) => (path.endsWith('/' + who + '.json') ? null : repo.read(path)) }
+      assert.equal(reviewedCell(missing, card), false)
+    }
+    assert.equal(reviewedCell(repo, { ...card, display: { ...display, cellHash: '0'.repeat(64) } }), false)
+  }
 })
