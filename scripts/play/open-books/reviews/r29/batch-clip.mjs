@@ -29,7 +29,9 @@ const dry = process.argv.includes('--dry')
 const DAILY_MAX_DOLLARS = 5
 const { cfg } = loadConfig()
 const file = path.join(Q, 'queue.json')
-const COURSE = /^(phonics-island|word-island)-/
+const COURSE = /^(phonics-island|word-island|sentence-island|story-island)-/
+const ISLAND = ['phonics-island', 'word-island', 'sentence-island', 'story-island']
+const islandOf = (id) => { const i = ISLAND.findIndex((p) => id.startsWith(p)); return i < 0 ? 9 : i }
 const isCourse = (it) => it.segments?.length > 0 && it.segments.every((s) => COURSE.test(s.id))
 
 const lock = acquireLock()
@@ -53,7 +55,7 @@ try {
           seconds: Math.round((it.seconds / it.segments.length) * 10) / 10, state: 'queued', tries: 0, added: at, history: [{ at, event: 'one_clip_split', from: it.id }] })
       }
     }
-    const by = made.reduce((a, m) => { const k = `${m.kind}|${m.segments[0].id.startsWith('word-island') ? 'isl4' : 'isl3'}`; a[k] = (a[k] ?? 0) + 1; return a }, {})
+    const by = made.reduce((a, m) => { const k = `${m.kind}|isl${islandOf(m.segments[0].id) + 3}`; a[k] = (a[k] ?? 0) + 1; return a }, {})
     console.log(`한 클립으로: 원 요청 ${src.length} → 클립 ${made.length} ${JSON.stringify(by)}${dry ? ' (dry)' : ''}`)
     if (dry) done(0)
     for (const it of src) { it.state = 'superseded'; it.history.push({ at, event: 'one_clip_split', to: 'batch-clip r29', clips: it.segments.length }) }
@@ -65,7 +67,7 @@ try {
   if (cmd === 'submit') {
     const nWords = Number(arg('words', 0)), nSent = Number(arg('sentences', 0)), lines = Number(arg('lines', 200))
     const ready = q.items.filter((it) => it.one_clip && it.state === 'queued' && it.approved === true).sort((a, b) => a.id.localeCompare(b.id, 'en'))
-    const isl3First = (a, b) => (a.id.startsWith('word-island') ? 1 : 0) - (b.id.startsWith('word-island') ? 1 : 0)
+    const isl3First = (a, b) => islandOf(a.id) - islandOf(b.id)
     const words = ready.filter((i) => i.kind === 'word').sort(isl3First).slice(0, nWords)
     const sents = ready.filter((i) => i.kind !== 'word').sort(isl3First).slice(0, nSent)
     const items = [...words, ...sents]
@@ -74,6 +76,21 @@ try {
     const spent = (q.batches ?? []).filter((b) => b.day === qd).reduce((a, b) => a + (b.est_dollars ?? 0), 0)
     console.log(`보낼 것 낱말 ${words.length} · 문장 ${sents.length} · ${JSON.stringify(est)} · 오늘 배치 어림 ${spent.toFixed(2)}달러 · 남은 한 클립 ${ready.length}`)
     if (spent + est.dollars_batch > DAILY_MAX_DOLLARS) { console.log(`하루 상한 ${DAILY_MAX_DOLLARS}달러를 넘는다 — 보내지 않음`); done(6) }
+    // --write-only <dir>: 보내지 않고 JSONL 만 써 둔다(상한이 풀리면 그대로 보냄 · 대기열 바꿈 0).
+    const writeOnly = arg('write-only')
+    if (writeOnly) {
+      fs.mkdirSync(writeOnly, { recursive: true })
+      const parts = []
+      for (let i = 0; i < items.length; i += lines) {
+        const group = items.slice(i, i + lines)
+        const f = path.join(writeOnly, `part-${String(parts.length + 1).padStart(2, '0')}.jsonl`)
+        fs.writeFileSync(f, group.map((it) => JSON.stringify({ key: it.id, request: batchBody(it, cfg) })).join('\n') + '\n')
+        parts.push({ file: path.basename(f), lines: group.length, ...batchEstimate(group, cfg) })
+      }
+      fs.writeFileSync(path.join(writeOnly, 'index.json'), JSON.stringify({ made: at, model: cfg.model, parts }, null, 1))
+      console.log(`JSONL ${parts.length}개 → ${writeOnly}`)
+      done(0)
+    }
     if (dry || !items.length) done(0)
     if (process.env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
     const key = loadKey()

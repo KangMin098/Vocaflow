@@ -27,10 +27,20 @@ const val = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? a
 const DRY = args.includes('--dry')
 const FORCE = args.includes('--force')
 const MAX_CALLS = val('max-calls') ? Number(val('max-calls')) : Infinity
-const MODEL = (process.env.AUDIT_MODEL || 'gemini-pro-latest').trim()
+// 29차(12-27 · Gemini 지출 상한) — Gemini 밖 길: ① --export <dir> 로 클립을 내려받아 <dir>/list.json([{id: sha256, path}])만 쓰고 멈춤
+// ② 로컬 받아 적기(transformers.js Whisper 등)가 { tool, model, items:[{id: sha256, text}] } 를 만든다 ③ --heard <그 파일> 로 받아 적기 자리를 채우고
+// --judge <파일>({ model, items:[{ id, set, verdict: 'same'|'changed', why }] } · Claude 하위 작업의 원문 대조 뜻 판정)로 어긋난 줄의 뜻을 정한다.
+// --heard 를 쓰면 Gemini 를 부르지 않는다. 판정 파일에 없는 어긋남은 자동 분류(classifyMismatch)를 그대로 쓴다. 기록 model = 받아 적기 모델 · served_models 에 받아 적기·판정 모델.
+const EXPORT_DIR = val('export')
+const HEARD_FILE = val('heard')
+const JUDGE_FILE = val('judge')
+const HEARD = HEARD_FILE ? (JSON.parse(fs.readFileSync(HEARD_FILE, 'utf8')) as { tool: string; model: string; items: { id: string; text: string | null }[] }) : null
+const JUDGE = JUDGE_FILE ? (JSON.parse(fs.readFileSync(JUDGE_FILE, 'utf8')) as { model: string; items: { id: string; set: string; verdict: 'same' | 'changed'; why?: string }[] }) : null
+const MODEL = (HEARD ? HEARD.model : process.env.AUDIT_MODEL || 'gemini-pro-latest').trim()
 if (isRunnerModel(MODEL)) throw new Error(`받아 적을 모델이 러너 계열이다(${MODEL}) — 다른 모델을 AUDIT_MODEL 로`)
 const key = (process.env.GEMINI_API_KEY ?? '').trim()
-if (!DRY && !key) throw new Error('환경 GEMINI_API_KEY 가 없다(--env-file 로 넣는다)')
+if (!DRY && !EXPORT_DIR && !HEARD && !key) throw new Error('환경 GEMINI_API_KEY 가 없다(--env-file 로 넣는다)')
+const exported: { id: string; path: string }[] = []
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
@@ -118,22 +128,36 @@ async function auditOne(r: Row): Promise<NarrationAuditRecord | null> {
   }
   console.log(`${title} (${r.id.slice(0, 8)} r${r.revision}): 클립 ${clips.length} · 받음 ${items.length} · 예상 호출 ${Math.ceil(items.length / 10)}+어긋남 수`)
   if (DRY) return null
+  if (EXPORT_DIR) {
+    fs.mkdirSync(EXPORT_DIR, { recursive: true })
+    for (const p of items) { const f = path.join(EXPORT_DIR, `${p.c.sha256}.wav`); if (!fs.existsSync(f)) fs.writeFileSync(f, p.buf); if (!exported.some((x) => x.id === p.c.sha256)) exported.push({ id: p.c.sha256, path: f }) }
+    return null
+  }
   served = new Set<string>()
   const heard = new Map<AuditClip, string>()
-  for (let at = 0; at < items.length; at += 10) {
+  if (HEARD) {
+    const byId = new Map(HEARD.items.map((x) => [x.id, x.text]))
+    served.add(`${HEARD.model} (${HEARD.tool})`)
+    if (JUDGE) served.add(JUDGE.model)
+    for (const p of items) { const t = byId.get(p.c.sha256); if (typeof t === 'string') heard.set(p.c, t) }
+  }
+  for (let at = 0; !HEARD && at < items.length; at += 10) {
     const chunk = items.slice(at, at + 10)
     let lines = parse(await gen([...chunk.map((p) => part(p.c, p.buf)), { text: prompt(chunk.length) }]), chunk.length)
     if (!lines) { lines = []; for (const p of chunk) lines.push(await gen([part(p.c, p.buf), { text: ONE }])) }
     chunk.forEach((p, i) => heard.set(p.c, lines![i]))
   }
   for (const p of items) {
+    if (HEARD && !heard.has(p.c)) continue
     let h = heard.get(p.c) ?? ''
     // 묶음에서 어긋난 것은 하나씩 다시 들어 확인(묶음 번호 밀림 오탐 줄이기)
-    if (!sameSpeech(p.c.text, h, 'en', { names: nameSet })) h = await gen([part(p.c, p.buf), { text: ONE }])
+    if (!HEARD && !sameSpeech(p.c.text, h, 'en', { names: nameSet })) h = await gen([part(p.c, p.buf), { text: ONE }])
     heard.set(p.c, h)
     if (sameSpeech(p.c.text, h, 'en', { names: nameSet })) continue
     const k = classifyMismatch(p.c.text, h, names)
     const row = { id: p.c.id, set: p.c.set, text: p.c.text, heard: h, kinds: k.kinds }
+    const jv = JUDGE?.items.find((x) => x.id === p.c.id && x.set === p.c.set)
+    if (jv) { (row as typeof row & { judge?: string }).judge = `${jv.verdict}${jv.why ? ` · ${jv.why}` : ''}`; if (jv.verdict === 'changed') meaning.push(row); else minor.push(row); continue }
     if (k.meaning) meaning.push(row)
     else if (k.kinds.includes('name')) nameOnly.push(row)
     else minor.push(row)
@@ -166,4 +190,5 @@ for (const r of list) {
     fail++
   }
 }
+if (EXPORT_DIR) { fs.writeFileSync(path.join(EXPORT_DIR, 'list.json'), JSON.stringify(exported, null, 1)); console.log(`내보냄 클립 ${exported.length} → ${EXPORT_DIR}/list.json`) }
 console.log(JSON.stringify({ model: MODEL, bundles: list.length, pass, fail, calls, dry: DRY }))

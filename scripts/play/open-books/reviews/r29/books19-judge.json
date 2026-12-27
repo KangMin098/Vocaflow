@@ -1,0 +1,15 @@
+{"model": "claude-opus-5-5", "items": [
+{"id": "p11s1", "set": "clear", "bundle": "8bfa38d7", "verdict": "same", "why": "Akku/Aku and idli/idly are spelling artifacts of the same name and food word; all content words present."},
+{"id": "p14s4", "set": "clear", "bundle": "8bfa38d7", "verdict": "same", "why": "'a coup' is a mishearing of the name Akku; rest identical."},
+{"id": "p14s3", "set": "clear", "bundle": "8bfa38d7", "verdict": "same", "why": "idly vs idli spelling and hyphen/casing only."},
+{"id": "p04s1", "set": "clear", "bundle": "d216ecb2", "verdict": "same", "why": "Nonsense sound words; B/P voicing artifact and hyphenation only."},
+{"id": "p11s3", "set": "clear", "bundle": "d216ecb2", "verdict": "same", "why": "Nonsense sound words; B/P voicing artifact and hyphenation only."},
+{"id": "p01s1", "set": "clear", "bundle": "d216ecb2", "verdict": "same", "why": "Komal heard as Como is a name spelling artifact; all content words present."},
+{"id": "p01s1", "set": "story", "bundle": "d216ecb2", "verdict": "same", "why": "Komal heard as Como is a name spelling artifact; casing only otherwise."},
+{"id": "p10s2", "set": "clear", "bundle": "d216ecb2", "verdict": "same", "why": "'comalmam' is Komal Ma'am run together; same words."},
+{"id": "p08s1", "set": "clear", "bundle": "d216ecb2", "verdict": "same", "why": "Nonsense sound words segmented differently; same sounds."},
+{"id": "p11s7", "set": "clear", "bundle": "d216ecb2", "verdict": "same", "why": "Nonsense sound words segmented differently; same sounds."},
+{"id": "p12s1", "set": "clear", "bundle": "eb5d0736", "verdict": "same", "why": "Quito vs Keto is a recognizer spelling of the invented name Amos Quito; other words identical."},
+{"id": "p14s5", "set": "clear", "bundle": "ec0ba0dc", "verdict": "changed", "why": "Different shape noun (Cube vs Pyramid) and number 5 missing; confirmed by second recognizer on this 0.73 s clip."},
+{"id": "p09s3", "set": "clear", "bundle": "ec0ba0dc", "verdict": "same", "why": "'An' heard as 'and' is a one-sound function-word slip; content words identical."}
+]}

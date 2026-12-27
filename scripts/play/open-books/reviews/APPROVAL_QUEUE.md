@@ -151,3 +151,10 @@
 - 쓰기: 개발 프로젝트 Storage `play-book-audio/<책>/clear/…` 내용 해시 주소 새 객체 올리기(덮기·지우기 0) + 꾸러미 쪽 소리·narration_v2 칸 고침(행 고치기 · 삭제 0).
 - 복구: 계획 파일의 책마다 「sha 앞 → 뒤」— 꾸러미 narration 칸을 앞 값으로 되돌린다(새 객체는 남겨 둠 · 지우지 않음).
 - 적용 결과(12-27 18:0x): 꾸러미 씀 19 · Storage 새 객체(내용 해시 주소) · 덮기·지우기 0. 뜻 판정은 1/19권에서 Gemini 지출 상한으로 멈춤 → 관문 발행 0.
+
+### 12-27 관문 개발 발행(19권 중 후보 13 · 통과 3)
+- 뜻 전수 판정(Gemini 밖 · 18:30 조율): 받아 적기 onnx-community/whisper-small.en(로컬 · @huggingface/transformers 3.7.5 · onnxruntime cpu) 161클립 + 어긋남 13줄 Claude 하위 작업 판정(claude-opus-5-5 · same 12 · changed 1). Ammachi 는 앞선 Gemini 기록(gemini-3.1-pro-preview) 유지.
+- 뜻 바뀜 1: Cube Cat, Cone Cat p14s5/clear 「PYRAMID 5.」 클립이 「Cube」(0.73초 · whisper-base.en 도 같음) → 이 책 관문 막힘 · 고침 길.
+- 계획 `read-aloud-release-r6.mts --only r29/books-20261227.txt` sha256 `017f2286830e7a51d66506cd49d85ea8b2fa7e6b8a9fbcb6b0f0035270c2b2ba` · 통과 3(We Are a Family r2 · Hands Help r1 · The Man and the Map r1) · 10권은 narration.clear_all(쪽 낭독 미완 · 다음 낭독 뒤).
+- 쓰기: setDevRelease — 꾸러미 3행 elements_sha256 조건 UPDATE(삭제 0). 복구: `dev-unrelease.mts --bundle <id>`(계획 sha 확인 뒤 --commit).
+- 적용 결과(12-27 19:xx): 개발 발행 3(We Are a Family r2 · Hands Help r1 · The Man and the Map r1) · 삭제 0.
