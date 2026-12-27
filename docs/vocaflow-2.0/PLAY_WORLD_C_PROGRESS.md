@@ -162,3 +162,35 @@
 - 앱은 서버의 todayExtras 결과 중 watch 한 건만 선택 동의 후 SelectedStory에 entry로 전달한다. base는 /v1까지 포함하고 renderExit으로 KidsHoldExit을 연결한다. onExpose에서만 당일 노출을 처리하고 onEnd에서 표시 시간과 발화 구간 합집합의 정수 초, 완청 여부를 별도 수신한다. 노출된 내용은 연습용이다. 독서 완료·성공으로 쓰지 않는다. 응답 문장은 낭독이 끝난 뒤에만 DOM에 표시한다. 중단·음소거·가시성 상실·8초 정지·배정 철회는 복귀하며 철회한 재생은 같은 차례에 재개하지 않는다.
 - 네 권의 BookEnding은 배정 그림·판본·섬·이번 완독 저장 근거를 재확인한다. 도중에 배정이 취소되면 일반 책 마침으로 복귀한 뒤 같은 차례에는 다시 열지 않는다. 섬 5 순서, 섬 6 설명과 적격 조립을 유지하고 검증된 질문 없는 쓰기는 열지 않는다. 실제 부모 경로와 저장 응답은 앱이 수용할 범위다. 이전 PlayWatchStory의 기본 목록과 PlayTodayBook의 선기록 경로를 그대로 사용하면 이 변경이 적용되지 않는다.
 - Node 55개, Vitest 7파일 159개 통과. 범위 타입 진단 0, 웹·도구 ESLint와 스타일 검사 통과. player-screen.mjs --selected 격리 Chrome 1배속에서 이전 목록 미포함, 실패 시 노출·듣기 0과 정상 종료 후 책 복귀 신호를 확인했다. 30초 영상의 듣기 산입은 animals 18초, feet-go 16초, sky-things 15초, breakfast 13초, numbers 17초, dress-up 19초, hands-help 19초였다. animals 최종 재검사에서 답 자막 첫 관측은 24.673초, 낭독 종료는 24.664초다. sky-things는 29.428초와 29.230초, breakfast는 29.178초와 28.952초다. 재생 이벤트로 잰 시간은 30.02~30.20초로 영상 길이보다 길 수 있다. 하루 M5 통합과 실제 수업·계정·저장·학습자 검증은 미완료다. DB·Storage·main 변경과 push 없음.
+
+## Claude 인계 — 공장 C 재개 지점
+
+이 절과 바로 위의 §50 후속 기록부터 읽는다. 제작·코드 기준은 4993f3b437f5f47420c2f7d04b3e2deb4b0f9767이다. 인계 직전 로컬 영상 15편 71,461,723바이트의 SHA-256과 크기를 전수 재확인했다. Storage 후보는 0편이다.
+
+### 작업 공간과 소유권
+
+- D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-world-c, feat/play-world-c를 그대로 사용한다. Git 미추적 art-src/game/story-c-next/, art-src/game/story-c-numbers/, docs/vocaflow-2.0/PLAY_WORLD_C.md가 필요하다. 새 체크아웃에는 이 자료가 없다. clean, reset, 기존 MP4 덮어쓰기를 하지 않는다.
+- 시작 시 ../../main/agents/config/dev-mode.json의 development_policy, AGENTS.md, PLAY_WORLD_C.md와 그 안의 정본, ../Vocaflow-play-world/docs/vocaflow-2.0/의 PLAY_WORLD_PROGRESS.md와 PLAY_CROSS_SESSION_BOARD.md 최신 지시를 확인한다. 현재 C §50, 어드민 §52, 앱 §53이다. node agents/scripts/lock.mjs status로 다른 잠금이 없는지 확인한다.
+- 수정 범위는 scripts/play-world-c/, apps/web/src/components/kids/papercut/motion/story-theatre/, 이 진행 기록이다. 다른 세션의 미커밋 파일 복사, 그래픽2 원화 변경, 외부 자산·새 음성·효과음 도입, 3D 재개, DB·Storage 쓰기, main 변경과 push는 하지 않는다. 앱 담당이 부모 화면과 업로드를 맡는다.
+
+### 다음 작업 순서
+
+1. scripts/play-world-c/supply-lock.json의 source로 animals 6판과 feet-go 7판을 연다. animals 5→6쪽에서 질문 중 동물 단서와 전환 중 이중 윤곽, feet-go 17.77~19.97초에서 접지·체중 이동·무릎 교차를 1배속과 연속 프레임으로 판단한다. 앞 절 수치는 보조 근거다. 기존 FAIL은 독립 재판정 전 유지한다. 나머지 영상도 결함이 확인된 장면만 새 판으로 제작한다. 원문·사건·낭독·시간표를 유지한다.
+2. 첫 공개 범위는 numbers 영상 7판과 dress-up이며 책 판본은 둘 다 3이다. scripts/play-world-c/reviews-50b.json이 최신이다. 최종 SHA별로 서로 다른 두 검토자의 전체 시청·완청 판정과 실제 응답 모델·근거, 공개 권리 문서가 필요하다. 표본·음성 디코딩만으로 PASS를 주지 않는다. my-family 4·5쪽은 어드민의 활성 판·R14 근거를 기다린다. 승인·업로드·GET 검증 전에 server/approvals.json을 열지 않는다.
+3. 대기 중에는 앱 담당의 최신 수용 상태를 읽고 server/today.ts → SelectedStory.tsx → 실제 읽기 → BookEnding.tsx → ShadowTheatre.tsx 경계를 검증한다. 부모의 재생 전 markWatchSeen과 기본 WATCH_STORIES, 생략에도 recorded=true를 주는 저장 응답은 앱 담당 확인 사항이다. 이번 읽기의 saved, source, bookId, revision, readAt을 구분해야 한다. 영상 거절·오류에도 책을 열고 독립 확인 예정이면 영상은 제외한다. 시청 시간은 하루 M5 25% 예산, 듣기는 실제 발화 구간만 합산한다. 노출 뒤 같은 내용은 연습이다.
+4. server/editions.json 네 권은 섬 5 사건 순서, 섬 6 자기 말과 적격 세 권의 문장 조립을 유지한다. 후반 섬 6·열린 바다 자유 쓰기는 검증된 그림 질문을 확보할 때 연결한다. 모범답 노출·임의 질문 생성·채점은 피한다. 실제 로그인 수업, 하루 합계, 실기기와 학습자 이해는 미확인이다.
+
+### 변경 시 필요한 검사
+
+루트에서 실행한다. 동일 커밋의 유효한 결과는 위 기록을 재사용한다. 브라우저 검사는 공용 잠금이 비었을 때 실행한다.
+
+~~~powershell
+node --test scripts/play-world-c/*.test.mjs
+node scripts/play-world-c/check-contact.mjs
+node scripts/play-world-c/motion-check.mjs
+node scripts/play-world-c/storage-plan.mjs
+node scripts/play-world-c/player-screen.mjs --selected animals feet-go hands-help sky-things breakfast numbers dress-up
+pnpm --filter web exec vitest run src/components/kids/papercut/motion/story-theatre src/lib/play-content/__tests__/watch-story.test.ts src/lib/play-content/__tests__/today-book-retell.test.ts src/components/kids/__tests__/today-book-retell.test.tsx
+~~~
+
+새 영상은 기존 판을 보존하고 새 경로·SHA·크기·시간표·이전 판 이력을 대조한 뒤 supply.mjs --generate로 서버 목록을 갱신한다. 영향 범위의 타입·lint와 화면 검사를 실시하고 자기 파일만 커밋한다. 훅 우회 금지. 결과와 미해결 사항은 이 기록에 이어 쓴다.
