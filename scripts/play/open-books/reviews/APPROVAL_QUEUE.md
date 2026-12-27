@@ -202,3 +202,12 @@
 - 복구: 발행 뒤는 `dev-unrelease.mts --bundle <id>` · 앞 elements 는 새 revision 으로 다시 저장.
 - 개발 발행 계획 `read-aloud-release-r6.mts --only r30/solo-release-ids-2.txt` sha `ba68c9c5b3aa8204de14f37f7a5b788303cea714a57526e9c17bec23b668ce10` · 22/22 통과.
 - **적용 결과(12-27 22:1x)**: 새 revision 22행 · 개발 발행 22(삭제 0). 혼자 읽기 개발 열림 합계 **155**(단계 1 34 · 2 46 · 3 46 · 4 29).
+- 적용 결과(12-27 22:1x): 개발 발행 22(삭제 0).
+
+### 12-27 31차 ① 열린 바다 3묶음 82권 — 혼자 읽기 층(Claude 한 번) + 개발 발행(22:10 조율 1)
+- 판정: `r30/export2` 청크 16~27(120권 · 단계 1 25 · 2 58 · 3 37)을 쪽 그림을 모두 본 Claude 한 번. 스톡 워터마크 0.
+- 계획 `build-r30.mts --export r30/export2` · **계획 sha `e7b53f88a0f2e8c896e2ac4fa052554b2b1a493187124d6a0a0e1582d3c68d39`** · 통과 82(단계 1 17 · 2 41 · 3 24) · 이미 혼자 읽기 22 · 같은 제목 7 은 뺌.
+- 쓰기 ①: `play_book_bundles` 새 revision(draft) 82행(앞 revision·sha 같을 때만). ② 그 82권 setDevRelease(elements_sha256 조건 UPDATE). 삭제 0.
+- 복구: 발행 뒤는 `dev-unrelease.mts --bundle <id>` · 앞 elements 는 새 revision 으로 다시 저장.
+- 개발 발행 계획 `read-aloud-release-r6.mts --only r30/solo-release-ids-3.txt` sha `fbaf7e5166872fe7d737fd1a3a603d20464433004c2d92460063715840b9a86c` · 82/82 통과.
+- **적용 결과(12-27 23:xx)**: 새 revision 82 · 개발 발행 82(삭제 0). 혼자 읽기 개발 열림 합계 **237**(단계 1 51 · 2 87 · 3 70 · 4 29).
