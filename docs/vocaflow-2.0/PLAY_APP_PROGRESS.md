@@ -4221,3 +4221,10 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 
 - 승인 묶음 §6 A~D 적용(레벨 경계 고침 · 섬 2 dev 발행 · 개발 아이 · 다 배치). 확인 SELECT 모두 기대대로 — 기록은 PLAY_APPROVAL_QUEUE §6 적용 기록.
 - default 채널 · 섬 1 코스 불변. 다음: 마디 닫기(tsc · build · 브라우저 걷기).
+
+## 49차 — M2 닫음 · M3 시작 (2026-12-27)
+
+- 마디 닫기: 전체 tsc 0(섬 2 뜻 고침 시험 타입 좁히기 1곳 고침) · `next build --no-lint` 통과(lint 는 CSAT 다른 작업자 파일 1곳에서 실패 — PLAY_LATER).
+- 브라우저 걷기(개발 서버 · `PLAY_DEV_BUNDLE_CHANNEL=dev` · 검사 아이 다): 홈 → 섬 2 첫 코스 `i2-l06-u1-day-1`(ordinal 155) 6활동 → 책 → 마침 화면. DB 완료 기록 확인. 코스 시작 서버 동작 30초(PLAY_LATER).
+- walk-lib 검사 계정 경로를 main 으로(AI-Control 폐기 뒤) · 새 probe-book-step.mjs.
+- M3: 섬 3 기준을 발행된 섬 2(3c473d16…)로 · 꾸러미 e1ff9f49… · 소리 735 그림 70 없음 · 낱말 관문 113 개발 DB 에 채움(§7, 확인 389/389). fill-release 를 섬 3 에도(섬 2 결과 바이트 같음) · release-island3.sql 3539635d…(아직 적용 안 함).

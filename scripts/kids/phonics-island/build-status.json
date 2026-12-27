@@ -2,14 +2,14 @@
   "release": {
     "id": "phonics-island-release",
     "revision": "1",
-    "manifest_sha256": "2803b9ad7813c9c3044d3ce6e2bd78b600883e360ae3eb7c911a5b4087602c55",
+    "manifest_sha256": "e1ff9f495ed8fc6a65c84e3e8c73c41fb046c35f5abfdd02360cf04687f4d2da",
     "state": "draft — 없는 파일이 있어 발행 후보가 아니다"
   },
   "base": {
-    "file": "scripts/play/bundle/dev-channel/letter-island-release.manifest.json",
+    "file": "scripts/play/bundle/dev-channel/letter-island-release.sense-fix.manifest.json",
     "id": "letter-island-release",
     "revision": "1",
-    "manifest_sha256": "c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c"
+    "manifest_sha256": "3c473d16634def4b68e4e87a87507244b1c25b1be9b955187e8464fb084d73d9"
   },
   "added": {
     "units": 30,

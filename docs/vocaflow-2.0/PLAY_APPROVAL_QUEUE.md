@@ -152,3 +152,20 @@
 - A: DB 본문 md5 `dc9a285ccb00d8985799489f03574e11` = 파일 본문(대조 통과).
 - 확인 SELECT: 출시 행 default `colors-race-01-release@1`(불변) · dev `letter-island-release@1` · 꾸러미 status published · review kind automated_checks · independent_review pending · manifest sha 3c473d16… · `play_active_manifest(eae65f0b…)` = letter-island-release · dev 명단 1명 · D 의 사후 검사(배치 확인) 통과.
 - 되돌리기: A 는 down.sql(함수 본문). B·C·D 는 행 지우기라 상시 승인 밖 — 필요하면 따로 묻는다.
+
+## 7. M3 섬 3 낱말 관문 — 상시 승인으로 적용 (49차 · 2026-12-27)
+
+> 섬 3 꾸러미(`phonics-island-release@1` 초안 · 키 정렬 sha e1ff9f49… · 기준 = 발행된 섬 2 3c473d16…) 낱말 389 가운데 113 이 화면 관문(`dictionary_kid_core` 층 0 ∩ `kid_safe` true)을 못 지난다(개발 DB 읽기). 섬 2(20261213150000)와 같은 규칙으로 채운다. 삭제 없음.
+
+| 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|
+| `scripts/db/play-island3-words/up.sql` | b08b155884d7751d5c19b06ed8f3ebf317da793448df3353a6b7a4dac2db0b31 | 사전 새 행 18(축약형 11 · me him them us these those mr — source manual · kid_safe true) · core 층→0 77 · core 새 행 36(play_curriculum) · kid_safe NULL→true 55. 끝에 113 모두 관문 통과를 확인하고 아니면 전체 취소 | `down.sql` 1e6f9c7e9bf1608a998e5f9fb630e71042f2b371647e7283e34d8a6067616314(층 · kid_safe 되돌리기, 고치기만). 새 행 지우기는 `down-delete.sql` 47199ed168bfc3b8e49f8f13d433e7d31a3843b35700f1ca96fa35d83f39ff04(**삭제 — 따로 승인**) |
+
+- **판정은 에이전트(사람 검수 아님):** 113 모두 교육과정 · 자주 쓰는 낱말 · 그림책 기본 낱말, 기본 뜻만 씀. `kid_safe` false 였던 낱말은 0 이라 뒤집는 것이 없다. M6 뒤 사람 확인 목록(PLAY_LATER)에 올린다.
+- **영향:** `shared_dictionary` 18행 늘고(50,974 → 50,992) · 55행 `kid_safe` 채움 · `dictionary_kid_core` 99행. `kid_safe` 를 읽는 앱 코드는 Play 화면 · Play 공장 · 관리 화면뿐(grep 2026-12-27). 새 사전 18행은 사전 검색에 새 낱말로 보인다.
+
+### §7 적용 기록 (49차)
+
+- 처음 실행은 파일 안 낱말 수 검사(117 이라 적었으나 실제 113)에서 멈췄다 — 한 DO 블록이라 아무것도 바뀌지 않았다. 수를 113 으로 고쳐 새 sha `b08b155884d7751d5c19b06ed8f3ebf317da793448df3353a6b7a4dac2db0b31` 로 적용 · 종료 0.
+- 확인 SELECT: 섬 3 낱말 389 가운데 관문 못 지남 **0** · 사전 50,992행(새 18) · core 새 행 36 · 층 올림 77.
+- 확인 중 발견: `play_phonics_island` 증거 키를 이전 이주 20261225150000(193행)도 쓴다. 이번 up 은 층 0 이 아닌 행만 고쳐 그 193행은 건드리지 않았다. 되돌리기 `down.sql` 은 처음 판이 그 193행까지 되돌릴 뻔해 migration 값으로 좁혔다(새 sha 위 표).

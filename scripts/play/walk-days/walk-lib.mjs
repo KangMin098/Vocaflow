@@ -17,7 +17,8 @@ const envOf = file => Object.fromEntries(fs.readFileSync(file, 'utf8').split(/\r
   const m = line.match(/^\s*(?:export\s+)?([A-Z0-9_]+)\s*=\s*(.*?)\s*$/)
   return m ? [[m[1], m[2].replace(/^["']|["']$/g, '')]] : []
 }))
-const qa = envOf('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local')
+// 48차: AI-Control 폐기(12-26) 뒤 검사 계정 파일은 main 에 있다. QA_ENV 로 바꿀 수 있다(값은 출력하지 않는다).
+const qa = envOf(process.env.QA_ENV ?? 'D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local')
 export const BASE = 'http://localhost:3130'
 export const CHILD = process.env.CHILD ?? '5146a57f-f1a9-4806-8ddc-8296e66c376c'
 export const CHILD_NAME = process.env.CHILD_NAME ?? '검사2차-가5세'
