@@ -11,9 +11,9 @@
 import { KIDS_COURSES, KIDS_UNITS } from '@/app/kids/_data/catalog'
 import { KIDS_UNIT_QUIZZES } from '@/app/kids/_data/quiz-catalog'
 import { activityWords, isKidsWordReady, sentenceTokens, type KidsActivity, type KidsWord } from '@/components/kids/contracts'
-import { appendFactoryUnit, assemblePlayUnit, type FactoryManifest, type PlayUnitSpec } from '@/lib/play-factory/model'
+import { appendFactoryUnit, assemblePlayUnit, factoryAssets, type FactoryManifest, type PlayUnitSpec } from '@/lib/play-factory/model'
 import { CURRICULUM_UNITS, type CurriculumUnitPlan } from './curriculum-plan'
-import { frequentSlug, frequentWordsByUnit, type FrequentWord } from './frequent-words'
+import { frequentFromSlug, frequentSlug, frequentWordsByUnit, type FrequentWord } from './frequent-words'
 import { josa } from './josa'
 import { letterTilesActivity, missingLetterActivity, oddOneOutActivity, readMatchActivity, readPickActivity, sentenceBuildActivity, sentencePictureActivity, spellPickActivity, wordChangeActivity } from './letter-frames'
 import { LETTERS } from './letters'
@@ -551,4 +551,31 @@ export function measureOf(unit: string, day: number, slot: number, activity: Kid
 }
 export function wordIslandMeasures(manifest: FactoryManifest = buildWordIslandDraft()): WordIslandMeasure[] {
   return manifest.courses.flatMap(course => course.activities.map((activity, slot) => measureOf(course.unitId ?? '', (course.dayInUnit ?? 1) - 1, slot, activity)))
+}
+
+/* ── 발행 꾸러미(M4 · 50차) ─────────────────────────────────────────────── */
+/** 섬 4 꾸러미: 초안 명세를 그대로 공장 조립한다. 이어 붙이기(build-release)는 이 결과와 본문이 같아야 한다. */
+export function buildWordIsland(): FactoryManifest {
+  return { ...buildWordIslandDraft(), id: 'word-island-launch' }
+}
+
+export type WordIslandAudioClip = { id: string; path: string; lang: 'en' | 'ko'; text: string; role: 'word' | 'quiz' | 'book' | 'guide' }
+/** 꾸러미가 부르는 낱말 섬 새 음성 전부(미리 만드는 클립 목록 — 실시간 합성 아님). 섬 1~3 경로의 클립은 그 섬 목록이 맡는다. */
+export function wordIslandAudioManifest(manifest: FactoryManifest = buildWordIsland()): WordIslandAudioClip[] {
+  const prefix = `${WORD_ISLAND_MEDIA}/`
+  const guideText = new Map(Object.values(GUIDES).filter((x): x is Guide => !!x && x.audio.startsWith(prefix)).map(x => [x.audio, x.text]))
+  const bookPages = manifest.courses.flatMap(c => c.activities).flatMap(a => (a.kind === 'book' ? a.pages : []))
+  const contrastSay = new Map(Object.entries(WORD_ISLAND_CONTRAST).map(([word, plan]) => [word, plan.say]))
+  return factoryAssets(manifest).filter(path => path.startsWith(prefix) && path.endsWith('.wav')).map((path): WordIslandAudioClip => {
+    const name = path.slice(prefix.length, -'.wav'.length)
+    const id = `word-island-${name.replace(/\//g, '-')}`
+    const need = (text: string | null | undefined, what: string) => { if (!text) throw new Error(`낱말 섬 음성 ${path} 의 ${what}이 없습니다.`); return text }
+    if (name.startsWith('words/')) return { id, path, lang: 'en', text: frequentFromSlug(name.slice('words/'.length)), role: 'word' }
+    if (name.startsWith('check-')) return { id, path, lang: 'en', text: need(manifest.quizzes.flatMap(q => q.questions).find(q => q.promptAudio === path)?.answer, '문항'), role: 'quiz' }
+    if (name.startsWith('pair-')) return { id, path, lang: 'en', text: need(bookPages.find(p => p.audio === path)?.words.map(w => `${w.word}.`).join(' '), '책 쪽'), role: 'book' }
+    if (name.startsWith('csent-')) return { id, path, lang: 'en', text: need(contrastSay.get(name.slice('csent-'.length)), '대조 문장'), role: 'book' }
+    if (name.startsWith('fsent-')) return { id, path, lang: 'en', text: need(WORD_ISLAND_FREQUENT_SENTENCES[frequentFromSlug(name.slice('fsent-'.length))], '자주 쓰는 낱말 문장'), role: 'book' }
+    if (name.startsWith('sent-')) return { id, path, lang: 'en', text: need(wordIslandSentence(name.slice('sent-'.length)), '문장'), role: 'book' }
+    return { id, path, lang: 'ko', text: need(guideText.get(path), '원고'), role: 'guide' }
+  }).sort((x, y) => x.path.localeCompare(y.path))
 }

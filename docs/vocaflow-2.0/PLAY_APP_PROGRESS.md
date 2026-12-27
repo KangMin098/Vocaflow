@@ -4853,3 +4853,12 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 - 섬 3 개발 출시: release-island3.sql 3.7 MB 가 관리 API 413 → `split-release.mjs` 로 넷으로 나눠 올리고 마지막 DO 블록이 원문 sha 를 대조(승인 묶음 §8). dev = phonics-island-release@1 · 코스 455 · media_missing 735.
 - 검증: test:play 521 파일 · 5,645 통과 · 전체 tsc 0 · 섬 3 걷기 시험(PGlite) 4/4.
 - 남음: 섬 3 화면은 소리 735(판 §56)가 와야 보인다 — 브라우저 걷기는 그때. 다음은 섬 4 생성기(M4).
+
+## 51차 — M4 섬 4 개발 채널 (2026-12-27)
+
+- 생성기: `word-island.draft.ts` 에 `buildWordIsland()` · `wordIslandAudioManifest()` 를 더하고(초안 파일 이름은 다른 줄이 읽어 그대로) `scripts/kids/word-island/build-release.cjs` 로 섬 3 꾸러미(e1ff9f49…) 뒤에 30유닛을 붙였다. 섬 1~3 본문 불변 · 단독 생성과 같음 · 자주 쓰는 낱말 100 모두 실림.
+- 낱말 관문: 283 가운데 223 이 막혀 있어 `play-island4-words`(승인 묶음 §9)로 채움 — 사전 새 11 · core 올림 135 · 새 87 · kid_safe 164. 283 모두 통과.
+- 개발 출시: `word-island-release@1`(2c4e5d27… · 코스 605)을 §10 나눠 올리기로 dev 에. 걷기 시험 `island4-dev-walk.pglite.test.ts` 4/4.
+- 들으며 읽기: 오늘의 책은 섬 번호(꾸러미 섬 차례)로 판정한다(listen-read.ts) — 섬 4 아이는 4 로 잡혀 그대로 켜진다.
+- 빠짐: 소리 674(판 §57) · 대조 장면 32(판 §58). 화면은 파일이 올 때까지 코스마다 준비 중.
+- 다음: 섬 5 생성기(M5 · 차례 놓기).

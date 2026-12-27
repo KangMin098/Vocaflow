@@ -648,3 +648,17 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **할 것:** 영어 클립을 미리 만들어(실시간 합성 아님) 그 path 에 올리고, 책 문장은 낭독 뜻 전수 판정(R14)을 거친다. 줄임말 파일 이름은 `_`(phonics-island 시험 249줄).
 - **앱은 기다리지 않는다:** 섬 3 꾸러미는 개발 채널에 빈 자리로 세운다. 파일이 오면 그대로 보인다.
 - **상태:** 열림
+
+## 57. 콘텐츠 ← 섬 4 소리 674 (M4 · 50차 앱)
+
+- **왜:** 섬 4 꾸러미(`word-island-release@1` · 키 정렬 sha 2c4e5d27…)가 개발 채널에 섰다. 새 소리 674 개가 모두 없다. 화면은 파일이 다 있는 코스만 보인다(load-course).
+- **목록:** 통합 가지 `scripts/kids/word-island/missing-assets.json` 의 `audio`(id · path · lang · role · text). 낱말 319 · 확인 150 · 책 짝 78 · 그림 문장 55 · 자주 쓰는 낱말 문장 51 · 대조 문장 18 · 한국어 이끎 3(설계대로 만들지 않음).
+- **할 것:** 영어 클립을 미리 만들어 그 path 에 올린다. 줄임말 파일 이름은 `_`. 섬 3 낱말 42 클립(`/kids/media/phonics-island/words/`)은 §56 목록에 이미 있다.
+- **상태:** 열림
+
+## 58. 디자인 ← 섬 4 관계 말 대조 장면 32 (M4 · 50차 앱)
+
+- **왜:** 관계·동작 말(in · on · under · give · put …)은 그림 뜻이 없어서, 「같은 문장에서 그 말만 바꾼」 장면을 보기로 놓아야 뜻을 잰다(N1 · R16). 그 장면 32 장이 없다.
+- **목록:** `scripts/kids/word-island/missing-assets.json` 의 `picture` — 모두 `/kids/media/word-island/contrast/<장면>.webp`(예: ball-in-box · ball-on-box · ball-under-box). 장면 뜻은 `word-island.draft.ts` 의 `WORD_ISLAND_CONTRAST`(say · scene · others).
+- **조건:** 한 묶음 안의 장면은 같은 물건 · 같은 자리 · 같은 그림체에서 관계만 바뀐다. 글자 · 얼굴 없음(PLAY_VISUAL_STYLE).
+- **상태:** 열림
