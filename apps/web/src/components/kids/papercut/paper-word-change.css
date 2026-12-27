@@ -1,0 +1,60 @@
+/* apps/web/src/components/kids/papercut/paper-word-change.css */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+  .pc-root[data-course-material]:has(.pc-change-ready) .kids-world.kids-course.pc-course[data-scene] {
+    background: url('/kids/papercut/quality-r41/stage.webp') center / cover no-repeat !important;
+  }
+  .pc-root[data-course-material]:has(.pc-change-ready) .pc-trail-strip {
+    inset: 0;
+    background: url('/kids/papercut/quality-r41/rail.webp') center / 100% 200% no-repeat;
+    filter: drop-shadow(2px 4px 2px #5e351e38);
+  }
+  .pc-root[data-course-material]:has(.pc-change-ready) .pc-trail-strip > .pc-cut-bg { visibility: hidden; }
+  .pc-root[data-course-material]:has(.pc-change-ready) .pc-foot[data-side] { translate: 0 0; rotate: 0deg; }
+  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-change-prompt {
+    width: auto;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-change-prompt .kids-spelling {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    flex: none;
+    font-size: clamp(42px, 5vw, 62px);
+  }
+  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-prompt {
+    width: auto;
+    max-width: 76vw;
+    padding: 22px 28px;
+    border: 5px solid #155b54;
+    outline-offset: 9px;
+    background: #fff3da url('/kids/papercut/paper-grain.webp') center / 320px;
+    background-blend-mode: soft-light;
+    box-shadow: inset 0 0 0 3px #efb947, 0 5px 0 #103c38, 1px 10px 12px #51341040;
+  }
+  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-choices .kids-answer {
+    border: none;
+    background: url('/kids/papercut/quality-r41/tile.webp') center / 138% auto no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(2px 4px 2px #71462b38);
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+  }
+  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-choices .kids-answer[data-choice-state='out'] { opacity: .38; }
+  .pc-root[data-course-material] .kids-word-change.pc-change-ready .kids-choices .kids-letter-choice { background: none; box-shadow: none; }
+  .pc-root[data-course-material] .pc-change-ready .kids-response-dock .kids-next {
+    width: 88px;
+    height: 88px;
+    padding: 15px;
+    border: 0;
+    border-radius: 50%;
+    background: url('/kids/papercut/quality-r41/tile.webp') center / 138% auto no-repeat;
+    box-shadow: none;
+    filter: drop-shadow(2px 4px 2px #71462b38);
+  }
+}

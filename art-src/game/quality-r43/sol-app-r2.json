@@ -1,0 +1,475 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "804ff0f5d8d07850b54440528d0f4ce8595c9b4432816d290a56f9a73f6e3c7d",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "artwork_connection": "PASS",
+  "screen_verdict": "PASS",
+  "captures": [
+    {
+      "path": "output/course-r43/r2/changes/1024-hike-1.jpg",
+      "sha256": "e6ab7bb6b8fcd359a76cbb82ef18169b5f29e7efa15b8af08a936df2ba8e7fb1"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-hike-retry.jpg",
+      "sha256": "3ef22ba4590fa27b534e39dfab1d965e73fbef6b484cfeb784ece6a0add4a898"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-hike-solved.jpg",
+      "sha256": "c9c05c72b4ae7a0fcd9ede4609c64f954ac4ba89ca4ecec7c34d2d89a6b95e33"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing-1.jpg",
+      "sha256": "4e38eb50a3e31eb7fbdf16ccc819461c0d953811cfe73b75485cb686a589c091"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing-retry.jpg",
+      "sha256": "bd88bc1703ec2bbfa128db8c68e91bb5e1161e54a011402fdc4464a10497bb0d"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing-solved.jpg",
+      "sha256": "f7fb92d01a1d4eb05da191bffb68a47c1d2756e60f9a0dcf9257069cb3ebaf20"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing2-1.jpg",
+      "sha256": "cd2c80082f69e0d2dc55548ca7ce5675dd44283791d55cda60d74cff0d3efa6e"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing2-retry.jpg",
+      "sha256": "72d5f54bab3c31e26054de01c75fe038721e00045264fe8389f83d0dd8a9846e"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing2-solved.jpg",
+      "sha256": "fac632041f1e8b1f89a2f199ddcf9cf8c3cb32bdf05608f2755d71c2149faf11"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-hike-1.jpg",
+      "sha256": "a4174a3a3ef4102ce209b5b1ba80b23810e4713c45b5a748d5698c790c66ffe7"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-hike-retry.jpg",
+      "sha256": "fccd93c7e266d14350f68ffed0135d0a84f15a2ca893ad5e168271ab24b02462"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-hike-solved.jpg",
+      "sha256": "ed31fdc76af1348bde6869542644818339b4fdf8516ea9a5cf8d52cda4ded2f7"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing-1.jpg",
+      "sha256": "473955e113d31a8897bdf40d85d8208dbe5c8172383afb1ecf433b640eb42a1c"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing-retry.jpg",
+      "sha256": "7b7103c03d7b43cc97afd27ccd0d012d48dcfe56033566e0b58813278d2972fa"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing-solved.jpg",
+      "sha256": "e46e3fd4f45ad38618497fe8594e0e3be633785548370a766ecf07b784d3a272"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing2-1.jpg",
+      "sha256": "17729271dc8da6b6537c23d4082c79540d62fc57914cbb63528d8c993bf42056"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing2-retry.jpg",
+      "sha256": "a9605bf06fde5bf1fe9cc26cfc19f48887ed6d56c9121967568400379e020685"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing2-solved.jpg",
+      "sha256": "f6723fd30e2cb139c83c4232c41f42b419ccbcd9fdabf3a96f71bcd1dc71bf34"
+    }
+  ],
+  "issues": [],
+  "report": {
+    "path": "output/course-r43/r2/changes/results.json",
+    "sha256": "6203be832ff6216ec9fd087bd5195f4df7c1898588dba6ec0f6d4c7c8e327bf1"
+  },
+  "app_sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "84f59049a2d58aeff0fdbd90e86a5216c6a90c6ac648000e091565b7f315dcc2"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "83f9b22ef7ca43a5318ddda0a16ea0349fc6e783ad17834dd4c9ec3faa440182"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "2e4c273a2863403aed7632fb2352725e6446dd6daaaac46d7ab6fc6ce95ddc13"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json",
+      "sha256": "144b985b7b08d7abf124dcdcc1a75aba4829adfe64323217320314474c5fa732"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "af906342812ee5fde97ffdebf8b023544a55b521bf64981c71980a4a9e296497"
+    },
+    {
+      "path": "art-src/game/quality-r43/sol-art.json",
+      "sha256": "82a3666fd464e9bda5c8c7927eb238e329d2fdb7669e7faef510bdec2195419c"
+    },
+    {
+      "path": "art-src/game/quality-r43/terra-art.json",
+      "sha256": "40ac85bf539419220cb6e2d1c2211a9b53bbe57f892740c818a520753765ec27"
+    },
+    {
+      "path": "art-src/game/quality-r43/unit-audit.json",
+      "sha256": "d5c07c0f083f3e06b48013fc0c9cb5ac28a9a2b1fa6c6bbe93258ab10dc780a4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-material.css",
+      "sha256": "9f4dfdfd64d916c058d4e5c082847bfcf7884834e0c7fcd899d0ba2ee5b53578"
+    }
+  ],
+  "priority_input": {
+    "path": "art-src/game/quality-r43/priority.json",
+    "sha256": "c8a98fefda3fb3a819c43802071db0f2af5b2283ab2a9d458833832dd8aaaba5"
+  },
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "prior_artwork": {
+    "path": "art-src/game/quality-r43/sol-art.json",
+    "sha256": "82a3666fd464e9bda5c8c7927eb238e329d2fdb7669e7faef510bdec2195419c"
+  },
+  "reused_gallery_review": {
+    "path": "art-src/game/quality-r43/sol-app.json",
+    "sha256": "2de9635c93994643afce749617c8799bb91dccfd1111d9a499736889a08038b7"
+  },
+  "gallery": [
+    {
+      "key": "borrow",
+      "activity": "i3-l14-u3-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-borrow-1.jpg",
+          "sha256": "80861d7151dc8876a5308fcd5050b5f24900cb552dc01051a0c7036ae8aead33"
+        },
+        {
+          "path": "output/course-r43/priority/1180-borrow-1.jpg",
+          "sha256": "89897f03aa5ca86e8c4d58c38c857f92bc96ef80284fb102d91f4421fe38e3c9"
+        },
+        {
+          "path": "output/course-r43/priority/1194-borrow-1.jpg",
+          "sha256": "747b52a77ec4ff8e8a7d3ef9d49257114ad97d8de9385fabd1a5ffa9fc9396a2"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "책을 받았다가 같은 책을 돌려주는 전후"
+    },
+    {
+      "key": "compute",
+      "activity": "i3-l13-u4-day-1-activity-5",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-compute-1.jpg",
+          "sha256": "dd826131fdec1751e0de5d5b3d531d80ca160a17e1317e0c35e2da56197a7879"
+        },
+        {
+          "path": "output/course-r43/priority/1180-compute-1.jpg",
+          "sha256": "4bf6bba2499f877e2119aafbb5535873019f7642c2df0be7b0efe350878e2cac"
+        },
+        {
+          "path": "output/course-r43/priority/1194-compute-1.jpg",
+          "sha256": "50f2734e19b134a14c7779f6e51076ac4c6b9feba1e48fa50163752179e03c23"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "두 색 묶음이 같은 접시로 모이는 계산"
+    },
+    {
+      "key": "fail",
+      "activity": "i3-l14-u1-day-3-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-fail-1.jpg",
+          "sha256": "d0293ce549e7fec653a1bb3cc9953a460238aadb1ece8e769ef344404b75b9c0"
+        },
+        {
+          "path": "output/course-r43/priority/1180-fail-1.jpg",
+          "sha256": "a989a14b74cc67b397b5b056d50b5411891214ee2b387376e7ae15c376ece48a"
+        },
+        {
+          "path": "output/course-r43/priority/1194-fail-1.jpg",
+          "sha256": "c0d857474eeafe63a23cc94e87dbf389e9f2da09915981e91b083958b7932524"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "공의 골대 밖 빗나감"
+    },
+    {
+      "key": "hope",
+      "activity": "i3-l13-u3-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hope-1.jpg",
+          "sha256": "dab7c3c2fe05f8d84331ef74a4097720527b3ba0e4c20ad3292b8fbb2f1db878"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hope-1.jpg",
+          "sha256": "6db418ac52426af463846ef0ae76a550ae1e0b60e7cd15d7c2b1b64c3e7ad6da"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hope-1.jpg",
+          "sha256": "6ec21dedd3aa43b25d69ab6b7796f27e8a5567846f596cf4b9756a542d355485"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "빗물로 싹이 살아나는 바람"
+    },
+    {
+      "key": "like",
+      "activity": "i3-l13-u2-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-like-1.jpg",
+          "sha256": "f7451e629596dc9a3883720a5aec118f54af2b1d80a338addd793435dca972a0"
+        },
+        {
+          "path": "output/course-r43/priority/1180-like-1.jpg",
+          "sha256": "e923d35a23fa2a344d56af569d7286a4fb9d10f12d3d64f98713583b3c17d863"
+        },
+        {
+          "path": "output/course-r43/priority/1194-like-1.jpg",
+          "sha256": "b18305d5cad9bc0038c5a9af11e9e9c16be7ab9a3ff002cf21b6861408a62010"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "초콜릿과 기쁜 하트의 반복"
+    },
+    {
+      "key": "print",
+      "activity": "i3-l12-u3-day-2-activity-3",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-print-1.jpg",
+          "sha256": "acfcc1cbd29dae267a20aa13e009f1b73c38f289dfdad2f0ff56152313d3ce2a"
+        },
+        {
+          "path": "output/course-r43/priority/1180-print-1.jpg",
+          "sha256": "146478921d6990706b89f50a0f6c9f517ab48d1b390cbcbf3c84c8ea102c579f"
+        },
+        {
+          "path": "output/course-r43/priority/1194-print-1.jpg",
+          "sha256": "b75f1e6dfb88e5e632ab5ef0a18cd5db4fc3e5c10ca14411ed9046af1d14715d"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "프린터에서 사과 그림 종이가 나옴"
+    },
+    {
+      "key": "sale",
+      "activity": "i3-l13-u5-day-1-activity-5",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-sale-1.jpg",
+          "sha256": "b81c0ee39d0bad6d8bd0ecafeca04fbbeaa845ea85ad9613edf87fed97040149"
+        },
+        {
+          "path": "output/course-r43/priority/1180-sale-1.jpg",
+          "sha256": "5de25de113efddf1026c9c6096a540e751c6f8f1fa427c15eba6849aa7b65ecd"
+        },
+        {
+          "path": "output/course-r43/priority/1194-sale-1.jpg",
+          "sha256": "ab4f409df9217911dabae51f52387fb3dc54dba422abf24dbe4dfe97833ab3bc"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "돈과 물건을 주고받는 장면"
+    },
+    {
+      "key": "history",
+      "activity": "i3-l15-u5-day-2-activity-2",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-history-1.jpg",
+          "sha256": "57cb105e7bc151e68142755dd4ccc47575dbb943929ce739fcc92fabe805b5a7"
+        },
+        {
+          "path": "output/course-r43/priority/1180-history-1.jpg",
+          "sha256": "5510450c26e8056ff08ab91c30bce4a4bcae518b952474b19d19112a0984f77d"
+        },
+        {
+          "path": "output/course-r43/priority/1194-history-1.jpg",
+          "sha256": "2677a70505eb107f59698071a497bb9af8bd8ec746be4ca5ac28a7a5e128f753"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "책과 옛 성문이 현재 도시에 연결됨"
+    },
+    {
+      "key": "old",
+      "activity": "i3-l14-u3-day-1-activity-5",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-old-1.jpg",
+          "sha256": "66119f6d5e486b52e37a2e4837bab558b78b8bc0e1bbaaed90f359d7d5e2eeca"
+        },
+        {
+          "path": "output/course-r43/priority/1180-old-1.jpg",
+          "sha256": "6cef0a958333f4e11fe7192aaa691783e0afef9616027aa4937183c921c1d628"
+        },
+        {
+          "path": "output/course-r43/priority/1194-old-1.jpg",
+          "sha256": "64c72c2ef4e75fe9d22a9ba352fff59958bb5a6e7ccf2986d55475802277e8d6"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "헤진 곰 인형과 같은 새 인형"
+    },
+    {
+      "key": "hold",
+      "activity": "i3-l14-u3-day-3-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hold-1.jpg",
+          "sha256": "caa3a1846a4895f9dba97ba744e9fdbbdba66dafc7c5f6424e0f1fc812711d25"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hold-1.jpg",
+          "sha256": "b892457d03fa285afa03c6140f2b252376cc35733a9107716b791f041c4fc1a7"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hold-1.jpg",
+          "sha256": "7f20e296f364d08139e52a956ecf2cbf40e08ef2a9531907ec52133f58979da3"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "앞발에 컵을 쥔 모습"
+    },
+    {
+      "key": "see",
+      "activity": "i3-l14-u6-day-4-activity-2",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-see-1.jpg",
+          "sha256": "101128b2c91dabcc5d729da14d6d567955c0b814f8bc72fa728e5a8e61d96e44"
+        },
+        {
+          "path": "output/course-r43/priority/1180-see-1.jpg",
+          "sha256": "62e6b0fdc6fcc98721c8134e822a1c8fff6bd08f3cc9542a977b5ae9b3d52b6e"
+        },
+        {
+          "path": "output/course-r43/priority/1194-see-1.jpg",
+          "sha256": "0fbd811b0128be59bb6d4d1ca287f608149aeda329a32498fe9ef971f15ec6aa"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "눈을 뜨고 사과가 보임"
+    },
+    {
+      "key": "free",
+      "activity": "i3-l14-u2-day-3-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-free-1.jpg",
+          "sha256": "6914d7ffd348c6cbf8ddb59b23d20a0e7c1647a4611b3ff252cb5d72c43e0a28"
+        },
+        {
+          "path": "output/course-r43/priority/1180-free-1.jpg",
+          "sha256": "297aeb7f4292c1eb52821d4bcbebc0eb0b39562932694dbf86079fdb505c3472"
+        },
+        {
+          "path": "output/course-r43/priority/1194-free-1.jpg",
+          "sha256": "cc155edb9dbfadc71f258e1e48b037102032df624520db3e7c8c679804f6d97a"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "열린 새장에서 벗어나는 새"
+    },
+    {
+      "key": "look",
+      "activity": "i3-l14-u4-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-look-1.jpg",
+          "sha256": "308dc18785d0ea7514f1a7c0a1a87f5274cbfc49ae46a46e3f4878c05a0b04ff"
+        },
+        {
+          "path": "output/course-r43/priority/1180-look-1.jpg",
+          "sha256": "7ac88e1b0e9e2b19eb2134b1f0344b3aabc96aa937ca65f911cda5b61f66dd78"
+        },
+        {
+          "path": "output/course-r43/priority/1194-look-1.jpg",
+          "sha256": "14722d9b99674c46b2d5eb969701d27ea0e394dd380c72bed80476d814900d20"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "공으로 향한 시선"
+    },
+    {
+      "key": "hard",
+      "activity": "i3-l15-u1-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hard-1.jpg",
+          "sha256": "bc9a9a7ba62bf6850cd00d7ca87be1756267dc6b7a9a625895f285e682e3ccbe"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hard-1.jpg",
+          "sha256": "a7c344561345734c242fddefd5f166a2dae9a3cc9622a28c2b5882bebd7670a5"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hard-1.jpg",
+          "sha256": "13677831e0fd1089530d343f839578c757b17d9ba14db69de652aa71d879ac42"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "눌린 스펀지와 견고한 돌의 비교"
+    },
+    {
+      "key": "hurry",
+      "activity": "i3-l15-u3-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hurry-1.jpg",
+          "sha256": "dfd7d7efc4cebfc45f708dd04292a0cc35909d56c8077ea06cad50b3c5fa0a41"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hurry-1.jpg",
+          "sha256": "da4cf6b5e98fc8f9697a7daa6221d1ed172db0812322027d7842bd757eccbb4b"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hurry-1.jpg",
+          "sha256": "fe8dbce599d0a7ddbd620f3c910ab3acb26e4c791e9ad96f52f67256208baac2"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "시계와 차를 보며 짐 싸는 모습"
+    },
+    {
+      "key": "power",
+      "activity": "i3-l14-u5-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-power-1.jpg",
+          "sha256": "1e7e967bb5bbb4209f4bc0180108aab0c69ffd04665c6d16a2462a944ccc78f3"
+        },
+        {
+          "path": "output/course-r43/priority/1180-power-1.jpg",
+          "sha256": "321bc96ced9039607fda7148b8f5cfb9e175a777192a77e2f38a4ed61fa9b025"
+        },
+        {
+          "path": "output/course-r43/priority/1194-power-1.jpg",
+          "sha256": "93fea049f53594737c28af7141b1e5ddd90609d23bf6b2acf6027cbd3ecc279f"
+        }
+      ],
+      "verdict": "PASS",
+      "evidence": "돌을 끌어 수레를 움직이는 힘"
+    }
+  ],
+  "gallery_scope": "16개 단어 각각 1024·1180·1194 실제 활동 연결 캡처 48장을 세 열로 직접 대조했다. 낱말 대응 그림의 존재·단서만 본다. 원래 화면 전체 기준 통과·책·같은 줄의 다른 보기 승인과 범위가 다르다.",
+  "gallery_unknowns": [
+    "borrow 왼쪽, compute 오른쪽의 빈 보기, fail·hold·see·free의 세로 철자가 남는다. 출제 계약은 여기에서 별도 판정하지 않았다."
+  ],
+  "scope": "두 가로 규격에서 글자 바꾸기 세 활동의 시작·오답·해결 18장을 직접 봤다. 같은 원화와 갤러리 16건은 앞선 검토와 해시가 일치한다.",
+  "findings": [
+    "두 sing 수업에서 입 앞 음표와 노래하는 동작, hike에서 배낭·등산화·지팡이와 오르막이 모두 보인다. 목표 그림을 유지하면서 ring의 r이 s로, bike의 b가 h로 바뀐다. 재시도 손은 글자 위쪽에 머물러 글자나 그림을 가리지 않는다.",
+    "두 크기의 여섯 완료 화면에서 발자국 단추는 선택지와 같은 청록·금색 원형 테두리, 밝은 종이면, 아래 그림자를 쓴다. 이전의 사각형 잔상이 사라지고 체크와 다음 동작이 구분된다. 상단 진행 띠, 종이 카드, 나무 책상과 조작부가 같은 장면의 깊이와 색을 유지한다.",
+    "이야기책 CSS 마지막 두 규칙은 story 범위로 한정됐다. 로컬 보고의 6개 조건에서 실패·오류·누락·기록 요청은 모두 0건이다."
+  ],
+  "limitations": [
+    "로컬 브라우저의 실제 컨트롤러와 고정 자료에 대한 화면 판정이다. 실물 기기 조작, 실음성, 실계정, 실제 저장과 책 전체는 미검증이다.",
+    "기존 갤러리 16건은 지정 그림의 표시만 포함한다."
+  ]
+}

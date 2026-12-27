@@ -8,13 +8,14 @@ import scenes from './reviewed-phonics-pictures-r37.generated.json'
 import unitScenes from './reviewed-phonics-pictures-r38.generated.json'
 import contextScenes from './reviewed-phonics-pictures-r39.generated.json'
 import repairedScenes from './reviewed-phonics-pictures-r40.generated.json'
+import priority from './reviewed-phonics-pictures-r43.generated.json'
 import restrictionReuse from './reviewed-phonics-restriction-reuse.generated.json'
 
 export type DisplayPicture = { src: string; x: number; y: number; columns: number; rows: number }
 export type PictureCue = 'payment' | 'route' | 'distance' | 'voice'
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
-const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse] as readonly Binding[]
+const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority] as readonly Binding[]
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 
 /** Never guess by word alone, change authored answers, or override another sense. */

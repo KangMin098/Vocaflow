@@ -1,5 +1,9 @@
 // apps/web/src/components/kids/activities/PickFrames.tsx
 'use client'
+import '../papercut/paper-word-change.css'
+import { usePaperIslandId } from '../papercut/screen-context'
+import { useGameArtSwitch } from '../papercut/game-art/context'
+import { useReviewedLetterMaterial } from '../papercut/game-art/use-reviewed-letter-material'
 import { useRef, useState, type ReactNode } from 'react'
 import { Check, Ear, RotateCcw, Volume2 } from 'lucide-react'
 import type { KidsActivity } from '../contracts'
@@ -26,8 +30,11 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
     promptButton.current?.focus({ preventScroll: true })
   }
   const hinting = out.length >= 2 || (out.length > 0 && options.length - out.length <= 1)
+  const island = usePaperIslandId()
+  const art = useGameArtSwitch()
+  const material = useReviewedLetterMaterial(kind === 'word-change' && art && island === 'phonics-island')
   const state = (value: string) => solved ? (value === answer ? 'solved' : 'idle') : hinting && value === answer ? 'hint' : out.includes(value) ? 'out' : 'idle'
-  return <div className={`kids-choice-scene kids-activity-board ${className}`} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
+  return <div className={`kids-choice-scene kids-activity-board ${className}${material.ready ? ' pc-change-ready' : ''}`} onPointerDownCapture={kind === 'word-change' ? material.lockIfNotReady : undefined} onKeyDownCapture={kind === 'word-change' ? material.lockIfNotReady : undefined} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
     <button ref={promptButton} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label="다시 듣기" onClick={() => { if (listenIsHelp && first.current === null) heard.current = true; play(promptAudio) }}>{prompt}<Volume2 size={32} aria-hidden="true" /></button>{extra}
     <div className="kids-choices">{options.map(option => <button key={option.value} className={`kids-answer ${state(option.value) === 'hint' ? 'kids-hint' : ''}`} data-choice-state={state(option.value)} aria-label={option.label} disabled={solved || out.includes(option.value)} onClick={() => choose(option.value)}>{option.content}{solved && option.value === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}</div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hinting ? '반짝이는 답을 눌러 봐요.' : out.length ? '고른 것을 접었어요. 다시 듣고 남은 것 중에서 골라 봐요.' : instruction}</p>

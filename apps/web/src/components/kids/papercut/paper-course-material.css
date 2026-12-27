@@ -42,6 +42,6 @@
     width: 45%;
     height: 45%;
   }
-  .pc-root[data-course-material] .pb-back > svg { margin-left: 16px; }
-  .pc-root[data-course-material] .pb-tools .kids-next > svg { margin-right: 16px; }
+  .pc-root[data-course-material] .pb-scene[data-book-art='story'] .pb-back > svg { margin-left: 16px; }
+  .pc-root[data-course-material] .pb-scene[data-book-art='story'] .pb-tools .kids-next > svg { margin-right: 16px; }
 }
