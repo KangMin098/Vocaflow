@@ -12,6 +12,11 @@ import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { pipRig } from '../rig/pip-rig'
+import { TRICK_ATLAS, trickActor } from '../grow/trick-actor'
+import { castSheet } from '../grow/cast'
+import { companions } from '../grow/growth'
+import { rest } from '../grow/stances'
+import type { TrickWord } from '../grow/tricks'
 import { SYMBOLS, viewOf, type SymbolIsland } from './plan'
 import sequences from './symbol-sequences.json'
 
@@ -22,7 +27,7 @@ export const SYMBOL_CATALOG: Record<string, PartSpec> = {
   crane: { moves: ['bring', 'place'], uses: ['growth', 'learn', 'story'] },
   piece: { moves: ['set'], uses: ['growth'] },
   symbol: { moves: ['alive'], uses: ['growth'] },
-  pip: { moves: ['look', 'cheer'], uses: ['learn', 'story', 'growth'] },
+  pip: { moves: ['look', 'cheer', 'trick'], uses: ['learn', 'story', 'growth'] },
   line: { moves: ['say'], uses: ['growth'] },
 }
 export const GROUND = 640
@@ -33,10 +38,11 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k, clamp = (k: n
 /** 한 번 솟았다 내려오는 물결: i 번째가 조금씩 늦게 */
 export const ripple = (k: number, i: number, n: number) => Math.sin(Math.PI * clamp((k * 1.5 - (i / Math.max(1, n)) * 0.9) / 0.6))
 
-export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { assets: SymbolAssets; island: SymbolIsland; /** 이번 것까지 붙은 조각 수(1~30) */ n: number; picture?: string; /** 실로폰 건반 하나가 울릴 때(0~4) */ note?: (step: number) => void }): Promise<ShellHandle> {
+export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { assets: SymbolAssets; island: SymbolIsland; /** 이번 것까지 붙은 조각 수(1~30) */ n: number; picture?: string; /** 레벨을 마치며 처음 보여 주는 재주(symbol-trick) */ trick?: TrickWord; /** 실로폰 건반 하나가 울릴 때(0~4) */ note?: (step: number) => void }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, plan = SYMBOLS[input.island], n = Math.min(30, Math.max(1, Math.round(input.n))), urls = [A.atlas, A.pip, A.machine, A.sky, A.field, ...(input.picture ? [input.picture] : []), ...(A.friend ? [A.friend.atlas] : [])]
-  await PIXI.Assets.load(urls)
+  const A = input.assets, plan = SYMBOLS[input.island], n = Math.min(30, Math.max(1, Math.round(input.n))), urls = [A.atlas, A.pip, A.machine, A.sky, A.field, ...(input.picture ? [input.picture] : []), ...(A.friend ? [A.friend.atlas] : []), ...(input.trick ? [TRICK_ATLAS] : [])]
+  // 앞선 주인공들은 떠나지 않는다: 유닛을 마칠 때마다 「나」의 곁에서 같이 기뻐한다
+  const by = companions(); await PIXI.Assets.load([...urls, ...by.flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
   const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
   const world = new PIXI.Container(), back = new PIXI.Container(), site = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
@@ -70,10 +76,15 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   // ── 핍 ──
   const pip = pipRig(PIXI, BODY_RIG, body.sprite, 330), feet = { x: 196, y: GROUND }; pip.view.position.set(feet.x, feet.y)
   const shade = new PIXI.Graphics().ellipse(feet.x, GROUND, 70, 10).fill({ color: 0x2c4a1c, alpha: 0.28 }); back.addChild(shade); front.addChildAt(pip.view, 0)
+  // 재주를 부리는 핍. 그때만 서 있는 핍과 자리를 바꾼다
+  const star = input.trick ? trickActor(PIXI, { pip: tex(A.pip), props: tex(TRICK_ATLAS) }, 330, { reduced }) : null; if (star) { star.view.position.set(feet.x + 40, feet.y); star.view.visible = false; front.addChild(star.view) }
+  const swap = (on: boolean) => { if (star) { star.view.visible = on; pip.view.visible = shade.visible = !on } }
   const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 270) : null, spot = { x: 1060, y: GROUND + 6 }
   if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
+  const mates = by.map((w, i) => { const h = 206, x = [84, 334][i], y = GROUND - 12, R = pipRig(PIXI, BODY_RIG, body.sprite, h, w); back.addChild(new PIXI.Graphics().ellipse(x, y, 44, 7).fill({ color: 0x2c4a1c, alpha: 0.24 }), R.view); return { R, x, y, k: h / BODY_RIG.height } })
   let joy = 0, clock = 0
   const pose = () => {
+    for (const [i, m] of mates.entries()) { const o = rest(m.R, clock + 1.1 + i, reduced), hop = reduced ? 0 : Math.abs(Math.sin(clock * 6 + i * 1.4)) * 120 * joy; m.R.turn(held ? 0.7 : 0.4); if (joy > 0.05) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { m.R.front(`arm-upper-${s}`, true); m.R.joint(`arm-upper-${s}`).rotation = d * 1.5 * joy } m.R.face('happy') } m.R.view.position.set(m.x + o.x * m.k, m.y + (o.y - hop) * m.k) }
     if (pal) { pal.pose(clock, { joy, look: held ? -1 : -0.4, still: reduced }); pal.view.y = spot.y - (feet.y - pip.view.y) * 0.8 }
     pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), up = joy
     pip.joint('head').rotation = 0.018 * b + (held ? -0.05 + 0.07 * clamp((carry.x - SHOW.x) / 300) : 0); pip.joint('tail').rotation = 0.05 * b + 0.12 * up * Math.sin(clock * 9)
@@ -137,6 +148,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
       case 'line.say': if (!instant) hooks.say(); break
       case 'pip.look': break
       case 'pip.cheer': over(instant, 0.22, k => { joy = k }, EASE.out); if (!instant) void tw.run(0.5, k => { pip.view.y = feet.y - 46 * Math.sin(Math.PI * k) }, EASE.linear); break
+      case 'pip.trick': if (!star || !input.trick) break; swap(true); if (instant) star.still(null); else if (reduced) star.still(input.trick); else void star.play(input.trick, 2250); break
       case 'crane.bring': over(instant, 0.62, k => { carry = { x: SHOW.x, y: lerp(-260, SHOW.y, k), z: bigZoom } }, EASE.out); break
       case 'crane.place': { const y0 = SHOW.y; over(instant, 0.58, k => { const e = EASE.inOut(k); carry = { x: lerp(SHOW.x, home.x, e), y: lerp(y0, home.y, EASE.in(k)) - 70 * Math.sin(Math.PI * k), z: lerp(bigZoom, view.zoom, e) } }, EASE.linear); break }
       case 'piece.set': {
@@ -165,7 +177,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
     urls, used: () => ['symbol', ...tools.used()], ambient: reduced ? [] : ['breath', 'symbol'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
     shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null },
     tick(dt) {
-      clock += dt; draw(); tw.advance(dt); player?.advance(dt); shade.alpha = Math.max(0.3, 1 - (feet.y - pip.view.y) / 160)
+      clock += dt; draw(); star?.tick(dt); tw.advance(dt); player?.advance(dt); shade.alpha = Math.max(0.3, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },
     play(name, hooks) { return new Promise<void>(res => { const q = SYMBOL_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } if (name.endsWith('short')) carry = { x: SHOW.x, y: SHOW.y, z: bigZoom }; player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },

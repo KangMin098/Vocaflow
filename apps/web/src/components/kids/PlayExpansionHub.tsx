@@ -45,6 +45,8 @@ export interface PlayExpansionBindings {
   reviewWeek?: { word: string; ko: string; correct: boolean; at: string }[]
   completedUnitIds: string[]
   currentUnitId: string | null
+  /** 보호자가 넣은 학년(kids_child_profiles.school_grade · 0 = 취학 전). 주인공을 고르는 화면의 차례와 짓기 자판에만 쓴다. 없으면 null */
+  schoolGrade?: number | null
   curriculumPreview?: PlayGuardianPreview[]
   learningSchedule?: PlayLearningScheduleState
   onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>

@@ -21,5 +21,13 @@
   "symbol-level-short": { "seq": "symbol-level-short", "ms": 1000, "skippable": true, "steps": [
     { "at": 0, "part": "crane", "move": "place" },
     { "at": 600, "part": "piece", "move": "set", "sound": "drop" },
-    { "at": 600, "part": "pip", "move": "cheer" } ] }
+    { "at": 600, "part": "pip", "move": "cheer" } ] },
+  "symbol-trick": { "seq": "symbol-trick", "ms": 4000, "skippable": true, "steps": [
+    { "at": 0, "part": "pip", "move": "look" },
+    { "at": 0, "part": "crane", "move": "bring", "sound": "swish" },
+    { "at": 700, "part": "crane", "move": "place", "sound": "lift" },
+    { "at": 1290, "part": "piece", "move": "set", "sound": "drop" },
+    { "at": 1450, "part": "pip", "move": "trick" },
+    { "at": 2350, "part": "symbol", "move": "alive", "sound": "finish" },
+    { "at": 2700, "part": "line", "move": "say" } ] }
 }

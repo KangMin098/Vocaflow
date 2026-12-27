@@ -6,6 +6,7 @@
 import './paper-home.css'
 import './home-island-layers.css'
 import Image from 'next/image'
+import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import type { KidsActivity } from '../contracts'
@@ -27,6 +28,10 @@ import { ArtSvg } from './art/paper'
 import { WordToys, type WordToySpec } from './game-art/WordToys'
 import { wordArt } from './game-art/word-art'
 import { NewWordsSign } from './PaperDecodeCheck'
+import { groupAt } from './motion/grow/growth'
+
+/** 무리 2 · 3 의 홈(게시판 §78 5)). 무리 1 이면 아무것도 그리지 않는다 */
+const HomeWorld = dynamic(() => import('./motion/world/HomeWorld').then(m => m.HomeWorld), { ssr: false })
 
 type Kind = KidsActivity['kind']
 type Thing = 'listen' | 'sound' | 'write' | 'speak' | 'read' | 'flower'
@@ -359,7 +364,7 @@ function homeToysOf(artOn: boolean): WordToySpec[] | null {
   ]
 }
 
-function PaperHomeScene({ islandId, course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio, onNewWords }: PaperHomeProps) {
+function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio, onNewWords }: PaperHomeProps) {
   const artOn = useGameArtOn()
   // 세계 이벤트(날씨·깜짝 손님) — 오늘 날짜는 여기서 한 번 읽어 넘긴다(이벤트 계산은 날짜를 받는다)
   const [today] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })
@@ -373,6 +378,9 @@ function PaperHomeScene({ islandId, course, cursor, complete, stars, startHref, 
   const midArt = useLayer(layers.mid)
   const frontArt = useLayer(layers.front)
   const layerFailed = () => { if (layers.far === 'home2-far') setFailedIsland(islandId ?? null) }
+  // 무리 2 · 3: 맨 뒤 세 장(먼 · 가운데 · 앞 그림과 종이 면) 대신 그 무리의 홈을 깐다. 단추 · 핍 · 돌 · 책은 그대로 위에. 세우지 못하면 지금 홈으로
+  const [worldFailed, setWorldFailed] = useState(false)
+  const world = !!heroGrowth && groupAt(heroGrowth.islandsDone) > 1 && !worldFailed
   const homeToys = homeToysOf(artOn)
   const steps = useRef(0)
   const activities = course?.activities ?? []
@@ -479,26 +487,27 @@ function PaperHomeScene({ islandId, course, cursor, complete, stars, startHref, 
 
   return (
     <div className="ph-scene" onClick={sceneTap} data-home-background={layers.far} data-home-terrain={layers.mid} data-complete={finished || undefined} data-diving={dive ? true : undefined} style={dive ? { transformOrigin: `${dive.x}% ${100 - dive.y}%` } : undefined} {...artSceneAttrs('home', artOn)}>
+      {world && heroGrowth && <div className="ph-world" aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}><HomeWorld growth={heroGrowth} weather="clear" reduced={reducedNow} paused={covered} onFallback={() => setWorldFailed(true)} /></div>}
       <h1 className="pc-sr">{islandId === 'phonics-island' ? "Phonics island — today's path" : islandId === 'letter-island' ? "Letter island — today's path" : '소리 섬 — 오늘의 길'}</h1>
 
       {/* ── 먼 층: 하늘·해·구름·오늘 별·바다·먼 섬·보호자 문 ── */}
       <div className="pc-layer pc-layer-far">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 0 }}>
-          {farArt
+          {world ? null : farArt
             ? <img className="ph-game-far" src={farArt.src} width={farArt.w} height={farArt.h} alt="" draggable={false} onError={layerFailed} data-game-layer={layers.far} />
             : <div className="ph-sea-wrap">
                 <Sheet d={SEA} fill="var(--ph-sea)" className="ph-sea" react="sea">
                   {WAVES.map(w => <path key={w} d={w} fill="none" stroke="var(--pc-paper)" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" opacity="0.85" />)}
                 </Sheet>
               </div>}
-          <span className="ph-at ph-art" data-react="sun" style={at(91, 76, '14vmin')}><PaperSun /></span>
-          <SkyCloud x={31} y={80} w="17vmin" seed={seedOf('cloud-a')} />
-          <SkyCloud x={64} y={84} w="12vmin" seed={seedOf('cloud-b')} />
+          {!world && <span className="ph-at ph-art" data-react="sun" style={at(91, 76, '14vmin')}><PaperSun /></span>}
+          {!world && <SkyCloud x={31} y={80} w="17vmin" seed={seedOf('cloud-a')} />}
+          {!world && <SkyCloud x={64} y={84} w="12vmin" seed={seedOf('cloud-b')} />}
           <span className="ph-stars" role="img" aria-label={`오늘 별 ${Math.max(0, Math.min(3, stars))}개`}>
             {[0, 1, 2].map(i => <span key={i} className="ph-art ph-star" data-react="star" data-earned={i < stars || undefined} style={{ ['--h' as string]: '6.4vmin', ['--i' as string]: i }}>{i < stars ? <PaperStar /> : <EmptyStar />}</span>)}
           </span>
-          {!farArt && <span className="ph-at ph-art" data-react="hill" style={at(41, 58.5, '9vmin')}><FarHill /></span>}
-          {!farArt && <span className="ph-at ph-art ph-next-island" data-react="island" style={at(90, 58.5, '9vmin')}><NextIsland /></span>}
+          {!farArt && !world && <span className="ph-at ph-art" data-react="hill" style={at(41, 58.5, '9vmin')}><FarHill /></span>}
+          {!farArt && !world && <span className="ph-at ph-art ph-next-island" data-react="island" style={at(90, 58.5, '9vmin')}><NextIsland /></span>}
           <span className="ph-at ph-door" style={at(11, 82, '11vmin')}>
             <button type="button" className="ph-btn pc-touch" aria-label="보호자 문" data-destination="adult" onClick={event => place(event, onAdult)}>
               <span className="ph-art" style={{ ['--h' as string]: '11vmin' }}><CloudDoor /></span>
@@ -511,7 +520,7 @@ function PaperHomeScene({ islandId, course, cursor, complete, stars, startHref, 
       {/* ── 가운데 층: 겹친 풀밭 띠·바닷가·나무 위 책 집·연못 놀이터·핍의 집·배 ── */}
       <div className="pc-layer pc-layer-mid">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 1 }}>
-          {midArt
+          {world ? null : midArt
             ? <img className="ph-game-mid" src={midArt.src} width={midArt.w} height={midArt.h} alt="" draggable={false} onError={layerFailed} data-react="ground" data-game-layer={layers.mid} />
             : <div className="ph-ground-wrap">
                 <Sheet d={SHORE} fill="var(--pc-paper)" className="ph-shore" />
@@ -553,7 +562,7 @@ function PaperHomeScene({ islandId, course, cursor, complete, stars, startHref, 
       {/* ── 앞 층: 풀·길·디딤돌·언덕 위 책·핍·금화 쓰는 곳 ── */}
       <div className="pc-layer pc-layer-near">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 2 }}>
-          {frontArt && <img className="ph-game-front" src={frontArt.src} width={frontArt.w} height={frontArt.h} alt="" draggable={false} data-game-layer="home1-front" />}
+          {frontArt && !world && <img className="ph-game-front" src={frontArt.src} width={frontArt.w} height={frontArt.h} alt="" draggable={false} data-game-layer="home1-front" />}
           <svg className="ph-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d={pathD} fill="none" stroke="var(--pc-paper)" strokeWidth="16" strokeLinecap="round" strokeDasharray="1 30" vectorEffect="non-scaling-stroke" />
           </svg>

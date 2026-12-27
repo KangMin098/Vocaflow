@@ -13,6 +13,10 @@ export interface PaperHomeProps {
   cursor: number
   /** 오늘 코스를 다 마쳤는가 */
   complete: boolean
+  /** 자란 만큼(grow/growth). 무리 2 · 3 이면 맨 뒤의 세 장 대신 그 무리의 홈(HomeWorld)을 깐다. 없으면 지금 홈 */
+  heroGrowth?: import('./motion/grow/growth').Growth
+  /** 홈이 덮였을 때(지도 · 놀이 · 시트) — 움직이는 홈을 멈춘다 */
+  covered?: boolean
   /** 하늘의 오늘 별(0..3) — 코스 완료 별 */
   stars: number
   /** 지금 활동을 시작할 수 있으면 그 주소(배치·승급 평가 포함), 아니면 null */

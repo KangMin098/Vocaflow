@@ -4,7 +4,8 @@ import { KidsCoursePlayer, KidsHome } from './KidsApp'
 import { KidsQuizSupport, KidsUnitQuiz } from './KidsUnitQuiz'
 import { PlayCourseFinish, prefetchCourseFinish } from './PlayCompleteView'
 import { CourseGameOffer } from './papercut/motion/day/CourseGameOffer'
-import { prefetchUnitEnd, UnitEndGate } from './papercut/motion/day/UnitEndGate'
+import { prefetchUnitEnd } from './papercut/motion/day/UnitEndGate'
+import { HeroUnitEndGate, useCourseHeroes } from './PlayHeroes'
 import { useStoryDay } from './papercut/motion/day/useStoryDay'
 import type { PlayCommands } from '@/lib/play-port/contract'
 import type { PlayCourseData } from '@/lib/play-port/course'
@@ -13,6 +14,8 @@ import type { PlayCourseData } from '@/lib/play-port/course'
 export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, { view: 'redirect' }>; port: PlayCommands }) {
   // 이야기가 나오는 날(M5): 뜻 장면 0 · 유닛 마침 짧은 판. 움직임이 꺼졌거나 오늘의 책에 이야기가 없으면 false
   const storyDay = useStoryDay('childId' in data ? data.childId : '', 'motion' in data ? data.motion?.storyBookId : null)
+  // 홈을 거치지 않고 연 코스에서도 지금 단계의 주인공이 선다(게시판 §78)
+  useCourseHeroes('childId' in data ? data.childId : '', 'course' in data ? data.course.unitId : null)
   if (data.view === 'home') return <KidsHome availability={data.availability} curriculum={data.curriculum} />
   const child = data.childId
   if (data.view === 'legacy-player') return <KidsCoursePlayer course={data.course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, data.course.id, data.course.revision)} />
@@ -28,5 +31,5 @@ export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, {
     {data.motion && <CourseGameOffer course={course} childId={child} gate={data.motion.gate} />}
   </>
   if (data.view === 'complete') return finish()
-  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={() => <UnitEndGate course={course} enabled={!!data.motion} short={storyDay}>{finish()}</UnitEndGate>} onLastActivity={() => { void prefetchCourseFinish(child, course.id); if (data.motion) prefetchUnitEnd(course) }} {...(data.motion ? { motion: data.motion } : {})} quietScenes={storyDay} />
+  return <KidsCoursePlayer course={course} initialProgress={data.initialProgress} onProgress={port.saveProgress.bind(null, child, course.id, course.revision)} {...book} onCourseBegin={data.rewardsEnabled ? port.beginCourse.bind(null, child, course.id, course.revision) : undefined} renderComplete={() => <HeroUnitEndGate child={child} course={course} enabled={!!data.motion} short={storyDay}>{finish()}</HeroUnitEndGate>} onLastActivity={() => { void prefetchCourseFinish(child, course.id); if (data.motion) prefetchUnitEnd(course) }} {...(data.motion ? { motion: data.motion } : {})} quietScenes={storyDay} />
 }

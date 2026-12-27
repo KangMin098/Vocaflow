@@ -67,7 +67,7 @@ export function buildWearScene(ctx: SceneContext, io: ShellIO, input: { assets: 
         const t = d.clock(), done = on >= 1, wag = d.still || !turn ? 0 : Math.sin(t * 5); d.breathe(0)
         big.position.set(BX, HY); big.rotation = d.still ? 0 : 0.05 * Math.sin(t * 2.2) + 0.1 * arc(Math.min(1, on * 1.6)) * Math.sin(t * 16)
         worn.visible = done; fly.visible = on > 0 && !done; fly.position.set(lerp(BX, home.x, on), lerp(HY, home.y, on) - 150 * arc(on)); fly.scale.set(lerp(size, at * kk, on)); fly.rotation = -0.5 * arc(on)
-        if (spec.on === 'head') P.joint('beanie').visible = !done
+        if (spec.on === 'head') P.bare(done)
         P.eyes(true, done ? 0 : 14, done && spec.on !== 'head' ? 10 * (1 - turn) : 0)
         if (on > 0 && !done) P.mouth('mouthOpen')
         if (turn > 0) { P.mouth('mouthOpen'); P.view.rotation = 0.05 * wag; P.view.y = GROUND - 16 * Math.abs(wag); const lift = turn

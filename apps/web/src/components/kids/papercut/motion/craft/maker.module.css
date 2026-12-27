@@ -1,0 +1,55 @@
+/* apps/web/src/components/kids/papercut/motion/craft/maker.module.css — 핍 짓기. 낱말은 책의 글꼴(Andika), 나머지는 종이 조각 */
+.maker { position: relative; width: 100%; user-select: none; -webkit-user-select: none; container-type: inline-size; }
+.maker button { appearance: none; border: 0; font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.maker button:focus-visible, .write input:focus-visible { outline: 4px solid #102c4a; outline-offset: 3px; }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px; background: #a9dcf3; box-shadow: 0 0 0 7px #fff4d8, 0 0 0 9px #e3b877, 0 14px 22px #2c4a1c4d; }
+.stage > :first-child { position: absolute; inset: 0; }
+.friend { position: absolute; padding: 0; background: none; border-radius: 24px; }
+.show { position: absolute; right: 3%; top: 5%; width: 76px; height: 76px; padding: 8px; border-radius: 20px; background: #ffcf47; box-shadow: inset 0 0 0 5px #fff1c2, 0 5px 0 #d99b2b, 0 10px 12px #2c4a1c55; }
+.show svg { display: block; width: 100%; height: 100%; }
+.show:active { translate: 0 4px; box-shadow: inset 0 0 0 5px #fff1c2, 0 1px 0 #d99b2b; }
+
+.strip, .card { box-sizing: border-box; }
+.lines { position: relative; z-index: 2; display: grid; gap: 8px; margin: -26px auto 0; width: min(94%, 860px); }
+.maker .strip { color: #22424a; } .strip { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px .32em; width: 100%; min-height: 76px; padding: 12px 26px 10px; border-radius: 20px; background: #fffaf0; box-shadow: 0 5px 0 #e3b877, 0 12px 16px #2c4a1c3d; color: #22424a; font: 700 clamp(26px, 5cqw, 42px)/1.15 'Andika', sans-serif !important; opacity: .72; transition: opacity .16s; }
+.strip[data-on] { opacity: 1; box-shadow: inset 0 0 0 4px #ffd98a, 0 5px 0 #e3b877, 0 12px 16px #2c4a1c3d; }
+.lines > .strip:only-child { box-shadow: 0 5px 0 #e3b877, 0 12px 16px #2c4a1c3d; }
+.strip span[data-kind] { padding: 0 .16em; border-radius: .24em; animation: in .36s cubic-bezier(.2, 1.7, .4, 1) both; }
+.strip span[data-kind='color'] { background: #ffe0d6; } .strip span[data-kind='size'] { background: #dff1cf; } .strip span[data-kind='noun'] { background: #ffeab8; } .strip span[data-kind='where'] { background: #d5e6fb; } .strip span[data-kind='friend'] { background: #ecdcf7; }
+.gap { width: 2.4em; height: .9em; border-bottom: 5px dotted #cdb48a; }
+.stopMark { margin-left: -.26em; }
+
+.tray { display: grid; gap: 4px; margin-top: 14px; }
+.rowOf { display: flex; align-items: center; gap: 12px; padding: 8px 8px 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.rowOf::-webkit-scrollbar { display: none; }
+.tile { position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-width: 72px; min-height: 64px; padding: 6px 18px 4px; border-radius: 18px; background: var(--paper, #fff3d2); color: #2d3a40; box-shadow: inset 0 0 0 3px #ffffff8c, 0 5px 0 color-mix(in srgb, var(--paper, #fff3d2) 74%, #5a2c14), 0 9px 12px #2c4a1c33; transition: translate .12s, box-shadow .12s, opacity .16s; }
+.tile b { font: 700 27px/1.1 'Andika', sans-serif; }
+.tile[data-kind='size'] { --paper: #cfeab9; } .tile[data-kind='color'] { --paper: #fff8ea; } .tile[data-kind='prep'], .tile[data-kind='place'] { --paper: #cfe3fb; } .tile[data-kind='friend'] { --paper: #e8d6f6; }
+.tile:active, .tile[data-on] { translate: 0 4px; box-shadow: inset 0 0 0 4px #f2a73b, 0 1px 0 color-mix(in srgb, var(--paper, #fff3d2) 74%, #5a2c14), 0 3px 6px #2c4a1c33; }
+.tile:disabled { opacity: .36; cursor: default; }
+.thumb { flex: none; width: 50px; height: 50px; margin-left: -8px; object-fit: contain; background-repeat: no-repeat; }
+.dot { flex: none; width: 30px; height: 30px; margin-left: -4px; border-radius: 48% 52% 50% 50%; background: var(--ink); box-shadow: inset 0 0 0 2px #0000001f, inset 0 -4px 0 #0000001a; }
+.scale { flex: none; width: 20px; height: 20px; border-radius: 6px; background: #5f9e45; box-shadow: inset 0 -3px 0 #0000001f; }
+.scale[data-size='big'] { width: 32px; height: 32px; } .scale[data-size='huge'] { width: 40px; height: 40px; } .scale[data-size='tiny'] { width: 11px; height: 11px; }
+.where { flex: none; width: 34px; height: 34px; margin-left: -6px; }
+.my { flex: none; font: 700 24px/1 'Andika', sans-serif; color: #56707a; }
+
+.write { display: flex; gap: 12px; margin-top: 8px; }
+.write input { flex: 1; min-width: 0; height: 64px; padding: 4px 22px 0; border: 0; border-radius: 18px; background: #fffdf6; color: #22424a; font: 400 26px/1 'Andika', sans-serif; box-shadow: inset 0 0 0 3px #e3b877; }
+.write input::placeholder { color: #8a7a5c; opacity: 1; }
+.write button { flex: none; width: 72px; height: 64px; border-radius: 18px; background: #ffcf47; box-shadow: inset 0 0 0 4px #fff1c2, 0 5px 0 #d99b2b; }
+.write svg, .card > button svg { width: 34px; height: 34px; fill: none; stroke: #5a3a10; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; }
+
+.veil { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 20px; background: #16303ab8; animation: veil .2s both; }
+.card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px; align-items: center; width: min(860px, 100%); padding: 30px; border-radius: 30px; background: #fffaf0; box-shadow: inset 0 0 0 8px #ffd98a, inset 0 0 0 11px #fffaf0, 0 20px 44px #0006; animation: card .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+.photo { position: relative; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; background: linear-gradient(#bfe5f6 0 62%, #a3d06a 62%); box-shadow: 0 0 0 6px #fff, 0 6px 14px #2c4a1c4d; rotate: -1.6deg; }
+.photo .me { position: absolute; inset: 4% 4% 3%; }
+.card p { margin: 0; padding-right: 24px; color: #22424a; font: 700 clamp(26px, 4.4vw, 42px)/1.5 'Andika', sans-serif; text-wrap: pretty; }
+.card p span { display: block; }
+.card > button { position: absolute; right: -14px; top: -14px; width: 68px; height: 68px; border-radius: 50%; background: #ffcf47; box-shadow: inset 0 0 0 5px #fff1c2, 0 5px 0 #d99b2b, 0 10px 14px #0004; }
+@container (max-width: 560px) { .tile { min-height: 58px; padding: 4px 14px 2px; } .tile b { font-size: 23px; } .lines { margin-top: -18px; } }
+@media (max-width: 620px) { .card { grid-template-columns: 1fr; justify-items: center; gap: 18px; } .photo { width: min(240px, 70%); } .card p { padding: 0; text-align: center; } }
+@keyframes in { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes veil { from { opacity: 0; } }
+@keyframes card { from { opacity: 0; translate: 0 60px; rotate: -5deg; } }
+@media (prefers-reduced-motion: reduce) { .strip span[data-kind], .veil, .card { animation: none; } .tile, .strip { transition: none; } }

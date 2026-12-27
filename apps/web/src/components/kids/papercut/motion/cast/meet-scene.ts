@@ -1,0 +1,78 @@
+// apps/web/src/components/kids/papercut/motion/cast/meet-scene.ts
+// 다음 무리를 만나는 장면(섬 3 · 5 를 마친 뒤, PLAY_CHARACTER_GROWTH_DESIGN §13) — 지금 주인공이 앞장서 오고, 다음 넷이 저마다의 걸음과 인사로 따라 들어와 선다.
+// 처음부터 첫째가 한 발 나와 있어 아무것도 고르지 않고 넘어가도 된다. 다른 아이를 누르면 그 아이가 나와 인사한다. 글도 시계도 재촉도 없다.
+// 앞선 주인공은 떠나지 않는다: 마지막에 새 주인공과 손을 맞잡고, 뒤에도 곁 친구로 나온다.
+import { buildHomeScene } from '../world/home-scene'
+import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
+import { BODY_RIG, makeBodyKit } from '../body/parts'
+import { fitStage, type Fit, type HitBox } from '../castle/gate-scene'
+import { EASE, Tweens } from '../castle/tweens'
+import { ambientScale } from '../core'
+import { BODY_SHEET, castOf, castSheet, type Group, type Who } from '../grow/cast'
+import { hello, rest, step } from '../grow/stances'
+import type { SceneContext, SceneHandle } from '../PixiStage'
+import { pipRig, type PipRig } from '../rig/pip-rig'
+
+const P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`
+/** 들어와 다 설 때까지(ms). 섬을 떠나는 장면(leave-meet)과 더해 앞의 5.4초를 넘지 않는다 */
+export const MEET_MS = 2400
+const GROUND = 668, FRONT = 730
+/** 장면에 서는 자리: 거쳐 온 아이들은 왼쪽, 다음 무리는 오른쪽에 고르게 */
+export function meetSpots(before: number, next: number): { before: number[]; next: number[] } {
+  const left = before > 1 ? 330 : 230, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
+  return { before: before > 1 ? [92, 268] : [160], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
+}
+export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void }
+
+export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; /** 넷이 서는 차례(나이대). 그 무리의 넷이 아니면 정한 차례 */ order?: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
+  const { PIXI, root, size, reduced } = ctx, given = castOf(input.group), next = input.order && input.order.length === given.length && given.every(w => input.order!.includes(w)) ? [...input.order] : given, sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
+  // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금의 들판. 홈을 세우지 못하면 들판에서 만난다
+  const hill = new PIXI.Container(), place = input.group > 1 ? await buildHomeScene({ ...ctx, root: hill }, { tier: input.group as 2 | 3, marks: 0, time: 'day', clear: true }).catch(() => null) : null
+  await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
+  const sky = new PIXI.Sprite(tex(SKY)), field = new PIXI.Sprite(tex(FIELD)), world = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
+  // 고르는 것은 앞의 넷이다: 뒤는 옅은 종이 한 장 너머로 물린다
+  const haze = new PIXI.Graphics().rect(0, 0, 10, 10).fill(0xf6fbff); haze.alpha = 0.34; if (place) hill.addChild(haze)
+  // 이 순간의 움직임은 여섯 아이의 것이다. 뒤는 한 장으로 찍어 두고 다시 그리지 않는다
+  let shot: { s: Sprite; t: Texture } | null = null
+  const print = (w: number, h: number) => { if (!place) return; shot?.s.destroy(); shot?.t.destroy(true); hill.visible = true; const t = ctx.app.renderer.generateTexture({ target: hill, frame: new PIXI.Rectangle(0, 0, w, h), resolution: ctx.app.renderer.resolution }); hill.visible = false; shot = { t, s: new PIXI.Sprite(t) }; root.addChildAt(shot.s, 0) }
+  type Actor = { who: Who; P: PipRig; box: Container; shade: Graphics; x: number; from: number; h: number; walk: number; at: number; out: number; hi: number; t0: number; face: 1 | -1 }
+  const make = (who: Who, x: number, from: number, h: number, i: number): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.035).fill({ color: 0x2c4a1c, alpha: 0.28 }); box.addChild(shade, R.view); world.addChild(box); return { who, P: R, box, shade, x, from, h, walk: 0, at: 0, out: 0, hi: -1, t0: i * 0.83, face: 1 } }
+  // 거쳐 온 아이는 왼쪽에서, 다음 무리는 그 뒤를 따라 같은 쪽에서 걸어 들어와 지나쳐 선다
+  const old = input.before.map((w, i) => make(w, spots.before[i], -190 - 120 * (input.before.length - 1 - i), i === input.before.length - 1 ? 300 : 262, i)), four = next.map((w, i) => make(w, spots.next[i], -330 - 190 * (next.length - 1 - i), 346, i + 2)), all = [...old, ...four]
+  /** 하나 걸러 한 발 뒤에 서서 뿔과 귀가 서로 가리지 않는다 */
+  const ground = (a: Actor) => GROUND - (four.indexOf(a) % 2 === 1 ? 46 : 0)
+  let clock = 0, chosen: Who = next[0], ended = 0, entered = false
+  const draw = () => {
+    for (const a of all) {
+      const pick = a.who === chosen && four.includes(a), going = a.walk > 0 && a.walk < 1, k = a.h / BODY_RIG.height
+      const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1 }
+      if (!going && a.hi < 0) { // 서 있는 아이들은 나와 있는 아이를 본다
+        const c = four.find(f => f.who === chosen)!; if (!pick && entered) { const d = Math.sign(c.x - a.x); a.P.turn(0.7 * d); a.P.joint('head').rotation += 0.05 * d } else if (pick && ended === 0) a.P.face('smile')
+      }
+      if (ended > 0 && (pick || a === old[old.length - 1])) { const s = pick ? 'l' : 'r', d = pick ? 1 : -1; a.P.front(`arm-upper-${s}`, true); a.P.openHand(s, true); a.P.joint(`arm-upper-${s}`).rotation = d * (a.P.stage() === 1 ? 1.75 : 2) * Math.min(1, ended * 2); a.P.face('happy') } // 손을 맞잡는다
+      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
+      a.P.view.alpha = 1
+    }
+  }
+  const greet = (a: Actor, s = 0.9) => { if (reduced) { a.hi = -1; return Promise.resolve() } a.hi = 0; return tw.run(s, k => { a.hi = k >= 1 ? -1 : k }, EASE.linear) }
+  const walk = (a: Actor, x: number, s: number, late = 0) => { const x0 = a.at; if (reduced) { a.at = x; a.walk = 1; return Promise.resolve() } return tw.run(s, k => { a.walk = k <= 0 ? 0.001 : k; a.at = x0 + (x - x0) * k }, EASE.linear, late) }
+  const relayout = (w: number, h: number) => { const f = fitStage(w, h); world.scale.set(f.scale); world.position.set(f.x, f.y); const y = f.y + 470 * f.scale; let z = Math.max(w / 1500, h / 900, f.scale); if (y - 558 * z > 0) z = y / 558; if (y + 342 * z < h) z = Math.max(z, (h - y) / 342); for (const s of [sky, field]) { s.scale.set(z); s.position.set(w / 2, y) } place?.resize?.(w, h); haze.scale.set(w / 10, h / 10); print(w, h); input.onFit(f) }
+  for (const a of all) a.at = a.from; const s0 = size(); relayout(s0.w, s0.h); draw()
+  return {
+    urls: [SKY, FIELD, ...(place?.urls ?? [])], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: 0 }), resize: relayout, shed: f => place?.shed?.(f), destroy() { tw.clear(); shot?.t.destroy(true); place?.destroy?.() },
+    hits: four.map(a => ({ who: a.who, box: { x: a.x - 105, y: GROUND - 370, w: 210, h: 430 } })),
+    tick(dt) { clock += dt; tw.advance(dt); draw() },
+    async enter(sound) {
+      sound('swish')
+      const lead = old.map((a, i) => walk(a, a.x, 0.62, 0.08 * (old.length - 1 - i)).then(() => greet(a, 0.8)))
+      const come = four.map((a, i) => { const late = 0.18 * (next.length - 1 - i); return walk(a, a.x, 0.95, late).then(() => { sound('tap'); return greet(a, 0.72) }) })
+      await Promise.all([...lead, ...come]); entered = true; void tw.run(0.3, k => { four[0].out = k }, EASE.linear)
+    },
+    choose(w, sound) { if (ended || w === chosen) { const a = four.find(f => f.who === w); if (a && a.hi < 0 && !ended) { sound('tap'); void greet(a) } return } const was = four.find(f => f.who === chosen)!, a = four.find(f => f.who === w)!; chosen = w; sound('lift'); void tw.run(0.26, k => { was.out = Math.min(was.out, 1 - k); a.out = Math.max(a.out, k) }, EASE.linear); void greet(a) },
+    async done(sound) {
+      const a = four.find(f => f.who === chosen)!, lead = old[old.length - 1]; entered = true; sound('finish'); await walk(a, lead.at + 214, reduced ? 0 : 0.3 + Math.abs(a.at - lead.at) / 1500); a.walk = 1
+      for (const f of four) if (f !== a) void greet(f, 0.9); await tw.run(0.9, k => { ended = Math.max(0.001, k) }, EASE.linear)
+    },
+    skip() { tw.finish() },
+  }
+}
