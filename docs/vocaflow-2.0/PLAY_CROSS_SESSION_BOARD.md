@@ -632,3 +632,73 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **B:** 인계 기록에 미추적이라고 적힌 `motion/blend/` 와 `day/course-game.ts` 가 이제 커밋에 있다.
 - **상태:** 기다림
 - **답:**
+
+## 55. 콘텐츠 ← 섬 2 이야기 낭독 세 문장 (M2 · 46차 앱)
+
+- **왜:** 섬 2 이야기 30편 중 3편에 또렷한 낭독이 한 문장씩 없다(개발 DB 읽기 확인 34차 · 46차 그대로). 섬이 서는 조건이 「소리 빠짐 0」이다.
+- **할 것:** `i2-l06-u2` p03s1 · `i2-l09-u3` p09s2 · `i2-l10-u1` p07s1 낭독을 만들고 낭독 뜻 전수 판정(R14)을 거쳐 올린다.
+- **앱은 기다리지 않는다:** 코스 꾸러미 쪽 소리 · 그림 파일은 빠짐 0(걷기 시험). 이야기 세 문장은 빈 자리로 두고 섬 2 를 세운다.
+- **상태:** 열림
+- **상태:** 답함(12-26). 문자열 하나와 배열 모두 받는다. 목표·중복·빈 배열을 대조로 쓸 수 없다. 각 보기에서 같은 물건의 자리만 바꾼다. 성문 다리의 쌍은 그대로 둔다. 공장 가지 설계 §9에 반영한다.
+- **틀 8 견본** · 개발 화면 전용. 상자와 공을 그대로 두고 네 관계를 한 번씩 묻는다. 물음과 보기를 따로 섞는다. 녹음 전에는 영어 글로만 보여 주고 듣기 판정이나 저장은 하지 않는다. 섬 4 활동 교체는 보류한다.
+- **어드민 녹음 요청** · “Put the ball in the box.” / “Put the ball on the box.” / “Put the ball under the box.” / “Put the ball behind the box.” (4문장, 견본용. 낭독 대기열에 직접 넣지 않음.)
+
+## 56. 콘텐츠 ← 섬 3 소리 735 (M3 · 49차 앱)
+
+- **왜:** 섬 3 꾸러미(`phonics-island-release@1` · 키 정렬 sha e1ff9f49…)의 소리 파일 735 개가 모두 없다. 화면은 파일이 다 있는 코스만 보이므로(load-course) 소리가 서야 아이가 섬 3 을 걷는다. 그림 70 은 디자인 가지 합침으로 모두 섰다.
+- **목록:** 통합 가지 `scripts/kids/phonics-island/missing-assets.json` 의 `audio`(id · path · lang · role · text). 영어 낱말 350 · 확인 문제 150 · 책 문장 230 · 한국어 이끎 5(설계대로 만들지 않음 — 그 5 는 빼고 730).
+- **할 것:** 영어 클립을 미리 만들어(실시간 합성 아님) 그 path 에 올리고, 책 문장은 낭독 뜻 전수 판정(R14)을 거친다. 줄임말 파일 이름은 `_`(phonics-island 시험 249줄).
+- **앱은 기다리지 않는다:** 섬 3 꾸러미는 개발 채널에 빈 자리로 세운다. 파일이 오면 그대로 보인다.
+- **상태:** 열림
+
+## 57. 콘텐츠 ← 섬 4 소리 674 (M4 · 50차 앱)
+
+- **왜:** 섬 4 꾸러미(`word-island-release@1` · 키 정렬 sha 2c4e5d27…)가 개발 채널에 섰다. 새 소리 674 개가 모두 없다. 화면은 파일이 다 있는 코스만 보인다(load-course).
+- **목록:** 통합 가지 `scripts/kids/word-island/missing-assets.json` 의 `audio`(id · path · lang · role · text). 낱말 319 · 확인 150 · 책 짝 78 · 그림 문장 55 · 자주 쓰는 낱말 문장 51 · 대조 문장 18 · 한국어 이끎 3(설계대로 만들지 않음).
+- **할 것:** 영어 클립을 미리 만들어 그 path 에 올린다. 줄임말 파일 이름은 `_`. 섬 3 낱말 42 클립(`/kids/media/phonics-island/words/`)은 §56 목록에 이미 있다.
+- **상태:** 열림
+
+## 58. 디자인 ← 섬 4 관계 말 대조 장면 32 (M4 · 50차 앱)
+
+- **왜:** 관계·동작 말(in · on · under · give · put …)은 그림 뜻이 없어서, 「같은 문장에서 그 말만 바꾼」 장면을 보기로 놓아야 뜻을 잰다(N1 · R16). 그 장면 32 장이 없다.
+- **목록:** `scripts/kids/word-island/missing-assets.json` 의 `picture` — 모두 `/kids/media/word-island/contrast/<장면>.webp`(예: ball-in-box · ball-on-box · ball-under-box). 장면 뜻은 `word-island.draft.ts` 의 `WORD_ISLAND_CONTRAST`(say · scene · others).
+- **조건:** 한 묶음 안의 장면은 같은 물건 · 같은 자리 · 같은 그림체에서 관계만 바뀐다. 글자 · 얼굴 없음(PLAY_VISUAL_STYLE).
+- **상태:** 열림
+
+## 59. 콘텐츠 ← 섬 5 소리 589 (M5 · 52차 앱)
+
+- **왜:** 섬 5 꾸러미(`sentence-island-release@1` · 키 정렬 sha f5839b37…)가 개발 채널에 섰다. 새 소리 588 개와 섬 4 경로 1 개(`/kids/media/word-island/words/enough.wav`)가 없다. 화면은 파일이 다 있는 코스만 보인다(load-course).
+- **목록:** 통합 가지 `scripts/kids/sentence-island/missing-assets.json` 의 `audio`(id · path · lang · role · text)와 `borrowedAudio`. 낱말 172 · 확인 150 · 차례 놓기 장면 문장 102 · 자주 쓰는 낱말 문장 56 · 그림 문장 55 · 책 짝 49 · 이끎 4(한국어 이끎은 설계대로 만들지 않음).
+- **할 것:** 영어 클립을 미리 만들어 그 path 에 올린다. 줄임말 파일 이름은 `_`. 섬 3 · 4 경로 소리는 §56 · §57 목록과 겹치면 한 번만 만든다.
+- **상태:** 열림
+
+## 60. 디자인 ← 섬 5 그림 163 (M5 · 52차 앱)
+
+- **왜:** 섬 5 그림 낱말과 새 활동 「차례 놓기」(장면 셋을 이야기 차례로 놓기)의 그림이 없다.
+- **목록:** `scripts/kids/sentence-island/missing-assets.json` 의 `picture` — 낱말 그림 54(`/kids/media/sentence-island/pics/<낱말>.webp`) · 낱말판 7(`words-NN.webp`, 4×4 칸 · 섬 4 판과 같은 꼴) · 차례 놓기 장면 102(`scenes/<유닛>-d<날>-<1~3>.webp`). 장면 문장은 소리 목록의 `scene-…` text 와 같다.
+- **조건:** 장면 셋은 같은 인물 · 같은 자리 · 같은 그림체에서 일의 차례만 보인다(첫 장면만 보고 답이 나오지 않게). 글자 · 얼굴 없음(PLAY_VISUAL_STYLE).
+- **상태:** 열림
+
+## 61. 콘텐츠 ← 섬 6 소리 785 (M6 · 52차 앱)
+
+- **왜:** 섬 6 꾸러미(`story-island-release@1` · 키 정렬 sha 24a81754…)가 개발 채널에 섰다. 새 소리 785 개가 모두 없다(빌린 소리 0). 화면은 파일이 다 있는 코스만 보인다.
+- **목록:** 통합 가지 `scripts/kids/story-island/missing-assets.json` 의 `audio`. 차례 놓기 장면 문장 360 · 확인 150 · 낱말 110 · 그림 문장 92 · 책 짝 71 · 한국어 이끎 2(다시 말하기 · 다시 쓰기 — 설계대로 만들지 않음).
+- **할 것:** 영어 클립을 그 path 에 올린다. 섬 3~6 을 한 파일로 모은 목록은 §63.
+- **상태:** 열림
+
+## 62. 디자인 ← 섬 6 그림 459 (M6 · 52차 앱)
+
+- **왜:** 섬 6 그림 낱말과 차례 놓기 · 다시 말하기 · 다시 쓰기 장면 그림이 없다(다시 말하기 · 다시 쓰기는 차례 놓기 장면을 그대로 쓴다).
+- **목록:** `scripts/kids/story-island/missing-assets.json` 의 `picture` — 낱말 그림 92(`/kids/media/story-island/pics/`) · 낱말판 7(`words-NN.webp`) · 장면 360(`scenes/<유닛>-d<날>-<1~3>.webp`). 장면 문장은 소리 목록의 `scene-…` text.
+- **조건:** §60 과 같다(같은 인물 · 같은 자리 · 차례만 보임 · 글자 · 얼굴 없음).
+- **상태:** 열림
+
+## 61. 콘텐츠 · D1 · 구현 ← 놀이 녹음 23 과 섬 4 대조 장면 (D2 · 12-27)
+
+- **시장 저울**(섬 4 · 7문장): “I want two pears.” “I want more pears.” “I want two strawberries.” “I want more strawberries.” “Eleven beans, please.” “Twelve beans, please.” “Thirteen beans, please.” → `/kids/media/word-island/games/market-{two-pears,more-pears,two-strawberries,more-strawberries,eleven,twelve,thirteen}.wav`
+- **우체국**(섬 5 · 16문장): “{Give|Show} the {letter|box} to {him|them}.” 여덟, “{Give|Show} {him|them} the {letter|box}.” 여덟 → `/kids/media/sentence-island/games/post-{give|show}-{letter|box}-to-{him|them}.wav`, `post-{give|show}-{him|them}-{letter|box}.wav`
+- **바람 철길**(섬 3 · 세 낱말): push stop turn. §56 목록의 `/kids/media/phonics-island/words/{push,stop,turn}.wav` 를 그대로 쓴다. 따로 만들지 않는다. 오면 D2 가 잇는다.
+- **조건:** 한 놀이 안에서는 같은 목소리와 같은 빠르기. 재는 말(two · more · give · him …)만 세게 읽지 않는다. 파일이 오면 D2 가 등록표에서 연다.
+- **D1:** §58 의 대조 장면은 D1 의 37장으로 끝났다. 목록에서 뺀다.
+- **구현:** 새·나무, 고양이·등, 물고기·배, 강아지의 여덟 파일은 `feat/play-papercut` 과 `feat/play-world` 에 다른 판이 있다. 합칠 때 `feat/play-world` 것을 쓴다(한 묶음의 무대가 같은 판).
+- **상태:** 열림

@@ -38,7 +38,7 @@ const PARTS: Readonly<Record<string, () => Promise<Record<string, unknown>>>> = 
   'state/StateMoment': () => import('./state/StateMoment'), 'home/HomeMoment': () => import('./home/HomeMoment'), 'life/LifeMoment': () => import('./life/LifeMoment'), 'machine/MachineMoment': () => import('./machine/MachineMoment'), 'market/MarketMoment': () => import('./market/MarketMoment'),
   'thing/ThingMoment': () => import('./thing/ThingMoment'), 'letters/LetterMoment': () => import('./letters/LetterMoment'), 'stage/StageMoments': () => import('./stage/StageMoments'), 'castle/PaperMoment': () => import('./castle/PaperMoment'), 'symbol/SymbolMoment': () => import('./symbol/SymbolMoment'), 'world/IslandOpening': () => import('./world/IslandOpening'),
   'castle/GateBridge': () => import('./castle/GateBridge'), 'crane/CraneOrder': () => import('./crane/CraneOrder'), 'stamp/StampShop': () => import('./stamp/StampShop'), 'blend/SoundMill': () => import('./blend/SoundMill'), 'castle-room/CastleRoom': () => import('./castle-room/CastleRoom'),
-  'market-scale/MarketScale': () => import('./market-scale/MarketScale'), 'post/ForestPost': () => import('./post/ForestPost'), 'rail/WindRail': () => import('./rail/WindRail'), 'room/RoomGame': () => import('./room/RoomGame'),
+  'market-scale/MarketScale': () => import('./market-scale/MarketScale'), 'post/ForestPost': () => import('./post/ForestPost'), 'train/SentenceTrainGame': () => import('./train/SentenceTrainGame'), 'shadow/ShadowPlay': () => import('./shadow/ShadowPlay'), 'rail/WindRail': () => import('./rail/WindRail'), 'room/RoomGame': () => import('./room/RoomGame'),
 }
 /** 등록표의 part('파일#이름')에 적힌 부품을 받는다 */
 export async function loadPart(part: string): Promise<unknown> {

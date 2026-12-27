@@ -24,6 +24,6 @@ describe('움직임 등록표', () => {
   })
   it('몸짓 틀의 낱말은 모두 등록돼 있고, 등록된 몸짓은 모두 자세가 있다', () => { expect(motionsOf('meaning').filter(e => e.scene === 'move').map(e => e.word).sort()).toEqual([...MOVE_WORDS].sort()) })
   it('유닛에서 고를 수 있는 놀이', () => {
-    expect(gamesFor('i2-l07-u1').map(g => g.offer)).toEqual(['Stamp']); expect(gamesFor('i3-l12-u4').map(g => g.offer)).toEqual(['Mill']); expect(gamesFor('i4-l16-u3').map(g => g.offer)).toEqual(['Room']); expect(gamesFor('colors').map(g => g.offer)).toEqual(['Bridge', 'Harbor']); expect(gamesFor('i6-l26-u1')).toEqual([])
+    expect(gamesFor('i2-l07-u1').map(g => g.offer)).toEqual(['Stamp']); expect(gamesFor('i3-l12-u4').map(g => g.offer)).toEqual(['Mill']); expect(gamesFor('i4-l16-u3').map(g => g.offer)).toEqual(['Room']); expect(gamesFor('colors').map(g => g.offer)).toEqual(['Bridge', 'Harbor']); expect(gamesFor('i5-l21-u1').map(g => g.offer)).toEqual(['Train']); expect(gamesFor('i6-l26-u1').map(g => g.offer)).toEqual(['Theatre'])
   })
 })

@@ -367,6 +367,8 @@
     {"id":"game-market","kind":"game","island":4,"part":"market-scale/MarketScale#MarketScale","units":[],"open":false,"ms":null,"why":"문장 녹음이 없다"},
     {"id":"game-post","kind":"game","island":5,"part":"post/ForestPost#ForestPost","units":[],"open":false,"ms":null,"why":"문장 녹음이 없다"},
     {"id":"game-rail","kind":"game","island":3,"part":"rail/WindRail#WindRail","units":[],"open":false,"ms":null,"why":"낱말 녹음 자리를 아직 잇지 않았다"},
+    {"id":"game-train","kind":"game","island":5,"part":"train/SentenceTrainGame#SentenceTrainGame","units":["i5-"],"open":true,"ms":null,"offer":"Train"},
+    {"id":"game-shadow","kind":"game","island":6,"part":"shadow/ShadowPlay#ShadowPlay","units":["i6-"],"open":true,"ms":null,"offer":"Theatre"},
     {"id":"game-toybox","kind":"game","island":1,"part":"room/RoomGame#RoomGame","units":[],"open":false,"ms":null,"why":"개발 화면 전용"}
   ]
 }
