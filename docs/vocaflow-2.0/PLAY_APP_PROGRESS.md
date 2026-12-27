@@ -4871,3 +4871,10 @@ DB·Storage 쓰기 없음. main 은 건드리지 않았고 push 하지 않았다
 - 개발 출시: `sentence-island-release@1`(f5839b37… · 코스 755 · 섬 5)을 §12 나눠 올리기로 dev 에. 걷기 시험 `island5-dev-walk.pglite.test.ts` 4/4.
 - 빠짐: 소리 589(판 §59) · 그림 163(판 §60 — 낱말 54 · 판 7 · 장면 102). spear · wound 는 자주 쓰는 낱말에서 뺌(PLAY_LATER).
 - 다음: 섬 6 생성기(M6 · 다시 말하기 · 다시 쓰기) · 열린 바다.
+
+## 53차 — M6 섬 6 개발 채널 · 다시 말하기 · 다시 쓰기 (2026-12-27)
+
+- 생성기: `story-island-words.ts`(375 · 그림 110) + `scripts/kids/story-island/derive-generator.cjs` 가 섬 5 생성기에서 `story-island.draft.ts` 를 만든다. 앞 섬 낱말은 그 섬 문장 · 소리 경로(earlierLine).
+- 다시 말하기 · 다시 쓰기: 차례 놓기로 끝나는 55날은 따라 말하기를 빼고 차례 놓기 → say-frame(retell) → write-frame. 채점 없음(들림). 초안 시험 11/11.
+- 낱말 관문 §13: 140 모두 통과. 개발 출시 §14: `story-island-release@1`(24a81754… · 코스 905 · 섬 6). 걷기 시험 `island6-dev-walk` 4/4.
+- 빠짐: 소리 785(판 §61) · 그림 459(판 §62).

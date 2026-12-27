@@ -19,6 +19,8 @@
 | 10 | M4 섬 4 개발 출시(나눠 올리기) | §10 | 39c2b75c4d278952 | 행 넣기 · dev 고치기 | **적용됨(50차)** |
 | 11 | M5 섬 5 낱말 관문 | §11 | 5edb9c8e5d5ff3cb | 행 넣기 · 고치기 | **적용됨(52차)** |
 | 12 | M5 섬 5 개발 출시(나눠 올리기) | §12 | b1661e05e15e5526 | 행 넣기 · dev 고치기 | **적용됨(52차)** |
+| 13 | M6 섬 6 낱말 관문 | §13 | cc257238ef8820c4 | 고치기 · 행 넣기(core) | **적용됨(52차)** |
+| 14 | M6 섬 6 개발 출시(나눠 올리기) | §14 | 36d0896cd492eebd | 행 넣기 · dev 고치기 | **적용됨(52차)** |
 
 ---
 
@@ -285,3 +287,43 @@
 
 - 1~8 을 `apply-approved-sql.mjs` 로 차례대로 — 여덟 모두 종료 0 · sha 위 표와 같음(finish 안에서 이은 원문 sha = f5839b37… 확인).
 - 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `sentence-island-release@1` · status published · manifest_sha256 f5839b37… · automated_checks · pending · media_missing 2193 · 섬 5 · 코스 755 · `play_active_manifest(eae65f0b…)` = sentence-island-release · 조각 행 phonics 4 + word 6 + sentence 7.
+
+## 13. M6 섬 6 낱말 관문 — 상시 승인으로 적용 (52차 · 2026-12-27)
+
+| 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|
+| `scripts/db/play-island6-words/up.sql`(make.cjs 가 꾸러미에서 만듦) | cc257238ef8820c49c3ac34542904f454ed2e9c726cacb36bc20731b4d83d99f | 섬 6 낱말 140 을 관문(core 층 0 ∩ kid_safe true)에 지나게: 사전 새 행 없음 · core 층 0 아닌 행 → 0(이전 층 evidence.play_story_island) · core 없는 행 → 0 · kid_safe NULL → true(field_provenance.play_island6 표시). 끝에 140 모두 통과를 단언 | `down.sql` df8c20328c9248387ae615fab1835b3dfb792f9d7fdb54744a3de3cd5cc899da(표시한 행만 층 · kid_safe 되돌림 — 고치기만). core 새 행 지우기 `down-delete.sql` 75930a1cd90d15698a26fdb6b3234d0340aaac090a86d9db55e6d6bbfb3c6ed8(삭제 — 따로 승인) |
+
+- **적용 전 실측(SELECT):** 140 가운데 통과 30 · 사전 없음 0 · core 없음 49 · core 층 0 아님 61 · kid_safe NULL 110 · false 0.
+- **판정은 에이전트(사람 검수 아님):** 모두 섬 6 교육과정 그림 낱말의 기본 뜻(무섭거나 어른 말은 표에서 x 로 두어 활동에 싣지 않았다). 사람 확인은 PLAY_LATER.
+- **영향:** 실아이 0. 이 낱말들이 Play 화면 · 공장 · 관리 화면에서 아이 낱말로 보인다.
+
+## 14. M6 섬 6 개발 출시 — 상시 승인으로 적용 (52차 · 2026-12-27)
+
+- 원본: `scripts/play/bundle/dev-channel/release-island6.sql` sha 36d0896cd492eebd7807389681073427dd4e2bf3f38407ceed36ccb39d8165ad(7.0 MB — §8 처럼 나눠 올린다). `story-island-release@1` 꾸러미 행 1(manifest 키 정렬 sha 24a817545c4ffcb4d0ef2dc898c22c4e6ad4e87587113a47b814536cb9da01ae · review automated_checks · independent_review pending · media_missing 3437 = 섬 3~5 의 2193 + 섬 6 소리 785 · 그림 459) + dev 출시 행을 이 꾸러미로 고침. default 는 건드리지 않는다.
+- 적용 전 상태(SELECT): dev `sentence-island-release@1` · default `colors-race-01-release@1` · 조각 표 있음(stage-ddl 은 다시 넣지 않는다) · story 꾸러미 행 0.
+- 걷기 시험: `island6-dev-walk.pglite.test.ts` 4/4(같은 release SQL · 30유닛 150코스 30확인 · 다시 말하기 · 다시 쓰기 55날 · 섬 2 아이 이어 가기).
+
+| 차례 | 파일(`scripts/play/bundle/dev-channel/island6-parts/`) | sha256 |
+|---|---|---|
+| 1 | stage-part-1.sql | 8095d0710d359ede90320b0dd6a8b471722be141c94c448204b9070c2e661c40 |
+| 2 | stage-part-2.sql | c9b23527a78f1641c3aca6dae851ff9f9d46e13900893c71b597a981e351061e |
+| 3 | stage-part-3.sql | 61d721479341e61101054227a456c59daef10a79f8c29e1c0712869d310f2d78 |
+| 4 | stage-part-4.sql | 630c72392ae9c50fd389f8cafc84621d6a616fe4afe9bf1c7dad80da373d8724 |
+| 5 | stage-part-5.sql | 9b18f0186ae71ba45178011de019e2017aea509c3ef70db6848826aae69ee2b8 |
+| 6 | stage-part-6.sql | bc78a196ff2c14868bcdd53769683b822861b1d8a696424e412fa62b9a724375 |
+| 7 | stage-part-7.sql | 3dec0cad3f668e5244178e188b0d45762d510e6b9cd4bcb73a01bb7d9974ae5d |
+| 8 | stage-part-8.sql | 4dff1759ac4b81d3f9762dac679f6049b7c0e6257c3cbf5237e46dfab9652bc9 |
+| 9 | stage-finish.sql | 5ccc428f81ee72b92b553173c86fe92379f69238f618cfe128bdcd5e3fca6c07 |
+
+- 되돌리기: 9 는 `release-island6.rollback.sql` f1dcfd09acfae41b273ce5b2b4ba8a1077459806815b04cb7f9baecf353c395c(dev 를 섬 5 로 — 고치기만). 1~8 조각 행 지우기는 따로 승인(M7).
+
+### §13 적용 기록 (52차)
+
+- `apply-approved-sql.mjs` 로 적용 — 종료 0 · sha 위와 같음 · 안의 단언(140 모두 통과) 지남.
+- 확인 SELECT: 140 모두 통과 · kid_safe 채움 표시 110 · core 층 올림 61 · core 새 행 49 — 적용 전 실측과 같다.
+
+### §14 적용 기록 (52차)
+
+- 1~9 를 `apply-approved-sql.mjs` 로 차례대로 — 아홉 모두 종료 0 · sha 위 표와 같음.
+- 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `story-island-release@1` · published · manifest_sha256 24a81754… · automated_checks · pending · media_missing 3437 · 섬 6 · 코스 905 · `play_active_manifest(eae65f0b…)` = story-island-release · 조각 행 phonics 4 + word 6 + sentence 7 + story 8.
