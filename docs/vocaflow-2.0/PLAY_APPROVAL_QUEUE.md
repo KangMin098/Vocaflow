@@ -204,3 +204,41 @@
 - 1~6 을 `apply-approved-sql.mjs`(앞뒤 체크포인트)로 차례대로 적용 — 여섯 모두 종료 0 · sha 위 표와 같음.
 - 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `phonics-island-release@1` · 꾸러미 status published · manifest sha e1ff9f49…(= 원문) · review automated_checks · independent_review pending · media_missing 735 · 코스 455(섬 1~3) · `play_active_manifest(eae65f0b…)` = phonics-island-release.
 - 조각 표: RLS 켬 · anon/authenticated select 권한 없음 · 행 4. 지우기는 M7 결정지.
+
+## 9. M4 섬 4 낱말 관문 — 상시 승인으로 적용 (50차 · 2026-12-27)
+
+| 파일 | sha256 | 하는 일 | 되돌리기 |
+|---|---|---|---|
+| `scripts/db/play-island4-words/up.sql`(make.cjs 가 꾸러미에서 만듦) | 7dc58d6a51d9447f37f34b09da7f427b9d1b9b6f293488234006220389a3bd71 | 섬 4 낱말 283 을 관문(core 층 0 ∩ kid_safe true)에 지나게: 사전 새 행 11(축약형 5 · aunty exclaimed older taller villager whose) · core 층 0 아닌 행 → 0(이전 층 evidence.play_word_island) · core 없는 행 → 0 · kid_safe NULL → true(field_provenance.play_island4 표시). 끝에 283 모두 통과를 단언 | `down.sql` 1f89a0a2b10461735740485b4bef7683ebc8c2c6088eeb6229add202d3a36493(표시한 행만 층 · kid_safe 되돌림 — 고치기만). 새 행 지우기 `down-delete.sql` 1d2e2757d9b2597752309a3ab074817f6647c463025e569be668a2296dd4e783(삭제 — 따로 승인) |
+
+- **적용 전 실측(SELECT):** 283 가운데 통과 60 · 사전 없음 11 · core 없음 87 · core 층 0 아님 135 · kid_safe NULL 164 · false 0.
+- **판정은 에이전트(사람 검수 아님):** 모두 섬 4 그림책 · 교육과정 · 자주 쓰는 낱말의 기본 뜻. false 를 뒤집는 행은 0. 사람 확인은 PLAY_LATER.
+- **영향:** 실아이 0. `kid_safe` · `kid_v_level` 을 읽는 Play 화면 · 공장 · 관리 화면에서 이 낱말들이 아이 낱말로 보인다.
+
+### §9 적용 기록 (50차)
+
+- `apply-approved-sql.mjs` 로 적용 — 종료 0 · sha 위와 같음 · 안의 단언(283 모두 통과) 지남.
+- 확인 SELECT: 사전 51,003행(새 11) · kid_safe 채움 표시 164 · core 층 올림 135 · core 새 행 87 — 적용 전 실측과 같다.
+
+## 10. M4 섬 4 개발 출시 — 상시 승인으로 적용 (50차 · 2026-12-27)
+
+- 원본: `scripts/play/bundle/dev-channel/release-island4.sql` sha 39c2b75c4d278952ce2d16969656caf371e3b16cbaa183114531a599468a908a(4.8 MB — 관리 API 한도 위라 §8 처럼 나눠 올린다). `word-island-release@1` 꾸러미 행 1(manifest 키 정렬 sha 2c4e5d27363acb161dffc7b1a924aabba420d8433e945b9185c4a7958a461305 · review automated_checks · independent_review pending · media_missing 1441 = 섬 3 소리 735 + 섬 4 소리 674 · 그림 32) + dev 출시 행을 이 꾸러미로 고침. default 는 건드리지 않는다.
+- 적용 전 상태(SELECT): dev `phonics-island-release@1` · default `colors-race-01-release@1` · 조각 표 있음(§8 의 stage-ddl 은 다시 넣지 않는다).
+- 걷기 시험: `island4-dev-walk.pglite.test.ts` 4/4(같은 release SQL · 30유닛 150코스 30확인 · 섬 2 아이 이어 가기).
+
+| 차례 | 파일(`scripts/play/bundle/dev-channel/island4-parts/`) | sha256 |
+|---|---|---|
+| 1 | stage-part-1.sql | 11e5e0e85fbdcd8bcdb9f1c87725fa264f15b1aa5a844b4c03b64e035772988b |
+| 2 | stage-part-2.sql | e2f1d26caa3dc07e48e5e783ca03fcb9e2994bd334e24184d8a812c7fd9889e2 |
+| 3 | stage-part-3.sql | 72a0745684009a6a3536818153d45a7c0945c3dea5a21ed445077f80170b7184 |
+| 4 | stage-part-4.sql | 673123ebad2b5d2f836afd6d4e029245702dd8b8e131a5a94c881dbc1665fcf3 |
+| 5 | stage-part-5.sql | dcbacd8057d758716601eb6069f0a508bdc2cef6f631e68448045fa21b3a0390 |
+| 6 | stage-part-6.sql | ec663a8d3834d7088c0a00e33782c6f7032491058d2a2922c9576ee33a514f35 |
+| 7 | stage-finish.sql | 3334ca5984934bfd4e6b984fb26413f012e90ac45ea43866f988489ebcc33e17 |
+
+- 되돌리기: 7 은 `release-island4.rollback.sql` 62b00a47f4df89f4f0d0da42af6f1cd72c06a74760572fd6315cba9bb03eb02b(dev 를 섬 3 으로 — 고치기만). 1~6 조각 행 지우기는 따로 승인(M7).
+
+### §10 적용 기록 (50차)
+
+- 1~7 을 `apply-approved-sql.mjs` 로 차례대로 — 일곱 모두 종료 0 · sha 위 표와 같음.
+- 확인 SELECT: default `colors-race-01-release@1`(불변) · dev `word-island-release@1` · status published · manifest sha 2c4e5d27…(= 원문) · automated_checks · pending · media_missing 1441 · 섬 4 · 코스 605 · `play_active_manifest(eae65f0b…)` = word-island-release · 조각 행 phonics 4 + word 6.

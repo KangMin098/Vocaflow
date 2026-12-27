@@ -29,3 +29,6 @@
 - 올리기 목록: mp4 는 git 밖. 새 판 파일명·sha256 은 `stories.json` 에 있다.
 - (50차) 개발 DB `play_bundle_upload_parts` 조각 행 4(3.7 MB)가 남는다 — 지우기는 삭제라 M7 결정지에. 섬 4 이후 큰 꾸러미도 같은 나눠 올리기를 쓴다.
 - (50차) papercut R24 계약(`art-src/game/runtime-r24.json`)의 이야기 그림 해시가 R42 교체 뒤 낡았다 — 앱 시험은 파일 존재로 대신 본다. 계약 파일 갱신은 D1 몫.
+- (50차) 섬 4 kid_safe 164 · 사전 새 행 11 은 에이전트 판정이다 — 사람 확인(섬 3 113 과 함께). 되돌리기 down.sql 은 표시 키(field_provenance.play_island4)로 목록 없이 돈다.
+- (50차) `PaperHome` 화면 읽기 제목 · 놀이 그림(`home-layers` · `use-activity-stage`)이 letter/phonics 만 알고 섬 4 는 기본값(소리 섬)으로 떨어진다 — 섬 4 화면 짜기 때 word-island 를 더한다(디자인 줄).
+- (50차) 섬 4 그림 문장 고르기 칸의 imageAlt 가 한국어(`<뜻> 그림`)다 — 섬 3 과 같은 꼴. 아이 화면 한국어 0 과 맞는지(화면 읽기 전용 글) M7 결정지에.
