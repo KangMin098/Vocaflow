@@ -1,0 +1,50 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-27T14:31:47.267Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "2ba43555-269f-48a7-91f3-df9c78425853",
+      "title": "Colours of a rainbow",
+      "verdict": "kids",
+      "why": "무지개 일곱 색과 주변 사물을 짝짓는 쉬운 그림책"
+    },
+    {
+      "bookId": "01be88d1-1fb5-4524-975c-a5368d37d7a3",
+      "title": "Happy Akai",
+      "verdict": "kids",
+      "why": "처음 신발을 갖게 된 아이의 기쁨을 다룬 따뜻한 이야기"
+    },
+    {
+      "bookId": "0465b125-a4db-450e-863b-92e51834a4e4",
+      "title": "Children Like to Play",
+      "verdict": "kids",
+      "why": "아이들이 좋아하는 놀이를 소개하는 쉬운 그림책"
+    },
+    {
+      "bookId": "0577ded8-8838-44d3-a652-fea86a0cd7af",
+      "title": "A Beautiful Day",
+      "verdict": "kids",
+      "why": "가족과 친구, 동물이 함께하는 즐거운 소풍 이야기(글 없는 쪽 일부)"
+    },
+    {
+      "bookId": "0d664487-90c8-4b56-83f9-fc0b13255547",
+      "title": "I Will Help You",
+      "verdict": "kids",
+      "why": "다친 왜가리를 도운 아이가 도움을 돌려받는 이야기, 할머니 꾸중은 가벼움"
+    },
+    {
+      "bookId": "0face907-f523-410c-8404-418a678bbe58",
+      "title": "Monkey eats his own tail",
+      "verdict": "not_kids",
+      "why": "원숭이를 때리고 꼬리를 잘라 요리해 먹이는 잔인한 폭력 장면이 줄거리 중심"
+    },
+    {
+      "bookId": "2032edab-a395-4e2c-8742-c27beff2d7ff",
+      "title": "Khady's Trip to the Market",
+      "verdict": "kids",
+      "why": "시장에서 점심 재료를 사는 쉬운 그림책"
+    }
+  ]
+}

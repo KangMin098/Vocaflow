@@ -1,0 +1,1311 @@
+{
+ "items": [
+  {
+   "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+   "title": "Vayu, the wind",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I finish my hot, hot bath. My wet body feels so cool, cool, cool. What makes that happen? Vayu, the wind!"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "The milk in my cup is too hot. But soon it is ready for me to sip. Who makes that happen? Vayu, the wind!"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The window curtains flutter and gently brush my face. Who makes it happen? Vayu, the wind!"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I see a bolt of lightning far away. Black clouds moving my way. Who makes that happen? Vayu, the wind!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Branches sway and leaves tremble. Flowers gently fall. Who did it all? Vayu, the wind!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "We are playing far from the house. Yet I can smell the food mother is preparing. Who makes it happen? Vayu, the wind!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "A glass on a windowsill, crashes to the ground. I am glad I was not around. Who broke the glass? It was Vayu, the wind!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "A whistle blows. A train rolls in. I cannot see it, but I hear its din. Who makes that happen? Vayu, the wind!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Cannot be seen. Cannot be heard. Works without saying a word. Who can it be?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Of course! The wind."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "am",
+    "and",
+    "are",
+    "around",
+    "away",
+    "be",
+    "black",
+    "body",
+    "broke",
+    "but",
+    "can",
+    "cannot",
+    "course",
+    "cup",
+    "did",
+    "fall",
+    "far",
+    "feel",
+    "food",
+    "for",
+    "from",
+    "glass",
+    "happen",
+    "hear",
+    "house",
+    "i",
+    "in",
+    "is",
+    "it",
+    "leave",
+    "make",
+    "mother",
+    "moving",
+    "not",
+    "of",
+    "on",
+    "ready",
+    "see",
+    "seen",
+    "so",
+    "soon",
+    "that",
+    "the",
+    "to",
+    "too",
+    "train",
+    "was",
+    "way",
+    "we",
+    "what",
+    "who",
+    "window",
+    "without",
+    "word",
+    "work",
+    "yet"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "around",
+    "away",
+    "bath",
+    "be",
+    "black",
+    "blows",
+    "body",
+    "branches",
+    "brush",
+    "but",
+    "can",
+    "cannot",
+    "clouds",
+    "cool",
+    "course",
+    "crashes",
+    "cup",
+    "curtains",
+    "face",
+    "fall",
+    "far",
+    "feels",
+    "finish",
+    "flowers",
+    "food",
+    "for",
+    "from",
+    "gently",
+    "glad",
+    "glass",
+    "ground",
+    "happen",
+    "hear",
+    "hot",
+    "house",
+    "i",
+    "in",
+    "it",
+    "leaves",
+    "lightning",
+    "makes",
+    "me",
+    "milk",
+    "mother",
+    "not",
+    "of",
+    "on",
+    "ready",
+    "rolls",
+    "see",
+    "sip",
+    "smell",
+    "so",
+    "soon",
+    "that",
+    "the",
+    "to",
+    "too",
+    "train",
+    "way",
+    "we",
+    "wet",
+    "what",
+    "whistle",
+    "who",
+    "wind",
+    "window",
+    "without",
+    "word",
+    "works",
+    "yet"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 5
+    },
+    {
+     "word": "around",
+     "page": 7
+    },
+    {
+     "word": "away",
+     "page": 4
+    },
+    {
+     "word": "bath",
+     "page": 1
+    },
+    {
+     "word": "be",
+     "page": 9
+    },
+    {
+     "word": "blows",
+     "page": 8
+    },
+    {
+     "word": "body",
+     "page": 1
+    },
+    {
+     "word": "branches",
+     "page": 5
+    },
+    {
+     "word": "brush",
+     "page": 3
+    },
+    {
+     "word": "but",
+     "page": 2
+    },
+    {
+     "word": "cannot",
+     "page": 8
+    },
+    {
+     "word": "clouds",
+     "page": 4
+    },
+    {
+     "word": "cool",
+     "page": 1
+    },
+    {
+     "word": "course",
+     "page": 10
+    },
+    {
+     "word": "crashes",
+     "page": 7
+    },
+    {
+     "word": "cup",
+     "page": 2
+    },
+    {
+     "word": "curtains",
+     "page": 3
+    },
+    {
+     "word": "face",
+     "page": 3
+    },
+    {
+     "word": "fall",
+     "page": 5
+    },
+    {
+     "word": "far",
+     "page": 4
+    },
+    {
+     "word": "feels",
+     "page": 1
+    },
+    {
+     "word": "finish",
+     "page": 1
+    },
+    {
+     "word": "flowers",
+     "page": 5
+    },
+    {
+     "word": "food",
+     "page": 6
+    },
+    {
+     "word": "for",
+     "page": 2
+    },
+    {
+     "word": "from",
+     "page": 6
+    },
+    {
+     "word": "gently",
+     "page": 3
+    },
+    {
+     "word": "glad",
+     "page": 7
+    },
+    {
+     "word": "glass",
+     "page": 7
+    },
+    {
+     "word": "ground",
+     "page": 7
+    },
+    {
+     "word": "happen",
+     "page": 1
+    },
+    {
+     "word": "hear",
+     "page": 8
+    },
+    {
+     "word": "hot",
+     "page": 1
+    },
+    {
+     "word": "house",
+     "page": 6
+    },
+    {
+     "word": "in",
+     "page": 2
+    },
+    {
+     "word": "leaves",
+     "page": 5
+    },
+    {
+     "word": "lightning",
+     "page": 4
+    },
+    {
+     "word": "makes",
+     "page": 1
+    },
+    {
+     "word": "me",
+     "page": 2
+    },
+    {
+     "word": "milk",
+     "page": 2
+    },
+    {
+     "word": "mother",
+     "page": 6
+    },
+    {
+     "word": "not",
+     "page": 7
+    },
+    {
+     "word": "of",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 7
+    },
+    {
+     "word": "ready",
+     "page": 2
+    },
+    {
+     "word": "rolls",
+     "page": 8
+    },
+    {
+     "word": "sip",
+     "page": 2
+    },
+    {
+     "word": "smell",
+     "page": 6
+    },
+    {
+     "word": "so",
+     "page": 1
+    },
+    {
+     "word": "soon",
+     "page": 2
+    },
+    {
+     "word": "that",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 2
+    },
+    {
+     "word": "train",
+     "page": 8
+    },
+    {
+     "word": "way",
+     "page": 4
+    },
+    {
+     "word": "we",
+     "page": 6
+    },
+    {
+     "word": "wet",
+     "page": 1
+    },
+    {
+     "word": "what",
+     "page": 1
+    },
+    {
+     "word": "whistle",
+     "page": 8
+    },
+    {
+     "word": "who",
+     "page": 2
+    },
+    {
+     "word": "wind",
+     "page": 1
+    },
+    {
+     "word": "window",
+     "page": 3
+    },
+    {
+     "word": "without",
+     "page": 9
+    },
+    {
+     "word": "word",
+     "page": 9
+    },
+    {
+     "word": "works",
+     "page": 9
+    },
+    {
+     "word": "yet",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "e462c210-23c1-44bf-a7df-8e97fd9dd278",
+   "title": "Palesa loves plants",
+   "slate": {
+    "at": "2026-12-19T15:48:37.225Z",
+    "stem": false,
+    "type": "story",
+    "basis": "식물을 가꾸고 열매가 익을 때까지 기다리는 일상",
+    "fills": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+    "shelf": "생활",
+    "stage": 1,
+    "review": "ai_review",
+    "ai_model": "GPT-6",
+    "approval": "play-original-500-20261220",
+    "excluded": "replacement_20261220",
+    "stem_loop": null,
+    "excluded_basis": {
+     "at": "2026-12-19T15:56:08.398Z",
+     "why": "Khalai talks to plants와 8장 및 주요 대사·줄거리 중복",
+     "review": "ai_review",
+     "ai_model": "GPT-6",
+     "approval": "play-original-500-20261220",
+     "replacement": "43af7784-23ad-4a99-b664-cd0ed7c608c6"
+    }
+   },
+   "pageCount": 8,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Palesa. Her name means 'flower' in her language, Setswana."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "In the morning Palesa talks to the orange tree. \"Orange tree, please give us lots of oranges.\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Palesa walks to school. On the way she says to the grass, \"Please grass, grow greener and don't dry up.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Palesa passes wild flowers. \"Flowers, thank you for your bright colours.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "At school, Palesa talks to the little tree. \"Tree, please grow big branches so we can read under your shade.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Palesa talks to the hedge round her school. \"Please grow strong and stop bad people from going inside.\""
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "When Palesa returns home, she visits the orange tree. \"Are your oranges ripe yet?\" asks Palesa."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"The oranges are still green,\" sighs Palesa. \"I will see you tomorrow orange tree,\" she says. \"Perhaps then you will have a ripe orange for me!\""
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "ask",
+    "at",
+    "bad",
+    "big",
+    "can",
+    "colour",
+    "for",
+    "from",
+    "give",
+    "going",
+    "green",
+    "have",
+    "home",
+    "i",
+    "in",
+    "inside",
+    "is",
+    "language",
+    "little",
+    "lot",
+    "mean",
+    "morning",
+    "name",
+    "of",
+    "on",
+    "orange",
+    "pass",
+    "people",
+    "perhaps",
+    "please",
+    "read",
+    "say",
+    "school",
+    "see",
+    "she",
+    "so",
+    "still",
+    "stop",
+    "strong",
+    "talk",
+    "thank",
+    "the",
+    "then",
+    "this",
+    "to",
+    "tomorrow",
+    "tree",
+    "under",
+    "up",
+    "visit",
+    "walk",
+    "way",
+    "we",
+    "when",
+    "will",
+    "yet",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "asks",
+    "at",
+    "bad",
+    "big",
+    "branches",
+    "bright",
+    "can",
+    "colours",
+    "don't",
+    "dry",
+    "flower",
+    "flowers",
+    "for",
+    "from",
+    "give",
+    "going",
+    "grass",
+    "green",
+    "grow",
+    "have",
+    "home",
+    "i",
+    "in",
+    "inside",
+    "language",
+    "little",
+    "lots",
+    "me",
+    "means",
+    "morning",
+    "name",
+    "of",
+    "on",
+    "orange",
+    "oranges",
+    "passes",
+    "people",
+    "perhaps",
+    "please",
+    "read",
+    "returns",
+    "ripe",
+    "round",
+    "says",
+    "school",
+    "see",
+    "shade",
+    "she",
+    "sighs",
+    "so",
+    "still",
+    "stop",
+    "strong",
+    "talks",
+    "thank",
+    "the",
+    "then",
+    "this",
+    "to",
+    "tomorrow",
+    "tree",
+    "under",
+    "up",
+    "us",
+    "visits",
+    "walks",
+    "way",
+    "we",
+    "when",
+    "wild",
+    "will",
+    "yet",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "asks",
+     "page": 7
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "bad",
+     "page": 6
+    },
+    {
+     "word": "branches",
+     "page": 5
+    },
+    {
+     "word": "bright",
+     "page": 4
+    },
+    {
+     "word": "colours",
+     "page": 4
+    },
+    {
+     "word": "don't",
+     "page": 3
+    },
+    {
+     "word": "dry",
+     "page": 3
+    },
+    {
+     "word": "flower",
+     "page": 4
+    },
+    {
+     "word": "flowers",
+     "page": 4
+    },
+    {
+     "word": "for",
+     "page": 4
+    },
+    {
+     "word": "from",
+     "page": 6
+    },
+    {
+     "word": "give",
+     "page": 2
+    },
+    {
+     "word": "going",
+     "page": 6
+    },
+    {
+     "word": "grass",
+     "page": 3
+    },
+    {
+     "word": "grow",
+     "page": 3
+    },
+    {
+     "word": "have",
+     "page": 8
+    },
+    {
+     "word": "home",
+     "page": 7
+    },
+    {
+     "word": "in",
+     "page": 1
+    },
+    {
+     "word": "inside",
+     "page": 6
+    },
+    {
+     "word": "language",
+     "page": 1
+    },
+    {
+     "word": "little",
+     "page": 5
+    },
+    {
+     "word": "lots",
+     "page": 2
+    },
+    {
+     "word": "me",
+     "page": 8
+    },
+    {
+     "word": "means",
+     "page": 1
+    },
+    {
+     "word": "morning",
+     "page": 2
+    },
+    {
+     "word": "name",
+     "page": 1
+    },
+    {
+     "word": "of",
+     "page": 2
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "oranges",
+     "page": 2
+    },
+    {
+     "word": "passes",
+     "page": 4
+    },
+    {
+     "word": "people",
+     "page": 6
+    },
+    {
+     "word": "perhaps",
+     "page": 8
+    },
+    {
+     "word": "please",
+     "page": 2
+    },
+    {
+     "word": "read",
+     "page": 5
+    },
+    {
+     "word": "returns",
+     "page": 7
+    },
+    {
+     "word": "ripe",
+     "page": 7
+    },
+    {
+     "word": "round",
+     "page": 6
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "school",
+     "page": 3
+    },
+    {
+     "word": "shade",
+     "page": 5
+    },
+    {
+     "word": "she",
+     "page": 3
+    },
+    {
+     "word": "sighs",
+     "page": 8
+    },
+    {
+     "word": "so",
+     "page": 5
+    },
+    {
+     "word": "still",
+     "page": 8
+    },
+    {
+     "word": "stop",
+     "page": 6
+    },
+    {
+     "word": "strong",
+     "page": 6
+    },
+    {
+     "word": "talks",
+     "page": 2
+    },
+    {
+     "word": "thank",
+     "page": 4
+    },
+    {
+     "word": "then",
+     "page": 8
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "tomorrow",
+     "page": 8
+    },
+    {
+     "word": "tree",
+     "page": 2
+    },
+    {
+     "word": "under",
+     "page": 5
+    },
+    {
+     "word": "up",
+     "page": 3
+    },
+    {
+     "word": "us",
+     "page": 2
+    },
+    {
+     "word": "visits",
+     "page": 7
+    },
+    {
+     "word": "walks",
+     "page": 3
+    },
+    {
+     "word": "way",
+     "page": 3
+    },
+    {
+     "word": "we",
+     "page": 5
+    },
+    {
+     "word": "when",
+     "page": 7
+    },
+    {
+     "word": "wild",
+     "page": 4
+    },
+    {
+     "word": "will",
+     "page": 8
+    },
+    {
+     "word": "yet",
+     "page": 7
+    }
+   ]
+  },
+  {
+   "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+   "title": "Protect the Environment",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Today we are collecting rubbish outside the school."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Teacher takes the students to a public park."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Bounmy says, \"Who threw all the empty plastic bags and bottles on the flowers?\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Teacher says, \"I will take the students to pick up the rubbish.\""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "The teacher and students pick up the rubbish and put it into plastic bags."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "The students throw the rubbish into rubbish bins."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "The students wash their hands."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Teacher says, \"We should throw rubbish into the rubbish bin every time. \""
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "All the students say, \"Yes, we will throw rubbish into the rubbish bin every time.\""
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "The teacher is happy and praises the students."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "are",
+    "bag",
+    "every",
+    "hand",
+    "happy",
+    "i",
+    "into",
+    "is",
+    "it",
+    "on",
+    "outside",
+    "pick",
+    "put",
+    "say",
+    "school",
+    "should",
+    "student",
+    "take",
+    "teacher",
+    "the",
+    "time",
+    "to",
+    "today",
+    "up",
+    "we",
+    "who",
+    "will",
+    "yes"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "and",
+    "bags",
+    "bin",
+    "bins",
+    "bottles",
+    "empty",
+    "every",
+    "flowers",
+    "hands",
+    "happy",
+    "i",
+    "into",
+    "it",
+    "on",
+    "outside",
+    "park",
+    "pick",
+    "public",
+    "put",
+    "say",
+    "says",
+    "school",
+    "should",
+    "students",
+    "take",
+    "takes",
+    "teacher",
+    "the",
+    "throw",
+    "time",
+    "to",
+    "today",
+    "up",
+    "wash",
+    "we",
+    "who",
+    "will",
+    "yes"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 3
+    },
+    {
+     "word": "bags",
+     "page": 3
+    },
+    {
+     "word": "bin",
+     "page": 7
+    },
+    {
+     "word": "bins",
+     "page": 7
+    },
+    {
+     "word": "bottles",
+     "page": 3
+    },
+    {
+     "word": "empty",
+     "page": 3
+    },
+    {
+     "word": "every",
+     "page": 9
+    },
+    {
+     "word": "flowers",
+     "page": 3
+    },
+    {
+     "word": "hands",
+     "page": 8
+    },
+    {
+     "word": "happy",
+     "page": 11
+    },
+    {
+     "word": "into",
+     "page": 6
+    },
+    {
+     "word": "on",
+     "page": 3
+    },
+    {
+     "word": "outside",
+     "page": 1
+    },
+    {
+     "word": "park",
+     "page": 2
+    },
+    {
+     "word": "pick",
+     "page": 5
+    },
+    {
+     "word": "public",
+     "page": 2
+    },
+    {
+     "word": "put",
+     "page": 6
+    },
+    {
+     "word": "say",
+     "page": 3
+    },
+    {
+     "word": "says",
+     "page": 3
+    },
+    {
+     "word": "school",
+     "page": 1
+    },
+    {
+     "word": "should",
+     "page": 9
+    },
+    {
+     "word": "students",
+     "page": 2
+    },
+    {
+     "word": "take",
+     "page": 2
+    },
+    {
+     "word": "takes",
+     "page": 2
+    },
+    {
+     "word": "teacher",
+     "page": 2
+    },
+    {
+     "word": "throw",
+     "page": 7
+    },
+    {
+     "word": "time",
+     "page": 9
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "today",
+     "page": 1
+    },
+    {
+     "word": "up",
+     "page": 5
+    },
+    {
+     "word": "wash",
+     "page": 8
+    },
+    {
+     "word": "we",
+     "page": 1
+    },
+    {
+     "word": "who",
+     "page": 3
+    },
+    {
+     "word": "will",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "fcc0b8c5-79cc-4f97-a257-ea1028925129",
+   "title": "My family and pets.",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 7,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "My dad."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "My mom."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "The baby."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "My granny."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "My dog."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I am hot."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "I am cold."
+    }
+   ],
+   "playWordsInBook": [
+    "am",
+    "baby",
+    "dad",
+    "dog",
+    "i",
+    "mom",
+    "the"
+   ],
+   "storyWordsInBook": [
+    "baby",
+    "cold",
+    "dad",
+    "dog",
+    "granny",
+    "hot",
+    "i",
+    "mom",
+    "the"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "baby",
+     "page": 3
+    },
+    {
+     "word": "cold",
+     "page": 7
+    },
+    {
+     "word": "dad",
+     "page": 1
+    },
+    {
+     "word": "granny",
+     "page": 4
+    },
+    {
+     "word": "hot",
+     "page": 6
+    },
+    {
+     "word": "mom",
+     "page": 2
+    }
+   ]
+  }
+ ]
+}

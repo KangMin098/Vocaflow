@@ -5,7 +5,7 @@
 //   책마다: 쪽(삽화 차례 · 글 · 내려 받은 png) · 쪽 해시 bookPagesSha · 지금 꾸러미(개정·premeet 낱말·이름·뺀 쪽) · 지금 쓰임 초안.
 //   판정 청크 = <out>/chunk-NN.json(--chunk 권씩).
 // 실행(apps/web): node --env-file=<.env.local> --tls-max-v1.2 <tsx> --conditions=react-server --tsconfig tsconfig.json
-//   ../../scripts/play/open-books/export-r30.mts --out <폴더> [--target 150] [--chunk 10] [--now <ISO>] [--skip <앞 books.json,…>] [--first-chunk N]
+//   ../../scripts/play/open-books/export-r30.mts --out <폴더> [--target 150] [--chunk 10] [--now <ISO>] [--skip <앞 books.json,…>] [--first-chunk N] [--only <id 파일>]
 //   --skip: 앞 묶음에서 이미 판정한 책은 고르지 않는다(둘째 묶음 · 통과가 모자랄 때). --first-chunk: 청크 번호 시작.
 // 재실행 안전(있는 그림은 다시 받지 않는다 · 같은 DB 상태면 같은 고름).
 import fs from 'node:fs'
@@ -29,13 +29,15 @@ const CHUNK = Number(val('chunk') ?? 10)
 const NOW = val('now') ?? new Date().toISOString()
 const SKIP = new Set((val('skip') ?? '').split(',').filter(Boolean).flatMap((f) => (JSON.parse(fs.readFileSync(f, 'utf8')).items as { bookId: string }[]).map((x) => x.bookId)))
 const FIRST = Number(val('first-chunk') ?? 1)
+// 32차: --only <id 목록 파일(쉼표·줄바꿈)> — 그 책만 고른다(새로 꾸러미를 만든 열린 바다 새 책).
+const ONLY = val('only') ? new Set(fs.readFileSync(val('only')!, 'utf8').split(/[s,]+/).filter(Boolean)) : null
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? ''
 if (!url.includes('jajenrevcbmrpaliomxv')) throw new Error('개발 DB 가 아니다')
 const db = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
 
 const FOUR = ['premeet', 'question', 'text_picture', 'usage']
 const stock = await loadStockBooks(db)
-const pool = stock.filter((b) => usesOpenSea(b.usage) && !isWordless(b) && !SKIP.has(b.bookId)).filter((b) => {
+const pool = stock.filter((b) => usesOpenSea(b.usage) && !isWordless(b) && !SKIP.has(b.bookId) && (!ONLY || ONLY.has(b.bookId))).filter((b) => {
   const u = unmet(b, 'dev')
   if (!u.length) return false
   const other = u.filter((c) => c !== 'narration' && c !== 'gate')

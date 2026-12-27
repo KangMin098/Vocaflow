@@ -1,0 +1,50 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-27T00:00:00Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "285ce216-de21-48a9-9e93-498a27bad99d",
+      "title": "Long Live Friendship! A Humorous Play for Children",
+      "verdict": "not_kids",
+      "why": "연극 대본 형식이고, 죽음의 신이 말라리아에 걸린 아이를 데려가려는 줄거리가 중심이다."
+    },
+    {
+      "bookId": "51a471aa-e909-4116-9642-9cb39b167a00",
+      "title": "Nomfundo and the forest animals",
+      "verdict": "kids",
+      "why": "책을 돌려주고 숲 동물들과 친구가 되는 다정한 그림책이다."
+    },
+    {
+      "bookId": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+      "title": "The Time-Travelling River",
+      "verdict": "kids",
+      "why": "강과 환경을 다룬 아이용 지식 그림책으로, 홍수·오염 언급이 장면 묘사 없이 가볍다."
+    },
+    {
+      "bookId": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+      "title": "Up World, down world",
+      "verdict": "kids",
+      "why": "나무 위 동물들과 우정을 쌓고 집 잃은 뱀을 돕는 따뜻한 이야기다."
+    },
+    {
+      "bookId": "5ed911ea-7d74-4537-b271-598d3339b6d1",
+      "title": "Magezi and the finger of millet",
+      "verdict": "kids",
+      "why": "물건이 바뀌어 가는 반복 민담으로, 꾀부림과 소 도살 언급이 가볍게 지나간다."
+    },
+    {
+      "bookId": "64441baa-6b3d-412a-9d80-6a3dab3c85ba",
+      "title": "Hare and Hyena fight",
+      "verdict": "kids",
+      "why": "게으름과 약속을 다룬 동물 민담으로, 쫓아내는 다툼은 가벼운 수준이다."
+    },
+    {
+      "bookId": "8017bfc9-7ca6-4ace-a1ae-445abc21d66a",
+      "title": "Sisanda\\'s gift",
+      "verdict": "kids",
+      "why": "기린을 사랑하는 아이가 아기 기린에게 책을 읽어 주는 이야기다(쪽이 일부 빠져 흐름이 짧다)."
+    }
+  ]
+}

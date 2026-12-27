@@ -218,3 +218,11 @@
 - 계획 `apply-persona-r32.mts --fixes r32/persona-fixes.json --judge r32/persona-judge.json` · **계획 sha `cf462d488ddf4c61c046435a6042f04b72c9dc874f7a24c1a96c3d2f431122e0`**.
 - 쓰기: `library_books` 1행 illustrations[0].alt · word_count 98→101 UPDATE · `play_book_bundles` 새 revision(draft · 앞 revision·sha 같을 때만 · 쪽 sha 판정 배열 1에 새 판정 한 줄 덧붙임 · word_count) · 소리 목록 `r30/isl6/narration-requests.json` 쪽 1 줄 2→3. 발행 상태 아님(draft). 삭제 0.
 - 복구: 계획 파일의 before(alt · word_count)로 되쓰고 앞 elements 를 새 revision 으로 다시 저장 · 소리 목록은 git 앞 판.
+
+### 12-27 32차 ② 열린 바다 새 책 — 라이브러리에 있으나 Play 꾸러미가 없던 책 37권(23:05 조율 1)
+- 까닭: ASB 서버(129.232.178.121)가 연결을 받지 않아(23:4x 세 번 시도 · 시간 초과) 카탈로그 새 들임(import-r32-asb.mts)은 멈춤. 먼저 이미 들인 CC BY 책(권리 판정 기준 그대로 · 카탈로그 license CC BY 4.0/3.0 · 슬레이트 품질 제외 thin_text·age_band_quality·duplicate·replacement 는 뺌) 가운데 꾸러미가 없던 37권(단계 4 후보 12 · 단계 1 후보 25).
+- 판정: Claude 한 번(`bundle/_KID_FIT_R32_PROMPT.md`) — 아이 적합 kids 32 · not_kids 5(죽음·잔혹 2 · 글 깨짐 1 · 어른 연극 대본 1 · 어른 성교육 1). 같은 판의 중복(replacement) 2권은 꾸러미에서 뺌.
+- ① 아이 적합 표시 `kidfit-apply-r32.mts` · **계획 sha `afba3eb5914fb769d04aea5e5503662657fc6bc8f646e52662ae89d5a5255fb6`** — `library_books` 37행 UPDATE(curation_metadata 에 kid_fit_r32 키 하나 더함 · kids 판정 13권 age_band → 'kids'). 복구: 계획 파일 before 의 age_band 로 되쓰고 kid_fit_r32 키를 무시(키 삭제는 따로 승인).
+- ② 꾸러미 `bundle-drain.mts import --dir drain/r32-s1 · r32-s4 --commit` — 검사(checkBundleAgainstBook) 통과 30(단계 1 20 · 4 10) · `play_book_bundles` 새 draft 행 30(꾸러미 있는 책은 건너뜀). 복구: 그 30행은 draft 이므로 화면에 나오지 않음 · 되돌릴 때는 새 revision 으로 비운 꾸러미를 저장하지 않고 쓰임 초안을 막는다(삭제는 따로 승인).
+- ③ 쓰임 초안 `usage/draft-missing.mts --ids <30> --commit` — library_seed_catalog.curation_meta 에 play_usage 키 하나(없을 때만). 복구: 키 무시 · 열린 바다 후보에서 빼려면 play_usage 를 고치는 새 값 쓰기.
+- **적용 결과(12-27 23:5x)**: ① library_books 37행(age_band 바뀜 13) ② play_book_bundles 새 draft 30행(단계 1 20 · 4 10 · 검사 통과 30/30) ③ play_usage 22행 새로 씀(나머지 8 은 이미 있음). 삭제 0. ASB 는 00:0x 다시 시도에도 시간 초과(바깥 막힘).
