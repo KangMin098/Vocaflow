@@ -6,7 +6,8 @@ import { stageAct } from '../home/act'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { BODY_RIG } from '../body/parts'
-import { THING_SEQUENCES, TUNES, WEARS, cutTune, cutWear, type TuneWord, type WearWord } from './parts'
+import { pictureCut, type PictureRef } from '../picture'
+import { THING_SEQUENCES, TUNES, WEARS, cutTune, cutWear, type TuneWord, type WearSpec, type WearWord } from './parts'
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k, arc = (k: number) => Math.sin(Math.PI * k)
 const shade = (ctx: SceneContext, w: number) => new ctx.PIXI.Graphics().ellipse(0, 0, w, 11).fill({ color: 0x33303c, alpha: 0.24 })
@@ -52,10 +53,10 @@ export function buildTuneScene(ctx: SceneContext, io: ShellIO, input: { assets: 
 }
 
 export type WearAssets = { pip: string; wear: string; room: string }
-export function buildWearScene(ctx: SceneContext, io: ShellIO, input: { assets: WearAssets; word: WearWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word, spec = WEARS[w], PIXI = ctx.PIXI, GROUND = 690, X = 360, BX = 900, H = 500, kk = H / 1608
-  return stageAct(ctx, io, { back: { kind: 'room', url: A.room }, pip: A.pip, sheet: A.wear, height: H, plays: THING_SEQUENCES }, (d, sheet) => {
-    const cut = cutWear(PIXI, sheet), P = d.pip, key = w === 'helmet' ? 'helmetOn' : w, big = cut(w), fly = cut(key), worn = cut(key), own = shade(ctx, 92), rail = new PIXI.Graphics(), size = Math.min(300 / big.texture.height, 330 / big.texture.width), at = spec.w / worn.texture.width, j = BODY_RIG.parts[spec.on].joint
+export function buildWearScene(ctx: SceneContext, io: ShellIO, input: { assets: WearAssets } & ({ word: WearWord; picture?: undefined; spec?: undefined } | { word: string; picture: PictureRef; spec: WearSpec })): Promise<ShellHandle> {
+  const A = input.assets, w = input.word, spec = input.picture ? input.spec : WEARS[input.word], PIXI = ctx.PIXI, GROUND = 690, X = 360, BX = 900, H = 500, kk = H / 1608
+  return stageAct(ctx, io, { back: { kind: 'room', url: A.room }, pip: A.pip, sheet: input.picture?.src ?? A.wear, height: H, plays: THING_SEQUENCES }, (d, sheet) => {
+    const cut = input.picture ? pictureCut(PIXI, sheet, input.picture) : cutWear(PIXI, sheet), P = d.pip, key = (w === 'helmet' && !input.picture ? 'helmetOn' : w) as WearWord, big = cut(w as WearWord), fly = cut(key), worn = cut(key), own = shade(ctx, 92), rail = new PIXI.Graphics(), size = Math.min(300 / big.texture.height, 330 / big.texture.width), at = spec.w / worn.texture.width, j = BODY_RIG.parts[spec.on].joint
     // 벽의 나무 옷걸이 대: 큰 것은 여기 그대로 걸려 있다
     const top = 250; rail.roundRect(BX - 200, top, 400, 24, 10).fill(0xc98b4e).roundRect(BX - 200, top, 400, 8, 4).fill(0xe2ad72).roundRect(BX - 5, top + 18, 10, 34, 5).fill(0x8f98a3)
     own.position.set(X, GROUND + 2); P.view.position.set(X, GROUND); big.scale.set(size); worn.scale.set(at); worn.position.set(spec.x - j[0], spec.y - j[1]); worn.zIndex = spec.z; P.joint(spec.on).addChild(worn); d.world.addChild(rail, own, big, P.view, fly)

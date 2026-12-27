@@ -7,7 +7,10 @@
 //   · 마지막 활동 뒤에는 넣지 않는다 — 거기는 「한 번 더」 · 유닛 깃발 · 마침 화면의 자리다.
 //   · 앱은 첫 응답이 틀린 활동 뒤에는 띄우지 않는다(KidsApp advance). 맞고 틀림이 없는 활동 뒤에는 띄운다(게시판 14 의 답).
 //   · 상이 아니라 뜻이고, 기록·보상을 만들지 않는다(M7).
-import { isMeal, type MealWord, isBeast, isRide, isSnack, isTune, isWear, type BeastWord, type RideWord, type SnackWord, type TuneWord, type WearWord } from '../thing/parts'
+import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
+import type { PictureRef } from '../picture'
+import { meaningEntry, type MeaningEntry, type SlotTemplate } from '../registry'
+import type { BeastWord, MealWord, RideWord, SnackWord, TuneWord, WearWord } from '../thing/parts'
 import type { KidsActivity, KidsCourse, KidsWord } from '@/components/kids/contracts'
 
 export type CountTo = 1 | 2 | 3 | 4 | 5
@@ -35,6 +38,7 @@ export type WordScene =
   | { scene: 'count'; word: string; count: CountTo }
   | { scene: 'more' | 'give' | 'in'; word: string }
   | { scene: 'item'; word: string }
+  | { scene: 'slot'; word: string; template: SlotTemplate; picture: PictureRef; spec?: MeaningEntry['spec'] }
   | { scene: 'build'; word: string; units: string[] }
   | { scene: 'swap'; word: string; units: string[]; from: { word: string; units: string[] } }
 /** audio = 그 코스가 이미 쓰는 녹음. 없는 소리를 만들지 않는다 */
@@ -43,48 +47,22 @@ export type ScenePlan = ReadonlyMap<number, PlannedScene>
 
 /** 낱말 그림이 있어야 하는 것은 art 표로 거른다 */
 type Art = Readonly<Record<string, string>>
-const WEATHER = new Set(['sun', 'moon', 'star', 'hot', 'cold', 'rain', 'snow', 'wind'])
-const ANIMALS = new Set(['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'])
-/** 핍의 몸으로 보여 주므로 낱말 그림이 없어도 된다. ear 만 쥐 그림이 있어야 한다 */
-const BODY = new Set(['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'])
-/** 흰 물건을 그 색으로 칠한다. white 는 칠해도 달라지지 않아 없다 */
-const COLORS = new Set(['red', 'blue', 'green', 'yellow', 'orange', 'pink', 'brown', 'black'])
-/** 앱의 가족 그림(핍과 같은 아홀로틀 가족)이 다 있어야 선다. 사람은 나오지 않는다 */
-const KIN = new Set(['mom', 'dad', 'baby', 'brother', 'sister', 'family'])
-const NO_PICTURE = new Set(['rain', 'snow', 'wind'])
-/** 저울에 다 올라가지 않는 수는 다섯 칸 두 줄 달걀판이 센다 */
-const BIG_COUNTS = new Set(['six', 'seven', 'eight', 'nine', 'ten'])
-const COUNTS: Readonly<Record<string, CountTo>> = { one: 1, two: 2, three: 3, four: 4, five: 5 }
-/** 기계에서 나와도 어색하지 않은 물건. 살아 있는 것 · 사람 · 몸 · 색은 넣지 않는다 */
-const ITEMS = new Set(['book', 'cup', 'hat', 'bag', 'box', 'shoe', 'car'])
 
-/** 낱말의 뜻을 보여 주는 장면. 없으면 null */
-export function meaningScene(raw: string, art: Art): WordScene | null {
-  const word = raw.toLowerCase()
-  if (WEATHER.has(word)) return NO_PICTURE.has(word) || art[word] ? { scene: 'weather', word: word as 'sun' } : null
-  if (ANIMALS.has(word)) return art[word] ? { scene: 'animal', word: word as 'cat' } : null
-  if (BODY.has(word)) return word !== 'ear' || art.mouse ? { scene: 'body', word: word as 'head' } : null
-  if (COLORS.has(word)) return { scene: 'color', word: word as 'red' }
-  if (word === 'happy' || word === 'sad') return { scene: 'feel', word }
-  if (word === 'big' || word === 'small') return { scene: 'size', word }
-  if (word === 'egg' || word === 'milk' || word === 'water' || word === 'rice') return { scene: 'food', word }
-  if (word === 'bed' || word === 'tree' || word === 'sleep') return { scene: 'home', word }
-  if (word === 'run' || word === 'sit' || word === 'eat') return { scene: 'do', word }
-  if (KIN.has(word)) return ['mom', 'dad', 'baby', 'brother', ...(word === 'sister' ? ['sister'] : [])].every(k => art[k]) ? { scene: 'family', word: word as 'mom' } : null
-  if (word === 'up' || word === 'down') return { scene: 'crane', word }
-  if (word === 'bread' || word === 'cake') return art[word] ? { scene: 'oven', word } : null
-  if (COUNTS[word]) return art.cup ? { scene: 'count', word, count: COUNTS[word] } : null
-  if (word === 'door') return { scene: 'door', word }
-  if (isRide(word)) return { scene: 'ride', word }
-  if (isSnack(word)) return { scene: 'snack', word }
-  if (isBeast(word)) return { scene: 'beast', word }
-  if (isMeal(word)) return { scene: 'meal', word }
-  if (isTune(word)) return { scene: 'tune', word }
-  if (isWear(word)) return { scene: 'wear', word }
-  if (BIG_COUNTS.has(word)) return { scene: 'number', word: word as 'six' }
-  if (word === 'more' || word === 'in') return art.bread ? { scene: word, word } : null
-  if (word === 'give') return art.bread && art.cat ? { scene: 'give', word } : null
-  return ITEMS.has(word) && art[word] ? { scene: 'item', word } : null
+/** 끼우는 틀에 넣을 그림. 'word' 는 그 수업이 그 낱말에 쓰는 그림이고, 섬 3 의 묶음에는 빈 칸이 있어 검토를 통과한 한 장짜리만 쓴다 */
+function slotPicture(entry: MeaningEntry, used?: KidsWord): PictureRef | null {
+  if (entry.picture !== 'word') return entry.picture ? { src: entry.picture } : null
+  if (!used?.picture) return null
+  if (!used.picture.src.includes('/phonics-island/')) return used.picture
+  const { picture, pictureCue, comparisonPicture } = reviewedPhonicsWordPicture(used)
+  return picture && picture !== used.picture && !pictureCue && !comparisonPicture && picture.columns === 1 && picture.rows === 1 ? { src: picture.src } : null
+}
+/** 낱말의 뜻을 보여 주는 장면. 어느 낱말에 무엇이 있는지는 등록표(motion/registry.json)만 안다. 없으면 null */
+export function meaningScene(raw: string, art: Art, used?: KidsWord): WordScene | null {
+  const word = raw.toLowerCase(), entry = meaningEntry(word)
+  if (!entry || entry.needs?.some(w => !art[w])) return null
+  if (entry.scene !== 'slot') return { scene: entry.scene, word, ...(entry.count ? { count: entry.count } : {}) } as WordScene
+  const picture = slotPicture(entry, used)
+  return picture && entry.template ? { scene: 'slot', word, template: entry.template, picture, ...(entry.spec ? { spec: entry.spec } : {}) } : null
 }
 
 const PAIRS = ['sh', 'ch', 'th', 'ck', 'ng', 'ss', 'll', 'ff', 'zz']
@@ -129,7 +107,7 @@ export function sceneOptions(a: KidsActivity, art: Art): PlannedScene[] {
     const word = w.word.toLowerCase(), units = SPELLING.has(a.kind) ? spellUnits(word) : null
     if (!w.audio) return []
     if (units && art[word]) return [{ scene: 'build' as const, word, units, audio: w.audio }]
-    const m = meaningScene(word, art)
+    const m = meaningScene(word, art, w)
     return m ? [{ ...m, audio: w.audio }] : []
   })
 }
@@ -143,10 +121,10 @@ export function planScenes(course: Pick<KidsCourse, 'activities' | 'dayInUnit'>,
   // 새 후보를 기존 순환에 섞으면 이미 유일한 날에 서던 말(sun 등)이 밀린다.
   // 먼저 기존 계획을 그대로 잡고 그 뒤 남는 자리를 채운다.
   const options: Option[] = course.activities.slice(0, -1).flatMap((a, index) => sceneOptions(a, art).map(plan => ({
-    index, plan, rank: plan.scene === 'meal' ? 3 : course.dayInUnit === 1 && LATE.has(plan.word) ? 0 : plan.scene === 'item' ? 2 : 1,
+    index, plan, rank: course.dayInUnit === 1 && LATE.has(plan.word) ? 0 : plan.scene === 'build' || plan.scene === 'swap' ? 1 : meaningEntry(plan.word)?.rank ?? 1,
   })))
   const out = new Map<number, PlannedScene>()
-  for (const rank of [0, 1, 2, 3]) {
+  for (const rank of [0, 1, 2, 3, 4]) {
     const seen = [...new Set(options.filter(o => o.rank === rank).map(o => o.plan.word))]
     // 같은 유닛의 다섯 날에 같은 낱말만 되풀이되지 않게 날마다 두 칸씩 밀어 고른다.
     // 둘째 날부터는 낱말을 가나다(알파벳) 차례로 세워 민다 — 날마다 활동 차례가 달라 나온 차례로 밀면 어제와 똑같은 짝이 다시 나왔다(29차 150일 걷기: 23일).

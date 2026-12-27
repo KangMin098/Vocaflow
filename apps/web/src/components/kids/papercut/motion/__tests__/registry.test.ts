@@ -1,0 +1,27 @@
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { gamesFor, meaningEntry, MOTIONS, motionsOf } from '../registry'
+
+const here = join(process.cwd(), 'src/components/kids/papercut/motion')
+describe('움직임 등록표', () => {
+  it('id 와 낱말은 하나씩이고 길이가 있다(놀이만 없다)', () => {
+    expect(new Set(MOTIONS.map(e => e.id)).size).toBe(MOTIONS.length)
+    const words = motionsOf('meaning').map(e => e.word); expect(new Set(words).size).toBe(words.length)
+    for (const e of MOTIONS) if (e.kind === 'game') expect(e.ms, e.id).toBeNull(); else expect(e.ms, e.id).toBeGreaterThan(0)
+  })
+  it('부품 파일이 있고, 그 파일이 그 이름을 내놓고, 읽는 표에도 있다', () => {
+    const reader = readFileSync(join(here, 'registry.ts'), 'utf8')
+    for (const part of new Set(MOTIONS.map(e => e.part))) {
+      const [file, name] = part.split('#'), path = join(here, `${file}.tsx`)
+      expect(existsSync(path), part).toBe(true); expect(readFileSync(path, 'utf8'), part).toMatch(new RegExp(`export (function|const) ${name}\\b`)); expect(reader).toContain(`import('./${file}')`)
+    }
+  })
+  it('끼우는 낱말에는 틀과 그림이 있고, 탈것 · 동물 · 입는 것에는 몸짓이 있다', () => {
+    for (const e of motionsOf('meaning').filter(x => x.scene === 'slot')) { expect(e.template, e.id).toBeTruthy(); expect(e.picture === 'word' || /^\/kids\/.+\.webp$/.test(e.picture ?? ''), e.id).toBe(true); if (['ride', 'beast', 'wear'].includes(e.template!)) expect(e.spec, e.id).toBeTruthy() }
+    expect(meaningEntry('House')?.template).toBe('place'); expect(meaningEntry('queen')).toBeNull()
+  })
+  it('유닛에서 고를 수 있는 놀이', () => {
+    expect(gamesFor('i2-l07-u1').map(g => g.offer)).toEqual(['Stamp']); expect(gamesFor('i3-l12-u4').map(g => g.offer)).toEqual(['Mill']); expect(gamesFor('i4-l16-u3').map(g => g.offer)).toEqual(['Room']); expect(gamesFor('colors').map(g => g.offer)).toEqual(['Bridge', 'Harbor']); expect(gamesFor('i6-l26-u1')).toEqual([])
+  })
+})

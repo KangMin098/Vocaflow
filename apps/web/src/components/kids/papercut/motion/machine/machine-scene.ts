@@ -10,6 +10,7 @@ import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { chain, trainAngles, travel, type Placed } from './gears'
+import { pictureTexture, type PictureRef } from '../picture'
 import sequences from './machine-sequences.json'
 import { makeMachineKit } from './parts'
 
@@ -40,9 +41,9 @@ export function artFoot(t: Texture): number {
   return 1
 }
 
-export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: { name: MachineName; assets: MachineAssets; item?: string; word?: CraneWord }): Promise<ShellHandle> {
+export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: { name: MachineName; assets: MachineAssets; /** 한 장짜리 그림 주소, 또는 묶음의 한 칸 */ item?: string | PictureRef; word?: CraneWord }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [input.item] : [])]
+  const A = input.assets, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [typeof input.item === 'string' ? input.item : input.item.src] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const tw = new Tweens(reduced), rnd = seeded(41), kit = makeMachineKit(PIXI, tex(A.atlas)), isItem = input.name === 'item'
@@ -86,7 +87,7 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
     }
     for (const r of rollers) r.rotation = slide / R
   }
-  const itemPic = input.item && isItem ? new PIXI.Sprite(tex(input.item)) : null, itemUnit = itemPic ? 118 / Math.max(itemPic.texture.width, itemPic.texture.height) : 1
+  const itemPic = input.item && isItem ? new PIXI.Sprite(typeof input.item === 'string' ? tex(input.item) : pictureTexture(PIXI, tex(input.item.src), input.item)) : null, itemUnit = itemPic ? 118 / Math.max(itemPic.texture.width, itemPic.texture.height) : 1
   const itemGlow = new PIXI.Sprite(kit.tex.glow)
   if (isItem) {
     for (const x of [BELT.from + 70, BELT.to - 40]) { shadow(back, x, BENCH + 2, 26); put(back, kit.sprite('leg', 0.5, 1), x, BENCH) }
