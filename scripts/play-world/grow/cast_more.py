@@ -15,6 +15,8 @@ PAL = {
 GROUP = {'rok': 2, 'kol': 2, 'jot': 2, 'lum': 3, 'vox': 3, 'wim': 3}
 MOUTH_DY = {'vox': 26, 'rok': 20}
 INK = (46, 36, 38); J = ((632, 600), (608, 720), (640, 840))
+# 셋째 무리만 눈동자가 따로 논다: 왼쪽 · 오른쪽 · 위 · 아래 보기, 크게 뜨기(눈동자가 작아짐), 웃는 아래 눈꺼풀. (옆, 위아래, 눈동자 크기, 아래 눈꺼풀)
+GAZE = {'left': (-17, 1), 'right': (17, 1), 'up': (0, -15), 'down': (0, 13), 'wide': (0, 0, .74), 'soft': (0, -3, 1., 6)}
 def ell(cx, cy, rx, ry, r=0, n=40): t = np.linspace(0, 2 * np.pi, n, endpoint=False); x, y = rx * np.cos(t), ry * np.sin(t); return np.c_[cx + x * math.cos(r) - y * math.sin(r), cy + x * math.sin(r) + y * math.cos(r)]
 def star(cx, cy, r, k=.38, n=4, a0=0.): return [(cx + (r if i % 2 == 0 else r * k) * math.sin(a0 + i * np.pi / n), cy - (r if i % 2 == 0 else r * k) * math.cos(a0 + i * np.pi / n)) for i in range(2 * n)]
 def P(p, pts, *a, **k): p.lay(p.poly(smooth(pts)), *a, **k)
@@ -30,7 +32,7 @@ class Set:
     def eyes(s, iris, iris2, almond=False, big=1., lid=None, ring=None, sleepy=False):
         """눈 네 가지. 자리와 사이는 열둘 모두 같다"""
         lid = lid or s.c['SKIN2']
-        def one(kind):
+        def one(kind, gx=0, gy=0, iz=1., low=0):
             E = Part(740, 610, 1192, 840)
             for x, d in ((878, -1), (1054, 1)):
                 if ring: O(E, x, 738, 74, 70, ring[0], 9, .28); O(E, x, 738, 58, 54, ring[1], 8, .1)
@@ -38,13 +40,18 @@ class Set:
                 if kind == 'happy': E.lay(E.line(smooth([(x - 38, 752), (x, 712), (x + 38, 752)], 10, False), 14), INK, 3, 0); continue
                 if almond: k = [(x - d * 46, 744), (x - d * 20, 704), (x + d * 16, 694), (x + d * 54, 718), (x + d * 34, 764), (x - d * 6, 780), (x - d * 34, 768)]
                 else: k = [(x + a * big, 738 + b * big) for a, b in ((-42, 0), (-30, -42), (0, -54), (30, -42), (42, 0), (28, 40), (0, 50), (-28, 40))]
-                lim = E.poly(smooth(k)); E.lay(lim, (252, 246, 236), 7, .3, (1, 4), 4); O(E, x + 3, 742, 31 * big, 38 * big, iris, 7, 0, only=lim); O(E, x + 3, 754, 23 * big, 22 * big, iris2, 9, 0, only=lim); O(E, x + 3, 742, 16 * big, 25 * big, (26, 22, 28), 3, 0, only=lim); O(E, x + 15 * big, 722, 11 * big, 12 * big, (255, 254, 250), 2, 0); O(E, x - 9, 760, 5, 5, (240, 248, 240), 2, 0)
+                lim = E.poly(smooth(k)); E.lay(lim, (252, 246, 236), 7, .3, (1, 4), 4); b_ = big * iz; X, Y = x + 3 + gx, 742 + gy; O(E, X, Y, 31 * b_, 38 * b_, iris, 7, 0, only=lim); O(E, X, Y + 12 * iz, 23 * b_, 22 * b_, iris2, 9, 0, only=lim); O(E, X, Y, 16 * b_, 25 * b_, (26, 22, 28), 3, 0, only=lim); O(E, X + 12 * b_, Y - 20 * iz, 11 * big, 12 * big, (255, 254, 250), 2, 0, only=lim); O(E, X - 12, Y + 18, 5, 5, (240, 248, 240), 2, 0, only=lim)
+                if low: P(E, [(x - 60 * big, 792), (x - 40 * big, 764), (x, 756 - low), (x + 40 * big, 764), (x + 60 * big, 792), (x, 806)], ring[1] if ring else s.c['SKIN'], 7, .22)
                 if almond: L(E, [(x - d * 50, 742), (x - d * 20, 702), (x + d * 18, 690), (x + d * 66, 708)], 11, INK, 4)
                 if kind == 'half' or sleepy: y = 0 if kind == 'half' else -14; P(E, [(x - 54 * big, 734 + y), (x - 36 * big, 684 + y), (x, 668 + y), (x + 36 * big, 684 + y), (x + 54 * big, 734 + y), (x, 726 + y)], lid, 7, .3)
             return E
         s.put('eyes-open', one('open')); s.put('eyes-closed', one('closed')); s.add('eyes-happy', one('happy'), 'head', (966, 1024), 1); s.add('eyes-half', one('half'), 'head', (966, 1024), 1)
+        if GROUP[s.who] == 3: [s.add(f'eyes-{n_}', one('open', *v), 'head', (966, 1024), 1) for n_, v in GAZE.items()]
     def brow(s, c, w=17, y=0): b = Part(790, 590, 960, 700); b.lay(b.line(smooth([(834, 662 + y), (872, 640 + y), (916, 650 + y)], 10, False), w), c, 6, .2, (1, 3), 3); s.both('brow', b, 'head', (876, 650), 3)
     def done(s): return s.out, s.ex
+def small(p, k, j, kx=None):
+    """다 그린 조각을 매달린 자리 j 를 그대로 두고 줄인다. 셋째 무리의 옷자락 · 날개 · 막대는 몸을 가리지 않게 짧다(12-28)"""
+    import cv2; kx = kx or k; x0, y0 = round(j[0] + (p.x0 - j[0]) * kx), round(j[1] + (p.y0 - j[1]) * k); q = Part(x0, y0, x0 + max(1, round(p.w * kx)), y0 + max(1, round(p.h * k))); q.o = cv2.resize(p.o, (q.w, q.h), interpolation=cv2.INTER_AREA); return q
 def shift(p, dx): p.x0 += dx; return p
 def head(S, face, neck=112): H = Part(480, 420, 1452, 1130); H.lay(H.tube((966, 940), (966, 992), neck, neck + 8), S, 10, 0); P(H, face, S, 18, .26); return H
 ROUND = [(598, 726), (628, 580), (766, 502), (966, 488), (1166, 502), (1304, 580), (1334, 726), (1278, 874), (1124, 968), (966, 1004), (808, 968), (654, 874)]
@@ -183,7 +190,7 @@ def lum_extras(s, S):
     p = Part(330, ny - 190, 960, h + 90); W = [(930, ny + 30), (780, ny - 60), (560, ny - 160), (390, ny - 130), (366, ny + 20), (450, ny + 200), (620, ny + 330), (820, ny + 330), (930, ny + 220)]; P(p, W, R, 22, 0); lim = p.poly(smooth(W)) # 윗날개
     L(p, [(900, ny + 60), (640, ny - 40), (400, ny - 60)], 8, R2, 3, 0, only=lim); L(p, [(900, ny + 120), (660, ny + 120), (450, ny + 120)], 8, R2, 3, 0, only=lim); L(p, [(410, ny - 124), (396, ny + 20), (470, ny + 190), (620, ny + 306), (800, ny + 312)], 30, Cc, 9, .2, only=lim); L(p, [(452, ny - 120), (444, ny + 16), (510, ny + 170), (640, ny + 268)], 10, T, 4, .1, only=lim)
     O(p, 610, ny + 40, 88, 80, Cc, 14, .25); O(p, 610, ny + 40, 62, 56, T, 12, .2); O(p, 610, ny + 40, 30, 28, (240, 206, 120), 9, .2); O(p, 596, ny + 26, 9, 8, (255, 250, 230), 3, 0); s.both('wing-up', p, 'body', (900, ny + 90), -12, .22)
-    p = Part(480, ny + 130, 960, h + 480); W = [(930, ny + 200), (780, ny + 230), (600, ny + 320), (530, h + 60), (590, h + 260), (700, h + 420), (760, h + 300), (850, h + 200), (920, h + 40)]; P(p, W, R2, 20, 0); lim = p.poly(smooth(W)); L(p, [(600, ny + 330), (556, h + 60), (612, h + 250), (700, h + 390)], 28, Cc, 9, .2, only=lim); O(p, 700, h + 60, 60, 66, Cc, 12, .25); O(p, 700, h + 60, 38, 42, R, 10, .2); O(p, 700, h + 60, 16, 18, INK, 5, 0); L(p, [(900, ny + 260), (780, h - 40), (690, h + 180)], 7, R, 3, 0, only=lim); s.both('wing-low', p, 'body', (900, ny + 260), -12.5, .34)
+    p = Part(480, ny + 130, 960, h + 480); W = [(930, ny + 200), (780, ny + 230), (600, ny + 320), (530, h + 60), (590, h + 260), (700, h + 420), (760, h + 300), (850, h + 200), (920, h + 40)]; P(p, W, R2, 20, 0); lim = p.poly(smooth(W)); L(p, [(600, ny + 330), (556, h + 60), (612, h + 250), (700, h + 390)], 28, Cc, 9, .2, only=lim); O(p, 700, h + 60, 60, 66, Cc, 12, .25); O(p, 700, h + 60, 38, 42, R, 10, .2); O(p, 700, h + 60, 16, 18, INK, 5, 0); L(p, [(900, ny + 260), (780, h - 40), (690, h + 180)], 7, R, 3, 0, only=lim); s.both('wing-low', small(p, .66, (900, ny + 260), .86), 'body', (900, ny + 260), -12.5, .34)
     p = Part(700, ny - 90, 1230, ny + 200) # 보송한 목도리
     for r, (n, y, w, sp) in enumerate(((8, ny + 96, 92, 196), (7, ny + 46, 96, 178), (6, ny - 4, 92, 144))):
         for i in range(n): u = (i - (n - 1) / 2) / ((n - 1) / 2); x = C + u * sp; yy = y + 26 * (1 - u * u); P(p, [(x - w * .5, yy - 34), (x, yy - 46), (x + w * .5, yy - 34), (x + w * .4, yy + 30), (x + u * 12, yy + 62), (x - w * .4, yy + 30)], (250, 238, 212) if (i + r) % 2 else (234, 212, 172), 13, .3, (1, 6), 7)
@@ -218,7 +225,7 @@ def vox_clothes(b, S):
     L(b, [(C - 146, top + 28), (C, top + 68), (C + 146, top + 28)], 20, G, 7, .35); O(b, C, top + 86, 38, 38, G, 11, .5); b.lay(b.poly(star(C, top + 86, 25, .45, 4)), C_, 6, .2)
     L(b, [(C - 186, h - 62), (C, h - 44), (C + 186, h - 62)], 66, (150, 92, 56), 13, .5); b.stitch(smooth([(C - 180, h - 84), (C, h - 66), (C + 180, h - 84)], 14, False), (246, 214, 150), 4); b.lay(b.poly(smooth([(C - 44, h - 84), (C + 44, h - 84), (C + 40, h - 10), (C, h + 10), (C - 40, h - 10)], 6)), G, 12, .5); O(b, C, h - 44, 18, 20, (60, 124, 134), 8, .2)
 def vox_extras(s, S):
-    C, ny, h = 963, S['neck'], S['hip']; R, R2, G, C_ = (176, 62, 48), (140, 44, 40), (232, 178, 92), (214, 122, 62); end = h + (1800 - h) * .4
+    C, ny, h = 963, S['neck'], S['hip']; R, R2, G, C_ = (176, 62, 48), (140, 44, 40), (232, 178, 92), (214, 122, 62); end = h + (1800 - h) * .17
     p = Part(560, ny - 30, 1366, end + 90); W = [(C - 140, ny), (C - 240, ny + 190), (C - 300, h + 20), (C - 330, end - 20), (C - 240, end - 50), (C - 170, end + 50), (C - 70, end - 20), (C + 20, end + 66), (C + 100, end - 24), (C + 200, end + 40), (C + 260, end - 60), (C + 336, end - 10), (C + 300, h + 20), (C + 240, ny + 190), (C + 140, ny)]; P(p, W, R, 20, 0); lim = p.poly(smooth(W)); [L(p, [(C + u * 150, ny + 40), (C + u * 280, h), (C + u * 360, end)], 24, R2, 11, .08, only=lim) for u in (-.82, -.4, .4, .82)]; O(p, C, h + 40, 110, 110, G, 12, .1, only=lim); O(p, C, h + 40, 84, 84, R, 10, .1); p.lay(p.poly(star(C, h + 40, 70, .42, 8)), G, 8, .2); s.add('cloak', p, 'body', (C, ny + 10), -12, .4)
     p = Part(360, ny - 210, 940, h + 60); W = [(920, ny + 80), (820, ny - 60), (640, ny - 180), (420, ny - 170), (470, ny - 40), (400, ny + 60), (520, ny + 110), (490, ny + 230), (640, ny + 220), (680, ny + 330), (800, ny + 270), (920, ny + 220)]; p.lay(p.poly(W), (150, 92, 74), 16, 0); lim = p.poly(W); [p.lay(p.tube((910, ny + 110), q, 30, 13), s.c['SKIN2'], 9, .2) for q in ((430, ny - 166), (412, ny + 56), (500, ny + 224), (684, ny + 322))]; p.lay(p.tube((914, ny + 100), (640, ny - 176), 34, 22), s.c['SKIN'], 10, .2); s.both('wing', p, 'body', (900, ny + 110), -12.6, .3)
     p = Part(680, ny - 70, 960, ny + 250) # 어깨 갑옷
@@ -259,9 +266,9 @@ def wim_clothes(b, S):
     L(b, [(C - 186, h - 62), (C, h - 44), (C + 186, h - 62)], 60, N, 13, .5); L(b, [(C - 184, h - 62), (C, h - 44), (C + 184, h - 62)], 8, (240, 196, 90), 4, .1); b.lay(b.poly(star(C, h - 46, 46, .5, 5)), (240, 196, 90), 11, .5)
 def wim_extras(s, S):
     C, ny, h = 963, S['neck'], S['hip']; X, T, N, G, W = (204, 84, 66), (62, 140, 140), (66, 76, 128), (240, 196, 90), (250, 238, 214)
-    p = Part(560, ny + 40, 966, h + 330); Q = [(940, ny + 80), (800, ny + 120), (720, h - 40), (640, h + 160), (600, h + 290), (720, h + 230), (800, h + 300), (880, h + 200), (950, h + 230)]; P(p, Q, N, 20, 0); lim = p.poly(smooth(Q)); L(p, [(640, h + 170), (612, h + 276), (720, h + 214), (800, h + 280), (880, h + 182), (950, h + 212)], 16, G, 6, .2, only=lim); L(p, [(860, ny + 160), (780, h), (720, h + 200)], 24, (88, 98, 156), 10, .05, only=lim); s.both('coat', p, 'body', (900, ny + 140), -11, .45) # 긴 옷자락
-    p = Part(330, ny - 330, 900, ny + 470); p.lay(p.tube((850, ny + 400), (560, ny - 110), 19, 15), (150, 104, 62), 6, 0); p.lay(p.poly(star(530, ny - 160, 160, .66, 10)), (238, 150, 70), 12, .15); O(p, 530, ny - 160, 98, 98, (250, 206, 92), 16, .3); [p.lay(p.line(smooth([(x - 15, ny - 164), (x, ny - 154), (x + 15, ny - 164)], 8, False), 8), INK, 2, 0) for x in (494, 566)]; p.lay(p.line(smooth([(504, ny - 126), (530, ny - 110), (556, ny - 126)], 8, False), 8), INK, 2, 0); [O(p, x, ny - 134, 15, 11, (240, 140, 90), 4, 0) for x in (470, 590)]; s.add('sun', p, 'body', (850, ny + 330), -12, .3)
-    p = Part(1030, ny - 330, 1600, ny + 470); p.lay(p.tube((1080, ny + 400), (1380, ny - 80), 19, 15), (150, 104, 62), 6, 0); m = p.poly(ell(1400, ny - 140, 136, 136)) * (1 - p.poly(ell(1464, ny - 176, 112, 112))); p.lay(m, (226, 230, 240), 15, .15); p.lay(p.poly(star(1484, ny - 170, 46, .45, 5)), G, 9, .2); p.lay(p.line(smooth([(1312, ny - 116), (1328, ny - 106), (1346, ny - 114)], 8, False), 7), INK, 2, 0); s.add('moon', p, 'body', (1080, ny + 330), -12, .3)
+    p = Part(560, ny + 40, 966, h + 330); Q = [(940, ny + 80), (800, ny + 120), (720, h - 40), (640, h + 160), (600, h + 290), (720, h + 230), (800, h + 300), (880, h + 200), (950, h + 230)]; P(p, Q, N, 20, 0); lim = p.poly(smooth(Q)); L(p, [(640, h + 170), (612, h + 276), (720, h + 214), (800, h + 280), (880, h + 182), (950, h + 212)], 16, G, 6, .2, only=lim); L(p, [(860, ny + 160), (780, h), (720, h + 200)], 24, (88, 98, 156), 10, .05, only=lim); s.both('coat', small(p, .74, (900, ny + 140), 1.), 'body', (900, ny + 140), -11, .45) # 긴 옷자락
+    p = Part(330, ny - 330, 900, ny + 470); p.lay(p.tube((850, ny + 400), (560, ny - 110), 19, 15), (150, 104, 62), 6, 0); p.lay(p.poly(star(530, ny - 160, 160, .66, 10)), (238, 150, 70), 12, .15); O(p, 530, ny - 160, 98, 98, (250, 206, 92), 16, .3); [p.lay(p.line(smooth([(x - 15, ny - 164), (x, ny - 154), (x + 15, ny - 164)], 8, False), 8), INK, 2, 0) for x in (494, 566)]; p.lay(p.line(smooth([(504, ny - 126), (530, ny - 110), (556, ny - 126)], 8, False), 8), INK, 2, 0); [O(p, x, ny - 134, 15, 11, (240, 140, 90), 4, 0) for x in (470, 590)]; s.add('sun', small(p, .74, (850, ny + 330)), 'body', (850, ny + 330), -12, .3)
+    p = Part(1030, ny - 330, 1600, ny + 470); p.lay(p.tube((1080, ny + 400), (1380, ny - 80), 19, 15), (150, 104, 62), 6, 0); m = p.poly(ell(1400, ny - 140, 136, 136)) * (1 - p.poly(ell(1464, ny - 176, 112, 112))); p.lay(m, (226, 230, 240), 15, .15); p.lay(p.poly(star(1484, ny - 170, 46, .45, 5)), G, 9, .2); p.lay(p.line(smooth([(1312, ny - 116), (1328, ny - 106), (1346, ny - 114)], 8, False), 7), INK, 2, 0); s.add('moon', small(p, .74, (1080, ny + 330)), 'body', (1080, ny + 330), -12, .3)
     pts = ((-206, 96, X), (-116, 150, T), (0, 176, G), (116, 150, X), (206, 96, T)); p = Part(690, ny - 70, 1236, ny + 240) # 방울 달린 광대 깃
     for x, y, c in pts: P(p, [(C + x * .34 - 50, ny - 16), (C + x * .34 + 50, ny - 16), (C + x * .8 + 40, ny + y * .56), (C + x, ny + y), (C + x * .8 - 40, ny + y * .56)], c, 14, .42, (2, 7), 8)
     L(p, [(C - 96, ny - 6), (C, ny + 28), (C + 96, ny - 6)], 34, W, 12, .4); s.add('collar', p, 'body', (C, ny), 6.8, .06)

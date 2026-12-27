@@ -96,7 +96,7 @@ function eatAct(ctx: SceneContext, d: Desk, cut: Cut, bits: Bits): Act {
       const ax = 966, ay = lerp(1240, 985, near); P.front('arm-upper-l', true); P.front('arm-upper-r', true); P.reach('l', ax - 92, ay + 60, -1); P.reach('r', ax + 92, ay + 60, 1)
       if (near > 0.55) P.mouth('mouthOpen'); else if (chew > 0 && chew < 1) P.mouth(d.still || Math.floor(t * 9) % 2 ? 'mouthChew' : 'mouthSmile'); if (joy > 0) P.mouth('mouthOpen')
       P.joint('head').rotation = 0.05 * joy * Math.sin(t * 8); P.view.y = GROUND - 30 * joy * Math.abs(Math.sin(t * 6)) * (d.still ? 0 : 1)
-      const k = 500 / 1608, x = X + (ax - 963) * k, y = P.view.y + (ay - 1760) * k; apples.forEach((a, i) => { a.visible = i === left; a.position.set(x, y); a.scale.set(0.52 / 1.7) })
+      const c = P.spot(ax, ay), x = X + c.x, y = P.view.y + c.y; apples.forEach((a, i) => { a.visible = i === left; a.position.set(x, y); a.scale.set(0.52 / 1.7) })
     },
     perform(move, n, instant) {
       if (move === 'pip.bite') {

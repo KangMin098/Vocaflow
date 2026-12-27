@@ -15,6 +15,7 @@ import { moveArt } from '../life/move-art'
 import type { SlotScene } from '../thing/ThingMoment'
 import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from '../thing/parts'
 import { useArrival } from './passage'
+import { benchUrl, groundUrl } from '../world/ground'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
 const P = '/kids/papercut'
@@ -73,6 +74,13 @@ const kinArt = (art: Art) => ({ mom: art.mom, dad: art.dad, baby: art.baby, brot
 export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => (course.unitId?.startsWith('i2-') ? { ...DESK, friend: { name: 'hedgehog' as const, atlas: `${P}/friends/hedgehog-atlas.webp` } } : DESK)
 /** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
 export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
+  const { code, images } = plainAssets(s, art)
+  // 뒤는 지금 걷는 섬의 것으로 바뀐다(world/ground). 데울 때도 같은 것을 데운다
+  if (s.scene === 'weather' && s.word === 'snow') return { code, images }
+  const room = s.scene !== 'color' && s.scene !== 'size'
+  return { code, images: images.map(u => benchUrl(groundUrl(groundUrl(room ? groundUrl(u, 'room') : u, 'sky'), 'field'))) }
+}
+function plainAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const pip = Object.values(PIP), pic = (...w: string[]) => w.flatMap(x => (art[x] ? [art[x]] : []))
   if (s.scene === 'slot') return { code: s.template === 'item' ? 'machine' : 'thing', images: [...SLOT_ART[s.template], s.picture.src] }
   if (s.scene === 'weather') return { code: 'weather', images: [WEATHER.atlas, WEATHER.sky, WEATHER.field, ...(s.word === 'snow' ? [WEATHER.snowField] : []), ...pip, ...(['rain', 'snow', 'wind'].includes(s.word) ? [] : pic(s.word))] }

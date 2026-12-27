@@ -5,6 +5,9 @@ import { BODY_RIG, makeBodyKit } from '../../../apps/web/src/components/kids/pap
 import { EASE } from '../../../apps/web/src/components/kids/papercut/motion/castle/tweens'
 import { pipRig, type PipRig } from '../../../apps/web/src/components/kids/papercut/motion/rig/pip-rig'
 import { ACTS } from '../../../apps/web/src/components/kids/papercut/motion/thing/puppet-scene'
+import { growthNow, leadNow, setGrowth } from '../../../apps/web/src/components/kids/papercut/motion/grow/growth'
+import { castSheet, groupOf } from '../../../apps/web/src/components/kids/papercut/motion/grow/cast'
+import { FILMS46, LEADS } from './films-isl4-6'
 import { FILMS, type Bg, type Item, type Pose, type Shot } from './films'
 
 const W = 1536, H = 1024, GROUND = 872, STEP = 1900, TAU = Math.PI * 2, COLS = 25, ROWS = 21
@@ -27,9 +30,12 @@ const canvasTexture = (w: number, h: number, draw: (g: CanvasRenderingContext2D)
 const softDot = (color: string, inner = 0) => canvasTexture(256, 256, g => { const q = g.createRadialGradient(128, 128, inner, 128, 128, 128); q.addColorStop(0, color); q.addColorStop(1, color.replace(/[\d.]+\)$/, '0)')); g.fillStyle = q; g.fillRect(0, 0, 256, 256) })
 
 export async function buildFilm(app: PIXI.Application, id: string, lines: Line[], base: string) {
-  const shots = FILMS[id], time = timeline(lines); if (shots.length !== lines.length) throw new Error(`${id}: 장면 ${shots.length} · 문장 ${lines.length}`)
+  const lead = LEADS[id]; if (lead) setGrowth({ islandsDone: +id[1] - 1, levelsDone: (+id[1] - 1) * 5, picks: { [groupOf(lead)]: lead } }); void growthNow
+  const shots = FILMS[id] ?? FILMS46[id], time = timeline(lines); if (shots.length !== lines.length) throw new Error(`${id}: 장면 ${shots.length} · 문장 ${lines.length}`)
   const meta = await (await fetch(`${base}/meta.json`)).json() as Record<string, { size: number[]; eyes?: number[][] }>, arts = [...new Set(shots.flatMap(s => s.items.map(i => i.art)))], tex: Record<string, PIXI.Texture> = {}
   await Promise.all([...arts, ...(shots.some(s => s.rain) ? ['drop1', 'drop2', 'drop3'] : []), 'sky-day', 'sky-night', 'room', 'hills-day', 'hills-night', 'sea'].map(async n => { tex[n] = await PIXI.Assets.load(`${base}/${n}.webp`) }))
+  const WORLD = '/kids/papercut/world', isles = [...new Set(shots.map(s => s.bg))].filter(b => /^(isle|night6|room\d)/.test(b)); for (const n of isles.flatMap(b => (b.startsWith('room') ? [b] : [`ground${b.slice(-1)}-sky`, `ground${b.slice(-1)}-field`]))) tex[n] = await PIXI.Assets.load(`${WORLD}/${n}.webp`)
+  if (lead) await PIXI.Assets.load(castSheet(lead))
   const bodySheet = await PIXI.Assets.load('/kids/papercut/body/body-atlas.webp')
   const world = new PIXI.Container(), sky = new PIXI.Container(), aloft = new PIXI.Container(), land = new PIXI.Container(), floor = new PIXI.Container(), cast = new PIXI.Container(), air = new PIXI.Container(); world.addChild(sky, aloft, land, floor, cast, air); world.pivot.set(W / 2, H / 2); world.position.set(W / 2, H / 2); app.stage.addChild(world)
   const glow = softDot('rgba(255,236,170,0.95)', 30), haze = softDot('rgba(255,255,255,0.9)'), dark = softDot('rgba(40,34,30,0.9)', 40)
@@ -49,6 +55,14 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
       else { const stars = Array.from({ length: 34 }, (_, i) => { const s = new PIXI.Sprite(glow); s.anchor.set(0.5); back.addChild(s); return { s, x: noise(i) * 2600, y: noise(i + 60) * 640, k: 0.035 + 0.05 * noise(i + 90) } }); tick = (t, cam) => stars.forEach((q, i) => { q.s.position.set((((q.x - cam * 0.13) % 2600) + 2600) % 2600 - 500, q.y); q.s.scale.set(q.k * (1 + 0.35 * Math.sin(t * 2.2 + i * 1.7))); q.s.alpha = 0.55 + 0.35 * Math.sin(t * 1.6 + i) }) }
       const far = tile(hills, day ? 640 : 690, 1.35, 0.42, hills.height * 1.35); far.s.tint = day ? 0xbfe6d6 : 0x8fa6c8; far.s.alpha = 0.92; put(back, far); const fill = new PIXI.Graphics().rect(-M, far.y + hills.height * 1.35 - 4, W + 2 * M, 500).fill(day ? 0x7fbf6a : 0x0c2f33); back.addChild(fill)
       put(fore, tile(hills, 1085 - hills.height * (day ? 2.1 : 2.3), day ? 2.1 : 2.3, 1, hills.height * (day ? 2.1 : 2.3) - 8)); fore.addChild(under(day ? 0x9ccb1b : 0x12401f))
+    } else if (/^(isle|night6)/.test(bg)) { // 섬 4~6: 장면들의 뒤와 같은 하늘 · 땅. 좌우를 뒤집어 이어 붙인다
+      const n = bg.slice(-1), k = 1.3, y0 = -50, mirror = (t: PIXI.Texture, a: number, b: number) => canvasTexture(t.width * 2, (b - a) * t.height, g => { const im = t.source.resource as CanvasImageSource, h = (b - a) * t.height; g.drawImage(im, 0, a * t.height, t.width, h, 0, 0, t.width, h); g.translate(t.width * 2, 0); g.scale(-1, 1); g.drawImage(im, 0, a * t.height, t.width, h, 0, 0, t.width, h) })
+      const S = mirror(tex[`ground${n}-sky`], 0, 0.8), G = mirror(tex[`ground${n}-field`], 0, 1), up = mirror(tex[`ground${n}-sky`], 0, 0.02), top = tile(up, y0 - 500, k, 0.22, 501); top.s.tileScale.set(k, 30); put(back, top); put(back, tile(S, y0, k, 0.22, 900 * 0.8 * k)); put(fore, tile(G, y0 + 380 * k, k, 1, 520 * k)); fore.addChild(under(n === '6' ? 0x4d8a52 : 0x74b030))
+      if (bg === 'night6') { for (const l of layers) l.s.tint = 0x7583c4; const stars = Array.from({ length: 34 }, (_, i) => { const s = new PIXI.Sprite(glow); s.anchor.set(0.5); back.addChild(s); return { s, x: noise(i) * 2600, y: noise(i + 60) * 560, k: 0.035 + 0.05 * noise(i + 90) } }), moon = new PIXI.Graphics().circle(0, 0, 74).fill(0xfff3d2).circle(-24, -18, 15).fill({ color: 0xd9c9a6, alpha: 0.7 }).circle(20, 16, 21).fill({ color: 0xd9c9a6, alpha: 0.6 }), shine = new PIXI.Sprite(glow); shine.anchor.set(0.5); shine.scale.set(3.4); shine.alpha = 0.45; back.addChild(shine, moon); tick = (t, cam) => { stars.forEach((q, i) => { q.s.position.set((((q.x - cam * 0.2) % 2600) + 2600) % 2600 - 500, q.y); q.s.scale.set(q.k * (1 + 0.35 * Math.sin(t * 2.2 + i * 1.7))) }); moon.position.set(1010, 190); shine.position.copyFrom(moon.position) } }
+      else { const clouds = [0, 1, 2, 3, 4].map(i => { const c = new PIXI.Container(); for (let j = 0; j < 5; j++) { const p = new PIXI.Sprite(haze); p.anchor.set(0.5); p.scale.set(0.9 + 0.7 * noise(i * 7 + j), 0.36 + 0.24 * noise(i * 9 + j)); p.position.set((j - 2) * 84, -26 * noise(i * 5 + j)); c.addChild(p) } c.alpha = 0.3; back.addChild(c); return c }); tick = (t, cam) => clouds.forEach((c, i) => { c.x = ((((i * 620 + 80 - cam * 0.26 + t * 9) % 3100) + 3100) % 3100) - 700; c.y = 110 + 190 * noise(i + 3) }) }
+    } else if (/^room\d/.test(bg)) {
+      const R = tex[bg], k = 1.32, cut = 560 / 900, y0 = 800 - 560 * k, flip = (a: number, b: number) => canvasTexture(R.width * 2, (b - a) * R.height, g => { const im = R.source.resource as CanvasImageSource, h = (b - a) * R.height; g.drawImage(im, 0, a * R.height, R.width, h, 0, 0, R.width, h); g.translate(R.width * 2, 0); g.scale(-1, 1); g.drawImage(im, 0, a * R.height, R.width, h, 0, 0, R.width, h) })
+      const up = tile(flip(0, 0.02), y0 - 500, k, 1, 501); up.s.tileScale.set(k, 30); put(back, up); put(back, tile(flip(0, cut), y0, k, 1, 560 * k)); put(fore, tile(flip(cut, 1), 799, k, 1, 340 * k)); fore.addChild(under(bg === 'room3' ? 0xb98a6c : 0xd0a26c))
     } else if (bg === 'room') {
       const wall = tex.room, cut = 0.659, up = tile(over(wall), -500, 1, 0, 501); up.s.tileScale.set(1, 26); put(back, up); put(back, tile(part(wall, 0, cut), 0, 1, 0.5, cut * wall.height))
       const beam = new PIXI.Sprite(canvasTexture(900, 700, g => { g.filter = 'blur(26px)'; g.fillStyle = 'rgba(255,250,222,.9)'; for (const x of [150, 380]) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x + 190, 60); g.lineTo(x + 330, 640); g.lineTo(x + 140, 640); g.fill() } })); beam.blendMode = 'add'; beam.alpha = 0.22; back.addChild(beam); tick = (t, cam) => { beam.x = ((((560 - cam * 0.5) % 2300) + 2300) % 2300) - 500; beam.alpha = 0.2 + 0.03 * Math.sin(t * 0.7) }
@@ -80,7 +94,7 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
     const from = item.word != null ? wordAt(i, item.word) - 0.2 : i === 0 ? 0.3 : time[i].start + (item.kind !== 'sky' ? 0.24 : shots[i - 1].bg !== s.bg ? 0.36 : 0.12), a: Actor = { item, i, born: from, dies: Infinity, dos: [one], x: at[i] + x, y: item.y ?? (item.kind === 'sky' ? 420 : GROUND + 14), h, w, mesh, rest, shadow, dot, lids, land: from + (item.from === 'pop' ? 0.34 : item.from === 'left' || item.from === 'right' ? 0.75 : item.kind === 'sky' || item.from === 'below' ? 0.55 : 0.44) }
     if (s.swap) { const b = actors[actors.length - 1], q = wordAt(i, 3) - 0.1; b.swapOut = q; a.swapIn = q; a.born = q - 0.22 }
     if (item.glow) { a.halo = new PIXI.Sprite(glow); a.halo.anchor.set(0.5); a.halo.blendMode = 'add'; (item.kind === 'sky' ? aloft : cast).addChild(a.halo) }
-    const home = item.kind === 'sky' || item.front ? aloft : cast; if (item.kind !== 'sky' && !item.front) floor.addChild(shadow, dot); home.addChild(mesh, ...lids.map(l => l.g)); actors.push(a)
+    const home = (item.kind === 'sky' && !item.over) || item.front ? aloft : cast; if (item.kind !== 'sky' && !item.front) floor.addChild(shadow, dot); home.addChild(mesh, ...lids.map(l => l.g)); actors.push(a)
   }))
   // 이어지는 장면에 다시 나오지 않으면 물러난다(keep 이 남긴 만큼은 있는다)
   for (const a of actors) { const lastDo = a.dos[a.dos.length - 1].shot, next = Math.max(lastDo, a.i + (a.item.keep ?? 0)) + 1; if (shots[next]?.stay && a.swapOut == null) a.dies = time[next].start - 0.05 }
@@ -138,7 +152,7 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
     let x = p.at + (s.pipX ?? W / 2), y = GROUND, r = 0; const e = EASE.back(clamp((t - T.start - 0.25) / 0.55)), soft = ramp(t, T.start + 0.2, T.start + 0.8), hit = (n: number) => t - wordAt(i, n), last = t - wordAt(i)
     // 숨 · 아가미 · 꼬리는 늘 살아 있다
     J('body').scale.set(1 + 0.006 * Math.sin(t * 2.4), 1 + 0.011 * Math.sin(t * 2.4 + 1)); J('tail').rotation = 0.1 * Math.sin(t * 1.9); for (const [k, n] of ['1', '2', '3'].entries()) { J(`gill-l${n}`).rotation = 0.06 * Math.sin(t * 2.6 + k * 0.7); J(`gill-r${n}`).rotation = -0.06 * Math.sin(t * 2.6 + k * 0.7 + 0.4) } J('head').rotation = 0.025 * Math.sin(t * 1.4); for (const q of ['l', 'r']) { J(`arm-upper-${q}`).scale.y = 1 }
-    /** 뻗는 팔은 뻗는 만큼 늘어난다 */ const long = (q: 'l' | 'r', k: number) => { J(`arm-upper-${q}`).scale.y = k }
+    /** 뻗는 팔은 뻗는 만큼 늘어난다 */ const long = (q: 'l' | 'r', k: number) => { J(`arm-upper-${q}`).scale.y = lead ? 1 : k }
     let look = [0, 0], open = t >= T.speech && t < T.end - 0.45 && Math.sin((t - T.speech) * 15) > -0.15, hop = 0; const wave = Math.sin(t * 9)
     const first = p.shots[0] === i && i > 0 ? 0 : 0; void first
     if (pose === 'wave') { R.front('arm-upper-r', true); R.openHand('r', e > 0.4); R.reach('r', lerp(1214, 1600 + 50 * wave, e), lerp(1344, 700, e)); long('r', 1 + 0.3 * e); hop = 70 * hump(last / 0.5) + 40 * hump((last - 0.5) / 0.4); J('head').rotation -= 0.06 * soft }
@@ -153,11 +167,21 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
       if (go > 0) { R.front('arm-upper-l', true); R.front('arm-upper-r', true); J('arm-upper-l').rotation = (-0.9 * q + 0.1) * go; J('arm-upper-r').rotation = (0.9 * q - 0.1) * go; J('arm-lower-l').rotation = J('arm-lower-r').rotation = -1.25 * go; J('head').rotation = -0.14 * go + 0.03 * q; J('tail').rotation = -0.25 * go + 0.12 * q * go; for (const [k, n] of ['1', '2', '3'].entries()) { J(`gill-l${n}`).rotation = (0.14 + 0.05 * Math.sin(step * 2 + k)) * go; J(`gill-r${n}`).rotation = (0.22 + 0.05 * Math.sin(step * 2 + k)) * go } if (go > 0.6) open = true }
       wind.clear(); if (go > 0.3) for (let k = 0; k < 8; k++) { const z = (t * 1.9 + k * 0.37) % 1, wy = GROUND - 610 + k * 72, wx = x - 210 - 420 * z - (k % 3) * 50; wind.moveTo(wx, wy).lineTo(wx - 140 - (k % 2) * 80, wy).stroke({ width: 10, color: 0xffffff, alpha: 0.55 * hump(z) * go, cap: 'round' }) }
     } else if (pose === 'sit') { const j = clamp((t - T.words[1] + 0.1) / 0.5), fold = ramp(j, 0.35, 1); hop = 90 * hump(j); const low = ((1760 - 1430) * 740 / 1608 - 40) * fold; y += low; const sq = squash(t - T.words[1] - 0.4); R.view.scale.y = R.view.scale.x * (1 - 0.1 * sq); for (const [q, d] of [['l', 1], ['r', -1]] as const) { J(`leg-upper-${q}`).zIndex = fold > 0.3 ? 40 : 1; J(`leg-upper-${q}`).rotation = d * 1.12 * fold; J(`leg-lower-${q}`).rotation = d * 0.12 * fold + 0.1 * Math.sin(t * 5 + (d > 0 ? 0 : 2)) * fold; R.front(`arm-upper-${q}`, fold > 0.3); if (fold > 0) R.reach(q, lerp(q === 'l' ? 714 : 1214, q === 'l' ? 876 : 1054, fold), lerp(1345, 1400, fold)) } }
-    else if (pose === 'wonder') { R.front('arm-upper-l', true); R.reach('l', lerp(714, 900, e), lerp(1346, 985, e)); J('head').rotation += 0.12 * soft + 0.02 * Math.sin(t * 3); look = [18 * soft, 12 * soft]; r = 0.02 * soft }
+    else if (pose === 'look') { // 몸을 기울여 들여다본다. 손을 눈가에 댄다
+      R.front('arm-upper-l', true); R.reach('l', lerp(714, 640, e), lerp(1346, 700, e)); R.front('arm-upper-r', true); R.reach('r', lerp(1214, 1380, e), lerp(1344, 1240, e)); r = 0.075 * soft; x += 26 * soft; J('head').rotation += 0.07 * soft + 0.025 * Math.sin(t * 2.2); look = [18 * soft, 6 * soft]; hop = 22 * hump(last / 0.4) }
+    else if (pose === 'drag') { // 뒤로 버티며 세 번 끈다
+      const n = Math.max(0, T.words.length - 3), tug = Math.max(...[0, 1, 2].map(k => hump((t - T.words[n + k]) / 0.42))); for (const q of ['l', 'r'] as const) { R.front(`arm-upper-${q}`, true); R.openHand(q, true); R.reach(q, lerp(q === 'l' ? 714 : 1214, q === 'l' ? 1420 : 1640, e), lerp(1345, 1190 + (q === 'l' ? 50 : -20), e)) } r = -0.05 * soft - 0.16 * tug; x -= 40 * tug; look = [16, 6]; J('head').rotation += 0.1 * soft }
+    else if (pose === 'wonder') { R.front('arm-upper-l', true); R.reach('l', lerp(714, lead ? 850 : 900, e), lerp(1346, lead ? 1075 : 985, e)); J('head').rotation += 0.12 * soft + 0.02 * Math.sin(t * 3); look = [18 * soft, 12 * soft]; r = 0.02 * soft }
     if (pose !== 'sit') R.view.scale.y = R.view.scale.x * (1 - 0.05 * (hop > 0 ? 0 : 0))
-    y -= hop; R.mouth(open ? 'mouthOpen' : 'mouthSmile'); const c = (t + 1.3) % 3.1; R.eyes(c > 0.13, look[0], look[1])
+    y -= hop; R.mouth(open ? 'mouthOpen' : 'mouthSmile'); const c = (t + 1.3) % 3.1; R.eyes(c > 0.13, look[0], look[1]); if (s.mood && soft > 0.3) { R.face(s.mood); if (c <= 0.13) R.eyes(false); if (t >= T.speech && t < T.end - 0.45) R.mouth(open ? 'mouthOpen' : 'mouthSmile') }
     R.view.position.set(x, y); R.view.rotation = r; const lift = clamp(hop / 260); p.dot.position.set(x, GROUND + 4); p.dot.width = 330 * (1 + 0.25 * lift) * (pose === 'sit' ? 1.25 : 1); p.dot.height = 56; p.dot.alpha = 0.5 * (1 - 0.6 * lift)
   }
+
+  // 바람 줄기와 눈: 그 장면 동안만
+  const airy = new PIXI.Graphics(); air.addChild(airy)
+  const breeze = (t: number) => { airy.clear(); shots.forEach((s, i) => { if (!s.gust && !s.snow) return; const T = time[i], a = ramp(t, T.start + 0.1, T.start + 0.7) * (1 - ramp(t, T.end - 0.2, T.end + 0.3)); if (a <= 0) return
+    if (s.gust) for (let k = 0; k < 9; k++) { const z = (t * (0.5 + 0.16 * noise(k)) + noise(k + 20)) % 1, x0 = at[i] - 300 + 2300 * z, y0 = 120 + 620 * noise(k + 9), n = 240 + 160 * noise(k + 3), o = 0.5 * a * hump(z); airy.moveTo(x0 - n, y0); for (let j = 1; j <= 14; j++) airy.lineTo(x0 - n + (n * j) / 14, y0 + 16 * Math.sin(j * 0.55 + t * 2 + k)); if (k % 3 === 0) for (let j = 0; j < 12; j++) { const g = j * 0.5, R0 = 30 - j * 2; airy.lineTo(x0 + Math.sin(g) * R0, y0 + 16 * Math.sin(14 * 0.55 + t * 2 + k) - 30 + Math.cos(g) * R0) } airy.stroke({ width: 8, color: 0xffffff, alpha: o, cap: 'round', join: 'round' }) }
+    if (s.snow) for (let k = 0; k < 70; k++) { const z = (t * (0.1 + 0.07 * noise(k)) + noise(k + 40)) % 1; airy.circle(at[i] - 200 + 1950 * noise(k + 80) + 34 * Math.sin(t * 0.9 + k), -120 + 1080 * z, 6 + 9 * noise(k + 11)).fill({ color: 0xffffff, alpha: 0.92 * a }) } }) }
 
   const veil = new PIXI.AlphaFilter({ alpha: 1 }); veil.resolution = 0.75; const leave = new PIXI.AlphaFilter({ alpha: 1 }); leave.resolution = 0.75
   const pose = shots.map((s, i) => ({ x: at[i] + W / 2 + (s.cam?.x ?? 0), y: H / 2 + (s.cam?.y ?? 0), z: s.cam?.z ?? 1 }))
@@ -180,7 +204,7 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
     for (const b of bits) b.s.visible = false; let used = 0; const fresh = [...dust]; shots.forEach((s, q) => { if (s.pip === 'run') for (let n = 0; n < 30; n++) { const tt = time[q].words[4] + 0.25 + n * 0.21; fresh.push({ x: at[q] + W / 2 + runX(q, tt) - 60, y: GROUND, t: tt, n: 3, big: 60 }) } })
     for (const d of fresh) { const s = t - d.t; if (s < 0 || s > 0.75) continue; for (let n = 0; n < d.n && used < bits.length; n++) { const b = bits[used++], side = n % 2 ? 1 : -1, v = noise(n + d.x), k2 = s / 0.75; b.s.visible = true; b.s.position.set(d.x + side * ((d.big ?? 100) * 0.4 + (130 + 190 * v) * EASE.out(k2)), d.y - (40 + 60 * noise(n + d.t)) * hump(k2)); b.s.scale.set(b.k * (0.9 + 1.2 * v) * (1 - k2 * 0.5)); b.s.alpha = 0.75 * (1 - k2) } }
     if (rainShot >= 0) { const T = time[rainShot], a = ramp(t, T.start - 0.1, T.start + 0.7) * (1 - ramp(t, T.end - 0.1, T.end + 0.5)); wet.clear(); drops.forEach((d, n) => { const z = (t * d.v + d.p) % 1, x = at[rainShot] + d.x - 60 * z, bottom = d.near ? GROUND + 40 + 60 * noise(n) : 800; d.s.visible = a > 0.01; d.s.position.set(x, lerp(-190, bottom, z)); d.s.scale.set(d.k * 0.94, d.k * 1.06); d.s.rotation = 0.05; d.s.alpha = a * (z > 0.985 ? 0 : 1); const s = z * 1 / d.v; if (d.near && s < 0.4) wet.ellipse(x + 60, bottom + 8, 80 * s / 0.4, 17 * s / 0.4).stroke({ width: 5, color: 0xeaf6ff, alpha: 0.8 * a * (1 - s / 0.4) }) }) }
-    app.render()
+    breeze(t); app.render()
   }
   return { draw, end: time[time.length - 1].end, time }
 }

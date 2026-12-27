@@ -8,12 +8,16 @@ import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
+import { benchUrl } from '../world/ground'
 import type { SceneContext } from '../PixiStage'
 import { chain, trainAngles, travel, type Placed } from './gears'
 import { pictureTexture, type PictureRef } from '../picture'
+import { stageNow } from '../grow/stages'
 import sequences from './machine-sequences.json'
 import { makeMachineKit } from './parts'
 
+/** 작업대 위에서도 자란 만큼 크다 */
+export const TALLER = { 1: 1, 2: 1.1, 3: 1.26 } as const
 export type MachineAssets = { atlas: string; bg: string; pipSheet: string; pipSit: string; pipCheer: string }
 export type MachineName = 'item' | 'crane'
 export type CraneWord = 'up' | 'down'
@@ -43,7 +47,7 @@ export function artFoot(t: Texture): number {
 
 export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: { name: MachineName; assets: MachineAssets; /** 한 장짜리 그림 주소, 또는 묶음의 한 칸 */ item?: string | PictureRef; word?: CraneWord }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [typeof input.item === 'string' ? input.item : input.item.src] : [])]
+  const A = { ...input.assets, bg: benchUrl(input.assets.bg) }, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [typeof input.item === 'string' ? input.item : input.item.src] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const tw = new Tweens(reduced), rnd = seeded(41), kit = makeMachineKit(PIXI, tex(A.atlas)), isItem = input.name === 'item'
@@ -117,7 +121,7 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
   }
 
   // ── 핍 ──
-  const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(176)
+  const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(176 * TALLER[stageNow()])
   const feet = { x: 142, y: BENCH }
   const shade = shadow(actors, feet.x, BENCH + 3, 48); pip.view.position.set(feet.x, feet.y); actors.addChild(pip.view)
 

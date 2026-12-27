@@ -12,6 +12,7 @@ import { PIP_AT, pipRig } from '../rig/pip-rig'
 import { feelFace } from './face'
 import { paperThing, type FeelWord } from './parts'
 import sequences from './state-sequences.json'
+import { grounded, groundPair, oneSheet } from '../world/ground'
 
 export type FeelAssets = { pip: string; things: string; sky: string; field: string }
 export const STATE_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
@@ -20,14 +21,14 @@ const GROUND = 660, HEIGHT = 520, X = 880, GILLS = [['gill-l', 1], ['gill-r', -1
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 
 export async function buildFeelScene(ctx: SceneContext, io: ShellIO, input: { assets: FeelAssets; word: FeelWord }): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, A = input.assets, happy = input.word === 'happy', urls = [A.pip, A.things, A.sky, A.field]
+  const { PIXI, root, size, reduced } = ctx, A = grounded(input.assets), happy = input.word === 'happy', urls = [A.pip, A.things, A.sky, A.field]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(61), kit = makeBodyKit(PIXI, tex(A.pip))
-  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(X, GROUND, 106, 13).fill({ color: 0x2c4a1c, alpha: 0.28 }), thread = new PIXI.Graphics(), fx = new PIXI.Container()
   const pip = pipRig(PIXI, BODY_RIG, kit.sprite, HEIGHT); pip.view.position.set(X, GROUND)
   const balloon = paperThing(PIXI, tex(A.things), 'balloon', 'red', 230), face = feelFace(PIXI, pip, input.word, 1), gloom = new PIXI.Graphics().rect(-4000, -4000, 9000, 9000).fill(0x8d9ccf); gloom.blendMode = 'multiply'; gloom.alpha = 0
-  root.addChild(sky, field, gloom, world); world.addChild(shade, pip.view, thread, balloon, fx) // 줄이 손에 쥐여 보이게 핍 앞에 둔다
+  root.addChild(sky, field, gloom, world); const flat = oneSheet(ctx, [sky, field]); world.addChild(shade, pip.view, thread, balloon, fx) // 줄이 손에 쥐여 보이게 핍 앞에 둔다
 
   let view = fitStage(size().w, size().h), clock = 0, have = happy ? 0 : 1, feel = 0, hop = 0
   const draw = () => {
@@ -63,14 +64,14 @@ export async function buildFeelScene(ctx: SceneContext, io: ShellIO, input: { as
     let q = Math.max(w / 1500, h / 900, fit.scale * 1.05), y = fit.y + 548 * fit.scale
     if (y - 558 * q > 0) y = 558 * q
     if (y + 342 * q < h) q = Math.max(q, (h - y) / 342)
-    for (const s of [sky, field]) { s.scale.set(q); s.position.set(w / 2, y) }
+    for (const s of [sky, field]) { s.scale.set(q); s.position.set(w / 2, y) } flat.print(w, h)
     io.onFit(fit)
   }
   const s0 = size(); relayout(s0.w, s0.h); draw()
   let player: SequencePlayer | null = null
   return {
     urls, used: kit.used, ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
-    shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null },
+    shed(f) { off.add(f) }, resize: relayout, destroy() { flat.clear(); tw.clear(); player = null },
     tick(dt) {
       clock += dt; tw.advance(dt); player?.advance(dt); draw()
       for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.life += dt; if (p.life > 0.9) { p.s.destroy(); bits.splice(i, 1); continue } p.vy += 620 * dt; p.s.x += p.vx * dt; p.s.y += p.vy * dt; p.s.alpha = 1 - (p.life / 0.9) ** 3 }

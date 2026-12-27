@@ -68,6 +68,14 @@ export function redrawStagesIn(root: Element | null): void {
   for (const [host, draw] of redrawers) if (root.contains(host)) draw()
 }
 
+/** 장면이 청하는 그림의 주소를 모두 센다. 장면이 urls 에 빠뜨린 것도 쓰는 동안 내려가지 않는다 */
+function watched(PIXI: Pixi, hold: (urls: readonly string[]) => void): Pixi {
+  const load = (u: unknown, ...rest: unknown[]) => { hold((Array.isArray(u) ? u : [u]).filter((x): x is string => typeof x === 'string')); return (PIXI.Assets.load as (...a: unknown[]) => unknown)(u, ...rest) }
+  const get = (u: unknown) => { const v = (PIXI.Assets.get as (a: unknown) => unknown)(u); if (v && typeof u === 'string') hold([u]); return v } // 이미 받아 둔 것을 집어 쓰는 장면도 센다
+  const Assets = new Proxy(PIXI.Assets, { get: (t, k) => { if (k === 'load') return load; if (k === 'get') return get; const v = Reflect.get(t, k, t) as unknown; return typeof v === 'function' ? v.bind(t) : v } })
+  return { ...PIXI, Assets }
+}
+
 export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, className, style, paused = false, lazy = false }: {
   name: string
   /** 잠깐 그리기를 멈춘다(마지막 그림은 그대로 남는다) — 바다→섬 당기는 동안 뒤에 남은 바다 물결처럼 보이는 동안 다시 그릴 까닭이 없는 때 */
@@ -101,7 +109,9 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
     const el = host.current
     if (!el) return
     let cancelled = false
-    let held: string[] = []
+    const held: string[] = []
+    // 청한 순간부터 센다. 다 지은 뒤에 세면 그 사이에 앞 장면의 정리가 같은 그림을 내려 새 장면이 던진다
+    const hold = (urls: readonly string[]) => { if (!cancelled) for (const u of urls) if (!held.includes(u)) { held.push(u); liveUrls.set(u, (liveUrls.get(u) ?? 0) + 1) } }
     let app: Application | null = null
     let handle: SceneHandle | null = null
     let PIXI: Pixi | null = null
@@ -158,10 +168,9 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         const size = () => ({ w: el.clientWidth, h: el.clientHeight })
         await gate(600)
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
-        handle = await buildRef.current({ PIXI, app, root: app.stage, size, reduced })
+        handle = await buildRef.current({ PIXI: watched(PIXI, hold), app, root: app.stage, size, reduced })
         if (cancelled) return
-        held = [...handle.urls]
-        for (const u of held) liveUrls.set(u, (liveUrls.get(u) ?? 0) + 1)
+        hold(handle.urls)
         stats.textures = handle.urls.length
         stats.ambient = handle.ambient ?? []
         stats.initMs = Math.round(performance.now() - t0)
@@ -235,6 +244,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
     return () => {
       cancelled = true
       for (const c of cleanups) c()
+      app?.ticker?.stop() // 먼저 멈춘다: 장면이 제 그림을 버린 뒤 한 장 더 그리면 던진다
       handle?.destroy?.()
       for (const u of held) liveUrls.set(u, Math.max(0, (liveUrls.get(u) ?? 1) - 1))
       // 그리기는 곧바로 멈추고, 무거운 정리(WebGL 해제·텍스처 내리기)는 화면 넘김 움직임이 끝난 뒤로 미룬다
@@ -242,6 +252,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
       const dead = app
       app = null
       dead?.ticker?.stop()
+      if (dead) (dead as unknown as { resizeTo: null }).resizeTo = null // 정리를 기다리는 사이 창 크기가 바뀌면 한 장 더 그린다: 그 귀를 뗀다
       const urls = held
       const teardown = () => {
         // 첫 인자를 true 로 주면 Pixi 가 전역 자원(모든 장면이 함께 쓰는 묶음 그리기 풀)까지 비워, 아직 살아 있는 다른 장면 층

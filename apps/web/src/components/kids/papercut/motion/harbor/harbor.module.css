@@ -1,0 +1,17 @@
+/* 책장 1180×680 은 그림(world/harbor-shelf.webp)이다. 칸 안쪽 x 150~1150, 바닥 y 158 · 318 · 478 · 638 */
+.shelf { position: absolute; left: 50px; top: 102px; width: 1180px; height: 680px; background: url('/kids/papercut/world/harbor-shelf.webp') center / 100% 100% no-repeat; transform: translateY(760px); opacity: 0; transition: transform .42s cubic-bezier(.2, 1.05, .4, 1), opacity .12s; }
+.shelf[data-up] { transform: none; opacity: 1; }
+.row { position: absolute; left: 150px; width: 986px; height: 122px; display: flex; align-items: flex-end; gap: 16px; padding: 0 10px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.row::-webkit-scrollbar { display: none; }
+.book { flex: none; height: 114px; min-width: 76px; max-width: 168px; padding: 0; border: 0; border-radius: 6px 10px 10px 6px; background: #fff8e6; box-shadow: inset 6px 0 6px -4px rgb(60 30 30 / .35), 3px 3px 0 #e9d9b4, 5px 6px 8px rgb(30 10 20 / .45); overflow: hidden; scroll-snap-align: start; cursor: pointer; transition: transform .16s; -webkit-tap-highlight-color: transparent; }
+.book img { display: block; height: 100%; width: auto; min-width: 76px; object-fit: cover; }
+.book:active { transform: translateY(-8px) rotate(-2deg); }
+.book:focus-visible { outline: 5px solid #fff; outline-offset: 2px; }
+.badge { position: absolute; left: 574px; top: 8px; width: 132px; height: 116px; border-radius: 34px; background: #fcf0d8; box-shadow: inset 0 0 0 5px #fcf0d8, inset 0 0 0 8px #e6c896, 0 6px 0 #cfa878, 0 12px 14px rgb(30 20 50 / .3); display: grid; place-items: center; transform: scale(.3); opacity: 0; transition: transform .3s cubic-bezier(.3, 1.6, .6, 1) .16s, opacity .1s .16s; }
+.badge img { width: 92px; height: 88px; object-fit: contain; }
+.back { position: absolute; left: 56px; top: 14px; width: 92px; height: 92px; border: 0; border-radius: 50%; background: #ffcf47; box-shadow: inset 0 0 0 7px #fff1c2, 0 6px 0 #d99b2b, 0 12px 14px rgb(40 70 90 / .3); opacity: 0; transition: opacity .15s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.back svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.badge[data-up], .back[data-up] { opacity: 1; transform: none; }
+.back:active { transform: translateY(4px); }
+.back:focus-visible { outline: 6px solid #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .shelf, .badge, .back, .book { transition: none; } }

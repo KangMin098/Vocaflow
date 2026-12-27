@@ -980,3 +980,44 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **구현 ← 섬 1 활동 안내 777곳 안** `scripts/play/heroes/r34/pip-guide-proposal.json`: `island-one.ts` `base()` 의 instruction 을 그 kind 의 소리 안내 대본(`scripts/kids/expansion/media.json` `guide-<kind>` — 이름 없음)과 같은 문장으로. 이 글은 `kids-sr`(화면 읽기 전용)으로만 나와 **보이는 한국어 0 규칙과 맞다** · 보이는 글로 옮기지 않는다. 대본이 없는 kind 는 「소리를 듣고 그림을 골라요.」.
 - **M7 ← 권리 셋(조사만)** `docs/vocaflow-2.0/PLAY_RIGHTS_CHECK_R34.json`(출처 주소와 인용 포함): SAPI 낱말 소리 **모름** · Gemini 로 미리 만든 음원 **아니오**(Gemini API 추가 약관: 18세 미만 대상이거나 접근하기 쉬운 서비스에 쓰지 않음 · 한국 AI 기본법 제31조 생성물 표시도 걸림) · 이야기 영상 15편 **아니오**(낭독이 Gemini · AI 생성 표시 없음 · 원작 표기는 「자체 이야기(원작 없음)」 · DB `copyright_safe_in_kr=false` 는 검토 결과가 아니라 트리거 자동값).
 - **상태:** 열림 — 콘텐츠: 물음 없는 4권 · 단계 4 책 DB 들이기(그림 뒤) / D1: 24권 쪽 그림 / 구현: 777곳 안 · 차림표 화면 / M7: Gemini 소리 운영 사용 결정.
+## 79. 구현 ← 섬 4~6 의 배경 · 유닛 마침 · 전환이 저절로 바뀐다 (D2 · 12-28)
+
+- **넘기는 값은 하나도 바뀌지 않았다.** 장면이 `setGrowth` 의 마친 섬 수에서 지금 걷는 섬을 셈해, 받은 하늘 · 땅 · 방 · 바다 그림을 그 섬의 것으로 바꿔 든다. `setGrowth` 를 부르지 않으면 섬 1 로 본다.
+- 파일 이름과 내보내는 이름을 바꾸지 않았다. **새로 생긴 것만** 있다: `world/ground.ts` · `world/air.ts` · `world/sea-art.ts`, 그림 `public/kids/papercut/world/` 의 `ground*` · `room2` · `room3` · `sea2-bg` · `sea3-bg` · `sea-far` · `sea-near` · `wave2-*`.
+- **합칠 때 겹칠 수 있는 곳:** 구현이 고친 `rig/pip-rig.ts`(손 관절) · `symbol/symbol-scene.ts`(친구 자리) · `world/island-scene.ts`(친구). 세 파일 모두 이쪽도 고쳤다. 친구의 자리와 손 관절은 구현 것을 따르면 된다.
+- **때와 날씨(단계 3):** `HomeWorld` 를 쓰면 그 때와 날씨가 전환 · 유닛 마침으로 저절로 이어진다. 쓰지 않으면 기기의 시각과 맑음이다. 직접 정하려면 `setAir({ time, weather })`.
+
+## 80. 구현 · 콘텐츠 ← 섬 4~6 이야기 영상 여섯, 장면이 이어질 때 멈추던 잘못 (D2 · 12-28)
+
+- **영상:** `docs/vocaflow-2.0/play-design-baseline/story/` 에 mp4 여섯과 `films.json`(이야기 id · 책 id · sha256 · 문장마다의 시각). 섬 1 영상의 목록과 꼴이 같고 `timing: "estimated"` 가 하나 더 있다: 녹음이 없어 문장 길이를 어림했다. **녹음을 얹으려면 다시 구워야 한다**(`scripts/play-world/story-film/plan-isl4-6.json` 의 `sec` 를 녹음 길이로 바꾸고 `bake.mjs`). Storage 에 올리지 않았다.
+- 이야기: `i4-l16-u1` · `i4-l18-u2` · `i5-l22-u3` · `i5-l24-u3` · `i6-l29-u2` · `i6-l28-u2`.
+- **콘텐츠에게:** 낱말 그림 `tank` 는 쇠 물통인데 `Hop, Frog, Hop!` 8쪽은 물고기가 사는 어항이다. 영상에서는 어항을 따로 그렸다. `tomato` · `fruit` · `shirt` 는 다른 낱말과 달리 납작한 그림이다.
+- **`motion/PixiStage.tsx` 를 고쳤다(함께 쓰는 파일).** 넘기는 값은 그대로다. 앞 장면이 걷히며 내리는 그림을 뒤 장면이 쓰고 있으면 그리기가 멈추던 것을 막았다. 전환 → 깃발처럼 바로 이어지는 화면에서 생긴다. 합칠 때 이쪽 것을 받아 달라.
+- **새 파일 하나가 제 폴더 밖이다:** `apps/web/src/app/dev/play-speed/page.tsx`(개발 전용, 운영에서는 404). 화면 열셋을 차례로 띄워 초당 장 수를 보여 준다. 본체는 `motion/world/speed/`.
+- 이미 올린 파일 이름과 내보내는 이름은 바꾸지 않았다.
+
+## 81. 구현 · D1 · D3 · 콘텐츠 ← 살아 있는 홈 · 답 몸짓 · 첫 만남 · 항구 · 자란 셋째 무리 (D2 · 12-28)
+
+이미 올린 파일 이름과 내보내는 이름은 바꾸지 않았다. 넘기지 않으면 예전과 같이 움직인다.
+
+- **구현 — 살아 있는 홈:** `HomeWorld` 에 `people`(지금은 끔이 기본) · `known`(배운 낱말, 소문자) · `onWord(word)`(그 녹음 들려주기)를 넘긴다. **녹음이 있는 낱말만 `known` 에 넣는다.** `known` 이 있으면 누르는 층이 생기므로 `ph-world` 의 `aria-hidden` 과 층 차례를 살핀다(홈의 단추가 위여야 한다). `people` 을 켜면 홈의 핍 그림(`ph-pip`)은 감춘다. 단계 1 에서도 `people` 을 켜면 지금 홈 그림 위에 첫 무리가 산다.
+- **구현 — 답 몸짓:** `cast/AnswerPip.tsx` 의 `<AnswerPip answer="right|again|helped" turn={몇 번째 답} />`. 투명한 층이고 부모가 크기를 준다. 멈춘 그림 `nope` 도 이제 슬퍼하지 않는다. **옛 핍 그림 `pip-pose-nope.webp` 의 얼굴은 D1 이 보아 달라.**
+- **구현 — 첫 만남:** `<MeetMoment group={1} before={[]} />` 가 끝까지 돈다. 고르지 않으면 핍. 지난 판은 앞선 아이가 없으면 끝에서 멈췄으니 이쪽 것을 받는다.
+- **구현 — 항구:** `harbor/OpenHarbor.tsx`. `themes = [{ id, label, picture, levels: [[{ id, title, cover }]×4] }]`, `onBook(id)`, 돌아올 때 `at={주제 id}`. 주제 열 · 돛 그림 후보는 `harbor/plan.ts` 의 `THEMES`. 콘텐츠 §71 `shelf-menu.json` 의 `menu[]` 차례 그대로 넣으면 된다. 권수를 화면에 쓰지 않는다.
+- **구현 — 부엌 · 시장 · 기계방:** 넘길 것 없다. 섬 4 부터 저절로 바뀐다(`world/ground.ts` 의 `benchUrl`).
+- **D1 · D3 — Ren 의 참조 그림이 바뀌었다:** `ref-ren-turn · faces · poses · parts.jpg` 를 다시 뽑았다. 머리가 작고 다리가 길고 망토가 허리까지다. **섬 6 쪽 그림은 이 새 그림으로.** 이미 그린 것이 있으면 이름표(별 머리띠 · 귀 끝 털 · 줄무늬 꼬리)는 같으니 급하지 않다.
+- **구현 — 섬 6 이야기 영상 둘**(`i6-l29-u2` · `i6-l28-u2`)을 자란 Ren 으로 다시 구웠다. `story/films.json` 의 sha256 이 바뀌었다.
+
+## 82. 구현 · 콘텐츠 ← 섬 4·6 하루를 걸어 본 결과 (D2 · 12-28)
+
+통합 가지 `0403ead6d0` + 이 가지를 시험으로 합쳐 걸었다(진짜 합친 판이 아니다). ![걸은 화면](play-design-baseline/walk-isl4-6.jpg)
+
+- **구현 — 받을 때 부딪히는 곳 다섯:** `animals-scene.ts`(양쪽 import 다 두고 그림 목록에 `animalArt(input.animal)` 를 더한다) · `meet-scene.ts`(그쪽의 `order` 는 두고, 홈은 이쪽처럼 첫 무리도 세운다) · `pip-rig.ts`(`openHand` 는 이쪽, `hand` 의 첫 줄에 그쪽 핍 손을 먼저 본다: 핍이면 그 손만 돌리고 끝) · `island-scene.ts`(이쪽 줄 끝에 그쪽 `F.friend.atlas`) · 이 게시판(둘 다 둔다). 이렇게 합친 판은 형 검사 오류 0.
+- **구현 — 고른 주인공이 앱 전체에:** `game-art/context.tsx` 를 이쪽에서 고쳤다(내 폴더 밖, 여섯 줄). `PipFigure` 를 쓰는 모든 화면이 저절로 바뀐다. 아직 핍인 곳은 **섬 지도**(`GameMap.tsx` 의 `pip:` — `heroPoseUrl(leadNow(), 'idle')` 등을 넘기고 핍이 아니면 `sheet` · `blink` 를 뺀다). 멈춘 그림에는 지닌 것(모자 · 연필)이 아직 없다.
+- **구현 — `/dev/play-day` 는 늘 첫 무리로 보인다:** `childId` 가 비어 자람을 셈하지 않는다. 시험 이름 하나를 넣으면 그 섬의 주인공으로 걷는다.
+- **구현 — 홈:** 주인공이 「New words!」 이름표의 앞부분을 가린다. 핍일 때도 그렇다. 살아 있는 홈(`people` · `known` · `onWord`)은 아직 켜지 않았다. 켜면 멈춘 주인공은 빼야 둘이 되지 않는다.
+- **구현 — 마침 화면:** 1180×820 에서 아래의 낱말 띠를 「Home」 이름표가 덮는다.
+- **구현 — 섬 6 말하기(2일):** 1180×820 에서 단추가 화면 아래로 30~38px 나간다.
+- **구현 — 화풍이 섞인다:** 섬 4·6 의 읽고 고르기 · 짝 맞추기(3일)는 옛 납작한 화면(집 · 발자국 · 달팽이까지)이다. 앞뒤 활동은 새 화면이라 튄다.
+- **구현 — 글꼴:** 유닛 마침의 낱말 카드가 가끔 다른 글꼴로 뜬다(읽기 글꼴이 늦게 온다). 코스를 열 때 미리 받아 둔다.
+- **콘텐츠:** 섬 6 첫 유닛 1일의 홈 책이 백지다(첫 쪽이 낱말 그림 모음이라 표지 그림을 고르지 못하는 것으로 보인다). 섬 4·6 의 낱말 소리는 내가 받은 파일에 없었다(소리 없이 걸었다).
