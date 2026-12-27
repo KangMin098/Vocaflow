@@ -66,3 +66,59 @@ A의 §24와 기존 지시문, 시작·마감 게시판 대조. 이전 개발판
 - paper.ts의 종이 단면·리벳·접촉 그림자·차양·조작대를 두 장면에 사용한다. 기차역 노을과 겹산, 바퀴 연결봉·증기·펭귄 반응, 구슬 투입구와 톱니 뒷그림자·연결봉·램프·고슴도치 반응을 확인했다. 기존 B 커밋 자산만 사용했다.
 - 3개 파일 Vitest 15시험 통과. 범위 tsc·ESLint·스타일 검사·git diff --check 통과. node scripts/play-world-b/check.mjs로 HTML 생성과 Chrome 가로 1180×820, 1194×834, 1024×768(움직임 줄이기) 확인. 탭·끌기·Enter·오답과 재시도·도움·메뉴 복귀, 보기 동일 폭과 최소 64px, 가림을 점검했다. output/play-world-b/workshop.html SHA-256 EF8FA2B9167E40FD66F8A396DDCFDD9B10B1C72F6963B099B02B8067AD6F7016. 실제 기기·아이·독립 그래픽 판정·M5 미확인. clip=null, heardFull=false, 낭독·재청취 없음. M6 미측정.
 - 다음 선정은 **5 소리 잇기 기계의 ring → sing**이다. §7 전체에서 1~4의 소리·글자 이후 독립 낱말 읽기로 이어지고, 6~9의 명령·대상·수량보다 현재 수업 대조와 이어질 자리가 명확하다. 10·11은 이번 보완, 12는 C 소관이다. B에서 섬 3 생성 150일 중 word-change 30일을 확인했다. sing 목표는 i3-l11-u4 3일 활동 1, i3-l11-u6 4일 활동 2다. 첫소리 교체 뒤 새 뜻을 확인할 수 있다. A 게시판 §26의 기존 후보로 유지한다. A의 미커밋 놀이를 재제작하지 않는다. 검증 음원과 승인 그림·실제 칸, 독립 문항 노출 및 선택·건너뛰기·책 복귀 확인 전에는 열지 않는다. 별도 그림·음원 중복 요청 없음.
+
+## §28 답 — 2026-12-27 · 섬 3 소리 잇기에서 뜻까지
+
+**인수 단위** B `2bbdfb5be99a1933d01309cb542b0eb2b8b42a46`의 `scripts/play-world-b/blend/` 8파일. 수업 자료 검사와 조립 이후의 연습을 시험하는 도구만 담았다. **실제 수업 허용 0/11일**. A `30139ece4`에서 `apps/web/src/components/kids/papercut/motion/blend/`와 `motion/day/course-game.ts`는 아직 미커밋이다. 복사·재구현·앱 등록 없음. 검증 도구의 허용 수는 운영 앱 상태가 아니다. 수용 자료가 오기 전에는 검사에서 허용 증빙을 비워 둔다.
+
+기차·구슬은 `492c0859d`, `918366c50` 및 A의 후속 시험을 유지했다. 재시험하지 않았다. 기차 in/on은 섬 4 초안 근거만 있어 섬 5 실제 수업 확인 전 개발 전용, under 제외. 구슬은 brown/green/white 단독 및 first와 end 또는 finish 조합 모두 개발 전용이다. 개별 단어 학습만으로 섬 4~6 순서 수행을 허용하지 않는다. next/last 제외. 두 놀이 모두 검증 음성·적용일 인수 전 실출제 0건이다.
+
+### 수업별 판정
+
+B `buildPhonicsIsland()` 150일이 `scripts/kids/phonics-island/phonics-island-release.bundle.json`의 같은 ID 판본과 전체 내용까지 150/150 일치했다. word-change 30개 중 아래 11개만 대조 대상으로 고정했고 나머지 19개 ID는 audit.json의 otherChanges에 둔다. DB 이용 내역은 아니다. 표의 앞 노출은 섬 3에서 이 활동 전 해당 낱말을 담은 활동 수다. 책·보기 포함이며 정답 학습·열람 완료를 뜻하지 않는다. 모든 행은 **보류**다.
+
+|유닛 · 일/활동|원뜻 → 새 뜻|앞 노출 원/목표|수업 경로 WAV 누락|인수 시 확인|
+|---|---|---|---|---|
+|i3-l11-u1 3/1|ship 배 → shop 가게|3/6|ship, shop|sh 유지, 짧은 모음 i/o 교체. 글자 위치 2, 묶음 위치 1(0부터)|
+|i3-l11-u4 3/1|ring 반지 → sing 노래하다|0/4|sing|원뜻 먼저 확인. ng 유지, 사람 얼굴 교체|
+|i3-l11-u6 4/2|ring → sing|1/16|sing|앞 유닛 복습. 같은 그림·소리 조건|
+|i3-l12-u1 3/1|pick 고르다 → sick 아픈|14/13|pick, sick|ck를 나누지 않기, 행동과 상태 구별|
+|i3-l12-u3 3/1|try 해 보다 → dry 마른|4/3|try, dry|tr/dr 자음군, r 유지. 끝 y는 /aɪ/. 시도와 건조 상태 확인|
+|i3-l13-u1 3/1|name 이름 → same 같은|2/4|name, same|원래 name 칸 비어 있음. 이름을 부르는 맥락·같음 비교와 a_e 지원 필요|
+|i3-l13-u4 3/1|bike 자전거 → hike 산을 걷다|0/16|hike|i_e 연결, 사람 얼굴 교체, 원뜻 확인|
+|i3-l13-u5 3/1|fine 괜찮은 → line 줄|15/7|fine, line|i_e 연결, 상태와 줄의 정확한 뜻 확인|
+|i3-l14-u1 3/1|tail 꼬리 → fail 실패하다|0/4|fail|ai 유지, 실패라는 결과를 볼 맥락 필요|
+|i3-l14-u4 3/1|book 책 → cook 요리하다|0/4|cook|oo는 여기서 /ʊ/. 요리하는 행동 확인|
+|i3-l15-u1 3/1|park 공원 → dark 어두운|0/5|dark|ar 철자 묶음 유지. 녹음의 r 발음 확인|
+
+묵음 e 세 쌍은 인쇄 위치 네 곳 중 1·3을 연결하고 끝 e를 발음하지 않는다. 고정 세 칸에 맞추려고 am/e 등으로 소리를 쪼개지 않는다. 글자 묶음은 음원 재생 목록이 아니다. 선행 뜻·소리 확인이 없거나 보기로만 만난 경우 먼저 수업에서 의미를 확인한다. 독립 해독으로 산입하지 않는다.
+
+### 첫 두 날의 연결 조건
+
+- u4 1일 활동 1 그림 낱말과 활동 6 책, 2일 활동 3 다른 낱말 고르기 보기와 활동 6 책에 sing이 있다. 3일 활동 1 이후 활동 2 조립·5 따라 말하기·6 책에도 나온다. u6은 u4의 교체까지 거친 뒤 1일 읽기 보기와 2일 활동 4 소리 비교까지 있다. 두 날 모두 수업은 k/s 중 s를 고르는 활동이다. 놀이의 r/s 원음 대조와 구분한다. k를 넣은 새 낱말을 선행 근거 없이 추가하지 않는다.
+- A에서 수업을 마치고 독립 확인이 남지 않았을 때 선택한 한 판만 연다. 원음 ring과 목표 sing을 온전히 듣고 첫소리 /r/와 /s/를 구별해 r·i·ng → s·i·ng로 바꾼다. ng는 /ŋ/ 한 묶음이다. A의 onAttempt는 기계 동작·고른 낱말 재생 **전**이라 단독 연결 금지. 실제 고른 결과 재생 종료 뒤 millResult에서 r이면 반지가 들리고 s이면 다람쥐가 마이크 앞에서 노래하는 동작을 대응한다. 틀린 결과도 그대로 보여 주고 다시 듣는다. 자동 시범·중단은 후속 응답으로 넘기지 않는다.
+- A가 완료 신호와 재청취 횟수를 전달한 뒤 followUp에서 새 목표와 좌우를 따로 뽑는다. 반지와 노래 동작 중 뜻을 고른다. 이전 도움, 이번 첫 선택, 재청취, 두 번 틀린 후 직접 요청한 힌트, 반복을 분리한다. 듣는 중에는 입력을 받지 않는다. 기록은 메모리 연습 전용이다. 화면 시험은 영어 인쇄 단서만 쓰며 clip=null, heardFull=false다. 글자 모양과 물체의 대응을 외운 경우까지 판별하지 못한다.
+- 실제 연결은 A가 모듈·판본·활동·완료 콜백을 인수한 뒤 진행한다. 거절·실패·미승인·중단이면 책이나 홈 진행을 보장하고 재진입 때 새로 시작한다. 앱에서 수업 → 선택/건너뛰기 → 오늘의 책 → 홈 왕복, 독립 평가 보호와 하루 연출 예산은 아직 확인하지 못했다.
+
+### A · 그래픽2 · 어드민에 넘기는 자료
+
+- A 실제 연결 칸 양쪽에 픽셀이 있는 날 3일, 그래픽2 `0e29c85fa` 그림 매핑 적용 시 10일이다. 픽셀 존재는 그림 승인과 다르다. 후속 `afe608b83`의 R41 글자 조작부 미리보기는 이 낱말 매핑을 바꾸지 않았다. `apps/web/public/kids/media/letter-island/words-04.webp` (3,1) 반지와 `phonics-island/words-03.webp` (3,0) 노래하다를 원본 4×4 기준으로 확인했다. sing·hike에 사람 얼굴이 있고 sing 단독 그림도 사람이다. M10에 맞는 동물의 노래·등산 그림을 기존 얼굴 보정 대상과 합쳐 A가 조율한다. name은 맥락 그림 확인 전 제외한다. B의 연습 소품으로 승인 그림을 대신하지 않는다.
+- A 경로에서 두 WAV가 모두 있는 날 0일. 표의 누락 15개는 `apps/web/public/kids/media/phonics-island/words/<word>.wav`다. §31과 동일 요청이다. ring은 `letter-island/words/ring.wav` SHA-256 `eff9d26ec262cce01cdfb9ca70f26298f0563d324b9d10a1fbc1faa578807234`. main의 `voice-g1/word/<word>.wav`에서 shop, sing, try, name, same, fine, line, cook 8개의 색인 해시와 WAV 구조가 일치했다. sing은 `aab91b643eb0da97a2be5a89ef8bf0d058e19c033fb885b0720c86985b90df9b`. 수업 경로 연결·R14·권리 확인 전 대체 사용 금지. 새 합성·업로드·DB·Storage 쓰기 0건.
+- A·앱은 원래 칸과 배포 칸, 정확한 뜻, 이미지와 음원 경로·SHA, 판본·수업 역할, R41 및 권리 판정을 각 낱말에 결속한다. `scope.mjs`의 eligible은 이 조건을 검사하는 B 시험용이다. 앱 승인·공개 스위치가 아니다.
+
+### 재현과 남은 확인
+
+B 루트에서 아래 순서로 실행한다. audit은 인접 A의 HEAD·그래픽2 고정 커밋과 main의 대체 색인·파일을 읽는다. 산출물은 `output/play-world-b/blend/`의 audit.json(칸·SHA·음원·앞뒤 역할), cells.png(20낱말), meaning.html과 크기별 PNG다. 산출물은 커밋하지 않는다.
+
+~~~powershell
+node scripts/play-world-b/blend/audit.mjs
+node --test scripts/play-world-b/blend/blend.test.mjs
+node node_modules/typescript/bin/tsc -p scripts/play-world-b/blend --pretty false
+node scripts/play-world-b/blend/check.mjs
+node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scripts/play-world-b/blend/display.tsx
+~~~
+
+- Node 8/8, 범위 tsc, ESLint 기본 오류 5규칙, 두 화면 파일 스타일 검사, git diff --check 통과. 다른 뜻·칸, 중복 결속, 손상·빈 그림, 음원 실패·시간 초과·중단 뒤 늦은 완료, 잘못된 수업 상태, 힌트·재시도와 M6 집계 조건을 시험했다. 음원 종료 신호와 인수 자료는 모의 입력이다.
+- R16 뜻 확인 두 보기 첫 응답 12,000판, 씨앗 2801. 왼쪽 5,882, 무작위 5,997, 교대 6,000, 직전 정답 위치 6,041, 금색 반지 5,922, 조립 결과 복사 6,012, 글자 수 5,882. 우연 50%에서 최대 0.99%p 이내. 음성 모드 목표만 뒤집어도 응답 전 표시 상태가 같다. A 실기계 결과는 미검증이다.
+- Chrome 1180×820 일반과 1024×768 줄인 동작에서 탭·표지에 끌기·밖에 놓기·Enter·힌트·Book/홈 모의 종료·재진입 확인. 시험 HTML SHA-256 `cb358238b51f3c61a4d9d9e546506e44ac92fe06588cc956e44059534efd5a8f`. sing 화면은 각각 `693029c27164bffbf249bb69ed5c5588939de2bea26c1e24ebc91e74ccd91a4c`, `06089d9e9f1173e8f28297257335004b0bb85633748571f4b499e77d607f64f6`다. 움직이는 순간에 따라 달라진다.
+- 그래픽2 `art-src/game/quality-r41/QUALITY_FLOOR.md`와 보관 참조 PNG `e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5` 대조. 기존 나무 무대·앞잎·관절 다람쥐에 금속 반지·눌리는 받침·마이크·팔과 고개 반응을 조합했다. 독립 그래픽 판정 전 NEW_FLOOR_PENDING. 실제 아이·기기, 실제 소리 재생과 실패 복귀, M5 미확인. M6는 같은 자료로 300초씩 전경 재생한 완청 낱말·문장과 재청취를 구분해야 하며 **미측정**이다. 앱·main 미통합, push 없음.
