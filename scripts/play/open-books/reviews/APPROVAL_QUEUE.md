@@ -226,3 +226,18 @@
 - ② 꾸러미 `bundle-drain.mts import --dir drain/r32-s1 · r32-s4 --commit` — 검사(checkBundleAgainstBook) 통과 30(단계 1 20 · 4 10) · `play_book_bundles` 새 draft 행 30(꾸러미 있는 책은 건너뜀). 복구: 그 30행은 draft 이므로 화면에 나오지 않음 · 되돌릴 때는 새 revision 으로 비운 꾸러미를 저장하지 않고 쓰임 초안을 막는다(삭제는 따로 승인).
 - ③ 쓰임 초안 `usage/draft-missing.mts --ids <30> --commit` — library_seed_catalog.curation_meta 에 play_usage 키 하나(없을 때만). 복구: 키 무시 · 열린 바다 후보에서 빼려면 play_usage 를 고치는 새 값 쓰기.
 - **적용 결과(12-27 23:5x)**: ① library_books 37행(age_band 바뀜 13) ② play_book_bundles 새 draft 30행(단계 1 20 · 4 10 · 검사 통과 30/30) ③ play_usage 22행 새로 씀(나머지 8 은 이미 있음). 삭제 0. ASB 는 00:0x 다시 시도에도 시간 초과(바깥 막힘).
+
+### 12-28 32차 ③ 열린 바다 새 꾸러미 24권 — 혼자 읽기 층(Claude 한 번)(23:05 조율 1)
+- 판정: `export-r30.mts --only drain/r32-ids.txt`(32차 ② 새 꾸러미 30 중 고를 수 있는 24 · 단계 1 15 · 3 1 · 4 8) — 쪽 그림을 모두 본 Claude 한 번(`reviews/r32/solo-a/chunk-0N.claude.json`). Ennie the elephant 는 판정이 pass 였으나 쪽 5 스톡 워터마크로 리드가 뺌(31차 기준).
+- 계획 `build-r30.mts --export <r32 export>` · **계획 sha `b61dbccad8716a1f16ab55c7ee7033438724bb99329cc888110003b09ac9755c`** · 통과 6(단계 1 4 · 4 2) · 같은 제목 1(The Moon and the Cap) 뺌.
+- 쓰기 ①: `play_book_bundles` 새 revision(draft) 6행(앞 revision·sha 같을 때만). ② 그 6권 개발 발행(read-aloud-release-r6 --only). 삭제 0.
+- 복구: 발행 뒤는 `dev-unrelease.mts --bundle <id>` · 앞 elements 는 새 revision 으로 다시 저장(백업 `reviews/r32/solo-a/backup.json`).
+- 개발 발행 계획 `read-aloud-release-r6.mts --only r32/solo-release-ids-a.txt` sha `b91c547c27016cb43db468cda780825056c92c999d1dd56ac56c4da09a6d4eb2` · 6/6 통과.
+- **적용 결과(12-28 00:3x)**: 새 revision 6 · 개발 발행 6(삭제 0).
+
+### 12-28 32차 ④ GDL 새 책 65권 들이기(단계 4 = GDL Level 4·5 · 단계 1 = Level 1)(23:05 조율 1)
+- 까닭: ASB 서버 시간 초과(00:0x 다시 시도도 실패) · 라이브러리 안 후보를 다 씀. GDL content API(content.digitallibrary.io)는 닿음.
+- 권리 기준 그대로: 카탈로그 책별 rights.verdict pass · rights.illustrations_excluded 아님 · 대표 판(work.primary) · 라이브러리 미보유 · 같은 제목 미보유 · 카탈로그 cautions 없음 · 이야기 책(연극·종교·명절·결혼·유령·무거운 주제·중복 판 뺌). 아이 적합·쪽 그림 맞음은 꾸러미 단계 Claude 한 번.
+- 선정 `scripts/lcp/sourcing/runs/20261228-play-r32-gdl/drive.mts a|b|c|d` → selection.json sha256: a 8752238f4f14f78e6bf82f8fb0299d47cbdbb3ffc464deee7e85eecee7a48a23 b 0cde732111cff75cc51fb52a618e80f01a625515b05a1d215031380188157ace c 4a834529d993de8c961395f600f2abeba07acede32db58de466b71ce9f33ace5 d d6a1abc1c0a7c9aa8370e8b3b651fb149f0fdf333919fe2c342c1e7d24c51468 
+- 쓰기 ①: `request.mjs commit --dir scripts/lcp/sourcing/runs/20261228-play-r32-gdl/<a|b|c|d> --commit` — library_seed_catalog upsert(이미 있음 · 신규 0 예상) · library_books queued 65행 INSERT. ② 책마다 `scripts/lcp/reprocess-book.mjs <id> --commit`(ingest → 분석 · 그림은 book-reader-assets 에 내용 주소로 올림 · 새 책이라 지워질 앞 챕터 없음).
+- 복구: 새 행은 queued/ready 이며 Play 꾸러미 전에는 화면에 나오지 않음 · 되돌릴 때는 status 를 archived 로 고침(삭제는 따로 승인).

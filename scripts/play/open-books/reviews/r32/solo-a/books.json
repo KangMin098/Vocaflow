@@ -1,0 +1,1817 @@
+{
+ "made_at": "2026-12-27T14:34:49.179Z",
+ "pool": 28,
+ "poolByStage": {
+  "1": 19,
+  "2": 0,
+  "3": 1,
+  "4": 8
+ },
+ "items": [
+  {
+   "bookId": "23056e1a-02d5-450f-b4a3-423e0d327057",
+   "title": "What Is Green",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "ab6994b2-324d-4a1e-932b-32febf374348",
+   "pagesSha": "9e356bd22454a535a7c1f8cdbaa3f7d9ee89126fcf8d4616371b60b2c285ef67",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "tree",
+      "page": 1
+     },
+     {
+      "word": "leaves",
+      "page": 2
+     },
+     {
+      "word": "book",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 4
+  },
+  {
+   "bookId": "2c8240df-6a0d-4137-ac98-70230057eac0",
+   "title": "Ennie the elephant",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "d202bf7e-20a1-47ef-a0de-df3a12854679",
+   "pagesSha": "d577a8c9b5ada9959f109e86bffe13a11ea2dd170c9c65c3da70fbdda44e2ca3",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "ears",
+      "page": 2
+     },
+     {
+      "word": "legs",
+      "page": 3
+     },
+     {
+      "word": "bananas",
+      "page": 5
+     },
+     {
+      "word": "favourite",
+      "page": 6
+     },
+     {
+      "word": "colour",
+      "page": 6
+     },
+     {
+      "word": "lives",
+      "page": 7
+     },
+     {
+      "word": "mother",
+      "page": 7
+     },
+     {
+      "word": "father",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Ennie"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "fcc0b8c5-79cc-4f97-a257-ea1028925129",
+   "title": "My family and pets.",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "3716d843-0bed-43ff-aedb-2df8c06159fc",
+   "pagesSha": "65f711af853f93faba1cb5f81e02e0b42543ec76da4676294a827500dc194e7e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "mom",
+      "page": 2
+     },
+     {
+      "word": "dad",
+      "page": 1
+     },
+     {
+      "word": "baby",
+      "page": 3
+     },
+     {
+      "word": "granny",
+      "page": 4
+     },
+     {
+      "word": "hot",
+      "page": 6
+     },
+     {
+      "word": "cold",
+      "page": 7
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 7
+  },
+  {
+   "bookId": "4ed95c0b-9261-490f-a603-e0fe6d77622c",
+   "title": "Butterfly and Hornbill",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "13654326-ddba-4da3-a3b8-474002018704",
+   "pagesSha": "6ceb384bb793541ee1981917a34a2b48ef45b7774cc488284338254b7c21518e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "butterfly",
+      "page": 1
+     },
+     {
+      "word": "smaller",
+      "page": 1
+     },
+     {
+      "word": "biggest",
+      "page": 5
+     },
+     {
+      "word": "owl",
+      "page": 4
+     },
+     {
+      "word": "parrot",
+      "page": 3
+     },
+     {
+      "word": "fly",
+      "page": 7
+     },
+     {
+      "word": "than",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "8c6d750d-c9cf-4b89-94fb-34bf1821d68e",
+   "title": "Fruits",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "ff1b6e0b-8c80-41a5-afbd-1633367372f1",
+   "pagesSha": "a4e52c33889b34b0a58d1f1b8371322a47a98e00bbd112baee000616f2ef737e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "fruit",
+      "page": 1
+     },
+     {
+      "word": "sweet",
+      "page": 2
+     },
+     {
+      "word": "eat",
+      "page": 2
+     },
+     {
+      "word": "oranges",
+      "page": 5
+     },
+     {
+      "word": "apples",
+      "page": 6
+     },
+     {
+      "word": "mangoes",
+      "page": 4
+     },
+     {
+      "word": "enjoy",
+      "page": 5
+     },
+     {
+      "word": "people",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "7a79ffcf-49e9-4e6c-9594-fb85cdf61432",
+   "title": "My Vocabulary Book",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "cab474d6-423d-4822-a74e-4ac4be829ea6",
+   "pagesSha": "e0c227cbf7299a11f8f5792e2be9bf60ce2f64ebe3455094707b3a340c77da7b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "dress",
+      "page": 3
+     },
+     {
+      "word": "eye",
+      "page": 1
+     },
+     {
+      "word": "bottle",
+      "page": 5
+     },
+     {
+      "word": "oven",
+      "page": 6
+     },
+     {
+      "word": "flag",
+      "page": 7
+     },
+     {
+      "word": "school",
+      "page": 7
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "95a814fd-e791-434a-803c-2693c3561684",
+   "title": "We Have Fun",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "99902ecd-c886-4a48-a3a6-d4649015d05c",
+   "pagesSha": "92f1ded18e1b3ff6c2a7c813c76ce28170159a5b2ea74e6783f9fbc99dd96d2d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "fun",
+      "page": 1
+     },
+     {
+      "word": "school",
+      "page": 1
+     },
+     {
+      "word": "classroom",
+      "page": 2
+     },
+     {
+      "word": "lessons",
+      "page": 3
+     },
+     {
+      "word": "home",
+      "page": 6
+     },
+     {
+      "word": "enjoy",
+      "page": 5
+     },
+     {
+      "word": "way",
+      "page": 6
+     },
+     {
+      "word": "back",
+      "page": 6
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "967a834a-01d8-4cff-9514-86f30837df5e",
+   "title": "The Big Juicy Apple",
+   "source": "lets_read",
+   "license": "CC BY 3.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "86bb4540-4534-47a6-a4a5-40ad0689b022",
+   "pagesSha": "43cb4e02ef73a36689e97c80a86482a7229cb78df431be11cf723120f94274d4",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "apple",
+      "page": 5
+     },
+     {
+      "word": "tree",
+      "page": 3
+     },
+     {
+      "word": "grow",
+      "page": 1
+     },
+     {
+      "word": "plant",
+      "page": 1
+     },
+     {
+      "word": "juicy",
+      "page": 7
+     },
+     {
+      "word": "branches",
+      "page": 3
+     },
+     {
+      "word": "baskets",
+      "page": 5
+     },
+     {
+      "word": "sweet",
+      "page": 8
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 9
+  },
+  {
+   "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+   "title": "Vayu, the wind",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "6762a3de-c0c3-4b02-baa4-6b8907071c6b",
+   "pagesSha": "06a5083a7b2b4fad425b33beb20a99816e81629293926c8113ca22cd635e4b59",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "wind",
+      "page": 1
+     },
+     {
+      "word": "hot",
+      "page": 1
+     },
+     {
+      "word": "cool",
+      "page": 1
+     },
+     {
+      "word": "milk",
+      "page": 2
+     },
+     {
+      "word": "window",
+      "page": 3
+     },
+     {
+      "word": "train",
+      "page": 8
+     },
+     {
+      "word": "clouds",
+      "page": 4
+     },
+     {
+      "word": "lightning",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Vayu"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft",
+     "mode": "split"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "594ccde3-8659-4613-9bbc-b6879b449878",
+   "title": "Where is the Rat?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "a2bcd245-80f4-4cfe-98f7-adbb309896ee",
+   "pagesSha": "9c9cb7b570776df65914bb4ca61a4e13d8908856e8bebb19dd5cd2ba2a7c1dcb",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "rat",
+      "page": 1
+     },
+     {
+      "word": "bed",
+      "page": 4
+     },
+     {
+      "word": "door",
+      "page": 5
+     },
+     {
+      "word": "bag",
+      "page": 6
+     },
+     {
+      "word": "case",
+      "page": 10
+     },
+     {
+      "word": "under",
+      "page": 4
+     },
+     {
+      "word": "behind",
+      "page": 5
+     },
+     {
+      "word": "cupboard",
+      "page": 8
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "8178ca5c-26f6-441c-a3ec-020074a7d2e1",
+   "title": "Can you see them?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "cf4423d0-c56b-4aed-b03a-2a66f9e2df47",
+   "pagesSha": "6dc70ebc8ed643d186db4551d16617300c625317c1eccd18f6c4abbaf825a0d7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "lizard",
+      "page": 5
+     },
+     {
+      "word": "snail",
+      "page": 2
+     },
+     {
+      "word": "all",
+      "page": 11
+     },
+     {
+      "word": "them",
+      "page": 11
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+   "title": "Protect the Environment",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "83cfd363-5c50-4dd0-902e-f51961eb351f",
+   "pagesSha": "4a9f5c146df06dd004a7d9beb270d9b7f596edf13971e6e671eaddddd0acf0c9",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "students",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 2
+     },
+     {
+      "word": "bags",
+      "page": 3
+     },
+     {
+      "word": "bins",
+      "page": 7
+     },
+     {
+      "word": "throw",
+      "page": 7
+     },
+     {
+      "word": "pick",
+      "page": 5
+     },
+     {
+      "word": "wash",
+      "page": 8
+     },
+     {
+      "word": "hands",
+      "page": 8
+     }
+    ],
+    "names": [
+     "Bounmy"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "9d091cab-b07c-4b25-bda5-25271c079df0",
+   "title": "The Moon and the Cap",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "92c1da03-0c85-45ee-9c62-7c1200f77592",
+   "pagesSha": "84eb20833d4c7e4200f5536f942396f90c933dab9671dc8479c2295e6f5b2859",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "cap",
+      "page": 2
+     },
+     {
+      "word": "moon",
+      "page": 6
+     },
+     {
+      "word": "wind",
+      "page": 3
+     },
+     {
+      "word": "tree",
+      "page": 4
+     },
+     {
+      "word": "smile",
+      "page": 7
+     },
+     {
+      "word": "night",
+      "page": 6
+     },
+     {
+      "word": "happy",
+      "page": 9
+     },
+     {
+      "word": "branch",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Chintu"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "0465b125-a4db-450e-863b-92e51834a4e4",
+   "title": "Children Like to Play",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "7743eef4-2438-4c14-be41-bf2a8846c4b2",
+   "pagesSha": "1aa437bb6efd757d0687425dfd69845a4cf8d949711c7c183fe361bb9ad335ca",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "play",
+      "page": 1
+     },
+     {
+      "word": "games",
+      "page": 10
+     },
+     {
+      "word": "football",
+      "page": 4
+     },
+     {
+      "word": "jump",
+      "page": 7
+     },
+     {
+      "word": "dolls",
+      "page": 11
+     },
+     {
+      "word": "water",
+      "page": 8
+     },
+     {
+      "word": "hide",
+      "page": 3
+     },
+     {
+      "word": "seek",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Connie",
+     "Sam",
+     "Elsie",
+     "Nelly",
+     "Keisha",
+     "Dona"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "01be88d1-1fb5-4524-975c-a5368d37d7a3",
+   "title": "Happy Akai",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "f148bda4-0a89-440b-b197-0d5112be798d",
+   "pagesSha": "2c8fec9d37e6adcaa21506c6cda1d6c671a3458fa265ec2734ee8a68b36fd2b1",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "shoes",
+      "page": 1
+     },
+     {
+      "word": "market",
+      "page": 5
+     },
+     {
+      "word": "mother",
+      "page": 2
+     },
+     {
+      "word": "new",
+      "page": 7
+     },
+     {
+      "word": "happy",
+      "page": 12
+     },
+     {
+      "word": "shop",
+      "page": 6
+     },
+     {
+      "word": "wear",
+      "page": 11
+     },
+     {
+      "word": "night",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Akai"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+   "title": "The Time-Travelling River",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 3,
+   "catalogId": "c4e9d122-2eeb-42db-9b26-201b677c382c",
+   "pagesSha": "a9bff70b627b9178f806de3fdc7479bd1629f9d5cf889afc4e7846237203ae14",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "river",
+      "page": 1
+     },
+     {
+      "word": "water",
+      "page": 6
+     },
+     {
+      "word": "clean",
+      "page": 17
+     },
+     {
+      "word": "food",
+      "page": 6
+     },
+     {
+      "word": "animals",
+      "page": 7
+     },
+     {
+      "word": "birds",
+      "page": 7
+     },
+     {
+      "word": "plants",
+      "page": 7
+     },
+     {
+      "word": "future",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Stella Bowles"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "3-4",
+      "5-6"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 3~4 나눠서"
+    },
+    "read": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+    }
+   },
+   "pages": 22
+  },
+  {
+   "bookId": "8017bfc9-7ca6-4ace-a1ae-445abc21d66a",
+   "title": "Sisanda\\'s gift",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "91cb8349-fe57-4a9b-a601-51b34d2306cd",
+   "pagesSha": "9bed73c9cfe4112d6fe7842bad28efd149e6b57bea67e87387b551315f7b1430",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "giraffe",
+      "page": 2
+     },
+     {
+      "word": "baby",
+      "page": 3
+     },
+     {
+      "word": "book",
+      "page": 4
+     },
+     {
+      "word": "read",
+      "page": 3
+     },
+     {
+      "word": "birthday",
+      "page": 2
+     },
+     {
+      "word": "party",
+      "page": 2
+     },
+     {
+      "word": "voice",
+      "page": 3
+     },
+     {
+      "word": "game",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Sisanda",
+     "Thokozani",
+     "Miss Khanyile"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    }
+   },
+   "pages": 5
+  },
+  {
+   "bookId": "64441baa-6b3d-412a-9d80-6a3dab3c85ba",
+   "title": "Hare and Hyena fight",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "3ff60e01-47b5-4cdb-bb74-992c42023129",
+   "pagesSha": "b40a9eef8d537bfae2b9bc1acff9dd4824b94fb105cdd9f812e4be5d5b7b83dd",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "farm",
+      "page": 1
+     },
+     {
+      "word": "lazy",
+      "page": 10
+     },
+     {
+      "word": "plant",
+      "page": 1
+     },
+     {
+      "word": "help",
+      "page": 3
+     },
+     {
+      "word": "together",
+      "page": 4
+     },
+     {
+      "word": "friends",
+      "page": 10
+     },
+     {
+      "word": "hard",
+      "page": 2
+     },
+     {
+      "word": "steal",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Hare",
+     "Hyena"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+   "title": "Drones in our Modern World",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "905794a1-1316-4dc5-b274-c2c75d513dab",
+   "pagesSha": "7d73b84774b906cdc60f6366b3ab7fa6a0f819bc2c55215a5771e619c2941130",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "pilot",
+      "page": 2
+     },
+     {
+      "word": "farm",
+      "page": 3
+     },
+     {
+      "word": "farmers",
+      "page": 3
+     },
+     {
+      "word": "animals",
+      "page": 4
+     },
+     {
+      "word": "weather",
+      "page": 8
+     },
+     {
+      "word": "ocean",
+      "page": 10
+     },
+     {
+      "word": "cameras",
+      "page": 3
+     },
+     {
+      "word": "medicine",
+      "page": 7
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "51a471aa-e909-4116-9642-9cb39b167a00",
+   "title": "Nomfundo and the forest animals",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "a8b4063f-6411-4bc2-818a-6bd7f0bd94c0",
+   "pagesSha": "b0c9d4b5ad35d972f44c3109911d702303135db3ed18cf087ba8e770f0f39e23",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "forest",
+      "page": 1
+     },
+     {
+      "word": "book",
+      "page": 1
+     },
+     {
+      "word": "balloons",
+      "page": 7
+     },
+     {
+      "word": "friend",
+      "page": 8
+     },
+     {
+      "word": "tree",
+      "page": 2
+     },
+     {
+      "word": "ribbon",
+      "page": 8
+     },
+     {
+      "word": "frogs",
+      "page": 10
+     },
+     {
+      "word": "tiny",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Nomfundo",
+     "Bushy",
+     "Benji"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+   "title": "Who can count to ten?",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "2d7e2003-4d21-4a0b-9240-c058547bb26c",
+   "pagesSha": "154a536fefa17cc7b7816716b7d9547a50d8b45d6e5bfb6ab1a4dd153574dab6",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "count",
+      "page": 5
+     },
+     {
+      "word": "king",
+      "page": 1
+     },
+     {
+      "word": "biggest",
+      "page": 6
+     },
+     {
+      "word": "strong",
+      "page": 10
+     },
+     {
+      "word": "tiny",
+      "page": 15
+     },
+     {
+      "word": "queen",
+      "page": 16
+     },
+     {
+      "word": "crowd",
+      "page": 6
+     },
+     {
+      "word": "wise",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Leopard",
+     "Elephant",
+     "Boar",
+     "Ape",
+     "Antelope"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    }
+   },
+   "pages": 16
+  },
+  {
+   "bookId": "5ed911ea-7d74-4537-b271-598d3339b6d1",
+   "title": "Magezi and the finger of millet",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "9a6068e4-2462-464d-9683-3e32df8ee379",
+   "pagesSha": "ec6fdda3c70a905d49c5d8a3583b1db8a6fbda16d817405651bb1ab1077de13b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "egg",
+      "page": 9
+     },
+     {
+      "word": "mango",
+      "page": 10
+     },
+     {
+      "word": "feather",
+      "page": 13
+     },
+     {
+      "word": "garden",
+      "page": 3
+     },
+     {
+      "word": "share",
+      "page": 1
+     },
+     {
+      "word": "king",
+      "page": 18
+     },
+     {
+      "word": "mud",
+      "page": 17
+     }
+    ],
+    "names": [
+     "Magezi Mataala Manene",
+     "Kasiru Kasiira Katono"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    },
+    "play_edition": {
+     "bands": [
+      "3-4",
+      "5-6"
+     ],
+     "status": "draft",
+     "mode": "plain",
+     "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+    }
+   },
+   "pages": 20
+  },
+  {
+   "bookId": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+   "title": "Jungle Brew",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "4162dec6-7113-4aa4-829d-b53eac7b465a",
+   "pagesSha": "3fa58f4d674e8649f7fa95944eac90bcaad8c90bc1010653c44f728b85f253e8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "jungles",
+      "page": 6
+     },
+     {
+      "word": "tea",
+      "page": 16
+     },
+     {
+      "word": "smell",
+      "page": 1
+     },
+     {
+      "word": "parrot",
+      "page": 2
+     },
+     {
+      "word": "journey",
+      "page": 7
+     },
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "peace",
+      "page": 20
+     },
+     {
+      "word": "coconuts",
+      "page": 9
+     }
+    ],
+    "names": [
+     "Bulbuli",
+     "Totaram",
+     "Bandaroo",
+     "Hathi",
+     "Koyal"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    },
+    "play_edition": {
+     "bands": [
+      "3-4",
+      "5-6"
+     ],
+     "status": "draft",
+     "mode": "plain",
+     "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+    }
+   },
+   "pages": 23
+  },
+  {
+   "bookId": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+   "title": "Up World, down world",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 4,
+   "catalogId": "9f6aad39-f0b5-41b2-86f5-0255cc99136f",
+   "pagesSha": "12b13dab71d7946a9db2476bab818801bf5ec8838f2590b760455cefe7ecfcc1",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "tree",
+      "page": 2
+     },
+     {
+      "word": "book",
+      "page": 2
+     },
+     {
+      "word": "balloons",
+      "page": 8
+     },
+     {
+      "word": "friends",
+      "page": 14
+     },
+     {
+      "word": "home",
+      "page": 7
+     },
+     {
+      "word": "help",
+      "page": 18
+     },
+     {
+      "word": "party",
+      "page": 18
+     },
+     {
+      "word": "forest",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Fatima",
+     "Gopa",
+     "Baankey",
+     "Firki",
+     "Hari",
+     "Vaidya",
+     "Dipu"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 5~6 나눠서 · 열린 바다 읽어 주기"
+    },
+    "read": {
+     "bands": [
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together",
+     "reason": "열린 바다 같이 읽기 — 혼자 읽기는 다음 앱 몫"
+    },
+    "play_edition": {
+     "bands": [
+      "3-4",
+      "5-6"
+     ],
+     "status": "draft",
+     "mode": "plain",
+     "reason": "1,000낱말 넘는 CC BY 책 — 줄인 판(개작 표시·출처)"
+    }
+   },
+   "pages": 23
+  }
+ ]
+}
