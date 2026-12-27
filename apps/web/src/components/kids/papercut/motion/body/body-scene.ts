@@ -13,6 +13,7 @@ import type { SceneContext } from '../PixiStage'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
 import sequences from './body-sequences.json'
 import { BODY_RIG, makeBodyKit } from './parts'
+import { grounded, groundPair } from '../world/ground'
 
 export const BODY_WORDS = ['head', 'hand', 'eye', 'mouth', 'ear', 'foot', 'arm', 'leg'] as const
 export type BodyWord = (typeof BODY_WORDS)[number]
@@ -33,10 +34,10 @@ type Actor = { act: (k: number, now: number) => void; look: () => P }
 
 export async function buildBodyScene(ctx: SceneContext, io: ShellIO, input: { assets: BodyAssets; word: BodyWord; mouse?: string }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, word = input.word, urls = [A.atlas, A.sky, A.field, ...(word === 'eye' || word === 'head' ? [A.butterfly] : []), ...(word === 'foot' && A.footprint ? [A.footprint] : []), ...(word === 'ear' && input.mouse ? [input.mouse] : [])]
+  const A = grounded(input.assets), word = input.word, urls = [A.atlas, A.sky, A.field, ...(word === 'eye' || word === 'head' ? [A.butterfly] : []), ...(word === 'foot' && A.footprint ? [A.footprint] : []), ...(word === 'ear' && input.mouse ? [input.mouse] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(29), kit = makeBodyKit(PIXI, tex(A.atlas))
-  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), stage = new PIXI.Container(), fx = new PIXI.Container()
   root.addChild(sky, field, world); world.addChild(stage, fx)
   const px = word === 'ear' ? 262 : 404

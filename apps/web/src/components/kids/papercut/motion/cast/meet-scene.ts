@@ -12,6 +12,7 @@ import { BODY_SHEET, castOf, castSheet, type Group, type Who } from '../grow/cas
 import { hello, rest, step } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
+import { groundPair } from '../world/ground'
 
 const P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`
 /** 들어와 다 설 때까지(ms). 섬을 떠나는 장면(leave-meet)과 더해 앞의 5.4초를 넘지 않는다 */
@@ -29,7 +30,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금의 들판. 홈을 세우지 못하면 들판에서 만난다
   const hill = new PIXI.Container(), place = input.group > 1 ? await buildHomeScene({ ...ctx, root: hill }, { tier: input.group as 2 | 3, marks: 0, time: 'day', clear: true }).catch(() => null) : null
   await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
-  const sky = new PIXI.Sprite(tex(SKY)), field = new PIXI.Sprite(tex(FIELD)), world = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
+  const { sky, field } = groundPair(PIXI, tex(SKY), tex(FIELD)), world = new PIXI.Container(); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
   // 고르는 것은 앞의 넷이다: 뒤는 옅은 종이 한 장 너머로 물린다
   const haze = new PIXI.Graphics().rect(0, 0, 10, 10).fill(0xf6fbff); haze.alpha = 0.34; if (place) hill.addChild(haze)
   // 이 순간의 움직임은 여섯 아이의 것이다. 뒤는 한 장으로 찍어 두고 다시 그리지 않는다

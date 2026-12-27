@@ -1,0 +1,33 @@
+// apps/web/src/components/kids/papercut/motion/world/ground.ts
+// 장면들이 서는 뒤(하늘 한 장 + 땅 한 장) — 아이가 지금 걷는 섬에 맞춰 바뀐다(PLAY_DESIGN_BASELINE 「세계도 함께 오른다」).
+// 섬 1~3 은 지금 그림 그대로, 섬 4 밀밭 · 섬 5 기차역 마을 · 섬 6 책으로 쌓은 성. 크기와 물끝이 같아 장면은 주소만 바꿔 든다.
+// 뜻 장면에서 뒤는 움직이지 않는다. 그림은 scripts/play-world/grow/make_ground.py 가 짓는다.
+import type { Sprite, Texture } from 'pixi.js'
+import type { SceneContext } from '../PixiStage'
+import { growthNow } from '../grow/growth'
+
+/** 지금 걷는 섬(1~6). 다 마쳤으면 6 */
+export const islandNow = (islandsDone = growthNow().islandsDone): number => Math.min(6, Math.max(0, islandsDone) + 1)
+const SWAP = { sky: '/weather/sky-bg.webp', field: '/weather/field.webp', room: '/color/color-bg.webp' } as const
+type Kind = keyof typeof SWAP
+/** 주소 하나를 그 섬의 것으로. 바꿀 것이 아니면 그대로 */
+export function groundUrl(url: string, kind: Kind, island = islandNow()): string {
+  if (island < 4 || !url.endsWith(SWAP[kind])) return url
+  return url.slice(0, -SWAP[kind].length) + (kind === 'room' ? `/world/room${island < 6 ? 2 : 3}.webp` : `/world/ground${island}-${kind}.webp`)
+}
+/** 장면이 받은 그림 묶음에서 뒤만 바꾼다 */
+export function grounded<T extends object>(assets: T, island = islandNow()): T {
+  const out = { ...assets } as Record<string, unknown>
+  for (const k of ['sky', 'field', 'room'] as const) if (typeof out[k] === 'string') out[k] = groundUrl(out[k], k, island)
+  return out as T
+}
+/** 하늘 그림에서 땅에 가려지는 아래쪽은 그리지 않는다(화면을 두 번 칠하지 않게) */
+/** 섬을 알아보게 하는 큰 것(풍차 · 역 · 성). 뜻 장면에는 두지 않는다 — 낱말의 그림과 헷갈린다. 유닛 마침 · 말로 빚기 · 재주에서만 */
+export const groundMark = (skyUrl: string): string | null => (/\/world\/ground\d-sky\.webp$/.test(skyUrl) ? skyUrl.replace('-sky.webp', '-mark.webp') : null)
+export const SKY_CUT = 700
+export function groundPair(PIXI: SceneContext['PIXI'], skyTex: Texture, fieldTex: Texture, markTex?: Texture | null): { sky: Sprite; field: Sprite; mark: Sprite | null } {
+  const f = skyTex.frame, k = f.height / 900, sky = new PIXI.Sprite(new PIXI.Texture({ source: skyTex.source, frame: new PIXI.Rectangle(f.x, f.y, f.width, SKY_CUT * k) })), field = new PIXI.Sprite(fieldTex), mark = markTex ? new PIXI.Sprite(new PIXI.Texture({ source: markTex.source, frame: new PIXI.Rectangle(0, 200 * (markTex.height / 900), markTex.width, 400 * (markTex.height / 900)) })) : null
+  sky.anchor.set(0.5, 558 / SKY_CUT); field.anchor.set(0.5, (558 - 380) / 520)
+  mark?.anchor.set(0.5, 358 / 400)
+  return { sky, field, mark }
+}

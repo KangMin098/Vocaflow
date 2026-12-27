@@ -880,3 +880,10 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 **6) 만나는 장면의 뒤가 바뀌었다**(그 무리의 홈). 넘기는 값은 그대로다. 그림이 늦으면 예전 들판에서 만난다.
 
 **7) Wim 의 그림을 다시 받는다.** `09b3dfe741` 의 `cast-wim.webp` 와 `cast.json` 이 어긋나 손이 깨진다. 이 커밋으로 합친다.
+
+## 79. 구현 ← 섬 4~6 의 배경 · 유닛 마침 · 전환이 저절로 바뀐다 (D2 · 12-28)
+
+- **넘기는 값은 하나도 바뀌지 않았다.** 장면이 `setGrowth` 의 마친 섬 수에서 지금 걷는 섬을 셈해, 받은 하늘 · 땅 · 방 · 바다 그림을 그 섬의 것으로 바꿔 든다. `setGrowth` 를 부르지 않으면 섬 1 로 본다.
+- 파일 이름과 내보내는 이름을 바꾸지 않았다. **새로 생긴 것만** 있다: `world/ground.ts` · `world/air.ts` · `world/sea-art.ts`, 그림 `public/kids/papercut/world/` 의 `ground*` · `room2` · `room3` · `sea2-bg` · `sea3-bg` · `sea-far` · `sea-near` · `wave2-*`.
+- **합칠 때 겹칠 수 있는 곳:** 구현이 고친 `rig/pip-rig.ts`(손 관절) · `symbol/symbol-scene.ts`(친구 자리) · `world/island-scene.ts`(친구). 세 파일 모두 이쪽도 고쳤다. 친구의 자리와 손 관절은 구현 것을 따르면 된다.
+- **때와 날씨(단계 3):** `HomeWorld` 를 쓰면 그 때와 날씨가 전환 · 유닛 마침으로 저절로 이어진다. 쓰지 않으면 기기의 시각과 맑음이다. 직접 정하려면 `setAir({ time, weather })`.

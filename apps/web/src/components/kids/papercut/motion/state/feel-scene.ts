@@ -12,6 +12,7 @@ import { PIP_AT, pipRig } from '../rig/pip-rig'
 import { feelFace } from './face'
 import { paperThing, type FeelWord } from './parts'
 import sequences from './state-sequences.json'
+import { grounded, groundPair } from '../world/ground'
 
 export type FeelAssets = { pip: string; things: string; sky: string; field: string }
 export const STATE_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
@@ -20,10 +21,10 @@ const GROUND = 660, HEIGHT = 520, X = 880, GILLS = [['gill-l', 1], ['gill-r', -1
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k
 
 export async function buildFeelScene(ctx: SceneContext, io: ShellIO, input: { assets: FeelAssets; word: FeelWord }): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, A = input.assets, happy = input.word === 'happy', urls = [A.pip, A.things, A.sky, A.field]
+  const { PIXI, root, size, reduced } = ctx, A = grounded(input.assets), happy = input.word === 'happy', urls = [A.pip, A.things, A.sky, A.field]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(61), kit = makeBodyKit(PIXI, tex(A.pip))
-  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(X, GROUND, 106, 13).fill({ color: 0x2c4a1c, alpha: 0.28 }), thread = new PIXI.Graphics(), fx = new PIXI.Container()
   const pip = pipRig(PIXI, BODY_RIG, kit.sprite, HEIGHT); pip.view.position.set(X, GROUND)
   const balloon = paperThing(PIXI, tex(A.things), 'balloon', 'red', 230), face = feelFace(PIXI, pip, input.word, 1), gloom = new PIXI.Graphics().rect(-4000, -4000, 9000, 9000).fill(0x8d9ccf); gloom.blendMode = 'multiply'; gloom.alpha = 0

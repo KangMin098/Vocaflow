@@ -43,6 +43,8 @@ export type PipRig = {
   openHand: (side: Side, on: boolean) => void
   /** 머리에 다른 것을 얹거나 머리를 보여 줄 때: 핍은 털모자를 벗고, 머리칼이 곧 머리인 주인공은 볏만 눕힌다. reset 뒤에 부른다 */
   bare: (on: boolean) => void
+  /** 핍의 판 위 한 점이 이 무리에서는 발에서 얼마나 떨어져 있나(장면의 좌표). 손에 든 것 · 입에 가는 것을 놓을 때 쓴다 */
+  spot: (x: number, y: number) => { x: number; y: number }
   /** 앉을 때 긴 옷자락이 땅 밑으로 내려가지 않게 접는다(1 = 다 폄). reset 이 다시 편다 */
   tuck: (v: number) => void
   /** 이 조각을 머리 앞으로 */
@@ -142,6 +144,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   const worn = wearGear(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, data }, dressed ? undefined : [])
   const rig: PipRig = {
     view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, worn, data }, k => { sized = k; made.root.scale.set((group === 1 ? 1 : stageScale(group)) * k) }, dressed), stage: () => group, who: () => now, become,
+    spot(x, y) { const k = view.scale.y; if (group === 1) return { x: (x - PIP_AT.middle) * k, y: (y - 1760) * k }; const b = rig.board(x, y); return { x: b.x * k, y: b.y * k } },
     board(x, y) { const [bx, by] = boardTo(group, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
     seat: () => seatOf(group) * sized,
     reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0 }); show(); if (extra.size) cloaks(); rig.openHand('l', false); rig.openHand('r', false); rig.tuck(1) },
@@ -155,7 +158,10 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     turn(v) { mood.turn = v; for (const k of ['l', 'r'] as const) for (const i of [1, 2, 3]) joints[`gill-${k}${i}`].x = rest[`gill-${k}${i}`].x - 22 * v; joints.beanie.x = rest.beanie.x + 8 * v; show() },
     reach(side, x, y, bend = side === 'l' ? -1 : 1) {
       const S = group === 1 ? null : STAGES[group], s = S ? S.joint[`arm-upper-${side}`] : data.parts[`arm-upper-${side}`].joint, e = S ? S.joint[`arm-lower-${side}`] : data.parts[`arm-lower-${side}`].joint, q = S ? S.hand[side] : PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
-      const r = reachAngles(v(s), v(e), v(q), v(boardTo(group, x, y)), bend); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower
+      const go = (b: number) => reachAngles(v(s), v(e), v(q), v(boardTo(group, x, y)), b as 1 | -1)
+      // 팔이 긴 무리는 팔꿈치를 늘 바깥으로 꺾는다. 안으로 꺾으면 두 팔이 가슴 앞에서 엇갈려 얼굴과 물건을 가린다
+      const out = (r: { upper: number }) => { const c = Math.cos(r.upper), n = Math.sin(r.upper), dx = e[0] - s[0], dy = e[1] - s[1]; return Math.abs(s[0] + dx * c - dy * n - PIP_AT.middle) }
+      const a = go(bend), r = group === 1 || Math.abs(x - PIP_AT.middle) > 300 ? a : ((b: { upper: number; lower: number }) => (out(b) > out(a) + 1 ? b : a))(go(-bend)); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower
     },
     openHand(side, on) { palms[side].visible = on },
     bare(on) { if (now === 'pip') joints.beanie.visible = !on; else { const k = extra.get('crest'); if (k) k.pin.visible = !on && !hatted } },

@@ -14,12 +14,13 @@ import { pipRig, type PipRig } from '../rig/pip-rig'
 import { holdPose } from './craft-rig'
 import { craftNow, watchCraft } from './craft-state'
 import { cutPicture } from './cut-picture'
+import { groundMark, groundPair, groundUrl } from '../world/ground'
 
 const P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`
 export type MakerStage = SceneHandle & { /** 읽지 못한 말: 갸웃한다 */ puzzle: () => void; /** 곁 친구를 누를 자리(무대 비율 0~1) */ spots: () => { who: Who; x: number; y: number; w: number; h: number }[] }
 export async function buildMakerStage(ctx: SceneContext, input: { speaking: () => boolean; sound: (n: string) => void }): Promise<MakerStage> {
-  const { PIXI, root, size, reduced } = ctx, me = leadNow(), by = companions(); await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, GEAR_ATLAS, ...[me, ...by].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
-  const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(5), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), sky = new PIXI.Sprite(tex(SKY)), field = new PIXI.Sprite(tex(FIELD)), world = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520); root.addChild(sky, field, world)
+  const { PIXI, root, size, reduced } = ctx, me = leadNow(), by = companions(); const SKY_ = groundUrl(SKY, 'sky'), FIELD_ = groundUrl(FIELD, 'field'), peak = groundMark(SKY_); await PIXI.Assets.load([...(peak ? [peak] : []), SKY_, FIELD_, BODY_SHEET, GEAR_ATLAS, ...[me, ...by].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
+  const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(5), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), { sky, field, mark } = groundPair(PIXI, tex(SKY_), tex(FIELD_), peak ? tex(peak) : null), world = new PIXI.Container(); root.addChild(sky, ...(mark ? [mark] : []), field, world)
   const H = 300, k = H / BODY_RIG.height, shade = (r: number) => new PIXI.Graphics().ellipse(0, 0, r, r * 0.14).fill({ color: 0x2c4a1c, alpha: 0.28 })
   const stand = (who: Who, x: number, y: number, h: number) => { const box = new PIXI.Container(), R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who); box.position.set(x, y); box.addChild(shade(h * 0.24), R.view); world.addChild(box); return { who, R, box, x, y, h, k: h / BODY_RIG.height } }
   const beside = by.map((w, i) => stand(w, -300 - i * 140, -34 - i * 10, 180)), lead = new PIXI.Container(), pip: PipRig = pipRig(PIXI, BODY_RIG, kit.sprite, H, me), under = shade(74), dust = new PIXI.Container(); lead.addChild(under, pip.view); world.addChild(lead, dust); pip.craft.full(true)
@@ -47,10 +48,10 @@ export async function buildMakerStage(ctx: SceneContext, input: { speaking: () =
     if (pal) { const x = 420 - 190 * EASE.out(come), hop = reduced ? 0 : Math.abs(Math.sin(come * Math.PI * 3)) * 16 * (1 - come); guest.position.set(x, 4 - hop); guest.alpha = Math.min(1, come * 4); pal.friend?.pose(clock, { joy: pop >= 0 ? 0.6 : 0, look: -0.7, still: reduced }); if (pal.pic) pal.pic.rotation = reduced ? 0 : 0.03 * Math.sin(clock * 2.4) }
   }
   let W = 1, HH = 1, z = 1, at = { x: 0, y: 0 }
-  const relayout = (w: number, h: number) => { W = w; HH = h; z = Math.min(h / 470, w / 900); at = { x: w * (by.length > 1 ? 0.6 : by.length ? 0.54 : 0.48), y: h * 0.88 }; world.scale.set(z); world.position.set(at.x, at.y); let s = Math.max(w / 1500, h / 900); const y = h * 0.66; if (y - 558 * s > 0) s = y / 558; if (y + 342 * s < h) s = Math.max(s, (h - y) / 342); for (const b of [sky, field]) { b.scale.set(s); b.position.set(w / 2, y) } }
+  const relayout = (w: number, h: number) => { W = w; HH = h; z = Math.min(h / 470, w / 900); at = { x: w * (by.length > 1 ? 0.6 : by.length ? 0.54 : 0.48), y: h * 0.88 }; world.scale.set(z); world.position.set(at.x, at.y); let s = Math.max(w / 1500, h / 900); const y = h * 0.66; if (y - 558 * s > 0) s = y / 558; if (y + 342 * s < h) s = Math.max(s, (h - y) / 342); for (const b of mark ? [sky, mark, field] : [sky, field]) { b.scale.set(s); b.position.set(w / 2, y) } }
   const s0 = size(); relayout(s0.w, s0.h); draw()
   return {
-    urls: [SKY, FIELD], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(input.speaking(), reduced), particles: bits.length }), resize: relayout, destroy() { off(); tw.clear() },
+    urls: [SKY_, FIELD_], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(input.speaking(), reduced), particles: bits.length }), resize: relayout, destroy() { off(); tw.clear() },
     tick(dt) { clock += dt; tw.advance(dt); for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt / 0.5; if (b.life >= 1) { b.s.destroy(); bits.splice(i, 1); continue } b.s.x += b.vx * dt * (1 - b.life); b.s.y += b.vy * dt * (1 - b.life); b.s.alpha = 0.9 * (1 - b.life) } draw() },
     puzzle() { if (reduced) return; odd = 0; void tw.run(1.3, v => { odd = v >= 1 ? -1 : v }, EASE.linear) },
     spots: () => beside.map(a => ({ who: a.who, x: (at.x + (a.x - 62) * z) / W, y: (at.y + (a.y - 236) * z) / HH, w: (124 * z) / W, h: (240 * z) / HH })),

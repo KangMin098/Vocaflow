@@ -12,6 +12,7 @@ import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import sequences from './animals-sequences.json'
 import { makeAnimalsKit, type AnimalsArt } from './parts'
+import { grounded, groundPair } from '../world/ground'
 
 export const ANIMALS = ['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'] as const
 export type AnimalName = (typeof ANIMALS)[number]
@@ -30,10 +31,10 @@ export const hops = (k: number, n: number) => Math.abs(Math.sin(Math.PI * n * Ma
 
 export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: { assets: AnimalsAssets; animal: AnimalName; picture: string }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture]
+  const A = grounded(input.assets), who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(71), kit = makeAnimalsKit(PIXI, tex(A.atlas))
-  const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(A.sky), tex(A.field))
   const world = new PIXI.Container(), back = new PIXI.Container(), mid = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
   root.addChild(sky, field, world); world.addChild(back, mid, front, fx)
   const put = <T extends Container>(to: Container, s: T, x: number, y: number) => { s.position.set(x, y); to.addChild(s); return s }

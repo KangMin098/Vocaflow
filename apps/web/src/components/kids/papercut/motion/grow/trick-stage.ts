@@ -7,6 +7,7 @@ import { GEAR_ATLAS, KEEPSAKE_SIZE, looseKeepsake } from './gear'
 import type { Keepsake } from './growth'
 import { TRICK_ATLAS, trickActor } from './trick-actor'
 import type { TrickWord } from './tricks'
+import { groundPair } from '../world/ground'
 
 const P = '/kids/papercut', ART = { pip: `${P}/body/body-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, rail: `${P}/grow/peg-rail.webp` }
 export const TRICK_IMAGES = [...Object.values(ART), TRICK_ATLAS, GEAR_ATLAS] as const
@@ -18,7 +19,7 @@ export type TrickStage = SceneHandle & { play: (w: TrickWord) => Promise<void>; 
 
 export async function buildTrickStage(ctx: SceneContext, input: { worn: readonly Keepsake[]; rest: readonly Keepsake[]; speaking: () => boolean; hit?: () => void }): Promise<TrickStage> {
   const { PIXI, root, size, reduced } = ctx; await PIXI.Assets.load([...TRICK_IMAGES]); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
-  const sky = new PIXI.Sprite(tex(ART.sky)), field = new PIXI.Sprite(tex(ART.field)), rail = new PIXI.Sprite(tex(ART.rail)), pegs = new PIXI.Container(); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
+  const { sky, field } = groundPair(PIXI, tex(ART.sky), tex(ART.field)), rail = new PIXI.Sprite(tex(ART.rail)), pegs = new PIXI.Container();
   const actor = trickActor(PIXI, { pip: tex(ART.pip), props: tex(TRICK_ATLAS) }, 300, { reduced, hit: input.hit }); root.addChild(sky, field, rail, pegs, actor.view)
   let rest: readonly Keepsake[] = input.rest, clock = 0; const swing: { c: { rotation: number }; v: number; a: number }[] = []
   const hang = () => { pegs.removeChildren().forEach(c => c.destroy({ children: true })); swing.length = 0; const r = rack(size().w); rail.visible = rest.length > 0; rail.scale.set(r.k); rail.position.set(r.x, r.y); rest.slice(0, 4).forEach((k, i) => { const o = looseKeepsake(PIXI, tex(GEAR_ATLAS), k, true), pin = new PIXI.Container(), p = r.at(i); o.scale.set(r.size / KEEPSAKE_SIZE[k]); o.y = r.size * 0.42; pin.position.set(p.x, p.y); pin.addChild(o); pegs.addChild(pin); swing.push({ c: pin, v: reduced ? 0 : 1.6 - i * 0.2, a: 0 }) }) }
