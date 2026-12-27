@@ -18,6 +18,7 @@ import { STAGE_INFO, bookPickIsland } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
+import { productionAudioReadable } from '@/lib/play-factory/audio-provenance'
 import { pictureWalkOffer, pictureWalkShelf, walksFirst, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { devGuideBranchOpen } from './guide-server'
@@ -46,9 +47,12 @@ export function devTodayFirstIds(childId: string, env: Record<string, string | u
   return (env.PLAY_DEV_TODAY_FIRST ?? '').split(',').map(id => id.trim()).filter(Boolean)
 }
 
-/** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
+/**
+ * 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app).
+ * 운영 환경은 운영 소리 관문(audio-provenance.ts · 소리 길 결정)도 통과한 꾸러미만 — Gemini · 출처 모름 소리가 든 꾸러미는 빠진다.
+ */
 export function readableBundleRows<T extends { elements?: unknown }>(rows: readonly T[], env: ReleaseEnv): T[] {
-  return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env))
+  return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env) && productionAudioReadable(row.elements, env))
 }
 
 /** 개발에서 열리는 책 목록을 다시 셀 간격 — 목록은 꾸러미 전부를 읽어 세므로(어드민 재고와 같은 계산) 요청마다 읽지 않는다. */

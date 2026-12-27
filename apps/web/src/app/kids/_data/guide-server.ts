@@ -15,6 +15,7 @@ import { wordClipSrc } from '@/lib/play-content/voice'
 import { listenVoiceSet, readNarrationV2 } from '@/lib/play-content/narration'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
+import { productionAudioReadable } from '@/lib/play-factory/audio-provenance'
 import { readDevGates } from '@/lib/play-factory/open-book-gate'
 
 /** 두 벌 낭독의 한 클립(계약 판 2 §10) — 주소·해시·길이만 아이 쪽으로 */
@@ -64,6 +65,8 @@ export function isDevReviewedDraft(guide: PlayGuidePack | null | undefined, revi
 export function guideReadable(row: { status: string; revision: number; elements: { guide?: PlayGuidePack } & Record<string, unknown> }, childId: string, env: Record<string, string | undefined> = process.env): { ok: boolean; devOnly: boolean } {
   const release = bundleRelease(row.elements)
   if (!isReadableRelease(release, currentReleaseEnv(env.NODE_ENV))) return { ok: false, devOnly: false }
+  // 소리 길 결정(audio-provenance.ts) — 운영 환경은 Gemini · 출처 모름 소리가 든 꾸러미를 읽히지 않는다. 개발 · 시험은 그대로.
+  if (!productionAudioReadable(row.elements, env.NODE_ENV)) return { ok: false, devOnly: false }
   if (row.status === 'approved' && release === 'prod') return { ok: true, devOnly: false }
   if (!devGuideBranchOpen(childId, env)) return { ok: false, devOnly: true }
   // 계약 판 11 — 개발 발행이 이끎 관문을 통과한 것일 때만(dev_gates 에 'guide', 칸 없는 옛 발행 = 이끎 관문). 읽어 줄 책·그림 산책만 통과한 발행은 이끎이 아니다.

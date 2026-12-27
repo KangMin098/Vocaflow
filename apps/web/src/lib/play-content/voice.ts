@@ -2,6 +2,7 @@
 import index from './voice-g1.json'
 import wordIndex from './voice-g1-words.json'
 import { sfxEnabled } from './sfx'
+import { checkProductionAudio, isProductionNodeEnv } from '@/lib/play-factory/audio-provenance'
 
 /**
  * everyEn Play 원어 음성 voice-g1(Gemini TTS · scripts/kids/voice/cast.json).
@@ -18,7 +19,16 @@ export function withWordIndex(base: VoiceIndex & { revision?: string }, words: W
   if (!words.word || !Object.keys(words.word).length || words.revision !== base.revision) return base
   return { ...base, word: { ...words.word, ...(base.word ?? {}) }, sha256: { ...(words.sha256 ?? {}), ...(base.sha256 ?? {}) } }
 }
-const VOICE = withWordIndex(index as unknown as VoiceIndex & { revision?: string }, wordIndex as WordIndex)
+/**
+ * 소리 길 결정(PLAY_M7_DECISIONS 맨 위 · R34) — 운영(NODE_ENV production)에서는 Gemini 로 만든 색인을 쓰지 않는다.
+ * 색인에 운영 소리 관문(checkProductionAudio)에 걸리는 클립이 하나라도 있으면 빈 색인 — 원래 녹음 · 글자로 돌아간다.
+ * 개발 · 시험 환경은 그대로 쓴다.
+ */
+export function voiceForEnv<T extends VoiceIndex & { revision?: string }>(voice: T, nodeEnv: string | undefined): VoiceIndex & { revision?: string } {
+  if (!isProductionNodeEnv(nodeEnv) || checkProductionAudio(voice, 'prod').ok) return voice
+  return { revision: voice.revision, swap: {}, cheers: {} }
+}
+const VOICE = voiceForEnv(withWordIndex(index as unknown as VoiceIndex & { revision?: string }, wordIndex as WordIndex), process.env.NODE_ENV)
 
 export function voiceSrc(src: string, voice: VoiceIndex = VOICE): string {
   return voice.swap[src] ?? src

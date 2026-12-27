@@ -1,6 +1,7 @@
 {
  "version": 1,
  "revision": "voice-g1",
+ "audio_source": "gemini_tts",
  "word": {
   "word/able": "/kids/media/voice-g1/word/able.wav",
   "word/activity": "/kids/media/voice-g1/word/activity.wav",
