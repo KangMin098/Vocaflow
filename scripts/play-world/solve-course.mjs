@@ -49,7 +49,8 @@ for (const key of keys) {
   p.on('pageerror', e => errs.push(e.message.slice(0,160)))
   let idx = process.env.RESUME ? Math.max(0, c.activities.findIndex(a => a.kind === 'book')) : 0, tries = 0, done = false, stuck = ''; const T = Date.now()
   try {
-    await p.goto(`${BASE}/dev/play-day?unit=${unit}&day=${day}${process.env.RESUME ? '&resume=book' : ''}`, { waitUntil:'load', timeout:120000 }); await p.waitForSelector('main.kids-course', { timeout:60000 });
+    await p.goto(`${BASE}/dev/play-day?unit=${unit}&day=${day}${process.env.RESUME ? '&resume=book' : ''}`, { waitUntil:'load', timeout:120000 }); await p.waitForSelector('main.kids-course', { timeout:60000 }); if (process.env.CSS) await p.addStyleTag({ content: process.env.CSS }) // 고칠 모양을 미리 대 본다
+   
     if (process.env.VOYAGE && day === '1') { await p.locator('[data-arrival][data-phase="on"]').waitFor({ timeout: 8000 }); outcomes.push('arrive'); await p.waitForTimeout(3700); await p.screenshot({ path: `${SHOTS}/${unit}-arrive.jpg`, type: 'jpeg', quality: 82 }); await p.locator('[data-arrival]').waitFor({ state: 'detached', timeout: 12000 }); if (process.env.ARRIVE_ONLY) { console.log(key, 'OK', outcomes.join(',')); await p.close(); continue } } await p.waitForTimeout(1500)
     while (idx <= last && Date.now() - T < 520000) {
       const kind = await p.evaluate(() => document.querySelector('main.kids-course')?.getAttribute('data-scene'))
@@ -71,6 +72,7 @@ for (const key of keys) {
       if (kind === 'say-frame' && c.activities[idx].retell) {
         const at = await p.evaluate(() => +(document.querySelector('.kids-say-retell')?.getAttribute('data-scene') ?? -1)), pic = await p.evaluate(() => { const e = document.querySelector('.kids-say-retell .kids-picture img'); return e ? e.complete && e.naturalWidth > 0 : null })
         if (pic === false) errs.push(`장면 그림 없음 ${idx}-${at}`)
+        const low = await p.evaluate(() => { const e = document.querySelector('.kids-say-retell .kids-tools button'); return e ? Math.round(e.getBoundingClientRect().bottom - innerHeight) : 0 }); if (low > 0) errs.push(`단추가 화면 아래로 ${low}px ${idx}-${at}`)
         await p.screenshot({ path: `${SHOTS}/${unit}-${day}-say-${at}.jpg`, type: 'jpeg', quality: 80 })
         if (at >= 0 && at < c.activities[idx].retell.length - 1) { await act(p, c.activities[idx]); await p.waitForTimeout(400); if (!(await click(p, 'main.kids-course .kids-next', '다음 장면'))) { if (++tries > 25) { stuck = `${idx} 다시 말하기 ${at}번째`; break } } await p.waitForTimeout(400); continue }
       }
