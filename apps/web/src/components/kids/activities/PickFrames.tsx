@@ -11,6 +11,7 @@ import { KidsFigure as Figure } from '../KidsFigure'
 import { PaperWord } from '../PaperWord'
 import { Next } from './Next'
 import type { KidsActivityProps as Props, OfKind } from './types'
+import { sentenceChoiceDisplay } from '@/lib/play-content/reviewed-phonics-pictures'
 import { replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 
 type Option = { value: string; label: string; content: ReactNode }
@@ -32,7 +33,7 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
   const hinting = out.length >= 2 || (out.length > 0 && options.length - out.length <= 1)
   const island = usePaperIslandId()
   const art = useGameArtSwitch()
-  const useMaterial = (kind === 'word-change' || kind === 'sentence-blank') && art && island === 'phonics-island'
+  const useMaterial = (kind === 'word-change' || kind === 'sentence-blank' || kind === 'sentence-picture') && art && island === 'phonics-island'
   const material = useReviewedLetterMaterial(useMaterial)
   const state = (value: string) => solved ? (value === answer ? 'solved' : 'idle') : hinting && value === answer ? 'hint' : out.includes(value) ? 'out' : 'idle'
   return <div className={`kids-choice-scene kids-activity-board ${className}${material.ready ? ' pc-change-ready' : ''}`} onPointerDownCapture={useMaterial ? material.lockIfNotReady : undefined} onKeyDownCapture={useMaterial ? material.lockIfNotReady : undefined} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
@@ -54,7 +55,7 @@ export function SpellPickActivity({ activity, ...props }: Props & { activity: Of
 export function SentencePictureActivity({ activity, ...props }: Props & { activity: OfKind<'sentence-picture'> }) {
   return <PickScene {...props} id={activity.id} kind="sentence-picture" className="kids-sentence-picture" answer={activity.answer} promptAudio={activity.audio} instruction={activity.instruction}
     prompt={<span className="kids-card-art kids-sentence-prompt" aria-hidden="true"><Ear size={56} />{activity.text && <span className="kids-sentence-text" lang="en">{activity.text}</span>}</span>}
-    options={activity.choices.map((choice, index) => ({ value: choice.image, label: `${index + 1}번 그림: ${choice.imageAlt}`, content: <span className="kids-card-art kids-scene-art" aria-hidden="true"><img src={choice.image} alt="" draggable={false} /></span> }))} />
+    options={activity.choices.map((choice, index) => ({ value: choice.image, label: `${index + 1}번 그림: ${choice.imageAlt}`, content: <span className="kids-card-art kids-scene-art" aria-hidden="true"><img src={sentenceChoiceDisplay(activity.id, choice.image, choice.imageAlt)} alt="" draggable={false} /></span> }))} />
 }
 
 const pictureOption = (word: OfKind<'read-pick'>['target']) => ({ value: word.word, label: `${word.ko} 그림`, content: <span className="kids-card-art" aria-hidden="true"><Figure word={word} size={120} /></span> })
@@ -83,7 +84,12 @@ export function SentenceBlankActivity({ activity, ...props }: Props & { activity
   return <PickScene {...props} onSolved={() => setSolved(true)} id={activity.id} kind="sentence-blank" className="kids-sentence-blank" answer={activity.target.word} promptAudio={activity.audio} instruction={activity.instruction}
       prompt={<span className="kids-card-art kids-sentence-prompt" aria-hidden="true"><Ear size={48} />{sentence}</span>}
       options={activity.choices.map(word => {
-        const textOnly = phonics && !word.picture && word.kind === 'shape' && word.value === 'box'
+        const pic = word.picture
+        // This specific authored cell is transparent. Keep the visible word until its meaning is approved.
+        const empty = word.word === 'know' && word.ko === '알다' &&
+          pic?.src === '/kids/media/phonics-island/words-12.webp' &&
+          pic.columns === 4 && pic.rows === 4 && pic.x === 0 && pic.y === 0
+        const textOnly = phonics && (empty || (!pic && word.kind === 'shape' && word.value === 'box'))
         return {
           value: word.word,
           label: textOnly ? word.word : pictureOption(word).label,

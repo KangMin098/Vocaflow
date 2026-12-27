@@ -83,6 +83,25 @@ describe('pick views help ladder', () => {
     act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button')!.click())
     expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ firstCorrect: false, firstResponse: ['different'] }))
   })
+  it('swaps only the visible picture and keeps the authored sentence answer', () => {
+    const original = '/kids/media/phonics-island/pics/kick.webp'
+    const activity: KidsActivity = {
+      id: 'i3-l11-u6-day-4-activity-1', kind: 'sentence-picture', instruction: '고르기', instructionAudio: guide,
+      audio: guide, text: 'Look at the chocolate.', answer: '/kids/media/phonics-island/pics/chocolate.webp',
+      choices: [
+        { image: original, imageAlt: '차다 그림' },
+        { image: '/kids/media/phonics-island/pics/track.webp', imageAlt: '경주로 그림' },
+        { image: '/kids/media/phonics-island/pics/chocolate.webp', imageAlt: '초콜릿 그림' },
+      ],
+    }
+    const onComplete = render(activity)
+    const buttons = [...host.querySelectorAll<HTMLButtonElement>('.kids-answer')]
+    expect(buttons[0].querySelector('img')?.getAttribute('src')).toBe('/kids/media/phonics-island/reviewed-r44/kick.webp')
+    act(() => buttons[0].click())
+    act(() => buttons[2].click())
+    act(() => host.querySelector<HTMLButtonElement>('.kids-response-dock button')!.click())
+    expect(onComplete).toHaveBeenCalledWith(expect.objectContaining({ firstCorrect: false, firstResponse: [original] }))
+  })
   it('sentence-picture answers on the matching scene', () => {
     const activity = sentencePictureActivity(page(1), [page(2), page(3)], 'p1', guide)!
     const onComplete = render(activity)
