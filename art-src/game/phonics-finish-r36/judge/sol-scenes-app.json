@@ -1,0 +1,574 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "verdict": "PASS",
+  "scope": "로컬 Playwright의 실제 활동 컨트롤러 fixture에서 승인 12장면의 앱 표시를 검토했다. 1180×820과 1024×768 reduced 화면에서 각 6개 활동과 갤러리 한 장씩을 직접 확인했다.",
+  "excluded": "listen과 spell-pick은 미실행. 책은 기존 이어 읽기 한 쪽에 한정한다. 물리 기기 터치, 실제 녹음·인증·DB·채점, 전체 책 수용은 검토 범위에서 제외했다.",
+  "input_sha256": "2ac49f58595c2390582b30eb2e8fef20322bfa69e219e6af3f8b74601ade3317",
+  "input": "art-src/game/phonics-finish-r36/scenes-app.input.json",
+  "delivery": {
+    "path": "art-src/game/phonics-finish-r36/scenes-delivery.json",
+    "sha256": "363249b86cd72a87d456ba38d65120f1964f1c5fdcd5623d665872fb5cfe81df"
+  },
+  "report": {
+    "path": "output/phonics-finish/r37/browser/results.json",
+    "sha256": "7c8094fc6f4672ee5c8cb6830176caddd5fae0642386eb043800d4b23fdafdf4"
+  },
+  "generated": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+    "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+  },
+  "renderers": [
+    {
+      "path": "apps/web/tests/e2e/play-phonics-scenes.check.ts",
+      "sha256": "a1e32f88739a0d9e2ee03ebf25fe3ac27b6114838bd29c10c051cc3a1ed26048",
+      "lf_sha256": "a1e32f88739a0d9e2ee03ebf25fe3ac27b6114838bd29c10c051cc3a1ed26048"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-phonics-reuse-entry.tsx",
+      "sha256": "f2dd5bb2c74db95b38863f58832de669b05a3f68a88f2db4f0a8e7287757ac51",
+      "lf_sha256": "f2dd5bb2c74db95b38863f58832de669b05a3f68a88f2db4f0a8e7287757ac51"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "218d98d66b4413daccdcd1b00af8dd402bf57b089601ae123d325b0c50dd94b1",
+      "lf_sha256": "218d98d66b4413daccdcd1b00af8dd402bf57b089601ae123d325b0c50dd94b1"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484",
+      "lf_sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc",
+      "lf_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148",
+      "lf_sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c",
+      "lf_sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d",
+      "lf_sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+      "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2",
+      "lf_sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+    }
+  ],
+  "items": [
+    {
+      "word": "city",
+      "meaning": "도시",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/city.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/city.png",
+      "source_png_sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/city.webp",
+      "source_webp_sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/city.png",
+      "delivered_png_sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/city.webp",
+      "input_sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968",
+      "actual_routes": [
+        "read-match"
+      ],
+      "scope": "gallery_and_activity",
+      "verdict": "PASS",
+      "reason": "고층 건물과 전경의 차도·차량이 한 덩어리로 보여 지갑과 파티 그림 사이의 도시를 찾을 수 있다."
+    },
+    {
+      "word": "afternoon",
+      "meaning": "오후",
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/afternoon.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.png",
+      "source_png_sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.webp",
+      "source_webp_sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/afternoon.png",
+      "delivered_png_sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/afternoon.webp",
+      "input_sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "같은 들판의 높은 해에서 오른쪽 낮아진 해로 이어지고 오른쪽 테두리가 오후를 가리킨다."
+    },
+    {
+      "word": "age",
+      "meaning": "나이",
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "source_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "source_webp_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/age.png",
+      "delivered_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+      "input_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "같은 고양이가 어린 시기부터 성장해 지팡이를 짚는 시기까지 좌우 순서가 보인다."
+    },
+    {
+      "word": "autumn",
+      "meaning": "가을",
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/autumn.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "source_png_sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "source_webp_sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/autumn.png",
+      "delivered_png_sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/autumn.webp",
+      "input_sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "주황 단풍과 떨어지는 잎, 낙엽더미가 계절을 드러낸다."
+    },
+    {
+      "word": "birth",
+      "meaning": "태어남",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/birth.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "source_png_sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "source_webp_sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/birth.png",
+      "delivered_png_sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/birth.webp",
+      "input_sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "둥지의 알에서 병아리가 껍질을 깨고 나오는 순서가 보인다."
+    },
+    {
+      "word": "buy",
+      "meaning": "사다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/buy.png",
+      "source_png_sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/buy.webp",
+      "source_webp_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "delivered_png_sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "input_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "actual_routes": [
+        "letter-tiles"
+      ],
+      "scope": "gallery_and_activity",
+      "verdict": "PASS",
+      "reason": "가게에서 동전을 내밀고 빨간 물건을 받는 두 단계가 보이며 타일과 분리된다."
+    },
+    {
+      "word": "call",
+      "meaning": "부르다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/call.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/call.png",
+      "source_png_sha256": "bb49d854c812c035e5c7c26a9e76f4ea328baae354f4ecb8bc4a307412f1467a",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/call.webp",
+      "source_webp_sha256": "284557cd64e5c1ee03e01da56cab8c23bec0c348f58b39590e2b87c00b36c692",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/call.png",
+      "delivered_png_sha256": "bb49d854c812c035e5c7c26a9e76f4ea328baae354f4ecb8bc4a307412f1467a",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/call.webp",
+      "input_sha256": "284557cd64e5c1ee03e01da56cab8c23bec0c348f58b39590e2b87c00b36c692",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "개의 입에서 나온 소리에 등을 보인 고양이가 돌아보는 방향이 읽힌다."
+    },
+    {
+      "word": "chance",
+      "meaning": "기회",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/chance.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/chance.png",
+      "source_png_sha256": "054cd40161f3a7ccf91b6f9daeb7bde048cca25d72858934d6aa9f4edc04bf80",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/chance.webp",
+      "source_webp_sha256": "128a2f3aa142b621df60b1c46c668d30eff1c6d6829f51547307598537463b6b",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/chance.png",
+      "delivered_png_sha256": "054cd40161f3a7ccf91b6f9daeb7bde048cca25d72858934d6aa9f4edc04bf80",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/chance.webp",
+      "input_sha256": "128a2f3aa142b621df60b1c46c668d30eff1c6d6829f51547307598537463b6b",
+      "actual_routes": [
+        "word-change",
+        "book-resume"
+      ],
+      "scope": "gallery_and_activity",
+      "verdict": "PASS",
+      "reason": "게임에 끼지 못했던 파란 동물이 자리에 참여할 기회를 얻는다. 작은 책 그림에서도 오른쪽 동물의 자리와 화살표를 구분할 수 있다."
+    },
+    {
+      "word": "change",
+      "meaning": "바꾸다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/change.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/change.png",
+      "source_png_sha256": "9c31294f2857f4034e4db0840e2f0ba2ae3f0379c921276b0d70c79edad215cf",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/change.webp",
+      "source_webp_sha256": "1f95b12c04bfd54c754cef89a202c4937e74f4bcacc805ec3df51275071308bd",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/change.png",
+      "delivered_png_sha256": "9c31294f2857f4034e4db0840e2f0ba2ae3f0379c921276b0d70c79edad215cf",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/change.webp",
+      "input_sha256": "1f95b12c04bfd54c754cef89a202c4937e74f4bcacc805ec3df51275071308bd",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "같은 동물이 쓴 빨간 모자가 파란 모자로 바뀐다. 글자 바꾸기의 출발 낱말은 문자로만 등장하고 이 그림은 갤러리에서 확인했다."
+    },
+    {
+      "word": "cheap",
+      "meaning": "값싼",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/cheap.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.png",
+      "source_png_sha256": "399dd37dcdcf64e85cc87e8ab523e16e10648f89ef65092928ee0d4e24076340",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.webp",
+      "source_webp_sha256": "237c6626c7ce3884f5c6531ebc2741eb96e5ba00dd15cdf602a0602787f4c166",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/cheap.png",
+      "delivered_png_sha256": "399dd37dcdcf64e85cc87e8ab523e16e10648f89ef65092928ee0d4e24076340",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/cheap.webp",
+      "input_sha256": "237c6626c7ce3884f5c6531ebc2741eb96e5ba00dd15cdf602a0602787f4c166",
+      "actual_routes": [
+        "repeat",
+        "book-resume"
+      ],
+      "scope": "gallery_and_activity",
+      "verdict": "PASS",
+      "reason": "같은 초콜릿의 동전 두 개와 세 개를 비교하며 더 싼 쪽을 표시한다. 책에서도 비교 대상이 분리된다."
+    },
+    {
+      "word": "check",
+      "meaning": "확인하다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/check.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/check.png",
+      "source_png_sha256": "cb4cc3979de2b3965f134bb5d5f69e1942aec3bc6850e68aa768697549ae336a",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/check.webp",
+      "source_webp_sha256": "6431aa8ed56b97d8c97a367a107e84ff1dfe2642c006b40b58aad41d49673291",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/check.png",
+      "delivered_png_sha256": "cb4cc3979de2b3965f134bb5d5f69e1942aec3bc6850e68aa768697549ae336a",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/check.webp",
+      "input_sha256": "6431aa8ed56b97d8c97a367a107e84ff1dfe2642c006b40b58aad41d49673291",
+      "actual_routes": [],
+      "scope": "gallery_only",
+      "verdict": "PASS",
+      "reason": "비교할 사과와 돋보기로 살피는 실제 사과가 화살표로 연결된다."
+    },
+    {
+      "word": "clever",
+      "meaning": "영리한",
+      "original": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/clever.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/clever.png",
+      "source_png_sha256": "3d17271ee3952f3f0b49c0fd48b8820964020ee01e85e427f0daf7ae5ddb51cd",
+      "source_webp": "art-src/game/phonics-finish-r36/_wip/scenes/clever.webp",
+      "source_webp_sha256": "423d7ae2c91c93e534fbcafeb48843e80569e44ba053be6370353b04ef89b306",
+      "delivered_png": "art-src/game/phonics-finish-r36/assets/scenes/clever.png",
+      "delivered_png_sha256": "3d17271ee3952f3f0b49c0fd48b8820964020ee01e85e427f0daf7ae5ddb51cd",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/clever.webp",
+      "input_sha256": "423d7ae2c91c93e534fbcafeb48843e80569e44ba053be6370353b04ef89b306",
+      "actual_routes": [
+        "read-pick"
+      ],
+      "scope": "gallery_and_activity",
+      "verdict": "PASS",
+      "reason": "상 위의 사과에 닿지 않자 도구를 이용하는 해결 장면이 오른쪽 보기에 온전히 보인다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-read-pick.png",
+      "sha256": "30457c3043f1187bfa0c47efecb87e8e712e6e507817fa788376efee66faa398",
+      "name": "1180x820-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-word-change.png",
+      "sha256": "df2931d60e3299fdb3fa388aeff16a2c4fbbb2acac0f2dbff4470b7d5d8d8273",
+      "name": "1180x820-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "2f60ce005a04e2ee0bdae1a092014e6a8c47fe838cd9b87222fe460e7bb503e6",
+      "name": "1180x820-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-repeat.png",
+      "sha256": "64108aafc0abfe7d37dcb8f07c5b2d91c1ecd45c13e51dba36fd9045621fc965",
+      "name": "1180x820-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-read-match.png",
+      "sha256": "7f662821e5ab6960b49c07ebe2a29682f8eeeb632380eba560e386613bec6434",
+      "name": "1180x820-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-book-resume.png",
+      "sha256": "30249d5b2dee14d5c1e650caa9da45e0d7bb2011671c5074902ff6c56fa05d0e",
+      "name": "1180x820-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "cf835eebeee3c8daf4f9aec7c6805a30094eee0ff0dbb7c2584158b5fb1074a9",
+      "name": "1180x820-reduced-gallery-0"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-read-pick.png",
+      "sha256": "733d9ae25989fcb18c12b353c1ab79d4bd1bacfbc4191fa6f0ff11b7009ad544",
+      "name": "1024x768-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-word-change.png",
+      "sha256": "5daed870ab50f8bcb0e7b304d62e1c3023789951d090c5db3e8df79e964b3f9c",
+      "name": "1024x768-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "cb2c0e276f6b7c8bf03bad9e07a0a7831f7ea77b12e75b8a9a6604c66c0b88df",
+      "name": "1024x768-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-repeat.png",
+      "sha256": "16e6738283f2e7960b26617ef1a82356b2a92fb2a3d87437ad527ae9097e8031",
+      "name": "1024x768-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-read-match.png",
+      "sha256": "9d92b8ffe789f80dc0db447784aea280c19020a4fc92fcb54ebf7ca099f6b279",
+      "name": "1024x768-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-book-resume.png",
+      "sha256": "8d6a4b9472a2aa95a3c86e522320f37f47880175725d63ac4512c006ee0db15b",
+      "name": "1024x768-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "5d64bdd0a10e0e1d7edecb6ed63776f98b4f005c38838f91e72f5eccd5c06c40",
+      "name": "1024x768-reduced-gallery-0"
+    }
+  ],
+  "excluded_words": [
+    "believe",
+    "borrow",
+    "climb"
+  ],
+  "unavailable_kinds": [
+    "listen",
+    "spell-pick"
+  ],
+  "book_scope": "One exact authored resumed page, not a whole-book acceptance",
+  "book_page_index": 4,
+  "bindings": 12,
+  "delivery_sha256": "363249b86cd72a87d456ba38d65120f1964f1c5fdcd5623d665872fb5cfe81df",
+  "generated_sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2",
+  "dimensions": [
+    "1180x820",
+    "1024x768"
+  ],
+  "capture_count": 14,
+  "display_bindings": 12,
+  "gallery_only": [
+    "afternoon",
+    "age",
+    "autumn",
+    "birth",
+    "call",
+    "change",
+    "check"
+  ],
+  "checks": {
+    "read-pick": "class 보기 셋 중 오른쪽 clever의 도구와 사과가 보인다. 낱말·듣기 단추와 카드 경계가 겹치지 않는다.",
+    "word-change": "출발 철자 change가 세로로 줄바꿈되고 g 아래 강조선 일부가 짧게 보인다. g의 색 강조, c와 t 선택지, 목표 chance 그림과 듣기 단추는 모두 구별된다.",
+    "letter-tiles": "buy 장면과 세 칸, u·b·y 타일이 서로 분리된다.",
+    "repeat": "cheap의 비교 그림과 소리 단추, Tap and talk 단추가 선명하게 보인다.",
+    "read-match": "party·money·city 낱말 띠와 지갑·도시·파티 그림이 각각 분리된다.",
+    "book-resume": "총 여섯 쪽 중 인덱스 4인 다섯째 쪽에서 왼쪽 cheap과 오른쪽 chance의 핵심 차이가 보인다. 책갈피와 앞뒤 이동 발자국이 그림을 가리지 않는다.",
+    "gallery-0": "두 크기에서 5·5·2 배치로 12개 장면이 전부 표시된다. 그림 안 사람 얼굴, 인쇄 글자·숫자, 로고와 잘린 주제가 보이지 않는다.",
+    "binding": "납품 원본과 런타임 복사본이 각각 후보와 동일하다. 이전 104건과 새 12건의 대응표에서 believe·borrow·climb이 모두 제외되며 브라우저 보고서에도 세 그림의 노출이 없다."
+  },
+  "playwright_report": {
+    "source": {
+      "path": "output/phonics-finish/r37/browser/results.json",
+      "sha256": "7c8094fc6f4672ee5c8cb6830176caddd5fae0642386eb043800d4b23fdafdf4"
+    },
+    "fixture_only": true,
+    "conditions": 39,
+    "failures": 0,
+    "errors": 0,
+    "missing": 0,
+    "writes": 0,
+    "scope": "제공된 Playwright 결과 3해상도×2모션×6활동에 reduced 갤러리 3조건을 합산했다. 직접 시각 판정한 14장만 inspected_files에 기록했다."
+  },
+  "hash_method": "SHA-256 of file bytes. lf_sha256 normalizes CRLF to LF in UTF-8 source files.",
+  "blocking_display_findings": []
+}

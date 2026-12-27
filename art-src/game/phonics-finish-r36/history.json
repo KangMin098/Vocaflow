@@ -1,0 +1,77 @@
+{
+  "scope": "Original failed or held candidates retained without adoption",
+  "files": [
+    {
+      "word": "age",
+      "path": "art-src/game/phonics-finish-r36/history/age.r1.png",
+      "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-01.input.json",
+      "status": "FAIL_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "age",
+      "path": "art-src/game/phonics-finish-r36/history/age.r1.webp",
+      "sha256": "190d6773ab50e69c3896e3c7d04a920c2249e12070feb697831d806b23fe4f90",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/age.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-01.input.json",
+      "status": "FAIL_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "believe",
+      "path": "art-src/game/phonics-finish-r36/history/believe.r1.png",
+      "sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "believe",
+      "path": "art-src/game/phonics-finish-r36/history/believe.r1.webp",
+      "sha256": "f3baef1af2d5b89a8b06d5c5a78f740ddc4ce7272f3ba373e3d3bbba8bacd329",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/believe.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "borrow",
+      "path": "art-src/game/phonics-finish-r36/history/borrow.r1.png",
+      "sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "borrow",
+      "path": "art-src/game/phonics-finish-r36/history/borrow.r1.webp",
+      "sha256": "6da5791f55e6ac7071874795fb31e1e80148aa156019c45598396c72b36f4503",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "climb",
+      "path": "art-src/game/phonics-finish-r36/history/climb.r1.png",
+      "sha256": "7f4acde3797968c845ade5afa4c06ba0002ad74ff8f562edd4575b2964362fe9",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/climb.png",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    },
+    {
+      "word": "climb",
+      "path": "art-src/game/phonics-finish-r36/history/climb.r1.webp",
+      "sha256": "028c94db97ccc007975e81f22da65c6945b58cc930a763dcf6f0549766e55586",
+      "original_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/climb.webp",
+      "source_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "status": "HOLD_PRESERVED",
+      "not_delivery": true
+    }
+  ]
+}

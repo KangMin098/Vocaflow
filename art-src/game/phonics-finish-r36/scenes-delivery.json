@@ -1,0 +1,668 @@
+{
+  "round": 37,
+  "scope": "Exact original picture overrides; app and whole-book acceptance separate",
+  "policy": {
+    "path": "art-src/game/phonics-finish-r36/QUALITY_BAR.md",
+    "sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a"
+  },
+  "evidence": [
+    {
+      "input": {
+        "path": "art-src/game/phonics-finish-r36/scenes-01.input.json",
+        "sha256": "a476d9b4c8ea10d6d0697c25907ece374f088cbd2f9a65adc72223cf9a77f1c6"
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-01.json",
+          "sha256": "24173547b36c60dab840cb7f8204dd82a1fefde1fdc20f020ee3228529022014",
+          "git_sha256": "24173547b36c60dab840cb7f8204dd82a1fefde1fdc20f020ee3228529022014",
+          "configured_model": "gpt-6.2-sol",
+          "response_model": null
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-01.json",
+          "sha256": "9c9c9ffdb3ca889b5e0e675e41b062526958280164e4e2e55a5d2083a1e77626",
+          "git_sha256": "ffb73dbfb842b89b27b5090b86d5fa2bd5c8b653b5e965699717e0a09abd27d0",
+          "configured_model": "gpt-6.1-terra",
+          "response_model": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "art-src/game/phonics-finish-r36/quality-01.input.json",
+        "sha256": "92aca28f6e4bb1d7bbc8a0a0b42ed9ea3e21f822e7e0e38d8e5dc8e659d8e52f"
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-quality-01.json",
+          "sha256": "295034c640af8baf572ef645ecd95f2471eb2ac4da0d0923385cb54c62d91467",
+          "git_sha256": "295034c640af8baf572ef645ecd95f2471eb2ac4da0d0923385cb54c62d91467",
+          "configured_model": "gpt-6.2-sol",
+          "response_model": null
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-quality-01.json",
+          "sha256": "1411cd39e6c8a848b29a265c8cf007d55e182bac40b08b39c87bc4085aaa41c4",
+          "git_sha256": "7ac130051183c5bb6286c0c7ce00e4dea32c0dff2b411a9a2c9beaffe76549f2",
+          "configured_model": "gpt-6.1-terra",
+          "response_model": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "art-src/game/phonics-finish-r36/scenes-01-r2.input.json",
+        "sha256": "8e160531103f5884b52546892c0f79c5b199b1483cbe1086b5ec0c49f5ecfdbd"
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-01-r2.json",
+          "sha256": "1670c26cafaa6a83de4cbbd047be56b9591f61767fbaa8c76c700a7421e3a74d",
+          "git_sha256": "1670c26cafaa6a83de4cbbd047be56b9591f61767fbaa8c76c700a7421e3a74d",
+          "configured_model": "gpt-6.2-sol",
+          "response_model": null
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-01-r2.json",
+          "sha256": "41fd9e1576bd3fad71a2aebdfed0870ef23a680fc6446b3edc8c8125b3683a12",
+          "git_sha256": "ca8abeb59fa1797c85668027ee45cba12543a1da4ebbcd6ef033f834fd2c0ed6",
+          "configured_model": "gpt-6.1-terra",
+          "response_model": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+        "sha256": "46b8918b2e868d49df0f62526be46310de9a97600a3ac1083272a03505c77cb5"
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-02.json",
+          "sha256": "5c8d806d5651f39c0c3445f4dd6547fc8859045a6cc8ad166d32b1f65021172e",
+          "git_sha256": "5c8d806d5651f39c0c3445f4dd6547fc8859045a6cc8ad166d32b1f65021172e",
+          "configured_model": "gpt-6.2-sol",
+          "response_model": null
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-02.json",
+          "sha256": "5509d0a3a77e343324e9fca4ce45daf4f5ab257d3c80248cadd46c6368ee0e7d",
+          "git_sha256": "5e5717ab6471de7254196c5c1cc0220269bca9d9a44385c11f59b7b79ff12dc9",
+          "configured_model": "gpt-6.1-terra",
+          "response_model": null
+        }
+      ]
+    },
+    {
+      "input": {
+        "path": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+        "sha256": "042d36eeee471f9d3d3b2a7791c6ea3bb159fb0b560bfbe1ff97fd91dd6043de"
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-03.json",
+          "sha256": "6d43f2889b8996d3dd481dc11bcdaf1f65a6fba7a29d85066b1d9bda8dc99615",
+          "git_sha256": "6d43f2889b8996d3dd481dc11bcdaf1f65a6fba7a29d85066b1d9bda8dc99615",
+          "configured_model": "gpt-6.2-sol",
+          "response_model": null
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-03.json",
+          "sha256": "30e750ce34c31197d36665a50a71af3e92fdc243bdf6c4e2d3cfde5d758da558",
+          "git_sha256": "4b4e9be76bbe3e4e1ff22a25d90466df5e11b0c5ec0395ce41db59be150103a8",
+          "configured_model": "gpt-6.1-terra",
+          "response_model": null
+        }
+      ]
+    }
+  ],
+  "preserved": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    }
+  ],
+  "files": [
+    {
+      "word": "city",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/city.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/city.png",
+      "sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "city",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/city.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/city.webp",
+      "sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "afternoon",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/afternoon.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.png",
+      "sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "afternoon",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/afternoon.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.webp",
+      "sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "age",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/age.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "age",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "autumn",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/autumn.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "autumn",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/autumn.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "birth",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/birth.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "birth",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/birth.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "buy",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/buy.png",
+      "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "buy",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/buy.webp",
+      "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "call",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/call.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/call.png",
+      "sha256": "bb49d854c812c035e5c7c26a9e76f4ea328baae354f4ecb8bc4a307412f1467a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "call",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/call.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/call.webp",
+      "sha256": "284557cd64e5c1ee03e01da56cab8c23bec0c348f58b39590e2b87c00b36c692",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "chance",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/chance.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/chance.png",
+      "sha256": "054cd40161f3a7ccf91b6f9daeb7bde048cca25d72858934d6aa9f4edc04bf80",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "chance",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/chance.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/chance.webp",
+      "sha256": "128a2f3aa142b621df60b1c46c668d30eff1c6d6829f51547307598537463b6b",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "change",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/change.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/change.png",
+      "sha256": "9c31294f2857f4034e4db0840e2f0ba2ae3f0379c921276b0d70c79edad215cf",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "change",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/change.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/change.webp",
+      "sha256": "1f95b12c04bfd54c754cef89a202c4937e74f4bcacc805ec3df51275071308bd",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "cheap",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/cheap.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.png",
+      "sha256": "399dd37dcdcf64e85cc87e8ab523e16e10648f89ef65092928ee0d4e24076340",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "cheap",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/cheap.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/cheap.webp",
+      "sha256": "237c6626c7ce3884f5c6531ebc2741eb96e5ba00dd15cdf602a0602787f4c166",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "check",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/check.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/check.png",
+      "sha256": "cb4cc3979de2b3965f134bb5d5f69e1942aec3bc6850e68aa768697549ae336a",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "check",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/check.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/check.webp",
+      "sha256": "6431aa8ed56b97d8c97a367a107e84ff1dfe2642c006b40b58aad41d49673291",
+      "size": [
+        512,
+        512
+      ]
+    },
+    {
+      "word": "clever",
+      "path": "art-src/game/phonics-finish-r36/assets/scenes/clever.png",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/clever.png",
+      "sha256": "3d17271ee3952f3f0b49c0fd48b8820964020ee01e85e427f0daf7ae5ddb51cd",
+      "size": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "word": "clever",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/clever.webp",
+      "source_candidate": "art-src/game/phonics-finish-r36/_wip/scenes/clever.webp",
+      "sha256": "423d7ae2c91c93e534fbcafeb48843e80569e44ba053be6370353b04ef89b306",
+      "size": [
+        512,
+        512
+      ]
+    }
+  ],
+  "generated": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+    "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+  },
+  "accepted": [
+    {
+      "word": "city",
+      "meanings": [
+        "도시"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/city.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968"
+    },
+    {
+      "word": "afternoon",
+      "meanings": [
+        "오후"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/afternoon.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14"
+    },
+    {
+      "word": "age",
+      "meanings": [
+        "나이"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/age.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+    },
+    {
+      "word": "autumn",
+      "meanings": [
+        "가을"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/autumn.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b"
+    },
+    {
+      "word": "birth",
+      "meanings": [
+        "태어남"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/birth.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6"
+    },
+    {
+      "word": "buy",
+      "meanings": [
+        "사다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+    },
+    {
+      "word": "call",
+      "meanings": [
+        "부르다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/call.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "284557cd64e5c1ee03e01da56cab8c23bec0c348f58b39590e2b87c00b36c692"
+    },
+    {
+      "word": "chance",
+      "meanings": [
+        "기회"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/chance.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "128a2f3aa142b621df60b1c46c668d30eff1c6d6829f51547307598537463b6b"
+    },
+    {
+      "word": "change",
+      "meanings": [
+        "바꾸다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/change.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "1f95b12c04bfd54c754cef89a202c4937e74f4bcacc805ec3df51275071308bd"
+    },
+    {
+      "word": "cheap",
+      "meanings": [
+        "값싼"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/cheap.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "237c6626c7ce3884f5c6531ebc2741eb96e5ba00dd15cdf602a0602787f4c166"
+    },
+    {
+      "word": "check",
+      "meanings": [
+        "확인하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/check.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "6431aa8ed56b97d8c97a367a107e84ff1dfe2642c006b40b58aad41d49673291"
+    },
+    {
+      "word": "clever",
+      "meanings": [
+        "영리한"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/clever.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "423d7ae2c91c93e534fbcafeb48843e80569e44ba053be6370353b04ef89b306"
+    }
+  ],
+  "blocked": [
+    {
+      "word": "believe",
+      "reason": "Independent six-axis finish review not completed",
+      "meaning": [
+        "HOLD",
+        "HOLD"
+      ]
+    },
+    {
+      "word": "borrow",
+      "reason": "Independent six-axis finish review not completed",
+      "meaning": [
+        "PASS",
+        "HOLD"
+      ]
+    },
+    {
+      "word": "climb",
+      "reason": "Independent meaning or finish vote is HOLD/FAIL",
+      "meaning": [
+        "PASS",
+        "PASS"
+      ],
+      "quality": [
+        "HOLD",
+        "PASS"
+      ]
+    }
+  ]
+}
