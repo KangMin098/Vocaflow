@@ -13,18 +13,24 @@ import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, Spring, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
+import { GEAR_ATLAS, KEEPSAKE_SIZE, looseKeepsake } from '../grow/gear'
+import { KEEPSAKES, wornKeepsakes, type Keepsake } from '../grow/growth'
+import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
 import { CLOUDS } from './island-scene'
 import sequences from './passage-sequences.json'
 
 export type PassageKind = 'leave' | 'arrive' | 'sea'
 export type PassageAssets = { bg: string; waves: readonly [string, string]; clouds: readonly [string, string, string]; boat: string; pip: string; mound: string; /** 핍이 흔드는 깃발(지도의 깃발) */ flag: string }
+/** 섬을 마친 날 그 섬의 친구가 던져 주는 것(PLAY_MASTER_DESIGN §11 층 1). 관절 친구가 없는 섬 1 은 나팔새 그림 한 장 */
+export type Gift = { island: number; giver: FriendInput | { still: string } }
 export const PASSAGE_SEQUENCES = sequences as Record<keyof typeof sequences, Sequence>
 export const PASSAGE_CATALOG: Record<string, PartSpec> = {
   pip: { moves: ['wave', 'point', 'cheer'], uses: ['learn', 'story', 'growth'] },
   boat: { moves: ['cast', 'near'], uses: ['transition', 'story', 'growth'] },
   clouds: { moves: ['breathe', 'gather', 'part'], uses: ['transition', 'story', 'growth'] },
   isle: { moves: ['rise', 'land'], uses: ['growth'] },
+  friend: { moves: ['give'], uses: ['growth', 'story'] },
   light: { moves: ['dusk', 'on', 'sweep'], uses: ['growth', 'story', 'event'] },
 }
 /** 세계 좌표(카메라 0 이면 장면 좌표와 같다). 떠나는 섬 · 다음 섬 · 배가 서는 두 자리 */
@@ -50,8 +56,8 @@ function lightArt(PIXI: SceneContext['PIXI']) {
   return { beam, glow, rays, destroy: () => { for (const t of [beam, glow, rays]) t.destroy(true) } }
 }
 
-export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: { assets: PassageAssets; kind: PassageKind; from?: string; to: string; /** 떠난 장면에 바로 이어질 때: 배가 이미 그 자리에 있다 */ berthed?: boolean }): Promise<ShellHandle> {
-  const { PIXI, root, size, reduced } = ctx, A = input.assets, kind = input.kind, urls = [A.bg, ...A.waves, ...A.clouds, A.boat, A.pip, A.flag, input.to, ...(kind === 'leave' && input.from ? [input.from] : []), ...(kind === 'sea' ? [A.mound] : [])]
+export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: { assets: PassageAssets; kind: PassageKind; from?: string; to: string; /** 떠난 장면에 바로 이어질 때: 배가 이미 그 자리에 있다 */ berthed?: boolean; gift?: Gift }): Promise<ShellHandle> {
+  const { PIXI, root, size, reduced } = ctx, A = input.assets, kind = input.kind, urls = [A.bg, ...A.waves, ...A.clouds, A.boat, A.pip, A.flag, input.to, ...(kind === 'leave' && input.from ? [input.from] : []), ...(kind === 'sea' ? [A.mound] : []), ...(input.gift ? [GEAR_ATLAS, 'still' in input.gift.giver ? input.gift.giver.still : input.gift.giver.atlas] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(23), art = lightArt(PIXI)
   // ── 층: 하늘바다 · 먼 물 · 섬 · 구름 · 물결 · 배 · 앞 물결. 카메라는 층마다 다르게 민다(깊이) ──
@@ -88,6 +94,14 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const flag = new PIXI.Container(), cloth = new PIXI.Sprite(tex(A.flag)); { const t = cloth.texture; cloth.texture = new PIXI.Texture({ source: t.source, frame: new PIXI.Rectangle(t.frame.x, t.frame.y, t.frame.width, t.frame.height * 0.78) }); cloth.anchor.set(0.2, 0.98); cloth.scale.set(-128 / cloth.texture.height, 128 / cloth.texture.height); flag.addChild(cloth); flag.visible = false }
   const lipArt = new PIXI.Sprite(tex(A.boat)); lipArt.anchor.copyFrom(hull.anchor); lipArt.scale.copyFrom(hull.scale)
   const lip = new PIXI.Graphics().poly([-165, -145, -104, -101, -24, -68, 0, -64, 29, -70, 108, -103, 165, -139, 165, 66, -165, 66]).fill(0xffffff); lipArt.mask = lip
+  // ── 건네받기: 섬 기슭의 친구가 던지고, 물건이 크게 한 바퀴 돌아 핍에게 와서 제자리에 붙는다. 손 흔드는 동안 일어나 시간이 늘지 않는다 ──
+  const gift = input.gift, item: Keepsake | null = gift ? KEEPSAKES[gift.island - 1] ?? null : null, giverAt = { x: PLACE.from.x + 168, y: PLACE.from.y - 62 }
+  const pal = gift && !('still' in gift.giver) ? friendRig(PIXI, gift.giver.name, tex(gift.giver.atlas), 176) : null, bird = gift && 'still' in gift.giver ? new PIXI.Sprite(tex(gift.giver.still)) : null, giver = pal?.view ?? bird
+  if (bird) { bird.anchor.set(0.5, 0.97); bird.scale.set(150 / bird.texture.height) }
+  if (giver) { isles.addChild(new PIXI.Graphics().ellipse(giverAt.x, giverAt.y, 44, 8).fill({ color: 0x1f4a1c, alpha: 0.3 }), giver); giver.position.set(giverAt.x, giverAt.y) }
+  const thrown = item ? looseKeepsake(PIXI, tex(GEAR_ATLAS), item) : null; if (thrown) { thrown.visible = false; fx.addChild(thrown) }
+  if (gift && item) { pip.worn.wear(wornKeepsakes(gift.island)); pip.worn.grow(item, 0) }
+  let toss = -1, wind = 0, glad = 0, on = 0
   tilt.addChild(hull, pip.view, flag, lipArt, lip); boat.addChild(tilt)
   const under = new PIXI.Graphics().ellipse(0, 6, 138, 15).fill({ color: 0x0c4f52, alpha: 0.35 }); shipLane.addChild(under, boat)
   let at: number = kind === 'leave' ? PLACE.dock : input.berthed ? PLACE.rest : PLACE.rest - 700, was: number = at
@@ -111,7 +125,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const ring = (x: number, y: number, w: number) => { const g = new PIXI.Graphics(); g.position.set(x, y); mid.addChild(g); rings.push({ g, k: 0, w }) }
 
   // ── 핍의 몸짓 ──
-  let waving = 0, pointing = 0, joy = 0, jump = 0
+  let waving = 0, pointing = 0, joy = 0, jump = 0, squashPip = 0, leapBy = 46
   const act = () => {
     pip.reset(); const J = (n: string) => pip.joint(n), breath = Math.sin(clock * 2.3) * calm, flap = Math.sin(clock * 9.5) * (reduced ? 0 : 1)
     J('body').rotation -= lean.value * 0.25; J('head').rotation = 0.02 * breath - lean.value * 0.35; J('tail').rotation = 0.1 * breath + 0.2 * joy * flap - lean.value
@@ -121,7 +135,10 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
     if (joy > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, s === 'r' && joy > 0.5); J(`arm-upper-${s}`).rotation = d * 1.3 * joy; J(`arm-lower-${s}`).rotation = d * joy * (0.42 + 0.3 * flap) } if (joy > 0.4) pip.mouth('mouthOpen') }
     const held = Math.max(waving, joy); flag.visible = held > 0.05
     if (flag.visible) { const h = pip.at(tilt, 'arm-lower-l', PIP_AT.hand.l[0], PIP_AT.hand.l[1]), drag = waving > joy ? Math.sin(clock * 8.4 - 0.9) : Math.sin(clock * 9.5 - 0.9); flag.position.set(h.x, h.y); flag.scale.set(EASE.back(clamp(held * 1.1))); flag.rotation = -0.34 + (reduced ? 0 : 0.34 * drag * held); cloth.skew.y = reduced ? 0 : 0.16 * Math.sin(clock * 11 - 1.6) }
-    pip.view.position.set(seat.x, seat.y - 46 * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)))
+    // 날아오는 것을 눈으로 좇고 두 팔을 벌려 받는다
+    const reach = toss >= 0 && toss < 1 ? EASE.inOut(clamp(toss * 2.2)) : on && squashPip > 0 ? squashPip : 0
+    if (reach > 0 && !reduced) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, true); J(`arm-upper-${s}`).rotation = d * 1.05 * reach; J(`arm-lower-${s}`).rotation = d * 0.7 * reach } const u = clamp(toss); pip.eyes(true, -12 * (1 - u) * reach, (-14 * hump(u) - 4) * reach, 1.08); J('head').rotation -= 0.12 * (1 - u) * reach; pip.mouth('mouthOpen') }
+    pip.view.position.set(seat.x, seat.y - leapBy * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)))
   }
 
   // ── 카메라 ──
@@ -134,8 +151,17 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   }
 
   const draw = (dt: number) => {
+    squashPip = Math.max(0, squashPip - dt * 3.4)
     // 배: 빠르기만큼 기울고, 물 높이와 기울기를 그대로 탄다
     const v = dt > 0 ? (at - was) / dt : 0; was = at; if (reduced) lean.value = 0; else { lean.target = Math.max(-0.16, Math.min(0.16, v * 0.00042)); lean.step(dt) }
+    if (giver) {
+      const throwing = wind * (1 - clamp(toss * 5)), back2 = clamp(toss * 5) * (1 - clamp((toss - 0.25) * 3)); pal?.pose(clock, { joy: Math.max(0.9 * back2, glad), nod: throwing, look: 0.8, still: reduced })
+      giver.rotation = -0.14 * throwing + 0.1 * back2; giver.position.set(giverAt.x, giverAt.y - 16 * hump(clamp(toss * 3)) - (reduced ? 0 : 12 * glad * Math.abs(Math.sin(clock * 7)))); if (bird) bird.scale.y = (150 / bird.texture.height) * (1 - 0.1 * throwing + 0.05 * back2)
+    }
+    if (thrown && item && toss >= 0 && on <= 0) {
+      const k = EASE.inOut(clamp(toss)), a = { x: giverAt.x + 40, y: giverAt.y - 130 }, z = { x: at + seat.x, y: PLACE.y + seat.y - (item === 'cap' || item === 'pencil' ? 200 : 88) }, fit0 = 156 / KEEPSAKE_SIZE[item], fit1 = 236 / BODY_RIG.height
+      thrown.visible = toss < 1; thrown.position.set(lerp(a.x, z.x, k), lerp(a.y, z.y, k) - 190 * hump(clamp(toss))); thrown.scale.set(lerp(fit0, Math.max(fit1, fit0 * 0.7), k) * (0.4 + 0.6 * clamp(toss * 6)) * (1 + 0.12 * hump(clamp(toss)))); thrown.rotation = reduced ? 0 : 2 * Math.PI * k
+    }
     boat.position.set(at, PLACE.y + swell(at)); under.position.set(at, PLACE.y + 2 + swell(at) * 0.4); tilt.rotation = (swell(at + 70) - swell(at - 70)) * 0.0052 - lean.value * 0.55
     if (v > 60 && rnd() < dt * v * 0.045) wake(at - 128 + 20 * rnd(), PLACE.y + 8 + 14 * rnd(), v)
     act()
@@ -172,6 +198,13 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const perform = (s: Step, instant: boolean, hooks: ShellHooks) => {
     if (!instant && s.sound) hooks.sound(s.sound)
     switch (`${s.part}.${s.move}`) {
+      case 'friend.give': {
+        if (!item) break
+        const landed = () => { on = 1; if (thrown) thrown.visible = false; if (!instant && !reduced) { squashPip = 1; spray(at + seat.x, PLACE.y + seat.y - 100, 7, 130, 190); hooks.sound('drop') } }
+        if (instant || reduced) { toss = 1; landed(); pip.worn.grow(item, 1); glad = 0; break }
+        void tw.run(0.26 * quick, k => { wind = k }, EASE.out).then(() => tw.run(0.78 * Math.max(quick, 0.6), k => { toss = k }, EASE.linear)).then(() => { landed(); void tw.run(0.34, k => { pip.worn.grow(item, k) }, EASE.back); if (quick === 1) { leapBy = 104; void tw.run(0.62, k => { jump = k }, EASE.linear).then(() => { leapBy = 46 }) } void tw.run(0.3, k => { glad = k }, EASE.out); return tw.run(0.6, k => { glad = 1 - k }, EASE.inOut, 1.1) })
+        break
+      }
       case 'pip.wave': over(instant, 0.4, k => { waving = k }, EASE.back); if (instant) waving = 0; else void tw.run(0.35, k => { waving = 1 - k }, EASE.inOut, 1.75); break
       case 'boat.cast': { const a = PLACE.dock, z = PLACE.rest; over(instant, 2.6, t => { at = lerp(a, z, castOff(t)) }, EASE.linear); over(instant, 2.9, k => { view = lerp(CAMERA.home, CAMERA.away, k) }, t => EASE.inOut(clamp((t - 0.1) / 0.9))); if (instant) { was = at; lean.value = 0 } break }
       case 'boat.near': if (input.berthed) break; { const a = PLACE.rest - 700; over(instant, 1.7, k => { at = lerp(a, PLACE.rest, k) }, EASE.out); if (instant) { was = at; lean.value = 0 } break }
@@ -191,7 +224,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   const s0 = size(); relayout(s0.w, s0.h); draw(0)
   let player: SequencePlayer | null = null
   return {
-    urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
+    urls, used: () => ['island', 'clouds', 'boat', 'pip', ...(gift ? ['friend'] : []), ...(kind === 'sea' ? ['light'] : [])], ambient: reduced ? [] : ['waves', 'clouds', 'boat'], probe: () => ({ ambientScale: ambientScale(io.listening(), reduced), particles: bits.length }),
     shed(f) { off.add(f) }, resize: relayout, destroy() { tw.clear(); player = null; art.destroy() },
     tick(dt) { clock += dt; calm = ambientScale(io.listening(), reduced); tw.advance(dt); player?.advance(dt); draw(dt) },
     play(name, hooks) { sounds = hooks; quick = name.endsWith('-short') ? 0.42 : 1; if (quick < 1 && kind !== 'leave') { at = was = PLACE.rest } return new Promise<void>(res => { const q = PASSAGE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },

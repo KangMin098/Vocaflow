@@ -9,7 +9,8 @@ import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { KidsCourse } from '@/components/kids/contracts'
 import { reducedMotion } from '../../PapercutRoot'
-import type { PassageAssets, PassageKind } from '../world/passage-scene'
+import type { Gift, PassageAssets, PassageKind } from '../world/passage-scene'
+import { friendArt, friendOf } from '../rig/friend-rig'
 
 const P = '/kids/papercut'
 export const PASSAGE_ART: PassageAssets = {
@@ -18,10 +19,13 @@ export const PASSAGE_ART: PassageAssets = {
 }
 /** 7 = 열린 바다의 등대 섬 */
 export const islandPicture = (n: number): string => `${P}/map-island-${n > 6 ? 'open-sea' : n}.webp`
-export type PassageStep = { kind: PassageKind; from?: string; to: string; berthed?: boolean }
+export type PassageStep = { kind: PassageKind; from?: string; to: string; berthed?: boolean; /** 그 섬의 친구가 건네는 것 */ gift?: Gift }
+/** 섬마다 건네주는 친구. 섬 1 은 이야기를 들려주던 나팔새 */
+export const giftOf = (island: number): Gift => { const name = friendOf(island); return { island, giver: name ? { name, atlas: friendArt(name) } : { still: `${P}/prop-hornbird.webp` } } }
+const GEAR = `${P}/grow/gear-atlas.webp`
 /** 이 섬을 다 마쳤을 때 이어지는 장면들 */
-export const passagesAfter = (island: number): PassageStep[] => [{ kind: 'leave', from: islandPicture(island), to: islandPicture(island + 1) }, ...(island === 6 ? [{ kind: 'sea' as const, to: islandPicture(7), berthed: true }] : [])]
-export const passageImages = (steps: readonly PassageStep[]): string[] => [...new Set([PASSAGE_ART.bg, ...PASSAGE_ART.waves, ...PASSAGE_ART.clouds, PASSAGE_ART.boat, PASSAGE_ART.pip, PASSAGE_ART.mound, PASSAGE_ART.flag, ...steps.flatMap(s => [s.to, ...(s.from ? [s.from] : [])])])]
+export const passagesAfter = (island: number): PassageStep[] => [{ kind: 'leave', from: islandPicture(island), to: islandPicture(island + 1), gift: giftOf(island) }, ...(island === 6 ? [{ kind: 'sea' as const, to: islandPicture(7), berthed: true }] : [])]
+export const passageImages = (steps: readonly PassageStep[]): string[] => [...new Set([PASSAGE_ART.bg, ...PASSAGE_ART.waves, ...PASSAGE_ART.clouds, PASSAGE_ART.boat, PASSAGE_ART.pip, PASSAGE_ART.mound, PASSAGE_ART.flag, ...steps.flatMap(s => [s.to, ...(s.from ? [s.from] : []), ...(s.gift ? [GEAR, 'still' in s.gift.giver ? s.gift.giver.still : s.gift.giver.atlas] : [])])])]
 export const loadPassage = () => import('../world/IslandOpening').then(m => m.IslandPassage)
 const IslandPassage = dynamic(loadPassage, { ssr: false })
 

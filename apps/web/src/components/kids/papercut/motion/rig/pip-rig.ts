@@ -3,6 +3,7 @@
 // 좌표는 조각을 조립한 판(2006×2006) 그대로다. 자세는 날마다가 아니라 프레임마다 새로 준다: reset() → 자세 → 그림. 그래서 앞 자세가 남지 않는다.
 import type { Container, Sprite } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
+import { wearGear, type Worn } from '../grow/gear'
 import { buildJoints, type RigData } from './joints'
 
 export type { RigData } from './joints'
@@ -39,6 +40,8 @@ export type PipRig = {
   front: (name: string, on: boolean) => void
   /** 조각에 붙은 점(조립 판 좌표)이 지금 to 안의 어디인가 */
   at: (to: Container, name: string, x: number, y: number) => P
+  /** 섬을 마치며 건네받아 지닌 것(grow/gear). 장면은 손대지 않아도 저절로 입는다 */
+  worn: Worn
 }
 
 /** h = 장면 단위 키. view 의 원점은 두 발 사이 땅 */
@@ -50,8 +53,8 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   for (const side of ['l', 'r'] as const) { const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s }
   const eyes = { open: joints['eyes-open'], closed: joints['eyes-closed'] }, mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
   const rig: PipRig = {
-    view, joint: n => joints[n],
-    reset() { made.reset(); rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false) },
+    view, joint: n => joints[n], worn: wearGear(PIXI, { view, joint: n => joints[n], data }),
+    reset() { rig.worn.sway(); made.reset(); rig.eyes(true); rig.mouth('mouthSmile'); rig.openHand('l', false); rig.openHand('r', false) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { eyes.open.visible = open; eyes.closed.visible = !open; for (const e of [eyes.open, eyes.closed]) { e.scale.set(size); e.position.set(dx + mid[0] * (1 - size), dy + mid[1] * (1 - size)) } },
     mouth(m) { for (const k of Object.keys(mouths) as Drawn[]) mouths[k].visible = k === m },

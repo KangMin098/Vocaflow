@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/rig/friend-rig.ts
-// 섬 친구 — 연필 고슴도치(섬 2) · 우편 다람쥐(섬 4) · 차장 펭귄(섬 5). 핍 곁에서 보고, 끄덕이고, 같이 기뻐한다.
-// 조각은 그래픽 세션의 원화다(art-src/game/friends/make_friends.py). 섬 3 의 메아리 개구리는 아직 조각이 없다. 섬 1 은 핍 혼자다.
+// 섬 친구 — 연필 고슴도치(섬 2) · 메아리 개구리(섬 3) · 우편 다람쥐(섬 4) · 차장 펭귄(섬 5) · 이야기 부엉이(섬 6). 핍 곁에서 보고, 끄덕이고, 같이 기뻐한다.
+// 조각은 그래픽 세션의 원화다(art-src/game/friends/make_friends.py). 개구리와 부엉이는 scripts/play-world/grow/make_owl_frog.py 가 통과한 원화에서 모았다. 섬 1 은 핍 혼자이고, 건네주는 일만 나팔새가 한다(grow).
 import type { Container, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import friends from './friends.json'
@@ -8,7 +8,7 @@ import { buildJoints, type RigData } from './joints'
 
 export type FriendName = keyof typeof friends
 export const FRIENDS = friends as unknown as Record<FriendName, RigData & { frames: Record<string, { x: number; y: number; w: number; h: number }> }>
-const BY_ISLAND: Readonly<Record<number, FriendName>> = { 2: 'hedgehog', 4: 'squirrel', 5: 'penguin' }
+const BY_ISLAND: Readonly<Record<number, FriendName>> = { 2: 'hedgehog', 3: 'frog', 4: 'squirrel', 5: 'penguin', 6: 'owl' }
 export const friendOf = (island: number): FriendName | null => BY_ISLAND[island] ?? null
 export const friendArt = (name: FriendName): string => `/kids/papercut/friends/${name}-atlas.webp`
 /** 장면에 넘기는 값: 누구인지와 그 그림의 주소 */
