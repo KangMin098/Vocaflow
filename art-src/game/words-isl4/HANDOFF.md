@@ -36,3 +36,4 @@
 - 섬 4 대조 장면 37/37 완료(contrast/). 낱말 탈락 6(villager·tasty·beak·little·mat·church)은 마지막 시트로 한 번 다시 그림.
 - 설정: ChatGPT 6.3 Astra Light · 장당 5~8분 · 섬 3 첫 시도 통과율 84%(51/61) — Light 로 낮춘 뒤에도 10%p 하락 없음.
 - 아직: 섬 5·6 낱말(유닛 목록 대기) · 섬 6 상징물 조각 30.
+- (18:25) 멈춘 까닭: 브라우저 확장 연결 끊김(두 번 재시도 실패) → Codex CLI 그림 생성으로 전환(`art-src/game/words-isl3/_codex-sheet.sh`, 생성 그림은 `$CODEX_HOME/generated_images`). 탈락 낱말 8 다시 그림 커밋. 섬 3 61/61 · 섬 4 낱말 173 · 대조 37/37 완료.
