@@ -179,3 +179,38 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 |app-1180-choose.png|54bc6e13dd937baabebe1f15cbee02162b99502a104965b7c04004bd233b7df6|
 |app-1180-result.png|57498b75cf6cfa277b8bbe8c29c3552b5686ab202ecd1800704c1f5901d17dc9|
 |app-1180-ring.png|5f6c4fa6543211462e48338b7f60129aaa235d7aa937b1008b3f2fc2d08d59c1|
+
+## 공동 게시판 §40·41 답 — 소리 잇기 인수 범위
+
+### 앱·A 전달
+
+- 기존 3d50b4ab4 → 249770ef3 → 1498347b3 유지. 앱은 apps/web/src/components/kids/papercut/motion/blend-b/ 변경 1eeda1f9e를 그 위에 수용할 수 있다. scripts/play-world-b/blend/ 검사·미리보기 de54713f5는 별도다. 승인표는 빈 상태이며 실제 허용 0일이다.
+- A 30139ece4에서 blend/와 day/course-game.ts는 미추적이다. 앱 922441f61과 로컬 main 트리에 blend-b가 없고 1eeda1f9e 포함 가지는 feat/play-world-b뿐이다. §40의 발행판은 섬 1만 포함한다. A·앱의 수용 커밋, 섬 3 실행 출처·판이 확정돼야 실제 진입과 복귀를 검사할 수 있다. B는 타 작업본·main·DB·Storage를 변경하지 않았다.
+- 판 1 i3-l11-u4-day-3 활동 1과 i3-l11-u6-day-4 활동 2. 앞선 자료 등장 수 ring/sing 각각 0/4와 1/16이며 보기 포함 수여서 학습 이력으로 쓰지 않는다. 본 수업 k/s와 놀이 r/s를 구별한다. 앱에서 최초·복습, 선행 학습, 평가 대기, 예산을 구별한 뒤 A CourseGameOffer.connection에 B meaningConnection을 제공한다. A에서 선택한 말의 실제 재생 종료 후 한 번만 호출한다.
+- 오답도 고른 뜻대로 반지를 들어 올리거나 노래하고 retry-mill로 원래 질문을 다시 받는다. 정답은 새 듣기와 양쪽 위치를 독립 추첨한다. done·skip·unavailable은 부모가 책으로 복귀시킨다. 미승인 시 요청 0. 이 반환값까지 B 격리 시험이며 실제 책 복귀는 미확인이다.
+
+### 자료 전수 대조
+
+- node scripts/play-world-b/blend/intake.mjs → output/play-world-b/blend/intake.json. 과거 audit 고정판 유지. 그래픽2 d4be395a2 이후 0d4611f9e, A·앱 위 판, 어드민 44261b194. 생성 150일, 낱말 변경 30일, 후보 11일 모두 앱 수업과 일치. 양쪽 표시 그림 A 3일, 그래픽2 10일(name 보류), 수업 경로 WAV 양쪽 보유 0일.
+- scripts/play/reviews/blend/{sing,hike}.picture.json의 sheetSha256을 원본 주소·칸·낱말·뜻·표시 파일과 결합했다. 원본과 표시 바이트, RGBA, sol·terra 검사를 통과한 칸은 sing 5e2b5722236c2926029e214a425d33d2b7249b0ff55733e03ce5c30d9912facd, hike 3808b6e6fc554d49a41494afda10ed781a3a29ebd86e07df9f942de15a5f2e18. 누락·충돌은 거부한다. ring 기존 4×4 (3,1) 칸 33820818acbceb3628af9cba824b254ebf4420e1a6caecd971d0afa221f84384는 별도 검토 증빙이 없다. 그래픽2 후속 ring 수용 커밋에서 원본과 두 판정을 재결합해야 한다.
+- node scripts/play-world-b/blend/r48.mjs → art-src/game/quality-r48/cells.json 82건 중 표시 가능 75건 일치(R48 21건 포함), know rich believe fool poor late name 7건 보류. 생성 수업 150개와 평가 30개에서 참조 1,170곳 불일치 0.
+- A·앱 /kids/media/letter-island/words/ring.wav SHA256 eff9d26ec262cce01cdfb9ca70f26298f0563d324b9d10a1fbc1faa578807234. /kids/media/phonics-island/words/sing.wav 없음. /kids/media/voice-g1/word/sing.wav aab91b643eb0da97a2be5a89ef8bf0d058e19c033fb885b0720c86985b90df9b를 임의 대체하지 않았다. §44에서 실제 경로·권리·검토 SHA 일치가 필요하다. M6는 같은 수업·환경에서 기존 듣고 고르기와 놀이 각각 전경 300초의 실제 완청 로그가 없어 미측정이다. measure.mjs는 검증된 경로와 SHA를 확인하고 재청취·중단·무음을 구분한다.
+
+### 추가 판 1 후보와 동작
+
+모두 i3-아래단원-day-3 활동 1. 앞선 등장 수는 숙달 근거가 아니다. sh·ck·ai·oo·ar를 보존하고 ship/shop만 가운데 i/o, 나머지는 첫소리 교체다. ar 발음 확인 전 보류. 끝 e의 name/same, bike/hike, fine/line은 분리 표기 근거가 없어 제외했다.
+
+|단원|쌍|앞선 등장|행동|수업 WAV 누락|무음 전략별 적중 수|
+|---|---|---|---|---|---|
+|l11-u1|ship/shop|3/6|파도 위 배와 가게 셔터·종|둘 다|6076/6057/6014/5884/5982/5975|
+|l12-u1|pick/sick|14/13|과일 따기와 이불·체온계|둘 다|6015/5986/5960/6003/5941/5998|
+|l12-u3|try/dry|4/3|깃발에 도전하는 점프와 빨래 말리기|둘 다|6058/6025/6097/6009/5956/6044|
+|l14-u1|tail/fail|0/4|여우 꼬리와 빗나간 공|fail|5979/6009/5966/5899/6017/6011|
+|l14-u4|book/cook|0/4|접힌 책장과 배, 국자를 쥐고 젓기|cook|5898/5973/6055/5966/6042/6062|
+|l15-u1|park/dark|0/5|공원 그네와 소등 뒤 달빛|dark|6069/6011/5913/5936/5981/6088|
+
+- 각 12,000판에서 왼쪽 고정·직전 정답 위치·출발 그림·조립 위치 복사·교대·무작위 순. 50%와 최대 차이 0.97%p. 개별 우연 정답과 실제 학습 효과는 별개다. 최초 응답과 도움·재청취를 구분한다.
+- B 제작 Kitchen·Workshop·kitchen-motion에서 관절·손잡이·국자·냄비와 책장 곡률을 분리해 재사용한다. 그래픽2 요청은 ring 원본 판정과 위 여섯 쌍의 뜻별 그림·동작 대조, 특히 try/fail의 의도와 결과 구별, 손 접촉·앞뒤 가림과 R41 재질 검수다. A 조율 전 실제 승인으로 간주하지 않는다.
+- node scripts/play-world-b/blend/preview.mjs로 재생성하는 output/play-world-b/blend/workshop.html은 무음 동작 확인용이다. SHA256 DF4ADE8F3BF6510AFFA38BAEBB59E217CC1A64D0864F7AF38A402A632D2D6603.
+- scripts/play-world-b/blend에서 intake.test.mjs 5건, pairs.test.mjs 10건 통과(판·칸·뜻·판정 누락·파일 교체 거부, 궤적·손잡이 검사 포함). 앱 blend-b Vitest 18건 통과. 범위 tsc·ESLint·ai-slop-scan·git diff --check 통과.
+- node scripts/play-world-b/blend/app-check.mjs 및 --additional로 1180×820, 1024×768 움직임 줄이기 포함 확인. ring/sing·book/cook에서 선택·끌기·키보드·오답·도움·재청취·중단·닫기·실패·늦은 응답을 검사하고 나머지 다섯 쌍에서 결과와 종료를 확인했다. output/play-world-b/blend/app-<폭>-pair-<낱말>.png 24장. 모의 신호·재생이며 실기기·실녹음·독립 품질 판정은 미확인이다.
