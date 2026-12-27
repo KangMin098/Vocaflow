@@ -380,3 +380,10 @@
 - 되돌리기: 책마다 `setDevRelease(<새 행 id>, <sha>, 'unrelease')` — 개발 책장에서 빠진다. 앞 revision 은 그대로 남는다(새 행을 지우는 것은 이 승인 밖). 백업 `scripts/play/open-books/reviews/r56/solo-unit-backup.json`(책 id · 앞 revision · 앞 sha).
 - 결과: (적용 뒤 아래에 적는다)
 - 결과(2026-12-28 적용): saved 90 · released 90 · 거절 0 · 계획 sha 같음. DB 확인 — 섬 4 30/30 · 5 30/30 · 6 30/30 이 release 'dev' + dev_gates ['solo_read'] · bands 3-4 / 5-6 · 다른 발행 표시 0. 백업 파일 `reviews/r56/solo-unit-backup.json`.
+
+## 20. 개발 아이 자리 되돌림(56차 · 12-28 · 상시 승인 · 행 넣기만)
+
+- 까닭: 55차 걷기 때 개발 아이 eae65f0b… 를 story-level-1(755)에 둔 채 끝났다(12-27 19:06Z). 처음 자리 letter-level-1(155)로 되돌린다.
+- SQL(§15 표의 되돌림 행 그대로): `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','letter-level-1','guardian',155);` · sha256 `b5db10f73c394ec85916ff99cc929a2cc648c19d7224d3f57c5defb3122c0e03`
+- 복구: story-level-1 755 행을 같은 꼴로 하나 더 넣는다(§15 표). 행은 지우지 않는다.
+- 결과: 적용 1행 — letter-level-1 · 155 · 2026-12-27 21:40:16Z(가장 최근 배정). 끝.
