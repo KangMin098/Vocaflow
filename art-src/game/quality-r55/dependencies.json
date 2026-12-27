@@ -1,5 +1,5 @@
 {
-  "head": "1c0769971ec3767d16dd2c3e4bdd0366e5e0fae9",
+  "head": "f2c26a01c9d55e3c6913c562c68dc365092d9f1a",
   "base": "922441f6103d21e7f525372c951828a9192663c2",
   "text": "LF",
   "groups": {
@@ -170,7 +170,7 @@
       },
       {
         "path": "apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
-        "sha256": "a2554b5a692def6c3ee118299b8728b7ff67b3de3ae39aacbfa1af71ff5b366d"
+        "sha256": "d02c17ce493f4051236f8b2e45aeaf79e9e55495afe8e21661d1d5621217ae03"
       },
       {
         "path": "apps/web/src/components/kids/papercut/motion/day/UnitEndGate.tsx",
@@ -246,7 +246,7 @@
       },
       {
         "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
-        "sha256": "02791a04580e24b485045b708330fda5dbae5c7e5c707c5c6bf2693b5bacbd51"
+        "sha256": "24039fd0810430117a991ebaa0d4f481abf29db2d235c67d43127215294d9bca"
       },
       {
         "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
@@ -263,6 +263,10 @@
       {
         "path": "apps/web/src/lib/play-content/picture-walk.ts",
         "sha256": "a89461510e4b3ce5530d00d0713b18ef8d2684bf6f42e7e535d386393a5c0c44"
+      },
+      {
+        "path": "apps/web/src/lib/play-content/reviewed-phonics-material-r57.generated.json",
+        "sha256": "40615fdabade9ebb781f4bd9ca3f0de2197dbf0086ebc2c8bc7d22b72d1167f2"
       },
       {
         "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
@@ -330,7 +334,7 @@
       },
       {
         "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
-        "sha256": "3288ceadbd6149776322ec6d2d36e4d117ca422710d88018d8eae4520147a1b0"
+        "sha256": "0fb1b44a05e1cef8119efb79f141c0a02659448abadb460b02674b20a817ac0d"
       },
       {
         "path": "apps/web/src/lib/play-content/reviewed-phonics-restriction-reuse.generated.json",
@@ -1293,6 +1297,34 @@
       {
         "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/note.webp",
         "sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/arrive.webp",
+        "sha256": "41d347daf272b37173d7bea1a9cbd31657913f20ef163a349780856deaecfcfa"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/cheese.webp",
+        "sha256": "36afa8451312f1ce9bcff68ccd375447bf5c205417c674ead219080dfee4778f"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/decide.webp",
+        "sha256": "7778829be3d9f33d544a05e23e3a9d6eec18d6deb2909f9cfe0428bfe4f22e5b"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/ice.webp",
+        "sha256": "84bbb7c8c1d66cd6b3c8f22d5282e72adb54543a03589f3d9c4e824f0ac79eb9"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/compute.webp",
+        "sha256": "2c37f8aaeb7e0eed6d15e29a586bf852612bc0f65efdc389a49dea4a78d93ec1"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/like.webp",
+        "sha256": "e307e3e8fcc5a0e5e6eed1b6fad63e02c72898a4957e8ede026c12ff5558a9be"
+      },
+      {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r57/peers/see.webp",
+        "sha256": "7e71c5c2f1d5fa6b7c9ba3dbc6e80ca962bdac0562fc2ee48d3ca79659595a1a"
       },
       {
         "path": "apps/web/public/kids/media/phonics-island/words-01.webp",
@@ -2381,6 +2413,118 @@
       {
         "path": "art-src/game/quality-r56/terra-low.json",
         "sha256": "31317819b954a59de0b14de7ef274b60fb69491334040e0451f0128f379dba2f"
+      },
+      {
+        "path": "art-src/game/quality-r57/art.json",
+        "sha256": "3441f025478d0540914189a106dfe2ba47a410593d58f7ee7580568c6a4b44d9"
+      },
+      {
+        "path": "art-src/game/quality-r57/assessment.json",
+        "sha256": "b5d6fbd70662219fa54f8de84eeee595a5b187db26b9386912f73740dae0e5a9"
+      },
+      {
+        "path": "art-src/game/quality-r57/beat.json",
+        "sha256": "05d8f8eaa520ab98a5dab39de17b327cac46e0af7d4491106d881433c14f5272"
+      },
+      {
+        "path": "art-src/game/quality-r57/book-final.json",
+        "sha256": "dafcb142a53bbc14da7c130dd1f4f035bc418d1dfe6dc356ab127baaf96d0fba"
+      },
+      {
+        "path": "art-src/game/quality-r57/film.json",
+        "sha256": "155219ba8489dc2b4943585568befd66baca35bc22041353b3eb5d949dfdd118"
+      },
+      {
+        "path": "art-src/game/quality-r57/games.json",
+        "sha256": "b8f23a5db8660653ec7157dd2c5e857c506c6ac9d4f29e234ceb74d946477f08"
+      },
+      {
+        "path": "art-src/game/quality-r57/lessons.json",
+        "sha256": "963b20d20a833824ad4df81d61b329baad315f6584fb4aca01bfb730ffc2d7d4"
+      },
+      {
+        "path": "art-src/game/quality-r57/peer-targets.json",
+        "sha256": "efffad28479970c7b4cfb4f9c0a9892b30bc693a1d42b7e91a551daaebb6a002"
+      },
+      {
+        "path": "art-src/game/quality-r57/peers.json",
+        "sha256": "962efe46b1cea9bd66ca419c9cedb989ab59a7da0c530ebcc5eee0f328b96e63"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-art.json",
+        "sha256": "8b5a4da72af60df214d8b2a72c622aaf5995e203e9f64407308ec976d7fbed3f"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-film.json",
+        "sha256": "0b971e775a65b973bb917a8e7d114522cbb5430a03961b82c8460918ff58fcfb"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-final.json",
+        "sha256": "07950b724de45e33746407a31bbc99aa662ec793dbf122b8c2729d112fd42470"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-games.json",
+        "sha256": "97d280fe3930eeb05a925f78fc8de5b30400ebe835e3ba755353d52bace04c67"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-lessons.json",
+        "sha256": "445d432892a4f21e49a5fac03e9d0164cf2ba34479a4ba2edd5ef8261a937d37"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-peers.json",
+        "sha256": "d99c83de30b142625c5b194aa7aa3bd6148e4d2910065ecc2e051c5761910ee4"
+      },
+      {
+        "path": "art-src/game/quality-r57/sol-wood.json",
+        "sha256": "155996c4a514be28657ca15e5af0c982a9f90bdfa98fd7fa438a49f88082e7b7"
+      },
+      {
+        "path": "art-src/game/quality-r57/stage.json",
+        "sha256": "301cdae2906dc502303b2dd183a2d1f46c61e90feeb70d8352cf7aa16505b2c6"
+      },
+      {
+        "path": "art-src/game/quality-r57/stand.json",
+        "sha256": "c24d4f9fa7e3184cbb77c09ffc73e49adce62f0023a3b89659818883a468afff"
+      },
+      {
+        "path": "art-src/game/quality-r57/targets.json",
+        "sha256": "7da473acc55f5cb4d681f447efa0f7db164be312db4781f0b36a65c98f8f097d"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-art.json",
+        "sha256": "51209ad849e3ac1ca0e172aaf59809fca9af8a0672266b1ce25d9ffe12b68839"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-film.json",
+        "sha256": "112e579899603df9083166851c0c2edaeec9200c61c5d36b296ce4a6d62e8593"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-final.json",
+        "sha256": "e51d9ecd1d3b75c73e7b78373afaec51ffa39b72cf15a8123c9ae75c7f4eb615"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-games.json",
+        "sha256": "c8e47e3c4007018ca63b761e9a92a17ba8d4b98cb5be7f8bdfaeb0b0a0795b0e"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-lessons.json",
+        "sha256": "6ad31aaeacb627ec6577132cce3ac190556d1dabee6b34f4318ea5ea48ffd15f"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-peers.json",
+        "sha256": "ec8635e9b0175d1f7572f45b199e1a0dbad065812aedf4b1b843452c3248d7fa"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-stand.json",
+        "sha256": "bbb310ef7e95092bd9739d26c67a75e24038c54472941d45bf3e48775713b5b8"
+      },
+      {
+        "path": "art-src/game/quality-r57/terra-wood.json",
+        "sha256": "04cb067ba40f1912634a67c9327b6c7469b55c57dc1be2af20828aae76603c54"
+      },
+      {
+        "path": "art-src/game/quality-r57/wood.json",
+        "sha256": "42ef2c4bf0e36a5d78d34c25ec15e90beed89de1783f1deedbef1d516f21384b"
       }
     ],
     "C": [
@@ -2725,6 +2869,14 @@
       {
         "path": "art-src/game/quality-r56/valley.png",
         "sha256": "fd75f7cac3c4d622363baba84fec1c3534246ad6cf79cc303b827bdb22bce1cb"
+      },
+      {
+        "path": "art-src/game/quality-r57/learning.png",
+        "sha256": "ccfa46c6f924f01b2faf2375ee30dd2c86b2d661ab3f8817757ed8d6ee0eef11"
+      },
+      {
+        "path": "art-src/game/quality-r57/peers.png",
+        "sha256": "131aed779445aca10f3b97b96db7b28ec5ef1f04acc5d7e8cafe9e2a3892a291"
       },
       {
         "path": "art-src/game/story/unit-fit-animals/p5.webp",
