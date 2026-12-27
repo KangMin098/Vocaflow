@@ -122,3 +122,60 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 - R16 뜻 확인 두 보기 첫 응답 12,000판, 씨앗 2801. 왼쪽 5,882, 무작위 5,997, 교대 6,000, 직전 정답 위치 6,041, 금색 반지 5,922, 조립 결과 복사 6,012, 글자 수 5,882. 우연 50%에서 최대 0.99%p 이내. 음성 모드 목표만 뒤집어도 응답 전 표시 상태가 같다. A 실기계 결과는 미검증이다.
 - Chrome 1180×820 일반과 1024×768 줄인 동작에서 탭·표지에 끌기·밖에 놓기·Enter·힌트·Book/홈 모의 종료·재진입 확인. 시험 HTML SHA-256 `cb358238b51f3c61a4d9d9e546506e44ac92fe06588cc956e44059534efd5a8f`. sing 화면은 각각 `693029c27164bffbf249bb69ed5c5588939de2bea26c1e24ebc91e74ccd91a4c`, `06089d9e9f1173e8f28297257335004b0bb85633748571f4b499e77d607f64f6`다. 움직이는 순간에 따라 달라진다.
 - 그래픽2 `art-src/game/quality-r41/QUALITY_FLOOR.md`와 보관 참조 PNG `e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5` 대조. 기존 나무 무대·앞잎·관절 다람쥐에 금속 반지·눌리는 받침·마이크·팔과 고개 반응을 조합했다. 독립 그래픽 판정 전 NEW_FLOOR_PENDING. 실제 아이·기기, 실제 소리 재생과 실패 복귀, M5 미확인. M6는 같은 자료로 300초씩 전경 재생한 완청 낱말·문장과 재청취를 구분해야 하며 **미측정**이다. 앱·main 미통합, push 없음.
+
+## §34 답 · §39 연결 — 2026-12-27
+
+**앱 인수용 모듈** `3d50b4ab4fbb2ac35606910a9596b92d7e525817` 한 커밋. `apps/web/src/components/kids/papercut/motion/blend-b/` 8파일만 들어 있다. **제작·검증 도구** `249770ef352864517d152311c2f4f3b236f2c55b`는 두 번째 커밋으로 분리했다. 기존 B 2bbdfb5be·6158b31fd를 유지하며 옛 읽기 시연도 같은 동작 부품을 쓴다. 문장 기차·구슬·A의 놀이 5·day·PlayCourseView 및 공용 파일 변경 없음.
+
+**판정** 모듈 격리 시험 완료, 실제 공개 0일. 앱 922441f61과 B 모듈이 쓰는 PixiStage·core·rig·hold 및 배경·앞잎·다람쥐 원화 3개의 Git 차이 없음. 앱과 main에는 B 모듈 미포함. A 30139ece4에 완료 신호가 아직 커밋되지 않았다. §39에 적힌 훅 종료 66은 A의 기록이다. B 두 커밋의 정상 훅 성공과 구분한다. 인수 전 A 작업본의 타입·시점 대조만 했고 다른 세션 파일을 가져오지 않았다.
+
+### 앱과 A가 사용할 입력·출력
+
+- `blend-b/SoundMeaning.tsx`의 `meaningConnection({course,revision,activity,pendingAssessment})` 결과를 A의 CourseGameOffer.connection에 쓴다. course는 아래 두 날의 전체 ID, revision은 문자열 1, activity는 course 뒤에 -activity-1 또는 -activity-2를 붙인다. 선행 학습·하루 연출 한도·이미 봄·선택 및 책 복귀는 A와 앱이 관리한다. 허용표가 비었거나 다른 날·활동·판본·독립 확인이 남았으면 undefined다. 정적 승인 목록은 `release.ts`의 빈 배열이다. URL이나 런타임 플래그로 열 수 없다.
+- A의 onAttempt에서 최초 응답을 기록한다. 고른 조각 동작과 그 낱말 재생 종료 뒤에만 새 장면을 한 번 마운트한다. `SoundMeaning({course,event,onExit})`은 §39 MillCompletion의 selectedWord·selectedClip·selectedClipEnded, ask와 picked, replays·firstTry·hinted·heardFull, completed 및 시범·중단·평가 상태를 검증한다. 오답이면 아이가 만든 결과를 끝까지 보여 주고 retry-mill로 같은 물음에 복귀한다. 정답이면 그 결과 동작이 끝난 뒤 목표와 좌우를 각각 새로 뽑는다. done·skip·unavailable은 종료해 책·홈 경로를 돌려준다. 인수 시 A의 기계에서 실제 콜백 한 번과 복귀를 확인해야 한다.
+- 영어 낱말을 보여 주는 시점은 결과 동작이다. 뜻 확인에서는 글자를 감추고 낱말 듣기 버튼을 누른다. 해시가 맞는 파일만 재생한다. 재생 중에는 조작과 캐릭터 동작을 멈춘다. 전체 구간 종료 전·음소거·음량 0·구간 건너뛰기·숨김·재생 중단·오류·8.5초 시간 초과는 청취 성공으로 남지 않는다. 단말 스피커나 실제 청각 지각은 측정하지 않는다. 선택 이후에만 onResponse가 첫 응답·이전 도움·직접 힌트·재청취·낱말·선택·정오를 연습으로 반환한다. 힌트는 오답 두 번 이후 요청할 때만 제공한다. 독립 채점·별·진도·숙달·DB 기록 없음.
+
+### 150일과 적용 후보 11일
+
+150일 일치, 교체 활동 30개, 후보 11개. 앱 커밋의 판본과 해당 활동도 11개 모두 일치했다. §39의 8일은 묵음 e 3일을 뺀 구조상 후보 수다. A 커밋에서 양쪽 그림 칸이 찬 날 3일, A 작업본 7일은 A 보고치, 그래픽2 판에서 10일이다. A와 앱의 코스 경로에서 두 음원을 갖춘 날 0일이다. 아래 모든 행은 보류이며 §28의 선행 노출과 뜻 대조를 적용한다. 칸 차이는 그래픽2 표시표와 A·앱 커밋 사이의 차이다.
+
+|수업 · 일/활동|출제 단계·동작 조건|칸 차이·추가 보류|수업 음원 누락|
+|---|---|---|---|
+|i3-l11-u4 3/1|ring/sing 첫 대비. 원뜻과 완성어를 듣고 r·i·ng에서 첫소리만 교체|sing 사람 얼굴. 새 뜻 모듈 준비|sing|
+|i3-l11-u6 4/2|같은 대비 복습. 선행 노출 16활동, 답 복사 없이 새 목표|같은 그림 문제. 두 날 모두 독립 해독 산입 금지|sing|
+|i3-l11-u1 3/1|ship/shop 가운데 모음, sh 보존|shop|ship, shop|
+|i3-l12-u1 3/1|pick/sick 행동과 상태, ck 보존|둘 다|pick, sick|
+|i3-l12-u3 3/1|try/dry 자음군, 시도와 마른 상태 대조|둘 다|try, dry|
+|i3-l13-u1 3/1|name/same a_e 연결 필요|둘 다, 명명 맥락 없음|name, same|
+|i3-l13-u4 3/1|bike/hike i_e 연결 필요|hike 사람 얼굴|hike|
+|i3-l13-u5 3/1|fine/line i_e 연결 필요|둘 다|fine, line|
+|i3-l14-u1 3/1|tail/fail ai 유지, 실패 결과 맥락|fail|fail|
+|i3-l14-u4 3/1|book/cook oo 유지, 요리 행동|cook|cook|
+|i3-l15-u1 3/1|park/dark ar 유지, 녹음 방언 확인|dark|dark|
+
+수업 자체의 k/s 선택과 기계의 r/s 대비를 분리했다. u4에서 sing은 교체 전 4활동에 등장한다. u6의 재노출도 실제 학습자의 숙달 근거가 아니다. 첫 노출과 복습의 기록은 course로 구분한다. 나머지 9일은 별도 의미 동작과 자료 검증 없이 이 두 소품을 재사용하지 않는다.
+
+### 실제 자료 인수와 재현
+
+- 기존 `node scripts/play-world-b/blend/audit.mjs`는 A 30139ece4와 그래픽2 0e29c85fa 기준을 재현한다. main 대체 음원 색인은 참고용이다. `node scripts/play-world-b/blend/intake.mjs`는 A 30139ece4, 그래픽2 44d75ee6d, 어드민 44261b194, 앱 922441f61의 전체 SHA를 고정한 별도 검사다. `output/play-world-b/blend/intake.json`에 근거와 수업별 제외 사유, 공개 가능한 최소 필드 accepted를 분리한다. 자동 게시하지 않는다.
+- 실제 납품 시 담당자가 제공한 커밋으로 pins를 갱신한다. `scripts/play/reviews/blend/` 아래 word.picture.json·word/sol.json·word/terra.json·word.voice.json·courseId.course.json·courseId.stage.json은 **B 검사기가 제안하는 입력 형태**다. 타 세션의 최종 납품 경로는 미확정이다. 다른 정본 형식으로 오면 해당 원본과 직접 대조하도록 판독부를 맞춘다. 타 세션에 새 승인 문서나 중복 제작을 요구하지 않는다. 임의 true·커밋 문자열·시트 단위 판정·다른 칸·한 명의 판정만으로는 열리지 않는다.
+- Git에서 실제 경로의 바이트를 읽고 원래 칸·표시 칸·시트 SHA·칸 내부 RGBA SHA·정확한 뜻·개별 판정·권리·R14·앱과 A의 WAV·기계 및 장면 파일을 확인한다. 스크립트 폴더의 코스가 조회 범위에서 빠지는 문제를 고치고 회귀 시험에 넣었다. 수업표·코드·그림·음원이 닫힌 뒤 앱 인수 커밋과 accepted를 대조하고 정적 허용표만 수용한다. 내부 판정 자료는 브라우저로 전달하지 않는다.
+- 그래픽2 §36 연계. 현 sing 칸 SHA `ff05c2c5166d89e5edae565019dcf4b6a733d8a7c2c3786707f131f1cadd8192`. 동물 노래 장면이 말하기와 구별되는지 확인한다. 기존 관절 다람쥐와 마이크를 분리해 양발 사이를 기준점으로 삼고 머리·시선·양팔·입·꼬리를 움직인다. 마이크는 바닥에 남은 받침 위에서 기울고 반지는 착지와 방석 눌림·접지 그림자를 맞췄다. 줄인 동작은 이동·회전 없이 결과 자세를 유지한다. 승인 그림 대체 사용이나 신규 원화 요청 없음. R41 독립 두 판정 전 NEW_FLOOR_PENDING.
+
+### 시험 결과
+
+- `node --test scripts/play-world-b/blend/*.test.mjs` 12/12(기존 8개 포함). `node node_modules/vitest/vitest.mjs run --root apps/web src/components/kids/papercut/motion/blend-b` 18/18. `node node_modules/typescript/bin/tsc -p scripts/play-world-b/blend --pretty false`, 범위 ESLint·스타일 검사·diff 검사 통과.
+- 새 모듈 R16 시드 34, 2택 첫 응답 12,000판. 왼쪽 5,976, 직전 정답 자리 5,946, 반지 고정 6,026, 조립 결과 복사 6,078, 교대 6,056, 무작위 6,069. 우연 50%와 최대 0.65%p 차이. 이 전략들이 유리하지 않았다는 결과이며 아이의 뜻 이해·전이·장기 학습 효과는 미검증이다.
+- `node scripts/play-world-b/blend/app-check.mjs`로 실제 B 컴포넌트를 격리해 Chrome 1180×820 일반과 1024×768 줄인 동작에서 확인했다. 배포용 빈 목록과 평가 보류는 자료 요청 0건이다. 정상·오답 복귀·다시 듣기·첫 응답·직접 힌트·탭·끌기·Enter·취소·재진입·음원 실패는 A 신호와 종료 재생기를 모의했다. 음소거·무음 PCM·해시 변경·중단은 자동 시험에서 별도 확인했다. `node scripts/play-world-b/blend/check.mjs`의 읽기 전용 회귀도 통과했다.
+- M6 `measure.mjs`는 동일한 수업·판·활동·조건·300초의 듣고 고르기와 놀이를 비교하고 온전한 낱말·재청취·중단·발화·무음을 구분한다. 모의 집계만 시험했다. 실제 녹음과 A 커밋 연결 전 M6 미측정. 실제 수업 진입·거절·책과 홈 복귀, M5, 실기기·아이, 앱 수용·main 통합 미확인. DB·Storage 쓰기·push 없음.
+
+격리 시험 화면은 B의 `output/play-world-b/blend/`에 보관한다. 시험용 번들 SHA-256 `7a4d00a44364aadb11922d931fa339b2487940950b3a132904d25c993f3a918e`. 아래 값은 해당 실행에서 찍은 장면에 한정한다. 다음 실행의 좌우와 촬영 시점은 달라질 수 있다.
+
+|화면|SHA-256|
+|---|---|
+|app-1024-choose.png|de29950692e2afa812aa38e08e3c027fb6eb3c878b1ccd91c1298c969730a2fb|
+|app-1024-result.png|9ef8750384423b3effa21c217a069e73e684b009f9f77174e34a2821cf906424|
+|app-1024-ring.png|fc796589a036f0bfbe215c4f12ea29ece66a1b2030a039986e117957c34a39e2|
+|app-1180-choose.png|54bc6e13dd937baabebe1f15cbee02162b99502a104965b7c04004bd233b7df6|
+|app-1180-result.png|57498b75cf6cfa277b8bbe8c29c3552b5686ab202ecd1800704c1f5901d17dc9|
+|app-1180-ring.png|5f6c4fa6543211462e48338b7f60129aaa235d7aa937b1008b3f2fc2d08d59c1|
