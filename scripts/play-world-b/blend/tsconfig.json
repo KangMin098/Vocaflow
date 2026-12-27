@@ -1,5 +1,5 @@
 {
  "extends": "../../../apps/web/tsconfig.json",
  "compilerOptions": {"allowJs":true,"incremental":false,"noEmit":true},
- "include":["display.tsx"]
+ "include":["display.tsx","../../../apps/web/src/components/kids/papercut/motion/blend-b/**/*","fixture.tsx"]
 }

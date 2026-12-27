@@ -15,15 +15,20 @@ const local=path=>resolve(root,path)
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const lib='apps/web/src/lib/play-content/'
 const json=path=>JSON.parse(readFileSync(local(path),'utf8'))
-function media(src) {
+export function media(src) {
   if(!/^\/kids\/media\/(?:[\w-]+\/)+[\w-]+\.(?:svg|webp|wav)$/.test(src)) throw Error('Invalid media reference')
   return 'apps/web/public'+src
 }
-function snapshot(folder,ref='HEAD') {
+export function snapshot(folder,ref='HEAD') {
   const git=(...args)=>execFileSync('git',['-C',local(folder),...args],{maxBuffer:32*1024*1024,windowsHide:true})
   const commit=git('rev-parse','--verify',ref+'^{commit}').toString().trim()
-  const paths=new Set(git('ls-tree','-r','--name-only',commit,'apps/web').toString().split('\n'))
-  const read=path=>paths.has(path)?git('show',commit+':'+path):null
+  const paths=new Set(git('ls-tree','-r','--name-only',commit,'apps/web','scripts/kids/phonics-island/phonics-island-release.bundle.json','scripts/play/reviews/blend').toString().split('\n'))
+  const cache=new Map()
+  const read=path=>{
+    if(!paths.has(path))return null
+    if(!cache.has(path))cache.set(path,git('show',commit+':'+path))
+    return cache.get(path)
+  }
   const data=path=>JSON.parse(read(path).toString())
   const mapping=read(lib+'reviewed-phonics-pictures.ts')
   const refs=[...(mapping?.toString()??'').matchAll(/from '\.\/(reviewed-phonics-[\w.-]+\.json)'/g)]
@@ -52,37 +57,46 @@ export async function inspect(bytes,picture,expected) {
     // Centre of the fractional Pixi crop. Avoid borrowing a neighbour's edge.
     const left=Math.ceil(x*w),top=Math.ceil(y*h)
     const cell=img.extract({left,top,width:Math.floor((x+1)*w)-left,height:Math.floor((y+1)*h)-top})
+    const cellHash=digest(await cell.clone().ensureAlpha().raw().toBuffer())
     const rgba=await cell.clone().resize(48,48,{fit:'fill'}).ensureAlpha().raw().toBuffer()
     let pixels=0
     for(let i=3;i<rgba.length;i+=4) if(rgba[i]>64) pixels++
-    return {picture,hash,pixels,ink:pixels>48*48*0.01,sourceBound:!!expected,
+    return {picture,hash,cellHash,pixels,ink:pixels>48*48*0.01,sourceBound:!!expected,
       thumbnail:await cell.resize(140,140,{fit:'contain',background:'#00000000'}).png().toBuffer()}
   } catch { return {picture,hash,ink:false,error:'decode-or-frame'} }
 }
 export function wav(bytes) {
   if(!bytes || bytes.length<44 || bytes.toString('ascii',0,4)!=='RIFF' ||
     bytes.readUInt32LE(4)+8!==bytes.length || bytes.toString('ascii',8,12)!=='WAVE') return false
-  let frame=0
+  let frame=0,bits=0
   for(let offset=12;offset+8<=bytes.length;) {
     const id=bytes.toString('ascii',offset,offset+4), n=bytes.readUInt32LE(offset+4)
     offset+=8
     if(offset+n>bytes.length) return false
-    if(id==='fmt ' && n>=16 && bytes.readUInt16LE(offset)===1 && bytes.readUInt32LE(offset+4)>0)
+    if(id==='fmt ' && n>=16 && bytes.readUInt16LE(offset)===1 && bytes.readUInt32LE(offset+4)>0) {
       frame=bytes.readUInt16LE(offset+12)
-    if(id==='data') return frame>0 && n>0 && n%frame===0
+      bits=bytes.readUInt16LE(offset+14)
+      if(![8,16,24,32].includes(bits) || frame!==bytes.readUInt16LE(offset+2)*bits/8)return false
+    }
+    if(id==='data') {
+      if(!frame || n<frame*2 || n%frame!==0)return false
+      // Constant samples (including digital silence and a DC offset) are not speech.
+      for(let i=frame;i<n;i++)if(bytes[offset+i]!==bytes[offset+i%frame])return true
+      return false
+    }
     offset+=n+(n%2)
   }
   return false
 }
 
-export async function audit() {
+export async function audit(refs) {
   const courses=generate()
   const release=json('scripts/kids/phonics-island/phonics-island-release.bundle.json').courses
   const unique=id=>release.filter(c=>c.id===id)
-  const graphics=snapshot('../Vocaflow-play-papercut','0e29c85fa109e57951b19dc44f40d08bdd05186c')
-  const factory=snapshot('../Vocaflow-play-world')
+  const graphics=snapshot('../Vocaflow-play-papercut',refs?.art??'0e29c85fa109e57951b19dc44f40d08bdd05186c')
+  const factory=snapshot('../Vocaflow-play-world',refs?.factory??'30139ece4a13e758a0eb599f7bb212315bbc81f4')
   const voice=factory.data(lib+'voice-g1.json')
-  const alt=json('../../main/'+lib+'voice-g1-words.json')
+  const alt=refs?{word:{}}:json('../../main/'+lib+'voice-g1-words.json')
   const matches=courses.filter(c=>unique(c.id).length===1 && isDeepStrictEqual(c,unique(c.id)[0]))
   const complete=matches.length===150 && courses.length===150 && new Set(courses.map(c=>c.id)).size===150
   const changes=courses.flatMap(c=>c.activities.filter(a=>a.kind==='word-change').map(a=>a.id))
@@ -125,7 +139,7 @@ export async function audit() {
       row.cards.push(card)
     }
     // No signed intake has been delivered by A or the app.
-    row.allowed=eligible(row,null)
+    if(!refs)row.allowed=eligible(row,null)
   }
   const count=fn=>rows.filter(row=>row.matched && row.cards.every(fn)).length
   const summary={courses:courses.length,matched:matches.length,changes:changes.length,

@@ -16,35 +16,4 @@ strong{display:block;font:700 9vh/1.1 Georgia}
 .floor{position:absolute;inset:22% 12% 25%;display:flex;justify-content:space-around}
 .press{position:relative;width:46%;padding:0;border:none;background:none;border-radius:45%;user-select:none}
 .press:active{z-index:6}
-.instrument,.instrument span{position:absolute;display:block;pointer-events:none}
-.instrument{inset:0;container-type:size}
-.plinth{inset:76% 9% 3%;background:linear-gradient(90deg,#603029,#b3612d 10%,#f2ac4f 35%,#ac542c 70%,#602c21);border-radius:50%;box-shadow:0 5px #421f19,0 13px 12px #542a238f,inset 0 -5px #843c23}
-.plinth:before,.cushion{content:'';position:absolute;inset:-23% 0 24%;border-radius:50%;background:radial-gradient(ellipse,#9a4d26,#ffd281 64%,#ffec94 66%,#b36031 72%);box-shadow:0 5px #6a3223,0 8px #ffbc55}
-.plinth i{position:absolute;bottom:5%;width:4%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 25%,#fffadc,#efae38 42%,#9f471e 70%);box-shadow:0 2px 3px #421711}
-.plinth i:nth-child(1){left:15%;bottom:13%}.plinth i:nth-child(3){right:15%;bottom:13%}
-.cushion{inset:72% 17% 16%;background:radial-gradient(ellipse,#441722,#c65044 49%,#ff9982 73%);box-shadow:0 5px #822a29,0 8px #fac45c,0 12px 8px #631f1b}
-.jewel{position:absolute;inset:8% 14% 17%;width:72%;height:75%;filter:drop-shadow(4px 10px 4px #59211370)}
-.actor{inset:0 0 15%;filter:drop-shadow(4px 8px 3px #401b2066)}
-.stand{left:35%;bottom:18%;width:3%;height:35%;background:linear-gradient(90deg,#63342b,#ffdc83,#85411d);box-shadow:2px 3px 3px #4c221883;transform-origin:bottom}
-.stand:after,.stand:before,.stand i{content:'';position:absolute;background:linear-gradient(100deg,#613021,#ffbd47,#ffefad,#be6728,#6e3620);border-radius:50%;box-shadow:0 4px #4d271b,0 6px 5px #431d1b80}
-.stand:before{width:780%;height:13%;left:-340%;bottom:0}
-.stand:after{width:450%;height:34%;left:-175%;top:-24%}
-.stand i{width:560%;height:49%;top:-48%;left:-220%;z-index:1;border:4px solid #efaf48;background:repeating-linear-gradient(15deg,transparent 0 4px,#301b1d 4px 7px),linear-gradient(120deg,#694638,#ffdfa3,#573333 76%);transform:rotate(25deg)}
-.melody{inset:0;opacity:0}
-.melody i{position:absolute;left:16%;top:24%;height:11%;width:2%;background:#713729;filter:drop-shadow(1px 2px 1px #ffd47c)}
-.melody i:after,.melody i:before{content:'';position:absolute;bottom:-10%;right:0;width:300%;height:44%;background:#713729;border-radius:50%}
-.melody i:before{bottom:74%;right:auto;left:0;transform:rotate(25deg)}
-.melody i:nth-child(2){top:4%;left:72%;transform:rotate(14deg)}.melody i:nth-child(3){left:82%;top:21%;transform:rotate(-12deg)}
-.glint{opacity:0;top:13%;left:33%;width:15%;aspect-ratio:1;background:#fffce2;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
-.engaged .glint,.engaged .melody{opacity:1;transition:opacity .18s}
 .return{display:grid;place-content:center;color:#fff6dd;text-align:center}
-@media(prefers-reduced-motion:no-preference){
-.engaged .stand{animation:lean .67s ease-in-out 2}
-.engaged .melody{animation:float 1.3s ease-out}
-.engaged .jewel{animation:lift 1.25s ease-in-out;transform-origin:50% 94%}
-.engaged .cushion{animation:press 1.25s ease-out}
-@keyframes lean{50%{transform:rotate(8deg)}}
-@keyframes float{from{transform:translateY(18%);opacity:0}}
-@keyframes lift{22%{transform:translateY(-13%) rotate(12deg)}60%{transform:translateY(3%) rotate(-7deg)}76%{transform:translateY(-3%) rotate(4deg)}}
-@keyframes press{58%,80%{transform:none}63%{transform:translateY(10%)}}
-}
