@@ -256,3 +256,10 @@
 - 쓰기 ①: play_book_bundles 새 revision(draft) 29행(앞 revision·sha 같을 때만). ② 그 29권 개발 발행(release-r6 --only r32/solo-release-ids-b.txt). 삭제 0. 복구: `dev-unrelease.mts --bundle <id>` · 백업 `r32/solo-b/backup.json`.
 - 개발 발행 계획 `read-aloud-release-r6.mts --only r32/solo-release-ids-b.txt` sha `b2ec94451b370c01b2ca515e28afdea4e6e08003d258c3649dac93ae317fa41a` · 29/29 통과.
 - **적용 결과(12-28 02:xx)**: 새 revision 29 · 개발 발행 29(삭제 0). 혼자 읽기 개발 열림 합계 **272**(DB 확인 · 단계 1 73 · 2 97 · 3 71 · 4 31).
+
+### 12-28 35차 ④ 물음 근거가 빈 열린 바다 4권 — 혼자 읽기 물음 고침(07:55 조율 4)
+- 까닭: 구현 §79 — When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku 는 `solo_read.questions[0].evidence.quote` 가 비어 화면에서 빠진다.
+- 물음 `reviews/r35/solo-q-fix-4.json`(콘텐츠 세션 Claude 가 정답·보기 쪽 그림 12장을 열어 보고 씀 · quote 는 정답 쪽 글 그대로 · 160자 이하). The Box 는 정답 쪽(6·8·10)에 글이 없어 물음을 새로(2쪽 과일·채소 상자) · Dragons 는 10쪽 글에 맞춰 물음 말을 고침 · Amma · Puchku 는 quote 만 채움.
+- 계획 `solo-q-fix-r35.mts --in reviews/r35/solo-q-fix-4.json --out reviews/r35/solo-q-fix-plan.json` · **계획 sha `ccf96c416752928649249634523830e0706444a70b606f3533c95f99b9148703`** · 4/4 통과(관문 solo_read ok).
+- 쓰기: `play_book_bundles` 4행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 에 묶은 ai_review 하나)만 바꿈 · `savePlayBundle`(play_book_bundle_save · 앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
+- 복구: 백업 `reviews/r35/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
