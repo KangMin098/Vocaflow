@@ -1,0 +1,112 @@
+{
+ "items": [
+  {
+   "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+   "opening": {
+    "illustration": 0,
+    "word": "dance"
+   },
+   "words": [
+    "dance",
+    "happy",
+    "sad",
+    "angry",
+    "teacher",
+    "mother"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "선생님이 가만히 앉으라고 말하는 장면은?",
+     "choices": [
+      1,
+      2,
+      0
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 춤추면 건강해진다고 말하는 장면은?",
+     "choices": [
+      3,
+      2
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "기쁠 때, 슬플 때, 화날 때 춤을 몸짓으로 따라 해 봐요."
+   },
+   "home_mission_ko": "오늘 기분에 어울리는 춤을 함께 춰 보세요.",
+   "talk_card": {
+    "question_ko": "언제 춤추고 싶어?",
+    "answer_en": "I dance when I am happy."
+   },
+   "taught": [
+    "dance",
+    "happy",
+    "sad",
+    "angry",
+    "teacher",
+    "mother",
+    "healthy",
+    "surprise"
+   ],
+   "names": []
+  },
+  {
+   "bookId": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+   "opening": {
+    "illustration": 0,
+    "word": "cat"
+   },
+   "words": [
+    "cat",
+    "come",
+    "back",
+    "stay",
+    "outside",
+    "friend"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "고양이가 밖으로 나가려는 장면은?",
+     "choices": [
+      3,
+      1,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "바구니에서 낮잠 잘 시간이라고 말하는 장면은?",
+     "choices": [
+      2,
+      9
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림마다 고양이가 어디로 갔는지 찾아 가리켜 봐요."
+   },
+   "home_mission_ko": "인형을 바구니에 눕히고 「낮잠 시간!」 하고 말해 보세요.",
+   "talk_card": {
+    "question_ko": "고양이를 부를 때 뭐라고 말해?",
+    "answer_en": "Come back, cat!"
+   },
+   "taught": [
+    "come",
+    "back",
+    "basket",
+    "stay",
+    "outside",
+    "friend",
+    "play",
+    "hello"
+   ],
+   "names": []
+  }
+ ]
+}

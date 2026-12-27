@@ -245,3 +245,7 @@
 
 ### 12-28 32차 ⑤ GDL·남은 책 43권 아이 적합 판정 + 꾸러미 + 쓰임 초안(23:05 조율 1)
 - 대상: `bundle/drain/r32-gdl1`(Level 1 36) · `r32-gdl4`(Level 4·5 3) · `r32-s4b`(Tok Tok) · `r32-s1b`(Egg · Dancing · Come Back, Cat!) — 같은 길(32차 ②): `kidfit-apply-r32.mts` 계획 sha → `bundle-drain import --commit` → `draft-missing --ids`.
+- 판정: Claude 한 번 — kids 42 · not_kids 1(Nonkungu And The Imbulu · 괴물을 산 채로 묻는 결말). Egg 는 kids 이나 쓸 낱말이 둘뿐이라 꾸러미 없음.
+- ① `kidfit-apply-r32.mts --dirs r32-gdl1,r32-gdl4,r32-s4b,r32-s1b` · **계획 sha `a987304afa7ea155dd91c46ca47f2d8daddccbc9440727fb8707d9bc771693b2`** — library_books 43행 UPDATE(kid_fit_r32 키 하나 · age_band → kids 40). 복구: 계획 파일 `drain/r32-kidfit-plan-b.json` before 의 age_band 로 되쓰기.
+- ② `bundle-drain import --dir <그 넷> --commit` — 새 draft 행(꾸러미 있는 책 건너뜀). ③ `draft-missing --ids` — play_usage 키 하나(없을 때만). 복구는 32차 ② 와 같음.
+- **적용 결과(12-28 01:xx)**: ① library_books 43행(age_band 바뀜 40) ② play_book_bundles 새 draft 41행(검사 통과 41/41 · gdl1 36 · gdl4 2 · s4b 1 · s1b 2) ③ play_usage 41행. 삭제 0. 열린 바다 단계(openSeaStage) = 단계 1 22 · 2 16 · 3 2 · **4 0** — GDL Level 은 카탈로그에 없어 글 수로 잡힘(Goat 546 · Tok Tok 슬레이트 단계 3).
