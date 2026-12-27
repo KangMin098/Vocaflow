@@ -19,7 +19,7 @@ if abs(h - w) > 4:
     bad.append(f'정사각 아님 {w}x{h}')
 s = min(h, w); c = s / 3
 alpha = im[:s, :s, 3]
-solid = (alpha > 90).astype(np.uint8)
+solid = (alpha > int(os.environ.get("THR", 90))).astype(np.uint8)
 n, lab, st, cen = cv2.connectedComponentsWithStats(solid, connectivity=8)
 own = {j: int(min(2, cen[j][1] // c)) * 3 + int(min(2, cen[j][0] // c)) for j in range(1, n) if st[j][4] > 90}
 for j in own:
