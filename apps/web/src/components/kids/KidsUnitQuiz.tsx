@@ -12,6 +12,7 @@ import { Moru } from './Moru'
 import { useKidsAudio } from './useKidsAudio'
 import { AudioRecovery } from './AudioRecovery'
 import { track } from '@/lib/analytics/client'
+import { shuffleChoices } from '@/lib/play-content/choice-order'
 import './kids-motto.css'
 
 export interface KidsQuizView { id: string; unitId: string; revision: string; questions: KidsUnitQuizQuestion[] }
@@ -70,6 +71,8 @@ export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { qu
   const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
   const [begun, setBegun] = useState(false)
+  const [choiceOrders, setChoiceOrders] = useState<KidsUnitQuizQuestion['choices'][]>([])
+  const started = useRef(false)
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<string | null>(null)
   const answers = useRef<Answers>([])
@@ -93,10 +96,10 @@ export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { qu
   return <main className="kids-world kids-course kids-unit-quiz" aria-label="유닛 소리 찾기">
     <header className="kids-course-header"><Link className="kids-button" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={34} /></Link><div className="kids-progress" aria-label={`5개 소리 중 ${index + 1}번째`}>{quiz.questions.map((item, at) => <span key={item.id} data-active={at === index} data-done={at < index} />)}</div><span /></header>
     <section className="kids-activity-stage"><div className="kids-choice-scene kids-activity-board">
-      {!begun ? <button className="kids-button kids-start" aria-label="소리 찾기 시작" onClick={() => { setBegun(true); void play(question.promptAudio); track({ name:'kids_action', props:{action:'start',activity:'listen'} }) }}><Play size={65} fill="currentColor" /></button> : <>
+      {!begun ? <button className="kids-button kids-start" aria-label="소리 찾기 시작" onClick={() => { if (started.current) return; started.current = true; setChoiceOrders(quiz.questions.map(item => shuffleChoices(item.choices, Math.random))); setBegun(true); void play(question.promptAudio); track({ name:'kids_action', props:{action:'start',activity:'listen'} }) }}><Play size={65} fill="currentColor" /></button> : <>
         <button className="kids-prompt" aria-label="퀴즈 소리 다시 듣기" onClick={() => void play(question.promptAudio)}><Ear size={76} /></button>
         {quizSkill(question) === 'read' && question.text && <p className="kids-quiz-text" lang="en">{question.text}</p>}
-        {producesOutput(question) ? <QuizProduce key={question.id} question={question} locked={selected !== null || busy} play={play} onResponse={value => { if (selectedRef.current !== null) return; selectedRef.current = value; setSelected(value); track({ name:'kids_action', props:{action:'listen',activity:'listen'} }) }} /> : <div className="kids-choices">{question.choices.map(word => <button key={word.word} type="button" className="kids-answer" data-selected={selected === word.word} aria-label={word.ko} aria-pressed={selected === word.word} disabled={selected !== null || busy} onClick={() => { if (selectedRef.current !== null) return; selectedRef.current = word.word; setSelected(word.word); track({ name:'kids_action', props:{action:'listen',activity:'listen'} }) }}><KidsFigure word={word} quiz size={145} /></button>)}</div>}
+        {producesOutput(question) ? <QuizProduce key={question.id} question={question} locked={selected !== null || busy} play={play} onResponse={value => { if (selectedRef.current !== null) return; selectedRef.current = value; setSelected(value); track({ name:'kids_action', props:{action:'listen',activity:'listen'} }) }} /> : <div className="kids-choices">{(choiceOrders[index] ?? question.choices).map(word => <button key={word.word} type="button" className="kids-answer" data-selected={selected === word.word} aria-label={word.ko} aria-pressed={selected === word.word} disabled={selected !== null || busy} onClick={() => { if (selectedRef.current !== null) return; selectedRef.current = word.word; setSelected(word.word); track({ name:'kids_action', props:{action:'listen',activity:'listen'} }) }}><KidsFigure word={word} quiz size={145} /></button>)}</div>}
         <div className="kids-response-dock">{selected && <button className="kids-button kids-next" aria-label={error ? '같은 응답 다시 저장' : '다음 소리'} disabled={busy} onClick={() => void next()}><ArrowRight size={44} /></button>}</div>
       </>}
     </div></section>

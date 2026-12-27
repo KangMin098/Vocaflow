@@ -34,8 +34,12 @@ export function choiceSeed(activityId: string, attempt: number): string {
 
 /** 씨앗으로 정한 차례(Fisher–Yates). 원본은 바꾸지 않는다. */
 export function seededOrder<T>(items: readonly T[], seed: string): T[] {
+  return shuffleChoices(items, stream(hash(seed)))
+}
+
+/** 퀴즈 시작 한 번에 화면용 보기만 섞는다. 난수는 호출자가 주입한다. */
+export function shuffleChoices<T>(items: readonly T[], next: () => number): T[] {
   const out = [...items]
-  const next = stream(hash(seed))
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(next() * (i + 1))
     ;[out[i], out[j]] = [out[j], out[i]]

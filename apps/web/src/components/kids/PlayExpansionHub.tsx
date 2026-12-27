@@ -27,6 +27,7 @@ import { PlayFriendsBook } from './PlayFriendsBook'
 import type { PlayStory } from '@/lib/play-content/stories'
 import { playTransition } from './play-view-transition'
 import { autoCueSrc } from '@/lib/play-content/guide-cue'
+import type { CompletedCourseKey } from '@/lib/play-content/island2-speech-practice'
 
 export interface PlayExpansionBindings {
   childId: string
@@ -36,6 +37,8 @@ export interface PlayExpansionBindings {
   islands: PlayIsland[]
   units?: KidsUnit[]
   practiceCourses?: readonly KidsCourse[]
+  /** 서버에서 확인한 섬 2 완료 코스와 개정 — 말하기 연습만 제공한다. */
+  speechPracticeCourses?: readonly CompletedCourseKey[]
   words: KidsWord[]
   reviewWeek?: { word: string; ko: string; correct: boolean; at: string }[]
   completedUnitIds: string[]
@@ -141,7 +144,7 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
       )}
       </section>)}</>}</div>{audioRecovery}</Sheet>}
     {assessment&&<PlayAssessmentView childId={bindings.childId} assessment={assessment} onClose={close} onSubmit={bindings.onSubmitAssessment} play={play} stop={stop} audioRecovery={audioRecovery}/>}
-    {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
+    {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} speechPracticeCourses={canFree?bindings.speechPracticeCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
   </>
 }
 

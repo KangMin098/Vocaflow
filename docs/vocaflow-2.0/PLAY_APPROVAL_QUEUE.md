@@ -8,8 +8,8 @@
 | # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
 |---|---|---|---|---|---|
 | 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 2a978d3236013db5 | Storage 버킷 만들기 + 객체 쓰기 | 계획 · 승인 대기 |
-| 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | af14bee030bda5a5 · 9cec1cf07d70cc53 | 표 · RLS · RPC 2 | 계획 · 승인 대기(29차 SQL) |
-| 3 | 출시 이력 `play_bundle_release_history` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
+| 2 | 10.4 낱말 읽기 확인 표 `play_decode_checks` | `scripts/db/play-decode-checks/up.sql` · `down.sql` | dc95c9a91f034d4f · a72481c9b9c1952c | 표 2 · RLS · RPC 3 | 독립 검토 대기(33차 변경, 미적용) |
+| 3 | 출시 이력 `play_bundle_release_log` | `scripts/play/bundle/dev-channel/release-history.sql` | 2466f904cd212e0d | 표 · 트리거 | **적용됨(25차)** |
 | 4 | R10 첫 읽기 별 — 구매 검사 | `scripts/db/r10-first-read-stars/up-after-dev-channel.sql` | 0fccea136c1b01ae | 함수 바꾸기 | 계획 · 승인 대기 |
 | 5 | 섬 2 개발 채널 열기 단계표 | `scripts/play/bundle/dev-channel/*` | 아래 표 | 단계 배포 | 1·2·2b 적용됨 · 3 막힘 |
 
@@ -51,26 +51,16 @@
 
 ## 2. 10.4 낱말 읽기 확인 표 `play_decode_checks`
 
-- **무엇**: 섬 3 끝 「New words!」(낱말 10개 읽기 확인) 결과를 서버에 남긴다. 확인 한 번 = 한 행(아이 · 차례 attempt · UNIQUE).
-  - 열: 날짜 · 낱말 10 · 고른 자리 10(0..2 또는 안 고름) · 맞은 수 · 틀린 낱말 · 그때까지 마친 유닛 수 · 보호자 「읽었어요」 낱말(1~5)·시각.
-  - `passed` 는 서버 계산 열(`correct >= 8` = 앱 `DECODE_PASS_MIN`). 앱이 보낸 통과를 믿지 않는다.
-  - 보호자 세션은 자기 아이 행 SELECT 만(RLS). 쓰기는 SECURITY DEFINER 함수 둘로만(service_role):
-    - `play_decode_check_write` — 모양 검사(낱말 서로 다른 소문자 10 · 틀린 낱말이 보인 낱말 안 · 틀린 수 = 10 − 맞은 수) · 아이 소유 · 차례는 앞 확인 바로 다음만 · 같은 내용 재전송은 통과, 다른 내용은 거절.
-    - `play_decode_check_mark_read` — 아이마다 한 번(부분 UNIQUE 인덱스) · 그 확인의 낱말 중 1~5개.
-- **계획 파일**
-  - `scripts/db/play-decode-checks/up.sql` — sha256 `af14bee030bda5a5393530c8f3e7c027c933a2614fdedb5481d3ca4b01c0b141`
-  - `scripts/db/play-decode-checks/down.sql` — sha256 `9cec1cf07d70cc5392e50d073da9a14bf85d7621b98216d314e9452f2f8cd19c`
-- **검증**: `apps/web/src/app/kids/_data/__tests__/decode-checks-sql.pglite.test.ts` 5 통과(격리 WASM PostgreSQL · Supabase 에 붙지 않음) — 앱 `scoreDecodeCheck` 와 서버 `passed` 같음 · service_role 만 쓰기 · 차례 · 재전송 · 모양 거절 · 남의 아이 거절 · 보호자 한 번 · RLS 읽기만 · down 이 다 지움.
-- **되돌리기**: down.sql — `DROP FUNCTION` ×2 · `DROP TABLE`(쌓인 확인 기록 삭제) — **따로 명시 승인**.
-- **영향**: 새 표 하나 · 새 함수 둘. 기존 표·함수는 건드리지 않는다. 앱에는 아직 이 표에 쓰는 길이 없다(지금처럼 기기 저장) — 표를 넣어도 화면 동작은 그대로다.
-- **먼저 필요한 것**
-  1. 독립 검토(HIGH · 아이 기록 쓰기 · RLS) — 제작(Claude)과 다른 검토자.
-  2. 사용자 승인(SQL 전문 + 위 sha).
-  3. 그 뒤 앱 서버 쓰기 길(기기 기록 → RPC · 실패하면 기기 기록 유지)을 따로 만든다 — 이 SQL 의 함수 서명에 맞춘다.
-  4. 확인 결과와 복습 영수증을 잇는 `play_review_receipts.source` 열은 이 SQL 에 넣지 않았다(필요해지면 따로).
-  5. 섬 3 이 발행돼야 실제 아이에게 열린다(섬 3 꾸러미 draft).
+- **상태**: 미적용 · 33차 SQL 변경 · 독립 검토 대기. 29차 승인용 해시는 더 이상 유효하지 않다.
+- **목적**: 기록과 별도의 `play_decode_check_issues`에 신뢰할 수 있는 서버가 발급한 낱말과 보기 전체를 고정하고, 정답 위치는 보기에서 계산한다. 제출 함수는 보관된 정답과 답안을 비교해 오답과 정답 수를 계산하고, 제출된 점수·오답과 다르면 거절한다. 보호자는 결과만 읽으며 정답표 접근은 금지한다.
+- **중요 전제**: 발급 함수는 service_role 전용이다. **클라이언트가 보낸 낱말·보기나 정답 위치를 그대로 발급해서는 안 된다.** 인증된 서버가 소유권·기존 기록을 읽고 `pickDecodeItems`로 문항을 직접 복원해야 한다. 서버 전용 문항 복원 함수 `apps/web/src/app/kids/_data/decode-check-issuer.ts`는 구현됐으나, 인증·DB 조회·발급·제출 RPC 연결은 아직 없다. 현재 앱은 기기 저장만 한다.
+- **계획 파일**:
+  - `scripts/db/play-decode-checks/up.sql` — sha256 `dc95c9a91f034d4fb634cf718f40d2a00301dc69de28cb810de82b8692cd017f`
+  - `scripts/db/play-decode-checks/down.sql` — sha256 `a72481c9b9c1952c6eacb6572d3cf3250e1dc82c3ddc3e5cf40c59f615b71e36`
+- **되돌리기**: down은 함수 3개와 결과·발급 표를 지워 저장된 기록을 삭제한다. 별도 명시 승인 필요.
+- **먼저 필요한 것**: 변경된 SQL의 독립 검토, 정확한 SQL 전문과 SHA에 대한 사용자 승인. 서버 경로를 만들 때는 인증·소유권·이전 오답·재전송·동시성 검증이 필요하다. 실제 DB 적용이나 서버 연결은 아직 하지 않았다.
 
-## 3. 출시 이력 `play_bundle_release_history`
+## 3. 출시 이력 `play_bundle_release_log`
 
 - **무엇**: 개발 채널 꾸러미 출시·되돌림을 남기는 표와 트리거.
 - **계획 파일**: `scripts/play/bundle/dev-channel/release-history.sql` — sha256 `2466f904cd212e0ddc18f3307c2fdbabfcb6d8a32e586ca813961930297263e5`
@@ -95,6 +85,8 @@
 
 ## 5. 섬 2 개발 채널 열기 단계표
 
+> 39차: 아래 기존 manifest는 38차 그림·뜻 불일치로 불합격이다. 수정 후보와 독립 재검수 상태는 이 절의 39차 항목을 본다. 기존 후보로 발행 SQL을 만들지 않는다.
+
 계획 정본: `scripts/play/bundle/dev-channel/PLAN.md` §4. 기본 채널 행과 `colors-race-01-release@1` 은 건드리지 않는다.
 
 | 단계 | 파일 | sha256 | 상태 |
@@ -114,6 +106,25 @@
 - **되돌리기**: 단계마다 위 rollback 파일. DROP·행 지우기가 든 것은 **따로 명시 승인**.
 - **영향**: 단계 3 은 영구 꾸러미 행 하나를 쓴다. 단계 4·5 는 개발 아이 계정만 개발 채널에 붙인다(실아이 0).
 - **먼저 필요한 것**
-  1. 단계 3: 새 manifest sha 에 묶인 독립 검토(Codex · 2026-12-27 07:33 이후 사용량 회복 뒤). 검토 뒤 틀에서 `release.sql` 을 만들고 sha 를 이 표에 적는다.
-  2. `bundle-server.ts` 가 아직 기본 채널만 읽는다 — 개발 채널 읽기 코드가 먼저 main 에 들어가야 단계 4·5 가 화면에 보인다.
+  1. 단계 3: 아래 34차 근거에 명시한 미완료 검수를 현재 manifest SHA에 묶어 마친 뒤에만 틀에서 `release.sql`과 SHA를 만든다.
+  2. `bundle-server.ts`에 비운영 `PLAY_DEV_BUNDLE_CHANNEL` 및 `play_active_manifest(child)` 연결이 이미 있다. 개발 환경 설정·아이 배정과 실제 경로 검증은 별도다.
   3. 단계 3 → 4 → 5 순서. 각 단계 승인은 따로.
+
+### 34차 발행 전 확인 (2026-12-26)
+
+- 대상 manifest 파일 SHA256 `5d39eacb9503dd96d4e13325a93234eca52e0fffa89e70a823ad9e28f561e815`, 내부 정규화 SHA256 `c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c`. 이전 검수는 다른 SHA에 대한 AI 검수이므로 이 파일의 통과로 이전하지 않는다.
+- 다섯 독립 검수 항목은 모두 **통과 미확정**: `word_picture`(좌표·시트 부분 확인, 전체 대응 미완), `audio`(파일·대본·일부 해시 확인, 실제 청취 미완), `unique_answers`(150개 퀴즈 선택지 확인, 활동 전체와 화면 무작위화 미완), `child_safety`(전체 내용 미검토), `character_style`(최종 그림 전수 및 R17 미검토). 확인하지 않은 것을 통과로 쓰지 않는다.
+- 읽기 전용 DB 확인: 기본 활성 꾸러미는 섬 1, 개발 채널 행과 개발 아이 배정은 각각 0. 섬 2 이야기 최신판의 개발 공개 표시는 27/30. 3편에 각 한 문장씩 또렷한 낭독 메타데이터가 없다. 이 확인은 재생·음질·실아이 학습을 보증하지 않는다.
+- `play_bundle_release_log`가 실제 이력 표다. `release.sql`은 아직 없으며 SHA도 없다. 독립 검수 후 SQL 전문·정확한 SHA·영향·복구를 제출하고 승인받는다. 개발 아이 배정은 별도 SQL·별도 승인이다. DB·Storage 쓰기는 하지 않았다.
+- 35차 추가 근거: 동일 파일 SHA의 30유닛·150코스 참조와 900활동·150퀴즈 문항의 기계적 정답·보기·순서 검사를 회귀 시험으로 남겼다(4개 통과). 앱 준비 계약도 후보 낱말로 만든 시험용 허용 목록을 사용해 통과했으며 실환경 허용 목록이나 안전성의 증거는 아니다. 시각 의미·음성 청취·안전·화면 보기 순서는 이 시험 범위가 아니므로 다섯 검수 통과나 발행 승인이 아니다. 35차 당시 퀴즈의 공개 투영과 화면은 저장된 보기 순서를 유지했다(40차에 화면 순서 보완).
+### 38차 독립 검수: 발행 차단 결함
+
+- 현재 manifest 파일 SHA256 `5d39eacb9503dd96d4e13325a93234eca52e0fffa89e70a823ad9e28f561e815`, 정규화 SHA256 `c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c`의 **`word_picture` 불합격**. `bat`은 뜻 방망이이나 표시 그림은 박쥐(`words-10.webp`, 1행 2열, 파일 SHA256 `e9f0ffd0d6036b5f86a9f2c6bed388f1c8e2840d1f92e7d66c55a9899795bde2`); `top`은 뜻 꼭대기이나 그림은 팽이(`words-11.webp`, 1행 1열, SHA256 `d52cdad06ecf2c1e03063707eb834f1104e66e90a785da6089d8d3d80e79985a`). 실제 표시 경로는 이 두 그림판을 대체하지 않는다.
+- `audio`, `unique_answers`, `child_safety`, `character_style`는 전체 통과 미확정. 기계적 보기 검사 통과를 그림 의미나 선택지의 시각적 구별 통과로 전용하지 않는다.
+- 기존 뜻을 유지하면 두 그림 칸을 교체하고 표시 파일 SHA를 다시 묶는다. 그림을 유지하고 뜻을 바꾸는 대안은 교육과정과 활동·퀴즈·그림책 설명·이야기의 의미를 함께 재검토해야 한다. 어느 방안이든 콘텐츠 제작과 다른 검수자가 최종 후보와 표시 파일 SHA를 검수하고 다섯 항목을 모두 마쳐야 `release.sql`을 생성한다. 현재 승인 요청이나 DB·Storage 쓰기는 없다.
+### 39차: 동음이의어 수정 후보 — 검수 전
+
+- 새 로컬 후보 `scripts/play/bundle/dev-channel/letter-island-release.sense-fix.manifest.json`: 파일 SHA256 `8a3beaac92283c129a940000539b26c1b6270c3fe29c76cb57c9967050dbeb23`, 키 정렬 JSON SHA256 `3c473d16634def4b68e4e87a87507244b1c25b1be9b955187e8464fb084d73d9`.
+- `bat`의 뜻을 박쥐, `top`의 뜻을 팽이로 바꿔 기존 그림과 맞추었다. 원본 대비 섬 2 낱말 뜻 30곳과 그림책 대체 설명 10곳만 바뀌었고, 코스 생성기도 같은 뜻으로 고쳤다. 원본 manifest와 그림판은 보존했다. 관련 이야기 문맥과 두 이미지의 의미는 39차 진행 기록 참조.
+- 이 세션이 수정 후보를 제작했다. 기존 SHA의 불합격 및 이전 AI 검수는 새 SHA의 판정이 아니며, 제작과 다른 검수자가 실제 그림 파일 SHA와 새 manifest SHA에 묶어 5축을 새로 확인해야 한다. 실제 이야기 그림·음성·아이 화면은 미확인. 지금은 `release.sql`·그 SHA·사용자 발행 승인 모두 없으며, 개발 아이 배정은 별도 범위다.
+- 40차 추가 확인: 수정 후보의 섬 2 낱말 228개 전부에 개발 DB상 V0·kid_safe=true 표시가 있다(읽기 전용). 동음이의어의 뜻별 안전이나 5축 독립 검수의 통과는 아니다. 퀴즈 보기의 고정된 세 순환 패턴을 화면 시작 시 문항별 섞기로 보완했다. 이 세션은 후보와 화면 수정 제작자이므로 해당 결과의 독립 검수를 대체하지 않는다.

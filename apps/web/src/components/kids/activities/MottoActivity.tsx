@@ -4,7 +4,7 @@
 // 모범을 먼저 주지 않는다. 다시 듣기·읽어 주기를 쓰면 independent=false 로 보낸다(연습량으로만 센다).
 // 화면의 맞다/다시는 연습 피드백일 뿐이고, 기록 판정은 서버가 첫 응답으로 한다. 자유 입력·발음 점수는 없다.
 import { useEffect, useRef, useState } from 'react'
-import { BookOpen, Check, ChevronRight, Ear, Mic, RotateCcw, Square, Volume2 } from 'lucide-react'
+import { BookOpen, Check, ChevronRight, Ear, Mic, RotateCcw, Square, Volume2, X } from 'lucide-react'
 import { MOTTO_KINDS, type KidsActivity, type KidsPicture, type KidsWord, type MottoActivity } from '../contracts'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { usePlayLocalRecordings, usePlayClipCourse } from '../PlayLocalRecordings'
@@ -94,23 +94,27 @@ function ReadAlone({ activity, play, stopAudio, onComplete, onFeedback }: Props 
 
 /** 말하기 공통: 인식기가 처음에 알아들었으면 스스로, 못 알아들으면 모범 소리가 나오므로 그 뒤 성공은 도움 받은 것. 인식기가 없으면 「말해 봄」(firstCorrect=null). */
 function useSpoken() {
-  const tries = useRef(0), [heard, setHeard] = useState<'none' | 'first' | 'later'>('none'), [spoke, setSpoke] = useState(false)
-  function onHeard(ok: boolean) { tries.current += 1; setSpoke(true); if (ok) setHeard(previous => previous !== 'none' ? previous : tries.current === 1 ? 'first' : 'later') }
-  return { heard, spoke, onHeard, markSpoke: () => setSpoke(true) }
+  const tries = useRef(0), modelPlayed = useRef(false), [heard, setHeard] = useState<'none' | 'first' | 'later'>('none'), [spoke, setSpoke] = useState(false)
+  function onHeard(ok: boolean) { tries.current += 1; setSpoke(true); if (ok) setHeard(previous => previous !== 'none' ? previous : tries.current === 1 && !modelPlayed.current ? 'first' : 'later') }
+  return { heard, spoke, onHeard, markSpoke: () => setSpoke(true), markModelPlayed: () => { modelPlayed.current = true } }
 }
 
 /** 그림 보고 말하기: 그림만 보여 주고 모범 소리는 말한 뒤에만. */
-function SayPicture({ activity, play, onComplete }: Props & { activity: OfKind<'say-picture'> }) {
+function SayPicture({ activity, play, onComplete, onCaptureChange }: Props & { activity: OfKind<'say-picture'> }) {
   const spoken = useSpoken()
+  const [capturing, setCapturing] = useState(false)
+  const captureCallback = useRef(onCaptureChange); captureCallback.current = onCaptureChange
+  useEffect(() => { captureCallback.current?.(capturing) }, [capturing])
+  useEffect(() => () => captureCallback.current?.(false), [])
   const done = () => onComplete({ activityId: activity.id, kind: 'say-picture', firstCorrect: spoken.heard !== 'none' ? true : null, assisted: spoken.heard === 'later', independent: spoken.heard === 'first' })
   return <div className="kids-repeat-scene kids-activity-board kids-motto kids-say-picture" data-heard={spoken.heard}>
     <span className="kids-picture" role="img" aria-label={`${activity.target.ko} 그림`}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.target} size={180} /></span></span>
     <div className="kids-tools">
-      <SpeakCheck word={activity.target.word} replay={() => play(activity.target.audio)} onHeard={spoken.onHeard} />
-      {!spoken.spoke && <button type="button" className="kids-button" aria-label="소리 내어 말했어요" onClick={spoken.markSpoke}><Mic size={40} aria-hidden="true" /></button>}
-      {spoken.spoke && <button type="button" className="kids-button" aria-label="모루 소리 듣기" onClick={() => play(activity.target.audio)}><Volume2 size={40} aria-hidden="true" /></button>}
-      {spoken.spoke && <Next onClick={done} />}
-      <KeepVoice activityId={activity.id} word={activity.target.word} />
+      <SpeakCheck word={activity.target.word} disabled={capturing} replay={() => play(activity.target.audio)} onHeard={spoken.onHeard} />
+      {!spoken.spoke && <button type="button" className="kids-button" aria-label="소리 내어 말했어요" disabled={capturing} onClick={spoken.markSpoke}><Mic size={40} aria-hidden="true" /></button>}
+      {spoken.spoke && <button type="button" className="kids-button" aria-label="모루 소리 듣기" disabled={capturing} onClick={() => { spoken.markModelPlayed(); play(activity.target.audio) }}><Volume2 size={40} aria-hidden="true" /></button>}
+      {spoken.spoke && !capturing && <Next onClick={done} />}
+      <KeepVoice activityId={activity.id} word={activity.target.word} onCaptureChange={setCapturing} />
     </div>
     <p className="kids-sr" role="status">{spoken.spoke ? '이제 모루 소리를 들어 봐요. 목소리는 이 기기에만 있어요.' : activity.instruction}</p>
   </div>
@@ -139,20 +143,24 @@ function SayFrame({ activity, play, onComplete }: Props & { activity: OfKind<'sa
  * 보호자가 이 기기 목소리 보관을 켠 경우에만 보이는 「내 목소리 남기기」(PLAY_MOTTO_DESIGN §7.3).
  * 기존 반복 녹음과 같은 기기 녹음기를 쓰고, 클립에 활동·낱말만 붙여 이 기기에 둔다 — 서버로 보내지 않는다. 기록 판정과는 무관하다.
  */
-function KeepVoice({ activityId, word }: { activityId: string; word: string }) {
+function KeepVoice({ activityId, word, onCaptureChange }: { activityId: string; word: string; onCaptureChange?: (capturing: boolean) => void }) {
   const local = usePlayLocalRecordings()
   const course = usePlayClipCourse()
-  const { status, recording, start, stopRecording } = useVoiceRecorder()
-  const saved = useRef(new Set<string>()), [kept, setKept] = useState(false)
+  const { status, recording, start, stopRecording, cancel } = useVoiceRecorder()
+  const saved = useRef(new Set<string>()), [kept, setKept] = useState(false), [saving, setSaving] = useState(false)
   const saveRecording = local?.saveRecording, enabled = Boolean(local?.enabled && local.ready)
   useEffect(() => {
     if (status !== 'ready' || !recording || !enabled || !saveRecording || saved.current.has(recording)) return
     saved.current.add(recording)
-    void saveRecording(recording, { activityId, word, ...(course ?? {}) }).then(ok => { if (ok) setKept(true); else saved.current.delete(recording) })
+    setSaving(true)
+    void saveRecording(recording, { activityId, word, ...(course ?? {}) }).then(ok => { if (ok) setKept(true) }).catch(() => {}).finally(() => setSaving(false))
   }, [status, recording, enabled, saveRecording, activityId, word, course])
+  const awaitingSave = status === 'ready' && !!recording && enabled && !!saveRecording && !saved.current.has(recording)
+  const busy = status === 'requesting' || status === 'recording' || status === 'finalizing' || awaitingSave || saving
+  useEffect(() => { onCaptureChange?.(busy); return () => onCaptureChange?.(false) }, [busy, onCaptureChange])
   if (!enabled) return null
   const capturing = status === 'recording'
-  return <button type="button" className={`kids-button kids-record ${capturing ? 'kids-recording' : ''}`} disabled={status === 'requesting' || status === 'finalizing' || kept} aria-pressed={kept} aria-label={kept ? '내 목소리를 이 기기에 남겼어요' : capturing ? '녹음 끝내기' : '내 목소리 이 기기에 남기기'} onClick={() => { if (capturing) stopRecording(); else void start() }}>{capturing ? <Square size={36} aria-hidden="true" /> : kept ? <Check size={36} aria-hidden="true" /> : <Mic size={36} aria-hidden="true" />}</button>
+  return <><button type="button" className={`kids-button kids-record ${capturing ? 'kids-recording' : ''}`} disabled={status === 'requesting' || status === 'finalizing' || awaitingSave || saving || kept} aria-busy={awaitingSave || saving} aria-pressed={kept} aria-label={kept ? '내 목소리를 이 기기에 남겼어요' : capturing ? '녹음 끝내기' : '내 목소리 이 기기에 남기기'} onClick={() => { if (capturing) stopRecording(); else void start() }}>{capturing ? <Square size={36} aria-hidden="true" /> : kept ? <Check size={36} aria-hidden="true" /> : <Mic size={36} aria-hidden="true" />}</button>{(status === 'requesting' || status === 'finalizing') && <button type="button" className="kids-button" aria-label="녹음 취소" onClick={cancel}><X size={36} aria-hidden="true" /></button>}{(awaitingSave || saving) && <span className="kids-sr" role="status">이 기기에 목소리를 저장하고 있어요.</span>}</>
 }
 
 /**

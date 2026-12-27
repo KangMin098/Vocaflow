@@ -6,7 +6,7 @@ import { projectGuardianPreview } from '@/lib/play-content/guardian-preview'
 import { loadKidsCourse, loadKidsCourses } from './load-course'
 import { loadKidsAccount } from './profiles'
 import { loadKidsProgress } from '../actions'
-import { kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
+import { kidsCurriculumContext, kidsCurriculumEnabled, loadKidsCurriculum } from './curriculum-server'
 import { kidsRewardsEnabled, loadKidsRewards } from './rewards-server'
 import { loadKidsLibrary } from './library'
 import { playBundlesEnabled, loadPlayCatalog } from './bundle-server'
@@ -18,6 +18,7 @@ import { loadPublishedPlayStories } from './published-stories'
 import { loadPlayOriginalBooks } from './original-books'
 import { loadPlayGrowthHub, loadPlayReview } from './word-memory-server'
 import { loadDayBookFor } from './today-book-server'
+import { island2CompletedCourses } from '@/lib/play-content/island2-speech-practice'
 
 export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const account = await loadKidsAccount()
@@ -34,13 +35,16 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const expansionState = playBundlesEnabled() && child ? await loadPlayExpansion(child) : null
   const publicCatalog = expansionState?.available && child ? await loadPlayCatalog(child) : null
   const previewCourses = publicCatalog ? await loadKidsCourses(publicCatalog.courses.map(course => course.id), undefined, child ?? undefined) : []
+  // 기록을 못 읽으면 연습 과제도 만들지 않는다. 서버가 확인한 완료 코스와 같은 개정만 쓴다.
+  const speechPracticeCourses = child && publicCatalog ? await kidsCurriculumContext(child, now)
+    .then(context => island2CompletedCourses(context.catalog?.islands ?? [], previewCourses, context.progress)).catch(() => []) : []
   const magazineWords = Array.from(new Map(books.flatMap(book => activityWords(book.activity)).map(word => [word.word, word])).values())
   const worksheets = child && expansionState?.available ? await loadPlayWorksheets(child) : undefined
   const stories = child && expansionState?.available ? await loadPublishedPlayStories(child) : []
   const review = child && expansionState?.available ? await loadPlayReview(child, now) : undefined
   const expansion = child && expansionState?.available && publicCatalog ? {
     childId: child, state: expansionState, islands: [...publicCatalog.islands], units: [...publicCatalog.units],
-    words: magazineWords, stories, practiceCourses: previewCourses, reviewWeek: review?.week ?? [],
+    words: magazineWords, stories, practiceCourses: previewCourses, speechPracticeCourses, reviewWeek: review?.week ?? [],
     magazine: projectPlayMagazine(books, magazineWords, worksheets, now, stories),
     completedUnitIds: publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id),
     currentUnitId: curriculum?.unitId ?? null,

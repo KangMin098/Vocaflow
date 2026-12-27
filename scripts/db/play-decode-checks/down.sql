@@ -4,7 +4,9 @@
 BEGIN;
 
 DROP FUNCTION IF EXISTS public.play_decode_check_mark_read(uuid, uuid, integer, jsonb);
+DROP FUNCTION IF EXISTS public.play_decode_check_issue(uuid, uuid, integer, jsonb, jsonb);
 DROP FUNCTION IF EXISTS public.play_decode_check_write(uuid, uuid, integer, date, jsonb, jsonb, integer, jsonb, integer);
+DROP TABLE IF EXISTS public.play_decode_check_issues;
 DROP TABLE IF EXISTS public.play_decode_checks;
 
 COMMIT;
