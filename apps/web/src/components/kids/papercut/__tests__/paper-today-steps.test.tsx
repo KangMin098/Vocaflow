@@ -37,6 +37,13 @@ const cards = () => [...host.querySelectorAll<HTMLButtonElement>('[role="group"]
 const live = () => host.querySelector('[aria-live="polite"]')!
 
 describe('PaperTodayAsk — picture question on a paper board', () => {
+  it('changes displayed art while submitting the original question image', async () => {
+    const p = askProps({ displayImage: () => '/kids/papercut/story/unit-fit-first-picnic/p1.webp' })
+    await render(<PaperTodayAsk {...p} />)
+    expect(cards()[0].querySelector('img')?.getAttribute('src')).toBe('/kids/papercut/story/unit-fit-first-picnic/p1.webp')
+    await act(async () => cards()[0].click())
+    expect(p.onChoose).toHaveBeenCalledWith(question.choices[0].image)
+  })
   it('keeps the classic labels: hear the question, a picture group, one button per choice named by its alt', async () => {
     const p = askProps()
     await render(<PaperTodayAsk {...p} />)

@@ -1,0 +1,54 @@
+{
+  "story-unit-fit-together-review-p2": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": null,
+    "count": "인물 2",
+    "note": "파란 티셔츠와 짙은 파랑 반바지의 형제, 노란 주름 원피스의 자매가 각 원화와 같다. 초원과 파란 하늘도 p1과 일관된다.",
+    "fix": null,
+    "seen": [
+      "p2.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "brother.png",
+      "sister.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:41:50.061651+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-together-review/p2.r1.png",
+    "image_sha256": "d8b9b6614b08d49dcb3e97f434ab91af83c77e8dce58a989ab03c0bf8db42ed5",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-together-review/p2.r1.png": "d8b9b6614b08d49dcb3e97f434ab91af83c77e8dce58a989ab03c0bf8db42ed5",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/brother.png": "01a74c05138cce1b8e44e7f62cd3c075e4f4d0543f5e62899df4eb27d965eae9",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/sister.png": "1926f8bf64e8230709df4cfc86faea56e62c86d002d76225ca06c9ddea199b71"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

@@ -1,0 +1,7 @@
+/* apps/web/src/components/kids/word-picture-cue.css */
+/* Keep annotations in the unchanged picture's coordinates, including card art. */
+.kids-word-picture > svg[data-kids-context-cue],
+.kids-card-art .kids-word-picture > svg[data-kids-context-cue] {
+  width: 100%;
+  height: 100%;
+}

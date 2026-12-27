@@ -1,0 +1,111 @@
+{
+  "word": "ring",
+  "ko": "반지",
+  "original": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/letter-island/words-04.webp",
+  "sheetSha256": "2d53f0bc403ac24357a5706d47688d75ba138d2f5f1540320e90ece86534f515",
+  "frame": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "cellSha256": "33820818acbceb3628af9cba824b254ebf4420e1a6caecd971d0afa221f84384",
+  "crop": {
+    "left": 600,
+    "top": 200,
+    "width": 200,
+    "height": 200
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "factory": {
+    "path": "output/course-r43/current-factory.json",
+    "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+  },
+  "lessons": [
+    {
+      "id": "i3-l11-u4-day-3-activity-1",
+      "from": {
+        "word": "ring",
+        "ko": "반지",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/letter-island/words/ring.wav",
+        "picture": {
+          "src": "/kids/media/letter-island/words-04.webp",
+          "x": 3,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "target": {
+        "word": "sing",
+        "ko": "노래하다",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/phonics-island/words/sing.wav",
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "choices": [
+        "k",
+        "s"
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-4-activity-2",
+      "from": {
+        "word": "ring",
+        "ko": "반지",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/letter-island/words/ring.wav",
+        "picture": {
+          "src": "/kids/media/letter-island/words-04.webp",
+          "x": 3,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "target": {
+        "word": "sing",
+        "ko": "노래하다",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/phonics-island/words/sing.wav",
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "choices": [
+        "k",
+        "s"
+      ]
+    }
+  ]
+}

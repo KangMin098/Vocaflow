@@ -1,0 +1,96 @@
+{
+  "round": 32,
+  "supersedes_unfinished_theme_paths_in": "art-src/game/stage/status-r31.json",
+  "scope": "Four island 2/3 desk and cave backgrounds only",
+  "unique_originals_reused": 2,
+  "existing_originals_preserved": true,
+  "image_edit_calls": 4,
+  "image_generation_calls": 0,
+  "correction_completed": 4,
+  "new_art_needed": 0,
+  "artwork_independent_reviews_pass": 8,
+  "app_display_review_status": "PASS",
+  "configured_review_models": [
+    "gpt-6.2-sol",
+    "gpt-6.1-terra"
+  ],
+  "response_model_identifiers": null,
+  "production_model_variant": null,
+  "completed_paths": [
+    {
+      "island": 2,
+      "scene": "desk",
+      "asset": "stage-desk-island2",
+      "delivery": "art-src/game/I2/stage/delivery-desk-r32.json",
+      "app_connected": true
+    },
+    {
+      "island": 2,
+      "scene": "cave",
+      "asset": "stage-cave-island2",
+      "delivery": "art-src/game/I2/stage/delivery-cave-r32.json",
+      "app_connected": true
+    },
+    {
+      "island": 3,
+      "scene": "desk",
+      "asset": "stage-desk-island3",
+      "delivery": "art-src/game/I3/stage/delivery-desk-r32.json",
+      "app_connected": true
+    },
+    {
+      "island": 3,
+      "scene": "cave",
+      "asset": "stage-cave-island3",
+      "delivery": "art-src/game/I3/stage/delivery-cave-r32.json",
+      "app_connected": true
+    }
+  ],
+  "delivered_artworks": 4,
+  "delivered_image_files": 8,
+  "artwork_review_pending": 0,
+  "blocked_artworks": 0,
+  "verification": {
+    "browser_configurations": 60,
+    "browser_failures": 0,
+    "unit_component_tests": 42,
+    "review_gate_tests": 2,
+    "typecheck": "PASS",
+    "eslint_errors": 0,
+    "img_warnings": 5,
+    "unexpected_missing_files": 0,
+    "page_errors": 0,
+    "network_writes": 0,
+    "fixture_only": true,
+    "evidence": "output/play-desk-cave/r32/results.json",
+    "touch_checked": [
+      "invitation start",
+      "letter tiles wrong then correct",
+      "model replay",
+      "repeat non-recording completion",
+      "trace stroke"
+    ],
+    "keyboard_checked": [
+      "trace reset",
+      "trace input"
+    ],
+    "touch_reset": "UNVERIFIED: CDP stroke followed by another session tap emitted pointer events but no click. Preserved as harness limitation; not counted as PASS.",
+    "no_auth_or_live_course_save": true,
+    "no_recording_or_speech_recognition": true,
+    "no_authored_phonics_trace_course": true
+  },
+  "app_reviews": [
+    "art-src/game/stage/judge/app-r32-sol.json",
+    "art-src/game/stage/judge/app-r32-terra.json"
+  ],
+  "deferred_unrelated_work": "R31 local draft empty atlas cell usage/reuse matching remains separate; no batch generation restarted.",
+  "not_performed": [
+    "DB writes",
+    "Storage writes",
+    "main integration",
+    "push",
+    "other worktree modifications"
+  ],
+  "app_display_paths_pass": 4,
+  "app_display_review_pending": 0
+}

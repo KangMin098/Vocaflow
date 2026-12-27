@@ -1,0 +1,177 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "812d7c1db94ff314efe1877078818b1bc87a23287805aca1bb794b28f5e8aef6",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "기존 원화 선택 재사용 2건과 성체 곰 얼굴 추출 1건의 의미·품질 독립 판단. 얼굴 원본은 새 제작이 아니며 450×410 추출 후 축소·패딩된 파일이다. 앱·전체 책·사람 검수는 아니다.",
+  "items": [
+    {
+      "word": "choose",
+      "meaning": "고르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/legacy/choose.png",
+      "source_png_sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "input_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "source_reference": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "verdict": "PASS",
+      "reason": "같은 접시 위 두 과일 중 곰이 사과를 가리키는 장면이 선택을 보여 준다. decide·choose·pick 중 같은 그림이 실제 한 보기에서 중복되는 그룹은 입력에서 발견하지 못했다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "두 과일 중 사과를 가리켜 하나를 고르는 뜻을 보여 준다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 평면 원화의 색면과 굵은 윤곽이 카드 화풍과 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "과일과 가리키는 앞발이 구별되고 주요 윤곽이 읽힌다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝은·어두운 145px에서 곰과 두 과일, 선택 지점이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본·후보 파일 해시와 PNG/WebP 투명도를 확인했으며 변환 단계에서 추가 절단은 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "기존 동물 원화이며 사람 얼굴·글자·숫자·상표는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "pick",
+      "meaning": "고르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/legacy/pick.png",
+      "source_png_sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "input_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "source_reference": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "verdict": "PASS",
+      "reason": "같은 접시 위 두 과일 중 곰이 사과를 가리키는 장면이 선택을 보여 준다. decide·choose·pick 중 같은 그림이 실제 한 보기에서 중복되는 그룹은 입력에서 발견하지 못했다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "두 과일 중 사과를 가리켜 하나를 고르는 뜻을 보여 준다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 평면 원화의 색면과 굵은 윤곽이 카드 화풍과 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "과일과 가리키는 앞발이 구별되고 주요 윤곽이 읽힌다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝은·어두운 145px에서 곰과 두 과일, 선택 지점이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본·후보 파일 해시와 PNG/WebP 투명도를 확인했으며 변환 단계에서 추가 절단은 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "기존 동물 원화이며 사람 얼굴·글자·숫자·상표는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "face",
+      "meaning": "얼굴",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/legacy/face.png",
+      "source_png_sha256": "445bfbe0293199f75dc2c47d1b2ee53a72ba8a65adcdad40e8fbe6dec2693893",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/legacy/face.webp",
+      "input_sha256": "c68c984fa1b915b1d46875cec792ed7f9c71c7bde96e7efdc34ee89a360ee779",
+      "source_reference": {
+        "path": "art-src/game/phonics-new-r34/assets/child.png",
+        "sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "left": 530,
+          "top": 80,
+          "width": 450,
+          "height": 410
+        },
+        "extracted_size": [
+          450,
+          410
+        ]
+      },
+      "verdict": "PASS",
+      "reason": "기존 성체 곰 원본에서 얼굴을 추출하여 눈·코·입이 읽히나, 얼굴 아래 초록 옷깃의 양쪽 조각이 수평으로 잘려 남는다. 밝은·어두운 145px에서도 잘린 옷 조각이 보여 만듦새 품질은 보류한다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "곰 얼굴의 눈·코·입이 중심이다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 평면 원화의 색면과 굵은 윤곽이 카드 화풍과 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "얼굴 아래 초록 옷깃 양쪽이 직선으로 잘려 조각처럼 남는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝은·어두운 145px에서 눈·코·입과 얼굴 형태가 식별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본·후보 파일 해시와 PNG/WebP 투명도를 확인했으며 변환 단계에서 추가 절단은 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "기존 동물 원화이며 사람 얼굴·글자·숫자·상표는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "HOLD"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/choose.png",
+      "sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/pick.png",
+      "sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/face.png",
+      "sha256": "445bfbe0293199f75dc2c47d1b2ee53a72ba8a65adcdad40e8fbe6dec2693893"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/face.webp",
+      "sha256": "c68c984fa1b915b1d46875cec792ed7f9c71c7bde96e7efdc34ee89a360ee779"
+    },
+    {
+      "path": "art-src/game/phonics-new-r34/assets/child.png",
+      "sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b"
+    }
+  ]
+}

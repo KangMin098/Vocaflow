@@ -1,0 +1,26 @@
+{
+  "input_sha256": "526fe2923d12b5ac25d90582073fb2210f39c7ff315781a7b45f239ceea3d450",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "source_sha256": "b831bb0baafa1ac319d821764d07839b0df3d89eeb2b96cb46fe6b091424c477",
+  "scope": "말뜻 및 원화·납품 파일의 시각 검토. 512 WebP와 밝고 어두운 바탕 110·145px를 대조.",
+  "items": [
+    {
+      "word": "phone",
+      "webp_sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e",
+      "verdict": "PASS",
+      "reason": "세로로 긴 빈 청록 화면과 유선형 남색 테두리, 기기를 감싼 엄지와 네 손끝이 전화기로 읽힌다. 손바닥이 소매 안으로 들어가고 기기 가장자리의 두께와 접촉 그림자가 구분된다. 작은 두 크기에서 화면·손이 온전히 남으며 글자와 얼굴이 없다."
+    },
+    {
+      "word": "tomato",
+      "webp_sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a",
+      "verdict": "PASS",
+      "reason": "넓고 둥근 빨간 과육 위 초록 꽃받침과 구부러진 꼭지가 뚜렷해 토마토로 읽힌다. 왼쪽 위 빛을 받은 섬유와 잎 끝의 그림자가 부피를 살린다. 작은 두 크기에서 잎·꼭지가 잘리지 않고 바탕에 번진 테두리, 얼굴, 글자가 보이지 않는다."
+    }
+  ],
+  "limitations": [
+    "앱 합성 및 조작 검증 별도."
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "round": 30,
+  "design": "PLAY_GAME_ART_DESIGN §3.3 and §5 phase 2",
+  "scope": "One missing Phonics camp terrain layer; independently assess reuse of the accepted blue-sky layer; connect and verify only after acceptance.",
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "app_connected": false,
+  "items": [
+    {
+      "asset": "home3-far-reuse",
+      "action": "reuse without encoding or duplicate file",
+      "png": "art-src/game/I2/home/home2-far.png",
+      "webp": "apps/web/public/kids/papercut/home2-far.webp",
+      "original_delivery": "art-src/game/I2/home/delivery-home2-far.json",
+      "candidates": [
+        {
+          "path": "art-src/game/I2/home/home2-far.png",
+          "sha256": "038ec01cb6a58ddbd6c490b9bfd3d3903496dd4be9b192f692be41dd0fae132d",
+          "bytes": 2047735,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            255,
+            255
+          ]
+        },
+        {
+          "path": "apps/web/public/kids/papercut/home2-far.webp",
+          "sha256": "7c4f6965f51ab9ac7dfecf99b760b33bba8151ae5a686c1378efe8c8dcc42bb0",
+          "bytes": 93932,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            255,
+            255
+          ]
+        }
+      ]
+    },
+    {
+      "asset": "home3-mid",
+      "action": "one localized edit of existing camp terrain",
+      "size": [
+        1536,
+        1024
+      ],
+      "transparent": true,
+      "edit_target": "art-src/game/E/home1-mid.png",
+      "prompt": "Use case: precise-object-edit. Edit target: home1-mid.png. The Phonics island map is only the TERRAIN AND WATER MATERIAL reference; the three reference pictures are only PAPER MATERIAL AND LIGHT references, never copy their characters or objects. Produce ONE 1536x1024 landscape transparent middle-terrain layer for a close camp corner of this original Phonics island. Preserve the existing cream winding path geometry, width, endpoints, hill silhouettes except one modest distant ledge, corrugated cliff layers, foreground grass and flowers, right-edge sea, three-quarter camera and central open ground. No baked interactive objects. The sole new landscape feature is a small bright blue folded-paper waterfall on a low distant green/cardboard ledge, near x54-61 percent and y34-48 percent of the canvas. Its short narrow blue paper creek flows LEFT behind the rear grass ridge and disappears from sight there. Keep all new water behind the main usable ground, clearly separated from the cream path: no crossing, gap, blocked trail or added bridge. Make the waterfall legible in the upper middle between the reserved left and right building areas, not behind the large lower-left character area. Leave the left lower quarter and the broad central foreground untouched and empty for app overlays. Use the same turquoise folded paper and white paper foam as the Phonics map, soft warm upper-left light with clean midday sky fill. Thick matte colored paper, felt and corrugated cardboard with visible edges and soft coherent shadows; not clay, plastic, metal, glass, gloss or realistic water. Real transparent alpha outside the terrain including the upper background. NO sky or distant sea backdrop, no sun, no buildings, no pencils, no characters, no faces, no humans or animals, no xylophone, no text, letters, numbers, logos, watermark, frames, UI, flags or markers. Keep edges clean, no colored halo. The existing blue sky, foreground, buildings and characters will be reused separately.",
+      "candidates": [
+        {
+          "path": "art-src/game/I3/home/_wip/home3-mid.r1.png",
+          "sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9",
+          "bytes": 2276557,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            0,
+            254
+          ]
+        },
+        {
+          "path": "art-src/game/I3/home/_wip/home3-mid.r1.webp",
+          "sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+          "bytes": 264252,
+          "size": [
+            1536,
+            1024
+          ],
+          "alpha": [
+            0,
+            254
+          ]
+        }
+      ],
+      "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-d2a47568-fac7-40e5-bb75-9f9a68f0525d.png",
+      "edit_calls": 2,
+      "generation_calls": 0,
+      "history": [
+        {
+          "revision": 1,
+          "review_id": "home3-mid",
+          "candidates": [
+            {
+              "path": "art-src/game/I3/home/_wip/home3-mid.r1.png",
+              "sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9",
+              "bytes": 2276557,
+              "size": [
+                1536,
+                1024
+              ],
+              "alpha": [
+                0,
+                254
+              ]
+            },
+            {
+              "path": "art-src/game/I3/home/_wip/home3-mid.r1.webp",
+              "sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+              "bytes": 264252,
+              "size": [
+                1536,
+                1024
+              ],
+              "alpha": [
+                0,
+                254
+              ]
+            }
+          ],
+          "app_verdict": "FAIL"
+        },
+        {
+          "revision": 2,
+          "review_id": "home3-mid-r2",
+          "candidates": [
+            {
+              "path": "art-src/game/I3/home/_wip/home3-mid.r2.png",
+              "sha256": "3a20ae47741dd62787acb53b5f94d09288c4f6a33799cf6be3258fb66f28a1e9",
+              "bytes": 2247426,
+              "size": [
+                1536,
+                1024
+              ],
+              "alpha": [
+                0,
+                254
+              ]
+            },
+            {
+              "path": "art-src/game/I3/home/_wip/home3-mid.r2.webp",
+              "sha256": "9e56e45184503193143038eb1622b65a04b2f5c7ef05f68d6e97ec1af6991013",
+              "bytes": 242100,
+              "size": [
+                1536,
+                1024
+              ],
+              "alpha": [
+                0,
+                254
+              ]
+            }
+          ],
+          "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-a6547b46-d88c-45db-82f3-220535274e2e.png",
+          "verdict": "FAIL",
+          "reason": "Independent review disagreement; not adopted"
+        }
+      ],
+      "revision": 1,
+      "review_id": "home3-mid",
+      "revision_record": "art-src/game/I3/home/revision-r2.json",
+      "selection_reason": "Two-model accepted R1 reused with separate application framing verification"
+    }
+  ],
+  "reuse": [
+    "home1-front",
+    "existing buildings",
+    "existing characters",
+    "existing props"
+  ],
+  "status": "APPLICATION_FRAMING_REVIEW_PENDING",
+  "references": [
+    {
+      "path": "art-src/game/E/home1-mid.png",
+      "sha256": "73dea700dc1b5569911fc35cd4a8f8c256778a61efc67a883dd20c8e3e997149"
+    },
+    {
+      "path": "art-src/game/E/home1-front.png",
+      "sha256": "51fee96ec3a697166c8861ae8f7c13708fdb18609b44bd0b5d8f483cc5819428"
+    },
+    {
+      "path": "art-src/game/I3/island3-level-map.png",
+      "sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a"
+    },
+    {
+      "path": "art-src/game/ref/ref-pip.png",
+      "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    {
+      "path": "art-src/game/ref/ref-island1.r2.png",
+      "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+    },
+    {
+      "path": "art-src/game/ref/ref-props.png",
+      "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    }
+  ],
+  "total_image_edit_calls": 2
+}

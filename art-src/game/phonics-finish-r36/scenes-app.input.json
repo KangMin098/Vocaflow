@@ -1,0 +1,341 @@
+{
+  "scope": "12 accepted raster scenes in actual controller fixture; no live auth/microphone/DB or whole-book acceptance",
+  "app_sources": [
+    {
+      "path": "apps/web/tests/e2e/play-phonics-scenes.check.ts",
+      "sha256": "a1e32f88739a0d9e2ee03ebf25fe3ac27b6114838bd29c10c051cc3a1ed26048"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-phonics-reuse-entry.tsx",
+      "sha256": "f2dd5bb2c74db95b38863f58832de669b05a3f68a88f2db4f0a8e7287757ac51"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "218d98d66b4413daccdcd1b00af8dd402bf57b089601ae123d325b0c50dd94b1"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "sha256": "c241a28ecba4f1673aa6a040bb77a436bab9f3f4c8042a500e50052f69dfe484"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+      "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r36.generated.json",
+      "sha256": "bd604a6093f4c8b19fd76fa9a3223e2c0b10d077795e1de82a1faff075e73d3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r37.generated.json",
+      "sha256": "8932a0841451d8b1ce92cd10128acb6d1af970d97c9721c650a988a69c988ce2"
+    }
+  ],
+  "delivery": {
+    "path": "art-src/game/phonics-finish-r36/scenes-delivery.json",
+    "sha256": "363249b86cd72a87d456ba38d65120f1964f1c5fdcd5623d665872fb5cfe81df"
+  },
+  "report": {
+    "path": "output/phonics-finish/r37/browser/results.json",
+    "sha256": "7c8094fc6f4672ee5c8cb6830176caddd5fae0642386eb043800d4b23fdafdf4"
+  },
+  "captures": [
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-read-pick.png",
+      "sha256": "30457c3043f1187bfa0c47efecb87e8e712e6e507817fa788376efee66faa398",
+      "name": "1180x820-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-word-change.png",
+      "sha256": "df2931d60e3299fdb3fa388aeff16a2c4fbbb2acac0f2dbff4470b7d5d8d8273",
+      "name": "1180x820-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "2f60ce005a04e2ee0bdae1a092014e6a8c47fe838cd9b87222fe460e7bb503e6",
+      "name": "1180x820-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-repeat.png",
+      "sha256": "64108aafc0abfe7d37dcb8f07c5b2d91c1ecd45c13e51dba36fd9045621fc965",
+      "name": "1180x820-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-read-match.png",
+      "sha256": "7f662821e5ab6960b49c07ebe2a29682f8eeeb632380eba560e386613bec6434",
+      "name": "1180x820-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-book-resume.png",
+      "sha256": "30249d5b2dee14d5c1e650caa9da45e0d7bb2011671c5074902ff6c56fa05d0e",
+      "name": "1180x820-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "cf835eebeee3c8daf4f9aec7c6805a30094eee0ff0dbb7c2584158b5fb1074a9",
+      "name": "1180x820-reduced-gallery-0"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-normal-read-pick.png",
+      "sha256": "09636534269b6d91c6b60c2a01870e940194bffc14f499e2cad7bb45bbbe7a78",
+      "name": "1180x820-normal-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-normal-word-change.png",
+      "sha256": "74d244a85bf912cbd08fac283e1d60223e6e09ec50c712d9cf2e11bdd2ce0d5b",
+      "name": "1180x820-normal-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-normal-letter-tiles.png",
+      "sha256": "9b90b32a095ec05e6cd0c05d95c8ce74d2edca369eb15ac78a4e427caaa4a355",
+      "name": "1180x820-normal-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-normal-repeat.png",
+      "sha256": "72176982561247a66e1960964c84d650dc57f1a27177cd2d253b45ebc4bcf9af",
+      "name": "1180x820-normal-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-normal-read-match.png",
+      "sha256": "bb603e50bc867ba94ab57fae93f907aaa9465c3e24bc5a7ed24837bc6ff791b6",
+      "name": "1180x820-normal-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-normal-book-resume.png",
+      "sha256": "60c3636f29856457b515e246030e161348aaff0085c0ac4864b0bde0e0748df4",
+      "name": "1180x820-normal-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-read-pick.png",
+      "sha256": "fc5095a8a91f5292aa57300c44b932eda37144fb20e29655a98569f08e43527c",
+      "name": "1194x834-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-word-change.png",
+      "sha256": "4e1a7c007f9394a3ba9bcb2438dfef31a79de2035f92971458fd803e2b061684",
+      "name": "1194x834-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-letter-tiles.png",
+      "sha256": "4d5d0cc4a3556e5235e853637a09eb208f4b2ecac2f53e45ed7e4b1276081d08",
+      "name": "1194x834-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-repeat.png",
+      "sha256": "33ee24b4590bf528f98f7813f42ce7a4c86f516ef2b7312a1c142b33cbb3c9c1",
+      "name": "1194x834-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-read-match.png",
+      "sha256": "60097ff534f88951b4b2e06159af915a5a05f92ae173f1f26eea4b408d317ca8",
+      "name": "1194x834-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-book-resume.png",
+      "sha256": "5cf19b3675983e5ad5ac5bfe9a2f4fcb26b484b3aa5ebf9299ce1f911b9b1de4",
+      "name": "1194x834-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-reduced-gallery-0.png",
+      "sha256": "9f20b0eb72bd653b98828576d1e07274b53f1209728f4d6b522da67a86789302",
+      "name": "1194x834-reduced-gallery-0"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-normal-read-pick.png",
+      "sha256": "d373f00502e0b822c654d07815904dfa8a7f39cad6d74fbaf28d52cd5081143b",
+      "name": "1194x834-normal-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-normal-word-change.png",
+      "sha256": "223f1641f4cc9ce51a21c8534abaf9836339a6d93276af2a74a30ca977f5c5f8",
+      "name": "1194x834-normal-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-normal-letter-tiles.png",
+      "sha256": "4066995c6883cdb43e6f37e21c9f1827a670ba26e6d7bf124f5837f1dc0825bb",
+      "name": "1194x834-normal-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-normal-repeat.png",
+      "sha256": "736674412ff68352afcb4de2aa9cd206c0c58a5dffd9f7b1f824621dbeb8ff7c",
+      "name": "1194x834-normal-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-normal-read-match.png",
+      "sha256": "74671a0f8bcefac723568646aa063cd36f24c0612290316f3c62a5f6ef78dea0",
+      "name": "1194x834-normal-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1194x834-normal-book-resume.png",
+      "sha256": "9070b6a324288e7c17039661a1ecfe227945ce4fa32eaa3d9b1fadfc41bebb59",
+      "name": "1194x834-normal-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-read-pick.png",
+      "sha256": "733d9ae25989fcb18c12b353c1ab79d4bd1bacfbc4191fa6f0ff11b7009ad544",
+      "name": "1024x768-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-word-change.png",
+      "sha256": "5daed870ab50f8bcb0e7b304d62e1c3023789951d090c5db3e8df79e964b3f9c",
+      "name": "1024x768-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "cb2c0e276f6b7c8bf03bad9e07a0a7831f7ea77b12e75b8a9a6604c66c0b88df",
+      "name": "1024x768-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-repeat.png",
+      "sha256": "16e6738283f2e7960b26617ef1a82356b2a92fb2a3d87437ad527ae9097e8031",
+      "name": "1024x768-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-read-match.png",
+      "sha256": "9d92b8ffe789f80dc0db447784aea280c19020a4fc92fcb54ebf7ca099f6b279",
+      "name": "1024x768-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-book-resume.png",
+      "sha256": "8d6a4b9472a2aa95a3c86e522320f37f47880175725d63ac4512c006ee0db15b",
+      "name": "1024x768-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "5d64bdd0a10e0e1d7edecb6ed63776f98b4f005c38838f91e72f5eccd5c06c40",
+      "name": "1024x768-reduced-gallery-0"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-normal-read-pick.png",
+      "sha256": "f5146c7754cd3a648f1ddace8fdd282cbd4c5d739bb37e5915d2e73c0e0d6013",
+      "name": "1024x768-normal-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-normal-word-change.png",
+      "sha256": "f000ef56fccdc48c8cf5d341890dbd3573eac08f5580dab3ac1e5b80f9cf8bc2",
+      "name": "1024x768-normal-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-normal-letter-tiles.png",
+      "sha256": "a7ae2e9bbb67902988d7a05848c9f535a4d43787b807720ecff7682c24d790f1",
+      "name": "1024x768-normal-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-normal-repeat.png",
+      "sha256": "78d966aee9f3aee96ce04c257f95b990a537dd7e8e410439255fbe03f0129753",
+      "name": "1024x768-normal-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-normal-read-match.png",
+      "sha256": "29afd1478dee7cfee25cd11a11ed97d99df7aae3c535e38eddb1f1f1f9fe3020",
+      "name": "1024x768-normal-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-normal-book-resume.png",
+      "sha256": "360f67ac8dbe8e2e9bd2d7a92ef9d0d1c98a1f9d7c01e7a4ad1c3cb81b283ed1",
+      "name": "1024x768-normal-book-resume"
+    }
+  ],
+  "review_capture_subset": [
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-read-pick.png",
+      "sha256": "30457c3043f1187bfa0c47efecb87e8e712e6e507817fa788376efee66faa398",
+      "name": "1180x820-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-word-change.png",
+      "sha256": "df2931d60e3299fdb3fa388aeff16a2c4fbbb2acac0f2dbff4470b7d5d8d8273",
+      "name": "1180x820-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "2f60ce005a04e2ee0bdae1a092014e6a8c47fe838cd9b87222fe460e7bb503e6",
+      "name": "1180x820-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-repeat.png",
+      "sha256": "64108aafc0abfe7d37dcb8f07c5b2d91c1ecd45c13e51dba36fd9045621fc965",
+      "name": "1180x820-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-read-match.png",
+      "sha256": "7f662821e5ab6960b49c07ebe2a29682f8eeeb632380eba560e386613bec6434",
+      "name": "1180x820-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-book-resume.png",
+      "sha256": "30249d5b2dee14d5c1e650caa9da45e0d7bb2011671c5074902ff6c56fa05d0e",
+      "name": "1180x820-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "cf835eebeee3c8daf4f9aec7c6805a30094eee0ff0dbb7c2584158b5fb1074a9",
+      "name": "1180x820-reduced-gallery-0"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-read-pick.png",
+      "sha256": "733d9ae25989fcb18c12b353c1ab79d4bd1bacfbc4191fa6f0ff11b7009ad544",
+      "name": "1024x768-reduced-read-pick"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-word-change.png",
+      "sha256": "5daed870ab50f8bcb0e7b304d62e1c3023789951d090c5db3e8df79e964b3f9c",
+      "name": "1024x768-reduced-word-change"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "cb2c0e276f6b7c8bf03bad9e07a0a7831f7ea77b12e75b8a9a6604c66c0b88df",
+      "name": "1024x768-reduced-letter-tiles"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-repeat.png",
+      "sha256": "16e6738283f2e7960b26617ef1a82356b2a92fb2a3d87437ad527ae9097e8031",
+      "name": "1024x768-reduced-repeat"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-read-match.png",
+      "sha256": "9d92b8ffe789f80dc0db447784aea280c19020a4fc92fcb54ebf7ca099f6b279",
+      "name": "1024x768-reduced-read-match"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-book-resume.png",
+      "sha256": "8d6a4b9472a2aa95a3c86e522320f37f47880175725d63ac4512c006ee0db15b",
+      "name": "1024x768-reduced-book-resume"
+    },
+    {
+      "path": "output/phonics-finish/r37/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "5d64bdd0a10e0e1d7edecb6ed63776f98b4f005c38838f91e72f5eccd5c06c40",
+      "name": "1024x768-reduced-gallery-0"
+    }
+  ],
+  "unavailable_kinds": [
+    "listen",
+    "spell-pick"
+  ],
+  "book_scope": "One exact authored resumed page, not a whole-book acceptance",
+  "accepted_words": [
+    "city",
+    "afternoon",
+    "age",
+    "autumn",
+    "birth",
+    "buy",
+    "call",
+    "chance",
+    "change",
+    "cheap",
+    "check",
+    "clever"
+  ]
+}

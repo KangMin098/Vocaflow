@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2 (exact variant not exposed)",
+    "at": "2026-12-26T08:36:06.214396+00:00",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/dog/rig.json": "75bc4ac4093e6b1681aa02e3354df3179923e4cfd7e8e36734dec0e660a6844d",
+      "cutout/animals/dog/body.png": "dae8dcf62a0b6a80d18f3dacfaf98c49e4594951bb0c90b71842d3cf6b059fcf",
+      "cutout/animals/dog/head.png": "aa9658f83aab9938a14179aa0b27b66ca98fe74fbdf640e7a1881bd97c8b85b0",
+      "cutout/animals/dog/tail.png": "cc20cfbfb8eb6c8832b7081dcf01257b157f3a3c4245e96acba3ba0e24d22aa3",
+      "cutout/animals/dog/leg-upper-front-near.png": "f253fae6ab4a5401f8bc4e3eb8959e335c5c9a7a59c27385ce93188975f4e579",
+      "cutout/animals/dog/leg-upper-front-far.png": "47f6921e6a84cac274aed4b808e0480754378c991ee10708f177bc49f69c5263",
+      "cutout/animals/dog/leg-upper-back-near.png": "f85ab8f6ea01e13f1feac44460a0b67cf2df8e92aadb9c0ec4fb6e5bc32a67f2",
+      "cutout/animals/dog/leg-upper-back-far.png": "51e90876ff034be7cd6efd372f76719639e5a55f569b4140b16c5353c6069e68",
+      "cutout/animals/dog/leg-lower-front-near.png": "6d59f012aa64943b1753b7181915ea56f945f3a4322279fd5cb7ee24bf0ed170",
+      "cutout/animals/dog/leg-lower-front-far.png": "8f86dea32abda20d97cf642bfc16cbb82f58d5eabf3d59ec269ad2d7f3312ebe",
+      "cutout/animals/dog/leg-lower-back-near.png": "eaad3fc4a2fcb2b20bbe61c041bc7fcdff5f785bc9e5dcd94456a2c206d84e03",
+      "cutout/animals/dog/leg-lower-back-far.png": "1bc56c1b6c9e5822b52e59bdffc3448542974861fcc1a0e0ff67ea4e4f90d6bc"
+    },
+    "attachments_sha256": {
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\dog\\_assembled.png": "d0121c29e23a3964f8595d96c6ffaa0416a1211bf933c70576727d4eaa24e0df",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\dog\\_pieces.png": "c0e484bb2e46350444078943646c49760ded4c19f7ddd3a57625d057141a6cbe",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\dog.png": "379ba006e6dff4b2192903c34f21623aef595235429a04f54b475848df1371bc",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    "mode": "independent ChatGPT/Codex session; CLI blocked by OS access denied"
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "늘어진 갈색 귀, 크림색 주둥이, 혀, 볼, 위로 굽은 꼬리가 정본의 강아지와 일치한다. 분리본에 머리·몸통·꼬리·윗다리 4개·아랫다리 4개가 모두 있다. 다리와 꼬리의 둥근 관절이 맞물리며 떠 있는 조각이 없다. 머리, 꼬리 끝, 발의 경계를 4배 확대했을 때 눈에 띄는 청록색 번짐이나 흰 테, 잘림이 없다.",
+  "seen": [
+    "cutout/animals/dog/_assembled.png",
+    "cutout/animals/dog/_pieces.png",
+    "W/words/dog.png",
+    "ref/ref-props.png",
+    "조립본 머리·꼬리 끝·발 가장자리 4배 확대"
+  ]
+}

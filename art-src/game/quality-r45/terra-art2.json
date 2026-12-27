@@ -1,0 +1,38 @@
+{
+  "input_sha256": "8d8ef8720ecc4e8837c9b2f4fb0aad3ee39887ca4806addc1f7ff2f6defb4dd4",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "soft",
+      "png_sha256": "5fad8f21fad2700cd38a616eeab747a518e77a19b94dcaa9897ffc7b4fa2af7c",
+      "webp_sha256": "a050634375fe58192f27c7496f8383d43ef6621404fadc8d8e852635035c1df6",
+      "verdict": "HOLD",
+      "reason": "전체 수달과 깊이 눌린 쿠션은 보여 이전 잘림은 해소됐다. 다만 승인된 최소자료인 같은 압력의 쿠션과 눌리지 않는 단단한 대상 비교가 빠져 촉감 대조를 확인할 수 없다."
+    },
+    {
+      "word": "thank",
+      "png_sha256": "d3d77411e3c6c644db8815c117322ba52369116dfce723ab5cfb66bf67c81066",
+      "webp_sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e",
+      "verdict": "PASS",
+      "reason": "우산으로 도움을 받은 뒤 상대를 향해 고개 숙이고 고마움을 표현하는 전후 관계가 읽힌다."
+    },
+    {
+      "word": "story",
+      "png_sha256": "ae8bac06be9f9cbafab96652364ac21cca015b377ec1d413a65b3bc0d4c50cf2",
+      "webp_sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533",
+      "verdict": "PASS",
+      "reason": "같은 주인공과 풍선의 시작·문제·해결 세 장면이 책과 함께 이어진다."
+    },
+    {
+      "word": "time",
+      "png_sha256": "9214a9ceeff94f0740104e6066b82257f3def3c2432567bbbf96b5e60ce32813",
+      "webp_sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930",
+      "verdict": "PASS",
+      "reason": "같은 나무와 새의 새벽·한낮·밤 변화가 시각의 흐름을 보여 시계 물건이나 한 시간 도식과 구별된다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG·WebP 직접 관찰과 145px 밝고 어두운 배경 합성 확인. 앱 화면은 별도."
+}

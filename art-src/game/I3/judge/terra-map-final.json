@@ -1,0 +1,17 @@
+{
+  "final_image": "art-src/game/I3/_wip/island3-level-map.final.webp",
+  "final_sha256": "2839ea8416d7528ac4913e000f4cad1251e431b0f067510a59a492319ea1d2e5",
+  "source_image": "art-src/game/I3/_wip/island3-level-map.r3.png",
+  "source_sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "explicit controller selector",
+  "response_model": null,
+  "checks": {
+    "path_and_zones": {"verdict": "PASS", "finding": "다섯 풍경 구역과 선착장에서 실로폰까지의 길이 원본과 같은 형태로 읽힌다."},
+    "bridge_access": {"verdict": "PASS", "finding": "두 작은 다리 및 실로폰 다리 양끝의 길 연결에 변환으로 생긴 단절은 보이지 않는다."},
+    "prohibited_content": {"verdict": "PASS", "finding": "변환 후 새로 생긴 글자·숫자·로고·캐릭터·진행 표시는 보이지 않는다."},
+    "material_legibility": {"verdict": "PASS", "finding": "펠트와 종이 표면, 골판지 절벽과 장식의 형태가 충분히 선명하게 유지된다."}
+  },
+  "verdict": "PASS",
+  "finding": "PNG와 WebP를 직접 비교했으며 심사 기준에 영향을 주는 변환 손상은 보이지 않는다."
+}

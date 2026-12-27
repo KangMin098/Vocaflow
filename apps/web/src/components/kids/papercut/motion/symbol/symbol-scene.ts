@@ -70,7 +70,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   // ── 핍 ──
   const pip = pipRig(PIXI, BODY_RIG, body.sprite, 330), feet = { x: 196, y: GROUND }; pip.view.position.set(feet.x, feet.y)
   const shade = new PIXI.Graphics().ellipse(feet.x, GROUND, 70, 10).fill({ color: 0x2c4a1c, alpha: 0.28 }); back.addChild(shade); front.addChildAt(pip.view, 0)
-  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 290) : null, spot = { x: 1186, y: GROUND + 6 }
+  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 270) : null, spot = { x: 1060, y: GROUND + 6 }
   if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
   let joy = 0, clock = 0
   const pose = () => {

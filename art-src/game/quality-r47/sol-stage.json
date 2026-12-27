@@ -1,0 +1,643 @@
+{
+  "input_sha256": "36d2925c02fcb2af8c155eb936aae6dda32eed6a1dfa123ad06bd98b7f98a169",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "material_verdict": "PASS",
+  "layout_verdict": "HOLD",
+  "screen_verdict": "HOLD",
+  "readability_verdict": "PASS",
+  "feedback_verdict": "PASS",
+  "blank_verdict": "PASS",
+  "blank_count": 0,
+  "issues": [
+    "1024 word-bingo의 진행 띠와 듣기 카드 상단이 겹친다.",
+    "두 폭 word-change-retry의 유도 배지가 문제 카드 아래 테두리에 걸린다.",
+    "두 폭 listen의 왼쪽 돌판이 캐릭터 얼굴을 덮는다.",
+    "repeat 마이크 글자와 sentence-picture의 안쪽 테두리가 바깥으로 나온다.",
+    "기존 그림과 재생·녹음 조작부의 재질 편차가 크다."
+  ],
+  "checks": {
+    "material": "목재 테의 밝은 모서리, 종이 면과 켜, 크레용 컵의 스티치와 드리운 그림자가 함께 읽힌다. 그루터기와 동굴에도 골판지 단면과 겹친 종이잎이 구별된다. 공통 무대 재질 적용을 통과로 평가한다.",
+    "readability": "지시문·보기 글자와 핵심 그림을 가려 읽을 수 없는 사례는 확인되지 않았다.",
+    "feedback": "word-change의 두 폭에서 초기 두 선택, 재시도 안내와 흐린 오답, 완료 체크·발자국이 서로 다르다. 재시도 배지의 배치는 별도 보류했다.",
+    "blank": "보기에 그림이나 글자가 하나도 표시되지 않은 칸은 0개다. 글자 자리·듣기 순서·빙고의 점선 칸은 응답 대기 위치다."
+  },
+  "groups": [
+    {
+      "group": "chant-1, picture-card-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "세 카드의 그림과 듣기 표시가 분리된다. 챈트 아래 주황 음표는 읽히지만 카드의 종이 두께와 달리 평면 버튼으로 보인다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-chant-1.jpg",
+          "sha256": "84e8a149215e96cc63ba122da93821105e7116d39360dc94f2f28a7b6d4cbbe9"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-chant-1.jpg",
+          "sha256": "6da7f8682c6932c47eba75c4026218934d4a38c4cf83aed4c162369542a6e77f"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-picture-card-1.jpg",
+          "sha256": "d99ae1e2e3304ff74a9b08fdfb09b2c45a388338c9fc9a4beafe2dc7ded8c273"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-picture-card-1.jpg",
+          "sha256": "28e7e1851b93523d6fb7ed4edf122d581196c1bc08c5505edcca2440e4355d4e"
+        }
+      ]
+    },
+    {
+      "group": "final-1, initial-1, missing-letter-1, read-pick-1, rhyme-match-1, spell-pick-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "큰 초성·종성 및 빠진 글자의 밑줄과 선택지가 선명하다. 카드의 금색 윗면과 짙은 아래 면이 분리된다. 작은 장면의 평면 도형과 얇은 윤곽선이 공용 무대보다 단순하다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-final-1.jpg",
+          "sha256": "4aab857c49f51d3c034cdc674aaa989d4d4cea318389f1bfbc3865d8f3b0f618"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-final-1.jpg",
+          "sha256": "5c6869c51b73d2a8b47bb37ebdbb720cbfa901dcd128d152c9c12eece7fcb951"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-initial-1.jpg",
+          "sha256": "56f3533d7d9c53d72876c651fa4ea2b0d990dd3ca0bbe9d0caac8d619176ba22"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-initial-1.jpg",
+          "sha256": "eb549daf5ccd9b326bf1102ccf7a5bb0402598d37b3a44322439bd56711ca950"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-missing-letter-1.jpg",
+          "sha256": "a4cccac0ae92522639d06d635b15eb7cc12059a1726e919b0e5b65e35d1b2e34"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-missing-letter-1.jpg",
+          "sha256": "7a11b0a4bd6fd452d7f7ba31e9a023182d66e2fa1ba6937669ad210dc30051b2"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-read-pick-1.jpg",
+          "sha256": "4714f3d426afaa18b4a0031c3c40d528b57a39635565012741282811efcb88eb"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-read-pick-1.jpg",
+          "sha256": "d8a5564dcc11b2052520cff33a47f274ac6ee1a810ad312ca7dd0bd9257ecd90"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-rhyme-match-1.jpg",
+          "sha256": "fd280e151adc9c7e0ed1224b76d1b4654b0399ec6fae133abd46e09fab28e471"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-rhyme-match-1.jpg",
+          "sha256": "450a3a5570a391d5b5345a97102fa8169edf1fc769aea8dc75285d89f159006f"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-spell-pick-1.jpg",
+          "sha256": "48e9714129201b6343c9f79ca4c4a6b48d68e7df679ea70ede17156f8b5062d8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-spell-pick-1.jpg",
+          "sha256": "7eb6daa105c94bda644d5cb6ab63d56b7cd81d14fb6a7b9624d45fde62ea9e96"
+        }
+      ]
+    },
+    {
+      "group": "letter-tiles-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "PASS",
+      "reason": "그림을 담은 원판과 듣기 표시, 답 네 칸, 아래의 서로 다른 네 글자가 온전히 보인다. 원판과 조각의 겹친 종이 테두리, 두께, 접촉 그림자가 일관된다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-letter-tiles-1.jpg",
+          "sha256": "183c20eeede68629144cec38d4a45c91997b0c0f57e2dfadd2642c2a46221dc9"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-letter-tiles-1.jpg",
+          "sha256": "eb10e75c83dd891855ba8f84d12d19507be9c33b9931cdd79532f132207ba683"
+        }
+      ]
+    },
+    {
+      "group": "listen-1",
+      "layout_verdict": "HOLD",
+      "screen_verdict": "HOLD",
+      "reason": "그루터기 단면과 골판지 옆면, 그림 돌판의 두께가 뚜렷하다. 두 폭 모두 왼쪽 손 씻기 돌판이 안내 캐릭터의 한쪽 눈과 볼을 덮는다. 보기 셋은 식별된다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-listen-1.jpg",
+          "sha256": "7a9a267e7616925f3ed9d84606156932a3baca08f5305c1f0b569b58ec891701"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-listen-1.jpg",
+          "sha256": "2fbc2ab91318c9bea083494278d4aff9c6eaa3e2b8fd2e635c3ee3228aed729b"
+        }
+      ]
+    },
+    {
+      "group": "listen-order-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "두 배 모양 순서 칸, 1·2 듣기, 세 보기가 다른 줄에 있다. 번호는 좌측 가장자리에 치우쳐 있으나 읽힌다. 흰 재생 버튼이 종이 무대와 다른 평면 재질이다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-listen-order-1.jpg",
+          "sha256": "02cf8c23322738c6596006d780b8ac84ddc2e4e6d298c5f933a4d5fe4a51a4f3"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-listen-order-1.jpg",
+          "sha256": "50ce43cb2826779801724f900d710f19d4b81d0c15376e6e666c04d45fee1a2d"
+        }
+      ]
+    },
+    {
+      "group": "odd-one-out-1, picture-match-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "네 장이 가로로 놓이고 양끝 카드 일부가 나무 테두리 위로 나오지만 그림과 표시는 프레임 안에서 읽힌다. 두 장면짜리 그림은 카드 면적에 비해 작고 세부 접점이 약하다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-odd-one-out-1.jpg",
+          "sha256": "99b38559330f6eb161833817478321c1c1da1e56893736997cfd1b98b50253d5"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-odd-one-out-1.jpg",
+          "sha256": "db2cbcb8b445150a56d17baecc5095ea93eb81e4da0f944a0d7688e04405e9d4"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-picture-match-1.jpg",
+          "sha256": "b7efe7a7674bc269586ae8bbb1460eb997f331c3108029aae68d46fa32e6368f"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-picture-match-1.jpg",
+          "sha256": "7fb7357245b452db51f2647394dbec459b3a66b233e95f10f60a1c18a00205c7"
+        }
+      ]
+    },
+    {
+      "group": "read-match-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "short에 테두리와 진한 글씨가 함께 보이고 shy·fresh 및 아래 세 보기와 분리된다. 낱말 띠의 평면 배경과 작은 연필 도형은 공용 무대의 깊이감이 부족하다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-read-match-1.jpg",
+          "sha256": "063e07fcf27302b2cfc5b4b7c3540fdb7b0f816e5e3c8bdf74e2b4bb31e91e6e"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-read-match-1.jpg",
+          "sha256": "570aba09cb16534ac0e4527438362de2a3a498bb606b1374833de1a1c2b40aed"
+        }
+      ]
+    },
+    {
+      "group": "repeat-1",
+      "layout_verdict": "HOLD",
+      "screen_verdict": "HOLD",
+      "reason": "식물과 돌무대의 재질은 선명하다. 두 폭 모두 흰 카드와 분홍 원이 떠 보이고 Tap and talk 양끝 글자가 원의 아래 곡선을 넘어 밝은 바닥과 만난다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-repeat-1.jpg",
+          "sha256": "ed80ab6e65813c4df9fcdb362b0c3d0fbef63f37f845dd9a4ba2abc3aa648786"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-repeat-1.jpg",
+          "sha256": "10e677040bb588dcd995114049a5522a79ccd82ec7d298e1946b30eaafd001d8"
+        }
+      ]
+    },
+    {
+      "group": "sentence-blank-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "PASS",
+      "reason": "문장과 빈칸, 세 영문 선택지, 손 배지가 구분된다. 청록·금색 테두리와 아래쪽 그림자가 공통 무대의 깊이를 잇는다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-sentence-blank-1.jpg",
+          "sha256": "cee401e6a90c7f39043b50b2ea1988acc56a99544008a203d4f46c6adfc08b02"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-sentence-blank-1.jpg",
+          "sha256": "af1daecf5cd7a4c6383f2c42433b20926fbfe54da63a56c5406de4d39e88691a"
+        }
+      ]
+    },
+    {
+      "group": "sentence-picture-1",
+      "layout_verdict": "HOLD",
+      "screen_verdict": "HOLD",
+      "reason": "세 보기에 옅은 안쪽 프레임이 바깥 테두리 아래로 빠져나와 이중 밑변이 보인다. 배의 물결에 노란 손 배지가 포개지나 몸체는 보인다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-sentence-picture-1.jpg",
+          "sha256": "61f2ce6f06d81a38aa27e3d9078f938e8ec4d3a228a4dc9e407811464c1710f6"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-sentence-picture-1.jpg",
+          "sha256": "d6b3065569742e98cf41acce60d5949c78a84052f814fa17f2aff361a305eb17"
+        }
+      ]
+    },
+    {
+      "group": "sound-compare-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "귀 번호 1·2와 두 비교 기호가 서로 구분된다. 재생 버튼의 흰 평면과 남색 선 기호는 탁자와 비교했을 때 재질 연결이 약하다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-sound-compare-1.jpg",
+          "sha256": "45fd1273e0b883e2c6894a4265974711930efbcbace0b8381af5ada5e89433d6"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-sound-compare-1.jpg",
+          "sha256": "fcd17d5bcc02f593fc02d28dea6772d3cfc5c589a2641024c9a9fac239a198bf"
+        }
+      ]
+    },
+    {
+      "group": "word-bingo-1",
+      "layout_verdict": "HOLD",
+      "screen_verdict": "HOLD",
+      "reason": "1024에서 상단 진행 띠가 귀 카드의 위쪽 테두리를 덮고, 아래 2×2 판은 학습판 하단을 지난다. 1180에서 귀 카드 윗변이 드러난다. 점선 세 칸과 보기 넷은 두 폭 모두 보인다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-word-bingo-1.jpg",
+          "sha256": "64255670b6a207256cb822073f4010ba33198bf940abca1b03278185416d3801"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-bingo-1.jpg",
+          "sha256": "80f62f62158e0a6804fdb0dd6840f4c37fc342c216547f3a355acd930e1df2fd"
+        }
+      ]
+    },
+    {
+      "group": "word-change-1, word-change-retry, word-change-solved",
+      "layout_verdict": "HOLD",
+      "screen_verdict": "HOLD",
+      "reason": "처음 ship과 가게 그림이 함께 보인다. 재시도 때 Listen again!과 흐려진 u, 점선 o를 구분하나 손 배지가 문제 카드 아래 테두리에 걸린다. 완료 때 shop과 초록 체크, 아래 발자국이 분리된다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-word-change-1.jpg",
+          "sha256": "404f2a1167f97e82269fb649cc8a4c07f0145dd29189ca13a8d1bda329e7363b"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-change-1.jpg",
+          "sha256": "86073e59b4709438ae482186dc129f74b6ef1797106a6d283db3dbfe854b39a4"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-change-retry.jpg",
+          "sha256": "57f37a16c09b60226cf33edb150f4f3a9c2c7c30da6a25d70848cb3410c5b1ff"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-change-retry.jpg",
+          "sha256": "5eab3b02d58008b715523f80c210baa117d6fcb4c8bb876cef7f3fd76e5e03d8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1024-word-change-solved.jpg",
+          "sha256": "9fac3aedc8fdabbabd9ce4a05343a15cfd8115595cb69d528cfa542f5d2a02a8"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-change-solved.jpg",
+          "sha256": "e5fa6a1d8fda12eca3740e72e772e3367c1d1b2f984d9ee313d1ac56fdc9d700"
+        }
+      ]
+    },
+    {
+      "group": "word-sort-1",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "각 분류 카드 위쪽에 작은 상자 밀기와 초콜릿 단서가 보인다. 두 카드의 넓은 하단 공간은 비어 있고 손 배지가 보인다. 작은 두 단계 그림과 남는 공간의 비율이 불균형하다.",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/stage/1024-word-sort-1.jpg",
+          "sha256": "ecf794b4776f6e6d508cb0a6925ff8b8af2d310afdedd263b7f7adb9f647cc4c"
+        },
+        {
+          "path": "output/course-r43/r2/stage/1180-word-sort-1.jpg",
+          "sha256": "4e37168e92fd12a2169571c45224c8db564140084925b3891f1d0d06908c101c"
+        }
+      ]
+    },
+    {
+      "group": "i3-l11-u4",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "세 보기와 좌우 하단 듣기, 홈과 단계를 구분할 수 있다. 돌을 든 수달은 입체적이나 옆 욕조와 연필의 광원·표면 처리가 현저히 다르다.",
+      "captures": [
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-0.jpg",
+          "sha256": "d0d476e5605b1a54935ff1bb0e0f3de1e10316b5e54abf66932a8b4f1a8eb832"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-1.jpg",
+          "sha256": "2b286f130c86a4ff8a1accee5101af34e329fc72326261e33ff99ab18bdabb56"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-2.jpg",
+          "sha256": "89b44cf5e24a2ec09e79664b6112e4b550893bf774b0f8a520c6cfce5c4d914b"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-3.jpg",
+          "sha256": "56a42fca1c25e3a75bb4f8e937b9057995d5e4819b2bbd33dd3d3587257acaea"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-4.jpg",
+          "sha256": "21477350eff38e9da947402b5226cf23740efdf6646231c3679a08a31a949fa3"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-0.jpg",
+          "sha256": "bd2b34254f28c0aa58326bef2487044a007ee33ba7cadcb7d137f349199fde6c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-1.jpg",
+          "sha256": "56c65f10ee8c79482c146d60e8c7224100f4c3eec7c8a008b637f8920cf47dc8"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-2.jpg",
+          "sha256": "7e4536723d30befc6702ba8118ffe2d623a85a41cf0757b7db8ebd5db253078c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-3.jpg",
+          "sha256": "2edc48e6ef531f54407e53ad4ef644683916b8e217ba4bd6e90201426d910b50"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u4/1180x820-normal-quiz-4.jpg",
+          "sha256": "e49d43c042cec1d75e1a5e2125815250044dcb8fe754d57a54ff8b5095440a74"
+        }
+      ]
+    },
+    {
+      "group": "i3-l11-u5",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "작은 동물의 두 장면도 카드 안에 들어오며 빈 보기는 없다. 기존 평면 그림과 작은 선도식의 선 굵기와 접지 표현이 제각각이다.",
+      "captures": [
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-0.jpg",
+          "sha256": "da1490da5dca603f71f5cf68237ea986a98777c885647cbf051b08f5118b1cf6"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-1.jpg",
+          "sha256": "322d2cdcd6a120379a51e8f48bae04caba60af34f20be38056b8d77efad29245"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-2.jpg",
+          "sha256": "bb401b58d622cf6dc5b90e91845f3788cc461ccdf61e1b57b18bf89ad1c1ce94"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-3.jpg",
+          "sha256": "fd5dfaea8f98a68e8b4b7254bcc2c525fd06974b8cb2258d701165b706f58d8f"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-4.jpg",
+          "sha256": "2fd1fafbd2c721a3bbc8c285ea36306b220e9e7f6ff5c735a859536901c48cd8"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-0.jpg",
+          "sha256": "86e94223e7474f8a81f23dd8988688e6f2bc7df489fbdca8b34cf75208a141ee"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-1.jpg",
+          "sha256": "4f19fbe97e29e5bcefc2179d67cf7a1e3a557a0c9a3ca0d7364819ec2a18a68f"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-2.jpg",
+          "sha256": "38fd714c3d92c1afd92091b74ef39bf22ee8867f414607bff1431ee80008d10b"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-3.jpg",
+          "sha256": "465c2984b73dc6ef39a10200f72f2ffbebc2144dcebf8c26c3d51d951ae4923c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u5/1180x820-normal-quiz-4.jpg",
+          "sha256": "3d7604feaf799cf8c4e26e15c399016e997df7eb81375bdbad8a38af4117f0c3"
+        }
+      ]
+    },
+    {
+      "group": "i3-l11-u6",
+      "layout_verdict": "PASS",
+      "screen_verdict": "HOLD",
+      "reason": "세 보기에서 배·상자 밀기·지팡이 등의 핵심 단서가 표시된다. 상하단의 흰 버튼과 평면 조각 그림에 무대의 종이 질감과 입체감이 이어지지 않는다.",
+      "captures": [
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-0.jpg",
+          "sha256": "21052b3463738303180e564da410604ce56c4803424d232ea378d626d6da6c4c"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-1.jpg",
+          "sha256": "9d1fe437c8648dadf85cfa3cb3be76aa542a2d479d33e03f8bc8903d90a1f7d5"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-2.jpg",
+          "sha256": "8b502cd8d5e961f49c3f44057c33bf767e91f38e7de8e8e11b5e1accccee2132"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-3.jpg",
+          "sha256": "91fdc8af876d00c85596a8cd43f1f3040151919b245c5590cecd61aecd2fc6e5"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1024x768-reduced-quiz-4.jpg",
+          "sha256": "658a9b1d82cef9403e30fc3783308c6a2299ba00b8129fc5bc7a55fc920a6a54"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-0.jpg",
+          "sha256": "ebdcc1e4b9f4feb2b4e08611fa1b155f5f15e464b43c4ad4c53b94e92b5af9c3"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-1.jpg",
+          "sha256": "263f2738d547fa8c8caa44a0f8dd6528f6773b1b74a085150257902dbef21d10"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-2.jpg",
+          "sha256": "0863e4f3b3a8cec61e27d362c81e070926c2a6728ef367a2d94eb7d286c34fb5"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-3.jpg",
+          "sha256": "998f18660162d6ec737bab4bb87e6577fd6108a18ffe610e55de11b992c0e847"
+        },
+        {
+          "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-4.jpg",
+          "sha256": "e69ae2fe84d79ea523038108da80a6f82a1d26cb67b0d26836bdc8524ee57e10"
+        }
+      ]
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/stg0.jpg",
+      "sha256": "4dc3f7d911f49816906c1a3fa507bca4fca80f1234067a7ab91fb948657853bf"
+    },
+    {
+      "path": "output/course-r43/r2/stg16.jpg",
+      "sha256": "152f850bf42b97248fffba5e59eeabe2f6be56f4b5eb80f4c87bf0ab526bc6d5"
+    },
+    {
+      "path": "output/course-r43/r2/stg32.jpg",
+      "sha256": "404bdf38eb53c0779bfd7e661026353a47d6735829148aed5ad4882e50ebb385"
+    },
+    {
+      "path": "output/course-r43/r2/stg48.jpg",
+      "sha256": "70e21672a3de49d9beae4bc644b928c639f5c4dbe622c9f08ea6829637c1e4c5"
+    },
+    {
+      "path": "output/course-r43/r2/stg64.jpg",
+      "sha256": "bb691958dc242268d1cb7909f06c08ae6da6c62734609d5be3d23446935a135e"
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/stage/1024-chant-1.jpg",
+      "sha256": "84e8a149215e96cc63ba122da93821105e7116d39360dc94f2f28a7b6d4cbbe9"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-letter-tiles-1.jpg",
+      "sha256": "183c20eeede68629144cec38d4a45c91997b0c0f57e2dfadd2642c2a46221dc9"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-listen-1.jpg",
+      "sha256": "7a9a267e7616925f3ed9d84606156932a3baca08f5305c1f0b569b58ec891701"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-listen-order-1.jpg",
+      "sha256": "02cf8c23322738c6596006d780b8ac84ddc2e4e6d298c5f933a4d5fe4a51a4f3"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-missing-letter-1.jpg",
+      "sha256": "a4cccac0ae92522639d06d635b15eb7cc12059a1726e919b0e5b65e35d1b2e34"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-odd-one-out-1.jpg",
+      "sha256": "99b38559330f6eb161833817478321c1c1da1e56893736997cfd1b98b50253d5"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-picture-match-1.jpg",
+      "sha256": "b7efe7a7674bc269586ae8bbb1460eb997f331c3108029aae68d46fa32e6368f"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-read-match-1.jpg",
+      "sha256": "063e07fcf27302b2cfc5b4b7c3540fdb7b0f816e5e3c8bdf74e2b4bb31e91e6e"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-repeat-1.jpg",
+      "sha256": "ed80ab6e65813c4df9fcdb362b0c3d0fbef63f37f845dd9a4ba2abc3aa648786"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-sentence-picture-1.jpg",
+      "sha256": "61f2ce6f06d81a38aa27e3d9078f938e8ec4d3a228a4dc9e407811464c1710f6"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-sound-compare-1.jpg",
+      "sha256": "45fd1273e0b883e2c6894a4265974711930efbcbace0b8381af5ada5e89433d6"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-spell-pick-1.jpg",
+      "sha256": "48e9714129201b6343c9f79ca4c4a6b48d68e7df679ea70ede17156f8b5062d8"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-word-bingo-1.jpg",
+      "sha256": "64255670b6a207256cb822073f4010ba33198bf940abca1b03278185416d3801"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-word-change-1.jpg",
+      "sha256": "404f2a1167f97e82269fb649cc8a4c07f0145dd29189ca13a8d1bda329e7363b"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-word-change-retry.jpg",
+      "sha256": "57f37a16c09b60226cf33edb150f4f3a9c2c7c30da6a25d70848cb3410c5b1ff"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-word-change-solved.jpg",
+      "sha256": "9fac3aedc8fdabbabd9ce4a05343a15cfd8115595cb69d528cfa542f5d2a02a8"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-word-sort-1.jpg",
+      "sha256": "ecf794b4776f6e6d508cb0a6925ff8b8af2d310afdedd263b7f7adb9f647cc4c"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-chant-1.jpg",
+      "sha256": "6da7f8682c6932c47eba75c4026218934d4a38c4cf83aed4c162369542a6e77f"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-final-1.jpg",
+      "sha256": "5c6869c51b73d2a8b47bb37ebdbb720cbfa901dcd128d152c9c12eece7fcb951"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-listen-1.jpg",
+      "sha256": "2fbc2ab91318c9bea083494278d4aff9c6eaa3e2b8fd2e635c3ee3228aed729b"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-listen-order-1.jpg",
+      "sha256": "50ce43cb2826779801724f900d710f19d4b81d0c15376e6e666c04d45fee1a2d"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-picture-card-1.jpg",
+      "sha256": "28e7e1851b93523d6fb7ed4edf122d581196c1bc08c5505edcca2440e4355d4e"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-picture-match-1.jpg",
+      "sha256": "7fb7357245b452db51f2647394dbec459b3a66b233e95f10f60a1c18a00205c7"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-read-match-1.jpg",
+      "sha256": "570aba09cb16534ac0e4527438362de2a3a498bb606b1374833de1a1c2b40aed"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-repeat-1.jpg",
+      "sha256": "10e677040bb588dcd995114049a5522a79ccd82ec7d298e1946b30eaafd001d8"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-sentence-blank-1.jpg",
+      "sha256": "af1daecf5cd7a4c6383f2c42433b20926fbfe54da63a56c5406de4d39e88691a"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-sentence-picture-1.jpg",
+      "sha256": "d6b3065569742e98cf41acce60d5949c78a84052f814fa17f2aff361a305eb17"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-word-bingo-1.jpg",
+      "sha256": "80f62f62158e0a6804fdb0dd6840f4c37fc342c216547f3a355acd930e1df2fd"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-word-change-1.jpg",
+      "sha256": "86073e59b4709438ae482186dc129f74b6ef1797106a6d283db3dbfe854b39a4"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-word-change-retry.jpg",
+      "sha256": "5eab3b02d58008b715523f80c210baa117d6fcb4c8bb876cef7f3fd76e5e03d8"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-word-change-solved.jpg",
+      "sha256": "e5fa6a1d8fda12eca3740e72e772e3367c1d1b2f984d9ee313d1ac56fdc9d700"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-word-sort-1.jpg",
+      "sha256": "4e37168e92fd12a2169571c45224c8db564140084925b3891f1d0d06908c101c"
+    },
+    {
+      "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-1.jpg",
+      "sha256": "2b286f130c86a4ff8a1accee5101af34e329fc72326261e33ff99ab18bdabb56"
+    },
+    {
+      "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-3.jpg",
+      "sha256": "56a42fca1c25e3a75bb4f8e937b9057995d5e4819b2bbd33dd3d3587257acaea"
+    },
+    {
+      "path": "output/course-r43/quiz/i3-l11-u5/1024x768-reduced-quiz-3.jpg",
+      "sha256": "fd5dfaea8f98a68e8b4b7254bcc2c525fd06974b8cb2258d701165b706f58d8f"
+    },
+    {
+      "path": "output/course-r43/quiz/i3-l11-u6/1180x820-normal-quiz-3.jpg",
+      "sha256": "998f18660162d6ec737bab4bb87e6577fd6108a18ffe610e55de11b992c0e847"
+    }
+  ],
+  "capture_hashes_verified": 76,
+  "scope": "5개 모음에 담긴 학습 46장과 U4·5·6 평가 30장 모두를 R41 참조와 직접 대조했다. 1024×768 및 1180×820. 의심 지점은 별도 개별 캡처로 확대 확인했다.",
+  "limitations": [
+    "화면에 나타난 상태만 판정했다. 실제 소리, 녹음, 물리 터치, 채점 결과와 계정 저장은 미검증이다.",
+    "초기·재시도·완료 세 상태 비교는 word-change에 한정한다. 원화 전수·책 전체는 별도 범위다."
+  ]
+}

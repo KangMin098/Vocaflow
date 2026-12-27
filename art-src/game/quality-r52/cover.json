@@ -1,0 +1,229 @@
+{
+  "scope": "animals p5->6 widened single sheet, original clock, candidate only",
+  "sources": [
+    {
+      "path": "art-src/game/quality-r52/cover-check.mjs",
+      "sha256": "5c02142c58a596393f677329245bacc9e58d4a0a080fbfa4d6ad93f51c7df514"
+    },
+    {
+      "path": "art-src/game/quality-r52/cover.mjs",
+      "sha256": "85697280deff850061ea12d7811472fe6ab737bccc317a2dbfb002f65af398a2"
+    },
+    {
+      "path": "../Vocaflow-play-world-c/scripts/play-world-c/produce.mjs",
+      "sha256": "4406aa0ecf8ce67100c44bbaace4a114ad90d394281720f1ea31d5f4fb2356db"
+    },
+    {
+      "path": "../Vocaflow-play-world-c/scripts/play-world-c/animals.mjs",
+      "sha256": "07c0077d261b1c6d15250a41b60dd21c3ec7ff8f8d6cbcfce39aebbcf3494763"
+    },
+    {
+      "path": "../Vocaflow-play-world-c/scripts/play-world-c/animals.time.json",
+      "sha256": "e167cb5bc48724fda950af68743efe26dd24db19f2cb108f7db62fdbdf1d1da2"
+    },
+    {
+      "path": "../Vocaflow-play-world-c/scripts/play-world-c/stage.mjs",
+      "sha256": "7a247eb1dea5a4104018239c03e340c6e7a7e0098587cd94a98309829b0b0136"
+    },
+    {
+      "path": "../Vocaflow-play-world-c/scripts/play-world-c/performance.mjs",
+      "sha256": "4a0e08168ce6b390b83ab0e95079dd3634fc7ad310cd0dbfb53e3de0305c7964"
+    },
+    {
+      "path": "art-src/game/story/unit-fit-animals/p5.webp",
+      "sha256": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d"
+    },
+    {
+      "path": "art-src/game/story/unit-fit-animals/p6.webp",
+      "sha256": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2"
+    }
+  ],
+  "timeline": [
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "Is it a bird?",
+      "sceneStart": 19.033333333333335,
+      "start": 19.9,
+      "end": 21.33,
+      "sceneEnd": 22.066666666666666,
+      "sha256": "573cbfc3c713dd76ab66ecf871f72c27274a92aed0fda833a17f8fa788976073",
+      "art": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d",
+      "accent": 20.869999999999997
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "It is a fish!",
+      "sceneStart": 22.066666666666666,
+      "start": 22.933333333333334,
+      "end": 24.664125,
+      "sceneEnd": 25.4,
+      "sha256": "41acc86ce0de96d9a5938d79e60adcc881a66c63b3d586fe0443884843c59bde",
+      "art": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2",
+      "accent": 23.993333333333332
+    }
+  ],
+  "screens": [
+    {
+      "preview": {
+        "path": "output/animals-r52-cover/plates-0.jpg",
+        "sha256": "724511c7c67cf62f2f98cdba7bd66643a94deaef63fc407d1d62e7068becb4ae"
+      },
+      "images": [
+        {
+          "path": "output/animals-r52-cover/5-010.png",
+          "sha256": "cfad4ba1011f9abeece1cdd47dc4153def5ba1e0751c9fe9a3b2fe3a4a6db40a"
+        },
+        {
+          "path": "output/animals-r52-cover/5-026.png",
+          "sha256": "841abeadcf3879f5a6e6b7588cbb8ec90b8dd5f1ee6c1df7cb502da726a79b53"
+        },
+        {
+          "path": "output/animals-r52-cover/5-055.png",
+          "sha256": "442d30a880c812e040c6df604977904dd021b3adc3be63718e2428f507936cf8"
+        },
+        {
+          "path": "output/animals-r52-cover/5-068.png",
+          "sha256": "cbd382dfd64c4cc0fc58eba12c1854e7a6275acf5793a59a367bc9da6b5ba83e"
+        },
+        {
+          "path": "output/animals-r52-cover/5-071.png",
+          "sha256": "8cf82de74147767b64c4cbebea00678ffdba967c30cde8ca53e45844abffb06c"
+        },
+        {
+          "path": "output/animals-r52-cover/5-076.png",
+          "sha256": "f12dac41b2b10dabfd294ac63eac143e485a56eacd00f4f2a77be4bef019e2a8"
+        },
+        {
+          "path": "output/animals-r52-cover/5-081.png",
+          "sha256": "a472a5b0a2e3d3cacace4b47702ce9a1f831585060af2bc8909076aaadcdf4f0"
+        },
+        {
+          "path": "output/animals-r52-cover/5-085.png",
+          "sha256": "819b43a8bbf9734e827377714ee7f1b98b08437133c9a89199c830c430610f87"
+        },
+        {
+          "path": "output/animals-r52-cover/5-088.png",
+          "sha256": "868aceb768b0751618ef1b0e8542cad3148931ce5ef97063c0ee080320b4001d"
+        },
+        {
+          "path": "output/animals-r52-cover/5-090.png",
+          "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+        },
+        {
+          "path": "output/animals-r52-cover/6-000.png",
+          "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+        },
+        {
+          "path": "output/animals-r52-cover/6-001.png",
+          "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/animals-r52-cover/plates-12.jpg",
+        "sha256": "fe92951276eb5341fbe84c8aa0580cc0616da0a4419fdaaba100f7c0bb26d187"
+      },
+      "images": [
+        {
+          "path": "output/animals-r52-cover/6-002.png",
+          "sha256": "6c173780f5c423c0fc7184bb61fd6b36ea9800f311c434beec6826b76400326f"
+        },
+        {
+          "path": "output/animals-r52-cover/6-003.png",
+          "sha256": "f0b80e29e8c9e7990888be44fb82e74c77d8e50918c36c5b2708c28ee27ee4e1"
+        },
+        {
+          "path": "output/animals-r52-cover/6-004.png",
+          "sha256": "0c4d3863c08433debd69eafccc5ee2e35a8707a39dddb7335d7d2d51de05b6a3"
+        },
+        {
+          "path": "output/animals-r52-cover/6-005.png",
+          "sha256": "78958566d8033c815da141788e194da9213c506e151baf6dba5b7ea29904df0f"
+        },
+        {
+          "path": "output/animals-r52-cover/6-006.png",
+          "sha256": "abd9a2a0d1ac45521cbc6f15755f73fa1b48bcb4166da68ba696a254819be641"
+        },
+        {
+          "path": "output/animals-r52-cover/6-007.png",
+          "sha256": "af25674ba5ccc539fdfe2412890e61eefc7546f2c9667846d1c10fdb2f390a2c"
+        },
+        {
+          "path": "output/animals-r52-cover/6-008.png",
+          "sha256": "c9fc159ca37a76f2da1cba15418ac6e8330e2cf122fbce4ceed744845ace4fc9"
+        },
+        {
+          "path": "output/animals-r52-cover/6-009.png",
+          "sha256": "151caee2082054c13ac82d264e2e4d560e6e9cd98851f4a3fc965923d4526711"
+        },
+        {
+          "path": "output/animals-r52-cover/6-010.png",
+          "sha256": "1105b977eb1859184af58e4021e17765f7c7726c60224ef5dd7362f861baeb9e"
+        },
+        {
+          "path": "output/animals-r52-cover/6-026.png",
+          "sha256": "b234086ad637260a44d80737405ccc395d9a04403583ff7df474ecb99518a574"
+        },
+        {
+          "path": "output/animals-r52-cover/6-058.png",
+          "sha256": "df88fd68f0ca97d9c9f87257f5ac2cb12a89eb0992579f88acaeb8537af2d8cc"
+        },
+        {
+          "path": "output/animals-r52-cover/6-099.png",
+          "sha256": "64920b845ceb6fe2cd0f208f2567a3a884f4165c21b5ca906a52f8dfc4b5b623"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/animals-r52-cover/plates-24.jpg",
+        "sha256": "0971dd4ed1aa821854320205f8cca9f702dbd1f8dd85cc289c6bc60a6a4ac2f9"
+      },
+      "images": [
+        {
+          "path": "output/animals-r52-cover/joint-0.png",
+          "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-1.png",
+          "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-2.png",
+          "sha256": "7154beaee9202d23cd64e94571d85b150d355a15c97abc70d8ad3c0bf9580ac8"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-3.png",
+          "sha256": "83bdbb4da8da8aed87188819053aef31b9881efbe29182aedd06ebd799c7e9fb"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-4.png",
+          "sha256": "391d17d457bbfee26a878826d091c935e47d26ac633f3d2d99be3a0ac544f2c6"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-5.png",
+          "sha256": "73be743426ad3c203b4ea853f46eccfb9f6a85f5c8679b150bf69ae5822c31be"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-6.png",
+          "sha256": "775b5d7d667e19045b9d8a6e95f04da81982be0cc0b6a84b0b12b62e0c67aff9"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-7.png",
+          "sha256": "cbc0784fdd144b1caa9daf5936896c566de74c1668ab627d06bc1d3de72927f8"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-8.png",
+          "sha256": "2be5eea1f45303a4c18cca194e0ed3e06ea550091c6e58239893790263447bc5"
+        },
+        {
+          "path": "output/animals-r52-cover/joint-9.png",
+          "sha256": "7db884377fdbd96a469d2d3fafa0b53e4ce6a0248a9564866a5e2a4f9bcf9f35"
+        }
+      ]
+    }
+  ]
+}

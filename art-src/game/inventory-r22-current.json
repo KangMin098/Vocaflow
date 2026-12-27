@@ -1,0 +1,5378 @@
+{
+  "type": "inventory_only_not_ai_review",
+  "source_head": "d7cf78e4f33a0a838f5fecb7dfa982acbc17749c",
+  "accepted_delivery_commit": "89f05f9a8342d6e1f4bd9e7658fc207e9b1c3b09",
+  "existing_app_commit": "cf30653f12b43cda994512dd6c8b3e26e7d44d49",
+  "policy": {
+    "claude": "SKIP",
+    "gemini": "EXCLUDED",
+    "creator_specific_model_variant": "UNCONFIRMED; not inferred",
+    "review_models_from_existing_receipt": [
+      "gpt-6.1-terra",
+      "gpt-6.2-sol"
+    ],
+    "visual_criteria": "Reuse existing independent judgments for meaning, human faces/text, edges, joints and occlusion. This audit does not rejudge images.",
+    "page_and_book_reviews": "Separate existing evidence in judge/codex-r23; historical FAIL/DEFER and R21 pending labels remain unchanged."
+  },
+  "counts": {
+    "island3_files": 70,
+    "island3_expressions": 114,
+    "large_images": 29,
+    "animal_sets": 3,
+    "animal_parts": 33,
+    "props": 2,
+    "new_production_needed": 0,
+    "new_production_this_request": 0,
+    "corrections_this_request": 0,
+    "new_independent_reviews_this_request": 0,
+    "independent_review_pending_for_these_delivered_items": 0
+  },
+  "baseline_inventory": {
+    "commit": "922441f6103d21e7f525372c951828a9192663c2",
+    "sheets": [
+      "apps/web/public/kids/media/phonics-island/words-01.webp",
+      "apps/web/public/kids/media/phonics-island/words-02.webp",
+      "apps/web/public/kids/media/phonics-island/words-03.webp",
+      "apps/web/public/kids/media/phonics-island/words-04.webp",
+      "apps/web/public/kids/media/phonics-island/words-05.webp",
+      "apps/web/public/kids/media/phonics-island/words-07.webp",
+      "apps/web/public/kids/media/phonics-island/words-08.webp",
+      "apps/web/public/kids/media/phonics-island/words-09.webp",
+      "apps/web/public/kids/media/phonics-island/words-10.webp",
+      "apps/web/public/kids/media/phonics-island/words-11.webp",
+      "apps/web/public/kids/media/phonics-island/words-12.webp",
+      "apps/web/public/kids/media/phonics-island/words-13.webp",
+      "apps/web/public/kids/media/phonics-island/words-14.webp",
+      "apps/web/public/kids/media/phonics-island/words-15.webp",
+      "apps/web/public/kids/media/phonics-island/words-16.webp"
+    ],
+    "pics": [
+      "apps/web/public/kids/media/phonics-island/pics/alone.webp",
+      "apps/web/public/kids/media/phonics-island/pics/bake.webp",
+      "apps/web/public/kids/media/phonics-island/pics/beach.webp",
+      "apps/web/public/kids/media/phonics-island/pics/bring.webp",
+      "apps/web/public/kids/media/phonics-island/pics/choose.webp",
+      "apps/web/public/kids/media/phonics-island/pics/clean.webp",
+      "apps/web/public/kids/media/phonics-island/pics/clear.webp",
+      "apps/web/public/kids/media/phonics-island/pics/draw.webp",
+      "apps/web/public/kids/media/phonics-island/pics/drink.webp",
+      "apps/web/public/kids/media/phonics-island/pics/friend.webp",
+      "apps/web/public/kids/media/phonics-island/pics/fruit.webp",
+      "apps/web/public/kids/media/phonics-island/pics/game.webp",
+      "apps/web/public/kids/media/phonics-island/pics/goal.webp",
+      "apps/web/public/kids/media/phonics-island/pics/hike.webp",
+      "apps/web/public/kids/media/phonics-island/pics/home.webp",
+      "apps/web/public/kids/media/phonics-island/pics/kick.webp",
+      "apps/web/public/kids/media/phonics-island/pics/lunch.webp",
+      "apps/web/public/kids/media/phonics-island/pics/make.webp",
+      "apps/web/public/kids/media/phonics-island/pics/market.webp",
+      "apps/web/public/kids/media/phonics-island/pics/north.webp",
+      "apps/web/public/kids/media/phonics-island/pics/note.webp",
+      "apps/web/public/kids/media/phonics-island/pics/oil.webp",
+      "apps/web/public/kids/media/phonics-island/pics/paint.webp",
+      "apps/web/public/kids/media/phonics-island/pics/party.webp",
+      "apps/web/public/kids/media/phonics-island/pics/phone.webp",
+      "apps/web/public/kids/media/phonics-island/pics/pick.webp",
+      "apps/web/public/kids/media/phonics-island/pics/play.webp",
+      "apps/web/public/kids/media/phonics-island/pics/score.webp",
+      "apps/web/public/kids/media/phonics-island/pics/ship.webp",
+      "apps/web/public/kids/media/phonics-island/pics/shirt.webp",
+      "apps/web/public/kids/media/phonics-island/pics/sing.webp",
+      "apps/web/public/kids/media/phonics-island/pics/skate.webp",
+      "apps/web/public/kids/media/phonics-island/pics/sound.webp",
+      "apps/web/public/kids/media/phonics-island/pics/south.webp",
+      "apps/web/public/kids/media/phonics-island/pics/store.webp",
+      "apps/web/public/kids/media/phonics-island/pics/take.webp",
+      "apps/web/public/kids/media/phonics-island/pics/tomato.webp",
+      "apps/web/public/kids/media/phonics-island/pics/use.webp",
+      "apps/web/public/kids/media/phonics-island/pics/weather.webp",
+      "apps/web/public/kids/media/phonics-island/pics/write.webp"
+    ],
+    "file_metadata": [
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-01.webp",
+        "sha256": "8246ef945c6ac0abbec9bcca2fec22f20240743b82e8c148815b79cdc975fafd",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          210,
+          415,
+          390,
+          584
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+        "sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          22,
+          10,
+          790,
+          790
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+        "sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          241,
+          10,
+          790,
+          786
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-04.webp",
+        "sha256": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          10,
+          16,
+          585,
+          590
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+        "sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          24,
+          25,
+          790,
+          790
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-07.webp",
+        "sha256": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          610,
+          23,
+          790,
+          590
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+        "sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          10,
+          18,
+          390,
+          790
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+        "sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          17,
+          18,
+          779,
+          790
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-10.webp",
+        "sha256": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          210,
+          220,
+          390,
+          590
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-11.webp",
+        "sha256": "4d323fe05d47ed4f7d34b018a83801d701c26731f98f00911f143c8b2060c113",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          410,
+          12,
+          590,
+          784
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-12.webp",
+        "sha256": "8620cf88f88344110531d11f2b29996c55263901b78bf0cd3f96cd547cee0dec",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          417,
+          41,
+          790,
+          390
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-13.webp",
+        "sha256": "f6f4a759acc24c0e84ffb83964f6a59b7dfa4a3047a55ad26c745f644fabbcaf",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          10,
+          214,
+          390,
+          575
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-14.webp",
+        "sha256": "ac8a7ff8685ab6ffff6619cc0652e98555c8bd3cb091e7b83ecfff050b3567c6",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          210,
+          38,
+          390,
+          382
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-15.webp",
+        "sha256": "774b7461d21c1e2188e7c39a9d1ca1d9a31db1ce76f445f96e39033cfe43b8d4",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          10,
+          210,
+          788,
+          390
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/words-16.webp",
+        "sha256": "819ecf1e96e46ce50b34587a37cbe86a82c4aab4db8e8f204c8ac9fae5fc5a71",
+        "size": [
+          800,
+          800
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          612,
+          10,
+          788,
+          190
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/alone.webp",
+        "sha256": "fb176af1661c9b7b47eb236ebc5c236cdb8b4af4c23e9e23ba03a7c061a3a409",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          32,
+          20,
+          367,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/bake.webp",
+        "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          37,
+          380,
+          362
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/beach.webp",
+        "sha256": "d51c350644fde89408a11da95b0171f589b723ec92c61a7a48443aa92e5f1e93",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          32,
+          380,
+          368
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/bring.webp",
+        "sha256": "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          82,
+          20,
+          318,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/choose.webp",
+        "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          48,
+          20,
+          352,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/clean.webp",
+        "sha256": "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          46,
+          380,
+          354
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/clear.webp",
+        "sha256": "54d995b5731352232525e4daa1c4cd7e9905c3f6cef07b16979064e40612a091",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          42,
+          380,
+          357
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/draw.webp",
+        "sha256": "7f0f08a231b63d2ac92a9693e54697a605c499cf41f58fa813682e1b2f22d25f",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          48,
+          20,
+          352,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/drink.webp",
+        "sha256": "876f6dd488091f3ceb9a57376271c8fbd65f189d2987e7d2c1819f23f7153d0b",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          29,
+          20,
+          371,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/friend.webp",
+        "sha256": "418a2cf312842d67572f77a19cfabf8d96488175ec7eeed54d707c0af8a4e00a",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          43,
+          20,
+          357,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/fruit.webp",
+        "sha256": "4d44270ef153c87410560015fae72e3c041af58cf880cb26ba79c1ac15bacad8",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          28,
+          380,
+          372
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/game.webp",
+        "sha256": "9d06597e89749878b156642b600368442a3690e4a71cdccac0bf0ccd255477f1",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          40,
+          380,
+          360
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/goal.webp",
+        "sha256": "410c39c9ab6e7bc2916baa6d96aaef68055e2da78441eb26e615df88389ec3af",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          82,
+          380,
+          318
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/hike.webp",
+        "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          37,
+          380,
+          363
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/home.webp",
+        "sha256": "cddff8e44aee6847be2a2474044ce2f0e0fa45be4cccd76fd60745f018c8b390",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          55,
+          20,
+          345,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/kick.webp",
+        "sha256": "cb6358ae5d4a8dcb2e3b0c514d38b44e378e9efb590c16b063d5041d981b2b32",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          27,
+          380,
+          372
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/lunch.webp",
+        "sha256": "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          64,
+          380,
+          335
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/make.webp",
+        "sha256": "4cd5f70987706680b86601e4010cf394723becfbebddcee672b5be52cb113b18",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          41,
+          20,
+          358,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/market.webp",
+        "sha256": "7c34b75b9f5fe7a14b1e6ede4b2d7f45992976ee1a84962ebaf862fd4b0610c0",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          77,
+          380,
+          322
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/north.webp",
+        "sha256": "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          39,
+          20,
+          360,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/note.webp",
+        "sha256": "e084341c13ee950affd27ddb5410f41c7201bbebcdb711cd33c07f88975bfad6",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          40,
+          20,
+          359,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/oil.webp",
+        "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          22,
+          20,
+          377,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/paint.webp",
+        "sha256": "72cc509b7de1d395dcd38aba12d24079b815b7158e9fb50473074200f7d2d7ae",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          25,
+          380,
+          374
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/party.webp",
+        "sha256": "76018896fec75a7ded898fc05dd97fd08b53f95e02eece005b0ac5592ed77ece",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          24,
+          20,
+          376,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/phone.webp",
+        "sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          35,
+          20,
+          365,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/pick.webp",
+        "sha256": "21c824dcd81f0e5ff64b1660acfadb7ae61899e3996e71fa3bcfb97e433f8b9a",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          33,
+          380,
+          366
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/play.webp",
+        "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          51,
+          380,
+          349
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/score.webp",
+        "sha256": "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          46,
+          380,
+          354
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/ship.webp",
+        "sha256": "da188f8f5da5abf3fa0cc0aac5516e7aa741ddadf9f721eeed537286a36259ce",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          31,
+          380,
+          369
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/shirt.webp",
+        "sha256": "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          40,
+          380,
+          360
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/sing.webp",
+        "sha256": "636201a6c949ee6ea6967aee08c9153454c5e4ff0e471850b18f59d96b5ea8de",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          43,
+          20,
+          356,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/skate.webp",
+        "sha256": "b7d5b7e23c304305e65b125d44467d38471ceba1fbfdff941bbd62566a9a661c",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          31,
+          20,
+          369,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/sound.webp",
+        "sha256": "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          48,
+          380,
+          351
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/south.webp",
+        "sha256": "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          44,
+          20,
+          356,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/store.webp",
+        "sha256": "71d5d01dce27c866baf0cfbe7b0840f5b774c2b2cb1ec4af419a8fcf158c3783",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          36,
+          380,
+          364
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/take.webp",
+        "sha256": "72ab2b1663eacb711da570c95cdfb9cce7bdcd7d71ce58b9c595f26da2fe3849",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          39,
+          380,
+          360
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/tomato.webp",
+        "sha256": "72a6fd9ee436474a99ef44a266fcaac1d93d9629b39e593246c226abcaaaa737",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          35,
+          20,
+          365,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/use.webp",
+        "sha256": "91ab6fb691aca53f408630bd1e0e3fde8cc3a03a2654510d10385538a316f19e",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          42,
+          20,
+          357,
+          380
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/weather.webp",
+        "sha256": "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          20,
+          113,
+          380,
+          287
+        ]
+      },
+      {
+        "file": "apps/web/public/kids/media/phonics-island/pics/write.webp",
+        "sha256": "099a3e440bb06d1066340ecd0a91a067d95603449dad769dd4a3d1d3424ab45e",
+        "size": [
+          400,
+          400
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "alpha_bounds": [
+          26,
+          20,
+          374,
+          380
+        ]
+      }
+    ],
+    "note": "Counts are inventory, not fulfillment subtraction. Previously estimated 64 cells were blank; see R22 progress and original draft record."
+  },
+  "preserved_original_eleven": [
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p1.r1.png",
+      "sha256": "55ad60c9f4b1e0d9f6a8fdb3ffd573b9fb94b9ad06107b6c2364d6684cad3ee2",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p2.r1.png",
+      "sha256": "fb7980aa3de0120a514eb6e8dde58e77a2072e2df0c7f9ab4d107708fa9d22ce",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p3.r1.png",
+      "sha256": "09ca0604e0e0b28a3353438d47ea5fbbedeb6156967a0ffb61b751476c643ee1",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p4.r1.png",
+      "sha256": "d5f067ad8a624deb9248882a7d687d14555585fc3113f99c76bd78421ef05273",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p5.r1.png",
+      "sha256": "4427cd30168dc5ed550f73112e74a357ef0a367eb9a5cf2a7b3d643d94e9e530",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p6.r1.png",
+      "sha256": "5ee515f6dc13fd5e6879e8770ac85d808dbb12af9e64f7a00b99b6f7f57ce901",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-colors-race-01/p7.r1.png",
+      "sha256": "e69bbddc1e5146e052d5aa3a5234ee67b4e69e30a8d2065d28aae1f7aa8c329a",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-island-review/p5.r2.png",
+      "sha256": "c761457dce72a84971617c2b6e46d60b4d08c3af967be47ddd6e384c9928dc6b",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-island-review/p6.r2.png",
+      "sha256": "2f2983d92715b176e9fab3c76ac5e112f29c2218353191e709901abe860e38bf",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-island-review/p7.r1.png",
+      "sha256": "1502f4c00d5c9531ba28cd08340dfd504b82e1af37d42ece304244ac93742def",
+      "status": "PRESERVED_UNCHANGED"
+    },
+    {
+      "file": "art-src/game/story/_wip/unit-fit-island-review/p8.r1.png",
+      "sha256": "ed4dc1bf22ce0d63fde7e4928fc0f2ce3165e74d3b593e63d5331c36326d5f38",
+      "status": "PRESERVED_UNCHANGED"
+    }
+  ],
+  "preserved_six_revisions": [
+    {
+      "id": "story-unit-fit-everyday-review-p2",
+      "file": "art-src/game/story/_wip/unit-fit-everyday-review/p2.r2.png",
+      "sha256": "7621bbbe8ad9501ccd0936fe251b7da9b2efd2903d3e45d28d3a8d892eb17ab6",
+      "delivery_file": "art-src/game/story/unit-fit-everyday-review/p2.png",
+      "historical_status": "GENERATED_REVIEW_PENDING",
+      "status": "PRESERVED; EXISTING_R23_REVIEW_REUSED"
+    },
+    {
+      "id": "story-unit-fit-together-review-p6",
+      "file": "art-src/game/story/_wip/unit-fit-together-review/p6.r2.png",
+      "sha256": "b4ec47414785683f45ebf3e123a4694de393de1d1fb54728dc52efc3fa1b0797",
+      "delivery_file": "art-src/game/story/unit-fit-together-review/p6.png",
+      "historical_status": "GENERATED_REVIEW_PENDING",
+      "status": "PRESERVED; EXISTING_R23_REVIEW_REUSED"
+    },
+    {
+      "id": "story-unit-fit-together-review-p7",
+      "file": "art-src/game/story/_wip/unit-fit-together-review/p7.r2.png",
+      "sha256": "528eb1f228ced1913b92f693e2be06b630df36d07165b267b268007ceb1ed0de",
+      "delivery_file": "art-src/game/story/unit-fit-together-review/p7.png",
+      "historical_status": "GENERATED_REVIEW_PENDING",
+      "status": "PRESERVED; EXISTING_R23_REVIEW_REUSED"
+    },
+    {
+      "id": "story-unit-fit-count-picnic-p7",
+      "file": "art-src/game/story/_wip/unit-fit-count-picnic/p7.r3.png",
+      "sha256": "f6a67d184860423e2f76f6967dc3de87757e039f8bd9a40151f2ed960791ac0c",
+      "delivery_file": "art-src/game/story/unit-fit-count-picnic/p7.png",
+      "historical_status": "GENERATED_REVIEW_PENDING",
+      "status": "PRESERVED; EXISTING_R23_REVIEW_REUSED"
+    },
+    {
+      "id": "story-unit-fit-family-trip-p5",
+      "file": "art-src/game/story/_wip/unit-fit-family-trip/p5.r2.png",
+      "sha256": "269e5711155120666325380f026b93f80019276d196c3d42f0d8db3995202188",
+      "delivery_file": "art-src/game/story/unit-fit-family-trip/p5.png",
+      "historical_status": "GENERATED_REVIEW_PENDING",
+      "status": "PRESERVED; EXISTING_R23_REVIEW_REUSED"
+    },
+    {
+      "id": "story-unit-fit-opposite-play-p7",
+      "file": "art-src/game/story/_wip/unit-fit-opposite-play/p7.r2.png",
+      "sha256": "618bffe35020568498b907c3ebae4591478cffe9b75878220a50e90f2159fdfd",
+      "delivery_file": "art-src/game/story/unit-fit-opposite-play/p7.png",
+      "historical_status": "GENERATED_REVIEW_PENDING",
+      "status": "PRESERVED; EXISTING_R23_REVIEW_REUSED"
+    }
+  ],
+  "excluded_extra": {
+    "id": "story-unit-fit-colors-race-01-p6",
+    "attempt": 2,
+    "text": "I have two yellow shoes.",
+    "must": [
+      "exactly two yellow shoes forming a mirrored left/right pair"
+    ],
+    "must_not": [
+      "same-side duplicate shoes",
+      "text"
+    ],
+    "source": "story/_wip/unit-fit-colors-race-01/p6.r1.png",
+    "status": "UNNECESSARY_EXTRA_ATTEMPT_PRESERVED",
+    "file": "story/_wip/unit-fit-colors-race-01/p6.r2.png",
+    "image_sha256": "e92572c692c44374fdf438de25a6af17e1d6642cfb4e7a7c71f712bc01fd40ca",
+    "note": "Created from superseded Gemini-only feedback; do not adopt or trigger further regeneration."
+  },
+  "island3_requests": [
+    {
+      "request": "/kids/media/phonics-island/pics/afraid.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/afraid.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/afraid.webp",
+      "sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        60,
+        74,
+        339,
+        326
+      ],
+      "words": [
+        {
+          "word": "afraid",
+          "meaning": "무서워하는",
+          "crop": null,
+          "review_id": "pic:afraid"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/arrive.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/arrive.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+      "sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        50,
+        51,
+        349,
+        348
+      ],
+      "words": [
+        {
+          "word": "arrive",
+          "meaning": "도착하다",
+          "crop": null,
+          "review_id": "pic:arrive"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/baseball.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/baseball.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/baseball.webp",
+      "sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        35,
+        49,
+        363,
+        359
+      ],
+      "words": [
+        {
+          "word": "baseball",
+          "meaning": "야구공",
+          "crop": null,
+          "review_id": "pic:baseball"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/board.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/board.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/board.webp",
+      "sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        57,
+        131,
+        342,
+        269
+      ],
+      "words": [
+        {
+          "word": "board",
+          "meaning": "판자",
+          "crop": null,
+          "review_id": "pic:board"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/busy.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/busy.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/busy.webp",
+      "sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        50,
+        77,
+        350,
+        323
+      ],
+      "words": [
+        {
+          "word": "busy",
+          "meaning": "바쁜",
+          "crop": null,
+          "review_id": "pic:busy"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/cheese.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/cheese.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+      "sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        78,
+        95,
+        322,
+        305
+      ],
+      "words": [
+        {
+          "word": "cheese",
+          "meaning": "치즈",
+          "crop": null,
+          "review_id": "pic:cheese"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/chicken.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/chicken.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/chicken.webp",
+      "sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        64,
+        40,
+        355,
+        352
+      ],
+      "words": [
+        {
+          "word": "chicken",
+          "meaning": "닭",
+          "crop": null,
+          "review_id": "pic:chicken"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/chocolate.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/chocolate.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        83,
+        60,
+        317,
+        340
+      ],
+      "words": [
+        {
+          "word": "chocolate",
+          "meaning": "초콜릿",
+          "crop": null,
+          "review_id": "pic:chocolate"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/class.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/class.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/class.webp",
+      "sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        53,
+        59,
+        347,
+        340
+      ],
+      "words": [
+        {
+          "word": "class",
+          "meaning": "수업",
+          "crop": null,
+          "review_id": "pic:class"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/clothes.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/clothes.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        50,
+        90,
+        350,
+        309
+      ],
+      "words": [
+        {
+          "word": "clothes",
+          "meaning": "옷",
+          "crop": null,
+          "review_id": "pic:clothes"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/cover.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/cover.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/cover.webp",
+      "sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        70,
+        72,
+        329,
+        328
+      ],
+      "words": [
+        {
+          "word": "cover",
+          "meaning": "덮개",
+          "crop": null,
+          "review_id": "pic:cover"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/cry.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/cry.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/cry.webp",
+      "sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        59,
+        81,
+        340,
+        318
+      ],
+      "words": [
+        {
+          "word": "cry",
+          "meaning": "울다",
+          "crop": null,
+          "review_id": "pic:cry"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/customer.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/customer.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        51,
+        63,
+        349,
+        337
+      ],
+      "words": [
+        {
+          "word": "customer",
+          "meaning": "손님",
+          "crop": null,
+          "review_id": "pic:customer"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/decide.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/decide.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        53,
+        61,
+        346,
+        338
+      ],
+      "words": [
+        {
+          "word": "decide",
+          "meaning": "정하다",
+          "crop": null,
+          "review_id": "pic:decide"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/drive.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/drive.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/drive.webp",
+      "sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        44,
+        67,
+        355,
+        333
+      ],
+      "words": [
+        {
+          "word": "drive",
+          "meaning": "운전하다",
+          "crop": null,
+          "review_id": "pic:drive"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/earth.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/earth.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/earth.webp",
+      "sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        71,
+        69,
+        329,
+        331
+      ],
+      "words": [
+        {
+          "word": "earth",
+          "meaning": "지구",
+          "crop": null,
+          "review_id": "pic:earth"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/fall.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/fall.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/fall.webp",
+      "sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        79,
+        72,
+        321,
+        328
+      ],
+      "words": [
+        {
+          "word": "fall",
+          "meaning": "떨어지다",
+          "crop": null,
+          "review_id": "pic:fall"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/far.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/far.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/far.webp",
+      "sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        62,
+        88,
+        338,
+        312
+      ],
+      "words": [
+        {
+          "word": "far",
+          "meaning": "멀리",
+          "crop": null,
+          "review_id": "pic:far"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/fast.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/fast.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/fast.webp",
+      "sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        61,
+        83,
+        339,
+        316
+      ],
+      "words": [
+        {
+          "word": "fast",
+          "meaning": "빠른",
+          "crop": null,
+          "review_id": "pic:fast"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/feel.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/feel.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/feel.webp",
+      "sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        62,
+        88,
+        337,
+        311
+      ],
+      "words": [
+        {
+          "word": "feel",
+          "meaning": "느끼다",
+          "crop": null,
+          "review_id": "pic:feel"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/flower.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/flower.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/flower.webp",
+      "sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        115,
+        81,
+        285,
+        319
+      ],
+      "words": [
+        {
+          "word": "flower",
+          "meaning": "꽃",
+          "crop": null,
+          "review_id": "pic:flower"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/fly.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/fly.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/fly.webp",
+      "sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        77,
+        76,
+        322,
+        323
+      ],
+      "words": [
+        {
+          "word": "fly",
+          "meaning": "날다",
+          "crop": null,
+          "review_id": "pic:fly"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/forest.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/forest.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/forest.webp",
+      "sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        62,
+        81,
+        338,
+        319
+      ],
+      "words": [
+        {
+          "word": "forest",
+          "meaning": "숲",
+          "crop": null,
+          "review_id": "pic:forest"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/future.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/future.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/future.webp",
+      "sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        56,
+        117,
+        343,
+        282
+      ],
+      "words": [
+        {
+          "word": "future",
+          "meaning": "미래",
+          "crop": null,
+          "review_id": "pic:future"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/go.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/go.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/go.webp",
+      "sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        52,
+        79,
+        348,
+        321
+      ],
+      "words": [
+        {
+          "word": "go",
+          "meaning": "가다",
+          "crop": null,
+          "review_id": "pic:go"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/good.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/good.webp",
+      "sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        74,
+        83,
+        325,
+        317
+      ],
+      "words": [
+        {
+          "word": "good",
+          "meaning": "좋은",
+          "crop": null,
+          "review_id": "pic:good"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/grandfather.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/grandfather.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/grandfather.webp",
+      "sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        90,
+        73,
+        309,
+        327
+      ],
+      "words": [
+        {
+          "word": "grandfather",
+          "meaning": "할아버지",
+          "crop": null,
+          "review_id": "pic:grandfather"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/gray.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/gray.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/gray.webp",
+      "sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        53,
+        86,
+        347,
+        313
+      ],
+      "words": [
+        {
+          "word": "gray",
+          "meaning": "회색",
+          "crop": null,
+          "review_id": "pic:gray"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/hard.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/hard.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/hard.webp",
+      "sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        80,
+        93,
+        319,
+        306
+      ],
+      "words": [
+        {
+          "word": "hard",
+          "meaning": "단단한",
+          "crop": null,
+          "review_id": "pic:hard"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/hunt.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/hunt.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/hunt.webp",
+      "sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        53,
+        94,
+        346,
+        305
+      ],
+      "words": [
+        {
+          "word": "hunt",
+          "meaning": "사냥하다",
+          "crop": null,
+          "review_id": "pic:hunt"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/ice.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/ice.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+      "sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        79,
+        94,
+        320,
+        306
+      ],
+      "words": [
+        {
+          "word": "ice",
+          "meaning": "얼음",
+          "crop": null,
+          "review_id": "pic:ice"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/introduce.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/introduce.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/introduce.webp",
+      "sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        49,
+        108,
+        350,
+        292
+      ],
+      "words": [
+        {
+          "word": "introduce",
+          "meaning": "소개하다",
+          "crop": null,
+          "review_id": "pic:introduce"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/knife.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/knife.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/knife.webp",
+      "sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        92,
+        84,
+        308,
+        315
+      ],
+      "words": [
+        {
+          "word": "knife",
+          "meaning": "칼",
+          "crop": null,
+          "review_id": "pic:knife"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/know.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/know.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/know.webp",
+      "sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        79,
+        59,
+        321,
+        341
+      ],
+      "words": [
+        {
+          "word": "know",
+          "meaning": "알다",
+          "crop": null,
+          "review_id": "pic:know"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/large.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/large.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/large.webp",
+      "sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        50,
+        91,
+        349,
+        308
+      ],
+      "words": [
+        {
+          "word": "large",
+          "meaning": "큰",
+          "crop": null,
+          "review_id": "pic:large"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/lazy.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/lazy.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/lazy.webp",
+      "sha256": "3e859cdaeec1007c920765e83235c63e546f4e71c3bc8c3a26a3b75e65449b56",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        56,
+        87,
+        344,
+        312
+      ],
+      "words": [
+        {
+          "word": "lazy",
+          "meaning": "게으른",
+          "crop": null,
+          "review_id": "pic:lazy"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/long.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/long.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/long.webp",
+      "sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        39,
+        22,
+        362,
+        338
+      ],
+      "words": [
+        {
+          "word": "long",
+          "meaning": "긴",
+          "crop": null,
+          "review_id": "pic:long"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/low.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/low.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+      "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        32,
+        51,
+        362,
+        323
+      ],
+      "words": [
+        {
+          "word": "low",
+          "meaning": "낮은",
+          "crop": null,
+          "review_id": "pic:low"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/need.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/need.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/need.webp",
+      "sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        55,
+        91,
+        345,
+        309
+      ],
+      "words": [
+        {
+          "word": "need",
+          "meaning": "필요하다",
+          "crop": null,
+          "review_id": "pic:need"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/new.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/new.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/new.webp",
+      "sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        56,
+        52,
+        366,
+        356
+      ],
+      "words": [
+        {
+          "word": "new",
+          "meaning": "새것인",
+          "crop": null,
+          "review_id": "pic:new"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/place.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/place.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/place.webp",
+      "sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        69,
+        93,
+        331,
+        306
+      ],
+      "words": [
+        {
+          "word": "place",
+          "meaning": "장소",
+          "crop": null,
+          "review_id": "pic:place"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/plan.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/plan.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/plan.webp",
+      "sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        56,
+        93,
+        344,
+        306
+      ],
+      "words": [
+        {
+          "word": "plan",
+          "meaning": "계획",
+          "crop": null,
+          "review_id": "pic:plan"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/ready.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/ready.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/ready.webp",
+      "sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        28,
+        24,
+        329,
+        369
+      ],
+      "words": [
+        {
+          "word": "ready",
+          "meaning": "준비된",
+          "crop": null,
+          "review_id": "pic:ready"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/safe.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/safe.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/safe.webp",
+      "sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        85,
+        58,
+        314,
+        341
+      ],
+      "words": [
+        {
+          "word": "safe",
+          "meaning": "안전한",
+          "crop": null,
+          "review_id": "pic:safe"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/say.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/say.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/say.webp",
+      "sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        66,
+        87,
+        334,
+        312
+      ],
+      "words": [
+        {
+          "word": "say",
+          "meaning": "말하다",
+          "crop": null,
+          "review_id": "pic:say"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/school.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/school.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/school.webp",
+      "sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        43,
+        60,
+        356,
+        340
+      ],
+      "words": [
+        {
+          "word": "school",
+          "meaning": "학교",
+          "crop": null,
+          "review_id": "pic:school"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/shop.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/shop.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/shop.webp",
+      "sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        57,
+        87,
+        343,
+        312
+      ],
+      "words": [
+        {
+          "word": "shop",
+          "meaning": "가게",
+          "crop": null,
+          "review_id": "pic:shop"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/sick.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/sick.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/sick.webp",
+      "sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        54,
+        59,
+        345,
+        341
+      ],
+      "words": [
+        {
+          "word": "sick",
+          "meaning": "아픈",
+          "crop": null,
+          "review_id": "pic:sick"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/smile.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/smile.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/smile.webp",
+      "sha256": "6eb4e8a42bdd0daf76fb244c002249387a00e6e33055be8e6d810c4ae39c56c7",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        67,
+        106,
+        332,
+        293
+      ],
+      "words": [
+        {
+          "word": "smile",
+          "meaning": "웃다",
+          "crop": null,
+          "review_id": "pic:smile"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/space.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/space.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/space.webp",
+      "sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        75,
+        80,
+        324,
+        319
+      ],
+      "words": [
+        {
+          "word": "space",
+          "meaning": "우주",
+          "crop": null,
+          "review_id": "pic:space"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/stand.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/stand.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/stand.webp",
+      "sha256": "d9ac50027a7b3f75452f5f0622292885f51df9340736990cd5b73ab31b0f711c",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        110,
+        72,
+        290,
+        327
+      ],
+      "words": [
+        {
+          "word": "stand",
+          "meaning": "서다",
+          "crop": null,
+          "review_id": "pic:stand"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/street.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/street.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/street.webp",
+      "sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        64,
+        85,
+        335,
+        315
+      ],
+      "words": [
+        {
+          "word": "street",
+          "meaning": "거리",
+          "crop": null,
+          "review_id": "pic:street"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/swim.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/swim.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        56,
+        104,
+        344,
+        295
+      ],
+      "words": [
+        {
+          "word": "swim",
+          "meaning": "헤엄치다",
+          "crop": null,
+          "review_id": "pic:swim"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/talk.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/talk.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/talk.webp",
+      "sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        62,
+        91,
+        338,
+        308
+      ],
+      "words": [
+        {
+          "word": "talk",
+          "meaning": "이야기하다",
+          "crop": null,
+          "review_id": "pic:talk"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/tall.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/tall.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/tall.webp",
+      "sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        74,
+        68,
+        326,
+        331
+      ],
+      "words": [
+        {
+          "word": "tall",
+          "meaning": "키가 큰",
+          "crop": null,
+          "review_id": "pic:tall"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/teach.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/teach.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/teach.webp",
+      "sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        60,
+        76,
+        339,
+        324
+      ],
+      "words": [
+        {
+          "word": "teach",
+          "meaning": "가르치다",
+          "crop": null,
+          "review_id": "pic:teach"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/think.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/think.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/think.webp",
+      "sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        69,
+        64,
+        331,
+        335
+      ],
+      "words": [
+        {
+          "word": "think",
+          "meaning": "생각하다",
+          "crop": null,
+          "review_id": "pic:think"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/ticket.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/ticket.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/ticket.webp",
+      "sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        69,
+        94,
+        330,
+        305
+      ],
+      "words": [
+        {
+          "word": "ticket",
+          "meaning": "표",
+          "crop": null,
+          "review_id": "pic:ticket"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/touch.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/touch.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/touch.webp",
+      "sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        73,
+        75,
+        326,
+        324
+      ],
+      "words": [
+        {
+          "word": "touch",
+          "meaning": "만지다",
+          "crop": null,
+          "review_id": "pic:touch"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/town.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/town.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/town.webp",
+      "sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        56,
+        84,
+        343,
+        316
+      ],
+      "words": [
+        {
+          "word": "town",
+          "meaning": "마을",
+          "crop": null,
+          "review_id": "pic:town"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/track.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/track.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        59,
+        107,
+        340,
+        292
+      ],
+      "words": [
+        {
+          "word": "track",
+          "meaning": "경주로",
+          "crop": null,
+          "review_id": "pic:track"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/turn.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/turn.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/turn.webp",
+      "sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        65,
+        77,
+        334,
+        322
+      ],
+      "words": [
+        {
+          "word": "turn",
+          "meaning": "돌다",
+          "crop": null,
+          "review_id": "pic:turn"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/wait.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/wait.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/wait.webp",
+      "sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        54,
+        93,
+        346,
+        306
+      ],
+      "words": [
+        {
+          "word": "wait",
+          "meaning": "기다리다",
+          "crop": null,
+          "review_id": "pic:wait"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/wake.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/wake.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/wake.webp",
+      "sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        70,
+        66,
+        329,
+        334
+      ],
+      "words": [
+        {
+          "word": "wake",
+          "meaning": "깨다",
+          "crop": null,
+          "review_id": "pic:wake"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/watch.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/watch.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        54,
+        92,
+        346,
+        307
+      ],
+      "words": [
+        {
+          "word": "watch",
+          "meaning": "보다",
+          "crop": null,
+          "review_id": "pic:watch"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/way.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/way.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/way.webp",
+      "sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        61,
+        78,
+        339,
+        321
+      ],
+      "words": [
+        {
+          "word": "way",
+          "meaning": "길",
+          "crop": null,
+          "review_id": "pic:way"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/pics/wish.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/wish.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/pics/wish.webp",
+      "sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe",
+      "size": [
+        400,
+        400
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        76,
+        69,
+        323,
+        330
+      ],
+      "words": [
+        {
+          "word": "wish",
+          "meaning": "소원을 빌다",
+          "crop": null,
+          "review_id": "pic:wish"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/words-06.webp",
+      "source": "art-src/game/words-isl3/_wip/r23/out/words-06.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "size": [
+        800,
+        800
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        10,
+        10,
+        790,
+        789
+      ],
+      "words": [
+        {
+          "word": "grow",
+          "meaning": "자라다",
+          "crop": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "review_id": "words-06:grow"
+        },
+        {
+          "word": "try",
+          "meaning": "해 보다",
+          "crop": [
+            200,
+            0,
+            400,
+            200
+          ],
+          "review_id": "words-06:try"
+        },
+        {
+          "word": "cross",
+          "meaning": "건너다",
+          "crop": [
+            400,
+            0,
+            600,
+            200
+          ],
+          "review_id": "words-06:cross"
+        },
+        {
+          "word": "travel",
+          "meaning": "여행하다",
+          "crop": [
+            600,
+            0,
+            800,
+            200
+          ],
+          "review_id": "words-06:travel"
+        },
+        {
+          "word": "pretty",
+          "meaning": "예쁜",
+          "crop": [
+            0,
+            200,
+            200,
+            400
+          ],
+          "review_id": "words-06:pretty"
+        },
+        {
+          "word": "dry",
+          "meaning": "마른",
+          "crop": [
+            200,
+            200,
+            400,
+            400
+          ],
+          "review_id": "words-06:dry"
+        },
+        {
+          "word": "bright",
+          "meaning": "밝은",
+          "crop": [
+            400,
+            200,
+            600,
+            400
+          ],
+          "review_id": "words-06:bright"
+        },
+        {
+          "word": "brave",
+          "meaning": "용감한",
+          "crop": [
+            600,
+            200,
+            800,
+            400
+          ],
+          "review_id": "words-06:brave"
+        },
+        {
+          "word": "spaghetti",
+          "meaning": "스파게티",
+          "crop": [
+            0,
+            400,
+            200,
+            600
+          ],
+          "review_id": "words-06:spaghetti"
+        },
+        {
+          "word": "swim",
+          "meaning": "헤엄치다",
+          "crop": [
+            200,
+            400,
+            400,
+            600
+          ],
+          "review_id": "words-06:swim"
+        },
+        {
+          "word": "stand",
+          "meaning": "서다",
+          "crop": [
+            400,
+            400,
+            600,
+            600
+          ],
+          "review_id": "words-06:stand"
+        },
+        {
+          "word": "smile",
+          "meaning": "웃다",
+          "crop": [
+            600,
+            400,
+            800,
+            600
+          ],
+          "review_id": "words-06:smile"
+        },
+        {
+          "word": "speak",
+          "meaning": "말하다",
+          "crop": [
+            0,
+            600,
+            200,
+            800
+          ],
+          "review_id": "words-06:speak"
+        },
+        {
+          "word": "study",
+          "meaning": "공부하다",
+          "crop": [
+            200,
+            600,
+            400,
+            800
+          ],
+          "review_id": "words-06:study"
+        },
+        {
+          "word": "start",
+          "meaning": "시작하다",
+          "crop": [
+            400,
+            600,
+            600,
+            800
+          ],
+          "review_id": "words-06:start"
+        },
+        {
+          "word": "stop",
+          "meaning": "멈추다",
+          "crop": [
+            600,
+            600,
+            800,
+            800
+          ],
+          "review_id": "words-06:stop"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "request": "/kids/media/phonics-island/words-17.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/words-17.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "size": [
+        800,
+        800
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        10,
+        16,
+        790,
+        790
+      ],
+      "words": [
+        {
+          "word": "teacher",
+          "meaning": "선생님",
+          "crop": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "review_id": "words-17:teacher"
+        },
+        {
+          "word": "colour",
+          "meaning": "색깔",
+          "crop": [
+            200,
+            0,
+            400,
+            200
+          ],
+          "review_id": "words-17:colour"
+        },
+        {
+          "word": "birthday",
+          "meaning": "생일",
+          "crop": [
+            400,
+            0,
+            600,
+            200
+          ],
+          "review_id": "words-17:birthday"
+        },
+        {
+          "word": "beautiful",
+          "meaning": "아름다운",
+          "crop": [
+            600,
+            0,
+            800,
+            200
+          ],
+          "review_id": "words-17:beautiful"
+        },
+        {
+          "word": "crocodile",
+          "meaning": "악어",
+          "crop": [
+            0,
+            200,
+            200,
+            400
+          ],
+          "review_id": "words-17:crocodile"
+        },
+        {
+          "word": "goat",
+          "meaning": "염소",
+          "crop": [
+            200,
+            200,
+            400,
+            400
+          ],
+          "review_id": "words-17:goat"
+        },
+        {
+          "word": "turtle",
+          "meaning": "거북",
+          "crop": [
+            400,
+            200,
+            600,
+            400
+          ],
+          "review_id": "words-17:turtle"
+        },
+        {
+          "word": "hen",
+          "meaning": "암탉",
+          "crop": [
+            600,
+            200,
+            800,
+            400
+          ],
+          "review_id": "words-17:hen"
+        },
+        {
+          "word": "tortoise",
+          "meaning": "땅거북",
+          "crop": [
+            0,
+            400,
+            200,
+            600
+          ],
+          "review_id": "words-17:tortoise"
+        },
+        {
+          "word": "mango",
+          "meaning": "망고",
+          "crop": [
+            200,
+            400,
+            400,
+            600
+          ],
+          "review_id": "words-17:mango"
+        },
+        {
+          "word": "angry",
+          "meaning": "화난",
+          "crop": [
+            400,
+            400,
+            600,
+            600
+          ],
+          "review_id": "words-17:angry"
+        },
+        {
+          "word": "butterfly",
+          "meaning": "나비",
+          "crop": [
+            600,
+            400,
+            800,
+            600
+          ],
+          "review_id": "words-17:butterfly"
+        },
+        {
+          "word": "snail",
+          "meaning": "달팽이",
+          "crop": [
+            0,
+            600,
+            200,
+            800
+          ],
+          "review_id": "words-17:snail"
+        },
+        {
+          "word": "horn",
+          "meaning": "뿔",
+          "crop": [
+            200,
+            600,
+            400,
+            800
+          ],
+          "review_id": "words-17:horn"
+        },
+        {
+          "word": "crow",
+          "meaning": "까마귀",
+          "crop": [
+            400,
+            600,
+            600,
+            800
+          ],
+          "review_id": "words-17:crow"
+        },
+        {
+          "word": "feather",
+          "meaning": "깃털",
+          "crop": [
+            600,
+            600,
+            800,
+            800
+          ],
+          "review_id": "words-17:feather"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "request": "/kids/media/phonics-island/words-18.webp",
+      "source": "art-src/game/words-isl3/_wip/r22/out/words-18.webp",
+      "final_file": "apps/web/public/kids/media/phonics-island/words-18.webp",
+      "sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67",
+      "size": [
+        800,
+        800
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        10,
+        10,
+        790,
+        783
+      ],
+      "words": [
+        {
+          "word": "pumpkin",
+          "meaning": "호박",
+          "crop": [
+            0,
+            0,
+            200,
+            200
+          ],
+          "review_id": "words-18:pumpkin"
+        },
+        {
+          "word": "firefly",
+          "meaning": "반딧불이",
+          "crop": [
+            200,
+            0,
+            400,
+            200
+          ],
+          "review_id": "words-18:firefly"
+        },
+        {
+          "word": "creature",
+          "meaning": "생물",
+          "crop": [
+            400,
+            0,
+            600,
+            200
+          ],
+          "review_id": "words-18:creature"
+        },
+        {
+          "word": "coconut",
+          "meaning": "코코넛",
+          "crop": [
+            600,
+            0,
+            800,
+            200
+          ],
+          "review_id": "words-18:coconut"
+        },
+        {
+          "word": "sparrow",
+          "meaning": "참새",
+          "crop": [
+            0,
+            200,
+            200,
+            400
+          ],
+          "review_id": "words-18:sparrow"
+        },
+        {
+          "word": "golden",
+          "meaning": "금빛의",
+          "crop": [
+            200,
+            200,
+            400,
+            400
+          ],
+          "review_id": "words-18:golden"
+        },
+        {
+          "word": "trunk",
+          "meaning": "코끼리 코",
+          "crop": [
+            400,
+            200,
+            600,
+            400
+          ],
+          "review_id": "words-18:trunk"
+        },
+        {
+          "word": "eagle",
+          "meaning": "독수리",
+          "crop": [
+            600,
+            200,
+            800,
+            400
+          ],
+          "review_id": "words-18:eagle"
+        },
+        {
+          "word": "bicycle",
+          "meaning": "자전거",
+          "crop": [
+            0,
+            400,
+            200,
+            600
+          ],
+          "review_id": "words-18:bicycle"
+        },
+        {
+          "word": "kitten",
+          "meaning": "새끼 고양이",
+          "crop": [
+            200,
+            400,
+            400,
+            600
+          ],
+          "review_id": "words-18:kitten"
+        },
+        {
+          "word": "bucket",
+          "meaning": "양동이",
+          "crop": [
+            400,
+            400,
+            600,
+            600
+          ],
+          "review_id": "words-18:bucket"
+        },
+        {
+          "word": "warthog",
+          "meaning": "혹멧돼지",
+          "crop": [
+            600,
+            400,
+            800,
+            600
+          ],
+          "review_id": "words-18:warthog"
+        },
+        {
+          "word": "yard",
+          "meaning": "마당",
+          "crop": [
+            0,
+            600,
+            200,
+            800
+          ],
+          "review_id": "words-18:yard"
+        },
+        {
+          "word": "hungry",
+          "meaning": "배고픈",
+          "crop": [
+            200,
+            600,
+            400,
+            800
+          ],
+          "review_id": "words-18:hungry"
+        },
+        {
+          "word": "farmer",
+          "meaning": "농부",
+          "crop": [
+            400,
+            600,
+            600,
+            800
+          ],
+          "review_id": "words-18:farmer"
+        }
+      ],
+      "status": "REUSE_EXISTING_DELIVERY",
+      "historically_corrected": false
+    }
+  ],
+  "large_requests": [
+    {
+      "word": "bus",
+      "meaning": "버스",
+      "reference": "art-src/game/W2/_wip/bus.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/bus.png",
+      "final_file": "art-src/game/W2/bus.png",
+      "sha256": "58f15d1db1aa75b9048eb5375b0797a58a08e5b86be1863cdb49be0ff8b42435",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        60,
+        240,
+        1194,
+        1021
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "taxi",
+      "meaning": "택시",
+      "reference": "art-src/game/W2/_wip/taxi.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/taxi.png",
+      "final_file": "art-src/game/W2/taxi.png",
+      "sha256": "ac1f14c590e33cc377857ec0f3ed2e4e26c4e5e027fa5422df9ef33f2bdb457e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        39,
+        182,
+        1215,
+        1061
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "van",
+      "meaning": "승합차",
+      "reference": "art-src/game/W2/_wip/van.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r23/van.r2.png",
+      "final_file": "art-src/game/W2/van.png",
+      "sha256": "2ed00cfd816cc4765f6c99f2eaa6858d024d0dd4800b506e78f7d33f2a5dca53",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        31,
+        87,
+        1230,
+        1117
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": true
+    },
+    {
+      "word": "truck",
+      "meaning": "트럭",
+      "reference": "art-src/game/W2/_wip/truck.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/truck.png",
+      "final_file": "art-src/game/W2/truck.png",
+      "sha256": "b44a5c42e8a7f8c28c4848dc6f8e9389774421c9487d33132cd18890c0a1f283",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        60,
+        208,
+        1194,
+        1048
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "train",
+      "meaning": "기차",
+      "reference": "art-src/game/W2/_wip/train.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/train.png",
+      "final_file": "art-src/game/W2/train.png",
+      "sha256": "50ee4474672ee845116cd3a1f53ccbda474201b6928ec4e6a465550d4708d5f1",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        55,
+        140,
+        1189,
+        1058
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "bike",
+      "meaning": "자전거",
+      "reference": "art-src/game/W2/_wip/bike.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/bike.png",
+      "final_file": "art-src/game/W2/bike.png",
+      "sha256": "a52f178d929c7512184c24b7c23ad3df79c5785d54b1e39470300018e79b9f5d",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        60,
+        206,
+        1192,
+        1038
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "boat",
+      "meaning": "배",
+      "reference": "art-src/game/W2/_wip/boat.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/boat.png",
+      "final_file": "art-src/game/W2/boat.png",
+      "sha256": "46aee244dc3ddf31222a075e8f0d8de3c8e0d4f05908982c972845572d7f129a",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        64,
+        69,
+        1190,
+        1178
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "banana",
+      "meaning": "바나나",
+      "reference": "art-src/game/W2/_wip/banana.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/banana.png",
+      "final_file": "art-src/game/W2/banana.png",
+      "sha256": "cad9a6504b4d5220dc3d4eaac1004296098ada96c2a1f24052ec19b62d068854",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        66,
+        102,
+        1189,
+        1156
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "carrot",
+      "meaning": "당근",
+      "reference": "art-src/game/W2/_wip/carrot.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/carrot.png",
+      "final_file": "art-src/game/W2/carrot.png",
+      "sha256": "01b897cc2530b69c943dd8e5406dec984c2b59672b002d07733182f7cd5d296e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        101,
+        68,
+        1142,
+        1193
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "apple",
+      "meaning": "사과",
+      "reference": "art-src/game/W2/_wip/apple.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/apple.png",
+      "final_file": "art-src/game/W2/apple.png",
+      "sha256": "7f851d0cb89a06501d981a14e86f25156f7be6cd8772f1efb4c8154ac874995a",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        128,
+        69,
+        1120,
+        1154
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "pizza",
+      "meaning": "피자",
+      "reference": "art-src/game/W2/_wip/pizza.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/pizza.png",
+      "final_file": "art-src/game/W2/pizza.png",
+      "sha256": "0adf6d6320b1ede89ec7cb96ad37d965a019814d96c13944b3bef32dd318a36e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        67,
+        61,
+        1151,
+        1177
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "cookie",
+      "meaning": "쿠키",
+      "reference": "art-src/game/W2/_wip/cookie.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/cookie.png",
+      "final_file": "art-src/game/W2/cookie.png",
+      "sha256": "a14930f8a3eba80d241c9f0bc824c803af9fd996310cf07055a0fc534f73c3af",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        69,
+        85,
+        1185,
+        1174
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "candy",
+      "meaning": "사탕",
+      "reference": "art-src/game/W2/_wip/candy.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/candy.png",
+      "final_file": "art-src/game/W2/candy.png",
+      "sha256": "b358fbe34f269c825ca98fb2816d3dfd473ec1501879a2f18091e4db5c6cd2c8",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        62,
+        148,
+        1190,
+        1095
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "meat",
+      "meaning": "고기",
+      "reference": "art-src/game/W2/_wip/meat.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/meat.png",
+      "final_file": "art-src/game/W2/meat.png",
+      "sha256": "78cc8314c57c933adea81231d55001161cdd6daaad4e6f70ec01e8bdb698726b",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        64,
+        256,
+        1189,
+        1007
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "hamburger",
+      "meaning": "햄버거",
+      "reference": "art-src/game/W2/_wip/hamburger.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/hamburger.png",
+      "final_file": "art-src/game/W2/hamburger.png",
+      "sha256": "8b1215eeaf108336f71fc5adbda6d2034a34350441605a934b9ed1e1801a7e9a",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        69,
+        103,
+        1184,
+        1154
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "grape",
+      "meaning": "포도",
+      "reference": "art-src/game/W2/_wip/grape.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/grape.png",
+      "final_file": "art-src/game/W2/grape.png",
+      "sha256": "98b686f390f514684d8dc1f2615e3286b7e766ddb6e77a1cc52afd4ac4768774",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        134,
+        63,
+        1117,
+        1202
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "potato",
+      "meaning": "감자",
+      "reference": "art-src/game/W2/_wip/potato.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/potato.png",
+      "final_file": "art-src/game/W2/potato.png",
+      "sha256": "03b037e145f6402ea43a22e57bf7b28a01f0e86a4af5be0b2405da0a44fe013e",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        68,
+        142,
+        1186,
+        1052
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "doughnut",
+      "meaning": "도넛",
+      "reference": "art-src/game/W2/_wip/doughnut.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/doughnut.png",
+      "final_file": "art-src/game/W2/doughnut.png",
+      "sha256": "ae89548215a2c74101e5046369ab87a0fe4aedaa28f842a9f145529767c5c0c8",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        66,
+        81,
+        1188,
+        1167
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "elephant",
+      "meaning": "코끼리",
+      "reference": "art-src/game/W2/_wip/elephant.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/elephant.png",
+      "final_file": "art-src/game/W2/elephant.png",
+      "sha256": "38e77c536f12e34f9c0da95d7ae6f51cebbc27da812cc09fc13f282c35ed9dee",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        35,
+        166,
+        1206,
+        1096
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "bee",
+      "meaning": "벌",
+      "reference": "art-src/game/W2/_wip/bee.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/bee.png",
+      "final_file": "art-src/game/W2/bee.png",
+      "sha256": "f761b9429939609861a810996c074d3c3d7dbbc8c4904efe2cba8b8e62b840e1",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        64,
+        111,
+        1191,
+        1135
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "duck",
+      "meaning": "오리",
+      "reference": "art-src/game/W2/_wip/duck.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/duck.png",
+      "final_file": "art-src/game/W2/duck.png",
+      "sha256": "662c39ef9ced6804f0ae59b14e438ff7c48f954a5116ba2555c005a2c13bfb94",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        66,
+        80,
+        1190,
+        1177
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "lion",
+      "meaning": "사자",
+      "reference": "art-src/game/W2/_wip/lion.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/lion.png",
+      "final_file": "art-src/game/W2/lion.png",
+      "sha256": "87319480852b2c7685f016d62deeb9d9dbd637afd3c1412457e2de7f2c8fb911",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        97,
+        58,
+        1157,
+        1192
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "fox",
+      "meaning": "여우",
+      "reference": "art-src/game/W2/_wip/fox.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/fox.png",
+      "final_file": "art-src/game/W2/fox.png",
+      "sha256": "9ff17feafebe1aba5a6ff0e5ad97ea66268b08d14ff3bc1642f490c57debef2b",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        90,
+        66,
+        1157,
+        1190
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "pig",
+      "meaning": "돼지",
+      "reference": "art-src/game/W2/_wip/pig.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/pig.png",
+      "final_file": "art-src/game/W2/pig.png",
+      "sha256": "647368962599de344e6e4a0979277d0aec3db9409095d2b08ffce7b41d696821",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        59,
+        118,
+        1190,
+        1130
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "puppy",
+      "meaning": "강아지",
+      "reference": "art-src/game/W2/_wip/puppy.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/puppy.png",
+      "final_file": "art-src/game/W2/puppy.png",
+      "sha256": "96e373df1aee953898eb67c6e073dc0ba03a7ab3338ecb4ca242e4e38c637fc2",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        68,
+        56,
+        1181,
+        1198
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "tiger",
+      "meaning": "호랑이",
+      "reference": "art-src/game/W2/_wip/tiger.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/tiger.png",
+      "final_file": "art-src/game/W2/tiger.png",
+      "sha256": "e1672608b9db11ecb05367c0fc12a4fb5c1f3f2c048e18ad26f59cf6789d86e6",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        107,
+        62,
+        1150,
+        1194
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "rabbit",
+      "meaning": "토끼",
+      "reference": "art-src/game/W2/_wip/rabbit.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/rabbit.png",
+      "final_file": "art-src/game/W2/rabbit.png",
+      "sha256": "d893cca0a48eb79ca18453456e95c8be4bb9a8aea07137a8e881cbdc23c4e696",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        197,
+        57,
+        1057,
+        1198
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "monkey",
+      "meaning": "원숭이",
+      "reference": "art-src/game/W2/_wip/monkey.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/monkey.png",
+      "final_file": "art-src/game/W2/monkey.png",
+      "sha256": "9134f2cc0306428c88e133112f18155434aac542a6e0f4aaba8a5eb246e2f11c",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        60,
+        72,
+        1179,
+        1182
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    },
+    {
+      "word": "bat",
+      "meaning": "박쥐",
+      "reference": "art-src/game/W2/_wip/bat.cell.png",
+      "reference_size": [
+        512,
+        512
+      ],
+      "source": "art-src/game/W2/_wip/r22/bat.png",
+      "final_file": "art-src/game/W2/bat.png",
+      "sha256": "01972c9cbfedb7a61e5010eb58e6f0918dedd5b7eeabc570d63f7e4b1c93fbe6",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        43,
+        233,
+        1210,
+        1027
+      ],
+      "status": "REUSE_EXISTING_LARGE_DELIVERY",
+      "historically_corrected": false
+    }
+  ],
+  "animal_requests": [
+    {
+      "id": "horse",
+      "original_assembly": "art-src/game/cutout/_wip/r21/horse/",
+      "rig_sha256": "0dd77cda45387dfced5d236e732cdc6c21e9b741fe77c319932e1c4a304f8a91",
+      "parts": [
+        {
+          "part": "body",
+          "file": "art-src/game/cutout/animals/horse/body.png",
+          "sha256": "9170d186fa78726d5a8b06b9e64ab8e275118260558211305cffa383ba597f88",
+          "parent": null,
+          "size": [
+            973,
+            575
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            81,
+            48,
+            894,
+            529
+          ]
+        },
+        {
+          "part": "head",
+          "file": "art-src/game/cutout/animals/horse/head.png",
+          "sha256": "3b8d805e1afceed66dd721eb60759f858e4822e50a9df274e61a936f7ce51a25",
+          "parent": "body",
+          "size": [
+            995,
+            841
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            83,
+            70,
+            914,
+            773
+          ]
+        },
+        {
+          "part": "tail",
+          "file": "art-src/game/cutout/animals/horse/tail.png",
+          "sha256": "bd2421826e0e6355adddd5eb7c0519ed8eaa7e75afe29557f2650ab093214c8e",
+          "parent": "body",
+          "size": [
+            762,
+            949
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            112,
+            122,
+            617,
+            787
+          ]
+        },
+        {
+          "part": "leg-upper-front-near",
+          "file": "art-src/game/cutout/animals/horse/leg-upper-front-near.png",
+          "sha256": "56c6b851bb923c96dcf570d2838a0dc2a8882d6182578a618ea438dd6b5c0ad4",
+          "parent": "body",
+          "size": [
+            261,
+            575
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            47,
+            241,
+            528
+          ]
+        },
+        {
+          "part": "leg-upper-front-far",
+          "file": "art-src/game/cutout/animals/horse/leg-upper-front-far.png",
+          "sha256": "01480e4edec7ceaba4d5d2de10ecb2abe26fc8fb8dda048f596db476cf2d6a56",
+          "parent": "body",
+          "size": [
+            263,
+            575
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            45,
+            244,
+            528
+          ]
+        },
+        {
+          "part": "leg-upper-back-near",
+          "file": "art-src/game/cutout/animals/horse/leg-upper-back-near.png",
+          "sha256": "09d8b3bb4e10da878f4f7fda49f932af851b28704ae13373a4345e9b4f809528",
+          "parent": "body",
+          "size": [
+            337,
+            590
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            27,
+            49,
+            312,
+            541
+          ]
+        },
+        {
+          "part": "leg-upper-back-far",
+          "file": "art-src/game/cutout/animals/horse/leg-upper-back-far.png",
+          "sha256": "629e516454b175a6e6a23901f6db6346d7de6f198bbff6defa55babb37eea36e",
+          "parent": "body",
+          "size": [
+            335,
+            590
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            26,
+            50,
+            310,
+            543
+          ]
+        },
+        {
+          "part": "leg-lower-front-near",
+          "file": "art-src/game/cutout/animals/horse/leg-lower-front-near.png",
+          "sha256": "97cdef5ecccbba1ef348d20737514e8ed036cd61dc7b303fd04b0dbfd7fe37e1",
+          "parent": "leg-upper-front-near",
+          "size": [
+            259,
+            557
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            21,
+            45,
+            240,
+            512
+          ]
+        },
+        {
+          "part": "leg-lower-front-far",
+          "file": "art-src/game/cutout/animals/horse/leg-lower-front-far.png",
+          "sha256": "7e040aa1fcf9a113cbe333ebdbd74526e8a2d15ef62e8e83175078d2dfd9d3b8",
+          "parent": "leg-upper-front-far",
+          "size": [
+            263,
+            553
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            21,
+            44,
+            242,
+            509
+          ]
+        },
+        {
+          "part": "leg-lower-back-near",
+          "file": "art-src/game/cutout/animals/horse/leg-lower-back-near.png",
+          "sha256": "580a0d4a5f35e26214022bf923013b15caa01e33350665f8e9e0f53580ef7de7",
+          "parent": "leg-upper-back-near",
+          "size": [
+            268,
+            558
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            45,
+            249,
+            513
+          ]
+        },
+        {
+          "part": "leg-lower-back-far",
+          "file": "art-src/game/cutout/animals/horse/leg-lower-back-far.png",
+          "sha256": "6e89382a70e0e1c3058a99f7dba8ab6dfdf5e42981735f254c08aecaa2738106",
+          "parent": "leg-upper-back-far",
+          "size": [
+            279,
+            558
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            24,
+            46,
+            256,
+            513
+          ]
+        }
+      ],
+      "status": "REUSE_EXISTING_CORRECTED_DELIVERY",
+      "review_ids": [
+        "horse"
+      ]
+    },
+    {
+      "id": "cow",
+      "original_assembly": "art-src/game/cutout/_wip/r21/cow/",
+      "rig_sha256": "aa0f74e4694ab1ecab913d1d2eb6e61b4f617feb872186dc035148ab640266b6",
+      "parts": [
+        {
+          "part": "body",
+          "file": "art-src/game/cutout/animals/cow/body.png",
+          "sha256": "3cd08263ffe657ce696587b9a9705e6d9cce86d438a5ef3655b1a791ab4dbae5",
+          "parent": null,
+          "size": [
+            1014,
+            673
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            84,
+            56,
+            931,
+            619
+          ]
+        },
+        {
+          "part": "head",
+          "file": "art-src/game/cutout/animals/cow/head.png",
+          "sha256": "e7b5dee226a8b1aa7f6793953c9e9671c08691bd34b50156216dcc6f621d854e",
+          "parent": "body",
+          "size": [
+            914,
+            768
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            76,
+            63,
+            840,
+            705
+          ]
+        },
+        {
+          "part": "tail",
+          "file": "art-src/game/cutout/animals/cow/tail.png",
+          "sha256": "c9501a61b635d477873891eb19e33ab122e8a5111b4646d81b5b036b885b4539",
+          "parent": "body",
+          "size": [
+            582,
+            746
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            80,
+            77,
+            454,
+            604
+          ]
+        },
+        {
+          "part": "leg-upper-front-near",
+          "file": "art-src/game/cutout/animals/cow/leg-upper-front-near.png",
+          "sha256": "41828300a37737f239b942cc6f3ad9a574995033dbb0f678e3e6a1492277d1c0",
+          "parent": "body",
+          "size": [
+            280,
+            551
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            23,
+            44,
+            258,
+            506
+          ]
+        },
+        {
+          "part": "leg-upper-front-far",
+          "file": "art-src/game/cutout/animals/cow/leg-upper-front-far.png",
+          "sha256": "657fffe73bc1306ec280ec414723b9c6f2ce1ee7bc5b0c903229982a74ceadb1",
+          "parent": "body",
+          "size": [
+            271,
+            551
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            45,
+            251,
+            507
+          ]
+        },
+        {
+          "part": "leg-upper-back-near",
+          "file": "art-src/game/cutout/animals/cow/leg-upper-back-near.png",
+          "sha256": "f7060f639e5b6ab0adccbce1e79dd3d9c716ce1492c82b99b247f990a442e8c0",
+          "parent": "body",
+          "size": [
+            310,
+            553
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            25,
+            44,
+            286,
+            509
+          ]
+        },
+        {
+          "part": "leg-upper-back-far",
+          "file": "art-src/game/cutout/animals/cow/leg-upper-back-far.png",
+          "sha256": "3a4e78410df20accd49ee4576f03e631615543de5c7ac8a9ff65fbf8580332db",
+          "parent": "body",
+          "size": [
+            276,
+            553
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            23,
+            45,
+            254,
+            509
+          ]
+        },
+        {
+          "part": "leg-lower-front-near",
+          "file": "art-src/game/cutout/animals/cow/leg-lower-front-near.png",
+          "sha256": "ccb65c7e1b7520e0629cf61a99d384dc45bc63856503e1f0bc521fb626dd3173",
+          "parent": "leg-upper-front-near",
+          "size": [
+            258,
+            534
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            43,
+            237,
+            491
+          ]
+        },
+        {
+          "part": "leg-lower-front-far",
+          "file": "art-src/game/cutout/animals/cow/leg-lower-front-far.png",
+          "sha256": "f28be9b3aade606072eb68121b20a0138e5af9c6195407aac39864d621bea0de",
+          "parent": "leg-upper-front-far",
+          "size": [
+            258,
+            534
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            43,
+            237,
+            491
+          ]
+        },
+        {
+          "part": "leg-lower-back-near",
+          "file": "art-src/game/cutout/animals/cow/leg-lower-back-near.png",
+          "sha256": "040f16cd065ea2f86d4ba1a03c7437de724d2ef6342eb236ebd164051d1fb4e0",
+          "parent": "leg-upper-back-near",
+          "size": [
+            261,
+            536
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            21,
+            44,
+            240,
+            493
+          ]
+        },
+        {
+          "part": "leg-lower-back-far",
+          "file": "art-src/game/cutout/animals/cow/leg-lower-back-far.png",
+          "sha256": "d728a6a00d99607289e977da5d47ec999deaf90d9899e1240ae4b2fd544e6b46",
+          "parent": "leg-upper-back-far",
+          "size": [
+            261,
+            534
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            22,
+            43,
+            240,
+            491
+          ]
+        }
+      ],
+      "status": "REUSE_EXISTING_CORRECTED_DELIVERY",
+      "review_ids": [
+        "cow"
+      ]
+    },
+    {
+      "id": "cat",
+      "original_assembly": "art-src/game/cutout/_wip/r21/cat/",
+      "rig_sha256": "22e4c055f5677dde4a876547a78f3f1dee1aaa373738ce696afc00ae375eeca3",
+      "parts": [
+        {
+          "part": "body",
+          "file": "art-src/game/cutout/animals/cat/body.png",
+          "sha256": "5c884aed5c7f8186c68dd23f6037e160b533247ef91244e8abe8de2c42b1914f",
+          "parent": null,
+          "size": [
+            973,
+            598
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            80,
+            48,
+            893,
+            550
+          ]
+        },
+        {
+          "part": "head",
+          "file": "art-src/game/cutout/animals/cat/head.png",
+          "sha256": "d3aed90bba97ed1fb779ec4e986e5118ba4fa697d374f41ba1dd87708be64a74",
+          "parent": "body",
+          "size": [
+            632,
+            697
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            53,
+            56,
+            580,
+            639
+          ]
+        },
+        {
+          "part": "tail",
+          "file": "art-src/game/cutout/animals/cat/tail.png",
+          "sha256": "3302e43ffc9c84bd44f0faf77cf0aac16ec3f0cb5182aab28e481c7fe964c082",
+          "parent": "body",
+          "size": [
+            715,
+            892
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            81,
+            170,
+            561,
+            746
+          ]
+        },
+        {
+          "part": "leg-upper-front-near",
+          "file": "art-src/game/cutout/animals/cat/leg-upper-front-near.png",
+          "sha256": "fac66623b7a0a968cfa5482b78e2a4d5592055884a0083329f30f6d74fb13b46",
+          "parent": "body",
+          "size": [
+            255,
+            596
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            21,
+            47,
+            236,
+            549
+          ]
+        },
+        {
+          "part": "leg-upper-front-far",
+          "file": "art-src/game/cutout/animals/cat/leg-upper-front-far.png",
+          "sha256": "d5bdc2f43fdd7ab65824d3dddd5d47ac28bc51af63f1c1961d5ccae3e2dc737f",
+          "parent": "body",
+          "size": [
+            248,
+            596
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            20,
+            47,
+            228,
+            549
+          ]
+        },
+        {
+          "part": "leg-upper-back-near",
+          "file": "art-src/game/cutout/animals/cat/leg-upper-back-near.png",
+          "sha256": "f657e09da64451e27514f2dc4e0cd36cefff93d60fbcbce705f2a65182fe4d1d",
+          "parent": "body",
+          "size": [
+            377,
+            619
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            31,
+            51,
+            347,
+            571
+          ]
+        },
+        {
+          "part": "leg-upper-back-far",
+          "file": "art-src/game/cutout/animals/cat/leg-upper-back-far.png",
+          "sha256": "5471d14eaf4acd1d583a62c4f60ec7b5d1790183edc18475fd36cd1dc3f0f714",
+          "parent": "body",
+          "size": [
+            389,
+            619
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            31,
+            50,
+            360,
+            570
+          ]
+        },
+        {
+          "part": "leg-lower-front-near",
+          "file": "art-src/game/cutout/animals/cat/leg-lower-front-near.png",
+          "sha256": "c944800adbc1cf2c844733fb2d34023ddc7c4a7ba34e6745ed7c1cd2d374b44e",
+          "parent": "leg-upper-front-near",
+          "size": [
+            310,
+            612
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            26,
+            49,
+            285,
+            562
+          ]
+        },
+        {
+          "part": "leg-lower-front-far",
+          "file": "art-src/game/cutout/animals/cat/leg-lower-front-far.png",
+          "sha256": "a4fc4dfb8a3ce89099455ffda9115e2989059d4a904e2f7c208ecc6fb2ba794a",
+          "parent": "leg-upper-front-far",
+          "size": [
+            299,
+            612
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            24,
+            50,
+            277,
+            562
+          ]
+        },
+        {
+          "part": "leg-lower-back-near",
+          "file": "art-src/game/cutout/animals/cat/leg-lower-back-near.png",
+          "sha256": "1ebe4b43c3bcec0faff184153b36b36502c5f19642827538f7cfa3e48c19c95b",
+          "parent": "leg-upper-back-near",
+          "size": [
+            368,
+            637
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            29,
+            53,
+            339,
+            585
+          ]
+        },
+        {
+          "part": "leg-lower-back-far",
+          "file": "art-src/game/cutout/animals/cat/leg-lower-back-far.png",
+          "sha256": "f741695de72c6aa06752eee8f7f155efdb6b2ca2b3a5c36a011036d489b9addb",
+          "parent": "leg-upper-back-far",
+          "size": [
+            366,
+            637
+          ],
+          "alpha_extrema": [
+            0,
+            255
+          ],
+          "alpha_bounds": [
+            30,
+            53,
+            338,
+            585
+          ]
+        }
+      ],
+      "status": "REUSE_EXISTING_CORRECTED_DELIVERY",
+      "review_ids": [
+        "cat"
+      ]
+    }
+  ],
+  "prop_requests": [
+    {
+      "id": "pencil",
+      "source": "art-src/game/cutout/_wip/r22/props/pencil.png",
+      "final_file": "art-src/game/cutout/props/pencil.png",
+      "sha256": "6510279216c995eec923b921f7ddc7bdf7eb0355bb0f78671a714c1226b6a33b",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        384,
+        282,
+        869,
+        971
+      ],
+      "status": "REUSE_EXISTING_SEPARATED_PROP",
+      "historically_corrected": false
+    },
+    {
+      "id": "book",
+      "source": "art-src/game/cutout/_wip/r23/props/book.r2.png",
+      "final_file": "art-src/game/cutout/props/book.png",
+      "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a",
+      "size": [
+        1254,
+        1254
+      ],
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "alpha_bounds": [
+        0,
+        17,
+        1220,
+        1234
+      ],
+      "status": "REUSE_EXISTING_SEPARATED_PROP",
+      "historically_corrected": true
+    }
+  ],
+  "review_receipt": "art-src/game/delivery-r23.json",
+  "review_evidence": [
+    "art-src/game/judge/codex-r23/sol-books-corrections.json",
+    "art-src/game/judge/codex-r23/sol-items-corrections.json",
+    "art-src/game/judge/codex-r23/sol-supplement.json",
+    "art-src/game/judge/codex-r23/sol.json",
+    "art-src/game/judge/codex-r23/terra-books-corrections.json",
+    "art-src/game/judge/codex-r23/terra-items-corrections.json",
+    "art-src/game/judge/codex-r23/terra-items.json",
+    "art-src/game/judge/codex-r23/terra-supplement.json",
+    "art-src/game/judge/codex-r23/terra.json"
+  ],
+  "already_delivered_do_not_remake": "frog, Pip hands, dog, bear: fbb51b05b and cutout/delivery-r20.json; historical acceptance preserved, no new Claude judgment."
+}

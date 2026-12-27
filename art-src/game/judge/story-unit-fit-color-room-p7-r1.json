@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-color-room-p7.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Draw Pip's foot as a smooth rounded bean-shaped foot with NO toes, like the reference Pip (remove the four toe segments); keep the navy shorts cuff, the pink leg and the single blue sneaker beside it.",
+    "note": "파란 운동화(원화 모양, 파란 끈·크림 밑창) 한 짝과 남색 반바지 아래 분홍 다리는 문장에 맞지만, 핍의 발에 발가락 네 개가 갈라져 그려져 기준 핍의 둥근 발과 다르다.",
+    "gills": null,
+    "shoes": null,
+    "foot": "toes",
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

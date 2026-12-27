@@ -1,0 +1,54 @@
+{
+  "input_sha256": "962efe46b1cea9bd66ca419c9cedb989ab59a7da0c530ebcc5eee0f328b96e63",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "verdict": "PASS",
+  "source": {
+    "path": "art-src/game/quality-r57/peers.png",
+    "sha256": "131aed779445aca10f3b97b96db7b28ec5ef1f04acc5d7e8cafe9e2a3892a291"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "items": [
+    {
+      "word": "compute",
+      "webp_sha256": "2c37f8aaeb7e0eed6d15e29a586bf852612bc0f65efdc389a49dea4a78d93ec1",
+      "baseline_sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e",
+      "verdict": "PASS",
+      "meaning": "PASS",
+      "r41": "PASS",
+      "restrictions": "PASS",
+      "reason": "위 두 접시의 빨강 세 개와 노랑 두 개가 아래 한 접시에 그대로 합쳐진다. 작은 크기에서도 다섯 공의 경계와 제시하는 앞발, 화살표가 구별된다. 나무 쟁반과 펠트 접시에 접촉 그림자가 있다."
+    },
+    {
+      "word": "like",
+      "webp_sha256": "e307e3e8fcc5a0e5e6eed1b6fad63e02c72898a4957e8ede026c12ff5558a9be",
+      "baseline_sha256": "37fec33a166cb3cef733752bd79bb654f9ce4dd28a6022fb65e7cf21152d36ff",
+      "verdict": "PASS",
+      "meaning": "PASS",
+      "r41": "PASS",
+      "restrictions": "PASS",
+      "reason": "같은 초콜릿을 두 손으로 품고 웃으며 두 장면 모두 붉은 하트가 남는다. 포장지와 초콜릿의 경계, 손의 접촉과 따뜻한 갈색 섬유가 선명해 물건에 대한 호감이 읽힌다."
+    },
+    {
+      "word": "see",
+      "webp_sha256": "7e71c5c2f1d5fa6b7c9ba3dbc6e80ca962bdac0562fc2ee48d3ca79659595a1a",
+      "baseline_sha256": "e40eee2cd589429d8685193f3a69e84c856d1a93fd3b08b03d8d5aec247ce26a",
+      "verdict": "PASS",
+      "meaning": "PASS",
+      "r41": "PASS",
+      "restrictions": "PASS",
+      "reason": "같은 엎드린 동물이 감은 눈을 뜨면 오른쪽에 사과가 드러난다. 자세를 유지해 의도적으로 탐색하는 look, 발화 say와 구별된다. 작은 크기에서도 눈과 사과가 식별되고 매트와 물체의 그림자가 자연스럽다."
+    }
+  ],
+  "checks": [
+    "기존 세 그림과 새 원본 시트, 최종 세 WebP를 직접 대조했다. 밝고 어두운 배경 위 110·145px에서 흰 사각 잔여·잘림·붙은 이웃 칸이 없다.",
+    "사람 얼굴과 글자·숫자·로고가 없다. 두 상태의 아래 방향 전환은 기존 제시 순서와 같다."
+  ],
+  "limitations": [
+    "원화와 납품 파일에 한정한다. 실제 페이지 합성은 별도이다."
+  ]
+}

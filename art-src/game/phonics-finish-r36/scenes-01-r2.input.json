@@ -1,0 +1,412 @@
+{
+  "round": 36,
+  "batch": "01-r2",
+  "scope": "Actual PNG and padded lossless WebP candidates; no app or full-book acceptance",
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "records": [
+    {
+      "word": "age",
+      "meaning": "나이",
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "생물이 살아온 나이",
+      "contrast": "키·크기만으로 나이를 단정하지 않음",
+      "minimum_art": "같은 동물의 아기→성체→노년 순서",
+      "references": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+          "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f",
+          "role": "edit_target"
+        }
+      ],
+      "prompt": "Edit the attached existing illustration, preserving the usable upper row rather than making new competing characters. Keep only the SAME three orange-and-white generic cats in the upper row: kitten, adult, and elderly cat with a cane, connected by the two left-to-right pictorial transition arrows. Preserve their existing fur pattern, eyes, whiskers, poses and color palette. Remove the ENTIRE lower comparison panel and all of its marks, including the double arrow, equality signs and red cross. Remove the surrounding panel frames and broad backdrop. Arrange just the upper three life stages as one centered horizontal age progression on a genuinely transparent square background. Keep all three cats, tails and cane entirely visible with at least ten percent empty transparent outer margin. Do not add any other comparison, panel, character, label or symbol. No writing, text, letters, digits, numerals, math operators, equality signs, crosses, logos, signatures, watermarks, human faces or human figures. The only marks allowed are the two simple pictorial transition arrows between the three age stages. Maintain flat rounded 2D vocabulary illustration style, no clay, papercraft, 3D or photo texture. This is ONE concept, age, not an atlas.",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+          "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+          "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "actual_uses": [
+        {
+          "course_id": "i3-l13-u1-day-1",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-2",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-2",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-3",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-3",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-3-activity-5",
+          "kind": "repeat",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-3",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-4",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-5",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-5",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "id": "i3-l13-u1-day-1-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[5].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-2-activity-2",
+          "role": "learning",
+          "kind": "rhyme-match",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "score",
+              "meaning": "점수",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-07.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "late",
+              "meaning": "늦은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-2-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[4].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-3-activity-3",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "case",
+              "meaning": "상자",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-3-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[3].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-4-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[2].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-5-activity-1",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[1].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-5-activity-2",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "score",
+              "meaning": "점수",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-07.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "hate",
+              "meaning": "싫어하다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

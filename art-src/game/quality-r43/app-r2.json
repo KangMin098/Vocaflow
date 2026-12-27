@@ -1,0 +1,127 @@
+{
+  "input": {
+    "path": "art-src/game/quality-r43/priority.json",
+    "sha256": "c8a98fefda3fb3a819c43802071db0f2af5b2283ab2a9d458833832dd8aaaba5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "84f59049a2d58aeff0fdbd90e86a5216c6a90c6ac648000e091565b7f315dcc2"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "83f9b22ef7ca43a5318ddda0a16ea0349fc6e783ad17834dd4c9ec3faa440182"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "2e4c273a2863403aed7632fb2352725e6446dd6daaaac46d7ab6fc6ce95ddc13"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r43.generated.json",
+      "sha256": "144b985b7b08d7abf124dcdcc1a75aba4829adfe64323217320314474c5fa732"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "af906342812ee5fde97ffdebf8b023544a55b521bf64981c71980a4a9e296497"
+    },
+    {
+      "path": "art-src/game/quality-r43/sol-art.json",
+      "sha256": "82a3666fd464e9bda5c8c7927eb238e329d2fdb7669e7faef510bdec2195419c"
+    },
+    {
+      "path": "art-src/game/quality-r43/terra-art.json",
+      "sha256": "40ac85bf539419220cb6e2d1c2211a9b53bbe57f892740c818a520753765ec27"
+    },
+    {
+      "path": "art-src/game/quality-r43/unit-audit.json",
+      "sha256": "d5c07c0f083f3e06b48013fc0c9cb5ac28a9a2b1fa6c6bbe93258ab10dc780a4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-material.css",
+      "sha256": "9f4dfdfd64d916c058d4e5c082847bfcf7884834e0c7fcd899d0ba2ee5b53578"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/r2/changes/1024-hike-1.jpg",
+      "sha256": "e6ab7bb6b8fcd359a76cbb82ef18169b5f29e7efa15b8af08a936df2ba8e7fb1"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-hike-retry.jpg",
+      "sha256": "3ef22ba4590fa27b534e39dfab1d965e73fbef6b484cfeb784ece6a0add4a898"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-hike-solved.jpg",
+      "sha256": "c9c05c72b4ae7a0fcd9ede4609c64f954ac4ba89ca4ecec7c34d2d89a6b95e33"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing-1.jpg",
+      "sha256": "4e38eb50a3e31eb7fbdf16ccc819461c0d953811cfe73b75485cb686a589c091"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing-retry.jpg",
+      "sha256": "bd88bc1703ec2bbfa128db8c68e91bb5e1161e54a011402fdc4464a10497bb0d"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing-solved.jpg",
+      "sha256": "f7fb92d01a1d4eb05da191bffb68a47c1d2756e60f9a0dcf9257069cb3ebaf20"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing2-1.jpg",
+      "sha256": "cd2c80082f69e0d2dc55548ca7ce5675dd44283791d55cda60d74cff0d3efa6e"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing2-retry.jpg",
+      "sha256": "72d5f54bab3c31e26054de01c75fe038721e00045264fe8389f83d0dd8a9846e"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1024-sing2-solved.jpg",
+      "sha256": "fac632041f1e8b1f89a2f199ddcf9cf8c3cb32bdf05608f2755d71c2149faf11"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-hike-1.jpg",
+      "sha256": "a4174a3a3ef4102ce209b5b1ba80b23810e4713c45b5a748d5698c790c66ffe7"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-hike-retry.jpg",
+      "sha256": "fccd93c7e266d14350f68ffed0135d0a84f15a2ca893ad5e168271ab24b02462"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-hike-solved.jpg",
+      "sha256": "ed31fdc76af1348bde6869542644818339b4fdf8516ea9a5cf8d52cda4ded2f7"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing-1.jpg",
+      "sha256": "473955e113d31a8897bdf40d85d8208dbe5c8172383afb1ecf433b640eb42a1c"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing-retry.jpg",
+      "sha256": "7b7103c03d7b43cc97afd27ccd0d012d48dcfe56033566e0b58813278d2972fa"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing-solved.jpg",
+      "sha256": "e46e3fd4f45ad38618497fe8594e0e3be633785548370a766ecf07b784d3a272"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing2-1.jpg",
+      "sha256": "17729271dc8da6b6537c23d4082c79540d62fc57914cbb63528d8c993bf42056"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing2-retry.jpg",
+      "sha256": "a9605bf06fde5bf1fe9cc26cfc19f48887ed6d56c9121967568400379e020685"
+    },
+    {
+      "path": "output/course-r43/r2/changes/1180-sing2-solved.jpg",
+      "sha256": "f6723fd30e2cb139c83c4232c41f42b419ccbcd9fdabf3a96f71bcd1dc71bf34"
+    },
+    {
+      "path": "output/course-r43/r2/changes/results.json",
+      "sha256": "6203be832ff6216ec9fd087bd5195f4df7c1898588dba6ec0f6d4c7c8e327bf1"
+    }
+  ],
+  "scope": "Real controllers local browser; no live audio, authentication, data writes, physical device or whole-app acceptance.",
+  "previous": {
+    "path": "art-src/game/quality-r43/app.json",
+    "sha256": "c2029498cbb530a909c9f0f36e907682bb1cd2947469e63174948e9a0856fb54"
+  }
+}

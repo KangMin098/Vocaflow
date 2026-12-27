@@ -6,6 +6,8 @@ import type { PlayIsland } from '@/app/kids/_data/bundles'
 import type { KidsUnit } from '../contracts'
 
 export interface PaperHomeProps {
+  /** Published island containing the current unit; absent/unknown retains Sound home. */
+  islandId?: string | null
   course: KidsCourse | null
   /** 지금 활동 번호(0..활동 수) */
   cursor: number

@@ -1,0 +1,56 @@
+{
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2 (exact variant not exposed)",
+    "at": "2026-12-26T08:36:06.290836+00:00",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/bear/rig.json": "6e76b2c1e81ba344981fd962048ec46242c3ec3c468020bff6bf38e15e7096cf",
+      "cutout/animals/bear/body.png": "73a8c62610670e091d1de0a2eee3b8904c0ea7db4066173d5ed51fcddf125aa6",
+      "cutout/animals/bear/head.png": "9bd32d8956a2e29a74e3c4694d416d7b53509c8d8ea2db5aed6a7acfe892f519",
+      "cutout/animals/bear/tail.png": "5c367bf13bf39f6f9632c71ad935e1c9d52293feabd9692f8f4e89ab6e63ef51",
+      "cutout/animals/bear/leg-upper-front-near.png": "5d190a42b97750c1f700d4ae3cafed617f805ffd55b21d1c766fa69cb21d7904",
+      "cutout/animals/bear/leg-upper-front-far.png": "8a25e5eb9e67f5b72d5ebc089add2cf7373028a80fb5b8a147f310c1357bdd5a",
+      "cutout/animals/bear/leg-upper-back-near.png": "b51b26eefd81a23a4ab7c8f9558d74ed8017e9dfc29d577424ae740a38183c59",
+      "cutout/animals/bear/leg-upper-back-far.png": "bc22bc0f91128d0425015b530bf0661e6123ad5b522ca39ca463f2b5c637d739",
+      "cutout/animals/bear/leg-lower-front-near.png": "04cbed3315c036c1039f777b71fdcdc3b9ededba034981c9599817fe132f24dd",
+      "cutout/animals/bear/leg-lower-front-far.png": "5357e05d35986bec74a42f8b25944e0bb5c9935932dd2d442ab6b0437ca7df29",
+      "cutout/animals/bear/leg-lower-back-near.png": "9b894ca492aeebde35e36610a0ef8b04e02261488b1a1d3d5eeda064676f229a",
+      "cutout/animals/bear/leg-lower-back-far.png": "22f37b44a3e2da3476796efe743bfbebfbd9945aac8bb4c745e2609002461b67"
+    },
+    "attachments_sha256": {
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\bear\\_assembled.png": "1d1d35e67af429333396fdf3ca8e35256267ded5a356acd7cdfa1f8935bfa2da",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\bear\\_pieces.png": "e054b1d5e9613d3fb1ceb69887f204196abe9e3e4847306279c30dc55c274c6d",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\bear.png": "5d782d557f119f86c81d3d7c6a6ed288abf75aafdf44ec204ea6ed20e998baa5",
+      "D:\\workspace\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    "mode": "independent ChatGPT/Codex session; CLI blocked by OS access denied"
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "둥근 귀, 갈색 몸통, 밝은 주둥이와 발바닥, 짧은 꼬리로 정본과 같은 곰으로 읽힌다. 분리된 조각 11개 모두 온전하며 다리와 꼬리에 원형 이음부가 있다. 완성본의 머리·다리·꼬리가 몸과 자연스럽게 겹친다. 귀·꼬리·발 가장자리 4배 확대에서도 눈에 띄는 색 번짐, 흰 테 또는 잘림이 없다.",
+  "seen": [
+    "cutout/animals/bear/_assembled.png",
+    "cutout/animals/bear/_pieces.png",
+    "W/words/bear.png",
+    "ref/ref-props.png",
+    "조립본 귀·꼬리·발 가장자리 4배 확대"
+  ]
+}

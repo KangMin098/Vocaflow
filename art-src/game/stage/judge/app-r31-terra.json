@@ -1,0 +1,166 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "로컬 실제 활동 컴포넌트 캡처의 섬 2·3 고르기와 책 표시만 검토. 문제 정답·선택지 생성이나 실제 터치 검증은 포함하지 않는다. 기존 i3-l11-u1 빈 그림 audit는 별개이며 이번 섬 3 캡처는 i3-l12-u4-day-1이다.",
+  "source_assets": [
+    {
+      "path": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.png",
+      "sha256": "ebfb7bbc47471809cd103114eda0c94244f963cdf6cdaeed61c4347dc7edeb44"
+    },
+    {
+      "path": "art-src/game/I3/stage/_wip/stage-stump-island3.r1.png",
+      "sha256": "e04ba95e4fff651efccf5722926b98c86f3ca75d1c5995a42885d41810dbc4ae"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-stump-island2.webp",
+      "sha256": "26c8c143b690df4e12b5b5b6fc9321ae888dc7f327efe785d610a4f3603c4303"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-stump-island3.webp",
+      "sha256": "59b8ef2a6e812baa858d3d46e6a0618d14acd1fe400eb39bda63ca9c71c247f7"
+    },
+    {
+      "path": "art-src/game/F/stage-book-island1.png",
+      "sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-book-island1.webp",
+      "sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc"
+    }
+  ],
+  "renderer_and_capture_files": [
+    {
+      "path": "apps/web/src/components/kids/KidsApp.tsx",
+      "working_sha256": "5525d06f4f956e34c68a0e7a0e81b34d8fe67a21e244298075b54c8434eed437",
+      "lf_normalized_sha256": "5525d06f4f956e34c68a0e7a0e81b34d8fe67a21e244298075b54c8434eed437"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperChoice.tsx",
+      "working_sha256": "1994fbe76f7b9ab4c7459348ec5a4bfe39833db02c0c7a589cd690673f11acc7",
+      "lf_normalized_sha256": "1700cdfa85d7e13042d17d768a99cc4fca019681148f35c8866deba5d8fed161"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperFrame.tsx",
+      "working_sha256": "451e3588a0696b106e85e3b22e0e5ca9fbaa4710d55f0e9c91f531eae736fbc3",
+      "lf_normalized_sha256": "451e3588a0696b106e85e3b22e0e5ca9fbaa4710d55f0e9c91f531eae736fbc3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "working_sha256": "b48e9318b16a3689591ad853686660e7c3b4cb819916a58cf541535048f07896",
+      "lf_normalized_sha256": "b48e9318b16a3689591ad853686660e7c3b4cb819916a58cf541535048f07896"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/assets.generated.ts",
+      "working_sha256": "3bc0a5bee6053f861c1c93fd38e44d79d46f4f9dd4ba71c666560231febcdb01",
+      "lf_normalized_sha256": "3bc0a5bee6053f861c1c93fd38e44d79d46f4f9dd4ba71c666560231febcdb01"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/screen-context.ts",
+      "working_sha256": "044e274c7ad9b4981e3b012ebd499bcd9da1aff629fa9c7257c348a73fe71ec9",
+      "lf_normalized_sha256": "044e274c7ad9b4981e3b012ebd499bcd9da1aff629fa9c7257c348a73fe71ec9"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/use-activity-stage.ts",
+      "working_sha256": "685360f27986878df48404f0984c7fabade1d76bf598b30113df274885c78afa",
+      "lf_normalized_sha256": "685360f27986878df48404f0984c7fabade1d76bf598b30113df274885c78afa"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-stage-batch-entry.tsx",
+      "working_sha256": "8c75d4a8c5d748dcb4f1a80354547210c9247667b2d1089f0ed7734d38c46251",
+      "lf_normalized_sha256": "8c75d4a8c5d748dcb4f1a80354547210c9247667b2d1089f0ed7734d38c46251"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-stage-batch.check.ts",
+      "working_sha256": "67a213501824dce873ee72fdc09b2decd5903de7c75bcc17253f9f9fc53e4e5a",
+      "lf_normalized_sha256": "67a213501824dce873ee72fdc09b2decd5903de7c75bcc17253f9f9fc53e4e5a"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "working_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_normalized_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids.css",
+      "working_sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a",
+      "lf_normalized_sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "working_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c",
+      "lf_normalized_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity.css",
+      "working_sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29",
+      "lf_normalized_sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-screens.css",
+      "working_sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda",
+      "lf_normalized_sha256": "cf468c94fc315655ff65be68424890a4d876a14ed6aaceb4ee7ca776d1b05cda"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-letter-island-choose-invite.png",
+      "sha256": "0548e4e415d79099f58521df6350e5a12495a2ec02880977ac0aff49e28e9284"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-letter-island-choose-body.png",
+      "sha256": "4fca20312d0c02822e3de34f8a5cd2ee91597345e7ae77fb4c1685d65d81eb08"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-phonics-island-choose-invite.png",
+      "sha256": "5d0993dd7297b7e6fac93781a6261343efa454d0e61dfd30432a7ee300c72674"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-phonics-island-choose-body.png",
+      "sha256": "79a2bfa0eb87a1c814a0de574071340564d25fc4eadb69d05127cc7ef2186369"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1024x768-reduced-letter-island-choose-body.png",
+      "sha256": "3a82c98157744adbcfcff51a3d98ab34f50f0691bc43a03d323540b8f2d2ec06"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1024x768-reduced-phonics-island-choose-body.png",
+      "sha256": "adce782f92a8df9c8a5be2e76fc86f596fbfe8249ecfe1349a3b31b34515d587"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1194x834-normal-letter-island-book-body.png",
+      "sha256": "72b5dbab5a0f703e681521d4cd64d10c16c3bcab3a22e64573145c7cc1cb9bf3"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1194x834-normal-phonics-island-book-body.png",
+      "sha256": "a31d0246af2ef873cbaef6d80aa40313942382adb5e6650188515f60c6475ed7"
+    }
+  ],
+  "checks": {
+    "letter_choose": {
+      "verdict": "PASS",
+      "findings": "1180 초대·본문과 1024 본문에서 종이 연필 배경과 세 선택지가 보인다. 눈사람, 샐러드, 물결 그림이 비지 않고 서로 구별되며 중앙 작업을 가리지 않는다."
+    },
+    "phonics_choose": {
+      "verdict": "PASS",
+      "findings": "1180 초대·본문과 1024 본문에서 폭포 배경과 세 선택지가 보인다. 파스타, 서 있는 수달, 물에서 수영하는 수달은 비지 않고 사물과 행동이 구별된다."
+    },
+    "book_letter": {
+      "verdict": "PASS",
+      "findings": "1194 본문에서 중앙 해 그림과 문장 I see the sun이 온전히 보이고 진행 띠도 읽힌다."
+    },
+    "book_phonics": {
+      "verdict": "PASS",
+      "findings": "1194 본문에서 중앙 해 그림과 문장이 온전히 보이고 중립 독서 공간이 사용된다."
+    },
+    "clipping": {
+      "verdict": "PASS",
+      "findings": "선택지와 책 본문은 화면에서 잘리지 않는다. 고르기 본문에서 첫 선택지가 핍 얼굴 일부를 가리지만 그림 선택이나 진행 정보는 가리지 않는다."
+    },
+    "touch": {
+      "verdict": "NOT_TESTED",
+      "findings": "정적 캡처로 실제 터치·채점 동작은 판정하지 않았다."
+    }
+  },
+  "verdict": "PASS"
+}

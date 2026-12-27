@@ -1,0 +1,924 @@
+{
+  "input_sha256": "3f88afea8ef1209a6b9658c45cfca03d51ace1d80bf7c8aa7030f64010ee578d",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "material_verdict": "HOLD",
+  "book_controls_verdict": "PASS",
+  "book_controls_findings": [
+    "1024와 1180 중간 쪽의 좌우 버튼에 서로 반대 방향 화살표가 보여 구분된다."
+  ],
+  "material_findings": [
+    "21개 활동의 띠는 보이지만 다수의 실제 학습 그림이 빈 화면으로 캡처돼 전체 화면 통합은 HOLD다.",
+    "빈칸의 원인은 이미지 캡처만으로 확정하지 않았다.",
+    "일부 1180 화면에서 띠와 위쪽 안내 영역이 겹친다."
+  ],
+  "books": [
+    {
+      "id": "unit-fit-sky-things",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-colors",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-numbers",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-animals",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-my-room",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-body-friends",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-my-family",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-breakfast",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-move-together",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-big-small",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-dress-up",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-warm-cold",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-feelings",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-hands-help",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-feet-go",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-first-picnic",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-night-day",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-together-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "마지막 가족 장면에 아기가 보이며 앞 장면과 가족 구성의 연속성이 회복됐다.",
+      "coverage": "final_direct"
+    },
+    {
+      "id": "unit-fit-color-room",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "마지막 가족 장면에 아기가 보이며 앞 장면과 가족 구성의 연속성이 회복됐다.",
+      "coverage": "final_direct"
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-island-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "이전 1024 직접 검토와 동일한 쪽 SHA를 확인해 기존 판정을 재사용했다.",
+      "coverage": "prior_sha_reuse"
+    }
+  ],
+  "screens": [
+    {
+      "id": "chant",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 학습 그림칸이 모두 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-chant-1.jpg",
+        "output/course-material/screens/1180-chant-1.jpg"
+      ]
+    },
+    {
+      "id": "final",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "문제 위 그림 영역이 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-final-1.jpg",
+        "output/course-material/screens/1180-final-1.jpg"
+      ]
+    },
+    {
+      "id": "initial",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "문제 위 그림 영역이 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-initial-1.jpg",
+        "output/course-material/screens/1180-initial-1.jpg"
+      ]
+    },
+    {
+      "id": "letter-tiles",
+      "trail": "PASS",
+      "whole_screen": "PASS",
+      "reason": "그림·글자 조각과 배경이 보이고 띠와 조작부가 겹치지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-letter-tiles-1.jpg",
+        "output/course-material/screens/1180-letter-tiles-1.jpg"
+      ]
+    },
+    {
+      "id": "listen",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 선택지 가운데 두 그림이 보이지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-listen-1.jpg",
+        "output/course-material/screens/1180-listen-1.jpg"
+      ]
+    },
+    {
+      "id": "listen-order",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 보기의 그림이 보이지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-listen-order-1.jpg",
+        "output/course-material/screens/1180-listen-order-1.jpg"
+      ]
+    },
+    {
+      "id": "missing-letter",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "문제 위 그림 영역이 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-missing-letter-1.jpg",
+        "output/course-material/screens/1180-missing-letter-1.jpg"
+      ]
+    },
+    {
+      "id": "odd-one-out",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "네 보기 그림이 모두 비고 1180에서 띠가 안내 영역과 겹친다.",
+      "captures": [
+        "output/course-material/screens/1024-odd-one-out-1.jpg",
+        "output/course-material/screens/1180-odd-one-out-1.jpg"
+      ]
+    },
+    {
+      "id": "picture-card",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 그림 카드의 내용이 보이지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-picture-card-1.jpg",
+        "output/course-material/screens/1180-picture-card-1.jpg"
+      ]
+    },
+    {
+      "id": "picture-match",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "네 보기 중 세 그림이 비고 1180에서 띠가 위 그림 영역과 겹친다.",
+      "captures": [
+        "output/course-material/screens/1024-picture-match-1.jpg",
+        "output/course-material/screens/1180-picture-match-1.jpg"
+      ]
+    },
+    {
+      "id": "read-match",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 보기의 그림이 모두 비어 단어와 연결할 수 없다.",
+      "captures": [
+        "output/course-material/screens/1024-read-match-1.jpg",
+        "output/course-material/screens/1180-read-match-1.jpg"
+      ]
+    },
+    {
+      "id": "read-pick",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 보기의 그림이 보이지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-read-pick-1.jpg",
+        "output/course-material/screens/1180-read-pick-1.jpg"
+      ]
+    },
+    {
+      "id": "repeat",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "가운데 낱말 그림이 보이지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-repeat-1.jpg",
+        "output/course-material/screens/1180-repeat-1.jpg"
+      ]
+    },
+    {
+      "id": "rhyme-match",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "가운데 그림과 세 보기 중 두 그림이 보이지 않는다.",
+      "captures": [
+        "output/course-material/screens/1024-rhyme-match-1.jpg",
+        "output/course-material/screens/1180-rhyme-match-1.jpg"
+      ]
+    },
+    {
+      "id": "sentence-blank",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "세 선택지의 그림이 같은 갈색 사각형으로 표시된다. 본문과 결합한 화면도 참조에 비해 평면 카드 중심이다.",
+      "captures": [
+        "output/course-material/screens/1024-sentence-blank-1.jpg",
+        "output/course-material/screens/1180-sentence-blank-1.jpg"
+      ]
+    },
+    {
+      "id": "sentence-picture",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "보기는 식별되나 단색 배경과 평면 카드·아이콘의 전체 마감은 R41 참조의 재료·빛·깊이 하한에 미달한다.",
+      "captures": [
+        "output/course-material/screens/1024-sentence-picture-1.jpg",
+        "output/course-material/screens/1180-sentence-picture-1.jpg"
+      ]
+    },
+    {
+      "id": "sound-compare",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "선택지는 보이나 단색 배경과 평면 카드 중심 화면은 R41 참조의 재료·빛·깊이 하한에 미달한다.",
+      "captures": [
+        "output/course-material/screens/1024-sound-compare-1.jpg",
+        "output/course-material/screens/1180-sound-compare-1.jpg"
+      ]
+    },
+    {
+      "id": "spell-pick",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "문제 위 그림 영역이 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-spell-pick-1.jpg",
+        "output/course-material/screens/1180-spell-pick-1.jpg"
+      ]
+    },
+    {
+      "id": "word-bingo",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "네 칸 중 세 그림이 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-word-bingo-1.jpg",
+        "output/course-material/screens/1180-word-bingo-1.jpg"
+      ]
+    },
+    {
+      "id": "word-change",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "문제 그림이 보이지 않고 단어가 세로로 쌓여 읽힌다.",
+      "captures": [
+        "output/course-material/screens/1024-word-change-1.jpg",
+        "output/course-material/screens/1180-word-change-1.jpg"
+      ]
+    },
+    {
+      "id": "word-sort",
+      "trail": "PASS",
+      "whole_screen": "HOLD",
+      "reason": "중앙 대상과 두 분류 영역의 시각 내용이 비어 있다.",
+      "captures": [
+        "output/course-material/screens/1024-word-sort-1.jpg",
+        "output/course-material/screens/1180-word-sort-1.jpg"
+      ]
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/course-material/story-final/1024-unit-fit-together-review.jpg",
+      "sha256": "bb5d0e59a2eb3097ca323e1a283eb93e871f42e15031f609f2185057bf797989"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-together-review.jpg",
+      "sha256": "0e0c732f47dabd917fc5c00cfb104f8fb91114451f32424a502148168194d22a"
+    },
+    {
+      "path": "output/course-material/story-final/1024-unit-fit-family-trip.jpg",
+      "sha256": "1ce671eafeefc02be28c49d97f88ddf55bcd1ed73126798b06cdef2f08b53406"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-family-trip.jpg",
+      "sha256": "638585b38e2da1fde52463a83b15e93a115ebd39a830274835f0a5c8bbca564f"
+    },
+    {
+      "path": "output/course-material/story-final/1024-unit-fit-sky-things-4.jpg",
+      "sha256": "5b7e49fe8f7cd736184780158b2932d7c9092101d89b4d7ff68690732e13166e"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-sky-things-4.jpg",
+      "sha256": "ce469367f5e4eb764834f19b0923753b2e2abe1bb6f6d7bb68ef192e04302230"
+    },
+    {
+      "path": "output/course-material/screens/1024-chant-1.jpg",
+      "sha256": "a945dc6c0c7d73291219f9e97672e9ddc297908d45e58839603ad2fc6dc4c29d"
+    },
+    {
+      "path": "output/course-material/screens/1180-chant-1.jpg",
+      "sha256": "724fd7ca4aecd2f462cc3fc53881d67089097f1432ed434b1df7f949cebddd55"
+    },
+    {
+      "path": "output/course-material/screens/1024-final-1.jpg",
+      "sha256": "e9045a96e6b34d68040fc10bbf2d25c1fa98d6abbed81003cd8ca8908b61c587"
+    },
+    {
+      "path": "output/course-material/screens/1180-final-1.jpg",
+      "sha256": "98f3315168735b20662074f569bf31fe15720103f3ee8936eca86a321e760868"
+    },
+    {
+      "path": "output/course-material/screens/1024-initial-1.jpg",
+      "sha256": "6c602f04c46470b0c1e5f28090fabbde6429bb7fc0c3fed6e49b8f1c042b7a59"
+    },
+    {
+      "path": "output/course-material/screens/1180-initial-1.jpg",
+      "sha256": "c82f99559cf790418aece968c08eece273b06c3b5b9a35352598e7e8e23c233b"
+    },
+    {
+      "path": "output/course-material/screens/1024-letter-tiles-1.jpg",
+      "sha256": "aa52f9b8dc5f10ec06bc57d4ff98d1b55d2f7789df96fb50dfe2323762680128"
+    },
+    {
+      "path": "output/course-material/screens/1180-letter-tiles-1.jpg",
+      "sha256": "8fa7d693e7275f5f347038c0330c09048f1f4ad74d669cc262c1955ee44b246c"
+    },
+    {
+      "path": "output/course-material/screens/1024-listen-1.jpg",
+      "sha256": "873b90a3c9a696725f01e78230b3a2057b5b1289fc0ff3a427588be0bc0b8455"
+    },
+    {
+      "path": "output/course-material/screens/1180-listen-1.jpg",
+      "sha256": "718e3f2b0a032a650dc26cce77ca8d90fdd639286bd900bc892ce4c6b873f3d1"
+    },
+    {
+      "path": "output/course-material/screens/1024-listen-order-1.jpg",
+      "sha256": "72e19999f2b632e8bca63d82c5dc9454ebfeaa5b6562e5ea381da2c568fc3baf"
+    },
+    {
+      "path": "output/course-material/screens/1180-listen-order-1.jpg",
+      "sha256": "e9d2de9cff25493ce4f0387fc41b50ce492af2fdbb262aa21efabe12d0817884"
+    },
+    {
+      "path": "output/course-material/screens/1024-missing-letter-1.jpg",
+      "sha256": "4b2d6b0f3a46fa7474a5db9eb97ae881283e919228132382dd1ad1e01925ef2e"
+    },
+    {
+      "path": "output/course-material/screens/1180-missing-letter-1.jpg",
+      "sha256": "27a5aa61b90897a397b4905f9529450f3f2bd8edaa47a9b84ad0336486b5d24a"
+    },
+    {
+      "path": "output/course-material/screens/1024-odd-one-out-1.jpg",
+      "sha256": "290c72d401142242a807bd8824e7d809bcc7e0db4b3c4c7daf2c429569225ab8"
+    },
+    {
+      "path": "output/course-material/screens/1180-odd-one-out-1.jpg",
+      "sha256": "f1cdf93e937661ccbb205db3a75c29891b3fee072c5263f82ef74adc9adf1da2"
+    },
+    {
+      "path": "output/course-material/screens/1024-picture-card-1.jpg",
+      "sha256": "fc65b54fc3f5453823ed0f4e47ac84e81b72405fdec3d4014376fa0866dd8030"
+    },
+    {
+      "path": "output/course-material/screens/1180-picture-card-1.jpg",
+      "sha256": "66afe14d7979cbd837a444817b7e18f797a2cdc81d95ba523b2c5f5f034dc250"
+    },
+    {
+      "path": "output/course-material/screens/1024-picture-match-1.jpg",
+      "sha256": "ca8947fd9b98f9c0236895f3734cc6e1f2106d5468b73eee2bff4a4d43248dd4"
+    },
+    {
+      "path": "output/course-material/screens/1180-picture-match-1.jpg",
+      "sha256": "91a5a0da5d16584e6027c2fb4eabc6788944ea725a972367e8dd6506328f99a8"
+    },
+    {
+      "path": "output/course-material/screens/1024-read-match-1.jpg",
+      "sha256": "374b84030db6738bf574990fc1a48cbc2831940a8b27643df75854a15aa30f6e"
+    },
+    {
+      "path": "output/course-material/screens/1180-read-match-1.jpg",
+      "sha256": "b6c80fa07c9b501cbbf9194f9af15ac22bd4f7cfe98dc788948c1c8554edc352"
+    },
+    {
+      "path": "output/course-material/screens/1024-read-pick-1.jpg",
+      "sha256": "a345c6176e03726169363d1ba4d8f33c7223ec6092521647dc65692c1a7d5063"
+    },
+    {
+      "path": "output/course-material/screens/1180-read-pick-1.jpg",
+      "sha256": "ef4637f35bb163fdc053ab8545c5a2a01eac9f14928a90de0aaedc3e383ff270"
+    },
+    {
+      "path": "output/course-material/screens/1024-repeat-1.jpg",
+      "sha256": "a158b5cf81ef4274e4bc7f24606565f830dd9171c3df04de11afbe7077bf5e4c"
+    },
+    {
+      "path": "output/course-material/screens/1180-repeat-1.jpg",
+      "sha256": "8e2ba457fa068e5557a8297b2d08b7185930a61e756b2c633b1e1a0297de4ab6"
+    },
+    {
+      "path": "output/course-material/screens/1024-rhyme-match-1.jpg",
+      "sha256": "ffd290905e5bb5f48d67417c4957e2a6ee345b529cbd5ffbec013e733c2374fa"
+    },
+    {
+      "path": "output/course-material/screens/1180-rhyme-match-1.jpg",
+      "sha256": "e7c8532aa12e265835359b41756792c7172015b35f626276840f53a8d571ed59"
+    },
+    {
+      "path": "output/course-material/screens/1024-sentence-blank-1.jpg",
+      "sha256": "52457f1288c2efdf228de23b3706830d30be089816817ec785f02d33b3977edd"
+    },
+    {
+      "path": "output/course-material/screens/1180-sentence-blank-1.jpg",
+      "sha256": "9db340d6bf695434bf20b901ff418fd4230623fc3169d2815353974a6841f30c"
+    },
+    {
+      "path": "output/course-material/screens/1024-sentence-picture-1.jpg",
+      "sha256": "192f42745382be659a5fd6b685f895c2179452b6eb514d8acd061a45d893130b"
+    },
+    {
+      "path": "output/course-material/screens/1180-sentence-picture-1.jpg",
+      "sha256": "dad11408ff2caddb08a8703f3efd1844b9342461165ad7f1645fed8b0000974e"
+    },
+    {
+      "path": "output/course-material/screens/1024-sound-compare-1.jpg",
+      "sha256": "5fcd5cf997e23973bb5ba2f47a7982cb3f3aa89d24e39fc813615849a0a4e4b9"
+    },
+    {
+      "path": "output/course-material/screens/1180-sound-compare-1.jpg",
+      "sha256": "cecb00fe9004572e63aee7d7248e4edb777bc545c2792a8115f95e8b27e6ccaf"
+    },
+    {
+      "path": "output/course-material/screens/1024-spell-pick-1.jpg",
+      "sha256": "daeef9ad20da3eea3cab995a8ae4c9d5d550a812e14298b9079b2f388cd7c1e0"
+    },
+    {
+      "path": "output/course-material/screens/1180-spell-pick-1.jpg",
+      "sha256": "3072d8136d1f65d929fbe66af48ddf3b8e643eed9253dd31a4a777c897f4e203"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-bingo-1.jpg",
+      "sha256": "d99099787ec3dc059895fe47617e3753da11077dbf9745eef4b128bf6b876329"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-bingo-1.jpg",
+      "sha256": "42538b1019cf9bf376ad84705f24c9dd80a2b26ffb4823974cc58394e1fec298"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-change-1.jpg",
+      "sha256": "9d4ff166ae9517e77a5ba4d54d62b706f003a42b070acae00137ff5234e5ab0c"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-change-1.jpg",
+      "sha256": "c42756d7b2d3f4c9d7d16a162de0248c0734da3f87e1c5d4da943af823cc0c69"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-sort-1.jpg",
+      "sha256": "f21e36035cdd9f09a786652fc720529d502cc03524aa058276b0ec901103515a"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-sort-1.jpg",
+      "sha256": "a7fba172fca415677b92ad63e72e4274d7c9c0e62b079396e076f1c01758cc72"
+    }
+  ],
+  "prior_review": {
+    "path": "art-src/game/quality-r42/terra-books.json",
+    "sha256": "f625b8f2b09bd9e6aba31d19e54d1c4347a90392f4cd1fb6dfd19a5d85d7caeb"
+  },
+  "question_reference": {
+    "path": "art-src/game/judge/codex-r23/input-initial.json",
+    "sha256": "376043f7ae6609c54608c66ac506b083c7119de3ca9b2fcc8eafd5eeff269393",
+    "findings": "16권의 선택지와 정답 그림 대조. 수정된 가족 두 권의 해당 보기에는 새 아기 합성 쪽이 포함되지 않는다."
+  },
+  "limitations": [
+    "기존 29권은 쪽 SHA가 동일하여 직전 직접 관찰을 재사용했고 수정된 두 권만 두 크기의 모아보기를 다시 보았다.",
+    "활동 화면은 각 활동의 제공된 첫 화면 42장에 한정한다.",
+    "음성, 실제 기기 터치, 실계정과 채점은 검증하지 않았다."
+  ]
+}

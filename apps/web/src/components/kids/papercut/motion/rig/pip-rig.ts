@@ -45,9 +45,13 @@ export type PipRig = {
 export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name: string, ax?: number, ay?: number) => Sprite, h: number): PipRig {
   const view = new PIXI.Container(), made = buildJoints(PIXI, data, sprite, PIP_AT.middle), joints = made.joint, rest = made.rest
   view.scale.set(h / data.height); view.addChild(made.root)
-  const head = data.parts.head.joint, mouths = {} as Record<Drawn, Sprite>, palms = {} as Record<Side, Sprite>
+  const head = data.parts.head.joint, mouths = {} as Record<Drawn, Sprite>, palms = {} as Record<Side, Container>
   for (const m of ['mouthSmile', 'mouthOpen', 'mouthChew'] as const) { const s = sprite(m), k = m === 'mouthOpen' ? 1.75 : 1.6; s.scale.set(s.scale.x * k); s.position.set(PIP_AT.mouth[0] - head[0], PIP_AT.mouth[1] - head[1] + (m === 'mouthOpen' ? 14 : 0)); s.zIndex = 1; joints.head.addChild(s); mouths[m] = s }
-  for (const side of ['l', 'r'] as const) { const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s }
+  for (const side of ['l', 'r'] as const) {
+    const hand = joints[`hand-${side}`]
+    if (hand) { palms[side] = hand; continue }
+    const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s
+  }
   const eyes = { open: joints['eyes-open'], closed: joints['eyes-closed'] }, mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
   const rig: PipRig = {
     view, joint: n => joints[n],
@@ -59,7 +63,10 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
       const s = data.parts[`arm-upper-${side}`].joint, e = data.parts[`arm-lower-${side}`].joint, q = PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
       const r = reachAngles(v(s), v(e), v(q), { x, y }, bend); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower
     },
-    openHand(side, on) { palms[side].visible = on },
+    openHand(side, on) {
+      if (data.parts[`hand-${side}`]) { palms[side].visible = true; palms[side].rotation = on ? (side === 'l' ? -0.1 : 0.1) : 0 }
+      else palms[side].visible = on
+    },
     front(n, on) { joints[n].zIndex = on ? 50 : rest[n].z },
     at(to, n, x, y) { const j = data.parts[n].joint; return to.toLocal({ x: x - j[0], y: y - j[1] }, joints[n]) },
   }

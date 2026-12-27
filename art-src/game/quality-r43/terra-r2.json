@@ -1,0 +1,24 @@
+{
+  "input_sha256": "cbad165000d607f0d3ec9f9b989b0e134a5aa8fe0f449d4794d84ad833ab4468",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "kick",
+      "png_sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "기존 공 오른쪽의 역방향 속도선이 사라지고 발과 공의 접촉 및 충격 표시로 차는 동작이 읽힌다. 종이 재료와 가장자리가 유지된다."
+    },
+    {
+      "word": "hang",
+      "png_sha256": "0e024b06d58be89a143c16b562c60a184d5c9bc3e64107eb80d4cde77d91e7b8",
+      "webp_sha256": "2b87ed84887c711e15fc5eeadb1a82ae9c89d8c5b9257e0d9a09006e68eb2d76",
+      "verdict": "PASS",
+      "reason": "옷을 든 뒤 고리에 걸린 전후가 구분된다. 평면 원본과 달리 종이 두께·방향광·그림자가 보이며 145px 밝고 어두운 배경에서도 식별된다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG·WebP 직접 확인 및 145px 밝고 어두운 배경 합성 확인. 앱 화면 판정 별도."
+}

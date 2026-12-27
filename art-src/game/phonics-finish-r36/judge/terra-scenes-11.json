@@ -1,0 +1,302 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "response_model": null,
+  "scope": "독립 원화와 변환 품질 검토. 앱과 책 전체 수용 아님. 145px 밝고 어두운 배경으로 직접 합성해 확인.",
+  "input_sha256": "026723e353cbdaa8bc33ec69ac35b81d8d6ab0b367490a36fd5771b030faae01",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "items": [
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+      "source_png_sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hard.webp",
+      "input_sha256": "d8c05c9ab3deec413733189e19e68b7d390476fc67c5d6129d6d22f235831a3a",
+      "verdict": "PASS",
+      "reason": "같은 두 발로 누른 스펀지는 움푹하고 돌은 변형되지 않으며 돌만 지목한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 두 발로 누른 스펀지는 움푹하고 돌은 변형되지 않으며 돌만 지목한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 간결한 평면 색면의 교육 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 접촉부가 읽히며 실제 합성에서 눈에 띄는 잘림은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은 배경과 어두운 배경에서 주체와 핵심 사물이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본과 512 WebP를 직접 확인했고 해시가 입력과 일치하며 WebP 알파 범위는 0–255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고나 알아볼 수 있는 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "power",
+      "meaning": "힘",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+      "source_png_sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/power.webp",
+      "input_sha256": "a799e937c1d8c7f7b09363b40b806a860f4a8452277d24b77025673c5497e82f",
+      "verdict": "HOLD",
+      "reason": "소가 왼쪽으로 수레를 끄는데 수레의 붉은 화살표는 오른쪽을 향해 실제 당기는 힘과 반대다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "소가 왼쪽으로 수레를 끄는데 수레의 붉은 화살표는 오른쪽을 향해 실제 당기는 힘과 반대다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 간결한 평면 색면의 교육 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "아래 패널의 수레 화살표가 소가 끄는 방향과 반대다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은 배경과 어두운 배경에서 주체와 핵심 사물이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본과 512 WebP를 직접 확인했고 해시가 입력과 일치하며 WebP 알파 범위는 0–255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고나 알아볼 수 있는 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+      "source_png_sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/know.webp",
+      "input_sha256": "58acf0beb6866de716ff66a1cf1b7583cf464c1a02072dfdb7979e2fef4d38e9",
+      "verdict": "HOLD",
+      "reason": "말풍선의 초콜릿을 보기에서 가리키는 장면은 보이지만 이미 알고 답한 것인지 우연한 선택인지, 질문과 사전 지식을 구분할 단서가 없다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "말풍선의 초콜릿을 보기에서 가리키는 장면은 보이지만 이미 알고 답한 것인지 우연한 선택인지, 질문과 사전 지식을 구분할 단서가 없다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 간결한 평면 색면의 교육 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 접촉부가 읽히며 실제 합성에서 눈에 띄는 잘림은 없다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "작은 크기에서도 말풍선의 초콜릿을 보기에서 가리키는 장면은 보이지만 이미 알고 답한 것인지 우연한 선택인지, 질문과 사전 지식을 구분할 단서가 없다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본과 512 WebP를 직접 확인했고 해시가 입력과 일치하며 WebP 알파 범위는 0–255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고나 알아볼 수 있는 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "rich",
+      "meaning": "부자인",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+      "source_png_sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/rich.webp",
+      "input_sha256": "01162be0fab87923acddfa415f7ee0d3ae8b19dafb59862b861e09cd4b72fb2c",
+      "verdict": "HOLD",
+      "reason": "많은 동전과 생필품은 보이나 아래 두 거래 장면이 사실상 같아 같은 가격 구매 후에도 자원이 남는 변화와 지속을 나타내지 못한다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "HOLD",
+          "evidence": "많은 동전과 생필품은 보이나 아래 두 거래 장면이 사실상 같아 같은 가격 구매 후에도 자원이 남는 변화와 지속을 나타내지 못한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 간결한 평면 색면의 교육 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 접촉부가 읽히며 실제 합성에서 눈에 띄는 잘림은 없다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "작은 크기에서도 많은 동전과 생필품은 보이나 아래 두 거래 장면이 사실상 같아 같은 가격 구매 후에도 자원이 남는 변화와 지속을 나타내지 못한다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본과 512 WebP를 직접 확인했고 해시가 입력과 일치하며 WebP 알파 범위는 0–255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고나 알아볼 수 있는 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "hurry",
+      "meaning": "서두르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+      "source_png_sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.webp",
+      "input_sha256": "1b1fa4894c930e8cafe58fa54e982994ef999bba299199a67c7265c624252849",
+      "verdict": "PASS",
+      "reason": "시계와 떠나는 차에 쫓겨 급하게 짐을 넣는 상황이 읽힌다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "시계와 떠나는 차에 쫓겨 급하게 짐을 넣는 상황이 읽힌다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 간결한 평면 색면의 교육 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 접촉부가 읽히며 실제 합성에서 눈에 띄는 잘림은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은 배경과 어두운 배경에서 주체와 핵심 사물이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본과 512 WebP를 직접 확인했고 해시가 입력과 일치하며 WebP 알파 범위는 0–255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고나 알아볼 수 있는 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    },
+    {
+      "word": "fine",
+      "meaning": "괜찮은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fine.png",
+      "source_png_sha256": "e530fb484797828409580d25c1b889f868ace3d0255bfd93985c33c752bfc8f5",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fine.webp",
+      "input_sha256": "6f683d40e78d8d8896c99eee5d96565854a45bc6edff3ba51067c27c399346ba",
+      "verdict": "PASS",
+      "reason": "넘어진 뒤 웃으며 괜찮다는 몸짓을 하는 같은 강아지의 전후가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "넘어진 뒤 웃으며 괜찮다는 몸짓을 하는 같은 강아지의 전후가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 간결한 평면 색면의 교육 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 접촉부가 읽히며 실제 합성에서 눈에 띄는 잘림은 없다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은 배경과 어두운 배경에서 주체와 핵심 사물이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원본과 512 WebP를 직접 확인했고 해시가 입력과 일치하며 WebP 알파 범위는 0–255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·문자·숫자·로고나 알아볼 수 있는 기존 캐릭터가 보이지 않는다."
+        }
+      }
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+      "sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.webp",
+      "sha256": "d8c05c9ab3deec413733189e19e68b7d390476fc67c5d6129d6d22f235831a3a"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/hard.png",
+      "sha256": "61c8fc3c57b32c21bd39a6c95451f44c9b4e1ad726baa234df618fd08fa7d927"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+      "sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.webp",
+      "sha256": "a799e937c1d8c7f7b09363b40b806a860f4a8452277d24b77025673c5497e82f"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+      "sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.webp",
+      "sha256": "58acf0beb6866de716ff66a1cf1b7583cf464c1a02072dfdb7979e2fef4d38e9"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/know.png",
+      "sha256": "8ddb298e661fcdcdc7315dff09b8bb378fca6365ad94284840bf5fa7b630fb5e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+      "sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.webp",
+      "sha256": "01162be0fab87923acddfa415f7ee0d3ae8b19dafb59862b861e09cd4b72fb2c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+      "sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.webp",
+      "sha256": "1b1fa4894c930e8cafe58fa54e982994ef999bba299199a67c7265c624252849"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fine.png",
+      "sha256": "e530fb484797828409580d25c1b889f868ace3d0255bfd93985c33c752bfc8f5"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fine.webp",
+      "sha256": "6f683d40e78d8d8896c99eee5d96565854a45bc6edff3ba51067c27c399346ba"
+    }
+  ]
+}

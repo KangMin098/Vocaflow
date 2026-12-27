@@ -1,0 +1,50 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "24039fd0810430117a991ebaa0d4f481abf29db2d235c67d43127215294d9bca"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-material-r57.generated.json",
+      "sha256": "40615fdabade9ebb781f4bd9ca3f0de2197dbf0086ebc2c8bc7d22b72d1167f2"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "0fb1b44a05e1cef8119efb79f141c0a02659448abadb460b02674b20a817ac0d"
+    },
+    {
+      "path": "output/course-r43/r2/duet-beat57/results.json",
+      "sha256": "664fbf14ed7b53393bd740547b09f69d38aac077eb39b6cc150aec81f783b35d"
+    }
+  ],
+  "images": [
+    {
+      "path": "output/course-r43/r2/duet-beat57/1024-beat-down.jpg",
+      "sha256": "85f92d00eac9791f9e15085cb7e6a16d1f4de9ee0fcc96ad194b11dc2bf63b0b"
+    },
+    {
+      "path": "output/course-r43/r2/duet-beat57/1024-beat-next.jpg",
+      "sha256": "14c22418607087a30d0284b40b4e29c1f3069af146eb8369ab27bb38d4b9fd5b"
+    },
+    {
+      "path": "output/course-r43/r2/duet-beat57/1024-phone-0-1.jpg",
+      "sha256": "d16756def5762fe8f7f55a8b3abc1cbe4dbe5997fb08b5859e923926801c69b3"
+    },
+    {
+      "path": "output/course-r43/r2/duet-beat57/1180-beat-down.jpg",
+      "sha256": "8ef250623b9b80db579d2c44608cc46c4b5821b49410874049b02e6a8530f7a8"
+    },
+    {
+      "path": "output/course-r43/r2/duet-beat57/1180-beat-next.jpg",
+      "sha256": "99ce3693e13acd8c56f888d8d25da3471edb11f4e7882ac9fd66954b00bb1005"
+    },
+    {
+      "path": "output/course-r43/r2/duet-beat57/1180-phone-0-1.jpg",
+      "sha256": "35c317089e11a5f371824e3e332bb4ada0b3c98d0184e5e530831475cbbc3e58"
+    }
+  ]
+}

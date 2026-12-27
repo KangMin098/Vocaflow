@@ -1,0 +1,283 @@
+{
+  "scope": "A in-memory preview. Actual press/release and marker or caption frame, no progress store.",
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/tests/e2e/play-island-one-r50.check.mts",
+      "sha256": "d8cb89509ba123fe257fd37ed367a9973171bdcded35207c28b8146b6f399fe9"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-games.css",
+      "sha256": "f2a8e52059f6dea7d25417ecb4faade4f079df1addbe4464370cda3071c34197"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/map-cloud-a.webp",
+      "sha256": "5413f67fb9d7f07ee266f22d7652e4400fbd7b4e7458765d22cced98c06bf800"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/map-cloud-b.webp",
+      "sha256": "37ce23c6c80b01019716dbdb66fd98ee03f351753beebb24d4620f65b43863b8"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/prop-flower.webp",
+      "sha256": "ba9871fd0d69c323996d21f421cbc3236dce190f05e9d649aef1c4adee68f5c9"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/prop-grass.webp",
+      "sha256": "12aa3e264fc830739fad00394ef492e7ec8ac54f5c801c06716bd9bb669d98c0"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r41/tile.webp",
+      "sha256": "048e5c95bbb54503eb06c8b5d46e92fe792dc2abfd24cd89437c4b96fffdf053"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/paper-grain.webp",
+      "sha256": "4ff5b86f2ac1acc95acd1b0a4c961381efacbbb66a73ed547c76e73e7df8a569"
+    },
+    {
+      "path": "../Vocaflow-play-world/scripts/play/bundle/dev-channel/letter-island-release.manifest.json",
+      "sha256": "5d39eacb9503dd96d4e13325a93234eca52e0fffa89e70a823ad9e28f561e815"
+    },
+    {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
+      "sha256": "a27a12fe11cd2d81fba0c269a800a4807ef7f1300e978b1857fbfd886fb53501"
+    },
+    {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/castle/GateBridge.tsx",
+      "sha256": "acc724cb8f28a6e83688619332ab29c495169e1a2f1f1f9503233cccd7e36f83"
+    },
+    {
+      "path": "../Vocaflow-play-world/apps/web/src/components/kids/papercut/motion/crane/CraneOrder.tsx",
+      "sha256": "ada02a078ef930e8d576d21603c045380f21ede254892375acabeb7d04648ab0"
+    },
+    {
+      "path": "art-src/game/quality-r53/gate.json",
+      "sha256": "4e37079536a78c11a231cdae8bd6760bafd793522d0b5e576ba557f57a3023ea"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/course-press.ts",
+      "sha256": "c10972a70f7e1009fb31efb16e7d9bb9dcc93640eb764a4936a0cf24489b5a18"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "3e5282f4cfec7558a1bcf97ed9257c34371cac28f05ed970d9a3a60a95617e3c"
+    },
+    {
+      "path": "output/island-one-r50/final/results.json",
+      "sha256": "3dfec7bda1491f1e868eee49c4b8ed390d27ac8ab9ba77b3b393c0620aa6081c"
+    }
+  ],
+  "screens": [
+    {
+      "preview": {
+        "path": "output/island-one-r50/final/all-0.jpg",
+        "sha256": "cb587d07b6b036d7a0292773aab61cad3d21bd2277a13131408f2365b9d5ae8f"
+      },
+      "images": [
+        {
+          "path": "output/island-one-r50/final/1024-crane-choose-press.jpg",
+          "sha256": "20dfb21d9fd02a3da18723ad343d7e07f7d3a21625bf0cddbdedca3eac6e5894"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-choose-reaction.jpg",
+          "sha256": "ce3eb617b2c8187bde73da1ea4991c0627637ef456e15e6f8f7d30e8639718ee"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-choose.jpg",
+          "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-hint-press.jpg",
+          "sha256": "e654a9eaf50702798768be076477187ed484b93644c0c8c56e5387bea6612599"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-hint-reaction.jpg",
+          "sha256": "6e0b18c0f30a5ad7728fdfc31cf8f752735e46d932e40e61abb75eb3da2b5fbf"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-hint.jpg",
+          "sha256": "57fb14f88c6811caf848e3115daa2bb2f247a5b1a487cbb903445f5b4965f01b"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-next.jpg",
+          "sha256": "560bd1e981a4eb07488d88c6f9789bee096a97652b65dcb8eb50bd4137babfec"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-retry-press.jpg",
+          "sha256": "20dfb21d9fd02a3da18723ad343d7e07f7d3a21625bf0cddbdedca3eac6e5894"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-retry-reaction.jpg",
+          "sha256": "ce3eb617b2c8187bde73da1ea4991c0627637ef456e15e6f8f7d30e8639718ee"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-retry.jpg",
+          "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-crane-start.jpg",
+          "sha256": "06727597e88d8fcbc1d9e5534f1c652bf4ee62b9d4cc58a492b5e0c97695255c"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-choose-press.jpg",
+          "sha256": "f6cf2f03386be4d0a6f42d7e4cf0ea4df09d6f713d46209f5d77dc10a626678d"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/island-one-r50/final/all-12.jpg",
+        "sha256": "b9cd5d44bdd4d8824671cf8a965c9f1e086f17a2b0a63de73c387af15a1e27c1"
+      },
+      "images": [
+        {
+          "path": "output/island-one-r50/final/1024-gate-choose-reaction.jpg",
+          "sha256": "e7615d75d5686e8bbfbbdabd44402ebacc2efb1a12f3bc51dc196ce90d105e9f"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-choose.jpg",
+          "sha256": "280d89afc4725b526ef007babef45dafdd574c1da34b276104ca41e88174f62d"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-hint-press.jpg",
+          "sha256": "94f739d19f7268404e63dc1e0b3344de58f2bb4081c4796f6e1fb83fb976b3b7"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-hint-reaction.jpg",
+          "sha256": "da7750f2860dcca549e996e5153562e9a89f2266d2dbda1d39dfca4a2941c058"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-hint.jpg",
+          "sha256": "5acd8d1fca7f703c9b87cab4bee44cf37cdfd21ebb1dd8498f803d1f56684678"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-next.jpg",
+          "sha256": "4dc4ce819a3908bbb7c8dd4ee9764671c84fa1c4e7fc0d19ee991dce48e4fe08"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-retry-press.jpg",
+          "sha256": "9e352f2ca28d1cc9aeb49f8b6ee066e4f4270bdc605384dfa7daf9034e52fdd6"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-retry-reaction.jpg",
+          "sha256": "053f4b64cf575d7508bba9a0f9981ada112cd179b0377a19c47ba6cd9e50c75f"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-retry.jpg",
+          "sha256": "eea77fb89ffaf7dd09250fb98089184c470fe6ad5527397f924b7013c66b3567"
+        },
+        {
+          "path": "output/island-one-r50/final/1024-gate-start.jpg",
+          "sha256": "847a310c9cb17b4684f1ca757171155ebc0eaff7e16962ab5fe258d1ecbf20c2"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-choose-press.jpg",
+          "sha256": "d829f0d0a8abfd62e70ab91a2162adb9942a08417bf3e9470955d3ceb12fd3ba"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-choose-reaction.jpg",
+          "sha256": "3120c81aabad0f4b4762662b7ece5609db93cbf1ec48fc59890070505a27fd71"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/island-one-r50/final/all-24.jpg",
+        "sha256": "8114d32a04e669fb96c6d1a0aa8001601fc314f9e4f501cab35a95501c636851"
+      },
+      "images": [
+        {
+          "path": "output/island-one-r50/final/1180-crane-choose.jpg",
+          "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-hint-press.jpg",
+          "sha256": "9c0cf7eb38978801ef2ef0a01f6ff1ae5d5d7cc781a5a0a365c167c14b4c8338"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-hint-reaction.jpg",
+          "sha256": "386c177b39f18a251860e002e42a98ea7f483e4ad7642e6a7c6c0c78e909d112"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-hint.jpg",
+          "sha256": "7969216206f26dcf6152784e2cc3ab17a9bbe5790d583729e545ec8d8e8d62fb"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-next.jpg",
+          "sha256": "99b136c30671985514b6b8d4ff263287fbcaf3ed74ce8a2bbcb41b59453d1118"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-retry-press.jpg",
+          "sha256": "d829f0d0a8abfd62e70ab91a2162adb9942a08417bf3e9470955d3ceb12fd3ba"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-retry-reaction.jpg",
+          "sha256": "3120c81aabad0f4b4762662b7ece5609db93cbf1ec48fc59890070505a27fd71"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-retry.jpg",
+          "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-crane-start.jpg",
+          "sha256": "043b9beacb1b36da9477bdda84f3cb6c620ae0739751028fc7c3c972db257956"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-choose-press.jpg",
+          "sha256": "2e88c92e8e82df9ccb59c22caf594d7348346be52f0f76f76548d029df8ec1cb"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-choose-reaction.jpg",
+          "sha256": "cdbfe5d6688b02c20908337eb8b5eb0573a9b32fae4a9208b1f8b14d360c2edd"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-choose.jpg",
+          "sha256": "76469d929558b671c020ad517859ee92990d771d3a735f4f6bb5248a9130775a"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/island-one-r50/final/all-36.jpg",
+        "sha256": "3c02116e27328e9a0c6fbe4265d5a02f0ab5e7a3a27abd460d6cb1af21cd7c4f"
+      },
+      "images": [
+        {
+          "path": "output/island-one-r50/final/1180-gate-hint-press.jpg",
+          "sha256": "b00e6872face8f20b0a3da1fd10a8133fbbe3a2d60710e1a17de2d9b4c0830ad"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-hint-reaction.jpg",
+          "sha256": "ee527fab0c335be12404cfe355c3b05781e8221782527cba69938f3733318606"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-hint.jpg",
+          "sha256": "e8b4672540d7db3b3dff4374987e5d01a72f86d46b44c4e5973883c2bc4366d7"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-next.jpg",
+          "sha256": "e5037365677d5ec78d152f3fd2fd7a1193347bf889cc287b92bd10d6efa4dc8b"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-retry-press.jpg",
+          "sha256": "eb117c8f15a05ac9178a60a68c11bdda29097325963a02c196fa52d50908d2cb"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-retry-reaction.jpg",
+          "sha256": "ef47ce7b8b0fe2b55a40798c91664f6db7b37c0faceac11f4074c567cdccb546"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-retry.jpg",
+          "sha256": "40bad9e59f272262a1538695fda89c6fe49263c72a06ff7badb507bbe6e0a9b9"
+        },
+        {
+          "path": "output/island-one-r50/final/1180-gate-start.jpg",
+          "sha256": "64dc0813a1474d1dbd4b0cece011a19050cd2072025a9383db82c0b2ca9f5da7"
+        }
+      ]
+    }
+  ]
+}

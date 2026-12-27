@@ -1,0 +1,38 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "8e160531103f5884b52546892c0f79c5b199b1483cbe1086b5ec0c49f5ecfdbd",
+  "scope": "수정 원화와 표시용 파일 및 140px 축소의 의미·금지요소 검토. 앱 또는 책 전체 수용이 아니다.",
+  "items": [
+    {
+      "word": "age",
+      "meaning": "나이",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "source_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "input_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "verdict": "PASS",
+      "reason": "아기·성체·지팡이를 짚은 노년 고양이가 동일한 무늬를 유지하며 두 화살표로 순서대로 이어져 나이의 흐름을 나타낸다. 140px에서도 세 단계가 구별되며 비교 패널, 등호와 X는 제거되었고 사람 얼굴·문자·숫자·상표는 보이지 않는다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+      "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

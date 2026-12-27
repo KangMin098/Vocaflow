@@ -14,6 +14,10 @@ import { AudioRecovery } from './AudioRecovery'
 import { track } from '@/lib/analytics/client'
 import { shuffleChoices } from '@/lib/play-content/choice-order'
 import './kids-motto.css'
+import './papercut/paper-phonics-stage.css'
+import { usePlayArt } from '@/lib/play-device/art-mode'
+import { useGameArt } from './papercut/game-art/switch'
+import { useReviewedLetterMaterial } from './papercut/game-art/use-reviewed-letter-material'
 
 export interface KidsQuizView { id: string; unitId: string; revision: string; questions: KidsUnitQuizQuestion[] }
 
@@ -68,6 +72,9 @@ function useQuizLifetime() {
 /** refreshAfterSubmit=false: 부모가 완료 화면을 직접 그리는 곳(관리자 미리보기)은 서버 새로고침이 필요 없다. */
 export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { quiz: KidsQuizView; onSubmit: (answers: Answers) => Promise<unknown>; refreshAfterSubmit?: boolean }) {
   const router = usePlayNav()
+  const art = usePlayArt()
+  const gameArt = useGameArt()
+  const material = useReviewedLetterMaterial(art === 'papercut' && gameArt && quiz.unitId.startsWith('i3-'))
   const active = useQuizLifetime()
   const { play, failed, retry } = useKidsAudio()
   const [begun, setBegun] = useState(false)
@@ -93,7 +100,7 @@ export function KidsUnitQuiz({ quiz, onSubmit, refreshAfterSubmit = true }: { qu
     try { await onSubmit(nextAnswers); if (active.current && refreshAfterSubmit) router.refresh() }
     catch { if (!active.current) return; setError(true); sending.current = false; setBusy(false) }
   }
-  return <main className="kids-world kids-course kids-unit-quiz" aria-label="유닛 소리 찾기">
+  return <main className="kids-world kids-course kids-unit-quiz" data-phonics-material={material.ready || undefined} onPointerDownCapture={material.lockIfNotReady} onKeyDownCapture={material.lockIfNotReady} aria-label="유닛 소리 찾기">
     <header className="kids-course-header"><Link className="kids-button" href={PLAY_APP_PATH} aria-label="섬으로 돌아가기"><Home size={34} /></Link><div className="kids-progress" aria-label={`5개 소리 중 ${index + 1}번째`}>{quiz.questions.map((item, at) => <span key={item.id} data-active={at === index} data-done={at < index} />)}</div><span /></header>
     <section className="kids-activity-stage"><div className="kids-choice-scene kids-activity-board">
       {!begun ? <button className="kids-button kids-start" aria-label="소리 찾기 시작" onClick={() => { if (started.current) return; started.current = true; setChoiceOrders(quiz.questions.map(item => shuffleChoices(item.choices, Math.random))); setBegun(true); void play(question.promptAudio); track({ name:'kids_action', props:{action:'start',activity:'listen'} }) }}><Play size={65} fill="currentColor" /></button> : <>

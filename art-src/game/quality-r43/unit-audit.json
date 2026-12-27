@@ -1,0 +1,2131 @@
+{
+  "factory": {
+    "path": "output/course-r43/current-factory.json",
+    "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+  },
+  "units": [
+    {
+      "id": "i3-l11-u4-day-1",
+      "visualRefs": 21,
+      "blocked": [
+        "bring",
+        "hang",
+        "morning",
+        "strong",
+        "wrong"
+      ],
+      "locations": [
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-1-activity-5",
+          "field": "$.words[1]",
+          "kind": "chant"
+        },
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-1-activity-1",
+          "field": "$.words[2]",
+          "kind": "picture-card"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-1-activity-2",
+          "field": "$.choices[1]",
+          "kind": "listen"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[5].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-1-activity-5",
+          "field": "$.words[0]",
+          "kind": "chant"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "morning",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-1-activity-1",
+          "field": "$.words[1]",
+          "kind": "picture-card"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-1-activity-2",
+          "field": "$.choices[2]",
+          "kind": "listen"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-1-activity-1",
+          "field": "$.words[0]",
+          "kind": "picture-card"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-1-activity-2",
+          "field": "$.choices[0]",
+          "kind": "listen"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-1-activity-5",
+          "field": "$.words[2]",
+          "kind": "chant"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[5].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-1-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u4-day-2",
+      "visualRefs": 22,
+      "blocked": [
+        "bring",
+        "hang",
+        "morning",
+        "strong",
+        "wrong"
+      ],
+      "locations": [
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-2-activity-2",
+          "field": "$.choices[2]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-2-activity-4",
+          "field": "$.target",
+          "kind": "missing-letter"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "morning",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-2-activity-3",
+          "field": "$.choices[0]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[5].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-2-activity-3",
+          "field": "$.choices[3]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[5].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-2-activity-2",
+          "field": "$.target",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-2-activity-3",
+          "field": "$.choices[1]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-2-activity-2",
+          "field": "$.choices[0]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-2-activity-2",
+          "field": "$.choices[1]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-2-activity-3",
+          "field": "$.choices[2]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-2-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-2-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u4-day-3",
+      "visualRefs": 25,
+      "blocked": [
+        "bring",
+        "hang",
+        "morning",
+        "strong",
+        "wrong"
+      ],
+      "locations": [
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.sequence[0]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.choices[1]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[5].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-3-activity-3",
+          "field": "$.choices[2]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.sequence[1]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.choices[2]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[5].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.sequence[2]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.choices[3]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "morning",
+          "activity_id": "i3-l11-u4-day-3-activity-4",
+          "field": "$.choices[0]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "morning",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "short",
+          "activity_id": "i3-l11-u4-day-3-activity-3",
+          "field": "$.choices[0]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-3-activity-1",
+          "field": "$.target",
+          "kind": "word-change"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-3-activity-2",
+          "field": "$.target",
+          "kind": "letter-tiles"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-3-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-3-activity-3",
+          "field": "$.choices[1]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-3-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u4-day-4",
+      "visualRefs": 20,
+      "blocked": [
+        "bring",
+        "hang",
+        "morning",
+        "strong",
+        "wrong"
+      ],
+      "locations": [
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-4-activity-1",
+          "field": "$.words[0]",
+          "kind": "read-match"
+        },
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-4-activity-4",
+          "field": "$.choices[2]",
+          "kind": "listen-order"
+        },
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[5].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-4-activity-2",
+          "field": "$.target",
+          "kind": "spell-pick"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-4-activity-1",
+          "field": "$.words[2]",
+          "kind": "read-match"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-4-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-4-activity-4",
+          "field": "$.choices[1]",
+          "kind": "listen-order"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[5].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "morning",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-4-activity-4",
+          "field": "$.choices[0]",
+          "kind": "listen-order"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-4-activity-1",
+          "field": "$.words[1]",
+          "kind": "read-match"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-4-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u4-day-5",
+      "visualRefs": 32,
+      "blocked": [
+        "bring",
+        "hang",
+        "morning",
+        "strong",
+        "wrong"
+      ],
+      "locations": [
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.sequence[0]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "bath",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.choices[1]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "bring",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[5].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-5-activity-3",
+          "field": "$.words[3]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-5-activity-4",
+          "field": "$.choices[2]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.sequence[1]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "child",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.choices[2]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u4-day-5-activity-3",
+          "field": "$.words[2]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "clothes",
+          "activity_id": "i3-l11-u4-day-5-activity-2",
+          "field": "$.choices[2]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "hang",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "long",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "morning",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u4-day-5-activity-3",
+          "field": "$.words[0]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u4-day-5-activity-3",
+          "field": "$.groups[1].example",
+          "kind": "word-sort"
+        },
+        {
+          "word": "short",
+          "activity_id": "i3-l11-u4-day-5-activity-3",
+          "field": "$.words[1]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[5].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-5-activity-2",
+          "field": "$.choices[1]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-5-activity-4",
+          "field": "$.choices[1]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "strong",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.choices[0]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-5-activity-2",
+          "field": "$.choices[0]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-5-activity-3",
+          "field": "$.groups[0].example",
+          "kind": "word-sort"
+        },
+        {
+          "word": "wish",
+          "activity_id": "i3-l11-u4-day-5-activity-4",
+          "field": "$.choices[0]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-5-activity-1",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-5-activity-4",
+          "field": "$.target",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.sequence[2]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "wrong",
+          "activity_id": "i3-l11-u4-day-5-activity-6",
+          "field": "$.choices[3]",
+          "kind": "picture-match"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-1",
+      "visualRefs": 20,
+      "blocked": [
+        "kick"
+      ],
+      "locations": [
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-1-activity-2",
+          "field": "$.choices[2]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-1-activity-1",
+          "field": "$.choices[0]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-1-activity-3",
+          "field": "$.choices[1]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "shop",
+          "activity_id": "i3-l11-u6-day-1-activity-3",
+          "field": "$.choices[0]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-1-activity-1",
+          "field": "$.choices[2]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-1-activity-3",
+          "field": "$.choices[3]",
+          "kind": "odd-one-out"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-1-activity-1",
+          "field": "$.choices[1]",
+          "kind": "read-pick"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-1-activity-2",
+          "field": "$.target",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-1-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-1-activity-2",
+          "field": "$.choices[1]",
+          "kind": "rhyme-match"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-1-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-2",
+      "visualRefs": 23,
+      "blocked": [
+        "kick"
+      ],
+      "locations": [
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-2-activity-1",
+          "field": "$.words[1]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-2-activity-3",
+          "field": "$.words[1]",
+          "kind": "read-match"
+        },
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-2-activity-1",
+          "field": "$.groups[0].example",
+          "kind": "word-sort"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-2-activity-5",
+          "field": "$.words[2]",
+          "kind": "chant"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-2-activity-1",
+          "field": "$.groups[1].example",
+          "kind": "word-sort"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-2-activity-1",
+          "field": "$.words[0]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-2-activity-5",
+          "field": "$.words[0]",
+          "kind": "chant"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "show",
+          "activity_id": "i3-l11-u6-day-2-activity-1",
+          "field": "$.words[2]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-2-activity-2",
+          "field": "$.target",
+          "kind": "letter-tiles"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-2-activity-3",
+          "field": "$.words[2]",
+          "kind": "read-match"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-2-activity-5",
+          "field": "$.words[1]",
+          "kind": "chant"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-2-activity-1",
+          "field": "$.words[3]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-2-activity-3",
+          "field": "$.words[0]",
+          "kind": "read-match"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-2-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-3",
+      "visualRefs": 20,
+      "blocked": [
+        "kick"
+      ],
+      "locations": [
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.sequence[2]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.choices[0]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.choices[1]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-3-activity-2",
+          "field": "$.target",
+          "kind": "missing-letter"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.sequence[0]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.choices[2]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-3-activity-1",
+          "field": "$.target",
+          "kind": "spell-pick"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.sequence[1]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-3-activity-3",
+          "field": "$.choices[3]",
+          "kind": "word-bingo"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-3-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-3-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-4",
+      "visualRefs": 15,
+      "blocked": [
+        "kick"
+      ],
+      "locations": [
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-4-activity-4",
+          "field": "$.choices[1]",
+          "kind": "listen-order"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-4-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-4-activity-4",
+          "field": "$.choices[2]",
+          "kind": "listen-order"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "show",
+          "activity_id": "i3-l11-u6-day-4-activity-4",
+          "field": "$.choices[0]",
+          "kind": "listen-order"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-4-activity-2",
+          "field": "$.target",
+          "kind": "word-change"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-4-activity-6",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-5",
+      "visualRefs": 28,
+      "blocked": [
+        "kick"
+      ],
+      "locations": [
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[2].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "catch",
+          "activity_id": "i3-l11-u6-day-5-activity-3",
+          "field": "$.words[0]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[2].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "chocolate",
+          "activity_id": "i3-l11-u6-day-5-activity-3",
+          "field": "$.groups[1].example",
+          "kind": "word-sort"
+        },
+        {
+          "word": "grandfather",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[3].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[0].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "kick",
+          "activity_id": "i3-l11-u6-day-5-activity-4",
+          "field": "$.target",
+          "kind": "spell-pick"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[1].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "push",
+          "activity_id": "i3-l11-u6-day-5-activity-3",
+          "field": "$.groups[0].example",
+          "kind": "word-sort"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[4].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-5-activity-2",
+          "field": "$.words[1]",
+          "kind": "read-match"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-5-activity-3",
+          "field": "$.words[3]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-5-activity-5",
+          "field": "$.target",
+          "kind": "repeat"
+        },
+        {
+          "word": "sandwich",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.choices[2]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "ship",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.sequence[2]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "ship",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.choices[1]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "shop",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.sequence[1]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "shop",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.choices[0]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "show",
+          "activity_id": "i3-l11-u6-day-5-activity-3",
+          "field": "$.words[1]",
+          "kind": "word-sort"
+        },
+        {
+          "word": "show",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.sequence[0]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "show",
+          "activity_id": "i3-l11-u6-day-5-activity-6",
+          "field": "$.choices[3]",
+          "kind": "picture-match"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[4].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "sing",
+          "activity_id": "i3-l11-u6-day-5-activity-2",
+          "field": "$.words[0]",
+          "kind": "read-match"
+        },
+        {
+          "word": "think",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[3].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[0].words[0]",
+          "kind": "book"
+        },
+        {
+          "word": "track",
+          "activity_id": "i3-l11-u6-day-5-activity-2",
+          "field": "$.words[2]",
+          "kind": "read-match"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-5-activity-1",
+          "field": "$.pages[1].words[1]",
+          "kind": "book"
+        },
+        {
+          "word": "wash",
+          "activity_id": "i3-l11-u6-day-5-activity-3",
+          "field": "$.words[2]",
+          "kind": "word-sort"
+        }
+      ]
+    }
+  ],
+  "quizzes": [
+    {
+      "id": "i3-l11-u4-quiz",
+      "choices": [
+        [
+          {
+            "word": "hang",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 2,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": true
+          },
+          {
+            "word": "long",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 3,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "bath",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ],
+        [
+          {
+            "word": "bath",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "strong",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 1,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": true
+          },
+          {
+            "word": "child",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 2,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ],
+        [
+          {
+            "word": "child",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 2,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "wrong",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 3,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": true
+          },
+          {
+            "word": "morning",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 3,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": true
+          }
+        ],
+        [
+          {
+            "word": "sandwich",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "clothes",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 1,
+              "y": 3,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "wish",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 3,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ],
+        [
+          {
+            "word": "short",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 0,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "long",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 3,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "sing",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 3,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ]
+      ]
+    },
+    {
+      "id": "i3-l11-u6-quiz",
+      "choices": [
+        [
+          {
+            "word": "sing",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 3,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "sandwich",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "think",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-02.webp",
+              "x": 0,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ],
+        [
+          {
+            "word": "track",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 2,
+              "y": 3,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "sandwich",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "kick",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 3,
+              "y": 3,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": true
+          }
+        ],
+        [
+          {
+            "word": "show",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 3,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "wash",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 1,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "shop",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 0,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ],
+        [
+          {
+            "word": "ship",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 1,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "push",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 0,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "grandfather",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-02.webp",
+              "x": 3,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ],
+        [
+          {
+            "word": "sandwich",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-03.webp",
+              "x": 0,
+              "y": 1,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "wash",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 1,
+              "y": 0,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          },
+          {
+            "word": "chocolate",
+            "picture": {
+              "src": "/kids/media/phonics-island/words-01.webp",
+              "x": 3,
+              "y": 2,
+              "columns": 4,
+              "rows": 4
+            },
+            "blocked": false
+          }
+        ]
+      ]
+    }
+  ],
+  "name": {
+    "meaning": "이름",
+    "decision": "HOLD",
+    "reason": "No verified repeated spoken proper name and same responding character. Do not use a printed label or arbitrary badge."
+  },
+  "gallery": [
+    {
+      "key": "borrow",
+      "activity": "i3-l14-u3-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-borrow-1.jpg",
+          "sha256": "80861d7151dc8876a5308fcd5050b5f24900cb552dc01051a0c7036ae8aead33"
+        },
+        {
+          "path": "output/course-r43/priority/1180-borrow-1.jpg",
+          "sha256": "89897f03aa5ca86e8c4d58c38c857f92bc96ef80284fb102d91f4421fe38e3c9"
+        },
+        {
+          "path": "output/course-r43/priority/1194-borrow-1.jpg",
+          "sha256": "747b52a77ec4ff8e8a7d3ef9d49257114ad97d8de9385fabd1a5ffa9fc9396a2"
+        }
+      ]
+    },
+    {
+      "key": "compute",
+      "activity": "i3-l13-u4-day-1-activity-5",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-compute-1.jpg",
+          "sha256": "dd826131fdec1751e0de5d5b3d531d80ca160a17e1317e0c35e2da56197a7879"
+        },
+        {
+          "path": "output/course-r43/priority/1180-compute-1.jpg",
+          "sha256": "4bf6bba2499f877e2119aafbb5535873019f7642c2df0be7b0efe350878e2cac"
+        },
+        {
+          "path": "output/course-r43/priority/1194-compute-1.jpg",
+          "sha256": "50f2734e19b134a14c7779f6e51076ac4c6b9feba1e48fa50163752179e03c23"
+        }
+      ]
+    },
+    {
+      "key": "fail",
+      "activity": "i3-l14-u1-day-3-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-fail-1.jpg",
+          "sha256": "d0293ce549e7fec653a1bb3cc9953a460238aadb1ece8e769ef344404b75b9c0"
+        },
+        {
+          "path": "output/course-r43/priority/1180-fail-1.jpg",
+          "sha256": "a989a14b74cc67b397b5b056d50b5411891214ee2b387376e7ae15c376ece48a"
+        },
+        {
+          "path": "output/course-r43/priority/1194-fail-1.jpg",
+          "sha256": "c0d857474eeafe63a23cc94e87dbf389e9f2da09915981e91b083958b7932524"
+        }
+      ]
+    },
+    {
+      "key": "hope",
+      "activity": "i3-l13-u3-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hope-1.jpg",
+          "sha256": "dab7c3c2fe05f8d84331ef74a4097720527b3ba0e4c20ad3292b8fbb2f1db878"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hope-1.jpg",
+          "sha256": "6db418ac52426af463846ef0ae76a550ae1e0b60e7cd15d7c2b1b64c3e7ad6da"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hope-1.jpg",
+          "sha256": "6ec21dedd3aa43b25d69ab6b7796f27e8a5567846f596cf4b9756a542d355485"
+        }
+      ]
+    },
+    {
+      "key": "like",
+      "activity": "i3-l13-u2-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-like-1.jpg",
+          "sha256": "f7451e629596dc9a3883720a5aec118f54af2b1d80a338addd793435dca972a0"
+        },
+        {
+          "path": "output/course-r43/priority/1180-like-1.jpg",
+          "sha256": "e923d35a23fa2a344d56af569d7286a4fb9d10f12d3d64f98713583b3c17d863"
+        },
+        {
+          "path": "output/course-r43/priority/1194-like-1.jpg",
+          "sha256": "b18305d5cad9bc0038c5a9af11e9e9c16be7ab9a3ff002cf21b6861408a62010"
+        }
+      ]
+    },
+    {
+      "key": "print",
+      "activity": "i3-l12-u3-day-2-activity-3",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-print-1.jpg",
+          "sha256": "acfcc1cbd29dae267a20aa13e009f1b73c38f289dfdad2f0ff56152313d3ce2a"
+        },
+        {
+          "path": "output/course-r43/priority/1180-print-1.jpg",
+          "sha256": "146478921d6990706b89f50a0f6c9f517ab48d1b390cbcbf3c84c8ea102c579f"
+        },
+        {
+          "path": "output/course-r43/priority/1194-print-1.jpg",
+          "sha256": "b75f1e6dfb88e5e632ab5ef0a18cd5db4fc3e5c10ca14411ed9046af1d14715d"
+        }
+      ]
+    },
+    {
+      "key": "sale",
+      "activity": "i3-l13-u5-day-1-activity-5",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-sale-1.jpg",
+          "sha256": "b81c0ee39d0bad6d8bd0ecafeca04fbbeaa845ea85ad9613edf87fed97040149"
+        },
+        {
+          "path": "output/course-r43/priority/1180-sale-1.jpg",
+          "sha256": "5de25de113efddf1026c9c6096a540e751c6f8f1fa427c15eba6849aa7b65ecd"
+        },
+        {
+          "path": "output/course-r43/priority/1194-sale-1.jpg",
+          "sha256": "ab4f409df9217911dabae51f52387fb3dc54dba422abf24dbe4dfe97833ab3bc"
+        }
+      ]
+    },
+    {
+      "key": "history",
+      "activity": "i3-l15-u5-day-2-activity-2",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-history-1.jpg",
+          "sha256": "57cb105e7bc151e68142755dd4ccc47575dbb943929ce739fcc92fabe805b5a7"
+        },
+        {
+          "path": "output/course-r43/priority/1180-history-1.jpg",
+          "sha256": "5510450c26e8056ff08ab91c30bce4a4bcae518b952474b19d19112a0984f77d"
+        },
+        {
+          "path": "output/course-r43/priority/1194-history-1.jpg",
+          "sha256": "2677a70505eb107f59698071a497bb9af8bd8ec746be4ca5ac28a7a5e128f753"
+        }
+      ]
+    },
+    {
+      "key": "old",
+      "activity": "i3-l14-u3-day-1-activity-5",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-old-1.jpg",
+          "sha256": "66119f6d5e486b52e37a2e4837bab558b78b8bc0e1bbaaed90f359d7d5e2eeca"
+        },
+        {
+          "path": "output/course-r43/priority/1180-old-1.jpg",
+          "sha256": "6cef0a958333f4e11fe7192aaa691783e0afef9616027aa4937183c921c1d628"
+        },
+        {
+          "path": "output/course-r43/priority/1194-old-1.jpg",
+          "sha256": "64c72c2ef4e75fe9d22a9ba352fff59958bb5a6e7ccf2986d55475802277e8d6"
+        }
+      ]
+    },
+    {
+      "key": "hold",
+      "activity": "i3-l14-u3-day-3-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hold-1.jpg",
+          "sha256": "caa3a1846a4895f9dba97ba744e9fdbbdba66dafc7c5f6424e0f1fc812711d25"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hold-1.jpg",
+          "sha256": "b892457d03fa285afa03c6140f2b252376cc35733a9107716b791f041c4fc1a7"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hold-1.jpg",
+          "sha256": "7f20e296f364d08139e52a956ecf2cbf40e08ef2a9531907ec52133f58979da3"
+        }
+      ]
+    },
+    {
+      "key": "see",
+      "activity": "i3-l14-u6-day-4-activity-2",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-see-1.jpg",
+          "sha256": "101128b2c91dabcc5d729da14d6d567955c0b814f8bc72fa728e5a8e61d96e44"
+        },
+        {
+          "path": "output/course-r43/priority/1180-see-1.jpg",
+          "sha256": "62e6b0fdc6fcc98721c8134e822a1c8fff6bd08f3cc9542a977b5ae9b3d52b6e"
+        },
+        {
+          "path": "output/course-r43/priority/1194-see-1.jpg",
+          "sha256": "0fbd811b0128be59bb6d4d1ca287f608149aeda329a32498fe9ef971f15ec6aa"
+        }
+      ]
+    },
+    {
+      "key": "free",
+      "activity": "i3-l14-u2-day-3-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-free-1.jpg",
+          "sha256": "6914d7ffd348c6cbf8ddb59b23d20a0e7c1647a4611b3ff252cb5d72c43e0a28"
+        },
+        {
+          "path": "output/course-r43/priority/1180-free-1.jpg",
+          "sha256": "297aeb7f4292c1eb52821d4bcbebc0eb0b39562932694dbf86079fdb505c3472"
+        },
+        {
+          "path": "output/course-r43/priority/1194-free-1.jpg",
+          "sha256": "cc155edb9dbfadc71f258e1e48b037102032df624520db3e7c8c679804f6d97a"
+        }
+      ]
+    },
+    {
+      "key": "look",
+      "activity": "i3-l14-u4-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-look-1.jpg",
+          "sha256": "308dc18785d0ea7514f1a7c0a1a87f5274cbfc49ae46a46e3f4878c05a0b04ff"
+        },
+        {
+          "path": "output/course-r43/priority/1180-look-1.jpg",
+          "sha256": "7ac88e1b0e9e2b19eb2134b1f0344b3aabc96aa937ca65f911cda5b61f66dd78"
+        },
+        {
+          "path": "output/course-r43/priority/1194-look-1.jpg",
+          "sha256": "14722d9b99674c46b2d5eb969701d27ea0e394dd380c72bed80476d814900d20"
+        }
+      ]
+    },
+    {
+      "key": "hard",
+      "activity": "i3-l15-u1-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hard-1.jpg",
+          "sha256": "bc9a9a7ba62bf6850cd00d7ca87be1756267dc6b7a9a625895f285e682e3ccbe"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hard-1.jpg",
+          "sha256": "a7c344561345734c242fddefd5f166a2dae9a3cc9622a28c2b5882bebd7670a5"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hard-1.jpg",
+          "sha256": "13677831e0fd1089530d343f839578c757b17d9ba14db69de652aa71d879ac42"
+        }
+      ]
+    },
+    {
+      "key": "hurry",
+      "activity": "i3-l15-u3-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-hurry-1.jpg",
+          "sha256": "dfd7d7efc4cebfc45f708dd04292a0cc35909d56c8077ea06cad50b3c5fa0a41"
+        },
+        {
+          "path": "output/course-r43/priority/1180-hurry-1.jpg",
+          "sha256": "da4cf6b5e98fc8f9697a7daa6221d1ed172db0812322027d7842bd757eccbb4b"
+        },
+        {
+          "path": "output/course-r43/priority/1194-hurry-1.jpg",
+          "sha256": "fe8dbce599d0a7ddbd620f3c910ab3acb26e4c791e9ad96f52f67256208baac2"
+        }
+      ]
+    },
+    {
+      "key": "power",
+      "activity": "i3-l14-u5-day-1-activity-1",
+      "captures": [
+        {
+          "path": "output/course-r43/priority/1024-power-1.jpg",
+          "sha256": "1e7e967bb5bbb4209f4bc0180108aab0c69ffd04665c6d16a2462a944ccc78f3"
+        },
+        {
+          "path": "output/course-r43/priority/1180-power-1.jpg",
+          "sha256": "321bc96ced9039607fda7148b8f5cfb9e175a777192a77e2f38a4ed61fa9b025"
+        },
+        {
+          "path": "output/course-r43/priority/1194-power-1.jpg",
+          "sha256": "93fea049f53594737c28af7141b1e5ddd90609d23bf6b2acf6027cbd3ecc279f"
+        }
+      ]
+    }
+  ]
+}

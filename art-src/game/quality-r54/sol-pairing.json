@@ -1,0 +1,160 @@
+{
+  "input_sha256": "41dd18bfc60590452dea9c59ac5706cfab05fdb8f4d850c20664773d0a3214e9",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "phone/telephone listening set and tomato sentence choices, retry, solved. Preserve distinct audio and answer IDs.",
+  "verdict": "HOLD",
+  "display_verdict": "PASS",
+  "meaning_verdict": "PASS",
+  "artwork_connection": "PASS",
+  "screen_verdict": "HOLD",
+  "r41_verdict": "HOLD",
+  "items": [
+    {
+      "activity": "i3-l13-u3-day-1-activity-5",
+      "word": "phone/telephone",
+      "display_verdict": "PASS",
+      "mixed_finish_verdict": "PASS",
+      "screen_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/duet/1024-phone-0-1.jpg",
+          "sha256": "e6b2f8e057f585e8dc031461c8fd553b98bc0d213c81524d637a87b609e33127"
+        },
+        {
+          "path": "output/course-r43/r2/duet/1180-phone-0-1.jpg",
+          "sha256": "3e802bf0d56be7529913e477bb87e8f652052df17ce5bc12a2e5d00fd0f5a306"
+        }
+      ],
+      "reason": "가운데와 오른쪽의 전화기가 같은 청록 화면, 청색 소매, 엄지를 비롯한 손의 두께와 그림자로 보인다. 세 카드의 스피커가 분리되어 있다. 듣기용 같은 뜻 그림이며 양쪽 버튼에는 서로 다른 단어를 유지한다."
+    },
+    {
+      "activity": "i3-l14-u3-day-4-activity-3",
+      "word": "tomato",
+      "display_verdict": "PASS",
+      "feedback_verdict": "PASS",
+      "mixed_finish_verdict": "HOLD",
+      "screen_verdict": "HOLD",
+      "captures": [
+        {
+          "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "1b3cfb5a0713deb216010451a3a943a29010970a280abfd2526530463c163ca5"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "84f76da27ff0e5218730f704c8832e5572cf416277118d54348c94620b42b7ca"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "08fca573c2225b1a9fe3f2127a0b74d494c6c7b09ef36d973dffda834536716e"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "6757c6aeacd9fc5be3168099e0b795d4074d8f35b1c135ce5165708b9ee354ce"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "0e24ed0311dda8f925f377e48276b60079d52ee1f4e892615eff5a22ad0f1969"
+        },
+        {
+          "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "7191a0f57d3e5ace4e5a4a147a4024426b12e7fbfa2e3dbd5e05e520fc71d456"
+        }
+      ],
+      "reason": "문장과 스피커가 또렷하다. 세 보기 중 빨간 과육과 초록 꼭지를 구분할 수 있으며 오답 뒤 왼쪽만 흐려진다. 정답 뒤에는 토마토 옆 초록 체크와 다음 발자국이 보인다. 두 폭의 세 상태 모두 과육 하단이 카드의 크림색 안쪽 면을 넘어 녹색 하단 테두리를 덮는다. 나머지 두 그림은 아래 여백이 있고 표면이 평평해, 질감과 크기가 큰 토마토 하나가 유독 튀어 보인다."
+    }
+  ],
+  "checks": [
+    "양 폭에서 낱말 듣기 카드의 개별 음성 아이콘, 문장·낭독 단추, 정답 표시와 다음 동작이 학습 내용을 가리지 않는다.",
+    "같은 한국어 뜻의 두 낱말은 chantPicture가 그림만 공유하고 visit은 각 단어 객체로 호출한다. 문장 보기는 해당 활동·원래 경로·대체 문구를 대조해 렌더링 경로만 바꾼다.",
+    "원목·종이 받침과 배경의 명암은 안정적이다. 보기 간 마감과 카드 안 여백에 대한 판정은 항목별로 기록했다."
+  ],
+  "issues": [
+    "tomato 문장 화면 1024·1180의 초기·재시도·정답에서 그림 아랫부분이 카드 테두리와 겹친다."
+  ],
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "sources": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r54.generated.json",
+      "sha256": "bce8a440cdbed1d7ce293f0de0a6c7ce440ad2a5c2d65f13dbc5b980cf7a2cdb"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "4beda03bb4d62b8d3f19142e342d6f7062b8e41591d7abeaf5d2b0407d0c96a2"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "bd2129530b9100525897fbed203269215d0ebc9ce235fe19575aa1ee3ea653c0"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ExpandedActivity.tsx",
+      "sha256": "2ec953d887820a2c94f509a3c84fe528366f61fd8d633f46b4e5db162c0d054d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/sentence-picture-sources.json",
+      "sha256": "fc10635b868aeb08fd79794fe50116c90f3733acc9d5ef3caebe1edf2ee13cdb"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/phone.webp",
+      "sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/tomato.webp",
+      "sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a"
+    },
+    {
+      "path": "output/course-r43/r2/duet/results.json",
+      "sha256": "dc4718785e902838a3bdc7d738ccb0a08d69420371a514f2ab39732a1aae5c20"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/results.json",
+      "sha256": "fef9b62a21419db19124a8f3bd4e338f2dbe744b0d8d6fcf39765320febf6307"
+    }
+  ],
+  "source_note": "첫 검토의 모든 소스 SHA가 일치했다. 저장 시 검사기 파일이 후속 작업으로 바뀌어 이 판정은 제출 당시 8건만 대상으로 한다.",
+  "previews": [
+    {
+      "path": "output/course-r43/r2/final-pairing-0.jpg",
+      "sha256": "d6943710a35abdb5c137f86272d8a8e3c945c9f6df8677a767ee75fe0d5270a4"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/r2/duet/1024-phone-0-1.jpg",
+      "sha256": "e6b2f8e057f585e8dc031461c8fd553b98bc0d213c81524d637a87b609e33127"
+    },
+    {
+      "path": "output/course-r43/r2/duet/1180-phone-0-1.jpg",
+      "sha256": "3e802bf0d56be7529913e477bb87e8f652052df17ce5bc12a2e5d00fd0f5a306"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "1b3cfb5a0713deb216010451a3a943a29010970a280abfd2526530463c163ca5"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "84f76da27ff0e5218730f704c8832e5572cf416277118d54348c94620b42b7ca"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "08fca573c2225b1a9fe3f2127a0b74d494c6c7b09ef36d973dffda834536716e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "6757c6aeacd9fc5be3168099e0b795d4074d8f35b1c135ce5165708b9ee354ce"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "0e24ed0311dda8f925f377e48276b60079d52ee1f4e892615eff5a22ad0f1969"
+    },
+    {
+      "path": "output/course-r43/r2/tomato/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "7191a0f57d3e5ace4e5a4a147a4024426b12e7fbfa2e3dbd5e05e520fc71d456"
+    }
+  ],
+  "limitations": [
+    "화면 8장과 연결·검사 기록에 한정한다. 음성의 실제 재생 차이, 실기기, 저장된 채점 및 다른 수업은 미검증."
+  ]
+}

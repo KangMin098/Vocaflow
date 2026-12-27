@@ -5,11 +5,18 @@ import { describe, expect, it } from 'vitest'
 import { bookPageCovers, parseCell, spriteCell } from '../PaperComplete'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import { WORD_ART } from '../game-art/word-art.generated'
+import reviewed from '@/lib/play-content/reviewed-story-art.generated.json'
 
 const flat = (src: string) => `flat:${src}`
 const table = { cat: '/w/cat.webp', hat: '/w/hat.webp' }
 
 describe('bookPageCovers', () => {
+  it('uses accepted story pages on home and completion covers only for unchanged text', () => {
+    const [id, pages] = Object.entries(reviewed)[0]
+    const image = `/own-stories/${id}/immutable.webp`
+    expect(bookPageCovers([{ image, line: { text: pages[0].text } }], flat)).toEqual([flat(pages[0].src)])
+    expect(bookPageCovers([{ image, line: { text: 'Changed.' } }], flat)).toEqual([flat(image)])
+  })
   it('그림 쪽은 그 그림 · 무대 쪽은 낱말 그림 · 없는 낱말은 건너뛴다', () => {
     expect(bookPageCovers([
       { image: '/stage.webp', wordArt: true, words: [{ word: 'Cat' }, { word: 'zzz' }] },

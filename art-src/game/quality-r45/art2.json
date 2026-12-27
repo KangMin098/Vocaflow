@@ -1,0 +1,562 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "items": [
+    {
+      "word": "soft",
+      "meanings": [
+        "부드러운"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/quality-r45/soft.png",
+        "sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4"
+      },
+      "prompt": "Edit the first picture to show soft. Remove the stone completely. Show the complete blue otter from the second picture sitting behind one enormous puffy yellow cushion. One paw presses deeply into the soft pillow, USE A VERY DEEP INDENTATION with puffed-up sides, other paw and cheek nestle gently against it. Contented eyes closed, plush textile seams. Emphasize squishability over sleep. No bed, no blanket, no detached limbs, no extra objects. Isolated transparent square image, all shapes fully inside canvas including soft shadows. Premium dimensional layered paper, fine tactile textures with beautifully sculpted edges, warm side light and contact shadows. Composition legible at 145px. No text, letters, digits, logos or human faces.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r45/soft-full.png",
+        "sha256": "5fad8f21fad2700cd38a616eeab747a518e77a19b94dcaa9897ffc7b4fa2af7c"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r45/soft-full.webp",
+        "sha256": "a050634375fe58192f27c7496f8383d43ef6621404fadc8d8e852635035c1df6"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l12-u5-day-1",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-2",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-2",
+          "kind": "letter-tiles",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.sequence[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-4",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-5",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-5",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[3]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l13-u2-day-4",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "soft"
+        }
+      ]
+    },
+    {
+      "word": "thank",
+      "meanings": [
+        "고마워하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/quality-r43/bring.png",
+        "sha256": "4331757e1ada520a1918997a8edeebfffce7df1941537d78ab076ae8ea8dcafd"
+      },
+      "prompt": "Adapt the same two characters and top / bottom sequence. Teach gratitude. Top: friendly brown bear on right holds open a big yellow umbrella to shelter the little blue otter on left from rain. Both stand on small grass patch. Bottom: SAME bear still holding umbrella over both. Otter facing bear now bows deeply in thanks with both paws joined at chest and eyes closed, one red heart floating just above its head. Bear smiles back. No gift boxes. Keep the two equal scenes clear, large with generous transparent separation. No arrows. Isolated transparent square image, all shapes fully inside canvas including soft shadows. Premium dimensional layered paper, fine tactile textures with beautifully sculpted edges, warm side light and contact shadows. Composition legible at 145px. No text, letters, digits, logos or human faces.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r45/thank-full.png",
+        "sha256": "d3d77411e3c6c644db8815c117322ba52369116dfce723ab5cfb66bf67c81066"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r45/thank-full.webp",
+        "sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l12-u1-day-1",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-1",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-2",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-2-activity-3",
+          "kind": "odd-one-out",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-2",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-3",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-3-activity-2",
+          "kind": "letter-tiles",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-3",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-3-activity-5",
+          "kind": "repeat",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-3",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-4",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.sequence[1]",
+          "visual": true,
+          "word": "thank"
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "thank"
+        }
+      ]
+    },
+    {
+      "word": "story",
+      "meanings": [
+        "이야기"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/quality-r43/morning.png",
+        "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+      },
+      "prompt": "Teach storytelling: A beautifully crafted open picture book with exceptionally clear raised pop-up illustrations, fanned cream paper pages and teal binding, no words or marks. Above and attached to this open book show three large simple consecutive illustrated scenes from left to right with SAME little blue otter as reference: otter happily holds a bright red balloon by string; balloon is stuck up in leafy tree, otter reaches up sadly; small gold bird returns balloon by string to smiling otter. Make balloon large and vivid in all three scenes, gestures and emotions clear. No boxes, no arrows. Isolated transparent square image, all shapes fully inside canvas including soft shadows. Premium dimensional layered paper, fine tactile textures with beautifully sculpted edges, warm side light and contact shadows. Composition legible at 145px. No text, letters, digits, logos or human faces.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r45/story-full.png",
+        "sha256": "ae8bac06be9f9cbafab96652364ac21cca015b377ec1d413a65b3bc0d4c50cf2"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r45/story-full.webp",
+        "sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l12-u4-day-1",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "course_id": "i3-l12-u4-day-2",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "course_id": "i3-l12-u4-day-3",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-3-activity-2",
+          "kind": "letter-tiles",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "course_id": "i3-l12-u4-day-3",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "course_id": "i3-l12-u4-day-3",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "course_id": "i3-l12-u4-day-4",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "course_id": "i3-l12-u4-day-5",
+          "unit_id": "i3-l12-u4",
+          "activity_id": "i3-l12-u4-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "quiz_id": "i3-l12-u4-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[0].choices[0]",
+          "visual": true,
+          "word": "story"
+        },
+        {
+          "quiz_id": "i3-l12-u4-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[4].choices[1]",
+          "visual": true,
+          "word": "story"
+        }
+      ]
+    },
+    {
+      "word": "time",
+      "meanings": [
+        "시간"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/quality-r43/morning.png",
+        "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+      },
+      "prompt": "Show passage of time using three large vertically stacked panoramic scenes with identical composition and SAME single small apple tree at center on a low grass hill. At dawn soft pink sky, low sun left, long shadow to right, bird in nest. At midday bright blue sky high sun centered, short shadow beneath tree, bird flying above. At dusk deep violet night, crescent moon on right, sleepy bird in nest, fireflies. Bold simple triptych. No clocks or arrows. Reference only for tactile paper materials and light, no other characters. Isolated transparent square image, all shapes fully inside canvas including soft shadows. Premium dimensional layered paper, fine tactile textures with beautifully sculpted edges, warm side light and contact shadows. Composition legible at 145px. No text, letters, digits, logos or human faces.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r45/time-full.png",
+        "sha256": "9214a9ceeff94f0740104e6066b82257f3def3c2432567bbbf96b5e60ce32813"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r45/time-full.webp",
+        "sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l13-u2-day-1",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-2",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-3",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-3-activity-2",
+          "kind": "letter-tiles",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-3",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-3",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-3",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-4",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u2-day-5",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u4-day-3",
+          "unit_id": "i3-l13-u4",
+          "activity_id": "i3-l13-u4-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "course_id": "i3-l13-u6-day-1",
+          "unit_id": "i3-l13-u6",
+          "activity_id": "i3-l13-u6-day-1-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "quiz_id": "i3-l13-u2-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[3].choices[2]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "quiz_id": "i3-l13-u4-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[3].choices[2]",
+          "visual": true,
+          "word": "time"
+        },
+        {
+          "quiz_id": "i3-l13-u6-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[2].choices[0]",
+          "visual": true,
+          "word": "time"
+        }
+      ]
+    }
+  ]
+}

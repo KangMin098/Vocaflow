@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-look-listen-p3": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "모모의 갈색 종이 다리 하나가 무릎부터 발가락 있는 발까지 가운데에 크게 서 있고 위로 초록 옷자락이 보여 원화 모모와 이어진다. 신발·다른 대상·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

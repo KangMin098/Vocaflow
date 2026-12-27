@@ -1,0 +1,154 @@
+{
+  "input_sha256": "42ef2c4bf0e36a5d78d34c25ec15e90beed89de1783f1deedbef1d516f21384b",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "verdict": "PASS",
+  "r41_visual": "PASS",
+  "grounding_verdict": "PASS",
+  "occlusion_verdict": "PASS",
+  "reaction_verdict": "PASS",
+  "scope": "성문 1024×768 및 1180×820 각 16상태, placed-0·1·2 여섯 장은 기준 크기로 다시 대조했다.",
+  "findings": [
+    "두 폭에서 풀밭과 맞닿은 목재 발판에 상판 두께·세로 결·못·발밑 타원 그림자가 있다. 1180 placed-1은 캐릭터 두 발이 상판 위에 놓이며 왼쪽에 꼬리 여백이 있다. 1024 placed-1은 이미 위쪽 민트 받침에 착지해 왼쪽 발판 전체가 보인다. 둘 다 발판 옆 갈색 상자와 다리 진행 상태를 구별할 수 있다.",
+    "누름은 대상 한 칸의 테두리와 밝기로 보인다. 첫 두 재시도 화살표, 힌트 뒤 체크, 다음 문제에서 빨강·파랑 상자로의 교체를 확인했다. placed-2에서는 두 자세가 각각 원 안에 보이고 마지막은 다리 완성·창 점등·문 개방 상태로 바뀐다. 하루가 다시 시작되는 화면에 이전 체크나 상자가 남지 않는다.",
+    "바위와 흙의 단면, 잔디와 물결의 겹, 성문과 상자의 그림자 방향이 일관된다. 선택 대상·결과·안내 캐릭터에 판독을 막는 겹침이나 잘림이 없다."
+  ],
+  "limitations": [
+    "정지 캡처 사이의 점프 궤적과 실제 기기 터치·음성은 미확인이다."
+  ],
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "captures": [
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-choose-press.jpg",
+      "sha256": "5f920e50ae94cde2f70b2f464ffc4bced4005781e7b8885d1aaf5efe4a0783a9"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-choose-reaction.jpg",
+      "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-choose.jpg",
+      "sha256": "bc707d32aaa5ed0e4cbc3a7275b1a58c3506c3c7eb6d73e14ebc5a7eae011f6b"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-end.jpg",
+      "sha256": "dcd92ec09237e3638a369b92da2dccb7ca147c9e63caf40bcd9c0ef590754a9d"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-hint-press.jpg",
+      "sha256": "e08e56611dcd13826606ae68f193e2426aa134567b249abac12a1efbb7524196"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-hint-reaction.jpg",
+      "sha256": "5b10aafbb3616b08b773086d285f4295e7a093d6e61f4535743387f100d2ec3d"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-hint.jpg",
+      "sha256": "efc2f98ef7aec5d64175b51d4cf22d77eb5a1a0581969582ae5d88f8815c28c8"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-next.jpg",
+      "sha256": "9569b48adc589b5032b8e7cc16fbb03b0e70179a60cc159d11fc6cedf94c1ddd"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-placed-0.jpg",
+      "sha256": "ee4b59368387cb738cd1468d93a9501490e54bf99cfd18ca30cb4f01ba27cc5c"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-placed-1.jpg",
+      "sha256": "52efc30236522aca06480d88efdf7a15e56cf22b8232e33c8f87ea0337fd7c1c"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-placed-2.jpg",
+      "sha256": "f55b2da19312f899121d78ab9bb794565db7e6cd9ac2f1f57a6224108f5cac85"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-retry-press.jpg",
+      "sha256": "699446fc5d2c5c9b4cd64ecf34eee477b15da1531cbbf231f1c5ff96856c1d5d"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-retry-reaction.jpg",
+      "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-retry.jpg",
+      "sha256": "9a80fcc3c332b146aef6c2ffe51c075759f12e41c5ea1fc64975a22aa1512360"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-return.jpg",
+      "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1024-gate-start.jpg",
+      "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-choose-press.jpg",
+      "sha256": "e393d13158309f20de83c87795ca8a3e71b090890fe548d7e24b717d86a6a941"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-choose-reaction.jpg",
+      "sha256": "6199fe30da7672a775bab54a74d27f5d9ca4d95bd5242dd1a2e386751dda6af2"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-choose.jpg",
+      "sha256": "dede212e8c3903acb5ef21964520e9ca5f9c79537e94f46af5507e8d05eaa398"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-end.jpg",
+      "sha256": "bda18f0131b49e987a84d5e2a38992a8ced580d6d6ed45182d852d640f619067"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-hint-press.jpg",
+      "sha256": "36fe2207d61110b94307e9ca405eb6f1220299994d865d6de7a5ee80a99ae363"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-hint-reaction.jpg",
+      "sha256": "663f6641c778cdc3f1d59b7efee61633ae571b62ac3fd6f6e7bfa48e27f2016d"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-hint.jpg",
+      "sha256": "311ddb9363c6c492e373cbcaa76aaffe4b4e41d2fa19f265cbaaf467be9ed1f1"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-next.jpg",
+      "sha256": "3e0eb2af627160b50ae8a47b717e96ab4b3446e17122b08d795c3e9b36de60e9"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-placed-0.jpg",
+      "sha256": "18dda404900c45b4ae0d0435745f2982c89d8bcb33667767aa4e264a1e49f239"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-placed-1.jpg",
+      "sha256": "ae542262a25aee54e176b8df1dec33c5fbea2a8f1b317c7c2cb7a4c9a4d0bfd6"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-placed-2.jpg",
+      "sha256": "a6f3df8a16c96bc7f12147285ada8bfb17c6cfe3d74a75ec617cc02a4c152829"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-retry-press.jpg",
+      "sha256": "66cf4acebe1bb3c749de6c90b04f9b3d79176161d0ae6f6db13bafd24beab8a5"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-retry-reaction.jpg",
+      "sha256": "9d7af38c82c5da14fa352dea4e54742452abcbdb09a11d44011fae3dbdcbe8ff"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-retry.jpg",
+      "sha256": "e3743cbda81a7b897b89674c7c78878122d43d5a700d667ff650f818e5c11067"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-return.jpg",
+      "sha256": "a6209dd0f1caf363be6521ff3cae48d7b81fad6dc7773a7e5c758475cf105fa2"
+    },
+    {
+      "path": "output/island-one-r50/r57-wood/1180-gate-start.jpg",
+      "sha256": "345a17c213c165f6b709f7c71d921a5340ad3fb783bdb4a826b61777ee1a269a"
+    }
+  ]
+}

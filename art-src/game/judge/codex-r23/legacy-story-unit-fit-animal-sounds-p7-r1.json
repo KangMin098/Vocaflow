@@ -1,0 +1,54 @@
+{
+  "story-unit-fit-animal-sounds-p7": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "n/a",
+    "count": null,
+    "note": "앞쪽 모모와 같은 측면 얼굴·원형 귀·말린 머리털·연두 티셔츠이며 한쪽 다리를 앞으로 뻗어 귀와 다리가 모두 크게 보인다. 앞쪽과 달리 전신 구도로 새 낱말도 강조된다.",
+    "fix": null,
+    "seen": [
+      "p7.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "momo.png",
+      "p1.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:41:23.490600+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-sounds/p7.r1.png",
+    "image_sha256": "497e67ec5ba91dd0ce1befc2edde8ac76254dda28f6edc7d130b40ae71ce15a0",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-sounds/p7.r1.png": "497e67ec5ba91dd0ce1befc2edde8ac76254dda28f6edc7d130b40ae71ce15a0",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/momo.png": "d08a7c2751e37e8fc545cd92c301eac74446ae562251be9ff7a06077daa95b6a",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-sounds/p1.png": "28b7db01b30ff28f7cbf3fb59074fb54a5847f153c0f5f5f26fb9fb4f1fbfe23"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

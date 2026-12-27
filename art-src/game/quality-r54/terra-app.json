@@ -1,0 +1,232 @@
+{
+  "input_sha256": "2be76b48e7b23f5c91117438ec5fabf72c11130364976ba526d72460151d2186",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "phone",
+      "webp_sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e",
+      "verdict": "PASS",
+      "reason": "두 폭의 책·학습 화면에서 전화기 이미지가 잘리지 않고 식별된다. 화면별 공통 재질 수준과 별개다."
+    },
+    {
+      "word": "tomato",
+      "webp_sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a",
+      "verdict": "PASS",
+      "reason": "두 폭의 책과 카드에서 토마토 이미지의 형태와 크기가 식별되고 주요 가림은 보이지 않는다."
+    }
+  ],
+  "layout_verdict": "PASS",
+  "mixed_finish_verdict": "HOLD",
+  "screen_r41_verdict": "HOLD",
+  "findings": [
+    "전화기와 토마토 자체의 새 재료는 명확하지만 책에서는 평면 전화 메모 그림과, 활동에서는 평면 구름·도형 등 기존 그림이 같은 화면에 놓여 재료의 깊이와 마감이 눈에 띄게 다르다.",
+    "1024-phone-0-1에는 새 전화기와 유사한 기존 평면 전화기 그림이 나란히 표시되어 차이가 특히 뚜렷하다. 이것은 실제 그림 표시 관찰이며 해당 단어 또는 활동의 정답 충돌 판정은 아니다.",
+    "배치 검토는 3개 모음의 38장과 세 확대 화면에 한정했다."
+  ],
+  "source_sha_verdict": "PASS",
+  "mismatches": [],
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/pair-screen-0.jpg",
+      "sha256": "d1b85409dbc2e08efe6ff3f8dcd10dc514743133eb9194615cdab09bf94707ce"
+    },
+    {
+      "path": "output/course-r43/r2/pair-screen-16.jpg",
+      "sha256": "90802c6432bfecfd436a2ae410cb0075376caf713f9dcfd5eff06f3d74168d51"
+    },
+    {
+      "path": "output/course-r43/r2/pair-screen-32.jpg",
+      "sha256": "327bcbc27a8703e60f027fdf405828e2e6844cf8e8bcd7eac23927b1748f703f"
+    }
+  ],
+  "inspected_details": [
+    "output/course-r43/r2/pair/1024-phone-0-1.jpg",
+    "output/course-r43/r2/pair/1024-phone-4-1.jpg",
+    "output/course-r43/r2/pair/1024-tomato-8-1.jpg"
+  ],
+  "capture_bindings": [
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-3-1.jpg",
+      "sha256": "7bbe79931ecdbe22ebb4a65ab1c76e23efd23bf15fc1f41ddbbee1aec8e3c309"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-4-1.jpg",
+      "sha256": "23da0f863c629411cb51ca5d727afeee183ab3b9ee471863f32d78e66a883870"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-5-3.jpg",
+      "sha256": "0a8439f5407f0c8d175c7ea9d7c9aae3dd4643b07c73203a89cf56fe43ed5c49"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-2-2.jpg",
+      "sha256": "af3b68f47d77a1330fd0f1d976274944a7ceda322ab91c8b1dadc12e7c6099dd"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-6-2.jpg",
+      "sha256": "4631c95f51fdc76a0c2307f2cff485ceb95be41fc5957a56b496e58c737f7a11"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-0-1.jpg",
+      "sha256": "926edc8ea5e8cf479495fd87b9315892d528be0d84c89065cc13ad59a4f14873"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-1-3.jpg",
+      "sha256": "0a8439f5407f0c8d175c7ea9d7c9aae3dd4643b07c73203a89cf56fe43ed5c49"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-7-1.jpg",
+      "sha256": "3466ad9b7078d593201e29d9e694c2267d98d272c90c92c81bc2cdeb177da6cd"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-1-4.jpg",
+      "sha256": "afeaf1157af8d62944248ed1eec0a720196f6b9ef7ad6dc0b213f86ce3144e7b"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-8-1.jpg",
+      "sha256": "039b18acfba332d0c5341581f9525b3847c758d9427a7faa0d4cf7ca86dd658f"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-0-1.jpg",
+      "sha256": "dc840cfe1b77561fb720461cc14ae85dbce7407ae21705ef1fb0e19262106bfc"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-3-2.jpg",
+      "sha256": "d26b3e4c5f173f98f5a3942a1a82c2e4f06dbd577c531bbb45c243b6bca79783"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-phone-9-1.jpg",
+      "sha256": "039b18acfba332d0c5341581f9525b3847c758d9427a7faa0d4cf7ca86dd658f"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-4-1.jpg",
+      "sha256": "a82800d84d672e1932c4d8c4ae583b315d53822fa9611430075489eee65189d9"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-2-3.jpg",
+      "sha256": "71882b516a5f3c9a7820857b65c84df5d4395c6676466733d0f68c0e69a59506"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-6-1.jpg",
+      "sha256": "bb071f6cd025307f9b6b2eac47910949fd2ffe181bd705d96d9f9fdbfc563c91"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-7-1.jpg",
+      "sha256": "570900fc679a476dec6ae1d0d65166b9bdc2bbb1c1cda42467ac042fcc279da0"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-5-5.jpg",
+      "sha256": "b2ae3189be92d6be924c617e74298ddfcef22a41942727d83e2659b2b878c355"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1024-tomato-8-1.jpg",
+      "sha256": "1896e41be0cc817a8a0796954633efd42d7ef218dfb49bf53401c1f46a802850"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-3-1.jpg",
+      "sha256": "9a909cfb56d7010607700cfb969424e637656c46062cd7d6b60fc8e1aad1e1ec"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-1-3.jpg",
+      "sha256": "8275b1c747f43273467ed957d06d29257fad6a82ed7e737405587d1b59d68733"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-2-2.jpg",
+      "sha256": "f2869e50082ad1ad4f68590026be5c6a817c7a2479eb75b7f0ded516d15d6ff6"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-4-1.jpg",
+      "sha256": "f7b3147b10f55bb9f0891c9432dbd732cbb1de224ed2ed690bbff23773d8b961"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-0-1.jpg",
+      "sha256": "ec91740ffb27902de84de427874a0f8206339da55dc87133dabcaba0a5a77543"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-6-2.jpg",
+      "sha256": "1df6878ea647890dffeefb84b6903f6d6898d914c9f0f430983f33b5ecfdd1a2"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-5-3.jpg",
+      "sha256": "ebd5ea83ddfc9fcb701b1af9a005042d7aa481e06d39d6721d1c375b81b92c98"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-7-1.jpg",
+      "sha256": "8afd06359e629d1521a51f299e06c82782a0e13460ad17c7ea52503198c2fe52"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-8-1.jpg",
+      "sha256": "bca2a248bfddca0b00aa1f9b0f0c0fa2f4ef5b972f34f607561b336ecd6907e2"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-phone-9-1.jpg",
+      "sha256": "49c2ea9601fbfd7647954be61f86913175a4548168b6c2a5ea17837f4201a639"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-0-1.jpg",
+      "sha256": "fe2a000ba89192b85fe3f0d07a46d191134681e2b0064090bc6ceafa54957ee4"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-2-3.jpg",
+      "sha256": "d023e7be95f37e6fbd766bab4d4781d54cb13c2f44580002aad918d651db0dc8"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-1-4.jpg",
+      "sha256": "578cbb103cfc5154b078ebfd02fd0f532b39dd405a097e1063afd45a52561334"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-3-2.jpg",
+      "sha256": "f084d67b897a6829a34cd327963b8aa04725d834d82bd6ea24410e6ff2be11e6"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-4-1.jpg",
+      "sha256": "c710fe0f7fd0f788144454c7e9866beb711385dfa29d0b8212e79351943ab0ab"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-5-5.jpg",
+      "sha256": "281390afdb7f9030dd3dabe4f3cf8ba9b403d5fa542ea9e06fc753773c4799f4"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-6-1.jpg",
+      "sha256": "d6ef580576a00adde15801bf66e085e74a2a903cc3238094dd981c60bfa1eef5"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-7-1.jpg",
+      "sha256": "12a4601e36c8e6eb5b43dc9b9b73c98ce740f01e4ccd6c6795bd2be670551283"
+    },
+    {
+      "path": "output/course-r43/r2/pair/1180-tomato-8-1.jpg",
+      "sha256": "1d4cf10a8af4a9b113a1f40fb925c68e9c28d7faf15a425c2fb2fad3644355d6"
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r54.generated.json",
+      "sha256": "bce8a440cdbed1d7ce293f0de0a6c7ce440ad2a5c2d65f13dbc5b980cf7a2cdb"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "e61587f1fe79a93bdb34806bd9954f950fae696ed4ad04cca8cc78d310032e4c"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "5ae4b3697992b0bbce805fdcee2964854878ee6461e1d2bf1e7fd88f6f68cb7f"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/phone.webp",
+      "sha256": "a822f563ad56b3b64ab3b60c025cd14fc6ae5ac36e9bea58b7f2fba4ca3ba53e"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/tomato.webp",
+      "sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a"
+    },
+    {
+      "path": "output/course-r43/r2/pair/results.json",
+      "sha256": "5c3f9172f2fb43fd6fe363e68daf6c77dec8f1ffd63cbf5390574e4c891cea9b"
+    }
+  ],
+  "limitations": [
+    "정지 화면 표시만 확인했으며 실제 터치·채점·음성·계정·실기기는 미검증."
+  ]
+}

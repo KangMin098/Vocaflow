@@ -1,0 +1,475 @@
+{
+  "input_sha256": "155219ba8489dc2b4943585568befd66baca35bc22041353b3eb5d949dfdd118",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "verdict": "HOLD",
+  "visual_verdict": "PASS",
+  "frame_verdict": "PASS",
+  "timing_verdict": "PASS",
+  "question_verdict": "PASS",
+  "answer_reveal_verdict": "PASS",
+  "transition_verdict": "PASS",
+  "audio_data_verdict": "PASS",
+  "audio_verdict": "UNVERIFIED",
+  "listening_verdict": "UNVERIFIED",
+  "real_time_av_verdict": "UNVERIFIED",
+  "release_approved": false,
+  "publication_approved": false,
+  "scope": "animals-review-v5 30초 후보. 소리와 함께 실시간 재생하는 승인과 별개로 영상 표본, 입력 시각표와 파형을 검토했다.",
+  "video_sha256": "9b5b8c8c9dca398904253514be4553ede7e4ff58cd133b3a8d9e4b14c13af37c",
+  "voice_sha256": "598685e84a1589f0ffe2d4be847022b66d4447ead71ea477412b63ae0b30ac1c",
+  "technical": {
+    "width": 1152,
+    "height": 768,
+    "video_frames": 900,
+    "fps": 30,
+    "duration_seconds": 30,
+    "frame_index": "첫 프레임 0, 시각은 프레임 번호를 30으로 나눈 값",
+    "sheet_count": 30,
+    "grid": "6×5, 좌→우·위→아래, 각 칸 240×160",
+    "decoded_source_frames": 900,
+    "source_sheet_check": "MP4 전 프레임을 240×160 Lanczos로 축소하고 모음 내 대응 칸과 다시 대조했다. RGB 절대차 평균은 255 기준 3.22, 프레임별 평균 최대는 4.67이다. JPEG 시트와 원본 영상의 축소 차이가 포함된다.",
+    "voice_format": "모노 16kHz 16비트 PCM 480000개",
+    "aac_matches_wave_pcm": true,
+    "pcm_sha256": "d04b1fd8a82d0c2be53d0789f1019ca1b095c3b281c2c03b1faa21b6e7fab7eb",
+    "maximum_abs_sample": 23660,
+    "saturated_samples": 0,
+    "measurement": "10ms 단위 RMS -54 dBFS 이상인 각 장면의 첫 구간부터 마지막 구간 끝까지. 실제 음소 또는 낭독 정확도 인식은 포함하지 않는다."
+  },
+  "scenes": [
+    {
+      "page": 1,
+      "transcript_source": "timing.json",
+      "text": "I see an orange cat.",
+      "scene_frames_inclusive": [
+        0,
+        137
+      ],
+      "planned_voice": [
+        0.8666666666666667,
+        3.8862916666666667
+      ],
+      "activity_span_10ms": [
+        0.86,
+        3.83
+      ],
+      "accent": 3.336666666666667,
+      "observed": "주황 줄무늬 고양이. 눈을 감았다 뜨고 꼬리를 곁에 둔 채 얼굴이 가볍게 내려간다.",
+      "visual_verdict": "PASS"
+    },
+    {
+      "page": 2,
+      "transcript_source": "timing.json",
+      "text": "I see a brown dog.",
+      "scene_frames_inclusive": [
+        138,
+        276
+      ],
+      "planned_voice": [
+        5.466666666666667,
+        8.514291666666667
+      ],
+      "activity_span_10ms": [
+        5.52,
+        8.47
+      ],
+      "accent": 7.926666666666667,
+      "observed": "갈색 강아지가 눈을 깜빡이고 머리와 양 귀가 같이 기울었다 돌아온다.",
+      "visual_verdict": "PASS"
+    },
+    {
+      "page": 3,
+      "transcript_source": "timing.json",
+      "text": "I see a yellow bird.",
+      "scene_frames_inclusive": [
+        277,
+        415
+      ],
+      "planned_voice": [
+        10.1,
+        13.1235
+      ],
+      "activity_span_10ms": [
+        10.1,
+        13.1
+      ],
+      "accent": 12.53,
+      "observed": "노란 새의 부리, 위 깃털과 날개 층이 구분되며 발 위치가 안정적이다.",
+      "visual_verdict": "PASS"
+    },
+    {
+      "page": 4,
+      "transcript_source": "timing.json",
+      "text": "I see a black and white cow.",
+      "scene_frames_inclusive": [
+        416,
+        570
+      ],
+      "planned_voice": [
+        14.733333333333333,
+        18.315458333333332
+      ],
+      "activity_span_10ms": [
+        14.79,
+        18.29
+      ],
+      "accent": 17.69333333333333,
+      "observed": "검정과 흰 무늬 소가 눈을 감았다 뜨고 꼬리를 움직인다. 다리와 몸 윤곽이 이어진다.",
+      "visual_verdict": "PASS"
+    },
+    {
+      "page": 5,
+      "transcript_source": "timing.json",
+      "text": "Is it a bird?",
+      "scene_frames_inclusive": [
+        571,
+        661
+      ],
+      "planned_voice": [
+        19.9,
+        21.33
+      ],
+      "activity_span_10ms": [
+        19.9,
+        21.32
+      ],
+      "accent": 20.869999999999997,
+      "observed": "세 종이 창에 겹친 지느러미와 얼굴이 분리돼 보인다. 부리·모든 몸통·갈래 꼬리가 함께 보이는 정답 형태를 가리고 있다.",
+      "visual_verdict": "PASS"
+    },
+    {
+      "page": 6,
+      "transcript_source": "timing.json",
+      "text": "It is a fish!",
+      "scene_frames_inclusive": [
+        662,
+        761
+      ],
+      "planned_voice": [
+        22.933333333333334,
+        24.664125
+      ],
+      "activity_span_10ms": [
+        22.99,
+        24.62
+      ],
+      "accent": 23.993333333333332,
+      "observed": "둥근 창 속에 같은 주황 볼과 눈, 입이 유지되며 창이 넓어지자 비늘, 지느러미, 갈라진 분홍 꼬리까지 노출된다.",
+      "visual_verdict": "PASS"
+    },
+    {
+      "page": 7,
+      "transcript_source": "timing.json",
+      "text": "And here is my brown bear!",
+      "scene_frames_inclusive": [
+        762,
+        899
+      ],
+      "planned_voice": [
+        26.266666666666666,
+        29.27975
+      ],
+      "activity_span_10ms": [
+        26.32,
+        29.23
+      ],
+      "accent": 28.646666666666665,
+      "observed": "갈색 곰인형이 책상 위에 앉아 두 귀·배·양 발로 읽힌다. 마지막 899번까지 외곽선과 발밑의 그림자가 안정적이다.",
+      "visual_verdict": "PASS"
+    }
+  ],
+  "question_answer": {
+    "question": "Is it a bird?",
+    "answer": "It is a fish!",
+    "verdict": "PASS",
+    "observations": [
+      "표에 해당 문장으로 등록된 5쪽 발화는 19.900~21.330초이다. 유효 파형은 약 19.90~21.32초이며 21.33~22.92초의 최대 10ms RMS는 -77.7dBFS다.",
+      "5쪽 첫 표본부터 색과 파란 물, 웃는 얼굴은 추측 단서다. 640번까지 세 구멍이 유지되며 질문이 끝나기 전에 별도의 물고기 전체 실루엣은 나오지 않는다. 645~648번부터 바깥 두 창에서 층이 낮아지는 동작이 보인다.",
+      "664~671번 종이 넘김에서 666~667은 기존 눈과 입을 가리고 668에서 새 얼굴 하나가 보인다. 바깥쪽 지느러미가 노출된 상태로 새 몸 전체와 한 동물처럼 이어지는 표본은 없다.",
+      "6쪽은 처음에는 얼굴 한 창만 열린 채다. 응답 파형은 약 22.99~24.62초, 타이밍 표의 강조는 23.993초다. 714~716번에 창이 벌어지기 시작하고 721~723번에 등과 갈라지는 꼬리가 드러난 뒤 727~730번에 전체 윤곽이 보인다. 답의 마지막 파형이 끝나기 전에 물고기를 알아볼 수 있다."
+    ]
+  },
+  "transitions": [
+    {
+      "frames": [
+        138,
+        147
+      ],
+      "from": 1,
+      "to": 2,
+      "verdict": "PASS"
+    },
+    {
+      "frames": [
+        277,
+        286
+      ],
+      "from": 2,
+      "to": 3,
+      "verdict": "PASS"
+    },
+    {
+      "frames": [
+        416,
+        425
+      ],
+      "from": 3,
+      "to": 4,
+      "verdict": "PASS"
+    },
+    {
+      "frames": [
+        571,
+        580
+      ],
+      "from": 4,
+      "to": 5,
+      "verdict": "PASS"
+    },
+    {
+      "frames": [
+        662,
+        671
+      ],
+      "from": 5,
+      "to": 6,
+      "verdict": "PASS"
+    },
+    {
+      "frames": [
+        762,
+        771
+      ],
+      "from": 6,
+      "to": 7,
+      "verdict": "PASS"
+    }
+  ],
+  "transition_note": "앞 장면이 끝난 뒤 여섯 번 모두 종이 가장자리가 오른쪽에서 왼쪽으로 지나간다. 143·282·422·767에서는 서로 다른 동물의 일부가 접힌 선 양쪽에 잠깐 같이 보인다. 종이 경계가 분명하고 학습 음성 구간 밖이다. 정답을 가리는 5→6은 넓은 종이를 써 기존 얼굴과 새 얼굴이 동시에 드러나지 않는다.",
+  "direct_checks": [
+    "입력 및 MP4·WAV·시각표, 제출 모음 30장과 첨부 검토 참조의 SHA를 재계산했다. 30장 전부 개별 열람했고 원본 MP4의 전환과 질문 주변을 추가 확대했다.",
+    "MP4의 AAC를 FFmpeg로 16kHz 모노 PCM으로 디코딩한 결과가 제공 WAV의 data 영역 전체와 바이트 단위로 일치한다. 질문과 응답의 관측 간격은 약 1.67초다."
+  ],
+  "enlarged_source_frames": [
+    141,
+    142,
+    143,
+    144,
+    145,
+    146,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    597,
+    638,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    648,
+    652,
+    656,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    688,
+    689,
+    705,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    729,
+    732,
+    735,
+    739,
+    761,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    792,
+    859,
+    899
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/r57/film/001.jpg",
+      "sha256": "48a5ad66fb06466f3bb84081f5706610dfd5fc5216f700ccc2c9fed034750cee"
+    },
+    {
+      "path": "output/course-r43/r57/film/002.jpg",
+      "sha256": "7783155390efa397c1a6a93e3fe2cc523b0441472a8bb653c6efdd900dbcb22d"
+    },
+    {
+      "path": "output/course-r43/r57/film/003.jpg",
+      "sha256": "a384e3b722c663aec284700e43821bd878949e308298a7486749f8b271121304"
+    },
+    {
+      "path": "output/course-r43/r57/film/004.jpg",
+      "sha256": "d76405f6863d50bd68b77ba672bc18bc293b2e3b717698ae34e09916fbb397a8"
+    },
+    {
+      "path": "output/course-r43/r57/film/005.jpg",
+      "sha256": "0c0fef35b42bb5c33968532c39bb4193cdf9b294b2b21ef28807517ed19041f0"
+    },
+    {
+      "path": "output/course-r43/r57/film/006.jpg",
+      "sha256": "b505bacc033d7883494c9fe771e800918f3e0f1ba6fadf3efba389e06e8d6319"
+    },
+    {
+      "path": "output/course-r43/r57/film/007.jpg",
+      "sha256": "4b7f6e700e1ce16a4cdc867f104937afedf5ada48035eee4c1f83ff425aae023"
+    },
+    {
+      "path": "output/course-r43/r57/film/008.jpg",
+      "sha256": "f5d5a5e447cc32fa10fe463c611672c36bc9d517784613fd211e3a8286db5e43"
+    },
+    {
+      "path": "output/course-r43/r57/film/009.jpg",
+      "sha256": "ccbb2407804407102a7a77f40523493eefcb26279d4d0956829e88b6e016b5a6"
+    },
+    {
+      "path": "output/course-r43/r57/film/010.jpg",
+      "sha256": "014b55d4e4911e9d0ccc2ef5b23118909f91b0c434717c22049f786b1967d425"
+    },
+    {
+      "path": "output/course-r43/r57/film/011.jpg",
+      "sha256": "eea40d9300ccaaad522ff0545ac919401a486c4bd601017b849cd7a3b25444a3"
+    },
+    {
+      "path": "output/course-r43/r57/film/012.jpg",
+      "sha256": "a4c53edf408ffa1e48de558764213a55bc21360925d3bd8cc2c16d22698ec66a"
+    },
+    {
+      "path": "output/course-r43/r57/film/013.jpg",
+      "sha256": "96f8bfc1d3fcc7c686c85892e40290d4cd0680c6473753edfefc314cb237a18d"
+    },
+    {
+      "path": "output/course-r43/r57/film/014.jpg",
+      "sha256": "ec24d0104ef42c59f10abd141f2ac688b4780b0e2e14b5bae97a266990cdc07b"
+    },
+    {
+      "path": "output/course-r43/r57/film/015.jpg",
+      "sha256": "d300709adbc3498819b41e2f86403391633ef4d68804f12ed2298ea85cb11216"
+    },
+    {
+      "path": "output/course-r43/r57/film/016.jpg",
+      "sha256": "397a553f4c8d889ee22a02a46b826217398cee2a9a05133f5bab5c6f6af43d0a"
+    },
+    {
+      "path": "output/course-r43/r57/film/017.jpg",
+      "sha256": "ca4daee6bee332278b400000cb72e30e99454994319dfda2b927bf81cb6e0adc"
+    },
+    {
+      "path": "output/course-r43/r57/film/018.jpg",
+      "sha256": "2ffee9f5a03ec28bd9d8cc3a9409bde04e340c93f67678cbf3e71e8e97193355"
+    },
+    {
+      "path": "output/course-r43/r57/film/019.jpg",
+      "sha256": "eb33aaa316697b436856a497c82b79a614e4e208c02cb9ab0064defd82a747a8"
+    },
+    {
+      "path": "output/course-r43/r57/film/020.jpg",
+      "sha256": "0bd7be9a3d41858ecc5bd244e24c6ad96cb9d772be8ab901e49e22fdfda5fc45"
+    },
+    {
+      "path": "output/course-r43/r57/film/021.jpg",
+      "sha256": "a09b90b59d7ef85e47527f1be45a6f4e2c874778ed31ef7d8116193d58d413f2"
+    },
+    {
+      "path": "output/course-r43/r57/film/022.jpg",
+      "sha256": "4f74ce85ea6581a3043ada4723f5ab7dbbc969cf9cf02af4e480fbe49392269f"
+    },
+    {
+      "path": "output/course-r43/r57/film/023.jpg",
+      "sha256": "45ca932218e3943947e5beae9fa8af558720248335352ada4f49c8a9e1a42fe7"
+    },
+    {
+      "path": "output/course-r43/r57/film/024.jpg",
+      "sha256": "590ca9b0ea0a1512dee94c30b8201f6f951d9de56c822eb4c96d0cb6381a83b5"
+    },
+    {
+      "path": "output/course-r43/r57/film/025.jpg",
+      "sha256": "94c7aa1f0c01987f005b9a2e650e582daf2ba518ba538aa0cf4c459929a81524"
+    },
+    {
+      "path": "output/course-r43/r57/film/026.jpg",
+      "sha256": "1dc5cf0b01a46beb6effa02c22210fb0c6817be0ce1716f82790d671c0fdf373"
+    },
+    {
+      "path": "output/course-r43/r57/film/027.jpg",
+      "sha256": "4379cbe53442d5907c2510b6b97428360de4852f9d99acc314c4b0f1bb859cbf"
+    },
+    {
+      "path": "output/course-r43/r57/film/028.jpg",
+      "sha256": "b3fcd6d302803bd8ae10aaa410dd6c33fdf62e3d4dda9297178cbc57981d0f44"
+    },
+    {
+      "path": "output/course-r43/r57/film/029.jpg",
+      "sha256": "2c3ac3637009dc692c6dbe8ab548483f7961e422fb18358b733577a7447d2a0e"
+    },
+    {
+      "path": "output/course-r43/r57/film/030.jpg",
+      "sha256": "e308ed7afd1023d0c85f3c363d098d854edceeb7d1fd3ded9e5d8e3723cbe4f7"
+    }
+  ],
+  "audio": {
+    "path": "output/course-r43/r57/film/voice.wav",
+    "sha256": "598685e84a1589f0ffe2d4be847022b66d4447ead71ea477412b63ae0b30ac1c"
+  },
+  "timing": {
+    "path": "../Vocaflow-play-world-c/scripts/play-world-c/animals.time.json",
+    "sha256": "e167cb5bc48724fda950af68743efe26dd24db19f2cb108f7db62fdbdf1d1da2"
+  },
+  "source": {
+    "path": "../Vocaflow-play-world-c/art-src/game/story-c-next/animals-review-v5/animals.mp4",
+    "sha256": "9b5b8c8c9dca398904253514be4553ede7e4ff58cd133b3a8d9e4b14c13af37c"
+  },
+  "limitations": [
+    "영상 도구에서 오디오 요청 결과가 모델의 오디오 입력 미지원으로 생략됐다. 낭독의 실제 발음·말투·음질·강세 및 들리는 음성과 영상의 동시 재생은 미확인이다. 문구는 시간표 기준이다.",
+    "전체 보류는 음원 청취 미확인에 따른 것이다. 연속 청취나 공개 권한을 승인하지 않는다."
+  ]
+}

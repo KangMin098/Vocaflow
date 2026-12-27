@@ -1,0 +1,1384 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "checker": {
+    "path": "apps/web/tests/e2e/play-tiles-r43.check.mts",
+    "sha256": "c0313269a73f863e5e5f6a11efd0337a2e3df3b13f2086809af12f973390da5d"
+  },
+  "css": {
+    "path": "apps/web/src/components/kids/papercut/paper-letter-material-r41.css",
+    "sha256": "7222d75166c9425ff9c8e7a001c3677cb87cebb109de7769520106b7c9778ce2"
+  },
+  "report": {
+    "path": "output/course-r43/tiles-final/results.json",
+    "sha256": "7acfe92eeb413f20946c0f55c48be73949854d2acf70023a3277d8b4f824e93a"
+  },
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-0.jpg",
+        "sha256": "81eb03fb3ac6b28c108640f5dd9b00c08f38c95d63ecb54cd10451b367adaff3"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l11-u1-day-3-activity-2-ship-initial.jpg",
+          "sha256": "0589a3a7f9d511372f04586a9f7a0e84241f7ae9c24f041be987040c50d59385"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l11-u1-day-3-activity-2-ship-initial.jpg",
+          "sha256": "a124c515b1ff440d270f653c4edb3eba336dffcb1240f4b539d6a5588c992d58"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u1-day-3-activity-2-ship-initial.jpg",
+          "sha256": "fadb9d2a70d75f3d038fa876ca3bdefdb8d3f8165cdba36505d08c83861ab0d5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u1-day-3-activity-2-ship-retry.jpg",
+          "sha256": "cf2f2a20c1b7be2b2b25253d4b779625d93cfd0d59751559dcd11f657cc987e5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u1-day-3-activity-2-ship-solved.jpg",
+          "sha256": "94f9eee8b2fa6c4b507fa6770f98f10eae2d69c22595106c91bd0e7aa6289a0a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l11-u1-day-3-activity-2-ship-initial.jpg",
+          "sha256": "dcbb02bfc6b57d0d9b586429f36a2eaa74ef33a2d488db08b3d35188f3bb4601"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l11-u1-day-3-activity-2-ship-initial.jpg",
+          "sha256": "97bdfe4ece220dfab2703bf5f5a69765f5cb8c0a3176846d72edc5e9667a31c1"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u1-day-3-activity-2-ship-initial.jpg",
+          "sha256": "31d5a96a9f2bb0b42ac435f5e47697260d521eec06e9124ef005b8697a247653"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u1-day-3-activity-2-ship-retry.jpg",
+          "sha256": "a7f7267b6a608f5a52a5c6ca8050362b865c5c61a13513db0ff911d0784b81d2"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u1-day-3-activity-2-ship-solved.jpg",
+          "sha256": "3537f6098fc7d85fa4e873456f283e138908e6532c5f90551e1d3fd41199f7a1"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l11-u2-day-3-activity-2-chair-initial.jpg",
+          "sha256": "8c2034c5e29c861d868d8b5d1a6c8619e34bfde578f2aeb6b6c422fb968dde9d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l11-u2-day-3-activity-2-chair-initial.jpg",
+          "sha256": "5387aef2ac831c45bd2537686a2446a2116e4161c8235bb702508c64fe44028d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u2-day-3-activity-2-chair-initial.jpg",
+          "sha256": "576b77e96e8f7818ee5e5b67f7900585f368d97e521a796bf8cc97db272a696a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u2-day-3-activity-2-chair-retry.jpg",
+          "sha256": "095871f16198ab4b2eb70d5eca4218bf63b661947849432c6d8b459a2edaf713"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u2-day-3-activity-2-chair-solved.jpg",
+          "sha256": "416a26d60e65459ce8cf2a4205bfd283af12665afb5ac55494eedba5855f23ac"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-15.jpg",
+        "sha256": "9480189fe3c1df749b5617a5df2e8f3dd347bc4a9bf1346c9f6a70be9d769fa7"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l11-u2-day-3-activity-2-chair-initial.jpg",
+          "sha256": "39d9a70a601d974916809175b605184151f6a0cb94a52ad05cbf50d3bd74d557"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l11-u2-day-3-activity-2-chair-initial.jpg",
+          "sha256": "3a37659c0f72cc41a50b14abb6290fc611e5ed698216a60f28624263f346a2a6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u2-day-3-activity-2-chair-initial.jpg",
+          "sha256": "df4a39256987583a191c12419c64429154f0ac052a9ce120e688ee8cb9234825"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u2-day-3-activity-2-chair-retry.jpg",
+          "sha256": "b049cca900bb942b29c96b44b6a902b74dc300a213ece8ce3f7ea9e0753cfd2e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u2-day-3-activity-2-chair-solved.jpg",
+          "sha256": "e82e27abda567022982f24e7a1e9fb4ad6102509b0159da3dd42886f09f099ca"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l11-u3-day-3-activity-2-think-initial.jpg",
+          "sha256": "901b4ca176d149bb9120b6d5a9a10e4ffb36b57a569585204c425389ce88edd1"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l11-u3-day-3-activity-2-think-initial.jpg",
+          "sha256": "1c0ed8a2c1bcbb20f4be3d6637e6406a23eb70162bf63a3489387eb0d4f16f37"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u3-day-3-activity-2-think-initial.jpg",
+          "sha256": "652043acb44396597eacddf635a4fbf0219e699d89bd9ce86db9e5d09eee5655"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u3-day-3-activity-2-think-retry.jpg",
+          "sha256": "a1091ed9625647b0dfaded39a8efad759da5444dd5bcef1770ad492e2494a0e5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u3-day-3-activity-2-think-solved.jpg",
+          "sha256": "48a569731a9331ad1ca3b237c00a34613db21e383f01d55da1bd8d56c5f325e3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l11-u3-day-3-activity-2-think-initial.jpg",
+          "sha256": "8de7f142071f784d01f13a0b278832c1786e5d78e108de044e5a11f4014d5e15"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l11-u3-day-3-activity-2-think-initial.jpg",
+          "sha256": "8d624c45d4fe86f8685a6a2677c33999f206db37cda19b8b296c36581f2e8415"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u3-day-3-activity-2-think-initial.jpg",
+          "sha256": "49327294c927ae48ad013445d70b81f4add4b171f1579b5cd2552b5d2d473e1d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u3-day-3-activity-2-think-retry.jpg",
+          "sha256": "77b3d2673c8f9c693ecbaf5d908964f7f0d9f95f28444b25ae0aac50f5f8ca5c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u3-day-3-activity-2-think-solved.jpg",
+          "sha256": "9769e7d5dca79f192b29b8247b5b8ecca6150b68d168f5ca2d23ddb6be178435"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-30.jpg",
+        "sha256": "0485cd81117ad10c494cb69049ef7a47c99a1014297d61a79fe786476e70c673"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l11-u4-day-3-activity-2-sing-initial.jpg",
+          "sha256": "363d95fe21098214bfdc517d8312a817fa1de2f64d0004f1b288e6569228271d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l11-u4-day-3-activity-2-sing-initial.jpg",
+          "sha256": "d4a94f62f6aa3ff3e433db2cab439ca308b1468d59a7e7a113c3b28154b77a22"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u4-day-3-activity-2-sing-initial.jpg",
+          "sha256": "ccd89d50d0b44c00a21414966d0e1fd528f3e893acfb1ee6d8e9868cae5a8204"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u4-day-3-activity-2-sing-retry.jpg",
+          "sha256": "a0e1234bd4192ec45379c782a1fdc749c2f2e5ed73e1d61f8534b5c57462232b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u4-day-3-activity-2-sing-solved.jpg",
+          "sha256": "81e7d4f90f5caf35fdbf28be6cd73cf49d27a30431c0d5ece96ae546ac3ecada"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l11-u4-day-3-activity-2-sing-initial.jpg",
+          "sha256": "fa2faf72da831e26e193205b15fafe638ef8e2c3297df7264fc554c5ab195c34"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l11-u4-day-3-activity-2-sing-initial.jpg",
+          "sha256": "c04e6ffc7e6c43e7661546a5a43a21124eced122723e8af8f40ab0bb544fcd67"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u4-day-3-activity-2-sing-initial.jpg",
+          "sha256": "de09c5612aad5494224fa50a418ef6cc39d5b4289b782df4700c130c8eac7c25"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u4-day-3-activity-2-sing-retry.jpg",
+          "sha256": "d35a893d77f952830412d25464427892917137d210444bea7c14652727e70e72"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u4-day-3-activity-2-sing-solved.jpg",
+          "sha256": "202a41c530f3c575a096b4c7383fd0c2b320887c204779a15f501f3f41c92f59"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l11-u5-day-3-activity-2-come-initial.jpg",
+          "sha256": "54ab2dbea61f951f3a0accdb2bb725a5df64da64df47fefb04552f396ae0ed59"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l11-u5-day-3-activity-2-come-initial.jpg",
+          "sha256": "0a198a094f48a96fe6f597d0a32a97117a2b843fc3dafbcd29733bf1e14cf754"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u5-day-3-activity-2-come-initial.jpg",
+          "sha256": "089d049dcac8d0812afcdeaadc1cf17d968858f0018ec9793df069360717de91"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u5-day-3-activity-2-come-retry.jpg",
+          "sha256": "505461d4a64c969cc496a349ddf23b3589358aec6da1ba6e906c8816509549e4"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u5-day-3-activity-2-come-solved.jpg",
+          "sha256": "e5f3790c58b53857452ad9036688d02df9ffd67514b9337abebab5eafcc0a4be"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-45.jpg",
+        "sha256": "141b9d27e857bb5be9f255a6bdf0faf490b41d50ddd89d638855253300633d0a"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l11-u5-day-3-activity-2-come-initial.jpg",
+          "sha256": "d9eb31930185040273609b8aa5ee8f8d9777996213261011337b3e396777f297"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l11-u5-day-3-activity-2-come-initial.jpg",
+          "sha256": "986dcbb9d4cf1aaebe97b744a70d86ca3231ef34d86df24275db2f319a287e1b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u5-day-3-activity-2-come-initial.jpg",
+          "sha256": "9d132bb358d8d160dc2e2353c70ca457835ff1cd04d8f4ff6195354521fcd79d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u5-day-3-activity-2-come-retry.jpg",
+          "sha256": "a9719fce7aeb4998605913c4753a4e7bf7b1076dac1534cd4a168eba717ce4e2"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u5-day-3-activity-2-come-solved.jpg",
+          "sha256": "cc4debcf794c94d6917969fa33f5d05efc1f1cbf459847eb0b7f6b597f8bd36d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l11-u6-day-2-activity-2-think-initial.jpg",
+          "sha256": "2cd16d256b747c684747a7f95b65ae6331f28332a13bb159e527f3d430bddac1"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l11-u6-day-2-activity-2-think-initial.jpg",
+          "sha256": "1e2b099d1701970cdc09d12ffc8bd09144228a533c572dd98a12e46a854ab7ae"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u6-day-2-activity-2-think-initial.jpg",
+          "sha256": "678c3b60dc9645702b8f5f53f4648cb2195ba9bca74eac5cdbf175f50c14ca96"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u6-day-2-activity-2-think-retry.jpg",
+          "sha256": "7e424b030da141469ff5a61b6b36b333043982fb031bd8955dab1876750bb5c3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l11-u6-day-2-activity-2-think-solved.jpg",
+          "sha256": "bb21b9e365026a68a8c60c5e7821b883a72de4ce8ebf25e028c83355b078bd13"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l11-u6-day-2-activity-2-think-initial.jpg",
+          "sha256": "8352c8d1c2759c337d5ec0db949564cfba5f063762f67e3f4ea1da34221bf2a5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l11-u6-day-2-activity-2-think-initial.jpg",
+          "sha256": "02b54938009bdb7ae3d17b913d8a13f0e4721339320c6d4caf754254fc95cc53"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u6-day-2-activity-2-think-initial.jpg",
+          "sha256": "e0a68a2beb4a93f2f5dc9d5c8b5a74ba03699bef1f54036dcaf083f7db0825e0"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u6-day-2-activity-2-think-retry.jpg",
+          "sha256": "555c7dabeca57df48d0eb4d39fcb6ba783d06f0f789c45eb57483ae2470b7f52"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l11-u6-day-2-activity-2-think-solved.jpg",
+          "sha256": "21f116024a4f868fb64c4be0135e40353b4751339aca55c81bd10d8f4d3458ee"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-60.jpg",
+        "sha256": "a0a5d72422b9d0a563f766b6df8bee0a025b6016e58d5a08c4f8478a34b79e1d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "1e1e724a2b923ad22e214d286d2e5644f484c9a6a3d01e581fe57118e471eceb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "97a41a0de0b4181948e2d992fb03ca0a7340326e07fec8f2254e445ac2ce2034"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "fe31d59fb20157e3ccfbabd7006f8b1e61f53582dd7f28867827ad195436d078"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u1-day-3-activity-2-thank-retry.jpg",
+          "sha256": "6f49e14002022fa8b7a0375b94d2daf105f8ff1bc58490a83d6668f78f9dd0c9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u1-day-3-activity-2-thank-solved.jpg",
+          "sha256": "4c0bde3f8f046413c64dd9f9692762bdc1e08a91625fb85792d845c2d8066a10"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "17d578f7942858d5826cc2d48d098f5117d58c3adae002e794fd7797182e0fd7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "ae5652068bc010e0578f8ba46422dd340c5e02fabd5fa59cca0bb4b5fe723a85"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "00f98992bba3d00351a3bc3ed8d64c4b4ecd121746d99e00dca3e2d36569d8fb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u1-day-3-activity-2-thank-retry.jpg",
+          "sha256": "c5189a39970e43057bbd95844c333f556f0aa24eb1d74673933c886c31df723d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u1-day-3-activity-2-thank-solved.jpg",
+          "sha256": "60383b9fb0033b1b487b762be44b5ecaec23cf94cef1d8e54f6700d071f24ceb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l12-u2-day-3-activity-2-plan-initial.jpg",
+          "sha256": "9fe142cbc6b39882a128e6d20502a38cdf0f59f3fee883c58e02d9e08b889e0b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l12-u2-day-3-activity-2-plan-initial.jpg",
+          "sha256": "23a2fb782bf8e1e554785f18290974802ea88ff26579fae8f4fff307aad25079"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u2-day-3-activity-2-plan-initial.jpg",
+          "sha256": "533f5c5860074eb3fe8969b4f1e68c420e70f27db5e5a82180a942523f75abd0"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u2-day-3-activity-2-plan-retry.jpg",
+          "sha256": "5c96542ef48268bbdb64227d3e5b3b3bbd12c7f8eb395fdd835564cccc069bab"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u2-day-3-activity-2-plan-solved.jpg",
+          "sha256": "7a6a51a6d9210a760bbed8e37d8abf2a17ebf11f0187bd74114b225a9430fc62"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-75.jpg",
+        "sha256": "eaa02ff46381243d41f3086f4af2a99d85584c86d98e22a3bed88b8fc2f700ab"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l12-u2-day-3-activity-2-plan-initial.jpg",
+          "sha256": "fe97b67f6ef4109562d8c8348e1311fe816ad1a96b297117f52d58d6ea42b8c8"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l12-u2-day-3-activity-2-plan-initial.jpg",
+          "sha256": "83fa5f2ae373131d77de4e69a8a3d3161d60a2a6537e1616263e822a47a87c1e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u2-day-3-activity-2-plan-initial.jpg",
+          "sha256": "92d1cfcb11a84b28af2c54105fd34d05c481967931599c2b874ce9f646352aed"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u2-day-3-activity-2-plan-retry.jpg",
+          "sha256": "421a6f1ff121d95833c166b732daa101d89af95e9c21947bf50d8185c9c9ddbf"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u2-day-3-activity-2-plan-solved.jpg",
+          "sha256": "8ea35773b29a48f44779c4b9d0c8d139875511d48d41e4dc90086fba20f13351"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l12-u3-day-3-activity-2-dry-initial.jpg",
+          "sha256": "8fd3e9efa3cbcbd7d78a4ad9d8f3fa0b4c5b6bb389b19c0fc31e2f8979b49d27"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l12-u3-day-3-activity-2-dry-initial.jpg",
+          "sha256": "2c4c7c207d1a2f208218b857a503590b39f5983f735024204d343479fc4ac89c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u3-day-3-activity-2-dry-initial.jpg",
+          "sha256": "3661b398622ca9816be4e8c229796e1ad61e5abd64a1a6744c6ef3451b8fd077"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u3-day-3-activity-2-dry-retry.jpg",
+          "sha256": "0e97249d9882cfa6e416c2ef6c8bbe3ce1eb858631c5ffa9d345a66a70a86129"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u3-day-3-activity-2-dry-solved.jpg",
+          "sha256": "031f50f9e90bf0abce1b2d33d3fbc506a6e03138a492278fb20494db84998dd4"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l12-u3-day-3-activity-2-dry-initial.jpg",
+          "sha256": "d97108eb232b732158e3b3130dd02a0fecf0bf9c343915cbc4ea332cdf849cbb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l12-u3-day-3-activity-2-dry-initial.jpg",
+          "sha256": "2e77b68dc0e3f2bc00ca10ad383bf98f3b79f671d95fd4c3b2d5e75159069045"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u3-day-3-activity-2-dry-initial.jpg",
+          "sha256": "fe59f662fcec33086ac0c5be431b1742531b0a00221df26fcaaff69555774618"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u3-day-3-activity-2-dry-retry.jpg",
+          "sha256": "02649960801c3344f1a04ee673004202ff756c5fbd30b6945ecae345776ffdfc"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u3-day-3-activity-2-dry-solved.jpg",
+          "sha256": "e03e9e9728d2ec4341b71b027b5744ad478f024b6176759746cbe940ff17b970"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-90.jpg",
+        "sha256": "3a1ece769d1f780fc56f0b3bdc9b9179a662835fc47ab247852897e9964c2ed5"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "3a15868c5c0a5e5e4f6adeb61401825250df8bba8af3a5487d7395b86817b191"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "c29f69a52496e81eddc249c6246016e7e90905ae78dfd35bf284c7f05b0634ec"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "bd803eaf13843db8f7f1b36d90dd5ad89934ba7aef8614dac3db7ab2646c451d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u4-day-3-activity-2-story-retry.jpg",
+          "sha256": "6bd60bcff8b93637f8398bfe00ee80c9a394697b64a144201f731ad53b6f06c8"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u4-day-3-activity-2-story-solved.jpg",
+          "sha256": "73067d49a1fd55f89ba0b58e8578f518875c855002b95fb19491f94b9daebf6a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "4134d493aff0889fd3fbf1cca00a0bae3ab90497404779ddd1ce6ac698439f6c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "5a70e017ca61fdaa4e39550c060fc1e18c7492123b34c7e6c6ab02e62714cb07"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "0eed066aeef08007976331f19fb7c6e5dfeb6b54990e455b9bd50f5bcf1d2309"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u4-day-3-activity-2-story-retry.jpg",
+          "sha256": "52c11482163ce9a9d314a0103ed71c8597a26418c204a927bcdfd9efdd8e3276"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u4-day-3-activity-2-story-solved.jpg",
+          "sha256": "1e01ed88440d22698ba257f5c3f028ff598720903f0dbb3716d6a0c1f3546fa2"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "6281c20940dddc77c9238608cf21f10840b68b811f64b9f9474d4a3085b1ebd9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "8ceadf1e0ed531dbfa961bd6172f209907fa43ffcadf58e9f4dbd951ad49318e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "e6b8c33937375aeeb5da65ff3053d6f276e48c46b832774398181674898a7099"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u5-day-3-activity-2-soft-retry.jpg",
+          "sha256": "8e0c609fda84c5cf55b7f2eb51866f9147f2ad6d53ec6e3db5936424d8e8858d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u5-day-3-activity-2-soft-solved.jpg",
+          "sha256": "3b13b64e9fca548a776587ca41d1d3db1f5e8722100c08abd468271ede872cb2"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-105.jpg",
+        "sha256": "1465edcdf317b0d55a4e8ae26b18680961ffe6b2bbbf9b636cf9673313b689e8"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "175c175ae157ae6b279fc618973b2c42696bb58005dc9a7fcedc00edf41b50a7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "5f631153971360a5d57b2f8729eaf7fdd42f7639baefaa2e806a8fdb93691723"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "619691e3c44ff31b9ed189ae63036657757e21d3127b003270ba0b00c82080a6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u5-day-3-activity-2-soft-retry.jpg",
+          "sha256": "269e0079ae499ce0a48504debb5ac827c0cd7f64e4c50ba328ea86fc766a9b2e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u5-day-3-activity-2-soft-solved.jpg",
+          "sha256": "eac7886004181095f2bc4749269ed80bb89030b05e23e614a5cd3ee9cbbf43a8"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l12-u6-day-2-activity-2-cry-initial.jpg",
+          "sha256": "cca34fe69ccca0ae67a48ecd5e7411fa0255b769bd1de5a868195a6bbb5497ca"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l12-u6-day-2-activity-2-cry-initial.jpg",
+          "sha256": "f7124d548677427beb41ae917662b3fb852ead313a9f477775ec8cf3173523d1"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u6-day-2-activity-2-cry-initial.jpg",
+          "sha256": "574b92d66fef239db8c18f3150a9f9b612a31f560bd908a21f172cb47b8557dd"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u6-day-2-activity-2-cry-retry.jpg",
+          "sha256": "bb60f3be9786679c02e3a8bf00d2d1e5e9cb6ab6050739c5c82377a25d0ea130"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l12-u6-day-2-activity-2-cry-solved.jpg",
+          "sha256": "63cefbe0daa151fceadd7c19f1895ab3b36197595c7397e6321bc8ee56c990bd"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l12-u6-day-2-activity-2-cry-initial.jpg",
+          "sha256": "bce8d3a864968f51b33a4df0168db3ee6ace8924b5f4a51a60954a8a6d5c44aa"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l12-u6-day-2-activity-2-cry-initial.jpg",
+          "sha256": "8612cc64130134b2b2dd586164d73cb63f0daee43d8bf99dd0672fae20a8c3b5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u6-day-2-activity-2-cry-initial.jpg",
+          "sha256": "1980e27ef3376382f538d2c22611e2f2992bcc5a35673706f8318f9751340a83"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u6-day-2-activity-2-cry-retry.jpg",
+          "sha256": "0fafd974d56a8c277a28d5749d692a47182416e59f02f0b5cf4e4dfdebe664cf"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l12-u6-day-2-activity-2-cry-solved.jpg",
+          "sha256": "cf9988ef7f4f3b9dda7519448e02f90a998a6f8754e0dd8e8abaaa90cec04b44"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-120.jpg",
+        "sha256": "949b9afcff4fbcf4ede0b233c8d2df788b9d5a7b94a03992de3a779ccdc52a90"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l13-u1-day-3-activity-2-case-initial.jpg",
+          "sha256": "9dd5d9b8b7e7065084072203af46a37219668a230fb6dba55c415b791f23ae5c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l13-u1-day-3-activity-2-case-initial.jpg",
+          "sha256": "bcbdff1b7ceac0e19285146ce5e39a3be3d4b225df2ee1409e73a10f6cc809c7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u1-day-3-activity-2-case-initial.jpg",
+          "sha256": "4172d49aa1b5521688a4177398812ec7f5e62695316524bcc6a9ef8b7079becd"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u1-day-3-activity-2-case-retry.jpg",
+          "sha256": "058a036ac655b1640f15ef7a220b8edb7a5fdbdae64d2b1626bf0397eaa156b6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u1-day-3-activity-2-case-solved.jpg",
+          "sha256": "048fe8e3f116039f6bea8642eb208b581a8a68067017ea4e613edc9c93e2d7f5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l13-u1-day-3-activity-2-case-initial.jpg",
+          "sha256": "3e26a63aa006609e6e77120028b5237dc03559949342d6c53c2d00b2fb55ec61"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l13-u1-day-3-activity-2-case-initial.jpg",
+          "sha256": "41220fae3164631502e272965968ab584bc389d30140545082b7f1a7c6748bf7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u1-day-3-activity-2-case-initial.jpg",
+          "sha256": "0c11b9628d1f1f12ee6b6741ec1e171fe0d867febce191dccbab135e18a56fd8"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u1-day-3-activity-2-case-retry.jpg",
+          "sha256": "050586fd346c1ff75666eb7d52dfed8a8ec5331930c9e38af616255f398f27eb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u1-day-3-activity-2-case-solved.jpg",
+          "sha256": "50cd4f25b8e3c911275cc9ef2f87ab8569a896ae4aefbf414f1e792eb7430c38"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "2ab9672bb89e0b4e3df1b1ee23fc187229d8b841e60242a37c9af9f9a144b8ca"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "9d3e144c86b79c661f2634ea19942b4e84654ac29c121eeab007560817ad7809"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "33d822ecfe3e901fe7d7d2571265013c861d8aad7effb730a23583203168ee93"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u2-day-3-activity-2-time-retry.jpg",
+          "sha256": "d9fc063819a5196dbaad91058bf3c7d19ed33c07b8f263ae07fe9c3f56770694"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u2-day-3-activity-2-time-solved.jpg",
+          "sha256": "a6e25835da04b853f2f1878ad48d63c6fb269aa4766416547cbf86c0f0e99b10"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-135.jpg",
+        "sha256": "1394f58cc04683f04e789b9fe63161471f68420ef347cc9c8800ad27e92bc768"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "a3fc87b2a2dc54394b79ca08586b2887e502ba1af5afbc349a27f69bec4e7978"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "15468cd8ced6a278eb2027733d09c69986bca9e878135a6b053ccf1213a55125"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "14e6b4c2cee62a641a4645773f6a94509394fb706f47588d73fc3a65840e4ffc"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u2-day-3-activity-2-time-retry.jpg",
+          "sha256": "138bb8ec9513dac6a55f7f044fa4741ebd080861d0e6a352537017b11b6f67f0"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u2-day-3-activity-2-time-solved.jpg",
+          "sha256": "cd5dd0c06b1f8458145a77d34e78ff913a1a0445ec8dc4be16c4632f324bb209"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l13-u3-day-3-activity-2-home-initial.jpg",
+          "sha256": "0197c9308cab396d7245af2eb4a5d3c37df405d4b5e4adaceb8b1d2258255150"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l13-u3-day-3-activity-2-home-initial.jpg",
+          "sha256": "0832ec0c05985890968c7847eb33cad2bbfdffd81c658b45b104f2b8b8276248"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u3-day-3-activity-2-home-initial.jpg",
+          "sha256": "053c671a8b9d7afd727e49c5a73a7926bd37f111fc8490863c78b9ccf7cff644"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u3-day-3-activity-2-home-retry.jpg",
+          "sha256": "31ff58c2fccd8012cde4bb5b1f639e7a6cf98a9899c52d115859ee9c3471b1ff"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u3-day-3-activity-2-home-solved.jpg",
+          "sha256": "f411cc28440ac3802e6b87d0db5936418bfdcbe7837908e73734676fc454cd8b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l13-u3-day-3-activity-2-home-initial.jpg",
+          "sha256": "248b3abfa271af7600918b9fc3e3906d7716370143ec857dc95d7b4b35abbda3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l13-u3-day-3-activity-2-home-initial.jpg",
+          "sha256": "43efc486579025ec882b6928c48f782573e983fc9c7bb3dd8314c65994b1ec76"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u3-day-3-activity-2-home-initial.jpg",
+          "sha256": "93923004b36015dca6060dd703bed45f56fcfc30dff37514ccc5bdfd1e134764"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u3-day-3-activity-2-home-retry.jpg",
+          "sha256": "1b4751d07fb50291b3ab11b89ceb64b766b265d4382e273210507bcd4bb885e7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u3-day-3-activity-2-home-solved.jpg",
+          "sha256": "3a0a6f291a012fde1ac93f00b5c8362c2b4b9d690efd040e94a7996d52a9601c"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-150.jpg",
+        "sha256": "12961aa0ea62aaf000eef108a692975cd9dc14ce1710e00e0918cde879881693"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "e7a1a4cd2f2f6b67cd8673247fdb39902bce981ea0e0dc0941a477b2983a57a3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "43cb42d70e9277d0b9d68877e940a0d59805ff194f7f6914acb95df387c5ccc7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "d5a2f0c6330bb69673f0d041806bebf9b74e3732a6f4cd3dfa624a8e27329eeb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u4-day-3-activity-2-use-retry.jpg",
+          "sha256": "c7f25009c6b0aefa0f81b271cbcd54c4fb6c5c03e588125d15f16a76f6dfa17c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u4-day-3-activity-2-use-solved.jpg",
+          "sha256": "da3f28f5f50869928af2a93487c0deb95cfe72ba8c49e92d4b43a1c78bda5628"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "c7bbf32511cfcc8f2671a2c82768677806178c9948199215cb2728a2ed1df8e9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "fc44a03d1875da1bf0ed6c767089e09a069dc3a63c869a837c30569a6ba7a45f"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "ebb0358c141567f6bdb59c8bc2fa3cd0641886ec2af1dcf192cfd6e64aaf70aa"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u4-day-3-activity-2-use-retry.jpg",
+          "sha256": "ac64be06b7e8f55aabe0dc8b52af5edb200dac346b6b9759ed58b66fff4567ce"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u4-day-3-activity-2-use-solved.jpg",
+          "sha256": "e6682887be2320235cf747833f0ccc7e47a67b13f88027aa61e9421e3f705cfa"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l13-u5-day-3-activity-2-side-initial.jpg",
+          "sha256": "a46e189709faa936b5f7b4da7c96095613a15f4ac45875a764990563b06096b0"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l13-u5-day-3-activity-2-side-initial.jpg",
+          "sha256": "561ea0c5be71f279add7ec6de144709f154e72ef7836f84924a6c1712bcdcffe"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u5-day-3-activity-2-side-initial.jpg",
+          "sha256": "da198cffeae99d99e99a0b447d2f6176d5026d3a0de5ee77d32be801c32eab48"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u5-day-3-activity-2-side-retry.jpg",
+          "sha256": "72828d407d5e80b736d1d118a50d10b2bee435d34da5e1c79db2ca6a6612b852"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u5-day-3-activity-2-side-solved.jpg",
+          "sha256": "1871dfdc650cd727c15f697cf254e037c6331abaa61abc6d62e619cf47e109b2"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-165.jpg",
+        "sha256": "7fdaee30aafe78b24d784f52d78a35f71c7a537d9d7f7b05f8cc36957b5257c5"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l13-u5-day-3-activity-2-side-initial.jpg",
+          "sha256": "90a066e1f6ee23107505a417f0027c2296436c6be6b8ca53f385623da3d9f4f6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l13-u5-day-3-activity-2-side-initial.jpg",
+          "sha256": "e422e60c0f15fcb07477249015475b4f76686d41c731ba70d20cee401cd65f38"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u5-day-3-activity-2-side-initial.jpg",
+          "sha256": "e1faae30a4868b728d06e084593d7ff9ad1710a3d15dfd5c2c6a2f0b6739684f"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u5-day-3-activity-2-side-retry.jpg",
+          "sha256": "15c1d8dbb1a3b7ee078967ccb5a016152d59f4b9920ad107de199146744ea414"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u5-day-3-activity-2-side-solved.jpg",
+          "sha256": "fbe84fe38e5f7634a4a1b049ea90b20048cf423133554bbf830300e686f78279"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l13-u6-day-2-activity-2-hope-initial.jpg",
+          "sha256": "2d5d12360a3875baab1cf1aa7edc6935f294ee8c9c4518e06846365fb4fa1653"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l13-u6-day-2-activity-2-hope-initial.jpg",
+          "sha256": "48269d54c074b7453eb07f27a41f3830ee7312fe207129661669ac2b7f2f33d6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u6-day-2-activity-2-hope-initial.jpg",
+          "sha256": "920e76b4b7b69ef939cc37ad0b9e3270ce73b8fbdc0abe4adcbb59e7f3616bd9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u6-day-2-activity-2-hope-retry.jpg",
+          "sha256": "0fb72af9fe70bb5bcb04ffd99dddaacdc0662e59e6716f29055135aeac2e6b4c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l13-u6-day-2-activity-2-hope-solved.jpg",
+          "sha256": "661dd563a2d7645b8ccc81bc0b8190723686d78abb20d8d2d9c3a830cb2091ef"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l13-u6-day-2-activity-2-hope-initial.jpg",
+          "sha256": "5f29a849179717546adcfa11b18dbe9fdaa8adf7474f685742bc52ed0f449436"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l13-u6-day-2-activity-2-hope-initial.jpg",
+          "sha256": "ed7f9d0f922b946409b7eb6f6a5b4840510c41579419bf71fa871d7d1ad5d1f2"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u6-day-2-activity-2-hope-initial.jpg",
+          "sha256": "1616bbdb110f0f69fccea3cf136e4eb9b4f1e586e27f691b66562f1ac4142344"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u6-day-2-activity-2-hope-retry.jpg",
+          "sha256": "5ca962ec6da71be5af0c1968a98ef8e61cd9c9af53523be9bfe72dd136a0febb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l13-u6-day-2-activity-2-hope-solved.jpg",
+          "sha256": "2651939613e106f29381f8ba485a3a471f60f6776c690efc24edd523dd854c7f"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-180.jpg",
+        "sha256": "5f214b06b236cf86da3a8fc586fa8cca0951eec004e29a9864b547e11471a0fb"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l14-u1-day-3-activity-2-fail-initial.jpg",
+          "sha256": "e20e7024163447da574a61b3303cee40edf1ee7fdb614f7d1916b2b89c3ea3e8"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l14-u1-day-3-activity-2-fail-initial.jpg",
+          "sha256": "def145eff19d0664f3f38308b5add1228edfa825787a4824c58779079ceaa493"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u1-day-3-activity-2-fail-initial.jpg",
+          "sha256": "9a54f7b76242fce4d7c530d41addcb8206944e267ef4b2b7e9546d4b73bf9ea4"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u1-day-3-activity-2-fail-retry.jpg",
+          "sha256": "5b5c7f6268d415427fc59215d1db6b3301658ae474f70c7098ad2a9034e9e986"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u1-day-3-activity-2-fail-solved.jpg",
+          "sha256": "6f4db7512fca1da8c26cb1e052ffabba678be9492ddb9090c247e13af59ba9e9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l14-u1-day-3-activity-2-fail-initial.jpg",
+          "sha256": "2de5b9500e6898917cb7dfa642b7bf27e900d8622914db76256c0a41b787a34a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l14-u1-day-3-activity-2-fail-initial.jpg",
+          "sha256": "9a4fca359bd3a2236ea4796bf257662aef7d0b52003bd6bc4fd459a1e4f4e72a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u1-day-3-activity-2-fail-initial.jpg",
+          "sha256": "d573169881a459bcf7ae329f5ed41760964e020398eaea750615f3b0985bdde6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u1-day-3-activity-2-fail-retry.jpg",
+          "sha256": "e07d70e098877eaeca10c043a89c2d057b2fb15e237806b480b501bd9dcbe335"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u1-day-3-activity-2-fail-solved.jpg",
+          "sha256": "75c6bbee44fd64e45a634c9723289d22643843906a25549935fae8fbe401a3a1"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l14-u2-day-3-activity-2-beach-initial.jpg",
+          "sha256": "c62f01d38bb1435d5f3015089bb8593eb3335d1d70b75631ddaaa4e045137785"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l14-u2-day-3-activity-2-beach-initial.jpg",
+          "sha256": "17cbb305610e769f28725e5a89f2f448f9e720b75267bbc752f3eadca29281c4"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u2-day-3-activity-2-beach-initial.jpg",
+          "sha256": "ed8960ed8ed7ca76bb92dd494474c44d845289e1f1a7c16c51a0e4b17ee9dc5c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u2-day-3-activity-2-beach-retry.jpg",
+          "sha256": "f5247c31e4e726c5fcbd90b27f8ec719967f3f3595f4b94b4efd66fa7cd17439"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u2-day-3-activity-2-beach-solved.jpg",
+          "sha256": "795a97dfff44d51ad7dcb6576cfb6d7522339d7c29f5385e0043ad1e99831ff8"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-195.jpg",
+        "sha256": "d87aab72e6ee6b71174a908b0d5553b0420c24a65eef69a8a2bd4dd7307c826c"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l14-u2-day-3-activity-2-beach-initial.jpg",
+          "sha256": "e11e810d74e299dd66f9c1c2b583cdcfe3b0b4306ae087c93ee5338d82e90968"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l14-u2-day-3-activity-2-beach-initial.jpg",
+          "sha256": "5154352c59954c3d14cb4dd2b0fa215f0429e902b672c2721d226233d386e4e5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u2-day-3-activity-2-beach-initial.jpg",
+          "sha256": "16ec4903fb9adc0be81204c36e6ee8cc7a51709c39a2e3e4a5b148ac4f5c7daa"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u2-day-3-activity-2-beach-retry.jpg",
+          "sha256": "b1a5d1ee84e188e3f62e240b687900e378576a206d0159cbf442e3f00fed39de"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u2-day-3-activity-2-beach-solved.jpg",
+          "sha256": "01f458cda7edf474c8dc917f1e94eb3be4c0c3ce7a8a88364c50048222cfcf47"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+          "sha256": "63397e5a9a148dc9a7085bb6f1d8e86bfa451887f09b830fc8e75e44a113229d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+          "sha256": "4b53ed3e4bc20b04e5b8950c656819bd76525e4da57f9f4c6d306ca18e72b6a0"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+          "sha256": "496ac0a7228b8e65d7800f4b44d6b97e742e722f5919beb43f437da25b466119"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u3-day-3-activity-2-know-retry.jpg",
+          "sha256": "d20e1c4751be5a03310a9b871de71d349e03b2019a4a8b2af8ab5f9de026d683"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u3-day-3-activity-2-know-solved.jpg",
+          "sha256": "af31d7cf2d73170832c666a8f8167ffabe5694fd5afb871662d7463b937dd30d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+          "sha256": "b7f8d932a1ae27f993ddb203f03fc041079bc1b3f7a894f19944a4a2be1a89d4"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+          "sha256": "eccb3483b9a7f271a1529b2f9f2a1e6286374717a54e30d3648d330fc7bdcb81"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u3-day-3-activity-2-know-initial.jpg",
+          "sha256": "ba04eff428f07e09aff5fa878d6e0aa153a6efdc74116efa3cf1c561925c3103"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u3-day-3-activity-2-know-retry.jpg",
+          "sha256": "2de69d63b2177aaab7308e5af086d2466c6e59aa15038c67bdf755d19ad6bf60"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u3-day-3-activity-2-know-solved.jpg",
+          "sha256": "73b1ea6f162b34a991a563a4ceb40fd81e789059b1ab6433c2532ba3a73865c4"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-210.jpg",
+        "sha256": "730a1b2087dbf20c3cc7b763e9f755410a5a2b4fef96430f9913727e254d99e5"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l14-u4-day-3-activity-2-new-initial.jpg",
+          "sha256": "5fc29055b2c69a830d289dc874ba3aa0b73d8b51d9d1e7d2cd047430455805db"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l14-u4-day-3-activity-2-new-initial.jpg",
+          "sha256": "a03b8b2f7f49d2c8418bcb3e9b8df2ae80814e72a16dfb64ca13c2f8031d7d7b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u4-day-3-activity-2-new-initial.jpg",
+          "sha256": "c34f0236ca6f298574796206e016c78366197b2b93aaa60746e8b2992323066d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u4-day-3-activity-2-new-retry.jpg",
+          "sha256": "7b3d930df9f2884c6dd5c7bf053b119440b4fde7e40f689887ef803405c27600"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u4-day-3-activity-2-new-solved.jpg",
+          "sha256": "6db3c9fc5703277285d01af0e187a19354b06b3e435cd4cde0ee53261fcc6242"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l14-u4-day-3-activity-2-new-initial.jpg",
+          "sha256": "42b29121f40d478305823d63c40aa60cedc6cac61ebe5cd9d403f952483e7df6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l14-u4-day-3-activity-2-new-initial.jpg",
+          "sha256": "14927b111ce39ba3135dd8963fe6c254c38fc5f6b91488d3b75ddbe4b872bea7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u4-day-3-activity-2-new-initial.jpg",
+          "sha256": "493e3de920193f6446839e23b15cdf8033bf08184774920241a74bbcbb0cf0a7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u4-day-3-activity-2-new-retry.jpg",
+          "sha256": "588b3ee4fbf71b15e9320b13a8c92aa4cd7b59d6b04fd6d7052e2891c6d9eafc"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u4-day-3-activity-2-new-solved.jpg",
+          "sha256": "3f7156e9a6e854ca9049067c5f7d3229587dc1c07217e8ad60bc1db2f1d0fba5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l14-u5-day-3-activity-2-town-initial.jpg",
+          "sha256": "6aa9f463217d448b4704e107b387929f712fec8d2c6b4cfb75f32ea8740eccfa"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l14-u5-day-3-activity-2-town-initial.jpg",
+          "sha256": "0e2b443e69824fb92ba0e8d6de04a54370e47142b6cd2e25a672ef65dacea72c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u5-day-3-activity-2-town-initial.jpg",
+          "sha256": "9d3202c21547bcf1c59d267626c8a86565d0e9368854c1d3e6ab98cb5a2e007b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u5-day-3-activity-2-town-retry.jpg",
+          "sha256": "84b7cae5f2eb5c59b5ac89614b9431b82a0924d4df257f17fb940ad95f7efec3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u5-day-3-activity-2-town-solved.jpg",
+          "sha256": "1794eebeb52f78e0764b3bfd737f52caa230858e5505ca63a1329f6d6354544f"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-225.jpg",
+        "sha256": "f31f1e9b63d753e327a1113f6c5e39db59153caa6bb8b0b0ef018eff7a06947d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l14-u5-day-3-activity-2-town-initial.jpg",
+          "sha256": "abb243244290a808814a6e4bb94c50d0720a39e49c57884604d9a4b83d6b1b82"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l14-u5-day-3-activity-2-town-initial.jpg",
+          "sha256": "15454c9d812fb6a6edafbf71b03c81bf080ec163e5f8407c1943a6b0443302e6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u5-day-3-activity-2-town-initial.jpg",
+          "sha256": "6976dd0584da09d307bc36c276036bd6d82af53069d75c6b5d70a0f386e0ce7b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u5-day-3-activity-2-town-retry.jpg",
+          "sha256": "9be57e5862859433267b0867f39f7bde9c2627ae7e1328a8189798634565904a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u5-day-3-activity-2-town-solved.jpg",
+          "sha256": "4d2012c19daaf205a062d2dbae0662700e188cd3049ec44ce66227112a6d0b4f"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l14-u6-day-2-activity-2-cook-initial.jpg",
+          "sha256": "0708b19d5e1b50a6b01303e77ed52b9e7cc9d59a2d1fe9986a8f8cd1ddba795d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l14-u6-day-2-activity-2-cook-initial.jpg",
+          "sha256": "99120ad1f6588060e7bc67fffa84164b997af4d0e9a1d2a63f03bdd811fa1e45"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u6-day-2-activity-2-cook-initial.jpg",
+          "sha256": "e4ebf03e80e8789faef6cd46540a9b5f304928fd1abf490f51b84270bcacb780"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u6-day-2-activity-2-cook-retry.jpg",
+          "sha256": "0ddd08658e143a2704e039fadd11a8b7d1c447e08717ac923ed9fe38659f64a3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l14-u6-day-2-activity-2-cook-solved.jpg",
+          "sha256": "059c3199ee53877d303d05b99362608a923fedd6e1abdccc3a7693c92b8e8c56"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l14-u6-day-2-activity-2-cook-initial.jpg",
+          "sha256": "e299e78a164ee12c7bc18ce13dbe443b5272ae5c493b5074b188b582e91f56cc"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l14-u6-day-2-activity-2-cook-initial.jpg",
+          "sha256": "c457617a40485c7c8a82265ab64c99fdfb435c69955c7efdf9553ff2f75a5d84"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u6-day-2-activity-2-cook-initial.jpg",
+          "sha256": "b3daa622fd275c0268d55da5fe203cda8ab779537f8e3585b3830025e79742a3"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u6-day-2-activity-2-cook-retry.jpg",
+          "sha256": "dc47d7f8b06d3745536f8761db66b9e8d483b56d8b83819158cd1c5bee243d85"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l14-u6-day-2-activity-2-cook-solved.jpg",
+          "sha256": "e2cbb2a17dd1cd640ace57f1becc0d77739662dcdec3fbe5a817cc51c99da948"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-240.jpg",
+        "sha256": "6be8a368e0414117c2aea2fc88ac93770f6825639703cd4cccf8506897495526"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l15-u1-day-3-activity-2-large-initial.jpg",
+          "sha256": "aae9daa4c81ec71415ca4887a75fcc01d8330698b5ac38a0055dc054c9ea6b84"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l15-u1-day-3-activity-2-large-initial.jpg",
+          "sha256": "624e896b6c5452d9106fa334cc1a3316eb8a169928264134d6e4ae0e7c7b2610"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u1-day-3-activity-2-large-initial.jpg",
+          "sha256": "3423a8cdf8f9d41393d0ebc2ee38a507230f75db051f8cb7846001b51ad53550"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u1-day-3-activity-2-large-retry.jpg",
+          "sha256": "93ad135d46f30955ae8a1397ff58660c49a36737418fc3446bdc0c818a76010b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u1-day-3-activity-2-large-solved.jpg",
+          "sha256": "973051d52572ec30e515ce5fe5e3da1ecb098cc950df215c47727a57c1094ba5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l15-u1-day-3-activity-2-large-initial.jpg",
+          "sha256": "d685fe494bd5e50a6d67e23897813da3721540828c3e124ec0d5e42f68f01ab6"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l15-u1-day-3-activity-2-large-initial.jpg",
+          "sha256": "0b3b25ca381e9a428b38a2c763e1c3c0dd65220c9a8dbd6775517fc954b69126"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u1-day-3-activity-2-large-initial.jpg",
+          "sha256": "1169ceb65926a0479702d5a6c8a3d49b35581619955d54e2cbb4bec28dc1fa9b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u1-day-3-activity-2-large-retry.jpg",
+          "sha256": "5970a6437a1270fea1142a0d157443fb5404e10c81cde099de2f8e923f67625b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u1-day-3-activity-2-large-solved.jpg",
+          "sha256": "d90a71242982cc96da89da476c9769b952b523427e7e4601c23fd45dded735a9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l15-u2-day-3-activity-2-form-initial.jpg",
+          "sha256": "54f2fec2eebbdf1a70b6937f593a63332f18cd716d50979c25d4f8615093bc1c"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l15-u2-day-3-activity-2-form-initial.jpg",
+          "sha256": "26676072dafb86323c35b77cc2c4cf01f69c5058af6085ef9771b09a25ecec25"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u2-day-3-activity-2-form-initial.jpg",
+          "sha256": "989d79e9cc0fe5db4bc220ed44bf5cbf7c0e62e1a7e3f282bddffc7afbeeb5e8"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u2-day-3-activity-2-form-retry.jpg",
+          "sha256": "291b22ca8ee625dd5da3696f26fbc0a12257b7afe8cefd3a3304587911a2a645"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u2-day-3-activity-2-form-solved.jpg",
+          "sha256": "4d09b2a5bfd21d65ceeeccccebc20611f3143425764b77f7e500b9e4746ca5d0"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-255.jpg",
+        "sha256": "60bc5973cb0a76348baf85abab18b5bbc7f565bb1f6f3519039fe718ec06a050"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l15-u2-day-3-activity-2-form-initial.jpg",
+          "sha256": "4a3b847ab3f97b2b024aa1da84453ba218c111b2228c6af2f0b4c2ae01fcf4f7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l15-u2-day-3-activity-2-form-initial.jpg",
+          "sha256": "359e4938be1e26b60f9bf5a16d1616959bc6d8fa6d80419e3776014196182c5b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u2-day-3-activity-2-form-initial.jpg",
+          "sha256": "337d1f0756f7924d25685740ef993a5c5f2f8504992a402fb1bd004d709719c9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u2-day-3-activity-2-form-retry.jpg",
+          "sha256": "89482215c0b44aa47a83e5665aacedfe516c605113db3af746c03a1da48f49ab"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u2-day-3-activity-2-form-solved.jpg",
+          "sha256": "f98f2fe3f06979209135cfa5d298a2ea81a78b2ab06fcdefb30e1da3b9b092b2"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l15-u3-day-3-activity-2-shirt-initial.jpg",
+          "sha256": "49b04a14fe7f1f6c388ab30f39e7e7c538a56759036060a9bd3157f250b6b538"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l15-u3-day-3-activity-2-shirt-initial.jpg",
+          "sha256": "22cdb3055d5dfde2bdb37011c10d6aec3bffece766b5a45462a92b607dc7a69e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u3-day-3-activity-2-shirt-initial.jpg",
+          "sha256": "7c7f2c0a6064c4f8a204c5f447ca92abe6eff6711fa183e01cb9e27a7926be9a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u3-day-3-activity-2-shirt-retry.jpg",
+          "sha256": "5ca2e89f82a30e2441a2a6eaa2106b9983b9f23591941294826e60526bcd58e9"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u3-day-3-activity-2-shirt-solved.jpg",
+          "sha256": "e70ca69fbcd66821e2cdd3f22d3a4ff31381dc8592d8254082c015f4c3e12b22"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l15-u3-day-3-activity-2-shirt-initial.jpg",
+          "sha256": "f90f41a1b9af3979c6f2f66d1a2c28740b5990e6e09b909f257faa7990a922f7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l15-u3-day-3-activity-2-shirt-initial.jpg",
+          "sha256": "d68c1b0735a074d8627d1f72b8dd89a7ad3a58515d0a439d37ac8568e3f0fd73"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u3-day-3-activity-2-shirt-initial.jpg",
+          "sha256": "eb3d60e173695e7decbbb81cb74dce0fab1808bd261abfc04e62235a29dcd64b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u3-day-3-activity-2-shirt-retry.jpg",
+          "sha256": "018f14cc1012a8d08e22dab35b5808600e078a28609da4ab37e09b4d59635d19"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u3-day-3-activity-2-shirt-solved.jpg",
+          "sha256": "a44b0b840f661e48d4e83a8165949d43b0486ec3c545736e7aa5593c6df92541"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-270.jpg",
+        "sha256": "65ef1f8613f3f1d45e6ff0b6c6cf48d4e6f453072d8a23ea2bd4960f8078de22"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l15-u4-day-3-activity-2-point-initial.jpg",
+          "sha256": "eef7c7ce3c6180e7c6649c5cf2e5e3cd78b5690a3087eee4b295317b5dd69ce5"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l15-u4-day-3-activity-2-point-initial.jpg",
+          "sha256": "4133eb23bcb61e6779e4cb6944d42c31e8e9ad28520d6e20e28d5cbb7ff46c44"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u4-day-3-activity-2-point-initial.jpg",
+          "sha256": "bd6acab2275eb59803f2bbb382939b975c46b34c8bccf5f6dd180a65424a526e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u4-day-3-activity-2-point-retry.jpg",
+          "sha256": "6de7dfd0b352498acf5661dbdbbd9f6120d7393301f391e2e0c76ec9e5796efb"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u4-day-3-activity-2-point-solved.jpg",
+          "sha256": "06769262f14c1c50362f99392f821ff4b7954f1e1e0e0ddcc07fc927093d0aef"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l15-u4-day-3-activity-2-point-initial.jpg",
+          "sha256": "fb21fab56ccfc256965e3ecf0ba206aa39ee6c689fc84ad15f2d53df8515fb95"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l15-u4-day-3-activity-2-point-initial.jpg",
+          "sha256": "ed374e2bd7be5869cde81b06b514861187fa5b2e4e36eda959aba7c5fd792299"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u4-day-3-activity-2-point-initial.jpg",
+          "sha256": "ee8a277c1434e78af7e26f3fde4fc7d69bb1acf9b6dd0a58e829198b011d781b"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u4-day-3-activity-2-point-retry.jpg",
+          "sha256": "554a17fca5a0f3b268abfff5c3f7db4bac80792456f6d4c78a2ddd2dc6d9a4d7"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u4-day-3-activity-2-point-solved.jpg",
+          "sha256": "32b10b1f3b698bfddbb05434f358c4a110aca24a52d1078376bbec75b00e69fe"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l15-u5-day-3-activity-2-buy-initial.jpg",
+          "sha256": "f8632ae1897dbd9b887462ae43967bbdd5bb43465b700707fff47da24f7d1555"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l15-u5-day-3-activity-2-buy-initial.jpg",
+          "sha256": "bd1fc26868d160671eedd186362684a4359db704d3b68594de79b3209da28985"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u5-day-3-activity-2-buy-initial.jpg",
+          "sha256": "b81381a558d433bf88dac2c575f6753116477a9163515f5b7e85a391a02b9949"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u5-day-3-activity-2-buy-retry.jpg",
+          "sha256": "f9394403ba0f70cbd07c1df67d142d0a368391f0fcd6d71faa3674104bf77d9e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u5-day-3-activity-2-buy-solved.jpg",
+          "sha256": "c84a411e22ec11b7db52ce237521c49060c8b2ce90bb81f9152de3f778f27d26"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-final/sheet-285.jpg",
+        "sha256": "7be9fa23ea16b806587bd8cd75f7428170f788bb4b778c5625e4172162a0d277"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l15-u5-day-3-activity-2-buy-initial.jpg",
+          "sha256": "29be0392063d46005dc01e375fc44a33dede3c4178553de7c15b07e5569d2100"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l15-u5-day-3-activity-2-buy-initial.jpg",
+          "sha256": "52c9c43bb6d7a51ad58603a04d696f0b993fa424f113ae47a23f7bc3b05d6a91"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u5-day-3-activity-2-buy-initial.jpg",
+          "sha256": "aa831d717fff447e09c43fd9664da6941cc0c5288a9fd7eca40f4182f1d9b95f"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u5-day-3-activity-2-buy-retry.jpg",
+          "sha256": "7e7f04878f93a2aa792ded1980dab933147f7a40ee4cfb38c1539ec9fe9cb61f"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u5-day-3-activity-2-buy-solved.jpg",
+          "sha256": "a87a49c6e893a94ee03cf898ed08db66035640b5a2451823f735f0ba38559f27"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-late-i3-l15-u6-day-2-activity-2-hurry-initial.jpg",
+          "sha256": "5153404fda8e56e4c04b3520cfb7906f9b612fcd08edbeffe38b036ac5654186"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-missing-i3-l15-u6-day-2-activity-2-hurry-initial.jpg",
+          "sha256": "9b275f2202245bd18fda85d523eda872c6d63324f06bcb9438b1048d8bc49538"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u6-day-2-activity-2-hurry-initial.jpg",
+          "sha256": "94fdd2b065c7bbe2cf297170a57f86f782b9305c9ad534c58f7543d96d113a5e"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u6-day-2-activity-2-hurry-retry.jpg",
+          "sha256": "8a1f5d6099bee77192c043b4d4627343dc69b176468c0cb875b3c4f8a50b0417"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1024x768-reduced-ready-i3-l15-u6-day-2-activity-2-hurry-solved.jpg",
+          "sha256": "c97ba1da2feeaeef756086ae1cd8cfed4ac10d37658fc717222cb8979e41397a"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-late-i3-l15-u6-day-2-activity-2-hurry-initial.jpg",
+          "sha256": "1462fdf5c0461471ada0b2ed25a7656b89b3cec6f9695cc9280f882b90d50ced"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-missing-i3-l15-u6-day-2-activity-2-hurry-initial.jpg",
+          "sha256": "0055a45163bc02d1738185b7bc0fe0d03465f8eb9fac7704da8245286b6cd13d"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u6-day-2-activity-2-hurry-initial.jpg",
+          "sha256": "7669dde33538d8c414c8029af73c38cc21fdc555e9c9e2aee32f217b3f0474d4"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u6-day-2-activity-2-hurry-retry.jpg",
+          "sha256": "8441a37339750666f03a1f5d74f49448c989f7c7dc215a9df2f0310adcee9546"
+        },
+        {
+          "path": "output/course-r43/tiles-final/1180x820-normal-ready-i3-l15-u6-day-2-activity-2-hurry-solved.jpg",
+          "sha256": "578abaa4429d86bc93d24058e7de665fde8c1a02503e8565653a5b2d128d77c5"
+        }
+      ]
+    }
+  ]
+}

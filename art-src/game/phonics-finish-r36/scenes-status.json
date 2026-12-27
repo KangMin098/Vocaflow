@@ -1,0 +1,121 @@
+{
+  "round": 37,
+  "scope": "Twelve independently accepted raster scene bindings; overall graphics work continues",
+  "delivered_scene_words": [
+    "city",
+    "afternoon",
+    "age",
+    "autumn",
+    "birth",
+    "buy",
+    "call",
+    "chance",
+    "change",
+    "cheap",
+    "check",
+    "clever"
+  ],
+  "app_connected": 12,
+  "previous_bindings_preserved": 104,
+  "cumulative_original_empty_bindings_resolved": 116,
+  "remaining_original_empty_bindings": 79,
+  "physical_original_empty_bindings": 195,
+  "original_atlases_unchanged": true,
+  "affected_visual_refs": 132,
+  "learning_refs": 116,
+  "assessment_refs": 16,
+  "courses": 43,
+  "activities": 91,
+  "quizzes": 7,
+  "artwork_excluded": [
+    "believe",
+    "borrow",
+    "climb"
+  ],
+  "delivery": "art-src/game/phonics-finish-r36/scenes-delivery.json",
+  "app_reviews": [
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-app.json",
+      "sha256": "54c36add812b409fd0f2a5e107c02f7c407a6e164b82b35f5889dc4cbbebf26b",
+      "git_sha256": "54c36add812b409fd0f2a5e107c02f7c407a6e164b82b35f5889dc4cbbebf26b",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-app.json",
+      "sha256": "fb8f4cdf08f8bb4315a1a8d934a9fb8e2e0bc7af2552bb8801b46695acb3dce2",
+      "git_sha256": "2cd4099a5a6bd1439508ed9db9ac7c275b5e0452b49f2e10c9238eb876ec24e0",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "verification": {
+    "gate_tests": 3,
+    "component_tests": 4,
+    "browser_configurations": 39,
+    "failures": 0,
+    "errors": 0,
+    "missing": 0,
+    "writes": 0,
+    "typecheck_changed_runtime_and_checker": "PASS",
+    "typecheck_full_web": "BLOCKED_OUT_OF_MEMORY_AT_4GB_AND_5GB",
+    "scoped_lint": "PASS",
+    "ai_style_findings": 0,
+    "git_diff_check": "PASS",
+    "actual_activity_words": [
+      "city",
+      "buy",
+      "chance",
+      "change",
+      "clever"
+    ],
+    "other_seven_gallery_only": true,
+    "unavailable_kinds": [
+      "listen",
+      "spell-pick"
+    ],
+    "fixture_only": true,
+    "physical_pad_touch": false,
+    "whole_book_accepted": false,
+    "live_auth_and_microphone": false
+  },
+  "legacy_restrictions": {
+    "actually_displayed_original_cells": 103,
+    "restriction_safe": 80,
+    "human_face_replacements": 23,
+    "reuse_accepted_not_yet_connected": [
+      "choose",
+      "pick"
+    ],
+    "crop_finish_hold": [
+      "face"
+    ],
+    "other_same_word_stock_insufficient": 20,
+    "stock_inventory": "art-src/game/phonics-finish-r36/legacy-stock.input.json",
+    "independent_restriction_reviews": [
+      "art-src/game/phonics-finish-r36/judge/sol-existing-exposure.json",
+      "art-src/game/phonics-finish-r36/judge/terra-existing-exposure.json"
+    ]
+  },
+  "production_at_this_checkpoint": {
+    "scene_candidates_prepared": 32,
+    "scene_words_delivered": 12,
+    "held_scene_words": 7,
+    "other_prepared_pending": 13,
+    "not_produced": 59,
+    "first_unit_art_pending": [
+      "finish",
+      "fresh",
+      "push",
+      "show",
+      "shy"
+    ],
+    "existing_short_preserved": true
+  },
+  "external": {
+    "db_storage_writes": 0,
+    "local_main_integration_not_performed": true,
+    "previous_main_other_owner_changes_preserved": true,
+    "push_not_performed": true
+  }
+}

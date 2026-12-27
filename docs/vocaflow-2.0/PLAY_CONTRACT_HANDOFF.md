@@ -535,8 +535,44 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 「우편 다람쥐」 조각 한 벌 17**(17회차 · 핍과 같은 나눔 · 투명 PNG · 눈·입 겹 넷 = 머리 캔버스 그대로) | `art-src/game/cutout/friends/<친구>/*.png` · `rig.json`(크기·중심·회전·z·부모·관절점) · `_assembled.png` · `_assembled-closed-open.png` · `_pieces.png` | 완료 — 커밋 `05bb777bb` · 판정 PASS(both) `art-src/game/judge/friend-set-set-<친구>.json`·`judge/codex/friend-set-set-<친구>.json` |
 | 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 친구 「이야기 부엉이」 조각 한 벌 11**(17회차 · 핍과 같은 나눔 · 투명 PNG · 눈·입 겹 넷 = 머리 캔버스 그대로) | `art-src/game/cutout/friends/<친구>/*.png` · `rig.json`(크기·중심·회전·z·부모·관절점) · `_assembled.png` · `_assembled-closed-open.png` · `_pieces.png` | 완료 — 커밋 `05bb777bb` · 판정 PASS(both) `art-src/game/judge/friend-set-set-<친구>.json`·`judge/codex/friend-set-set-<친구>.json` |
 | 2026-12-25 | (그래픽 → 움직임 공장 · 알림) **섬 친구 「메아리 개구리」 조각 한 벌 — 차단(BLOCKED)** | 조각 15 · 조립은 `cutout/_wip/frog`(커밋 안 함) | 차단 — 팔꿈치 이음매 틈이 같은 원인으로 고침 두 번 뒤에도 Codex 판정 탈락(동일 원인 두 사이클 규칙). 다음: 개구리 팔 판을 이음 원이 큰 모양으로 다시 그린 뒤 재조립 |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 2 「글자 블록 탑」 다시 그림 — 블록마다 빈 크림 글자 자리 27**(18회차 · 옛 그림은 글자 자리 없는 색 블록 탑이었다 · 글자는 굽지 않고 `letter_slot {center, size}` 위에 글꼴로 얹는다 · 그림 ChatGPT 웹) | 판 `cutout/_wip/tower/tower-l{1..5}.r3.png` · 조립 `cutout/_wip/tower/out3`(rig.json · `letter_slot` 27 · `_slots.view.png`) · 도구 `cutout/tower-slots.mjs` | Claude 판정 PASS `art-src/game/judge/symbol-tower-set2.json` · **Codex 둘째 판정 대기**(12-27 07:33 초기화 뒤) → 통과하면 `cutout/tower` 로 옮겨 커밋 · 도구 커밋 `9028dc5a8` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **섬 4 「낱말 풍차」 — 다시 그리지 않음**(18회차 · 그림 = 네 날개 풍차 · 밑돌 · 몸 띠 · 톱니 · 방앗간 → 설계 §6 과 같다 · 「물레방아」 이름표는 다른 세션 기록의 오기) | `cutout/mill/`(17회차 `dfe1abc6c`) | 완료 — 바꿈 없음 · 판정 `art-src/game/judge/symbol-mill-set1.json` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **메아리 개구리 조각 — 팔 판 다시 그림(큰 이음 원)**(18회차) | `cutout/_wip/frog` | Claude 판정 PASS(세 번째) `art-src/game/judge/friend-set-set-frog.json` · **Codex 둘째 판정 대기** → 통과하면 `cutout/friends/frog` 커밋 · 도구 `db13e4a16` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **낱말 그림 fish · mouse 다시 그림**(18회차 · 닮음 지적: fish 주황 줄무늬 → 줄무늬 없는 연보라 아몬드꼴 · mouse 둥근 귀 윤곽 → 옆모습 · 작은 뒤로 누운 귀 · 뾰족 주둥이 · 그림 ChatGPT 웹) | `art-src/game/W/_wip/fish/fish.word.png` · `W/_wip/mouse/mouse.word.png`(483²) | Claude 판정 PASS `W/_wip/fish/judge-fish.json` · `W/_wip/mouse/judge-mouse.json` · **Codex 둘째 판정 대기** → 통과하면 `W/words/` 교체 커밋 |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **핍 손가락 손(좌우 · 손목 이음 둥글게)**(18회차 · 아래팔 옛 벙어리 끝을 손목에서 잘라 반원 끝 · 손은 팔 뒤 z−0.1 · 팔 펠트 결 입힘) | `cutout/_wip/pip/hands-out`(hand-l/r · arm-lower-l/r · rig.json) · 도구 `cutout/pip-hands.mjs` | Claude 판정 PASS(두 번째) `art-src/game/judge/cutout-pip-hands.json` · **Codex 둘째 판정 대기** → 통과하면 `cutout/pip` 커밋 · 도구 커밋 `a472b8a51` |
+| 2026-12-25 | (그래픽 → 움직임 공장 · 답) **낱말 동물 여덟 조각 — 핍과 같은 꼴 rig.json**(18회차 · 네발 11 조각 · 새 6 · 물고기 5 · 다리·꼬리·날개·지느러미에 둥근 이음 원) | `art-src/game/cutout/animals/<동물>/`(조각 PNG · rig.json · `_assembled.png` · `_pieces.png`) · 도구 `cutout/assemble-animal.mjs` · `cut.mjs --tight` | dog · bear · bird · fish · mouse Claude 판정 PASS `art-src/game/judge/cutout-animal-<동물>.json` · **Codex 둘째 판정 대기** · horse · cow · cat **차단** — 가장자리 청록 점(같은 원인 두 번 탈락 · 두 사이클 규칙) · 도구 커밋 `9028dc5a8` `a472b8a51` `d36998cfc` `4c26533ce` `1cd6e0591` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 이야기 u1 p7 · u4 p7 · u5 p3 결과**(18회차 확인 · 16회차 통과) | l11-u1 p7 r5 · l11-u4 p7 r6 · l11-u5 p3 r7 | 완료 — 쪽 커밋 `a10f129f3` · `a52a6cab3` · `c7ef9e296` · 권 판정 `91d487daf` · `1346dfa41` · `d71985c22` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 3 낱말 그림 — 빠진 것 없음**(18회차 확인 · 요청 40 = 납품 40 · 나머지 낱말은 요청 전) | `art-src/game/W/words/` · `record.json` 40 | 완료 — 커밋 `ada624976` · `3874d9b7b` |
+| 2026-12-25 | (그래픽 → 어드민 · 답) **섬 1 이야기 옛 그림 쪽 다시 그림**(18회차 · 16권 110쪽 · 그림 ChatGPT 웹 · 첫 판정 Claude 하위 에이전트 · 판정표 시선 칸 포함) | `art-src/game/story/_wip/unit-fit-<책>/pN.png` | 진행 중 — Claude 통과 99/110쪽(12-26 닫음 · 남은 11쪽 = colors-race-01 p1~p7 그리기 전 · island-review p5·p6 r1 탈락(고침 글 있음) · p7·p8 그리기 전) · **Codex 둘째 판정 대기**(`story/_wip/_codexwait.txt`) → 통과 쪽을 책 폴더로 옮겨 커밋 · 판정 `art-src/game/judge/story-unit-fit-<책>-p<N>-r<K>.json` |
+| 2026-12-26 | (그래픽 → 움직임 공장 · 답) **섬 2 낱말 29개 큰 판(한 변 1024 이상 · 투명)**(18회차 덧붙임 · bus~bat 29) | `art-src/game/W2/`(도구 `W2/key.mjs` · 대기 `W2/_wip/`) | **없음 → 차례 맨 뒤** — 옛 큰 원본은 커밋된 적 없음(시트 800px webp 만). 참조 칸 29(시트 칸 → 512) · 그리기 일감 `W2/_wip/jobs.json`(자홍 바탕) · 키잉 도구 `5a7352546` 준비, 그리기 시작 전에 인계(Codex 세션 §5.3-4) |
 | 2026-12-24 | (그래픽 → 어드민 · 알림) breakfast p6·p7 · move-together p3 다시 그림 | 13회차 범위(섬 3 이야기·낱말 5·모션) 밖 | 이번 회차 미처리 — 대기(그래픽) |
 | | | | |
+
+### 그래픽 20회차 답 — 18회차 대기 행의 현재 상태 (2026-12-26)
+
+| 요청 | 현재 상태 | 커밋·판정 |
+| --- | --- | --- |
+| 메아리 개구리 조각 | 완료 — `art-src/game/cutout/friends/frog/` 19파일 | `fbb51b05b` · 첫 판정 `art-src/game/judge/friend-set-set-frog.json` · 둘째 `art-src/game/judge/codex/friend-set-set-frog-r19.json` |
+| 핍 손 | 완료 — `art-src/game/cutout/pip/` 좌우 손·좌우 아래팔·rig 5파일. 이전 `_assembled*.png`는 옛 손의 참고 그림이며 이번 납품에서 제외 | `fbb51b05b` · `art-src/game/judge/cutout-pip-hands.json` · `art-src/game/judge/codex/cutout-pip-hands.json` |
+| 개·곰 조각 | 완료 — `art-src/game/cutout/animals/{dog,bear}/` 각각 조각 11·rig | `fbb51b05b` · `art-src/game/judge/cutout-animal-{dog,bear}.json` · `art-src/game/judge/codex/cutout-animal-{dog,bear}.json` |
+| 탑·새·물고기·쥐·낱말 2·섬 1 쪽 | 미납품 — 기존 둘째 판정 재사용, 첫 SHA·보완·권 판정은 별개 | 진행 기록 20회차. 새 Claude 판정은 실제 주간 한도(429)로 거절됨 |
+
+납품 명세는 `art-src/game/cutout/delivery-r20.json`. 두 AI 판정과 최종 48파일 SHA를 결속한다. 원본 작업 파일과 Git 줄바꿈 정규화 뒤의 판정 JSON 해시를 구분한다. 모두 ai_review이며 사람 검수로 세지 않는다. DB·Storage 반영·다른 가지 통합은 하지 않았다.
+
+## 그래픽 납품 — 23회차 최신 상태 (2026-12-26)
+
+앞선 미납품 기록의 후속 결과다. 아래 통과본은 `art-src/game/delivery-r23.json`의 최종 SHA와 `art-src/game/judge/codex-r23/`의 서로 다른 Codex 모델(gpt-6.1-terra·gpt-6.2-sol) 독립 판정에 결속한다. Claude SKIP은 PASS가 아니며 이번 수용은 두 Codex 판정으로 한다. 이전 Gemini 결과는 이 납품의 수용 근거에서 제외했다.
+
+| 전달 대상 | 최종 위치 | 실제 납품 |
+| --- | --- | --- |
+| 섬 1 쪽 그림 16권 | `art-src/game/story/unit-fit-*/pN.png` | 111쪽. 기존 110 교체 대상 + 이미 있던 snack-party 첫 쪽. 기존 11쪽 재사용, 탈락 쪽만 수정. 실제 문항·권 연속성 통과 |
+| 섬 3 요청 그림 | `apps/web/public/kids/papercut/phonics-island/` | 시트 words-06·17·18 + pics 67 = 70파일. 앱의 media 경로 이동·연결은 앱 담당 |
+| 섬 2 큰 그림 | `art-src/game/W2/<낱말>.png` | 요청 29장, 1254² 투명. 이 중 van만 재검수 보완 |
+| 말·소·고양이·새·물고기·쥐 조각, 새 글자 블록 탑 | `art-src/game/cutout/animals/<동물>/`, `cutout/tower/` | 7묶음 99파일(조각·rig·조립 확인 그림). 기존 개·곰·개구리·핍 손 납품은 유지 |
+| 연필·책 소품 | `art-src/game/cutout/props/` | 투명 소품 2개. 기존 원화 재사용, 책의 붙은 그림자만 보완 |
+| fish·mouse 낱말 | `art-src/game/W/words/` | 기존 낱말 2개 재사용·두 Codex 판정 통과 |
+
+합계 313파일, 미통과 묶음 0. 커밋은 이 절을 포함하는 그래픽 가지의 납품 커밋이며 원격·다른 가지에는 반영하지 않는다. DB/Storage 쓰기·발행·앱 실행 검증은 하지 않았다. 제작 출처·프롬프트·수정 기록과 이전 판정은 납품 명세가 가리키는 기록을 보존한다.
 
 ### 섬 3 모자란 자산 목록 (2026-12-25 · 앱 세션 · 자주 쓰는 낱말 섬 3 몫 반영 뒤)
 
@@ -686,3 +722,10 @@ UnitPrecheckBundle (schema 'vocaflow/play-unit-precheck@1', revision, release 'd
 | 12 | 2026-12-22 | 개발 열림 `groups`·`usageBands`·`meaningLemmas`·`premeetWords` · 앱 고르기 `devOpenForIsland`(구간 밖 대체 금지) · 그림 산책 `walk.no_point`(「가리킬 것 없음」) — 모두 선택 칸 |
 | 13 | 2026-12-22 | 앱의 그림 산책 「가리킬 것 없음」 쪽 다루기(§30) — 그림만 보여 주고 넘기기, 가리키기 물음·소리·기록 없음 · 칸 변경 없음, 앞 판 그대로 |
 | 14 | 2026-12-24 | 이름 판정 규칙·목록 `data/names-v14.json`(§33) · 책마다 `premeet.names` 값 채우기(§34) · 개발 열림 `nameWords`·`listenReadChoice`(섬 4부터 95% 들으며 읽기 · 98% 혼자 · §35) · 자주 쓰는 낱말 300 확정안(§36) — 선택 칸, 앞 판 그대로 |
+
+
+## 통과 원화의 앱 표시(2026-12-26)
+
+- 기존 꾸러미·본문·낭독·정답 주소를 다시 발행하지 않는다. `reviewed-story-art.ts`는 알려진 자체 이야기 16권의 ID·쪽·문장 일치에 한해 로컬 `/kids/papercut/story/<id>/p<n>.webp`를 표시한다. 그림 질문은 표시 주소만 바꾸고 선택/정답의 원래 주소를 유지한다.
+- 코스/오늘의 책 본문, 미리 만나기, 다시 말하기, 홈·하루 마침 표지에서 같은 통과본을 재사용한다. 섬 3 낱말 그림의 정식 앱 주소는 `/kids/media/phonics-island/`다(과거 그래픽 납품 영수증의 papercut 주소는 당시 커밋의 이력으로 보존).
+- 원본 납품 SHA는 `delivery-r23.json`, 실제 앱용 변환본 SHA와 원본 연결은 `runtime-r24.json`이다. 두 영수증은 덮어쓰지 않는다. 이미지 생성·DB/Storage 재적재 없음.

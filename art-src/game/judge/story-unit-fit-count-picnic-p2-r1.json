@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-count-picnic-p2": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "2",
+    "fix": null,
+    "note": "원화와 같은 케이크(분홍 물결 크림·빨간 열매 둘레·노란 두 층) 두 개가 앞 쪽과 같은 풀밭·하늘 앞에 나란히 있다. 초·접시·손·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

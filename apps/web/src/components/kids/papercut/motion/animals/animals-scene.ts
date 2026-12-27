@@ -7,11 +7,11 @@ import { pipMaker } from '../castle/pip-actor'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
-import { artFoot } from '../machine/machine-scene'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import sequences from './animals-sequences.json'
 import { makeAnimalsKit, type AnimalsArt } from './parts'
+import { animalArt, animalRig } from '../rig/animal-rig'
 
 export const ANIMALS = ['horse', 'cow', 'bird', 'fish', 'mouse', 'cat', 'dog', 'bear'] as const
 export type AnimalName = (typeof ANIMALS)[number]
@@ -30,7 +30,7 @@ export const hops = (k: number, n: number) => Math.abs(Math.sin(Math.PI * n * Ma
 
 export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: { assets: AnimalsAssets; animal: AnimalName; picture: string }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture]
+  const A = input.assets, who = input.animal, urls = [A.atlas, A.sky, A.field, A.pipSheet, A.pipSit, A.pipCheer, input.picture, animalArt(input.animal)]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(71), kit = makeAnimalsKit(PIXI, tex(A.atlas))
   const sky = new PIXI.Sprite(tex(A.sky)), field = new PIXI.Sprite(tex(A.field)); sky.anchor.set(0.5, 0.62); field.anchor.set(0.5, (558 - 380) / 520)
@@ -44,9 +44,10 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
   const feet = { x: 170, y: GROUND + 14 }, shade = shadowAt(back, feet.x, feet.y + 3, 50); put(back, pip.view, feet.x, feet.y)
 
   // ── 주인공 ──
-  const t = tex(input.picture), foot = artFoot(t), H = who === 'mouse' ? 214 : who === 'bird' ? 250 : who === 'horse' || who === 'cow' ? 330 : 290, u = H / Math.max(t.width, t.height)
-  const hero = new PIXI.Container(), body = new PIXI.Sprite(t), under = shadowAt(mid, 0, GROUND + 26, H * 0.32)
-  body.anchor.set(0.5, foot); body.scale.set(u); hero.addChild(body); mid.addChild(hero); hero.visible = under.visible = false
+  const H = who === 'mouse' ? 214 : who === 'bird' ? 250 : who === 'horse' || who === 'cow' ? 330 : 290
+  const actor = animalRig(PIXI, who, tex(animalArt(who)), H)
+  const hero = new PIXI.Container(), body = actor.view, under = shadowAt(mid, 0, GROUND + 26, H * 0.32)
+  hero.addChild(body); mid.addChild(hero); hero.visible = under.visible = false
   /** 땅에서 lift 만큼 떠 있는 모습. s = 멀고 가까움, r = 기울기, sq = 눌림(1 = 그대로) */
   const pose = (x: number, floor: number, lift: number, s = 1, r = 0, sq = 1) => {
     hero.visible = true; hero.position.set(x, floor - lift); hero.scale.set(s * (2 - sq), s * sq); hero.rotation = r
@@ -70,9 +71,7 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
   const plays: Record<AnimalName, () => Play> = {
     horse: () => { // 달려와 울타리를 뛰어넘는다
       prop(front, 'fence', 800, GROUND + 34, 150)
-      // 그림에 함께 찍힌 바닥 그늘이 공중에 따라오지 않게 발굽 아래를 가린다
-      const g = new PIXI.Graphics(); for (const [x0, x1, y] of [[0, 1, 0.872], [0.235, 0.335, 0.885], [0.33, 0.435, 0.905], [0.57, 0.66, 0.88], [0.66, 0.765, 0.905]] as const) g.rect((x0 - 0.5) * t.width, -foot * t.height, (x1 - x0) * t.width, y * t.height).fill(0xffffff)
-      body.addChild(g); body.mask = g
+      // Accepted hoof pieces have no attached ground shadow; do not clip their feet.
       return { come: k => { pose(lerp(1480, 1060, k), FLOOR - 12, 46 * hops(k, 3), 1, 0.07 * Math.sin(k * 3 * 2 * Math.PI)); for (const [i, m] of [0.33, 0.66, 1].entries()) once(`g${i}`, k, m, () => burst('dust', hero.x + 90, FLOOR - 8, 4, 70, 50, 0)) },
         act: k => { const j = Math.min(1, k / 0.72); pose(lerp(1060, 480, j), FLOOR - 12, 210 * arc(j), 1, 0.3 * Math.cos(Math.PI * j) * arc(Math.min(1, j * 1.02) || 0.001)); once('land', k, 0.72, () => burst('dust', 480, FLOOR - 8, 8, 90, 180, 0)) } }
     },
@@ -82,18 +81,14 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
     },
     bird: () => { // 날아와 가지에 앉는다
       prop(back, 'tree', 640, GROUND + 6, 96)
-      const wing = new PIXI.Graphics().poly(BIRD_BODY.flatMap(([x, y]) => [(x - 0.5) * t.width, (y - foot) * t.height])).fill(0xffffff); body.addChild(wing); body.mask = wing
       const seat = { x: 640 + 16 + H * 0.36, y: GROUND - 150 }
-      // 앉을 가지는 처음부터 나무에 있다: 같은 그림의 아래쪽(가지·잎)만 보이게 하고, 그 위의 발은 가지 색으로 덮는다
-      const twig = put(back, new PIXI.Container(), seat.x, seat.y), leaf = new PIXI.Sprite(t), cut = new PIXI.Graphics().poly([[0, 0.77], [0.7, 0.77], [0.745, 0.72], [0.765, 0.585], [1, 0.585], [1, 1], [0, 1]].flatMap(([x, y]) => [(x - 0.5) * t.width, (y - foot) * t.height])).fill(0xffffff)
-      leaf.anchor.set(0.5, foot); twig.scale.set(u); leaf.mask = cut; twig.addChild(leaf, cut)
-      for (const x of [0.425, 0.59]) twig.addChild(new PIXI.Graphics().roundRect((x - 0.5) * t.width, (0.768 - foot) * t.height, 0.095 * t.width, 0.058 * t.height, 8).fill(0x7c563d))
+      // The new bird has separate feet/wings and no baked-in branch. Use the existing tree.
       const fly = (x: number, y: number, k: number, r: number) => { hero.visible = true; under.visible = false; const f = Math.sin(k * 60); hero.position.set(x, y); hero.scale.set(1 + 0.05 * f, 1 - 0.09 * f); hero.rotation = r }
       return { come: k => fly(lerp(-140, 1040, k), 330 - 130 * Math.sin(k * 1.7 * Math.PI) - 20 * Math.sin(k * 26), k, -0.16 * Math.cos(k * 1.7 * Math.PI)),
-        act: k => { const j = Math.min(1, k / 0.7), a = -0.35 * Math.PI + 1.5 * Math.PI * j; if (j < 1) { fly(lerp(1040 + 110 * (Math.cos(a) - Math.cos(-0.35 * Math.PI)), seat.x, j * j), lerp(330 - 130 * Math.sin(1.7 * Math.PI) - 110 * arc(j), seat.y, j * j), k, 0.1 * (1 - j)); return } body.mask = null; wing.visible = twig.visible = false; const s = Math.sin(((k - 0.7) / 0.3) * Math.PI); hero.position.set(seat.x, seat.y); hero.rotation = 0; hero.scale.set(1 + 0.08 * s, 1 - 0.1 * s) } }
+        act: k => { const j = Math.min(1, k / 0.7), a = -0.35 * Math.PI + 1.5 * Math.PI * j; if (j < 1) { fly(lerp(1040 + 110 * (Math.cos(a) - Math.cos(-0.35 * Math.PI)), seat.x, j * j), lerp(330 - 130 * Math.sin(1.7 * Math.PI) - 110 * arc(j), seat.y, j * j), k, 0.1 * (1 - j)); return } const s = Math.sin(((k - 0.7) / 0.3) * Math.PI); hero.position.set(seat.x, seat.y); hero.rotation = 0; hero.scale.set(1 + 0.08 * s, 1 - 0.1 * s) } }
     },
     fish: () => { // 연못에서 뛰어오른다. 왼쪽을 보는 그림이라 왼쪽으로 뛴다
-      put(back, kit.sprite('pondBack'), 780, WATER); put(front, kit.sprite('pondFront'), 780, WATER); body.anchor.set(0.5)
+      put(back, kit.sprite('pondBack'), 780, WATER); put(front, kit.sprite('pondFront'), 780, WATER); body.y = actor.height / 2
       const clip = new PIXI.Graphics().rect(-2000, -2000, 5000, 2000 + WATER + 6).fill(0xffffff); mid.addChild(clip); hero.mask = clip
       const leap = (x0: number, x1: number, high: number) => (k: number) => { hero.visible = true; under.visible = false; hero.position.set(lerp(x0, x1, k), WATER + 150 - (high + 150) * arc(k)); hero.rotation = 0.95 * Math.cos(Math.PI * k) }
       const one = leap(930, 660, 170), two = leap(940, 700, 290)

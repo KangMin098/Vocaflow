@@ -1,0 +1,1538 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "3f88afea8ef1209a6b9658c45cfca03d51ace1d80bf7c8aa7030f64010ee578d",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "material_verdict": "PASS",
+  "books": [
+    {
+      "id": "unit-fit-sky-things",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-colors",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-numbers",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-animals",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-my-room",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-body-friends",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-my-family",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-breakfast",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-move-together",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-big-small",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-dress-up",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-warm-cold",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-feelings",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-hands-help",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-feet-go",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "stock"
+    },
+    {
+      "id": "unit-fit-first-picnic",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-night-day",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-together-review",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-color-room",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-island-review",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "",
+      "source": "runtime"
+    }
+  ],
+  "screens": [
+    {
+      "id": "chant",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-chant-1.jpg",
+          "sha256": "a945dc6c0c7d73291219f9e97672e9ddc297908d45e58839603ad2fc6dc4c29d"
+        },
+        {
+          "path": "output/course-material/screens/1180-chant-1.jpg",
+          "sha256": "724fd7ca4aecd2f462cc3fc53881d67089097f1432ed434b1df7f949cebddd55"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "세 장의 소리 카드 윗면이 비어 있다."
+    },
+    {
+      "id": "final",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-final-1.jpg",
+          "sha256": "e9045a96e6b34d68040fc10bbf2d25c1fa98d6abbed81003cd8ca8908b61c587"
+        },
+        {
+          "path": "output/course-material/screens/1180-final-1.jpg",
+          "sha256": "98f3315168735b20662074f569bf31fe15720103f3ee8936eca86a321e760868"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "받침 T/P/H는 보이나 질문 카드 위쪽이 빈 면이다."
+    },
+    {
+      "id": "initial",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-initial-1.jpg",
+          "sha256": "6c602f04c46470b0c1e5f28090fabbde6429bb7fc0c3fed6e49b8f1c042b7a59"
+        },
+        {
+          "path": "output/course-material/screens/1180-initial-1.jpg",
+          "sha256": "c82f99559cf790418aece968c08eece273b06c3b5b9a35352598e7e8e23c233b"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "첫소리 C/F/S에 대응하는 낱말 그림이 비었다."
+    },
+    {
+      "id": "letter-tiles",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-letter-tiles-1.jpg",
+          "sha256": "aa52f9b8dc5f10ec06bc57d4ff98d1b55d2f7789df96fb50dfe2323762680128"
+        },
+        {
+          "path": "output/course-material/screens/1180-letter-tiles-1.jpg",
+          "sha256": "8fa7d693e7275f5f347038c0330c09048f1f4ad74d669cc262c1955ee44b246c"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "배의 굴뚝·파도와 넓은 글자 조작은 읽힌다. 납작한 배 아이콘의 창과 물결이 고급 재질의 문제판 내곽을 넘어간다. ship 그림의 개별 납품 수용 근거는 부족하다."
+    },
+    {
+      "id": "listen",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-listen-1.jpg",
+          "sha256": "873b90a3c9a696725f01e78230b3a2057b5b1289fc0ff3a427588be0bc0b8455"
+        },
+        {
+          "path": "output/course-material/screens/1180-listen-1.jpg",
+          "sha256": "718e3f2b0a032a650dc26cce77ca8d90fdd639286bd900bc892ce4c6b873f3d1"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "왼쪽 두 조각이 비어 있고 왼쪽에 선 핍의 얼굴을 첫 조각이 가린다."
+    },
+    {
+      "id": "listen-order",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-listen-order-1.jpg",
+          "sha256": "72e19999f2b632e8bca63d82c5dc9454ebfeaa5b6562e5ea381da2c568fc3baf"
+        },
+        {
+          "path": "output/course-material/screens/1180-listen-order-1.jpg",
+          "sha256": "e9d2de9cff25493ce4f0387fc41b50ce492af2fdbb262aa21efabe12d0817884"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "세 선택지가 비어서 듣고 누를 대상을 구별할 수 없다."
+    },
+    {
+      "id": "missing-letter",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-missing-letter-1.jpg",
+          "sha256": "4b2d6b0f3a46fa7474a5db9eb97ae881283e919228132382dd1ad1e01925ef2e"
+        },
+        {
+          "path": "output/course-material/screens/1180-missing-letter-1.jpg",
+          "sha256": "27a5aa61b90897a397b4905f9529450f3f2bd8edaa47a9b84ad0336486b5d24a"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "sh_w의 철자는 보이나 스피커가 붙은 그림 면이 비어 있다."
+    },
+    {
+      "id": "odd-one-out",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-odd-one-out-1.jpg",
+          "sha256": "290c72d401142242a807bd8824e7d809bcc7e0db4b3c4c7daf2c429569225ab8"
+        },
+        {
+          "path": "output/course-material/screens/1180-odd-one-out-1.jpg",
+          "sha256": "f1cdf93e937661ccbb205db3a75c29891b3fee072c5263f82ef74adc9adf1da2"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "네 카드 안쪽이 모두 비었다. 1180에서 3+1줄로 바뀐다."
+    },
+    {
+      "id": "picture-card",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-picture-card-1.jpg",
+          "sha256": "fc65b54fc3f5453823ed0f4e47ac84e81b72405fdec3d4014376fa0866dd8030"
+        },
+        {
+          "path": "output/course-material/screens/1180-picture-card-1.jpg",
+          "sha256": "66afe14d7979cbd837a444817b7e18f797a2cdc81d95ba523b2c5f5f034dc250"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "스피커를 제외한 세 카드 안이 모두 비었다."
+    },
+    {
+      "id": "picture-match",
+      "trail": 7,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-picture-match-1.jpg",
+          "sha256": "ca8947fd9b98f9c0236895f3734cc6e1f2106d5468b73eee2bff4a4d43248dd4"
+        },
+        {
+          "path": "output/course-material/screens/1180-picture-match-1.jpg",
+          "sha256": "91a5a0da5d16584e6027c2fb4eabc6788944ea725a972367e8dd6506328f99a8"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "같은 그림판에 배만 하나 있고 다른 세 보기가 비어 있다. 1024에서 핍 모자가 네 번째 아래에 닿는다."
+    },
+    {
+      "id": "read-match",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-read-match-1.jpg",
+          "sha256": "374b84030db6738bf574990fc1a48cbc2831940a8b27643df75854a15aa30f6e"
+        },
+        {
+          "path": "output/course-material/screens/1180-read-match-1.jpg",
+          "sha256": "b6c80fa07c9b501cbbf9194f9af15ac22bd4f7cfe98dc788948c1c8554edc352"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "short·shy·fresh 아래 연결할 그림 세 장이 비어 있다."
+    },
+    {
+      "id": "read-pick",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-read-pick-1.jpg",
+          "sha256": "a345c6176e03726169363d1ba4d8f33c7223ec6092521647dc65692c1a7d5063"
+        },
+        {
+          "path": "output/course-material/screens/1180-read-pick-1.jpg",
+          "sha256": "ef4637f35bb163fdc053ab8545c5a2a01eac9f14928a90de0aaedc3e383ff270"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "cash 아래 그림 세 장이 모두 비어 있다."
+    },
+    {
+      "id": "repeat",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-repeat-1.jpg",
+          "sha256": "a158b5cf81ef4274e4bc7f24606565f830dd9171c3df04de11afbe7077bf5e4c"
+        },
+        {
+          "path": "output/course-material/screens/1180-repeat-1.jpg",
+          "sha256": "8e2ba457fa068e5557a8297b2d08b7185930a61e756b2c633b1e1a0297de4ab6"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "무대는 정교하나 따라 말하기 대상이 흰 면으로 남았다."
+    },
+    {
+      "id": "rhyme-match",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-rhyme-match-1.jpg",
+          "sha256": "ffd290905e5bb5f48d67417c4957e2a6ee345b529cbd5ffbec013e733c2374fa"
+        },
+        {
+          "path": "output/course-material/screens/1180-rhyme-match-1.jpg",
+          "sha256": "e7c8532aa12e265835359b41756792c7172015b35f626276840f53a8d571ed59"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "음표와 팽이만 보이고 질문 그림과 왼쪽 두 칸이 비었다."
+    },
+    {
+      "id": "sentence-blank",
+      "trail": 7,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-sentence-blank-1.jpg",
+          "sha256": "52457f1288c2efdf228de23b3706830d30be089816817ec785f02d33b3977edd"
+        },
+        {
+          "path": "output/course-material/screens/1180-sentence-blank-1.jpg",
+          "sha256": "9db340d6bf695434bf20b901ff418fd4230623fc3169d2815353974a6841f30c"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "서로 다른 세 표현에 같은 갈색 사각형만 표시되어 그림 단서가 구별되지 않는다."
+    },
+    {
+      "id": "sentence-picture",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-sentence-picture-1.jpg",
+          "sha256": "192f42745382be659a5fd6b685f895c2179452b6eb514d8acd061a45d893130b"
+        },
+        {
+          "path": "output/course-material/screens/1180-sentence-picture-1.jpg",
+          "sha256": "dad11408ff2caddb08a8703f3efd1844b9342461165ad7f1645fed8b0000974e"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "I can wish.와 세 그림의 방향은 맞는다. 단순한 평면 배와 가게의 기본 카드와 민무늬 배경은 첨부 기준의 밀도와 접촉 묘사에 미달한다."
+    },
+    {
+      "id": "sound-compare",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-sound-compare-1.jpg",
+          "sha256": "5fcd5cf997e23973bb5ba2f47a7982cb3f3aa89d24e39fc813615849a0a4e4b9"
+        },
+        {
+          "path": "output/course-material/screens/1180-sound-compare-1.jpg",
+          "sha256": "cecb00fe9004572e63aee7d7248e4edb777bc545c2792a8115f95e8b27e6ccaf"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "모양과 소리 1·2는 구분된다. 넓은 단색 여백과 두 단순한 카드의 접합·바닥 깊이는 첨부 수준에 미치지 않는다."
+    },
+    {
+      "id": "spell-pick",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-spell-pick-1.jpg",
+          "sha256": "daeef9ad20da3eea3cab995a8ae4c9d5d550a812e14298b9079b2f388cd7c1e0"
+        },
+        {
+          "path": "output/course-material/screens/1180-spell-pick-1.jpg",
+          "sha256": "3072d8136d1f65d929fbe66af48ddf3b8e643eed9253dd31a4a777c897f4e203"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "finish 철자 보기는 있지만 위 그림이 비었다."
+    },
+    {
+      "id": "word-bingo",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-word-bingo-1.jpg",
+          "sha256": "d99099787ec3dc059895fe47617e3753da11077dbf9745eef4b128bf6b876329"
+        },
+        {
+          "path": "output/course-material/screens/1180-word-bingo-1.jpg",
+          "sha256": "42538b1019cf9bf376ad84705f24c9dd80a2b26ffb4823974cc58394e1fec298"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "배만 한 칸에 있고 나머지 세 칸에 그림이 없다."
+    },
+    {
+      "id": "word-change",
+      "trail": 6,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-word-change-1.jpg",
+          "sha256": "9d4ff166ae9517e77a5ba4d54d62b706f003a42b070acae00137ff5234e5ab0c"
+        },
+        {
+          "path": "output/course-material/screens/1180-word-change-1.jpg",
+          "sha256": "c42756d7b2d3f4c9d7d16a162de0248c0734da3f87e1c5d4da943af823cc0c69"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "ship이 s/h/i/p로 세로로 갈라져 아래 p가 그림판 하단에 걸리고 글자 교체 위치가 식별하기 어렵다."
+    },
+    {
+      "id": "word-sort",
+      "trail": 7,
+      "material_verdict": "PASS",
+      "captures": [
+        {
+          "path": "output/course-material/screens/1024-word-sort-1.jpg",
+          "sha256": "f21e36035cdd9f09a786652fc720529d502cc03524aa058276b0ec901103515a"
+        },
+        {
+          "path": "output/course-material/screens/1180-word-sort-1.jpg",
+          "sha256": "a7fba172fca415677b92ad63e72e4274d7c9c0e62b079396e076f1c01758cc72"
+        }
+      ],
+      "full_visual": "HOLD",
+      "verdict": "HOLD",
+      "reason": "목표 카드와 두 분류 기준의 그림이 비어 있어 골라 놓을 근거가 보이지 않는다."
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/course-material/story-final/1024-unit-fit-sky-things.jpg",
+      "sha256": "d2d4140a5daee4bff5eff2888879875cf9dd19e649b3a945af272f503c3d7169"
+    },
+    {
+      "path": "output/course-material/story-final/1024-unit-fit-together-review.jpg",
+      "sha256": "bb5d0e59a2eb3097ca323e1a283eb93e871f42e15031f609f2185057bf797989"
+    },
+    {
+      "path": "output/course-material/story-final/1024-unit-fit-family-trip.jpg",
+      "sha256": "1ce671eafeefc02be28c49d97f88ddf55bcd1ed73126798b06cdef2f08b53406"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-sky-things.jpg",
+      "sha256": "4ee7a4e839d7fd0272bd939b82ec327952d185c1910f3e770229089abf3c8d43"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-together-review.jpg",
+      "sha256": "0e0c732f47dabd917fc5c00cfb104f8fb91114451f32424a502148168194d22a"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-family-trip.jpg",
+      "sha256": "638585b38e2da1fde52463a83b15e93a115ebd39a830274835f0a5c8bbca564f"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-together-review-7.jpg",
+      "sha256": "c6c88fed7161a5b8d978f7eef3742fcd40e41a8c4f9fe9fe5cc44df65d7d0424"
+    },
+    {
+      "path": "output/course-material/story-final/1180-unit-fit-family-trip-8.jpg",
+      "sha256": "bde9af050be4dea39f11b85aab2beb136b8ecf0255df239a268e9a45d09c8594"
+    },
+    {
+      "path": "output/course-material/screens/1024-chant-1.jpg",
+      "sha256": "a945dc6c0c7d73291219f9e97672e9ddc297908d45e58839603ad2fc6dc4c29d"
+    },
+    {
+      "path": "output/course-material/screens/1180-chant-1.jpg",
+      "sha256": "724fd7ca4aecd2f462cc3fc53881d67089097f1432ed434b1df7f949cebddd55"
+    },
+    {
+      "path": "output/course-material/screens/1024-final-1.jpg",
+      "sha256": "e9045a96e6b34d68040fc10bbf2d25c1fa98d6abbed81003cd8ca8908b61c587"
+    },
+    {
+      "path": "output/course-material/screens/1180-final-1.jpg",
+      "sha256": "98f3315168735b20662074f569bf31fe15720103f3ee8936eca86a321e760868"
+    },
+    {
+      "path": "output/course-material/screens/1024-initial-1.jpg",
+      "sha256": "6c602f04c46470b0c1e5f28090fabbde6429bb7fc0c3fed6e49b8f1c042b7a59"
+    },
+    {
+      "path": "output/course-material/screens/1180-initial-1.jpg",
+      "sha256": "c82f99559cf790418aece968c08eece273b06c3b5b9a35352598e7e8e23c233b"
+    },
+    {
+      "path": "output/course-material/screens/1024-letter-tiles-1.jpg",
+      "sha256": "aa52f9b8dc5f10ec06bc57d4ff98d1b55d2f7789df96fb50dfe2323762680128"
+    },
+    {
+      "path": "output/course-material/screens/1180-letter-tiles-1.jpg",
+      "sha256": "8fa7d693e7275f5f347038c0330c09048f1f4ad74d669cc262c1955ee44b246c"
+    },
+    {
+      "path": "output/course-material/screens/1024-listen-1.jpg",
+      "sha256": "873b90a3c9a696725f01e78230b3a2057b5b1289fc0ff3a427588be0bc0b8455"
+    },
+    {
+      "path": "output/course-material/screens/1180-listen-1.jpg",
+      "sha256": "718e3f2b0a032a650dc26cce77ca8d90fdd639286bd900bc892ce4c6b873f3d1"
+    },
+    {
+      "path": "output/course-material/screens/1024-listen-order-1.jpg",
+      "sha256": "72e19999f2b632e8bca63d82c5dc9454ebfeaa5b6562e5ea381da2c568fc3baf"
+    },
+    {
+      "path": "output/course-material/screens/1180-listen-order-1.jpg",
+      "sha256": "e9d2de9cff25493ce4f0387fc41b50ce492af2fdbb262aa21efabe12d0817884"
+    },
+    {
+      "path": "output/course-material/screens/1024-missing-letter-1.jpg",
+      "sha256": "4b2d6b0f3a46fa7474a5db9eb97ae881283e919228132382dd1ad1e01925ef2e"
+    },
+    {
+      "path": "output/course-material/screens/1180-missing-letter-1.jpg",
+      "sha256": "27a5aa61b90897a397b4905f9529450f3f2bd8edaa47a9b84ad0336486b5d24a"
+    },
+    {
+      "path": "output/course-material/screens/1024-odd-one-out-1.jpg",
+      "sha256": "290c72d401142242a807bd8824e7d809bcc7e0db4b3c4c7daf2c429569225ab8"
+    },
+    {
+      "path": "output/course-material/screens/1180-odd-one-out-1.jpg",
+      "sha256": "f1cdf93e937661ccbb205db3a75c29891b3fee072c5263f82ef74adc9adf1da2"
+    },
+    {
+      "path": "output/course-material/screens/1024-picture-card-1.jpg",
+      "sha256": "fc65b54fc3f5453823ed0f4e47ac84e81b72405fdec3d4014376fa0866dd8030"
+    },
+    {
+      "path": "output/course-material/screens/1180-picture-card-1.jpg",
+      "sha256": "66afe14d7979cbd837a444817b7e18f797a2cdc81d95ba523b2c5f5f034dc250"
+    },
+    {
+      "path": "output/course-material/screens/1024-picture-match-1.jpg",
+      "sha256": "ca8947fd9b98f9c0236895f3734cc6e1f2106d5468b73eee2bff4a4d43248dd4"
+    },
+    {
+      "path": "output/course-material/screens/1180-picture-match-1.jpg",
+      "sha256": "91a5a0da5d16584e6027c2fb4eabc6788944ea725a972367e8dd6506328f99a8"
+    },
+    {
+      "path": "output/course-material/screens/1024-read-match-1.jpg",
+      "sha256": "374b84030db6738bf574990fc1a48cbc2831940a8b27643df75854a15aa30f6e"
+    },
+    {
+      "path": "output/course-material/screens/1180-read-match-1.jpg",
+      "sha256": "b6c80fa07c9b501cbbf9194f9af15ac22bd4f7cfe98dc788948c1c8554edc352"
+    },
+    {
+      "path": "output/course-material/screens/1024-read-pick-1.jpg",
+      "sha256": "a345c6176e03726169363d1ba4d8f33c7223ec6092521647dc65692c1a7d5063"
+    },
+    {
+      "path": "output/course-material/screens/1180-read-pick-1.jpg",
+      "sha256": "ef4637f35bb163fdc053ab8545c5a2a01eac9f14928a90de0aaedc3e383ff270"
+    },
+    {
+      "path": "output/course-material/screens/1024-repeat-1.jpg",
+      "sha256": "a158b5cf81ef4274e4bc7f24606565f830dd9171c3df04de11afbe7077bf5e4c"
+    },
+    {
+      "path": "output/course-material/screens/1180-repeat-1.jpg",
+      "sha256": "8e2ba457fa068e5557a8297b2d08b7185930a61e756b2c633b1e1a0297de4ab6"
+    },
+    {
+      "path": "output/course-material/screens/1024-rhyme-match-1.jpg",
+      "sha256": "ffd290905e5bb5f48d67417c4957e2a6ee345b529cbd5ffbec013e733c2374fa"
+    },
+    {
+      "path": "output/course-material/screens/1180-rhyme-match-1.jpg",
+      "sha256": "e7c8532aa12e265835359b41756792c7172015b35f626276840f53a8d571ed59"
+    },
+    {
+      "path": "output/course-material/screens/1024-sentence-blank-1.jpg",
+      "sha256": "52457f1288c2efdf228de23b3706830d30be089816817ec785f02d33b3977edd"
+    },
+    {
+      "path": "output/course-material/screens/1180-sentence-blank-1.jpg",
+      "sha256": "9db340d6bf695434bf20b901ff418fd4230623fc3169d2815353974a6841f30c"
+    },
+    {
+      "path": "output/course-material/screens/1024-sentence-picture-1.jpg",
+      "sha256": "192f42745382be659a5fd6b685f895c2179452b6eb514d8acd061a45d893130b"
+    },
+    {
+      "path": "output/course-material/screens/1180-sentence-picture-1.jpg",
+      "sha256": "dad11408ff2caddb08a8703f3efd1844b9342461165ad7f1645fed8b0000974e"
+    },
+    {
+      "path": "output/course-material/screens/1024-sound-compare-1.jpg",
+      "sha256": "5fcd5cf997e23973bb5ba2f47a7982cb3f3aa89d24e39fc813615849a0a4e4b9"
+    },
+    {
+      "path": "output/course-material/screens/1180-sound-compare-1.jpg",
+      "sha256": "cecb00fe9004572e63aee7d7248e4edb777bc545c2792a8115f95e8b27e6ccaf"
+    },
+    {
+      "path": "output/course-material/screens/1024-spell-pick-1.jpg",
+      "sha256": "daeef9ad20da3eea3cab995a8ae4c9d5d550a812e14298b9079b2f388cd7c1e0"
+    },
+    {
+      "path": "output/course-material/screens/1180-spell-pick-1.jpg",
+      "sha256": "3072d8136d1f65d929fbe66af48ddf3b8e643eed9253dd31a4a777c897f4e203"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-bingo-1.jpg",
+      "sha256": "d99099787ec3dc059895fe47617e3753da11077dbf9745eef4b128bf6b876329"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-bingo-1.jpg",
+      "sha256": "42538b1019cf9bf376ad84705f24c9dd80a2b26ffb4823974cc58394e1fec298"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-change-1.jpg",
+      "sha256": "9d4ff166ae9517e77a5ba4d54d62b706f003a42b070acae00137ff5234e5ab0c"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-change-1.jpg",
+      "sha256": "c42756d7b2d3f4c9d7d16a162de0248c0734da3f87e1c5d4da943af823cc0c69"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-sort-1.jpg",
+      "sha256": "f21e36035cdd9f09a786652fc720529d502cc03524aa058276b0ec901103515a"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-sort-1.jpg",
+      "sha256": "a7fba172fca415677b92ad63e72e4274d7c9c0e62b079396e076f1c01758cc72"
+    }
+  ],
+  "limitations": [
+    "책 그림과 공통 책 재료·활동 진도 띠, 각 낱말 활동 화면의 통합 판정을 구분했다. 활동별 두 가로 캡처는 한 사례의 최초 표시만 보며 전체 낱말의 수용 범위로 넓히지 않았다.",
+    "책 제어기로 로컬 주입한 15권 97쪽은 재고다. 연결된 16권 111쪽도 소리와 실제 계정 진입을 포함한 최종 책 수용은 미검증이다. 그림 선택 질문은 16권의 자료·문장·그림·선택지 대조 범위다.",
+    "물리 패드·실제 음성·음원 시점·채점·계정 및 저장은 미검증이다. 상태 변화와 책 넘김은 정지 캡처, 제공된 시험 기록 범위다. 검사기의 크기 기준은 63px이므로 이 기록만으로 모든 64px 조건을 승인하지 않는다.",
+    "1194는 시험 결과만 확인했다. 21종×두 가로 화면은 쌍으로 표시한 전체 축소본이며 별도 원본 세 장도 확인했다. 마지막 세 권 외에는 기존 1024 직접 조사와 1180 대표 화면을 재사용해 새 조작부 기준을 구분했다."
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "previous_input_sha256": "db0710057428b0d43cc4bf24d8f317befa5534ed146371083beeca88f3404fc5",
+  "previous_review_sha256": "e476eb1053ad0841e5ea978da1762a35b7487135afe5222cbcfe12143115a31f",
+  "question_source": {
+    "path": "art-src/game/judge/codex-r23/input-initial.json",
+    "sha256": "376043f7ae6609c54608c66ac506b083c7119de3ca9b2fcc8eafd5eeff269393"
+  },
+  "seven_axes": {
+    "learning_accuracy": "그림별 주체·색·수량·행동·몸 부위·반전을 본문과 대조했다. 16개 실제 질문의 답 그림이 지문, 보기와 맞고 가족 수정은 해당 보기 밖이다.",
+    "materials": "원색 종이 원판과 그림띠, 접힌 종이 동물과 골판지 테이블, 책갈피·크레용·소파 주름이 첨부의 재료 구별에 부합한다.",
+    "lighting_depth": "겹친 금박 테두리, 판 가장자리, 그림 속 인물 발밑에 서로 다른 깊이의 그림자가 보인다. 추가한 아기 발밑에도 풀과 접점이 보인다.",
+    "color_composition": "가운데 대상부터 문장으로 시선이 이어진다. 청록과 금박, 밝은 글 바탕과 짙은 글자가 길이별로 구분된다. 쪽 진행 책갈피는 오른쪽 세로, 활동 표시는 위의 가로 띠다.",
+    "character_object_craft": "동물·몸의 연결·소품·표정·색을 페이지 순서로 비교했다. 몸 부위 확대, 첫 권의 밤하늘 달 질문과 낮의 달걀 답변, 새를 묻는 물고기와 다리를 묻는 발 장면은 앞뒤 답이 연결된다. 일러스트에 사람 얼굴·구워진 알파벳·숫자·브랜드를 보지 못했다.",
+    "screen_integration": "책은 첫 쪽에서 오른쪽만, 이후 청록 꺾쇠가 두 발자국 바깥에 각각 좌·우를 가리킨다. 재생 새와 한두 줄 본문을 가리지 않는다. 핍 옆 조작부, 띠와 금색 별의 접촉 및 6칸·7칸 배치를 확인했다. common PASS는 아래 활동 전체의 별도 보류를 가리지 않는다.",
+    "delivery_originality": "최종 입력 16개 참조와 공개 WebP 208쪽의 해시를 확인했다. 순서·문장·파일을 최초 입력에 대조해 206쪽 동일, 바뀐 2쪽은 새 바이트로 직접 재검토했다. 첫판 그림·보류 판단은 이전 파일에서 추적할 수 있다."
+  },
+  "book_scope": {
+    "books": 31,
+    "total_pages": 208,
+    "stock_books": 15,
+    "runtime_books": 16,
+    "stock_pages": 97,
+    "runtime_pages": 111,
+    "accepted_visual": 31,
+    "whole_book_accepted": false
+  },
+  "changes": [
+    {
+      "id": "unit-fit-together-review",
+      "page": 7,
+      "sha256": "79aa2e7b946b2080bac5cdfb26d68e25c6b45977b037239595dd90529df2c934",
+      "findings": "3쪽의 크림색 옷차림과 여섯 아가미가 그대로 보인다. 아버지 앞에 앉아 형제·부모 얼굴과 가리지 않고 마지막 가족 수가 다섯으로 연결된다."
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "page": 8,
+      "sha256": "ba75d67e1ea2ff6946b60c1f882e6dcd0139a444136a7e69b69e87c90a05c201",
+      "findings": "4쪽의 아기가 부모 앞에 앉았다. 파란 상의 형제와 노란 옷 자매, 연보라 옷의 엄마, 콧수염 아빠, 빨간 차의 상대 크기와 실루엣이 분리된다."
+    }
+  ],
+  "capture_scope": {
+    "direct_new_books": [
+      {
+        "path": "output/course-material/story-final/1024-unit-fit-sky-things.jpg",
+        "sha256": "d2d4140a5daee4bff5eff2888879875cf9dd19e649b3a945af272f503c3d7169"
+      },
+      {
+        "path": "output/course-material/story-final/1024-unit-fit-together-review.jpg",
+        "sha256": "bb5d0e59a2eb3097ca323e1a283eb93e871f42e15031f609f2185057bf797989"
+      },
+      {
+        "path": "output/course-material/story-final/1024-unit-fit-family-trip.jpg",
+        "sha256": "1ce671eafeefc02be28c49d97f88ddf55bcd1ed73126798b06cdef2f08b53406"
+      },
+      {
+        "path": "output/course-material/story-final/1180-unit-fit-sky-things.jpg",
+        "sha256": "4ee7a4e839d7fd0272bd939b82ec327952d185c1910f3e770229089abf3c8d43"
+      },
+      {
+        "path": "output/course-material/story-final/1180-unit-fit-together-review.jpg",
+        "sha256": "0e0c732f47dabd917fc5c00cfb104f8fb91114451f32424a502148168194d22a"
+      },
+      {
+        "path": "output/course-material/story-final/1180-unit-fit-family-trip.jpg",
+        "sha256": "638585b38e2da1fde52463a83b15e93a115ebd39a830274835f0a5c8bbca564f"
+      },
+      {
+        "path": "output/course-material/story-final/1180-unit-fit-together-review-7.jpg",
+        "sha256": "c6c88fed7161a5b8d978f7eef3742fcd40e41a8c4f9fe9fe5cc44df65d7d0424"
+      },
+      {
+        "path": "output/course-material/story-final/1180-unit-fit-family-trip-8.jpg",
+        "sha256": "bde9af050be4dea39f11b85aab2beb136b8ecf0255df239a268e9a45d09c8594"
+      }
+    ],
+    "direct_two_width_activity_count": 42,
+    "prior_book_captures": [
+      {
+        "path": "output/course-material/stories/1024-unit-fit-sky-things.jpg",
+        "sha256": "1b8e52f6fc8df09ad285964ee292b510e221e6ee1826c8bdd7cb408eba9fe83d"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-colors.jpg",
+        "sha256": "8dba8b2c3b0db621eb41b58e1b8f81a039d9154304253e06330318a6a1cdea30"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-numbers.jpg",
+        "sha256": "d627dac8b27c5cb34d6aea453931c9ca51d8d7de3a23032c8b91c9a99881f110"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-animals.jpg",
+        "sha256": "48bfc542d11a9891c11023c2083aee559a83e306b1f7bbcdf78f790189050d10"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-my-room.jpg",
+        "sha256": "f3612be94efb4565c98a10a5b2039ab33b723b27026f6577436e47c9ccc5fdd8"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-body-friends.jpg",
+        "sha256": "313b3e4e8beefb66522cf0583f973b683f7d5b67659147f1add3340cbd852467"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-my-family.jpg",
+        "sha256": "bfa0dd869042d45ae9255e2050615ab333dd17bc3c8a779ddb4e58e8b55a89ac"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-breakfast.jpg",
+        "sha256": "d3920a640b7ce3744205204c5f30e7ceb09d212a6a0ce84033475f6aabe4604b"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-move-together.jpg",
+        "sha256": "5ce3f83c6c9932cb5bbf30185c5448d6062f54bd9fa2042898393936af311ddf"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-big-small.jpg",
+        "sha256": "a56e8adef6f1a1fcf93ee400bce349b14f61a004234018db0f361411754dba87"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-dress-up.jpg",
+        "sha256": "55226795839ca8997626d1d3f597db613fb5d5bbca7ca700d919341c113227ff"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-warm-cold.jpg",
+        "sha256": "c824d8d682ed51a52926f99a3c5f7f803b158b2f63eebcc50b53ca5f4288c4c4"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-feelings.jpg",
+        "sha256": "58ab1f8e5b9032387eb443482b21e73649bc414ca2d0e4c54d3dd45b2dedb3dc"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-hands-help.jpg",
+        "sha256": "d5f40d8832e6a9125e3f6a1b0cf32f783690f90a35258c2cce8004dfc7fdb34c"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-feet-go.jpg",
+        "sha256": "0a62ee51ea7b28da8a2a8b6f386b2052cacfa40424f50a4a31572ad2dfb96d55"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-first-picnic.jpg",
+        "sha256": "fac38c8dcf9036f10da6def16895a0574c8bde7008f3631e7560d47992dc2d4e"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-everyday-review.jpg",
+        "sha256": "e86b298b578a9a6219494ef678342697115a6c2a6f54e2f45b91b559d80041e3"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-animal-homes.jpg",
+        "sha256": "6f27dcd8b0df294fe9a24ea111d95fd9b689d8b9e945f1b09feb0e3fbce2d5e0"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-garden-trip.jpg",
+        "sha256": "e866274c475ac38cf93709940074fd918dfb96d634d2746b0faf17cb006cb472"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-outside-review.jpg",
+        "sha256": "82d615a844a691227543a63f6aaef03d9d3fb4dc677021888974116f24dddadd"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-look-listen.jpg",
+        "sha256": "2a96a806118c7497becdb3691ad52a584e16f27413040d0889e780412e1cc81e"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-night-day.jpg",
+        "sha256": "d786f33a7f47e164885a22a8f96ea8c9075d984fb0010bd619b94de5b6f78a16"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-snack-party.jpg",
+        "sha256": "fe5164756906f93fa8472b9f688c01fc8893e7d394aad338cf3357586cd2de84"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-together-review.jpg",
+        "sha256": "d1283ca35315d8ebd77be450b9ce76f3e4738c01c5630e1e948d8c9ecc36eca1"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-color-room.jpg",
+        "sha256": "ea0f586264cd139f40b47150d131dda66709cd5d98e0cf7a97bf99f7207655b1"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-count-picnic.jpg",
+        "sha256": "b1e310dc4dce0f280b74c726252bba9ac2dc12a71257dc7dc258d16054dbfb03"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-family-trip.jpg",
+        "sha256": "bf9adb85e75329ba6f81e7aeef6713e3a66915990c4a96811c91696867d46bca"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-animal-sounds.jpg",
+        "sha256": "fbb7e28a7083d2068af20ae9435770798b241165ffc9f59f91a2ab927efd170f"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-opposite-play.jpg",
+        "sha256": "267fd0ecbb2e97b86702f179fe76d3d196886ea356a730fb06c7cb4e07ec8cb3"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-island-review.jpg",
+        "sha256": "a225d96d7bed1e1957f7061eef58ee852e2c4082b68ab3a67558d83897ea255c"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-colors-race-01.jpg",
+        "sha256": "ee7f62d798b13c266bd3247275004eeeb53fe47891d2ba774180ac5ed35b585a"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-sky-things-1.jpg",
+        "sha256": "792761704b6d98456c052c1c82b94067dbe1603b2cee01b03578f3e78c514321"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-everyday-review-6.jpg",
+        "sha256": "0f1707d67c0f663a1045c99556ba3f58ca50de9ffc5c3784d630671c4bba26a6"
+      },
+      {
+        "path": "output/course-material/stories/1024-unit-fit-look-listen-7.jpg",
+        "sha256": "688232465f1c8ee2f3dd537d1cc277fec515ef49a074362c8b5b3057a8e2e83f"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-colors-2.jpg",
+        "sha256": "ea37b1f428629b184f8a42308843273d22fe2c6d4679b2655a6944cb27d9ea6e"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-animal-homes-6.jpg",
+        "sha256": "27e4af943ed567e90d24437900f249685bf011f8de371d55fdd38332733dfe3e"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-sky-things-8.jpg",
+        "sha256": "14b6bdeed60c38d82da9c6f59d614f10b81a5ed43ea9c970342422a82d251713"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-animals-5.jpg",
+        "sha256": "b49ae2505311acc4a3c05ff851930878fe737239cd8a7810412f14ae7fecf3ad"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-look-listen-7.jpg",
+        "sha256": "6c04a34fada71368e776f88a91bb52293f87576cbea66db9b47f4eab9aa0fd92"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-night-day-3.jpg",
+        "sha256": "b905a73680b73916b22c6c06a8dc387158c1823189161c56ebb92cc8e78a628b"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-together-review-7.jpg",
+        "sha256": "060bb9f5d5a7c4599062ac023805505a0a4d3bab5f9bc709f146d4f25fbcea22"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-animal-sounds-3.jpg",
+        "sha256": "68eb380ea84ffb7e46a5de04315bef6eeb7031946e1c91e2ca9a7e2c2eaa3933"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-island-review-8.jpg",
+        "sha256": "34dfe3fdf7f4a9a292f7958e04c59a191d578255d360d341101ae7f6b0da6e12"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-colors-race-01-7.jpg",
+        "sha256": "793cb2d8a9d8367668972a8cf87c3e9160b543b299d7d8bf42c4fe2dd71e0e60"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-first-picnic-6.jpg",
+        "sha256": "2e9214cc1509d9163c179939f2948ee2aa3b6e69805050ef9ef627c69cbb8a80"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-body-friends-2.jpg",
+        "sha256": "b2a0a30a013f07db864f6ee8ce78298e4625d51cc0eccb576b245bf1101a845d"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-body-friends-4.jpg",
+        "sha256": "a3c338468ae2e4e88635aa53e72b79bab9cab0e28b1a4e3a499357daa9cf8017"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-look-listen-3.jpg",
+        "sha256": "039ab1ed1b969a43bd0c492f71828074c4b4f97ef7a57d1dc0c5b2d3bbaf41d7"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-look-listen-5.jpg",
+        "sha256": "7bdc9eb0e9936566676931c7d3d8257fda8083e17ac807629e289a3c3e3407d8"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-hands-help-2.jpg",
+        "sha256": "a1b1f079d575eadc642cf923377d538388198553a3d2f6befae0b76a568e56d8"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-everyday-review-6.jpg",
+        "sha256": "95939cb6835c43fb0827e67c03b8fcc2517cb19eb355c7013daeeab8704543ca"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-family-trip-2.jpg",
+        "sha256": "a9402a933ec27e3857080990122ef9d4278cc70c56f7128899f3d560fa261506"
+      },
+      {
+        "path": "output/course-material/stories/1180-unit-fit-family-trip-8.jpg",
+        "sha256": "78ebf4cd3b5486b0e57e92216be7b02d55881a2fdfdca4ddf0ffbc5a72b9277b"
+      }
+    ],
+    "previous_works": "최초 31개 전체 모음 208쪽과 1024 원본 3개·1180 원본 19개의 직접 판단. 바뀐 두 권과 하늘 책의 1024·1180 모음 여섯 장, 수정 장면의 1180 개별 두 장을 추가 직접 관찰했다. 재사용한 캡처의 방향 표시와 옛 두 가족 마지막 쪽은 이 판정에 승계하지 않는다.",
+    "native_screen_checks": [
+      "1024-letter-tiles-1.jpg",
+      "1180-word-change-1.jpg",
+      "1180-read-pick-1.jpg"
+    ]
+  },
+  "technical_reports": [
+    {
+      "path": "output/course-material/stories/results.json",
+      "sha256": "c4e3e265b577856b4fa8d718e813ccfe774068fdc4f48d389de6d8688eb73336"
+    },
+    {
+      "path": "output/course-material/story-final/results.json",
+      "sha256": "6b26efe99f9c02d125462e30443cdfc768b512dc8d042dd3744ffa1176c8284c"
+    },
+    {
+      "path": "output/course-material/screens/results.json",
+      "sha256": "3a2e3480559c02d86a813dbe004d157ed7f88f7f013d6ee12aeec3cbbf7f38fa"
+    }
+  ],
+  "material_scope": "공용 청록·금색 진도 띠와 책 테두리·조작부만 PASS. 선별 21개의 전체 화면은 단서 누락·재료·글자 가독성을 포함해 개별 HOLD, 스피커만 보이는 카드는 고장 원인을 단정하지 않는다.",
+  "screen_capture_hashes": [
+    {
+      "path": "output/course-material/screens/1024-chant-1.jpg",
+      "sha256": "a945dc6c0c7d73291219f9e97672e9ddc297908d45e58839603ad2fc6dc4c29d"
+    },
+    {
+      "path": "output/course-material/screens/1180-chant-1.jpg",
+      "sha256": "724fd7ca4aecd2f462cc3fc53881d67089097f1432ed434b1df7f949cebddd55"
+    },
+    {
+      "path": "output/course-material/screens/1024-final-1.jpg",
+      "sha256": "e9045a96e6b34d68040fc10bbf2d25c1fa98d6abbed81003cd8ca8908b61c587"
+    },
+    {
+      "path": "output/course-material/screens/1180-final-1.jpg",
+      "sha256": "98f3315168735b20662074f569bf31fe15720103f3ee8936eca86a321e760868"
+    },
+    {
+      "path": "output/course-material/screens/1024-initial-1.jpg",
+      "sha256": "6c602f04c46470b0c1e5f28090fabbde6429bb7fc0c3fed6e49b8f1c042b7a59"
+    },
+    {
+      "path": "output/course-material/screens/1180-initial-1.jpg",
+      "sha256": "c82f99559cf790418aece968c08eece273b06c3b5b9a35352598e7e8e23c233b"
+    },
+    {
+      "path": "output/course-material/screens/1024-letter-tiles-1.jpg",
+      "sha256": "aa52f9b8dc5f10ec06bc57d4ff98d1b55d2f7789df96fb50dfe2323762680128"
+    },
+    {
+      "path": "output/course-material/screens/1180-letter-tiles-1.jpg",
+      "sha256": "8fa7d693e7275f5f347038c0330c09048f1f4ad74d669cc262c1955ee44b246c"
+    },
+    {
+      "path": "output/course-material/screens/1024-listen-1.jpg",
+      "sha256": "873b90a3c9a696725f01e78230b3a2057b5b1289fc0ff3a427588be0bc0b8455"
+    },
+    {
+      "path": "output/course-material/screens/1180-listen-1.jpg",
+      "sha256": "718e3f2b0a032a650dc26cce77ca8d90fdd639286bd900bc892ce4c6b873f3d1"
+    },
+    {
+      "path": "output/course-material/screens/1024-listen-order-1.jpg",
+      "sha256": "72e19999f2b632e8bca63d82c5dc9454ebfeaa5b6562e5ea381da2c568fc3baf"
+    },
+    {
+      "path": "output/course-material/screens/1180-listen-order-1.jpg",
+      "sha256": "e9d2de9cff25493ce4f0387fc41b50ce492af2fdbb262aa21efabe12d0817884"
+    },
+    {
+      "path": "output/course-material/screens/1024-missing-letter-1.jpg",
+      "sha256": "4b2d6b0f3a46fa7474a5db9eb97ae881283e919228132382dd1ad1e01925ef2e"
+    },
+    {
+      "path": "output/course-material/screens/1180-missing-letter-1.jpg",
+      "sha256": "27a5aa61b90897a397b4905f9529450f3f2bd8edaa47a9b84ad0336486b5d24a"
+    },
+    {
+      "path": "output/course-material/screens/1024-odd-one-out-1.jpg",
+      "sha256": "290c72d401142242a807bd8824e7d809bcc7e0db4b3c4c7daf2c429569225ab8"
+    },
+    {
+      "path": "output/course-material/screens/1180-odd-one-out-1.jpg",
+      "sha256": "f1cdf93e937661ccbb205db3a75c29891b3fee072c5263f82ef74adc9adf1da2"
+    },
+    {
+      "path": "output/course-material/screens/1024-picture-card-1.jpg",
+      "sha256": "fc65b54fc3f5453823ed0f4e47ac84e81b72405fdec3d4014376fa0866dd8030"
+    },
+    {
+      "path": "output/course-material/screens/1180-picture-card-1.jpg",
+      "sha256": "66afe14d7979cbd837a444817b7e18f797a2cdc81d95ba523b2c5f5f034dc250"
+    },
+    {
+      "path": "output/course-material/screens/1024-picture-match-1.jpg",
+      "sha256": "ca8947fd9b98f9c0236895f3734cc6e1f2106d5468b73eee2bff4a4d43248dd4"
+    },
+    {
+      "path": "output/course-material/screens/1180-picture-match-1.jpg",
+      "sha256": "91a5a0da5d16584e6027c2fb4eabc6788944ea725a972367e8dd6506328f99a8"
+    },
+    {
+      "path": "output/course-material/screens/1024-read-match-1.jpg",
+      "sha256": "374b84030db6738bf574990fc1a48cbc2831940a8b27643df75854a15aa30f6e"
+    },
+    {
+      "path": "output/course-material/screens/1180-read-match-1.jpg",
+      "sha256": "b6c80fa07c9b501cbbf9194f9af15ac22bd4f7cfe98dc788948c1c8554edc352"
+    },
+    {
+      "path": "output/course-material/screens/1024-read-pick-1.jpg",
+      "sha256": "a345c6176e03726169363d1ba4d8f33c7223ec6092521647dc65692c1a7d5063"
+    },
+    {
+      "path": "output/course-material/screens/1180-read-pick-1.jpg",
+      "sha256": "ef4637f35bb163fdc053ab8545c5a2a01eac9f14928a90de0aaedc3e383ff270"
+    },
+    {
+      "path": "output/course-material/screens/1024-repeat-1.jpg",
+      "sha256": "a158b5cf81ef4274e4bc7f24606565f830dd9171c3df04de11afbe7077bf5e4c"
+    },
+    {
+      "path": "output/course-material/screens/1180-repeat-1.jpg",
+      "sha256": "8e2ba457fa068e5557a8297b2d08b7185930a61e756b2c633b1e1a0297de4ab6"
+    },
+    {
+      "path": "output/course-material/screens/1024-rhyme-match-1.jpg",
+      "sha256": "ffd290905e5bb5f48d67417c4957e2a6ee345b529cbd5ffbec013e733c2374fa"
+    },
+    {
+      "path": "output/course-material/screens/1180-rhyme-match-1.jpg",
+      "sha256": "e7c8532aa12e265835359b41756792c7172015b35f626276840f53a8d571ed59"
+    },
+    {
+      "path": "output/course-material/screens/1024-sentence-blank-1.jpg",
+      "sha256": "52457f1288c2efdf228de23b3706830d30be089816817ec785f02d33b3977edd"
+    },
+    {
+      "path": "output/course-material/screens/1180-sentence-blank-1.jpg",
+      "sha256": "9db340d6bf695434bf20b901ff418fd4230623fc3169d2815353974a6841f30c"
+    },
+    {
+      "path": "output/course-material/screens/1024-sentence-picture-1.jpg",
+      "sha256": "192f42745382be659a5fd6b685f895c2179452b6eb514d8acd061a45d893130b"
+    },
+    {
+      "path": "output/course-material/screens/1180-sentence-picture-1.jpg",
+      "sha256": "dad11408ff2caddb08a8703f3efd1844b9342461165ad7f1645fed8b0000974e"
+    },
+    {
+      "path": "output/course-material/screens/1024-sound-compare-1.jpg",
+      "sha256": "5fcd5cf997e23973bb5ba2f47a7982cb3f3aa89d24e39fc813615849a0a4e4b9"
+    },
+    {
+      "path": "output/course-material/screens/1180-sound-compare-1.jpg",
+      "sha256": "cecb00fe9004572e63aee7d7248e4edb777bc545c2792a8115f95e8b27e6ccaf"
+    },
+    {
+      "path": "output/course-material/screens/1024-spell-pick-1.jpg",
+      "sha256": "daeef9ad20da3eea3cab995a8ae4c9d5d550a812e14298b9079b2f388cd7c1e0"
+    },
+    {
+      "path": "output/course-material/screens/1180-spell-pick-1.jpg",
+      "sha256": "3072d8136d1f65d929fbe66af48ddf3b8e643eed9253dd31a4a777c897f4e203"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-bingo-1.jpg",
+      "sha256": "d99099787ec3dc059895fe47617e3753da11077dbf9745eef4b128bf6b876329"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-bingo-1.jpg",
+      "sha256": "42538b1019cf9bf376ad84705f24c9dd80a2b26ffb4823974cc58394e1fec298"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-change-1.jpg",
+      "sha256": "9d4ff166ae9517e77a5ba4d54d62b706f003a42b070acae00137ff5234e5ab0c"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-change-1.jpg",
+      "sha256": "c42756d7b2d3f4c9d7d16a162de0248c0734da3f87e1c5d4da943af823cc0c69"
+    },
+    {
+      "path": "output/course-material/screens/1024-word-sort-1.jpg",
+      "sha256": "f21e36035cdd9f09a786652fc720529d502cc03524aa058276b0ec901103515a"
+    },
+    {
+      "path": "output/course-material/screens/1180-word-sort-1.jpg",
+      "sha256": "a7fba172fca415677b92ad63e72e4274d7c9c0e62b079396e076f1c01758cc72"
+    }
+  ],
+  "limitations_audio": true,
+  "whole_book_accepted": false
+}

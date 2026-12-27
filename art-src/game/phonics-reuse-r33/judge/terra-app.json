@@ -1,0 +1,842 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "57개 기존 그림 바인딩의 실제 KidsFigure 갤러리와 기존 활동 8종의 1180·1024 표시 검토. 재개한 책 한 쪽만 검토했으며 책 전체와 나머지 빈 그림, 터치·채점·인증은 판정하지 않는다.",
+  "verdict": "PASS",
+  "checks": {
+    "gallery": {
+      "verdict": "PASS",
+      "findings": "두 크기의 갤러리 각 4장에 총 57개 그림이 비지 않고 보이며 형태가 잘리지 않는다. glad와 telephone도 마지막 장에 나타난다."
+    },
+    "activities": {
+      "verdict": "PASS",
+      "findings": "두 크기에서 듣기, 읽고 고르기, 철자 고르기, 단어 바꾸기, 글자 조합, 따라 말하기, 읽고 연결하기의 표시 그림과 주요 조작부가 보인다. 기존 단어 바꾸기 세로 철자는 존재하지만 학습 그림이나 버튼을 가리지는 않는다."
+    },
+    "book_resume": {
+      "verdict": "PASS",
+      "findings": "두 크기의 재개한 한 쪽에서 가게와 배 그림이 표시된다. 다른 페이지와 책 전체는 검토하지 않았다."
+    },
+    "input_and_scoring": {
+      "verdict": "NOT_TESTED",
+      "findings": "캡처만으로 터치·채점·음성·인증을 판단하지 않는다."
+    }
+  },
+  "capture_files": [
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-gallery-0.png",
+      "sha256": "9ec2fcaf5e137c8bd07f3683a3acb4abc848734845243662e0a75b5b2218e7c0"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-gallery-1.png",
+      "sha256": "95427a006530b6c454121fdf674b67612eb50eb03f1db7fb7f39740c4059b6a2"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-gallery-2.png",
+      "sha256": "476b0ddbd0ecc5f45e7f34c30f8e264daa6bdfa7ace81a5e03962af2e803e8cd"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-gallery-3.png",
+      "sha256": "0c44fccbc729001f657007a5add2fc61e37f6d35895f8ab66e3190ee3f68934a"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-listen.png",
+      "sha256": "e88e33d193b4faba439e9267e4d52e6f8b95fe5a0dbc5ffa9b1f03a22be1a6da"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-read-pick.png",
+      "sha256": "47fa253d77012df846e3db826a8b16128f32efd11295c96e727e98d690a0f535"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-spell-pick.png",
+      "sha256": "574c293f759d1e0604ca82242bbfe0064edf312d2a89d2d61b4d5c18259fff3a"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-word-change.png",
+      "sha256": "daf7168e7ac44f5b8b88f0cae02b29448a7073e86c8a120ae5624557415b1c0d"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-letter-tiles.png",
+      "sha256": "be9bf2e64d41f78ab76bce62dd78b8e0aba37ebcb41e16871216c6363df985fa"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-repeat.png",
+      "sha256": "ce8e88ae69c5d90f51c256800125c4ae5da89371d49c22e1ad783ea81077281d"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-read-match.png",
+      "sha256": "a4128e03dc57a3781a5b6f89a9f844b4566bdabf74c5219304084f3616afa74c"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1180x820-reduced-book-resume.png",
+      "sha256": "20c51217c09e716eabce6bbcebb9ffd3e84246add1661b3ee4d101321583cc89"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-gallery-0.png",
+      "sha256": "afa472e9afbccb8a17b212f630d6dd888d6e3f53e1df5449db21cad5a92e72de"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-gallery-1.png",
+      "sha256": "dffbb3677fb4a000eb88f0fbe74a70dd524c5c870a76e7af80f668ace3040bd0"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-gallery-2.png",
+      "sha256": "bb28424878e3d50a83dbebbb1830a9d244f7cd49091eaecddf856dfa84edcbc1"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-gallery-3.png",
+      "sha256": "dfdfc7d9698cffd7e91d6267e79f17ac2e45e3b2047497be31034584f03f2cce"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-listen.png",
+      "sha256": "7a01390023882678dd53f0f8e0b7c6b58d5b02259f96bc3240c7f8ea8770dfcd"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-read-pick.png",
+      "sha256": "1cbadd5fa6cbde5a507057b1a6d598152133b85d18db7a891e16cfce4093ec74"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-spell-pick.png",
+      "sha256": "6f8866a55eddc48e5d0a7fd5d16efdf312a57911aa18270de7c30ff38195edb0"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-word-change.png",
+      "sha256": "1ffab9efe42dc3168d06fc40c7d177074c82b13824831d79882d38dd54e32a2d"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-letter-tiles.png",
+      "sha256": "56289e34e7daa31dc6ccf0e58203c83a42ebeb193c4b12180164f0b87d4e9078"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-repeat.png",
+      "sha256": "a29eb45ba9d1254320b43382edaa5cbbe8581ab07f72a6b86ac7914e6bda0133"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-read-match.png",
+      "sha256": "f3f111ee0ff84bd1a6b84861ae446ed75d4bb20d4b41b63cf9a6a37ccf3c602d"
+    },
+    {
+      "path": "output/phonics-reuse/r33/browser/1024x768-reduced-book-resume.png",
+      "sha256": "9562b609abd15c2cea4b88b982f21e084ffd4cb78888ee300f96b0b6b062fcda"
+    }
+  ],
+  "source_files": [
+    {
+      "word": "afraid",
+      "path": "apps/web/public/kids/media/phonics-island/pics/afraid.webp",
+      "sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/afraid.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "arrive",
+      "path": "apps/web/public/kids/media/phonics-island/pics/arrive.webp",
+      "sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/arrive.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "baseball",
+      "path": "apps/web/public/kids/media/phonics-island/pics/baseball.webp",
+      "sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/baseball.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "board",
+      "path": "apps/web/public/kids/media/phonics-island/pics/board.webp",
+      "sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/board.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "busy",
+      "path": "apps/web/public/kids/media/phonics-island/pics/busy.webp",
+      "sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/busy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "cheese",
+      "path": "apps/web/public/kids/media/phonics-island/pics/cheese.webp",
+      "sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/cheese.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "chicken",
+      "path": "apps/web/public/kids/media/phonics-island/pics/chicken.webp",
+      "sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/chicken.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "chocolate",
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/chocolate.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "class",
+      "path": "apps/web/public/kids/media/phonics-island/pics/class.webp",
+      "sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/class.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "clothes",
+      "path": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/clothes.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "cover",
+      "path": "apps/web/public/kids/media/phonics-island/pics/cover.webp",
+      "sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/cover.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "cry",
+      "path": "apps/web/public/kids/media/phonics-island/pics/cry.webp",
+      "sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/cry.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "customer",
+      "path": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "decide",
+      "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/decide.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "drive",
+      "path": "apps/web/public/kids/media/phonics-island/pics/drive.webp",
+      "sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/drive.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "earth",
+      "path": "apps/web/public/kids/media/phonics-island/pics/earth.webp",
+      "sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/earth.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "fall",
+      "path": "apps/web/public/kids/media/phonics-island/pics/fall.webp",
+      "sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/fall.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "fast",
+      "path": "apps/web/public/kids/media/phonics-island/pics/fast.webp",
+      "sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/fast.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "flower",
+      "path": "apps/web/public/kids/media/phonics-island/pics/flower.webp",
+      "sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/flower.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "fly",
+      "path": "apps/web/public/kids/media/phonics-island/pics/fly.webp",
+      "sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/fly.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "forest",
+      "path": "apps/web/public/kids/media/phonics-island/pics/forest.webp",
+      "sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/forest.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "go",
+      "path": "apps/web/public/kids/media/phonics-island/pics/go.webp",
+      "sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/go.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "grandfather",
+      "path": "apps/web/public/kids/media/phonics-island/pics/grandfather.webp",
+      "sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/grandfather.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "gray",
+      "path": "apps/web/public/kids/media/phonics-island/pics/gray.webp",
+      "sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/gray.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "hunt",
+      "path": "apps/web/public/kids/media/phonics-island/pics/hunt.webp",
+      "sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/hunt.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "ice",
+      "path": "apps/web/public/kids/media/phonics-island/pics/ice.webp",
+      "sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/ice.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "introduce",
+      "path": "apps/web/public/kids/media/phonics-island/pics/introduce.webp",
+      "sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/introduce.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "knife",
+      "path": "apps/web/public/kids/media/phonics-island/pics/knife.webp",
+      "sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/knife.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "large",
+      "path": "apps/web/public/kids/media/phonics-island/pics/large.webp",
+      "sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/large.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "long",
+      "path": "apps/web/public/kids/media/phonics-island/pics/long.webp",
+      "sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/long.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "low",
+      "path": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+      "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/low.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "new",
+      "path": "apps/web/public/kids/media/phonics-island/pics/new.webp",
+      "sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/new.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "place",
+      "path": "apps/web/public/kids/media/phonics-island/pics/place.webp",
+      "sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/place.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "ready",
+      "path": "apps/web/public/kids/media/phonics-island/pics/ready.webp",
+      "sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/ready.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "safe",
+      "path": "apps/web/public/kids/media/phonics-island/pics/safe.webp",
+      "sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/safe.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "say",
+      "path": "apps/web/public/kids/media/phonics-island/pics/say.webp",
+      "sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/say.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "school",
+      "path": "apps/web/public/kids/media/phonics-island/pics/school.webp",
+      "sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/school.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "shop",
+      "path": "apps/web/public/kids/media/phonics-island/pics/shop.webp",
+      "sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/shop.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "sick",
+      "path": "apps/web/public/kids/media/phonics-island/pics/sick.webp",
+      "sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/sick.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "space",
+      "path": "apps/web/public/kids/media/phonics-island/pics/space.webp",
+      "sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/space.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "street",
+      "path": "apps/web/public/kids/media/phonics-island/pics/street.webp",
+      "sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/street.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "talk",
+      "path": "apps/web/public/kids/media/phonics-island/pics/talk.webp",
+      "sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/talk.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "tall",
+      "path": "apps/web/public/kids/media/phonics-island/pics/tall.webp",
+      "sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/tall.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "teach",
+      "path": "apps/web/public/kids/media/phonics-island/pics/teach.webp",
+      "sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/teach.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "think",
+      "path": "apps/web/public/kids/media/phonics-island/pics/think.webp",
+      "sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/think.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "ticket",
+      "path": "apps/web/public/kids/media/phonics-island/pics/ticket.webp",
+      "sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/ticket.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "touch",
+      "path": "apps/web/public/kids/media/phonics-island/pics/touch.webp",
+      "sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/touch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "town",
+      "path": "apps/web/public/kids/media/phonics-island/pics/town.webp",
+      "sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/town.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "track",
+      "path": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "turn",
+      "path": "apps/web/public/kids/media/phonics-island/pics/turn.webp",
+      "sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/turn.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "wait",
+      "path": "apps/web/public/kids/media/phonics-island/pics/wait.webp",
+      "sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/wait.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "wake",
+      "path": "apps/web/public/kids/media/phonics-island/pics/wake.webp",
+      "sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/wake.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "watch",
+      "path": "apps/web/public/kids/media/phonics-island/pics/watch.webp",
+      "sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/watch.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "way",
+      "path": "apps/web/public/kids/media/phonics-island/pics/way.webp",
+      "sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/way.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "wish",
+      "path": "apps/web/public/kids/media/phonics-island/pics/wish.webp",
+      "sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/wish.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    },
+    {
+      "word": "glad",
+      "path": "apps/web/public/kids/media/expansion/words-2.svg",
+      "sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+      "picture": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "telephone",
+      "path": "apps/web/public/kids/media/phonics-island/pics/phone.webp",
+      "sha256": "a2e2691348f8cec44fc5b47f2615a8085fd62c082315fc5419ed26045ea5857e",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/phone.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      }
+    }
+  ],
+  "renderer_delivery_files": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "working_sha256": "59c09cdc5a648441c6bae9cedeb3e5964d26b49d67739730c0a5495acac25234",
+      "lf_normalized_sha256": "59c09cdc5a648441c6bae9cedeb3e5964d26b49d67739730c0a5495acac25234"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "working_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8",
+      "lf_normalized_sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/components/kids/KidsFigure.tsx",
+      "working_sha256": "5835025888e8e04aee2108055170a1438d6d32e008d38a3d741757349925f1c5",
+      "lf_normalized_sha256": "5835025888e8e04aee2108055170a1438d6d32e008d38a3d741757349925f1c5"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperComplete.tsx",
+      "working_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc",
+      "lf_normalized_sha256": "b96de0765590727420bef1cbb4f75cad637a3b55258cafeee1090f74d17fc0dc"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/flat-art.ts",
+      "working_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e",
+      "lf_normalized_sha256": "54042a14c559253e78c1be8ba9e6cdc166b55bc40a0df44263271209b4988e4e"
+    },
+    {
+      "path": "art-src/game/phonics-reuse-r33/delivery.json",
+      "working_sha256": "18b4f2ddc24f41ee90a18e39ec1cc29fb0d5666c5bf85d8c19255ab440eddc59",
+      "lf_normalized_sha256": "18b4f2ddc24f41ee90a18e39ec1cc29fb0d5666c5bf85d8c19255ab440eddc59"
+    }
+  ]
+}

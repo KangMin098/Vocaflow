@@ -1,0 +1,105 @@
+{
+  "scope": "Only failed independent review IDs; original bytes preserved",
+  "items": [
+    {
+      "id": "words-06:travel",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\words-06-travel.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\words-06-travel.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\words-06-travel.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Restore the missing white airplane fuselage as solid opaque white. Keep its existing tail, wings, blue windows and dark outlines, connected as a complete airplane. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "3a0968b7185a4c053a6ff0a45ba0a432d774d01b9d86903ef729b0efd771d063"
+    },
+    {
+      "id": "words-06:stop",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\words-06-stop.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\words-06-stop.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\words-06-stop.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Restore solid opaque white between the existing red diagonal stripes of the barrier arm. Remove tiny loose edge specks. Keep the barrier design and its red stripes. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "1ff83060f52832da4cfcc14b2bb4fb5b3f88a5870e54b285ab68342327ac2a4f"
+    },
+    {
+      "id": "pic:baseball",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-baseball.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\pic-baseball.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-baseball.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Restore the entire round baseball as a solid opaque white ball with the existing red curved stitches. The white ball surface must not be transparent. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "280506f94296cea4612443ba14f23d02b27671f9d67718e6327e6790fc4d9086"
+    },
+    {
+      "id": "pic:chicken",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-chicken.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\pic-chicken.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-chicken.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Restore the white chicken head, neck, body and tail as solid opaque white, connecting the existing eye, red comb, yellow beak and legs into one whole chicken. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "13fa7d52bb6c9c3d5132c8f8eddb97d0f9b5c1219ba75e62f767f04de4d304dc"
+    },
+    {
+      "id": "pic:long",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-long.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\pic-long.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-long.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Remove ONLY the two stray cropped blue fragments at the right edge. Keep the complete long green pencil and short green pencil with their tips, shapes and colors. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "381f20661d4b9f9545f565ad55c477419e06f098a41e8e810eabd98055299c8c"
+    },
+    {
+      "id": "pic:low",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-low.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\pic-low.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-low.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Repair the cropped animal at the left edge: show the complete original blue otter including head, whiskers, left arm/body and tail, beside the same two height comparison platforms. Recenter the composition with clear margin. Keep the low right platform near the otter feet and the emphasis marks above that low platform to communicate low. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "f7353944a74b731f36c26cfe9fd07a847e5998d809ff1fac2a441d22267d9393"
+    },
+    {
+      "id": "pic:new",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-new.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\pic-new.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-new.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Restore the entire white sole of the existing red new sneaker as solid opaque white, keeping the red upper, laces, sparkle shapes and original design. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "ffd3b305f2ad39163a6da0a13fd15a1cc5635a8e2d0a0edb1ac5750dde62511e"
+    },
+    {
+      "id": "pic:ready",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-ready.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\pic-ready.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\targets\\pic-ready.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Edit only this existing flat educational icon; do not invent a replacement design. Restore the right sneaker white bow laces as solid opaque white like the left laces. Preserve the original blue otter with yellow backpack, both existing yellow shoes and their white soles, and the original composition. Preserve all other content, flat colors and clean outline style. Only the exterior background is genuinely transparent alpha; all white object surfaces and details remain opaque. Center with 10 percent transparent margin. No ground shadow, no new objects, no text, no letters, no watermark, no brand, no human face. Do not add paper texture or 3D shading.",
+      "target_sha256": "acf553b055b5f19825dc7f628cf6a070ad794f4727287b06c720cd1eeef1904f"
+    },
+    {
+      "id": "large:van",
+      "target": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\van.png",
+      "output": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r23\\van.r2.png",
+      "transparent": true,
+      "refs": [
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r22\\van.png",
+        "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\van.cell.png"
+      ],
+      "prompt": "Use case: precise-object-edit. Repair ONLY the missing white upper body of this existing flat blue and white van icon. The roof, white body surrounding all three windows, window pillars and windshield frame must be connected solid opaque white, never holes. Keep the existing blue lower body, dark wheels, all window positions, same side profile, proportions, clean flat outline and colors, matching the small intact reference. Genuine transparent exterior background; no floor shadow, no text, no logo, no humans, no paper texture or 3D shading. Center with 10 percent transparent margin. At least 1024 by 1024 pixels. Preserve the existing design.",
+      "target_sha256": "18bb8bce316de042b3879d983c49a613c86867fc2add68f1b2c17c2d53e68391"
+    }
+  ]
+}

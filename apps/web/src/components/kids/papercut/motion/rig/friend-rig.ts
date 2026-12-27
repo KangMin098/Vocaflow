@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/rig/friend-rig.ts
 // 섬 친구 — 연필 고슴도치(섬 2) · 우편 다람쥐(섬 4) · 차장 펭귄(섬 5). 핍 곁에서 보고, 끄덕이고, 같이 기뻐한다.
-// 조각은 그래픽 세션의 원화다(art-src/game/friends/make_friends.py). 섬 3 의 메아리 개구리는 아직 조각이 없다. 섬 1 은 핍 혼자다.
+// 통과한 조각만 publish-runtime-r24.py로 연결한다. 섬 1은 핍 혼자다.
 import type { Container, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import friends from './friends.json'
@@ -8,7 +8,7 @@ import { buildJoints, type RigData } from './joints'
 
 export type FriendName = keyof typeof friends
 export const FRIENDS = friends as unknown as Record<FriendName, RigData & { frames: Record<string, { x: number; y: number; w: number; h: number }> }>
-const BY_ISLAND: Readonly<Record<number, FriendName>> = { 2: 'hedgehog', 4: 'squirrel', 5: 'penguin' }
+const BY_ISLAND: Readonly<Record<number, FriendName>> = { 2: 'hedgehog', 3: 'frog', 4: 'squirrel', 5: 'penguin', 6: 'owl' }
 export const friendOf = (island: number): FriendName | null => BY_ISLAND[island] ?? null
 export const friendArt = (name: FriendName): string => `/kids/papercut/friends/${name}-atlas.webp`
 /** 장면에 넘기는 값: 누구인지와 그 그림의 주소 */

@@ -1,0 +1,106 @@
+{
+  "type": "ai_review_art_delivery",
+  "asset": "home3-mid",
+  "logical_artworks": 1,
+  "reused_artworks": 1,
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "reviews": [
+    {
+      "path": "art-src/game/I3/home/judge/terra-home3-far-reuse-final.json",
+      "sha256": "fdf1385ce5e5c70a0a9abb4dbfee5f3abd8b66eb269bfe680690b078592950a7",
+      "git_sha256": "5e0ae9c20a056a44443766abf89e6b1edae46d1738c2d2bcc383ffb3f73889e3",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null,
+      "model_binding": "existing controller-selected session; original explicit selector"
+    },
+    {
+      "path": "art-src/game/I3/home/judge/sol-home3-far-reuse-final.json",
+      "sha256": "57cd02390e48d043065a396b9dcf4272ea38a102522bdd9c49d683ca01ec818c",
+      "git_sha256": "57cd02390e48d043065a396b9dcf4272ea38a102522bdd9c49d683ca01ec818c",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null,
+      "model_binding": "existing controller-selected session; original explicit selector"
+    },
+    {
+      "path": "art-src/game/I3/home/judge/terra-home3-mid-final.json",
+      "sha256": "8b60c2f444eddd8e5c83c930dd70c541f6c46f33264dca8929904249bab7e440",
+      "git_sha256": "8db24afb8cc5007168d8397ab01975a5f30194b5d98c8eaf39e28c57d3bf536b",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null,
+      "model_binding": "existing controller-selected session; original explicit selector"
+    },
+    {
+      "path": "art-src/game/I3/home/judge/sol-home3-mid-final.json",
+      "sha256": "945600f77bf14201a8dff515af9c2471f6fad89392b4c036890aca3193cda383",
+      "git_sha256": "945600f77bf14201a8dff515af9c2471f6fad89392b4c036890aca3193cda383",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null,
+      "model_binding": "existing controller-selected session; original explicit selector"
+    }
+  ],
+  "files": [
+    {
+      "path": "art-src/game/I2/home/home2-far.png",
+      "sha256": "038ec01cb6a58ddbd6c490b9bfd3d3903496dd4be9b192f692be41dd0fae132d",
+      "bytes": 2047735,
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "source_candidate": "art-src/game/I2/home/home2-far.png"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/home2-far.webp",
+      "sha256": "7c4f6965f51ab9ac7dfecf99b760b33bba8151ae5a686c1378efe8c8dcc42bb0",
+      "bytes": 93932,
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "source_candidate": "apps/web/public/kids/papercut/home2-far.webp"
+    },
+    {
+      "path": "art-src/game/I3/home/home3-mid.png",
+      "sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9",
+      "bytes": 2276557,
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        0,
+        254
+      ],
+      "source_candidate": "art-src/game/I3/home/_wip/home3-mid.r1.png"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/home3-mid.webp",
+      "sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+      "bytes": 264252,
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        0,
+        254
+      ],
+      "source_candidate": "art-src/game/I3/home/_wip/home3-mid.r1.webp"
+    }
+  ],
+  "app_connected": false,
+  "scope": "Phonics terrain and reuse suitability of the existing sky; application verification is separate."
+}

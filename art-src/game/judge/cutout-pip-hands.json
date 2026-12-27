@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:27:20.536Z",
+    "questions": [
+      "fingers",
+      "mirror_pair",
+      "wrist_disc",
+      "color_match",
+      "size_fit",
+      "pip_canon",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/_wip/pip/hands-out/arm-lower-l.png": "36af2909f1b99cbc0484a894771437a62e0b4a451f8777df571f7c2e24b42299",
+      "cutout/_wip/pip/hands-out/arm-lower-r.png": "86762daebc11537a3faf3bd3ee1e6c827d144e4b59f333cfa5e3e619e5a602b7",
+      "cutout/_wip/pip/hands-out/hand-l.png": "b3c852515c2a8c1d803b9103897af9eb52515041a6f0cd072dc767e80804a9d4",
+      "cutout/_wip/pip/hands-out/hand-r.png": "32b8a06d464279b8bbf7d234900bd40fd780c13c52ff67a791279c2b4a9b60d3",
+      "cutout/_wip/pip/hands-out/rig.json": "e937568bfe26fb7429572c26a0281ca57c3cf041f0d0f0ccf3ff9215e95c8699"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "fingers": true,
+    "mirror_pair": true,
+    "wrist_disc": true,
+    "color_match": true,
+    "size_fit": true,
+    "pip_canon": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "좌우 손 모두 엄지 하나와 손가락 셋(넷)이 둥근 끝이고 손톱이 없으며, 엄지가 몸 바깥쪽을 향한 거울 짝이다. 손목 이음 원이 아래팔 끝에 틈 없이 겹쳐 있고 색(평균 RGB 252,146,162 대 팔 253,147,163)과 펠트 결이 같으며 가장자리도 깨끗하다.",
+  "seen": [
+    "hand-l: thumb on left side, three round fingers along bottom, round wrist disc on top with faint seam line, no nails",
+    "hand-r: exact mirror, thumb on right side",
+    "assembled: Pip's hands hang at sides of yellow vest, thumbs point outward (left hand thumb left, right hand thumb right), wrist discs overlap forearm ends with no gap",
+    "hand core color avg RGB 252,146,162 vs lower-arm 253,147,163; same felt texture",
+    "palm width roughly equals forearm width, slightly wider, proportionate",
+    "edges on dark background: no teal fringe, no white rim (0 white edge pixels, teal edge pixels fewer than arm pieces), no clipping",
+    "rest matches canon: three gills per side, green ribbed beanie with cream stripes and yellow shell pompom, yellow vest with compass, navy cuffed shorts with toggles, pink curled tail"
+  ]
+}

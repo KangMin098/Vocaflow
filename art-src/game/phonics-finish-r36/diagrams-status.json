@@ -1,0 +1,97 @@
+{
+  "round": 36,
+  "scope": "Native educational diagram sub-batch of the109 outstanding graphics; overall graphics goal remains active",
+  "native_diagrams_delivered": 18,
+  "words": [
+    "base",
+    "center",
+    "corner",
+    "deep",
+    "first",
+    "floor",
+    "form",
+    "line",
+    "part",
+    "same",
+    "side",
+    "short",
+    "number",
+    "twenty",
+    "thirty",
+    "date",
+    "month",
+    "hour"
+  ],
+  "bitmap_generation_calls_in_this_sub_batch": 0,
+  "old_artwork_reused": "first uses the existing fish sprite; other diagrams use the repo-native vector diagram workflow",
+  "app_connected": 18,
+  "previous_accepted_bindings_preserved": 86,
+  "cumulative_resolved_bindings": 104,
+  "physical_original_empty_bindings": 195,
+  "original_atlases_unchanged": true,
+  "remaining_word_bindings": 91,
+  "remaining_scene_production": "art-src/game/phonics-finish-r36/production.json",
+  "delivery": "art-src/game/phonics-finish-r36/diagrams-delivery.json",
+  "app_reviews": [
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/sol-diagrams-app.json",
+      "sha256": "7bb0a846b18db71054c9422b98558f7213f40aacca8b4ca64b1715c5dc436b50",
+      "git_sha256": "7bb0a846b18db71054c9422b98558f7213f40aacca8b4ca64b1715c5dc436b50",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/terra-diagrams-app.json",
+      "sha256": "4ca8c2cb54d3fda9c8689356ebdfab7a17bb24908ff97a7d12bb7c792c5973a4",
+      "git_sha256": "c78b74fadae68866aafa6e14c019231d6a9dbd75a120b2159f0d2fc901f94350",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "affected_local_reference_occurrences": 298,
+  "learning_reference_occurrences": 262,
+  "assessment_reference_occurrences": 36,
+  "courses": 75,
+  "activities": 171,
+  "quizzes": 16,
+  "verification": {
+    "browser_configurations": 48,
+    "failures": 0,
+    "errors": 0,
+    "unexpected_missing": 0,
+    "network_writes": 0,
+    "unit_component_tests": 29,
+    "gate_tests": 2,
+    "typecheck": "PASS",
+    "scoped_lint": "PASS",
+    "ai_style_findings": 0,
+    "fixture_only": true,
+    "unavailable_kinds": [
+      "listen"
+    ],
+    "real_activity_words": [
+      "short",
+      "same",
+      "side",
+      "date"
+    ],
+    "other14_gallery_only": true,
+    "whole_book_accepted": false,
+    "microphone_and_live_auth_not_tested": true
+  },
+  "external_work": {
+    "db_and_storage_writes_authorized_in_principle": true,
+    "exact_write_plan_not_yet_submitted": true,
+    "db_and_storage_writes_performed": 0,
+    "main_integration_requested": true,
+    "main_preflight_blocker": "13 other-owner tracked modifications observed; preserve and do not bypass local-merge guard",
+    "push_requested": true,
+    "remote_scope_review_required": "Public origin/main is5933commits behind local main; do not publish unrelated history as graphics delivery"
+  },
+  "initial_holds_preserved": [
+    "first direction",
+    "form color/stroke",
+    "part dimensions"
+  ],
+  "other_session_files_modified": false
+}

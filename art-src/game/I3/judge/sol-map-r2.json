@@ -1,0 +1,133 @@
+{
+  "metadata": {
+    "model": "unconfirmed",
+    "reviewer": "sol",
+    "review_type": "ai_review",
+    "independent": true,
+    "model_independence": "unconfirmed",
+    "note": "제작과 다른 판정 결과를 참조하지 않고 직접 검토했다. 실행 모델명과 두 판정 모델의 상이성은 별도 확인이 필요하다.",
+    "input": "art-src/game/I3/_wip/island3-level-map.r2.png",
+    "input_sha256": "05cc480b1e015e07b234a42650d8174c43248a7da4b55d1e1299322ba0b8f4ca",
+    "width": 1536,
+    "height": 1024
+  },
+  "verdict": "PASS",
+  "scope": "원화의 육안 판정. 1536×1024 원본 왼쪽 위 기준 근사 좌표.",
+  "checks": {
+    "papercraft_material": true,
+    "midday": true,
+    "island3_identity": true,
+    "xylophone_bridge": true,
+    "waterfall_and_stream": true,
+    "five_open_areas": true,
+    "single_continuous_route": true,
+    "stream_crossings_connected": true,
+    "decoration_clear": true,
+    "no_text_or_human_faces": true,
+    "no_visible_brand_likeness": true,
+    "no_baked_progress_markers_characters": true
+  },
+  "note": "왼쪽 아래 선착장에서 나온 길이 앞쪽 초지를 따라 오른쪽으로 돌고 아래 나무다리를 건너 왼쪽 중단의 굽이로 올라간다. 위쪽 초지를 한 바퀴 감아 작은 다리를 건넌 뒤 실로폰을 지나 오른쪽 위 초지에서 끝난다. 중간에 갈라지거나 사라지는 곳이 없다. 폭포와 푸른 개울, 무지개 건반, 겹친 골판지와 말린 나뭇잎이 기존 섬 3의 한낮 풍경과 어울린다.",
+  "route_landmarks_px": [
+    [
+      173,
+      881
+    ],
+    [
+      390,
+      897
+    ],
+    [
+      611,
+      845
+    ],
+    [
+      954,
+      779
+    ],
+    [
+      969,
+      703
+    ],
+    [
+      801,
+      646
+    ],
+    [
+      367,
+      643
+    ],
+    [
+      414,
+      568
+    ],
+    [
+      691,
+      493
+    ],
+    [
+      662,
+      395
+    ],
+    [
+      357,
+      285
+    ],
+    [
+      479,
+      186
+    ],
+    [
+      671,
+      212
+    ],
+    [
+      827,
+      268
+    ],
+    [
+      925,
+      274
+    ],
+    [
+      1098,
+      260
+    ],
+    [
+      1234,
+      318
+    ],
+    [
+      1413,
+      313
+    ],
+    [
+      1397,
+      222
+    ]
+  ],
+  "findings": [
+    {
+      "xy": [
+        390,
+        897
+      ],
+      "note": "부두와 첫 초지의 크림색 길이 끊김 없이 연결되고 붉은 꽃이 꺾이는 길 바깥으로 비켜 있다."
+    },
+    {
+      "xy": [
+        695,
+        357
+      ],
+      "note": "이전 분기 부근은 초지와 풀잎으로 채워졌다. 위쪽 나무 옆으로 돌아가야만 폭포 아래 다리로 갈 수 있다."
+    },
+    {
+      "xy": [
+        1234,
+        318
+      ],
+      "note": "보라 건반 끝에서 오른쪽 위 초지로 길이 이어져 약 (1397,222)에서 끝난다. 실로폰을 지난 짧은 굽이는 진입로와 한 줄로 이어져 있다."
+    }
+  ],
+  "placement": "좌하단·우하단·좌중단·좌상단·우상단 다섯 곳에 비어 있는 잔디와 인접한 길이 보인다. 여섯 자리씩 30개의 정확한 좌표와 터치 간격은 앱 조립 화면에서 별도 확인한다."
+}

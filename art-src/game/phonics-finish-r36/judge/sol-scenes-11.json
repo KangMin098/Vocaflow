@@ -1,0 +1,356 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "026723e353cbdaa8bc33ec69ac35b81d8d6ab0b367490a36fd5771b030faae01",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-11 여섯 후보의 정본 뜻, 실제 표시 보기와 품질 여섯 축을 독립 판정했다. 원화와 후보 표시 파일의 현재 SHA에 한정하며 앱 및 책 전체와 사람 수용은 범위에서 제외했다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "1254px PNG 6장과 512px WebP 6장을 직접 열고 각각 밝은 크림색과 짙은 남색 위에서 140·145px로 확인했다. 512px WebP도 양 배경에서 확인했다. 초콜릿·수영 참조와 hard·know 편집 대상을 대조했다. 승인 설계 정의·대조·최소 장면·원래 좌표·실사용·동시 표시 그룹이 여섯 단어 모두 입력과 일치했다.",
+  "delivery_check": "입력·근거 자료·참조·원본과 표시본의 SHA-256을 검증했다. 알파 채널에서 완전 투명과 불투명 픽셀을 각각 확인했다. 원본을 432×432로 축소하고 사방 40px 투명 여백을 둔 메모리상의 무손실 WebP가 여섯 개 모두 제출본과 파일 바이트 및 디코딩 RGBA까지 일치한다. transparent_margin_ltrb_px는 512px에서 알파 1 이상 범위 바깥 여백을 좌상우하 순서로 표시한다. hard와 hurry의 원본 잔여물도 변환 결과에 남았다. 품질 보류 위치를 각 장면에 기록했다. 판정은 현재 해시 기준이며 향후 배포본은 동일성 확인이 필요하다.",
+  "items": [
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+      "source_png_sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hard.webp",
+      "input_sha256": "d8c05c9ab3deec413733189e19e68b7d390476fc67c5d6129d6d22f235831a3a",
+      "runtime_sha256": "d8c05c9ab3deec413733189e19e68b7d390476fc67c5d6129d6d22f235831a3a",
+      "verdict": "PASS",
+      "reason": "같은 동물이 두 앞발로 동시에 누른다. 같은 크기의 압력 표시 아래 돌은 윗면이 그대로이고 노란 스펀지는 손 밑이 패인다. 돌만 빨간 선과 화살표로 지목해 far·dark, money·library 보기와 구별된다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 동물이 두 앞발로 동시에 누른다. 같은 크기의 압력 표시 아래 돌은 윗면이 그대로이고 노란 스펀지는 손 밑이 패인다. 돌만 빨간 선과 화살표로 지목해 far·dark, money·library 보기와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 회색 돌의 각진 색면을 유지하며 망치를 동물의 앞발로 바꿨다. 파란 털과 크림색 입가, 노란 스펀지가 참조 카드의 단순한 형태와 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "앞발과 물체가 맞닿고 스펀지 윗선은 손끝을 따라 들어간다. 그러나 왼쪽 상단 압력 표시 위와 왼쪽 아래 빨간 화살표 밑에 그림과 분리된 잿빛 얼룩이 있다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 두 배경에서 양손 아래 평평한 면과 들어간 면이 비교된다. 돌의 빨강 강조가 범위를 분명히 한다."
+        },
+        "delivery": {
+          "verdict": "HOLD",
+          "evidence": "512px WebP 좌상단 기준 (72,216) 및 (57,452) 주변에 알파가 각각 최대 41·40/255인 독립된 회색 점이 남았다. 양 배경에서 보이며 축소 전 PNG에도 존재한다. 해당 두 영역은 실루엣과 닿지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 수달과 무지 돌, 스펀지를 썼다. 압력 표시와 지목 화살표 외에 문자·숫자·인물·로고·연산자나 타사 고유 요소가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        59,
+        57,
+        44
+      ]
+    },
+    {
+      "word": "power",
+      "meaning": "힘",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+      "source_png_sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/power.webp",
+      "input_sha256": "a799e937c1d8c7f7b09363b40b806a860f4a8452277d24b77025673c5497e82f",
+      "runtime_sha256": "a799e937c1d8c7f7b09363b40b806a860f4a8452277d24b77025673c5497e82f",
+      "verdict": "FAIL",
+      "reason": "소가 수레 왼쪽에서 왼쪽으로 힘을 주어 끌고 있고 속도선과 먼지도 뒤쪽인 오른쪽에 남는다. 아래 수레 옆면의 붉은 화살표는 반대로 오른쪽을 가리킨다. cloud·hour나 sound·town과 구별되지만 정본이 요구한 힘의 방향이 실제 견인 자세와 충돌한다.",
+      "quality_verdict": "FAIL",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "FAIL",
+          "evidence": "소가 수레 왼쪽에서 왼쪽으로 힘을 주어 끌고 있고 속도선과 먼지도 뒤쪽인 오른쪽에 남는다. 아래 수레 옆면의 붉은 화살표는 반대로 오른쪽을 가리킨다. cloud·hour나 sound·town과 구별되지만 정본이 요구한 힘의 방향이 실제 견인 자세와 충돌한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "동일한 갈색 소, 노란 멍에와 각진 돌 세 개를 두 장면에 유지한다. 회색 돌의 평면 명암과 둥근 표정이 참조와 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "가슴 멍에가 수레 앞쪽과 연결된다. 발굽이 지면에 닿고, 바퀴 중심과 축 및 돌의 적재 위치가 위아래에서 유지된다."
+        },
+        "small_size": {
+          "verdict": "HOLD",
+          "evidence": "140·145px 두 배경에서도 몸이 향한 왼쪽과 수레의 굵은 빨간 오른쪽 화살표가 동시에 읽힌다. 한눈에 힘의 방향을 정할 수 없다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "수레 뒤의 두 속도선과 발밑 먼지는 개별 선으로 보인다. 사방 여백과 바퀴, 뿔 끝이 남고 외곽에 안개가 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "동물과 무늬 없는 목제 수레다. 화살표의 방향 오류는 뜻 축에 기록했다. 그림 속 글자·숫자·인물·상표·연산자가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        52,
+        42,
+        40
+      ]
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+      "source_png_sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/know.webp",
+      "input_sha256": "58acf0beb6866de716ff66a1cf1b7583cf464c1a02072dfdb7979e2fef4d38e9",
+      "runtime_sha256": "58acf0beb6866de716ff66a1cf1b7583cf464c1a02072dfdb7979e2fef4d38e9",
+      "verdict": "PASS",
+      "reason": "수달이 앞발을 들고 초콜릿 그림으로 묻자 부엉이가 세 대상 중 같은 초콜릿을 한 번에 가리킨다. 요청과 답의 포장색·모양이 일치하며 가리킨 곳만 강조된다. 상대가 제시한 익숙한 사실에 곧바로 맞는 답을 알려 주는 관계가 있다. 평가의 see와 달리 질문자와 명확한 정답 위치가 있고 hold·borrow의 물건 전달도 없다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "수달이 앞발을 들고 초콜릿 그림으로 묻자 부엉이가 세 대상 중 같은 초콜릿을 한 번에 가리킨다. 요청과 답의 포장색·모양이 일치하며 가리킨 곳만 강조된다. 상대가 제시한 익숙한 사실에 곧바로 맞는 답을 알려 주는 관계가 있다. 평가의 see와 달리 질문자와 명확한 정답 위치가 있고 hold·borrow의 물건 전달도 없다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "편집 참조의 파란 부엉이와 하얀 눈가를 유지했다. 초콜릿 참조의 갈색 조각, 흰 띠와 빨간 포장을 발화 그림과 답에 일관되게 사용했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "왼쪽 수달에 말풍선 꼬리가 붙고 오른쪽 부엉이 날개 끝이 정답의 위쪽 테두리에 닿는다. 사과와 바나나가 날개를 가리지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 크림·남색에서 말풍선의 초콜릿과 같은 표지를 가진 가운데 초콜릿을 찾을 수 있다. 날개 끝과 강조선이 한 대상을 가리켜 우연히 아무 물건이나 고른 상태와 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "말풍선 꼬리, 수염 끝과 그림 보기의 테두리가 분리된다. 변환 후 밝고 어두운 바탕에서 말풍선 밖 흰 안개나 잘림이 없다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "전구를 없애고 무지 초콜릿 그림으로 대화한다. 디지털 글자·숫자·연산자·사람 얼굴·상표나 타사 캐릭터 특징이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        56,
+        44,
+        45
+      ]
+    },
+    {
+      "word": "rich",
+      "meaning": "부자인",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+      "source_png_sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/rich.webp",
+      "input_sha256": "01162be0fab87923acddfa415f7ee0d3ae8b19dafb59862b861e09cd4b72fb2c",
+      "runtime_sha256": "01162be0fab87923acddfa415f7ee0d3ae8b19dafb59862b861e09cd4b72fb2c",
+      "verdict": "PASS",
+      "reason": "위에서 수달이 가진 동전 더미와 식료품 비축분을 함께 보여 준다. 아래 두 번의 거래에서 똑같이 포장한 빵 하나에 동전 한 개를 내민다. 이 기준과 비교해 쌓아 둔 돈과 식량이 여러 번의 지불을 감당한다. 가격 인하나 외모 변화가 없고 실제 평가의 cheap·chair, choose·change와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위에서 수달이 가진 동전 더미와 식료품 비축분을 함께 보여 준다. 아래 두 번의 거래에서 똑같이 포장한 빵 하나에 동전 한 개를 내민다. 이 기준과 비교해 쌓아 둔 돈과 식량이 여러 번의 지불을 감당한다. 가격 인하나 외모 변화가 없고 실제 평가의 cheap·chair, choose·change와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "빵, 물병과 통조림을 큰 색면으로 가지런히 놓았다. 아래쪽 두 상점의 빨간 차양과 파란 구매자, 갈색 판매자의 색이 같다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "위에서 양발이 같은 동전 양쪽을 잡고 동전 더미가 주머니 앞에 놓인다. 아래 두 거래에서 판매자·구매자 위치와 빵 크기, 동전 수가 유지된다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 두 바탕에서 위의 많은 동전과 아래에서 두 차례 내미는 동전 각각 한 개를 비교할 수 있다. 같은 모양의 빵이 반복되며 선반의 작은 제품 표시를 읽을 필요가 없다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "가게 두 장면 사이의 화살표 윤곽은 연속된다. 합성한 화면에서 위 선반과 아래 차양 사이, 오른쪽 동전 바깥에 독립된 흰 자국이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "식품은 물방울과 물고기 그림으로 구별했다. 숫자·가격표·상표·사람 얼굴이 없다. 같은 표정이 판매자와 구매자 양쪽에 이어지고 특정 외모나 인격에 보상이 따르는 장면이 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        47,
+        44,
+        47
+      ]
+    },
+    {
+      "word": "hurry",
+      "meaning": "서두르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+      "source_png_sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.webp",
+      "input_sha256": "1b1fa4894c930e8cafe58fa54e982994ef999bba299199a67c7265c624252849",
+      "runtime_sha256": "1b1fa4894c930e8cafe58fa54e982994ef999bba299199a67c7265c624252849",
+      "verdict": "PASS",
+      "reason": "시계에서 남은 시간 영역이 좁고 차가 연기를 남기며 출발한다. 아래 강아지는 땀을 흘리며 열린 가방에 급히 옷을 넣는다. 달리기 속성만으로 읽히지 않으며 busy와 ready가 각각 등장하는 평가에서 조급한 이유가 드러난다.",
+      "quality_verdict": "HOLD",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "시계에서 남은 시간 영역이 좁고 차가 연기를 남기며 출발한다. 아래 강아지는 땀을 흘리며 열린 가방에 급히 옷을 넣는다. 달리기 속성만으로 읽히지 않으며 busy와 ready가 각각 등장하는 평가에서 조급한 이유가 드러난다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "시계·가방의 파란색과 출발하는 차의 빨간 색면이 구분된다. 강아지의 밝은 입가와 걱정하는 눈썹, 갈색 외곽선이 참조 동물과 같다."
+        },
+        "craftsmanship": {
+          "verdict": "HOLD",
+          "evidence": "강아지의 양발이 티셔츠 위에 놓이며 가방의 앞면, 손잡이, 뚜껑이 따로 읽힌다. 차의 바퀴와 뒤 연기의 연결이 분명하다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "양 배경의 140·145px에서 시계와 자동차가 위에, 땀 흘리며 짐을 꾸리는 강아지가 아래에 온다. 시간을 나타내는 빨간 부채꼴이 축소돼도 보인다."
+        },
+        "delivery": {
+          "verdict": "HOLD",
+          "evidence": "512px 남색 합성본에서 시계 오른쪽과 중앙 빨간 화살표 주변, 자동차 위·아래에서 강아지와 가방 위까지 얇은 회백색 안개가 퍼져 있다. 중심 (248,146)의 알파가 27/255이며 소품 사이에도 남아 있다. 화살표의 얇은 흰 경계와 분리된 넓은 반투명 영역이다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "시계에는 눈금만 있고 차에는 번호판 문자가 없다. 사람 얼굴·로고·수식 및 타사 고유 캐릭터를 나타내는 표지가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        40,
+        40,
+        40
+      ]
+    },
+    {
+      "word": "fine",
+      "meaning": "괜찮은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fine.png",
+      "source_png_sha256": "e530fb484797828409580d25c1b889f868ace3d0255bfd93985c33c752bfc8f5",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fine.webp",
+      "input_sha256": "6f683d40e78d8d8896c99eee5d96565854a45bc6edff3ba51067c27c399346ba",
+      "runtime_sha256": "6f683d40e78d8d8896c99eee5d96565854a45bc6edff3ba51067c27c399346ba",
+      "verdict": "PASS",
+      "reason": "같은 돌 앞에서 몸이 앞으로 쏠려 넘어진 강아지가 두 번째 장면에서 바로 앉아 웃으며 엄지를 든다. 신체가 멀쩡하다는 반응이 있어 nice와 함께 나오는 두 평가 및 decide·hike와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 돌 앞에서 몸이 앞으로 쏠려 넘어진 강아지가 두 번째 장면에서 바로 앉아 웃으며 엄지를 든다. 신체가 멀쩡하다는 반응이 있어 nice와 함께 나오는 두 평가 및 decide·hike와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "두 장면에서 늘어진 갈색 귀, 흰 주둥이, 초록 풀밭과 회색 돌을 같은 색면으로 유지했다. 얕은 명암과 둥근 선이 평면 동물 카드에 맞는다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "왼쪽은 앞발과 돌 곁 충격 위치, 들린 뒷발이 분리된다. 오른쪽에서는 들어 올린 앞발이 어깨에 이어지고, 다른 앞발은 두 뒷발 사이에 안정적으로 놓인다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px의 밝고 어두운 배경에서 넘어지는 자세와 오른쪽의 웃음과 손짓이 보인다. 결과만 노랗게 둘러 괜찮다는 상태에 초점이 모인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "풀밭 가장자리와 귀 끝, 두 장면 사이의 진행선에 잘림이 없다. 오른쪽 노란 선은 강아지 실루엣과 잔디를 따르며 바깥에 띠가 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 강아지의 몸짓으로 표현했다. 문자·글자 형태의 정답 표시, 숫자, 상표, 사람 및 특정 타사 캐릭터 요소가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        50,
+        53,
+        51,
+        94
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+      "sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.webp",
+      "sha256": "d8c05c9ab3deec413733189e19e68b7d390476fc67c5d6129d6d22f235831a3a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+      "sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.webp",
+      "sha256": "a799e937c1d8c7f7b09363b40b806a860f4a8452277d24b77025673c5497e82f"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+      "sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.webp",
+      "sha256": "58acf0beb6866de716ff66a1cf1b7583cf464c1a02072dfdb7979e2fef4d38e9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+      "sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.webp",
+      "sha256": "01162be0fab87923acddfa415f7ee0d3ae8b19dafb59862b861e09cd4b72fb2c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+      "sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.webp",
+      "sha256": "1b1fa4894c930e8cafe58fa54e982994ef999bba299199a67c7265c624252849"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fine.png",
+      "sha256": "e530fb484797828409580d25c1b889f868ace3d0255bfd93985c33c752bfc8f5"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fine.webp",
+      "sha256": "6f683d40e78d8d8896c99eee5d96565854a45bc6edff3ba51067c27c399346ba"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/hard.png",
+      "sha256": "61c8fc3c57b32c21bd39a6c95451f44c9b4e1ad726baa234df618fd08fa7d927"
+    },
+    {
+      "path": "output/phonics-finish/r36/edit-targets/know.png",
+      "sha256": "8ddb298e661fcdcdc7315dff09b8bb378fca6365ad94284840bf5fa7b630fb5e"
+    },
+    {
+      "path": "art-src/game/words-isl3/_wip/r22/out/pics/hard.webp",
+      "sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978"
+    },
+    {
+      "path": "art-src/game/words-isl3/_wip/r22/out/pics/know.webp",
+      "sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85"
+    }
+  ]
+}

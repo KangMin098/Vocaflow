@@ -1,0 +1,380 @@
+[
+  {
+    "word": "base",
+    "meanings": [
+      "바탕"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 0,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/base.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "24a89a5de5d556c3d168eb72e2fa9da9fcc8bd0394c417067afcd7b18f36170a"
+  },
+  {
+    "word": "center",
+    "meanings": [
+      "가운데"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 2,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/center.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "6eae977476d33c57f15361d0094a13de2c4c2811f6133e6fe7c78bacc9e6a6dd"
+  },
+  {
+    "word": "corner",
+    "meanings": [
+      "모퉁이"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/corner.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "f34162fc0fbc6058bae41b227826a75d9c0e654087b5a6cea186bdc2658cac31"
+  },
+  {
+    "word": "deep",
+    "meanings": [
+      "깊은"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-11.webp",
+      "x": 3,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/deep.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "84cc002c9398f42083ec7c28a61a838ab4f9347971e099691a3814c1b3d85486"
+  },
+  {
+    "word": "first",
+    "meanings": [
+      "첫째인"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/first.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "a5cdb49d01be81cf2e9a15a963a4163f375d16c2e98cc931ecdebcd6d3c051cd"
+  },
+  {
+    "word": "floor",
+    "meanings": [
+      "바닥"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 0,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/floor.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "ec65fb9d514c00d7a94d04faaf87faace5a5a37993316ad174a98f235cd3bcc3"
+  },
+  {
+    "word": "form",
+    "meanings": [
+      "모양"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 3,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/form.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "411a82fe609d03f01576cae69f540753afbe7f3873e5e7efe9392d34913782e6"
+  },
+  {
+    "word": "line",
+    "meanings": [
+      "줄"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 2,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/line.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "9884823019780dc3d1a65294888693bab65e83d13f3ec8b87719dac791330110"
+  },
+  {
+    "word": "part",
+    "meanings": [
+      "부분"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-14.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/part.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "5d9db389eec471a04cf2214c6d6846cc86c7f89121cd1d32751c107b3dedba80"
+  },
+  {
+    "word": "same",
+    "meanings": [
+      "같은"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-08.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/same.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "f81461cd3d5167af44316bd4f871b38235f0bbdfa8a0b106952a140db88084e7"
+  },
+  {
+    "word": "side",
+    "meanings": [
+      "옆"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 3,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/side.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "5d8beecdc47e3ec5794eb3ce85ed3a2fff541c6fc2b61db310e7cd8932d0a581"
+  },
+  {
+    "word": "short",
+    "meanings": [
+      "짧은"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-01.webp",
+      "x": 0,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/short.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "952f515cb0a5f770853c221dd80a90f1ee9eba731970ade9f78e21c3aeeecda9"
+  },
+  {
+    "word": "number",
+    "meanings": [
+      "수"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-15.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/number.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "fbeb650313308f385586fa2e5652cf629f510500a2f68639595a454c4f1270b6"
+  },
+  {
+    "word": "twenty",
+    "meanings": [
+      "스물"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-16.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/twenty.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "4e96382a0bfa61b27c883292993c09e9fea48913106d21826850a6e88e381ccc"
+  },
+  {
+    "word": "thirty",
+    "meanings": [
+      "서른"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-16.webp",
+      "x": 3,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/thirty.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "897a92a2788c52e8d95c94690346b5fbabb6bfcbeb3d900b130d855eb0f1c5f0"
+  },
+  {
+    "word": "date",
+    "meanings": [
+      "날짜"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 3,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/date.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "afceaaa02d0611abd0bf178cac4422ccaecc20252efa5954b20325457e14ed9f"
+  },
+  {
+    "word": "month",
+    "meanings": [
+      "달(한 달)"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-02.webp",
+      "x": 2,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/month.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "f496b37c2b97b985a7031a8a38b0dffdc81eade7538c39271dee570b9c5c10f2"
+  },
+  {
+    "word": "hour",
+    "meanings": [
+      "시간(한 시간)"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-13.webp",
+      "x": 2,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r36/hour.svg",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "595eba21b6902c7d9f763b93861bdcd56aad73c2a734438409c5280378872ae7"
+  }
+]

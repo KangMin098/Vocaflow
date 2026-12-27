@@ -1,0 +1,20 @@
+/* apps/web/src/components/kids/papercut/home-island-layers.css */
+/* Letter pencils rise above the shared terrain crop. Keep the upper sky free
+   of the terrain hit box so the guardian door still receives touches. */
+.ph-scene[data-home-background='home2-far'] .ph-game-mid {
+  clip-path: inset(20% 0 0 0);
+}
+
+/* The SVG book's wide button otherwise overlaps the map boat on a small pad. */
+.ph-scene:not([data-art-on='on']) .ph-bookspot {
+  translate: calc(-50% - 2.5vmin) 0;
+}
+
+/* Reframe accepted Phonics terrain instead of redrawing it or moving learning
+   controls. Bottom anchoring keeps the ground filled; the waterfall clears Play.
+   A scaled decorative image must not intercept the guardian door above it. */
+.ph-scene[data-home-terrain='home3-mid'] .ph-game-mid {
+  transform: scale(1.24);
+  transform-origin: 50% 100%;
+  pointer-events: none !important;
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "word": "borrow",
+    "meanings": [
+      "빌리다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-12.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/borrow.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "25aeab9a3800f73f13580e7a2efa4ddd5bb0a9a5d0572c61387ab3dd7646b999"
+  },
+  {
+    "word": "climb",
+    "meanings": [
+      "오르다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-05.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/climb.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "114e0985c60722144b7b30c9a8ad818289f637e322cbd7b3c31b9c8375863aea"
+  },
+  {
+    "word": "collect",
+    "meanings": [
+      "모으다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-04.webp",
+      "x": 1,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/collect.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "c7058c024b879cd6828239a3593843c0d519f717ebe02db03135713502a1d082"
+  },
+  {
+    "word": "come",
+    "meanings": [
+      "오다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-04.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/come.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310"
+  },
+  {
+    "word": "compute",
+    "meanings": [
+      "계산하다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 1,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/compute.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e"
+  },
+  {
+    "word": "fail",
+    "meanings": [
+      "실패하다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-11.webp",
+      "x": 3,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/fail.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08"
+  },
+  {
+    "word": "hope",
+    "meanings": [
+      "바라다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-09.webp",
+      "x": 0,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/hope.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "ec92b5509a470acbc461cde77b3f58e987b1f6f3385a8ca023045af9ee9c5372"
+  },
+  {
+    "word": "like",
+    "meanings": [
+      "좋아하다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-08.webp",
+      "x": 2,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/like.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "37fec33a166cb3cef733752bd79bb654f9ce4dd28a6022fb65e7cf21152d36ff"
+  },
+  {
+    "word": "plan",
+    "meanings": [
+      "계획"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-05.webp",
+      "x": 1,
+      "y": 2,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/plan.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "6aaba78fdf565285f85d5a23dde852e5304447e84f801b0b30799ed4126a09c4"
+  },
+  {
+    "word": "print",
+    "meanings": [
+      "인쇄하다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-05.webp",
+      "x": 3,
+      "y": 3,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r39/print.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "db4d5befce6102cd1ac1bed89f4421ab16b0b80658181b77a545115f018feafb"
+  },
+  {
+    "word": "sale",
+    "meanings": [
+      "팔기"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-10.webp",
+      "x": 2,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    },
+    "source_sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46"
+  }
+]

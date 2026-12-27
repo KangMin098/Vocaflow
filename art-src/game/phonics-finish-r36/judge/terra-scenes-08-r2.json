@@ -1,0 +1,225 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "e837637b7dfd8776548d6632b5b819590a3bf1d11dd134304c12aae49f32c2ef",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "보정된 PNG·WebP와 145px 밝고 어두운 표시 및 실제 보기 맥락의 독립 원화·품질 판정. 앱·책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "collect",
+      "meaning": "모으다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.png",
+      "source_png_sha256": "690c53c6ff404a2235aa2c45bd05c99d69b07794e6c1c6ad0f4ee48ae2dd1b52",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.webp",
+      "input_sha256": "c7058c024b879cd6828239a3593843c0d519f717ebe02db03135713502a1d082",
+      "verdict": "PASS",
+      "reason": "처음 흩어진 도토리 세 개와 이후 바구니의 세 개가 대응한다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "처음 흩어진 도토리 세 개와 이후 바구니의 세 개가 대응한다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 흩어진 도토리와 모인 도토리의 전후가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "come",
+      "meaning": "오다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.png",
+      "source_png_sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.webp",
+      "input_sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310",
+      "verdict": "PASS",
+      "reason": "고양이가 부르는 개 쪽으로 이동하여 가까워지는 두 위치가 드러난다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "고양이가 부르는 개 쪽으로 이동하여 가까워지는 두 위치가 드러난다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 고양이가 개 쪽으로 이동한 위치 차이가 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "compute",
+      "meaning": "계산하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.png",
+      "source_png_sha256": "42ce51c3dbc655a960771b61a52bb18d7980be135d4989158e9d0d8a85db9cd2",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.webp",
+      "input_sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e",
+      "verdict": "PASS",
+      "reason": "구슬 세 개와 두 개가 합쳐진 뒤 다섯 개가 되고 동물이 결과를 가리킨다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "구슬 세 개와 두 개가 합쳐진 뒤 다섯 개가 되고 동물이 결과를 가리킨다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 3개·2개와 합쳐진 5개가 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    },
+    {
+      "word": "fail",
+      "meaning": "실패하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.png",
+      "source_png_sha256": "c2e0386f502174afd0a80d863168fdf3134a23ea0909948fc77847612d38452b",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.webp",
+      "input_sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08",
+      "verdict": "PASS",
+      "reason": "시도 후 공이 오른쪽 골대 기둥의 바깥으로 벗어나 목표를 놓친 결과가 보인다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "시도 후 공이 오른쪽 골대 기둥의 바깥으로 벗어나 목표를 놓친 결과가 보인다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "둥근 윤곽과 밝은 색면의 평면 카드 화풍이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "주요 실루엣과 소품의 연결이 읽히고 두 배경 합성에서 의미를 막는 잔여물은 보이지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "145px 밝은·어두운 배경에서 골대 오른쪽 바깥 공과 낙담한 동물의 전후가 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG·WebP 해시와 투명 알파를 확인했고 변환으로 핵심 대상이 잘리지 않았다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "사람 얼굴·읽을 수 있는 글자나 숫자·상표·불필요한 수학 기호는 보이지 않는다."
+        }
+      },
+      "overall_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.png",
+      "sha256": "690c53c6ff404a2235aa2c45bd05c99d69b07794e6c1c6ad0f4ee48ae2dd1b52"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.r2.webp",
+      "sha256": "c7058c024b879cd6828239a3593843c0d519f717ebe02db03135713502a1d082"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.png",
+      "sha256": "7087c51b0f6669bb614fa8788e14b6fe3cba659fa73ae1730fdaefb081dc432a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.png",
+      "sha256": "cbd28c761aaede177541aca7b8d79933121771403bea25563e4b6f3bdb7c8cf2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.r2.webp",
+      "sha256": "8827abce5b7cce9ef71948a13f15cc6a5b7c3e651aa9fffe9dd472f7e9b9a310"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.png",
+      "sha256": "a62db2843c6b83d3d907dc6b5202b2f0aac92559a2f689dedd56630b7b760a2a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.png",
+      "sha256": "42ce51c3dbc655a960771b61a52bb18d7980be135d4989158e9d0d8a85db9cd2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.r2.webp",
+      "sha256": "b43a87baf024b1858e37fe0abb7d077082d5a05f891ab3ed72916075da46518e"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.png",
+      "sha256": "f6516f2b8969843f6b6c95fda33159c673ae59d72781a2509b9332ac770f681d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.png",
+      "sha256": "c2e0386f502174afd0a80d863168fdf3134a23ea0909948fc77847612d38452b"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.r2.webp",
+      "sha256": "7a95cf794fab515e1d5efa328561405cb2eb3d24907a8075a0a11b7c36642d08"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

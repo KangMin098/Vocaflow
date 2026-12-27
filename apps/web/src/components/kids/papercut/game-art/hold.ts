@@ -315,7 +315,18 @@ export function releaseHold(el: HTMLElement | null): void {
           [{ transform: `translate(${dx}px, ${dy}px) scale(${k})${own}`, opacity: 1 }, { transform: own.trim() || 'none', opacity: 1 }],
           { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)' },
         )
-        if (anim) { const back = () => { target.style.transformOrigin = wasOrigin }; anim.addEventListener('finish', back); anim.addEventListener('cancel', back) }
+        if (anim) {
+          // 책 위로 날아가는 동안에만 핍 뒤의 낱말 그림을 누를 수 있게 한다.
+          const pip = target.closest<HTMLElement>('.pb-pip')
+          const previous = pip?.style.pointerEvents ?? ''
+          if (pip) pip.style.pointerEvents = 'none'
+          const back = () => {
+            target.style.transformOrigin = wasOrigin
+            if (pip) pip.style.pointerEvents = previous
+          }
+          anim.addEventListener('finish', back)
+          anim.addEventListener('cancel', back)
+        }
         else target.style.transformOrigin = wasOrigin
         if (anim) { begin(anim); flips.push(anim) }
         // 옮겨 가는 동안 인물은 보기 카드 위에 선다 — 앞 장면 핍 자리(그루터기 가운데)는 새 장면의 첫 카드 자리라, 카드 밑에서 빠져나오며

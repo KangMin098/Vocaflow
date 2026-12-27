@@ -1,0 +1,3748 @@
+{
+  "schema": 1,
+  "review_type": "ai_review",
+  "claude": "SKIP by explicit user instruction; not PASS",
+  "gemini": "EXCLUDED",
+  "groups": [
+    {
+      "kind": "books",
+      "id": "unit-fit-first-picnic",
+      "files": [
+        "art-src/game/story/unit-fit-first-picnic/p1.png",
+        "art-src/game/story/unit-fit-first-picnic/p2.png",
+        "art-src/game/story/unit-fit-first-picnic/p3.png",
+        "art-src/game/story/unit-fit-first-picnic/p4.png",
+        "art-src/game/story/unit-fit-first-picnic/p5.png",
+        "art-src/game/story/unit-fit-first-picnic/p6.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-everyday-review",
+      "files": [
+        "art-src/game/story/unit-fit-everyday-review/p1.png",
+        "art-src/game/story/unit-fit-everyday-review/p2.png",
+        "art-src/game/story/unit-fit-everyday-review/p3.png",
+        "art-src/game/story/unit-fit-everyday-review/p4.png",
+        "art-src/game/story/unit-fit-everyday-review/p5.png",
+        "art-src/game/story/unit-fit-everyday-review/p6.png",
+        "art-src/game/story/unit-fit-everyday-review/p7.png",
+        "art-src/game/story/unit-fit-everyday-review/p8.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-animal-homes",
+      "files": [
+        "art-src/game/story/unit-fit-animal-homes/p1.png",
+        "art-src/game/story/unit-fit-animal-homes/p2.png",
+        "art-src/game/story/unit-fit-animal-homes/p3.png",
+        "art-src/game/story/unit-fit-animal-homes/p4.png",
+        "art-src/game/story/unit-fit-animal-homes/p5.png",
+        "art-src/game/story/unit-fit-animal-homes/p6.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-garden-trip",
+      "files": [
+        "art-src/game/story/unit-fit-garden-trip/p1.png",
+        "art-src/game/story/unit-fit-garden-trip/p2.png",
+        "art-src/game/story/unit-fit-garden-trip/p3.png",
+        "art-src/game/story/unit-fit-garden-trip/p4.png",
+        "art-src/game/story/unit-fit-garden-trip/p5.png",
+        "art-src/game/story/unit-fit-garden-trip/p6.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-outside-review",
+      "files": [
+        "art-src/game/story/unit-fit-outside-review/p1.png",
+        "art-src/game/story/unit-fit-outside-review/p2.png",
+        "art-src/game/story/unit-fit-outside-review/p3.png",
+        "art-src/game/story/unit-fit-outside-review/p4.png",
+        "art-src/game/story/unit-fit-outside-review/p5.png",
+        "art-src/game/story/unit-fit-outside-review/p6.png",
+        "art-src/game/story/unit-fit-outside-review/p7.png",
+        "art-src/game/story/unit-fit-outside-review/p8.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-look-listen",
+      "files": [
+        "art-src/game/story/unit-fit-look-listen/p1.png",
+        "art-src/game/story/unit-fit-look-listen/p2.png",
+        "art-src/game/story/unit-fit-look-listen/p3.png",
+        "art-src/game/story/unit-fit-look-listen/p4.png",
+        "art-src/game/story/unit-fit-look-listen/p5.png",
+        "art-src/game/story/unit-fit-look-listen/p6.png",
+        "art-src/game/story/unit-fit-look-listen/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-books.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-night-day",
+      "files": [
+        "art-src/game/story/unit-fit-night-day/p1.png",
+        "art-src/game/story/unit-fit-night-day/p2.png",
+        "art-src/game/story/unit-fit-night-day/p3.png",
+        "art-src/game/story/unit-fit-night-day/p4.png",
+        "art-src/game/story/unit-fit-night-day/p5.png",
+        "art-src/game/story/unit-fit-night-day/p6.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-snack-party",
+      "files": [
+        "art-src/game/story/unit-fit-snack-party/p1.png",
+        "art-src/game/story/unit-fit-snack-party/p2.png",
+        "art-src/game/story/unit-fit-snack-party/p3.png",
+        "art-src/game/story/unit-fit-snack-party/p4.png",
+        "art-src/game/story/unit-fit-snack-party/p5.png",
+        "art-src/game/story/unit-fit-snack-party/p6.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-books.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-together-review",
+      "files": [
+        "art-src/game/story/unit-fit-together-review/p1.png",
+        "art-src/game/story/unit-fit-together-review/p2.png",
+        "art-src/game/story/unit-fit-together-review/p3.png",
+        "art-src/game/story/unit-fit-together-review/p4.png",
+        "art-src/game/story/unit-fit-together-review/p5.png",
+        "art-src/game/story/unit-fit-together-review/p6.png",
+        "art-src/game/story/unit-fit-together-review/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-color-room",
+      "files": [
+        "art-src/game/story/unit-fit-color-room/p1.png",
+        "art-src/game/story/unit-fit-color-room/p2.png",
+        "art-src/game/story/unit-fit-color-room/p3.png",
+        "art-src/game/story/unit-fit-color-room/p4.png",
+        "art-src/game/story/unit-fit-color-room/p5.png",
+        "art-src/game/story/unit-fit-color-room/p6.png",
+        "art-src/game/story/unit-fit-color-room/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-count-picnic",
+      "files": [
+        "art-src/game/story/unit-fit-count-picnic/p1.png",
+        "art-src/game/story/unit-fit-count-picnic/p2.png",
+        "art-src/game/story/unit-fit-count-picnic/p3.png",
+        "art-src/game/story/unit-fit-count-picnic/p4.png",
+        "art-src/game/story/unit-fit-count-picnic/p5.png",
+        "art-src/game/story/unit-fit-count-picnic/p6.png",
+        "art-src/game/story/unit-fit-count-picnic/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-family-trip",
+      "files": [
+        "art-src/game/story/unit-fit-family-trip/p1.png",
+        "art-src/game/story/unit-fit-family-trip/p2.png",
+        "art-src/game/story/unit-fit-family-trip/p3.png",
+        "art-src/game/story/unit-fit-family-trip/p4.png",
+        "art-src/game/story/unit-fit-family-trip/p5.png",
+        "art-src/game/story/unit-fit-family-trip/p6.png",
+        "art-src/game/story/unit-fit-family-trip/p7.png",
+        "art-src/game/story/unit-fit-family-trip/p8.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-books.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-animal-sounds",
+      "files": [
+        "art-src/game/story/unit-fit-animal-sounds/p1.png",
+        "art-src/game/story/unit-fit-animal-sounds/p2.png",
+        "art-src/game/story/unit-fit-animal-sounds/p3.png",
+        "art-src/game/story/unit-fit-animal-sounds/p4.png",
+        "art-src/game/story/unit-fit-animal-sounds/p5.png",
+        "art-src/game/story/unit-fit-animal-sounds/p6.png",
+        "art-src/game/story/unit-fit-animal-sounds/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-opposite-play",
+      "files": [
+        "art-src/game/story/unit-fit-opposite-play/p1.png",
+        "art-src/game/story/unit-fit-opposite-play/p2.png",
+        "art-src/game/story/unit-fit-opposite-play/p3.png",
+        "art-src/game/story/unit-fit-opposite-play/p4.png",
+        "art-src/game/story/unit-fit-opposite-play/p5.png",
+        "art-src/game/story/unit-fit-opposite-play/p6.png",
+        "art-src/game/story/unit-fit-opposite-play/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-island-review",
+      "files": [
+        "art-src/game/story/unit-fit-island-review/p1.png",
+        "art-src/game/story/unit-fit-island-review/p2.png",
+        "art-src/game/story/unit-fit-island-review/p3.png",
+        "art-src/game/story/unit-fit-island-review/p4.png",
+        "art-src/game/story/unit-fit-island-review/p5.png",
+        "art-src/game/story/unit-fit-island-review/p6.png",
+        "art-src/game/story/unit-fit-island-review/p7.png",
+        "art-src/game/story/unit-fit-island-review/p8.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-books.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "books",
+      "id": "unit-fit-colors-race-01",
+      "files": [
+        "art-src/game/story/unit-fit-colors-race-01/p1.png",
+        "art-src/game/story/unit-fit-colors-race-01/p2.png",
+        "art-src/game/story/unit-fit-colors-race-01/p3.png",
+        "art-src/game/story/unit-fit-colors-race-01/p4.png",
+        "art-src/game/story/unit-fit-colors-race-01/p5.png",
+        "art-src/game/story/unit-fit-colors-race-01/p6.png",
+        "art-src/game/story/unit-fit-colors-race-01/p7.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-books.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:afraid",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/afraid.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:arrive",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/arrive.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:baseball",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/baseball.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:board",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/board.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:busy",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/busy.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:cheese",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/cheese.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:chicken",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/chicken.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:chocolate",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/chocolate.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:class",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/class.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:clothes",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/clothes.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:cover",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/cover.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:cry",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/cry.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:customer",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/customer.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:decide",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/decide.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:drive",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/drive.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:earth",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/earth.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:fall",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/fall.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:far",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/far.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:fast",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/fast.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:feel",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/feel.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:flower",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/flower.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:fly",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/fly.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:forest",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/forest.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:future",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/future.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:go",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/go.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:good",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/good.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:grandfather",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/grandfather.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:gray",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/gray.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:hard",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/hard.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:hunt",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/hunt.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:ice",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/ice.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:introduce",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/introduce.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:knife",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/knife.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:know",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/know.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:large",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/large.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:lazy",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/lazy.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:long",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/long.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:low",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/low.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:need",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/need.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:new",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/new.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:place",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/place.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:plan",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/plan.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:ready",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/ready.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:safe",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/safe.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:say",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/say.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:school",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/school.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:shop",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/shop.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:sick",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/sick.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:smile",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/smile.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:space",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/space.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:stand",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/stand.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:street",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/street.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:swim",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/swim.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:talk",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/talk.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:tall",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/tall.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:teach",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/teach.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:think",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/think.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:ticket",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/ticket.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:touch",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/touch.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:town",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/town.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:track",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/track.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:turn",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/turn.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:wait",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/wait.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:wake",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/wake.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:watch",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/watch.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:way",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/way.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "pic:wish",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/pics/wish.webp"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:bus",
+      "files": [
+        "art-src/game/W2/bus.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:taxi",
+      "files": [
+        "art-src/game/W2/taxi.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:van",
+      "files": [
+        "art-src/game/W2/van.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:truck",
+      "files": [
+        "art-src/game/W2/truck.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:train",
+      "files": [
+        "art-src/game/W2/train.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:bike",
+      "files": [
+        "art-src/game/W2/bike.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:boat",
+      "files": [
+        "art-src/game/W2/boat.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:banana",
+      "files": [
+        "art-src/game/W2/banana.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:carrot",
+      "files": [
+        "art-src/game/W2/carrot.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:apple",
+      "files": [
+        "art-src/game/W2/apple.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:pizza",
+      "files": [
+        "art-src/game/W2/pizza.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:cookie",
+      "files": [
+        "art-src/game/W2/cookie.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:candy",
+      "files": [
+        "art-src/game/W2/candy.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:meat",
+      "files": [
+        "art-src/game/W2/meat.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:hamburger",
+      "files": [
+        "art-src/game/W2/hamburger.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:grape",
+      "files": [
+        "art-src/game/W2/grape.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:potato",
+      "files": [
+        "art-src/game/W2/potato.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:doughnut",
+      "files": [
+        "art-src/game/W2/doughnut.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:elephant",
+      "files": [
+        "art-src/game/W2/elephant.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:bee",
+      "files": [
+        "art-src/game/W2/bee.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:duck",
+      "files": [
+        "art-src/game/W2/duck.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:lion",
+      "files": [
+        "art-src/game/W2/lion.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:fox",
+      "files": [
+        "art-src/game/W2/fox.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:pig",
+      "files": [
+        "art-src/game/W2/pig.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:puppy",
+      "files": [
+        "art-src/game/W2/puppy.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:tiger",
+      "files": [
+        "art-src/game/W2/tiger.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:rabbit",
+      "files": [
+        "art-src/game/W2/rabbit.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:monkey",
+      "files": [
+        "art-src/game/W2/monkey.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "large",
+      "id": "large:bat",
+      "files": [
+        "art-src/game/W2/bat.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "horse",
+      "files": [
+        "art-src/game/cutout/animals/horse/body.png",
+        "art-src/game/cutout/animals/horse/head.png",
+        "art-src/game/cutout/animals/horse/tail.png",
+        "art-src/game/cutout/animals/horse/leg-upper-front-near.png",
+        "art-src/game/cutout/animals/horse/leg-upper-front-far.png",
+        "art-src/game/cutout/animals/horse/leg-upper-back-near.png",
+        "art-src/game/cutout/animals/horse/leg-upper-back-far.png",
+        "art-src/game/cutout/animals/horse/leg-lower-front-near.png",
+        "art-src/game/cutout/animals/horse/leg-lower-front-far.png",
+        "art-src/game/cutout/animals/horse/leg-lower-back-near.png",
+        "art-src/game/cutout/animals/horse/leg-lower-back-far.png",
+        "art-src/game/cutout/animals/horse/rig.json",
+        "art-src/game/cutout/animals/horse/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "cow",
+      "files": [
+        "art-src/game/cutout/animals/cow/body.png",
+        "art-src/game/cutout/animals/cow/head.png",
+        "art-src/game/cutout/animals/cow/tail.png",
+        "art-src/game/cutout/animals/cow/leg-upper-front-near.png",
+        "art-src/game/cutout/animals/cow/leg-upper-front-far.png",
+        "art-src/game/cutout/animals/cow/leg-upper-back-near.png",
+        "art-src/game/cutout/animals/cow/leg-upper-back-far.png",
+        "art-src/game/cutout/animals/cow/leg-lower-front-near.png",
+        "art-src/game/cutout/animals/cow/leg-lower-front-far.png",
+        "art-src/game/cutout/animals/cow/leg-lower-back-near.png",
+        "art-src/game/cutout/animals/cow/leg-lower-back-far.png",
+        "art-src/game/cutout/animals/cow/rig.json",
+        "art-src/game/cutout/animals/cow/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "cat",
+      "files": [
+        "art-src/game/cutout/animals/cat/body.png",
+        "art-src/game/cutout/animals/cat/head.png",
+        "art-src/game/cutout/animals/cat/tail.png",
+        "art-src/game/cutout/animals/cat/leg-upper-front-near.png",
+        "art-src/game/cutout/animals/cat/leg-upper-front-far.png",
+        "art-src/game/cutout/animals/cat/leg-upper-back-near.png",
+        "art-src/game/cutout/animals/cat/leg-upper-back-far.png",
+        "art-src/game/cutout/animals/cat/leg-lower-front-near.png",
+        "art-src/game/cutout/animals/cat/leg-lower-front-far.png",
+        "art-src/game/cutout/animals/cat/leg-lower-back-near.png",
+        "art-src/game/cutout/animals/cat/leg-lower-back-far.png",
+        "art-src/game/cutout/animals/cat/rig.json",
+        "art-src/game/cutout/animals/cat/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "tower",
+      "files": [
+        "art-src/game/cutout/tower/u1-1.png",
+        "art-src/game/cutout/tower/u1-2.png",
+        "art-src/game/cutout/tower/u1-3.png",
+        "art-src/game/cutout/tower/u1-4.png",
+        "art-src/game/cutout/tower/u1-5.png",
+        "art-src/game/cutout/tower/u1-6.png",
+        "art-src/game/cutout/tower/u2-1.png",
+        "art-src/game/cutout/tower/u2-2.png",
+        "art-src/game/cutout/tower/u2-3.png",
+        "art-src/game/cutout/tower/u2-4.png",
+        "art-src/game/cutout/tower/u2-5.png",
+        "art-src/game/cutout/tower/u2-6.png",
+        "art-src/game/cutout/tower/u3-1.png",
+        "art-src/game/cutout/tower/u3-2.png",
+        "art-src/game/cutout/tower/u3-3.png",
+        "art-src/game/cutout/tower/u3-4.png",
+        "art-src/game/cutout/tower/u3-5.png",
+        "art-src/game/cutout/tower/u3-6.png",
+        "art-src/game/cutout/tower/u4-1.png",
+        "art-src/game/cutout/tower/u4-2.png",
+        "art-src/game/cutout/tower/u4-3.png",
+        "art-src/game/cutout/tower/u4-4.png",
+        "art-src/game/cutout/tower/u4-5.png",
+        "art-src/game/cutout/tower/u4-6.png",
+        "art-src/game/cutout/tower/u5-1.png",
+        "art-src/game/cutout/tower/u5-2.png",
+        "art-src/game/cutout/tower/u5-3.png",
+        "art-src/game/cutout/tower/u5-4.png",
+        "art-src/game/cutout/tower/u5-5.png",
+        "art-src/game/cutout/tower/u5-6.png",
+        "art-src/game/cutout/tower/rig.json",
+        "art-src/game/cutout/tower/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "bird",
+      "files": [
+        "art-src/game/cutout/animals/bird/body.png",
+        "art-src/game/cutout/animals/bird/wing-near.png",
+        "art-src/game/cutout/animals/bird/wing-far.png",
+        "art-src/game/cutout/animals/bird/tail.png",
+        "art-src/game/cutout/animals/bird/leg-l.png",
+        "art-src/game/cutout/animals/bird/leg-r.png",
+        "art-src/game/cutout/animals/bird/rig.json",
+        "art-src/game/cutout/animals/bird/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "props",
+      "id": "prop:book",
+      "files": [
+        "art-src/game/cutout/props/book.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "props",
+      "id": "prop:pencil",
+      "files": [
+        "art-src/game/cutout/props/pencil.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-initial.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "word:fish",
+      "files": [
+        "art-src/game/W/words/fish.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-supplement.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cards",
+      "id": "word:mouse",
+      "files": [
+        "art-src/game/W/words/mouse.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-supplement.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "fish",
+      "files": [
+        "art-src/game/cutout/animals/fish/body.png",
+        "art-src/game/cutout/animals/fish/tail.png",
+        "art-src/game/cutout/animals/fish/fin-back.png",
+        "art-src/game/cutout/animals/fish/fin-side.png",
+        "art-src/game/cutout/animals/fish/fin-belly.png",
+        "art-src/game/cutout/animals/fish/rig.json",
+        "art-src/game/cutout/animals/fish/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-supplement.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "cutouts",
+      "id": "mouse",
+      "files": [
+        "art-src/game/cutout/animals/mouse/body.png",
+        "art-src/game/cutout/animals/mouse/head.png",
+        "art-src/game/cutout/animals/mouse/tail.png",
+        "art-src/game/cutout/animals/mouse/leg-upper-front-near.png",
+        "art-src/game/cutout/animals/mouse/leg-upper-front-far.png",
+        "art-src/game/cutout/animals/mouse/leg-upper-back-near.png",
+        "art-src/game/cutout/animals/mouse/leg-upper-back-far.png",
+        "art-src/game/cutout/animals/mouse/leg-lower-front-near.png",
+        "art-src/game/cutout/animals/mouse/leg-lower-front-far.png",
+        "art-src/game/cutout/animals/mouse/leg-lower-back-near.png",
+        "art-src/game/cutout/animals/mouse/leg-lower-back-far.png",
+        "art-src/game/cutout/animals/mouse/rig.json",
+        "art-src/game/cutout/animals/mouse/_assembled.png"
+      ],
+      "input": "art-src/game/judge/codex-r23/input-supplement.json",
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "sheet",
+      "id": "words-06.webp",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/words-06.webp"
+      ],
+      "input": [
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-corrections-items.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-corrections-items.json"
+      ],
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "sheet",
+      "id": "words-17.webp",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/words-17.webp"
+      ],
+      "input": [
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json"
+      ],
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "kind": "sheet",
+      "id": "words-18.webp",
+      "files": [
+        "apps/web/public/kids/papercut/phonics-island/words-18.webp"
+      ],
+      "input": [
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json",
+        "art-src/game/judge/codex-r23/input-initial.json"
+      ],
+      "review_models": [
+        "gpt-6.1-terra",
+        "gpt-6.2-sol"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "source": "art-src/game/story/_wip/unit-fit-first-picnic/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-first-picnic/p1.png",
+      "sha256": "832d58417a3662cd11278b7eb023fd4b65794d3798ea2041b6cd0c0b9e046f75"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-first-picnic/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-first-picnic/p2.png",
+      "sha256": "a17ab3b03d41c7055c338d52eb6fa4d13a40d3e67dbd680b794f03073b1ebc3c"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-first-picnic/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-first-picnic/p3.png",
+      "sha256": "25331e31587435025f109b31a5fafdc64d2328288d26016b89cccc97e0837f34"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-first-picnic/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-first-picnic/p4.png",
+      "sha256": "812b2d4271eb38a83b5c22890413b182acde317544fead291a52403a8e0b1db8"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-first-picnic/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-first-picnic/p5.png",
+      "sha256": "4d592fd3a900a45fdba91c9eac4a91fd7a800774f248887678731a40a8cb1f2e"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-first-picnic/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-first-picnic/p6.png",
+      "sha256": "f873b0c5723119a1b4e1d20262988d6926e7472a6b6794b0d9da9f2f411bb0cc"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p1.png",
+      "sha256": "a773d65d7558d6ee6ceff4dcec210bb7ba83361e447144e0444dc6bbf76fecba"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p2.r2.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p2.png",
+      "sha256": "7621bbbe8ad9501ccd0936fe251b7da9b2efd2903d3e45d28d3a8d892eb17ab6"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p3.png",
+      "sha256": "6c69a05c5490bb9e368802c024eb1d91a1b7fe62c74768628356d7e9b14551fc"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p4.png",
+      "sha256": "7d023f7841cb3793127a47626f97c3e042818bd2a947f8d14368a78cc88521d3"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p5.png",
+      "sha256": "52d17b8137f43b0ad0b964e3de8cd1e127c466d1a79c34f976e8079008011d5c"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p6.png",
+      "sha256": "38e90b1cc4c516a262911041af64e8af23d7ab392c7bcfba7c75a505a80db32a"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p7.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p7.png",
+      "sha256": "fd592eb523b0e4ff03a78dbd2ca698e7605887563b370d15b3aef4aa15b2147a"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-everyday-review/p8.r1.png",
+      "destination": "art-src/game/story/unit-fit-everyday-review/p8.png",
+      "sha256": "dcf1b93e1b4b0b83330c41e85257b11ed689867045c7798bea9d1de24a68fdc0"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-homes/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-homes/p1.png",
+      "sha256": "b068b0cd3127ecc508146bebcd8337178a249e966df74f78045637a56361f956"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-homes/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-homes/p2.png",
+      "sha256": "03b3b295bc8c61df0b732383342930c7ee007d703fa01da731db6004634dfe76"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-homes/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-homes/p3.png",
+      "sha256": "9d696c17aa708e64dad70d6901d3d46b1d77dd3ded7e8b9f1711864e9ae5274d"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-homes/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-homes/p4.png",
+      "sha256": "e6e7027c79e7543ad3770fccd384b1d921b9433e149dd755727ed151b7e7e7c3"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-homes/p5.r2.png",
+      "destination": "art-src/game/story/unit-fit-animal-homes/p5.png",
+      "sha256": "631b67037b87ed095b3af7fbecf2fc747780c1a97f2ae30e5c696334ea8ee46d"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-homes/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-homes/p6.png",
+      "sha256": "954cf668c12a8b52f134cbf94ed599b0cdd4978b2b19c5af76dcbb4d047ea193"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-garden-trip/p1.r2.png",
+      "destination": "art-src/game/story/unit-fit-garden-trip/p1.png",
+      "sha256": "a7115b3d80b20fb1fbefd0630c70dea4086d371152f82696e98f1c8f6a3c009d"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-garden-trip/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-garden-trip/p2.png",
+      "sha256": "ab254bfdbc8df6536d0031bba5bbd36c479abb21894840cd1ccca748d53417c2"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-garden-trip/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-garden-trip/p3.png",
+      "sha256": "d0391a343691eeb613dd50302f4a10d6b9809829a2c48e7a9d106890100b50d6"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-garden-trip/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-garden-trip/p4.png",
+      "sha256": "54f320c2be7698b503329d287b59169e1f0bbaa6702bd2ecbd25c0807d9bdd36"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-garden-trip/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-garden-trip/p5.png",
+      "sha256": "0f14613ead29a7bfd1dc5e39b867b887cf280167fc1415360ff6b8052bfa448f"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-garden-trip/p6.r2.png",
+      "destination": "art-src/game/story/unit-fit-garden-trip/p6.png",
+      "sha256": "ca7fa6f223e7344cfabaf0bfc4978a034fed63705b60b888de5e35ac6045509c"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p1.png",
+      "sha256": "756c3fb01d229ebcc0cd361ba6a6da3d0523c59b8e72d8c130f51b5ebf716a25"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p2.png",
+      "sha256": "84511840b35cc8edeaa7ea8f87945dbe96c47ad5e8fa368a87f13bc233bafd77"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p3.png",
+      "sha256": "8c51a225b4bee8fdb7c6cf7d9568b18d96d64bb5d3daefb5aad9336c573a2ca0"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p4.png",
+      "sha256": "df9a0d07629c30d196a7a6984fe0580040c25a004b5f8764a75a8e88294a42eb"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p5.png",
+      "sha256": "64e4404e359d1224dd13ad54a5a223547cf21bdb21e5393e89f5d239aadacc9c"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p6.png",
+      "sha256": "ea4ff8ea17bbc0ce6faeeaefb450174885a56ac33c6ea3b3395c422804a434f5"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p7.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p7.png",
+      "sha256": "20a43ef54926b7d8a1e4d258f74c758bf8310865bd2ea66597fed3f9caab2294"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-outside-review/p8.r1.png",
+      "destination": "art-src/game/story/unit-fit-outside-review/p8.png",
+      "sha256": "999d4aaa5af456ed8f2a72f8e972129b9d288f1ef7dde9102a5b4769d62d5e17"
+    },
+    {
+      "source": "art-src/game/story/_wip/r23-corrections/unit-fit-look-listen/p1.r23.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p1.png",
+      "sha256": "15ec8f75c391d1ed549ca05e254ea4021f5d437d5d9b5bc5457371f44929d148"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-look-listen/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p2.png",
+      "sha256": "f564dc5dec97186786db2301ba0b9d0d502c3a8f15bff76675a9763d8d63e000"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-look-listen/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p3.png",
+      "sha256": "e13a2c534a542d93ad4ec0df474ca0e69906573c1fbbc632c6eaa81021838a73"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-look-listen/p4.r4.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p4.png",
+      "sha256": "b62cd07bed1c40e6cfe8bc8b0cb62d80e7b684e0d325645ede7dc4a72c9218b6"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-look-listen/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p5.png",
+      "sha256": "2fd26cc8962426c9286d6d663e87dafab4cb5de7841357d38d77139917c08b77"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-look-listen/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p6.png",
+      "sha256": "6a44bbc3faf9733057ba3d8dda3ab1a17642c0d164606ba53bfb6ad8c3b7dcb7"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-look-listen/p7.r1.png",
+      "destination": "art-src/game/story/unit-fit-look-listen/p7.png",
+      "sha256": "19a0e3cbf13ab839ae1cedf1367ca6dc6fb757404e1f69df3d2a37d04e9a1b94"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-night-day/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-night-day/p1.png",
+      "sha256": "ae85fa60669e8307293aaa2051dfcdee884c3034542e62fb53d133f3abc5a324"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-night-day/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-night-day/p2.png",
+      "sha256": "e37e956cc2679c735d7e5f2cb00bcdb72878ed0868d68e8768e31c128eecf74b"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-night-day/p3.r2.png",
+      "destination": "art-src/game/story/unit-fit-night-day/p3.png",
+      "sha256": "2328490e621e1f2e002a930885ca91f684db8ddead522f65cf23baf5b8018f40"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-night-day/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-night-day/p4.png",
+      "sha256": "014af7789ea18e28efccd8188b044d6d40a7489d45e63c52f4c55998085f20e2"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-night-day/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-night-day/p5.png",
+      "sha256": "09d126978af983b6dc869c1f4c40cad53428717975dfe29b0bf60131527b7e0b"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-night-day/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-night-day/p6.png",
+      "sha256": "3b919b4afc1005db4ed2b67b35ccd58a5d17c0be92a51105b7a895453ea7da88"
+    },
+    {
+      "source": "art-src/game/story/unit-fit-snack-party/p1.png",
+      "destination": "art-src/game/story/unit-fit-snack-party/p1.png",
+      "sha256": "f39cb32284ec4283e9b6c3640948ffe6dbee74ba03b654aef480c01905d62483"
+    },
+    {
+      "source": "art-src/game/story/_wip/r23-corrections/unit-fit-snack-party/p2.r23.png",
+      "destination": "art-src/game/story/unit-fit-snack-party/p2.png",
+      "sha256": "e73cc4c4db94db3536364e074ec2976ea0940d43c05584e3eb1cf5b42d5a9767"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-snack-party/p3.r2.png",
+      "destination": "art-src/game/story/unit-fit-snack-party/p3.png",
+      "sha256": "9c8a845d1831b7473f4508206b1fd6b8d90fabe8d91c5877b59ac6fe6d8b5b14"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-snack-party/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-snack-party/p4.png",
+      "sha256": "8d1668524cf8454fdc648d32bf03669fb5b70a21ff42788b05b942f6f0bebd7a"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-snack-party/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-snack-party/p5.png",
+      "sha256": "3cf8580b3f8bbc290f653f52b16cdf8c9c15f05ca27320abd8389fe534456fb6"
+    },
+    {
+      "source": "art-src/game/story/_wip/r23-corrections/unit-fit-snack-party/p6.r23.png",
+      "destination": "art-src/game/story/unit-fit-snack-party/p6.png",
+      "sha256": "edcc91d55221f96fc36c5b1dd04b402f0a5796bf71fed646c57fd302abae4521"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p1.png",
+      "sha256": "f177d94db0ea57e5c15df2d7a0601efd80ec11543306ad679847ce788c21ebd2"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p2.png",
+      "sha256": "d8b9b6614b08d49dcb3e97f434ab91af83c77e8dce58a989ab03c0bf8db42ed5"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p3.png",
+      "sha256": "9a8759df320a9c63454329341609d2d66065f3741b7513cf12303b5db1b289d3"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p4.png",
+      "sha256": "3b0462f5b658fadda6baf81e8f76a61ecddfea93ef9a01a731bc6af3a272b05b"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p5.r2.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p5.png",
+      "sha256": "52583a383053db7456ee3730f80cc3ba072e73d2a18ca5950411ef411816519e"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p6.r2.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p6.png",
+      "sha256": "b4ec47414785683f45ebf3e123a4694de393de1d1fb54728dc52efc3fa1b0797"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-together-review/p7.r2.png",
+      "destination": "art-src/game/story/unit-fit-together-review/p7.png",
+      "sha256": "528eb1f228ced1913b92f693e2be06b630df36d07165b267b268007ceb1ed0de"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p1.png",
+      "sha256": "a3db5d131fe04c763e741fbddaeb1ea27cc2bbaf05dfa7593272e9cbd8f37414"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p2.png",
+      "sha256": "2aa92df6960367cd0aa2309b609122fb0b288f0a8b7cbdf7001ac8ef3f2b563e"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p3.png",
+      "sha256": "9c295c06ee5d86892d805ae467fd7f5e81a9cbed21a8f87e5224b25e34a892b3"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p4.png",
+      "sha256": "609d23ad254b172f017e60de132c2008bee618f0dce7326f29abc9fcc265bdaf"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p5.png",
+      "sha256": "0b6f7b530e5e9b737c8a506dce753026e6256df773b6a44b575a637b65dbd8c6"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p6.png",
+      "sha256": "cb4471ea9326deea3747555d755d7fe5a1ad8818b251fc02bf8e2a66796845ff"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-color-room/p7.r2.png",
+      "destination": "art-src/game/story/unit-fit-color-room/p7.png",
+      "sha256": "bfdc3f8d337a6d27bba75579272fa16c1b4cf030d77d03f8d15f59641296237a"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p1.png",
+      "sha256": "685ec4bc0377cdd7f4122ef7b9888a86fbc77f3b56babf1fa5ca4e89973c9f85"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p2.png",
+      "sha256": "bf326b97e6877cf6151b4e28f208302b4338df63b0df42b35d0b373b6fade392"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p3.png",
+      "sha256": "c0e1605b03e80fa6dcbe44e67a9f4d55df7aaed0539da0d06f48cabbbfe3218c"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p4.png",
+      "sha256": "5dfdf3a49dfa1a5e586d401c8cda432e172d15f418ed477f1220bc83fd3f3ba2"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p5.png",
+      "sha256": "6c1eb19999876721d650eaced316f8be0d2e4719c6721a0787ab8432b5fe80e9"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p6.png",
+      "sha256": "89159994fb28be10a6b3f4b8fba8bea73d0b59e9533af300e880297ffa178bdb"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-count-picnic/p7.r3.png",
+      "destination": "art-src/game/story/unit-fit-count-picnic/p7.png",
+      "sha256": "f6a67d184860423e2f76f6967dc3de87757e039f8bd9a40151f2ed960791ac0c"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p1.png",
+      "sha256": "5a06b994727c440b1b0f1646c7477ab334a2ab7c4fb46929165daef9e278c5ac"
+    },
+    {
+      "source": "art-src/game/story/_wip/r23-corrections/unit-fit-family-trip/p2.r23.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p2.png",
+      "sha256": "7acd5a3c467c6a1657bb2b6696cee9a5fb3de0203881beb447a3f4b846d92128"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p3.png",
+      "sha256": "14db929a5c39f9bbe24a166856931276ef49e18493247977a9f1f495e1fde7c1"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p4.png",
+      "sha256": "e54925131ae0c1a924ad9fc4fa06ecc98c9c299ab0535999b0e277c4877abdf5"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p5.r2.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p5.png",
+      "sha256": "269e5711155120666325380f026b93f80019276d196c3d42f0d8db3995202188"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p6.png",
+      "sha256": "3a7463ca47de0098c90d7470e13bdddb3508e7e6a2634bcda4a0578c549f6a7b"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p7.r2.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p7.png",
+      "sha256": "f565a423bdd57fedb8346b6bfe3933b227d0b5264ac22c44d79c727c515e82ab"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-family-trip/p8.r1.png",
+      "destination": "art-src/game/story/unit-fit-family-trip/p8.png",
+      "sha256": "d88e4e1eea64825945f9298052f0ce0f500e9f3540c9508df437583d73398c46"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p1.png",
+      "sha256": "28b7db01b30ff28f7cbf3fb59074fb54a5847f153c0f5f5f26fb9fb4f1fbfe23"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p2.png",
+      "sha256": "b1bb8c8b596ee7f474ea9fceba81519e18d1b3f6840f8588486aa1243bfefd6f"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p3.png",
+      "sha256": "cf19edb63bff60803a566dcb900e9c4022bb57e8e855d34d5e98ae6d57a696cc"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p4.png",
+      "sha256": "0a601c6d4c9224fefaadccd0af1d0f2e74456b9b4bf45d200b42d34df5f932dd"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p5.png",
+      "sha256": "46a04cef003f36e0c9df571c3c39b6eb9932209be594bee2014e3b64b197f2f2"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p6.png",
+      "sha256": "30de01d6ac65b56b1df7d53c88ec161c72c537c6d7e8572c68954ecab4cb06da"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-animal-sounds/p7.r1.png",
+      "destination": "art-src/game/story/unit-fit-animal-sounds/p7.png",
+      "sha256": "497e67ec5ba91dd0ce1befc2edde8ac76254dda28f6edc7d130b40ae71ce15a0"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p1.png",
+      "sha256": "966fff0fa8e7d5a7542862459f90603cc16ac34979432cfacc3e09b4218c7d58"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p2.png",
+      "sha256": "0c72a8891d5992b041c3f8b28ad3c11cf174bd3abd96dee79616826770fd92ba"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p3.png",
+      "sha256": "d2d1274e4ef8d3b81b4ab17201b34b64725e5ab492fd041fba6c3b7017cd6de1"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p4.png",
+      "sha256": "730814f0c7253729c79938e2651ff2fe5a526f5d11eda31be677bebb53268c01"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p5.png",
+      "sha256": "255cbcb5d1f936a94e80f713038674729cf06dc36d8d1339705da1854749079a"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p6.png",
+      "sha256": "25678c276bb9183dae3eb804fc50de531f79658d30a58d0406e3d91e6a26c7a2"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-opposite-play/p7.r2.png",
+      "destination": "art-src/game/story/unit-fit-opposite-play/p7.png",
+      "sha256": "618bffe35020568498b907c3ebae4591478cffe9b75878220a50e90f2159fdfd"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p1.r1.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p1.png",
+      "sha256": "ac0ddb81aba497e54a649c13f68f3566df1703a76986f4db5675a0fb5f888695"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p2.png",
+      "sha256": "adadd7e317dd04c77f807fb8013ba2b0b951bbf9458aadfaa5471c2d16235795"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p3.png",
+      "sha256": "1c2d3a7b669bf5176cf0f32c79b5868050d6232d1c13fe2b4f7bc4884def9e51"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p4.png",
+      "sha256": "bc313b2b63daddd70e407049a5b97a5197475dca2a1c379337dc902e63b06d81"
+    },
+    {
+      "source": "art-src/game/story/_wip/r23-corrections/unit-fit-island-review/p5.r23.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p5.png",
+      "sha256": "62d4f5d6be961845ea3465bbd7a034fedc433a359824f9d13ac1fa99674c051b"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p6.r2.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p6.png",
+      "sha256": "2f2983d92715b176e9fab3c76ac5e112f29c2218353191e709901abe860e38bf"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p7.r1.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p7.png",
+      "sha256": "1502f4c00d5c9531ba28cd08340dfd504b82e1af37d42ece304244ac93742def"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-island-review/p8.r1.png",
+      "destination": "art-src/game/story/unit-fit-island-review/p8.png",
+      "sha256": "ed4dc1bf22ce0d63fde7e4928fc0f2ce3165e74d3b593e63d5331c36326d5f38"
+    },
+    {
+      "source": "art-src/game/story/_wip/r23-corrections/unit-fit-colors-race-01/p1.r23.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p1.png",
+      "sha256": "7b6019612dbc8073c6e323655a47eec34bd1ab52fa358a1a80dbc4527a0e6df5"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-colors-race-01/p2.r1.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p2.png",
+      "sha256": "fb7980aa3de0120a514eb6e8dde58e77a2072e2df0c7f9ab4d107708fa9d22ce"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-colors-race-01/p3.r1.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p3.png",
+      "sha256": "09ca0604e0e0b28a3353438d47ea5fbbedeb6156967a0ffb61b751476c643ee1"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-colors-race-01/p4.r1.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p4.png",
+      "sha256": "d5f067ad8a624deb9248882a7d687d14555585fc3113f99c76bd78421ef05273"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-colors-race-01/p5.r1.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p5.png",
+      "sha256": "4427cd30168dc5ed550f73112e74a357ef0a367eb9a5cf2a7b3d643d94e9e530"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-colors-race-01/p6.r1.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p6.png",
+      "sha256": "5ee515f6dc13fd5e6879e8770ac85d808dbb12af9e64f7a00b99b6f7f57ce901"
+    },
+    {
+      "source": "art-src/game/story/_wip/unit-fit-colors-race-01/p7.r1.png",
+      "destination": "art-src/game/story/unit-fit-colors-race-01/p7.png",
+      "sha256": "e69bbddc1e5146e052d5aa3a5234ee67b4e69e30a8d2065d28aae1f7aa8c329a"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/afraid.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/afraid.webp",
+      "sha256": "faa7db575c604e05b1b4635027da85762fb4a2f594424661e45259cf6b01a8c1"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/arrive.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/arrive.webp",
+      "sha256": "060d76788eb7cf148cc088f154ab2fb923a45b30c67ad1f5441a3adf7046da55"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/baseball.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/baseball.webp",
+      "sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/board.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/board.webp",
+      "sha256": "126c4d359517ee6c3c43d08dd87684deee657c70aa41eda110d29b1b443bc6eb"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/busy.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/busy.webp",
+      "sha256": "9ff0a1bcf6687969bb7f5179ceab5b91f2b00495d2a13c6e0c49019d93afb95e"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/cheese.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/cheese.webp",
+      "sha256": "395daabaa949879165883caf8a90092aaf1628f30b4c3b21070b8a5324c81e9e"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/chicken.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/chicken.webp",
+      "sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/chocolate.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/class.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/class.webp",
+      "sha256": "d9574e2db093e66ab4fd8bcdecaab5eec1a2dd638f4013b7ab0025ff51f03493"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/clothes.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/clothes.webp",
+      "sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/cover.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/cover.webp",
+      "sha256": "d5ec30af386eff0c6e09c690d6413550351c8c7de1bed1f828b7802412e7905b"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/cry.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/cry.webp",
+      "sha256": "1a88fcc94c3a59ed9d0d3b4c3e016dce452a24ed1e3f1ad5f9a3435a340b9722"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/customer.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/customer.webp",
+      "sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/decide.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/drive.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/drive.webp",
+      "sha256": "f7ad8fd345e069563fe1f4eecc0def31e3c38a0920540a4f885292dd704534df"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/earth.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/earth.webp",
+      "sha256": "d4888fdcccd105ab7e487e0702866d03e2e1324f256173dd878e568037058798"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/fall.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/fall.webp",
+      "sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/far.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/far.webp",
+      "sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/fast.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/fast.webp",
+      "sha256": "563f9278376927a24fb21f8e28a103a53d9ac9f4a10ecbd40934891ceb5a1cc1"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/feel.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/feel.webp",
+      "sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/flower.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/flower.webp",
+      "sha256": "8865594fdeb51128040bb3a0ad41e51bd21a5f24d017a0693b6d02e6adac30b3"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/fly.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/fly.webp",
+      "sha256": "f5e41b50a3e4a29085be96173056a57bd1411f955ac842332ccd274fb4aaafeb"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/forest.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/forest.webp",
+      "sha256": "066577ed7d664700af941e713dcd182a244532d009e52f6f9a31cc8254e2509e"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/future.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/future.webp",
+      "sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/go.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/go.webp",
+      "sha256": "b31c61e72f7e478e8cbbe282512372bc5f6cbe276837d16b97187a25610c97d5"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/good.webp",
+      "sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/grandfather.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/grandfather.webp",
+      "sha256": "c2c8f9741dfb8d2e7371e9c85ee4d501b39414e4294738671cf395dd237be414"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/gray.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/gray.webp",
+      "sha256": "17e27ed47e66a758963b7affef7973cd71bb4dcd3302ebf9c5f64fd67dff2412"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/hard.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/hard.webp",
+      "sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/hunt.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/hunt.webp",
+      "sha256": "da0cbed87e82cfbc24ce14a77fbca67d532132a2a244e6f434d44bf417a7ec8a"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/ice.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/ice.webp",
+      "sha256": "a298e018352676bbcca8a251af2189435bdc7f32277daa4efe1ad8bd57850450"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/introduce.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/introduce.webp",
+      "sha256": "7145d479948bb16768c074b7722775946f1fab2c40cbed34fc833dd80b87d9db"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/knife.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/knife.webp",
+      "sha256": "2599f78a8f087f94b4d87e3f7a62346b419e6986d2d27a95118305a7fa6175b9"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/know.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/know.webp",
+      "sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/large.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/large.webp",
+      "sha256": "da0a56d8f20818c07b378b922250cfecc0270730bac106a7ee0d40bcefa2b8d4"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/lazy.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/lazy.webp",
+      "sha256": "3e859cdaeec1007c920765e83235c63e546f4e71c3bc8c3a26a3b75e65449b56"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/long.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/long.webp",
+      "sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/low.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/low.webp",
+      "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/need.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/need.webp",
+      "sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/new.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/new.webp",
+      "sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/place.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/place.webp",
+      "sha256": "1de2989717a1ee9749bd60c6020ab76388f2ca558a1b5596f1826e6274021002"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/plan.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/plan.webp",
+      "sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/pics/ready.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/ready.webp",
+      "sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/safe.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/safe.webp",
+      "sha256": "8497edb10aa7fc650278f20521fde85c56d8e0c15f6081ce2339e247ed3240ec"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/say.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/say.webp",
+      "sha256": "f8a99ae8230029da6704130383d0adfb8702f2ec505fa7538a14f3554214c200"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/school.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/school.webp",
+      "sha256": "83f78a81b303f08cbebb73ee7c934c4b64581b3375adb934df5623ee1375c172"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/shop.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/shop.webp",
+      "sha256": "0a2cc061d5d33d1cc457559a0dc341f3d7101dc67641c46c47603799f305c267"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/sick.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/sick.webp",
+      "sha256": "44207a62980fc3560f796c68e24efd1193712ff688bf5af12b79fafcd68cc32b"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/smile.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/smile.webp",
+      "sha256": "6eb4e8a42bdd0daf76fb244c002249387a00e6e33055be8e6d810c4ae39c56c7"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/space.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/space.webp",
+      "sha256": "866b661764133d1ba469d7b4089e730f95cbf5b0b6fc9da2c7ada42749f68391"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/stand.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/stand.webp",
+      "sha256": "d9ac50027a7b3f75452f5f0622292885f51df9340736990cd5b73ab31b0f711c"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/street.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/street.webp",
+      "sha256": "582b182255ee67c93aaf48520bfab82b2400dcd8b90ebb2c0935a00789620be6"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/swim.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/talk.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/talk.webp",
+      "sha256": "d01f76326b6b26623b6ae8bb5b5a8fea15cb50dc01ca59e54941a794ea593781"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/tall.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/tall.webp",
+      "sha256": "854864e6b9af9053606ec5764bcf08608140448cfcb87d171437045152f1805b"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/teach.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/teach.webp",
+      "sha256": "b86c8d2a24111c877f6aea1b2443d593da56feef9aa63124095aebfd4668b5f3"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/think.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/think.webp",
+      "sha256": "74fb329a8ebe66064b1ba3bf177a03ebc819c64261a0f54b8127a2a29e163d06"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/ticket.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/ticket.webp",
+      "sha256": "cb59d5af87a4e8d21d0393b348db54df58bc591c6d558eb871fd35d70faed870"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/touch.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/touch.webp",
+      "sha256": "e56383133bc03261209699ce8ad15df516617eb7775c381ee48ad9648b5c4624"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/town.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/town.webp",
+      "sha256": "e8f8c482d8aba7d72a7b97801ab4f97ee3c11b428f198fd6c17740f1165aeb03"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/track.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/track.webp",
+      "sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/turn.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/turn.webp",
+      "sha256": "0d2a713d8571def8ae062bdd4ad1f98ce699fa5884b0c8141c38648f7573658a"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/wait.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/wait.webp",
+      "sha256": "32645076173eb2296f6ffee5b77113542f1071b55ee043203cd8d3082c9f650d"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/wake.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/wake.webp",
+      "sha256": "3c7c5a5dc3837de61418de3361eeff628c7a6ad4c878f36cad3c44af42ba4f73"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/watch.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/watch.webp",
+      "sha256": "c586bd9e74cf9c2137e7b1f4122eb4376b722c88635c3ebb749166dcec1da5b9"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/way.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/way.webp",
+      "sha256": "5d6cd5a5b90ac8ed249c12e95db0e8010155c245a9a0bfb0de89b9df4eeed621"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/wish.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/pics/wish.webp",
+      "sha256": "cf4f9e9f0eee88fc0a613ac8759d63936af4ca2b1ee69301db0c3533639e5afe"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/bus.png",
+      "destination": "art-src/game/W2/bus.png",
+      "sha256": "58f15d1db1aa75b9048eb5375b0797a58a08e5b86be1863cdb49be0ff8b42435"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/taxi.png",
+      "destination": "art-src/game/W2/taxi.png",
+      "sha256": "ac1f14c590e33cc377857ec0f3ed2e4e26c4e5e027fa5422df9ef33f2bdb457e"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r23/van.r2.png",
+      "destination": "art-src/game/W2/van.png",
+      "sha256": "2ed00cfd816cc4765f6c99f2eaa6858d024d0dd4800b506e78f7d33f2a5dca53"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/truck.png",
+      "destination": "art-src/game/W2/truck.png",
+      "sha256": "b44a5c42e8a7f8c28c4848dc6f8e9389774421c9487d33132cd18890c0a1f283"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/train.png",
+      "destination": "art-src/game/W2/train.png",
+      "sha256": "50ee4474672ee845116cd3a1f53ccbda474201b6928ec4e6a465550d4708d5f1"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/bike.png",
+      "destination": "art-src/game/W2/bike.png",
+      "sha256": "a52f178d929c7512184c24b7c23ad3df79c5785d54b1e39470300018e79b9f5d"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/boat.png",
+      "destination": "art-src/game/W2/boat.png",
+      "sha256": "46aee244dc3ddf31222a075e8f0d8de3c8e0d4f05908982c972845572d7f129a"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/banana.png",
+      "destination": "art-src/game/W2/banana.png",
+      "sha256": "cad9a6504b4d5220dc3d4eaac1004296098ada96c2a1f24052ec19b62d068854"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/carrot.png",
+      "destination": "art-src/game/W2/carrot.png",
+      "sha256": "01b897cc2530b69c943dd8e5406dec984c2b59672b002d07733182f7cd5d296e"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/apple.png",
+      "destination": "art-src/game/W2/apple.png",
+      "sha256": "7f851d0cb89a06501d981a14e86f25156f7be6cd8772f1efb4c8154ac874995a"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/pizza.png",
+      "destination": "art-src/game/W2/pizza.png",
+      "sha256": "0adf6d6320b1ede89ec7cb96ad37d965a019814d96c13944b3bef32dd318a36e"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/cookie.png",
+      "destination": "art-src/game/W2/cookie.png",
+      "sha256": "a14930f8a3eba80d241c9f0bc824c803af9fd996310cf07055a0fc534f73c3af"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/candy.png",
+      "destination": "art-src/game/W2/candy.png",
+      "sha256": "b358fbe34f269c825ca98fb2816d3dfd473ec1501879a2f18091e4db5c6cd2c8"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/meat.png",
+      "destination": "art-src/game/W2/meat.png",
+      "sha256": "78cc8314c57c933adea81231d55001161cdd6daaad4e6f70ec01e8bdb698726b"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/hamburger.png",
+      "destination": "art-src/game/W2/hamburger.png",
+      "sha256": "8b1215eeaf108336f71fc5adbda6d2034a34350441605a934b9ed1e1801a7e9a"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/grape.png",
+      "destination": "art-src/game/W2/grape.png",
+      "sha256": "98b686f390f514684d8dc1f2615e3286b7e766ddb6e77a1cc52afd4ac4768774"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/potato.png",
+      "destination": "art-src/game/W2/potato.png",
+      "sha256": "03b037e145f6402ea43a22e57bf7b28a01f0e86a4af5be0b2405da0a44fe013e"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/doughnut.png",
+      "destination": "art-src/game/W2/doughnut.png",
+      "sha256": "ae89548215a2c74101e5046369ab87a0fe4aedaa28f842a9f145529767c5c0c8"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/elephant.png",
+      "destination": "art-src/game/W2/elephant.png",
+      "sha256": "38e77c536f12e34f9c0da95d7ae6f51cebbc27da812cc09fc13f282c35ed9dee"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/bee.png",
+      "destination": "art-src/game/W2/bee.png",
+      "sha256": "f761b9429939609861a810996c074d3c3d7dbbc8c4904efe2cba8b8e62b840e1"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/duck.png",
+      "destination": "art-src/game/W2/duck.png",
+      "sha256": "662c39ef9ced6804f0ae59b14e438ff7c48f954a5116ba2555c005a2c13bfb94"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/lion.png",
+      "destination": "art-src/game/W2/lion.png",
+      "sha256": "87319480852b2c7685f016d62deeb9d9dbd637afd3c1412457e2de7f2c8fb911"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/fox.png",
+      "destination": "art-src/game/W2/fox.png",
+      "sha256": "9ff17feafebe1aba5a6ff0e5ad97ea66268b08d14ff3bc1642f490c57debef2b"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/pig.png",
+      "destination": "art-src/game/W2/pig.png",
+      "sha256": "647368962599de344e6e4a0979277d0aec3db9409095d2b08ffce7b41d696821"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/puppy.png",
+      "destination": "art-src/game/W2/puppy.png",
+      "sha256": "96e373df1aee953898eb67c6e073dc0ba03a7ab3338ecb4ca242e4e38c637fc2"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/tiger.png",
+      "destination": "art-src/game/W2/tiger.png",
+      "sha256": "e1672608b9db11ecb05367c0fc12a4fb5c1f3f2c048e18ad26f59cf6789d86e6"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/rabbit.png",
+      "destination": "art-src/game/W2/rabbit.png",
+      "sha256": "d893cca0a48eb79ca18453456e95c8be4bb9a8aea07137a8e881cbdc23c4e696"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/monkey.png",
+      "destination": "art-src/game/W2/monkey.png",
+      "sha256": "9134f2cc0306428c88e133112f18155434aac542a6e0f4aaba8a5eb246e2f11c"
+    },
+    {
+      "source": "art-src/game/W2/_wip/r22/bat.png",
+      "destination": "art-src/game/W2/bat.png",
+      "sha256": "01972c9cbfedb7a61e5010eb58e6f0918dedd5b7eeabc570d63f7e4b1c93fbe6"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/body.png",
+      "destination": "art-src/game/cutout/animals/horse/body.png",
+      "sha256": "9170d186fa78726d5a8b06b9e64ab8e275118260558211305cffa383ba597f88"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/head.png",
+      "destination": "art-src/game/cutout/animals/horse/head.png",
+      "sha256": "3b8d805e1afceed66dd721eb60759f858e4822e50a9df274e61a936f7ce51a25"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/tail.png",
+      "destination": "art-src/game/cutout/animals/horse/tail.png",
+      "sha256": "bd2421826e0e6355adddd5eb7c0519ed8eaa7e75afe29557f2650ab093214c8e"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-upper-front-near.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-upper-front-near.png",
+      "sha256": "56c6b851bb923c96dcf570d2838a0dc2a8882d6182578a618ea438dd6b5c0ad4"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-upper-front-far.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-upper-front-far.png",
+      "sha256": "01480e4edec7ceaba4d5d2de10ecb2abe26fc8fb8dda048f596db476cf2d6a56"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-upper-back-near.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-upper-back-near.png",
+      "sha256": "09d8b3bb4e10da878f4f7fda49f932af851b28704ae13373a4345e9b4f809528"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-upper-back-far.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-upper-back-far.png",
+      "sha256": "629e516454b175a6e6a23901f6db6346d7de6f198bbff6defa55babb37eea36e"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-lower-front-near.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-lower-front-near.png",
+      "sha256": "97cdef5ecccbba1ef348d20737514e8ed036cd61dc7b303fd04b0dbfd7fe37e1"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-lower-front-far.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-lower-front-far.png",
+      "sha256": "7e040aa1fcf9a113cbe333ebdbd74526e8a2d15ef62e8e83175078d2dfd9d3b8"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-lower-back-near.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-lower-back-near.png",
+      "sha256": "580a0d4a5f35e26214022bf923013b15caa01e33350665f8e9e0f53580ef7de7"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/leg-lower-back-far.png",
+      "destination": "art-src/game/cutout/animals/horse/leg-lower-back-far.png",
+      "sha256": "6e89382a70e0e1c3058a99f7dba8ab6dfdf5e42981735f254c08aecaa2738106"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/rig.json",
+      "destination": "art-src/game/cutout/animals/horse/rig.json",
+      "sha256": "0dd77cda45387dfced5d236e732cdc6c21e9b741fe77c319932e1c4a304f8a91"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/horse/_assembled.png",
+      "destination": "art-src/game/cutout/animals/horse/_assembled.png",
+      "sha256": "1ab435538ebd03dc6f933340e289a596ae1c9c68bb98bbada5e644341b9f60a5"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/body.png",
+      "destination": "art-src/game/cutout/animals/cow/body.png",
+      "sha256": "3cd08263ffe657ce696587b9a9705e6d9cce86d438a5ef3655b1a791ab4dbae5"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/head.png",
+      "destination": "art-src/game/cutout/animals/cow/head.png",
+      "sha256": "e7b5dee226a8b1aa7f6793953c9e9671c08691bd34b50156216dcc6f621d854e"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/tail.png",
+      "destination": "art-src/game/cutout/animals/cow/tail.png",
+      "sha256": "c9501a61b635d477873891eb19e33ab122e8a5111b4646d81b5b036b885b4539"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-upper-front-near.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-upper-front-near.png",
+      "sha256": "41828300a37737f239b942cc6f3ad9a574995033dbb0f678e3e6a1492277d1c0"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-upper-front-far.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-upper-front-far.png",
+      "sha256": "657fffe73bc1306ec280ec414723b9c6f2ce1ee7bc5b0c903229982a74ceadb1"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-upper-back-near.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-upper-back-near.png",
+      "sha256": "f7060f639e5b6ab0adccbce1e79dd3d9c716ce1492c82b99b247f990a442e8c0"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-upper-back-far.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-upper-back-far.png",
+      "sha256": "3a4e78410df20accd49ee4576f03e631615543de5c7ac8a9ff65fbf8580332db"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-lower-front-near.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-lower-front-near.png",
+      "sha256": "ccb65c7e1b7520e0629cf61a99d384dc45bc63856503e1f0bc521fb626dd3173"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-lower-front-far.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-lower-front-far.png",
+      "sha256": "f28be9b3aade606072eb68121b20a0138e5af9c6195407aac39864d621bea0de"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-lower-back-near.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-lower-back-near.png",
+      "sha256": "040f16cd065ea2f86d4ba1a03c7437de724d2ef6342eb236ebd164051d1fb4e0"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/leg-lower-back-far.png",
+      "destination": "art-src/game/cutout/animals/cow/leg-lower-back-far.png",
+      "sha256": "d728a6a00d99607289e977da5d47ec999deaf90d9899e1240ae4b2fd544e6b46"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/rig.json",
+      "destination": "art-src/game/cutout/animals/cow/rig.json",
+      "sha256": "aa0f74e4694ab1ecab913d1d2eb6e61b4f617feb872186dc035148ab640266b6"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cow/_assembled.png",
+      "destination": "art-src/game/cutout/animals/cow/_assembled.png",
+      "sha256": "d021c20f92f4530b4000b4dffc4649fd359695d2d8c718f511fc800a6d076612"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/body.png",
+      "destination": "art-src/game/cutout/animals/cat/body.png",
+      "sha256": "5c884aed5c7f8186c68dd23f6037e160b533247ef91244e8abe8de2c42b1914f"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/head.png",
+      "destination": "art-src/game/cutout/animals/cat/head.png",
+      "sha256": "d3aed90bba97ed1fb779ec4e986e5118ba4fa697d374f41ba1dd87708be64a74"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/tail.png",
+      "destination": "art-src/game/cutout/animals/cat/tail.png",
+      "sha256": "3302e43ffc9c84bd44f0faf77cf0aac16ec3f0cb5182aab28e481c7fe964c082"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-upper-front-near.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-upper-front-near.png",
+      "sha256": "fac66623b7a0a968cfa5482b78e2a4d5592055884a0083329f30f6d74fb13b46"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-upper-front-far.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-upper-front-far.png",
+      "sha256": "d5bdc2f43fdd7ab65824d3dddd5d47ac28bc51af63f1c1961d5ccae3e2dc737f"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-upper-back-near.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-upper-back-near.png",
+      "sha256": "f657e09da64451e27514f2dc4e0cd36cefff93d60fbcbce705f2a65182fe4d1d"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-upper-back-far.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-upper-back-far.png",
+      "sha256": "5471d14eaf4acd1d583a62c4f60ec7b5d1790183edc18475fd36cd1dc3f0f714"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-lower-front-near.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-lower-front-near.png",
+      "sha256": "c944800adbc1cf2c844733fb2d34023ddc7c4a7ba34e6745ed7c1cd2d374b44e"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-lower-front-far.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-lower-front-far.png",
+      "sha256": "a4fc4dfb8a3ce89099455ffda9115e2989059d4a904e2f7c208ecc6fb2ba794a"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-lower-back-near.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-lower-back-near.png",
+      "sha256": "1ebe4b43c3bcec0faff184153b36b36502c5f19642827538f7cfa3e48c19c95b"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/leg-lower-back-far.png",
+      "destination": "art-src/game/cutout/animals/cat/leg-lower-back-far.png",
+      "sha256": "f741695de72c6aa06752eee8f7f155efdb6b2ca2b3a5c36a011036d489b9addb"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/rig.json",
+      "destination": "art-src/game/cutout/animals/cat/rig.json",
+      "sha256": "22e4c055f5677dde4a876547a78f3f1dee1aaa373738ce696afc00ae375eeca3"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r21/cat/_assembled.png",
+      "destination": "art-src/game/cutout/animals/cat/_assembled.png",
+      "sha256": "98c27a4fcef5d3af7992e778ed487a360a4686a29645b8a8dad58150a2eed8a6"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u1-1.png",
+      "destination": "art-src/game/cutout/tower/u1-1.png",
+      "sha256": "93deb47af06e7dbf6c22fa68459811961638c48d8cb2d275699aa954d5e07e67"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u1-2.png",
+      "destination": "art-src/game/cutout/tower/u1-2.png",
+      "sha256": "a42bd57aa7ee89628f1e9c971151d774985799a27ac4a45ee15ed1896fd42e04"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u1-3.png",
+      "destination": "art-src/game/cutout/tower/u1-3.png",
+      "sha256": "b3a45536af8815e075467c9832b6fc63c984d614cd5807528de44c83128fef92"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u1-4.png",
+      "destination": "art-src/game/cutout/tower/u1-4.png",
+      "sha256": "3f56a0e0c25ff2de163f641bc0ecff2a8bbca98cecaff149c7fde597e7d6786a"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u1-5.png",
+      "destination": "art-src/game/cutout/tower/u1-5.png",
+      "sha256": "5d0b11789812fd42a416e4f619f6e2526eb4a2fcb750cfbae714c76caa4e9ba5"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u1-6.png",
+      "destination": "art-src/game/cutout/tower/u1-6.png",
+      "sha256": "4c62a544b587b539c7d80876e1ee8186cc1c4d842e7e8bdce0938566dce1281f"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u2-1.png",
+      "destination": "art-src/game/cutout/tower/u2-1.png",
+      "sha256": "c7d85d4dd255d40f3cae6959730b2479ce370a73a25455a5afa041fa8ae9b243"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u2-2.png",
+      "destination": "art-src/game/cutout/tower/u2-2.png",
+      "sha256": "f6bbdad9f9ad0e6c3131379169a4b440eebaab16ac4c0038a9dfe59ef15f3912"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u2-3.png",
+      "destination": "art-src/game/cutout/tower/u2-3.png",
+      "sha256": "872e81fd60347ff1e716a2e9edac16019f6e9f3ffccf94f9e892b88572a255b9"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u2-4.png",
+      "destination": "art-src/game/cutout/tower/u2-4.png",
+      "sha256": "a841089d3308f670cac6b8bee82ca20ffa6fb71f17d8740161e9b1f8d2d0b93d"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u2-5.png",
+      "destination": "art-src/game/cutout/tower/u2-5.png",
+      "sha256": "ee929fa20acbeb572084f14abec9591d64d062ea110c73310306098b90647bff"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u2-6.png",
+      "destination": "art-src/game/cutout/tower/u2-6.png",
+      "sha256": "a01efde7e22bbea8a8da1c6e7d235ce16db1d95bbf7b59cfca3fd6503f4cd9c4"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u3-1.png",
+      "destination": "art-src/game/cutout/tower/u3-1.png",
+      "sha256": "195e89256a90d4f8ddd3b19f4e499b14f1762b9ec50219040053816220646188"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u3-2.png",
+      "destination": "art-src/game/cutout/tower/u3-2.png",
+      "sha256": "f9d744ef7aa27e5cae44b24b4397382d477d5d35c32611b9e1a128834ba183ac"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u3-3.png",
+      "destination": "art-src/game/cutout/tower/u3-3.png",
+      "sha256": "c8fdd6b0733d61fd8cbb02a0dd7e0e793489df6ce00f3de22d1cdfdb5acb29be"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u3-4.png",
+      "destination": "art-src/game/cutout/tower/u3-4.png",
+      "sha256": "96a05b31e832748ab869ac69e26020dc219e2c1d596185bfa8d79129608f027a"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u3-5.png",
+      "destination": "art-src/game/cutout/tower/u3-5.png",
+      "sha256": "f1345b55dc0e5c56da21988a4e02f78ed085ee5235d240b1551aae976bb57cf0"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u3-6.png",
+      "destination": "art-src/game/cutout/tower/u3-6.png",
+      "sha256": "82b3abd27bdb64059fadb363c027ac5684bb3e9dc05e8da08eb952c0467e1d1f"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u4-1.png",
+      "destination": "art-src/game/cutout/tower/u4-1.png",
+      "sha256": "709ad5211dcecb0fbeeb7f29d75149ce4b115c78aa679928b859587502fcade1"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u4-2.png",
+      "destination": "art-src/game/cutout/tower/u4-2.png",
+      "sha256": "7ae9e7930a14d34e5d004abccd73959cc51a4847d17f203479aefe08340d3908"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u4-3.png",
+      "destination": "art-src/game/cutout/tower/u4-3.png",
+      "sha256": "39b017ebeaf917930a5c39e88695ed660c71996ed133ea356cb7242069acf94b"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u4-4.png",
+      "destination": "art-src/game/cutout/tower/u4-4.png",
+      "sha256": "644d64deebb34e3ee5996c89a50b5fc445e8d46ed14ec4879ed890e473398e2f"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u4-5.png",
+      "destination": "art-src/game/cutout/tower/u4-5.png",
+      "sha256": "7f1e28c791ba4c7626eff58fc35de69f583b8f38af8190f2e539a9199dd67db9"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u4-6.png",
+      "destination": "art-src/game/cutout/tower/u4-6.png",
+      "sha256": "2ed363a06e7410caa19f82a54b7c459727eab1d95f4baf9d3c634e59ad2e8b5c"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u5-1.png",
+      "destination": "art-src/game/cutout/tower/u5-1.png",
+      "sha256": "5a835fa1d6f8d05208c1aac38824d029b556da54ad38fb07ea6b0ed8f86ddcfa"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u5-2.png",
+      "destination": "art-src/game/cutout/tower/u5-2.png",
+      "sha256": "bbac0be94c4c885baa55a70afcda7f680aa493dbfc98b47eece801e764a0c679"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u5-3.png",
+      "destination": "art-src/game/cutout/tower/u5-3.png",
+      "sha256": "7d8fea684d0dbc52d1e93bf378830b1a2a98771112ba233d244fc2e12dfde7fb"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u5-4.png",
+      "destination": "art-src/game/cutout/tower/u5-4.png",
+      "sha256": "0158ed117564637a9124ab2ed2d9ce5e65e48a2162a189ce6537725f93182c2e"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u5-5.png",
+      "destination": "art-src/game/cutout/tower/u5-5.png",
+      "sha256": "c91916ff8c46d3265b00c55afb0a03e6ec17d509354b116ed9a1d64531daac50"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/u5-6.png",
+      "destination": "art-src/game/cutout/tower/u5-6.png",
+      "sha256": "d416b763559ea3176d5b69489fddc5236ddd68def34e9c2778f2872edc4003bd"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/rig.json",
+      "destination": "art-src/game/cutout/tower/rig.json",
+      "sha256": "571ae27edd5daa1ddb221f500c7cc2c062bf5eb95966aa260d4ac9c23275a2a7"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/tower/_assembled.png",
+      "destination": "art-src/game/cutout/tower/_assembled.png",
+      "sha256": "4dcbad52eb4e5b9788794359187dec5abe7cb9fe476d8764cc8f2927adff8f98"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/body.png",
+      "destination": "art-src/game/cutout/animals/bird/body.png",
+      "sha256": "2df2ec81a3e27daf43503c7efc23cf2066a80e02caef7a47dc742027d6bac1e1"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/wing-near.png",
+      "destination": "art-src/game/cutout/animals/bird/wing-near.png",
+      "sha256": "e163f7a85b529395fde9054aaffa651de1798e946470367252fc5ecd75400062"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/wing-far.png",
+      "destination": "art-src/game/cutout/animals/bird/wing-far.png",
+      "sha256": "49fb6b1d9bc962d24155ac65321bd561658d7691a10b1b0c9af287e733031dd9"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/tail.png",
+      "destination": "art-src/game/cutout/animals/bird/tail.png",
+      "sha256": "9c6ef2e373437aa94fd0f9f56aad6a418b36c84037aaf074e49914bd19c16de2"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/leg-l.png",
+      "destination": "art-src/game/cutout/animals/bird/leg-l.png",
+      "sha256": "462fe0df7790368e2ffe24e16c5c3cb87b4de9b0a58444327872ef652b8134ac"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/leg-r.png",
+      "destination": "art-src/game/cutout/animals/bird/leg-r.png",
+      "sha256": "efe2ed4f058b06a02c35c1ed28a669d46564a545f7909ae7d630aa21e4189b6a"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/rig.json",
+      "destination": "art-src/game/cutout/animals/bird/rig.json",
+      "sha256": "00e1bba0d65bd0a2127241f08092ca38447498eb4b1383769da1e18abf6bab28"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/bird/_assembled.png",
+      "destination": "art-src/game/cutout/animals/bird/_assembled.png",
+      "sha256": "65bc45cf8e8bdbaf5d71c469e81d1a1ed9030679de3befdcba8abe23147c5d3e"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r23/props/book.r2.png",
+      "destination": "art-src/game/cutout/props/book.png",
+      "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+    },
+    {
+      "source": "art-src/game/cutout/_wip/r22/props/pencil.png",
+      "destination": "art-src/game/cutout/props/pencil.png",
+      "sha256": "6510279216c995eec923b921f7ddc7bdf7eb0355bb0f78671a714c1226b6a33b"
+    },
+    {
+      "source": "art-src/game/W/_wip/fish/fish.word.png",
+      "destination": "art-src/game/W/words/fish.png",
+      "sha256": "65ff4dfbaadfb57526efc73f2d17d292d80995181fa4d675cd9576c34fba313e"
+    },
+    {
+      "source": "art-src/game/W/_wip/mouse/mouse.word.png",
+      "destination": "art-src/game/W/words/mouse.png",
+      "sha256": "72d44acafc1e8fdcfceb22e780247cdeadc26f3bdc8098a10e78c2f6d9a591cd"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/body.png",
+      "destination": "art-src/game/cutout/animals/fish/body.png",
+      "sha256": "b9e9be008f7b798bee4413fcd082271a0d01f1635490443072f81f27e459c749"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/tail.png",
+      "destination": "art-src/game/cutout/animals/fish/tail.png",
+      "sha256": "e9cddc118147d728024dda77c61cadadd1749731f1166884b99858b157084423"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/fin-back.png",
+      "destination": "art-src/game/cutout/animals/fish/fin-back.png",
+      "sha256": "86d6697dbb31e73b500b265da304367036a441761c43104a5a8f04d535b9ef95"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/fin-side.png",
+      "destination": "art-src/game/cutout/animals/fish/fin-side.png",
+      "sha256": "6eda860b2a5f5fc779541275420503aac494221792c1a9a640c3f1da3182428a"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/fin-belly.png",
+      "destination": "art-src/game/cutout/animals/fish/fin-belly.png",
+      "sha256": "cd7e2c8d80ae339c2a435bccf5aabb564ab55026fda4b92ef7d4dc62e39ea34e"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/rig.json",
+      "destination": "art-src/game/cutout/animals/fish/rig.json",
+      "sha256": "bb6f2e3c164ae1d78a64b25058120e615cbee6f0d5df22fbe6ec15cd02667c98"
+    },
+    {
+      "source": "art-src/game/cutout/animals/fish/_assembled.png",
+      "destination": "art-src/game/cutout/animals/fish/_assembled.png",
+      "sha256": "b453c434d303b1732fbcc38ab8afe9985a7fb937d3f9a96ad2fb7b51cec9c677"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/body.png",
+      "destination": "art-src/game/cutout/animals/mouse/body.png",
+      "sha256": "f97109055ae4750d8b016ef4489b09ffd038eae3c229dae83f28078af7cd9826"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/head.png",
+      "destination": "art-src/game/cutout/animals/mouse/head.png",
+      "sha256": "5afae532ba04e9c163baaad6b5b37b6c315043b0a7a5e6deb4c0df0379f08634"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/tail.png",
+      "destination": "art-src/game/cutout/animals/mouse/tail.png",
+      "sha256": "dfcb9ec9fc0311ad86a7dda5c276925b4c775e13459c39db165ca7470335cacf"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-upper-front-near.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-upper-front-near.png",
+      "sha256": "e06950c61cac99761d77751a2c34c9327811b36bf5bd39b188c10cad84057a1e"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-upper-front-far.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-upper-front-far.png",
+      "sha256": "d126ec1bca4e37cbe5e3f760406b1143ab2bf6a524fa3a898c281d633f753dc9"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-upper-back-near.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-upper-back-near.png",
+      "sha256": "3294296faf7c58e2a64e4c02a95d80d213b99f84d42c445fd78c4a02959c9c1e"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-upper-back-far.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-upper-back-far.png",
+      "sha256": "94fe3fa4d6f36188620d8cb5f7c607f3c09421288640d3a7dc8d2e01bec0dc91"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-lower-front-near.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-lower-front-near.png",
+      "sha256": "61552fb8fff99e871b650ce32a2aa30ef7daea7f14d3dde7056252aafdb790d5"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-lower-front-far.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-lower-front-far.png",
+      "sha256": "1d67a0745c6d7323ff1d4f3a01ab2912469ed7cf22da7cd350901d13a6277268"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-lower-back-near.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-lower-back-near.png",
+      "sha256": "b6e7b3f5a1ca86c311852c8e6fc1aef6e2578b48825b5c25d297099b68db06d5"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/leg-lower-back-far.png",
+      "destination": "art-src/game/cutout/animals/mouse/leg-lower-back-far.png",
+      "sha256": "725a8c0113f8db3eb1fbc3cde9c239dfe5cc63e5335d74dffa57d1dcc5eaa774"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/rig.json",
+      "destination": "art-src/game/cutout/animals/mouse/rig.json",
+      "sha256": "73127247cf3bc42b7047c66c13e16739a068e58d182b6edc326802fefae039e1"
+    },
+    {
+      "source": "art-src/game/cutout/animals/mouse/_assembled.png",
+      "destination": "art-src/game/cutout/animals/mouse/_assembled.png",
+      "sha256": "a4a2db15360e8b67c24ffc0d451b50fc95c3c3d7cc32f2f5b968c35aad0bb9c2"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r23/out/words-06.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/words-06.webp",
+      "sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/words-17.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/words-17.webp",
+      "sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999"
+    },
+    {
+      "source": "art-src/game/words-isl3/_wip/r22/out/words-18.webp",
+      "destination": "apps/web/public/kids/papercut/phonics-island/words-18.webp",
+      "sha256": "54bb00ead302a704b9fd574a967731bd01fcc0ff35507b331cdf10bc04006d67"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "art-src/game/judge/codex-r23/input-initial.json",
+      "sha256": "376043f7ae6609c54608c66ac506b083c7119de3ca9b2fcc8eafd5eeff269393"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/terra.json",
+      "sha256": "6ce2cedc7a1ff65b12bf2dd2f9751ff9d29e33b28ef885d14e47ff5cbdd7e1f4"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/terra-items.json",
+      "sha256": "5789001e5f99eab072e1fa74b066da8653715481ddd9cacd8397223068b10a2f"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/sol.json",
+      "sha256": "20807221e5d737e0ceb71feb72883b81961d935d44de0fc722406c20f3b0cc87"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/input-supplement.json",
+      "sha256": "ad84af3b942d3bb8f6c5714c51a6741591652e72532a09bbb7a719186966f25a"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/terra-supplement.json",
+      "sha256": "1a2b65d4b079838afe4e03801bf58cb701c5bddfd462d7018c330ba7e36a67e2"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/sol-supplement.json",
+      "sha256": "39b385ec32b175d66ce13df6da15886dbf8fd5126ce06c5277bfba9fc8525cb8"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/input-corrections-items.json",
+      "sha256": "2ecb65eb8cefa9cf408595bdf9aa67be180fbbd854a3d49faf101259d3111ae0"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/terra-items-corrections.json",
+      "sha256": "efcea208ee225c7a48a775bcaabd440c220749b9a3b0f656611e1c2e733985bf"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/sol-items-corrections.json",
+      "sha256": "fc87677413cdacf0a48de60576b7f7fbe2bff88f8617e6c15e3d16a8335edf2a"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/input-corrections-books.json",
+      "sha256": "467682136566709521af7750ce952fffb3e382f466d16fad3fb734f20f6efc73"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/terra-books-corrections.json",
+      "sha256": "57a15f701fbf1828ee4ffb5695d169b2773d9a5d6b79540cdc55b4fa36b62084"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/sol-books-corrections.json",
+      "sha256": "2b901e98f9c414a8148b6d83d8a6206c4c736ea092ab82d92f9683858e8f05e9"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/correction-plan.json",
+      "sha256": "576f256f6cdb07f1d4fbc586e7de0f2f3437ad77217ef70bfb72e0654d8a5336"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/book-correction-plan.json",
+      "sha256": "81a057ddf9a8d077b9cd614a8c9e4dc0c9154bcdfcc1734ea77324999ea25b31"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/correction-production.jsonl",
+      "sha256": "1c3f56599a71f6cc3aa42e82cc3dd070edb6c5f97b16956f906824bc56ff4062"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-first-picnic-p1-r1.json",
+      "sha256": "6398b8d4333063d81b6aceff6a1343cab58d97ce20f66a6df33b46e7dd69bf66"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-first-picnic-p2-r1.json",
+      "sha256": "e84e6f80c80d52a982d853c7101a2a1192b2709390ea2aaf8cb2cff6e01c1442"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-first-picnic-p3-r1.json",
+      "sha256": "6f3b7fc69152ec5cbefdce27faffe34f8974f8d9b00d8dcdd6724ce2832b728e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-first-picnic-p4-r1.json",
+      "sha256": "1871c2ef04dfeb734a81add835cac54030da5533d4403dca6e2a114e7b91f439"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-first-picnic-p5-r1.json",
+      "sha256": "402debe30de2522f3fa6f9d1224e8838e36402d81b41d72664ea54db40aa2cf7"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-first-picnic-p6-r1.json",
+      "sha256": "b65d2c13dd51b47d3bf615de872957129633d87a911b5fefe0dc54f1a5b8537c"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p1-r1.json",
+      "sha256": "b95154a9e55b77c50d4cee6349d6e654f844a121ef011125b74ef967a8128686"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p3-r1.json",
+      "sha256": "e773efff1c618f3a9164ee6d974d1cdb8389b26672c19d2bc71460baedc99aa2"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p4-r1.json",
+      "sha256": "89c0ff3b21b3f266c703bdfe85fcc11d95cd104b865dfa5319abf15e58cb720c"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p5-r1.json",
+      "sha256": "3e7066cf1aab94104511f889029acb77b4539b4b560aaa801eee944676058cfe"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p6-r1.json",
+      "sha256": "f9709e08f0b2d9e9ec0733f3eb716724995abc339f45a64a5bbad9049b2aabe5"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p7-r1.json",
+      "sha256": "784f52579ad0023498f3664139293af7ce80789eaad1bb7a8a53889810e2c3cc"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-everyday-review-p8-r1.json",
+      "sha256": "817e7947a43e74582b2701fe7005534dfa1e479b8ea3b25bcaf1e5e18e441841"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-homes-p1-r1.json",
+      "sha256": "30a72b9d73e0e60fa83c57d230054c4543b15bf1fe1dc5f4db512d028e013e10"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-homes-p2-r1.json",
+      "sha256": "6dfb31c2366324a1f4137c3c8d42d8b28bc60120ae42767aedec1c9ff400f621"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-homes-p3-r1.json",
+      "sha256": "335be5f627801f30fbd3abf3dcf9ef7de5785a987c47deec71a53f9f24e315d1"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-homes-p4-r1.json",
+      "sha256": "bda0488fe0a17adb939abf3affde089004795d97e18c3eb3fb33c700dc56faaf"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-homes-p5-r2.json",
+      "sha256": "7debcea3df58cf802d6cdb586aac35f8dd6cf61772b81b67858b5ae13ae33347"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-homes-p6-r1.json",
+      "sha256": "614ffb75af8190477b34a55c46dd87091d7888da19b4aac889673669f1c2cf2f"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-garden-trip-p1-r2.json",
+      "sha256": "7e07e6b0d76c94b19ec51d505070bb82d466c87fe1089418732e19f430a3292a"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-garden-trip-p2-r1.json",
+      "sha256": "e0443b256efdf5f0131c93d3f203ad8637bcaf330d2f5e6f98348ffb03bdc607"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-garden-trip-p3-r1.json",
+      "sha256": "a30455fcb93a9e864c4714041c50f6bb0e4ea90bac1f95aac58ac152193dd8e4"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-garden-trip-p4-r1.json",
+      "sha256": "a9d3517154d19899fe3fb1b88691ea4e16d8991699aa2c572e047c1cfe0412da"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-garden-trip-p5-r1.json",
+      "sha256": "cd95e10c0388da5d15080a8b84aa65c5095af183c2662a5a52fb66e79d352a98"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-garden-trip-p6-r2.json",
+      "sha256": "7a1fb7376c071a2a8684b4e1cd4b01aa188005642bb406d95f6ebd3a9cc030a8"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p1-r1.json",
+      "sha256": "b32e174d284407c36580fe310b089705d3f66414f4724f3719565658e92d8ea2"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p2-r1.json",
+      "sha256": "01197c9bd54d9cf5b757225054e5a27c3563b15a4ed95519150391e99f8c4269"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p3-r1.json",
+      "sha256": "bb2a8130b553eb0c24e86a6dcece38af9161f35b854291058656b66482534f91"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p4-r1.json",
+      "sha256": "abed09e4d3054eca298c0d0043108c26d455cb2fe5ab2e7fedc855836b197b3a"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p5-r1.json",
+      "sha256": "63ad7057fe266680bd43bd564c5c85ca094d57e04b12eaf0175ac4c58fac5254"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p6-r1.json",
+      "sha256": "08ce5b7f75b4d86c8f1a8e3755ae61ca2468585093cf6188f49f7daeff356e98"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p7-r1.json",
+      "sha256": "62c01630e81eb433f07785007a550092b11566efcd04c4a89aa075020d73c5f1"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-outside-review-p8-r1.json",
+      "sha256": "fe3664d975358d001e38aeef38f384093ab6ec97f6a3d7c97d670676b18db7bf"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-look-listen-p2-r1.json",
+      "sha256": "dc8445a33a30516b7ead7e27899a471c439c7b1f928a138836e8f46ea12a0f02"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-look-listen-p3-r1.json",
+      "sha256": "9af2bf1c69626ca68d3360ac7f2377d443cb80ab795418c2b82e45ae5dc208d4"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-look-listen-p4-r4.json",
+      "sha256": "62ab9aa2057b6b03439cd40858ba5129db6804110981a0b223d9f4356007673c"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-look-listen-p5-r1.json",
+      "sha256": "dc01fc713c052f667760bef4e4cc909bd2026566133b9a130cd235f6683c294f"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-look-listen-p6-r1.json",
+      "sha256": "6963fead73ff66ee8267fcd12f9427f73db8df4b4e9815caf9cc766474ade6f8"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-look-listen-p7-r1.json",
+      "sha256": "92ff14e3c3052071db34dba4327d579383a694061634b78a860bdf610882e113"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-night-day-p1-r1.json",
+      "sha256": "e3ecdbec4eef4f749340a88e5806699b04e04a7b746c2dce154336cecc4ef323"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-night-day-p2-r1.json",
+      "sha256": "3a4ac73892e056075ec325f460d9e156cd98cb728899a830196acbed5e11402e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-night-day-p3-r2.json",
+      "sha256": "5af0139db86ba9e0479e300a114f2cb177cd39da594f6ba8ac14e659bf5ab3d1"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-night-day-p4-r1.json",
+      "sha256": "062bbd97deb5d7e5851ed0dc414ddcaaeeacf293fe52506d8ed74524fa8a7604"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-night-day-p5-r1.json",
+      "sha256": "488b1d19097e986fc57a5497671e332a1854b1685dca85f38a745e53e915dd8a"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-night-day-p6-r1.json",
+      "sha256": "87f81d9bd1992768349f1cbee96b498138cfc21300f4876ed3675dcd039e281e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-snack-party-p3-r2.json",
+      "sha256": "2883a7ea78feccf1d82a4651d22e529a517d4b5aa2c75288eacef7fd8921bc44"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-snack-party-p4-r1.json",
+      "sha256": "b24bca2f5a41d50c5c2f48dac70d4630f04061965f5a43e265a4fe2f8d8f3120"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-snack-party-p5-r1.json",
+      "sha256": "f5060a7789deb0c190607fc0dbaacfcad5a53144da9e4ee47e410c8cf2dfe969"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-together-review-p1-r1.json",
+      "sha256": "5363909ac0ed9a046925ba175f72743068dc2d6082a44427deafd0b258733285"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-together-review-p2-r1.json",
+      "sha256": "574ce49dde6e934b13159e084241f559fc00e12fb9053c2503ceb19387caeb8b"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-together-review-p3-r1.json",
+      "sha256": "29247951745e332ca3c1929d575a838357b072055562ae319bb8e4e6a1a441f9"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-together-review-p4-r1.json",
+      "sha256": "49df7476eed58ec3a29c47fb4c83ff5881309fe07746359f8521fb235f328222"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-together-review-p5-r2.json",
+      "sha256": "7a423e9f99666c3454a555529a7a97a9039135eb04a8914b908396e69713b082"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p1-r1.json",
+      "sha256": "d7e87c325af3f4101db59095db2169b10298debc5a6aa24d7e15d589f3305492"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p2-r1.json",
+      "sha256": "e0788309ecaafa269f07a5a51df05a414ed2d7eda0ec249e71731cae238d55d5"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p3-r1.json",
+      "sha256": "27bf3eaddc82d171d1f55ae0fb48da5d466aff373345ddee279bbb53162f383e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p4-r1.json",
+      "sha256": "0c8d71f2fbfd1101e9d5c7971c4500ff373d8da2fcb33a3c6d7269c2fc8a452f"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p5-r1.json",
+      "sha256": "7516068b1d6f0af05f8816fd3f6ed5125c7ecf0066fd5e3b542ccc8aa96f2d5f"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p6-r1.json",
+      "sha256": "28e37f976307873835c20e21e7dda501b1f2e7a3bf0947888c380f6d6caca03e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-color-room-p7-r2.json",
+      "sha256": "8eb087b6e50284449c53968cf8b6fca2a6a6a58bd3d728f1ab874ecb6a30f7df"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-count-picnic-p1-r1.json",
+      "sha256": "4bb1a57afd69179c3e53ae22e410cd37276d248c5cef9db90aad439989b0a987"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-count-picnic-p2-r1.json",
+      "sha256": "96e41d0774f36c1db8f8f7f9d79e93562b1919fba511b2741eb27bff9761ae58"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-count-picnic-p3-r1.json",
+      "sha256": "da727ff3765f6832d55cde2ab5df7f4ad8e4abb28ca25f5a9a6498665c2170bc"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-count-picnic-p4-r1.json",
+      "sha256": "399e820cb4dec4932fe841e99b8eb7521339e887ba405f8e2694eab25ff6ed1e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-count-picnic-p5-r1.json",
+      "sha256": "f8a6b4021963196bfec6a798b8b333d7c2b212797952d2c97360cfa497314d8c"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-count-picnic-p6-r1.json",
+      "sha256": "975ca3fb8802b17912327524f11a399738a2f16fd81aafc29108f4b2ec9778c1"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-family-trip-p1-r1.json",
+      "sha256": "9fb7c2373bc622020f927dbc08b99b54f56276213a7dcf8a2315c4dc7defae42"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-family-trip-p3-r1.json",
+      "sha256": "228caf400f567a64ba1ae280d03750e0c3dc57af26df2e0f0ba3666432f77c32"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-family-trip-p4-r1.json",
+      "sha256": "62e8662c5b19137785f423ea0b87966abfbc8f97f6f18c6b05104c30733a6891"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-family-trip-p6-r1.json",
+      "sha256": "a79c9257fa0db54ee758eb8a30667747fc642f14bc977e70fab72f72815bb115"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-family-trip-p7-r2.json",
+      "sha256": "272efbe897ba234c8f37ad646bdbeae52f2d0c7eba2c0083966847d7be22f6e7"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-family-trip-p8-r1.json",
+      "sha256": "cb2649a6db913470b9052f74999da0d1bcaf8d1c6453004bd0bb9020ad916aa8"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p1-r1.json",
+      "sha256": "bf39b5fdde43c4d7e2ca7a5b385e1edbb9152981a21c3232e824aae441b3e0fa"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p2-r1.json",
+      "sha256": "b8243b71ac8b0f55ae1584d8df53ad458b3b39d7c090e497e7522e1997ec8a0e"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p3-r1.json",
+      "sha256": "93e3be5c75b5d671bee0166b8bad8392c010707f1f20a84c7f4e93eb66376be5"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p4-r1.json",
+      "sha256": "44e27be2dcb44e16544e46d4b0db79ae7328315d7def99eadd0ab1768860bfff"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p5-r1.json",
+      "sha256": "83f08be4f0392f6b888659c9ef0931ebe6e3d74a4ccd28a0302bf90be0a76975"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p6-r1.json",
+      "sha256": "0c11944af1359f458cff8d2cc95f2d9dbf6ef4fcc528525defd1e20be5b5b877"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-animal-sounds-p7-r1.json",
+      "sha256": "319044558690dc77a9a7e366af3600ed36c9abe174ef34294104329f10beaab0"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-opposite-play-p1-r1.json",
+      "sha256": "2267c5331ee1f1975fb94ea184cf21da3d62c8b3ac2c28e50915ce437d538e65"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-opposite-play-p2-r1.json",
+      "sha256": "9d5ba1a9285ca2a918a32659595925889e521782c46da2120cdb9ac06e598edc"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-opposite-play-p3-r1.json",
+      "sha256": "4c2363321336a744ef58e1a96125462f43cc6b3e29c1a8e9c266e48822ecfcb5"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-opposite-play-p4-r1.json",
+      "sha256": "4506a574ad4b639c450d1c4a7ed390e3e96e80b877687d8efb238918debbb388"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-opposite-play-p5-r1.json",
+      "sha256": "9fa8c398315f0c8e6c26273eb0163cde06bd968a34551f6bc34087886739524b"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-opposite-play-p6-r1.json",
+      "sha256": "de9a595278029e6f93fe86a51dce759740a08b294ee7551bdde8efc7cc26e8fe"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-island-review-p1-r1.json",
+      "sha256": "fd3574a99b7ae8df8474577499825a543eaf22664b8e8133c0f7d3dca6c5adb7"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-island-review-p2-r1.json",
+      "sha256": "e59518d084df4f6286e1baf95e10d617425905501dfbc33ee5596ef8aef6b4ff"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-island-review-p3-r1.json",
+      "sha256": "ad87c54bb84e57b4c63e2dd802a7391931d76335c2b944e68dc4af7340d9aa98"
+    },
+    {
+      "path": "art-src/game/judge/codex-r23/legacy-story-unit-fit-island-review-p4-r1.json",
+      "sha256": "8dfd4418d24f285f6304e3787aae0ace9b53da8dcf2087a17525ff459cd7b766"
+    }
+  ],
+  "blocked": [],
+  "note": "Only two-model pass groups promoted. Historical page verdicts reused by exact image SHA; actual book questions and continuity independently reviewed. No DB/Storage/push/main integration."
+}

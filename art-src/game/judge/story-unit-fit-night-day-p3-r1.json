@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-night-day-p3.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": "leg 1, sun 1",
+    "fix": "Draw Pip's leg as a soft organic limb in the same light pink as Pip's body in the previous page, slimmer and naturally joined under the navy shorts, with a smooth rounded bean-shaped foot and NO boot-like seam lines, so it cannot be read as a pink rubber boot.",
+    "note": "해는 원화와 같은 노란 종이 해 하나이고 남색 반바지 단도 앞 쪽과 같다. 그러나 다리가 앞 쪽 핍보다 진한 산호색 원통에 발등 이음선이 있어 분홍 장화처럼 보여 「leg」가 분명히 읽히지 않는다.",
+    "gills": null,
+    "shoes": null,
+    "foot": "round",
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

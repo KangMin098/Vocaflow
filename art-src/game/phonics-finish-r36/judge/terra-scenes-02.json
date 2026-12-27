@@ -1,0 +1,100 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "46b8918b2e868d49df0f62526be46310de9a97600a3ac1083272a03505c77cb5",
+  "scope": "PNG·WebP 8개와 140px 표시, 실제 보기 맥락 및 참조 검토. 앱·책 전체 수용은 아니다.",
+  "items": [
+    {
+      "word": "autumn",
+      "meaning": "가을",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "source_png_sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "input_sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b",
+      "verdict": "PASS",
+      "reason": "붉고 노란 나뭇잎이 달린 나무와 낙엽이 함께 계절 풍경을 이룬다. 실제 함께 쓰는 fall의 사과 낙하 장면과 구별되며 140px에서도 단풍과 나무가 읽힌다."
+    },
+    {
+      "word": "believe",
+      "meaning": "믿다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "source_png_sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/believe.webp",
+      "input_sha256": "f3baef1af2d5b89a8b06d5c5a78f740ddc4ce7272f3ba373e3d3bbba8bacd329",
+      "verdict": "HOLD",
+      "reason": "위 장면의 여우 말풍선은 책에서 책으로 향하는 화살표만 보여 누가 누구에게 책을 돌려주겠다고 약속하는지 읽히지 않는다. 아래 토끼가 책을 건네는 장면도 단순 전달과 구별이 어렵다. 약속 안에서 같은 여우가 토끼에게 그 책을 반환할 주체와 방향을 명확히 표현해야 한다."
+    },
+    {
+      "word": "birth",
+      "meaning": "태어남",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "source_png_sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "input_sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6",
+      "verdict": "PASS",
+      "reason": "온전한 알에서 병아리가 껍데기를 깨고 나오는 전후가 같은 흐름으로 읽히며 140px에서도 출생을 구별할 수 있다."
+    },
+    {
+      "word": "borrow",
+      "meaning": "빌리다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "source_png_sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.webp",
+      "input_sha256": "6da5791f55e6ac7071874795fb31e1e80148aa156019c45598396c72b36f4503",
+      "verdict": "HOLD",
+      "reason": "첫 장면과 마지막 장면 모두 두 동물이 같은 자세로 책을 사이에 두어 어느 쪽이 건네고 받는지 구분되지 않는다. 가운데 파란 동물이 읽는 것은 보이나 원주인→차용자 수령과 차용자→원주인 반환의 반대 방향이 보이지 않는다. 두 전달 장면 각각의 소유자와 전달 방향을 명확히 해야 한다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.webp",
+      "sha256": "f3baef1af2d5b89a8b06d5c5a78f740ddc4ce7272f3ba373e3d3bbba8bacd329"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.webp",
+      "sha256": "6da5791f55e6ac7071874795fb31e1e80148aa156019c45598396c72b36f4503"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/fall.webp",
+      "sha256": "e63539f1a89b1a14231c909e5d30a7c8528174d1f4a3125bcb90b0f171a84e4e"
+    }
+  ],
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  }
+}

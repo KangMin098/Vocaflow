@@ -1,0 +1,42 @@
+[
+  {
+    "word": "sing",
+    "meanings": [
+      "노래하다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-03.webp",
+      "x": 3,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/reviewed-r43/sing.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    }
+  },
+  {
+    "word": "hike",
+    "meanings": [
+      "산을 걷다"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-09.webp",
+      "x": 2,
+      "y": 0,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/reviewed-r43/hike.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    }
+  }
+]

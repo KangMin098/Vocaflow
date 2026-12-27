@@ -1,0 +1,54 @@
+{
+  "story-unit-fit-animal-homes-p3": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "n/a",
+    "count": null,
+    "note": "원화의 갈색 귀와 꼬리 강아지 및 빈 골판지 상자가 나란히 있다. 서로 안에 들어가지 않았다.",
+    "fix": null,
+    "seen": [
+      "p3.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "dog.png",
+      "box.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:38:54.761988+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-homes/p3.r1.png",
+    "image_sha256": "9d696c17aa708e64dad70d6901d3d46b1d77dd3ded7e8b9f1711864e9ae5274d",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-homes/p3.r1.png": "9d696c17aa708e64dad70d6901d3d46b1d77dd3ded7e8b9f1711864e9ae5274d",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/dog.png": "5dc7e7e8d477cfa7c5fdc3e00802523b16fde48c57c8a258c0f06e1ecf04dd73",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/box.png": "da7832215c51353cb05657e03ebacbbff4f2bf37f47d6e641c4b3d26815bf35f"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

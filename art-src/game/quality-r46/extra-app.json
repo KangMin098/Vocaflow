@@ -1,0 +1,684 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "report": {
+    "path": "output/course-r43/r2/extra/results.json",
+    "sha256": "4dba3da2e5c349c15e45ced966c531edd16bafafdcc06f7651b075c37a83cc41"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r46.generated.json",
+      "sha256": "9ddc67e76da3cb5b23d7e6dd9d9cad2a96edd1313f1475ed7a4c9f1c6c8acaf3"
+    },
+    {
+      "path": "art-src/game/quality-r46/targets.json",
+      "sha256": "3339ffe6c9d428ea78038e7c6d44d4496105e659d6eecb6b94fc791db2ab98d1"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "1cac85c0fc1ada96acf081c7db5324a2ae66d9320daba7b86ede0e208e703acd"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "721b4c41be59ccbeb89a93ce149c03f70bf835416f57d7b7630e668d5a39f267"
+    }
+  ],
+  "items": [
+    {
+      "word": "drink",
+      "meanings": [
+        "마시다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/drink.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/drink.webp",
+        "sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c"
+      }
+    },
+    {
+      "word": "play",
+      "meanings": [
+        "놀다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/play.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/play.webp",
+        "sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b"
+      }
+    },
+    {
+      "word": "take",
+      "meanings": [
+        "가져가다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/take.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/take.webp",
+        "sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe"
+      }
+    },
+    {
+      "word": "bake",
+      "meanings": [
+        "굽다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/bake.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/bake.webp",
+        "sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a"
+      }
+    },
+    {
+      "word": "song",
+      "meanings": [
+        "노래"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r43/sing.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r43/sing.webp",
+        "sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d"
+      }
+    },
+    {
+      "word": "sport",
+      "meanings": [
+        "운동"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r44/kick.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/kick.webp",
+        "sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810"
+      }
+    },
+    {
+      "word": "lazy",
+      "meanings": [
+        "게으른"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/lazy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/lazy.webp",
+        "sha256": "fc78228fea929d0eca5a8937249712c21ec24fcedd66a7222ed40ec8df7c2310"
+      }
+    },
+    {
+      "word": "game",
+      "meanings": [
+        "놀이"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/game.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/game.webp",
+        "sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d"
+      }
+    },
+    {
+      "word": "holiday",
+      "meanings": [
+        "휴일"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/holiday.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/holiday.webp",
+        "sha256": "10955f85b0c2dd8b6f8177b09decd46311cb3c90e872fa488550759aa2261458"
+      }
+    },
+    {
+      "word": "thing",
+      "meanings": [
+        "물건"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/thing.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/thing.webp",
+        "sha256": "4497f2bc668836753f7c555426a57a871d8c4a7d70c990ef447dd7f457653e1b"
+      }
+    },
+    {
+      "word": "meet",
+      "meanings": [
+        "만나다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/meet.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/meet.webp",
+        "sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8"
+      }
+    },
+    {
+      "word": "sleep",
+      "meanings": [
+        "잠자다"
+      ],
+      "original": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/sleep.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/sleep.webp",
+        "sha256": "68dbe9d1e3bc7a9f703323668a9c8eec073b488b421b2a6928dc096ec78587ca"
+      }
+    },
+    {
+      "word": "dance",
+      "meanings": [
+        "춤"
+      ],
+      "original": {
+        "src": "/kids/media/letter-island/words-05.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/dance.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/dance.webp",
+        "sha256": "9536a0f04683879fbefb571ee5940a33a45866ebf6b8ef80da6ab700149e10b0"
+      }
+    },
+    {
+      "word": "friend",
+      "meanings": [
+        "친구"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/friend.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/friend.webp",
+        "sha256": "778e310e42f3b8bfdc338819f24fa6b0aaa4606c4cc7d7b417020272c6629037"
+      }
+    },
+    {
+      "word": "score",
+      "meanings": [
+        "점수"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/score.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/score.webp",
+        "sha256": "1e82f0c8117d5b52e615acaa2ca7f60791adb8b849ab581804951edf1491d33f"
+      }
+    },
+    {
+      "word": "face",
+      "meanings": [
+        "얼굴"
+      ],
+      "original": {
+        "src": "/kids/media/letter-island/words-06.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/face.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/face.webp",
+        "sha256": "c4b9deaad8fb2ab033ce68e71fd19bc5b0884d5ed294fbc2820222b30f9b8970"
+      }
+    },
+    {
+      "word": "make",
+      "meanings": [
+        "만들다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/make.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/make.webp",
+        "sha256": "019ec09d269ed4d97af29b3449d98f03faf47f8b8ecad4ad13f34e61cda74763"
+      }
+    },
+    {
+      "word": "nice",
+      "meanings": [
+        "좋은"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/nice.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/nice.webp",
+        "sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0"
+      }
+    },
+    {
+      "word": "dad",
+      "meanings": [
+        "아빠"
+      ],
+      "original": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r46/dad.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/dad.webp",
+        "sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/extra/grid-0.jpg",
+        "sha256": "1669250c314e0a7427282f7b192d9251da9db9cc7952e61d261751f8cf89d705"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/extra/1024-bake-1.jpg",
+          "sha256": "d730337175f53fb8e91a8a9b85b3135c6c61865427085cb8467cbebf00ad70a7"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-song-1.jpg",
+          "sha256": "6e8e5c12bd845a3c6b58b4c56421f404e271388cd442d583dd6cf042740eb19e"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-play-1.jpg",
+          "sha256": "b30e54dba88197bfd382f7375dee2253ce8aace8e44ea249f0bef0ec14798fc1"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-take-1.jpg",
+          "sha256": "1c3bb832fa471361470186be47ea50f84de20c001604eb8dfa86c409ea20a262"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-drink-1.jpg",
+          "sha256": "75566b75be067aae442b730cd24ffd99baffb2f3d11cfab48c82f5420fb28366"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-sport-1.jpg",
+          "sha256": "feee3eac4a2647ff6d933b5297a47942fd9712fbf5b1058298b3814847d85b35"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-lazy-1.jpg",
+          "sha256": "88772d10652862a0f141091913fad08885a626a457567f3d3e0b82657fff8aab"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-thing-1.jpg",
+          "sha256": "81cf8674a66a2b88dc8cd0a0d47cc3a81e0307d6f7d99021b2901277c43f1b4e"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-holiday-1.jpg",
+          "sha256": "54ff7633b834d9abd3b3929e2b50a8d2da0801bc0a9df521dba14efe4e0983d2"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-game-1.jpg",
+          "sha256": "b8646ac799f70a945b3d78c8607e50fbf233b72cbefb3603c2efc984effb5191"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-sleep-1.jpg",
+          "sha256": "6dcd29068a40825912862ad0e73cdc4f468a848d34a3f2debdcac92583d2e24a"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-meet-1.jpg",
+          "sha256": "cb4531d786831427a64650e18cb44b56877e5cb4ef82c27d1d77a16307e6bfef"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/extra/grid-12.jpg",
+        "sha256": "6e992b21dfccb89600f72e93cefca7effc68493f267d16bde10deb28c022c5a1"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/extra/1024-dance-1.jpg",
+          "sha256": "07ac3a4da3728241afbe9c8c852b5ff0d3149ec8cdc885d3515702c84259237c"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-friend-1.jpg",
+          "sha256": "c5fa8dec99bd7ddcb8a491540ddcf503d6bf34234cec19c4a9adaa8f41a6bc05"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-score-1.jpg",
+          "sha256": "bdd1e65ad55ba41516b6d66238cfc577a1cabbaa007b7d818451cf76902b143a"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-make-1.jpg",
+          "sha256": "2730e9fcc262ccbd244a711176c88fb97d2e7a40c269152e8d5c6e2507c1c0eb"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-nice-1.jpg",
+          "sha256": "8c38d25c4832da9638bbee83ca70fad1733759fe461e6239f1f18fbc6f6151a0"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-dad-1.jpg",
+          "sha256": "d7cfa64952723052c085433c5386d7b5bf8eabce3974c9e20a0d10f75f51fe7f"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1024-face-1.jpg",
+          "sha256": "08a4094ce72f69c26fd7849c99acfe31816c452ce7af0919e5ff30ee7f59af49"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-bake-1.jpg",
+          "sha256": "b750156c8ae9fa504dc46f8d5e3c3edf94a5126323075a04a003afa24b3668c4"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-take-1.jpg",
+          "sha256": "512a6445692c524918d2f1f039f7bb0ab6f1155e2fa4765dfb3b90f84f498805"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-drink-1.jpg",
+          "sha256": "2aaccbb6cd7c2e10de63dd02363bd6d26148aa94bd25d6a61b7ca3567ccb1692"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-play-1.jpg",
+          "sha256": "0702933503ff2487e3b4dc1d04aeab579fe274a37815bdf8e5c5476778a7f005"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-song-1.jpg",
+          "sha256": "74510813286e33efac7e155d703e7b061f37723a8780e1514cde3cea1486a18c"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/extra/grid-24.jpg",
+        "sha256": "a2392bc08924366ce40ec3b18a403665f085163453b5fe05c6240356c1a6d390"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/extra/1180-sport-1.jpg",
+          "sha256": "33d046a0e5daba876aa8816a77d1b42c3d93beff4b1728ad6829515f396e7ac2"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-game-1.jpg",
+          "sha256": "11630e8bbbde6dd3cbad84ee18a09cd42fe37c9bc1dc0f2b3a3d117ad6717b39"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-lazy-1.jpg",
+          "sha256": "d6febb271157ce0f0a3484b409785535b7c7a64d5f4186005aa8513869ef74b4"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-holiday-1.jpg",
+          "sha256": "53904a328a8f5d931f2cae0b077ebe86964e9f6632f0796f7da66b9b10d6211e"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-thing-1.jpg",
+          "sha256": "afe7d1ccf3dc10dbdbf1ebc9a1d1994b67b1017fdfe511c2baec24ac42048b93"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-meet-1.jpg",
+          "sha256": "514a34dfa0ccab05ac8f37fcf73fea0187607c4b06bb11812dabc43c11101b63"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-sleep-1.jpg",
+          "sha256": "22d65f506c43e09b52ab097e3ee30c67b914e45cfec843f09b1e66352f1252d1"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-dance-1.jpg",
+          "sha256": "80d4a48cd2c77b599a2d9200d43781785ebb3c1d6639956f51d8706303806dd6"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-friend-1.jpg",
+          "sha256": "21534e82765b587fbed60538d0ae7ac49ed3e972e7dcd787ab191d351d42468a"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-score-1.jpg",
+          "sha256": "24ae6098812ef4b325233b9d1cb6302606fe7bdbe072599dfaafea1d97ff5a64"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-face-1.jpg",
+          "sha256": "63be65cd6e72de14ed3ae7835e66fa21096482ce9184172abdcc6568de3c7b3e"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-make-1.jpg",
+          "sha256": "eefe97da8519180ddefc36baa6704c8d80c42376c663de1d3569e1682b37fab4"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/extra/grid-36.jpg",
+        "sha256": "79054e0cd3f50d93ea9ad4a211f3a493d30c61940b752146f796542cdc80a2ac"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/extra/1180-dad-1.jpg",
+          "sha256": "f30c1045420ac78d18fa9e5681ca483bf2e3af7fe3a817ff8b23d50ea467467c"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-nice-1.jpg",
+          "sha256": "4f8d46dc2652310642063fb7b3d193222bac0ab9d6c354b1065d21caeb556c29"
+        }
+      ]
+    }
+  ]
+}

@@ -4,11 +4,17 @@
 import './fonts/play-fonts.css'
 import './play-papercut.css'
 import './paper-tree.css'
+import './paper-course-material.css'
+import './paper-phonics-stage.css'
+import './paper-course-games.css'
+import { watchCoursePress } from './course-press'
+import { useReviewedLetterMaterial } from './game-art/use-reviewed-letter-material'
+import { useCourseMaterial } from './game-art/use-course-material'
 import './game-art/ambient.css'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { PaperDefs } from './CutPaper'
 import { sfx } from '@/lib/play-content/sfx'
-import { PaperScreenContext } from './screen-context'
+import { PaperIslandContext, PaperScreenContext } from './screen-context'
 import { FollowScene, GameArtSwitchContext, gameAsset } from './game-art/context'
 import { useActiveScene } from './game-art/active-scene'
 import { sceneReady } from './game-art/scenes'
@@ -108,8 +114,9 @@ export function useFirstTimes(key: string, limit = 3): boolean {
 }
 
 /** 화면 루트. data-papercut-screen 은 자동 검사가 화면을 찾는 표식이다. */
-export function PapercutRoot({ screen, island = 1, children, className, inert }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; children: ReactNode; className?: string; /** 위에 겹 화면(지도·놀이·핍의 집)이 떠 있으면 이 화면을 초점 순서·보조 기술에서 뺀다 */ inert?: boolean }) {
+export function PapercutRoot({ screen, island = 1, islandId = null, children, className, inert }: { screen: 'home' | 'map' | 'activity' | 'complete'; island?: IslandTone; islandId?: string | null; children: ReactNode; className?: string; /** 위에 겹 화면(지도·놀이·핍의 집)이 떠 있으면 이 화면을 초점 순서·보조 기술에서 뺀다 */ inert?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => ref.current ? watchCoursePress(ref.current) : undefined, [])
   const parallax = usePaperParallax(ref)
   // 화면이 바뀔 때 앞 화면을 다음 화면 그림이 풀릴 때까지 붙잡는다(빈 바탕 프레임 0 — r5 §1)
   useHoldScene(ref)
@@ -117,17 +124,21 @@ export function PapercutRoot({ screen, island = 1, children, className, inert }:
   useEffect(() => { sampleMotionTier() }, [])
   // 게임 그림 스위치(play_gameart) — 켜져 있어도 각 화면(ArtScene)은 제 그림이 다 모였을 때만 새 그림을 쓴다
   const gameArt = useGameArt()
+  const material = useCourseMaterial(gameArt && screen === 'activity')
   // 겹 화면(핍의 집 · 영어 나무)의 뒷배경 — 홈과 같은 섬 1 새벽 그림(있을 때만)
+  const phonicsEnabled = gameArt && screen === 'activity' && islandId === 'phonics-island'
+  const phonics = useReviewedLetterMaterial(phonicsEnabled)
+  const lockMaterial = phonicsEnabled ? phonics.lockIfNotReady : undefined
   const backdrop = gameArt && sceneReady('tree') ? gameAsset('home1-far') : null
   // 활동 틀(집 단추·발자국·달팽이·안내 핍)은 지금 떠 있는 게임 그림 화면(듣고 고르기·책·그 시작)을 따른다 — 한 화면에 두 스타일이 섞이지 않게
   const activeScene = useActiveScene()
   return (
-    <div ref={ref} className={`pc-root pc-stage${className ? ` ${className}` : ''}`} data-island={String(island)} data-papercut-screen={screen} data-parallax={parallax ? 'on' : 'off'} data-game-art={gameArt ? 'on' : 'off'} style={backdrop ? { ['--gm-backdrop' as string]: `url(${backdrop.src})` } : undefined}
+    <div ref={ref} className={`pc-root pc-stage${className ? ` ${className}` : ''}`} data-island={String(island)} data-papercut-screen={screen} data-course-material={material || undefined} data-phonics-material={phonics.ready || undefined} onPointerDownCapture={lockMaterial} onKeyDownCapture={lockMaterial} data-parallax={parallax ? 'on' : 'off'} data-game-art={gameArt ? 'on' : 'off'} style={backdrop ? { ['--gm-backdrop' as string]: `url(${backdrop.src})` } : undefined}
       /* React 18 은 inert 를 불리언 속성으로 모른다 — 빈 문자열로 달고, 꺼지면 속성을 뺀다 */
       {...(inert ? ({ inert: '' } as unknown as { inert: boolean }) : {})}>
       <PaperDefs />
       <GameArtSwitchContext.Provider value={gameArt}>
-        <PaperScreenContext.Provider value={screen}><FollowScene name={screen === 'activity' ? activeScene : null}>{children}</FollowScene></PaperScreenContext.Provider>
+        <PaperIslandContext.Provider value={islandId}><PaperScreenContext.Provider value={screen}><FollowScene name={screen === 'activity' ? activeScene : null}>{children}</FollowScene></PaperScreenContext.Provider></PaperIslandContext.Provider>
       </GameArtSwitchContext.Provider>
     </div>
   )

@@ -1,0 +1,80 @@
+{
+  "asset": "stage-cave-island2",
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "independent_of_producer": true,
+  "input": "art-src/game/stage/_wip/r32/stage-cave-island2.webp",
+  "input_sha256": "63fe1b3af9c3975f35dc920892cc57659330cb4700fd1e1ec3cc02c348ee7039",
+  "source_png": "art-src/game/stage/_wip/r32/stage-cave-island2.png",
+  "source_png_sha256": "885dc9c12f5d6d643d2eb6f7d8968d94079a3d4d15220ea4b59c0bc6dbbc610e",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "scope": "활동 무대 배경 원화와 WebP 독립 검토. 앱 표시, 터치 동작, 코스 의미 검토는 별도다.",
+  "method": "편집 대상과 기준 그림, 원본 후보와 WebP를 각각 직접 열어 대조했다. 같은 색상 조건으로 빈 면의 세로 다섯 단면과 가로 네 단면에서 원본과 두 후보의 경계를 비교했다.",
+  "verdict": "PASS",
+  "checks": {
+    "geometry": {
+      "verdict": "PASS",
+      "findings": "기존 섬 1 동굴 2안의 청록색 종이 아치, 입구 중심과 앞쪽 넓은 바위의 시점을 유지했다. x750에서 세 파일 모두 바위 윗면이 y624~914다. 아홉 단면의 대응 경계 차이는 최대 1px다."
+    },
+    "space": {
+      "verdict": "PASS",
+      "findings": "겹친 메아리 아치 가운데와 앞의 타원형 바위가 모두 비어 있다. 양옆 꽃과 풀이 바위에 올라오지 않아 말하기 물건을 놓을 수 있다."
+    },
+    "theme": {
+      "verdict": "PASS",
+      "findings": "맑은 아침 하늘에 세 무리의 하얀 종이 구름이 보인다. 좌우 작은 언덕 뒤에 글자 없는 색연필이 네 자루씩 서 있다. 크림색 부분과 둥근 색심이 섬 2 홈과 어울린다."
+    },
+    "material": {
+      "verdict": "PASS",
+      "findings": "청록에서 파랑으로 깊어지는 종이 층, 돌의 거친 종이 결, 겹친 잔디와 접은 색연필이 왼쪽 위 빛을 받는다. 돌 밑의 부드러운 그림자가 지면과 만난다."
+    },
+    "encode": {
+      "verdict": "PASS",
+      "findings": "WebP에서도 동굴 안쪽 종이 층 사이의 그림자와 연필 끝, 앞쪽 돌 표면이 뚜렷하고 하늘에 거슬리는 압축 띠가 없다."
+    },
+    "exclusions": {
+      "verdict": "PASS",
+      "findings": "사람·얼굴·동물·기존 작품과 닮은 캐릭터나 상징, 글자·숫자·음표·로고·서명·워터마크·UI가 보이지 않는다."
+    },
+    "format": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP는 각각 1536×1024 불투명 이미지다. 후보와 편집 대상 및 참조 파일의 SHA-256이 제작 기록과 일치한다."
+    }
+  },
+  "reason": "아침 색연필 숲이 뒤에 있어 동굴 입구와 빈 바위를 가리지 않는다. 기존 무대의 배치와 시점이 유지되고 WebP에서도 해당 특징을 식별할 수 있다.",
+  "inspected_files": [
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-cave-island2.png",
+      "sha256": "885dc9c12f5d6d643d2eb6f7d8968d94079a3d4d15220ea4b59c0bc6dbbc610e"
+    },
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-cave-island2.webp",
+      "sha256": "63fe1b3af9c3975f35dc920892cc57659330cb4700fd1e1ec3cc02c348ee7039"
+    },
+    {
+      "path": "art-src/game/F/stage-cave-island1.r2.png",
+      "sha256": "f3c754ed43a43cd808d1dbb6152c077a97af4c37a192b4beb1a108c46dd240e8"
+    },
+    {
+      "path": "art-src/game/ref/ref-pip.png",
+      "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    {
+      "path": "art-src/game/ref/ref-island1.r2.png",
+      "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+    },
+    {
+      "path": "art-src/game/ref/ref-props.png",
+      "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    {
+      "path": "art-src/game/I2/home/home2-mid.png",
+      "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438"
+    }
+  ]
+}

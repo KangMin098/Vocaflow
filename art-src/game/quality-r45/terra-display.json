@@ -1,0 +1,178 @@
+{
+  "input_sha256": "e489ccb85e4ace817fbfaf7dc0d0834dbabca0faa17da4723d4a19043228e8f8",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "draw",
+      "webp_sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "write",
+      "webp_sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "paint",
+      "webp_sha256": "435dddec9bb3efa197e4e573513186e553d265f1afcc1ba27e16de4d106dbd7e",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "use",
+      "webp_sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "skate",
+      "webp_sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "open",
+      "webp_sha256": "1668baa96b1ba49a57c6359dc53169d377450d560a03e790cdc2d2bd50042b4c",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "warm",
+      "webp_sha256": "c531c9c013aa90f9d2d9b983b25830ef3f1ad8fd1db71572a91bb7da8c555340",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "thank",
+      "webp_sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "story",
+      "webp_sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "time",
+      "webp_sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    },
+    {
+      "word": "soft",
+      "webp_sha256": "5a6178f147ce652061a699ff0cba442bbd5aec4c5552678ff61c2cbb087b7310",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 해당 실제 활동 캡처에 표시되고 주요 내용이 식별된다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "issues": [
+    "다수 수업의 평면 단색 배경과 흰 선택 카드, 기존 평면 그림은 R41의 재료·깊이와 전체 화면 통합 품질에 미달한다. 원화 연결과 구분한다."
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/r2/new-art/grid-0.jpg",
+      "sha256": "6381b1db0cdf20ed590822e17b3950722675391c4f115e93f8d8b2b6ec70fb81"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/grid-12.jpg",
+      "sha256": "89301372d76a85cd2f602f88ba20ec2cbb0792d566036d6d54e971d88baf0773"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-0.jpg",
+      "sha256": "a1cfb12116e1d03e70ef3051b57ae00e5d7b355d0a1bb289da072e156c0795c3"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-10.jpg",
+      "sha256": "d587e8b728b2c748c1be3b561c7d479d6d02905faf9b878aea1ea761b8b4dcbf"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-20.jpg",
+      "sha256": "0d1f2ad6372e241aada7da39f92dc6d6268c6534f59ae51b8d6778929630ab83"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-30.jpg",
+      "sha256": "7aab724a4ee1966a82ee566f46102c2db9ff8f94570b871417b97867101d5752"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-40.jpg",
+      "sha256": "820e47f6dd22bd44dd200f3ba42753ce238d37d43c1c9ce79950c39a62408944"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-paint-1.jpg",
+      "sha256": "4acd1abf0568b7601fc08b43e76d828ff1278f0cd479d1e011355a95a31a6b01"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-skate-1.jpg",
+      "sha256": "4a56b2c4684ce5f5fbb78c4b0b03dc23c495eb30ec17087b0794d5eb81724bef"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-open-1.jpg",
+      "sha256": "94da45ee8b6cfa96b7a537b196cf90bf4a6ca7554fceabfded1e93e7e8a7bdea"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-soft-1.jpg",
+      "sha256": "65c31c4b6988b841fe19451ca4d5832e0ceff4acbd8af84a80fba2bbdf0799ee"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-time-1.jpg",
+      "sha256": "60437668f88d1aa510bd331cd04cbccd32bbe625279a17603116d641e326c247"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-story-1.jpg",
+      "sha256": "930a381ac1a40735c2ef53db48d820a359f9e2fca9d4f681e8d8a34f0e2185e5"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-thank-1.jpg",
+      "sha256": "4b46c946f42c2e3a1c2759a719833a91bc8022ca0cd11baf7f9486d36ed99d3a"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/1024-warm-1.jpg",
+      "sha256": "428ca65e026b23d49758facbbcae927758760e05dad69740e4eb777014b8cd3f"
+    }
+  ],
+  "source_snapshot": {
+    "note": "해당 패킷 제작 시점의 캡처 판정이며 다른 시점의 동작을 보증하지 않는다.",
+    "changed_since_capture": [
+      {
+        "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+        "packet_sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d",
+        "current_sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+      },
+      {
+        "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+        "packet_sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36",
+        "current_sha256": "28fd66b6b169097324fe62add132d102ddb47074e64de44ea88c42a86540c7c9"
+      },
+      {
+        "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+        "packet_sha256": "c6b622947096fc55ec17d4c01f4aa4f23c97efefe3b44f04ce8094d995a388c3",
+        "current_sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+      },
+      {
+        "path": "apps/web/src/lib/play-content/__tests__/reviewed-phonics-pictures.test.tsx",
+        "packet_sha256": "5d30cb77214590721e1e53f684d5661e485f8e3e62851c9cf5da428465911e7b",
+        "current_sha256": "3120a5617bbcfc93c2da47d1f969651bbd330fb48f8b836f2b4f5859a17d076a"
+      },
+      {
+        "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+        "packet_sha256": "d6332886cd67ed9d50df136b072841c914315318f001453fa64bdb41ffdb6988",
+        "current_sha256": "1832a5a12d71f25589b103ec2ebc015bc830f4b4cc11a84e13562c470c187a1e"
+      },
+      {
+        "path": "apps/web/src/components/kids/__tests__/pick-frames.test.tsx",
+        "packet_sha256": "cafb750de8237610dff6e7e3780a8ddeabcff8c3645ad4535dd509ef8e89f47f",
+        "current_sha256": "0abf8ad0a1d5ffb13a4fd84dd4092e4c54ce12bc80bdcb6f83cdf71e7973f39d"
+      }
+    ]
+  },
+  "limitations": [
+    "모음과 기재된 확대 캡처를 직접 보았다. 개별 캡처의 SHA를 확인했으나 모두 따로 열지는 않았다.",
+    "정적 화면 판정으로 음성·실제 터치·채점·계정·실기기는 검증하지 않았다."
+  ]
+}

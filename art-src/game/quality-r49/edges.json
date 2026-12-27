@@ -1,0 +1,58 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "1500e0cdf84c792917d1a1cb2c072056679689c9be93738e8b4cfcff3b51308e"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "67d0a81122ca6608c37613094c2f15af65c88818d0cc691b2f39ce5b0f9538d8"
+    }
+  ],
+  "screens": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/edges-preview0.jpg",
+        "sha256": "54809435d2833ec3696dfaf083de54b413114e5ff70ef5274080b79c462b53ca"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/edges/1024-repeat-1.jpg",
+          "sha256": "b02d78c386d400131caa6898c392eb8f2a16d66e3ff1c5894a58e3568ae35eaa"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1024-word-change-1.jpg",
+          "sha256": "917217737b460c54e30dcf8f6dd36ab0cf3817304434dba11d8e833128434b2b"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1024-word-change-retry.jpg",
+          "sha256": "8a2c6f0f51cae75bc63ca15f9774b0c068e8e75dc7da7d5ce0bb35bfde913f01"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1024-word-change-solved.jpg",
+          "sha256": "8a6ad8ec605b7fb2a64907ed42fc3a8c5c96ac6f4a077e56801b9b80a1dd7160"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-repeat-1.jpg",
+          "sha256": "4752bd4d4ab2ca24aa1d612abc73322dec2c2230eb5fd346d13442d083fd0297"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-word-change-1.jpg",
+          "sha256": "3c338bb19edb0127dd79592e3c6c5f100bd5705c824ce76ed5b12bc35b501b5b"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-word-change-retry.jpg",
+          "sha256": "3bfecf7347f2b5ba1803aabf9b926a5b8ab882dff4e25d521727608fec929eef"
+        },
+        {
+          "path": "output/course-r43/r2/edges/1180-word-change-solved.jpg",
+          "sha256": "23859ec46c4bea06b668fccd191110e2d2a0c34cab694e86449a761ea9e10678"
+        }
+      ]
+    }
+  ]
+}

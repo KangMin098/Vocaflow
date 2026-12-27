@@ -1,0 +1,340 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "2106d60e0869dd8d98fa162efa3a03d687fa8430b2601be661fe4866abaaf158",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-12 여섯 후보의 정본 뜻, 실제 표시 보기와 품질 여섯 축을 독립 판정했다. 원화와 후보 표시 파일의 현재 SHA에 한정하며 앱 및 책 전체와 사람 수용은 범위에서 제외했다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "1254px PNG 6장과 512px WebP 6장을 직접 열고 각각 밝은 크림색과 짙은 남색 위에서 140·145px로 확인했다. 512px WebP도 양 배경에서 확인했다. 초콜릿·수영 참조를 열어 직접 대조했다. 승인 설계 정의·대조·최소 장면·원래 좌표·실사용·동시 표시 그룹이 여섯 단어 모두 입력과 일치했다.",
+  "delivery_check": "입력·근거 자료·참조·원본과 표시본의 SHA-256을 검증했다. 알파 채널에서 완전 투명과 불투명 픽셀을 각각 확인했다. 원본을 432×432로 축소하고 사방 40px 투명 여백을 둔 메모리상의 무손실 WebP가 여섯 개 모두 제출본과 파일 바이트 및 디코딩 RGBA까지 일치한다. transparent_margin_ltrb_px는 512px에서 알파 1 이상 범위 바깥 여백을 좌상우하 순서로 표시한다. 변환 후 피사체가 잘리거나 배경색이 남지 않는다. 판정은 현재 해시 기준이며 향후 배포본은 동일성 확인이 필요하다.",
+  "items": [
+    {
+      "word": "history",
+      "meaning": "역사",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/history.png",
+      "source_png_sha256": "52f3169d0ea9578e233faca5845dfd66652dc66c700c7e7f4eba7628c72dc755",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/history.webp",
+      "input_sha256": "8cef16327dc2fa8a873b271d9eddcf00e76343e192809e48206837fe9204ef6d",
+      "runtime_sha256": "8cef16327dc2fa8a873b271d9eddcf00e76343e192809e48206837fe9204ef6d",
+      "verdict": "PASS",
+      "reason": "두 화면 모두 돌 성벽과 아치형 문이 가운데 있고 그 위 기와 누각이 한 층에서 두 층으로 바뀐다. 배경이 산에서 현대식 건물로 이어지고 책을 읽는 동물이 변화 과정을 살핀다. 같은 장소의 옛 모습과 지금 모습이 이어져 city·library 한 장소 및 평가의 thirty·twenty와 구분된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "두 화면 모두 돌 성벽과 아치형 문이 가운데 있고 그 위 기와 누각이 한 층에서 두 층으로 바뀐다. 배경이 산에서 현대식 건물로 이어지고 책을 읽는 동물이 변화 과정을 살핀다. 같은 장소의 옛 모습과 지금 모습이 이어져 city·library 한 장소 및 평가의 thirty·twenty와 구분된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "푸른 하늘과 크림색 돌벽, 둥근 구름의 넓은 색면을 유지한다. 시간에 따라 목재와 길 색을 바꾸고 참조 카드의 둥근 주둥이와 간결한 입 모양을 전경 동물에 적용했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "성문의 아치와 성벽이 양쪽에 같은 높이로 놓인다. 누각의 지붕과 기둥이 이어지고 열린 책 양옆에 앞발이 닿는다. 앞쪽 동물이 지면 일부만 덮어 문을 확인할 수 있다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px에서 지붕 층수와 오른쪽의 도시 건물이 식별된다. 큰 가운데 화살표가 시간 순서를 잇고 책과 개구부를 가리지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "장면 바깥에 푸른색이나 붉은색 안개가 보이지 않는다. 512px에서 오른쪽 가장자리와 강조선 세 개가 안으로 들어오고 아래의 책등도 잘리지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 성문·도시와 무지 책을 그렸다. 건물과 표지에 문자, 연대 숫자, 로고, 사람 얼굴, 특정 작품의 고유 캐릭터가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        48,
+        72,
+        49,
+        68
+      ]
+    },
+    {
+      "word": "old",
+      "meaning": "오래된",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/old.png",
+      "source_png_sha256": "ec66da4594cfabae2fae70c43ad6a9186e977c4b91696c024fc8bdfb682236f5",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/old.webp",
+      "input_sha256": "a822ae472db1c835ce5156816371ed5d4b85898388fdf772c362be567c8207f2",
+      "runtime_sha256": "a822ae472db1c835ce5156816371ed5d4b85898388fdf772c362be567c8207f2",
+      "verdict": "PASS",
+      "reason": "같은 리본과 귀, 같은 봉제 곰의 새 모습에서 빛이 바래고 귀와 팔이 꿰매지고 발바닥이 해진 상태로 이어진다. 오래 사용한 물건의 물리적 마모가 남아 dirt나 생물 나이로만 읽히지 않는다. goal·low, go·tomato와 함께 나오는 평가에서 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 리본과 귀, 같은 봉제 곰의 새 모습에서 빛이 바래고 귀와 팔이 꿰매지고 발바닥이 해진 상태로 이어진다. 오래 사용한 물건의 물리적 마모가 남아 dirt나 생물 나이로만 읽히지 않는다. goal·low, go·tomato와 함께 나오는 평가에서 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "두 곰의 둥근 귀, 입가와 리본을 동일한 갈색 윤곽으로 유지한다. 오른쪽의 채도를 낮추고 같은 색 계열에서 닳은 자리와 덧댄 천을 분리했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "같은 자세와 크기의 인형이 대응한다. 귀의 바느질 선은 곡면 봉제 위치와 이어지고 팔의 수선과 발바닥 마모는 인체 노화 표현과 다른 재질 단서다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 배경 140·145px에서 오른쪽 이마의 큰 꿰맨 자국과 두 발의 해진 면이 보인다. 오른쪽 테두리가 비교할 인형만 감싼다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "WebP에서 기운 귀와 발의 윤곽선이 끊기지 않으며 빨간 선 바깥이 투명하다. 위 강조선과 가운데 화살표가 주변으로 번지지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "무지 리본을 단 일반 봉제 동물이다. 바느질 자국은 천에 연결되며 문구, 연산자, 사람 얼굴, 캐릭터 상표가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        72,
+        59,
+        40
+      ]
+    },
+    {
+      "word": "hold",
+      "meaning": "잡다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/hold.png",
+      "source_png_sha256": "533d1ebbfc00d552cc86fa284d93ceb28b466425a881bd7ebc5539d509a41806",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/hold.webp",
+      "input_sha256": "e128d323035e8ffb174e937617c7b0f327e5046a6d45eedb54b00249fd83d5d9",
+      "runtime_sha256": "e128d323035e8ffb174e937617c7b0f327e5046a6d45eedb54b00249fd83d5d9",
+      "verdict": "PASS",
+      "reason": "같은 자리에 있는 수달의 빈 두 앞발이 오른쪽에서 컵의 몸통과 손잡이를 감싸고 멈춰 있다. 컵은 가슴 높이에 수평으로 유지되며 이동선과 건네는 상대가 없다. borrow·know, warm·course와 함께 제시된 평가에서 보유 동작이 읽힌다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 자리에 있는 수달의 빈 두 앞발이 오른쪽에서 컵의 몸통과 손잡이를 감싸고 멈춰 있다. 컵은 가슴 높이에 수평으로 유지되며 이동선과 건네는 상대가 없다. borrow·know, warm·course와 함께 제시된 평가에서 보유 동작이 읽힌다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "밝은 주둥이와 배를 짙은 갈색으로 감싸고 컵은 연파랑으로 채웠다. 참조 수영 동물의 단순한 면과 둥근 앞발을 유지한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "왼쪽은 앞발이 비어 있고 오른쪽은 양발 윤곽이 컵 외곽보다 앞쪽으로 보인다. 손잡이의 파란 안쪽 선과 발가락 선이 분리되고 무게중심이 양발 사이에 놓인다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 양 배경에서 빈 앞발과 파란 컵을 쥔 앞발이 구별된다. 수평인 입구와 큰 양쪽 발이 함께 보이고 이동하는 몸짓이 없다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "강조선은 컵 손잡이와 오른쪽 수염까지 따라간다. 짙은 바탕 합성에서 컵과 몸 사이, 화살표 아래에 색 찌꺼기가 나타나지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 동물과 무지 컵이다. 사람 얼굴·로고·문자·숫자·연산 기호와 특정 타사 캐릭터 표지가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        53,
+        112,
+        47,
+        79
+      ]
+    },
+    {
+      "word": "see",
+      "meaning": "보다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/see.png",
+      "source_png_sha256": "4aa6e3446fd0cbd43e7a3bedb17aff1eaed13e9a80c08c88e86d18348005977d",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/see.webp",
+      "input_sha256": "e40eee2cd589429d8685193f3a69e84c856d1a93fd3b08b03d8d5aec247ce26a",
+      "runtime_sha256": "e40eee2cd589429d8685193f3a69e84c856d1a93fd3b08b03d8d5aec247ce26a",
+      "verdict": "PASS",
+      "reason": "위에서 눈을 감고 엎드린 동물이 아래에서 자세를 유지한 채 눈을 뜬다. 앞에 없던 빨간 사과가 나타나고 동물의 눈가에 반응선이 생긴다. 함께 출제되는 look은 이미 있던 공을 향해 고개와 몸을 돌리는 별도 장면이라 눈에 들어오는 사건과 구별된다. know의 질문과 답 관계도 없다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위에서 눈을 감고 엎드린 동물이 아래에서 자세를 유지한 채 눈을 뜬다. 앞에 없던 빨간 사과가 나타나고 동물의 눈가에 반응선이 생긴다. 함께 출제되는 look은 이미 있던 공을 향해 고개와 몸을 돌리는 별도 장면이라 눈에 들어오는 사건과 구별된다. know의 질문과 답 관계도 없다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "수영 참조의 파란 동물과 둥근 앞발을 쓰고 눈의 상태만 크게 바꾸었다. 진한 빨강 사과와 녹색 잎이 푸른 주체와 분리된다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "몸통과 앞발은 두 그림에서 같은 자세를 지킨다. 사과가 별도 받침 그림자 위에 있고 수염 끝과 열매가 떨어져 있어 돌려보거나 사과를 잡는 동작으로 오해하기 어렵다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 양 바탕에서 감긴 눈이 열린 눈으로 바뀌고 빈 오른쪽에 사과가 나타난다. 같은 평가의 look에 쓰인 시선 점선이 없고 위치 변화 없이 알아차리는 표정이 보인다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "바닥의 파란 타원은 동물과 사과에 붙어 있다. 크림색과 짙은 남색에서 타원 아래에 흐릿한 구름이나 떼어진 윤곽이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "무지 동물과 사과를 사용했다. 반응선과 장면 전환 화살표 외에는 글씨·숫자·상표·수식·사람 얼굴·알려진 캐릭터의 고유 표지가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        47,
+        58,
+        40
+      ]
+    },
+    {
+      "word": "free",
+      "meaning": "자유로운",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/free.png",
+      "source_png_sha256": "fed8a492b7ee9343f38e735722dadfa3b7e45c796caada606def5ef3874506f7",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/free.webp",
+      "input_sha256": "065a20671e966b014874431cc9974032f7a9aaf30e7eba03433df193e22b04d9",
+      "runtime_sha256": "065a20671e966b014874431cc9974032f7a9aaf30e7eba03433df193e22b04d9",
+      "verdict": "PASS",
+      "reason": "금색 새장의 문이 바깥으로 열려 있고 새장 안은 비었다. 새가 펼친 날개로 밖을 향해 날아가고 붉은 화살표가 열린 문에서 새로 이어진다. 구속에서 벗어나는 의미가 나타나며 공짜·빈 시간 해석과 평가의 beef·beach를 가를 수 있다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "금색 새장의 문이 바깥으로 열려 있고 새장 안은 비었다. 새가 펼친 날개로 밖을 향해 날아가고 붉은 화살표가 열린 문에서 새로 이어진다. 구속에서 벗어나는 의미가 나타나며 공짜·빈 시간 해석과 평가의 beef·beach를 가를 수 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "노란 새장과 하늘색 새를 큰 면으로 나눴다. 밝은 배와 날개 안쪽 깃털이 참조 동물처럼 정돈된 색 차이로 보인다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "여닫이 부분이 두 경첩에서 새장 문과 연결된다. 날개가 몸통과 이어지며 꼬리와 부리, 발끝이 분리된다. 새가 철창 밖에 있다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px에서 빈 새장 안과 열린 문, 바깥의 날개가 각각 보인다. 화살표 끝이 꼬리와 붙지 않고 탈출 방향을 가리킨다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "WebP의 철창 사이와 고리 안쪽으로 크림색·남색 바탕이 정상적으로 비친다. 문 안에 붉은 잔여 막이나 잘린 살이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 새와 문이 열린 새장이다. 가격·통화·수학 기호·로고·사람 얼굴 또는 기존 캐릭터 고유 요소가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        49,
+        55,
+        46,
+        46
+      ]
+    },
+    {
+      "word": "look",
+      "meaning": "보다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/look.png",
+      "source_png_sha256": "aef77db2e016916441bbcda8fe7d1eed7c3c2bbf84a5d342312a20aeed11f9cb",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/look.webp",
+      "input_sha256": "93da99b5f7da19c1d4dbe41b3b70e3182be91927750ad40499445939fb9ad0e4",
+      "runtime_sha256": "93da99b5f7da19c1d4dbe41b3b70e3182be91927750ad40499445939fb9ad0e4",
+      "verdict": "PASS",
+      "reason": "처음부터 오른쪽에 있던 공을 향해 강아지가 상체와 고개를 앞으로 기울이고 눈높이를 낮춘다. 눈에서 공으로 향한 점선이 주시 대상을 짚는다. 같은 평가의 see는 물건이 새로 나타나는 상태이고 이 그림은 의도적으로 몸과 눈을 돌리는 과정이 보인다. cook·good와도 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "처음부터 오른쪽에 있던 공을 향해 강아지가 상체와 고개를 앞으로 기울이고 눈높이를 낮춘다. 눈에서 공으로 향한 점선이 주시 대상을 짚는다. 같은 평가의 see는 물건이 새로 나타나는 상태이고 이 그림은 의도적으로 몸과 눈을 돌리는 과정이 보인다. cook·good와도 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "강아지의 큰 갈색 귀와 크림색 바탕을 양 장면에서 반복한다. 빨강·노랑·파랑 공은 색 경계를 간단히 나누고 잔디는 얕은 타원으로 눌렀다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "앞발을 지면에 두고 등과 목이 공 쪽으로 더 기울어진다. 아래 시선 표시가 코 앞에서 시작해 공의 왼쪽 위를 향하고 두 물체 사이에 빈틈이 남는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 배경 140·145px에서 이미 있는 공과 아래로 기울인 얼굴, 눈에서 공으로 향한 노란 점선이 보인다. see와 동시 제시 시 사과가 새로 나타나는 그림과 구별된다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "파란 진행 화살표와 노란 시선선의 흰 윤곽이 각 도형에 붙어 있다. 512px 합성에서 잔디 아래쪽이나 공 둘레에 별도의 빛샘이 없다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 강아지와 줄무늬 공이다. 시선 방향과 장면 순서에 필요한 도형 이외에는 문자, 숫자, 사람 얼굴, 연산 기호, 상표가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        49,
+        69,
+        47,
+        40
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/history.png",
+      "sha256": "52f3169d0ea9578e233faca5845dfd66652dc66c700c7e7f4eba7628c72dc755"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/history.webp",
+      "sha256": "8cef16327dc2fa8a873b271d9eddcf00e76343e192809e48206837fe9204ef6d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/old.png",
+      "sha256": "ec66da4594cfabae2fae70c43ad6a9186e977c4b91696c024fc8bdfb682236f5"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/old.webp",
+      "sha256": "a822ae472db1c835ce5156816371ed5d4b85898388fdf772c362be567c8207f2"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hold.png",
+      "sha256": "533d1ebbfc00d552cc86fa284d93ceb28b466425a881bd7ebc5539d509a41806"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/hold.webp",
+      "sha256": "e128d323035e8ffb174e937617c7b0f327e5046a6d45eedb54b00249fd83d5d9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/see.png",
+      "sha256": "4aa6e3446fd0cbd43e7a3bedb17aff1eaed13e9a80c08c88e86d18348005977d"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/see.webp",
+      "sha256": "e40eee2cd589429d8685193f3a69e84c856d1a93fd3b08b03d8d5aec247ce26a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/free.png",
+      "sha256": "fed8a492b7ee9343f38e735722dadfa3b7e45c796caada606def5ef3874506f7"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/free.webp",
+      "sha256": "065a20671e966b014874431cc9974032f7a9aaf30e7eba03433df193e22b04d9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/look.png",
+      "sha256": "aef77db2e016916441bbcda8fe7d1eed7c3c2bbf84a5d342312a20aeed11f9cb"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/look.webp",
+      "sha256": "93da99b5f7da19c1d4dbe41b3b70e3182be91927750ad40499445939fb9ad0e4"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    }
+  ]
+}

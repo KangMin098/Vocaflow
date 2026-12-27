@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-island-review-p5.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "small rounded stubby paw like the reference Pip, only three short rounded nubs, NOT five separate fingers; keep the arm held out sideways and the hand large in the center",
+    "note": "팔을 옆으로 뻗은 핍(초록 비니·노란 민소매·나침반)이 잘 보이고 왼쪽 아가미 세 가닥이지만, 손이 엄지 포함 다섯 손가락으로 갈라진 사람 손 모양이라 기준 핍의 뭉툭한 손과 다르다.",
+    "gills": "3/겹쳐 셀 수 없음(오른쪽 안 보임)",
+    "shoes": null,
+    "foot": null,
+    "hand": "fingers",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-26"
+  }
+}

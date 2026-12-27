@@ -1,0 +1,87 @@
+{
+  "input_sha256": "963b20d20a833824ad4df81d61b329baad315f6584fb4aca01bfb730ffc2d7d4",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "HOLD",
+  "checks": {
+    "r57_wordbook_display": {
+      "verdict": "PASS",
+      "findings": "양 폭의 ice·arrive·decide·cheese 그림은 책 영역에서 잘리지 않고 구별된다."
+    },
+    "r57_wordbook_material_and_r41": {
+      "verdict": "HOLD",
+      "findings": "ice 쪽의 왼쪽 갈색 동물과 cheese 쪽의 오른쪽 파란 동물은 평면 그림인데 새 얼음·치즈는 깊은 입체 펠트여서 같은 쪽의 재질 차이가 뚜렷하다. arrive·decide가 함께 있는 쪽은 상대적으로 일관된다."
+    },
+    "r56_chant_sentence": {
+      "verdict": "PASS",
+      "findings": "두 폭에서 쪽지·전화기와 토마토 선택지가 주요 가림 없이 보이고 재시도 흐림·완료 체크가 구별된다. 이 화면들에서 그림의 펠트 재질은 대체로 일관된다."
+    },
+    "sha_binding": {
+      "verdict": "PASS",
+      "mismatches": []
+    }
+  },
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/pair-r57/1024-ice-2-6.jpg",
+      "sha256": "338821848db3c8bbb8e2941667c043f142d080e2a79f356d3ca3c6dbf0c26273"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1024-ice-2-1.jpg",
+      "sha256": "c854c98c9001bf7e529e5a9fcd1b0426cda4b698bf27cdd2c43581e8f41f5b55"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1024-cheese-10-1.jpg",
+      "sha256": "3c2e64aaaf75e1c4239e68803add9ba8d000ca5aa13448b371d9f73b11fb2ecb"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1180-ice-1-1.jpg",
+      "sha256": "e7316010faa051ab717d9d044931ec8e54840d8cd56f5aee3a20c509ed298075"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1180-ice-1-2.jpg",
+      "sha256": "4692f0be681af1e36abc57fd7e3cf493301ce85004a71329446e6b82d8938cf0"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1180-cheese-10-1.jpg",
+      "sha256": "7fd3ce99b7a91d2abf8129b5e25dab6728ba9d825447cce795533a6a3900d950"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r57/1024-phone-0-1.jpg",
+      "sha256": "0ba4a47bec4f7b6604e835f249ced38968bc7604ea613149ba04914a8abb8323"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r57/1180-phone-0-1.jpg",
+      "sha256": "fa84e01672aa77b346237b35f8589e4cb94b8b2ae2541bff9e0b5a9871aa585d"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "c8c25ef34df6d05e001560455778200fd8fa8a77a4486d774cc37f684ca8258b"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "b0607e625e754458fa91e4b104a746be5d50a63637204ff14a9963036bc46218"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "ffd4bf8f7ee23c8e686aae48f96288d4fda97fd486be936d412c2beb08d3261e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "63f15e4588c72b17a220bb2fd295a19d3ff5489a10211af722f7c09bbaff7442"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "19eb872164d138eb984d2437e93d4bd51c654edec65ee16797fe9a2ca1974105"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "7250db24e5948ae3e4deec6466618c4bed57750e6a2fa66e50e5a4250aa28e24"
+    }
+  ],
+  "limitations": [
+    "14개 현재 합성 정지 화면의 시각 검토이며 실제 앱 최종 수용이나 음성·터치·채점·전체 책 검증이 아니다.",
+    "입력에 명시된 overlay 소스는 제품 원본과 구분한다."
+  ]
+}

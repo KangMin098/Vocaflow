@@ -1,0 +1,17 @@
+{
+  "stage": {
+    "src": "/kids/papercut/quality-r41/stage.webp",
+    "w": 1536,
+    "h": 1024
+  },
+  "tile": {
+    "src": "/kids/papercut/quality-r41/tile.webp",
+    "w": 512,
+    "h": 512
+  },
+  "rail": {
+    "src": "/kids/papercut/quality-r41/rail.webp",
+    "w": 1568,
+    "h": 549
+  }
+}

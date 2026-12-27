@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-outside-review-p5": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "기준과 같은 핍이 찡그린 입과 눈물 한 방울로 슬퍼하며 원화와 같은 파란 빗방울 속에 서 있다. 우산·구름·다른 대상 없음, 아가미 3/3, 둥근 발·뭉툭한 손. p6 의 핍과 같은 모습.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

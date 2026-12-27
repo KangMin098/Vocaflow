@@ -1,0 +1,144 @@
+{
+  "word": "ring",
+  "ko": "반지",
+  "original": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/letter-island/words-04.webp",
+  "sheetSha256": "2d53f0bc403ac24357a5706d47688d75ba138d2f5f1540320e90ece86534f515",
+  "frame": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "cellSha256": "33820818acbceb3628af9cba824b254ebf4420e1a6caecd971d0afa221f84384",
+  "judge": "sol",
+  "verdict": "HOLD",
+  "standard": "R41",
+  "input_sha256": "401af1132bb7d3dce09e502f7ed7e431476ad4b36ac302ef0a902ab2ec5c9d51",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "reason": "보석을 고정하는 노란 받침과 하늘색 보석의 각 면, 타원형 금속 띠가 작은 크기부터 반지로 읽힌다. 안쪽이 전부 불투명한 흰 원으로 남아 어두운 바탕에서는 보석 아래가 흰 원판처럼 보인다. 입체적인 안쪽 금속 테가 묘사된 빈 공간과 이 흰 면이 맞지 않아 납품 알파 완성도를 보류한다.",
+  "checks": {
+    "input_and_material": "4×4 원본 시트 800×800의 네 번째 열, 둘째 행. 200px 셀의 안쪽 짙은 금색과 바깥쪽 밝은 면, 보석의 파란 삼각 면이 구별된다. 평면 낱말의 도형 연결·색과 크기별 의미는 통과한다.",
+    "restrictions": "목표 셀에 사람 얼굴, 문자, 숫자, 로고, 다른 칸 조각이 없다.",
+    "alpha": "밴드 안쪽 중앙 (100,121)은 RGBA(254,254,254,255)다. 셀 전체에서 RGB 각 성분 245 이상이고 알파 246 이상인 픽셀은 6,993개이다. 밝은 크림색과 진한 녹색 모두 48·110·200px에서 흰 내부 면을 확인했다.",
+    "usage": "실제 공장 두 활동 모두 from에 ring 반지와 같은 B 셀이 있고 s를 골라 sing으로 바꾸는 구조다. PickFrames.tsx WordChangeActivity는 처음 from.word와 목표 그림 target을 함께 표시한다. 이 두 수업에서 반지 원본 표시가 관찰됐다고 간주하지 않았다."
+  },
+  "meaning_verdict": "PASS",
+  "material_verdict": "PASS",
+  "alpha_verdict": "HOLD",
+  "crop": {
+    "left": 600,
+    "top": 200,
+    "width": 200,
+    "height": 200
+  },
+  "verified_margins": [
+    21,
+    10,
+    21,
+    10
+  ],
+  "verified_sizes": [
+    48,
+    110,
+    200
+  ],
+  "verified_lessons": [
+    {
+      "id": "i3-l11-u4-day-3-activity-1",
+      "from": {
+        "word": "ring",
+        "ko": "반지",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/letter-island/words/ring.wav",
+        "picture": {
+          "src": "/kids/media/letter-island/words-04.webp",
+          "x": 3,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "target": {
+        "word": "sing",
+        "ko": "노래하다",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/phonics-island/words/sing.wav",
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "choices": [
+        "k",
+        "s"
+      ]
+    },
+    {
+      "id": "i3-l11-u6-day-4-activity-2",
+      "from": {
+        "word": "ring",
+        "ko": "반지",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/letter-island/words/ring.wav",
+        "picture": {
+          "src": "/kids/media/letter-island/words-04.webp",
+          "x": 3,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "target": {
+        "word": "sing",
+        "ko": "노래하다",
+        "kind": "shape",
+        "value": "box",
+        "audio": "/kids/media/phonics-island/words/sing.wav",
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        }
+      },
+      "choices": [
+        "k",
+        "s"
+      ]
+    }
+  ],
+  "factory": {
+    "path": "output/course-r43/current-factory.json",
+    "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+  },
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "renderer": {
+    "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+    "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+  },
+  "scope": "기존 원본 B 셀의 독립 검토. 실제 수업 캡처 및 책 전체 미검증."
+}

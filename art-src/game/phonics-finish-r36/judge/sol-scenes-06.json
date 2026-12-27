@@ -1,0 +1,288 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "881729590b5ef52c876a641a1309de6004e3b4b32a1b831c3645d86f9c1b3ac5",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "R36 scenes-06의 다섯 장면을 승인 정의와 학습·평가 보기, 여섯 축 품질 기준으로 독립 판정했다. 원화와 표시 파일의 현재 해시에 한정하며 앱·전체 책 수용은 범위에서 제외했다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "1254px PNG 5장과 512px WebP 5장을 직접 열고 모든 후보를 140px와 145px로 줄여 크림색과 남색 바탕에 각각 대조했다. WebP 512px도 양 배경에서 다시 확인하고 초콜릿과 수영 참조를 열었다. 낱말별 정의·대조·최소 장면·원래 좌표·실사용 내역·보기 그룹을 승인 설계와 대조했다.",
+  "delivery_check": "입력 및 근거 설계, 원본·표시본 10개와 참조 2개의 SHA-256이 모두 일치한다. PNG 끝 행이나 열의 알파 최댓값은 2/255 이하다. 배경 합성에서 피사체 잘림이나 잔여 얼룩은 보이지 않는다. 다섯 원본을 메모리에서 각각 432×432로 축소해 사방 40px 투명 여백을 더한 무손실 WebP의 파일 바이트와 디코딩 RGBA가 후보와 일치한다. transparent_margin_ltrb_px는 512px WebP의 알파 1 이상인 영역 바깥 여백을 좌·상·우·하 순서로 적었다. 향후 납품 시 같은 해시로 결속해야 한다.",
+  "items": [
+    {
+      "word": "finish",
+      "meaning": "끝내다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/finish.png",
+      "source_png_sha256": "fb0575a650f5e7612037d8805ae296022f2502614513fed2f9caf958c991c9a9",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/finish.webp",
+      "input_sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab",
+      "runtime_sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab",
+      "verdict": "PASS",
+      "reason": "곰이 오른쪽 위 빈칸에 들어갈 노란 조각을 들고 있다가 다음 장면에서 네 칸을 모두 채운다. 완성된 판에만 노란 테두리가 있다. 같은 평가의 marathon과 구분되며 push·wash의 동작과도 다르다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "곰이 오른쪽 위 빈칸에 들어갈 노란 조각을 들고 있다가 다음 장면에서 네 칸을 모두 채운다. 완성된 판에만 노란 테두리가 있다. 같은 평가의 marathon과 구분되며 push·wash의 동작과도 다르다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "갈색 곰의 둥근 귀와 크림색 입가, 크게 나눈 네 조각이 참조 카드의 단순한 색면과 맞는다. 같은 곰과 같은 판을 일관된 색으로 묘사했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "들고 있는 조각의 왼쪽 돌기와 아래 홈이 각각 분홍색 조각과 녹색 조각에 맞는다. 오른쪽의 조각 경계와 두 앞발이 분리된다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 양 배경에서 들어 올린 조각 아래 흰 빈칸이 오른쪽의 노랑으로 바뀌는 것을 볼 수 있다. 가운데 화살표가 퍼즐을 가리지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "완성된 판의 노란 테두리가 모서리까지 일정하게 이어진다. 512px 양 배경에서 화살표 근처와 판 아래의 투명 영역에 색 띠가 남지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 곰과 무늬 없는 퍼즐, 진행 화살표와 강조선으로 구성했다. 사람 얼굴, 글자, 숫자, 수식, 로고, 특정 상업 캐릭터의 표지가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        60,
+        80,
+        47,
+        54
+      ]
+    },
+    {
+      "word": "fresh",
+      "meaning": "신선한",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.png",
+      "source_png_sha256": "7136aff95b73892a7afe34aa749c558df2bac71bdc8dbd6fa02850914c784c30",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.webp",
+      "input_sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94",
+      "runtime_sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94",
+      "verdict": "PASS",
+      "reason": "같은 접시에 담긴 같은 채소를 나란히 놓았다. 왼쪽은 잎이 푸르고 팽팽하게 서며 오른쪽은 누렇게 처진다. 왼쪽만 테두리로 가리켜 식품의 신선도를 나타낸다. short·shy와 ship·show 양쪽 평가에서 구분된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 접시에 담긴 같은 채소를 나란히 놓았다. 왼쪽은 잎이 푸르고 팽팽하게 서며 오른쪽은 누렇게 처진다. 왼쪽만 테두리로 가리켜 식품의 신선도를 나타낸다. short·shy와 ship·show 양쪽 평가에서 구분된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "잎맥은 연두색 면으로 묶고 잎의 안팎을 명암 두 단계로 나눴다. 좌우에 같은 청색 접시와 짙은 녹색 윤곽을 써 참조의 간결한 소품 묘사를 유지한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "왼쪽 잎은 밑동에서 갈라져 위로 뻗고 오른쪽 잎 끝은 아래로 접힌다. 양쪽 접시의 타원과 밑동이 안정적으로 맞닿고 접시끼리 겹치지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "양 배경 140·145px에서 왼쪽의 넓게 펼쳐진 실루엣과 오른쪽의 처진 잎이 바로 대비된다. 노란 테두리가 두 접시 중 하나만 감싼다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "남색 위에서도 왼쪽 강조선 세 개 사이와 접시 아래에 뿌연 띠가 보이지 않는다. 오른쪽도 접시 전체와 축 처진 잎 끝이 표시 영역에 들어온다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "채소와 무지 접시를 사용했다. 가격·상표·문자·숫자·얼굴이 없고 노란 표시가 신선한 쪽에만 모인다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        93,
+        40,
+        46
+      ]
+    },
+    {
+      "word": "push",
+      "meaning": "밀다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/push.png",
+      "source_png_sha256": "7cdb0005bedf96aedace9a9f10367802e0932867cdd4bcf3f903710f7d569425",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/push.webp",
+      "input_sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4",
+      "runtime_sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4",
+      "verdict": "PASS",
+      "reason": "위에서 상자와 떨어져 있던 동물이 아래에서 뒷발을 뒤로 뻗고 두 앞발을 상자 왼쪽 면에 댄다. 몸을 앞으로 기울여 상자를 자기 몸에서 멀어지게 미는 방향이 분명하다. wash·finish 및 ship·grandfather와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "위에서 상자와 떨어져 있던 동물이 아래에서 뒷발을 뒤로 뻗고 두 앞발을 상자 왼쪽 면에 댄다. 몸을 앞으로 기울여 상자를 자기 몸에서 멀어지게 미는 방향이 분명하다. wash·finish 및 ship·grandfather와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "참조 수영 동물의 파란 몸과 밝은 입가를 잇고 갈색 상자에 면별로 얕은 명암을 줬다. 위아래의 노란 포장 띠와 푸른 바닥 그림자가 대응한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "아래 동물의 몸에서 앞발로 이어지는 선과 상자의 수직 면이 맞닿는다. 뒷발은 바닥에 닿고 상자의 테이프가 윗면에서 앞면으로 이어진다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px의 크림색과 남색 위에서 동물이 서 있다가 몸을 뻗는 차이와 발의 접촉이 보인다. 가운데 화살표는 위아래 순서를, 상자 곁의 두 줄은 움직임을 보조한다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "공개 후보의 바닥 타원 아래와 파란 운동선 사이에 배경색이 깨끗하게 보인다. 선을 감싼 흰 가는 선은 양쪽에서 두께가 일정하고 그림자와 분리된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 동물과 글자가 없는 포장 상자다. 박스 테이프에 상표나 배송 문자가 없고 사람 얼굴·숫자·수학 기호도 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        56,
+        47,
+        40
+      ]
+    },
+    {
+      "word": "show",
+      "meaning": "보여 주다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/show.png",
+      "source_png_sha256": "dfe5e1a111a8e7822eab9c413c4c80552837f1e14181b9197b03c857bd4f9741",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/show.webp",
+      "input_sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b",
+      "runtime_sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b",
+      "verdict": "PASS",
+      "reason": "강아지가 몸 가까이 기울여 들던 풍경화를 토끼 쪽으로 내밀어 펼친다. 그림 면이 두 동물 사이에서 보이고 토끼는 그림을 향해 앞발을 모으며 웃는다. 제시자와 보는 상대가 있어 혼자 보는 행동, 평가의 wash·shop·ship·fresh와 구분된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "강아지가 몸 가까이 기울여 들던 풍경화를 토끼 쪽으로 내밀어 펼친다. 그림 면이 두 동물 사이에서 보이고 토끼는 그림을 향해 앞발을 모으며 웃는다. 제시자와 보는 상대가 있어 혼자 보는 행동, 평가의 wash·shop·ship·fresh와 구분된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "주황 강아지와 연분홍 토끼에 각 몸색보다 짙은 둥근 선을 둘렀다. 그림 안의 해와 언덕도 몇 개의 큰 평면색으로 정리했다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "왼쪽 앞발은 그림 앞면 가장자리를 잡고 반대 발은 오른쪽 변을 받친다. 아래에서 강아지가 팔을 뻗어 그림이 토끼 가까이에 오며 두 동물과 그림 경계가 이어진다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 두 바탕에서 강아지 앞의 기울어진 작은 카드가 두 동물 사이로 나오는 변화와 토끼의 반응이 보인다. 상하 순서 화살표는 카드에 닿지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "토끼 귀 위와 두 장면 사이에 독립된 붉은 얼룩이 보이지 않는다. 아래 토끼 옆 반응 표시의 흰 윤곽은 선을 따라 이어지고 주변 투명 공간은 유지된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "동물 둘과 글자가 없는 풍경화에 한정된다. 해·구름·언덕에 상표·글자·숫자가 없고 인물이나 기존 캐릭터 특징이 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        52,
+        47,
+        57,
+        45
+      ]
+    },
+    {
+      "word": "shy",
+      "meaning": "수줍은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/shy.png",
+      "source_png_sha256": "7253eb2cbc7cbd169aeadf61871dbb0b2ef7698e834973ab23e0736b1dfaf995",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/shy.webp",
+      "input_sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d",
+      "runtime_sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d",
+      "verdict": "PASS",
+      "reason": "여우가 웃으며 다가왔을 때 토끼는 볼을 붉힌 채 덤불 뒤에서 앞발과 머리만 내민다. 이어 같은 토끼가 얼굴을 붉힌 채 나와 여우에게 웃으며 손을 든다. 조심스러운 인사로 수줍음을 보여 주며 short·fresh와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "여우가 웃으며 다가왔을 때 토끼는 볼을 붉힌 채 덤불 뒤에서 앞발과 머리만 내민다. 이어 같은 토끼가 얼굴을 붉힌 채 나와 여우에게 웃으며 손을 든다. 조심스러운 인사로 수줍음을 보여 주며 short·fresh와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "토끼와 여우의 크림색 입가, 둥근 갈색 선과 초록 덤불을 두 장면에 유지했다. 따뜻한 주황과 갈색은 참조 카드의 밝은 동물 표정과 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "위쪽 토끼 두 발은 덤불 가장자리를 짚고 아래에서는 한 발이 어깨에서 인사 방향으로 이어진다. 몸 뒤의 꼬리, 여우 귀와 꼬리 끝이 따로 읽힌다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px에서 숨은 몸과 손을 든 모습의 대조가 보인다. 작은 볼 무늬와 함께 상대의 웃는 모습이 유지되어 토끼의 표정 전환을 따라갈 수 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "아래 두 동물 뒤의 흰 면과 노란 선이 한 장면을 감싸는 연속된 강조 영역이다. 512px 남색 위에서 화살표 주위와 덤불 아래에 흩어진 노랑·분홍 안개나 외부 잘림이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 토끼와 여우의 인사만 나온다. 홍조와 반응선은 표정에 연결되고 사람 얼굴·문자·숫자·연산 기호·상표가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        62,
+        40,
+        40
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/finish.png",
+      "sha256": "fb0575a650f5e7612037d8805ae296022f2502614513fed2f9caf958c991c9a9"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/finish.webp",
+      "sha256": "2c23f9a1edafa14e24f3ee7ac2470dceb06dd29ddd7365117ee63821ad2469ab"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.png",
+      "sha256": "7136aff95b73892a7afe34aa749c558df2bac71bdc8dbd6fa02850914c784c30"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fresh.webp",
+      "sha256": "8621a18ac3ac4085f867a3e43a13579df3353e96fc5a656d899a537e1e4c2f94"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/push.png",
+      "sha256": "7cdb0005bedf96aedace9a9f10367802e0932867cdd4bcf3f903710f7d569425"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/push.webp",
+      "sha256": "50a2346c8863667e4ef5f4995f866fdb300fa48af41db39a34d652ed601efda4"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/show.png",
+      "sha256": "dfe5e1a111a8e7822eab9c413c4c80552837f1e14181b9197b03c857bd4f9741"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/show.webp",
+      "sha256": "eef669fb3111117ce08874af5acbb3f58d1741cb941d5bbb0a3c2de8e4fc498b"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/shy.png",
+      "sha256": "7253eb2cbc7cbd169aeadf61871dbb0b2ef7698e834973ab23e0736b1dfaf995"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/shy.webp",
+      "sha256": "8021e73cc5c92376e745bf0fd0b8f217686a942cb5c9bdf3b6a0d57c64a6c44d"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    }
+  ]
+}

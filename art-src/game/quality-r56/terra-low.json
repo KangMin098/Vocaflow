@@ -1,0 +1,14 @@
+{
+  "input_sha256": "e6551837052f9fec994fb101d6fdc758464e38a6d464ccb44385056e7c27d4fb",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "source_png": "art-src/game/quality-r56/low.png",
+  "source_png_sha256": "056af0b4bf07b188766729a0798dbef15cbfc982a2144cfe8acdbf6546ad667e",
+  "input_webp": "apps/web/public/kids/media/phonics-island/reviewed-r56/low-r2.webp",
+  "input_sha256_webp": "c9193c7c3e9c36c4017ab992c6d402e4d13a96af6ecb6ab2bb8f0a109de93b40",
+  "verdict": "PASS",
+  "reason": "동물이 낮은 가운데 상자 뚜껑에 손을 얹고 강조 표시도 같은 곳에 있다. 오른쪽 높은 상자와 같은 바닥에서 높이가 비교되며, 펠트 재질과 윤곽이 읽힌다. 사람 얼굴·실제 글자·숫자는 보이지 않는다.",
+  "sha_mismatches": [],
+  "scope": "원화와 최종 WebP 판정. 실제 앱 표시·터치는 별도."
+}

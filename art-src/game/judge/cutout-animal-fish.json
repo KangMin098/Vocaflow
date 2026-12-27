@@ -1,0 +1,43 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:53:15.855Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/fish/rig.json": "bb6f2e3c164ae1d78a64b25058120e615cbee6f0d5df22fbe6ec15cd02667c98",
+      "cutout/animals/fish/body.png": "b9e9be008f7b798bee4413fcd082271a0d01f1635490443072f81f27e459c749",
+      "cutout/animals/fish/tail.png": "e9cddc118147d728024dda77c61cadadd1749731f1166884b99858b157084423",
+      "cutout/animals/fish/fin-back.png": "86d6697dbb31e73b500b265da304367036a441761c43104a5a8f04d535b9ef95",
+      "cutout/animals/fish/fin-side.png": "6eda860b2a5f5fc779541275420503aac494221792c1a9a640c3f1da3182428a",
+      "cutout/animals/fish/fin-belly.png": "cd7e2c8d80ae339c2a435bccf5aabb564ab55026fda4b92ef7d4dc62e39ea34e"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "연보라 몸·크림색 배·비늘 겹·진보라 지느러미와 부채꼴 꼬리로 낱말 그림과 같은 물고기로 읽힌다. 조각 5개가 각각 온전하고 이음 원이 몸과 틈 없이 겹치며, 2배 확대에서 청록 번짐·흰 테·잘림이 보이지 않는다.",
+  "seen": [
+    "완성 그림: 왼쪽을 보는 연보라 물고기, 갈색 눈·분홍 볼·웃는 입, 크림색 배, 등지느러미는 몸 뒤, 옆지느러미 이음 원이 몸 위에 보이고 배지느러미가 몸 아래로 나옴, 꼬리 이음 원이 몸 끝과 겹침",
+    "조각 그림: 몸·꼬리(이음 원+잎 4장)·등지느러미·옆지느러미·배지느러미 5개가 따로 떨어진 온전한 조각, 움직이는 4조각 모두 붙는 쪽에 둥근 이음 원",
+    "낱말 그림: 같은 색·비늘 무늬·얼굴의 펠트 물고기, 부채꼴 꼬리",
+    "재료 기준: 펠트·종이 공예 질감의 소품 5개(새·크레용·소라·확성기·책)",
+    "확대(등·꼬리·배·코): 가장자리 매끈, 청록 점·흰 테·잘림 없음, 크림색은 배 고유색"
+  ]
+}
