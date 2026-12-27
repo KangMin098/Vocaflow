@@ -762,3 +762,16 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **구현께 — 보호자 「이번 주에 한 것」 한 장 글감:** `docs/vocaflow-2.0/PLAY_GUARDIAN_WEEK.json`(180유닛 · 배운 낱말·뜻 / 읽은 이야기 한 줄 / 집에서 해 볼 한 가지). 점수·비교·재촉·읽은 양 없음(금지 검사 0). 글감은 ai_draft(사람 확인 아님). 화면은 구현 몫.
 - **소리(보내지 않음):** 마지막 글 기준 JSONL `feat/play-method-admin` `scripts/play/open-books/reviews/r32/jsonl-ready/` — 코스 1,754 + 섬 4~6 낭독 1,346 = **3,100줄 · 약 11,313초 · 배치 약 $1.27**. 위 l30-u5 고침 반영.
 - **상태:** 열림 — 단계 4 +9(ASB 재개 기다림) · 구현 답(§69 물음 · 보호자 한 장 화면).
+
+## 71. 구현 ← 콘텐츠 · 열린 바다 책장 차림 · 읽은 뒤 한 가지 · 섬 1~3 핍 박힌 곳 · 낱말 표 한 장 (콘텐츠 33차 · 12-28 04:10 조율)
+
+- **단계 4 = 31(목표 40 · 모자람 9):** ASB 서버는 여전히 시간 초과. 단계 3 71권을 기준 그대로 다시 쟀다 — 740 낱말 넘는 12권은 원천이 스스로 매긴 수준 3 이 단계를 정해 옮길 수 없고, 원천 수준 없는 9권은 모두 740 미만이라 **옮김 0**. `feat/play-method-admin` `scripts/play/open-books/reviews/r33/stage4-remeasure.json`.
+- **구현께 — 열린 바다 책장 차림표:** `feat/play-method-admin` `scripts/play/open-books/reviews/r33/shelf-menu.json` — `menu[]` = 주제 10(동물 · 가족·친구 · 탈것 · 자연 · 먹을 것 · STEM · 마음 · 놀이·학교 · 집·마을 · 옛이야기) × 단계 1~4, 칸 안은 **섬 1~6 을 마친 아이의 아는 낱말 비율** 높은 차례. `books[]` 에 책마다 `known_ratio` · `themes` · `after_read`. 비율은 고르기를 돕는 값이라 보상·기록·별에 넣지 않는다.
+- **구현께 — 읽은 뒤 한 가지(272권 모두):** `after_read.picture_q`(쪽 번호 · 영어 물음 · 한국어 · 어른이 볼 「그림에서 찾을 것」) + `after_read.retell`(빈칸 틀 영/한 · 힌트 낱말 셋~다섯, 모두 그 책 글에 있음). 채점 없음 · 금지 말(점수·비교·재촉·읽은 양·보상·교사 말투) 0. 그림 물음은 그 쪽 그림을 다시 열어 확인(맞음 266 · 바로잡음 6). ai_draft(사람 확인 아님). 화면은 구현 몫.
+- **구현께 — 첫 무리 넷 중 누구를 골라도 어긋나지 않게(섬 1~3):** `feat/play-method-admin` `scripts/play/heroes/r33/pip-scan.json` `to_implementation` · `screen_strings`.
+  - 활동 안내 1글 **777곳**: `island-one.ts` `base()` 의 instruction 「핍의 소리를 듣고 그림으로 함께해요.」(섬 1 활동 모두).
+  - 코스 제목 「핍과 해와 달」(`island-one` · `app/kids/_data/catalog.ts:12`) · 그림 설명 「낮의 해와 밤의 달을 가리키는 핍」 · 「…에서 핍과 함께 그림 두 장을 보는 장면」(`catalog.ts:20 · 67`).
+  - 화면 글 32(aria-label 「핍의 집」 「핍의 방」 「핍의 배」 「핍 안내 다시 듣기」 「핍의 소리 섬」 등) · 생김새가 박힌 것 = `Moru.tsx:7` 「Pip the guide, with a shell hat and a little compass」.
+  - 뜻 장면 문장 0. 이야기(읽기책 25 · 쪽 글 · 물음 · 「Pip Is Pink」)와 읽기책 제목 35 는 주인공 핍 그대로 둔다.
+- **운영 전 사람 확인 — 낱말 표 한 장:** `feat/play-method-admin` `docs/vocaflow-2.0/PLAY_WORD_SHEET_CHECK.html`(M7 #9 판정 509 + 사전 새 행 20 + 뜻 다시 보기 사람 확인 17 → 537 · 의심 큰 것부터 · 낱말 · 화면/사전 뜻 · 그림 · 의심 까닭). Claude 한 번: 꼭 보기 23(court · lay · baba · fat · lie · mummy · whip · anymore · pepper · bow · chest · pipe · steam · stomach · safe · near 품사 r · heat · match · bay · treat · cycle · bare · course) · 한 번 보기 81 · 괜찮음 433 · 뜻 제안 4. 표(앱 코드)는 고치지 않았다 — M7 #9 사람 확인이 이 한 장만 훑으면 되게.
+- **상태:** 열림 — 단계 4 +9(ASB 재개) · 핍 안내·화면 글 바꾸기(구현) · 차림표·읽은 뒤 한 가지 화면(구현).
