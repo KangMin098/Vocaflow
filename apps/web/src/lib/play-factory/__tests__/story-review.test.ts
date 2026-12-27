@@ -13,6 +13,8 @@ async function setup() {
   const storageRoot = await mkdtemp(path.join(tmpdir(), 'play-story-review-')); roots.push(storageRoot)
   const relative = path.join(locator.id, 'r2', locator.briefHash), directory = path.join(storageRoot, relative)
   await cp(path.resolve('content/play-story-assets', relative), directory, { recursive: true })
+  // 작업 폴더에 남은 실제 제작자 · 검수 기록(추적 안 됨)은 시험 사본에서 뺀다 — 저장소 고정 자료만 쓴다.
+  await rm(path.join(directory, 'producer.json'), { force: true }); await rm(path.join(directory, 'reviews'), { recursive: true, force: true })
   return { storageRoot, directory }
 }
 async function input(storageRoot: string): Promise<PlayStoryReviewInput> {
