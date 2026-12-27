@@ -81,3 +81,62 @@ test('skip and finish carry only listening time and prior exposure', () => {
         practiceOnly: s > 0,
       })
 })
+
+for (const [label, mutate] of Object.entries({
+  'absent movie': () => null,
+  'absent timeline': (m) => ({ ...m, timeline: undefined }),
+  'last page only': (m) => ({ ...m, timeline: m.timeline.slice(-1) }),
+  'changed clip': (m) => {
+    m.timeline[1].sha256 = '0'.repeat(64)
+    return m
+  },
+  'changed art': (m) => {
+    m.timeline[3].art = m.timeline[1].art
+    return m
+  },
+  id: (m) => {
+    m.timeline[0].id = 'p02s1'
+    return m
+  },
+  reordered: (m) => {
+    m.timeline.reverse()
+    return m
+  },
+  'missing slot': (m) => {
+    delete m.timeline[2]
+    return m
+  },
+  shifted: (m) => {
+    m.timeline[0].start += 0.02
+    return m
+  },
+  nonfinite: (m) => {
+    m.timeline[0].end = Infinity
+    return m
+  },
+  'fabricated matching edition': (m) => ({ ...m, revision: 99 }),
+})) {
+  test('board 25: ' + label, () => {
+    const bad = mutate(structuredClone(movie))
+    for (const reduced of [true, false])
+      assert.equal(offer(bad, base.t, { ...day, reduced }), 'book')
+    assert.equal(offer(bad, bad, day), 'book')
+    for (const destination of ['book', 'home']) {
+      assert.equal(leave(bad, NaN, destination).destination, destination)
+      assert.deepEqual(leave(bad, 2, destination, base.t), {
+        destination,
+        book_id: base.t.book_id,
+        listened: 0,
+        practiceOnly: true,
+      })
+    }
+  })
+}
+test('missing book or policy, stale book clip and malformed exit', () => {
+  assert.equal(offer(movie, null, day), 'book')
+  assert.equal(offer(movie, base.t, null), 'book')
+  const current = structuredClone(base.t)
+  current.sentences[1].clear.sha256 = '0'.repeat(64)
+  assert.equal(offer(movie, current, day), 'book')
+  assert.equal(leave(null, undefined, 'unknown').destination, 'book')
+})
