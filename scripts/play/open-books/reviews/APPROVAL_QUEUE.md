@@ -263,3 +263,4 @@
 - 계획 `solo-q-fix-r35.mts --in reviews/r35/solo-q-fix-4.json --out reviews/r35/solo-q-fix-plan.json` · **계획 sha `ccf96c416752928649249634523830e0706444a70b606f3533c95f99b9148703`** · 4/4 통과(관문 solo_read ok).
 - 쓰기: `play_book_bundles` 4행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 에 묶은 ai_review 하나)만 바꿈 · `savePlayBundle`(play_book_bundle_save · 앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
 - 복구: 백업 `reviews/r35/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
+- **적용 결과(12-28 08:3x)**: 4행 저장(written 4 · 계획 sha 같음) — revision The Box 5→6 · 나머지 셋 4→5 · draft · release dev 그대로. DB 확인: 네 권 모두 quote 가 정답 쪽 글(illustrations[n].alt) 안에 있음. 백업 `reviews/r35/solo-q-fix-backup.json`. 삭제 0.
