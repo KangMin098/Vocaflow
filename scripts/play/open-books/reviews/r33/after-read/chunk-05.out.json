@@ -1,0 +1,288 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-after-read-r33",
+  "at": "2026-12-27T20:10:51.441Z",
+  "kind": "ai_draft",
+  "items": [
+    {
+      "bookId": "38215e15-e68d-45e1-85d9-31036008d353",
+      "title": "Grandma's Glasses",
+      "pages_seen": 10,
+      "themes": ["family_friends", "home_town"],
+      "picture_q": { "page": 8, "en": "What color is the sweater?", "ko": "스웨터는 무슨 색이에요?", "look_for_ko": "할머니가 뜨개질하는 스웨터의 색(노란색)" },
+      "retell": { "frame_en": "Nani lost her ___. Richa looked for clues. At the end, they were under the ___.", "frame_ko": "할머니가 ___을 잃어버렸어요. 리차가 단서를 찾았어요. 끝에 그것은 ___ 밑에 있었어요.", "hint_words": ["glasses", "head", "laddoos", "wool", "phone"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "875e77cc-fb08-4d3f-9308-0f40387ded42",
+      "title": "Grandpa Farouk’s Garden",
+      "pages_seen": 12,
+      "themes": ["nature", "family_friends"],
+      "picture_q": { "page": 0, "en": "What color is the watering can?", "ko": "물뿌리개는 무슨 색이에요?", "look_for_ko": "정원 앞 물뿌리개의 색(보라색)" },
+      "retell": { "frame_en": "First, ___ were eating the plants. Then Amir found ___. At the end, the garden ___.", "frame_ko": "처음에 ___이 식물을 먹고 있었어요. 그다음 아미르가 ___을 찾았어요. 끝에 정원이 ___.", "hint_words": ["pests", "ladybirds", "jar", "garden", "grew"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "2be49e60-50ed-4d90-9fe6-7d493f3cca53",
+      "title": "Grandpa’s Gold",
+      "pages_seen": 12,
+      "themes": ["family_friends", "animals"],
+      "picture_q": { "page": 0, "en": "What color is Elephant's shirt?", "ko": "코끼리의 셔츠는 무슨 색이에요?", "look_for_ko": "동물 친구들 가운데 코끼리가 입은 셔츠의 색(주황색)" },
+      "retell": { "frame_en": "The animals talked about their ___. Monkey said his grandpa has ___. At the end, there was gold for ___.", "frame_ko": "동물들이 자기 ___ 이야기를 했어요. 원숭이는 할아버지에게 ___이 있다고 했어요. 끝에 ___을 위한 금이 있었어요.", "hint_words": ["grandpas", "tower", "whale", "gold", "everyone"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "72bbdcdb-057d-43eb-be71-b69f65db85ef",
+      "title": "Grandson Wants to Draw",
+      "pages_seen": 8,
+      "themes": ["family_friends", "school_play"],
+      "picture_q": { "page": 4, "en": "What color is Grandpa's cow?", "ko": "할아버지의 소는 무슨 색이에요?", "look_for_ko": "줄에 묶인 소의 색(주황색)" },
+      "retell": { "frame_en": "Ngee draws Grandpa's ___. Then he draws Grandpa's ___. At the end, Grandpa says, \"Don't draw ___!\"", "frame_ko": "응이는 할아버지의 ___을 그려요. 그다음 할아버지의 ___을 그려요. 끝에 할아버지가 \"___는 그리지 마!\" 해요.", "hint_words": ["hammer", "cow", "draws", "grandpa", "hall"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "bf1ba50b-74d0-4414-b999-72b39b6d0c9a",
+      "title": "Grumpy Cloud",
+      "pages_seen": 12,
+      "themes": ["feelings", "family_friends"],
+      "picture_q": { "page": 1, "en": "What color is the kite?", "ko": "연은 무슨 색이에요?", "look_for_ko": "파파가 들고 노는 연의 색(주황색)" },
+      "retell": { "frame_en": "First, Fafa woke up ___. Then Mama tried to ___ the cloud. At the end, Fafa found his ___.", "frame_ko": "처음에 파파는 ___ 기분으로 일어났어요. 그다음 엄마가 구름을 ___ 했어요. 끝에 파파는 ___을 찾았어요.", "hint_words": ["grumpy", "cloud", "tickle", "giggle", "smile"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "f2503af1-a271-4be8-a82a-4d1f7d89bf8b",
+      "title": "Hatchu! Ha-aaa-tchu!",
+      "pages_seen": 11,
+      "themes": ["folk_tale", "animals"],
+      "picture_q": { "page": 5, "en": "What color is the fish?", "ko": "물고기는 무슨 색이에요?", "look_for_ko": "물 밖으로 뛰어오른 물고기의 색(초록색)" },
+      "retell": { "frame_en": "Hatchuram ___ very loudly. The ___ and the crow jumped. At the end, everyone started ___.", "frame_ko": "핫추람은 아주 크게 ___. ___와 까마귀가 깜짝 놀랐어요. 끝에 모두가 ___ 시작했어요.", "hint_words": ["sneezed", "baby", "crow", "sun", "sneezing"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "e4caa924-c01e-4acf-8111-b989d546b359",
+      "title": "How I Feel",
+      "pages_seen": 12,
+      "themes": ["feelings", "family_friends"],
+      "picture_q": { "page": 7, "en": "What color is the big gift?", "ko": "큰 선물은 무슨 색이에요?", "look_for_ko": "아이 앞 커다란 선물 상자와 리본의 색(분홍 상자 · 빨간 리본)" },
+      "retell": { "frame_en": "Some things make me ___. When Nani is leaving, I ___. At the end, Mamma's ___ are lovely.", "frame_ko": "어떤 일은 나를 ___ 해요. 나니가 떠날 때 나는 ___. 끝에 엄마의 ___은 참 좋아요.", "hint_words": ["giggle", "gift", "cry", "hugs", "smile"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "0f22bcdf-f5b4-46c7-95de-9cf76d9ce52b",
+      "title": "I can do it!",
+      "pages_seen": 12,
+      "themes": ["feelings", "school_play"],
+      "picture_q": { "page": 0, "en": "What color is the watering can?", "ko": "물뿌리개는 무슨 색이에요?", "look_for_ko": "정원 꽃 옆에 있는 물뿌리개의 색(초록색)" },
+      "retell": { "frame_en": "Livhu goes out in her ___. At the shop she makes new ___. In the park she plays with the ___.", "frame_ko": "리브후는 ___를 타고 밖에 나가요. 가게에서 새 ___를 사귀어요. 공원에서 ___로 놀아요.", "hint_words": ["wheelchair", "shop", "friends", "park", "rope"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "f9bbd8bf-97f2-42f0-9364-5380da4e9a32",
+      "title": "I Can See Clearly",
+      "pages_seen": 8,
+      "themes": ["stem", "animals"],
+      "picture_q": { "page": 7, "en": "What color is the cat?", "ko": "고양이는 무슨 색이에요?", "look_for_ko": "호랑이가 아니라 고양이 — 고양이의 색(주황색)" },
+      "retell": { "frame_en": "First, I can see ___ walking. Then I can see ___ flying. At the end, it is not a tiger, it is my ___!", "frame_ko": "처음에 ___가 걷는 게 보여요. 그다음 ___가 나는 게 보여요. 끝에 호랑이가 아니라 내 ___예요!", "hint_words": ["grandma", "birds", "butterflies", "island", "cat"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "294f4ba2-305b-46ae-9965-7421250583a3",
+      "title": "I’m the Colour of Honey",
+      "pages_seen": 14,
+      "themes": ["family_friends", "feelings"],
+      "picture_q": { "page": 0, "en": "What color is the teapot?", "ko": "찻주전자는 무슨 색이에요?", "look_for_ko": "식탁 위 점무늬 찻주전자의 색(노란색)" },
+      "retell": { "frame_en": "People at the ___ asked questions. Amanda put a ___ on her head. At the end, Mummy and Daddy make her ___.", "frame_ko": "___에서 사람들이 질문을 했어요. 아만다는 머리에 ___을 둘렀어요. 끝에 엄마 아빠가 아만다를 ___ 하게 해요.", "hint_words": ["store", "park", "towel", "smile", "honey"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "e8d7609a-b683-4da4-a38e-a7ecea393683",
+      "title": "In My Garden",
+      "pages_seen": 9,
+      "themes": ["nature", "stem"],
+      "picture_q": { "page": 0, "en": "What color is the watering can?", "ko": "물뿌리개는 무슨 색이에요?", "look_for_ko": "아이가 든 물뿌리개의 색(빨간색)" },
+      "retell": { "frame_en": "First, I see ___. Then I see a flock of ___. At the end, grey ___ come, so I go indoors.", "frame_ko": "처음에 ___이 보여요. 그다음 ___ 떼가 보여요. 끝에 회색 ___이 와서 집 안으로 들어가요.", "hint_words": ["flowers", "caterpillars", "pebbles", "birds", "clouds"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "87dd160c-4b51-45f1-ba6c-ee1c8243eb51",
+      "title": "It's All the Cat's Fault!",
+      "pages_seen": 9,
+      "themes": ["school_play", "animals"],
+      "picture_q": { "page": 6, "en": "What color is the homework book?", "ko": "숙제 공책은 무슨 색이에요?", "look_for_ko": "개가 물고 있는 숙제 공책의 색(빨간색)" },
+      "retell": { "frame_en": "The ___ got stuck on the tree. Then the ___ ate the food. At the end, the ___ ate my homework.", "frame_ko": "___가 나무에 갇혔어요. 그다음 ___가 음식을 먹었어요. 끝에 ___가 내 숙제를 먹었어요.", "hint_words": ["cat", "ladder", "monkey", "dog", "homework"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "fa183e0e-a4bf-4e82-a229-e2ccbf45a396",
+      "title": "It’s my birthday!",
+      "pages_seen": 12,
+      "themes": ["family_friends", "food"],
+      "picture_q": { "page": 7, "en": "What color is the big number five?", "ko": "큰 숫자 5는 무슨 색이에요?", "look_for_ko": "작은 초들 옆 커다란 숫자 5의 색(초록색)" },
+      "retell": { "frame_en": "First, Zingisile eats birthday ___. Then friends give love ___. At the end, Mama cooks ___.", "frame_ko": "처음에 징기실레는 생일 ___를 먹어요. 그다음 친구들이 사랑의 ___를 줘요. 끝에 엄마가 ___을 요리해요.", "hint_words": ["porridge", "notes", "preschool", "chicken", "bread"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "dfd35186-5d63-41d1-bbd1-b9238ab621e2",
+      "title": "Just Like Me",
+      "pages_seen": 12,
+      "themes": ["family_friends", "school_play"],
+      "picture_q": { "page": 7, "en": "How many kittens can you see?", "ko": "새끼 고양이가 몇 마리 보여요?", "look_for_ko": "파티 모자를 쓴 새끼 고양이 수(두 마리)" },
+      "retell": { "frame_en": "Rahah wants to invite friends to her ___. Zerina wants to be a ___. Yongnam loves pink ___.", "frame_ko": "라하는 ___에 친구들을 부르고 싶어요. 제리나는 ___가 되고 싶어요. 용남은 분홍 ___을 좋아해요.", "hint_words": ["party", "ballerina", "choir", "kittens", "cupcakes"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "ecb532e8-ad6f-484b-813b-9787d318db7e",
+      "title": "Kaushik, the Kind Detective",
+      "pages_seen": 10,
+      "themes": ["feelings", "nature"],
+      "picture_q": { "page": 8, "en": "What color is the umbrella?", "ko": "우산은 무슨 색이에요?", "look_for_ko": "모자 위 작은 아이가 든 우산의 색(빨간색)" },
+      "retell": { "frame_en": "Kaushik had a torch and a ___. He saw a tiny girl under an ___. At the end, he wants to teach them to build a ___.", "frame_ko": "카우식은 손전등과 ___가 있었어요. 그는 ___ 아래 작은 아이를 봤어요. 끝에 그는 ___ 짓는 법을 가르쳐 주고 싶어요.", "hint_words": ["magnifying", "umbrella", "hat", "friend", "house"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "e4ca4ebc-2c6b-4788-96f4-070a0eabb4a1",
+      "title": "Keeper and His Nursery",
+      "pages_seen": 19,
+      "themes": ["animals", "home_town"],
+      "picture_q": { "page": 5, "en": "What color is the helicopter?", "ko": "헬리콥터는 무슨 색이에요?", "look_for_ko": "보육원에 내려앉는 헬리콥터의 색(빨간색)" },
+      "retell": { "frame_en": "Baby animals came to the ___. Keeper fed them with a ___. One day they can return to the ___.", "frame_ko": "아기 동물들이 ___에 왔어요. 키퍼는 ___로 먹였어요. 언젠가 그들은 ___로 돌아갈 수 있어요.", "hint_words": ["nursery", "helicopter", "bottle", "glasses", "wild"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "54a620df-93ad-4c2b-98cf-d27e5c389407",
+      "title": "Keeping Clean",
+      "pages_seen": 10,
+      "themes": ["stem", "home_town"],
+      "picture_q": { "page": 6, "en": "What color is the soap?", "ko": "비누는 무슨 색이에요?", "look_for_ko": "세면대 위 물비누 병의 색(노란색) · 수건 색도 함께"},
+      "retell": { "frame_en": "First, we clean our ___. Then we wear a face ___. At the end, we ___ our hands with soap.", "frame_ko": "처음에 우리 ___을 청소해요. 그다음 마스크를 ___. 끝에 비누로 손을 ___.", "hint_words": ["house", "mask", "spoon", "wash", "soap"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "a8171ef5-eb5c-4c73-9289-dc9e0178e83c",
+      "title": "Khalai talks to plants",
+      "pages_seen": 8,
+      "themes": ["nature", "school_play"],
+      "picture_q": { "page": 1, "en": "What color are the oranges?", "ko": "오렌지는 무슨 색이에요?", "look_for_ko": "나뭇가지에 달린 오렌지의 색(아직 초록색)" },
+      "retell": { "frame_en": "Khalai talks to the orange ___. On the way to school she talks to the ___. At the end, the oranges are still ___.", "frame_ko": "칼라이는 오렌지 ___에게 말해요. 학교 가는 길에 ___에게 말해요. 끝에 오렌지는 아직 ___이에요.", "hint_words": ["tree", "grass", "flowers", "hedge", "green"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "5dbc7ccc-673d-4329-907c-99f15dd0ad69",
+      "title": "My first pair of shoes",
+      "pages_seen": 12,
+      "themes": ["family_friends", "feelings"],
+      "picture_q": { "page": 5, "en": "What color are the boots?", "ko": "장화는 무슨 색이에요?", "look_for_ko": "신발 가게 선반에 놓인 장화의 색(빨간색)" },
+      "retell": { "frame_en": "Mother and I went to the ___. I got black ___. At the end, I was wearing them in ___!", "frame_ko": "엄마와 나는 ___에 갔어요. 나는 검은 ___를 샀어요. 끝에 나는 ___에서 그걸 신고 있었어요!", "hint_words": ["market", "shoes", "box", "bed", "basket"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "81d6bbec-84f2-4495-ae80-e98247108071",
+      "title": "Nema buys thread",
+      "pages_seen": 12,
+      "themes": ["home_town", "food"],
+      "picture_q": { "page": 2, "en": "What color are the papayas?", "ko": "파파야는 무슨 색이에요?", "look_for_ko": "나무에 달린 파파야의 색(초록색)" },
+      "retell": { "frame_en": "Nema needs ___. She sells ___ at the market. At the end, she buys ___.", "frame_ko": "네마는 ___이 필요해요. 시장에서 ___를 팔아요. 끝에 ___을 사요.", "hint_words": ["money", "papayas", "market", "thread", "skirt"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+      "title": "Playtime",
+      "pages_seen": 10,
+      "themes": ["animals", "school_play"],
+      "picture_q": { "page": 6, "en": "What color are the coconuts?", "ko": "코코넛은 무슨 색이에요?", "look_for_ko": "코끼리 위로 떨어지는 코코넛의 색(초록색)" },
+      "retell": { "frame_en": "First, Chhotu landed on Golu's ___. Then ___ came down on Golu. At the end, Golu ran ___.", "frame_ko": "처음에 초투가 골루의 ___에 내려앉았어요. 그다음 ___이 골루 위로 떨어졌어요. 끝에 골루는 ___ 달아났어요.", "hint_words": ["back", "leap", "coconuts", "away", "elephant"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+      "title": "Poki Pig",
+      "pages_seen": 10,
+      "themes": ["animals", "school_play"],
+      "picture_q": { "page": 0, "en": "What color is Telu's shirt?", "ko": "텔루의 셔츠는 무슨 색이에요?", "look_for_ko": "손을 흔드는 텔루가 입은 셔츠의 색(파란색)" },
+      "retell": { "frame_en": "Poki followed Telu to ___. The children ___ Poki. At the end, Telu took Poki ___.", "frame_ko": "포키는 텔루를 따라 ___에 갔어요. 아이들이 포키를 ___. 끝에 텔루가 포키를 ___ 데려갔어요.", "hint_words": ["school", "classroom", "chased", "tail", "home"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "517afe70-3165-4256-9e04-651f4d7b8b32",
+      "title": "Puppy's Birthday Party",
+      "pages_seen": 12,
+      "themes": ["animals", "family_friends"],
+      "picture_q": { "page": 5, "en": "How many cats are on the wall?", "ko": "담 위에 고양이가 몇 마리 있어요?", "look_for_ko": "담 위에 나란히 앉은 고양이 수(세 마리)" },
+      "retell": { "frame_en": "Xongyee bought a birthday ___. Puppy invited the ___ and the turtles. At the end, everyone came to the ___.", "frame_ko": "숑이는 생일 ___를 샀어요. 강아지는 ___와 거북이를 초대했어요. 끝에 모두 ___에 왔어요.", "hint_words": ["cake", "market", "cats", "turtles", "party"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "129db02b-7be0-4c85-94d1-fac3f0c7824d",
+      "title": "Rats!",
+      "pages_seen": 9,
+      "themes": ["animals", "folk_tale"],
+      "picture_q": { "page": 2, "en": "How many rats are looking at the bottles?", "ko": "병을 보고 있는 쥐는 몇 마리예요?", "look_for_ko": "선반 아래에서 병을 올려다보는 쥐 수(네 마리)" },
+      "retell": { "frame_en": "The rats wanted the ___. They had a ___. At the end, they put their ___ into the bottles.", "frame_ko": "쥐들은 ___을 먹고 싶었어요. 쥐들은 ___를 했어요. 끝에 쥐들은 ___를 병에 넣었어요.", "hint_words": ["oil", "bottles", "meeting", "tails", "licked"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+      "title": "Sani and Suri",
+      "pages_seen": 28,
+      "themes": ["animals", "feelings"],
+      "picture_q": { "page": 2, "en": "What is Suri playing with?", "ko": "수리는 무엇을 가지고 놀아요?", "look_for_ko": "바닥에 굴러가는 빨간 털실 뭉치" },
+      "retell": { "frame_en": "Sani came home from ___. She looked up and down the ___. At the end, Suri found ___.", "frame_ko": "사니는 ___에서 집에 왔어요. ___를 위아래로 찾아봤어요. 끝에 수리가 ___를 찾았어요.", "hint_words": ["school", "house", "street", "cat", "sani"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+      "title": "Secret Owner",
+      "pages_seen": 12,
+      "themes": ["folk_tale", "animals"],
+      "picture_q": { "page": 4, "en": "What animal is on the rock?", "ko": "바위 위에 있는 동물은 무엇이에요?", "look_for_ko": "개울가 바위 위의 작은 거북이" },
+      "retell": { "frame_en": "Abaron hid a ___ in a tree. Aaron and Baaron took it to the ___. At the end, a ___ came out.", "frame_ko": "아바론은 나무에 ___을 숨겼어요. 아론과 바론이 그것을 ___로 가져갔어요. 끝에 ___이 나왔어요.", "hint_words": ["bag", "tree", "stream", "rooster", "trick"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "3cb09564-f895-4872-b195-bf4208076210",
+      "title": "Snail Speeds Up!",
+      "pages_seen": 16,
+      "themes": ["animals", "family_friends"],
+      "picture_q": { "page": 1, "en": "What color is the frog?", "ko": "개구리는 무슨 색이에요?", "look_for_ko": "달팽이 옆 점박이 개구리의 색(주황색)" },
+      "retell": { "frame_en": "First, Snail rides on ___. Then he rides on ___ and rabbit. At the end, ___ helps him reach home.", "frame_ko": "처음에 달팽이는 ___를 타요. 그다음 ___와 토끼를 타요. 끝에 ___이 집에 데려다줘요.", "hint_words": ["frog", "rat", "rabbit", "deer", "horse"] },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "0d6f3491-56cc-4553-b223-b70ee5488561",
+      "title": "Stick Your Tongue Out",
+      "pages_seen": 11,
+      "themes": ["animals", "stem"],
+      "picture_q": { "page": 3, "en": "What color is the dog?", "ko": "개는 무슨 색이에요?", "look_for_ko": "혀를 길게 내민 개의 색(노란색)" },
+      "retell": { "frame_en": "First, a ___ tongue. Then a ___ tongue. At the end, what is ___ tongue like?", "frame_ko": "처음에 ___ 혀. 그다음 ___ 혀. 끝에, ___ 혀는 어때요?", "hint_words": ["blue", "long", "sticky", "rough", "your"] },
+      "verdict": "ok",
+      "why": ""
+    }
+  ]
+}
