@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client'
 import { describe, expect, it } from 'vitest'
 import { chantPicture, sentenceChoiceDisplay, reviewedPhonicsWordPicture, type DisplayPicture } from '../reviewed-phonics-pictures'
 import { flatArt } from '../flat-art'
+import materials from '../reviewed-phonics-material-r57.generated.json'
 import approved from '../reviewed-phonics-pictures.generated.json'
 import additions from '../reviewed-phonics-pictures-r34.generated.json'
 import contextReuse from '../reviewed-phonics-pictures-r35.generated.json'
@@ -29,9 +30,23 @@ import { bookPageCovers } from '@/components/kids/papercut/PaperComplete'
 import type { KidsWord } from '@/components/kids/contracts'
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
-const all = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt]
+const previous = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt]
+const all = previous.map(entry => {
+  const row = materials.find(m => m.word === entry.word)
+  return row ? { ...entry, picture: { ...entry.picture, src: row.display } } : entry
+})
 const authored = (entry: Pick<(typeof all)[number], 'original' | 'word' | 'meanings'>): KidsWord => ({ word: entry.word, ko: entry.meanings[0], picture: { ...entry.original, columns: 4, rows: 4 }, kind: 'shape', value: 'box', audio: `/authored/${entry.word}.wav` })
 describe('reviewed phonics picture reuse', () => {
+  it.each(materials)('uses the new $word material only on the approved sense and cell', row => {
+    const entry = previous.find(item => item.word === row.word)!
+    expect(entry.picture).toMatchObject({ src: row.source, columns: 1, rows: 1 })
+    const original = authored(entry)
+    expect(reviewedPhonicsWordPicture(original).picture?.src).toBe(row.display)
+    const other = { ...original, ko: '다른 뜻' }
+    const moved = { ...original, picture: { ...entry.original, x: entry.original.x + 1 } }
+    expect(reviewedPhonicsWordPicture(other)).toBe(other)
+    expect(reviewedPhonicsWordPicture(moved)).toBe(moved)
+  })
   it('shares the phone only in a matching listening pair and keeps each audio', () => {
     const phone = authored(bookScenes.find(row => row.word === 'phone')!)
     const telephone = authored(approved.find(row => row.word === 'telephone')!)

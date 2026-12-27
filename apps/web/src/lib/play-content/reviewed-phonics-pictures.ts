@@ -1,5 +1,6 @@
 // apps/web/src/lib/play-content/reviewed-phonics-pictures.ts
 // Display-only reuse of independently accepted pictures for exact empty bindings.
+import materials from './reviewed-phonics-material-r57.generated.json'
 import approved from './reviewed-phonics-pictures.generated.json'
 import additions from './reviewed-phonics-pictures-r34.generated.json'
 import contextReuse from './reviewed-phonics-pictures-r35.generated.json'
@@ -24,6 +25,7 @@ export type PictureCue = 'payment' | 'route' | 'distance' | 'voice'
 type PictureWord = { word: string; ko?: string; picture?: DisplayPicture }
 type Binding = { word: string; meanings: readonly string[]; original: DisplayPicture; picture: DisplayPicture; pictureCue?: PictureCue; comparisonPicture?: DisplayPicture }
 const bindings = [...approved, ...additions, ...contextReuse, ...diagrams, ...scenes, ...unitScenes, ...contextScenes, ...repairedScenes, ...restrictionReuse, ...priority, ...lessonScenes, ...activityScenes, ...motionScenes, ...contextRepairs, ...finalScenes, ...bookScenes, ...companionArt] as readonly Binding[]
+const materialByWord = new Map(materials.map(row => [row.word, row]))
 const byWord = new Map(bindings.map(binding => [binding.word, binding]))
 
 /** Never guess by word alone, change authored answers, or override another sense. */
@@ -32,7 +34,11 @@ export function reviewedPhonicsWordPicture<T extends PictureWord>(word: T): Omit
   if (!item || !pic || !word.ko || !item.meanings.includes(word.ko)) return word
   const original = item.original
   if (pic.src !== original.src || pic.x !== original.x || pic.y !== original.y || pic.columns !== original.columns || pic.rows !== original.rows) return word
-  return { ...word, picture: item.picture, ...(item.pictureCue ? { pictureCue: item.pictureCue } : {}), ...(item.comparisonPicture ? { comparisonPicture: item.comparisonPicture } : {}) }
+  const replacement = materialByWord.get(item.word)
+  const picture = replacement?.source === item.picture.src && item.picture.columns === 1 && item.picture.rows === 1
+    ? { ...item.picture, src: replacement.display }
+    : item.picture
+  return { ...word, picture, ...(item.pictureCue ? { pictureCue: item.pictureCue } : {}), ...(item.comparisonPicture ? { comparisonPicture: item.comparisonPicture } : {}) }
 }
 
 /** A sentence choice stores the original URL as its answer. Replace only its rendered image. */
