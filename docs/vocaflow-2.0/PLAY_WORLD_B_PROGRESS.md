@@ -27,3 +27,4 @@
 ### 검증과 Git
 
 - Vitest 2파일 13시험, 범위 TypeScript와 ESLint, ai-slop-scan --changed 2파일 이상 없음. Chrome 가로 1180×820·1194×834 및 움직임 줄이기 1024×768에서 오답·재시도·탭·끌기·키보드와 두 구슬 모드, 개발 메뉴 복귀 확인. 1024에서 세 위치와 힌트도 확인. in의 공을 상자 앞판으로 가리고 뚜껑 회전축과 under 받침을 조정한 뒤 기차 6시험과 세 화면을 다시 확인했다. 앱·main 미통합.
+- B 구현 커밋 0ced8ab53. 기존 .githooks 설정 그대로 git commit --only 성공. 이번 환경에서 이전 0xC0000022는 재현되지 않았다. 기존 미추적 PLAY_WORLD_B.md와 재생성 가능한 output/play-world-b는 커밋에서 제외했다.
