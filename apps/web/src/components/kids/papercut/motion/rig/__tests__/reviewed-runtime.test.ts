@@ -29,6 +29,17 @@ describe('reviewed runtime media contract', () => {
         for (const pages of Object.values(art)) for (const p of pages) expect(existsSync(resolve(root, 'apps/web/public', p.src.slice(1))), p.src).toBe(true)
         continue
       }
+      // The island symbol table grows with later islands (play-world 6c289dc08 added key "6"). R24's keys 1–5 must stay byte-exact:
+      // cutting the text before the first later key must give the recorded bytes, and every later key must be a whole symbol.
+      if (row.file.endsWith('/motion/symbol/symbols.json')) {
+        const text = bytes.toString('utf8')
+        const at = text.search(/,"6":/)
+        const r24 = at < 0 ? text : text.slice(0, at) + text.slice(text.trimEnd().length - 1)
+        expect(createHash('sha256').update(r24).digest('hex'), row.file).toBe(row.sha256)
+        const table = JSON.parse(text) as Record<string, { name: string; pieces: unknown[] }>
+        for (const [k, v] of Object.entries(table)) if (Number(k) > 5) expect(v.name && v.pieces.length > 0, `symbol ${k}`).toBeTruthy()
+        continue
+      }
       expect(createHash('sha256').update(bytes).digest('hex'), row.file).toBe(row.sha256)
     }
   })
