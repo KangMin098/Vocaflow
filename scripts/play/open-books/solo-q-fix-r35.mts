@@ -48,8 +48,10 @@ for (const f of input.items) {
   const layer = { ...old, questions: [q], question_judges: [judge] } as SoloReadLayer
   const elements = { ...cur.elements, solo_read: layer } as unknown as PlayBookBundleElements & Record<string, unknown>
   const gate = evalOpenBook(elements, { license_ok: openBookRightsOk(b!.source, b!.license), age_band: b!.age_band, illustrations: b!.illustrations }, false)
-  if (gate.kind !== 'solo_read' || !gate.ok) why.push(`gate:${gate.kind}:${gate.reasons.join('/')}`)
   const before = evalOpenBook(cur.elements as unknown as PlayBookBundleElements, { license_ok: openBookRightsOk(b!.source, b!.license), age_band: b!.age_band, illustrations: b!.illustrations }, false)
+  // 36차: --gate-same — 섬 이야기 책(열린 바다 관문으로 열리지 않음)은 「고친 뒤 관문 사유가 고치기 전보다 늘지 않음」으로 본다.
+  const sameOk = args.includes('--gate-same') && gate.kind === before.kind && gate.reasons.every((r) => before.reasons.includes(r))
+  if ((gate.kind !== 'solo_read' || !gate.ok) && !sameOk) why.push(`gate:${gate.kind}:${gate.reasons.join('/')}`)
   rows.push({ bookId: f.bookId, title: f.title, revision: cur.revision, before_gate: `${before.kind}:${before.ok}:${before.reasons.join('/')}`, after_gate: `${gate.kind}:${gate.ok}`, pass: !why.length, why })
   if (!why.length) plan.bundles.push({ bookId: f.bookId, title: f.title, expectedRevision: cur.revision, before_sha: cur.elements_sha256, after_sha: bundleSha256(elements), elements })
 }

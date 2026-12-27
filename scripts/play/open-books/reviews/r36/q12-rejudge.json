@@ -1,0 +1,67 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-q-rejudge-r36",
+  "at": "2026-12-27T23:58:08.309Z",
+  "items": [
+    {
+      "story_id": "unit-fit4-i4-l19-u1",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit4-i4-l20-u5",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l21-u1",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l21-u2",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l21-u3",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l21-u4",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l22-u4",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l22-u5",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l25-u1",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l25-u3",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l25-u4",
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "story_id": "unit-fit5-i5-l25-u6",
+      "verdict": "ok",
+      "why": ""
+    }
+  ]
+}

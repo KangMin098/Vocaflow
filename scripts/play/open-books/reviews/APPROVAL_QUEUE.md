@@ -264,3 +264,10 @@
 - 쓰기: `play_book_bundles` 4행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 에 묶은 ai_review 하나)만 바꿈 · `savePlayBundle`(play_book_bundle_save · 앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
 - 복구: 백업 `reviews/r35/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
 - **적용 결과(12-28 08:3x)**: 4행 저장(written 4 · 계획 sha 같음) — revision The Box 5→6 · 나머지 셋 4→5 · draft · release dev 그대로. DB 확인: 네 권 모두 quote 가 정답 쪽 글(illustrations[n].alt) 안에 있음. 백업 `reviews/r35/solo-q-fix-backup.json`. 삭제 0.
+
+### 12-28 36차 ① 섬 4·5 물음 12 고침 — 답이 둘 6 · 그림이 답을 줌 6(08:30 조율 1)
+- 까닭: 35차 맞춤 판정(`docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL4-5_R35.json`)의 ambiguous 6 · gives_away 6. 쪽 글·낱말·문형은 그대로, 보기(choices)나 물음 말만 바꿈.
+- 물음 `reviews/r36/solo-q-fix-12.json`(sha256 `4c51c62bfa276f11e4693da09c7a11962e10856da20fbfa64e3a23783ae577fd` · Claude 가 이야기마다 모든 쪽 그림을 열어 보고 씀) · 따로 다시 판정 `reviews/r36/q12-rejudge.json`(다른 Claude 한 번 · 보기 그림 36장 · **ok 12/12**).
+- 계획 `solo-q-fix-r35.mts --gate-same --in reviews/r36/solo-q-fix-12.json --out reviews/r36/solo-q-fix-plan.json` · **계획 sha `785ef57207c6e55411cbd39a999505a04d8934e238e2f07881cef150372aee78`** · 12/12 통과 — quote 가 정답 쪽 글 안 · 160자 이하. 관문: 섬 이야기 책은 고치기 전에도 `solo_read:usage` 로 같은 사유라 `--gate-same`(고친 뒤 사유가 늘지 않음)으로 봄.
+- 쓰기: `play_book_bundles` 12행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 의 ai_review 하나)만 · `savePlayBundle`(앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
+- 복구: 백업 `reviews/r36/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
