@@ -2,7 +2,8 @@
 import { useRef, useId } from 'react'
 import type { Word } from './session'
 import { PixiStage, type SceneContext } from '../PixiStage'
-import { friendRig } from '../rig/friend-rig'
+import { FRIENDS } from '../rig/friend-rig'
+import { buildJoints } from '../rig/joints'
 import './instrument.css'
 async function musician(
   { PIXI, root, size }: SceneContext,
@@ -12,8 +13,26 @@ async function musician(
   reduced: boolean
 ) {
   const sheet = await PIXI.Assets.load(atlas)
-  const friend = friendRig(PIXI, 'squirrel', sheet, 278)
-  root.addChild(friend.view)
+  const data = FRIENDS.squirrel
+  const rig = buildJoints(
+    PIXI,
+    data,
+    (name) => {
+      const f = data.frames[name]
+      const sprite = new PIXI.Sprite(
+        new PIXI.Texture({
+          source: sheet.source,
+          frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h),
+        })
+      )
+      sprite.anchor.set(0.5)
+      return sprite
+    },
+    data.parts.body.joint[0]
+  )
+  rig.root.scale.set(278 / data.height)
+  root.addChild(rig.root)
+  const j = rig.joint
   function resize(w: number, h: number) {
     root.position.set(w / 2, h * 0.96)
     root.scale.set(Math.min(w / 330, h / 306))
@@ -23,17 +42,37 @@ async function musician(
   return {
     urls: [atlas],
     resize,
-    tick(dt: number, now: number) {
+    tick(dt: number) {
       const sing = playing()
       age = sing ? age + dt : 0
-      const beat = age * Math.PI * 4
-      const joy = sing ? (reduced || age > 1.3 ? 0.64 : 0.53 + 0.28 * Math.sin(beat - 0.9)) : 0
-      friend.pose(now, {
-        still: still() || reduced || age > 1.3,
-        joy,
-        nod: sing && !reduced && age < 1.3 ? 0.36 * Math.abs(Math.sin(beat - 0.35)) : 0,
-        look: !reduced && age < 1.3 && sing ? -0.42 + 0.53 * Math.sin(beat / 2) : 0,
-      })
+      const t = reduced || still() ? 0.72 : age
+      // A short breath, two phrases and release. Only the selected figure performs.
+      const pulse = (a: number, b: number, c: number) => {
+        const u = Math.max(0, Math.min(1, t < b ? (t - a) / (b - a) : (c - t) / (c - b)))
+        return u * u * (3 - 2 * u)
+      }
+      const breath = pulse(0, 0.13, 0.27)
+      const lead = pulse(0.09, 0.38, 0.62)
+      const sustain = pulse(0.53, 0.8, 1.24)
+      const voice = sing ? lead + sustain : 0
+      const reach = sing ? pulse(0.11, 0.53, 1.32) : 0
+      const lag = sing ? pulse(0.23, 0.65, 1.36) : 0
+      rig.reset()
+      j['mouth-open'].visible = voice > 0.18
+      j['mouth-closed'].visible = !j['mouth-open'].visible
+      j['eyes-closed'].visible = sing && !reduced && (breath > 0.78 || sustain > 0.94)
+      j['eyes-open'].visible = !j['eyes-closed'].visible
+      j.head.rotation = sing ? -0.11 * lead + 0.085 * sustain : 0
+      j.head.x -= 28 * reach
+      j.head.y += sing ? 17 * breath - 17 * voice : 0
+      j.cap.rotation = -0.04 * lag
+      j.cap.y -= 9 * voice
+      j['arm-upper-l'].rotation = 0.7 * reach
+      j['arm-lower-l'].rotation = 0.59 * lag
+      j['arm-upper-r'].rotation = -1.24 * reach - 0.18 * voice
+      j['arm-lower-r'].rotation = -0.86 * lag
+      j.tail.rotation = 0.22 * lag - 0.14 * voice
+      j.bag.rotation = 0.14 * (lag - reach)
     },
   }
 }
@@ -68,7 +107,12 @@ function GoldBand() {
         stroke="#995322"
         strokeWidth="3"
       />
-      <path d="M53 42L78 12H160L184 42L118 87Z" fill={'url(#' + id + 'ice)'} stroke="#ebffff" strokeWidth="3" />
+      <path
+        d="M53 42L78 12H160L184 42L118 87Z"
+        fill={'url(#' + id + 'ice)'}
+        stroke="#ebffff"
+        strokeWidth="3"
+      />
       <path
         d="M53 42H184L160 12L142 42L118 87L94 42L78 12M94 42L118 12L142 42"
         fill="#78eafa"
@@ -141,10 +185,18 @@ export function Instrument({
         </>
       ) : (
         <>
-          <span className="cushion" />
-          <span className="ringShade" />
-          <GoldBand />
-          <span className="glint" />
+          <span className="liftSocket" />
+          <span className="liftWell">
+            <span className="liftCarriage">
+              <span className="liftRod" />
+              <span className="cushion">
+                <i />
+              </span>
+              <span className="ringShade" />
+              <GoldBand />
+              <span className="glint" />
+            </span>
+          </span>
         </>
       )}
     </span>

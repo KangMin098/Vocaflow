@@ -174,45 +174,9 @@
   .blendB .engaged .stand {
     animation: blendB-lean 0.67s ease-in-out 2;
   }
-  .blendB .engaged .melody {
-    animation: blendB-float 1.3s ease-out;
-  }
-  .blendB .engaged .jewel {
-    animation: blendB-lift 1.25s ease-in-out;
-    transform-origin: 50% 94%;
-  }
-  .blendB .engaged .cushion {
-    animation: blendB-press 1.25s ease-out;
-  }
   @keyframes blendB-lean {
     50% {
       transform: rotate(5deg);
-    }
-  }
-  @keyframes blendB-float {
-    from {
-      transform: translateY(18%);
-      opacity: 0;
-    }
-  }
-  @keyframes blendB-lift {
-    22% {
-      transform: translateY(-13%) rotate(12deg);
-    }
-    60% {
-      transform: translateY(3%) rotate(-7deg);
-    }
-    76% {
-      transform: translateY(-3%) rotate(4deg);
-    }
-  }
-  @keyframes blendB-press {
-    58%,
-    80% {
-      transform: none;
-    }
-    63% {
-      transform: translateY(10%);
     }
   }
 }
@@ -237,33 +201,145 @@
     inset -5px -4px 8px #290f0e91;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .blendB .engaged .ringShade {
-    animation: blendB-shadow 1.25s ease-in-out;
+  .blendB .engaged .liftCarriage {
+    animation: blendB-carriage 1.32s both;
+  }
+  .blendB .engaged .jewel {
+    transform-origin: 50% 91%;
+    animation: blendB-rock 1.32s both;
   }
   .blendB .engaged .glint {
-    animation: blendB-flash 1.25s ease-in-out;
+    animation: blendB-flash 1.32s both;
   }
-  @keyframes blendB-shadow {
-    22% {
-      opacity: 0.24;
+  @keyframes blendB-carriage {
+    0%,
+    100% {
+      transform: none;
     }
-    60% {
-      opacity: 1;
+    10% {
+      transform: translateY(0.8%);
     }
-    76% {
-      opacity: 0.67;
+    35% {
+      transform: translateY(-8.4%);
+    }
+    47% {
+      transform: translateY(-7.8%);
+      animation-timing-function: ease-in;
+    }
+    73% {
+      transform: translateY(1%);
+    }
+    84% {
+      transform: translateY(-0.9%);
+    }
+    93% {
+      transform: translateY(0.3%);
+    }
+  }
+  @keyframes blendB-rock {
+    0%,
+    100% {
+      transform: none;
+    }
+    18% {
+      transform: rotate(-3deg);
+    }
+    42% {
+      transform: rotate(6deg);
+    }
+    69% {
+      transform: rotate(-3deg);
+    }
+    79% {
+      transform: rotate(2.5deg);
+    }
+    91% {
+      transform: rotate(-1deg);
     }
   }
   @keyframes blendB-flash {
     0%,
-    40% {
+    23%,
+    70%,
+    100% {
       opacity: 0;
     }
-    61% {
+    42% {
+      opacity: 1;
+      transform: translate(65%, -12%) rotate(36deg);
+    }
+    57% {
+      opacity: 0.25;
+      transform: translate(170%, 3%) rotate(62deg);
+    }
+  }
+}
+.blendB .liftSocket {
+  inset: 80% 32% 11%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #32161a 42%, #723a21 55%, #ffdf8c 60%, #ac5c24 69%);
+  box-shadow: 1px 3px 3px #51211799;
+}
+.blendB .liftWell {
+  inset: 0;
+  clip-path: inset(-16% 0 14% round 0 0 46% 46% / 0 0 7% 7%);
+}
+.blendB .liftCarriage {
+  inset: 0;
+}
+.blendB .liftRod {
+  inset: 77% 41% 3%;
+  border-radius: 0 0 50% 50% / 0 0 19% 19%;
+  background: linear-gradient(90deg, #412321, #ce8040 14%, #ffe5a4 30%, #c57737 55%, #68321c 85%, #ad693a);
+  box-shadow:
+    inset 0 -3px #713821,
+    inset 0 -5px #f6c672;
+}
+.blendB .cushion {
+  background: radial-gradient(ellipse at 50% 26%, #682329 16%, #ac323b 42%, #f08070 60%, #a52d2f 69%);
+  box-shadow:
+    0 4px #8c3328,
+    0 7px #ffd982,
+    0 10px #9a4825,
+    0 13px 6px #4c171a99;
+}
+.blendB .cushion i {
+  position: absolute;
+  inset: 4% 3%;
+  border-radius: 50%;
+  border: 2px dashed #ffdda988;
+}
+.blendB .melody i {
+  box-shadow: inset 1px 0 #ffeaa2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .blendB .engaged .melody i {
+    animation: blendB-phrase 0.8s 0.13s both;
+  }
+  .blendB .engaged .melody i:nth-child(2) {
+    animation-delay: 0.36s;
+  }
+  .blendB .engaged .melody i:nth-child(3) {
+    animation-delay: 0.58s;
+  }
+  @keyframes blendB-phrase {
+    0% {
+      opacity: 0;
+      translate: 0 110%;
+      rotate: -15deg;
+    }
+    32% {
       opacity: 1;
     }
-    73% {
-      opacity: 0.3;
+    74% {
+      opacity: 1;
+      translate: 65% 0;
+      rotate: 6deg;
+    }
+    100% {
+      opacity: 0;
+      translate: 120% -35%;
+      rotate: 12deg;
     }
   }
 }

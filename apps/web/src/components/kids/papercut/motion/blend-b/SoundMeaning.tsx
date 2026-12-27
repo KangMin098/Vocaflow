@@ -7,9 +7,11 @@ import { spelling, descriptions } from './session'
 import { Workshop } from './Workshop'
 import { Instrument } from './Instrument'
 import { accepted } from './release'
-import { listen } from './listen'
+import { listen, type Playback } from './listen'
 import {
   MeaningSession,
+  priorContrast,
+  type PriorActivity,
   receive,
   releasedLesson,
   type Source,
@@ -20,15 +22,25 @@ import {
 import './stage.css'
 
 type Exit = 'skip' | 'retry-mill' | 'done' | 'unavailable'
+export type Exposure = Playback & { word: string; src: string; sha256: string; replay: boolean }
 type Props = {
+  onPresentation?: (interval: { start: number; end: number }) => void
+  onPlayback?: (sample: Exposure) => void
   course: string
   event: Completion
   onExit: (reason: Exit) => void
   onResponse?: (response: Response) => void
 }
 // For CourseGameOffer. Caller still owns consent, day limits and prior-learning checks.
-export function meaningConnection(source: Source & { pendingAssessment: boolean }) {
-  if (source?.pendingAssessment !== false || !releasedLesson(source, accepted)) return undefined
+export function meaningConnection(
+  source: Source & { pendingAssessment: boolean; completedBefore?: readonly PriorActivity[] }
+) {
+  if (
+    source?.pendingAssessment !== false ||
+    !priorContrast(source.course, source.completedBefore) ||
+    !releasedLesson(source, accepted)
+  )
+    return undefined
   const { course, revision, activity } = source
   return { course, revision, activity, pendingAssessment: false, Meaning: SoundMeaning }
 }
@@ -53,7 +65,7 @@ export function SoundMeaning(props: Props) {
 
 type Drag = { id: number; x: number; y: number; moved: boolean }
 const art = '/kids/papercut/'
-function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
+function Stage({ entry, onExit, onResponse, onPlayback, onPresentation }: Props & { entry: Entry }) {
   const [game] = useState(() => new MeaningSession(entry))
   const [, render] = useState(0)
   const update = () => render((n) => n + 1)
@@ -83,6 +95,8 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
     [game]
   )
   const phase = game.phase
+  const presentation = useRef(onPresentation)
+  presentation.current = onPresentation
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)')
     const motion = () => setReduced(mq.matches)
@@ -138,6 +152,7 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
       return
     }
     if (phase === 'result' || phase === 'react') {
+      const start = performance.now()
       const id = setTimeout(
         () => {
           if (game.settle() === 'retry-mill') leave('retry-mill')
@@ -145,7 +160,17 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
         },
         reduced ? 600 : paperScene ? 1900 : 1450
       )
-      return () => clearTimeout(id)
+      return () => {
+        clearTimeout(id)
+        const end = performance.now()
+        if (end > start) {
+          try {
+            presentation.current?.({ start, end })
+          } catch {
+            // Measurements are local and never gate exit or retry.
+          }
+        }
+      }
     }
     if (phase === 'loading' || phase === 'listening') {
       const id = setTimeout(() => leave('unavailable'), 8500)
@@ -158,12 +183,17 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
   }, [game, phase, images, rig, leave, reduced, paperScene])
   async function hear() {
     if (drag.current) return
+    const replay = game.phase === 'choose'
     const request = game.begin()
     if (!request) return
     update()
     const c = new AbortController()
     playing.current = c
-    const ok = await listen(request.file, c.signal).catch(() => false)
+    const ok = await listen(request.file, c.signal, (sample) => {
+      if (!onPlayback) return
+      const word = entry.pair.find((w) => entry.lesson.audio[w] === request.file)
+      if (word) onPlayback({ ...sample, ...request.file, word, replay })
+    }).catch(() => false)
     if (c.signal.aborted || !game.end(request.ticket, ok)) return
     if (!ok) leave('unavailable')
     else update()
@@ -253,7 +283,10 @@ function Stage({ entry, onExit, onResponse }: Props & { entry: Entry }) {
               const box = drop.current!.getBoundingClientRect()
               if (
                 !d.moved ||
-                (e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom)
+                (e.clientX >= box.left &&
+                  e.clientX <= box.right &&
+                  e.clientY >= box.top &&
+                  e.clientY <= box.bottom)
               )
                 choose(i)
             }}

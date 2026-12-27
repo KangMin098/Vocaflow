@@ -1,7 +1,7 @@
 // apps/web/src/components/kids/papercut/motion/blend-b/Workshop.tsx
 import { useId } from 'react'
 import { Stock, usePlayhead, type Paint } from './Kitchen'
-import { ease } from './kitchen-motion'
+import { ball, ease } from './kitchen-motion'
 import type { Word } from './session'
 type Scene = { p: Paint; t: number }
 type Prop = Exclude<Word, 'ring' | 'sing' | 'book' | 'cook'>
@@ -52,10 +52,26 @@ function Ship({ p, t }: Scene) {
         <g transform={'rotate(' + -5 * Math.sin(pi * 3 * u) + ' 205 281)'}>
           <path d="M200 277V60M110 260V132" stroke="#6d321d" strokeWidth="10" strokeLinecap="round" />
           <path d="M199 67q33 -19 79 -2l-19 14 16 12q-40 -14 -76 1Z" fill={p('enamel')} />
-          <path d="M206 99Q330 143 347 220Q276 212 209 231Z" fill={p('cream')} stroke="#c88a40" strokeWidth="4" />
-          <path d="M214 115Q308 168 330 211" fill="none" stroke="#ecb963" strokeWidth="2" strokeDasharray="4 4" />
+          <path
+            d="M206 99Q330 143 347 220Q276 212 209 231Z"
+            fill={p('cream')}
+            stroke="#c88a40"
+            strokeWidth="4"
+          />
+          <path
+            d="M214 115Q308 168 330 211"
+            fill="none"
+            stroke="#ecb963"
+            strokeWidth="2"
+            strokeDasharray="4 4"
+          />
           <path d="M228 124Q287 152 309 193Q261 187 228 196Z" fill={p('cover')} />
-          <path d="M189 110L67 220L184 228Q162 191 189 110" fill={p('cream')} stroke="#bf6c34" strokeWidth="4" />
+          <path
+            d="M189 110L67 220L184 228Q162 191 189 110"
+            fill={p('cream')}
+            stroke="#bf6c34"
+            strokeWidth="4"
+          />
           <path d="M180 137L102 208" stroke="#f99839" strokeWidth="7" />
           <path
             d="M42 235Q227 269 370 227Q329 326 280 335H110Q65 313 42 235Z"
@@ -71,7 +87,15 @@ function Ship({ p, t }: Scene) {
             fill="none"
           />
           {[108, 167, 225, 283].map((x, i) => (
-            <circle key={i} cx={x} cy={271 + (i % 3)} r="13" fill="#102e44" stroke={p('gilt')} strokeWidth="6" />
+            <circle
+              key={i}
+              cx={x}
+              cy={271 + (i % 3)}
+              r="13"
+              fill="#102e44"
+              stroke={p('gilt')}
+              strokeWidth="6"
+            />
           ))}
         </g>
       </g>
@@ -244,7 +268,16 @@ function Choice({ p, t, sick }: Scene & { sick: boolean }) {
             />
           ))}
           <g transform={'rotate(' + (20 * ease(t) - 28) + ' 230 210)'}>
-            <rect x="221" y="202" width="107" height="16" rx="8" fill="#fff3d3" stroke="#184b62" strokeWidth="3" />
+            <rect
+              x="221"
+              y="202"
+              width="107"
+              height="16"
+              rx="8"
+              fill="#fff3d3"
+              stroke="#184b62"
+              strokeWidth="3"
+            />
             <rect x="234" y="207" width={35 + 46 * ease(t)} height="6" rx="3" fill="#d52f29" />
             <circle cx="320" cy="210" r="11" fill={p('enamel')} />
           </g>
@@ -269,14 +302,9 @@ function Choice({ p, t, sick }: Scene & { sick: boolean }) {
   )
 }
 
-export function ball(t: number) {
-  const a = ease((t - 0.1) / 0.56),
-    b = Math.min(1, Math.max(0, (t - 0.66) / 0.34))
-  return { x: 69 + 166 * a - 86 * b, y: 295 - 243 * a * (1 - a) * 2.4 - 91 * a + 129 * b * b }
-}
 function Attempt({ p, t, miss }: Scene & { miss: boolean }) {
   const a = ball(t)
-  const rise = ease((t - 0.04) / 0.28) - 0.64 * ease((t - 0.72) / 0.28)
+  const rise = ease((t - 0.13) / 0.29) - 0.47 * ease((t - 0.62) / 0.24) + 0.25 * ease((t - 0.88) / 0.12)
   const v = Math.max(0, (t - 0.18) / 0.64)
   const hop = v >= 1 ? 0 : 4 * v * (1 - v)
   return (
@@ -285,20 +313,36 @@ function Attempt({ p, t, miss }: Scene & { miss: boolean }) {
       {miss ? (
         <>
           <path d="M358 342V102" stroke={p('oak')} strokeWidth="21" />
-          <rect x="320" y="66" width="76" height="152" rx="13" fill={p('cream')} stroke="#904020" strokeWidth="6" />
-          {[0, 1, 2, 3, 4].map((i) => (
-            <path
-              key={i}
-              d={`M${253 + i * 20} 200l${10 - i * 4} 62M${254 + i * 20} 202l${i === 4 ? -38 : 16} 51`}
-              stroke="#fff4d1"
-              strokeWidth="5"
-            />
-          ))}
-          <ellipse cx="294" cy="195" rx="48" ry="12" fill="#713f21" stroke={p('enamel')} strokeWidth="10" />
-          <ellipse cx={a.x} cy="357" rx="35" ry="9" fill={p('shadow')} />
-          <path d="M334 120H383V185H334Z" stroke="#ba4f28" strokeWidth="5" fill="none" />
-          <path d="M251 214H330M259 235H324" stroke="#fff4d1" strokeWidth="3" />
-          <g transform={point(a.x, a.y, t * 400)}>
+          <rect
+            x="320"
+            y="66"
+            width="76"
+            height="152"
+            rx="13"
+            fill={p('cream')}
+            stroke="#904020"
+            strokeWidth="6"
+          />
+          <ellipse cx="70" cy="351" rx="49" ry="11" fill={p('shadow')} />
+          <rect x="29" y="334" width="82" height="17" rx="7" fill={p('oak')} />
+          <path d={'M70 336V' + a.cup} stroke={p('gilt')} strokeWidth="23" />
+          <path d={'M70 334V' + a.cup} stroke="#ffc854" strokeWidth="6" strokeDasharray="3 5" />
+          <g transform={'rotate(' + -a.recoil + ' 342 195)'}>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <path
+                key={i}
+                d={`M${253 + i * 20} 200l${10 - i * 4} 62M${254 + i * 20} 202l${i === 4 ? -38 : 16} 51`}
+                stroke="#fff4d1"
+                strokeWidth="5"
+              />
+            ))}
+            <ellipse cx="294" cy="195" rx="48" ry="12" fill="#713f21" stroke={p('enamel')} strokeWidth="10" />
+
+            <path d="M334 120H383V185H334Z" stroke="#ba4f28" strokeWidth="5" fill="none" />
+            <path d="M251 214H330M259 235H324" stroke="#fff4d1" strokeWidth="3" />
+          </g>
+          <ellipse cx={a.x} cy="351" rx={26 + a.y / 24} ry="8" opacity={a.y / 340} fill={p('shadow')} />
+          <g transform={point(a.x, a.y, a.spin)}>
             <circle r="30" fill={p('enamel')} stroke="#903411" strokeWidth="3" />
             <path
               d="M-29 0H29M0 -30V30M-18 -23Q6 0 -18 23M18 -23Q-6 0 18 23"
@@ -306,6 +350,15 @@ function Attempt({ p, t, miss }: Scene & { miss: boolean }) {
               stroke="#823717"
               strokeWidth="3"
             />
+          </g>
+          <g transform={point(70, a.cup)}>
+            <path
+              d="M-35 -11Q0 11 35 -11L30 5Q0 22 -30 5Z"
+              fill={p('enamel')}
+              stroke="#8c3d20"
+              strokeWidth="3"
+            />
+            <path d="M-30 -8Q0 10 30 -8" stroke="#ffdc91" strokeWidth="3" fill="none" />
           </g>
         </>
       ) : (
@@ -317,9 +370,32 @@ function Attempt({ p, t, miss }: Scene & { miss: boolean }) {
             stroke="#ffcc61"
             strokeWidth="4"
           />
-          <ellipse cx={162 + 52 * rise} cy="342" rx="99" ry="18" fill={p('shadow')} />
-          <g transform={point(-50 + 48 * rise, 17 - 80 * hop + 12 * Math.sin(t * 4 * pi))}>
-            <Bear p={p} t={t} look={4} />
+          <ellipse
+            cx={160 + 48 * rise}
+            cy="342"
+            rx={99 - 26 * hop}
+            ry="18"
+            opacity={1 - 0.45 * hop}
+            fill={p('shadow')}
+          />
+          <g transform={point(-50 + 48 * rise, 14 - 80 * hop)}>
+            <g
+              transform={point(
+                0,
+                12 * Math.sin(pi * Math.min(1, t / 0.18)) +
+                  8 * Math.sin(pi * Math.min(1, Math.max(0, (t - 0.82) / 0.18)))
+              )}
+            >
+              <path
+                d={`M141 239 Q94 259 82 ${284 - 79 * hop}`}
+                stroke="#924626"
+                strokeWidth="34"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <circle cx="82" cy={284 - 79 * hop} r="22" fill={p('fur')} />
+              <Bear p={p} t={t} look={4} />
+            </g>
             {[164, 256].map((x) => (
               <ellipse key={x} cx={x} cy="307" rx="39" ry="22" fill={p('fur')} />
             ))}
@@ -489,7 +565,12 @@ function Garden({ p, t, night }: Scene & { night: boolean }) {
             [177, 188],
             [280, 195],
           ].map(([x, y]) => (
-            <path key={x} transform={point(x, y)} d="M0 -12L4 -3L12 0L3 4L0 12L-3 3L-12 0L-3 -3Z" fill="#fff4b4" />
+            <path
+              key={x}
+              transform={point(x, y)}
+              d="M0 -12L4 -3L12 0L3 4L0 12L-3 3L-12 0L-3 -3Z"
+              fill="#fff4b4"
+            />
           ))}
         </g>
       )}
@@ -592,7 +673,11 @@ export function Workshop({ word, active, reduced }: { word: Prop; active: boolea
       width="100%"
       height="100%"
       aria-hidden
-      style={{ overflow: 'visible', pointerEvents: 'none', filter: 'drop-shadow(3px 7px 4px #67231145)' }}
+      style={{
+        overflow: 'visible',
+        pointerEvents: 'none',
+        filter: 'drop-shadow(3px 7px 4px #67231145)',
+      }}
     >
       <Stock id={id} />
       {word === 'ship' ? (

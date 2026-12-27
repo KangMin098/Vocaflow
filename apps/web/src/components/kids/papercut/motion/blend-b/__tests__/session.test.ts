@@ -1,6 +1,13 @@
 // apps/web/src/components/kids/papercut/motion/blend-b/__tests__/session.test.ts
 import { describe, it, expect, vi, afterEach } from 'vitest'
-import { MeaningSession, receive, releasedLesson, type Completion, type Lesson } from '../session'
+import {
+  priorContrast,
+  MeaningSession,
+  receive,
+  releasedLesson,
+  type Completion,
+  type Lesson,
+} from '../session'
 import { accepted } from '../release'
 import { listen } from '../listen'
 import { createHash } from 'node:crypto'
@@ -107,7 +114,13 @@ describe.each([false, true])('mill review=%s', (review) => {
     expect(g.pick(0)).toBeNull()
     g.end(replay.ticket, true)
     const a = g.pick(1)
-    expect(a).toMatchObject({ firstTry: true, right: false, priorHelp: true, replays: 1, hinted: false })
+    expect(a).toMatchObject({
+      firstTry: true,
+      right: false,
+      priorHelp: true,
+      replays: 1,
+      hinted: false,
+    })
     expect(g.pick(0)).toBeNull()
     g.settle()
     g.end(g.begin()!.ticket, true)
@@ -181,17 +194,23 @@ it.each(['valid', 'offline', 'muted', 'hidden', 'short', 'changed', 'aborted', '
   'audio boundary %s',
   async (mode) => {
     const data = new Uint8Array([1, 2, 3])
-    const file = { src: '/kids/media/test/ring.wav', sha256: createHash('sha256').update(data).digest('hex') }
+    const file = {
+      src: '/kids/media/test/ring.wav',
+      sha256: createHash('sha256').update(data).digest('hex'),
+    }
     const c = new AbortController()
     vi.stubGlobal('document', { hidden: mode === 'hidden' })
     vi.stubGlobal(
       'fetch',
       async () =>
-        new Response(mode === 'changed' ? new Uint8Array([2]) : data, { status: mode === 'offline' ? 404 : 200 })
+        new Response(mode === 'changed' ? new Uint8Array([2]) : data, {
+          status: mode === 'offline' ? 404 : 200,
+        })
     )
     vi.stubGlobal(
       'Audio',
       class {
+        playbackRate = 1
         muted = mode === 'muted'
         volume = mode === 'zero' ? 0 : 1
         ended = true
@@ -213,3 +232,22 @@ it.each(['valid', 'offline', 'muted', 'hidden', 'short', 'changed', 'aborted', '
     expect(await listen(file, c.signal)).toBe(mode === 'valid')
   }
 )
+
+it.each([false, true])('requires taught senses from earlier completed activities, review=%s', (review) => {
+  const { course } = sample(review)
+  const done = (activity: string) => ({ activity, revision: '1' })
+  const sing = done('i3-l11-u4-day-1-activity-1')
+  for (const id of [
+    'i2-l07-u4-day-3-activity-4',
+    'i2-l07-u6-day-2-activity-3',
+    'i2-l07-u6-day-3-activity-5',
+  ]) {
+    const ring = done(id)
+    expect(priorContrast(course, [ring, sing])).toBe(true)
+    expect(priorContrast(course, [ring, done('i3-l11-u6-day-1-activity-1')])).toBe(false)
+    expect(priorContrast(course, [ring, { ...sing, revision: '2' }])).toBe(false)
+    expect(priorContrast(course, [sing, { ...ring, revision: '0' }])).toBe(false)
+  }
+  expect(priorContrast(course, [sing])).toBe(false)
+  expect(priorContrast(course)).toBe(false)
+})

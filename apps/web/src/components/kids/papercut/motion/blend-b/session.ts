@@ -1,7 +1,12 @@
 // apps/web/src/components/kids/papercut/motion/blend-b/session.ts
 export type Word = keyof typeof spelling
 type AudioFile = { src: string; sha256: string }
-export type Lesson = { course: string; revision: string; activity: string; audio: Record<string, AudioFile> }
+export type Lesson = {
+  course: string
+  revision: string
+  activity: string
+  audio: Record<string, AudioFile>
+}
 export type Completion = {
   course: string
   revision: string
@@ -84,11 +89,23 @@ export function courseClip(word: Word) {
   return '/kids/media/' + island + '-island/words/' + word + '.wav'
 }
 export type Source = Pick<Completion, 'course' | 'revision' | 'activity'>
+// Only completed direct activities before this day, from the selected release.
+// The app filters completion evidence. No learner or account identifiers cross this boundary.
+export type PriorActivity = { activity: string; revision: string }
+export function priorContrast(course: string, completed?: readonly PriorActivity[]) {
+  if (course !== 'i3-l11-u4-day-3' && course !== 'i3-l11-u6-day-4') return true
+  if (!Array.isArray(completed)) return false
+  const has = (id: string) => completed.some((x) => x?.activity === id && x.revision === '1')
+  const ring = ['i2-l07-u4-day-3-activity-4', 'i2-l07-u6-day-2-activity-3', 'i2-l07-u6-day-3-activity-5']
+  return ring.some(has) && has('i3-l11-u4-day-1-activity-1')
+}
 export function releasedLesson({ course, revision, activity }: Source, approved: readonly Lesson[]) {
   if (!Object.hasOwn(lessonPairs, course)) return null
   const slot = course === 'i3-l11-u6-day-4' ? 2 : 1
   if (!slot || revision !== '1' || activity !== course + '-activity-' + slot) return null
-  const rows = approved.filter((c) => c.course === course && c.revision === revision && c.activity === activity)
+  const rows = approved.filter(
+    (c) => c.course === course && c.revision === revision && c.activity === activity
+  )
   const pair = words(course)
   const lesson = rows[0]
   if (
@@ -144,7 +161,13 @@ export function receive(course: string, event: Completion, approved: readonly Le
     event.completed !== (made === word)
   )
     return null
-  return { pair, lesson, made, retry: made !== word, priorHelp: !a.firstTry || a.hinted || event.replays > 0 }
+  return {
+    pair,
+    lesson,
+    made,
+    retry: made !== word,
+    priorHelp: !a.firstTry || a.hinted || event.replays > 0,
+  }
 }
 export type Entry = NonNullable<ReturnType<typeof receive>>
 type Phase = 'loading' | 'result' | 'prompt' | 'listening' | 'choose' | 'react' | 'retry' | 'done' | 'closed'

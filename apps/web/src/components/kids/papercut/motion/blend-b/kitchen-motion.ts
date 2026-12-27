@@ -43,3 +43,26 @@ export function leaf(t: number) {
     shape: `M210 163 Q${(a + 210) / 2 + curve} ${y - 42} ${a} ${y} L${b} ${z} Q${(b + 210) / 2 + curve} ${z - 32} 210 350Z`,
   }
 }
+
+// Launch cup, free flight, contact with the near rim, then a short bounce on the deck.
+export function ball(t: number) {
+  const launch = ease(t / 0.14)
+  const fly = Math.min(1, Math.max(0, (t - 0.14) / 0.43))
+  const drop = Math.min(1, Math.max(0, (t - 0.57) / 0.26))
+  const bounce = Math.max(0, (t - 0.83) / 0.17)
+  const hit = Math.max(0, t - 0.57)
+  return {
+    x: 70 + 141 * fly - 76 * drop - 31 * bounce,
+    y:
+      283 -
+      43 * launch -
+      45 * fly -
+      455 * fly * (1 - fly) +
+      78 * drop +
+      48 * drop * drop -
+      89 * bounce * (1 - bounce),
+    cup: 313 - 43 * launch + 43 * ease((t - 0.14) / 0.24),
+    recoil: 6 * Math.sin(hit * 52) * Math.exp(-hit * 13),
+    spin: 290 * fly - 107 * drop - 49 * bounce,
+  }
+}
