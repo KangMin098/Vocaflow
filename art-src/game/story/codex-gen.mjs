@@ -5,8 +5,8 @@
 // 사용(art-src/game 에서): node story/codex-gen.mjs <page id>[,<page id>...] [--conc 3] [--max 5]
 //   쪽마다: 생성 → 판정(JUDGE_MODEL, 기본 gpt-6-luna) → 실패면 그 판정의 fix 를 붙여 다시(최대 --max 번).
 // 기록: story/codex-runs.jsonl(시도마다 생성 시간·그림 크기·사용량 전후) · 판정은 judge/story-<sid>-p<n>-r<k>.json(judge.mjs).
-// 한도: Codex 세션 기록의 rate_limits 로 사용량을 읽는다(/status 와 같은 값). 5시간 창이 보고되면 70% 이상에서,
-//   주간 창은 경고 문구가 나오거나 75% 이상이면 새 생성을 멈춘다(진행 중 시도는 마친다). 계정·프로젝트 추가·크레딧 구매 없음.
+// 한도: 사용률은 기록만 한다. 서비스의 실제 한도 도달·요청 거절 때 새 생성을 멈춘다.
+//   계정·프로젝트 추가·크레딧 구매 없음.
 // 재실행 안전: 이미 통과한 쪽·이미 있는 시도 그림은 건너뛰고 다음 번호부터 이어 간다.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -41,12 +41,9 @@ const pct = (u) => {
   const w = [u?.primary, u?.secondary].filter(Boolean)
   return { five: w.find((x) => x.window_minutes <= 300)?.used_percent ?? null, week: w.find((x) => x.window_minutes >= 10000)?.used_percent ?? null }
 }
-function limitCheck(u, text = '') {
-  const { five, week } = pct(u)
+export function limitCheck(u, text = '', exitCode = 0) {
   if (u?.reached) return `한도 도달(${u.reached})`
-  if (five !== null && five >= 70) return `5시간 한도 ${five}% ≥ 70%`
-  if (/weekly limit|usage limit|rate limit|한도/i.test(text)) return '사용 한도 경고 문구'
-  if (week !== null && week >= 75) return `주간 한도 ${week}% ≥ 75%(경고 구간)`
+  if (exitCode !== 0 && /weekly limit|usage limit|rate limit|한도/i.test(text)) return '서비스 사용 한도 요청 거절'
   return null
 }
 
@@ -110,7 +107,7 @@ async function page(id) {
     const rel = path.join(HERE, sid, `p${n}.r${k}.png`)
     if (!fs.existsSync(rel)) {
       const g = await generate(p, k, fix)
-      const lc = limitCheck(g.after, g.out)
+      const lc = limitCheck(g.after, g.out, g.row.exit)
       if (lc) stopReason = lc
       if (!g.row.saved) { tries.push({ k, gen_sec: g.row.gen_sec, saved: false }); continue }
       tries.push({ k, gen_sec: g.row.gen_sec })

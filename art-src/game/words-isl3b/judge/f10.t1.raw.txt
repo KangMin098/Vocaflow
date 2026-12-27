@@ -1,0 +1,110 @@
+[
+  {
+    "n": 1,
+    "word": "meet",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": false,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": false,
+    "fix": "Redesign the otters with distinct, original facial and body features."
+  },
+  {
+    "n": 2,
+    "word": "morning",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": true,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": true,
+    "fix": ""
+  },
+  {
+    "n": 3,
+    "word": "need",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": false,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": false,
+    "fix": "Redesign the otter with distinct, original facial and body features."
+  },
+  {
+    "n": 4,
+    "word": "new",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": true,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": true,
+    "fix": ""
+  },
+  {
+    "n": 5,
+    "word": "nice",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": false,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": false,
+    "fix": "Redesign the otter with distinct, original facial and body features."
+  },
+  {
+    "n": 6,
+    "word": "old",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": true,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": true,
+    "fix": ""
+  },
+  {
+    "n": 7,
+    "word": "open",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": true,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": true,
+    "fix": ""
+  },
+  {
+    "n": 8,
+    "word": "place",
+    "shows_meaning": true,
+    "text_free": true,
+    "no_human_face": true,
+    "no_lookalike": true,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": true,
+    "fix": ""
+  },
+  {
+    "n": 9,
+    "word": "plan",
+    "shows_meaning": true,
+    "text_free": false,
+    "no_human_face": true,
+    "no_lookalike": false,
+    "felt_style": true,
+    "clean_edge": true,
+    "pass": false,
+    "fix": "Use plain boxes connected by arrows; redesign the otter with distinct, original facial and body features."
+  }
+]

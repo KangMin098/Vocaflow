@@ -269,3 +269,10 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 
 - 놀이 6 후속 태엽새 공방은 64b42f292의 독립 읽기 개발판이다. node scripts/play-world-b/verbs/build.mjs로 output/play-world-b/verbs/birds.html을 생성한다. 다음 검토는 움직임 줄이기에서 stop과 push가 구별되는지, 실제 수업에서 stop 의미를 선행 학습했는지다. 세 WAV 미수용으로 듣기 실적은 0이다. A의 철길 놀이를 재제작하지 않는다.
 - 놀이 5 여섯 쌍은 output/play-world-b/blend/workshop.html에서 비교한다. 특히 try와 fail의 의미 구별 및 접촉·가림에 대한 독립 검토가 남았다. 묵음 e 세 쌍과 ar 보류 유지. 놀이 10·11은 위 §24의 읽기 개발판과 출제 검증을 유지한다. 그래픽 R41 독립 판정, 실기기·실제 학습자 검증은 미완료다.
+
+## D3 그림 묶음 — 2026-12-27 (22:10 조율 1번 닫기)
+
+- 섬 3 남은 낱말 그림 133/133(`art-src/game/words-isl3b/pics`, 480² 투명) · 목록 `words.json`(낱말·파일·sha256). 시트 16장 중 3·6·7번은 불투명로 나와 다시, 다른 모델이 짚은 흠 6낱말(fail·mathematics·plan·meet·need·nice)은 고침 시트에서 통과. D1 검토표는 건드리지 않았다.
+- 섬 2 큰 그림 29/29(`words-isl2-large/pics`, 1024²) — train 은 세 번째 그림으로 통과.
+- 섬 6 빠진 낱말 5/5(`words-isl6b/pics`) · 섬 6 장면 360/360(`scenes-isl6/out`, 합성 360).
+- 남은 흠: soft(섬 3, 가운데 눌린 자국이 흐림 — 두 번 탈락) · press(섬 6, 수달이 곰처럼 보인다는 판정 한 번 — 그대로 둠) → PLAY_LATER. 그림 집기를 세션 번호로 바꿨다(D1 도 같은 Codex 폴더를 써 최신 파일 집기가 남의 그림을 집은 일이 한 번 있었다).

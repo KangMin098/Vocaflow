@@ -1,0 +1,1158 @@
+{
+ "f01.t1": {
+  "afraid": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "afternoon": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.66
+  },
+  "age": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  },
+  "arrive": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "autumn": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.61
+  },
+  "baseball": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.65
+  },
+  "birth": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "board": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "borrow": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.67
+  }
+ },
+ "f02.t1": {
+  "busy": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  },
+  "buy": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "call": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  },
+  "chance": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "change": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "cheap": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.47
+  },
+  "check": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "cheese": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.44
+  },
+  "chicken": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.58
+  }
+ },
+ "f03.t1": {
+  "chocolate": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "city": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "class": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "clever": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "climb": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "close": {
+   "ok": false,
+   "problems": [
+    "칸을 넘어감(두 칸이 붙었거나 큼)"
+   ],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "clothes": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "collect": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "college": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  }
+ },
+ "f04.t1": {
+  "come": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "company": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "compute": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  },
+  "congratulate": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "cool": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "cover": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "cry": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "customer": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.36
+  },
+  "dark": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.39
+  }
+ },
+ "f05.t1": {
+  "day": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "decide": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "drive": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.64
+  },
+  "earth": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "evening": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "fail": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.63
+  },
+  "fall": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.61
+  },
+  "far": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "fast": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.76
+  }
+ },
+ "f06.t1": {
+  "feel": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "find": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "fine": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "finish": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "flower": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "fly": {
+   "ok": false,
+   "problems": [
+    "칸을 넘어감(두 칸이 붙었거나 큼)"
+   ],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "forest": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "free": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "fresh": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  }
+ },
+ "f07.t1": {
+  "future": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "go": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "good": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "grandfather": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "gray": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "hang": {
+   "ok": false,
+   "problems": [
+    "칸을 넘어감(두 칸이 붙었거나 큼)"
+   ],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "hard": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "hate": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "history": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  }
+ },
+ "f08.t1": {
+  "hold": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "holiday": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "honest": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "hope": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.63
+  },
+  "hunt": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.61
+  },
+  "hurry": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "ice": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "introduce": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "kind": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  }
+ },
+ "f09.t1": {
+  "knife": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.73
+  },
+  "large": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "late": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.71
+  },
+  "life": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.69
+  },
+  "like": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "long": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.87
+  },
+  "look": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "low": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.58
+  },
+  "mathematics": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.65
+  }
+ },
+ "f10.t1": {
+  "meet": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "morning": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "need": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  },
+  "new": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.46
+  },
+  "nice": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "old": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "open": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.44
+  },
+  "place": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.44
+  }
+ },
+ "f11.t1": {
+  "power": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "print": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "push": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  },
+  "ready": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "remember": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "return": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.66
+  },
+  "safe": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.28
+  },
+  "save": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.7
+  },
+  "say": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  }
+ },
+ "f12.t1": {
+  "school": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "see": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.64
+  },
+  "send": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "shop": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.37
+  },
+  "show": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "shy": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "sick": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.42
+  },
+  "slow": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.69
+  },
+  "soft": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  }
+ },
+ "f13.t1": {
+  "space": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.38
+  },
+  "staff": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "stay": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.63
+  },
+  "street": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.61
+  },
+  "strong": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  },
+  "talk": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "tall": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.73
+  },
+  "teach": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.44
+  },
+  "thing": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  }
+ },
+ "f14.t1": {
+  "think": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.6
+  },
+  "thirst": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  },
+  "ticket": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "touch": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "town": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.47
+  },
+  "track": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "turn": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.63
+  },
+  "wait": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "wake": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  }
+ },
+ "f15.t1": {
+  "warm": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "watch": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "way": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "wedding": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.4
+  },
+  "wish": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.61
+  },
+  "wrong": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "lazy": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  }
+ },
+ "f03.t2": {
+  "chocolate": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.47
+  },
+  "city": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.46
+  },
+  "class": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.36
+  },
+  "clever": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.65
+  },
+  "climb": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "close": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.41
+  },
+  "clothes": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "collect": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "college": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  }
+ },
+ "f06.t2": {
+  "feel": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "find": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  },
+  "fine": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "finish": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "flower": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.66
+  },
+  "fly": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "forest": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  },
+  "free": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "fresh": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  }
+ },
+ "f07.t2": {
+  "future": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "go": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "good": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "grandfather": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "gray": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "hang": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "hard": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "hate": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.65
+  },
+  "history": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.47
+  }
+ },
+ "f16.t1": {
+  "fail": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "mathematics": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "plan": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "meet": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "need": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "nice": {
+   "ok": false,
+   "problems": [
+    "칸을 넘어감(두 칸이 붙었거나 큼)"
+   ],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "soft": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "zz4": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  }
+ },
+ "f16.t2": {
+  "fail": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "mathematics": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "plan": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "meet": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "need": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "nice": {
+   "ok": false,
+   "problems": [
+    "칸을 넘어감(두 칸이 붙었거나 큼)"
+   ],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "soft": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  },
+  "zz4": {
+   "ok": false,
+   "problems": [
+    "빈 칸 또는 너무 작음"
+   ]
+  }
+ },
+ "f16.t3": {
+  "fail": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.62
+  },
+  "mathematics": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "plan": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "meet": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "need": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "nice": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "soft": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "zz4": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  }
+ }
+}

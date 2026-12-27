@@ -1,0 +1,177 @@
+== sheet 1
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f01.t1.png
+== sheet 2
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f02.t1.png
+== sheet 3
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f03.t1.png
+chocolate ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+city ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+class ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+clever ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+climb ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+close ['Ä­À» ³Ñ¾î°¨(µÎ Ä­ÀÌ ºÙ¾ú°Å³ª Å­)']
+clothes ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+collect ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+college ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    im=Image.open('pics/'+w+'.webp').resize((480,480));sh.paste(im,((i%3)*480,(i//3)*480),im);ImageDraw.Draw(sh).text(((i%3)*480+8,(i//3)*480+6),str(i+1),fill=(0,0,0))
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\projects\vocaflow\main\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'pics/chocolate.webp'
+1 chocolate FAIL Please reattach the contact sheet so I can inspect this cell.
+2 city FAIL Please reattach the contact sheet so I can inspect this cell.
+3 class FAIL Please reattach the contact sheet so I can inspect this cell.
+4 clever FAIL Please reattach the contact sheet so I can inspect this cell.
+5 climb FAIL Please reattach the contact sheet so I can inspect this cell.
+6 close FAIL Please reattach the contact sheet so I can inspect this cell.
+7 clothes FAIL Please reattach the contact sheet so I can inspect this cell.
+8 collect FAIL Please reattach the contact sheet so I can inspect this cell.
+9 college FAIL Please reattach the contact sheet so I can inspect this cell.
+== sheet 4
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f04.t1.png
+== sheet 5
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f05.t1.png
+6 fail FAIL Show the blocks collapsed in a clear pile, with the sad otter beside them.
+== sheet 6
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f06.t1.png
+feel ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+find ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+fine ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+finish ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+flower ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+fly ['Ä­À» ³Ñ¾î°¨(µÎ Ä­ÀÌ ºÙ¾ú°Å³ª Å­)']
+forest ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+free ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+fresh ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    im=Image.open('pics/'+w+'.webp').resize((480,480));sh.paste(im,((i%3)*480,(i//3)*480),im);ImageDraw.Draw(sh).text(((i%3)*480+8,(i//3)*480+6),str(i+1),fill=(0,0,0))
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\projects\vocaflow\main\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'pics/feel.webp'
+
+== sheet 7
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f07.t1.png
+future ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+go ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+good ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+grandfather ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+gray ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+hang ['Ä­À» ³Ñ¾î°¨(µÎ Ä­ÀÌ ºÙ¾ú°Å³ª Å­)']
+hard ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+hate ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+history ['ºó Ä­ ¶Ç´Â ³Ê¹« ÀÛÀ½']
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    im=Image.open('pics/'+w+'.webp').resize((480,480));sh.paste(im,((i%3)*480,(i//3)*480),im);ImageDraw.Draw(sh).text(((i%3)*480+8,(i//3)*480+6),str(i+1),fill=(0,0,0))
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\projects\vocaflow\main\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'pics/future.webp'
+1 future FAIL Reattach the contact sheet; the image file was not available to inspect.
+2 go FAIL Reattach the contact sheet; the image file was not available to inspect.
+3 good FAIL Reattach the contact sheet; the image file was not available to inspect.
+4 grandfather FAIL Reattach the contact sheet; the image file was not available to inspect.
+5 gray FAIL Reattach the contact sheet; the image file was not available to inspect.
+6 hang FAIL Reattach the contact sheet; the image file was not available to inspect.
+7 hard FAIL Reattach the contact sheet; the image file was not available to inspect.
+8 hate FAIL Reattach the contact sheet; the image file was not available to inspect.
+9 history FAIL Reattach the contact sheet; the image file was not available to inspect.
+== sheet 8
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f08.t1.png
+== sheet 9
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f09.t1.png
+9 mathematics FAIL Remove the ruler's measurement marks; keep the tools free of symbols.
+== sheet 10
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f10.t1.png
+1 meet FAIL Redesign the otters with distinct, original facial and body features.
+3 need FAIL Redesign the otter with distinct, original facial and body features.
+5 nice FAIL Redesign the otter with distinct, original facial and body features.
+9 plan FAIL Use plain boxes connected by arrows; redesign the otter with distinct, original facial and body features.
+== sheet 11
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f11.t1.png
+== sheet 12
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f12.t1.png
+1 school FAIL Remove the light-grey contact-sheet background and export with transparency.
+2 see FAIL Remove the light-grey contact-sheet background and export with transparency.
+3 send FAIL Show the envelope half inside the mailbox; remove the light-grey contact-sheet background.
+4 shop FAIL Remove the light-grey contact-sheet background and export with transparency.
+5 show FAIL Remove the light-grey contact-sheet background and export with transparency.
+6 shy FAIL Have the otter look down; remove the light-grey contact-sheet background.
+7 sick FAIL Remove the light-grey contact-sheet background and export with transparency.
+8 slow FAIL Extend the snail trail; remove the light-grey contact-sheet background.
+9 soft FAIL Use a cloud-like pillow with a clear paw-press dent; remove the light-grey contact-sheet background.
+== sheet 13
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f13.t1.png
+== sheet 14
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f14.t1.png
+== sheet 15
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f15.t1.png
+8  FAIL Provide the missing eighth picture and its target word.
+9  FAIL Provide the missing ninth picture and its target word.
+DONE
+== retry sheet 3
+== retry sheet 3
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f03.t2.png
+== retry sheet 6
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f06.t2.png
+== retry sheet 7
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f07.t2.png
+RETRYDONE
+== fix sheet 16
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f16.t1.png
+fail ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+mathematics ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+plan ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+meet ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+need ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+nice ['ì¹¸ì„ ë„˜ì–´ê°(ë‘ ì¹¸ì´ ë¶™ì—ˆê±°ë‚˜ í¼)']
+soft ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+zz4 ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    im=Image.open('pics/'+w+'.webp').resize((480,480));sh.paste(im,((i%3)*480,(i//3)*480),im);ImageDraw.Draw(sh).text(((i%3)*480+8,(i//3)*480+6),str(i+1),fill=(0,0,0))
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\projects\vocaflow\main\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'pics/zz4.webp'
+1 fail FAIL Attach the contact sheet so this cell can be reviewed.
+2 mathematics FAIL Attach the contact sheet so this cell can be reviewed.
+3 plan FAIL Attach the contact sheet so this cell can be reviewed.
+4 meet FAIL Attach the contact sheet so this cell can be reviewed.
+5 need FAIL Attach the contact sheet so this cell can be reviewed.
+6 nice FAIL Attach the contact sheet so this cell can be reviewed.
+7 soft FAIL Attach the contact sheet so this cell can be reviewed.
+8 zz4 FAIL Attach the contact sheet so this cell can be reviewed.
+9  FAIL Attach the contact sheet and specify the intended meaning for cell 9.
+FIXDONE
+== fix sheet 16 try2
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl3b\raw\f16.t2.png
+fail ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+mathematics ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+plan ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+meet ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+need ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+nice ['ì¹¸ì„ ë„˜ì–´ê°(ë‘ ì¹¸ì´ ë¶™ì—ˆê±°ë‚˜ í¼)']
+soft ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+zz4 ['ë¹ˆ ì¹¸ ë˜ëŠ” ë„ˆë¬´ ì‘ìŒ']
+Traceback (most recent call last):
+  File "<string>", line 5, in <module>
+    im=Image.open('pics/'+w+'.webp').resize((480,480));sh.paste(im,((i%3)*480,(i//3)*480),im);ImageDraw.Draw(sh).text(((i%3)*480+8,(i//3)*480+6),str(i+1),fill=(0,0,0))
+       ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\projects\vocaflow\main\.venv\Lib\site-packages\PIL\Image.py", line 3654, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'pics/zz4.webp'
+1 fail FAIL Unable to inspect: the image file is missing.
+2 mathematics FAIL Unable to inspect: the image file is missing.
+3 plan FAIL Unable to inspect: the image file is missing.
+4 meet FAIL Unable to inspect: the image file is missing.
+5 need FAIL Unable to inspect: the image file is missing.
+6 nice FAIL Unable to inspect: the image file is missing.
+7 soft FAIL Unable to inspect: the image file is missing.
+8 zz4 FAIL Unable to inspect: the image file is missing.
+9  FAIL Unable to inspect: the image file is missing.
+FIX16DONE
