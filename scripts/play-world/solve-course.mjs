@@ -25,6 +25,8 @@ async function act(p, a, st) {
     case 'read-match': for (const w of a.words) { await want(`${w.ko} 그림`); await p.waitForTimeout(350) } return
     case 'sentence-build': case 'scene-order': { const many = a.kind === 'sentence-build' ? a.pieces : a.scenes; for (let i = 0; i < many.length; i++) { await p.evaluate(at => { const e = document.querySelectorAll('main.kids-course .kids-choices button.kids-answer')[at]; e?.click() }, a.shown.indexOf(i)); await p.waitForTimeout(300) } return }
     case 'sentence-picture': { const alt = a.choices.find(c => c.image === a.answer)?.imageAlt; if (!(await want(alt))) await p.evaluate(at => document.querySelectorAll('main.kids-course button.kids-answer')[at]?.click(), a.choices.findIndex(c => c.image === a.answer)); return }
+    case 'say-frame': if (!a.retell) { await want(`${a.choices[0].ko} 그림 고르기`); await p.waitForTimeout(250) } await want('소리 내어 말했어요'); return // 마이크 없이 「말했어요」로 지나간다
+    case 'write-frame': { const words = a.allowed[0].split(' '), used = new Set(); for (const w of words) { const at = a.shown.findIndex(i => !used.has(i) && a.pieces[i] === w); used.add(a.shown[at]); await p.evaluate(n => document.querySelectorAll('main.kids-course .kids-build-pieces button')[n]?.click(), at); await p.waitForTimeout(250) } return }
     case 'repeat': return // 다음 단추가 처음부터 있다
     default: // 글자 고르기: 이름에 정답 글자가 든 단추
       if (a.answer) await p.evaluate(ans => { const e = [...document.querySelectorAll('main.kids-course button.kids-answer, main.kids-course button.pc-standee')].find(b => !b.disabled && ((b.getAttribute('aria-label') ?? '') + ' ' + b.textContent).split(/[^A-Za-z]+/).includes(ans)); e?.click() }, a.answer)
@@ -65,6 +67,14 @@ for (const key of keys) {
           continue
         }
       }
+      // 다시 말하기의 '다음'은 마지막 장면을 빼면 장면을 넘긴다. 장면마다 그림이 실제로 떴는지도 적는다.
+      if (kind === 'say-frame' && c.activities[idx].retell) {
+        const at = await p.evaluate(() => +(document.querySelector('.kids-say-retell')?.getAttribute('data-scene') ?? -1)), pic = await p.evaluate(() => { const e = document.querySelector('.kids-say-retell .kids-picture img'); return e ? e.complete && e.naturalWidth > 0 : null })
+        if (pic === false) errs.push(`장면 그림 없음 ${idx}-${at}`)
+        await p.screenshot({ path: `${SHOTS}/${unit}-${day}-say-${at}.jpg`, type: 'jpeg', quality: 80 })
+        if (at >= 0 && at < c.activities[idx].retell.length - 1) { await act(p, c.activities[idx]); await p.waitForTimeout(400); if (!(await click(p, 'main.kids-course .kids-next', '다음 장면'))) { if (++tries > 25) { stuck = `${idx} 다시 말하기 ${at}번째`; break } } await p.waitForTimeout(400); continue }
+      }
+      if (kind === 'write-frame') await p.screenshot({ path: `${SHOTS}/${unit}-${day}-write.jpg`, type: 'jpeg', quality: 80 })
       if (process.env.PACE && await p.evaluate(() => { const e = document.querySelector('main.kids-course .kids-next'); return !!e && !e.disabled })) await p.waitForTimeout(+process.env.PACE) // 아이는 도구처럼 곧바로 넘기지 않는다
       const next = await p.evaluate(() => { const e = document.querySelector('main.kids-course .kids-next'); if (!e || e.disabled) return false; e.click(); return true })
       if (!next) { await act(p, c.activities[idx], tries); await p.waitForTimeout(700); if (++tries > 25) { stuck = `${idx} ${c.activities[idx].kind} 풀지 못함`; break } continue }
