@@ -24,8 +24,8 @@ export function meetSpots(before: number, next: number): { before: number[]; nex
 }
 export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void }
 
-export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
-  const { PIXI, root, size, reduced } = ctx, next = castOf(input.group), sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
+export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; /** 넷이 서는 차례(나이대). 그 무리의 넷이 아니면 정한 차례 */ order?: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
+  const { PIXI, root, size, reduced } = ctx, given = castOf(input.group), next = input.order && input.order.length === given.length && given.every(w => input.order!.includes(w)) ? [...input.order] : given, sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
   // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금의 들판. 홈을 세우지 못하면 들판에서 만난다
   const hill = new PIXI.Container(), place = input.group > 1 ? await buildHomeScene({ ...ctx, root: hill }, { tier: input.group as 2 | 3, marks: 0, time: 'day', clear: true }).catch(() => null) : null
   await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
