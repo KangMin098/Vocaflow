@@ -1,0 +1,8 @@
+{
+ "about": "이야기 주인공 이름의 한 곳(31차 · PLAY_CHARACTER_GROWTH_DESIGN §13.3). name 만 바꾸고 apply-hero-r31.mts 를 돌리면 글·꾸러미(질문 포함)·소리 목록이 따라 바뀐다. applied = 지금 글에 들어가 있는 이름(처음엔 null · 글에는 {hero} 자리표).",
+ "tiers": {
+  "tier1": { "islands": [1, 2, 3], "who": "핍(첫 무리)", "name": "Pip", "applied": null, "ready": true },
+  "tier2": { "islands": [4, 5], "who": "둘째 무리 대표 — D2 가 정함", "name": null, "applied": null, "ready": false },
+  "tier3": { "islands": [6], "who": "셋째 무리 대표 — D2 가 정함", "name": null, "applied": null, "ready": false }
+ }
+}
