@@ -18,6 +18,8 @@ for p in S['page_list']:
         else: continue
     refs=list(bix)
     names='images 1-3 = character sheet and poses of BIX (the hero)'
+    if n==1 and os.path.exists(f'{out}/p1.r1.png'):
+        refs=[f'{out}/p1.r1.png']+bix; names='image 1 = the CURRENT page 1: keep its stage, Bix, colors and light exactly and only apply the change; images 2-4 = character sheet and poses of BIX'
     if n>1 and os.path.exists(f'{out}/p1.png'):
         refs=[f'{out}/p1.png']+([f'{out}/p{n-1}.png'] if n>2 and os.path.exists(f'{out}/p{n-1}.png') else [])+bix
         k=len(refs)-3
