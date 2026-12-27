@@ -4,11 +4,15 @@ import numpy as np, cv2, json
 SKIN, SKIN2, GOLD, NAVY, GREEN, CREAM, CORD, DARK = (250, 148, 160), (247, 103, 122), (247, 176, 22), (38, 51, 90), (46, 122, 70), (250, 236, 208), (226, 150, 18), (24, 32, 58)
 # a = 머리 배율, 머리(모자 꼭대기~턱 755) : 몸(턱~땅) = 1:1.4 / 1:1.8
 SHAPES = {
+    1: dict(a=1.0, ratio=1.07, torso=384, sx=(768, 1158), sy=16, arm=306, leg=(800, 1128), aw=(98, 84), lw=(124, 110), tall=1.0),
     2: dict(a=.96, ratio=1.4, torso=430, sx=(792, 1134), sy=54, arm=392, leg=(830, 1096), aw=(94, 76), lw=(122, 96), tall=1.04),
     3: dict(a=.92, ratio=1.8, torso=520, sx=(792, 1134), sy=58, arm=492, leg=(834, 1092), aw=(104, 82), lw=(136, 112), tall=1.07),
 }
 for s in SHAPES.values(): s['chin'] = 1800 - 755 * s['a'] * s['ratio']; s['neck'] = s['chin'] + 16; s['hip'] = s['neck'] + s['torso']; s['shoulder'] = s['neck'] + s['sy']; s['knee'] = s['hip'] + (1800 - s['hip']) * .5
+SHAPES[1].update(chin=990, neck=1024, hip=1408, shoulder=1040, knee=1576)
 rng = np.random.default_rng(23)
+# 무리의 수준: 1 평면 색과 큰 덩어리(바느질 · 주머니 · 손가락 없음) · 2 옷과 소품, 그림자 한 겹 · 3 재질과 무늬, 빛 두 겹
+LEVEL = 2
 def smooth(P, n=14, closed=True):
     P = np.array(P, float); N = len(P); out = []
     for i in range(N if closed else N - 1):
@@ -29,8 +33,11 @@ class Part:
         d = cv2.distanceTransform((np.pad(m, 1) > .5).astype(np.uint8), cv2.DIST_L2, 5)[1:-1, 1:-1]; g = cv2.GaussianBlur(np.sqrt(np.minimum(d, th) / th) * th, (0, 0), 1.8); gy, gx = cv2.Sobel(g, cv2.CV_32F, 0, 1) / 8, cv2.Sobel(g, cv2.CV_32F, 1, 0) / 8
         vol = cv2.GaussianBlur(d, (0, 0), 9); vy, vx = cv2.Sobel(vol, cv2.CV_32F, 0, 1) / 8, cv2.Sobel(vol, cv2.CV_32F, 1, 0) / 8
         lum = 1 + np.clip(gy * .085 + gx * .05, -.12, .06) + round_ * np.clip(vy * .6 + vx * .8, -1, 1); base = np.array(c, np.float32); amp = .62 if sum(c) > 260 else .5
+        if LEVEL == 1: lum = 1 + (lum - 1) * .75; amp *= .8
+        if LEVEL == 3: ys = np.where(m.max(1) > .3)[0]; yy = (np.arange(s.h) - (ys[0] if len(ys) else 0)) / max(1, (np.ptp(ys) if len(ys) else 1)); rim = np.exp(-((d - 4) / 3.2) ** 2) * np.clip(-(gy * 1.3 + gx) * -1, 0, 1) * (th > 6); lum = lum * (1.07 - .17 * np.clip(yy, 0, 1))[:, None] + .16 * cv2.GaussianBlur(rim.astype(np.float32), (0, 0), 1.1)
         col = base * lum[..., None] + s.fib[..., None] * amp; s.o[..., :3] = s.o[..., :3] * (1 - m[..., None]) + col * m[..., None]; s.o[..., 3] = np.maximum(s.o[..., 3], m * 255)
     def stitch(s, P, c=CREAM, w=4.5, dash=15, gap=12):
+        if LEVEL == 1: return
         P = np.array(P, float); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; at = 6
         while at + dash < d[-1]: q = [[np.interp(v, d, P[:, 0]), np.interp(v, d, P[:, 1])] for v in np.linspace(at, at + dash, 4)]; s.lay(s.line(q, w), c, 3, .4, (1, 2), 2); at += dash + gap
     def paste(s, im, cx, cy, k=1, cast=.4):
@@ -42,6 +49,7 @@ def mirror(P): return [(1926 - x, y) for x, y in P]
 def hand(p, x, y, side, w, k=1.0):
     """아래로 늘어뜨린 손: 손바닥, 손가락 셋, 엄지. side -1 = 화면 왼쪽 손(엄지가 몸 쪽)"""
     t = -side
+    if LEVEL == 1: p.lay(p.tube((x + t * w * .3, y - 10 * k), (x + t * w * .56, y + 20 * k), 36 * k, 32 * k), SKIN, 8, .15); p.lay(p.poly(smooth([(x - w * .52, y - 34 * k), (x, y - 44 * k), (x + w * .52, y - 34 * k), (x + w * .6, y + 10 * k), (x + w * .34, y + 44 * k), (x - w * .34, y + 44 * k), (x - w * .6, y + 10 * k)])), SKIN, 11, .1); return
     p.lay(p.tube((x + t * w * .34, y - 16 * k), (x + t * w * .56, y + 26 * k), 34 * k, 28 * k), SKIN, 8, .2)
     for i, (dx, L) in enumerate(((-.36, 52), (.0, 62), (.34, 54))): p.lay(p.tube((x + dx * w * .82, y + 8 * k), (x + dx * w * .98, y + L * k), 33 * k, 29 * k), SKIN, 8, .3, (2, 3), 4)
     p.lay(p.poly(smooth([(x - w * .52, y - 34 * k), (x, y - 44 * k), (x + w * .52, y - 34 * k), (x + w * .6, y + 6 * k), (x + w * .5, y + 30 * k), (x, y + 38 * k), (x - w * .5, y + 30 * k), (x - w * .6, y + 6 * k)])), SKIN, 10, .16, (1, 3), 5, .05)
@@ -53,62 +61,67 @@ def shoe(p, x, y, d, w, side_view=False):
     for v in (.16, .34): p.lay(p.line([q(v - .1, -78 + v * 34), q(v + .1, -70 + v * 34)], 8), CREAM, 4, .4, (1, 3), 3)
 def cuff(p, x, y, w, h, c, cast=.45): p.lay(p.poly(smooth([(x - w / 2, y), (x, y + 5), (x + w / 2, y), (x + w / 2 + 3, y + h / 2), (x + w / 2, y + h), (x, y + h + 6), (x - w / 2, y + h), (x - w / 2 - 3, y + h / 2)], 6)), c, 10, cast, (1, 7), 7)
 
-def pieces(n, compass):
+def pieces(n, compass, emblem=None):
     """단계 n 의 앞모습 조각 {이름: (그림, 왼쪽 위 x, y, 관절)}"""
     S = SHAPES[n]; neck, hip, sh, knee = S['neck'], S['hip'], S['shoulder'], S['knee']; out = {}; T = {}
     def done(name, p, joint): out[name] = (p.out(), p.x0, p.y0, joint)
-    done('body', torso(n, 'front', compass), (963, hip))
+    b = torso(n, 'front', compass)
+    if emblem: emblem(b, n, S)
+    done('body', b, (963, hip))
     for s, i, d in (('l', 0, -1), ('r', 1, 1)):
-        x, (wa, wb) = S['sx'][i], S['aw']; e = (x + d * S['arm'] * .16, sh + S['arm'] * .52); h = (x + d * S['arm'] * .27, sh + S['arm']); T[f'hand-{s}'] = h
+        x, (wa, wb) = S['sx'][i], S['aw']; e = (x + d * S['arm'] * .16, sh + S['arm'] * .52) if n > 1 else (736 if d < 0 else 1190, 1208); h = (x + d * S['arm'] * .27, sh + S['arm']) if n > 1 else (714 if d < 0 else 1214, 1345); T[f'hand-{s}'] = h
         p = Part(min(x, e[0]) - 90, sh - 80, max(x, e[0]) + 90, e[1] + 90); mid = lambda k: (x + (e[0] - x) * k, sh + (e[1] - sh) * k)
-        if n == 2:
+        if n <= 2:
             p.lay(p.tube((x, sh), e, wa * .88, wa * .84), SKIN, 11); p.lay(p.tube((x, sh), mid(.42), wa * 1.16, wa * 1.24), GOLD, 11, .45); a, b = mid(.62), mid(.8); u = np.array([e[1] - sh, -(e[0] - x)]) / np.hypot(e[0] - x, e[1] - sh)
             lim = p.poly([np.array(mid(-.6)) + u * 200, np.array(mid(-.6)) - u * 200, np.array(mid(.64)) - u * 200, np.array(mid(.64)) + u * 200]); q = Part(p.x0, p.y0, p.x0 + p.w, p.y0 + p.h); q.lay(q.tube((x, sh), e, wa * .88, wa * .84), SKIN, 11); q.lay(q.tube((x, sh), mid(.95), wa * 1.1, wa * 1.3), GOLD, 7, .5, only=lim); p = q
             q.lay(q.line([np.array(mid(.6)) + u * wa * .64, np.array(mid(.6)) - u * wa * .64], 20), CREAM, 7, .45, (1, 6), 6)
         else:
             p.lay(p.tube((x, sh), e, wa * 1.1, wa * 1.04), GOLD, 7); p.lay(p.poly(smooth([(e[0] - 26, e[1] - 42), (e[0] + 24, e[1] - 42), (e[0] + 27, e[1] + 14), (e[0] - 28, e[1] + 14)], 10)), NAVY, 6, .35, (1, 4), 4); p.stitch(smooth([(e[0] - 18, e[1] - 33), (e[0] + 17, e[1] - 33), (e[0] + 19, e[1] + 6), (e[0] - 20, e[1] + 6)], 10), w=3, dash=9, gap=8)
         done(f'arm-upper-{s}', p, (x, sh))
-        p = Part(min(e[0], h[0]) - 90, e[1] - 80, max(e[0], h[0]) + 90, h[1] + 100); p.lay(p.tube(e, (h[0], h[1] - 24), wa * .84, wb * .86), SKIN, 11); hand(p, h[0], h[1], d, wb, 1.14 if n == 2 else 1.18)
+        p = Part(min(e[0], h[0]) - 90, e[1] - 80, max(e[0], h[0]) + 90, h[1] + 100); p.lay(p.tube(e, (h[0], h[1] - 24), wa * .84, wb * .86), SKIN, 11); hand(p, h[0], h[1], d, wb, {1: 1.0, 2: 1.14, 3: 1.18}[n])
         if n == 3: k = .44; m = (e[0] + (h[0] - e[0]) * k, e[1] + (h[1] - e[1]) * k); p.lay(p.tube(e, m, wa * 1.04, wa * 1.0), GOLD, 11, .5); u = np.array([h[1] - e[1], -(h[0] - e[0])]) / np.hypot(h[0] - e[0], h[1] - e[1]); v = np.array([-u[1], u[0]]); c = np.array(m) + v * wa * .3; p.lay(p.line([c + u * wa * .56, c - u * wa * .56], 30), GOLD, 9, .5, (1, 6), 6); p.stitch([c + u * wa * .5, c - u * wa * .5], w=3.4, dash=10, gap=8)
         done(f'arm-lower-{s}', p, e)
         lx, (wu, wl) = S['leg'][i], S['lw']; done(f'leg-upper-{s}', leg_upper(n, lx, hip, knee, d), (lx, hip)); done(f'leg-lower-{s}', leg_lower(n, lx, knee, d), (lx, knee))
     return out, T
 def leg_upper(n, x, hip, knee, d, side=False):
     S = SHAPES[n]; wu, wl = S['lw']; p = Part(x - 130, hip - 90, x + 130, knee + 110)
-    if n == 2: p.lay(p.tube((x, hip), (x, knee), wl * .92, wl * .9), SKIN, 11); p.lay(p.poly([(x - wu * .56, hip - 60), (x + wu * .56, hip - 60), (x + wu * .66, knee - 34), (x - wu * .66, knee - 34)]), NAVY, 12, .4); cuff(p, x, knee - 62, wu * 1.42, 46, NAVY)
+    if n <= 2: p.lay(p.tube((x, hip), (x, knee), wl * .92, wl * .9), SKIN, 11); p.lay(p.poly([(x - wu * .56, hip - 60), (x + wu * .56, hip - 60), (x + wu * .66, knee - 34), (x - wu * .66, knee - 34)]), NAVY, 12, .4); cuff(p, x, knee - 62, wu * 1.42, 46, NAVY)
     else: p.lay(p.tube((x, hip), (x, knee), wu * 1.12, wu * 1.0), NAVY, 12)
     if n == 3: p.lay(p.poly(smooth([(x - 32, knee - 34), (x + 32, knee - 34), (x + 35, knee + 36), (x - 34, knee + 36)], 10)), (62, 82, 134), 6, .35, (1, 4), 4); p.stitch(smooth([(x - 23, knee - 24), (x + 23, knee - 24), (x + 25, knee + 27), (x - 24, knee + 27)] , 10), w=3.2, dash=10, gap=8)
     lx = x + (0 if side else d * wu * .28); y0 = hip + (knee - hip) * (.2 if n == 2 else .28)
+    if LEVEL == 1: return p
     p.lay(p.line([(lx, y0), (lx, y0 + 60)], 4), CREAM, 3, .4, (1, 2), 2)
     for v in (10, 54): p.lay(p.line([(lx - 13, y0 + v), (lx + 13, y0 + v)], 13), (232, 200, 150), 5, .45, (1, 3), 3)
     return p
 def leg_lower(n, x, knee, d, side=False):
     S = SHAPES[n]; wu, wl = S['lw']; p = Part(x - 170, knee - 90, x + 170, 1806)
-    if n == 2: p.lay(p.tube((x, knee), (x, 1740), wl * .9, wl * .82), SKIN, 11); cuff(p, x, 1674, wl * .98, 40, CREAM, .3); shoe(p, x, 1800, d, wl, side)
+    if n == 1: p.lay(p.tube((x, knee), (x, 1724), wl * .9, wl * .92), SKIN, 11); p.lay(p.poly(smooth([(x - d * wl * .46, 1712), (x + d * wl * .3, 1704), (x + d * wl * .92, 1730), (x + d * wl * 1.0, 1776), (x + d * wl * .8, 1800), (x - d * wl * .42, 1800), (x - d * wl * .56, 1764)])), SKIN, 12, .12)
+    elif n == 2: p.lay(p.tube((x, knee), (x, 1740), wl * .9, wl * .82), SKIN, 11); cuff(p, x, 1674, wl * .98, 40, CREAM, .3); shoe(p, x, 1800, d, wl, side)
     else:
         shoe(p, x, 1800, d, wl, side); p.lay(p.poly(smooth([(x - wl * .47, 1650), (x + wl * .47, 1650), (x + wl * .5, 1726), (x, 1732), (x - wl * .5, 1726)], 8)), GREEN, 10, .2, (1, 4), 5); p.lay(p.tube((x, knee), (x, 1640), wu, wl * .98), NAVY, 12); cuff(p, x, 1628, wl * 1.24, 48, NAVY)
     return p
 def torso(n, view, compass):
-    S = SHAPES[n]; neck, hip = S['neck'], S['hip']; p = Part(640, neck - 110, 1290, hip + 170); C = 963; w = 1.0 if view != 'side' else .74; X = lambda v: C + v * w; hem = hip - (58 if n == 2 else 78)
+    S = SHAPES[n]; neck, hip = S['neck'], S['hip']; p = Part(640, neck - 110, 1290, hip + 170); C = 963; w = 1.0 if view != 'side' else .74; X = lambda v: C + v * w; hem = hip - (58 if n <= 2 else 78)
     p.lay(p.tube((C, neck - 60), (C, neck + 60), 104 * S['a'], 118 * S['a']), SKIN, 10)
     # 바지 허리
-    leg = 200 if n == 2 else 196
+    leg = 200 if n <= 2 else 196
     p.lay(p.poly(smooth([(X(-168), hem - 40), (X(0), hem - 46), (X(168), hem - 40), (X(leg - 6), hip + 20), (X(leg), hip + 66), (X(118), hip + 84), (X(22), hip + 74), (X(0), hip + 52), (X(-22), hip + 74), (X(-118), hip + 84), (X(-leg), hip + 66), (X(-leg + 6), hip + 20)], 10)), NAVY, 13, .3)
     if view == 'front': p.lay(p.line([(C, hem + 30), (C + 2, hip + 46)], 4), DARK, 3, 0)
     if view != 'side':
-        for q in (-1, 1): p.lay(p.line(smooth([(C + q * 172, hem + 44), (C + q * 128, hem + 66), (C + q * 104, hem + 40)], 10, False), 4), DARK, 3, 0); p.stitch(smooth([(C + q * 174, hem + 54), (C + q * 126, hem + 78), (C + q * 94, hem + 42)], 10, False), (150, 164, 206), 3, 9, 8)
+        for q in (-1, 1) if LEVEL > 1 else (): p.lay(p.line(smooth([(C + q * 172, hem + 44), (C + q * 128, hem + 66), (C + q * 104, hem + 40)], 10, False), 4), DARK, 3, 0); p.stitch(smooth([(C + q * 174, hem + 54), (C + q * 126, hem + 78), (C + q * 94, hem + 42)], 10, False), (150, 164, 206), 3, 9, 8)
     # 노란 옷
-    top = neck + 6; A = [(-76, top - 2), (-150, top + 8), (-206, top + 62), (-184, top + 130), (-186, top + 230), (-206, hem + 4), (-110, hem + 18), (0, hem + 22), (110, hem + 18), (206, hem + 4), (186, top + 230), (184, top + 130), (206, top + 62), (150, top + 8), (76, top - 2), (0, top + 34)] if n == 2 else [(-78, top - 2), (-150, top + 8), (-208, top + 66), (-184, top + 150), (-172, top + 290), (-184, hem + 4), (-100, hem + 16), (0, hem + 20), (100, hem + 16), (184, hem + 4), (172, top + 290), (184, top + 150), (208, top + 66), (150, top + 8), (78, top - 2), (0, top + 38)]
+    top = neck + 6; A = [(-76, top - 2), (-150, top + 8), (-206, top + 62), (-184, top + 130), (-186, top + 230), (-206, hem + 4), (-110, hem + 18), (0, hem + 22), (110, hem + 18), (206, hem + 4), (186, top + 230), (184, top + 130), (206, top + 62), (150, top + 8), (76, top - 2), (0, top + 34)] if n <= 2 else [(-78, top - 2), (-150, top + 8), (-208, top + 66), (-184, top + 150), (-172, top + 290), (-184, hem + 4), (-100, hem + 16), (0, hem + 20), (100, hem + 16), (184, hem + 4), (172, top + 290), (184, top + 150), (208, top + 66), (150, top + 8), (78, top - 2), (0, top + 38)]
     if view != 'front': A = [(x, y) if x else (x, top - 4 if y < neck + 90 else y) for x, y in A]
     p.lay(p.poly(smooth([(X(x), y) for x, y in A], 12)), GOLD, 13, .5, (2, 10), 10)
-    p.stitch(smooth([(X(-196), hem - 12), (X(-100), hem + 2), (X(0), hem + 5), (X(100), hem + 2), (X(196), hem - 12)], 14, False) if n == 2 else smooth([(X(-172), hem - 12), (X(-90), hem), (X(0), hem + 3), (X(90), hem), (X(172), hem - 12)], 14, False), w=4)
+    p.stitch(smooth([(X(-196), hem - 12), (X(-100), hem + 2), (X(0), hem + 5), (X(100), hem + 2), (X(196), hem - 12)], 14, False) if n <= 2 else smooth([(X(-172), hem - 12), (X(-90), hem), (X(0), hem + 3), (X(90), hem), (X(172), hem - 12)], 14, False), w=4)
     dip = top + (36 if view == 'front' else 8); p.lay(p.line(smooth([(X(-66), top + 2), (X(-40), (top + dip) / 2 + 8), (C, dip + 6), (X(40), (top + dip) / 2 + 8), (X(66), top + 2)], 10, False), 22), CREAM, 8, .4, (1, 5), 5)
     if n == 3 and view != 'side': # 허리띠와 주머니
         p.lay(p.line(smooth([(C - 178, hem + 22), (C, hem + 40), (C + 178, hem + 22)], 14, False), 26), (150, 92, 48), 8, .4, (1, 5), 5)
         if view == 'front': p.lay(p.poly([(C - 30, hem + 20), (C + 30, hem + 20), (C + 30, hem + 58), (C - 30, hem + 58)]), (250, 200, 70), 8, .45, (1, 4), 4); p.lay(p.poly([(C - 15, hem + 31), (C + 15, hem + 31), (C + 15, hem + 47), (C - 15, hem + 47)]), (150, 92, 48), 4, .2)
-    if view == 'front' and n == 2: p.lay(p.poly(smooth([(C - 22, hem + 44), (C, hem + 22), (C + 22, hem + 44), (C, hem + 66)], 10)), GOLD, 8, .45, (1, 4), 4)
-    if n == 3 and view == 'front': y = top + 236; p.lay(p.poly(smooth([(C + 66, y), (C + 140, y - 3), (C + 138, y + 62), (C + 102, y + 80), (C + 68, y + 64)], 7)), (240, 160, 10), 7, .35, (1, 4), 4); p.stitch([(C + 72, y + 15), (C + 136, y + 13)], w=3.4, dash=10, gap=8)
-    cy = top + (182 if n == 2 else 176)
+    if view == 'front' and n <= 2 and compass is not None: p.lay(p.poly(smooth([(C - 22, hem + 44), (C, hem + 22), (C + 22, hem + 44), (C, hem + 66)], 10)), GOLD, 8, .45, (1, 4), 4)
+    if n == 3 and view == 'front' and compass is not None: y = top + 236; p.lay(p.poly(smooth([(C + 66, y), (C + 140, y - 3), (C + 138, y + 62), (C + 102, y + 80), (C + 68, y + 64)], 7)), (240, 160, 10), 7, .35, (1, 4), 4); p.stitch([(C + 72, y + 15), (C + 136, y + 13)], w=3.4, dash=10, gap=8)
+    cy = top + (182 if n <= 2 else 176)
+    if compass is None and view != 'back': return p
     if view == 'front':
         for q in (-1, 1): p.lay(p.line([(C + q * 84, top + 2), (C + q * 12, cy - 66)], 19), CORD, 7, .45, (2, 6), 6)
         p.paste(compass, C, cy, 1.0)
