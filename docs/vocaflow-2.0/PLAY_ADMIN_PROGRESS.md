@@ -1276,3 +1276,28 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - **4 낱말 색인**: voice-g1.json 을 건드리지 않는 따로 파일 `voice-g1-words.json` + `withWordIndex` + 생성기 `word-index.mjs`(admin `f4555db63` · 시험 3+17 통과) · DRY 775 넣음 · 2 빠짐(drink · go 디스크 sha 다름) → 승인 묶음 5.
 - **5 구간 다·라**: 지금 대기열 그대로는 끝나지 않음(옆칸 다 140 · 라 886) → 다시 넣기 계획 → 승인 묶음 6(적용 시 다 01-07 · 라 01-11 중앙). 섬 2·3 「빠진」 15문장은 같은 글의 다른 책 대기 요청에 이미 있음(넣기 0). 「I ask.」 열쇠 차례 4098 → 2502 고침(섬 2 앞 지시 안) → 섬 2 30편 clear 모의 12-27 / 12-31. `reviews/r27/band-da-ra-eta.md`(admin `43ce38457`).
 - **6 섬 1 옛 그림**: 25차와 같음 — 새 그림 15편 · 옛 그림 16편 110쪽 그래픽 요청 · 바꿀 후보 0(admin `43ae68a97`). 그래픽은 섬 1 16권 그리기를 시작(커밋 전).
+## 28차 인수인계 확인(2026-12-26 · KST 17시 이후)
+
+- **확인**: 실제 작업 공간 `D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin`, `feat/play-method-admin` HEAD `44261b1942eff23a5d2b16693564b5995c076d3b`. tracked 미커밋 0 · 기존 untracked 6경로 유지. 낭독은 `D:/workspace/projects/vocaflow/main`(옛 호환 경로). 받은 지시의 별도 「인수인계」 절은 이전 진행 기록에 없어서 23~27차·인수인계서 §1·§4·계약·승인 표와 대조했다.
+- **대조**: queue SHA `d70b07f7da65ea1a8494029ecc3392ab3c6c12cc78f923489fd293145f86ef00`, ledger SHA `5349e9058da52a80795eced1cd7a7abdc71f704442873cbb72cc3622dab2560b` = 27차 승인 4·6A 기록과 일치. queue 2,049행 중 queued 605(생산 208·고침 392·시험 5, 모두 승인), done 574·fix 823·split 23·blocked 23·superseded 1. 장부 clips 3,895 · pages 1,744. 501 + 시험 4 + 다·라 99 + 낱말 1 = 605. 마지막 한도 날 12-25.
+- **1 일일 낭독**: 17:21에 12-26 실행 기록 없음, 활성 Claude 프로세스/세션 기록 및 OS 예약에서 일치 항목을 확인하지 못함(옛 세션 내부 Cron API는 접근 불가). 새 예약(매일 17:07 KST, 다음 12-27) `Automation_791bb0fc01e481919658b813f737306a` 생성 확인, 로컬 환경 실제 연결 여부는 예약의 첫 실행 전 미검증. 오늘 17:22 정식 run, TLS 1.2 재시도 각각 exit 1 `fetch failed`. 두 번 모두 queue/ledger 바이트 SHA 불변·오늘 tts_calls 기록 0. 로그 `reviews/r28/voice-run-20261226{,-retry}.log`. 따라서 오늘 publish·판정·발행·course-baseline 미실행, 내린 네 권 및 섬 2 열린 실제 권수 새 조회 불가(12-25 run 앞 마지막 기록 18/30, 12-25 개발 13편 발행 기록과 별개). 연결 가능한 다음 실행에서 이어감; DB/Storage 쓰기 없음.
+- **2 낱소리 20**: `r28/phoneme-status-20.md` 현재 후보 2 · 보류 2 · 실패 1 · 미측정 15. 시험 4요청 오늘 미실행. 낱소리 생산 금지 그대로.
+- **3 섬 3 소리**: 통합 가지 manifest 735 전수(350 낱말·230 책·150 퀴즈·5 한국어 이끎). 한국어 5 제외, 영어 730 = 신규 490/38요청 + 장부 SHA 일치 174 + 대기 28 + 같은 범위 중복 37 + look 장부 SHA 불일치 1. 12-27 시작 낙관 모의 신규 요청 12-31~01-08. 상세 `r28/isl3-audio-plan.{mjs,json,md}`·승인 묶음 7. 실제 대기열 넣기·TTS 0. 5개 이끎 계약 변경은 앱/조율 대상.
+- **4 낱말 775**: 실제 WAV 775/775 색인 SHA 일치·30,006,586바이트·Git 추적 0. 전달 manifest/계획 `r28/voice-word-transfer-{manifest.json,plan.md}`·승인 묶음 8. 앱 통합 가지에 경로 그대로 넘기는 자산 커밋 권고(실행 0), Storage는 목적지/계획/명시 승인 후. voice-g1.json 미변경.
+- **6 구간 가 운영 확정**: 사용자 15권별 확정/제외 결정 대기(승인 묶음 1). 계획/적용 없음.
+- 기록/검증: 내 변경 범위는 어드민 진행 기록·승인 묶음·r28 읽기 계획/로그만. 커밋 2회 시도 모두 pre-commit 실행 단계 exit 1; Git Bash 직접 훅 진단 exit -1073741502(셸 초기화 실패). 훅 우회·설정 변경 없이 중단, HEAD 44261b194 그대로, 내 경로의 staging만 원복. 계획 JSON 전수·SHA 검증 및 node --check 통과; 기존 plan-enqueue 계약 시험 4/4 통과. 실제 외부 발행·수용 또는 TTS 효과 검증 아님. 새 일일 실행과 계약·전달 승인 대기.
+
+### 게시판 답(28차)
+
+- 4 모자란 낭독 19문장: 24차 답 그대로. 꾸러미 `narration_v2.sentences[].clear|story`의 URL·SHA를 읽는다; 새 TTS 0. 오늘 새 발행 기록 없음.
+- 9 가게/부엌: `more`, `give`는 main의 `voice-g1-words.json` 색인과 로컬 파일 SHA가 일치한다. `in`은 승인된 기존 요청 `1a8e830ca7d2b4e4` 대기; 오늘 미실행. 775 파일 전달 계획은 승인 묶음 8.
+- 11 글자 친구: 낱소리 생산 금지·시험 15개 미측정. 믿을 수 있는 낱소리 녹음 없으면 소리 없이 둔다. 섬 3 영어 소리 범위는 승인 묶음 7; 한국어 이끎 5는 앱 계약 조정 요청. 게시판/공장 소유 파일 변경 없음.
+
+## 게시판 44 확인 (2026-12-27)
+
+- 상세와 앱·A·B·C 전달 후보는 `scripts/play/open-books/reviews/board-44-audio-books.md`. 이 기록은 미커밋일 때 인수 완료가 아니다. ring의 Git 추적 파일·SHA·SAPI manifest와 sing의 8개 낱말 색인 SHA·발음 판정을 확인했다. `voiceSrc`가 word 색인이 아닌 swap만 보므로 sing은 아직 실제 코스에서 연결되지 않는다. SAPI 배포 권리, Gemini 사전 생성 음원의 어린이 대상 앱 사용 조건 및 각 실제 경로 재생은 미확인이다.
+- my-family 5쪽: 이전 37번에서 활성 장부만 살펴 미결로 남긴 것을 정정한다. 동일 SHA `4bc10c09…`가 `aside_batch`와 t3 통과 판정·로컬 파일에 연결된다. 책의 interactive lane 전환으로 보류된 것이므로 현재 활성 낭독으로 복원하지 않았다. 4쪽은 활성 장부·파일 일치. 개발 DB 수정·공개 0.
+- 영상 15권 DB 재조회: 14권 dev·clear 95/95, my-family 4/6. 14권 R14는 현재 SHA 직접 일치 4와 release 제거 내용 SHA 일치 10으로 나뉘고, 전부 클립 목록 SHA 일치·다른 응답 모델·전수·뜻 변경 0이다. `board-44-books-db.json` 및 `inspect-board44.cjs`. 15권 권리 표기와 KR 안전 플래그가 달라 사유를 확인해야 하며, 영상 독립 심사·공개 권리는 미확인이다. 파일 GET을 이번 회차 다시 하지 않았다.
+- 네 표현 대상은 각 판·3장 URL을 DB에서 다시 대조해 유일한 배열 순서로 일치(Everyone 2·8·12, Visiting 3·11·18, Same 1·13·17, Whose 2·6·10). Same의 idx와 배열 순서가 혼재하므로 혼용하지 않는다. 쓰기 문항·권리 최종 검증과 실제 배정은 별개다.
+- u1 및 그래픽2 u4~6의 평가 20경로는 통합 가지에서 모두 없었다(17개 서로 다른 낱말). 20경로와 hike·fail 2경로만 추린 `board-44-tts-plan.json` SHA `1b4c2f40921a347a5e9ce47dac785eb4d6620aa18cbf37dd631366ca41cd11c0`. 정식 dry 재사용 3·신규 2요청 19조각·blocked 0. 승인 묶음 9는 **미적용**. 음원 사용 조건과 정확한 승인 전 호출·대기열 쓰기 0. my-family DB 계획은 5쪽·R14·권리가 닫히지 않아 승인 요청이 아닌 미확정 항목 10으로 남겼다.
+- Node 구문 검사 3개와 `git diff --check` 통과. 첫 실행은 계획 SHA를 잘못 전달해 거절됐고 올바른 SHA로 dry만 재실행했다. 대기열·장부 해시는 28차 기록과 같고 DB·Storage·TTS 변경 0. 37번 커밋 시도는 Git 훅의 Windows `NtCreateDirectoryObject` 0xC0000022로 실패했다. 해당 파일과 이전 28차 미커밋을 보존하며 훅을 우회하지 않는다.

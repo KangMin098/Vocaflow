@@ -5,6 +5,7 @@
 //   node unit-fit-gemini-judge.mjs <stories.json> <packet.json> <out.json> [--model gemini-pro-latest]
 // 쓰는 것: <out.json> 하나(저장소·DB 0). 키는 출력하지 않는다.
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import { loadKey } from '../../../../../main/scripts/kids/voice/gemini-tts.mjs'
 
 const [storiesFile, packetFile, outFile] = process.argv.slice(2)
@@ -18,9 +19,10 @@ const packet = JSON.parse(fs.readFileSync(packetFile, 'utf8'))
 
 const RULES = `You are one independent AI reviewer (ai_review, not a human check) for a picture book for Korean children aged 8-10 who are beginning English.
 Each page shows one or two SEPARATE word cards (pictures) side by side on a white stage, plus 1-2 short sentences. After reading, a question asks the child to pick a page picture.
-The island's new words have no pictures yet, so the text may wrap a pictured thing in thought/feeling words (I think, I like, I want, I need, I hope, I know, Look!). Those thought words themselves need not be visible. But anything the text states as present, happening, or having a colour/number/size must actually be visible in that page's picture(s).
+The island's new words have no pictures yet. This is an accepted, deliberate rule of this series: a sentence that is clearly a wish, need, hope, like or thought of the speaker (I want a pot. I need a jar. I hope I see a camel. I like coffee. I think a tower is tall.) MAY name things that are NOT in the picture — that is NOT a picture_match failure, because it does not claim the thing is there. Not every sentence has to mention the pictured card.
+What IS a picture_match failure: a sentence that states something as present or happening (I see X. Here is X. It is X. X is red. The dog runs.) when the picture does not show it; calling the pictured thing by a wrong name ("I think it is an owl" under a cat card, "biscuit" for a pictured cookie); a wrong colour/count/time; an action not drawn; a relation between the two separate cards.
 Judge four things for the story:
-- picture_match: on every page, does the text say only what the picture really shows? Fail if it states an absent object/place/event as present, a wrong colour/count, an action not drawn, a property that does not fit, or a relation between the two separate cards (in/on/under/with/owning/position/doing together).
+- picture_match: on every page, is every statement of fact true of the picture (see the rule above; wish/thought sentences about unpictured things are allowed)?
 - language_ok: correct, natural English (articles, plurals, word order, capitals, punctuation, word use).
 - kid_ok: suitable for children (no fear, no sad ending, no adult topics), short 1-2 sentences per page, has a small story flow.
 - question_ok: prompt_ko is easy Korean; the choice pages (0-based page indexes) show different pictures; the answer page is the ONLY correct answer by text and picture.
@@ -50,12 +52,20 @@ async function judge(s) {
   throw new Error(`${s.id}: 다시 해도 429/5xx`)
 }
 
-const out = { requested_model: MODEL, reviewed_at: new Date().toISOString(), kind: 'ai_review', actor: 'gemini-unit-fit-judge-r29', stories: [] }
+// 이어 하기: 출력 파일이 있으면 같은 글(text_sha)로 이미 판정한 편은 건너뛴다. 편마다 저장. 429/5xx 가 이어지면 그 편만 남기고 다음 편으로.
+const textSha = (s) => crypto.createHash('sha256').update(JSON.stringify({ pages: s.pages, question: s.question })).digest('hex')
+const out = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : { requested_model: MODEL, kind: 'ai_review', actor: 'gemini-unit-fit-judge-r29', stories: [] }
+const save = () => { out.reviewed_at = new Date().toISOString(); out.model = [...new Set(out.stories.map((x) => x.model))].join(','); fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n') }
+let left = 0
 for (const s of stories) {
-  const v = await judge(s)
-  out.stories.push(v)
+  const sha = textSha(s)
+  if (out.stories.some((x) => x.id === s.id && x.text_sha === sha)) continue
+  let v
+  try { v = { ...(await judge(s)), text_sha: sha, at: new Date().toISOString() } } catch (e) { console.log(`SKIP ${s.id} · ${e.message}`); left++; continue }
+  out.stories = out.stories.filter((x) => x.id !== s.id).concat(v)
+  save()
   console.log(`${v.verdict === 'pass' ? 'PASS' : 'FAIL'} ${s.id} · ${v.model}${v.verdict === 'pass' ? '' : ' · ' + String(v.why).slice(0, 200)}`)
 }
-out.model = [...new Set(out.stories.map((x) => x.model))].join(',')
-fs.writeFileSync(outFile, JSON.stringify(out, null, 1) + '\n')
+save()
+if (left) console.log(`남은 편 ${left} — 다시 돌리면 이어 한다`)
 console.log(`판정 ${out.stories.length} · 통과 ${out.stories.filter((x) => x.verdict === 'pass').length} · 응답 모델 ${out.model}`)

@@ -4,6 +4,8 @@
 > sha 는 해당 파일 바이트에 `sha256sum` 을 돌린 값이고 경로는 `D:/workspace/Vocaflow-play-method-admin` 기준이다. 따로 적은 것만 main-serving 이다. 승인할 때는 sha 전문을 그대로 말한다. 파일이 바뀌면 sha 도 바뀌므로 다시 셈한다.
 > 새 항목은 아래 표에 한 줄, 그 밑에 절 하나를 더한다. 끝난 항목은 지우지 말고 상태만 「적용됨(날짜 · 커밋)」이나 「거절」로 바꾼다.
 
+> **상시 승인(2026-12-27 사용자 대화 원문):** 「상시 승인: 개발 프로젝트(jajenrevcbmrpaliomxv)의 DB·Storage 쓰기 가운데 삭제가 아닌 것(표·함수·정책 만들기와 바꾸기, 행 넣기와 고치기, 버킷 만들기, 객체 올리기)은 SQL 과 sha256, 복구 방법을 승인 묶음 파일에 적은 뒤 묻지 않고 적용한다. 적용 뒤 결과를 같은 파일에 적는다. 삭제·DROP·TRUNCATE·객체 지우기, 운영 프로젝트, push 는 포함하지 않는다.」 — 이 뒤로 그런 쓰기는 이 파일 「상시 승인 적용 기록」 절에 계획·sha·복구를 먼저 적고 적용한 뒤 결과를 덧붙인다.
+
 | # | 무엇 | 계획 파일 | sha256 | 종류 | 상태 |
 | --- | --- | --- | --- | --- | --- |
 | 1 | 구간 가 15권 운영 확정 | `docs/vocaflow-2.0/PLAY_BAND_GA_PROD_CONFIRM.md` | 자료 `f34610864696c5e61e214632861a855280691a0e5621e0e49fa9b7129e9dac0c` · **적용 계획 sha 는 고른 뒤 계산** | DB 쓰기(30행 · 삭제 0) | 권마다 확정/빼기 고르기 대기 |
@@ -12,6 +14,8 @@
 | 4 | 섬 3 낱말 9 + `in` 소리 만들기 | `scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json` | `c7638c7578b5ad88c672d25edb7292d313e244689f1ed0fda1ac6024d0ab6b89` | TTS 생산 1요청(대기열 넣기) | 적용함 2026-12-25 22:5x · main `enqueue-plan`(0758a1d2f)으로 요청 `1a8e830ca7d2b4e4`(10조각) 넣고 승인 · plan sha 일치 · front 없음 · 모의 01-05 · 기록 `r27/approved-4-6a.log` |
 | 5 | voice-g1 낱말 색인 쓰기(775클립) | `scripts/play/open-books/reviews/r27/voice-word-map-proposal.md` · 생성기 `scripts/kids/voice/queue/word-index.mjs` | 제안 `6cb994fa86ac3ed8bf9f7efa6d597254bdc88da15d052988d2fa699167cd9bf9` · 생성기 `d2d7ca3c2a5ee26d7186c07e253042c5d72969858067c29b2edd3bc05297fdc0` · DRY-RUN 결과 `dc9504c7d31cce2075b9fe8d1a29dbd647f747e2cbd53b800879180190d97460`(대기열이 바뀌면 다시 셈) | 저장소 파일 쓰기(`voice-g1-words.json`) · DB 0 · TTS 0 | 적용함 `dc9504c7…` · 커밋 `8def30be7`(main) |
 | 6 | 구간 다·라 옆칸 문장 다시 넣기(A) · 배치 길 17권 batch-submit(B) | `scripts/play/open-books/reviews/r27/band-da-ra-refill-plan.json` · 적용 `r27/band-da-ra-refill-plan.mjs` | plan 배열 `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153`(파일 sha 는 만든 시각 때문에 바뀜 · 기준 queue c37af4b1… · ledger 5349e905… · book-order ae9f30aa… — E 적용 뒤라 적용 때 다시 셈) | 대기열 쓰기 772문장 → 100요청 · DB 0 · TTS 는 하루 몫 안 | 적용함 2026-12-25 22:5x · A 적용(plan sha `8b9b1800…` 다시 셈 같음 · 99요청 771조각 · 1요청은 같은 열쇠 중복이라 빠짐) · B 하지 않음 · 기록 `r27/approved-4-6a.log` |
+| 7 | 섬 3 소리 735 요구 중 영어 730 계획 | `scripts/play/open-books/reviews/r28/isl3-audio-plan.json` | `9d7b3b48bb1eb59de0d492121654aad6b2c80ca5314b729a961fcbdde6e62a9f` | 대기열 넣기·TTS 생산 38요청 후보(DB·Storage 0) | **적용함 2026-12-27 15:3x KST(29차 · 사용자 편성 지시로 권고안 진행)** · main `enqueue-plan` dry=실제 38요청(낱말 13·문장 25 · 장부 재사용 212 · 막힘 0) · 승인 표시 `승인 묶음 7` · book-order front 맨 앞(r29/reorder-20261227 · order sha `62d6aaa3…`) · queue sha 뒤 `ef330c57…` |
+| 8 | 낱말 색인 WAV 775 전달 | `scripts/play/open-books/reviews/r28/voice-word-transfer-manifest.json` · `voice-word-transfer-plan.md` | manifest `352ff9195914ae6e224c7b549e8a1724983214defee02558718e19b62133a637` · 계획 `063b8548e1205afeecba4d6f7cacef9d5f5327c00e2350f0fdd9f9a7883d528f` | 자산 전달 방법 선택(저장소 또는 Storage) | 미승인·실행 없음 |
 
 ## 1. 구간 가 15권 운영 확정
 
@@ -107,3 +111,37 @@
 - **영향:** 100요청은 다·라 자리(2701~2845)에 들어가 섬 2·3 은 밀리지 않는다. 그 뒤 차례(책 없는 조각 · 이야기 벌)는 약 3일 밀림. 적용 시 끝나는 날: 다 01-07 / 01-11(중앙 / 90%) · 라 01-11 / 01-15.
 - **적용함(2026-12-25 22:5x · 조율 22:40 승인 · A 만):** dry 다시 셈 plan 배열 sha `8b9b18000130903205e115b5b31a2a3b7d49525b3b43a3102e6fbcf3e0d16153` 같음(book-order sha 만 E 적용으로 바뀜 · 30권 집합 무관) → `--commit` 결과 30권 대화형 · 772문장 다시 넣음 · 새 요청 99(771조각, 모두 queued·approved). `6bdf4ce004c2570b-t2`(The Drawing Game 「she asks.」)는 Every Minute Counts 와 같은 열쇠가 이미 대기 중이라 빠졌다(같은 소리로 두 책을 채움 · 스크립트 verified=false 는 이 때문). **B batch-submit 은 하지 않음.** 모의 12-26·12-27: 섬 2·3 72요청 · front 7 날·자리 그대로. 기록 `r27/approved-4-6a.log`.
 - **이미 한 것(E · 승인 밖 아님):** 「I ask.」 열쇠 book-order keys 4098 → 2502(조율 「섬 2 차례 앞」 지시 안 · 대기열 자료 · DB 0). 앞 모습 `reviews/r27/book-order.before-isl2-key.json`. 섬 2 30편 clear 끝 01-04 / 01-06 → 12-27 / 12-31(모의).
+## 7. 섬 3 소리 735 요구 중 영어 730 계획
+
+- 계획 원고 `r28/isl3-audio-plan.json` SHA 위 표, 통합 가지 missing-assets.json SHA `4a6a371b…`. 전체 735 = 영어 730 + 한국어 이끎 5(생성 금지). 영어 730 중 새 490조각/38요청(낱말 7·퀴즈 5·문장 26), 장부 SHA 일치 174, 기존 대기 28, 범위 중복 37, 장부 SHA 불일치 1(look).
+- `r28/isl3-audio-plan.md`에 입력·출력, 재사용, 17시 이후 하루 몫, 실행 차례, 파일 전달 조건을 명시했다. 12-27부터 무실패 가정의 신규 요청 모의 12-31~01-08(보장 아님). 5개 이끎은 앱 측 계약 조정 필요. 낱소리·한국어·배치 금지 그대로.
+- 적용: 사용자가 계획 SHA를 승인하고 현재 source/queue/ledger/order 다시 대조 및 `enqueue-plan --dry`에서 같은 범위일 때만 새 요청 넣기. 달라지면 다시 계획. 대기열 전체 승인 금지. 실제 TTS는 승인된 일일 run. 파일 전달·DB/Storage는 별도 계획/승인. 되돌리기: 보내기 전 해당 38 요청만 공식 취소 계획 필요(직접 삭제 금지), 생성 후 색인/꾸러미 미반영. 현재 넣기 0.
+
+## 8. 낱말 색인 775 WAV 전달 방법 선택
+
+- manifest 775/775 원본 바이트 SHA 일치(30,006,586바이트), Git 추적 0. 기존 경로/색인을 그대로 쓰는 앱 통합 가지의 자산 전달 커밋을 권고하되 어드민이 타 세션 파일을 쓰지 않는다. 대상은 `r28/voice-word-transfer-manifest.json`, 전달·되돌리기는 `r28/voice-word-transfer-plan.md`.
+- Storage 대안은 대상 버킷·경로·권한·URL 계약 및 새 객체 계획 SHA를 별도 확정하고 사용자 승인 뒤만 적용. 원본 덮기·삭제 금지. 현재 복사·커밋·Storage 쓰기 0. `voice-g1.json` 미변경.
+
+## 9. 게시판 44 — 섬 3 필요한 음원 소량 계획 (준비, 적용 안 함)
+
+- `board-44-tts-plan.json` SHA-256 `1b4c2f40921a347a5e9ce47dac785eb4d6620aa18cbf37dd631366ca41cd11c0`. 기존 7번의 730개 전체가 아니라 평가 u1·u4·u5·u6 20경로와 일반 낱말 hike·fail 2경로만 담았다. 평가 화자 Achird, 낱말 Sulafat. 총 22경로, 한국어·낱소리·DB·Storage 0. 원본 계획 SHA `9d7b3b48bb1eb59de0d492121654aad6b2c80ca5314b729a961fcbdde6e62a9f`.
+- 2026-12-27 정식 `enqueue-plan --dry`에서 기존 장부 재사용 3조각, 신규 요청 2개(17조각 `ab6938e79fc02b44`, 2조각 `cd3c32d23e1ea75e`), blocked 0. 같은 말이라도 평가와 낱말 화자가 달라 따로 구성하며, 중복 평가 경로는 정식 dedupe가 다룬다. 이 수치는 실제 생산·파일 생성이 아니다. 기존 승인된 ship·sick·pick·dry·dark의 다른 요청을 중복 등록하지 않는다.
+- 실제 추가 전 이 계획 SHA와 source·대기열·장부·요청 범위를 재대조하고 같은 결과인지 dry 재실행한다. Google 약관의 아동 대상 API Client 조건과 사전 생성물 배포 범위, 개별 사용 권리 확인이 선행된다. 이 계획은 기존 7번이나 다른 항목의 적용 승인이 아니다. 그 결과와 해당 계획에 대한 명시 승인 전 대기열 쓰기·TTS 호출을 하지 않는다.
+- 실행 형태(선행 조건과 이 계획에 대한 승인 후): main에서 `node scripts/kids/voice/queue/cli.mjs enqueue-plan --file D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/scripts/play/open-books/reviews/board-44-tts-plan.json --confirm-sha 1b4c2f40921a347a5e9ce47dac785eb4d6620aa18cbf37dd631366ca41cd11c0 --by <승인근거>`; 이후 기존 일일 run의 범위·몫을 재확인한다. run이 이 두 요청만 처리한다고 가정하지 않는다.
+- 복구: 전송 전 큐의 해당 두 신규 요청에 한해 정식 취소 계획을 세운다(직접 삭제 금지). 생성 뒤라도 색인·앱·DB·Storage에 자동 반영되지 않으며 수용 전에는 연결하지 않는다. 기존 승인 4·6A 및 기존 큐는 변경하지 않는다.
+
+## 10. 게시판 44 — my-family DB 변경 (계획 미확정)
+
+- 꾸러미 `f36fe08b-a9d0-4ad4-94cb-1f2e1c19b69a`, 판 2, 현재 SHA `ea2a4b279a5b2414d8347db245e56162210b76013fb3d67d9258625167243cef`. 4·5쪽 clear 참조가 없다. 5쪽의 통과 파일은 `aside_batch`에 있어 책의 현재 interactive lane 계약에서 활성 자료가 아니다.
+- 같은 lane의 5쪽 결과·R14·권리·Storage 실제 객체가 확인되기 전 정확한 새 참조·변경 후 내용 해시를 확정할 수 없다. 이 항목은 SQL·SHA·예상 행·복구가 없는 **승인 요청이 아니며 적용 금지**다. 자료가 닫히면 이전값·정확한 객체·SQL 전문·1행 조건·변경 후 SHA·복구를 이 묶음에 추가한 후 승인받는다. `release`·실제 배정·운영 전환을 별도 승인이 없는 수정에 포함하지 않는다.
+
+## 29차(2026-12-27) 처리
+
+- **7 적용함**: 위 표. 계획 sha `9d7b3b48…` 바이트 대조 · 통합 가지 missing-assets.json sha `4a6a371b…` 같음(원본 그대로) · dry 와 실제 같은 38요청. 대기열 파일만(DB·Storage 0). 되돌리기: 보내기 전 38요청만 공식 취소 계획(직접 삭제 금지) · 앞 차례 `r29/book-order.before.json`.
+- **9 · 게시판 52 소량 계획은 넣지 않음**: 같은 열쇠가 7 로 이미 대기 — 중복 0(PLAY_LATER 한 줄).
+- **8 권고안으로 정함**: 낱말 775 WAV 는 구현 세션이 통합 가지에 자산 커밋(30MB · 경로 그대로). 어드민은 다른 세션 파일을 쓰지 않으므로 게시판으로 넘긴다. Storage 길은 쓰지 않음.
+- **1 구간 가 15권 운영 확정은 멈춤 항목**(운영 반영) — 그대로 대기.
+
+## 상시 승인 적용 기록
+
+(적용마다: 날짜 · 무엇 · 계획 파일과 sha256 · 영향 범위 · 복구 · 결과)
