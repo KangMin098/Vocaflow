@@ -6,7 +6,7 @@
 /** 교육과정 낱말(사이트 워드 뺀 것). */
 export const SENTENCE_ISLAND_TABLE = `brain:뇌:n fur:털:n wing:날개:n cage:새장:n lamb:어린_양:n mushroom:버섯:n pepper:고추:n airport:공항:n hotel:호텔:n cinema:영화관:n
 museum:박물관:n dentist:치과_의사:n triangle:세모:n zero:영:x dozen:열두_개:x calendar:달력:n menu:차림표:n other:다른:x mean:뜻하다:x still:아직:x
-leave:떠나다:x own:자기의:x let:~하게_하다:x hear:듣다:x order:주문하다:x happen:일어나다:x spend:쓰다:x person:사람:x price:값:x yet:아직:x
+leave:떠나다:x own:자기의:x let:~하게_하다:x hear:듣다:x order:주문하다:x happen:일어나다:x spend:돈을_쓰다:x person:사람:x price:값:x yet:아직:x
 past:지난:x matter:문제:x share:나누다:x language:언어:x subject:과목:x half:반:x minute:분:x gate:대문:n cottage:오두막:n village:마을:n
 moment:잠깐:x rule:규칙:x event:행사:x maybe:아마:x flag:깃발:n health:건강:x step:걸음:x practice:연습:x bench:긴_의자:n sign:표지판:n
 list:목록:x neat:깔끔한:x toilet:변기:n piece:조각:x laugh:웃다:v tool:도구:n surprise:놀라게_하다:x shell:조개껍데기:n skill:솜씨:x character:등장인물:x
@@ -17,23 +17,23 @@ engineer:기술자:x coach:코치:x code:암호:x blow:불다:v sum:합계:x con
 shake:흔들다:v hall:강당:x hole:구멍:n factory:공장:n grade:학년:x row:줄:x terrible:끔찍한:x thin:얇은:a medicine:약:x sweet:달콤한:x
 breathe:숨_쉬다:x spell:철자를_말하다:x neighbor:이웃:x drama:연극:x thick:두꺼운:a smart:똑똑한:x tight:꽉_끼는:x describe:묘사하다:x poem:시:x
 dig:파다:v greet:인사하다:x opera:오페라:x contest:대회:x paragraph:문단:x rat:쥐:n handsome:잘생긴:x spy:스파이:x cute:귀여운:x purple:보라색:x
-pardon:다시_말해_주세요:x fever:열:x rude:무례한:x awake:깨어_있는:x blank:빈칸:x correct:맞는:x each:각각:x else:그_밖의:x excuse:용서하다:x
+pardon:다시_말해_주세요:x fever:열:x rude:무례한:x awake:깨어_있는:x blank:빈칸:x correct:맞는:x each:각각:x else:그_밖의:x excuse:실례합니다:x
 lot:많음:x once:한_번:x peace:평화:x real:진짜의:x bill:계산서:x soon:곧:x strange:이상한:x super:아주_좋은:x then:그때:x until:~까지:x
-which:어느:x would:~할_것이다:x interest:흥미:x while:~하는_동안:x report:보고하다:x system:체계:x follow:따라가다:x increase:늘다:x offer:내놓다:x
-lead:이끌다:x level:단계:x experience:경험:x support:돕다:x quite:꽤:x public:공공의:x possible:가능한:x view:경치:x local:지역의:x lose:잃다:x
+which:어느:x would:~할_것이다:x interest:흥미:x while:~하는_동안:x report:보고하다:x system:체계:x follow:따라가다:x increase:늘다:x offer:권하다:x
+lead:이끌다:x level:단계:x experience:경험:x support:돕다:x quite:꽤:x public:모두의:x possible:가능한:x view:경치:x local:동네의:x lose:잃다:x
 expect:기대하다:x cause:원인:x deal:거래:x suggest:제안하다:x value:가치:x record:기록하다:x force:힘:x bit:조금:x figure:모양:x reach:닿다:x
-appear:나타나다:x perhaps:아마도:x research:조사:x forward:앞으로:x detail:자세한_내용:x raise:들어_올리다:x improve:나아지게_하다:x quality:질:x
-round:둥근:x serve:차려_내다:x trade:무역:x single:하나의:x accept:받아들이다:x choice:고르기:x common:흔한:x effort:노력:x complete:끝내다:x
+appear:나타나다:x perhaps:아마도:x research:조사:x forward:앞으로:x detail:자세한_내용:x raise:들어_올리다:x improve:나아지게_하다:x quality:품질:x
+round:둥근:x serve:차려_내다:x trade:맞바꾸다:x single:하나의:x accept:받아들이다:x choice:고르기:x common:흔한:x effort:노력:x complete:끝내다:x
 photograph:사진:x sense:감각:x patient:환자:x contact:연락하다:x prepare:준비하다:x knowledge:지식:x manage:해내다:x feature:특징:x recent:최근의:x
-private:개인의:x opinion:의견:x notice:알아차리다:x wonder:궁금하다:x plant:식물:n necessary:필요한:x final:마지막의:x fit:꼭_맞다:x direct:곧바른:x
+private:개인의:x opinion:의견:x notice:알아차리다:x wonder:궁금하다:x plant:식물:n necessary:필요한:x final:마지막의:x fit:꼭_맞다:x direct:곧장_가는:x
 success:성공:x argue:다투다:x mark:표시:x achieve:이루다:x stuff:물건:x challenge:도전:x advantage:이점:x strike:치다:x unit:단원:x fear:두려움:x
-target:과녁:n pull:당기다:v shall:~할까요:x modern:현대의:x express:나타내다:x promise:약속하다:x trouble:곤란:x doubt:의심:x search:찾다:x
+target:과녁:n pull:당기다:v shall:~할까요:x modern:현대의:x express:나타내다:x promise:약속하다:x trouble:어려움:x doubt:의심:x search:찾다:x
 separate:따로따로의:x male:남성:x operate:작동하다:x earn:벌다:x perform:공연하다:x prefer:더_좋아하다:x screen:화면:x female:여성:x university:대학교:x
 shape:모양:x shoot:쏘다:x exchange:바꾸다:x count:세다:x scene:장면:x mix:섞다:v medical:의학의:x advice:충고:x handle:손잡이:x text:글:x
-title:제목:x extra:추가의:x sample:견본:x trust:믿다:x tour:여행:x truth:진실:x display:보여_주다:x perfect:완벽한:x regular:규칙적인:x physical:몸의:x
+title:제목:x extra:추가의:x sample:맛보기:x trust:믿다:x tour:여행:x truth:진실:x display:보여_주다:x perfect:완벽한:x regular:규칙적인:x physical:몸의:x
 suit:정장:x satisfy:만족시키다:x wave:손을_흔들다:v roll:굴리다:v net:그물:n secretary:비서:x scale:저울:n flight:비행:x background:배경:x
 traffic:교통:x schedule:일정:x plus:더하기:x secret:비밀:x path:오솔길:n divide:나누다:x tradition:전통:x award:상:x accident:사고:x shock:충격:x
-pack:싸다:x branch:나뭇가지:n belong:~의_것이다:x fashion:유행:x square:네모:x temperature:온도:x tear:눈물:x fee:요금:x escape:달아나다:x
+pack:짐을_싸다:x branch:나뭇가지:n belong:~의_것이다:x fashion:유행:x square:네모:x temperature:온도:x tear:눈물:x fee:요금:x escape:달아나다:x
 proper:알맞은:x relax:쉬다:x lawyer:변호사:x complain:불평하다:x indeed:정말로:x frame:틀:x tie:묶다:x chain:사슬:x root:뿌리:n rent:빌리다:x
 till:~까지:x succeed:성공하다:x wild:야생의:x empty:빈:a instrument:악기:x lock:자물쇠:n journey:여행:x honor:명예:x retire:은퇴하다:x tip:끝:x
 shout:소리치다:x guard:지키다:x weak:약한:x tone:말투:x rush:서두르다:x coast:바닷가:x ill:아픈:x chart:표:x countryside:시골:x knock:두드리다:v
@@ -48,7 +48,7 @@ image:모습 year:해 bill:계산서 young:어린 quiz:퀴즈 internet:인터넷
 
 /** 자주 쓰는 낱말 섬 5 몫의 뜻. */
 export const SENTENCE_ISLAND_FREQUENT_TABLE = `raw:날것의 harvest:거두다 gently:부드럽게 anymore:이제는 themselves:그들_자신 exactly:정확히 we'll:우리는_~할_거야 won:이겼다 leader:대장
-practise:연습하다 shark:상어 thunder:천둥 mosquito:모기 mamma:엄마 thief:도둑 rhyme:운율 tick:똑딱 careful:조심하는 allow:허락하다 anywhere:어디든
+practise:연습하다 shark:상어 thunder:천둥 mosquito:모기 mamma:엄마 thief:도둑 rhyme:끝소리_맞추기 tick:똑딱 careful:조심하는 allow:허락하다 anywhere:어디든
 frown:얼굴을_찡그리다 nearly:거의 noisy:시끄러운 higher:더_높이 neighbour:이웃 elder:손위의 grumpy:심술난 chameleon:카멜레온 metre:미터 usual:평소의
 fibre:섬유 colourful:알록달록한 healthy:건강한 march:행진하다 cave:동굴 steal:훔치다 object:물건 monster:괴물 army:군대 kite:연 suck:빨다 thread:실
 granny:할머니 guava:구아바 woof:멍멍 fabric:천 excitement:신남 powerful:힘센 snap:딱 feast:잔치 actually:사실은 smaller:더_작은 haven't:~하지_않았다

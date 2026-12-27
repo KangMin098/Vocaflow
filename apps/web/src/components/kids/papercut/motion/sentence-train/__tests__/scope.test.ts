@@ -22,7 +22,7 @@ it('binds the rehearsal to exact generated activities, without treating planned 
   expect(activity(second,'i2-l07-u2',1,2)).toMatchObject({kind:'listen',target:{word:'end',ko:'끝'}})
   const finish=activity(third,'i3-l11-u1',1,1)
   expect(finish?.kind==='picture-card' && finish.words.some(w=>w.word==='finish' && w.ko==='끝내다')).toBe(true)
-  expect(activity(third,'i3-l15-u3',5,2)).toMatchObject({kind:'read-pick',target:{word:'first',ko:'첫째인'}})
+  expect(activity(third,'i3-l15-u3',5,2)).toMatchObject({kind:'read-pick',target:{word:'first',ko:'첫 번째의'}})
   for(const key of relations) {
     const item=activity(fourth,key==='in'?'i4-l16-u2':'i4-l16-u3',4,1)
     expect(item).toMatchObject({kind:'sentence-picture',text:sentence(key),
