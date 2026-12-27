@@ -228,6 +228,8 @@ export type DevOpenBook = {
   nameWords: string[]
   /** 계약 판 15(선택) — 눌러 들을 낱말(꾸러미 listen_read.press_words). 있으면 listenReadChoice 에 pressWords 로 넘긴다 · 없으면 키 없음(계산값). */
   pressWords?: string[]
+  /** 56차(선택): 열린 바다 단계 1~4 — 혼자 읽기 'open' 책을 들머리 책장에 단계별로 놓는다. 없으면 키 없음. */
+  seaStage?: OpenSeaStage
 }
 export function groupsOf(b: StockBook): BandGroup[] {
   return [...new Set(bandsOf(b).map((k) => BANDS.find((d) => d.key === k)!.group))]
@@ -241,6 +243,7 @@ export function devOpenOf(books: StockBook[]): DevOpenBook[] {
       kind: isWordless(b) ? 'picture_walk' : b.open?.kind === 'solo_read' ? 'solo_read' : 'read_aloud',
       groups: groupsOf(b), usageBands: b.open?.kind === 'solo_read' ? soloBandsOf(b) as IslandBand[] : devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
       ...(b.pressWords ? { pressWords: b.pressWords } : {}),
+      ...(b.seaStage ? { seaStage: b.seaStage } : {}),
     }))
 }
 

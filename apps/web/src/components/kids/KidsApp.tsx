@@ -36,6 +36,7 @@ import { KidsGuardian } from './KidsGuardian'
 import { PlayMission } from './PlayMission'
 import { KidsRoom } from './KidsRoom'
 import { PlayLibrary, type PlayLibraryBook } from './PlayLibrary'
+import { PlayOpenSea } from './PlayOpenSea'
 import type { PlayOriginalBook } from '@/lib/play-content/original-books'
 import { PlayExpansionHub, type PlayExpansionBindings } from './PlayExpansionHub'
 import { PlayGuardianExpansion } from './PlayGuardianExpansion'
@@ -149,6 +150,8 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const [gate, setGate] = useState(false)
   const [bookOpen, setBookOpen] = useState(false)
   const [libraryOpen, setLibraryOpen] = useState(false)
+  // 56차: 열린 바다 들머리 책장(개발에서만 책이 있다 — 책 수가 0 이면 옛 책장)
+  const [seaOpen, setSeaOpen] = useState(false)
   const [room, setRoom] = useState(false)
   const [rewardState, setRewardState] = useState(rewards?.state)
   const usage = useKidsUsage()
@@ -214,6 +217,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
   const startHref = canPlay ? (expansion && !expansion.state.assessments.some(item => item.kind === 'placement') && !expansion.state.adjustments.length ? `${PLAY_APP_PATH}/assessment?kind=placement` : curriculum?.promotionLevelId ? `${PLAY_APP_PATH}/assessment?kind=promotion&level=${encodeURIComponent(curriculum.promotionLevelId)}` : `${PLAY_APP_PATH}/course`) : null
   const overlays = <>
     {!bookOpen && !room && !libraryOpen && recovery}
+    {seaOpen && expansion?.childId && <PlayOpenSea childId={expansion.childId} onClose={() => setSeaOpen(false)} />}
     {libraryOpen && libraryBooks && <PlayLibrary playingAudio={playing ? activeSrc : null} audioPosition={position} originals={originals} expansion={expansion} bookReadCounts={rewardState?.report.bookReadCounts} books={libraryBooks} canRead={canFree} play={src => { void play(src); track({ name: 'kids_action', props: { action: 'listen', activity: 'book' } }) }} stop={stop} onClose={() => { stop(); setLibraryOpen(false) }} audioRecovery={recovery} />}
     {gate && <KidsParentGate onClose={() => setGate(false)} onPass={() => { setGate(false); setAdult(true); refreshRewards(); track({ name: 'kids_action', props: { action: 'adult_open', activity: 'none' } }) }} />}
     {adult && <AdultDialog profiles={profiles} onClose={() => setAdult(false)} onSelect={onSelectProfile} onCreate={onCreateProfile} reason={availability.reason} guardian={<>{rewards && profile && <KidsGuardian key={`guardian-${profile.id}`} profileId={profile.id} profileName={profile.name} state={rewardState ?? null} onSetLimit={rewards.onSetLimit} onReload={rewards.onReload} onChange={changed} onInteraction={familyAction} selfWeek={growth?.selfWeek ?? null} />}{expansion && <PlayGuardianExpansion key={`expansion-${expansion.childId}`} bindings={expansion} rewards={rewardState} childName={profile?.name} growth={growth} />}</>} />}
@@ -238,7 +242,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
           onNewWords={decodeOffer?.due ? () => { stop(); setDecodeSession({ attempt: decodeOffer.attempt, again: decodeAgainWords(decodeRecord) }) } : null} />
       </PapercutRoot>
       {decodeSession && decodeChild && <PapercutRoot screen="activity" className="pc-overlay"><div role="dialog" aria-modal="true" aria-label="New words!" className="pdc-dialog" onKeyDown={event => { if (event.key === 'Escape') setDecodeSession(null) }}><PaperDecodeCheck childId={decodeChild} attempt={decodeSession.attempt} again={decodeSession.again} onDone={finishDecode} onClose={() => setDecodeSession(null)} /></div></PapercutRoot>}
-      {paperMap && expansion && <PapercutRoot screen="map" className="pc-overlay"><PaperMap islands={expansion.islands} units={expansion.units} currentUnitId={expansion.currentUnitId ?? null} completedUnitIds={expansion.completedUnitIds ?? []} openSeaBooks={expansion.openSeaBooks ?? 0} openSeaOpen={!!expansion.openSeaOpen} {...(canFree && libraryBooks ? { onOpenSea: () => { stop(); setPaperMap(false); setLibraryOpen(true) } } : {})} courses={expansion.practiceCourses} play={src => void play(src)} startHref={startHref} onClose={() => setPaperMap(false)} /></PapercutRoot>}
+      {paperMap && expansion && <PapercutRoot screen="map" className="pc-overlay"><PaperMap islands={expansion.islands} units={expansion.units} currentUnitId={expansion.currentUnitId ?? null} completedUnitIds={expansion.completedUnitIds ?? []} openSeaBooks={expansion.openSeaBooks ?? 0} openSeaOpen={!!expansion.openSeaOpen} {...(canFree && (expansion.openSeaBooks ?? 0) > 0 ? { onOpenSea: () => { stop(); setPaperMap(false); setSeaOpen(true) } } : canFree && libraryBooks ? { onOpenSea: () => { stop(); setPaperMap(false); setLibraryOpen(true) } } : {})} courses={expansion.practiceCourses} play={src => void play(src)} startHref={startHref} onClose={() => setPaperMap(false)} /></PapercutRoot>}
       {paperHub && expansion && <div className="pc-sheet" role="dialog" aria-modal="true" aria-label="놀이"><PlayExpansionHub key={expansion.childId} focusSkill={growth ? nextPlaySkill(growth) : null} bindings={expansion} books={libraryBooks ?? []} play={src => void play(src)} stop={stop} onBook={openBook} onRoom={() => { stop(); if (canFree) setRoom(true) }} onAdult={openAdult} canFree={canFree} audioRecovery={recovery} playingAudio={playing ? activeSrc : null} audioPosition={position} /><button type="button" className="kids-button pc-sheet-close" aria-label="섬으로 돌아가기" onClick={() => { stop(); setPaperHub(false) }}><X size={40} /></button></div>}
       {growth && showGrowth && <div className="pc-sheet" role="dialog" aria-modal="true" aria-label="핍의 집"><PlayHubSync childId={expansion?.childId ?? selectedProfileId ?? undefined} onApplied={() => setHubEpoch(epoch => epoch + 1)} /><PlayGrowthTree key={hubEpoch} growth={growth} recallCorrect={recallCorrect} childId={expansion?.childId ?? selectedProfileId ?? undefined} levelOrder={boardSpot?.level.order ?? null} levelProgress={boardSpot && expansion?.units ? levelProgress(boardSpot.level.unitIds, expansion.units, curriculum?.completedCourseIds ?? []) : null} onNextPlay={() => setShowGrowth(false)} /><button type="button" className="kids-button pc-sheet-close" aria-label="섬으로 돌아가기" onClick={() => setShowGrowth(false)}><X size={40} /></button></div>}
       {expansion && review && onReview && <PlayReview due={review.due} pool={review.pool} choices={review.choices} scenes={review.scenes} play={src => void play(src)} stop={stop} onSubmit={(word, choice, scene) => onReview(expansion.childId, word, choice, scene)} />}
