@@ -203,12 +203,15 @@ export function readAloudGate(input: ReadAloudGateInput): OpenGateResult {
   return { ok: reasons.length === 0, reasons }
 }
 
-/** 혼자 읽기 관문(계약 판 19 §46) — 낭독 없이 열린 바다에만. 사유 머리는 읽어 줄 책과 같다(재고 조건으로 그대로 묶인다). */
+/** 혼자 읽기 층의 쓰임 구간 — 열린 바다 · 섬 구간(섬 4~6 자체 유닛 이야기 · 56차 §69 답: 소리가 오기 전 개발에서만 읽는 길). */
+export const SOLO_READ_BANDS = ['open', '1-2', '3-4', '5-6'] as const
+/** 혼자 읽기 관문(계약 판 19 §46) — 낭독 없이. 쓰임 구간은 층의 bands(열린 바다 또는 섬 구간)이고 운영은 이 관문으로 열리지 않는다(낭독 조건 그대로). */
 export function soloReadGate(input: SoloReadGateInput): OpenGateResult {
   const reasons: string[] = []
   const l = input.layer
+  const bands = l?.bands ?? []
   if (!input.kidsRightsOk) reasons.push('kids_rights')
-  if (!(l?.bands ?? []).includes('open') || !aiOnce(l?.usage_judges, input.pagesSha)) reasons.push('usage')
+  if (!bands.length || bands.some((b) => !(SOLO_READ_BANDS as readonly string[]).includes(b)) || !aiOnce(l?.usage_judges, input.pagesSha)) reasons.push('usage')
   const skip = new Set(input.excluded ?? [])
   if (!input.pages.length) reasons.push('pages.none')
   else {

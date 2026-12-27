@@ -61,6 +61,8 @@ export interface StockBook {
    * 있으면 개발 열림은 이 관문 통과 + 그 관문으로 개발 발행(dev_gates)된 책. 없으면 옛 조건 넷(시험·옛 입력).
    */
   open?: { kind: OpenBookKind; ok: boolean; reasons: string[] } | null
+  /** 혼자 읽기 층의 쓰임 구간(elements.solo_read.bands) — 없으면 열린 바다만(계약 판 19 §46 처음 모양) */
+  soloBands?: string[]
   /** elements.dev_gates(readDevGates) — 개발 발행 때 통과한 관문 */
   devGates?: DevGate[]
   /** 쪽 글의 뜻 낱말 원형(read-aloud-words meaningLemmas · 기능어·뺀 쪽 제외) — 앱이 읽어 주기 적합도를 잰다(6차 §3) */
@@ -129,7 +131,13 @@ export function walkUnmet(b: StockBook, env: 'prod' | 'dev'): Condition[] {
 
 /** 책이 드는 구간 — 섬 구간 하나 + (열린 바다 쓰임이면) 열린 바다. 한 책이 두 줄에 셀 수 있다. 혼자 읽기 책(계약 판 19 §46)은 열린 바다에만. */
 export function bandsOf(b: StockBook): BandKey[] {
-  if (b.open?.kind === 'solo_read') return ['ra_sea']
+  if (b.open?.kind === 'solo_read') {
+    const sb = soloBandsOf(b), solo: BandKey[] = []
+    const def = BANDS.find((d) => b.island != null && d.islands.includes(b.island))
+    if (def && b.island != null && sb.includes(USAGE_BAND_OF_ISLAND[b.island])) solo.push(def.key)
+    if (sb.includes('open')) solo.push('ra_sea')
+    return solo
+  }
   const out: BandKey[] = []
   const def = BANDS.find((d) => b.island != null && d.islands.includes(b.island))
   if (def) out.push(def.key)
@@ -231,7 +239,7 @@ export function devOpenOf(books: StockBook[]): DevOpenBook[] {
     .map((b) => ({
       bookId: b.bookId, title: b.title, island: b.island, bands: bandsOf(b), narrationSets: b.open?.kind === 'solo_read' ? [] : narrationSets(b.narration),
       kind: isWordless(b) ? 'picture_walk' : b.open?.kind === 'solo_read' ? 'solo_read' : 'read_aloud',
-      groups: groupsOf(b), usageBands: b.open?.kind === 'solo_read' ? ['open'] : devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
+      groups: groupsOf(b), usageBands: b.open?.kind === 'solo_read' ? soloBandsOf(b) as IslandBand[] : devUsageBands(b.usage), meaningLemmas: b.meaningLemmas ?? [], premeetWords: b.premeetWords ?? [], nameWords: b.nameWords ?? [],
       ...(b.pressWords ? { pressWords: b.pressWords } : {}),
     }))
 }
@@ -241,6 +249,10 @@ export function groupOfIsland(island: number): BandGroup | null {
   return BANDS.find((d) => d.islands.includes(island))?.group ?? null
 }
 const USAGE_BAND_OF_ISLAND: Record<number, IslandBand> = { 1: '1-2', 2: '1-2', 3: '3-4', 4: '3-4', 5: '5-6', 6: '5-6' }
+/** 혼자 읽기 책의 쓰임 구간 — 층에 bands 가 없던 옛 입력은 열린 바다만(계약 판 19 §46). */
+function soloBandsOf(b: StockBook): string[] {
+  return b.soloBands?.length ? b.soloBands : ['open']
+}
 /**
  * 그 섬 아이에게 고를 수 있는 개발 열림 책 — 구간이 같고, 쓰임 판정 구간에 그 섬이 든 책만. 구간 밖 대체는 하지 않는다
  * (빈 목록이면 앱은 「오늘의 책 없음」으로 둔다 — Granddad is Sick 처럼 구간 나 책이 섬 1 아이에게 나오지 않게).

@@ -90,6 +90,8 @@ export interface TodayBook {
   names?: string[]
   /** 모든 쪽에 문장 낭독이 있고 모든 문장에 또렷한 벌(clear)이 있다 — 들으며 읽기(§35 hasClear) 조건. */
   clearComplete?: boolean
+  /** 56차 §69: 소리 없이 읽는 책(혼자 읽기 관문 개발 발행 · 쪽 소리 '') — 듣기 방식은 열지 않는다. */
+  silent?: true
   /**
    * 책 앞 미리 만나기 재료(계약 판 3 §6 · 판 11 §29 point_only) — 낱말·장면 쪽(pages 위치, 0부터)·낱말 소리. sound 가 null 이면 소리 없이 그림만 가리킨다.
    * 아이마다 이미 아는 낱말을 빼는 것은 고를 때(todayMeetWords).

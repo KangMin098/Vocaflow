@@ -216,3 +216,26 @@ describe('미리 만나기 낱말 꼴(15차)', () => {
     expect(meetDisplayWord('Moon', texts)).toBe('moon')
   })
 })
+
+describe('56차 §69 — 혼자 읽기 관문 개발 책은 소리 없는 오늘의 책', () => {
+  const ills = [{ idx: 0, url: 'https://s/0.webp', alt: 'Help Me Find a Crayon' }, { idx: 1, url: 'https://s/1.webp', alt: 'I see a bag.' }, { idx: 2, url: 'https://s/2.webp', alt: 'I see a red crayon.' }]
+  const sb: ShelfBook = { id: 'u1', title: 'Help Me Find a Crayon', illustrations: ills }
+  const solo_read = { version: 1, bands: ['3-4'], questions: [{ prompt_ko: '가방은 어느 그림에 있었나요?', choices: [0, 1, 2], answer: 1, evidence: { basis: 'text', quote: 'I see a bag.', illustration: 1 } }], question_judges: [], text_picture_judges: [], usage_judges: [], point_only: [], sound: 'waiting' }
+  const silentRow = (over: Record<string, unknown> = {}): ShelfBundleRow => ({ book_id: 'u1', status: 'draft', revision: 3, elements: { level: 4, word_count_basis: { excluded: [0] }, solo_read, ...over } as never })
+  it('개발 열림이면 글 있는 쪽 · 소리 없음 · 물음 글은 영어 근거 문장', () => {
+    const b = bundleToTodayBook(silentRow(), sb, { devOpen: new Set(['u1']) })!
+    expect(b).toMatchObject({ id: 'u1', level: 4, silent: true, layerQuestions: true })
+    expect(b.pages.map(p => [p.text, p.audio])).toEqual([['I see a bag.', ''], ['I see a red crayon.', '']])
+    expect(b.questions).toEqual([{ promptAudio: '', prompt: 'I see a bag.', choices: ills.map((ill, i) => ({ image: ill.url, imageAlt: `picture ${i + 1}` })), answer: 'https://s/1.webp', layer: { index: 0, choices: [0, 1, 2] } }])
+    expect(JSON.stringify(b)).not.toMatch(/[가-힣]/)
+  })
+  it('개발 열림이 아니면(운영) 열리지 않는다', () => {
+    expect(bundleToTodayBook(silentRow(), sb)).toBeNull()
+    expect(bundleToTodayBook(silentRow(), sb, { devOpen: new Set() })).toBeNull()
+  })
+  it('근거 문장이 쪽 글에 없거나 그림이 http 가 아니면 내지 않는다', () => {
+    const q = { ...solo_read.questions[0], evidence: { ...solo_read.questions[0].evidence, quote: 'I see a dog.' } }
+    expect(bundleToTodayBook(silentRow({ solo_read: { ...solo_read, questions: [q] } }), sb, { devOpen: new Set(['u1']) })).toBeNull()
+    expect(bundleToTodayBook(silentRow(), { ...sb, illustrations: [...ills.slice(0, 2), { idx: 2, url: '/local.webp', alt: 'x' }] }, { devOpen: new Set(['u1']) })).toBeNull()
+  })
+})

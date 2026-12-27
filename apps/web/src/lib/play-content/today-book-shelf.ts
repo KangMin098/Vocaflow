@@ -9,7 +9,7 @@ import { bundleMaterials, checkWordlessLayer, readSeries, readWordCount, type Pl
 import spreads from './biryani-spreads.json'
 import { listenVoiceSet, readNarrationV2 } from './narration'
 import { materialReadiness, type BookQuestion } from './motto'
-import { readReadAloudLayer } from '@/lib/play-factory/open-book-gate'
+import { readReadAloudLayer, readSoloReadLayer, type SoloReadLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import { validRetellScenes, type ReaderClip, type TodayBook } from './book-reads'
 import { wordClipSrc } from './voice'
@@ -49,6 +49,9 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const layerQuestions = !e.motto_questions && options.devOpen?.has(row.book_id) ? readAloudLayerQuestions(e, sorted, v2?.sentences ?? []) : []
   const materials = bundleMaterials(e)
   const readiness = materialReadiness(materials)
+  // 56차 §69: 혼자 읽기 관문으로 개발 발행된 책(낭독 없음)은 소리 없는 쪽으로 — 개발 열림 책만, 운영은 이 길이 없다.
+  const solo = !e.motto_questions && options.devOpen?.has(row.book_id) && readiness.missing.includes('narration') ? readSoloReadLayer(e) : null
+  if (solo) return silentTodayBook(row, book, e, sorted, solo, level!)
   const ready = layerQuestions.length ? !readiness.missing.includes('narration') && !readiness.missing.includes('page_words') : readiness.today
   if (!ready) return null
   let ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
@@ -123,6 +126,54 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     ...(clearComplete ? { clearComplete: true } : {}),
     ...(meetWords.length ? { meetWords } : {}),
     ...retellMaterials(e),
+  }
+}
+
+/**
+ * 56차 §69 — 혼자 읽기 층(elements.solo_read)으로 개발 발행된 책을 소리 없이 오늘의 책으로.
+ * 쪽 = 글 있는 삽화(word_count_basis.excluded 뺌) · 소리 '' · 질문 = 층 질문, 물음 글 = 근거 문장(영어 · 쪽 글에 그대로 있을 때만) ·
+ * 정답 판정 자리(layer)는 읽어 주기 층 질문과 같은 모양. 글 없는 쪽·그림 없는 쪽이 하나라도 있으면 null(판정과 다른 책을 보이지 않는다).
+ */
+function silentTodayBook(row: ShelfBundleRow, book: ShelfBook, e: ShelfBundleRow['elements'], sorted: readonly { url?: string; alt?: string }[], layer: SoloReadLayer, level: number): TodayBook | null {
+  const basis = (e as { word_count_basis?: { excluded?: unknown } }).word_count_basis
+  const excluded = new Set(Array.isArray(basis?.excluded) ? basis.excluded.filter((n): n is number => Number.isInteger(n)) : [])
+  const http = (url?: string) => typeof url === 'string' && /^https?:\/\//.test(url)
+  if (sorted.some(ill => !http(ill.url))) return null
+  const kept = sorted.map((ill, index) => ({ ill, index })).filter(({ ill, index }) => !excluded.has(index) && ill.alt?.trim())
+  if (!kept.length) return null
+  const pages = kept.map(({ ill }, i) => ({ image: ill.url!, imageAlt: `${book.title} ${i + 1}`, text: normalizeQuotes(ill.alt!.trim()), audio: '' }))
+  const clean = (text: string) => normalizeQuotes(text).trim().replace(/\s+/g, ' ')
+  const bookText = clean(pages.map(page => page.text).join(' ')).toLowerCase()
+  const questions: BookQuestion[] = []
+  for (const [index, q] of layer.questions.entries()) {
+    if (!q || !Array.isArray(q.choices) || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) continue
+    const prompt = typeof q.evidence?.quote === 'string' ? clean(q.evidence.quote) : ''
+    if (!prompt || prompt.length > 160 || !bookText.includes(prompt.toLowerCase())) continue
+    const choices = q.choices.map(i => sorted[i]).map((ill, i) => ill?.url && http(ill.url) ? { image: ill.url, imageAlt: `picture ${i + 1}` } : null)
+    if (choices.length < 2 || choices.length > 4 || choices.some(choice => !choice)) continue
+    const ok = choices as { image: string; imageAlt: string }[]
+    questions.push({ promptAudio: '', prompt, choices: ok, answer: ok[q.answer].image, layer: { index, choices: [...q.choices] } })
+  }
+  if (!questions.length) return null
+  const premeetSplit = readPremeetSplit(e)
+  const premeet = premeetSplit.words.map(word => word.word).filter(Boolean).slice(0, 20)
+  const wordCount = readWordCount(e)
+  const series = readSeries(e)
+  return {
+    id: row.book_id,
+    revision: row.revision ?? 1,
+    title: book.title,
+    level,
+    cover: book.cover_image_url || pages[0].image,
+    pages,
+    questions,
+    layerQuestions: true,
+    pictureLed: true,
+    silent: true,
+    ...(wordCount !== null && wordCount <= 100000 ? { wordCount } : {}),
+    ...(series && series.id.length <= 120 ? { series: { id: series.id, order: series.order } } : {}),
+    ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
+    ...(premeet.length ? { premeet } : {}),
   }
 }
 

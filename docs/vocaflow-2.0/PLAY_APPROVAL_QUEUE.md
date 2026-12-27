@@ -372,3 +372,11 @@
 - SQL: `supabase/migrations/20261228090000_play_promotion_support.sql` sha256 `7dda332fe426301ef23efb4a33f9762042d6dc03320b52b4d48860bc695916b2` — 칸 더하기(assisted · support_answers · support_completed_at, 기본값) · 검사 제약 하나 · 함수 바꾸기(새 작업 assessment_support · 셋째 시도부터 도움 끝 확인 · assisted 적기).
 - 영향: 기존 행은 기본값(assisted=false · 도움 빈 칸). 다른 작업(favorite · praise · level · placement)은 같은 글. 지우는 것 없음.
 - 복구: `_rollback_20261228090000_play_promotion_support.sql` sha256 `dfb4d2fa403495a2fcd91a8138fa688112ac1e73bd2d08c6ec622bb269e2dc37` — ① 함수를 바꾸기 전 정의로(바꾸기). ② 칸 지우기는 DROP 이라 따로 승인(주석).
+
+## 19. 섬 4~6 유닛 이야기 90편 — 소리 없이 개발 혼자 읽기 (56차 · 2026-12-28 · 상시 승인)
+
+- 무엇: `play_book_bundles` 책마다 새 revision(draft) 1행 넣기(solo_read 층 · bands = 그 섬 구간 · usage_judges AI 한 번) → `setDevRelease(release)` 로 그 행의 elements 에 release 'dev' · dev_gates ['solo_read'] 고치기. 대상 = `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json` 90권만. 지우기 0 · 운영 0.
+- 도구: `scripts/play/open-books/solo-unit-stories-r56.mts`(sha256 `823b17485b53422402e0f0b5fd4f83945299ad70af67c63936e708bc73aadd73`) · 계획 sha `3c62f80202b0dcd0757867b938d95c3e96c62e2229bf0820849d003fed4f3dba`(마른 실행: 90 통과 · 섬 4 30 · 5 30 · 6 30) · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`(앞선 혼자 읽기 층과 같은 관리자).
+- 되돌리기: 책마다 `setDevRelease(<새 행 id>, <sha>, 'unrelease')` — 개발 책장에서 빠진다. 앞 revision 은 그대로 남는다(새 행을 지우는 것은 이 승인 밖). 백업 `scripts/play/open-books/reviews/r56/solo-unit-backup.json`(책 id · 앞 revision · 앞 sha).
+- 결과: (적용 뒤 아래에 적는다)
+- 결과(2026-12-28 적용): saved 90 · released 90 · 거절 0 · 계획 sha 같음. DB 확인 — 섬 4 30/30 · 5 30/30 · 6 30/30 이 release 'dev' + dev_gates ['solo_read'] · bands 3-4 / 5-6 · 다른 발행 표시 0. 백업 파일 `reviews/r56/solo-unit-backup.json`.

@@ -12,7 +12,7 @@ import { devOpenOf, narrationStateOf, type DevOpenBook, type StockBook } from '.
 import { evalOpenBook, sortedIlls, usageMetaOf } from './open-book-eval'
 import { meaningLemmas } from './read-aloud-words'
 import { readPremeet } from './story-words'
-import { readDevGates } from './open-book-gate'
+import { readDevGates, readSoloReadLayer } from './open-book-gate'
 
 interface BundleRow { book_id: string; edition_id: string | null; revision: number; status: string; elements: Record<string, unknown> }
 interface BookRow { id: string; title: string; source: string | null; age_band: string | null; license: string | null; word_count: number | null; curation_metadata: Record<string, unknown> | null; illustrations: unknown }
@@ -77,6 +77,7 @@ export async function loadStockBooks(client = createAdminClient() as unknown as 
       seaStage: openSeaStage({ source: b.source ?? '', swLevel: Number.isInteger(swLevel) ? swLevel : null, sourceLevel: meta?.reading_level, storedStage: meta?.open_sea_stage, wordCount: wc ?? b.word_count }),
       wordCount: wc,
       open: { kind: open.kind, ok: open.ok, reasons: open.reasons },
+      ...(open.kind === 'solo_read' ? { soloBands: readSoloReadLayer(r.elements)?.bands ?? [] } : {}),
       devGates: readDevGates(r.elements),
       ...readAloudMaterial(r.elements, b.illustrations),
     }]
