@@ -34,7 +34,9 @@ export interface ShelfBook {
  * 개발에서 열리는 책(계약 판 9 §27 loadDevOpenBooks — 승인 또는 release:'dev' 꾸러미) id. 개발 환경의 서버만 채운다(운영·시험은 비어 있다).
  * 이 책들은 승인 전 꾸러미(release:'dev')여도 오늘의 책 후보가 된다 — 다른 재료 조건은 그대로.
  */
-export interface ShelfOptions { devOpen?: ReadonlySet<string> }
+/** sea: 열린 바다 책장(56차) — 혼자 읽기 소리 없는 책을 쓰임 구간 'open' 으로 고른다. 없으면 섬 오늘의 책(그 섬 구간이 든 책만). */
+export interface ShelfOptions { devOpen?: ReadonlySet<string>; sea?: boolean }
+const SOLO_BAND_OF_LEVEL: Record<number, string> = { 1: '1-2', 2: '1-2', 3: '3-4', 4: '3-4', 5: '5-6', 6: '5-6' }
 
 /** 꾸러미 하나 → 오늘의 책. 조건을 못 채우면 null. */
 export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefined, options: ShelfOptions = {}): TodayBook | null {
@@ -51,7 +53,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const readiness = materialReadiness(materials)
   // 56차 §69: 혼자 읽기 관문으로 개발 발행된 책(낭독 없음)은 소리 없는 쪽으로 — 개발 열림 책만, 운영은 이 길이 없다.
   const solo = !e.motto_questions && options.devOpen?.has(row.book_id) && readiness.missing.includes('narration') ? readSoloReadLayer(e) : null
-  if (solo) return silentTodayBook(row, book, e, sorted, solo, level!)
+  if (solo) return solo.bands.includes(options.sea ? 'open' : SOLO_BAND_OF_LEVEL[level!]) ? silentTodayBook(row, book, e, sorted, solo, level!) : null
   const ready = layerQuestions.length ? !readiness.missing.includes('narration') && !readiness.missing.includes('page_words') : readiness.today
   if (!ready) return null
   let ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted

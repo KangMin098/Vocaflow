@@ -239,3 +239,20 @@ describe('56차 §69 — 혼자 읽기 관문 개발 책은 소리 없는 오늘
     expect(bundleToTodayBook(silentRow(), { ...sb, illustrations: [...ills.slice(0, 2), { idx: 2, url: '/local.webp', alt: 'x' }] }, { devOpen: new Set(['u1']) })).toBeNull()
   })
 })
+
+describe('56차 — 소리 없는 책의 쓰임 구간(섬 오늘의 책 · 열린 바다 책장)', () => {
+  const ills = [{ idx: 0, url: 'https://s/0.webp', alt: 'I see a bag.' }, { idx: 1, url: 'https://s/1.webp', alt: 'I see a cup.' }]
+  const sb: ShelfBook = { id: 's1', title: 'Bag', illustrations: ills }
+  const layer = (bands: string[]) => ({ version: 1, bands, questions: [{ prompt_ko: '?', choices: [0, 1], answer: 0, evidence: { basis: 'text', quote: 'I see a bag.', illustration: 0 } }], question_judges: [], text_picture_judges: [], usage_judges: [], point_only: [], sound: 'waiting' })
+  const r = (level: number, bands: string[]): ShelfBundleRow => ({ book_id: 's1', status: 'draft', elements: { level, solo_read: layer(bands) } as never })
+  const dev = new Set(['s1'])
+  it('열린 바다만 쓰는 책은 섬 오늘의 책에 들지 않고 열린 바다 책장에만 든다', () => {
+    expect(bundleToTodayBook(r(3, ['open']), sb, { devOpen: dev })).toBeNull()
+    expect(bundleToTodayBook(r(3, ['open']), sb, { devOpen: dev, sea: true })?.silent).toBe(true)
+  })
+  it('섬 구간 책은 그 단계(level)의 구간이 맞을 때만 섬 오늘의 책 · 열린 바다 책장에는 들지 않는다', () => {
+    expect(bundleToTodayBook(r(5, ['5-6']), sb, { devOpen: dev })?.silent).toBe(true)
+    expect(bundleToTodayBook(r(4, ['5-6']), sb, { devOpen: dev })).toBeNull()
+    expect(bundleToTodayBook(r(5, ['5-6']), sb, { devOpen: dev, sea: true })).toBeNull()
+  })
+})
