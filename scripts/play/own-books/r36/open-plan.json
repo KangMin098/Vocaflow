@@ -1,12 +1,13 @@
 {
- "plan_sha": "91a6dd0d3ad240d1f1956836b430fe6192cf9181c29e08ff661fe2c07d2eaba4",
+ "plan_sha": "2ae4de0f662056e9c145db81340128dbd5f90cf3dccd4d3fb408091634f58ca8",
  "rows": [
   {
    "id": "own-cast-pip",
    "title": "Pip and the Bird Song",
    "ok": false,
    "why": [
-    "page_issues:3"
+    "page_issues:3",
+    "no_extra"
    ],
    "pages": 10,
    "book_exists": null
@@ -16,7 +17,8 @@
    "title": "Brave Tug",
    "ok": false,
    "why": [
-    "page_issues:1"
+    "page_issues:1",
+    "no_extra"
    ],
    "pages": 10,
    "book_exists": null
@@ -26,7 +28,8 @@
    "title": "Fen and the Dry Garden",
    "ok": false,
    "why": [
-    "page_issues:1"
+    "page_issues:1",
+    "no_extra"
    ],
    "pages": 10,
    "book_exists": null
@@ -37,7 +40,7 @@
    "ok": true,
    "why": [],
    "pages": 10,
-   "book_exists": null
+   "book_exists": "3653603d-26e9-404b-bb5e-12c5097d5fcf"
   },
   {
    "id": "own-cast-bix",
@@ -46,7 +49,8 @@
    "why": [
     "pages_seen",
     "page_issues:2",
-    "no_png:2"
+    "no_png:2",
+    "no_extra"
    ],
    "pages": 10,
    "book_exists": null
@@ -56,7 +60,8 @@
    "title": "Kol and the Map",
    "ok": false,
    "why": [
-    "page_issues:2"
+    "page_issues:2",
+    "no_extra"
    ],
    "pages": 10,
    "book_exists": null
@@ -68,7 +73,8 @@
    "why": [
     "pages_seen",
     "page_issues:2",
-    "no_png:3"
+    "no_png:3",
+    "no_extra"
    ],
    "pages": 10,
    "book_exists": null
@@ -78,7 +84,8 @@
    "title": "Ren and the Quiet Story",
    "ok": false,
    "why": [
-    "page_issues:2"
+    "page_issues:2",
+    "no_extra"
    ],
    "pages": 14,
    "book_exists": null
@@ -224,9 +231,17 @@
      },
      "level": 1,
      "opening": {
-      "word": "Zig",
+      "word": "morning",
       "illustration": 0
      },
+     "words": [
+      "boat",
+      "paper",
+      "lake",
+      "water",
+      "sand",
+      "wind"
+     ],
      "premeet": {
       "met": [],
       "names": [
@@ -244,8 +259,26 @@
         9
        ],
        "answer": 1
+      },
+      {
+       "prompt_ko": "「sand」 그림이 있는 쪽은 어디인가요?",
+       "choices": [
+        0,
+        6,
+        9
+       ],
+       "answer": 1
       }
      ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+     },
+     "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+     "talk_card": {
+      "question_ko": "이야기에서 무엇을 보았나요?",
+      "answer_en": "I see a boat."
+     },
      "solo_read": {
       "version": 1,
       "bands": [

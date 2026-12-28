@@ -288,3 +288,5 @@
 - 개발 공개 안 함: 열린 바다 관문 usage 가 두 AI 합의를 요구 — Claude 하나로는 못 연다(실제 차단).
 - 스크립트 `scripts/play/own-books/own-books-open-r36.mts` · 계획 `scripts/play/own-books/r36/open-plan.json` · plan_sha `91a6dd0d3ad240d1f1956836b430fe6192cf9181c29e08ff661fe2c07d2eaba4` · 판정 `r36/art8-judge.json`(claude-own-art8-r36).
 - 복구: 행·객체는 그대로 두고(삭제는 승인 밖) 묶음을 개발 공개하지 않으면 아이 화면에 안 나온다. 잘못이면 묶음을 새 revision 으로 고치거나 library_books.status 를 archived 로 바꾼다.
+- 결과 1차(09:3x): Storage 10개 올림 · library_books 1행 넣음(3653603d-26e9-404b-bb5e-12c5097d5fcf) · 묶음은 꾸러미 검사 거절(일곱 요소 빠짐) → 저장 안 됨.
+- 2차 계획: 일곱 요소(여는 낱말 morning · 낱말 6 · 둘째 물음 「sand」 · 틀 문장 해 보기·우리 집에서·대화 카드)를 넣고 계획 단계에서 검사 통과 확인. 새 plan_sha `2ae4de0f662056e9c145db81340128dbd5f90cf3dccd4d3fb408091634f58ca8`(올림·행은 있으면 건너뜀).

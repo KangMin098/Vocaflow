@@ -42,6 +42,11 @@ const JUDGE = JSON.parse(fs.readFileSync(path.join(HERE, 'r36/art8-judge.json'),
 const NOW = JUDGE.at as string
 
 type Plan = { id: string; title: string; ok: boolean; why: string[]; pages: number; uploads: { object: string; sha256: string; bytes: number; local: string }[]; row: Record<string, unknown> | null; elements: Record<string, unknown> | null; check?: string[] }
+// 쪽 번호(illustration·choices)는 0부터. 낱말은 책 글에 있고 Play 범위 안이어야 한다(commit 전 checkBundleAgainstBook 이 다시 본다).
+const EXTRA: Record<string, { opening: { word: string; illustration: number }; words: string[]; q2: { prompt_ko: string; choices: number[]; answer: number }; talk_en: string }> = {
+  'own-cast-zig': { opening: { word: 'morning', illustration: 0 }, words: ['boat', 'paper', 'lake', 'water', 'sand', 'wind'],
+    q2: { prompt_ko: '「sand」 그림이 있는 쪽은 어디인가요?', choices: [0, 6, 9], answer: 1 }, talk_en: 'I see a boat.' },
+}
 const plans: Plan[] = []
 for (const j of JUDGE.items as { id: string; pages: number; pages_seen: number; page_issues: unknown[]; question: { verdict: string; fixed: ReadAloudQuestion | null }; after_read: { verdict: string; themes: string[] } }[]) {
   const b = BOOKS.find((x) => x.id === j.id)!
@@ -78,11 +83,18 @@ for (const j of JUDGE.items as { id: string; pages: number; pages_seen: number; 
   const stage = openSeaStageFromWordCount(wordCount)
   const row = { source: 'manual', source_id: `own-book-${b.id}`, title: b.title, language: 'en', license: 'Vocaflow original (own work)', copyright_safe_in_kr: true, status: 'ready', age_band: 'kids', author: 'Vocaflow', word_count: wordCount, illustrations: ills,
     curation_metadata: { own_book: { id: b.id, kind: b.kind, who: b.who ?? null, theme: b.theme, title_ko: b.title_ko, text: 'scripts/play/own-books/r34/books.json', art: 'feat/play-papercut art-src/game/story-own', round: 'r36' }, open_sea_stage: stage } }
-  const elements = q ? {
+  // 36차: 꾸러미 일곱 요소(checkBookBundle) — 섬 이야기 꾸러미와 같은 틀 문장. 책마다 여는 낱말·낱말·둘째 물음만 손으로 고른다.
+  const ex = EXTRA[b.id]
+  if (!ex) why.push('no_extra')
+  const elements = q && ex ? {
     schema: 'vocaflow/play-book-bundle@1', story: { source: 'original' }, level: stage ?? 1,
-    opening: { word: names[0] ?? b.pages[0].text.split(/\W+/)[0], illustration: 0 },
+    opening: ex.opening,
+    words: ex.words,
     premeet: { met: [], names, words: [] },
-    questions: [{ prompt_ko: q.prompt_ko, choices: q.choices, answer: q.answer }],
+    questions: [{ prompt_ko: q.prompt_ko, choices: q.choices, answer: q.answer }, ex.q2],
+    try: { kind: 'repeat', note_ko: '마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요.' },
+    home_mission_ko: '집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.',
+    talk_card: { question_ko: '이야기에서 무엇을 보았나요?', answer_en: ex.talk_en },
     solo_read: { version: 1, bands: ['open'], questions: [q], question_judges: [judge(readAloudQuestionsSha([q]), '36차 우리 글 — 정답·보기 그림을 모두 열어 봄')],
       text_picture_judges: [judge(pagesSha, '36차 우리 글 — 모든 쪽 글·그림 대조(어긋난 쪽 0)')], usage_judges: [judge(pagesSha, '36차 우리 글 — 열린 바다 혼자 읽기(open) · 섬 1~6 을 마친 아이')],
       point_only: [], sound: 'waiting' },
@@ -93,6 +105,11 @@ for (const j of JUDGE.items as { id: string; pages: number; pages_seen: number; 
 // 이미 있는 책 행(재실행 안전)
 const { data: have } = await db.from('library_books').select('id,source_id').eq('source', 'manual').in('source_id', plans.map((p) => `own-book-${p.id}`))
 const haveBy = new Map((have ?? []).map((r: { id: string; source_id: string }) => [r.source_id, r.id]))
+// 책 행이 이미 있으면 계획 단계에서 꾸러미 검사를 미리 돌린다(쓰기 없음)
+for (const p of plans.filter((x) => x.ok && haveBy.get(`own-book-${x.id}`))) {
+  const c = await checkBundleAgainstBook(haveBy.get(`own-book-${p.id}`)!, p.elements as unknown as PlayBookBundleElements, db)
+  if (!c.passed) { p.ok = false; p.why.push(`check:${c.issues.join(' | ')}`) }
+}
 const plan = { plans: plans.filter((p) => p.ok).map((p) => ({ id: p.id, uploads: p.uploads.map(({ object, sha256 }) => ({ object, sha256 })), row: p.row, elements: p.elements })) }
 const planSha = sha(JSON.stringify(canon(plan)))
 fs.writeFileSync(need('out'), JSON.stringify({ plan_sha: planSha, rows: plans.map((p) => ({ id: p.id, title: p.title, ok: p.ok, why: p.why, pages: p.pages, book_exists: haveBy.get(`own-book-${p.id}`) ?? null })), plan }, null, 1) + '\n')
