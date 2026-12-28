@@ -1,0 +1,833 @@
+{
+ "made": "2026-12-28 37차 20:00 ① 과녁 · Gemini Sulafat",
+ "summary": {
+  "word": {
+   "n": 20,
+   "pitch": 233,
+   "range_st": 6.7,
+   "wps": 1.61,
+   "seconds": 0.81,
+   "pause": 0.12,
+   "lufs": -15.6
+  },
+  "sentence": {
+   "n": 20,
+   "pitch": 249,
+   "range_st": 11,
+   "wps": 1.74,
+   "seconds": 2.55,
+   "pause": 0.18,
+   "lufs": -17.7
+  },
+  "narration": {
+   "n": 20,
+   "pitch": 218,
+   "range_st": 9.6,
+   "wps": 2,
+   "seconds": 3.22,
+   "pause": 0.22,
+   "lufs": -17.6
+  }
+ },
+ "rows": [
+  {
+   "group": "word",
+   "text": "able",
+   "seconds": 0.81,
+   "speech": 0.64,
+   "wps": 1.56,
+   "pitch": 201,
+   "range_st": 9.5,
+   "pauses": [],
+   "lufs": -15
+  },
+  {
+   "group": "word",
+   "text": "basket",
+   "seconds": 0.76,
+   "speech": 0.6,
+   "wps": 1.67,
+   "pitch": 307,
+   "range_st": null,
+   "pauses": [],
+   "lufs": -16
+  },
+  {
+   "group": "word",
+   "text": "calm",
+   "seconds": 0.74,
+   "speech": 0.6,
+   "wps": 1.67,
+   "pitch": 290,
+   "range_st": 10.6,
+   "pauses": [],
+   "lufs": -15.2
+  },
+  {
+   "group": "word",
+   "text": "competition",
+   "seconds": 1.04,
+   "speech": 0.88,
+   "wps": 1.14,
+   "pitch": 243,
+   "range_st": 6.2,
+   "pauses": [],
+   "lufs": -18.1
+  },
+  {
+   "group": "word",
+   "text": "darkest",
+   "seconds": 0.83,
+   "speech": 0.64,
+   "wps": 1.56,
+   "pitch": 225,
+   "range_st": null,
+   "pauses": [],
+   "lufs": -17.9
+  },
+  {
+   "group": "word",
+   "text": "early",
+   "seconds": 0.62,
+   "speech": 0.46,
+   "wps": 2.17,
+   "pitch": 286,
+   "range_st": 12.3,
+   "pauses": [],
+   "lufs": -14.9
+  },
+  {
+   "group": "word",
+   "text": "finish",
+   "seconds": 0.91,
+   "speech": 0.58,
+   "wps": 1.72,
+   "pitch": 209,
+   "range_st": 2.9,
+   "pauses": [],
+   "lufs": -17.1
+  },
+  {
+   "group": "word",
+   "text": "gradually",
+   "seconds": 1.04,
+   "speech": 0.9,
+   "wps": 1.11,
+   "pitch": 195,
+   "range_st": 6.7,
+   "pauses": [],
+   "lufs": -16.5
+  },
+  {
+   "group": "word",
+   "text": "hope",
+   "seconds": 0.59,
+   "speech": 0.38,
+   "wps": 2.63,
+   "pitch": 222,
+   "range_st": null,
+   "pauses": [
+    0.12
+   ],
+   "lufs": -18.3
+  },
+  {
+   "group": "word",
+   "text": "least",
+   "seconds": 0.8,
+   "speech": 0.62,
+   "wps": 1.61,
+   "pitch": 203,
+   "range_st": 5.1,
+   "pauses": [],
+   "lufs": -16.2
+  },
+  {
+   "group": "word",
+   "text": "meanwhile",
+   "seconds": 0.9,
+   "speech": 0.74,
+   "wps": 1.35,
+   "pitch": 233,
+   "range_st": 6.5,
+   "pauses": [],
+   "lufs": -13.2
+  },
+  {
+   "group": "word",
+   "text": "neatly",
+   "seconds": 1.22,
+   "speech": 0.72,
+   "wps": 1.39,
+   "pitch": 180,
+   "range_st": 3.4,
+   "pauses": [],
+   "lufs": -18.8
+  },
+  {
+   "group": "word",
+   "text": "parent",
+   "seconds": 0.72,
+   "speech": 0.54,
+   "wps": 1.85,
+   "pitch": 358,
+   "range_st": null,
+   "pauses": [],
+   "lufs": -15.6
+  },
+  {
+   "group": "word",
+   "text": "pull",
+   "seconds": 0.53,
+   "speech": 0.38,
+   "wps": 2.63,
+   "pitch": 249,
+   "range_st": 8.3,
+   "pauses": [],
+   "lufs": -16
+  },
+  {
+   "group": "word",
+   "text": "scary",
+   "seconds": 1.22,
+   "speech": 1.02,
+   "wps": 0.98,
+   "pitch": 191,
+   "range_st": 6.1,
+   "pauses": [],
+   "lufs": -15.6
+  },
+  {
+   "group": "word",
+   "text": "skidded",
+   "seconds": 0.98,
+   "speech": 0.76,
+   "wps": 1.32,
+   "pitch": 196,
+   "range_st": null,
+   "pauses": [
+    0.12
+   ],
+   "lufs": -15.1
+  },
+  {
+   "group": "word",
+   "text": "splash",
+   "seconds": 1.02,
+   "speech": 0.86,
+   "wps": 1.16,
+   "pitch": null,
+   "range_st": null,
+   "pauses": [],
+   "lufs": -14.9
+  },
+  {
+   "group": "word",
+   "text": "summer",
+   "seconds": 0.73,
+   "speech": 0.54,
+   "wps": 1.85,
+   "pitch": 251,
+   "range_st": 13.2,
+   "pauses": [],
+   "lufs": -14.8
+  },
+  {
+   "group": "word",
+   "text": "tidy",
+   "seconds": 0.58,
+   "speech": 0.4,
+   "wps": 2.5,
+   "pitch": 385,
+   "range_st": 5.2,
+   "pauses": [],
+   "lufs": -18.3
+  },
+  {
+   "group": "word",
+   "text": "use",
+   "seconds": 0.77,
+   "speech": 0.64,
+   "wps": 1.56,
+   "pitch": 238,
+   "range_st": 12.9,
+   "pauses": [],
+   "lufs": -13.5
+  },
+  {
+   "group": "sentence",
+   "text": "Where is a butterfly?",
+   "seconds": 2.1,
+   "speech": 2.1,
+   "wps": 1.9,
+   "pitch": 321,
+   "range_st": 4.5,
+   "pauses": [
+    0.12,
+    0.12,
+    0.24
+   ],
+   "lufs": -18.8
+  },
+  {
+   "group": "sentence",
+   "text": "Birds and butterflies are different.",
+   "seconds": 2.9,
+   "speech": 2.88,
+   "wps": 1.74,
+   "pitch": 248,
+   "range_st": 10.9,
+   "pauses": [
+    0.16,
+    0.12,
+    0.12,
+    0.14,
+    0.14,
+    0.4
+   ],
+   "lufs": -18.3
+  },
+  {
+   "group": "sentence",
+   "text": "Which is tall?",
+   "seconds": 1.95,
+   "speech": 1.7,
+   "wps": 1.76,
+   "pitch": 245,
+   "range_st": 11,
+   "pauses": [
+    0.14
+   ],
+   "lufs": -15.3
+  },
+  {
+   "group": "sentence",
+   "text": "Where is a cone?",
+   "seconds": 2.46,
+   "speech": 2.46,
+   "wps": 1.63,
+   "pitch": 250,
+   "range_st": 10.3,
+   "pauses": [
+    0.18,
+    0.18,
+    0.36
+   ],
+   "lufs": -20.3
+  },
+  {
+   "group": "sentence",
+   "text": "Cone, pyramid. Same!",
+   "seconds": 3.79,
+   "speech": 3.54,
+   "wps": 0.85,
+   "pitch": 237,
+   "range_st": 10.6,
+   "pauses": [
+    0.54,
+    0.78,
+    0.28
+   ],
+   "lufs": -18.9
+  },
+  {
+   "group": "sentence",
+   "text": "Are the two the same?",
+   "seconds": 1.9,
+   "speech": 1.88,
+   "wps": 2.66,
+   "pitch": 212,
+   "range_st": 9.4,
+   "pauses": [
+    0.12,
+    0.2
+   ],
+   "lufs": -19
+  },
+  {
+   "group": "sentence",
+   "text": "Where is brown?",
+   "seconds": 1.94,
+   "speech": 1.76,
+   "wps": 1.7,
+   "pitch": 249,
+   "range_st": 15,
+   "pauses": [
+    0.14
+   ],
+   "lufs": -17.7
+  },
+  {
+   "group": "sentence",
+   "text": "Brown coconuts are the same.",
+   "seconds": 2.55,
+   "speech": 2.4,
+   "wps": 2.08,
+   "pitch": 295,
+   "range_st": 11.8,
+   "pauses": [
+    0.14
+   ],
+   "lufs": -19.3
+  },
+  {
+   "group": "sentence",
+   "text": "Are the ducks the same?",
+   "seconds": 2.08,
+   "speech": 1.9,
+   "wps": 2.63,
+   "pitch": 248,
+   "range_st": 11.5,
+   "pauses": [
+    0.14
+   ],
+   "lufs": -17.6
+  },
+  {
+   "group": "sentence",
+   "text": "How many? One, two, three!",
+   "seconds": 4.01,
+   "speech": 3.82,
+   "wps": 1.31,
+   "pitch": 257,
+   "range_st": 14.3,
+   "pauses": [
+    0.52,
+    0.3,
+    0.36
+   ],
+   "lufs": -16.2
+  },
+  {
+   "group": "sentence",
+   "text": "How many fish here?",
+   "seconds": 2.71,
+   "speech": 2.5,
+   "wps": 1.6,
+   "pitch": 308,
+   "range_st": 9.1,
+   "pauses": [
+    0.24,
+    0.22
+   ],
+   "lufs": -16.1
+  },
+  {
+   "group": "sentence",
+   "text": "Are the animals the same?",
+   "seconds": 2.33,
+   "speech": 2.32,
+   "wps": 2.16,
+   "pitch": 243,
+   "range_st": 11.4,
+   "pauses": [
+    0.14,
+    0.28
+   ],
+   "lufs": -19.1
+  },
+  {
+   "group": "sentence",
+   "text": "Which animal eats meat?",
+   "seconds": 2.67,
+   "speech": 2.6,
+   "wps": 1.54,
+   "pitch": 217,
+   "range_st": 10.4,
+   "pauses": [
+    0.12,
+    0.12,
+    0.14,
+    0.16,
+    0.36
+   ],
+   "lufs": -19.3
+  },
+  {
+   "group": "sentence",
+   "text": "Four animals eat plants. The lion is different.",
+   "seconds": 5.25,
+   "speech": 5.04,
+   "wps": 1.59,
+   "pitch": 221,
+   "range_st": 12.9,
+   "pauses": [
+    0.2,
+    0.26,
+    0.94,
+    0.28,
+    0.3,
+    0.14,
+    0.18
+   ],
+   "lufs": -19.4
+  },
+  {
+   "group": "sentence",
+   "text": "Which is long?",
+   "seconds": 2.08,
+   "speech": 1.56,
+   "wps": 1.92,
+   "pitch": 256,
+   "range_st": 10.4,
+   "pauses": [],
+   "lufs": -17
+  },
+  {
+   "group": "sentence",
+   "text": "How many? One, two, three!",
+   "seconds": 4.67,
+   "speech": 4.48,
+   "wps": 1.12,
+   "pitch": 230,
+   "range_st": 14.4,
+   "pauses": [
+    0.72,
+    0.62,
+    0.54
+   ],
+   "lufs": -16.2
+  },
+  {
+   "group": "sentence",
+   "text": "How many cats here?",
+   "seconds": 2.67,
+   "speech": 2.42,
+   "wps": 1.65,
+   "pitch": 194,
+   "range_st": 9.2,
+   "pauses": [
+    0.12,
+    0.14,
+    0.16
+   ],
+   "lufs": -16.3
+  },
+  {
+   "group": "sentence",
+   "text": "Is Gappu the same?",
+   "seconds": 2.32,
+   "speech": 2.2,
+   "wps": 1.82,
+   "pitch": 275,
+   "range_st": 11.8,
+   "pauses": [
+    0.2,
+    0.12,
+    0.14
+   ],
+   "lufs": -17.2
+  },
+  {
+   "group": "sentence",
+   "text": "How many legs? Two!",
+   "seconds": 3.85,
+   "speech": 3.7,
+   "wps": 1.08,
+   "pitch": 270,
+   "range_st": 25.3,
+   "pauses": [
+    0.62
+   ],
+   "lufs": -18.8
+  },
+  {
+   "group": "sentence",
+   "text": "How many legs here?",
+   "seconds": 2,
+   "speech": 1.78,
+   "wps": 2.25,
+   "pitch": 269,
+   "range_st": 10.6,
+   "pauses": [],
+   "lufs": -14.2
+  },
+  {
+   "group": "narration",
+   "text": "Horse eats banana trees.",
+   "seconds": 2.64,
+   "speech": 2.42,
+   "wps": 1.65,
+   "pitch": 240,
+   "range_st": 8,
+   "pauses": [
+    0.36,
+    0.14,
+    0.16
+   ],
+   "lufs": -17.4
+  },
+  {
+   "group": "narration",
+   "text": "There are shoes for all occasions.",
+   "seconds": 3.57,
+   "speech": 3.48,
+   "wps": 1.72,
+   "pitch": 234,
+   "range_st": 7.1,
+   "pauses": [
+    0.32
+   ],
+   "lufs": -18.2
+  },
+  {
+   "group": "narration",
+   "text": "Why is the sky blue?",
+   "seconds": 2.84,
+   "speech": 2.72,
+   "wps": 1.84,
+   "pitch": 256,
+   "range_st": 10.2,
+   "pauses": [
+    0.12,
+    0.22
+   ],
+   "lufs": -17.4
+  },
+  {
+   "group": "narration",
+   "text": "How do you sleep, bird?",
+   "seconds": 2.56,
+   "speech": 2.4,
+   "wps": 2.08,
+   "pitch": 251,
+   "range_st": 14.9,
+   "pauses": [
+    0.14,
+    0.4
+   ],
+   "lufs": -17.8
+  },
+  {
+   "group": "narration",
+   "text": "One day, Mr Sloth came to visit.",
+   "seconds": 3.33,
+   "speech": 3.24,
+   "wps": 2.16,
+   "pitch": 244,
+   "range_st": 11.1,
+   "pauses": [
+    0.38,
+    0.34
+   ],
+   "lufs": -16.8
+  },
+  {
+   "group": "narration",
+   "text": "Duck can swim, but it cannot jump.",
+   "seconds": 3.77,
+   "speech": 3.62,
+   "wps": 1.93,
+   "pitch": 208,
+   "range_st": 13.4,
+   "pauses": [
+    0.24,
+    0.5,
+    0.14
+   ],
+   "lufs": -17.9
+  },
+  {
+   "group": "narration",
+   "text": "2 snails hear a croak,",
+   "seconds": 2.98,
+   "speech": 2.88,
+   "wps": 1.74,
+   "pitch": 205,
+   "range_st": 9.6,
+   "pauses": [
+    0.16,
+    0.16,
+    0.12
+   ],
+   "lufs": -19.4
+  },
+  {
+   "group": "narration",
+   "text": "We like to visit Grandma’s village.",
+   "seconds": 3.23,
+   "speech": 3.06,
+   "wps": 1.96,
+   "pitch": 218,
+   "range_st": 11.3,
+   "pauses": [
+    0.16,
+    0.22
+   ],
+   "lufs": -18.4
+  },
+  {
+   "group": "narration",
+   "text": "Bird has two legs.",
+   "seconds": 2.44,
+   "speech": 2.3,
+   "wps": 1.74,
+   "pitch": 232,
+   "range_st": 11.4,
+   "pauses": [
+    0.32,
+    0.12
+   ],
+   "lufs": -16.3
+  },
+  {
+   "group": "narration",
+   "text": "Miri likes to crunch her toast.",
+   "seconds": 2.9,
+   "speech": 2.78,
+   "wps": 2.16,
+   "pitch": 216,
+   "range_st": 9.7,
+   "pauses": [],
+   "lufs": -17.5
+  },
+  {
+   "group": "narration",
+   "text": "Cat on a TRIANGLE roof",
+   "seconds": 3.22,
+   "speech": 2.8,
+   "wps": 1.79,
+   "pitch": 214,
+   "range_st": 8.2,
+   "pauses": [
+    0.32,
+    0.12
+   ],
+   "lufs": -17.8
+  },
+  {
+   "group": "narration",
+   "text": "A black cat is eating red meat.",
+   "seconds": 4.9,
+   "speech": 4.76,
+   "wps": 1.47,
+   "pitch": 202,
+   "range_st": 8,
+   "pauses": [
+    0.22,
+    0.5,
+    0.12,
+    0.3,
+    0.32,
+    0.14
+   ],
+   "lufs": -18
+  },
+  {
+   "group": "narration",
+   "text": "Komal Ma’am is showing 1A Dance steps for Wednesday’s class play.",
+   "seconds": 6.09,
+   "speech": 5.9,
+   "wps": 1.86,
+   "pitch": 209,
+   "range_st": 8.4,
+   "pauses": [
+    0.14,
+    0.22,
+    0.14
+   ],
+   "lufs": -17.6
+  },
+  {
+   "group": "narration",
+   "text": "I see a cat.",
+   "seconds": 2.06,
+   "speech": 1.96,
+   "wps": 2.04,
+   "pitch": 239,
+   "range_st": 11.4,
+   "pauses": [
+    0.24,
+    0.14
+   ],
+   "lufs": -16.4
+  },
+  {
+   "group": "narration",
+   "text": "When the last school bell rang, all the children laughed and screamed with joy.",
+   "seconds": 6.87,
+   "speech": 6.46,
+   "wps": 2.17,
+   "pitch": 214,
+   "range_st": 7.6,
+   "pauses": [
+    0.68,
+    0.4,
+    0.14
+   ],
+   "lufs": -17
+  },
+  {
+   "group": "narration",
+   "text": "Only if you help me make it, eh?\"",
+   "seconds": 4.12,
+   "speech": 3.96,
+   "wps": 2.02,
+   "pitch": 242,
+   "range_st": 8.6,
+   "pauses": [
+    0.74,
+    0.22
+   ],
+   "lufs": -18.2
+  },
+  {
+   "group": "narration",
+   "text": "My name is Jilly.",
+   "seconds": 2,
+   "speech": 1.84,
+   "wps": 2.17,
+   "pitch": 202,
+   "range_st": 9,
+   "pauses": [
+    0.26
+   ],
+   "lufs": -17.6
+  },
+  {
+   "group": "narration",
+   "text": "I heard that Granddad is sick.",
+   "seconds": 2.85,
+   "speech": 2.72,
+   "wps": 2.21,
+   "pitch": 208,
+   "range_st": 8.6,
+   "pauses": [
+    0.12,
+    0.16
+   ],
+   "lufs": -18.8
+  },
+  {
+   "group": "narration",
+   "text": "Thongdy asks his friends to go and play volleyball at the school playground.",
+   "seconds": 6.36,
+   "speech": 6.22,
+   "wps": 2.09,
+   "pitch": 212,
+   "range_st": 10.8,
+   "pauses": [
+    0.3,
+    0.22,
+    0.14,
+    0.14,
+    0.34
+   ],
+   "lufs": -17.8
+  },
+  {
+   "group": "narration",
+   "text": "Here is a brown bear.",
+   "seconds": 2.65,
+   "speech": 2.5,
+   "wps": 2,
+   "pitch": 240,
+   "range_st": 6.9,
+   "pauses": [
+    0.14,
+    0.14
+   ],
+   "lufs": -17.5
+  }
+ ]
+}

@@ -1,0 +1,615 @@
+{
+ "made": "2026-12-28 37차 19:15 ①",
+ "rule": "한국어 안내 소리 자리에 영어 한마디(cedar) · 글자 안내(한국어 글)는 그대로 두고 소리만 바꾸기를 권함",
+ "entries": [
+  {
+   "path": "/kids/media/curriculum/guide-book.wav",
+   "kind": "book",
+   "islands": [
+    1
+   ],
+   "ko_was": "그림을 누르며 소리를 들어요.",
+   "en": "Look and listen.",
+   "clip": "3ae50fac68dda4d4976b",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3ae50fac68dda4d4976b.wav",
+   "seconds": 1.25,
+   "file_sha256": "df52182120b4d9c126ae94be170d7ec64fbf57ec10c91b3493cc444f4d275b4e"
+  },
+  {
+   "path": "/kids/media/curriculum/initial.wav",
+   "kind": "initial",
+   "islands": [
+    1,
+    2,
+    3
+   ],
+   "ko_was": "낱말 소리를 듣고 첫 글자를 골라요.",
+   "en": "First letter?",
+   "clip": "639f77c3c34b8a0fe42c",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/639f77c3c34b8a0fe42c.wav",
+   "seconds": 1.9,
+   "file_sha256": "cd5f69d968a7d0b51080f36e1c12af11b040c0048a68ca069876ea48a71f2a24"
+  },
+  {
+   "path": "/kids/media/curriculum/listen.wav",
+   "kind": "listen",
+   "islands": [
+    1
+   ],
+   "ko_was": "소리를 듣고 맞는 그림을 골라요.",
+   "en": "Listen and tap.",
+   "clip": "7f37db0eaba832e39160",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7f37db0eaba832e39160.wav",
+   "seconds": 1.45,
+   "file_sha256": "91b25ac9c471b80c8e4bc2a9c1f14c468c127231181fda95af0c1b64e0a53f35"
+  },
+  {
+   "path": "/kids/media/curriculum/repeat.wav",
+   "kind": "repeat",
+   "islands": [
+    1
+   ],
+   "ko_was": "소리를 듣고 따라 말해요.",
+   "en": "Listen. Say it.",
+   "clip": "c133ab8c4e0d4a781583",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c133ab8c4e0d4a781583.wav",
+   "seconds": 1.6,
+   "file_sha256": "54b4111383569552f514696f2f559145798a0ed00ec3502f6ba0271f922efb9e"
+  },
+  {
+   "path": "/kids/media/curriculum/trace.wav",
+   "kind": "trace",
+   "islands": [
+    1,
+    2
+   ],
+   "ko_was": "소리를 듣고 글자를 따라 그려요.",
+   "en": "Trace the letter.",
+   "clip": "a566785eaafa200cbb38",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a566785eaafa200cbb38.wav",
+   "seconds": 1.1,
+   "file_sha256": "186c11cc0f092ffea4e6af538c0dacd6f66adff4841de9924a47cf7c61cafd6d"
+  },
+  {
+   "path": "/kids/media/expansion/guide-book.wav",
+   "kind": "book",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Look and listen.",
+   "clip": "3ae50fac68dda4d4976b",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3ae50fac68dda4d4976b.wav",
+   "seconds": 1.25,
+   "file_sha256": "df52182120b4d9c126ae94be170d7ec64fbf57ec10c91b3493cc444f4d275b4e"
+  },
+  {
+   "path": "/kids/media/expansion/guide-chant.wav",
+   "kind": "chant",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Clap and say.",
+   "clip": "f7f63c413fec8e2aa941",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f7f63c413fec8e2aa941.wav",
+   "seconds": 1.6,
+   "file_sha256": "11682c23f2ab6d459bbb54db407ac9cc8da053a4344815a05ce6a8a6b6431e99"
+  },
+  {
+   "path": "/kids/media/expansion/guide-color-red.wav",
+   "kind": "listen-color",
+   "islands": [
+    1
+   ],
+   "ko_was": "그림을 빨강으로 칠해요.",
+   "en": "Find red.",
+   "clip": "d8a4fc8f344fb3f559b0",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d8a4fc8f344fb3f559b0.wav",
+   "seconds": 1.6,
+   "file_sha256": "7c5124097f9c44f0345f4cc9df8446511b57c2c930a402c2943856ea93372f28"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen-find.wav",
+   "kind": "listen-find",
+   "islands": [
+    1,
+    2
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen and find.",
+   "clip": "8e61e02f32e0ff830b0d",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e61e02f32e0ff830b0d.wav",
+   "seconds": 1.65,
+   "file_sha256": "fe74be3eb1359b1028eada45a9fa1a302f94f2021d37b017bb6cb53585089c91"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen-move.wav",
+   "kind": "listen-move",
+   "islands": [
+    1
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen and move.",
+   "clip": "8f83b38572ab765f5731",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8f83b38572ab765f5731.wav",
+   "seconds": 2.35,
+   "file_sha256": "5dfb5344cdce7135c9aebea6dbff1c61928a78ac871d942ce5761781e189c5fc"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen-order.wav",
+   "kind": "listen-order",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Tap in order.",
+   "clip": "2c4366c61365f3c7fa30",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2c4366c61365f3c7fa30.wav",
+   "seconds": 1.55,
+   "file_sha256": "88fc91e1441121710b41521ceff2938b250db8f765a78ad7af9e4f14626fc146"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen.wav",
+   "kind": "listen",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen and tap.",
+   "clip": "7f37db0eaba832e39160",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7f37db0eaba832e39160.wav",
+   "seconds": 1.45,
+   "file_sha256": "91b25ac9c471b80c8e4bc2a9c1f14c468c127231181fda95af0c1b64e0a53f35"
+  },
+  {
+   "path": "/kids/media/expansion/guide-picture-card.wav",
+   "kind": "picture-card",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Look and tap.",
+   "clip": "994389cdef688da3fd15",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/994389cdef688da3fd15.wav",
+   "seconds": 1.7,
+   "file_sha256": "44f51ea059e077fd74be77d96b9d0ee3b49469fc95f0d47987f792c70ec20fc5"
+  },
+  {
+   "path": "/kids/media/expansion/guide-picture-match.wav",
+   "kind": "picture-match",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen and match.",
+   "clip": "de984b542def92ce80e9",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/de984b542def92ce80e9.wav",
+   "seconds": 2.05,
+   "file_sha256": "82ab445f08f6225858ffc1c87e96f1eac44e0f46246008fb6b269c274b12e207"
+  },
+  {
+   "path": "/kids/media/expansion/guide-repeat.wav",
+   "kind": "repeat",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen. Say it.",
+   "clip": "c133ab8c4e0d4a781583",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c133ab8c4e0d4a781583.wav",
+   "seconds": 1.6,
+   "file_sha256": "54b4111383569552f514696f2f559145798a0ed00ec3502f6ba0271f922efb9e"
+  },
+  {
+   "path": "/kids/media/expansion/guide-sound-compare.wav",
+   "kind": "sound-compare",
+   "islands": [
+    1,
+    2,
+    3
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Same or different?",
+   "clip": "eac51e0f73766dc3afcf",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/eac51e0f73766dc3afcf.wav",
+   "seconds": 1.85,
+   "file_sha256": "5f970ba9fc3d2bc4b2cda6eec303f913e6c926032633690dcbf8145dafa4a5c1"
+  },
+  {
+   "path": "/kids/media/expansion/guide-word-bingo.wav",
+   "kind": "word-bingo",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen and find.",
+   "clip": "8e61e02f32e0ff830b0d",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e61e02f32e0ff830b0d.wav",
+   "seconds": 1.65,
+   "file_sha256": "fe74be3eb1359b1028eada45a9fa1a302f94f2021d37b017bb6cb53585089c91"
+  },
+  {
+   "path": "/kids/media/expansion/guide-word-find.wav",
+   "kind": "word-find",
+   "islands": [
+    1,
+    2
+   ],
+   "ko_was": "핍의 소리를 듣고 그림으로 함께해요.",
+   "en": "Listen and find.",
+   "clip": "8e61e02f32e0ff830b0d",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e61e02f32e0ff830b0d.wav",
+   "seconds": 1.65,
+   "file_sha256": "fe74be3eb1359b1028eada45a9fa1a302f94f2021d37b017bb6cb53585089c91"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-case-match.wav",
+   "kind": "case-match",
+   "islands": [
+    2
+   ],
+   "ko_was": "큰 글자를 눌러 소리를 들어요. 짝인 작은 글자를 골라요.",
+   "en": "Find the pair.",
+   "clip": "b13c6c4ba77626c94b1f",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b13c6c4ba77626c94b1f.wav",
+   "seconds": 1.25,
+   "file_sha256": "747dcc8acea75992435a91cbe2137326f9c5bd48290a023cb281bfdaf0b54bef"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-final.wav",
+   "kind": "final",
+   "islands": [
+    2,
+    3
+   ],
+   "ko_was": "그림을 눌러 낱말을 끝까지 들어요. 마지막 글자를 골라요.",
+   "en": "Last letter?",
+   "clip": "fed8ee64a6d26374c109",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fed8ee64a6d26374c109.wav",
+   "seconds": 1.75,
+   "file_sha256": "9d1a13d6eb68d0de14c140409c984cb9a83868f624f5b7cbdc870fe40f2db504"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-letter-tiles.wav",
+   "kind": "letter-tiles",
+   "islands": [
+    2,
+    3,
+    4
+   ],
+   "ko_was": "그림을 보고 글자를 차례로 놓아 낱말을 만들어요.",
+   "en": "Make the word.",
+   "clip": "866d8bf53871259807e2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/866d8bf53871259807e2.wav",
+   "seconds": 1.45,
+   "file_sha256": "ed455404f6099f6e4ac1ceb93938a79d84087f482f4d335a62d4c517147c716f"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-missing-letter.wav",
+   "kind": "missing-letter",
+   "islands": [
+    2,
+    3,
+    4
+   ],
+   "ko_was": "그림을 보고 빈칸에 들어갈 글자를 골라요.",
+   "en": "Find the letter.",
+   "clip": "cfb5734f219ba9eb8b3a",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cfb5734f219ba9eb8b3a.wav",
+   "seconds": 1.3,
+   "file_sha256": "19a9793472ce7de6f7f9189996452decc6d16520ed45b88eb64cbc643d931a8c"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-odd-one-out-initial.wav",
+   "kind": "odd-one-out",
+   "islands": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "그림 이름을 말해 보고 첫소리가 다른 하나를 골라요.",
+   "en": "Odd one out.",
+   "clip": "1b48a57692654b4b36e2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1b48a57692654b4b36e2.wav",
+   "seconds": 1.55,
+   "file_sha256": "b6ec461fdf5d6536ab8102e2f7e701747760cc68b45e4f91008fb6ad125e8f3c"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-odd-one-out-rime.wav",
+   "kind": "odd-one-out",
+   "islands": [
+    2,
+    3
+   ],
+   "ko_was": "그림 이름을 말해 보고 끝소리가 다른 하나를 골라요.",
+   "en": "Odd one out.",
+   "clip": "1b48a57692654b4b36e2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1b48a57692654b4b36e2.wav",
+   "seconds": 1.55,
+   "file_sha256": "b6ec461fdf5d6536ab8102e2f7e701747760cc68b45e4f91008fb6ad125e8f3c"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-read-match.wav",
+   "kind": "read-match",
+   "islands": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "빛나는 낱말을 읽고 그림을 골라 이어요.",
+   "en": "Read and match.",
+   "clip": "02f80c1a3db750bbaa18",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/02f80c1a3db750bbaa18.wav",
+   "seconds": 2.05,
+   "file_sha256": "98353be341fce57b0394efef834fcf0e1ab36b139bd820430dea6687d6c5e5ab"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-read-pick.wav",
+   "kind": "read-pick",
+   "islands": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "낱말을 읽고 맞는 그림을 골라요.",
+   "en": "Read and pick.",
+   "clip": "4dc5f11718823be636ab",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4dc5f11718823be636ab.wav",
+   "seconds": 1.7,
+   "file_sha256": "31407a3dacb8cdb4460a15580ffd251ed7c9e8e4da83d6d836e64e8f8d80b1ae"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-rhyme-match.wav",
+   "kind": "rhyme-match",
+   "islands": [
+    2,
+    3
+   ],
+   "ko_was": "들은 낱말과 끝소리가 같은 그림을 골라요.",
+   "en": "Find the rhyme.",
+   "clip": "37cd676d7a129acc5eb2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/37cd676d7a129acc5eb2.wav",
+   "seconds": 2,
+   "file_sha256": "d0899d0991cafe2bcb46034972464a8530b96698fe1e01d2feca962e79bb7d5d"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-sentence-blank.wav",
+   "kind": "sentence-blank",
+   "islands": [
+    3,
+    4,
+    5
+   ],
+   "ko_was": "문장을 듣고 빈칸에 들어갈 낱말을 골라요.",
+   "en": "Fill it in.",
+   "clip": "301d4bcf295201414929",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/301d4bcf295201414929.wav",
+   "seconds": 1.65,
+   "file_sha256": "b6d8d5f6d0a34467b9257fa5871cc6fc99db041d9e04de757ff1ea2c43f5afab"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-sentence-picture.wav",
+   "kind": "sentence-picture",
+   "islands": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "문장을 읽고 들어 보고 맞는 그림을 골라요.",
+   "en": "Read and pick.",
+   "clip": "4dc5f11718823be636ab",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4dc5f11718823be636ab.wav",
+   "seconds": 1.7,
+   "file_sha256": "31407a3dacb8cdb4460a15580ffd251ed7c9e8e4da83d6d836e64e8f8d80b1ae"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-spell-pick.wav",
+   "kind": "spell-pick",
+   "islands": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "ko_was": "그림을 보고 바르게 쓴 낱말을 골라요.",
+   "en": "Pick the word.",
+   "clip": "d822c0179ff34bbe39c0",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d822c0179ff34bbe39c0.wav",
+   "seconds": 1.25,
+   "file_sha256": "284413197879f52528a57350ff2619520c9a1b2bcd350baeb62f25db1855bc9c"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-word-change.wav",
+   "kind": "word-change",
+   "islands": [
+    3,
+    4
+   ],
+   "ko_was": "한 글자를 바꿔 그림 낱말을 만들어요.",
+   "en": "Change one letter.",
+   "clip": "52f196a8a91d806cbe52",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/52f196a8a91d806cbe52.wav",
+   "seconds": 1.95,
+   "file_sha256": "a41e8e834546bf9dc25fe77a19c86a087b16fbd749230bd70720833ae623d3aa"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-word-sort.wav",
+   "kind": "word-sort",
+   "islands": [
+    3
+   ],
+   "ko_was": "낱말을 읽고 같은 소리 글자 바구니에 넣어요.",
+   "en": "Sort the words.",
+   "clip": "42a3ec421b89496a2ef4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/42a3ec421b89496a2ef4.wav",
+   "seconds": 1.5,
+   "file_sha256": "7a5d6ac55f54c716785214265bd28f0b7d2fc1b9572bade6724d6b7e2486cab1"
+  },
+  {
+   "path": "/kids/media/word-island/guide-sentence-build.wav",
+   "kind": "sentence-build",
+   "islands": [
+    4
+   ],
+   "ko_was": "문장을 듣고 낱말 조각을 차례로 놓아요.",
+   "en": "Make the sentence.",
+   "clip": "a79bbd840192b8acff85",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a79bbd840192b8acff85.wav",
+   "seconds": 1.75,
+   "file_sha256": "01606d6574335f53f99708931af16f6c2b336eaa279420cfc6832a677c81d06b"
+  },
+  {
+   "path": "/kids/media/word-island/guide-sight-pop.wav",
+   "kind": "sight-pop",
+   "islands": [
+    4
+   ],
+   "ko_was": "소리를 듣고 그 낱말 풍선을 터뜨려요.",
+   "en": "Listen and pop.",
+   "clip": "61ff79fa8a02fe322a62",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/61ff79fa8a02fe322a62.wav",
+   "seconds": 1.9,
+   "file_sha256": "3ec15393ba3b4b8dd17d09053a7d62f8d851ce85987e73ec5702da8af7e275da"
+  },
+  {
+   "path": "/kids/media/word-island/guide-word-sort.wav",
+   "kind": "word-sort",
+   "islands": [
+    4
+   ],
+   "ko_was": "낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요.",
+   "en": "Sort the words.",
+   "clip": "42a3ec421b89496a2ef4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/42a3ec421b89496a2ef4.wav",
+   "seconds": 1.5,
+   "file_sha256": "7a5d6ac55f54c716785214265bd28f0b7d2fc1b9572bade6724d6b7e2486cab1"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-scene-order.wav",
+   "kind": "scene-order",
+   "islands": [
+    5,
+    6
+   ],
+   "ko_was": "이야기를 듣고 장면을 차례로 놓아요.",
+   "en": "Put in order.",
+   "clip": "db84d1342d32ab27f7d2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/db84d1342d32ab27f7d2.wav",
+   "seconds": 1.6,
+   "file_sha256": "e0624f5e776e09e58503d5efc1174bc7fa730cfe2635a3a6abf878f010549fb3"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-sentence-build.wav",
+   "kind": "sentence-build",
+   "islands": [
+    5,
+    6
+   ],
+   "ko_was": "문장을 보고 듣고, 낱말 조각을 차례로 놓아 똑같이 만들어요.",
+   "en": "Make the sentence.",
+   "clip": "a79bbd840192b8acff85",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a79bbd840192b8acff85.wav",
+   "seconds": 1.75,
+   "file_sha256": "01606d6574335f53f99708931af16f6c2b336eaa279420cfc6832a677c81d06b"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-sight-pop.wav",
+   "kind": "sight-pop",
+   "islands": [
+    5
+   ],
+   "ko_was": "소리를 듣고 그 낱말 풍선을 터뜨려요.",
+   "en": "Listen and pop.",
+   "clip": "61ff79fa8a02fe322a62",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/61ff79fa8a02fe322a62.wav",
+   "seconds": 1.9,
+   "file_sha256": "3ec15393ba3b4b8dd17d09053a7d62f8d851ce85987e73ec5702da8af7e275da"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-word-sort.wav",
+   "kind": "word-sort",
+   "islands": [
+    5,
+    6
+   ],
+   "ko_was": "낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요.",
+   "en": "Sort the words.",
+   "clip": "42a3ec421b89496a2ef4",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/42a3ec421b89496a2ef4.wav",
+   "seconds": 1.5,
+   "file_sha256": "7a5d6ac55f54c716785214265bd28f0b7d2fc1b9572bade6724d6b7e2486cab1"
+  },
+  {
+   "path": "/kids/media/story-island/guide-retell.wav",
+   "kind": "say-frame",
+   "islands": [
+    6
+   ],
+   "ko_was": "장면을 하나씩 보고 한 문장으로 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요.",
+   "en": "Look. Say it.",
+   "clip": "e3a7d6cd0995ab7103a9",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e3a7d6cd0995ab7103a9.wav",
+   "seconds": 1.95,
+   "file_sha256": "bd55e567bba6bbb80f699f322f293c7330ca84a8f6a10bdbc054f4fcba0f9917"
+  },
+  {
+   "path": "/kids/media/story-island/guide-rewrite.wav",
+   "kind": "write-frame",
+   "islands": [
+    6
+   ],
+   "ko_was": "그림을 보고 낱말 조각을 차례로 놓아 이야기 한 문장을 써요.",
+   "en": "Make the sentence.",
+   "clip": "a79bbd840192b8acff85",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a79bbd840192b8acff85.wav",
+   "seconds": 1.75,
+   "file_sha256": "01606d6574335f53f99708931af16f6c2b336eaa279420cfc6832a677c81d06b"
+  }
+ ]
+}

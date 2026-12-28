@@ -1,0 +1,182 @@
+{
+ "accepted": 9,
+ "still_fail": 15,
+ "accepted_texts": [
+  "Kol wakes up in the morning.",
+  "Kol is quiet.",
+  "Kol walks to the forest with Bix.",
+  "Kol sees a tree, a river, and a red rock.",
+  "Kol stops and looks.",
+  "Kol sleeps.",
+  "Kol smiles a small smile.",
+  "In the evening, Kol writes in his notebook.",
+  "\"Here are the river and the red rock,\" Kol says."
+ ],
+ "still": [
+  {
+   "clip": "173f7423cc6214fb30db",
+   "group": "c4",
+   "kind": "word",
+   "text": "than",
+   "heard": [
+    "但",
+    "van",
+    "Ben."
+   ]
+  },
+  {
+   "clip": "092715e371c7a3ccdc8d",
+   "group": "c5",
+   "kind": "word",
+   "text": "caw",
+   "heard": [
+    "卡",
+    "car.",
+    "Ca."
+   ]
+  },
+  {
+   "clip": "41fed049c89cb3048ec3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu lifts her right hand.",
+   "heard": [
+    "Datu lifts her right hand.",
+    "Dapu lifts her right hand.",
+    "Dato lifts her right hand."
+   ]
+  },
+  {
+   "clip": "4f7fe35052f9e7532d66",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Brother Khiev is an engineer.",
+   "heard": [
+    "Brother Steve is an engineer.",
+    "Brother Keeve is an engineer.",
+    "Brother Teev is an engineer."
+   ]
+  },
+  {
+   "clip": "a514cdb6fe4bca1c1c97",
+   "group": "g12",
+   "kind": "narration",
+   "text": "hourofcode.",
+   "heard": [
+    "Power of Code",
+    "Power of code.",
+    "Power of code."
+   ]
+  },
+  {
+   "clip": "3dd381888dee6d58579f",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thongdy saw a person riding a motorbike with their helmet on.",
+   "heard": [
+    "Fangdi saw a person riding a motorbike with their helmet on.",
+    "Fang Di saw a person riding a motorbike with their helmet on.",
+    "Fongdi saw a person riding a motorbike with their helmet on."
+   ]
+  },
+  {
+   "clip": "f3e66b1455408618a0d7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thongdy asks his friends to go and play volleyball at the school playground.",
+   "heard": [
+    "Sandy asks his friends to go and play volleyball at the school playground.",
+    "Fang Di asks his friends to go and play volleyball at the school playground.",
+    "Fangdi asks his friends to go and play volleyball at the school playground."
+   ]
+  },
+  {
+   "clip": "8f7a7881b6a78b9bf0dc",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thin",
+   "heard": [
+    "fin",
+    "Fin.",
+    "Ffyn."
+   ]
+  },
+  {
+   "clip": "76783a0d57681e223393",
+   "group": "g12",
+   "kind": "narration",
+   "text": "It is kheer!",
+   "heard": [
+    "It is here.",
+    "It is cure.",
+    "It is clear."
+   ]
+  },
+  {
+   "clip": "ad28af54dfb44ab11dc2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "But, Beam's break from brushing was not brief.",
+   "heard": [
+    "But Bean's break from brushing was not brief.",
+    "But, Bean's break from brushing was not brief.",
+    "But Bean's break from brushing was not brief."
+   ]
+  },
+  {
+   "clip": "a90b26c396e0306592f3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Older sister prepares the baci tree for Grandma.",
+   "heard": [
+    "Older sister prepares the bocce tree for Grandma.",
+    "Older sister prepares the bachi tree for grandma.",
+    "Older sister prepares the bocce tree for grandma."
+   ]
+  },
+  {
+   "clip": "deadbab06921bafbb8c4",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "medal. monkey.",
+   "heard": [
+    "Metal, monkey",
+    "Metal. Monkey.",
+    "Metal monkey"
+   ]
+  },
+  {
+   "clip": "362607f64e0c741c21da",
+   "group": "g12",
+   "kind": "word",
+   "text": "key",
+   "heard": [
+    "T",
+    "tea.",
+    "Ti."
+   ]
+  },
+  {
+   "clip": "f850179795b6b9299ca9",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol's notebook and pen are on his belt.",
+   "heard": [
+    "Cole's notebook and pen are on his belt.",
+    "Cole's notebook and pen are on his belt.",
+    "Cole's notebook and pen are on his belt."
+   ]
+  },
+  {
+   "clip": "62af6d77aa56ecdeba35",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Bix smiles at Kol.",
+   "heard": [
+    "Dix smiles at Cole.",
+    "Dix smiles at Cole.",
+    "Dix smiles at Cole."
+   ]
+  }
+ ]
+}

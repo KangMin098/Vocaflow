@@ -1,0 +1,4094 @@
+{
+ "made": "2026-12-28T09:24:55.322Z",
+ "n": 197,
+ "ok": 173,
+ "ways": {
+  "careful+align": 126,
+  "again": 2,
+  "all-failed": 24,
+  "carrier-cut+align": 2,
+  "careful": 33,
+  "first+align": 8,
+  "carrier-cut": 2
+ },
+ "usd_est": 0.269,
+ "items": [
+  {
+   "clip": "6c2bc99645419f5d2f51",
+   "group": "c5",
+   "kind": "word",
+   "text": "we'll",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Will",
+      "will.",
+      "Will"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "fc8ad0c362c644271ade",
+   "group": "c3",
+   "kind": "word",
+   "text": "thank",
+   "way": "again",
+   "score": null,
+   "tries": [
+    {
+     "way": "again",
+     "ok": true,
+     "heard": [
+      "think",
+      "Thank."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4afbf6923c58a3edc992",
+   "group": "c3",
+   "kind": "pair",
+   "text": "thirst. marathon.",
+   "way": "again",
+   "score": null,
+   "tries": [
+    {
+     "way": "again",
+     "ok": true,
+     "heard": [
+      "First, Marathon.",
+      "Thirst, marathon."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "41fed049c89cb3048ec3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu lifts her right hand.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Dapu lifts her right hand.",
+      "Dapu lifts her right hand.",
+      "Dapu lifts her right hand."
+     ],
+     "best_score": 0.958
+    }
+   ]
+  },
+  {
+   "clip": "0999c74d0af7cadc77fa",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu can’t dance!",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Javu can't dance.",
+      "Dapu can't dance.",
+      "Gapu can't dance."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "25de5fcce9715d7144a4",
+   "group": "c4",
+   "kind": "word",
+   "text": "you'll",
+   "way": "carrier-cut+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "有",
+      "Yaw.",
+      "Jo"
+     ],
+     "best_score": 0.5
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "都",
+      "Y'all.",
+      "Door"
+     ],
+     "best_score": 1,
+     "cut": [
+      2.0999999046325684,
+      2.759999990463257
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "092715e371c7a3ccdc8d",
+   "group": "c5",
+   "kind": "word",
+   "text": "caw",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "카",
+      "car",
+      "Ka"
+     ],
+     "best_score": 0.667
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "차",
+      "car.",
+      "Ta."
+     ],
+     "best_score": 0.667,
+     "cut": [
+      2.0799999237060547,
+      2.9600000381469727
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "90108ddb29ffa22144f7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu is too slow .",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "GAPU is too slow.",
+      "Gapu is too slow.",
+      "Gapu is too slow."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "173f7423cc6214fb30db",
+   "group": "c4",
+   "kind": "word",
+   "text": "than",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Dan",
+      "XAN.",
+      "Dan"
+     ],
+     "best_score": 0.667
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "van",
+      "van",
+      "Van"
+     ],
+     "best_score": 0.667,
+     "cut": [
+      1.2599999904632568,
+      2.180000066757202
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "bb23e56fd68414787a32",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Ammachi!",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amachi",
+      "Ah-mah-chee.",
+      "Amachi."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6ea34c646b7b88c436e5",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Ammachi!",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amachi",
+      "Amachi",
+      "Am machi."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "8299a0cd479a9d9fe535",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Ammachi giggled.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amachi Digald",
+      "Amachi giggled.",
+      "A machi digald."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "7568c23f1f0c649ff0a9",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu CAN dance.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "četu kan dans.",
+      "Gapu can dance.",
+      "Gatu kandets."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ee4de44b9968f77b5042",
+   "group": "g12",
+   "kind": "narration",
+   "text": "said Akku, and took a bite.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "said Aku, and took a bite.",
+      "said Aku and took a bite.",
+      "Said Aku, and took a bite."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f7e4cceb67036f059f33",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Did you know, when you eat fruits you are eating colours?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Did you know, when you eat fruits, you are eating colors.",
+      "Did you know When you eat fruits, you are eating colors.",
+      "Did you know, when you eat fruits, you are eating colors?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "447ded318b84d05953fa",
+   "group": "g12",
+   "kind": "narration",
+   "text": "You eat colours, when you eat fruits.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "You eat colors when you eat fruits.",
+      "You eat colors when you eat fruits.",
+      "You eat colors when you eat fruits."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a2395e1012204c49627d",
+   "group": "g12",
+   "kind": "narration",
+   "text": "What colours are these peppers?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "What colors are these peppers?",
+      "What colors are these peppers?",
+      "What colors are these peppers?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c5e750575255c62c85eb",
+   "group": "g12",
+   "kind": "narration",
+   "text": "7 colours in a rainbow.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Seven colors in a rainbow.",
+      "Seven colors in a rainbow.",
+      "Seven colors in a rainbow."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f73bbd024a650238f6f2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Uncle Socheat is an astronaut.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Uncle Sochit is an astronaut.",
+      "Uncle Sochit is an astronaut.",
+      "Uncle Socheat is an astronaut."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6705592a7f1996eb0ed2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Aunt Sopha is a first grade teacher.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Aunt Sofa is a first-grade teacher.",
+      "Aunt Sofa is a first-grade teacher.",
+      "Aunt Sofa is a first grade teacher."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6b3229edc4ef13716fac",
+   "group": "g12",
+   "kind": "narration",
+   "text": "For example, ‘An ant is small; an elephant is big’.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "For example, an ant is small, an elephant is big.",
+      "For example, an ant is small, an elephant is big.",
+      "For example, an ant is small, an elephant is big."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6239f59100393034803c",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Uncle Saroeun is a chef.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Uncle Sarahwen is a chef.",
+      "Uncle Sarawen is a chef.",
+      "Uncle Serawen is a chef."
+     ],
+     "best_score": 0.909
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "565f02a739094c705d15",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Sister Rany is a pediatrician.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Sister Ranny is a pediatrician.",
+      "Sister Rani is a pediatrician.",
+      "Sister Rani is a pediatrician."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b43ade1c585a47e80727",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Cheena is my best friend.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "China is my best friend.",
+      "China is my best friend.",
+      "China is my best friend"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "94da83bce4f8a86bc325",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Sister Tepy is a Tae Kwon Do athlete.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Sister Teppei is a taekwondo athlete.",
+      "Sister Tepe is a Tae Kwon Do athlete.",
+      "Sister Teppi is a taekwondo athlete."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "5bf13f94ef7fa68a7d0e",
+   "group": "g12",
+   "kind": "narration",
+   "text": "I’ll keep you cosy like a mother hen.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "I'll keep you cozy like a mother hen.",
+      "I'll keep you cozy like a mother hen.",
+      "I'll keep you cozy like a mother hen."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4f7fe35052f9e7532d66",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Brother Khiev is an engineer.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Brother Keve is an engineer.",
+      "Brother Keeve is an engineer.",
+      "Brother Kieve is an engineer."
+     ],
+     "best_score": 0.96
+    }
+   ]
+  },
+  {
+   "clip": "6879d75553990167aec1",
+   "group": "g12",
+   "kind": "narration",
+   "text": "I declare war on the annoying Amos Quito!",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "I declare war on the annoying Amosquito.",
+      "I declare war on the annoying Amos Quito."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "40a99041965aeb5719fb",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Ma, Pa and Cheena also live here.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Ma, Pa, and China also live here.",
+      "Ma, pa, and qina also live here.",
+      "Ma, Pa, and Chena also live here."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f55f7a9d4b5d6d83f939",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Rabbit told Chicken, “Something fell and I heard, ‘Run Rabbit run!'",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rabbit told Chicken, Something fell, and I heard, Run, Rabbit, run!",
+      "Rabbit told Chicken, Something fell, and I heard, Run, Rabbit, run!",
+      "Rabbit told Chicken, \"Something fell, and I heard 'run rabbit run.'\""
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "47b17afb43f47b32b35a",
+   "group": "g12",
+   "kind": "narration",
+   "text": "How many dogs does Selemeng have?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "How many dogs does Selamang have?",
+      "How many dogs does Salamang have?",
+      "How many dogs does Selamang have?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "8c31283de5312fa43721",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Selemeng has one fat cat.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Selemeng has one fat cat."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "038f8c9949c28039005a",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Lirafi runs away.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Lyraffi runs away.",
+      "Lirafi runs away."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3979233ef80e157d2764",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Selemeng has one black cat.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Selimang has one black cat.",
+      "Selamang has one black cat.",
+      "Selemane has one black cat."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "cbe172115e20a0a159c6",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Selemeng finds Lirafi and brings him home.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Seleming finds Larafi and brings him home.",
+      "Selimang finds Larafi and brings him home.",
+      "Selemeng finds Larafi and brings him home."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "11b80d8739209e0a79a6",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Selemeng has one dog.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Salamang has one dog.",
+      "Salamang has one dog.",
+      "Salamang has one dog."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "08e8723fe34a23960e8b",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Selemeng's cats do not like Lirafi.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Selemang's cats do not like Werafi.",
+      "Selimang's cats do not like Wirafi.",
+      "Selamang's cats do not like Wiraffy."
+     ],
+     "best_score": 0.97
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a4484815155487a0e453",
+   "group": "g12",
+   "kind": "narration",
+   "text": "How many cats does Selemeng have?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "How many cats does Selimang have?",
+      "How many cats does Salamang have?",
+      "How many cats does Selamang have?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b7382a8927398e97e280",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Sokha eats pounded rice.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Soka eats pounded rice.",
+      "Sokka eats pounded rice.",
+      "Sokka eats pounded rice."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3dd381888dee6d58579f",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thongdy saw a person riding a motorbike with their helmet on.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Fondy saw a person riding a motorbike with their helmet on.",
+      "Fang Di saw a person riding a motorbike with their helmet on.",
+      "Fonzie saw a person riding a motorbike with their helmet on."
+     ],
+     "best_score": 0.965
+    }
+   ]
+  },
+  {
+   "clip": "f548e543e5fb5b07190c",
+   "group": "g12",
+   "kind": "narration",
+   "text": "When he arrived to school, Thongdy saw Saeng taking off her seatbelt.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "When he arrived to school, Songdi saw Sang taking off her seatbelt.",
+      "When he arrived to school, Fongdi saw Seng taking off her seatbelt.",
+      "When he arrived to school, Thongdi saw Seng taking off her seatbelt."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f3e66b1455408618a0d7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thongdy asks his friends to go and play volleyball at the school playground.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Tom D asks his friends to go and play volleyball at the school playground.",
+      "Thong Di asks his friends to go and play volleyball at the school playground.",
+      "Dongdi asks his friends to go and play volleyball at the school playground."
+     ],
+     "best_score": 0.985
+    }
+   ]
+  },
+  {
+   "clip": "a514cdb6fe4bca1c1c97",
+   "group": "g12",
+   "kind": "narration",
+   "text": "hourofcode.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Power of Code",
+      "power of code.",
+      "Power of code."
+     ],
+     "best_score": 0.615
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "Hour of Code",
+      "Hauer of Code.",
+      "Hour of Code."
+     ],
+     "best_score": 0.818,
+     "cut": [
+      1.8600000143051147,
+      3.259999990463257
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "fe11c7c5c480ae2d52b5",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Saeng walked towards Thongdy and her friends.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Sam walked towards Tandi and her friends.",
+      "Sang walked towards Tongdi and her friends.",
+      "Sang walked towards Thandi and her friends."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4ad572a2e99564d29b4f",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Saeng got out of the car.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Sang got out of the car.",
+      "Sang got out of the car.",
+      "Sang got out of the car."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ebbeeae8ca6f8fa47dbe",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Saeng taking off her seatbelt?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Seng taking off her seatbelt?",
+      "Which picture shows Sang taking off her seatbelt?",
+      "Which picture shows Seng taking off her seatbelt?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "14335e338e8119c5fd16",
+   "group": "g12",
+   "kind": "narration",
+   "text": "'S' for Sugar.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "S for sugar.",
+      "S for sugar.",
+      "S for sugar."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "36f8ca980e9e44379f7e",
+   "group": "g12",
+   "kind": "narration",
+   "text": "I love all the colours of the rainbow.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "I love all the colors of the rainbow.",
+      "I love all the colors of the rainbow.",
+      "I love all the colors of the rainbow."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "32d3bbd13f11113414cf",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Keo's older sister prepares to take him to school.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Tio's older sister prepares to take him to school.",
+      "Teo's older sister prepares to take him to school.",
+      "Tio's older sister prepares to take him to school."
+     ],
+     "best_score": 0.978
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "676cb4301ad642915d61",
+   "group": "g12",
+   "kind": "narration",
+   "text": "'S' for Salt.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "S for salt.",
+      "S for salt.",
+      "S for salt."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "76783a0d57681e223393",
+   "group": "g12",
+   "kind": "narration",
+   "text": "It is kheer!",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "It is here.",
+      "It is here.",
+      "It is here."
+     ],
+     "best_score": 0.8
+    }
+   ]
+  },
+  {
+   "clip": "8f7a7881b6a78b9bf0dc",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thin",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Fin",
+      "Fin.",
+      "Finn."
+     ],
+     "best_score": 0.667
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "細",
+      "Fin.",
+      "Sin"
+     ],
+     "best_score": 0.667,
+     "cut": [
+      1.6200000047683716,
+      2.700000047683716
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "1b9438023b7944929ff2",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows a cymbal?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows a symbol?",
+      "Which picture shows a symbol?",
+      "Which picture shows a symbol?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4f7fbbb1e085ebdae011",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Slurp, slurp, mm mm mm ...",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Slurp, slurp. Mmm-mmm-mmm.",
+      "Slurp, slurp, mm-mm-mm."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b3a6d653bed8d914f68a",
+   "group": "g12",
+   "kind": "narration",
+   "text": "When you see a rattle, like THIS, say “Tikky!”",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "When you see a rattle, like this, say, Ticky.",
+      "When you see a rattle like this, say, tiki.",
+      "When you see a rattle, like this, say, \"Ticky.\""
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e640dcab55f00539bb6c",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Maggy's friend and her family came to visit Doris the cat.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Maggie's friend and her family came to visit Doris the cat.",
+      "Maggie's friend and her family came to visit Doris the cat.",
+      "Maggie's friend and her family came to visit Doris the cat."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b7a179ec91eacf674b94",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Maggy enjoys watching Doris resting with mother cat.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Maggie enjoys watching Doris resting with Mother Cat.",
+      "Maggie enjoys watching Doris resting with Mother Cat.",
+      "Maggie enjoys watching Doris resting with Mother Cat."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "dc6470e8e49c76de776b",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Maggy hugging a cat?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Maggie hugging a cat?",
+      "Which picture shows Maggie hugging a cat?",
+      "Which picture shows Maggie hugging a cat?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c12e12774f18ec1cc929",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Maggy is so happy about this.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Maggie is so happy about this.",
+      "Maggie is so happy about this.",
+      "Maggie is so happy about this."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "412501042267bce619b3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Shoes for daddies at work go 'shift-shaft'.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Shoes for daddies at work. Go Shift, Shaft.",
+      "Shoes for daddies at work. Go shift, shaft.",
+      "Shoes for daddies at work go shift shaft."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "48762d62925d8ada260b",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Shoes for when the sun shines go 'flip-flop'.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Shoes for when the sunshines go flip-flop.",
+      "Shoes, for when the sun shines go flip-flop.",
+      "Shoes for when the sun shines go flip flop."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "2711000050d590ac52ab",
+   "group": "g12",
+   "kind": "narration",
+   "text": "She loves books about travelling,",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "She loves books about traveling.",
+      "She loves books about traveling.",
+      "She loves books about traveling."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f9754db6085817e5fee8",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Mama tying up pyjamas?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Mama tying up pajamas?",
+      "Which picture shows Mama tying up pajamas?",
+      "Which picture shows mama tying up pajamas?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f604723894af8cd5d91c",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Shoes for ladies at a party go 'clip-clop'.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Shoes for ladies at a party go clip-clop.",
+      "Shoes for ladies at a party go clip-clop.",
+      "Shoes for ladies at a party go clip-clop."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "07556deed026690b46c8",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Julia travelling?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Julia traveling?",
+      "Which picture shows Julia traveling?",
+      "Which picture shows Julia traveling?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c1cc6c1bc320dad21761",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Aliko lives in a small village called Mempasem.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Aliko lives in a small village called Memphsem.",
+      "Aliko lives in a small village called Memphisem.",
+      "Aliko lives in a small village called Mempasem."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "cc25e9b742eee57e474a",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Aliko resting under a tree?",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Which picture shows Aliko resting under a tree?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "edc58e15d4ad73259637",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Nana and Nani kissing the boys?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Nana and Nanny kissing the boys?",
+      "Which picture shows Nana and Nanny kissing the boys?",
+      "Which picture shows Nana and Nanny kissing the boys?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3a8588235a68f54bfd83",
+   "group": "g12",
+   "kind": "narration",
+   "text": "''Is that as far as you can throw?\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Is that as far as you can throw?",
+      "Is that as far as you can throw?",
+      "Is that as far as you can throw?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "16831ce3d9005d551fda",
+   "group": "g12",
+   "kind": "narration",
+   "text": "He loves Tatomkhulu.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "he loves tatamkulu.",
+      "He loves Tatamkulu.",
+      "Ti loves tatamkulu."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "8e3fdb2a461c43d3fcf7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Oh no, I can see Aapa Aama.\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Oh no, I can see apa ama.",
+      "Oh, no. I can see Appa Amma.",
+      "O no, I can see apa ama."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e0e65427f84a397b44e2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Urmu and Urgen are playing outside.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Irmu and Irgan are playing outside.",
+      "Ermu and Ergen are playing outside.",
+      "Ermu and Ergen are playing outside."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "bb0e33d2b4143e3022c7",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Urmu and Urgen playing outside?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Irmu and Ergon playing outside?",
+      "Which picture shows Ermu and Ergen playing outside?",
+      "Which picture shows Ürmu and Ürgen playing outside?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f4b0af3a57b73e75f3ec",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows them making new marcha with Aama?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows them making new matcha with Ama?",
+      "Which picture shows them making new matcha with Ama?",
+      "Which picture shows them making new marcha with Ama?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c8aac5158d1e301d9792",
+   "group": "g12",
+   "kind": "narration",
+   "text": "That night, Mouse had warm and cosy dreams.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "That night, Mouse had warm and cozy dreams.",
+      "That night, Mouse had warm and cozy dreams.",
+      "That night, Mouse had warm and cozy dreams."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "fea82caab80ae3eaca68",
+   "group": "g12",
+   "kind": "narration",
+   "text": "One by one, Urmu and Urgen start throwing marcha into the pond.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "One by one, Irmu and Ergun start throwing marcha into the pond.",
+      "One by one, Ermu and Ergen start throwing Marcha into the pond.",
+      "One by one, Ermu and Ergen start throwing marcha into the pond."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e9498cff4de35282e8b7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "My name is Abdou.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "My name is Abdu.",
+      "My name is Abdu.",
+      "My name is Abdu."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "727249984a37db90ca32",
+   "group": "g12",
+   "kind": "narration",
+   "text": "My friend Oussou caught a fish with mud.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "My friend Usu caught a fish with mud.",
+      "My friend Usu caught a fish with mud.",
+      "My friend Usu caught a fish with mud."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ed4a785fa3d7b8c8f5ec",
+   "group": "g12",
+   "kind": "narration",
+   "text": "From then on, the children looked out for Noumbo alive.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "From then on, the children looked out for Noombo, alive.",
+      "From then on, the children looked out for Noombo alive.",
+      "From then on, the children looked out for Noombo, alive."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ad28af54dfb44ab11dc2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "But, Beam's break from brushing was not brief.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "But Dean's break from brushing was not brief.",
+      "But Dean's break from brushing was not brief.",
+      "But Deam's break from brushing was not brief."
+     ],
+     "best_score": 0.974
+    }
+   ]
+  },
+  {
+   "clip": "8bd06d144e15570ca3f2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "A white cat and a grey cat are sleeping.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "A white cat and a gray cat are sleeping.",
+      "A white cat and a grey cat are sleeping."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "79f9474ddaa087eea883",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"You must not touch Noumbo when it's alive,\" Grandma reminded us.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "You must not touch Numbo when it's alive, Grandma reminded us.",
+      "\"'You must not touch Noombo when it's alive,' Grandma reminded us.\"",
+      "\"You must not touch numbo when it's alive,\" Grandma reminded us."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a0963dad7dc49bae46ae",
+   "group": "g12",
+   "kind": "narration",
+   "text": "But Grandma explained, \"This Fish is called Noumbo.\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "But Grandma explained, This fish is called numbo.",
+      "But grandma explained, this fish is called numbo.",
+      "But Grandma explained, \"This fish is called numbo.\""
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4c9b886f3c4dee6eaa63",
+   "group": "g12",
+   "kind": "narration",
+   "text": "And Akku even forgot about being ANGRY.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "And Akku even forgot about being angry."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f59f63d3342c6bd6d20d",
+   "group": "g12",
+   "kind": "narration",
+   "text": "His name is Olly.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "His name is Ollie.",
+      "His name is Ollie.",
+      "His name is Oli."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "d9fa7d0c3cc9c3130342",
+   "group": "g12",
+   "kind": "narration",
+   "text": "She tells the class, “Follow Gappu!”",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "She tells the class, follow Gappu."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "213eb0e2fd9950e3713d",
+   "group": "g12",
+   "kind": "narration",
+   "text": "We are wearing our pyjamas.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "We are wearing our pajamas.",
+      "We are wearing our pajamas.",
+      "We are wearing our pajamas."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "1a90524d9253cbca22c8",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Yes, I've found Olly.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Yes, I found Ollie.",
+      "Yes, I've found Ollie.",
+      "Yes, I've found Ollie."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "21c3513d6e2895dc2e59",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Gappu sits down .",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Gaboo, sit down.",
+      "Gapu sits down.",
+      "Gapu, sit down."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "9886f6d289d01d8d6272",
+   "group": "g12",
+   "kind": "narration",
+   "text": "What are the 7 colours of a rainbow?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "What are the seven colors of a rainbow?",
+      "What are the seven colors of a rainbow?",
+      "What are the seven colors of a rainbow?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a9bf6f8c3d493e24ec56",
+   "group": "g12",
+   "kind": "narration",
+   "text": "We hold a baci ceremony for her.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "We hold a Baqi ceremony for her.",
+      "We hold a Ba Qi ceremony for her.",
+      "We hold a baci ceremony for her."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c882b45e434ce0204d3e",
+   "group": "g12",
+   "kind": "narration",
+   "text": "4 + 5 = 9 butterflies",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "4 plus 5 equals 9 butterflies.",
+      "4 plus 5 equals 9 butterflies.",
+      "Four plus five equals nine butterflies."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a90b26c396e0306592f3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Older sister prepares the baci tree for Grandma.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Older sister prepares the bocce tree for grandma.",
+      "Older sister prepares the bocce tree for grandma.",
+      "Older sister prepares the bocce tree for grandma."
+     ],
+     "best_score": 0.978
+    }
+   ]
+  },
+  {
+   "clip": "49d61ee6844dea8058d6",
+   "group": "g12",
+   "kind": "narration",
+   "text": "2 + 3 = 5 fish",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "2 plus 3 equals 5 fish.",
+      "2 plus 3 equals 5 fish.",
+      "Two plus three equals five fish."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "11e9de0ecc689e443e5b",
+   "group": "g12",
+   "kind": "narration",
+   "text": "3 + 4 = 7 pigs",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "3 plus 4 equals 7 pigs.",
+      "3 plus 4 equals 7 pigs.",
+      "Three plus four equals seven pigs."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "10447bdfdde1cae6dade",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Ameena smiles.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amina smiles.",
+      "Omina smiles.",
+      "Amina smiles."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a192ebaa9003aa918611",
+   "group": "g12",
+   "kind": "narration",
+   "text": "5 + 5 = 10 worms",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Five plus five equals ten worms.",
+      "5 plus 5 equals 10 worms.",
+      "Five plus five equals ten worms."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "fd7f4e70dcd11c7762d3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Ameena must be up to something,\" says Daadi.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amina must be up to something, says Dadi.",
+      "Amina must be up to something,\" says Dadi.",
+      "Amina must be up to something,\" says Dadi."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "5e38189d8faf0256a3f4",
+   "group": "g12",
+   "kind": "narration",
+   "text": "1 +1 +1 +1 +1 +1 =6",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "1 plus 1 plus 1 plus 1 plus 1 equals 6.",
+      "1 plus 1 plus 1 plus 1 plus 1 equals 6.",
+      "One plus one plus one plus one plus one equals six."
+     ],
+     "best_score": 0.841
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "1c5501b81b8b1dccfada",
+   "group": "g12",
+   "kind": "narration",
+   "text": "So that is what Ameena was up to!\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "So, that is what Amina was up to.",
+      "So, that is what Amina was up to.",
+      "So, that is what Amina was up to."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "d88252ac68377cc3a3b8",
+   "group": "g12",
+   "kind": "narration",
+   "text": "says Aapa.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Says upper.",
+      "Says Appa.",
+      "Sez apa."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ee89a06f10d36daea5bd",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Where is Ameena?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Where is Amina?",
+      "Where is Amina?",
+      "Where is Amina?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e6baf2bf7d070577fcac",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Ammi is going to solve the crossword puzzle.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Ani is going to solve the crossword puzzle.",
+      "Anni is going to solve the crossword puzzle.",
+      "Annie is going to solve the crossword puzzle."
+     ],
+     "best_score": 0.974
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "9fb520e2a7dd1cb65dd2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Aapa wants to paint the sky.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Papa wants to paint the sky.",
+      "Appa wants to paint the sky.",
+      "Papa wants to paint the sky."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e5ce6d571a2b52340795",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Ameena must be up to something.\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amina must be up to something.",
+      "Amina must be up to something.",
+      "Amina must be up to something."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c89fe654ead5125f4385",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Daadi’s needle moves like magic through the clothes.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Daddy's needle moves like magic through the clothes.",
+      "Dadi's needle moves like magic through the clothes.",
+      "Dadi's needle moves like magic through the clothes."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ed27d55009a37191c94e",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Khotso rides a donkey.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Kotso rides a donkey.",
+      "Kotso rides a donkey.",
+      "Kotzo reitet einen Esel."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "1625f3f47594d0babd94",
+   "group": "g12",
+   "kind": "narration",
+   "text": "The horse pulls the plough all by itself.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "The horse pulls the plough all by itself."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "65e54231672f3801cfc7",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Have you seen Ameena?\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Have you seen Amina?",
+      "Have you seen Amina?",
+      "Have you seen Amina?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e9e980ff87fc32d1a277",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Khotso and his donkey eat together.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Khatso and his donkey eat together.",
+      "Katsuo and his donkey eat together.",
+      "Hotso and his donkey eat together."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "1f5828abeb9f0c414bd0",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Thabang's dog poops in the car!",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Tabing's dog poops in the car.",
+      "Taebang's dog poops in the car.",
+      "Teibang's dog poops in the car."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "5d64ae867d19275ea992",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Oh, Muzi, laughs Gogo.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "o muzi laskogo.",
+      "Oh, Moosie! Laughs Go-Go.",
+      "O, muzi, lascogo!"
+     ],
+     "best_score": 0.944
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6fc8e5ed183cb053847a",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Odongo and Apiyo played with butterflies and birds.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Odongo and Apio played with butterflies and birds.",
+      "odongo and apio, played with butterflies and birds.",
+      "Odongo and Apiyo played with butterflies and birds."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3dcb1a8eeb7bd26e64b2",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Odongo and Apiyo waited for the school holidays to come.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Odongo and Apio waited for the school holidays to come.",
+      "Odongo and Apiyo waited for the school holidays to come."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3ca7150618a0dceae09a",
+   "group": "g12",
+   "kind": "narration",
+   "text": "They ate a neighbour's crops.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "They ate a neighbor's crops.",
+      "They ate a neighbor's crops.",
+      "They ate a neighbor's crops."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "10956c591733109fb888",
+   "group": "g12",
+   "kind": "narration",
+   "text": "While uGogo bakes for the hungry travellers… Muzi builds.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "While Gugogo bakes for the hungry travelers, Muzi builds.",
+      "While Goo-Goo-Goo bakes for the hungry travellers, Moosie builds.",
+      "While GooGooGo bakes for the hungry travelers, Moosie builds."
+     ],
+     "best_score": 0.981
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "fa1069249e6d983bb27f",
+   "group": "g12",
+   "kind": "narration",
+   "text": "And Adun ran away.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "And a dune ran away.",
+      "And Adun ran away."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "85d74e84f30d4a304df3",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Amara lived with her mother, Margy.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Amara lived with her mother, Margie.",
+      "Amara lived with her mother, Margie.",
+      "Amara lived with her mother, Margie."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3411a38166a45dace500",
+   "group": "g12",
+   "kind": "word",
+   "text": "mmmm",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "嗯",
+      "Mmm.",
+      "Hmm"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "cec62fdde2aff47babcf",
+   "group": "g12",
+   "kind": "narration",
+   "text": "When Mary reached the other side, Josana was still frowning.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "When Mary reached the other side, Josanna was still frowning.",
+      "When Mary reached the other side, Josanna was still frowning.",
+      "When Mary reached the other side, Josanna was still frowning."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "089d96dbea5bc256e093",
+   "group": "g12",
+   "kind": "guide",
+   "text": "Which picture shows Bopha drinking milk?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Which picture shows Bofa drinking milk?",
+      "Which picture shows Bofa drinking milk?",
+      "Which picture shows Bofa drinking milk?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "d200a9e2d0a709d76576",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"To Josana’s,\" Mary replied.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "To Josanas, Mary replied.",
+      "To Josanna's, Mary replied.",
+      "\"To Jossanas,\" Mary replied."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "05b449fdbe64b85be264",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Mary Sangma and Josana Marak are next-door neighbours and best friends.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Mary Sangma and Josanamarock are next-door neighbors and best friends.",
+      "Mary Sangma and Jossana Marak, our next-door neighbors and best friends.",
+      "Mary Sangma and Josana Marak are next-door neighbors and best friends."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "493b12e66f3512372ba9",
+   "group": "g12",
+   "kind": "word",
+   "text": "guide",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Guide"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "1e679c519fe2f506ecf1",
+   "group": "g12",
+   "kind": "word",
+   "text": "hmmm",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Hmm.",
+      "Hmm...",
+      "Hmm."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "13c43ff1166fed789834",
+   "group": "g12",
+   "kind": "word",
+   "text": "she'd",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Šíd",
+      "shead",
+      "Scheid."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a633d62b2e1940651f37",
+   "group": "g12",
+   "kind": "word",
+   "text": "travellers",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Travelers",
+      "Travelers",
+      "Travelers."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3498b25f2c0bd712d346",
+   "group": "g12",
+   "kind": "word",
+   "text": "dufff",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "duff",
+      "Duff",
+      "Duff"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b453b6dfd225d4d197db",
+   "group": "g12",
+   "kind": "narration",
+   "text": "1 + 2 = 3 snails",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "One plus two equals three snails.",
+      "1 plus 2 equals 3 snails.",
+      "One plus two equals three snails."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6fa32c1b3bd000ab5997",
+   "group": "g12",
+   "kind": "word",
+   "text": "honour",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Honor",
+      "Honor.",
+      "Honor"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ef3a590d9f0bae20ef82",
+   "group": "g12",
+   "kind": "narration",
+   "text": "said Akku, and started drawing some more.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "said Aku, and started drawing some more.",
+      "Said, Aku, and started drawing some more.",
+      "said Aku and started drawing some more."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "48fdb2fd31b1558a354b",
+   "group": "g12",
+   "kind": "narration",
+   "text": "said Ammachi.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Said Amachi.",
+      "Said Amachi.",
+      "Said Amachi"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c99b811996d5ec96ebbf",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Toss it into the pan with all the other ingredients. It smells so good, Amachi.",
+      "Toss it into the pan with all the other ingredients. It smells so good. Amachi.",
+      "Toss it into the pan with all the other ingredients. It smells so good, Amachi."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "bb4b6c6a7953df785f2f",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"Who is 'me'?\"",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Who is me?",
+      "Who is me?",
+      "Who is me?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f5b5ac6b0f420ee75756",
+   "group": "g12",
+   "kind": "word",
+   "text": "bear.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Bear"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "1cb127f48b72990ad2f9",
+   "group": "g12",
+   "kind": "word",
+   "text": "M.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "M"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e9536fb008063163b06e",
+   "group": "g12",
+   "kind": "narration",
+   "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Screw, can you identify the simple machines that Suraj and Amachi used in the process of making coconut barfi?",
+      "Screw, can you identify the simple machines that Suraj and Amachi used in the process of making coconut barfee?",
+      "Screw, can you identify the simple machines that Suraj and Amachi used in the process of making coconut barfi?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "298aa2a837c80c1ed0ba",
+   "group": "g12",
+   "kind": "word",
+   "text": "hm",
+   "way": "carrier-cut+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "음.",
+      "Mmm.",
+      "Mm"
+     ],
+     "best_score": 0.5
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "Hmm.",
+      "Hmm.",
+      "Hmm"
+     ],
+     "best_score": 1,
+     "cut": [
+      1.940000057220459,
+      3.319999933242798
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "fed0faafd423d0ced0f1",
+   "group": "g12",
+   "kind": "narration",
+   "text": "\"I don't know anyone called, 'o-n-l-y m-e',\" I reply.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "I don't know anyone called O-N-L-Y-M-E, I reply.",
+      "I don't know anyone called O-N-L-Y-M-E. I reply.",
+      "I don't know anyone called O-N-L-Y-M-E,\" I reply."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "5990a6111c068feac340",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "bad. mad.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Bad, mad."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "622a1ecda4eb2fd386c4",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "end. exercise.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "End Exercise"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "645c9e5202c5362e0d6f",
+   "group": "g12",
+   "kind": "word",
+   "text": "Y.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Jaj",
+      "yi",
+      "Yay."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "542d3f132dec75264e88",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "album. aunt.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Album: Ant",
+      "Album Ant",
+      "Album ant."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "8a7ccffd182fa2ac9f9d",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Bix asks, \"Is there a fish down there?\"",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Bix asks, Is there a fish down there?"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "6128e86bec8e77c610aa",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Bix and Pip smile.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Bix and Pip smile."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "0552ea7a114a1878eb52",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "son. spoon.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Sun, spoon",
+      "sun, spoon.",
+      "Sun. Spoon."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "77b81f1ad5121784e271",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "map. cap.",
+   "way": "carrier-cut",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Map, tap.",
+      "Map, tap.",
+      "Map, tap."
+     ],
+     "best_score": 0.857
+    },
+    {
+     "way": "carrier-cut",
+     "ok": true,
+     "heard": [
+      "map, cap"
+     ],
+     "best_score": 1,
+     "cut": [
+      1.8799999952316284,
+      3.5799999237060547
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "362607f64e0c741c21da",
+   "group": "g12",
+   "kind": "word",
+   "text": "key",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "기",
+      "Tea.",
+      "Ti"
+     ],
+     "best_score": 0.5
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "note": "자를 자리를 못 찾음"
+    }
+   ]
+  },
+  {
+   "clip": "1e4acc7ead138f9c263b",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok wakes up in the morning.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock wakes up in the morning.",
+      "Rock wakes up in the morning.",
+      "Rock wakes up in the morning."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "0e284430a6b5a16a7e04",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Tug and Kol come with Rok.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "tug and coal come with rock.",
+      "tug, and coal come with rock.",
+      "Tug and Cole come with Rock."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "deadbab06921bafbb8c4",
+   "group": "g12",
+   "kind": "sentence",
+   "text": "medal. monkey.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "medal",
+      "Medal.",
+      "medal"
+     ],
+     "best_score": 0.455
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "Metal, monkey",
+      "Metal. Monkey.",
+      "Metal Monkey"
+     ],
+     "best_score": 0.909,
+     "cut": [
+      1.6399999856948853,
+      3.2200000286102295
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "4a294e3b4bebef395342",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok and his friends go on a hike.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock and his friends go on a hike.",
+      "Rock and his friends go on a hike.",
+      "Rock and his friends go on a hike."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "d795e54fd3c7d71588dc",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok is brave.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock is brave.",
+      "Rock is brave.",
+      "Rock is brave."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4fa16895892b77e847a9",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok walks first and sings a song.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock walks first and sings a song.",
+      "Rock walks first and sings a song.",
+      "Rock walks first and sings a song."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c3944c6c17cd36514f6f",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok calls his friends.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock calls his friends.",
+      "Rock calls his friends.",
+      "Rock calls his friends."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "f7ffa309cc51c9b3b033",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok turns on his lamp.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock turns on his lamp.",
+      "Rock turns on his lamp.",
+      "Rock turns on his lamp."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b6789eb4348cf7ef56e3",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok holds the rope with his strong arms.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock holds the rope with his strong arms.",
+      "Rock holds the rope with his strong arms.",
+      "Rock holds the rope with his strong arms."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "7e9bb8ee764400a12764",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol climbs slow and quiet.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Coal climbs slow and quiet.",
+      "Cole climbs slow and quiet.",
+      "Cole climbed slow and quiet."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ec6ee85e491b45a598ed",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok and his friends walk home.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock and his friends walk home.",
+      "Rock and his friends walk home.",
+      "Rock and his friends walk home."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "118512bb080f0645cd86",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol wakes up in the morning.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole wakes up in the morning.",
+      "Cole wakes up in the morning.",
+      "Cole wakes up in the morning."
+     ],
+     "best_score": 0.963
+    }
+   ]
+  },
+  {
+   "clip": "3dd1263a1ef5b2be7fb2",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Rok eats a warm dinner.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Rock eats a warm dinner.",
+      "Rock eats a warm dinner.",
+      "Rock eats a warm dinner."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ac05c263b5fe9ba49615",
+   "group": "nb",
+   "kind": "narration",
+   "text": "His helmet is on the chair, and Rok sleeps.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "His helmet is on the chair, and Rock sleeps.",
+      "His helmet is on the chair, and Rock sleeps.",
+      "His helmet is on the chair, and Rock sleeps."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c62160229cb55c3a316c",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol is quiet.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole is quiet.",
+      "Cole is quiet.",
+      "Cole is quiet."
+     ],
+     "best_score": 0.909
+    }
+   ]
+  },
+  {
+   "clip": "f850179795b6b9299ca9",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol's notebook and pen are on his belt.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole's notebook and pen are on his belt.",
+      "Cole's notebook and pen are on his belt.",
+      "Cole's notebook and pen are on his belt."
+     ],
+     "best_score": 0.973
+    }
+   ]
+  },
+  {
+   "clip": "8e10cdd3dc92d810a7a0",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol walks to the forest with Bix.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole walks to the forest with Bix.",
+      "Cole walks to the forest with Bix.",
+      "Cole walks to the forest with Bix."
+     ],
+     "best_score": 0.969
+    }
+   ]
+  },
+  {
+   "clip": "949e96b3fb62a98d2749",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol stops and looks.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole stops and looks.",
+      "Cole stops and looks.",
+      "Cole stops and looks."
+     ],
+     "best_score": 0.947
+    }
+   ]
+  },
+  {
+   "clip": "b88e31b81a3038ca50c5",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol sees a tree, a river, and a red rock.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole sees a tree, a river, and a red rock.",
+      "Cole sees a tree, a river, and a red rock.",
+      "Cole sees a tree, a river, and a red rock."
+     ],
+     "best_score": 0.972
+    }
+   ]
+  },
+  {
+   "clip": "afe84470a6e2df7ff434",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol stops.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Coal stops.",
+      "Cole stops.",
+      "Cole stops."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "dc3b6df511a8a02d66b1",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol smiles a small smile.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole smiles a small smile.",
+      "Cole smiles a small smile.",
+      "Cole smiles a small smile."
+     ],
+     "best_score": 0.958
+    }
+   ]
+  },
+  {
+   "clip": "29f013c250cd4b0e3b12",
+   "group": "nb",
+   "kind": "narration",
+   "text": "In the evening, Kol writes in his notebook.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "In the evening, Cole writes in his notebook.",
+      "In the evening, Cole writes in his notebook.",
+      "In the evening, Cole writes in his notebook."
+     ],
+     "best_score": 0.975
+    }
+   ]
+  },
+  {
+   "clip": "62af6d77aa56ecdeba35",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Bix smiles at Kol.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Dix smiles at Cole.",
+      "Bix smiles at Cole.",
+      "Dix smiles at Cole."
+     ],
+     "best_score": 0.947
+    }
+   ]
+  },
+  {
+   "clip": "f3135777bb0228042301",
+   "group": "nb",
+   "kind": "narration",
+   "text": "\"Here are the river and the red rock,\" Kol says.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Here are the river and the red rock, Cole says.",
+      "Here are the river and the red rock,\" Cole says.",
+      "\"Here are the river and the red rock,\" Cole says."
+     ],
+     "best_score": 0.976
+    }
+   ]
+  },
+  {
+   "clip": "8e6903bbb4623547ddf1",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Lum is busy too, in a cave on the hill.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Lum is busy too, in a cave on the hill."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "0eaad685fb1aebb464d5",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Hana rings the ferry bell, and people come to the boat.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Hana rings the ferry bell, and people come to the boat."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "26d13cb66eb5885e665c",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Get your bag, Ari.\"",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Get your bag, Ari."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "2dd7b410b0f98bc16ec1",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Now Wim is the sun.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Now Wim is the son.",
+      "Now whim is the sun.",
+      "Now Wim is the son."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "cff11a0b742eae9ee908",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kol sleeps.",
+   "way": null,
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Cole sleeps.",
+      "Cole sleeps.",
+      "Cole sleeps."
+     ],
+     "best_score": 0.9
+    },
+    {
+     "way": "carrier-cut",
+     "ok": false,
+     "heard": [
+      "Cole sleeps.",
+      "Cole sleeps.",
+      "Cole sleeps."
+     ],
+     "best_score": 0.9,
+     "cut": [
+      1.7400000095367432,
+      3.380000114440918
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "88ec20d1b9f103144221",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Bix, Rok, Kol and Jot are there.",
+   "way": "first+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Dicks, rock, coal, and jot are there.",
+      "Dicks, rock, coal, and jot are there.",
+      "Dix, Rock, Cole and Jott are there."
+     ],
+     "best_score": 0.966
+    },
+    {
+     "way": "first+align",
+     "ok": true,
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "a543e53622f3b0795df0",
+   "group": "nb",
+   "kind": "narration",
+   "text": "They watch the ducks swim in a line, one, two, three.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "They watch the ducks swim in a line: one, two, three."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c9d1605e8e43f97ce67d",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Hana rings her ferry bell back.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Hana rings her fairy bell back.",
+      "Hana rings her fairy bell back.",
+      "Hana rings her fairy bell back."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "3d3593b81198fb9663f5",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kapi calls, \"Hello, friend!",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Copy calls, Hello, friend!",
+      "Copy calls, hello friend.",
+      "Hoppy calls, \"Hello, friend!\""
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "4e10fae21b85dd77ef05",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Every morning, Kapi eats the sweet pink fruit for breakfast.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Every morning, Copy eats the sweet pink fruit for breakfast.",
+      "Every morning, Poppy eats the sweet pink fruit for breakfast.",
+      "Every morning, Poppy eats the sweet pink fruit for breakfast."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "7207c4138a654deed2fb",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kapi looks down from a high branch.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Copy looks down from a high branch.",
+      "Copy looks down from a high branch.",
+      "Kapi looks down from a high branch."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e35b4843303667a3956e",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kapi laughs and throws down another three.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Copy laughs and throws down another three.",
+      "Copy laughs and throws down another three.",
+      "Kobe laughs and throws down another three."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "9a1984358e70b07a7f71",
+   "group": "nb",
+   "kind": "narration",
+   "text": "\"Kapi, my wife wants to meet you,\" he says.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Copy, my wife wants to meet you, he says.",
+      "Copy. My wife wants to meet you, he says.",
+      "\"My wife wants to meet you,\" he says."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "46c38841fe95273c5e65",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Day twenty.",
+   "way": "carrier-cut",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Day 20",
+      "Day 20.",
+      "Day 20."
+     ],
+     "best_score": 0.333
+    },
+    {
+     "way": "carrier-cut",
+     "ok": true,
+     "heard": [
+      "Day twenty."
+     ],
+     "best_score": 1,
+     "cut": [
+      1.6799999475479126,
+      3.240000009536743
+     ]
+    }
+   ]
+  },
+  {
+   "clip": "1be29334e4c5711729b2",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Kapi shouts, \"Look, Gaha, a rainbow!\"",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Koppy shouts, Look, Gaha, a rainbow!",
+      "Copy shouts, look, gah-ha, a rainbow.",
+      "Kapi shouts, \"Look, Gaha, a rainbow!"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e779d2831e629a00c493",
+   "group": "nb",
+   "kind": "narration",
+   "text": "\"Kapi, there is no feast,\" he says.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Copy, there is no feast, he says.",
+      "Copy. There is no feast, he says.",
+      "'Copy. There is no feast,' he says."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "e2e364735ff6da2f98ed",
+   "group": "nb",
+   "kind": "narration",
+   "text": "But Kapi is clever, and he stays calm.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "But Copy is clever, and he stays calm.",
+      "But, Coppy is clever, and he stays calm.",
+      "But Kapi is clever, and he stays calm."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "ecf8898bca3269d855ca",
+   "group": "nb",
+   "kind": "narration",
+   "text": "She looks up at Kapi with a shy smile.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "She looks up at Copy with a shy smile.",
+      "She looks up at Kapi with a shy smile."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "b0bd1d24a40f21bd3685",
+   "group": "nb",
+   "kind": "narration",
+   "text": "says Kapi.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Says, copy.",
+      "Says, Copy.",
+      "Says: \"Copy.\""
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "9025c0c66c98eda257d0",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Pop!",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "POP"
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "73f499b4c127aa1d9b4e",
+   "group": "nb",
+   "kind": "narration",
+   "text": "\"You are right, Kapi,\" he says in a low voice.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "You are right, Copy, he says, in a low voice.",
+      "You are right, copy, he says in a low voice.",
+      "\"You are right, Coppy,\" he says in a low voice."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "697a715d9dbc575d1f62",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Heungbu walks home with empty hands.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Hyunwoo walks home with empty hands.",
+      "Heungbu walks home with empty hands."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "db577c269e01e59bd309",
+   "group": "nb",
+   "kind": "narration",
+   "text": "So Kapi drops a big pile of rose apples onto the bank.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "So, Copy drops a big pile of roseapples onto the bank.",
+      "So, copy drops a big pile of rose apples onto the bank.",
+      "So, Copy drops a big pile of roseapples onto the bank."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "5ca01f7c4f3cfb2055d6",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Neighbours come to help, and soon a fine new house stands by the road.",
+   "way": "careful+align",
+   "score": 1,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": false,
+     "heard": [
+      "Neighbors come to help, and soon a fine new house stands by the road.",
+      "Neighbors come to help, and soon a fine new house stands by the road.",
+      "Neighbors come to help, and soon a fine new house stands by the road."
+     ],
+     "best_score": 1
+    }
+   ]
+  },
+  {
+   "clip": "c2b99d4c4abb1be265f0",
+   "group": "nb",
+   "kind": "narration",
+   "text": "Heungbu shares his rice with every family in the village.",
+   "way": "careful",
+   "score": null,
+   "tries": [
+    {
+     "way": "careful",
+     "ok": true,
+     "heard": [
+      "Hengbu shares his rice with every family in the village.",
+      "Hongbu shares his rice with every family in the village.",
+      "Heungbu shares his rice with every family in the village."
+     ],
+     "best_score": 1
+    }
+   ]
+  }
+ ]
+}

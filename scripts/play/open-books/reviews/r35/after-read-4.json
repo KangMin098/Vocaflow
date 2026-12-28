@@ -1,0 +1,134 @@
+{
+ "made": "2026-12-28 35차(07:55 조율 4) · 물음 고친 4권의 「읽은 뒤 한 가지」 — 33차 판(모든 쪽 그림 연 Claude 한 번)을 그대로 모음 · 이 4권은 33차에 이미 ok",
+ "note": "DB 칸이 아직 없다(§71 화면은 구현 다음 묶음) — 파일로 넘김 · 수업안·교사 안내 말투 없음 · 점수 없음",
+ "items": [
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "pages_seen": 12,
+   "themes": [
+    "school_play",
+    "family_friends"
+   ],
+   "picture_q": {
+    "page": 2,
+    "en": "What yellow fruit is in the box?",
+    "ko": "상자 안에 있는 노란 과일은 무엇이에요?",
+    "look_for_ko": "채소 옆 상자 오른쪽에 있는 노란 바나나"
+   },
+   "retell": {
+    "frame_en": "Andi and Max are ___. Dad brings a ___. Then their friends come to ___. At the end, it is a cool box!",
+    "frame_ko": "앤디와 맥스는 ___했어요. 아빠가 ___를 가져와요. 그다음 친구들이 ___러 와요. 끝에 멋진 상자가 돼요!",
+    "hint_words": [
+     "bored",
+     "box",
+     "play",
+     "fruit",
+     "cool"
+    ]
+   },
+   "verdict": "ok",
+   "why": "",
+   "_from": "r33/after-read/chunk-02.out.json",
+   "_model": "claude-opus-5-5",
+   "_actor": "claude-after-read-r33",
+   "_at": "2026-12-27T20:05:40.000Z"
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "title": "When Will Amma Be Back?",
+   "pages_seen": 15,
+   "themes": [
+    "family_friends",
+    "stem"
+   ],
+   "picture_q": {
+    "page": 2,
+    "en": "What time is it on the clock?",
+    "ko": "시계는 몇 시를 가리켜요?",
+    "look_for_ko": "벽에 걸린 시계의 바늘"
+   },
+   "retell": {
+    "frame_en": "Amma went to ___. Roja bought ___ and played in the ___. At the end, Amma was back before ___.",
+    "frame_ko": "엄마는 ___에 갔어요. 로자는 ___를 사고 ___에서 놀았어요. 끝에 엄마는 ___ 전에 돌아왔어요.",
+    "hint_words": [
+     "work",
+     "brinjal",
+     "park",
+     "story",
+     "bedtime"
+    ]
+   },
+   "verdict": "ok",
+   "why": "",
+   "_from": "r33/after-read/chunk-06.out.json",
+   "_model": "claude-opus-5-5",
+   "_actor": "claude-after-read-r33",
+   "_at": "2026-12-27T20:05:26.000Z"
+  },
+  {
+   "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+   "title": "A Book for Puchku",
+   "pages_seen": 20,
+   "themes": [
+    "school_play",
+    "feelings"
+   ],
+   "picture_q": {
+    "page": 12,
+    "en": "What is the monkey doing?",
+    "ko": "원숭이는 무엇을 하고 있어요?",
+    "look_for_ko": "기린 옆에 거꾸로 매달린 원숭이"
+   },
+   "retell": {
+    "frame_en": "Puchku ran out of ___. The bookshelf was too ___. At the end, the ___ helped her.",
+    "frame_ko": "푸치쿠는 읽을 ___이 다 떨어졌어요. 책장이 너무 ___어요. 끝에 ___이 도와주었어요.",
+    "hint_words": [
+     "books",
+     "tall",
+     "librarian",
+     "climb",
+     "shelves"
+    ]
+   },
+   "verdict": "ok",
+   "why": "",
+   "_from": "r33/after-read/chunk-07.out.json",
+   "_model": "claude-opus-5-5",
+   "_actor": "claude-after-read-r33",
+   "_at": "2026-12-27T19:48:31Z"
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "pages_seen": 18,
+   "themes": [
+    "family_friends",
+    "feelings"
+   ],
+   "picture_q": {
+    "page": 11,
+    "en": "What color is this dragon?",
+    "ko": "이 용은 무슨 색이에요?",
+    "look_for_ko": "빨간 옷 아이 옆에 있는 용의 색(분홍)"
+   },
+   "retell": {
+    "frame_en": "My sister can see ___. She shows me a ___ one. Then I want to see the ___ one.",
+    "frame_ko": "언니는 ___을 볼 수 있어요. 언니가 ___ 용을 보여 줘요. 그다음 나는 ___ 용을 보고 싶어요.",
+    "hint_words": [
+     "dragons",
+     "white",
+     "pink",
+     "sister",
+     "party"
+    ]
+   },
+   "verdict": "ok",
+   "why": "",
+   "_from": "r33/after-read/chunk-10.out.json",
+   "_model": "claude-opus-5-5",
+   "_actor": "claude-after-read-r33",
+   "_at": "2026-12-27T20:10:02.873Z"
+  }
+ ]
+}

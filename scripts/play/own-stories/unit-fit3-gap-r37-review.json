@@ -1,0 +1,5 @@
+[
+  { "unit": "i3-l11-u3", "verdict": "pass", "notes": "Opened map/coat/hat/sun/rain/cake/man cards. Weather and direction claims are wrapped in 'I think'; p4 'hot' matches the sun; p6 cake has a candle, birth month stated as a thought; p7 man is smiling; p8 two cards, no relation claimed. Question: coat appears only on p2 (idx 1). Minor: 'birth month' is a little unusual but correct English." },
+  { "unit": "i3-l14-u3", "verdict": "pass", "notes": "Opened boat/sea/key/house/potato/ball cards. Going, holding, opening and scoring are all wants, hopes or commands; the box card was avoided because it is already open. p5 'old' is a thought (the potato has spots). p6 ball is red. Question: key appears only on p3 (idx 2)." },
+  { "unit": "i3-l14-u5", "verdict": "pass", "notes": "Opened rain/sun/garden/rose/bee/clock/house cards. The cloud is blue (not gray); the garden card shows a yellow flower; the rose is red. p6 and p8 describe the speaker's own actions (wait, go home), and the speaker is not pictured; this is acceptable under the I-frame rule. Question: bee is on p5 (idx 4) among choices 1/3/4; p7 also has a bee but is not a choice." }
+]

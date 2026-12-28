@@ -1,0 +1,577 @@
+{
+ "made": "2026-12-28 37차 19:15 ① · 읽기만",
+ "rule": "한국어 안내 대신 영어 한마디 · 세 낱말 안쪽 · 섬 1 낱말",
+ "paths": 41,
+ "lines": 29,
+ "missing": [],
+ "rows": [
+  {
+   "path": "/kids/media/curriculum/guide-book.wav",
+   "kind": "book",
+   "ko": "그림을 누르며 소리를 들어요.",
+   "islands": [
+    1
+   ],
+   "uses": 19,
+   "key": "book",
+   "en": "Look and listen.",
+   "clip": "3ae50fac68dda4d4976b"
+  },
+  {
+   "path": "/kids/media/curriculum/initial.wav",
+   "kind": "initial",
+   "ko": "낱말 소리를 듣고 첫 글자를 골라요.",
+   "islands": [
+    1,
+    2,
+    3
+   ],
+   "uses": 124,
+   "key": "initial",
+   "en": "First letter?",
+   "clip": "639f77c3c34b8a0fe42c"
+  },
+  {
+   "path": "/kids/media/curriculum/listen.wav",
+   "kind": "listen",
+   "ko": "소리를 듣고 맞는 그림을 골라요.",
+   "islands": [
+    1
+   ],
+   "uses": 19,
+   "key": "listen",
+   "en": "Listen and tap.",
+   "clip": "7f37db0eaba832e39160"
+  },
+  {
+   "path": "/kids/media/curriculum/repeat.wav",
+   "kind": "repeat",
+   "ko": "소리를 듣고 따라 말해요.",
+   "islands": [
+    1
+   ],
+   "uses": 19,
+   "key": "repeat",
+   "en": "Listen. Say it.",
+   "clip": "c133ab8c4e0d4a781583"
+  },
+  {
+   "path": "/kids/media/curriculum/trace.wav",
+   "kind": "trace",
+   "ko": "소리를 듣고 글자를 따라 그려요.",
+   "islands": [
+    1,
+    2
+   ],
+   "uses": 89,
+   "key": "trace",
+   "en": "Trace the letter.",
+   "clip": "a566785eaafa200cbb38"
+  },
+  {
+   "path": "/kids/media/expansion/guide-book.wav",
+   "kind": "book",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 880,
+   "key": "book",
+   "en": "Look and listen.",
+   "clip": "3ae50fac68dda4d4976b"
+  },
+  {
+   "path": "/kids/media/expansion/guide-chant.wav",
+   "kind": "chant",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 284,
+   "key": "chant",
+   "en": "Clap and say.",
+   "clip": "f7f63c413fec8e2aa941"
+  },
+  {
+   "path": "/kids/media/expansion/guide-color-red.wav",
+   "kind": "listen-color",
+   "ko": "그림을 빨강으로 칠해요.",
+   "islands": [
+    1
+   ],
+   "uses": 3,
+   "key": "color-red",
+   "en": "Find red.",
+   "clip": "d8a4fc8f344fb3f559b0"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen-find.wav",
+   "kind": "listen-find",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2
+   ],
+   "uses": 77,
+   "key": "listen-find",
+   "en": "Listen and find.",
+   "clip": "8e61e02f32e0ff830b0d"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen-move.wav",
+   "kind": "listen-move",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1
+   ],
+   "uses": 26,
+   "key": "listen-move",
+   "en": "Listen and move.",
+   "clip": "8f83b38572ab765f5731"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen-order.wav",
+   "kind": "listen-order",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 147,
+   "key": "listen-order",
+   "en": "Tap in order.",
+   "clip": "2c4366c61365f3c7fa30"
+  },
+  {
+   "path": "/kids/media/expansion/guide-listen.wav",
+   "kind": "listen",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 212,
+   "key": "listen",
+   "en": "Listen and tap.",
+   "clip": "7f37db0eaba832e39160"
+  },
+  {
+   "path": "/kids/media/expansion/guide-picture-card.wav",
+   "kind": "picture-card",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 182,
+   "key": "picture-card",
+   "en": "Look and tap.",
+   "clip": "994389cdef688da3fd15"
+  },
+  {
+   "path": "/kids/media/expansion/guide-picture-match.wav",
+   "kind": "picture-match",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "uses": 198,
+   "key": "picture-match",
+   "en": "Listen and match.",
+   "clip": "de984b542def92ce80e9"
+  },
+  {
+   "path": "/kids/media/expansion/guide-repeat.wav",
+   "kind": "repeat",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 625,
+   "key": "repeat",
+   "en": "Listen. Say it.",
+   "clip": "c133ab8c4e0d4a781583"
+  },
+  {
+   "path": "/kids/media/expansion/guide-sound-compare.wav",
+   "kind": "sound-compare",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3
+   ],
+   "uses": 109,
+   "key": "sound-compare",
+   "en": "Same or different?",
+   "clip": "eac51e0f73766dc3afcf"
+  },
+  {
+   "path": "/kids/media/expansion/guide-word-bingo.wav",
+   "kind": "word-bingo",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "uses": 197,
+   "key": "word-bingo",
+   "en": "Listen and find.",
+   "clip": "8e61e02f32e0ff830b0d"
+  },
+  {
+   "path": "/kids/media/expansion/guide-word-find.wav",
+   "kind": "word-find",
+   "ko": "핍의 소리를 듣고 그림으로 함께해요.",
+   "islands": [
+    1,
+    2
+   ],
+   "uses": 51,
+   "key": "word-find",
+   "en": "Listen and find.",
+   "clip": "8e61e02f32e0ff830b0d"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-case-match.wav",
+   "kind": "case-match",
+   "ko": "큰 글자를 눌러 소리를 들어요. 짝인 작은 글자를 골라요.",
+   "islands": [
+    2
+   ],
+   "uses": 75,
+   "key": "case-match",
+   "en": "Find the pair.",
+   "clip": "b13c6c4ba77626c94b1f"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-final.wav",
+   "kind": "final",
+   "ko": "그림을 눌러 낱말을 끝까지 들어요. 마지막 글자를 골라요.",
+   "islands": [
+    2,
+    3
+   ],
+   "uses": 40,
+   "key": "final",
+   "en": "Last letter?",
+   "clip": "fed8ee64a6d26374c109"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-letter-tiles.wav",
+   "kind": "letter-tiles",
+   "ko": "그림을 보고 글자를 차례로 놓아 낱말을 만들어요.",
+   "islands": [
+    2,
+    3,
+    4
+   ],
+   "uses": 75,
+   "key": "letter-tiles",
+   "en": "Make the word.",
+   "clip": "866d8bf53871259807e2"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-missing-letter.wav",
+   "kind": "missing-letter",
+   "ko": "그림을 보고 빈칸에 들어갈 글자를 골라요.",
+   "islands": [
+    2,
+    3,
+    4
+   ],
+   "uses": 70,
+   "key": "missing-letter",
+   "en": "Find the letter.",
+   "clip": "cfb5734f219ba9eb8b3a"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-odd-one-out-initial.wav",
+   "kind": "odd-one-out",
+   "ko": "그림 이름을 말해 보고 첫소리가 다른 하나를 골라요.",
+   "islands": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 95,
+   "key": "odd-one-out-initial",
+   "en": "Odd one out.",
+   "clip": "1b48a57692654b4b36e2"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-odd-one-out-rime.wav",
+   "kind": "odd-one-out",
+   "ko": "그림 이름을 말해 보고 끝소리가 다른 하나를 골라요.",
+   "islands": [
+    2,
+    3
+   ],
+   "uses": 8,
+   "key": "odd-one-out-rime",
+   "en": "Odd one out.",
+   "clip": "1b48a57692654b4b36e2"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-read-match.wav",
+   "kind": "read-match",
+   "ko": "빛나는 낱말을 읽고 그림을 골라 이어요.",
+   "islands": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 192,
+   "key": "read-match",
+   "en": "Read and match.",
+   "clip": "02f80c1a3db750bbaa18"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-read-pick.wav",
+   "kind": "read-pick",
+   "ko": "낱말을 읽고 맞는 그림을 골라요.",
+   "islands": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 220,
+   "key": "read-pick",
+   "en": "Read and pick.",
+   "clip": "4dc5f11718823be636ab"
+  },
+  {
+   "path": "/kids/media/letter-island/guide-rhyme-match.wav",
+   "kind": "rhyme-match",
+   "ko": "들은 낱말과 끝소리가 같은 그림을 골라요.",
+   "islands": [
+    2,
+    3
+   ],
+   "uses": 60,
+   "key": "rhyme-match",
+   "en": "Find the rhyme.",
+   "clip": "37cd676d7a129acc5eb2"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-sentence-blank.wav",
+   "kind": "sentence-blank",
+   "ko": "문장을 듣고 빈칸에 들어갈 낱말을 골라요.",
+   "islands": [
+    3,
+    4,
+    5
+   ],
+   "uses": 199,
+   "key": "sentence-blank",
+   "en": "Fill it in.",
+   "clip": "301d4bcf295201414929"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-sentence-picture.wav",
+   "kind": "sentence-picture",
+   "ko": "문장을 읽고 들어 보고 맞는 그림을 골라요.",
+   "islands": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 210,
+   "key": "sentence-picture",
+   "en": "Read and pick.",
+   "clip": "4dc5f11718823be636ab"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-spell-pick.wav",
+   "kind": "spell-pick",
+   "ko": "그림을 보고 바르게 쓴 낱말을 골라요.",
+   "islands": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "uses": 152,
+   "key": "spell-pick",
+   "en": "Pick the word.",
+   "clip": "d822c0179ff34bbe39c0"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-word-change.wav",
+   "kind": "word-change",
+   "ko": "한 글자를 바꿔 그림 낱말을 만들어요.",
+   "islands": [
+    3,
+    4
+   ],
+   "uses": 60,
+   "key": "word-change",
+   "en": "Change one letter.",
+   "clip": "52f196a8a91d806cbe52"
+  },
+  {
+   "path": "/kids/media/phonics-island/guide-word-sort.wav",
+   "kind": "word-sort",
+   "ko": "낱말을 읽고 같은 소리 글자 바구니에 넣어요.",
+   "islands": [
+    3
+   ],
+   "uses": 35,
+   "key": "word-sort",
+   "en": "Sort the words.",
+   "clip": "42a3ec421b89496a2ef4"
+  },
+  {
+   "path": "/kids/media/word-island/guide-sentence-build.wav",
+   "kind": "sentence-build",
+   "ko": "문장을 듣고 낱말 조각을 차례로 놓아요.",
+   "islands": [
+    4
+   ],
+   "uses": 36,
+   "key": "sentence-build",
+   "en": "Make the sentence.",
+   "clip": "a79bbd840192b8acff85"
+  },
+  {
+   "path": "/kids/media/word-island/guide-sight-pop.wav",
+   "kind": "sight-pop",
+   "ko": "소리를 듣고 그 낱말 풍선을 터뜨려요.",
+   "islands": [
+    4
+   ],
+   "uses": 95,
+   "key": "sight-pop",
+   "en": "Listen and pop.",
+   "clip": "61ff79fa8a02fe322a62"
+  },
+  {
+   "path": "/kids/media/word-island/guide-word-sort.wav",
+   "kind": "word-sort",
+   "ko": "낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요.",
+   "islands": [
+    4
+   ],
+   "uses": 35,
+   "key": "word-sort",
+   "en": "Sort the words.",
+   "clip": "42a3ec421b89496a2ef4"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-scene-order.wav",
+   "kind": "scene-order",
+   "ko": "이야기를 듣고 장면을 차례로 놓아요.",
+   "islands": [
+    5,
+    6
+   ],
+   "uses": 154,
+   "key": "scene-order",
+   "en": "Put in order.",
+   "clip": "db84d1342d32ab27f7d2"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-sentence-build.wav",
+   "kind": "sentence-build",
+   "ko": "문장을 보고 듣고, 낱말 조각을 차례로 놓아 똑같이 만들어요.",
+   "islands": [
+    5,
+    6
+   ],
+   "uses": 300,
+   "key": "sentence-build",
+   "en": "Make the sentence.",
+   "clip": "a79bbd840192b8acff85"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-sight-pop.wav",
+   "kind": "sight-pop",
+   "ko": "소리를 듣고 그 낱말 풍선을 터뜨려요.",
+   "islands": [
+    5
+   ],
+   "uses": 30,
+   "key": "sight-pop",
+   "en": "Listen and pop.",
+   "clip": "61ff79fa8a02fe322a62"
+  },
+  {
+   "path": "/kids/media/sentence-island/guide-word-sort.wav",
+   "kind": "word-sort",
+   "ko": "낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요.",
+   "islands": [
+    5,
+    6
+   ],
+   "uses": 60,
+   "key": "word-sort",
+   "en": "Sort the words.",
+   "clip": "42a3ec421b89496a2ef4"
+  },
+  {
+   "path": "/kids/media/story-island/guide-retell.wav",
+   "kind": "say-frame",
+   "ko": "장면을 하나씩 보고 한 문장으로 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요.",
+   "islands": [
+    6
+   ],
+   "uses": 55,
+   "key": "retell",
+   "en": "Look. Say it.",
+   "clip": "e3a7d6cd0995ab7103a9"
+  },
+  {
+   "path": "/kids/media/story-island/guide-rewrite.wav",
+   "kind": "write-frame",
+   "ko": "그림을 보고 낱말 조각을 차례로 놓아 이야기 한 문장을 써요.",
+   "islands": [
+    6
+   ],
+   "uses": 55,
+   "key": "rewrite",
+   "en": "Make the sentence.",
+   "clip": "a79bbd840192b8acff85"
+  }
+ ]
+}
