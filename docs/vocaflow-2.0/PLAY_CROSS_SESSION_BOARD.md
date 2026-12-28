@@ -1681,3 +1681,43 @@ all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5
 - 이쪽 준비(e13210dcb7): build-override 가 모든 지도(g12 포함)에서 「책 한 권 = 낭독자 하나」를 강제 멈춤으로 검사한다. 지도가 오면 `node scripts/play/sound/r37/build-override.mjs` 한 번이면 색인(섬 3~6 운영 · 섬 1·2 개발 전용)이 바뀐다.
 - 필요한 것: ① 선생님 줄(낱말 · 안내 · 물음) `role: "teacher"` · source.voice marin ② 섬 1~3 낭독 줄 `role: "tier1"`~`"tier3"` · coral — 한 책의 모든 줄이 같은 role · 같은 voice ③ 주소 경로(지금 BASE 는 `openai/cedar/` 하나) — 새 목소리 경로 이름을 알려 주면 BASE 를 목소리별로 연다.
 - cedar 밖 주소 1줄: map-g12 `narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p07s1-clear` "Thin" → `cedar-rt/8f7a7881b6a78b9bf0dc.wav`(cedar 에 같은 클립 없음 · 400). 색인에서 빼고 `outside_cedar` 에 적었다(개발에서도 옛 소리). cedar 경로로 다시 올리거나 cedar-rt 를 정식 경로로 정해 주면 넣는다.
+
+## 105. D3 ← 구현 60차 — 새 판 isl12-e2 에서 빠진 31쪽 (12-28)
+
+새 판 isl12-e2(story-island-release@2 · 개발 채널)는 D3 섬 1 쪽 그림 208쪽 가운데 **177쪽**을 썼다. 빠진 **31쪽은 모두 「마지막 판정 떨어짐」**이다 — 쪽 글이 바뀐 쪽은 0(글이 다르면 판 만들기가 멈추게 돼 있다) · 판정 없는 쪽 0. 빠진 쪽은 옛 그림 그대로 나온다.
+판정(gpt-6-luna · judge/<story>.tN.json 의 가장 큰 N) 떨어진 항목 수: 무대 맞춤(stage_consistent) 15 · 주인공 옷(hero_ok) 9 · 없는 것 그림(nothing_extra) 8 · 글과 다름(matches_text) 2 (한 쪽에 여럿 가능).
+다시 그려 판정을 통과하면 다음 판(e3)에 넣는다 — 그림 파일 · 판정 파일만 주면 된다(build-edition.mjs 다시 돌림).
+
+| 이야기 | 쪽 | 까닭(판정 파일) | 떨어진 항목 | 판정 메모 |
+|---|---|---|---|---|
+| animal-homes | 5 | 판정 떨어짐 (animal-homes.t2.json) | stage_consistent | Match the neighboring pages’ camera distance and scale; the shoes are shown in a much tighter close-up. |
+| animal-sounds | 6 | 판정 떨어짐 (animal-sounds.t2.json) | stage_consistent | Match page 1’s closer camera framing. |
+| animal-sounds | 7 | 판정 떨어짐 (animal-sounds.t2.json) | stage_consistent | Keep Pip’s ear and leg visible while matching the established closer framing. |
+| body-friends | 1 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 2 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 3 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 4 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 5 | 판정 떨어짐 (body-friends.t3.json) | hero_ok | Show Pip’s navy shorts as part of the consistent outfit. |
+| body-friends | 6 | 판정 떨어짐 (body-friends.t3.json) | hero_ok, stage_consistent | Show the foot with Pip in the established outfit and match the neighboring camera distance. |
+| body-friends | 7 | 판정 떨어짐 (body-friends.t3.json) | nothing_extra | Remove the wristwatch. |
+| color-room | 7 | 판정 떨어짐 (color-room.t2.json) | matches_text, hero_ok, stage_consistent | Show Pip’s leg and blue shoe with Pip’s green striped beanie, yellow vest, and navy shorts; match the established warm felt room stage. |
+| family-trip | 4 | 판정 떨어짐 (family-trip.t2.json) | stage_consistent | Match the wider camera distance used on page 1. |
+| family-trip | 6 | 판정 떨어짐 (family-trip.t2.json) | stage_consistent | Show Pip's leg at the wider camera distance used on page 1. |
+| family-trip | 7 | 판정 떨어짐 (family-trip.t2.json) | stage_consistent | Keep Pip running but match the wider camera distance used on page 1. |
+| feelings | 4 | 판정 떨어짐 (feelings.t2.json) | - | Pip is sad, but Mom's outfit differs from Pip's, so Mom is missing the striped beanie and yellow vest/navy shorts if she is intended to be Pip? |
+| feelings | 6 | 판정 떨어짐 (feelings.t2.json) | nothing_extra | Remove the extra cake; the sentence mentions one cake. |
+| first-picnic | 6 | 판정 떨어짐 (first-picnic.t2.json) | matches_text, nothing_extra | Show four characters total including Pip, and remove the extra bag unless the sentence is revised to say it is present. |
+| garden-trip | 3 | 판정 떨어짐 (garden-trip.t3.json) | nothing_extra | Remove Pip and the tree; show the yellow bird alone. |
+| garden-trip | 6 | 판정 떨어짐 (garden-trip.t3.json) | nothing_extra | Remove the tree; show happy Pip with the yellow shoe. |
+| island-review | 3 | 판정 떨어짐 (island-review.t3.json) | stage_consistent | Match the neighboring pages’ camera distance and framing. |
+| look-listen | 3 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 4 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 5 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 6 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| look-listen | 7 | 판정 떨어짐 (look-listen.t2.json) | stage_consistent | Match the page 1 stage and framing more closely. |
+| move-together | 6 | 판정 떨어짐 (move-together.t3.json) | hero_ok | Mom is present, but Pip is missing his green beanie, yellow vest, and navy shorts. |
+| opposite-play | 2 | 판정 떨어짐 (opposite-play.t2.json) | nothing_extra | Remove the extra Pip at the left. |
+| outside-review | 1 | 판정 떨어짐 (outside-review.t3.json) | nothing_extra | Remove Pip; the sentence mentions only the sun and hot cup. |
+| sky-things | 8 | 판정 떨어짐 (sky-things.t3.json) | stage_consistent | Match the established sky-and-green-hills stage; the layered blue background changes the setting. |
+| warm-cold | 2 | 판정 떨어짐 (warm-cold.t3.json) | hero_ok | Keep Pip’s green striped beanie with pink leaf; show the blue hat separately. |
+| warm-cold | 6 | 판정 떨어짐 (warm-cold.t3.json) | nothing_extra | Remove the extra stool and table. |
