@@ -11,7 +11,7 @@ import path from 'node:path'
 import os from 'node:os'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { speech, transcribe, textMatch, sha256 } from '../openai-tts-lib.mjs'
+import { speech, transcribe, textMatch, sha256, words as wordsOf } from '../openai-tts-lib.mjs'
 import { countWords } from '../voice-measure-lib.mjs'
 import { PACE, paceOf, moodOf, instructionsFor, post } from './cast.mjs'
 
@@ -52,6 +52,18 @@ const est = (words * 0.45 / 60) * (0.015 + 0.004) + todo.length * 0.0002
 console.log(JSON.stringify({ rows: rows.length, clips: clips.size, todo: todo.length, est_usd: Math.round(est * 100) / 100 }))
 if (dry) process.exit(0)
 
+// 같은 소리 — 받아 적기가 같은 소리의 다른 철자로 적은 것(openai-accept-r37 의 묶음 + 이번에 본 것). 띄어쓰기 차이도 같게 본다.
+const SETS = [
+  ['colour', 'color'], ['colourful', 'colorful'], ['favourite', 'favorite'], ['neighbour', 'neighbor'], ['practise', 'practice'], ['realise', 'realize'], ['honour', 'honor'],
+  ['metre', 'meter'], ['fibre', 'fiber'], ['mum', 'mom'], ['mamma', 'mama', 'momma'], ['board', 'bored'], ['buy', 'by', 'bye'], ["you're", 'your', 'yore'], ['know', 'no'],
+  ['high', 'hi'], ['be', 'b', 'bee'], ['for', 'four', '4'], ["they're", 'there', 'their'], ['too', 'two', 'to', '2'], ['won', 'one', '1'], ['sew', 'so', 'sow'],
+  ['weigh', 'way'], ['write', 'right'], ['meet', 'meat'], ['see', 'c', 'sea'], ['wrap', 'rap'], ['eye', 'i', 'aye'], ['son', 'sun'], ['steal', 'steel'], ['seem', 'seam'],
+  ["you'll", 'yule'], ["we'll", 'wheel', 'weal'], ["she'd", 'shed'], ['y', 'why', 'wye'], ['carry', 'kerry'],
+  ['hmmm', 'hmm', 'hm', 'mmm', 'mm'], ['mmmm', 'mmm', 'mm', 'hmm'], ['ooh', 'oh', 'ooo', 'oooh'], ['dufff', 'duff', 'dough'],
+]
+const canon = new Map()
+for (const st of SETS) for (const w of st) if (!canon.has(w)) canon.set(w, st[0])
+const sameSound = (a, b) => { const n = (x) => wordsOf(x).map((w) => canon.get(w) ?? w).join(''); return n(a) === n(b) }
 let usd = 0, done = 0, fails = 0
 async function one(c) {
   let check = null, pp = null, tries = 0
@@ -78,6 +90,7 @@ async function one(c) {
       usd += (pp.after.seconds / 60) * 0.004
       tried.push({ by: m, heard })
       if (textMatch(c.text, heard).ok) { check = { ok: true, by: m, heard }; break }
+      if (sameSound(c.text, heard)) { check = { ok: true, by: `same-sound:${m}`, heard }; break }
     }
     if (!check?.ok) check = { ok: false, tried }
     try { fs.unlinkSync(raw) } catch {}
