@@ -12,7 +12,7 @@ import { ease, hello, moveReach, rest } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { arrive, keepVolume } from '../principles'
 import { pipRig, type PipRig } from '../rig/pip-rig'
-import { FLOOR, momentStage, speaking, type Talk } from './moment-stage'
+import { FLOOR, momentStage, speaking, type Backdrop, type Talk } from './moment-stage'
 import type { Texture } from 'pixi.js'
 
 /** 자라는 동안(ms). 만남 장면의 MEET_MS 와 같다 */
@@ -26,9 +26,9 @@ export function growing(k: number): { rise: number; gaze: number; press: number;
 }
 export type GrowHandle = SceneHandle & { hit: HitBox; enter: (sound: (n: string) => void) => Promise<void>; /** 누르면 다시 인사한다 */ poke: (sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void; tell: (t: Talk | null) => void }
 
-export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: Who; onFit: (f: Fit) => void }): Promise<GrowHandle> {
+export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: Who; backdrop?: Backdrop; onFit: (f: Fit) => void }): Promise<GrowHandle> {
   const { PIXI, reduced } = ctx, tw = new Tweens(reduced), urls = [BODY_SHEET, ...[input.from, input.to].flatMap(w => artSheet(w) ?? [])]; await PIXI.Assets.load(urls)
-  const S = await momentStage(ctx, groupOf(input.to), input.onFit), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
+  const S = await momentStage(ctx, groupOf(input.to), input.onFit, input.backdrop), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
   const rig = (w: Who) => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, HIGH, w), hold = new PIXI.Container(), cut = new PIXI.Graphics(); hold.addChild(R.view); box.addChild(hold, cut); return { R, hold, cut } }
   const shade = S.shade(HIGH); box.addChild(shade); const behind = new PIXI.Graphics(); box.addChild(behind); const old = rig(input.from), now = rig(input.to), front = new PIXI.Graphics(); box.addChild(front)
   const COLORS = [0xffd45e, 0xff8fa3, 0x7fd3e6, 0xa7dd6a], r = seeded(31), motes = Array.from({ length: 26 }, (_, i) => ({ a: r() * 6.28, d: 150 + 170 * r(), h: r(), c: COLORS[i % 4], s: 4 + 7 * r(), v: 0.6 + r() }))
@@ -42,7 +42,7 @@ export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: 
     if (!back && level > 0.02 && level < 1) { const y = -level * TOP; const tall = 34 + 46 * Math.max(0, level - 0.5); for (let i = 7; i > 0; i--) on.ellipse(0, y, 62 + 9 * i, tall * (0.25 + 0.2 * i)).fill({ color: i < 3 ? 0xfffbe6 : 0xfff0b8, alpha: 0.2 }) }
     if (!back) for (const m of motes) { const pull = 1 - 0.72 * level, a = m.a + clock * m.v * 1.6, y = -(m.h * 0.9 + 0.1 * Math.sin(clock * 2 + m.a)) * TOP * (0.25 + 0.75 * level); on.circle(Math.cos(a) * m.d * pull, y + Math.sin(a) * 30, m.s * (0.6 + 0.4 * Math.sin(clock * 6 + m.a))).fill({ color: m.c, alpha: glow * 0.9 }) }
   }
-  const lookDown = (P: PipRig, on: number) => { if (on <= 0) return; moveReach(P, 'l', 860, 1150, on, 1); moveReach(P, 'r', 1066, 1150, on, -1); for (const s of ['l', 'r'] as const) { P.front(`arm-upper-${s}`, true); P.openHand(s, on > 0.5) } P.joint('head').rotation += 0.05 * on; P.eyes(true, 0, 13 * on) }
+  const lookDown = (P: PipRig, on: number) => { if (on <= 0) return; if (on > 0.4) P.act('curious'); moveReach(P, 'l', 860, 1150, on, 1); moveReach(P, 'r', 1066, 1150, on, -1); for (const s of ['l', 'r'] as const) { P.front(`arm-upper-${s}`, true); P.openHand(s, on > 0.5) } P.joint('head').rotation += 0.05 * on; P.eyes(true, 0, 13 * on) }
   const draw = () => {
     const G = growing(g), going = g > 0 && g < 1, showOld = !reduced && G.rise < 1, showNew = reduced || G.rise > 0; old.hold.visible = showOld; now.hold.visible = showNew
     if (showOld) { const o = rest(old.R, clock, reduced); lookDown(old.R, G.gaze); if (G.press > 0.05) { old.R.face('calm'); for (const s of ['l', 'r'] as const) { old.R.joint(`leg-upper-${s}`).rotation += (s === 'l' ? 1 : -1) * 0.14 * G.press; old.R.joint(`leg-lower-${s}`).rotation -= (s === 'l' ? 1 : -1) * 0.2 * G.press } } const v = keepVolume(1 - 0.09 * G.press + 0.05 * G.rise); old.R.view.position.set(o.x * k, (o.y + 26 * G.press) * k); old.R.view.scale.set(k * v.sx, k * v.sy) }
@@ -50,7 +50,7 @@ export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: 
       const P = now.R, o = hi >= 0 && hi < 1 ? hello(P, hi, clock) : { ...rest(P, clock, reduced), sx: 1, sy: 1 }
       if (going) { // 띠를 따라 두 팔이 활짝 열리고, 내려앉으며 가라앉는다. 그다음 제 손을 보고 아이를 본다
         const lift = Math.sin(Math.PI * c01((g - 0.4) / 0.28)), land = Math.sin(Math.PI * c01((g - 0.68) / 0.12)), v = keepVolume(1 + 0.09 * lift - 0.1 * land); o.y -= 70 * lift - 26 * land; o.sx *= v.sx; o.sy *= v.sy
-        for (const [s, d] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = d * 0.86 * G.spread; P.joint(`arm-lower-${s}`).rotation = d * (1.05 + 0.12 * Math.sin(clock * 9 + d)) * G.spread; if (G.spread > 0.4) P.openHand(s, true) } P.joint('head').rotation -= 0.05 * G.spread; if (G.rise < 1 || G.spread > 0.6) P.face('calm'); lookDown(P, G.own); if (g > 0.9) P.face('happy'); else if (G.own > 0.4) P.face('surprised')
+        for (const [s, d] of [['l', 1], ['r', -1]] as const) { P.front(`arm-upper-${s}`, true); P.joint(`arm-upper-${s}`).rotation = d * 0.86 * G.spread; P.joint(`arm-lower-${s}`).rotation = d * (1.05 + 0.12 * Math.sin(clock * 9 + d)) * G.spread; if (G.spread > 0.4) P.openHand(s, true) } P.joint('head').rotation -= 0.05 * G.spread; if (G.rise < 1 || G.spread > 0.6) P.face('calm'); if (G.rise >= 0.6 && G.spread > 0.2 && g < 0.7) P.act('joy'); lookDown(P, G.own); if (G.own > 0.4) P.act('front'); if (g > 0.9) P.face('happy'); else if (G.own > 0.4) P.face('surprised')
       }
       if (telling && hi < 0) { const on = speaking(telling); P.mouth(on && Math.sin(telling.now() * 15) > -0.15 ? 'mouthOpen' : 'mouthSmile') }
       const big = going ? 1 + (GREW - 1) * arrive((g - 0.52) / 0.2) : GREW; P.view.position.set(o.x * k * big, o.y * k * big); P.view.scale.set(k * o.sx * big, k * o.sy * big); shade.scale.set(big)

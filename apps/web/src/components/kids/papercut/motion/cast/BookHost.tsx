@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useRef, type CSSProperties } from 'react'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { ambientScale } from '../core'
-import { BODY_SHEET, castSheet, type Group, type Who } from '../grow/cast'
+import { artSheet, BODY_SHEET, type Group, type Who } from '../grow/cast'
 import { growthNow, groupAt, leadNow, tellerOf } from '../grow/growth'
 import { clamp, ease, hump, moveArm, sitting, step } from '../grow/stances'
 import { PixiStage, type SceneContext } from '../PixiStage'
@@ -36,7 +36,7 @@ export function BookHost({ group, telling, page = 0, who, reduced = false, pause
   useEffect(() => { now.current.look = 0 }, [page])
   const me = who ?? (group ? tellerOf(group, growthNow()) : leadNow()), speaks = group !== null
   const build = useCallback(async ({ PIXI, root, size }: SceneContext) => {
-    await PIXI.Assets.load([BODY_SHEET, ...(me === 'pip' ? [] : [castSheet(me)])])
+    await PIXI.Assets.load([BODY_SHEET, ...(artSheet(me) ? [artSheet(me)!] : [])])
     const H = 100, k = H / BODY_RIG.height, R = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, PIXI.Assets.get(BODY_SHEET)).sprite, H, me, me === leadNow()), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, 34, 5).fill({ color: 0x3a2410, alpha: 0.24 }), J = R.joint; box.addChild(shade, R.view); root.addChild(box)
     let t = 0, come = reduced ? 1 : 0, say = 0, W = 1, Z = 1
     const fit = (w: number, h: number) => { W = w; Z = Math.min((h * 0.98) / ROOM / 88, w / 1.6 / 96); box.scale.set(Z); box.position.y = h * 0.97 }

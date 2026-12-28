@@ -4,7 +4,7 @@ import type { Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded } from '../core'
-import { BODY_SHEET, castSheet, type Who } from '../grow/cast'
+import { artSheet, BODY_SHEET, type Who } from '../grow/cast'
 import { GEAR_ATLAS } from '../grow/gear'
 import { companions, leadNow } from '../grow/growth'
 import { hello, rest } from '../grow/stances'
@@ -19,7 +19,7 @@ import { groundMark, groundPair, groundUrl, oneSheet } from '../world/ground'
 const P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`
 export type MakerStage = SceneHandle & { /** 읽지 못한 말: 갸웃한다 */ puzzle: () => void; /** 곁 친구를 누를 자리(무대 비율 0~1) */ spots: () => { who: Who; x: number; y: number; w: number; h: number }[] }
 export async function buildMakerStage(ctx: SceneContext, input: { speaking: () => boolean; sound: (n: string) => void }): Promise<MakerStage> {
-  const { PIXI, root, size, reduced } = ctx, me = leadNow(), by = companions(); const SKY_ = groundUrl(SKY, 'sky'), FIELD_ = groundUrl(FIELD, 'field'), peak = groundMark(SKY_); await PIXI.Assets.load([...(peak ? [peak] : []), SKY_, FIELD_, BODY_SHEET, GEAR_ATLAS, ...[me, ...by].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
+  const { PIXI, root, size, reduced } = ctx, me = leadNow(), by = companions(); const SKY_ = groundUrl(SKY, 'sky'), FIELD_ = groundUrl(FIELD, 'field'), peak = groundMark(SKY_); await PIXI.Assets.load([...(peak ? [peak] : []), SKY_, FIELD_, BODY_SHEET, GEAR_ATLAS, ...[me, ...by].flatMap(w => artSheet(w) ?? [])])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(5), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), { sky, field, mark } = groundPair(PIXI, tex(SKY_), tex(FIELD_), peak ? tex(peak) : null), world = new PIXI.Container(); root.addChild(sky, ...(mark ? [mark] : []), field, world); const flat = oneSheet(ctx, mark ? [sky, mark, field] : [sky, field])
   const H = 300, k = H / BODY_RIG.height, shade = (r: number) => new PIXI.Graphics().ellipse(0, 0, r, r * 0.14).fill({ color: 0x2c4a1c, alpha: 0.28 })
   const stand = (who: Who, x: number, y: number, h: number) => { const box = new PIXI.Container(), R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who); box.position.set(x, y); box.addChild(shade(h * 0.24), R.view); world.addChild(box); return { who, R, box, x, y, h, k: h / BODY_RIG.height } }

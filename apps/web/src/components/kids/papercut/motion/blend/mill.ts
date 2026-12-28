@@ -4,7 +4,7 @@ import type { SceneContext, SceneHandle } from '../PixiStage'
 import { coursePictures } from '../day/course-pictures'
 import { EASE, Tweens } from '../castle/tweens'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
-import { BODY_SHEET, castSheet, groupOf } from '../grow/cast'
+import { artSheet, BODY_SHEET, groupOf } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { glad, moveReach, rest } from '../grow/stances'
 import { pipRig } from '../rig/pip-rig'
@@ -23,7 +23,7 @@ export async function buildMill({ PIXI, root, reduced, size }: SceneContext, art
   progress: () => number | null): Promise<Mill> {
   const urls = ['/kids/papercut/blend/mill.webp', '/kids/papercut/blend/parts.webp',
     '/kids/papercut/prop-hornbird.webp', ...art]
-  const who = leadNow(), body = [BODY_SHEET, ...(who === 'pip' ? [] : [castSheet(who)])]
+  const who = leadNow(), body = [BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]
   await PIXI.Assets.load([...urls, ...body])
   await document.fonts?.load('700 104px Andika', 'map')
   const [scene, pieces, hornbird] = urls.map(url => PIXI.Assets.get<Texture>(url))

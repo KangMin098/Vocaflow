@@ -4,7 +4,7 @@ import type { Container, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage, type Fit, type HitBox } from '../castle/gate-scene'
 import { ambientScale, seeded } from '../core'
-import { BODY_SHEET, castSheet } from '../grow/cast'
+import { artSheet, BODY_SHEET } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { ease, moveArm, rest } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
@@ -21,7 +21,7 @@ const LAND = 716
 
 export async function buildHarborScene(ctx: SceneContext, input: { themes: readonly HarborTheme[]; onFit: (f: Fit) => void; listening?: () => boolean; base?: string }): Promise<HarborHandle> {
   const { PIXI, root, size, reduced } = ctx, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, sea = seaArt(w('sea-bg'), 3), U = { hull: w('harbor-hull'), sail: w('harbor-sail'), pier: w('harbor-pier'), lamp: w('prop-lamp') }, me = leadNow(), air = airNow(), g = gradeOf(air)
-  const pictures = [...new Set(input.themes.map(t => t.picture))], urls = [sea.bg!, ...sea.waves!, ...sea.extra, ...Object.values(U), BODY_SHEET, ...(me === 'pip' ? [] : [castSheet(me)])]; await PIXI.Assets.load(urls)
+  const pictures = [...new Set(input.themes.map(t => t.picture))], urls = [sea.bg!, ...sea.waves!, ...sea.extra, ...Object.values(U), BODY_SHEET, ...(artSheet(me) ? [artSheet(me)!] : [])]; await PIXI.Assets.load(urls)
   // 돛 그림 하나가 없어도 항구는 선다
   const got = new Map((await Promise.all(pictures.map(async u => [u, await PIXI.Assets.load<Texture>(u).catch(() => null)] as const))).filter(q => q[1]) as [string, Texture][])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), bg = new PIXI.Sprite(tex(sea.bg!)); bg.anchor.set(0.5, 400 / 900)

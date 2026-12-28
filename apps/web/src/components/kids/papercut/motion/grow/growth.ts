@@ -2,7 +2,8 @@
 // 핍이 섬과 함께 자란다(PLAY_MASTER_DESIGN §11) — 자란 만큼을 아는 곳은 여기 하나다. 저장하지 않는다: 구현이 지금 진도에서 셈해 넘긴 값만 이 기기의 기억에 잠시 둔다.
 // 뽑기 · 구매 · 잃는 것이 없다. 읽은 양 · 금화 · 별과 잇지 않는다.
 
-import { BODY_SHEET, castSheet, firstOf, groupOf, isWho, type Group, type Who } from './cast'
+import { artSheet, BODY_SHEET, firstOf, type Group, groupOf, isWho, selfAt, type Who } from './cast'
+import { layeredOf } from '../rig/layered-art'
 
 export type Picks = Partial<Record<Group, Who>>
 export type Growth = {
@@ -28,7 +29,12 @@ export const restingKeepsakes = (islandsDone: number, worn = wornKeepsakes(islan
 
 /** 마친 섬 수 → 무리: 0~2 → 1 · 3~4 → 2 · 5~ → 3 */
 export const groupAt = (islandsDone: number): Group => (islandsDone >= 5 ? 3 : islandsDone >= 3 ? 2 : 1)
-const chosen = (g: Growth, n: Group): Who => { const w = g.picks?.[n]; return isWho(w) && groupOf(w) === n ? w : firstOf(n) }
+const picked = (g: Growth, n: Group): Who => { const w = g.picks?.[n]; return isWho(w) && groupOf(w) === n ? w : firstOf(n) }
+/** 새 주인공(12-29): 처음 고른 한 아이가 세 모습으로 자란다. 그 아이의 세 모습에 새 그림이 다 올라오면 저절로 켜지고, 그 전에는 지금처럼 무리마다 고른 주인공이다 */
+export const growsAsOne = (g: Growth = now): boolean => ([1, 2, 3] as const).every(n => !!layeredOf(selfAt(picked(g, 1), n)))
+const chosen = (g: Growth, n: Group): Who => (growsAsOne(g) ? selfAt(picked(g, 1), n) : picked(g, n))
+/** 이 무리로 넘어갈 때 자라는 장면에 줄 두 모습. 한 아이가 자라는 때가 아니면 null */
+export const growInto = (n: Group, g: Growth = now): { from: Who; to: Who } | null => (n > 1 && growsAsOne(g) ? { from: selfAt(picked(g, 1), (n - 1) as Group), to: selfAt(picked(g, 1), n) } : null)
 /** 지금까지 거쳐 온 주인공들(앞에서부터). 마지막이 지금 무리의 주인공 */
 export const journey = (g: Growth = now): Who[] => ([1, 2, 3] as const).filter(n => n <= groupAt(g.islandsDone)).map(n => chosen(g, n))
 /** 지금 「나」 */
@@ -36,8 +42,8 @@ export const journey = (g: Growth = now): Who[] => ([1, 2, 3] as const).filter(n
 export const tellerOf = (n: Group, g: Growth = now): Who => chosen(g, n)
 export const leadOf = (g: Growth): Who => { const all = journey(g); return g.me && all.includes(g.me) ? g.me : all[all.length - 1] }
 export const leadNow = (): Who => leadOf(now)
-/** 곁 친구로 나오는 앞선 주인공들(지금 「나」는 빼고) */
-export const companions = (): Who[] => journey().filter(w => w !== leadNow())
+/** 곁 친구로 나오는 앞선 주인공들(지금 「나」는 빼고). 한 아이가 자라는 때는 비운다: 제 어린 모습과 나란히 설 수 없다. 그 자리는 섬의 친구의 것이다 */
+export const companions = (): Who[] => (growsAsOne() ? [] : journey()).filter(w => w !== leadNow())
 
 let now: Growth = { islandsDone: 0, levelsDone: 0 }
 const listeners = new Set<() => void>()
@@ -45,7 +51,7 @@ export const growthNow = (): Growth => now
 export function setGrowth(next: Growth): void {
   const g = { islandsDone: whole(next.islandsDone, 6), levelsDone: whole(next.levelsDone, 30), ...(next.picks ? { picks: { ...next.picks } } : {}), ...(isWho(next.me) ? { me: next.me } : {}) }
   if (JSON.stringify(g) === JSON.stringify(now)) return
-  now = g; if (typeof Image !== 'undefined') for (const u of journey(g).flatMap(w => (w === 'pip' ? [] : [BODY_SHEET, castSheet(w)]))) { const i = new Image(); i.src = u } // 거쳐 온 주인공의 조각을 미리 받는다
+  now = g; if (typeof Image !== 'undefined') for (const u of journey(g).flatMap(w => { const u = artSheet(w); return u ? [BODY_SHEET, u] : [] })) { const i = new Image(); i.src = u } // 거쳐 온 주인공의 조각을 미리 받는다
   for (const f of [...listeners]) f()
 }
 export const watchGrowth = (f: () => void): (() => void) => { listeners.add(f); return () => { listeners.delete(f) } }

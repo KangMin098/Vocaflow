@@ -8,7 +8,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { EASE, Tweens } from '../castle/tweens'
 import { seeded } from '../core'
-import { BODY_SHEET, castSheet } from '../grow/cast'
+import { artSheet, BODY_SHEET } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { clamp, hump, moveArm, step, stance } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
@@ -34,7 +34,7 @@ export function turnAt(kind: TurnKind, t: number, w: number, h: number, u: numbe
 }
 
 export async function buildTurnScene(ctx: SceneContext): Promise<TurnHandle> {
-  const { PIXI, root, size, reduced } = ctx, who = leadNow(), sheet = who === 'pip' ? [] : [castSheet(who)]
+  const { PIXI, root, size, reduced } = ctx, who = leadNow(), sheet = artSheet(who) ? [artSheet(who)!] : []
   await PIXI.Assets.load([BODY_SHEET, GRAIN, ...sheet])
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(false), R = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, tex(BODY_SHEET)).sprite, 380, who), kind = TURN_OF[R.stage()], art = ART[kind]
   await PIXI.Assets.load(art)

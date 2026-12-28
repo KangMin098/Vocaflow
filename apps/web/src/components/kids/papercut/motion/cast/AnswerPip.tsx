@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { ambientScale } from '../core'
-import { BODY_SHEET, castSheet, type Who } from '../grow/cast'
+import { artSheet, BODY_SHEET, type Who } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { ANSWER_S, react, type Answer } from '../grow/react'
 import { rest } from '../grow/stances'
@@ -21,7 +21,7 @@ export function AnswerPip({ answer, turn = 0, who, reduced = false, paused, list
   const now = useRef<{ kind: Answer; k: number } | null>(null), done = useRef(onDone); done.current = onDone
   useEffect(() => { now.current = answer ? { kind: answer, k: 0 } : null }, [answer, turn])
   const build = useCallback(async ({ PIXI, root, size }: SceneContext) => {
-    const me = who ?? leadNow(); await PIXI.Assets.load([BODY_SHEET, ...(me === 'pip' ? [] : [castSheet(me)])])
+    const me = who ?? leadNow(); await PIXI.Assets.load([BODY_SHEET, ...(artSheet(me) ? [artSheet(me)!] : [])])
     const kit = makeBodyKit(PIXI, PIXI.Assets.get(BODY_SHEET)), P = pipRig(PIXI, BODY_RIG, kit.sprite, 100, me), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, 26, 4).fill({ color: 0x2c4a1c, alpha: 0.24 }); box.addChild(shade, P.view); root.addChild(box)
     let t = 0
     const fit = (w: number, h: number) => { const z = Math.min((h * 0.72) / 100, w / 112); box.scale.set(z); box.position.set(w / 2, h * 0.95) }

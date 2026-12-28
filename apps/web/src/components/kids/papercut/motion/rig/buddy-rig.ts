@@ -15,6 +15,7 @@ export type BuddyArt = {
   /** 늦게 따라오는 곳: 뿌리 → 끝, 둘레의 폭, 무른 정도. wave 는 인사할 때 드는 쪽(손 · 날개 · 앞발) */
   soft?: readonly { root: P2; tip: P2; wide: number; soft: number; wave?: boolean }[]
   /** 그림이 보는 쪽: 1 오른쪽 · -1 왼쪽 · 없으면 정면 */ faces?: 1 | -1
+  /** 감은 두 눈 한 조각(같은 묶음 안의 자리 · 그림에서의 자리). 눈이 큰 친구는 꼭 받는다: 접어 감으면 얼굴이 일그러진다 */ lids?: { frame: readonly [number, number, number, number]; at: P2 }
   grid: readonly [number, number]; cells: string
 }
 export const BUDDY_ACTS = ['rest', 'hello', 'joy', 'say', 'grow'] as const
@@ -54,14 +55,16 @@ export type BuddyRig = {
 export function buddyRig(PIXI: SceneContext['PIXI'], art0: BuddyArt, sheet0: Texture, h: number, still = false): BuddyRig {
   const view = new PIXI.Container(), skin = new PIXI.Container(); view.addChild(skin); let facing = 0 as 0 | 1 | -1, flip = 1
   const setSide = () => { flip = facing && art.faces && facing !== art.faces ? -1 : 1; skin.scale.x = flip }
-  let art = art0, mesh: Mesh | null = null, pos = new Float32Array(0), rest = new Float32Array(0), k = 1, tall = 1, t = 0, open = 0, shut = 0, act: BuddyAct = 'rest', at = 0, n = 0, first = true
+  let art = art0, mesh: Mesh | null = null, lids: { mesh: Mesh; rest: Float32Array; pos: Float32Array } | null = null, pos = new Float32Array(0), rest = new Float32Array(0), k = 1, tall = 1, t = 0, open = 0, shut = 0, act: BuddyAct = 'rest', at = 0, n = 0, first = true
   type Soft = { sim: Strand; root: P2; a: number; own: Float32Array; /** 꼭짓점마다 따르는 몫 */ w: Float32Array; wave: boolean }
   let softs: Soft[] = [], eyes: { l: P2; r: P2; edge: number } | null = null, mouth: P2 | null = null; const gaze = { x: 0, y: 0, tx: 0, ty: 0 }, was = { x: 0, y: 0, on: false }, one = new Float32Array(2)
   const sew = (a: BuddyArt, sheet: Texture) => {
-    mesh?.destroy(); art = a; const S = a.pins.sole, high = Math.max(1, S[1] - a.pins.crown[1]); k = (h * tall) / high; const at_ = (p: P2): P2 => [(p[0] - S[0]) * k, (p[1] - S[1]) * k], [nx, ny] = a.grid; n = (nx + 1) * (ny + 1); rest = new Float32Array(n * 2); const uv = new Float32Array(n * 2), idx: number[] = []
-    for (let j = 0, i2 = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, i2 += 2) { uv[i2] = i / nx; uv[i2 + 1] = j / ny; const p = at_([(a.size[0] * i) / nx, (a.size[1] * j) / ny]); rest[i2] = p[0]; rest[i2 + 1] = p[1] }
+    mesh?.destroy(); lids?.mesh.destroy(); lids = null; art = a; const S = a.pins.sole, high = Math.max(1, S[1] - a.pins.crown[1]); k = (h * tall) / high; const at_ = (p: P2): P2 => [(p[0] - S[0]) * k, (p[1] - S[1]) * k], [nx, ny] = a.grid; n = (nx + 1) * (ny + 1); rest = new Float32Array(n * 2); const uv = new Float32Array(n * 2), idx: number[] = []
+    for (let j = 0, i2 = 0; j <= ny; j++) for (let i = 0; i <= nx; i++, i2 += 2) { uv[i2] = ((i / nx) * a.size[0]) / sheet.source.width; uv[i2 + 1] = ((j / ny) * a.size[1]) / sheet.source.height; const p = at_([(a.size[0] * i) / nx, (a.size[1] * j) / ny]); rest[i2] = p[0]; rest[i2 + 1] = p[1] }
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) if (a.cells[j * nx + i] === '1') { const q = j * (nx + 1) + i; idx.push(q, q + 1, q + nx + 1, q + 1, q + nx + 2, q + nx + 1) }
     pos = new Float32Array(rest); mesh = new PIXI.Mesh({ geometry: new PIXI.MeshGeometry({ positions: pos, uvs: uv, indices: new Uint32Array(idx) }), texture: sheet }); skin.addChild(mesh); setSide()
+    if (a.lids) { const [fx, fy, fw, fh] = a.lids.frame, r2 = new Float32Array(54), u2 = new Float32Array(54), id: number[] = []; for (let j = 0, q = 0; j < 3; j++) for (let i = 0; i < 9; i++, q += 2) { const p = at_([a.lids.at[0] + (fw * i) / 8, a.lids.at[1] + (fh * j) / 2]); r2[q] = p[0]; r2[q + 1] = p[1]; u2[q] = (fx + (fw * i) / 8) / sheet.source.width; u2[q + 1] = (fy + (fh * j) / 2) / sheet.source.height; if (i < 8 && j < 2) { const v = j * 9 + i; id.push(v, v + 1, v + 9, v + 1, v + 10, v + 9) } }
+      const p2 = new Float32Array(r2); lids = { rest: r2, pos: p2, mesh: new PIXI.Mesh({ geometry: new PIXI.MeshGeometry({ positions: p2, uvs: u2, indices: new Uint32Array(id) }), texture: sheet }) }; lids.mesh.visible = false; skin.addChild(lids.mesh) }
     const P = a.pins; eyes = P['eye-l'] && P['eye-r'] && P['eye-edge'] ? { l: at_(P['eye-l']), r: at_(P['eye-r']), edge: Math.hypot(P['eye-edge'][0] - P['eye-r'][0], P['eye-edge'][1] - P['eye-r'][1]) * k } : null; mouth = P.mouth ? at_(P.mouth) : null
     softs = (a.soft ?? []).map(s => {
       const r = at_(s.root), e = at_(s.tip), len = Math.hypot(e[0] - r[0], e[1] - r[1]), own = new Float32Array(n * 2), w = new Float32Array(n), wide = s.wide * k
@@ -81,12 +84,13 @@ export function buddyRig(PIXI: SceneContext['PIXI'], art0: BuddyArt, sheet0: Tex
     for (const s of softs) { spine(s.root[0], s.root[1], one); const x = one[0], y = one[1], up = s.wave ? wrapUp(s.a) * 0.9 * p.lift + p.wag * Math.sign(s.root[0] || 1) : 0.1 * p.wag, a = s.a + up + p.bend * 0.6; if (first || still) s.sim.settle(x, y, a); else { s.sim.carry(mx, my); s.sim.step(x, y, a + 0.05 * Math.sin(t * 1.9 + s.root[0]), dt) } s.sim.ready() }
     for (let i = 0; i < n; i++) {
       let x = rest[i * 2], y = rest[i * 2 + 1]; const y0 = y, x0 = x
-      if (eyes) { const e = Math.hypot(x - eyes.l[0], y - eyes.l[1]) < Math.hypot(x - eyes.r[0], y - eyes.r[1]) ? eyes.l : eyes.r; if (Math.hypot(x - e[0], y - e[1]) < eyes.edge * 1.7) [x, y] = lookEye(x, y, e[0], e[1], eyes.edge, gaze.x, gaze.y, 0); const d = Math.hypot(x0 - e[0], (y0 - e[1]) * 0.9) / (eyes.edge * 1.35); if (d < 1 && shut > 0) { const w = (1 - d * d) ** 1.2, line = e[1] + eyes.edge * 0.3; y += (line - y) * 0.9 * shut * Math.min(1, w * 2.2) } }
+      if (eyes) { const e = Math.hypot(x - eyes.l[0], y - eyes.l[1]) < Math.hypot(x - eyes.r[0], y - eyes.r[1]) ? eyes.l : eyes.r; if (Math.hypot(x - e[0], y - e[1]) < eyes.edge * 1.7) [x, y] = lookEye(x, y, e[0], e[1], eyes.edge, gaze.x, gaze.y, 0); const d = Math.hypot(x0 - e[0], (y0 - e[1]) * 0.9) / (eyes.edge * 1.35); if (d < 1 && shut > 0 && !lids) { const w = (1 - d * d) ** 1.2, line = e[1] + eyes.edge * 0.3; y += (line - y) * 0.9 * shut * Math.min(1, w * 2.2) } }
       if (mouth && p.mouth > 0) { const d = Math.hypot(x0 - mouth[0], (y0 - mouth[1]) * 1.2) / (H * 0.085); if (d < 1 && y0 > mouth[1]) y += H * 0.018 * p.mouth * (1 - d * d) } // 턱이 내려간다
       spine(x, y, one); let X = one[0], Y = one[1]
       for (const s of softs) { const w = s.w[i]; if (w <= 0) continue; s.sim.at(s.own[i * 2], s.own[i * 2 + 1], one, 0); X += (one[0] - X) * w; Y += (one[1] - Y) * w }
       pos[i * 2] = X; pos[i * 2 + 1] = Y
     }
+    if (lids) { lids.mesh.visible = shut > 0.45; if (lids.mesh.visible) { for (let i = 0; i < lids.rest.length; i += 2) { spine(lids.rest[i], lids.rest[i + 1], one); lids.pos[i] = one[0]; lids.pos[i + 1] = one[1] } lids.mesh.geometry.getBuffer('aPosition').update() } }
     mesh.geometry.getBuffer('aPosition').update(); first = false
   }
   /** 든다 = 그 끝이 위로 가는 쪽으로 돈다 */

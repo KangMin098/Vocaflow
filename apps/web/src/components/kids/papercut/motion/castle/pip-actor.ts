@@ -4,7 +4,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import { dressActor } from '../grow/dress-actor'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
-import { BODY_SHEET, castSheet, type Who } from '../grow/cast'
+import { artSheet, BODY_SHEET, type Who } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { sitting, stance, step } from '../grow/stances'
 import { pipRig, type PipRig } from '../rig/pip-rig'
@@ -63,7 +63,7 @@ function jointed(PIXI: SceneContext['PIXI'], who: Who, h: number, reduced: boole
     P.view.position.set(o.x * base, (o.y - (held.cheer ? -70 : 0)) * base); P.view.scale.set(base, base * (mode === 'stand' && !reduced ? 1 + 0.008 * b : 1)); P.view.rotation = o.r + (mode === 'run' ? 0.1 : 0)
   }
   const make = (sheet: Texture) => { if (view.destroyed) return; P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, sheet).sprite, h, who); P.view.tint = tint; hold.addChild(P.view); draw() }
-  const urls = [BODY_SHEET, ...(who === 'pip' ? [] : [castSheet(who)])]; if (urls.every(u => PIXI.Assets.get<Texture>(u))) make(PIXI.Assets.get<Texture>(BODY_SHEET)); else void PIXI.Assets.load<Texture>(urls).then(() => make(PIXI.Assets.get<Texture>(BODY_SHEET)), () => undefined)
+  const urls = [BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]; if (urls.every(u => PIXI.Assets.get<Texture>(u))) make(PIXI.Assets.get<Texture>(BODY_SHEET)); else void PIXI.Assets.load<Texture>(urls).then(() => make(PIXI.Assets.get<Texture>(BODY_SHEET)), () => undefined)
   return {
     view, body: { get tint() { return tint }, set tint(v: number) { tint = v; if (P) P.view.tint = v } }, sitting: () => !!held.sit,
     set(m) { if (mode !== m) t = 0; mode = m; if (m === 'stand') { held = { cell: 15 }; draw() } },
