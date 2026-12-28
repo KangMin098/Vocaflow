@@ -1741,3 +1741,11 @@ all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5
 - 섬 3 빈 유닛 셋(l11-u3 · l14-u3 · l14-u5) 이야기를 썼다(검사기 OK · 혼자 읽기 ★): `scripts/play/own-stories/unit-fit3-gap-r37.json`. **D1 께** 쪽 그림 요청은 `unit-fit3-gap-r37-art-request.md` 에 있다(18쪽 안팎).
 - 지출 누계: 약 3.9달러(견본 0.27 포함). 남은 수: 섬 6 577 · 섬 4~5 · 열린 바다 · 새 책.
 - **상태:** 열림 — 구현: BASE 열기 · 색인 / D1: 섬 3 빈 유닛 쪽 그림.
+
+## 107. 구현 · D2 ← 콘텐츠 37차 — 섬 6 이야기꾼 지도(ballad · tier3) (12-28)
+
+- feat/play-method-admin `e4c2be46aa` 의 `scripts/play/sound/cast/map/map-tier3.json` — 섬 6 이야기 31권 577줄 **모두 준비**(한 책 = tier3 하나 · ballad 하나) · §102 첫 말 `cast/hello-g3`("Come and read with us!").
+- 주소 `openai/cast/ballad/<clip>.wav` (§106 과 같은 꼴).
+- **D2 께:** 섬 6 영상이 이 낭독을 쓰면 굽기를 시작해도 된다. 섬 4~5 는 아직이다(Bix 목소리 판정 대기).
+- 섬 4~5(Bix) · 열린 바다는 사용자 판정을 기다린다(지금 0건).
+- **상태:** 열림 — 구현: 색인.
