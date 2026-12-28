@@ -10,7 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
-import { activityWords, courseAssets, quizAssets, type KidsActivity, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
+import { activityReadWords, courseAssets, quizAssets, type KidsActivity, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, bookCoverage } from '@/lib/play-content/book-reads'
 import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { pictureWalkOffer, pictureWalkShelf } from '@/lib/play-content/picture-walk'
@@ -158,7 +158,8 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
     // 오늘의 책(홈 · 코스 뒤): 같은 날 코스를 끝냈으면 홈에 책 자리. 아이는 고른 책을 읽는다.
     if (island) {
       const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => ready(courseAssets(c).filter(a => !onDisk(a)), gate))
-      const learned = [...new Set(done.flatMap(c => c.activities.flatMap(activityWords).map(w => w.word.toLowerCase())))]
+      // 58차: 서버 learnedWordsOf 와 같이 사이트 낱말(sight-pop 정답)도 배운 낱말(activityReadWords).
+      const learned = [...new Set(done.flatMap(c => c.activities.flatMap(activityReadWords)))]
       const slot = todayBookSlot({ order: stage ? STAGE_INFO[stage].order : 'course-first', deferLastActivity: false, atLastActivity: false, courseOpen: false, bookReadAt: [], now }, 'home')
       const pick = slot === 'none' ? null : pickTodayBook(shelf, { learnedWords: learned, readBookIds: [...read], now, island: bookPickIsland(island), meetings: [...read].map(bookId => ({ bookId, at: '' })), decodePassed: false })
       const walks = pictureWalkOffer({ stageIsGa: stage === '가' || (!stage && bookPickIsland(island) === 1), slotOpen: slot !== 'none', hasReadAloud: !!pick, walks: walksShelf, readBookIds: [...read] })
@@ -193,7 +194,20 @@ function summary(result: ReturnType<typeof walk>) {
     blocked: blocked.map(d => d.blocked), noBookDays: noBook.length, noBookWhy: why,
     reviewsAvg: +(log.reduce((n, d) => n + d.reviews, 0) / Math.max(1, log.length)).toFixed(2),
     stepUps: log.filter(d => d.stepUp).map(d => `${d.day}일 ${d.stepUp}`),
+    bookDaysByIsland: bookDaysBy(log, d => d.island),
+    unitsWithoutBook: unitsWithoutBook(log),
   }
+}
+
+/** 섬(또는 유닛)마다 책 있는 날 / 날 수. */
+function bookDaysBy(log: readonly DayLog[], key: (d: DayLog) => string | number | null): Record<string, { days: number; book: number }> {
+  const out: Record<string, { days: number; book: number }> = {}
+  for (const d of log) { const k = d.island ? key(d) : null; if (k === null) continue; const o = (out[k] ??= { days: 0, book: 0 }); o.days++; if (d.book) o.book++ }
+  return out
+}
+/** 58차: 책 있는 날이 하루도 없는 유닛(섬 1~6 · 그 유닛에 머문 날 기준). */
+function unitsWithoutBook(log: readonly DayLog[]): string[] {
+  return Object.entries(bookDaysBy(log, d => d.unitId)).filter(([, o]) => o.book === 0).map(([unit]) => unit)
 }
 
 // 한 번에 약 21분(아이 셋 × 관문 셋) — 평소 test:play 에서는 돌지 않고 PLAY_WALK=1 일 때만 돈다(돌지 않은 것은 통과가 아니다).

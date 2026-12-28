@@ -1,7 +1,7 @@
 // apps/web/src/app/kids/_data/today-book-server.ts
 // 오늘의 책 고르기(서버) — 아이가 끝낸 코스의 낱말을 known 으로 TextFit 적합도를 잰다(PROGRESS R4 어댑터).
 import 'server-only'
-import { activityWords } from '@/components/kids/contracts'
+import { activityReadWords } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, withoutAnswers, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { loadDevOpenBooks } from '@/lib/play-factory/band-stock-server'
@@ -94,7 +94,8 @@ export async function loadBookReads(childId: string) {
 
 export async function learnedWordsOf(completedCourseIds: readonly string[], childId?: string): Promise<string[]> {
   const courses = await Promise.all([...new Set(completedCourseIds)].map(id => loadKidsCourse(id, undefined, childId).then(result => result.course).catch(() => null)))
-  return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityWords).map(word => word.word.toLowerCase()) : []))]
+  // 58차: 사이트 낱말(sight-pop 정답)도 배운 낱말 — 책 맞춤 셈 전용(activityReadWords).
+  return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityReadWords) : []))]
 }
 
 /**
