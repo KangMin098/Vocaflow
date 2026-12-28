@@ -1,0 +1,6 @@
+/* apps/web/src/components/kids/papercut/motion/place/place-walk.module.css — 위는 다리와 섬, 아래는 물음 */
+.root { position: absolute; inset: 0; overflow: hidden; background: #bfe3ea; }
+.skip { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; }
+.panel { position: absolute; inset: 50% 0 0; z-index: 3; display: grid; place-items: center; padding: 0 24px max(20px, env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .2s, transform .28s cubic-bezier(.2, .8, .3, 1), visibility 0s .2s; }
+.panel[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .28s cubic-bezier(.2, .8, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .panel, .panel[data-on] { transform: none; transition: none; } }

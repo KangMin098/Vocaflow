@@ -51,7 +51,7 @@ export function ExpandedActivity({ activity, play, onComplete, onFeedback }: Kid
   function visit(word: { word: string; audio: string }) { setActive(word.word); play(word.audio); setVisited(previous => previous.includes(word.word) ? previous : [...previous, word.word]) }
   const target = 'target' in activity ? activity.target : 'sequence' in activity ? activity.sequence[Math.min(response.length, activity.sequence.length - 1)] : null
   return <div className={`kids-activity-board play-expanded play-${activity.kind}`} data-kind={activity.kind} data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
-    {activity.kind === 'picture-match' && <PickStage />}
+    {activity.kind === 'picture-match' ? <PickStage /> : <PickStage kind={activity.kind} />}
     {target && <button className="kids-prompt" aria-label="문제 소리 다시 듣기" onClick={() => play(target.audio)}><span className="kids-card-art" aria-hidden="true">{activity.kind === 'picture-match' || activity.kind === 'word-find' ? <KidsFigure word={target} size={140} /> : <Ear size={68} />}</span><Volume2 size={30} /></button>}
     {'sequence' in activity && <div className={`play-sequence ${activity.kind === 'listen-order' ? 'play-cargo-sequence' : ''}`} role="list" aria-label="고른 순서">{activity.sequence.map((_, index) => {
       const picked = activity.choices.find(word => word.word === response[index])

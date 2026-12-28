@@ -17,13 +17,21 @@ const glide = (k: number) => k < 0.5 ? 16 * k ** 5 : 1 - (-2 * k + 2) ** 5 / 2
 /** 땅에 닿은 뒤의 눌림: 1 에서 시작해 잦아든다 */ const squash = (s: number) => s <= 0 ? 0 : Math.exp(-6.5 * s) * Math.cos(17 * s)
 const noise = (i: number) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v) }
 
-type Line = { t: string; sec: number }
-export type Timing = { start: number; speech: number; end: number; words: number[] }
+type Line = { t: string; sec: number; /** 녹음에서 잰 말하는 구간(초, 낭독의 처음부터). 없으면 낭독 전체 */ talk?: readonly (readonly [number, number])[] }
+export type Timing = { start: number; speech: number; end: number; words: number[]; /** 입이 움직이는 구간(영상의 초) */ talk: [number, number][] }
 const LEAD = 0.72, FIRST = 1.15, TAIL = 0.26, LAST = 1.5
-/** 낱말이 들리는 때는 글자 수로 어림한다(녹음의 낱말 시각은 없다) */
+/** 글의 토막 수가 말하는 구간의 수와 같으면 토막마다 제 구간에 놓는다. 문장 부호 → 쉼표까지 차례로 본다 */
+const cut = (t: string, n: number): string[] | null => { for (const by of [/(?<=[.!?])\s+/, /(?<=[.!?,])\s+/]) { const l = t.split(by); if (l.length === n) return l } return null }
+/** 낱말이 들리는 때. 잰 구간이 있으면 그 안에서, 없으면 낭독 전체에서 글자 수로 나눈다 */
+export function wordTimes(l: Line): number[] {
+  const share = (ws: string[], from: number, len: number, a = 0, b = 1) => { const all = ws.join('').length + ws.length * 1.5; let sum = 0; return ws.map(w => { const t = from + len * (a + b * sum / all); sum += w.length + 1.5; return t }) }
+  if (!l.talk?.length) return share(l.t.split(' '), 0, l.sec, 0.04, 0.84)
+  const parts = cut(l.t, l.talk.length); if (parts) return parts.flatMap((p, i) => share(p.split(' '), l.talk![i][0], l.talk![i][1] - l.talk![i][0]))
+  const whole = l.talk.reduce((s, [a, b]) => s + b - a, 0); return share(l.t.split(' '), 0, whole).map(v => { for (const [a, b] of l.talk!) { if (v < b - a) return a + v; v -= b - a } return l.talk!.at(-1)![1] })
+}
 export function timeline(lines: Line[]): Timing[] {
   let at = 0
-  return lines.map((l, i) => { const start = at, speech = start + (i ? LEAD : FIRST), ws = l.t.split(' '), all = ws.join('').length + ws.length * 1.5; let sum = 0; const words = ws.map(w => { const t = speech + l.sec * (0.04 + 0.84 * sum / all); sum += w.length + 1.5; return t }); at = speech + l.sec + (i === lines.length - 1 ? LAST : TAIL); return { start, speech, end: at, words } })
+  return lines.map((l, i) => { const start = at, speech = start + (i ? LEAD : FIRST); at = speech + l.sec + (i === lines.length - 1 ? LAST : TAIL); return { start, speech, end: at, words: wordTimes(l).map(t => speech + t), talk: (l.talk?.length ? l.talk : [[0, at - speech - 0.45] as const]).map(([a, b]) => [speech + a, speech + b] as [number, number]) } })
 }
 
 const canvasTexture = (w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => { const c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); draw(c.getContext('2d')!); return PIXI.Texture.from(c) }
@@ -153,7 +161,7 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
     // 숨 · 아가미 · 꼬리는 늘 살아 있다
     J('body').scale.set(1 + 0.006 * Math.sin(t * 2.4), 1 + 0.011 * Math.sin(t * 2.4 + 1)); J('tail').rotation = 0.1 * Math.sin(t * 1.9); for (const [k, n] of ['1', '2', '3'].entries()) { J(`gill-l${n}`).rotation = 0.06 * Math.sin(t * 2.6 + k * 0.7); J(`gill-r${n}`).rotation = -0.06 * Math.sin(t * 2.6 + k * 0.7 + 0.4) } J('head').rotation = 0.025 * Math.sin(t * 1.4); for (const q of ['l', 'r']) { J(`arm-upper-${q}`).scale.y = 1 }
     /** 뻗는 팔은 뻗는 만큼 늘어난다 */ const long = (q: 'l' | 'r', k: number) => { J(`arm-upper-${q}`).scale.y = lead ? 1 : k }
-    let look = [0, 0], open = t >= T.speech && t < T.end - 0.45 && Math.sin((t - T.speech) * 15) > -0.15, hop = 0; const wave = Math.sin(t * 9)
+    let look = [0, 0], saying = T.talk.some(([p, q]) => t >= p && t < q), open = saying && Math.sin((t - T.speech) * 15) > -0.15, hop = 0; const wave = Math.sin(t * 9)
     const first = p.shots[0] === i && i > 0 ? 0 : 0; void first
     if (pose === 'wave') { R.front('arm-upper-r', true); R.openHand('r', e > 0.4); R.reach('r', lerp(1214, 1600 + 50 * wave, e), lerp(1344, 700, e)); long('r', 1 + 0.3 * e); hop = 70 * hump(last / 0.5) + 40 * hump((last - 0.5) / 0.4); J('head').rotation -= 0.06 * soft }
     else if (pose === 'arm') { const k = hump(last / 0.9); R.front('arm-upper-r', true); R.reach('r', lerp(1214, 1680, e), lerp(1344, 1050 - 60 * k * Math.sin(last * 12), e)); long('r', 1 + 0.32 * e); look = [16 * soft, 6 * soft]; J('head').rotation += 0.07 * soft }
@@ -173,7 +181,8 @@ export async function buildFilm(app: PIXI.Application, id: string, lines: Line[]
       const n = Math.max(0, T.words.length - 3), tug = Math.max(...[0, 1, 2].map(k => hump((t - T.words[n + k]) / 0.42))); for (const q of ['l', 'r'] as const) { R.front(`arm-upper-${q}`, true); R.openHand(q, true); R.reach(q, lerp(q === 'l' ? 714 : 1214, q === 'l' ? 1420 : 1640, e), lerp(1345, 1190 + (q === 'l' ? 50 : -20), e)) } r = -0.05 * soft - 0.16 * tug; x -= 40 * tug; look = [16, 6]; J('head').rotation += 0.1 * soft }
     else if (pose === 'wonder') { R.front('arm-upper-l', true); R.reach('l', lerp(714, lead ? 850 : 900, e), lerp(1346, lead ? 1075 : 985, e)); J('head').rotation += 0.12 * soft + 0.02 * Math.sin(t * 3); look = [18 * soft, 12 * soft]; r = 0.02 * soft }
     if (pose !== 'sit') R.view.scale.y = R.view.scale.x * (1 - 0.05 * (hop > 0 ? 0 : 0))
-    y -= hop; R.mouth(open ? 'mouthOpen' : 'mouthSmile'); const c = (t + 1.3) % 3.1; R.eyes(c > 0.13, look[0], look[1]); if (s.mood && soft > 0.3) { R.face(s.mood); if (c <= 0.13) R.eyes(false); if (t >= T.speech && t < T.end - 0.45) R.mouth(open ? 'mouthOpen' : 'mouthSmile') }
+    if (!saying && t >= T.speech - 0.15 && t < (T.talk.at(-1)?.[1] ?? T.speech)) open = false // 문장 사이의 쉼
+    y -= hop; R.mouth(open ? 'mouthOpen' : 'mouthSmile'); const c = (t + 1.3) % 3.1; R.eyes(c > 0.13, look[0], look[1]); if (s.mood && soft > 0.3) { R.face(s.mood); if (c <= 0.13) R.eyes(false); if (t >= T.speech - 0.15 && t < (T.talk.at(-1)?.[1] ?? T.speech)) R.mouth(open ? 'mouthOpen' : 'mouthSmile') /* 웃는 얼굴이어도 문장 사이의 쉼에서는 입을 다문다 */ }
     R.view.position.set(x, y); R.view.rotation = r; const lift = clamp(hop / 260); p.dot.position.set(x, GROUND + 4); p.dot.width = 330 * (1 + 0.25 * lift) * (pose === 'sit' ? 1.25 : 1); p.dot.height = 56; p.dot.alpha = 0.5 * (1 - 0.6 * lift)
   }
 

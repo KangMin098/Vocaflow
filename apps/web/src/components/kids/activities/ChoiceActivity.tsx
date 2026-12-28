@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/activities/ChoiceActivity.tsx
 'use client'
+import { PickStage } from '../papercut/motion/pick/PickStage'
 import { useRef, useState } from 'react'
 import { Check, Ear, Volume2, X } from 'lucide-react'
 import { KidsFigure as Figure } from '../KidsFigure'
@@ -62,6 +63,7 @@ export function ChoiceActivity({ activity, play, onComplete, onFeedback, playing
       next={solved && <Next onClick={finish} icon={<Footprint size={60} />} />} />
   }
   return <div className="kids-choice-scene kids-activity-board" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
+    <PickStage kind={activity.kind} />
     <div className="kids-choice-orbit">
       <button ref={prompt} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label={activity.kind === 'listen' ? '낱말 다시 듣기' : activity.kind === 'case-match' ? `큰 글자 ${activity.letter} 소리 듣기` : `${activity.target.ko} 소리 듣기`} onClick={() => play(promptAudio)}>
         <span className="kids-card-art" aria-hidden="true">{activity.kind === 'listen' ? <Ear size={76} /> : activity.kind === 'case-match' ? <span className="kids-case-letter">{activity.letter}</span> : <Figure word={activity.target} size={150} />}</span><Volume2 size={32} aria-hidden="true" />

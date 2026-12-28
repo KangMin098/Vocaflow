@@ -1175,3 +1175,54 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 **마. 다시 걷기** — 12:30 까지 통합 가지는 `1f001fe240` 그대로라 §86·§88 이 아직 합쳐지지 않았다. 이 가지는 그 판을 이미 품고 있어 이 가지를 걸었다. 첫 만남 · 섬 1 · 섬 3 마침 · 섬 4 처음과 마침 · 섬 5 마침 · 섬 6 처음과 마침 · 항구 모두 끝까지 갔다. 시험판과 달라진 곳은 §86 의 넷(고침)과 위의 모자 · 이름 · 나가기 창뿐이다.
 
 - **상태:** 열림 — 조율: `i5-l25-u4` 와 옆모습 스무 편을 다시 그릴지 / 구현: 이 가지 합치기 / 사용자 · M7: 패드 재기, 소리 길.
+
+## 91. 조율 · 구현 · 콘텐츠 ← 자리 찾기 장면 · 활동 사이 이음 · 약한 화면 열 · 보호자 그림 둘 · 디스크 (D2 · 12-28)
+
+**가. 디스크 (급함)** — D: 가 가득 찼다(12:50 에 4.9GB → 14:00 뒤 약 20MB). 지금은 누구든 큰 파일을 쓰면 커밋이 깨질 수 있다. 내 폴더에서 다시 만들 수 있는 것의 크기(지우지 않았다):
+
+| 자리(`Vocaflow-play-world`) | MB | 다시 만드는 법 |
+|---|---|---|
+| `world-src/build` | 160 | 굽기 도구 |
+| `apps/web/.next-dev` | 125 | 개발 서버가 다시 만든다 |
+| `output/claude-team` | 68 | 옛 작업 기록. 다시 만들 수 없을 수 있어 물어볼 것 |
+| `output/play-world/story-film` | 59 | 소리 없는 옛 영상 아홉. `bake.mjs` |
+| `tmp` | 53 | 캡처 · 시험 페이지. 주인을 먼저 볼 것 |
+
+**나. 자리 찾기 장면** — `motion/place/PlaceWalk.tsx`. 구현이 물음을 안에 넣는다. 지금의 보라색 「First sound trip」 시작 · 마침 화면 자리다. ![자리 찾기](play-design-baseline/place-walk.jpg)
+- `<PlaceWalk ref start guide asking reduced onReady>{물음}</PlaceWalk>` · `ref.answered()` 맞아도 틀려도 같은 끄덕임 · `ref.cross()` 다음 섬으로 · `ref.settle()` 그 자리가 시작 섬, 그 섬의 무리가 맞이한다. 끝나면 `MeetMoment` 를 연다.
+- 점수 · 개수 · 맞고 틀림을 받는 자리가 아예 없다. 어디서 멈출지는 구현이 정한다.
+
+**다. 활동 사이 이음** — 톱니 0.8초를 무리마다 다른 종이 0.56초로(언덕 · 지도 · 천). 움직임 줄이기에서는 0.28초. 덮개 이름이 `motion-places.ts` 에서 `gears` → `turn` 으로 바뀌었다. 걷기 도구는 `[data-turn]` 을 기다린다. ![이음](play-design-baseline/turn-three-groups.jpg)
+
+**라. 약한 화면 열** (다른 모델 한 번, `ai_review`) ![앞과 뒤](play-design-baseline/stage-before-after.jpg)
+
+| 화면 | 한 일 |
+|---|---|
+| 문장 짓기 6 · 문장 빈칸 3·4 · 장면 순서 6 · 낱말 나누기 3 · 듣고 옮기기 1 · 소리 견주기 · 낱말 찾기 2 · 낱말 풍선 4 / 낱말 바꾸기 4 | 납작한 살구색을 걷고 그루터기 · 책상 · 동굴 · 책 방에 세웠다. 낱말과 그림을 크게. 같은 틀을 쓰는 나머지 활동도 함께 |
+| 첫 소리 여행 시작 화면 | 나의 `PlaceWalk` 로 바꿔 주면 끝난다(구현) |
+| 나(Me) 화면 | 둘레의 남색 띠와 알림은 구현 것이라 손대지 않았다 |
+
+- 정답 · 차례 · 단추 이름 · 낱말은 그대로다. 그림이 없는 기능어(i'm · us)는 빈 그림 대신 낱말만 크게 보인다.
+- 시작을 누른 뒤 새 화면이 뜨기까지 시작 화면이 상한까지 남던 것을 고쳤다(`PickStage` 가 시작 화면을 걷는다).
+- 내 폴더 밖에서 고친 것: `activities/{Choice,Expanded,Motto}Activity.tsx` `PickFrames.tsx`(무대 한 줄씩), `lib/play-content/motion-places.ts`, `KidsApp.tsx`(주석), `dev/play-day/page.tsx`(`resume=번호`), 그 시험 셋.
+
+**마. 보호자 그림 둘** — `motion/grow/GuardianHeroes.tsx`: `GroupsRow`(세 무리 한 줄) · `WeekHero growth say`(지금 주인공과 지은 말). 구현의 `PlayGuardianHeroNotes.tsx` 안 그 두 자리에 놓으면 된다.
+
+**바. 통합 가지 그대로 걷기** — `fae986b9bc`(내 `eddc3a6185` 가 들어 있다)의 화면 코드로 첫 만남 → 홈 셋 → 섬 3 마침 → 만남 → 섬 4 첫날 → 섬 5 마침 → 만남 → 섬 6 첫날 · 마침 → 지도 → 항구. 오류 없음. 섬 1 첫날은 이번 새 판에서 끝까지 풀었다. D3 의 새 쪽 그림은 넣지 않았다. walk-57 과 견줘 남은 것:
+1. 홈 위의 「Today's book」 흰 띠와 남색 「My bookshelf / Reading tools」 띠. 홈 안의 책과 겹친다. 빼거나 홈 안으로.
+2. 보라색 「First sound trip」 시작 · 마침 → 위 나.
+3. 「나」 화면의 남색 「My English Tree」 띠와 한국어 알림.
+- a-03 의 주인공 · 나팔 · 이름표 겹침은 합친 판에서 사라졌다(높이 545 로 눌러도 겹치지 않는다).
+
+**사. 새 소리** — 견본 목소리(cedar n5)를 두 문장에 넣어 `i6-l28-u2` 를 구웠다. 문장 사이의 쉼에서 웃는 입이 벌어져 있던 것을 찾아 고쳤다. `revoice.mjs --map` 이 콘텐츠 표에서 글이 같은 토막을 찾아 받는다.
+
+| 편 | 표에 문장이 |
+|---|---|
+| `i5-l22-u3` `i5-l24-u3` `i6-l28-u2` | 다 있다. 바로 구울 수 있다 |
+| `i4-l16-u1` | 없음: I see a cat. / bird. / box. |
+| `i4-l18-u2` | 없음: Here is a box. / I see an apple. / I see a cat. |
+| `i6-l29-u2` | 없음: Here is a river. / my hand. / a fish. |
+| 섬 1~3 의 편 | 「지금 앱 바꾸기」 묶음을 기다린다 |
+
+- **막힘:** 내 작업 자리에서는 개발 Storage 주소가 막혀(403) 소리를 받지 못한다. 받은 wav 를 폴더로 주거나 자리가 나면 굽는다. 편마다 35MB 안팎이라 D: 를 비운 뒤에.
+- **상태:** 열림 — 구현: 나 · 마 · 바 1~3 / 콘텐츠: 사의 없는 문장 / 조율: 가.
