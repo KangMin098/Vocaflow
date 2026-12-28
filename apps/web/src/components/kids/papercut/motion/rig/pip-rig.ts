@@ -9,9 +9,9 @@ import { artSheet, CAST, faceFor, groupOf, type Face, type Who } from '../grow/c
 import { Spring } from '../core'
 import { isCut } from '../cuts'
 import { leadNow } from '../grow/growth'
-import { boardTo, onPart, PARTS_DRAWN, seatOf, stageScale, STAGES, type GrownStage, type Stage } from '../grow/stages'
+import { boardTo, frameData, onPart, PARTS_DRAWN, seatOf, stageScale, type Body, type Stage } from '../grow/stages'
 import { buildJoints, type RigData } from './joints'
-import { layeredOf } from './layered-art'
+import { frameOf, layeredOf } from './layered-art'
 import { meshBody, type MeshBody } from './mesh-body'
 
 export type { RigData } from './joints'
@@ -91,7 +91,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   for (const side of ['l', 'r'] as const) { const hand = joints[`hand-${side}`]; if (hand) hands[side] = hand }
   const mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
   // ── 누구인가: 관절과 이름은 그대로 두고 그림과 관절 자리만 갈아 끼운다 ──
-  let skin: MeshBody | null = null, now: Who = 'pip', group: Stage = 1, gone = false, sized = 1, hatted = false, asked = 0
+  let skin: MeshBody | null = null, now: Who = 'pip', group: Stage = 1, body: Body = 1, gone = false, sized = 1, hatted = false, asked = 0
   const still = isCut('sway') // 머리 · 옷이 몸과 한 덩어리로 움직인다
   const first = Object.fromEntries(Object.entries(rest).map(([n, r]) => [n, { ...r }])), isJoint = new Set<Container>(Object.values(joints)), isPalm = new Set<Container>(Object.values(palms)), isMouth = new Set<Container>(Object.values(mouths))
   const old = Object.fromEntries(Object.keys(data.parts).map(n => [n, joints[n].children.find(c => !isJoint.has(c) && !isPalm.has(c) && !isMouth.has(c))!])), palmWas = (['l', 'r'] as const).map(k => ({ x: palms[k].x, y: palms[k].y, t: palms[k].texture }))
@@ -100,7 +100,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   view.once('destroyed', () => { gone = true })
   for (const c of [...Object.values(old), ...isPalm, ...isMouth]) c.label = 'own'
   /** 장면이 관절에 직접 단 것(입는 것 · 악기 · 막대)을 그 몸의 자리로 옮긴다. 한 번만 */
-  const carry = () => { if (group === 1) return; for (const n of PARTS_DRAWN) for (const c of joints[n].children) { if (moved.has(c) || c.label?.startsWith('gear-') || c.label === 'own' || isJoint.has(c)) continue; const j = data.parts[n].joint, at = onPart(group, n, c.x + j[0], c.y + j[1]); moved.set(c, { x: c.x, y: c.y }); c.position.set(at[0], at[1]) } }
+  const carry = () => { if (!frameData(body)) return; for (const n of PARTS_DRAWN) for (const c of joints[n].children) { if (moved.has(c) || c.label?.startsWith('gear-') || c.label === 'own' || isJoint.has(c)) continue; const j = data.parts[n].joint, at = onPart(body, n, c.x + j[0], c.y + j[1]); moved.set(c, { x: c.x, y: c.y }); c.position.set(at[0], at[1]) } }
   const hats = () => { const k = extra.get('crest'); if (now === 'pip' && !skin) old.beanie.visible = !hatted; skin?.wear(hatted, caped()); if (k) k.pin.visible = !hatted; for (const n of ['lock-l', 'lock-r']) { const e = extra.get(n); if (e) e.pin.zIndex = hatted ? 1.8 : 6 } }
   const caped = () => rig.worn?.list().includes('cape') || !!rig.craft?.things().some(t => t.at === 'on-back')
   /** 제 망토가 있는 주인공은 받은 망토를 두르거나 등에 무엇을 멜 때 제 것을 벗는다 */
@@ -109,14 +109,14 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     clearDrag(); for (const { pin } of extra.values()) if (!pin.destroyed) pin.destroy({ children: true }); extra.clear(); for (const s of fresh.splice(0)) if (!s.destroyed) s.destroy()
     for (const [c, p] of moved) if (!c.destroyed) c.position.set(p.x, p.y); moved.clear(); skin?.destroy(); skin = null; now = to; group = groupOf(to)
     for (const [n, r] of Object.entries(first)) rest[n] = { ...r }
-    const art = layeredOf(to), pip = to === 'pip' && !art, C = to === 'pip' || art ? null : CAST[to], S = group === 1 ? null : STAGES[group as GrownStage]
+    const art = layeredOf(to), pip = to === 'pip' && !art, C = to === 'pip' || art ? null : CAST[to], S = frameData(body = art ? frameOf(art, group) : group)
     for (const o of Object.values(old)) o.visible = pip
-    made.root.scale.set((S ? stageScale(group as GrownStage) : 1) * sized)
+    made.root.scale.set(stageScale(body) * sized)
     /** 그 조각의 관절이 그 판의 어디인가. 머리에 붙은 것은 단계 1 의 판 그대로(머리 관절이 통째로 줄어든다) */
     const joint = (n: string): readonly number[] => S?.joint[n] ?? data.parts[n].joint
     if (S) { for (const n of [...PARTS_DRAWN, 'head', 'tail']) { const d = data.parts[n], up = d.parent ? S.joint[d.parent] : [PIP_AT.middle, 1800], me = S.joint[n]; rest[n] = { ...rest[n], x: me[0] - up[0], y: me[1] - up[1], z: /lower/.test(n) ? -1 : rest[n].z } } rest.head.s = S.head }
     // 층 그림을 받은 주인공: 조각은 모두 감추고 같은 관절에 그물 살을 입힌다
-    if (art && sheet) { for (const n of ['l', 'r']) { rest[`leg-upper-${n}`].z = -4; rest[`arm-lower-${n}`].z = rest[`leg-lower-${n}`].z = 0.5 } rest.head.z = 9; skin = meshBody(PIXI, art, sheet, { root: made.root, view, joint: n => joints[n], base: n => data.parts[n].joint, stage: group, still }) }
+    if (art && sheet) { for (const n of ['l', 'r']) { rest[`leg-upper-${n}`].z = -4; rest[`arm-lower-${n}`].z = rest[`leg-lower-${n}`].z = 0.5 } rest.head.z = 9; skin = meshBody(PIXI, art, sheet, { root: made.root, view, joint: n => joints[n], base: n => data.parts[n].joint, body, still }) }
     if (C && sheet) {
       const cut = (n: string) => { const f = C.frames[n]; return new PIXI.Texture({ source: sheet.source, frame: new PIXI.Rectangle(f.x, f.y, f.w, f.h) }) }
       const paint = (n: string, at: readonly number[]) => { const f = C.frames[n], s = new PIXI.Sprite(cut(n)); s.anchor.set(0.5); s.scale.set(1 / data.scale); s.position.set(f.cx - at[0], f.cy - at[1]); s.label = 'own'; return s }
@@ -174,12 +174,12 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     for (const e of extra.values()) { if (!e.hang) continue; const inHead = e.parent === 'head' || e.parent === 'beanie', push = Math.max(-6, Math.min(6, (dx * 0.0085 - dy * 0.003) / unit + (inHead ? dh : db) * 24)); e.spring.target = 0; e.spring.velocity += push * e.hang * 0.6; e.spring.step(1 / 60); e.pin.rotation = Math.max(-0.6, Math.min(0.6, e.spring.value)) - (inHead ? hd : b) * 0.5 * Math.min(1, e.hang) }
   }
   const hat = (on: boolean) => { hatted = on; hats() }
-  const worn = wearGear(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, data }, dressed ? undefined : [])
+  const worn = wearGear(PIXI, { view, joint: n => joints[n], stage: () => group, body: () => body, who: () => now, hat, data }, dressed ? undefined : [])
   const rig: PipRig = {
-    view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, who: () => now, hat, worn, skin: () => skin, data }, k => { sized = k; made.root.scale.set((group === 1 ? 1 : stageScale(group)) * k) }, dressed), stage: () => group, who: () => now, become,
-    spot(x, y) { const k = view.scale.y; if (group === 1) return { x: (x - PIP_AT.middle) * k, y: (y - 1760) * k }; const b = rig.board(x, y); return { x: b.x * k, y: b.y * k } },
-    board(x, y) { const [bx, by] = boardTo(group, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
-    seat: () => seatOf(group) * sized, skin: () => skin,
+    view, joint: n => joints[n], worn, craft: wearCraft(PIXI, { view, joint: n => joints[n], stage: () => group, body: () => body, who: () => now, hat, worn, skin: () => skin, data }, k => { sized = k; made.root.scale.set(stageScale(body) * k) }, dressed), stage: () => group, who: () => now, become,
+    spot(x, y) { const k = view.scale.y; if (!frameData(body)) return { x: (x - PIP_AT.middle) * k, y: (y - 1760) * k }; const b = rig.board(x, y); return { x: b.x * k, y: b.y * k } },
+    board(x, y) { const [bx, by] = boardTo(body, x, y), k = made.root.scale.x; return { x: (bx - PIP_AT.middle) * k, y: (by - 1800) * k } },
+    seat: () => seatOf(body) * sized, skin: () => skin,
     reset() { lag(); rig.worn.sway(); rig.craft.sway(); carry(); made.reset(); Object.assign(mood, { open: true, dx: 0, dy: 0, size: 1, mouth: 'mouthSmile', flip: false, lift: null, tilt: 0, eyes: null, turn: 0, look: null, skew: 0 }); show(); if (extra.size || skin) cloaks(); rig.openHand('l', false); rig.openHand('r', false); rig.tuck(1) },
     // 커질 때는 두 눈 사이를 축으로
     eyes(open, dx = 0, dy = 0, size = 1) { mood.open = open; mood.dx = dx; mood.dy = dy; mood.size = size; mood.eyes = null; mood.look = null; show() },
@@ -193,8 +193,8 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     },
     turn(v) { mood.turn = v; for (const k of ['l', 'r'] as const) for (const i of [1, 2, 3]) joints[`gill-${k}${i}`].x = rest[`gill-${k}${i}`].x - 22 * v; joints.beanie.x = rest.beanie.x + 8 * v; show() },
     reach(side, x, y, bend = side === 'l' ? -1 : 1) {
-      const S = group === 1 ? null : STAGES[group], s = S ? S.joint[`arm-upper-${side}`] : data.parts[`arm-upper-${side}`].joint, e = S ? S.joint[`arm-lower-${side}`] : data.parts[`arm-lower-${side}`].joint, q = S ? S.hand[side] : PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
-      const go = (b: number) => reachAngles(v(s), v(e), v(q), v(boardTo(group, x, y)), b as 1 | -1)
+      const S = frameData(body), s = S ? S.joint[`arm-upper-${side}`] : data.parts[`arm-upper-${side}`].joint, e = S ? S.joint[`arm-lower-${side}`] : data.parts[`arm-lower-${side}`].joint, q = S ? S.hand[side] : PIP_AT.hand[side], v = (a: readonly number[]) => ({ x: a[0], y: a[1] })
+      const go = (b: number) => reachAngles(v(s), v(e), v(q), v(boardTo(body, x, y)), b as 1 | -1)
       // 팔이 긴 무리는 팔꿈치를 늘 바깥으로 꺾는다. 안으로 꺾으면 두 팔이 가슴 앞에서 엇갈려 얼굴과 물건을 가린다
       const out = (r: { upper: number }) => { const c = Math.cos(r.upper), n = Math.sin(r.upper), dx = e[0] - s[0], dy = e[1] - s[1]; return Math.abs(s[0] + dx * c - dy * n - PIP_AT.middle) }
       const low = (r: { upper: number }) => (e[0] - s[0]) * Math.sin(r.upper) + (e[1] - s[1]) * Math.cos(r.upper)
@@ -216,7 +216,7 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     bare(on) { if (skin) { skin.wear(on || hatted, caped()); return } if (now === 'pip') joints.beanie.visible = !on; else { const k = extra.get('crest'); if (k) k.pin.visible = !on && !hatted } },
     tuck(v) { skin?.tuck(v); for (const n of ['cloak', 'wing-low-l', 'wing-low-r', 'coat-l', 'coat-r']) { const e = extra.get(n); if (e) e.pin.scale.y = v } },
     front(n, on) { joints[n].zIndex = on ? 50 : rest[n].z },
-    at(to, n, x, y) { const p = onPart(group, n, x, y); return to.toLocal({ x: p[0], y: p[1] }, joints[n]) },
+    at(to, n, x, y) { const p = onPart(body, n, x, y); return to.toLocal({ x: p[0], y: p[1] }, joints[n]) },
   }
   const url0 = artSheet(who)
   if (url0) { const have = PIXI.Assets.get<Texture>(url0); if (have) dress(who, have); else { made.root.visible = false; void become(who).catch(() => undefined).then(() => { if (!gone && !view.destroyed) made.root.visible = true }) } }

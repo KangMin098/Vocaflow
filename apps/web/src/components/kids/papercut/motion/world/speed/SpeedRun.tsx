@@ -3,6 +3,8 @@
 'use client'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MeetMoment } from '../../cast/MeetMoment'
+import { GrowMoment } from '../../cast/OneMoment'
+import { selfAt } from '../../grow/cast'
 import { BodyWordScene } from '../../body/BodyMoment'
 import { growthNow, setGrowth } from '../../grow/growth'
 import { OpenHarbor } from '../../harbor/OpenHarbor'
@@ -51,8 +53,8 @@ export const SCENES: readonly Scene[] = [
   { name: '활동 사이 · 섬 6', done: 5, view: g => <TurnView {...g} /> },
   { name: '자리 찾기', done: 0, view: g => <WalkView {...g} /> },
   { name: '첫 만남', done: 0, view: meet(1, []) },
-  { name: '둘째 무리 만나기', done: 3, view: meet(2, ['pip']) },
-  { name: '셋째 무리 만나기', done: 5, view: meet(3, ['pip', 'bix']) },
+  { name: '주인공이 자란다 · 섬 3', done: 3, view: g => <GrowMoment from="pip" to={selfAt('pip', 2)} {...g} /> },
+  { name: '주인공이 자란다 · 섬 5', done: 5, view: g => <GrowMoment from={selfAt('pip', 2)} to={selfAt('pip', 3)} {...g} /> },
   { name: '항구 · 낮', done: 6, view: ({ onReady }) => <OpenHarbor themes={DOCK} onBook={() => {}} onReady={onReady} /> },
   { name: '항구 · 밤', done: 6, air: { time: 'night' }, view: ({ onReady }) => <OpenHarbor themes={DOCK} onBook={() => {}} onReady={onReady} /> },
 ]

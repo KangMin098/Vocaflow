@@ -25,6 +25,8 @@ export const BODY_SHEET = '/kids/papercut/body/body-atlas.webp'
 /** 몸짓의 결: 같은 동사도 넷이 다르게 한다. 뜻은 같다 */
 export type Temper = 'curious' | 'brave' | 'calm' | 'playful'
 export const TEMPER: Readonly<Record<Who, Temper>> = { pip: 'curious', tug: 'brave', fen: 'calm', zig: 'playful', bix: 'curious', rok: 'brave', kol: 'calm', jot: 'playful', ren: 'calm', lum: 'curious', vox: 'brave', wim: 'playful' }
+/** 주인공은 자란다: 같은 결의 아이가 세 무리에 하나씩 있고, 그 셋이 한 아이의 세 모습이다(2.5 → 3.5 → 5등신). 고르는 것은 처음 한 번이다 */
+export const selfAt = (w: Who, g: Group): Who => WHOS.find(x => groupOf(x) === g && TEMPER[x] === TEMPER[w]) ?? firstOf(g)
 /** 무리마다 쓸 수 있는 표정. 없는 표정은 가장 가까운 앞의 것으로 */
 export const FACES = ['smile', 'happy', 'sleepy', 'oh', 'surprised', 'laugh', 'sad', 'think', 'proud', 'brave', 'calm', 'whisper'] as const
 export type Face = (typeof FACES)[number]

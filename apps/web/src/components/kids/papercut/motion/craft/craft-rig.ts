@@ -4,7 +4,7 @@
 import type { Container, Sprite, Texture } from 'pixi.js'
 import { Spring } from '../core'
 import type { SceneContext } from '../PixiStage'
-import { onPart, STAGES, type Stage } from '../grow/stages'
+import { frameData, onPart, type Body, type Stage } from '../grow/stages'
 import { BODY_SHEET, CAST, castSheet, type Who } from '../grow/cast'
 import type { Worn } from '../grow/gear'
 import type { MeshBody } from '../rig/mesh-body'
@@ -28,7 +28,7 @@ export const SEATS: Readonly<Record<Spot, Seat>> = {
 /** 모자는 쓰고(모자 자리를 다 덮고), 왕관은 얹고, 메는 것은 등에서 양쪽으로 보인다(어깨가 좁고 긴 몸은 한쪽으로 비켜) */
 const seatFor = (t: Thing, grown: boolean): Seat => { const s = SEATS[t.at], k = nounKind(t.word); return t.at === 'on-head' && t.word === 'crown' ? { ...s, y: 330, size: 620, hang: 0.2 } : t.at === 'on-head' && k === 'hat' ? { ...s, y: 604, size: 1040, hang: 0.1 } : t.at === 'on-back' && k === 'pack' ? grown ? { ...s, x: 1130, y: 1130, size: 820, r: 0.16 } : { ...s, x: 963, y: 1150, size: 700, r: 0 } : s }
 
-type Rig = { view: Container; joint: (n: string) => Container; stage: () => Stage; who: () => Who; hat: (on: boolean) => void; worn: Worn; /** 그물 살을 입은 주인공이면 그 살 */ skin?: () => MeshBody | null; data: { scale: number; parts: Record<string, { joint: number[]; center: number[]; off: number[] }> } }
+type Rig = { view: Container; joint: (n: string) => Container; stage: () => Stage; body: () => Body; who: () => Who; hat: (on: boolean) => void; worn: Worn; /** 그물 살을 입은 주인공이면 그 살 */ skin?: () => MeshBody | null; data: { scale: number; parts: Record<string, { joint: number[]; center: number[]; off: number[] }> } }
 export type Crafted = {
   /** 프레임마다 한 번: 매달린 것이 몸보다 늦게 따라오고, 든 것은 똑바로 선다 */ sway: () => void
   /** 다시 입힌다(단계가 바뀐 뒤) */ refit: () => void
@@ -40,7 +40,7 @@ export function wearCraft(PIXI: SceneContext['PIXI'], rig: Rig, resize: (k: numb
   let nodes: { pin: Container; spring: Spring; seat: Seat; r: number }[] = [], overlays: Sprite[] = [], made: Texture[] = [], turn = 0, gone = false, wide = false, list: readonly Thing[] = []; const was = { x: 0, y: 0, first: true }
   const clear = () => { for (const n of nodes) if (!n.pin.destroyed) n.pin.destroy({ children: true }); for (const o of overlays) if (!o.destroyed) o.destroy(); for (const t of made) t.destroy(true); nodes = []; overlays = []; made = [] }
   const dress = async () => {
-    const my = ++turn, { look, pictureOf } = craftNow(), st = rig.stage()
+    const my = ++turn, { look, pictureOf } = craftNow(), st = rig.body(), grown = frameData(st)
     const cuts = await Promise.all(look.things.map(async t => { const p = pictureOf(t.word); return p ? { t, cut: await cutPicture(p, t.color) } : null })); if (look.color && rig.who() === 'pip') await PIXI.Assets.load(BODY_SHEET).catch(() => null)
     if (gone || rig.view.destroyed || my !== turn) return
     clear(); list = cuts.flatMap(c => (c?.cut ? [c.t] : []))
@@ -53,13 +53,13 @@ export function wearCraft(PIXI: SceneContext['PIXI'], rig: Rig, resize: (k: numb
         const c = clothOf(`${who}/${n}`, img, f, top); if (!c) return
         const tex = new PIXI.Texture({ source: new PIXI.CanvasSource({ resource: c.canvas }) }), s = new PIXI.Sprite(tex), p = at(f); s.anchor.set(0.5); s.scale.set(u); s.position.set(p[0], p[1]); s.tint = COLORS[look.color!]; s.label = 'gear-cloth'; s.zIndex = z; hold.addChild(s); overlays.push(s); made.push(tex)
       }
-      for (const n of C ? SEWN : ['body']) { const d = rig.data.parts[n], j = st > 1 ? STAGES[st as 2 | 3].joint[n] : d.joint; lay(n, C?.top ?? PIP_TOP, rig.joint(n), f => (C ? [C.frames[n].cx - j[0], C.frames[n].cy - j[1]] : (void f, [d.center[0] + d.off[0] - j[0], d.center[1] + d.off[1] - j[1]])), 0.05) }
+      for (const n of C ? SEWN : ['body']) { const d = rig.data.parts[n], j = grown ? grown.joint[n] : d.joint; lay(n, C?.top ?? PIP_TOP, rig.joint(n), f => (C ? [C.frames[n].cx - j[0], C.frames[n].cy - j[1]] : (void f, [d.center[0] + d.off[0] - j[0], d.center[1] + d.off[1] - j[1]])), 0.05) }
       const hold = C ? null : rig.joint('beanie').children.find(c => c.label === 'own') as Container | undefined, o = rig.data.parts.beanie.off; if (hold) lay('beanie', PIP_BAND, hold, () => o, 1) // 핍만: 털모자의 흰 줄도 같은 색으로
     }
     let hat = false, back = false
     for (const c of cuts) {
       if (!c?.cut) continue
-      const { t, cut } = c, seat = seatFor(t, st > 1), tex = new PIXI.Texture({ source: new PIXI.CanvasSource({ resource: cut.canvas }) }), s = new PIXI.Sprite(tex), u = (seat.size * (t.size ? SIZES[t.size][1] : 1)) / Math.max(cut.w, cut.h), at = onPart(st, seat.on, seat.x, seat.y), pin = new PIXI.Container()
+      const { t, cut } = c, seat = seatFor(t, !!grown), tex = new PIXI.Texture({ source: new PIXI.CanvasSource({ resource: cut.canvas }) }), s = new PIXI.Sprite(tex), u = (seat.size * (t.size ? SIZES[t.size][1] : 1)) / Math.max(cut.w, cut.h), at = onPart(st, seat.on, seat.x, seat.y), pin = new PIXI.Container()
       s.anchor.set(0.5, (CUT_PAD + cut.h * seat.ay) / (cut.h + 2 * CUT_PAD)); s.scale.set(u); pin.position.set(at[0], at[1]); pin.zIndex = seat.z; pin.label = 'gear-craft'; pin.addChild(s); rig.joint(seat.on).addChild(pin); made.push(tex)
       nodes.push({ pin, spring: new Spring(0, { stiffness: 110, damping: 7 }), seat, r: seat.r ?? 0 }); if (t.at === 'on-head' && nounKind(t.word) === 'hat' && t.word !== 'crown') hat = true; if (t.at === 'on-back') back = true
     }

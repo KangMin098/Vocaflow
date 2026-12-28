@@ -5,8 +5,8 @@
 import type { Container, Mesh, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import { clothOf } from '../craft/cloth'
-import { STAGES, type Stage } from '../grow/stages'
-import { along, breathe, Curve, lookEye, Strand, turnFace } from './bend'
+import { frameData, type Body } from '../grow/stages'
+import { along, breathe, Curve, wrap, lookEye, Strand, turnFace } from './bend'
 import { FACE_DEPTH, layerFor, type LayeredArt } from './layered-art'
 
 type P2 = readonly [number, number]
@@ -25,7 +25,7 @@ export type MeshBody = {
   /** 그물의 점 수(측정) */ points: number
   destroy: () => void
 }
-type Rig = { root: Container; view: Container; joint: (n: string) => Container; /** 단계 1 의 판에서 그 관절의 자리 */ base: (n: string) => readonly number[]; stage: Stage; still: boolean }
+type Rig = { root: Container; view: Container; joint: (n: string) => Container; /** 단계 1 의 판에서 그 관절의 자리 */ base: (n: string) => readonly number[]; body: Body; still: boolean }
 /** a b c d x y — 관절의 놓임. 기울임(skew)까지 */
 type M = [number, number, number, number, number, number]
 const local = (c: Container): M => { const r = c.rotation, k = c.skew, s = c.scale, p = c.position; return [Math.cos(r + k.y) * s.x, Math.sin(r + k.y) * s.x, -Math.sin(r - k.x) * s.y, Math.cos(r - k.x) * s.y, p.x, p.y] }
@@ -36,7 +36,7 @@ const HAND1 = { l: [714, 1346], r: [1214, 1344] } as const, EYES1 = [966, 735] a
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
 
 export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Texture, rig: Rig): MeshBody {
-  const pin = (n: string): P2 => art.pins[n], S = rig.stage === 1 ? null : STAGES[rig.stage], spotOf = (n: string): readonly number[] => S?.joint[n] ?? rig.base(n)
+  const pin = (n: string): P2 => art.pins[n], S = frameData(rig.body), spotOf = (n: string): readonly number[] => S?.joint[n] ?? rig.base(n)
   let points = 0, awake = false, first = true, clock = 0, openFor = 0, shut = 0, bow = 0, bowV = 0, wasB = 0, hatted = false, caped = false, tucked = 1, chew = 1, dirty = true
   const now: SkinMood = { open: true, happy: false, half: false, dx: 0, dy: 0, size: 1, mouth: 'smile', lift: 0, tilt: 0, skew: 0, turn: 0 }, eye = { x: 0, y: 0 }, was = { x: 0, y: 0, on: false }, shapes: Record<Side, string> = { l: 'hand-l', r: 'hand-r' }
   let mouthWas = '', seen = ''
@@ -86,7 +86,7 @@ export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Tex
   const yaw = () => 0.42 * now.turn, pitch = () => clamp(eye.y / 60, -0.24, 0.24), er = Math.hypot(pin('eye-edge')[0] - pin('eye-r')[0], pin('eye-edge')[1] - pin('eye-r')[1]) * kh, eyeAt = SIDES.map(s => headAt(...pin(`eye-${s}`)))
   // 머리 그림에 무늬(주둥이 · 볼)가 함께 그려져 있어도 눈 · 코 · 입과 같이 돈다. 테두리와 털끝은 그대로다
   const skull = sew('head', J('head'), 0); if (skull) { const at = new Float32Array(skull.rest.length), hw = new Float32Array(skull.rest.length / 2); each(skull, (x, y, k) => { const p = headAt(x, y); at[k] = p[0]; at[k + 1] = p[1]; hw[k / 2] = half(y) }); skull.go = () => { const w = yaw(), q = pitch(); for (let k = 0; k < at.length; k += 2) { const p = turnFace(at[k] - cx, at[k + 1] - cy, hw[k / 2], tall, 0, w, q); skull.pos[k] = p[0] + cx + w * broad * 0.05; skull.pos[k + 1] = p[1] + cy + q * broad * 0.05 } } }
-  const Z: Record<string, number> = { mask: 0.1, 'mouth-smile': 1.4, 'mouth-open': 1.4, 'mouth-small': 1.4, 'mouth-sad': 1.4, nose: 1.6, 'eyes-open': 1.5, 'eyes-closed': 1.5, 'eyes-happy': 1.5, 'brow-l': 1.7, 'brow-r': 1.7, brim: 5 }
+  const Z: Record<string, number> = { mask: 0.1, bangs: 1.65, 'mouth-smile': 1.4, 'mouth-open': 1.4, 'mouth-small': 1.4, 'mouth-sad': 1.4, nose: 1.6, 'eyes-open': 1.5, 'eyes-closed': 1.5, 'eyes-happy': 1.5, 'brow-l': 1.7, 'brow-r': 1.7, brim: 5 }
   for (const [name, flat] of Object.entries(FACE_DEPTH)) {
     const up = art.depth?.[name] ?? flat
     const s = sew(name, J('head'), Z[name] ?? 1.5); if (!s) continue
@@ -108,19 +108,19 @@ export function meshBody(PIXI: SceneContext['PIXI'], art: LayeredArt, sheet: Tex
 
   // ── 가닥: 뿌리를 늦게 따라온다. 셈은 판(root)에서 하고 제 관절의 자리로 되돌린다 ──
   const strands = Object.entries(art.strands).flatMap(([name, d]) => {
-    const host = J(d.on), s = sew(name, host, d.z), at = d.on === 'head' ? headAt : bodyAt, k = d.on === 'head' ? kh : kx; if (!s) return []
+    const s = sew(name, J(d.behind ? 'body' : d.on), d.z), at = d.on === 'head' ? headAt : bodyAt, k = d.on === 'head' ? kh : kx; if (!s) return []
     const a = at(...pin(`${name}-root`)), b = at(...pin(`${name}-tip`)), r: XYA = { x: a[0], y: a[1], a: Math.atan2(b[1] - a[1], b[0] - a[0]) }, len = Math.hypot(b[0] - a[0], b[1] - a[1]), line = [pin(`${name}-root`), pin(`${name}-tip`)], sn = new Float32Array(s.rest.length)
     each(s, (x, y, i) => { const q = along(line, x, y); sn[i] = q.s; sn[i + 1] = q.n * k })
-    return [{ s, d, r, sn, sim: new Strand(len, d.soft) }]
+    return [{ s, d, r, sn, sim: new Strand(len, d.soft, d.joints ?? 3) }]
   })
   type XYA = { x: number; y: number; a: number }
   const flutter = (go: boolean) => {
     const mb = local(J('body')), mh = times(mb, local(J('head'))), mv = local(rig.view), mr = local(rig.root), out = back(times([mv[0], mv[1], mv[2], mv[3], 0, 0], [mr[0], mr[1], mr[2], mr[3], 0, 0])), mx = was.on ? clamp(rig.view.x - was.x, -60, 60) : 0, my = was.on ? clamp(rig.view.y - was.y, -60, 60) : 0, moved = put(out, mx, my)
     if (go) { was.x = rig.view.x; was.y = rig.view.y; was.on = true }
     for (const t of strands) {
-      const m = t.d.on === 'head' ? mh : mb, k = Math.hypot(m[0], m[1]), inHead = t.d.on === 'head', w = inHead ? yaw() : 0, x = inHead ? cx + (t.r.x - cx) * (1 - 0.16 * Math.abs(now.turn)) + (t.d.z < 0 ? -1 : 0.4) * Math.sin(w) * broad * 0.26 : t.r.x + bow * 0.3, root = put(m, x, t.r.y), extra = t.d.with ? J(t.d.with).rotation : 0, a = t.r.a + extra, dir = Math.atan2(m[1] * Math.cos(a) + m[3] * Math.sin(a), m[0] * Math.cos(a) + m[2] * Math.sin(a)), long = t.d.cape || t.d.soft > 0.8 ? k * tucked : k
+      const m = t.d.on === 'head' ? mh : mb, k = Math.hypot(m[0], m[1]), inHead = t.d.on === 'head', w = inHead ? yaw() : 0, x = inHead ? cx + (t.r.x - cx) * (1 - 0.16 * Math.abs(now.turn)) + (t.d.z < 0 ? -1 : 0.4) * Math.sin(w) * broad * 0.26 : t.r.x + bow * 0.3, root = put(m, x, t.r.y), extra = t.d.with ? J(t.d.with).rotation : 0, a = t.r.a + extra, held = Math.atan2(m[1] * Math.cos(a) + m[3] * Math.sin(a), m[0] * Math.cos(a) + m[2] * Math.sin(a)), dir = t.d.hang ? held + wrap(t.r.a - Math.atan2(mv[1], mv[0]) - held) * t.d.hang : held, long = t.d.cape || t.d.soft > 0.8 ? k * tucked : k
       if (first || rig.still) t.sim.settle(root.x, root.y, dir, long); else if (go) { t.sim.carry(moved.x, moved.y); t.sim.step(root.x, root.y, dir + (rig.still ? 0 : 0.03 * Math.sin(clock * 1.7 + t.r.x)), DT, long) }
-      t.sim.ready(); const inv = back(m), p = t.s.pos; for (let i = 0; i < t.sn.length; i += 2) { t.sim.at(t.sn[i], t.sn[i + 1] * k, p, i); const X = p[i], Y = p[i + 1]; p[i] = inv[0] * X + inv[2] * Y + inv[4]; p[i + 1] = inv[1] * X + inv[3] * Y + inv[5] }
+      t.sim.ready(); const inv = back(t.d.behind ? mb : m), p = t.s.pos; for (let i = 0; i < t.sn.length; i += 2) { t.sim.at(t.sn[i], t.sn[i + 1] * k, p, i); const X = p[i], Y = p[i + 1]; p[i] = inv[0] * X + inv[2] * Y + inv[4]; p[i + 1] = inv[1] * X + inv[3] * Y + inv[5] }
       t.s.mesh.visible = !(t.d.hat && hatted) && !(t.d.cape && caped); if (t.s.mesh.visible) send(t.s)
     }
   }
