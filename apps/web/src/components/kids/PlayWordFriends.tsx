@@ -5,8 +5,13 @@
 // 그림 · 움직임은 임시다(섬 1 친구 원화 · 등대 불빛 그림을 돌려 쓴다). D2 · Codex 가 data-slot 자리에 새 그림 · 움직임을 넣는다.
 // 아이 화면에는 한국어가 없다(단추 이름 · 읽어 주는 이름은 영어). 점수 · 횟수 · 읽은 양을 보이지 않는다.
 'use client'
+import dynamic from 'next/dynamic'
 import { useEffect, useState, type ReactNode } from 'react'
 import { deviceMemory } from '@/lib/play-device/hero-picks'
+import { reducedMotion } from './papercut/PapercutRoot'
+import type { Who } from './papercut/motion/grow/cast'
+import { leadNow } from './papercut/motion/grow/growth'
+import type { BuddyArt } from './papercut/motion/rig/buddy-rig'
 import { friendToMeet, markFriendSeen, seenFriends, type FriendView, type WordFriendsView } from '@/lib/play-world/friends/friends'
 
 /** 임시 등대지기 그림(사람 얼굴 · 글자 없음) — D2 의 keeper 그림이 오면 이 한 줄만 바꾼다 */
@@ -22,10 +27,20 @@ export function useFriendMeet(childId: string | null, view: WordFriendsView | un
   return { meet, onEnd: () => { if (childId && view) for (const f of view.friends) markFriendSeen(deviceMemory(), childId, f.level); setMeet(null) } }
 }
 
-export function FriendMeet({ friend, onEnd }: { friend: FriendView; onEnd: () => void }) {
-  return <div role="dialog" aria-modal="true" aria-label={`New friend ${friend.name}`} data-friend-meet={friend.level} data-slot="friend-meet" style={cover}>
-    <img src={friend.image} alt={friend.name} data-look={friend.look} width={280} height={280} style={{ width: 'min(70vw, 280px)', height: 'auto' }} />
-    <button type="button" className="kids-button" style={button} onClick={onEnd}>Hello!</button>
+/** 62차: D2 의 「친구를 만나는 장면」(motion/cast/OneMoment FriendMoment). 풀숲에서 친구가 스스로 나와 인사한다 */
+const FriendMoment = dynamic(() => import('./papercut/motion/cast/OneMoment').then(m => m.FriendMoment), { ssr: false })
+
+/** 임시 친구 틀 — 명단의 정사각 그림(256px · 투명 바탕) 한 장을 통째로 세운다. D2 · Codex 의 친구 그림과 점(buddy-dots)이 오면 그것으로 바꾼다 */
+export function placeholderBuddy(image: string, size = 256): BuddyArt {
+  const n = 8
+  return { sheet: image, size: [size, size], pins: { sole: [size / 2, size * 0.97], crown: [size / 2, size * 0.04] }, grid: [n, n], cells: '1'.repeat(n * n) }
+}
+
+/** 새 말벗을 만나는 장면(레벨을 마친 뒤 홈을 열 때 한 번). 건너뛰기 · 다음 단추는 장면 안에 있다. 그림이 서지 못하면 곧바로 닫힌다 */
+export function FriendMeet({ friend, hero, onEnd }: { friend: FriendView; /** 지금 모습의 주인공. 없으면 장면이 읽는 지금의 앞장(leadNow) */ hero?: Who; onEnd: () => void }) {
+  const [reduced] = useState(() => reducedMotion()), [who] = useState(() => hero ?? leadNow())
+  return <div role="dialog" aria-modal="true" aria-label={`New friend ${friend.name}`} data-friend-meet={friend.level} data-look={friend.look} data-slot="friend-meet" style={{ position: 'fixed', inset: 0, zIndex: 70, background: '#a9d9f5' }}>
+    <FriendMoment hero={who} friend={placeholderBuddy(friend.image)} reduced={reduced} onEnd={onEnd} />
   </div>
 }
 
