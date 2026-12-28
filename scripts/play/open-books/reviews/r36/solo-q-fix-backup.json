@@ -1,0 +1,2376 @@
+{
+ "plan_sha": "785ef57207c6e55411cbd39a999505a04d8934e238e2f07881cef150372aee78",
+ "at": "2026-12-27T23:59:42.581Z",
+ "bundles": [
+  {
+   "id": "2b42c80d-0bfa-4db4-8106-b5d4cf1b286f",
+   "book_id": "04947f3b-21e0-4ddc-af0c-c46b556a11ea",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "park",
+     "bee",
+     "fox",
+     "castle",
+     "road",
+     "sing"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 4,
+     "judged": []
+    },
+    "opening": {
+     "word": "sing",
+     "illustration": 5
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l21-u4",
+     "island": 5,
+     "unit_no": 4,
+     "story_id": "unit-fit5-i5-l21-u4"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       3,
+       5
+      ],
+      "prompt_ko": "성은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       7
+      ],
+      "prompt_ko": "「park」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        3,
+        5
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Look at the castle.",
+        "illustration": 3
+       },
+       "prompt_ko": "성은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "2d6f6ab2e321dcda736627b283683b72f7c194f44d599a7a739c6d9499ea46c9",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l21-u4 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:16.857Z",
+       "sha": "e803b7224346ed7f7e8eff57c7590020a4cd8f2e26f1ddab642758cd74c0fa29",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-2",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "7f50c229a586283099a042b887fafaa7bbe1522a02fe7b1fd7f352897a6f7c8d",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "2d6f6ab2e321dcda736627b283683b72f7c194f44d599a7a739c6d9499ea46c9",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:16.857Z",
+       "sha": "e803b7224346ed7f7e8eff57c7590020a4cd8f2e26f1ddab642758cd74c0fa29",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-2",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a sing.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        3,
+        5
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Look at the castle.",
+        "illustration": 3
+       },
+       "prompt_ko": "성은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "7f50c229a586283099a042b887fafaa7bbe1522a02fe7b1fd7f352897a6f7c8d",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "2d6f6ab2e321dcda736627b283683b72f7c194f44d599a7a739c6d9499ea46c9",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 89,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 8,
+     "counts": [
+      89,
+      89
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "07ceb0e005a8d074cc29312a97cc9bc36dc25715aa16ba32827729cfe27f8817"
+  },
+  {
+   "id": "73e26c9f-a329-4998-bb63-1d2c1e9ba5c6",
+   "book_id": "4bb91d10-3e6c-435e-9dd7-0157acde4320",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "box",
+     "mouse",
+     "ant",
+     "dog",
+     "bone",
+     "bear"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 10,
+     "judged": []
+    },
+    "opening": {
+     "word": "dog",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l22-u4",
+     "island": 5,
+     "unit_no": 10,
+     "story_id": "unit-fit5-i5-l22-u4"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       5,
+       7
+      ],
+      "prompt_ko": "곰은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       8
+      ],
+      "prompt_ko": "「box」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        5,
+        7
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Where is the bear?",
+        "illustration": 5
+       },
+       "prompt_ko": "곰은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "5c7e61fb811c052edf26b56e9f750a7729bec4a98734390bceb36e665e3fb9e7",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l22-u4 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:42.492Z",
+       "sha": "dfd129c5eec97f35126d742623b8a123ca8647080ad5fb06c3f37c976ecfabea",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-4",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "969cf1f8fb8d9555b705e1b3c5b150ca13573bd40af160dfa38ca6d9fbde2b96",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "5c7e61fb811c052edf26b56e9f750a7729bec4a98734390bceb36e665e3fb9e7",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:42.492Z",
+       "sha": "dfd129c5eec97f35126d742623b8a123ca8647080ad5fb06c3f37c976ecfabea",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-4",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a dog.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        5,
+        7
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Where is the bear?",
+        "illustration": 5
+       },
+       "prompt_ko": "곰은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "969cf1f8fb8d9555b705e1b3c5b150ca13573bd40af160dfa38ca6d9fbde2b96",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "5c7e61fb811c052edf26b56e9f750a7729bec4a98734390bceb36e665e3fb9e7",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 86,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 9,
+     "counts": [
+      86,
+      86
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "15d0df45d26c653204bed2d040367837a5f6a8468388507ffe6605eaa12ce00f"
+  },
+  {
+   "id": "cdea6c08-b08c-4051-a064-ffb23000377a",
+   "book_id": "57937eda-4288-4168-a00c-deed30003acf",
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "hike",
+     "farm",
+     "cow",
+     "fence",
+     "field",
+     "rock"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 28,
+     "judged": []
+    },
+    "opening": {
+     "word": "cow",
+     "illustration": 2
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l25-u4",
+     "island": 5,
+     "unit_no": 28,
+     "story_id": "unit-fit5-i5-l25-u4"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       2,
+       3
+      ],
+      "prompt_ko": "소는 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       8
+      ],
+      "prompt_ko": "「farm」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        2,
+        3
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a cow.",
+        "illustration": 2
+       },
+       "prompt_ko": "소는 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "0f0e7595e5084d1a80de9f94bcf75b73be1a5faa9d1a89eb85c92894c8755919",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l25-u4 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "9c7a2e69b0ace5fa09c6ac29bc8fa5ff9c2743d35d88c337008866ddf2f53c47",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "0f0e7595e5084d1a80de9f94bcf75b73be1a5faa9d1a89eb85c92894c8755919",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a cow.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        2,
+        3
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a cow.",
+        "illustration": 2
+       },
+       "prompt_ko": "소는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "9c7a2e69b0ace5fa09c6ac29bc8fa5ff9c2743d35d88c337008866ddf2f53c47",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "0f0e7595e5084d1a80de9f94bcf75b73be1a5faa9d1a89eb85c92894c8755919",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 95,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 9,
+     "counts": [
+      95,
+      95
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "6aa424a2f981dce5144023819f111b094c0cee761b275971139df304e915185f"
+  },
+  {
+   "id": "f901ac44-6df4-4a5d-8397-f5dfdc8d88f7",
+   "book_id": "61cb3ead-a751-4f0c-89eb-dd5387209de2",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "picture",
+     "mouse",
+     "ghost",
+     "balloon",
+     "ant",
+     "box"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 11,
+     "judged": []
+    },
+    "opening": {
+     "word": "picture",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l22-u5",
+     "island": 5,
+     "unit_no": 11,
+     "story_id": "unit-fit5-i5-l22-u5"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       2,
+       3
+      ],
+      "prompt_ko": "생쥐는 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       7
+      ],
+      "prompt_ko": "「picture」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        2,
+        3
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "No, it is a little grey mouse.",
+        "illustration": 1
+       },
+       "prompt_ko": "생쥐는 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "a93214e259193b55a858d4f9fd1c745a8f2216025ae78f8b7c2ee9a501341b24",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l22-u5 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:11.798Z",
+       "sha": "1fa2a6a0471c8d581671867235569ffeb0dc10fe95c072630d23d301aa92efc4",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-1",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "f4c0130df607cd88f5e0597bd840b736188249614949e9fb1caf99bef8059263",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "a93214e259193b55a858d4f9fd1c745a8f2216025ae78f8b7c2ee9a501341b24",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:11.798Z",
+       "sha": "1fa2a6a0471c8d581671867235569ffeb0dc10fe95c072630d23d301aa92efc4",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-1",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a picture.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        2,
+        3
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "No, it is a little grey mouse.",
+        "illustration": 1
+       },
+       "prompt_ko": "생쥐는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "f4c0130df607cd88f5e0597bd840b736188249614949e9fb1caf99bef8059263",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "a93214e259193b55a858d4f9fd1c745a8f2216025ae78f8b7c2ee9a501341b24",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 83,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 8,
+     "counts": [
+      83,
+      83
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "4c7977693cbddf1b7991251e622306e3214cfe9d6f28f0cdacb9eca51c0b57f8"
+  },
+  {
+   "id": "751bf7b8-8883-4495-bb3d-3154956cae34",
+   "book_id": "6b19ece6-39f4-453e-bf84-ffd006f68585",
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "farm",
+     "uncle",
+     "rooster",
+     "basket",
+     "vegetable",
+     "cow"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 30,
+     "judged": []
+    },
+    "opening": {
+     "word": "cow",
+     "illustration": 6
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l25-u6",
+     "island": 5,
+     "unit_no": 30,
+     "story_id": "unit-fit5-i5-l25-u6"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       3,
+       4
+      ],
+      "prompt_ko": "수탉은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       4,
+       9
+      ],
+      "prompt_ko": "「basket」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is the rooster.",
+        "illustration": 3
+       },
+       "prompt_ko": "수탉은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "6ae749c41b34e232df6a28ee8001c302beb2285cffa43a194b49610612884801",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l25-u6 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "0cedeb8c88d8cad063a3aa97e20eac474f7c974eaf989ab879092326dc93ffc8",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "6ae749c41b34e232df6a28ee8001c302beb2285cffa43a194b49610612884801",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a cow.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is the rooster.",
+        "illustration": 3
+       },
+       "prompt_ko": "수탉은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "0cedeb8c88d8cad063a3aa97e20eac474f7c974eaf989ab879092326dc93ffc8",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "6ae749c41b34e232df6a28ee8001c302beb2285cffa43a194b49610612884801",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 101,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 10,
+     "counts": [
+      101,
+      101
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "9030bcce00bc3268e9c747754da6234afb34cb959dce1cf422e3a912ae0e00dd"
+  },
+  {
+   "id": "85d787ec-1f9b-4d15-bf72-c353506810e7",
+   "book_id": "6cba1ba1-7810-4032-bc88-4cb48c606c9c",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 4,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "dance",
+     "foot",
+     "leg",
+     "arm",
+     "mouth",
+     "face"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-4-units",
+     "kind": "theme",
+     "name": "Word Island unit stories",
+     "order": 29,
+     "judged": []
+    },
+    "opening": {
+     "word": "dance",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i4-l20-u5",
+     "island": 4,
+     "unit_no": 29,
+     "story_id": "unit-fit4-i4-l20-u5"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       3,
+       6
+      ],
+      "prompt_ko": "발은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       7
+      ],
+      "prompt_ko": "「dance」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "3-4"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        3,
+        6
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I see a foot.",
+        "illustration": 2
+       },
+       "prompt_ko": "발은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "faf0a9f693710ab0a589d3b52625e50b20b3d3ef5b5bb5f783378d436b42265b",
+       "kind": "ai_review",
+       "note": "섬 4 유닛 i4-l20-u5 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 3-4(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:11.798Z",
+       "sha": "5c51fbb4f829e22fafd435901e86d33ea68d964ab238fb7247194ef4e91d13e3",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-1",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "442ffaf99cd6fe77598d2afebcfcb89dd05cfc3f6fca2570591832b584440c7e",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "faf0a9f693710ab0a589d3b52625e50b20b3d3ef5b5bb5f783378d436b42265b",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:11.798Z",
+       "sha": "5c51fbb4f829e22fafd435901e86d33ea68d964ab238fb7247194ef4e91d13e3",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-1",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a dance.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        3,
+        6
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I see a foot.",
+        "illustration": 2
+       },
+       "prompt_ko": "발은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "442ffaf99cd6fe77598d2afebcfcb89dd05cfc3f6fca2570591832b584440c7e",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "faf0a9f693710ab0a589d3b52625e50b20b3d3ef5b5bb5f783378d436b42265b",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 69,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 8,
+     "counts": [
+      69,
+      69
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "d7f2bff7c428a46f720391bdd24e2058c4465ba7ed15c0e777c48e0a86d010fe"
+  },
+  {
+   "id": "01b90168-749b-47b0-95b8-78c5d02352d8",
+   "book_id": "6f33e38e-8549-4e19-873f-431e334e7955",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "aunt",
+     "uncle",
+     "vegetable",
+     "carrot",
+     "sister",
+     "brother"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 25,
+     "judged": []
+    },
+    "opening": {
+     "word": "aunt",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l25-u1",
+     "island": 5,
+     "unit_no": 25,
+     "story_id": "unit-fit5-i5-l25-u1"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       4,
+       6
+      ],
+      "prompt_ko": "당근은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       2,
+       9
+      ],
+      "prompt_ko": "「uncle」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        4,
+        6
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a carrot.",
+        "illustration": 4
+       },
+       "prompt_ko": "당근은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "b43d4093f795088adc3a412d616e13e40be7ee1e9da8757934fbd7cc48bc187e",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l25-u1 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:43:26.259Z",
+       "sha": "53784ca3fa8e91cb686d3f50055ebedf4e241e9897cd53c87843bf169a79d185",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-3",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "905b8c69241aacd3d8a0e35ccee53e2f11e2aca54b3a3c12ea304ccb51ba6e77",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "b43d4093f795088adc3a412d616e13e40be7ee1e9da8757934fbd7cc48bc187e",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:43:26.259Z",
+       "sha": "53784ca3fa8e91cb686d3f50055ebedf4e241e9897cd53c87843bf169a79d185",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-3",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see an aunt.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        4,
+        6
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a carrot.",
+        "illustration": 4
+       },
+       "prompt_ko": "당근은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "905b8c69241aacd3d8a0e35ccee53e2f11e2aca54b3a3c12ea304ccb51ba6e77",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "b43d4093f795088adc3a412d616e13e40be7ee1e9da8757934fbd7cc48bc187e",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 95,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 10,
+     "counts": [
+      95,
+      95
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "d30302aaf361341db1f18cced0bae884ef02b11bfae9592d6a9151548a0275ca"
+  },
+  {
+   "id": "fa5c9266-7b3a-47f5-b9fa-882b82141b13",
+   "book_id": "b276e0ac-088d-4162-97da-aa716de8d1e0",
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "cat",
+     "bird",
+     "sheep",
+     "pizza",
+     "carrot",
+     "bus"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 1,
+     "judged": []
+    },
+    "opening": {
+     "word": "cat",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l21-u1",
+     "island": 5,
+     "unit_no": 1,
+     "story_id": "unit-fit5-i5-l21-u1"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       3,
+       6
+      ],
+      "prompt_ko": "피자는 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       7
+      ],
+      "prompt_ko": "「cat」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        3,
+        6
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a pizza.",
+        "illustration": 3
+       },
+       "prompt_ko": "피자는 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "d58613730a516ae9831599397ff1ce8734fd26f578ac3f58c92c7ef6ed7b8451",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l21-u1 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "5c4a4cb5ea4e35ab695c477dd73d6ed4b67f4a0c15ec0722ebede9d9fdf77cc8",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "d58613730a516ae9831599397ff1ce8734fd26f578ac3f58c92c7ef6ed7b8451",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a cat.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        3,
+        6
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a pizza.",
+        "illustration": 3
+       },
+       "prompt_ko": "피자는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "5c4a4cb5ea4e35ab695c477dd73d6ed4b67f4a0c15ec0722ebede9d9fdf77cc8",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "d58613730a516ae9831599397ff1ce8734fd26f578ac3f58c92c7ef6ed7b8451",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 80,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 8,
+     "counts": [
+      80,
+      80
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "2f5b6aa2d0e4951c628f148d25da5bcb39ecdef3ca8dd1552f08727349258e44"
+  },
+  {
+   "id": "27b21d90-99d4-47f5-a87c-cbba5ef0a195",
+   "book_id": "c8fe80c4-afa0-49b5-bccc-aaf4b3551fdb",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "house",
+     "sister",
+     "dog",
+     "piano",
+     "map",
+     "whale"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 3,
+     "judged": []
+    },
+    "opening": {
+     "word": "house",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l21-u3",
+     "island": 5,
+     "unit_no": 3,
+     "story_id": "unit-fit5-i5-l21-u3"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       5,
+       7
+      ],
+      "prompt_ko": "고래는 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       7
+      ],
+      "prompt_ko": "「house」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        5,
+        7
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "This is a whale.",
+        "illustration": 5
+       },
+       "prompt_ko": "고래는 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "453c0b5a1756d2ce15c4e43cbc6b9b80fb0ae9ccd4d1aa72a6c25d16c384848b",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l21-u3 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:11.798Z",
+       "sha": "a78fef5fc913abdb4ba2f7d3b4ea0a4db72be3791eaa65ce3a74f94846a64607",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-1",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "7de129080c7b249cc6f70e5bb3010f202e3fb4aa9b7d4d3274879fe714a52acd",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "453c0b5a1756d2ce15c4e43cbc6b9b80fb0ae9ccd4d1aa72a6c25d16c384848b",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:11.798Z",
+       "sha": "a78fef5fc913abdb4ba2f7d3b4ea0a4db72be3791eaa65ce3a74f94846a64607",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-1",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a house.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        5,
+        7
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "This is a whale.",
+        "illustration": 5
+       },
+       "prompt_ko": "고래는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "7de129080c7b249cc6f70e5bb3010f202e3fb4aa9b7d4d3274879fe714a52acd",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "453c0b5a1756d2ce15c4e43cbc6b9b80fb0ae9ccd4d1aa72a6c25d16c384848b",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 76,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 8,
+     "counts": [
+      76,
+      76
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "390d1e75be9badd628eb544d5c301f3909f39c81ae09d5909a436abaf99589b1"
+  },
+  {
+   "id": "7e2d86f1-d9d4-48bb-9aa3-cc4fa9f98e55",
+   "book_id": "d20a6646-0d17-484c-a862-183cbf0de4a0",
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 4,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "snow",
+     "coat",
+     "soup",
+     "sun",
+     "bread",
+     "cake"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-4-units",
+     "kind": "theme",
+     "name": "Word Island unit stories",
+     "order": 19,
+     "judged": []
+    },
+    "opening": {
+     "word": "sun",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i4-l19-u1",
+     "island": 4,
+     "unit_no": 19,
+     "story_id": "unit-fit4-i4-l19-u1"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       3,
+       4
+      ],
+      "prompt_ko": "눈은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       6
+      ],
+      "prompt_ko": "「coat」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "3-4"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        0,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Look at the snow!",
+        "illustration": 0
+       },
+       "prompt_ko": "눈은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "a4f9fc821129b30309ae881be37a1563e63cf5cc59f3894f04f135c50237ff0a",
+       "kind": "ai_review",
+       "note": "섬 4 유닛 i4-l19-u1 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 3-4(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "c8bcc7a3171d87504ec5a567519a70a2ddc18c0e74f1eabf4150241c7523eae4",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "a4f9fc821129b30309ae881be37a1563e63cf5cc59f3894f04f135c50237ff0a",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a sun.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        0,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Look at the snow!",
+        "illustration": 0
+       },
+       "prompt_ko": "눈은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "c8bcc7a3171d87504ec5a567519a70a2ddc18c0e74f1eabf4150241c7523eae4",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "a4f9fc821129b30309ae881be37a1563e63cf5cc59f3894f04f135c50237ff0a",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 66,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 7,
+     "counts": [
+      66,
+      66
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "4fa36897f5662b4625f60b90eb5d75e70be0d5d8eadf01c751461b8803929adc"
+  },
+  {
+   "id": "ada08d6c-791d-4471-bb34-ce643f2b75c5",
+   "book_id": "f2090560-33ed-42e5-9290-714ec005fe11",
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "medal",
+     "race",
+     "coin",
+     "restaurant",
+     "soup",
+     "cake"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 2,
+     "judged": []
+    },
+    "opening": {
+     "word": "restaurant",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l21-u2",
+     "island": 5,
+     "unit_no": 2,
+     "story_id": "unit-fit5-i5-l21-u2"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       2,
+       4
+      ],
+      "prompt_ko": "동전은 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       6
+      ],
+      "prompt_ko": "「medal」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        2,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I have exactly four coins.",
+        "illustration": 2
+       },
+       "prompt_ko": "동전은 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "b8a605576ab7e5e0570fb69809d4a08411a28e38b3956339ddc8d187d7c4b358",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l21-u2 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:42.492Z",
+       "sha": "916c4237940942366a77854fe5c71bf4d8b8324a695ff7ebef2f38cf34645b19",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 새 그림으로도 그 섬 구간 혼자 읽기 쓰임 그대로(글 바뀜 없음)",
+       "actor": "claude-pages57-review-4",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "f88d7de6e3a44b72549803274952a4847df6798d3bafce322aeae7c0debc9daa",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "b8a605576ab7e5e0570fb69809d4a08411a28e38b3956339ddc8d187d7c4b358",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-27T23:44:42.492Z",
+       "sha": "916c4237940942366a77854fe5c71bf4d8b8324a695ff7ebef2f38cf34645b19",
+       "kind": "ai_review",
+       "note": "57차 섬4·5 쪽 그림(papercut · Bix) — 쪽마다 새 webp(sha 결속)를 직접 보고 글·그림 대조 통과",
+       "actor": "claude-pages57-review-4",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a restaurant.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        2,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I have exactly four coins.",
+        "illustration": 2
+       },
+       "prompt_ko": "동전은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "f88d7de6e3a44b72549803274952a4847df6798d3bafce322aeae7c0debc9daa",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "b8a605576ab7e5e0570fb69809d4a08411a28e38b3956339ddc8d187d7c4b358",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 58,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 7,
+     "counts": [
+      58,
+      58
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "9155be5a3f4f8727cb30eea1dd3a05d2b0df7eee7e16112fc3a06f8125288004"
+  },
+  {
+   "id": "1721074d-4094-4a62-af2c-891233782e9c",
+   "book_id": "f7940790-6100-4053-bf39-146c37b14d44",
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+    },
+    "level": 5,
+    "sound": {
+     "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+     "since": "2026-12-27T12:00:00.000Z",
+     "status": "waiting"
+    },
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bed",
+     "clock",
+     "door",
+     "dad",
+     "breakfast",
+     "toast"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-5-units",
+     "kind": "theme",
+     "name": "Sentence Island unit stories",
+     "order": 27,
+     "judged": []
+    },
+    "opening": {
+     "word": "bed",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "own_unit": {
+     "unit": "i5-l25-u3",
+     "island": 5,
+     "unit_no": 27,
+     "story_id": "unit-fit5-i5-l25-u3"
+    },
+    "dev_gates": [
+     "solo_read"
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       4
+      ],
+      "prompt_ko": "시계는 어느 그림에 있었나요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       2,
+       9
+      ],
+      "prompt_ko": "「door」 그림이 있는 쪽은 어디인가요?"
+     }
+    ],
+    "solo_read": {
+     "bands": [
+      "5-6"
+     ],
+     "sound": "waiting",
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        1,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Look at the clock.",
+        "illustration": 1
+       },
+       "prompt_ko": "시계는 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [],
+     "usage_judges": [
+      {
+       "at": "2026-12-27",
+       "sha": "85019ae3830551f97ef57f55353d5e231df67dac517e38786cac87ccea2ada75",
+       "kind": "ai_review",
+       "note": "섬 5 유닛 i5-l25-u3 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+       "actor": "claude-play-integration-r56",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "643395f458b325121fa5b4199761af282e50ced7358e57d9511740d72aa398e1",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "85019ae3830551f97ef57f55353d5e231df67dac517e38786cac87ccea2ada75",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "talk_card": {
+     "answer_en": "I see a bed.",
+     "question_ko": "이야기에서 무엇을 보았나요?"
+    },
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        1,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Look at the clock.",
+        "illustration": 1
+       },
+       "prompt_ko": "시계는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "643395f458b325121fa5b4199761af282e50ced7358e57d9511740d72aa398e1",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-27T10:00:00.000Z",
+       "sha": "85019ae3830551f97ef57f55353d5e231df67dac517e38786cac87ccea2ada75",
+       "kind": "ai_review",
+       "actor": "claude-unit-fit-reviewer-r29",
+       "model": "claude-opus-5-5",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 101,
+    "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+    "word_count_basis": {
+     "pages": 10,
+     "counts": [
+      101,
+      101
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-27T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "8c747735c3087d78881463e024f78760b61455d70e6772efbdd24c61c430b182"
+  }
+ ]
+}

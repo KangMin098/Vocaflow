@@ -271,3 +271,4 @@
 - 계획 `solo-q-fix-r35.mts --gate-same --in reviews/r36/solo-q-fix-12.json --out reviews/r36/solo-q-fix-plan.json` · **계획 sha `785ef57207c6e55411cbd39a999505a04d8934e238e2f07881cef150372aee78`** · 12/12 통과 — quote 가 정답 쪽 글 안 · 160자 이하. 관문: 섬 이야기 책은 고치기 전에도 `solo_read:usage` 로 같은 사유라 `--gate-same`(고친 뒤 사유가 늘지 않음)으로 봄.
 - 쓰기: `play_book_bundles` 12행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 의 ai_review 하나)만 · `savePlayBundle`(앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
 - 복구: 백업 `reviews/r36/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
+- **적용 결과(12-28 09:xx)**: 12행 저장(written 12 · 계획 sha 같음) · draft · release dev 그대로. DB 확인: 12권 모두 새 물음(actor claude-content-r36) · quote 가 정답 쪽 글 안 12/12. 백업 `reviews/r36/solo-q-fix-backup.json`. 삭제 0.
