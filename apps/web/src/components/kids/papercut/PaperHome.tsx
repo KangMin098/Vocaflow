@@ -9,7 +9,7 @@ import Image from 'next/image'
 import { cellStyle, parseCell } from './PaperComplete'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import type { KidsActivity } from '../contracts'
 import type { PaperHomeProps } from './contracts'
 import { CutPaper } from './CutPaper'
@@ -30,8 +30,9 @@ import { WordToys, type WordToySpec } from './game-art/WordToys'
 import { wordArt } from './game-art/word-art'
 import { NewWordsSign } from './PaperDecodeCheck'
 import { groupAt } from './motion/grow/growth'
+import { wordClipSrc } from '@/lib/play-content/voice'
 
-/** 무리 2 · 3 의 홈(게시판 §78 5)). 무리 1 이면 아무것도 그리지 않는다 */
+/** 살아 있는 홈(게시판 §78 5) · §81). 무리 2 · 3 은 그 무리의 홈, 무리 1 은 people 을 켜면 지금 홈 그림 위에 주인공만 */
 const HomeWorld = dynamic(() => import('./motion/world/HomeWorld').then(m => m.HomeWorld), { ssr: false })
 
 type Kind = KidsActivity['kind']
@@ -372,7 +373,7 @@ function homeToysOf(artOn: boolean): WordToySpec[] | null {
   ]
 }
 
-function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio, onNewWords }: PaperHomeProps) {
+function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = false, course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio, onNewWords }: PaperHomeProps) {
   const artOn = useGameArtOn()
   // 세계 이벤트(날씨·깜짝 손님) — 오늘 날짜는 여기서 한 번 읽어 넘긴다(이벤트 계산은 날짜를 받는다)
   const [today] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })
@@ -386,12 +387,32 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
   const midArt = useLayer(layers.mid)
   const frontArt = useLayer(layers.front)
   const layerFailed = () => { if (layers.far === 'home2-far') setFailedIsland(islandId ?? null) }
-  // 무리 2 · 3: 맨 뒤 세 장(먼 · 가운데 · 앞 그림과 종이 면) 대신 그 무리의 홈을 깐다. 단추 · 핍 · 돌 · 책은 그대로 위에. 세우지 못하면 지금 홈으로
+  // 살아 있는 홈(§81): 자란 만큼이 있으면 늘 켠다(people · known · onWord). 무리 2 · 3 은 맨 뒤 세 장(먼 · 가운데 · 앞 그림과 종이 면) 대신
+  // 그 무리의 홈을 깔고, 무리 1 은 지금 홈 그림 위(앞 층 그림 바로 위)에 주인공만 산다. 단추 · 돌 · 책은 그대로 위에.
+  // 장면이 서면(onReady) 멈춘 주인공(ph-pip)을 뺀다 — 주인공은 하나. 세우지 못하면(onFallback) 지금 홈과 멈춘 주인공으로
   const [worldFailed, setWorldFailed] = useState(false)
-  const world = !!heroGrowth && groupAt(heroGrowth.islandsDone) > 1 && !worldFailed
+  const [worldReady, setWorldReady] = useState(false)
+  const living = !!heroGrowth && !worldFailed
+  const world = living && !!heroGrowth && groupAt(heroGrowth.islandsDone) > 1
+  const heroLive = living && worldReady
   const homeToys = homeToysOf(artOn)
   const steps = useRef(0)
   const activities = course?.activities ?? []
+  // 누르면 답할 낱말: 마친 유닛의 낱말 + 오늘 마친 활동의 낱말. 녹음(낱말 클립 → 원래 녹음)이 있는 것만
+  const wordClips = useMemo(() => {
+    const clips = new Map<string, string>()
+    const add = (raw: string, audio?: string) => {
+      const word = raw.trim().toLowerCase()
+      if (!word || clips.has(word)) return
+      const src = wordClipSrc(`word/${word}`) ?? wordAudio?.(word) ?? audio
+      if (src) clips.set(word, src)
+    }
+    for (const word of homeWords ?? []) add(word)
+    for (const activity of (course?.activities ?? []).slice(0, Math.max(0, cursor))) for (const word of activityWords(activity)) add(word.word, word.audio)
+    return clips
+  }, [homeWords, wordAudio, course, cursor])
+  const known = useMemo(() => [...wordClips.keys()], [wordClips])
+  const sayWord = useCallback((word: string) => { const src = wordClips.get(word); if (src) play(src) }, [wordClips, play])
   const stones = activities.map((activity, index) => ({ activity, index })).filter(entry => entry.activity.kind !== 'book')
   const bookIndex = activities.findIndex(activity => activity.kind === 'book')
   const finished = complete || (activities.length > 0 && cursor >= activities.length)
@@ -429,6 +450,10 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
     return () => timers.forEach(t => window.clearTimeout(t))
   }, [])
   const listening = playingAudio !== null
+  // 소리를 듣는 동안 살아 있는 홈의 배경 움직임이 준다 — 장면이 부를 때 지금 값을 읽는다
+  const listenNow = useRef(listening)
+  listenNow.current = listening
+  const hearing = useCallback(() => listenNow.current, [])
   // 지금 돌을 누르면: 핍이 물건을 집고(0.3초) 카메라가 그 돌로 당겨 들어간다(0.52초) — 다음 화면이 뜨는 동안. 움직임 줄이기면 없음.
   const [dive, setDive] = useState<{ x: number; y: number } | null>(null)
   useEffect(() => { if (!dive) return; const t = window.setTimeout(() => setDive(null), 1400); return () => window.clearTimeout(t) }, [dive])
@@ -467,12 +492,20 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
     go()
   }
 
-  const pip = <span className={`ph-art ph-pip${hop ? ' ph-hop' : ''}`} data-pip-pose={pipState} onAnimationEnd={() => setHop(false)} style={{ ['--h' as string]: '45vmin' }}><PipFigure state={pipState} base={currentStone < 0} /></span>
+  // 살아 있는 홈이 서면 주인공은 장면 안에서 산다 — 멈춘 그림은 그리지 않는다(돌 · 책 단추는 그대로 시작한다)
+  const pip = heroLive ? null : <span className={`ph-art ph-pip${hop ? ' ph-hop' : ''}`} data-pip-pose={pipState} onAnimationEnd={() => setHop(false)} style={{ ['--h' as string]: '45vmin' }}><PipFigure state={pipState} base={currentStone < 0} /></span>
   const startLabel = cursor > 0 ? '오늘 코스 이어하기' : '오늘 코스 시작'
   const blockedLabel = finished ? '오늘 코스를 마쳤어요. 그림책 다시 읽기' : course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'
   const go = (children: ReactNode, className: string, label: string) => startHref
     ? <Link href={startHref} className={`ph-btn pc-touch ${className}`} aria-label={label} data-destination="start" onPointerDown={() => { hopThen(); if (!reducedMotion()) setDive(currentStone >= 0 ? spots[currentStone] : bookAt) }} onClick={() => sfxStep('paper-swish', 2)}>{children}</Link>
     : <button type="button" className={`ph-btn pc-touch ${className}`} aria-label={blockedLabel} data-destination="start" onClick={() => hopThen(onBlocked)}>{children}</button>
+
+  const livingHome = living && heroGrowth
+    ? <div className="ph-world" data-living-home={heroLive ? 'ready' : 'loading'} aria-hidden="true" style={{ position: 'absolute', inset: 0, ...(world ? { zIndex: 0 } : {}), pointerEvents: 'none' }}>
+        <HomeWorld growth={heroGrowth} weather="clear" people known={known} onWord={sayWord} listening={hearing} reduced={reducedNow} paused={covered}
+          onReady={() => setWorldReady(true)} onFallback={() => { setWorldReady(false); setWorldFailed(true) }} />
+      </div>
+    : null
 
   const bookArt = <TodayBook cover={todayBookCover} />
   // 책을 누르면 표지가 젖혀지고 책장이 넘어가는 것을 보여 준 뒤(약 700ms) 들어간다
@@ -495,7 +528,7 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
 
   return (
     <div className="ph-scene" onClick={sceneTap} data-home-background={layers.far} data-home-terrain={layers.mid} data-complete={finished || undefined} data-diving={dive ? true : undefined} style={dive ? { transformOrigin: `${dive.x}% ${100 - dive.y}%` } : undefined} {...artSceneAttrs('home', artOn)}>
-      {world && heroGrowth && <div className="ph-world" aria-hidden="true" style={{ position: 'absolute', inset: 0, zIndex: 0, pointerEvents: 'none' }}><HomeWorld growth={heroGrowth} weather="clear" reduced={reducedNow} paused={covered} onFallback={() => setWorldFailed(true)} /></div>}
+      {world && livingHome}
       <h1 className="pc-sr">{islandId === 'phonics-island' ? "Phonics island — today's path" : islandId === 'letter-island' ? "Letter island — today's path" : '소리 섬 — 오늘의 길'}</h1>
 
       {/* ── 먼 층: 하늘·해·구름·오늘 별·바다·먼 섬·보호자 문 ── */}
@@ -571,6 +604,8 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
       <div className="pc-layer pc-layer-near">
         <div className="ph-sheet pc-stand" style={{ ['--pc-stand-i' as string]: 2 }}>
           {frontArt && !world && <img className="ph-game-front" src={frontArt.src} width={frontArt.w} height={frontArt.h} alt="" draggable={false} data-game-layer="home1-front" />}
+          {/* 무리 1 의 살아 있는 홈: 지금 홈 그림(먼 · 가운데 · 앞) 위, 길 · 돌 · 책 · 단추 아래 */}
+          {living && !world && livingHome}
           <svg className="ph-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
             <path d={pathD} fill="none" stroke="var(--pc-paper)" strokeWidth="16" strokeLinecap="round" strokeDasharray="1 30" vectorEffect="non-scaling-stroke" />
           </svg>
@@ -622,7 +657,7 @@ function PaperHomeScene({ islandId, heroGrowth, covered = false, course, cursor,
               : bookIsCurrent ? go(<span className="ph-book ph-book-glint">{bookArt}</span>, 'ph-book-btn', startLabel)
               : <button type="button" className="ph-btn pc-touch ph-book-btn" aria-label="오늘의 책" data-destination="today-book-scene" onClick={openToday}><span className="ph-book ph-book-glint" data-open={opening || undefined}>{bookArt}</span></button>}
           </span>
-          {currentStone < 0 && (
+          {currentStone < 0 && pip && (
             <span className="ph-at ph-pip-spot" style={at(bookAt.x - 19, bookAt.y - 8, '45vmin')}>
               {bookIsCurrent ? go(pip, 'ph-pip-btn', startLabel) : <button type="button" className="ph-btn pc-touch ph-pip-btn" aria-label={blockedLabel} data-destination="start" onClick={event => { answer(event.currentTarget.querySelector('.ph-pip'), 'paper-tick'); onBlocked() }}>{pip}</button>}
             </span>

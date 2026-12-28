@@ -238,7 +238,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     const blocked = () => { if (timeBlocked) sayGoodbye(); else if (complete) openBook(); else openAdult() }
     return <>
       <PapercutRoot screen="home" inert={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || !!heroes.meet || undefined}>
-        <PaperHome islandId={homeIslandId(expansion?.islands ?? [], expansion?.currentUnitId)} heroGrowth={heroes.growth} covered={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || !!heroes.meet} course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
+        <PaperHome islandId={homeIslandId(expansion?.islands ?? [], expansion?.currentUnitId)} heroGrowth={heroes.growth} homeWords={heroWords} wordAudio={heroAudio} covered={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || !!heroes.meet} course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
           todayBookCover={book ? homeBookCover(bookPageCovers(book.pages, flatArt)) : null}
           onTodayBook={() => { const today = document.querySelector<HTMLButtonElement>('[data-destination="today-book"]'); if (today) today.click(); else openBook() }}
           onBooks={openBook}
