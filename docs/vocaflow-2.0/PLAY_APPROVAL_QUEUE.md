@@ -471,3 +471,84 @@ D: 293G 가운데 남은 자리 **0.7G**(12:40 4.9G → 13:20 0.7G — 다른 �
 - 도구 · 기록: `scripts/play/edition/isl12-e2/` — release.sql sha256 `c56ea4cbd6a11f1410f0e1d9943ffc51a8ddea554e1a12713640d9f0a99be0ae` · release.rollback.sql `1ab3b60b96a97adb00655c3b2ece8aec74feacc67b639a242acdb0140f65f264` · 새 manifest sha `e0df7d6398276917e1749ccde46d991d55717c98b3676f2535bc16c088222d7a` · **계획 sha `b2f9eabb793fd0fc52528c9e441d3a1d82d7cdcc1a48a36c6e5725416dc56976`**.
 - 되돌리기: `release.rollback.sql`(dev 행을 @1 로 · 고치기만). @2 행은 불변 행이라 남는다(지우기는 따로 승인). Storage 새 객체는 남겨도 무해. 앱은 판 칸이 없으면 옛 판 그대로 보인다.
 - 결과(2026-12-28 20:05 적용): Storage 새 객체 **177개 올림**(있던 것 0 · 실패 0) → `apply-approved-sql.mjs` sha `c56ea4cb…0ae` 같음 → `story-island-release@2` 행 넣음(manifest sha `e0df7d63…2d7a` · 판 `isl12-e2` · 그림 30권 177쪽 · 물음 15 · 소리 경로 4,343) · dev 행 @1 → @2. 확인 SELECT: default 는 `colors-race-01-release@1` 그대로 · @2 에서 판 칸을 뺀 본문 = @1 본문(revision 빼고 같음). 개발 아이 기록(코스 시작 6 · 진행 24 · 활동 영수증 24 · 퀴즈 영수증 4)이 가리키는 코스 · 유닛 모두 @2 에 있다(빠짐 0). 지운 것 0.
+
+## 28. 운영 · 미실행 · 승인 대기 — Play 운영 올리기 SQL (60차 · 2026-12-28 · 운영 프로젝트 · 개발 아님)
+
+- 계획 한 장: [PLAY_PROD_ROLLOUT](./PLAY_PROD_ROLLOUT.md). 이 절의 SQL 은 **아무것도 실행하지 않았다**. 승인 전 적용 금지.
+- 파일 정본: `docs/vocaflow-2.0/play-approval/prod-r60/`. sha256 은 파일 바이트 그대로(LF).
+
+### P1 버킷 셋 — `p1-buckets.sql`
+
+- sha256 `b876ce5b07028c1d8adad55180cc22b5d9824c1aace4bc1c8b83aa2145d7f32e`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p1-buckets.sql
+-- 운영 · 미실행 · 승인 대기. 대상: 운영 프로젝트(개발 jajenrevcbmrpaliomxv 아님).
+-- Play 버킷 셋을 개발과 같은 설정으로 만든다. 이미 있으면 건드리지 않는다.
+-- 앞 검사: select id, public, file_size_limit, allowed_mime_types from storage.buckets where id in ('play-book-audio','play-story-anim','book-reader-assets');
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
+  ('play-book-audio', 'play-book-audio', true, 10485760, array['audio/mpeg','audio/mp4','audio/ogg','audio/webm','audio/wav']),
+  ('play-story-anim', 'play-story-anim', true, 10485760, array['video/mp4']),
+  ('book-reader-assets', 'book-reader-assets', true, 5000000, array['image/webp','image/jpeg','image/png','image/gif'])
+on conflict (id) do nothing;
+```
+
+### P2 운영 default 판 옮기기 — `p2-release-default.sql`
+
+- sha256 `dd21152903a48e53b1953579a37d34e27a9380c1c39f7f0d75db96d3089178de`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p2-release-default.sql
+-- 운영 · 미실행 · 승인 대기. 운영 default 채널을 story-island-release@2(판 isl12-e2)로 옮긴다.
+-- 조건: 지금 default 가 colors-race-01-release@1 이고, @2 행이 같은 manifest sha 로 이미 들어 있을 때만. 아니면 0행.
+update public.play_bundle_releases r
+   set bundle_id = 'story-island-release', bundle_revision = '2'
+ where r.channel = 'default'
+   and r.bundle_id = 'colors-race-01-release' and r.bundle_revision = '1'
+   and exists (select 1 from public.play_content_bundles b
+                where b.id = 'story-island-release' and b.revision = '2'
+                  and b.manifest_sha256 = 'e0df7d6398276917e1749ccde46d991d55717c98b3676f2535bc16c088222d7a');
+```
+
+### P2 되돌리기 — `p2-release-default.rollback.sql`
+
+- sha256 `27e3bd8e5c29ccf7152cebed9e7ce568367985a4424d9f8bf7ea7b7b9e49d587`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p2-release-default.rollback.sql
+-- 운영 · 미실행 · 승인 대기. p2 되돌리기 — default 를 colors-race-01-release@1 로. 고치기만 · 지우기 0.
+update public.play_bundle_releases
+   set bundle_id = 'colors-race-01-release', bundle_revision = '1'
+ where channel = 'default' and bundle_id = 'story-island-release' and bundle_revision = '2';
+```
+
+### P3 Play 경계 REVOKE(막힘) — `p3-revoke.sql`
+
+- sha256 `38f0e43cdc3639773df122283feba57de93bab8a99283287982f64b18c436d0c`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p3-revoke.sql
+-- 운영 · 미실행 · 승인 대기 · 막힘: 앱이 아래 네 표 쓰기를 RPC 로 옮긴 뒤에만(M7 13).
+-- authenticated 의 직접 쓰기 · 기타 권한을 거둔다. 읽기(SELECT)와 RLS 정책은 그대로.
+revoke insert, update, delete on public.kids_course_progress from authenticated;
+revoke insert, update on public.kids_play_hub_state from authenticated;
+revoke insert, update, delete on public.play_guide_moments from authenticated;
+revoke insert on public.play_output_confirmations from authenticated;
+revoke references, trigger on public.kids_child_profiles, public.kids_course_progress, public.kids_play_hub_state,
+  public.play_book_reads, public.play_guide_moments, public.play_output_confirmations, public.play_unit_checks from authenticated;
+```
+
+### P3 되돌리기 — `p3-revoke.rollback.sql`
+
+- sha256 `782d022ae0f3a59a1aa94c1299c34c44996d8b196ac7c1453d50513fdc15fffc`
+
+```sql
+-- docs/vocaflow-2.0/play-approval/prod-r60/p3-revoke.rollback.sql
+-- 운영 · 미실행 · 승인 대기. p3 되돌리기 — 거둔 권한을 그대로 돌려준다.
+grant insert, update, delete on public.kids_course_progress to authenticated;
+grant insert, update on public.kids_play_hub_state to authenticated;
+grant insert, update, delete on public.play_guide_moments to authenticated;
+grant insert on public.play_output_confirmations to authenticated;
+grant references, trigger on public.kids_child_profiles, public.kids_course_progress, public.kids_play_hub_state,
+  public.play_book_reads, public.play_guide_moments, public.play_output_confirmations, public.play_unit_checks to authenticated;
+```
