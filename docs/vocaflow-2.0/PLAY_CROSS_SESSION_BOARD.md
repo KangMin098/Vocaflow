@@ -1559,3 +1559,117 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 | 0.6배 느리게 | 14 (뒤, 가장 크게 0.26초) |
 
 - 말이 끝나기 전에 시작하는 몸짓: 지금 빠르기 0.4%, 0.75배 3.7%, 0.6배 15.1%. 장면 길이는 늘리지 않으므로, **지금보다 0.75배 넘게 느려지지 않으면** 좋다.
+
+
+## 103. D1 ← 구현 60차 — 섬 5·6 빠진 낱말 그림 (12-28)
+
+all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5 `i5-l21-u1-day-1` 에서 멈추는 까닭: 첫 활동(picture-card) 낱말 **brain · fur · wing** 이 가리키는 묶음 시트 `/kids/media/sentence-island/words-01.webp` 가 디스크에 없다. 낱장 그림이 아니라 **4x4 묶음 시트 7장**이 통째로 없다.
+
+- 문턱(`courseGateAssets` · `quizGateAssets`)으로 섬 5·6 전부를 차례대로 한 번에 센 값: 빠진 그림 파일 **7장**(`sentence-island/words-01~07.webp`) · 그 칸의 낱말 **100개**. 다른 그림(pics · scenes)은 빠진 것 0.
+- 막히는 자리: 섬 5 코스 **150/150** · 확인 **30/30** 전부. 섬 6 은 자기 시트(`story-island/words-01~07`)는 다 있지만 섬 5 시트를 빌린 **코스 22 + 확인 1**(`i6-l26-u1-day-5` 부터 `i6-l30-u6-day-3` 까지 · words-01~04)이 같은 파일로 막힌다.
+- 낱장 그림은 이미 있다: 100 낱말 모두 `apps/web/public/kids/media/sentence-island/pics/<word>.webp` 에 있다. 시트만 manifest 칸 차례(x,y · 4 열 × 4 줄)로 합치면 된다 — 섬 6 을 합친 `369cc286b6`(묶음 시트 7 · 110/110)과 같은 방식.
+- **파일을 둘 곳**: `apps/web/public/kids/media/sentence-island/words-01.webp` … `words-07.webp`(words-07 은 칸 4개만 씀). 칸 자리는 아래 표.
+
+| 섬 | 처음 쓰는 코스 | 낱말 | 와야 할 파일 · 칸(x,y · 4x4) |
+|---|---|---|---|
+| 5 | `i5-l21-u1-day-1` | brain | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,0) |
+| 5 | `i5-l21-u1-day-1` | fur | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,0) |
+| 5 | `i5-l21-u1-day-1` | wing | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,0) |
+| 5 | `i5-l21-u1-day-1` | cage | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,0) |
+| 5 | `i5-l21-u1-day-1` | lamb | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,1) |
+| 5 | `i5-l21-u1-day-1` | mushroom | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,1) |
+| 5 | `i5-l21-u1-day-1` | pepper | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,1) |
+| 5 | `i5-l21-u1-day-1` | airport | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,1) |
+| 5 | `i5-l21-u1-day-1` | hotel | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,2) |
+| 5 | `i5-l21-u1-day-1` | cinema | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,2) |
+| 5 | `i5-l21-u1-day-1` | museum | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,2) |
+| 5 | `i5-l21-u1-day-1` | dentist | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,2) |
+| 5 | `i5-l21-u1-day-2` | triangle | `apps/web/public/kids/media/sentence-island/words-01.webp` (0,3) |
+| 5 | `i5-l21-u1-day-5` | raw | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,2) |
+| 5 | `i5-l21-u2-day-1` | calendar | `apps/web/public/kids/media/sentence-island/words-01.webp` (1,3) |
+| 5 | `i5-l21-u2-day-1` | menu | `apps/web/public/kids/media/sentence-island/words-01.webp` (2,3) |
+| 5 | `i5-l21-u3-day-1` | gate | `apps/web/public/kids/media/sentence-island/words-01.webp` (3,3) |
+| 5 | `i5-l21-u3-day-1` | cottage | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,0) |
+| 5 | `i5-l21-u3-day-1` | village | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,0) |
+| 5 | `i5-l21-u3-day-5` | leader | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,2) |
+| 5 | `i5-l21-u3-day-5` | shark | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,3) |
+| 5 | `i5-l21-u3-day-5` | thunder | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,3) |
+| 5 | `i5-l21-u4-day-1` | flag | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,0) |
+| 5 | `i5-l21-u4-day-1` | bench | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,0) |
+| 5 | `i5-l21-u4-day-1` | sign | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,1) |
+| 5 | `i5-l21-u4-day-1` | toilet | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,1) |
+| 5 | `i5-l21-u4-day-5` | mosquito | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,3) |
+| 5 | `i5-l21-u4-day-5` | thief | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,3) |
+| 5 | `i5-l21-u5-day-1` | laugh | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,1) |
+| 5 | `i5-l21-u5-day-1` | tool | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,1) |
+| 5 | `i5-l21-u5-day-1` | shell | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,2) |
+| 5 | `i5-l21-u5-day-1` | station | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,2) |
+| 5 | `i5-l21-u5-day-1` | machine | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,2) |
+| 5 | `i5-l21-u5-day-1` | rope | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,2) |
+| 5 | `i5-l22-u1-day-1` | throw | `apps/web/public/kids/media/sentence-island/words-02.webp` (0,3) |
+| 5 | `i5-l22-u1-day-1` | block | `apps/web/public/kids/media/sentence-island/words-02.webp` (1,3) |
+| 5 | `i5-l22-u1-day-1` | ride | `apps/web/public/kids/media/sentence-island/words-02.webp` (2,3) |
+| 5 | `i5-l22-u1-day-5` | noisy | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,0) |
+| 5 | `i5-l22-u2-day-1` | feed | `apps/web/public/kids/media/sentence-island/words-02.webp` (3,3) |
+| 5 | `i5-l22-u2-day-1` | hide | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,0) |
+| 5 | `i5-l22-u2-day-1` | plane | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,0) |
+| 5 | `i5-l22-u2-day-1` | blow | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,0) |
+| 5 | `i5-l22-u2-day-5` | neighbour | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,0) |
+| 5 | `i5-l22-u2-day-5` | grumpy | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,0) |
+| 5 | `i5-l22-u2-day-5` | chameleon | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,0) |
+| 5 | `i5-l22-u3-day-1` | shake | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,0) |
+| 5 | `i5-l22-u3-day-1` | hole | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,1) |
+| 5 | `i5-l22-u3-day-1` | factory | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,1) |
+| 5 | `i5-l22-u3-day-1` | thin | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,1) |
+| 5 | `i5-l22-u3-day-5` | metre | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,1) |
+| 5 | `i5-l22-u3-day-5` | fibre | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,1) |
+| 5 | `i5-l22-u3-day-5` | colourful | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,1) |
+| 5 | `i5-l22-u4-day-1` | thick | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,1) |
+| 5 | `i5-l22-u4-day-1` | dig | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,2) |
+| 5 | `i5-l22-u4-day-5` | healthy | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,1) |
+| 5 | `i5-l22-u4-day-5` | march | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,2) |
+| 5 | `i5-l22-u4-day-5` | cave | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,2) |
+| 5 | `i5-l22-u5-day-1` | rat | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,2) |
+| 5 | `i5-l22-u5-day-5` | monster | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,2) |
+| 5 | `i5-l22-u5-day-5` | army | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,2) |
+| 5 | `i5-l22-u5-day-5` | kite | `apps/web/public/kids/media/sentence-island/words-05.webp` (0,3) |
+| 5 | `i5-l23-u1-day-5` | thread | `apps/web/public/kids/media/sentence-island/words-05.webp` (1,3) |
+| 5 | `i5-l23-u1-day-5` | guava | `apps/web/public/kids/media/sentence-island/words-05.webp` (2,3) |
+| 5 | `i5-l23-u2-day-5` | fabric | `apps/web/public/kids/media/sentence-island/words-05.webp` (3,3) |
+| 5 | `i5-l23-u3-day-5` | feast | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,0) |
+| 5 | `i5-l23-u5-day-5` | soap | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,0) |
+| 5 | `i5-l23-u5-day-5` | lizard | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,0) |
+| 5 | `i5-l24-u1-day-1` | plant | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,2) |
+| 5 | `i5-l24-u1-day-5` | petal | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,0) |
+| 5 | `i5-l24-u1-day-5` | peanut | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,1) |
+| 5 | `i5-l24-u2-day-1` | target | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,2) |
+| 5 | `i5-l24-u2-day-1` | pull | `apps/web/public/kids/media/sentence-island/words-03.webp` (0,3) |
+| 5 | `i5-l24-u2-day-5` | frighten | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,1) |
+| 5 | `i5-l24-u3-day-1` | mix | `apps/web/public/kids/media/sentence-island/words-03.webp` (1,3) |
+| 5 | `i5-l24-u3-day-5` | juicy | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,1) |
+| 5 | `i5-l24-u3-day-5` | sleepy | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,1) |
+| 5 | `i5-l24-u4-day-1` | wave | `apps/web/public/kids/media/sentence-island/words-03.webp` (2,3) |
+| 5 | `i5-l24-u4-day-1` | roll | `apps/web/public/kids/media/sentence-island/words-03.webp` (3,3) |
+| 5 | `i5-l24-u4-day-1` | net | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,0) |
+| 5 | `i5-l24-u4-day-1` | scale | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,0) |
+| 5 | `i5-l24-u4-day-5` | laughter | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,2) |
+| 5 | `i5-l24-u4-day-5` | parrot | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,2) |
+| 5 | `i5-l24-u5-day-1` | path | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,0) |
+| 5 | `i5-l24-u5-day-1` | branch | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,0) |
+| 5 | `i5-l24-u5-day-5` | donkey | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,2) |
+| 5 | `i5-l25-u1-day-1` | root | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,1) |
+| 5 | `i5-l25-u1-day-5` | beam | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,2) |
+| 5 | `i5-l25-u1-day-5` | cabbage | `apps/web/public/kids/media/sentence-island/words-06.webp` (0,3) |
+| 5 | `i5-l25-u2-day-1` | empty | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,1) |
+| 5 | `i5-l25-u2-day-1` | lock | `apps/web/public/kids/media/sentence-island/words-04.webp` (2,1) |
+| 5 | `i5-l25-u3-day-1` | knock | `apps/web/public/kids/media/sentence-island/words-04.webp` (3,1) |
+| 5 | `i5-l25-u3-day-1` | slide | `apps/web/public/kids/media/sentence-island/words-04.webp` (0,2) |
+| 5 | `i5-l25-u4-day-5` | web | `apps/web/public/kids/media/sentence-island/words-06.webp` (1,3) |
+| 5 | `i5-l25-u4-day-5` | lightning | `apps/web/public/kids/media/sentence-island/words-06.webp` (2,3) |
+| 5 | `i5-l25-u4-day-5` | cattle | `apps/web/public/kids/media/sentence-island/words-06.webp` (3,3) |
+| 5 | `i5-l25-u5-day-1` | pour | `apps/web/public/kids/media/sentence-island/words-04.webp` (1,2) |
+| 5 | `i5-l25-u5-day-5` | worm | `apps/web/public/kids/media/sentence-island/words-07.webp` (0,0) |
+| 5 | `i5-l25-u5-day-5` | chicks | `apps/web/public/kids/media/sentence-island/words-07.webp` (1,0) |
+| 5 | `i5-l25-u5-day-5` | seller | `apps/web/public/kids/media/sentence-island/words-07.webp` (2,0) |
+| 5 | `i5-l25-u5-day-5` | germ | `apps/web/public/kids/media/sentence-island/words-07.webp` (3,0) |
+
