@@ -1,0 +1,5762 @@
+{
+ "plan_sha": "5a028bd04a49597e264daf4b158a24a59caf8c607aabdff255d10ffe9bd82ec2",
+ "at": "2026-12-25T07:38:01.121Z",
+ "books": [
+  {
+   "id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "illustrations": [
+    {
+     "alt": "I see the sun.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "0cdf9a13c7fe69a6252deee83b92b4b6b4c4abfd6dd9281013c3df007cd1ee9c"
+     },
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708.webp",
+     "words": [
+      "sun"
+     ],
+     "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708"
+    },
+    {
+     "alt": "I see the moon.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "48f21aa90707f1173ce8600ed9fe6b81066901908cd7b0a162aae80eed6fea12"
+     },
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895.webp",
+     "words": [
+      "moon"
+     ],
+     "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895"
+    },
+    {
+     "alt": "I see a star.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "7620dc97757c7a5d6b2f0a750f59586214bcef7d46911c6caf81f82c15b8453d"
+     },
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790.webp",
+     "words": [
+      "star"
+     ],
+     "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790"
+    },
+    {
+     "alt": "I see blue rain.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "7484e10ecee25b9ef5b18e19b96becb936db0531cebfd715ce32bcc2c08f3302"
+     },
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/ded5f8da96551cbf97e25064f89333bb0747aaef44aab931c3624b448fc1adf9.webp",
+     "words": [
+      "rain"
+     ],
+     "sha256": "ded5f8da96551cbf97e25064f89333bb0747aaef44aab931c3624b448fc1adf9"
+    },
+    {
+     "alt": "Here is my red cup.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "fc80af4188f8c3f14632933b367b6046935c38e957f855ef2a39aab95d73d06b"
+     },
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/776e9a2b537f83bf4c11532538dfbe90ec2230d06cb908211d97af8a0c366923.webp",
+     "words": [
+      "cup"
+     ],
+     "sha256": "776e9a2b537f83bf4c11532538dfbe90ec2230d06cb908211d97af8a0c366923"
+    },
+    {
+     "alt": "Here is my book.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "c297e997015bb80d54aa77998839d4a832b0c7b34109300da9b60416ed43e486"
+     },
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/d1861ba8a643467d4552d42f5a4c4633168fc43ea3e4680229b1fd69a4d3720a.webp",
+     "words": [
+      "book"
+     ],
+     "sha256": "d1861ba8a643467d4552d42f5a4c4633168fc43ea3e4680229b1fd69a4d3720a"
+    },
+    {
+     "alt": "Is it the moon?",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "980e00a3dc5dd7065dd2a2dedac7b2482688c0c95cac8b898014da4f070d2886"
+     },
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65.webp",
+     "words": [
+      "egg"
+     ],
+     "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65"
+    },
+    {
+     "alt": "It is my egg!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "abbf6dfe40d24d4006b3eec1dc0264a9d4c17dce3ea0a79d245d2558d3943973"
+     },
+     "idx": 7,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-sky-things/4a1c5ac2aeeebd1bddd368b1346dfccbe9ad0a99c7b74eafee966e594e01d82f.webp",
+     "words": [
+      "egg"
+     ],
+     "sha256": "4a1c5ac2aeeebd1bddd368b1346dfccbe9ad0a99c7b74eafee966e594e01d82f"
+    }
+   ]
+  },
+  {
+   "id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "illustrations": [
+    {
+     "alt": "I see one sun.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "e9ebe8dbc9b2c8ec9f83ced8c0da9c37edc54b1bb2e66c54acd10e39f0f093bb"
+     },
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-numbers/17f48053a22cf51a8444df77abab5a1875cf49c8ec35b9b5bda375d4dc645067.webp",
+     "words": [
+      "sun"
+     ],
+     "sha256": "17f48053a22cf51a8444df77abab5a1875cf49c8ec35b9b5bda375d4dc645067"
+    },
+    {
+     "alt": "I see two stars.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "2d28775d681bd072271a0e5fd3571142a5d8ac92faf9a3ff66af85e7078c894d"
+     },
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-numbers/3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5.webp",
+     "words": [
+      "star",
+      "star"
+     ],
+     "sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5"
+    },
+    {
+     "alt": "I see three cups.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "0bf4027ae34d37dcb994c6fc5f0bf480b71e6f10917d7dde2d96d6c59ee3a21e"
+     },
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-numbers/50daf6de2c147a33a46cbf4a40b1da012b749e345aacf1f1ed53a02c40ad5884.webp",
+     "sha256": "50daf6de2c147a33a46cbf4a40b1da012b749e345aacf1f1ed53a02c40ad5884"
+    },
+    {
+     "alt": "Here are two green hats.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "6f2086e89bb407300be08c0777a8ea82ece1bcd708b41755bc85125e29367d9d"
+     },
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-numbers/193d6d01a5399b0279ec5c0f90e6fe844afb1d6eaa2642869eb1ccd48666e8c0.webp",
+     "words": [
+      "hat",
+      "hat"
+     ],
+     "sha256": "193d6d01a5399b0279ec5c0f90e6fe844afb1d6eaa2642869eb1ccd48666e8c0"
+    },
+    {
+     "alt": "Here is one egg.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "3bea8592d10b14573f143a6ca312f2d2ddd88c9f4cbefd0608b049e20280d63e"
+     },
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-numbers/0ad55666de3df6e246f1a7af3180c2038a52ecdc34985fa35afdee298a5a157d.webp",
+     "words": [
+      "egg"
+     ],
+     "sha256": "0ad55666de3df6e246f1a7af3180c2038a52ecdc34985fa35afdee298a5a157d"
+    },
+    {
+     "alt": "Here are two eggs!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "0dd887cb927fcb358773a22c9829814db96398a0eaff88ce7d2c81a61d1b02e4"
+     },
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-numbers/6aa15f19ebf18b181a2cfc0e457724dcdf758484dffcc1076adb0f2b829a2bf5.webp",
+     "words": [
+      "egg",
+      "egg"
+     ],
+     "sha256": "6aa15f19ebf18b181a2cfc0e457724dcdf758484dffcc1076adb0f2b829a2bf5"
+    }
+   ]
+  },
+  {
+   "id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "illustrations": [
+    {
+     "alt": "Up, up, up!",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-move-together/b9bef8743620e5d6dea4e3643c7c516565416cba42c37c0e872af503a534930f.webp",
+     "words": [
+      "up"
+     ],
+     "sha256": "b9bef8743620e5d6dea4e3643c7c516565416cba42c37c0e872af503a534930f"
+    },
+    {
+     "alt": "I run and run!",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-move-together/f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815.webp",
+     "words": [
+      "run"
+     ],
+     "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815"
+    },
+    {
+     "alt": "Down, down, down!",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-move-together/f21f553df034a7258a7d39fac1819e3831749ae07724915079750711aa1231f8.webp",
+     "words": [
+      "down"
+     ],
+     "sha256": "f21f553df034a7258a7d39fac1819e3831749ae07724915079750711aa1231f8"
+    },
+    {
+     "alt": "I sit down.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-move-together/d2493628f1780f995f71021d6837f0d90e5051b341ffa9a6c991c3e396ba7006.webp",
+     "words": [
+      "sit"
+     ],
+     "sha256": "d2493628f1780f995f71021d6837f0d90e5051b341ffa9a6c991c3e396ba7006"
+    },
+    {
+     "alt": "I eat my bread.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-move-together/4323f8b209be2c59599292f1d9e61eb18a5980ca5575eaeef091395516a71350.webp",
+     "words": [
+      "eat"
+     ],
+     "sha256": "4323f8b209be2c59599292f1d9e61eb18a5980ca5575eaeef091395516a71350"
+    },
+    {
+     "alt": "Here is Mom, and I sleep.",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-move-together/ee9c36b877c6c71ce88b328042e41fe52941b314528a05a40e37e47e729e18d7.webp",
+     "words": [
+      "sleep",
+      "mom"
+     ],
+     "sha256": "ee9c36b877c6c71ce88b328042e41fe52941b314528a05a40e37e47e729e18d7"
+    }
+   ]
+  },
+  {
+   "id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "illustrations": [
+    {
+     "alt": "Here is my bread.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/b61dc0758c938de0ab6f191ebf79e09d08f302c1b328bfafa732d837bfef949c.webp",
+     "words": [
+      "bread"
+     ],
+     "sha256": "b61dc0758c938de0ab6f191ebf79e09d08f302c1b328bfafa732d837bfef949c"
+    },
+    {
+     "alt": "Here is my rice.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/2f459af68aa65225f7b97156faf49f6b80f0111f421249ec70b141d12ef1e59b.webp",
+     "words": [
+      "rice"
+     ],
+     "sha256": "2f459af68aa65225f7b97156faf49f6b80f0111f421249ec70b141d12ef1e59b"
+    },
+    {
+     "alt": "Here is my milk.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/7621da9633b4eafd650c68318184c68a3792d1f5f1db21549b862a59765d8e3f.webp",
+     "words": [
+      "milk"
+     ],
+     "sha256": "7621da9633b4eafd650c68318184c68a3792d1f5f1db21549b862a59765d8e3f"
+    },
+    {
+     "alt": "Here is my egg.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1.webp",
+     "words": [
+      "egg"
+     ],
+     "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1"
+    },
+    {
+     "alt": "Here is my water.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/2f5da3c50b8fd4a5ac7daf834fada12562d26dac28bd4e2d77c5b73305f552df.webp",
+     "words": [
+      "water"
+     ],
+     "sha256": "2f5da3c50b8fd4a5ac7daf834fada12562d26dac28bd4e2d77c5b73305f552df"
+    },
+    {
+     "alt": "Is it my cake?",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/ca1380d26456f9e5b24400308053430c92b71b935dbe2b5f6f56cde04d06773c.webp",
+     "words": [
+      "cake"
+     ],
+     "sha256": "ca1380d26456f9e5b24400308053430c92b71b935dbe2b5f6f56cde04d06773c"
+    },
+    {
+     "alt": "It is our cake!",
+     "idx": 6,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-breakfast/14cf556174ec1273552d44b2c81caeba283d900d6aeb6dd94d382c2b28577cd6.webp",
+     "words": [
+      "cake",
+      "family"
+     ],
+     "sha256": "14cf556174ec1273552d44b2c81caeba283d900d6aeb6dd94d382c2b28577cd6"
+    }
+   ]
+  },
+  {
+   "id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "illustrations": [
+    {
+     "alt": "My red cup is hot.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-warm-cold/76561a262db32ff5205f633b9eaede5e37d0f1ae1ed434961029aa46debfac19.webp",
+     "words": [
+      "hot"
+     ],
+     "sha256": "76561a262db32ff5205f633b9eaede5e37d0f1ae1ed434961029aa46debfac19"
+    },
+    {
+     "alt": "I am cold in my blue hat.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-warm-cold/a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd.webp",
+     "words": [
+      "cold"
+     ],
+     "sha256": "a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd"
+    },
+    {
+     "alt": "I see the sun and a hot cup.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-warm-cold/acb71aa7af6b03663f24691ea653b3551f08a3c303a335222790dcfc1d610cf8.webp",
+     "words": [
+      "sun",
+      "hot"
+     ],
+     "sha256": "acb71aa7af6b03663f24691ea653b3551f08a3c303a335222790dcfc1d610cf8"
+    },
+    {
+     "alt": "I see the moon, and I am cold.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-warm-cold/43e6c6ebfad3593896e0ac4d0c9b80659f517d8ce15fe17f77ae34f70dbcc0de.webp",
+     "words": [
+      "moon",
+      "cold"
+     ],
+     "sha256": "43e6c6ebfad3593896e0ac4d0c9b80659f517d8ce15fe17f77ae34f70dbcc0de"
+    },
+    {
+     "alt": "I see two hot cups.",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-warm-cold/aaa809ffc33dceaf9b78265089d03b711b0b9348c29e3925f7578292b63f5e18.webp",
+     "words": [
+      "hot",
+      "hot"
+     ],
+     "sha256": "aaa809ffc33dceaf9b78265089d03b711b0b9348c29e3925f7578292b63f5e18"
+    },
+    {
+     "alt": "I see Mom and a hot cup!",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-warm-cold/bb7430cc9efe795ae362310c5a1406375ce76f1c541c1b00bd0daa25012270d8.webp",
+     "words": [
+      "mom",
+      "hot"
+     ],
+     "sha256": "bb7430cc9efe795ae362310c5a1406375ce76f1c541c1b00bd0daa25012270d8"
+    }
+   ]
+  },
+  {
+   "id": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "illustrations": [
+    {
+     "alt": "Here is my door.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "e853331f027e5fc3964558aab9820b1f3c5ed2aa65747026345ac2c7f4f39d9c"
+     },
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-my-room/b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a.webp",
+     "words": [
+      "door"
+     ],
+     "sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a"
+    },
+    {
+     "alt": "Here is my bed.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "badb7d468c79f26724d21ff42bb11a8e592fa8a260b9587adf439701feee6afe"
+     },
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-my-room/16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a.webp",
+     "words": [
+      "bed"
+     ],
+     "sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a"
+    },
+    {
+     "alt": "Here is my green bag.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "23f0a3dcce4c30e87b53881fb8ff0d5cbdfcfe53017411866b847de4dc9a0d12"
+     },
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-my-room/d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168.webp",
+     "words": [
+      "bag"
+     ],
+     "sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168"
+    },
+    {
+     "alt": "Here is my box.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "da7832215c51353cb05657e03ebacbbff4f2bf37f47d6e641c4b3d26815bf35f"
+     },
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-my-room/ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd.webp",
+     "words": [
+      "box"
+     ],
+     "sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd"
+    },
+    {
+     "alt": "I see my box and a cat!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "83e993fc57a5b7baf7f7daeac9435be2c48f7fd23fc7f93fde561a3642ec6ab9"
+     },
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-my-room/2c9904e52df31193287ae120cf78564cb3b379ee9cdc083dd9003323f64118a6.webp",
+     "words": [
+      "box",
+      "cat"
+     ],
+     "sha256": "2c9904e52df31193287ae120cf78564cb3b379ee9cdc083dd9003323f64118a6"
+    },
+    {
+     "alt": "It is my orange cat!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 9차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "fe1a81eafd6b9eff61724904089f6519fbdda490b1bdf37b1e457c4dd2f7358e"
+     },
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-my-room/4f44f0c6cf1977131d9102eb904de9e5ee126372280cf8b433cb1ef40212acef.webp",
+     "words": [
+      "cat"
+     ],
+     "sha256": "4f44f0c6cf1977131d9102eb904de9e5ee126372280cf8b433cb1ef40212acef"
+    }
+   ]
+  },
+  {
+   "id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "illustrations": [
+    {
+     "alt": "I am happy.",
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feelings/b72eec0f4c567d6c00efef2b84ce995a0f3a7e034f107662ab9ecd5c472d2599.webp",
+     "words": [
+      "happy"
+     ],
+     "sha256": "b72eec0f4c567d6c00efef2b84ce995a0f3a7e034f107662ab9ecd5c472d2599"
+    },
+    {
+     "alt": "I see the sun, and I am happy.",
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feelings/66a571477117e1411ba116ddf415d9e386061c247c2e56ec8f806a5f0eac3bce.webp",
+     "words": [
+      "sun",
+      "happy"
+     ],
+     "sha256": "66a571477117e1411ba116ddf415d9e386061c247c2e56ec8f806a5f0eac3bce"
+    },
+    {
+     "alt": "I see rain, and I am sad.",
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feelings/1851113b9e195391a5d197a6627c79370da5356e68b33ef1cb964a50d6f14109.webp",
+     "words": [
+      "rain",
+      "sad"
+     ],
+     "sha256": "1851113b9e195391a5d197a6627c79370da5356e68b33ef1cb964a50d6f14109"
+    },
+    {
+     "alt": "Mom, I am sad.",
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feelings/7cffeea9f16a0e85b18c0b9c8a921b2a6599f8b0741f4e36cca8eb7cc8ae7fc3.webp",
+     "words": [
+      "mom",
+      "sad"
+     ],
+     "sha256": "7cffeea9f16a0e85b18c0b9c8a921b2a6599f8b0741f4e36cca8eb7cc8ae7fc3"
+    },
+    {
+     "alt": "I see Mom and a cake!",
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feelings/1783111008e06d4aacf4d90986526bc91d0d5db3490269de9882d400f1829554.webp",
+     "words": [
+      "mom",
+      "cake"
+     ],
+     "sha256": "1783111008e06d4aacf4d90986526bc91d0d5db3490269de9882d400f1829554"
+    },
+    {
+     "alt": "Here is a cake, and I am happy!",
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feelings/a919ed916262ffc36ae024229d329b01d166472519b0c9767673cab4dbc8ea7f.webp",
+     "words": [
+      "cake",
+      "happy"
+     ],
+     "sha256": "a919ed916262ffc36ae024229d329b01d166472519b0c9767673cab4dbc8ea7f"
+    }
+   ]
+  },
+  {
+   "id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "illustrations": [
+    {
+     "alt": "This is my brown hair.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "c8ba3d0daf4168de8349e902c701a03dc1ab4b55ebc265b5ca8a1d3af51ba9c4"
+     },
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-dress-up/51c3b618fa83d23a433dcd84beef8c53cc5343cc104a72cdc1797ecacb64f5a8.webp",
+     "words": [
+      "hair"
+     ],
+     "sha256": "51c3b618fa83d23a433dcd84beef8c53cc5343cc104a72cdc1797ecacb64f5a8"
+    },
+    {
+     "alt": "This is my green hat.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "c7c11864bf95dbffe7f5d405e1c5f3d8ffa0098cb9ef41b4c185a7f1bc07955a"
+     },
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-dress-up/ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29.webp",
+     "words": [
+      "hat"
+     ],
+     "sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29"
+    },
+    {
+     "alt": "This is my yellow shoe.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "b4285b6353434a0f7edeab228813cea6e0296b3e36e41b34d02dc10f74524b79"
+     },
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-dress-up/cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b.webp",
+     "words": [
+      "shoe"
+     ],
+     "sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b"
+    },
+    {
+     "alt": "I see two yellow shoes.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "dacf903bf9c07822284aa340535a65f4d756c62eb2422679cc5b24ad694c58d6"
+     },
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-dress-up/610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a.webp",
+     "words": [
+      "shoe",
+      "shoe"
+     ],
+     "sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a"
+    },
+    {
+     "alt": "This is my green bag.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "1f826be1ff0d968fd428815cc7a154601ab12fea852764566849e96400b029ce"
+     },
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-dress-up/d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b.webp",
+     "words": [
+      "bag"
+     ],
+     "sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b"
+    },
+    {
+     "alt": "Here are my hat and my shoe!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "0736f9be0d7dfe9d9538f902171c700e447259cbc57f83261d6db68e7c969d92"
+     },
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-dress-up/1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c.webp",
+     "words": [
+      "hat",
+      "shoe"
+     ],
+     "sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c"
+    }
+   ]
+  },
+  {
+   "id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "illustrations": [
+    {
+     "alt": "This is my leg.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "ab2581fc37979b2fb52aa07f8d849ce85dc936089192a30e5921fb5c9a096b91"
+     },
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feet-go/01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103.webp",
+     "words": [
+      "leg"
+     ],
+     "sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103"
+    },
+    {
+     "alt": "I see my leg and my foot.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "93dd05f09caa8681a60477e1c4b53686c51b3ab80f753e29fdf13446a7178375"
+     },
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feet-go/90f8c061dd2a9d0b31d1bf01e04632aa8b9402d76b7cae5d77f0d1397384ecd7.webp",
+     "words": [
+      "leg",
+      "foot"
+     ],
+     "sha256": "90f8c061dd2a9d0b31d1bf01e04632aa8b9402d76b7cae5d77f0d1397384ecd7"
+    },
+    {
+     "alt": "My shoe is blue.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "6d9d1c758b0471631592ea87abd73f6eafff305ee06a14b9e31c5fd89637fad3"
+     },
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feet-go/a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c.webp",
+     "words": [
+      "leg"
+     ],
+     "sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c"
+    },
+    {
+     "alt": "Here is my leg, and I can run!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "352aba07782055c046af616fc6fe3cf7ca06458fdfb6780a342705dfa1f5440a"
+     },
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feet-go/592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212.webp",
+     "words": [
+      "leg",
+      "run"
+     ],
+     "sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212"
+    },
+    {
+     "alt": "Here is a horse with four legs.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "0b1f835b82394431c3b4dc35927409f6056de5ef3409cbfaa40f71cd0347562e"
+     },
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feet-go/d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc.webp",
+     "words": [
+      "horse"
+     ],
+     "sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc"
+    },
+    {
+     "alt": "I sit down.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "853add299878095f30470349d205b5ea27c860a55b637b7490385c7210329b96"
+     },
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-feet-go/1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754.webp",
+     "words": [
+      "sit"
+     ],
+     "sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754"
+    }
+   ]
+  },
+  {
+   "id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "illustrations": [
+    {
+     "alt": "This is my arm.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "aab68ceded6954b5537eaaa93315f2120847e4ac32dc40235899cb2e1aa67ffb"
+     },
+     "idx": 0,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-hands-help/95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30.webp",
+     "words": [
+      "arm"
+     ],
+     "sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30"
+    },
+    {
+     "alt": "I see my arm and my hand.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "6d2f13532a30d995ce0a288edf046ee6371a557618430de0b8d73a52448e203d"
+     },
+     "idx": 1,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-hands-help/4d3e86b3c68dd13b3fe16b78bf6b931b9b28a86b3db1682c0d1f96a5ca23544e.webp",
+     "words": [
+      "arm",
+      "hand"
+     ],
+     "sha256": "4d3e86b3c68dd13b3fe16b78bf6b931b9b28a86b3db1682c0d1f96a5ca23544e"
+    },
+    {
+     "alt": "Up, up, my arm is up!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "23e9df2bc43e0a046cf15f278f1913a8e653fc8d7fd6f3243feae901396ae679"
+     },
+     "idx": 2,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-hands-help/9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f.webp",
+     "words": [
+      "arm"
+     ],
+     "sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f"
+    },
+    {
+     "alt": "I see my arm and a cup.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "15be8129ff803afe3ee3bb5087ead8c0a81bbdb4062d0e72b5dce61299023782"
+     },
+     "idx": 3,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-hands-help/c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f.webp",
+     "words": [
+      "arm",
+      "cup"
+     ],
+     "sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f"
+    },
+    {
+     "alt": "I see my arm and a cake.",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "284cad114903b7854a63d087efcaf6a75cec3c5fec0c9bd9116ebab2bb844a2e"
+     },
+     "idx": 4,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-hands-help/22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c.webp",
+     "words": [
+      "arm",
+      "cake"
+     ],
+     "sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c"
+    },
+    {
+     "alt": "Here is my arm, and I am happy!",
+     "art": {
+      "kind": "scene",
+      "round": "열리는 책 11차",
+      "source": "Vocaflow-play-papercut art-src/game/story",
+      "png_sha256": "a456f93c9a0bb8296053460cf9e9969c4d7a9423d6ea953d4f02a0f033d18c4f"
+     },
+     "idx": 5,
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit-hands-help/9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1.webp",
+     "words": [
+      "arm",
+      "happy"
+     ],
+     "sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1"
+    }
+   ]
+  }
+ ],
+ "bundles": [
+  {
+   "id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+   "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "컵 그림과 책 그림을 찾아 짚으며 이름을 말해 보아요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "sun",
+     "moon",
+     "star",
+     "cup",
+     "book",
+     "egg"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 1,
+     "judged": []
+    },
+    "opening": {
+     "word": "sun",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "book",
+      "cup",
+      "egg",
+      "moon",
+      "rain",
+      "star",
+      "sun"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/page-03-629850ba9788.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "629850ba9788555b83e26f8f4dd978e65ea6b4e3dfdc8da81037eb47f8295efb",
+      "seconds": 2.07,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/page-04-004d9136a7ab.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e",
+      "seconds": 2.21,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/page-06-ab1ebdbf76c4.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af",
+      "seconds": 1.66,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 7,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/page-07-726f18d5f660.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925",
+      "seconds": 1.53,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p07s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/page-08-cca3f6bc5a71.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6",
+      "seconds": 1.83,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       5,
+       2
+      ],
+      "prompt_ko": "컵이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       5,
+       1
+      ],
+      "prompt_ko": "책이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       7,
+       0,
+       4
+      ],
+      "prompt_ko": "알이 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a red cup.",
+     "question_ko": "무엇이 보이니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "I see the sun.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "sun"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see the moon.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "moon"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see a star.",
+      "words": [
+       "i",
+       "see",
+       "a",
+       "star"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I see blue rain.",
+      "words": [
+       "i",
+       "see",
+       "blue",
+       "rain"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Here is my red cup.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "red",
+       "cup"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Here is my book.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "book"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "Is it the moon?",
+      "words": [
+       "is",
+       "it",
+       "the",
+       "moon"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "It is my egg!",
+      "words": [
+       "it",
+       "is",
+       "my",
+       "egg"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        4,
+        5
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is my red cup.",
+        "illustration": 4
+       },
+       "prompt_ko": "빨간 컵은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "06c44dfec206fff204aaf6052742947b7787c868b8a103ef0b8bd6045be1140d",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T11:13:42.000Z",
+       "sha": "daa0312cc10e6c32139c52da523aaae76636a2eb81f0f15942b7f2ef2d7177c2",
+       "kind": "ai_review",
+       "actor": "claude-r9-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T11:19:29.417Z",
+       "sha": "daa0312cc10e6c32139c52da523aaae76636a2eb81f0f15942b7f2ef2d7177c2",
+       "kind": "ai_review",
+       "actor": "codex-r9-page-art",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 33,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "The Sun, the Moon, and My Egg",
+      "flavor": "bedtime",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "I see the sun.",
+        "speaker": "narrator",
+        "say_text": "I see the sun."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see the moon.",
+        "speaker": "narrator",
+        "say_text": "I see the moon."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see a star.",
+        "speaker": "narrator",
+        "say_text": "I see a star."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "I see blue rain.",
+        "speaker": "narrator",
+        "say_text": "I see blue rain."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "Here is my red cup.",
+        "speaker": "narrator",
+        "say_text": "Here is my red cup."
+       },
+       {
+        "id": "p06s1",
+        "kind": "statement",
+        "page": 6,
+        "text": "Here is my book.",
+        "speaker": "narrator",
+        "say_text": "Here is my book."
+       },
+       {
+        "id": "p07s1",
+        "kind": "yesno",
+        "page": 7,
+        "text": "Is it the moon?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Is it the moon?"
+       },
+       {
+        "id": "p08s1",
+        "kind": "exclaim",
+        "page": 8,
+        "text": "It is my egg!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "It is my egg!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "I see the sun.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3",
+        "made_at": "2026-12-22",
+        "seconds": 2.03
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see the moon.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/3b57f8001595c289be827d79df2efde52f14ac2c4e697f069cceca8354d93a99.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "3b57f8001595c289be827d79df2efde52f14ac2c4e697f069cceca8354d93a99",
+        "made_at": "2026-12-22",
+        "seconds": 2.02
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see a star.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/305aa101f28537900abdd38c2f5b568487a7e15c3fccb40ab6805f0051103756.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "305aa101f28537900abdd38c2f5b568487a7e15c3fccb40ab6805f0051103756",
+        "made_at": "2026-12-23",
+        "seconds": 2.07
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "I see blue rain.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e",
+        "made_at": "2026-12-24",
+        "seconds": 2.21
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "Here is my red cup.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/e92142d6a6b18daa633be775684aaacaea4eea16339b23ac3e8bb57f9f131402.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e92142d6a6b18daa633be775684aaacaea4eea16339b23ac3e8bb57f9f131402",
+        "made_at": "2026-12-22",
+        "seconds": 2.29
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Here is my book.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af",
+        "made_at": "2026-12-23",
+        "seconds": 1.66
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "Is it the moon?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925",
+        "made_at": "2026-12-24",
+        "seconds": 1.53
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "It is my egg!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/09153631-171d-4fcd-9961-f96d77b0f49c/clear/cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6",
+        "made_at": "2026-12-23",
+        "seconds": 1.83
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "집에 있는 컵과 책을 찾아 cup, book 하고 말해 보기",
+    "word_count_basis": {
+     "pages": 8,
+     "counts": [
+      33,
+      33
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "4d1152717c5789b44716da87d224deda95fa3b8cfa6eea9ebfc508ce15a36d90",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T11:34:43.62624+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+   "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "그림 속 물건을 손가락으로 하나씩 짚으며 one, two, three 를 따라 세어 보아요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "one",
+     "two",
+     "three",
+     "star",
+     "cup",
+     "hat"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 3,
+     "judged": []
+    },
+    "opening": {
+     "word": "one",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "cups",
+      "egg",
+      "eggs",
+      "hats",
+      "stars",
+      "sun"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/page-01-b458d4cf5edb.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "b458d4cf5edbcbb63bde27a0a5dfb60fcda79e7a05aab0716fb93cbc41b36aff",
+      "seconds": 3.5,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/page-02-04ac47cc5d5e.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "04ac47cc5d5ecd6ee1e564b4c3ba365ae0af6549676d3a84895ad24306f5c9fe",
+      "seconds": 2.88,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/page-04-3a25e9c6ff65.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "3a25e9c6ff6520093f6fec42a545959f2019b3eb7842858159f5836e6d6f823e",
+      "seconds": 3.18,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/page-05-405403d0bf6a.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "405403d0bf6a5e62eee2d6c5088d7ad65e4af287941eb971303c8c2771d40df0",
+      "seconds": 2.28,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/page-06-e5cae08c1585.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22",
+      "seconds": 3.04,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       0,
+       4
+      ],
+      "prompt_ko": "모자가 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       2,
+       5
+      ],
+      "prompt_ko": "컵이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       1,
+       3
+      ],
+      "prompt_ko": "별이 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see one egg.",
+     "question_ko": "알이 몇 개 보이니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "I see one sun.",
+      "words": [
+       "i",
+       "see",
+       "one",
+       "sun"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see two stars.",
+      "words": [
+       "i",
+       "see",
+       "two",
+       "stars"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see three cups.",
+      "words": [
+       "i",
+       "see",
+       "three",
+       "cups"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Here are two green hats.",
+      "words": [
+       "here",
+       "are",
+       "two",
+       "green",
+       "hats"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Here is one egg.",
+      "words": [
+       "here",
+       "is",
+       "one",
+       "egg"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Here are two eggs!",
+      "words": [
+       "here",
+       "are",
+       "two",
+       "eggs"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        0,
+        1,
+        2
+       ],
+       "evidence": {
+        "basis": "picture",
+        "quote": "I see three cups.",
+        "illustration": 2
+       },
+       "prompt_ko": "컵 세 개는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "598781a0148cc4e846315e1c7416a6fd065ab2f80f22a47a4047ced3f9c2b0ab",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "598781a0148cc4e846315e1c7416a6fd065ab2f80f22a47a4047ced3f9c2b0ab",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T11:13:42.000Z",
+       "sha": "30d5d44612e8626e8f599c8072b46285931246480ae18680c3e47491b8f33f34",
+       "kind": "ai_review",
+       "actor": "claude-r9-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T11:19:29.417Z",
+       "sha": "30d5d44612e8626e8f599c8072b46285931246480ae18680c3e47491b8f33f34",
+       "kind": "ai_review",
+       "actor": "codex-r9-page-art",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 25,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "One, Two, Three",
+      "flavor": "counting",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "I see one sun.",
+        "speaker": "narrator",
+        "say_text": "I see one sun."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see two stars.",
+        "speaker": "narrator",
+        "say_text": "I see two stars."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see three cups.",
+        "speaker": "narrator",
+        "say_text": "I see three cups."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Here are two green hats.",
+        "speaker": "narrator",
+        "say_text": "Here are two green hats."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "Here is one egg.",
+        "speaker": "narrator",
+        "say_text": "Here is one egg."
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "Here are two eggs!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Here are two eggs!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "I see one sun.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/0be202b2abc64213d892bb16fafc7950ebfab8d4f0aba025eaabb0006012be35.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "0be202b2abc64213d892bb16fafc7950ebfab8d4f0aba025eaabb0006012be35",
+        "made_at": "2026-12-23",
+        "seconds": 3.5
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see two stars.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/c38b28014a92bc6f40a4408be2db039f2b33d4d10922ebe95c26cc5f2e4f5f11.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "c38b28014a92bc6f40a4408be2db039f2b33d4d10922ebe95c26cc5f2e4f5f11",
+        "made_at": "2026-12-23",
+        "seconds": 2.88
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see three cups.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd",
+        "made_at": "2026-12-22",
+        "seconds": 2.48
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Here are two green hats.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/17ac68c13f138186bd441fb5b940d27a2fa8051346894f4d5ff34461b0014200.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "17ac68c13f138186bd441fb5b940d27a2fa8051346894f4d5ff34461b0014200",
+        "made_at": "2026-12-23",
+        "seconds": 3.53
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "Here is one egg.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/a15e149fd3dc03782fcdeb09b4cdc14af3f31182c5474cbdf0c98ab0663dd792.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a15e149fd3dc03782fcdeb09b4cdc14af3f31182c5474cbdf0c98ab0663dd792",
+        "made_at": "2026-12-23",
+        "seconds": 2.28
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Here are two eggs!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/11797e99-7640-45ed-b87b-5ada8d3ea641/clear/e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22",
+        "made_at": "2026-12-23",
+        "seconds": 3.04
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "집에 있는 컵이나 신발을 one, two, three 로 세어 보기",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      25,
+      25
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "d23fad39579c0af0f03162b9d539706fd4b697e87f4e0e187d7f28f6e4b32908",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T11:34:45.331835+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
+   "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "edition_id": null,
+   "revision": 1,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "up 에서 두 팔을 올리고 down 에서 내리며 따라 말해 보아요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "up",
+     "down",
+     "run",
+     "sit",
+     "eat",
+     "sleep"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 10,
+     "judged": []
+    },
+    "opening": {
+     "word": "up",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "bread",
+      "down",
+      "eat",
+      "mom",
+      "run",
+      "sit",
+      "sleep",
+      "up"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/page-01-fa74e724764b.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "fa74e724764b2a0cd7fa0c21e12e53a7edfd3742ad0fdf5f6d417ee6cafacdd3",
+      "seconds": 1.76,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/page-02-d8374efd2fd1.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "d8374efd2fd1f1d49396bd4b4815d815838bde1c16a636a38b254ce60343e161",
+      "seconds": 2.01,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/page-03-d0d59ba83cb2.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "d0d59ba83cb244f64926c9976436f62b70b628243fabc89129d4c2791a1d7297",
+      "seconds": 2.41,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/page-04-a3b2fe3b294d.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "a3b2fe3b294db1c787f362506a3ec1ce5fd67dba2eab0711057d26748fb9e2e7",
+      "seconds": 1.31,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/page-05-9afec3ad22fa.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "9afec3ad22faf1e57fe999094a0b9aec59bd15a321143dd568479be24ece94fb",
+      "seconds": 2.91,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/page-06-f731e560c01f.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "f731e560c01f6dbb3d3d6459442402ee3fb241e0bf6237bf8a6ca5a0440102fc",
+      "seconds": 4.26,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       1,
+       4
+      ],
+      "prompt_ko": "앉는 모습이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       4,
+       0
+      ],
+      "prompt_ko": "먹는 모습이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       5,
+       0,
+       3
+      ],
+      "prompt_ko": "엄마가 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I sit down.",
+     "question_ko": "지금 무엇을 하니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "Up, up, up!",
+      "words": [
+       "up"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I run and run!",
+      "words": [
+       "i",
+       "run",
+       "and"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "Down, down, down!",
+      "words": [
+       "down"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I sit down.",
+      "words": [
+       "i",
+       "sit",
+       "down"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I eat my bread.",
+      "words": [
+       "i",
+       "eat",
+       "my",
+       "bread"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Here is Mom, and I sleep.",
+      "words": [
+       "here",
+       "is",
+       "mom",
+       "and",
+       "i",
+       "sleep"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        1,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I eat my bread.",
+        "illustration": 4
+       },
+       "prompt_ko": "아이가 빵을 먹는 그림은 어느 것인가요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "3dd339cb5ed4adbe388ff342a0d0037f921439ddefa2c19a4a30b890007a7520",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "3dd339cb5ed4adbe388ff342a0d0037f921439ddefa2c19a4a30b890007a7520",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "ce859fd866b7df434e791a872c4676c779fc52827f96c2786413f47f40d86c70",
+       "kind": "ai_review",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "ce859fd866b7df434e791a872c4676c779fc52827f96c2786413f47f40d86c70",
+       "kind": "ai_review",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 23,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "I Run and I Sit",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "Up, up, up!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Up, up, up!"
+       },
+       {
+        "id": "p02s1",
+        "kind": "exclaim",
+        "page": 2,
+        "text": "I run and run!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "I run and run!"
+       },
+       {
+        "id": "p03s1",
+        "kind": "exclaim",
+        "page": 3,
+        "text": "Down, down, down!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Down, down, down!"
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "I sit down.",
+        "speaker": "narrator",
+        "say_text": "I sit down."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "I eat my bread.",
+        "speaker": "narrator",
+        "say_text": "I eat my bread."
+       },
+       {
+        "id": "p06s1",
+        "kind": "statement",
+        "page": 6,
+        "text": "Here is Mom, and I sleep.",
+        "speaker": "narrator",
+        "say_text": "Here is Mom, and I sleep."
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "Up, up, up!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/e128d8cd6fbf366e2d817ca86ac7e88cc309b04c45f2a9b5359a1df413fb1aba.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e128d8cd6fbf366e2d817ca86ac7e88cc309b04c45f2a9b5359a1df413fb1aba",
+        "made_at": "2026-12-23",
+        "seconds": 1.77
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I run and run!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/4758b3515a8867b14e0854bc03f51043dc550cc3da0284e230890f7e9cd16331.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "4758b3515a8867b14e0854bc03f51043dc550cc3da0284e230890f7e9cd16331",
+        "made_at": "2026-12-23",
+        "seconds": 2.02
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "Down, down, down!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/d0d59ba83cb244f64926c9976436f62b70b628243fabc89129d4c2791a1d7297.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d0d59ba83cb244f64926c9976436f62b70b628243fabc89129d4c2791a1d7297",
+        "made_at": "2026-12-23",
+        "seconds": 2.41
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "I sit down.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+        "made_at": "2026-12-23",
+        "seconds": 1.31
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I eat my bread.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/9afec3ad22faf1e57fe999094a0b9aec59bd15a321143dd568479be24ece94fb.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "9afec3ad22faf1e57fe999094a0b9aec59bd15a321143dd568479be24ece94fb",
+        "made_at": "2026-12-23",
+        "seconds": 2.91
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Here is Mom, and I sleep.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/22883fe3-65d2-4bc6-96df-6c9d6515cb1c/clear/f731e560c01f6dbb3d3d6459442402ee3fb241e0bf6237bf8a6ca5a0440102fc.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f731e560c01f6dbb3d3d6459442402ee3fb241e0bf6237bf8a6ca5a0440102fc",
+        "made_at": "2026-12-23",
+        "seconds": 4.26
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "잠자리에 들기 전 sleep 하고 말해 보기",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      23,
+      23
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "b77f93cb42ef0808758650d2cfdf1d4e598cbd9fa34c03156f779a64e05c71d8",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T07:29:49.743459+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+   "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "edition_id": null,
+   "revision": 1,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "그림마다 Here is my 다음 낱말을 함께 따라 말해 보세요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "egg",
+     "water",
+     "bread",
+     "milk",
+     "rice",
+     "cake"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 9,
+     "judged": []
+    },
+    "opening": {
+     "word": "egg",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [
+      "bread",
+      "cake",
+      "egg",
+      "milk",
+      "rice",
+      "water"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/page-02-1d5b1815de7e.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "1d5b1815de7e90754ff802a6a3b6781e52577bce948f9f100c887c9e0bba824e",
+      "seconds": 2.32,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/page-03-79e45a199c54.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "79e45a199c54edfd16e264dd201f4575e6d6b877cd942801d8289c5994d9bf89",
+      "seconds": 2.16,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/page-04-b2394476bb6d.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "b2394476bb6dde922e04c70c78f16c619993b7d3dade7182471ed9c259841007",
+      "seconds": 2.11,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/page-05-98c259f5aacc.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "98c259f5aacc90ec2f434f69de224a6353215e0a03b971d9cc55f157872317db",
+      "seconds": 1.68,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/page-06-63ec530733bb.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75",
+      "seconds": 1.98,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 7,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/page-07-942a4fa02ffb.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f",
+      "seconds": 1.92,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p07s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       4
+      ],
+      "prompt_ko": "우유가 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       3
+      ],
+      "prompt_ko": "밥이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       3
+      ],
+      "prompt_ko": "달걀이 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is an egg.",
+     "question_ko": "이건 무엇이니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "Here is my bread.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "bread"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Here is my rice.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "rice"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "Here is my milk.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "milk"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Here is my egg.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "egg"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Here is my water.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "water"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Is it my cake?",
+      "words": [
+       "is",
+       "it",
+       "my",
+       "cake"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "It is our cake!",
+      "words": [
+       "it",
+       "is",
+       "our",
+       "cake"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        0,
+        2,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is my bread.",
+        "illustration": 0
+       },
+       "prompt_ko": "빵은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "601048c43876989799926172a8b92521f02f17cea9a013585d7b1f1a6f1cdf95",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "601048c43876989799926172a8b92521f02f17cea9a013585d7b1f1a6f1cdf95",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "ab604b2e9d2450505a283f9447c9a616689aa782f3d283f388b6d950517fda6f",
+       "kind": "ai_review",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "ab604b2e9d2450505a283f9447c9a616689aa782f3d283f388b6d950517fda6f",
+       "kind": "ai_review",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 28,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Here Is My Bread",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "Here is my bread.",
+        "speaker": "narrator",
+        "say_text": "Here is my bread."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "Here is my rice.",
+        "speaker": "narrator",
+        "say_text": "Here is my rice."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "Here is my milk.",
+        "speaker": "narrator",
+        "say_text": "Here is my milk."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Here is my egg.",
+        "speaker": "narrator",
+        "say_text": "Here is my egg."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "Here is my water.",
+        "speaker": "narrator",
+        "say_text": "Here is my water."
+       },
+       {
+        "id": "p06s1",
+        "kind": "yesno",
+        "page": 6,
+        "text": "Is it my cake?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Is it my cake?"
+       },
+       {
+        "id": "p07s1",
+        "kind": "exclaim",
+        "page": 7,
+        "text": "It is our cake!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "It is our cake!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "Here is my bread.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/7eb71aa198ceec827e25c71ea5cb6aa679f9523c95318c5813c9bbb42e2c58f7.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "7eb71aa198ceec827e25c71ea5cb6aa679f9523c95318c5813c9bbb42e2c58f7",
+        "made_at": "2026-12-22",
+        "seconds": 1.75
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "Here is my rice.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/547d26cdad2be8b9bb412cf88fac6f0f6a4adf2d45b398a7c0dfaff61427cbba.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "547d26cdad2be8b9bb412cf88fac6f0f6a4adf2d45b398a7c0dfaff61427cbba",
+        "made_at": "2026-12-23",
+        "seconds": 2.32
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "Here is my milk.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/e327699a9f1d6679c85c7af69853cd2f669bd69dc96cffd649f568b6210a578a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e327699a9f1d6679c85c7af69853cd2f669bd69dc96cffd649f568b6210a578a",
+        "made_at": "2026-12-23",
+        "seconds": 2.16
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Here is my egg.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/83aa754141ed98c441b3fc88fc0a7007a8400b8454fa27d213e92123de7c29c1.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "83aa754141ed98c441b3fc88fc0a7007a8400b8454fa27d213e92123de7c29c1",
+        "made_at": "2026-12-23",
+        "seconds": 2.11
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "Here is my water.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/5d3d8145dd7e21854b38b9fce36736c81581b76d588ffc35181af5b9ec646b6c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "5d3d8145dd7e21854b38b9fce36736c81581b76d588ffc35181af5b9ec646b6c",
+        "made_at": "2026-12-24",
+        "seconds": 1.69
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Is it my cake?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "63ec530733bb4106d9d1f130b7dfcb18afb72e0367da53de3db549473a2e4f75",
+        "made_at": "2026-12-23",
+        "seconds": 1.98
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "It is our cake!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/4f753288-4787-40bd-84a2-6c1ce523fa5b/clear/942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "942a4fa02ffb0f115cdb265285624355cd6f5f8fa83d9b3bd259a125817d080f",
+        "made_at": "2026-12-23",
+        "seconds": 1.92
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "아침 식탁에서 달걀이나 물을 가리키며 영어로 말해 보세요.",
+    "word_count_basis": {
+     "pages": 7,
+     "counts": [
+      28,
+      28
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "e6036aa1c2d2dab8c956c4bcaac1d9a57bc4e9325acf1c6644e13fce60ad240f",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T07:29:49.031214+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
+   "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "edition_id": null,
+   "revision": 1,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "뜨거운 그림엔 hot, 추운 그림엔 cold 를 몸짓과 함께 말해 봐요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "cup",
+     "hot",
+     "cold",
+     "sun",
+     "moon",
+     "hat"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 15,
+     "judged": []
+    },
+    "opening": {
+     "word": "moon",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [
+      "cold",
+      "cup",
+      "cups",
+      "hat",
+      "hot",
+      "in",
+      "mom",
+      "moon",
+      "sun"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/page-01-34ea1b90c0e2.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "34ea1b90c0e24d372e0b8424e616faebd91bbbd12ff05f4118779d52b39279d1",
+      "seconds": 3.2,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/page-02-f7a0e922570c.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "f7a0e922570c8cd98412e611c7935ca90508019c06f539ec9d3bf03dc64199ce",
+      "seconds": 3.47,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/page-03-4750fbf2d530.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "4750fbf2d530dac275d818f9c74b2132afbb0bed373a44ada0b6f906bc21cbb2",
+      "seconds": 3.98,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/page-04-4266a6106a21.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "4266a6106a21b7b75815ef2d93fb19181735bc60c79748e2f735628e0bec3c3a",
+      "seconds": 3.72,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/page-05-cec7406e1983.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "cec7406e19839c3f93ae33f27b9deb81eab07b0590c731c45fa49baa5a70a6bf",
+      "seconds": 3,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/page-06-e88950d09204.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e88950d092041a222542500c22e7d568e9c06827bf2bf77407c452ea59fc6b5c",
+      "seconds": 2.73,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       3,
+       4
+      ],
+      "prompt_ko": "달이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       1,
+       5
+      ],
+      "prompt_ko": "해가 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       5,
+       1
+      ],
+      "prompt_ko": "엄마가 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a blue hat.",
+     "question_ko": "모자는 무슨 색이야?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "My red cup is hot.",
+      "words": [
+       "my",
+       "red",
+       "cup",
+       "is",
+       "hot"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I am cold in my blue hat.",
+      "words": [
+       "i",
+       "am",
+       "cold",
+       "in",
+       "my",
+       "blue",
+       "hat"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see the sun and a hot cup.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "sun",
+       "and",
+       "a",
+       "hot",
+       "cup"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I see the moon, and I am cold.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "moon",
+       "and",
+       "am",
+       "cold"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I see two hot cups.",
+      "words": [
+       "i",
+       "see",
+       "two",
+       "hot",
+       "cups"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "I see Mom and a hot cup!",
+      "words": [
+       "i",
+       "see",
+       "mom",
+       "and",
+       "a",
+       "hot",
+       "cup"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        1,
+        2
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I am cold in my blue hat.",
+        "illustration": 1
+       },
+       "prompt_ko": "파란 모자를 쓴 그림은 어느 것인가요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "e04ed5e4a39881f4c76e535c382359d7403cc37ecaca9b7313779610a5afe967",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "e04ed5e4a39881f4c76e535c382359d7403cc37ecaca9b7313779610a5afe967",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "e3386fe50f7f4fd82a376d2a0e40bf01220833a97a02a6e3661e346a05b9cf3a",
+       "kind": "ai_review",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "e3386fe50f7f4fd82a376d2a0e40bf01220833a97a02a6e3661e346a05b9cf3a",
+       "kind": "ai_review",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 40,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "A Hot Cup",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "My red cup is hot.",
+        "speaker": "narrator",
+        "say_text": "My red cup is hot."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I am cold in my blue hat.",
+        "speaker": "narrator",
+        "say_text": "I am cold in my blue hat."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see the sun and a hot cup.",
+        "speaker": "narrator",
+        "say_text": "I see the sun and a hot cup."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "I see the moon, and I am cold.",
+        "speaker": "narrator",
+        "say_text": "I see the moon, and I am cold."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "I see two hot cups.",
+        "speaker": "narrator",
+        "say_text": "I see two hot cups."
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "I see Mom and a hot cup!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "I see Mom and a hot cup!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "My red cup is hot.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/6690acfd5270c5d3ab6edc5d48eb9cbe1532edde3e387e4f50d927df682bd6d4.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "6690acfd5270c5d3ab6edc5d48eb9cbe1532edde3e387e4f50d927df682bd6d4",
+        "made_at": "2026-12-23",
+        "seconds": 3.2
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I am cold in my blue hat.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/739cfe237d19d96b47781006a61f9ce690ddfd9106a11764025cd5bf10980116.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "739cfe237d19d96b47781006a61f9ce690ddfd9106a11764025cd5bf10980116",
+        "made_at": "2026-12-23",
+        "seconds": 3.47
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see the sun and a hot cup.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/3c8acffe5f2ec7766275faa945ff9d4d8c394265ddfc5286b9f35854a22fc774.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "3c8acffe5f2ec7766275faa945ff9d4d8c394265ddfc5286b9f35854a22fc774",
+        "made_at": "2026-12-23",
+        "seconds": 3.98
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "I see the moon, and I am cold.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/4266a6106a21b7b75815ef2d93fb19181735bc60c79748e2f735628e0bec3c3a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "4266a6106a21b7b75815ef2d93fb19181735bc60c79748e2f735628e0bec3c3a",
+        "made_at": "2026-12-23",
+        "seconds": 3.72
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I see two hot cups.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/cec7406e19839c3f93ae33f27b9deb81eab07b0590c731c45fa49baa5a70a6bf.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "cec7406e19839c3f93ae33f27b9deb81eab07b0590c731c45fa49baa5a70a6bf",
+        "made_at": "2026-12-23",
+        "seconds": 3
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "I see Mom and a hot cup!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/9ddd2935-7d35-46c0-93f0-87e5cafca759/clear/5465d75d782cdeac25427ef4345e8cc73242c6e70ed661f71722b974487ff48f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "5465d75d782cdeac25427ef4345e8cc73242c6e70ed661f71722b974487ff48f",
+        "made_at": "2026-12-23",
+        "seconds": 2.73
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "따뜻한 컵을 만져 보고 hot 이라고 말해 보기",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      40,
+      40
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "5ad67e50f83c950b6efb9b9d2aeb0cb039f29b0f681962194fcb2712adf0aff1",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T07:29:51.679094+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "954f1ec1-1db4-45ff-bd97-483093181559",
+   "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "고양이 그림을 찾아 눌러 봐요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "door",
+     "bed",
+     "bag",
+     "box",
+     "cat",
+     "orange"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 5,
+     "judged": []
+    },
+    "opening": {
+     "word": "cat",
+     "illustration": 5
+    },
+    "premeet": {
+     "met": [
+      "bag",
+      "bed",
+      "box",
+      "door"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/page-02-64a3f31c8e38.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76",
+      "seconds": 2.15,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/page-05-61c4e3c8d75c.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "61c4e3c8d75cedfdd19315769fb2cca5bde62d33eb77ef70916f4d5dab62aea1",
+      "seconds": 4.13,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/page-06-87c359611f91.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "87c359611f91edc5b1cf36866d60372379e53bce691438739f695a968356d23d",
+      "seconds": 2.43,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       0,
+       1,
+       2
+      ],
+      "prompt_ko": "문이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       2,
+       3
+      ],
+      "prompt_ko": "가방이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       0,
+       1
+      ],
+      "prompt_ko": "고양이가 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is an orange cat.",
+     "question_ko": "고양이는 무슨 색이야?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "Here is my door.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "door"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Here is my bed.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "bed"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "Here is my green bag.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "green",
+       "bag"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Here is my box.",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "box"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I see my box and a cat!",
+      "words": [
+       "i",
+       "see",
+       "my",
+       "box",
+       "and",
+       "a",
+       "cat"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "It is my orange cat!",
+      "words": [
+       "it",
+       "is",
+       "my",
+       "orange",
+       "cat"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        1,
+        2,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I see my box and a cat!",
+        "illustration": 4
+       },
+       "prompt_ko": "고양이는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "fd6e29ef0f86e5dda4c6d0ae1223c0c6220bb99152362e5fbd97190ef942a053",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "fd6e29ef0f86e5dda4c6d0ae1223c0c6220bb99152362e5fbd97190ef942a053",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T11:13:42.000Z",
+       "sha": "95ff528869a61d035865f191a0a155b3a293b182248e37df566cba14b44ead29",
+       "kind": "ai_review",
+       "actor": "claude-r9-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T11:19:29.417Z",
+       "sha": "95ff528869a61d035865f191a0a155b3a293b182248e37df566cba14b44ead29",
+       "kind": "ai_review",
+       "actor": "codex-r9-page-art",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 29,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Here Is My Box",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "Here is my door.",
+        "speaker": "narrator",
+        "say_text": "Here is my door."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "Here is my bed.",
+        "speaker": "narrator",
+        "say_text": "Here is my bed."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "Here is my green bag.",
+        "speaker": "narrator",
+        "say_text": "Here is my green bag."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Here is my box.",
+        "speaker": "narrator",
+        "say_text": "Here is my box."
+       },
+       {
+        "id": "p05s1",
+        "kind": "exclaim",
+        "page": 5,
+        "text": "I see my box and a cat!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "I see my box and a cat!"
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "It is my orange cat!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "It is my orange cat!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "Here is my door.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/788a1f9703c4c864b337caf0dbeb90f7445efb46641e2f454c9cab28f5e1038f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "788a1f9703c4c864b337caf0dbeb90f7445efb46641e2f454c9cab28f5e1038f",
+        "made_at": "2026-12-22",
+        "seconds": 1.99
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "Here is my bed.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76",
+        "made_at": "2026-12-24",
+        "seconds": 2.15
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "Here is my green bag.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/ab50a4c538b995957b6bb4a0ec49b062a18a47709bf45d244893c25536c15843.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ab50a4c538b995957b6bb4a0ec49b062a18a47709bf45d244893c25536c15843",
+        "made_at": "2026-12-22",
+        "seconds": 2.38
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Here is my box.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/55c3b939d6345d7d841328188be5e17be489b2e9ed58e84e713ed1c59e516b7e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "55c3b939d6345d7d841328188be5e17be489b2e9ed58e84e713ed1c59e516b7e",
+        "made_at": "2026-12-22",
+        "seconds": 2
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I see my box and a cat!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/253cc202869d428eed21e05bc2f189c1296dee076e88c3e26dd957d7e8a990bd.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "253cc202869d428eed21e05bc2f189c1296dee076e88c3e26dd957d7e8a990bd",
+        "made_at": "2026-12-23",
+        "seconds": 4.13
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "It is my orange cat!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/a674b938-46e9-47fd-bc27-786ca062b036/clear/06b0e9fedc944e067d6a7ef0e9553a8f7d44dc18817bb520031ecc0af920c0a1.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "06b0e9fedc944e067d6a7ef0e9553a8f7d44dc18817bb520031ecc0af920c0a1",
+        "made_at": "2026-12-23",
+        "seconds": 2.44
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "내 방에서 door, bed 를 가리키며 말해 보기",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      29,
+      29
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "bbac8067dc411bbb422e40af29832e51b905cd8aa215a51bad8879d1eb9da5c2",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T11:34:47.729715+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "543fbe82-b1be-41e5-867d-6efe77081037",
+   "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "edition_id": null,
+   "revision": 1,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "해, 비, 엄마, 케이크 순서로 그림을 다시 넘기며 기분이 어떻게 바뀌는지 살펴보세요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "happy",
+     "sad",
+     "sun",
+     "rain",
+     "mom",
+     "cake"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 16,
+     "judged": []
+    },
+    "opening": {
+     "word": "sun",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "cake",
+      "happy",
+      "mom",
+      "rain",
+      "sad",
+      "sun"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/page-01-8915d7934490.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "8915d7934490be5e105a73a59c54c0eb5aebadc471cabf765275016a7b92742b",
+      "seconds": 2.1,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/page-02-a8cf81b1e8ce.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "a8cf81b1e8ce08b318f1b340c06f740ad7552d2979de2dc47333f8b52ef45091",
+      "seconds": 4.4,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/page-03-ccf6fb8d5160.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "ccf6fb8d5160749b4174eefe531626194f6718e08b4d77f875be1b87f2ae08a0",
+      "seconds": 3.95,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/page-04-0301a0252252.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "0301a0252252dc78ad65e7718c2117d9528551c6a78f25d67b479530a8cf67b2",
+      "seconds": 2.54,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/page-05-8ff92d68c848.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "8ff92d68c84817832110f50e998798fa1a2b1fbd986297b66603b62836b36c03",
+      "seconds": 3.33,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/page-06-1a1ef7fa4c39.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "1a1ef7fa4c39ca05a9e0148bde972f0e27fe64b697b3885fb34349f6d8dde625",
+      "seconds": 4.1,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       2,
+       1,
+       0
+      ],
+      "prompt_ko": "비가 오는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       4
+      ],
+      "prompt_ko": "케이크가 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       2
+      ],
+      "prompt_ko": "해가 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see the sun and I am happy.",
+     "question_ko": "해를 보면 기분이 어때?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "I am happy.",
+      "words": [
+       "i",
+       "am",
+       "happy"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see the sun, and I am happy.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "sun",
+       "and",
+       "am",
+       "happy"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see rain, and I am sad.",
+      "words": [
+       "i",
+       "see",
+       "rain",
+       "and",
+       "am",
+       "sad"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Mom, I am sad.",
+      "words": [
+       "mom",
+       "i",
+       "am",
+       "sad"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I see Mom and a cake!",
+      "words": [
+       "i",
+       "see",
+       "mom",
+       "and",
+       "a",
+       "cake"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Here is a cake, and I am happy!",
+      "words": [
+       "here",
+       "is",
+       "a",
+       "cake",
+       "and",
+       "i",
+       "am",
+       "happy"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        2,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I see rain, and I am sad.",
+        "illustration": 2
+       },
+       "prompt_ko": "비구름이 있는 그림은 어느 것인가요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "156ad23b317003ded0d563392378d300b21b8773f363db0da26bc12362a7f864",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "156ad23b317003ded0d563392378d300b21b8773f363db0da26bc12362a7f864",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "71ea60c9939ed6c1b17d98c6052bc0fb616efd528ee57748f75f6a44caf3c42b",
+       "kind": "ai_review",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "71ea60c9939ed6c1b17d98c6052bc0fb616efd528ee57748f75f6a44caf3c42b",
+       "kind": "ai_review",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 36,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Gentle picture book about feelings for a 7-year-old: kind and understanding, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Rain or Sun, I Am Happy",
+      "flavor": "feelings",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "I am happy.",
+        "speaker": "narrator",
+        "say_text": "I am happy."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see the sun, and I am happy.",
+        "speaker": "narrator",
+        "say_text": "I see the sun, and I am happy."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see rain, and I am sad.",
+        "speaker": "narrator",
+        "say_text": "I see rain, and I am sad."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Mom, I am sad.",
+        "speaker": "narrator",
+        "say_text": "Mom, I am sad."
+       },
+       {
+        "id": "p05s1",
+        "kind": "exclaim",
+        "page": 5,
+        "text": "I see Mom and a cake!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "I see Mom and a cake!"
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "Here is a cake, and I am happy!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Here is a cake, and I am happy!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "I am happy.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/08e7467d96d280fdf220232d218fd4eb3d5875cc805aedcaf95924bc27bf00d7.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "08e7467d96d280fdf220232d218fd4eb3d5875cc805aedcaf95924bc27bf00d7",
+        "made_at": "2026-12-23",
+        "seconds": 2.11
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see the sun, and I am happy.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/ed1a35f51ce9be12c047cd7fce91b2522d3a1e94666fac6f17d35591b5140c34.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ed1a35f51ce9be12c047cd7fce91b2522d3a1e94666fac6f17d35591b5140c34",
+        "made_at": "2026-12-23",
+        "seconds": 4.76
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see rain, and I am sad.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/555ee7cc3e05cdffb56b2cadf413c2a77d822d637f1a547820a267754d6c8f0f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "555ee7cc3e05cdffb56b2cadf413c2a77d822d637f1a547820a267754d6c8f0f",
+        "made_at": "2026-12-23",
+        "seconds": 3.96
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Mom, I am sad.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/b65147d6f01c1fd99434fe1693f876e5779b91ea4c00b8968b46b65e8f590581.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b65147d6f01c1fd99434fe1693f876e5779b91ea4c00b8968b46b65e8f590581",
+        "made_at": "2026-12-23",
+        "seconds": 2.54
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I see Mom and a cake!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/8ff92d68c84817832110f50e998798fa1a2b1fbd986297b66603b62836b36c03.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "8ff92d68c84817832110f50e998798fa1a2b1fbd986297b66603b62836b36c03",
+        "made_at": "2026-12-23",
+        "seconds": 3.33
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Here is a cake, and I am happy!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c0617b0c-42ad-476f-8770-0495faa7c6ab/clear/12aa75a740a41b49c5d4bad4306b6f4540d4158728c2b1cfa2319897a3c979e9.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "12aa75a740a41b49c5d4bad4306b6f4540d4158728c2b1cfa2319897a3c979e9",
+        "made_at": "2026-12-23",
+        "seconds": 4.11
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "오늘 기분을 'I am happy.' 또는 'I am sad.' 로 말해 보세요.",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      36,
+      36
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "6633488212e378346bbd450ee55db0d06f362a72b52cb2b050ebb6db6be28fc2",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T07:29:53.208412+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+   "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "마지막 그림에서 모자와 신발을 찾아 가리켜 보세요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "hair",
+     "hat",
+     "shoe",
+     "bag",
+     "green",
+     "yellow"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 13,
+     "judged": []
+    },
+    "opening": {
+     "word": "hat",
+     "illustration": 1
+    },
+    "premeet": {
+     "met": [
+      "bag",
+      "hair",
+      "hat",
+      "shoe",
+      "shoes",
+      "this"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/page-01-51a2bba50e2a.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "51a2bba50e2a63bfb24531073559b99ca496f967949c59832008ae0abacae6b2",
+      "seconds": 3.06,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/page-02-12c482e143e2.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "12c482e143e29307fad8cfb1d28d365e804b8e7bacba568a96d8b42c7cd2efa4",
+      "seconds": 2.64,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/page-03-e4160b3f82d8.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e4160b3f82d875ad57f4788af0a479a33ce1d91a38a2194f537f059217cc774e",
+      "seconds": 2.55,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/page-04-d0e1f2823b07.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "d0e1f2823b070b0f18be1976c3e8c213f88a6e72b1755c6abc32eedb214d78df",
+      "seconds": 3.24,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/page-05-5193efb4c4ef.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221",
+      "seconds": 3.21,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/page-06-838534a13d74.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "838534a13d74570cf8863664faf7ee6436868db351121d67054861eac41f7d4b",
+      "seconds": 3.93,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       0,
+       2
+      ],
+      "prompt_ko": "가방이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       0
+      ],
+      "prompt_ko": "머리카락이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       1,
+       4
+      ],
+      "prompt_ko": "모자가 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "This is a green hat.",
+     "question_ko": "이건 무슨 색 모자야?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "This is my brown hair.",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "brown",
+       "hair"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "This is my green hat.",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "green",
+       "hat"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "This is my yellow shoe.",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "yellow",
+       "shoe"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I see two yellow shoes.",
+      "words": [
+       "i",
+       "see",
+       "two",
+       "yellow",
+       "shoes"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "This is my green bag.",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "green",
+       "bag"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Here are my hat and my shoe!",
+      "words": [
+       "here",
+       "are",
+       "my",
+       "hat",
+       "and",
+       "shoe"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        0,
+        1,
+        2
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "This is my yellow shoe.",
+        "illustration": 2
+       },
+       "prompt_ko": "노란 신발은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "685e196e2942713ed510ab9d11fe61f513738b3f633da600a001a31198e856c6",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "685e196e2942713ed510ab9d11fe61f513738b3f633da600a001a31198e856c6",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T23:30:47.000Z",
+       "sha": "6f04644aba56961662f438253525b54c407dddd5aa2c97f8b752a68984ca8044",
+       "kind": "ai_review",
+       "actor": "claude-r11-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T23:31:03.155Z",
+       "sha": "6f04644aba56961662f438253525b54c407dddd5aa2c97f8b752a68984ca8044",
+       "kind": "ai_review",
+       "actor": "codex-r11-page-art",
+       "model": "gpt-6.3-astra",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 32,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "My Hat and My Shoe",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "This is my brown hair.",
+        "speaker": "narrator",
+        "say_text": "This is my brown hair."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "This is my green hat.",
+        "speaker": "narrator",
+        "say_text": "This is my green hat."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "This is my yellow shoe.",
+        "speaker": "narrator",
+        "say_text": "This is my yellow shoe."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "I see two yellow shoes.",
+        "speaker": "narrator",
+        "say_text": "I see two yellow shoes."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "This is my green bag.",
+        "speaker": "narrator",
+        "say_text": "This is my green bag."
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "Here are my hat and my shoe!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Here are my hat and my shoe!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "This is my brown hair.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/4f12f4bc51247d6369166735ee89b8b0418338b9fcdc74361e571425b3b76c2c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "4f12f4bc51247d6369166735ee89b8b0418338b9fcdc74361e571425b3b76c2c",
+        "made_at": "2026-12-23",
+        "seconds": 3.06
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "This is my green hat.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/bbba8f66689fa1d5ae387788eee2587b1b2007307f18e9856253ee01c576ad9a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "bbba8f66689fa1d5ae387788eee2587b1b2007307f18e9856253ee01c576ad9a",
+        "made_at": "2026-12-23",
+        "seconds": 3.62
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "This is my yellow shoe.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/e0345a4d3d0a85194b45aef8c4671a9511c9b04ee26f193e24e3794e47af1032.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e0345a4d3d0a85194b45aef8c4671a9511c9b04ee26f193e24e3794e47af1032",
+        "made_at": "2026-12-23",
+        "seconds": 2.56
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "I see two yellow shoes.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/76b5fc819ccb7fb7e1cc0937ff4f57136449d15ae5a64d40d971d6ccbc8105b8.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "76b5fc819ccb7fb7e1cc0937ff4f57136449d15ae5a64d40d971d6ccbc8105b8",
+        "made_at": "2026-12-23",
+        "seconds": 3.24
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "This is my green bag.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "5193efb4c4ef66b83e6d5b8ae7a25786e72137d447253e8d7858eba0d5c01221",
+        "made_at": "2026-12-23",
+        "seconds": 3.21
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Here are my hat and my shoe!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/c40d48bb-ce9c-45f9-968b-bddc945ef124/clear/9f18d0f81ab55866b40b2840f68b1353af80b76661311721f411b2d6f9cc4e0b.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "9f18d0f81ab55866b40b2840f68b1353af80b76661311721f411b2d6f9cc4e0b",
+        "made_at": "2026-12-23",
+        "seconds": 3.94
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "옷장에서 모자나 신발을 꺼내 'This is my hat.' 하고 말해 보세요.",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      32,
+      32
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "3cf19b38985a748393f03fdfa37471d340cedfa19e50bd63f20ed36792ad80d3",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-24T00:11:51.224538+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+   "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "'I can run!' 하며 제자리에서 뛰고, 'I sit down.' 하며 앉아 보세요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "leg",
+     "foot",
+     "run",
+     "sit",
+     "horse",
+     "four"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 20,
+     "judged": []
+    },
+    "opening": {
+     "word": "leg",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "down",
+      "foot",
+      "leg",
+      "legs",
+      "run",
+      "shoe",
+      "sit",
+      "this",
+      "with"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/page-02-c5d7356f12e3.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "c5d7356f12e35952589a383fa5c6d3d550ab5b483e8f84421da32318df16614b",
+      "seconds": 3.97,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/page-03-4eb9b2b25e55.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5",
+      "seconds": 2.25,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/page-04-1c2a49c683f9.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "1c2a49c683f97e5cb5ab1c00d27bfa732c4ece7926036764f593230a52bf5855",
+      "seconds": 3.92,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/page-05-659e2401e8c4.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "659e2401e8c4f015a73bd96185bccad492aff95442aec3bd0fc1b53cfe40e6c2",
+      "seconds": 3.4,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       0,
+       5
+      ],
+      "prompt_ko": "말이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       5
+      ],
+      "prompt_ko": "앉아 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       4
+      ],
+      "prompt_ko": "달리는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I can run.",
+     "question_ko": "다리로 무엇을 할 수 있니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "This is my leg.",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "leg"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see my leg and my foot.",
+      "words": [
+       "i",
+       "see",
+       "my",
+       "leg",
+       "and",
+       "foot"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "My shoe is blue.",
+      "words": [
+       "my",
+       "shoe",
+       "is",
+       "blue"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Here is my leg, and I can run!",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "leg",
+       "and",
+       "i",
+       "can",
+       "run"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Here is a horse with four legs.",
+      "words": [
+       "here",
+       "is",
+       "a",
+       "horse",
+       "with",
+       "four",
+       "legs"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "I sit down.",
+      "words": [
+       "i",
+       "sit",
+       "down"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        0,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "Here is a horse with four legs.",
+        "illustration": 4
+       },
+       "prompt_ko": "말은 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "3fdc1927e04422fd2fd39c563883682bdfc76ac83f512cb606d3a84729d2b75b",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "3fdc1927e04422fd2fd39c563883682bdfc76ac83f512cb606d3a84729d2b75b",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T23:30:47.000Z",
+       "sha": "e6305a2f86471ba6ac65de8bd2ab282302c3e0c81c9814c3a1e71e7ba7662951",
+       "kind": "ai_review",
+       "actor": "claude-r11-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T23:31:03.155Z",
+       "sha": "e6305a2f86471ba6ac65de8bd2ab282302c3e0c81c9814c3a1e71e7ba7662951",
+       "kind": "ai_review",
+       "actor": "codex-r11-page-art",
+       "model": "gpt-6.3-astra",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 33,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "My Leg and Me",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "This is my leg.",
+        "speaker": "narrator",
+        "say_text": "This is my leg."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see my leg and my foot.",
+        "speaker": "narrator",
+        "say_text": "I see my leg and my foot."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "My shoe is blue.",
+        "speaker": "narrator",
+        "say_text": "My shoe is blue."
+       },
+       {
+        "id": "p04s1",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "Here is my leg, and I can run!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Here is my leg, and I can run!"
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "Here is a horse with four legs.",
+        "speaker": "narrator",
+        "say_text": "Here is a horse with four legs."
+       },
+       {
+        "id": "p06s1",
+        "kind": "statement",
+        "page": 6,
+        "text": "I sit down.",
+        "speaker": "narrator",
+        "say_text": "I sit down."
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "This is my leg.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/af33a4593226beffcbf1eda17c5cd323cd19a314d2642eabe630a22da5205683.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "af33a4593226beffcbf1eda17c5cd323cd19a314d2642eabe630a22da5205683",
+        "made_at": "2026-12-20",
+        "seconds": 1.87
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see my leg and my foot.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/742091b4d31fe5a017881b016b33ff2acca3548a52afc8968632a01ab4da8b30.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "742091b4d31fe5a017881b016b33ff2acca3548a52afc8968632a01ab4da8b30",
+        "made_at": "2026-12-23",
+        "seconds": 3.97
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "My shoe is blue.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "4eb9b2b25e55c6dab90efd7c2611431d8fd47263bb51af6e1f45cd06c62bfdc5",
+        "made_at": "2026-12-23",
+        "seconds": 2.25
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Here is my leg, and I can run!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/d4ffd105276fdecf06dc3a3c95fc8cfcfb7651f52f3d31536853c3d7b3fd2eb9.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d4ffd105276fdecf06dc3a3c95fc8cfcfb7651f52f3d31536853c3d7b3fd2eb9",
+        "made_at": "2026-12-23",
+        "seconds": 3.92
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "Here is a horse with four legs.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/07ee3cfe5cbf3d6c4408a7ae5283d6ea9db40cba53128507c87d5a02b06cb431.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "07ee3cfe5cbf3d6c4408a7ae5283d6ea9db40cba53128507c87d5a02b06cb431",
+        "made_at": "2026-12-23",
+        "seconds": 3.4
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "I sit down.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/e1e03e3a-30b4-465b-9bce-c0317c4d7422/clear/f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f1b0056e6af1e1c800aaed80e12d26cdf2610b30c2e4a79e9ac9ff36043ea8b0",
+        "made_at": "2026-12-23",
+        "seconds": 1.31
+       },
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "집에서 'run' 과 'sit' 을 번갈아 외치며 달리고 앉는 놀이를 해 보세요.",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      33,
+      33
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "42f5b2529d267c86f8c3f94068a4536f0ad219d4df19cb56b88bddfaa7676c6e",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-24T00:11:56.230245+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "2e299f40-080c-4ed7-952f-747a3f737144",
+   "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "'Up, up!' 하고 따라 말하며 팔을 위로 쭉 올려 보세요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "arm",
+     "hand",
+     "up",
+     "cup",
+     "happy"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 19,
+     "judged": []
+    },
+    "opening": {
+     "word": "arm",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "arm",
+      "cake",
+      "cup",
+      "hand",
+      "happy",
+      "this",
+      "up"
+     ],
+     "names": [],
+     "words": []
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/page-02-ed347b0100db.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "ed347b0100dba39c0414b7057922103b5070412f10ca831e291d24f33007bc71",
+      "seconds": 3.85,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/page-03-ac0bca1fe482.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "ac0bca1fe482fa048742212369a2e8a116463b493e7d0d3b5a36b7b750414bf9",
+      "seconds": 3.25,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/page-04-cbc2a35ba0c2.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "cbc2a35ba0c24bcfbddd568bbfac20f8a772cacf153b9af9a6298ae96fe6d08a",
+      "seconds": 2.77,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/page-05-eed49850fc26.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218",
+      "seconds": 2.91,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/page-06-1716d27cb717.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861",
+      "seconds": 4.53,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       4,
+       3,
+       1
+      ],
+      "prompt_ko": "컵이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1
+      ],
+      "prompt_ko": "손이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       4,
+       2
+      ],
+      "prompt_ko": "케이크가 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I see a cup.",
+     "question_ko": "팔 옆에 무엇이 보이니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "This is my arm.",
+      "words": [
+       "this",
+       "is",
+       "my",
+       "arm"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see my arm and my hand.",
+      "words": [
+       "i",
+       "see",
+       "my",
+       "arm",
+       "and",
+       "hand"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "Up, up, my arm is up!",
+      "words": [
+       "up",
+       "my",
+       "arm",
+       "is"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "I see my arm and a cup.",
+      "words": [
+       "i",
+       "see",
+       "my",
+       "arm",
+       "and",
+       "a",
+       "cup"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "I see my arm and a cake.",
+      "words": [
+       "i",
+       "see",
+       "my",
+       "arm",
+       "and",
+       "a",
+       "cake"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Here is my arm, and I am happy!",
+      "words": [
+       "here",
+       "is",
+       "my",
+       "arm",
+       "and",
+       "i",
+       "am",
+       "happy"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        1,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "I see my arm and a cake.",
+        "illustration": 4
+       },
+       "prompt_ko": "케이크는 어느 그림에 있었나요?"
+      }
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T04:06:56.320Z",
+       "sha": "a707b3b690f99b6ca37e5665eb5213fd4dbacdbec6e895f1dfd7c0bfbef92cc6",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r2",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T04:07:24.177Z",
+       "sha": "a707b3b690f99b6ca37e5665eb5213fd4dbacdbec6e895f1dfd7c0bfbef92cc6",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 2회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r2",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T23:30:47.000Z",
+       "sha": "49c254de5f155fb9b31c311b2e481debe54d5504376264bf05acd91d1e991bcf",
+       "kind": "ai_review",
+       "actor": "claude-r11-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T23:31:03.155Z",
+       "sha": "49c254de5f155fb9b31c311b2e481debe54d5504376264bf05acd91d1e991bcf",
+       "kind": "ai_review",
+       "actor": "codex-r11-page-art",
+       "model": "gpt-6.3-astra",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 39,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "This Is My Arm",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "This is my arm.",
+        "speaker": "narrator",
+        "say_text": "This is my arm."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see my arm and my hand.",
+        "speaker": "narrator",
+        "say_text": "I see my arm and my hand."
+       },
+       {
+        "id": "p03s1",
+        "kind": "exclaim",
+        "page": 3,
+        "text": "Up, up, my arm is up!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Up, up, my arm is up!"
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "I see my arm and a cup.",
+        "speaker": "narrator",
+        "say_text": "I see my arm and a cup."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "I see my arm and a cake.",
+        "speaker": "narrator",
+        "say_text": "I see my arm and a cake."
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "Here is my arm, and I am happy!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Here is my arm, and I am happy!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "This is my arm.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/f11556dee8afdb9b9cbfb41eefd2d7ff9e005f646f14a3e1961790308edc506e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f11556dee8afdb9b9cbfb41eefd2d7ff9e005f646f14a3e1961790308edc506e",
+        "made_at": "2026-12-20",
+        "seconds": 2
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see my arm and my hand.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/5ad862c9fb7430c393cd2ceedd44426b4e593e55944e52b7164a359aa9d500ac.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "5ad862c9fb7430c393cd2ceedd44426b4e593e55944e52b7164a359aa9d500ac",
+        "made_at": "2026-12-23",
+        "seconds": 3.86
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "Up, up, my arm is up!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/ec4bfc08f41f5a6d572e234c79e51fd5aa591eb0f72970d026f65c0aaa046808.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ec4bfc08f41f5a6d572e234c79e51fd5aa591eb0f72970d026f65c0aaa046808",
+        "made_at": "2026-12-23",
+        "seconds": 3.34
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "I see my arm and a cup.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/e3bbb5e954ec42b27cd75a22403a159c65cbdfb598b170d2f39f1a06a4138666.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e3bbb5e954ec42b27cd75a22403a159c65cbdfb598b170d2f39f1a06a4138666",
+        "made_at": "2026-12-23",
+        "seconds": 2.77
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "I see my arm and a cake.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "eed49850fc2630b810487e1b8521f17eb360ca676e3034a5a73e8eaa5dbb6218",
+        "made_at": "2026-12-23",
+        "seconds": 2.91
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Here is my arm, and I am happy!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/ec2cae6b-8b2c-4d5d-bc47-a65641ac8525/clear/1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "1716d27cb717d4e85bae4db6f7681ad2716ee41b0bec6a6a3206dbc6dcfcb861",
+        "made_at": "2026-12-23",
+        "seconds": 4.53
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "컵을 들며 'arm', 손을 흔들며 'hand' 라고 말해 보세요.",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      39,
+      39
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "cd01da1ebc2bc3837223e721b80f3ecdf0877dcafd3f1f2dd1c24e0352eb1c6f",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-24T00:11:53.826243+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  }
+ ]
+}

@@ -1,0 +1,1927 @@
+{
+  "scope": "Legacy restriction replacements using existing assets only; six-axis meaning and quality review required, no app acceptance",
+  "policy": {
+    "path": "art-src/game/phonics-finish-r36/QUALITY_BAR.md",
+    "sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a"
+  },
+  "exposure": {
+    "path": "art-src/game/phonics-finish-r36/existing-exposure-final.input.json",
+    "sha256": "e03e38e79fe77490a04189f4fb673350b135b21aebbcda442f874eac4545bab5"
+  },
+  "factory": {
+    "path": "output/phonics-context/r35/current-factory.json",
+    "sha256": "c5302836874299d771d053ab33b95c972339c6c375d85e67ea0481c9f4b48fca"
+  },
+  "records": [
+    {
+      "word": "choose",
+      "meaning": "고르다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "method": "EXACT_APPROVED_REUSE",
+      "definition": "둘 이상의 선택지 중 하나를 고르다",
+      "contrast": "따다·잡다·만지다와 구별; 먹기 직전 장면으로 의미를 바꾸지 않는다",
+      "minimum_art": "두 접시의 사과와 바나나 중 사과를 명확히 가리키는 기존 동물 선택 장면",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/decide.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/legacy/choose.png",
+          "sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+          "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+        }
+      ],
+      "actual_uses": [
+        {
+          "course_id": "i3-l11-u2-day-1",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-1-activity-2",
+          "kind": "listen",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-1",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-1",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-2",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-2-activity-3",
+          "kind": "odd-one-out",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-2",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-3",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-4",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-4-activity-1",
+          "kind": "read-match",
+          "role": "learning",
+          "field": "$.words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-4",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-5",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-5",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u2-day-5",
+          "unit_id": "i3-l11-u2",
+          "activity_id": "i3-l11-u2-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l11-u2-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[1].choices[1]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l11-u2-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[2].choices[1]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "field": "$.courses[5].activities[1].choices",
+          "words": [
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "catch",
+              "ko": "잡다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/catch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[5].activities[4].words",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "change",
+              "ko": "바꾸다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/change.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[5].activities[5].pages[2].words",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[6].activities[2].choices",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "cheap",
+              "ko": "값싼",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/cheap.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "change",
+              "ko": "바꾸다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/change.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[6].activities[5].pages[1].words",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[7].activities[5].pages[0].words",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[8].activities[0].words",
+          "words": [
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "change",
+              "ko": "바꾸다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/change.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "rich",
+              "ko": "부자인",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/rich.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[8].activities[5].pages[5].words",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[9].activities[0].pages[4].words",
+          "words": [
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[9].activities[1].choices",
+          "words": [
+            {
+              "word": "rich",
+              "ko": "부자인",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/rich.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "change",
+              "ko": "바꾸다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/change.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[9].activities[5].choices",
+          "words": [
+            {
+              "word": "lunch",
+              "ko": "점심",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/lunch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wash",
+              "ko": "씻다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/wash.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "chair",
+              "ko": "의자",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/chair.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.quizzes[1].questions[1].choices",
+          "words": [
+            {
+              "word": "teach",
+              "ko": "가르치다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/teach.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "touch",
+              "ko": "만지다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/touch.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.quizzes[1].questions[2].choices",
+          "words": [
+            {
+              "word": "rich",
+              "ko": "부자인",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/rich.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "choose",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/choose.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "change",
+              "ko": "바꾸다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/change.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-02.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ],
+      "collision_check": {
+        "reused_for": [
+          "decide",
+          "choose",
+          "pick"
+        ],
+        "simultaneous_duplicate_groups": []
+      }
+    },
+    {
+      "word": "pick",
+      "meaning": "고르다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "method": "EXACT_APPROVED_REUSE",
+      "definition": "둘 이상의 선택지 중 하나를 고르다",
+      "contrast": "따다·잡다·만지다와 구별; 먹기 직전 장면으로 의미를 바꾸지 않는다",
+      "minimum_art": "두 접시의 사과와 바나나 중 사과를 명확히 가리키는 기존 동물 선택 장면",
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/decide.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/legacy/pick.png",
+          "sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+          "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+        }
+      ],
+      "actual_uses": [
+        {
+          "course_id": "i3-l11-u5-day-1",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-1-activity-1",
+          "kind": "picture-card",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-1",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-2",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-2",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-2-activity-3",
+          "kind": "odd-one-out",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-2",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-3",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-4",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-4",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-4-activity-5",
+          "kind": "repeat",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-4",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-5",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-5",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-5-activity-3",
+          "kind": "word-sort",
+          "role": "learning",
+          "field": "$.words[3]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l11-u5-day-5",
+          "unit_id": "i3-l11-u5",
+          "activity_id": "i3-l11-u5-day-5-activity-4",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l12-u1-day-2",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l12-u1-day-4",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-4-activity-1",
+          "kind": "read-match",
+          "role": "learning",
+          "field": "$.words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l12-u1-day-4",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-4",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.sequence[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l12-u1-day-5",
+          "unit_id": "i3-l12-u1",
+          "activity_id": "i3-l12-u1-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l12-u1-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[1].choices[0]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "field": "$.courses[20].activities[0].words",
+          "words": [
+            {
+              "word": "track",
+              "ko": "경주로",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/track.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[20].activities[5].pages[1].words",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[21].activities[1].choices",
+          "words": [
+            {
+              "word": "come",
+              "ko": "오다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/come.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "short",
+              "ko": "짧은",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/short.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[21].activities[2].choices",
+          "words": [
+            {
+              "word": "come",
+              "ko": "오다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/come.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[21].activities[5].pages[0].words",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[22].activities[5].pages[5].words",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[23].activities[3].choices",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "track",
+              "ko": "경주로",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/track.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[23].activities[5].pages[4].words",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[24].activities[0].pages[3].words",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[24].activities[2].words",
+          "words": [
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "push",
+              "ko": "밀다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/push.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "wash",
+              "ko": "씻다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/wash.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[24].activities[3].choices",
+          "words": [
+            {
+              "word": "come",
+              "ko": "오다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/come.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "short",
+              "ko": "짧은",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/short.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-01.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[31].activities[1].choices",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "drink",
+              "ko": "마시다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/drink.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "song",
+              "ko": "노래",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/song.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[33].activities[0].words",
+          "words": [
+            {
+              "word": "sick",
+              "ko": "아픈",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/sick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[33].activities[3].sequence",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "drink",
+              "ko": "마시다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/drink.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[33].activities[3].choices",
+          "words": [
+            {
+              "word": "drink",
+              "ko": "마시다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/drink.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[34].activities[3].choices",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "drink",
+              "ko": "마시다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/drink.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "song",
+              "ko": "노래",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/song.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[34].activities[5].sequence",
+          "words": [
+            {
+              "word": "track",
+              "ko": "경주로",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/track.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "thank",
+              "ko": "고마워하다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/thank.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.courses[34].activities[5].choices",
+          "words": [
+            {
+              "word": "track",
+              "ko": "경주로",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/track.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "thank",
+              "ko": "고마워하다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/thank.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "field": "$.quizzes[6].questions[1].choices",
+          "words": [
+            {
+              "word": "pick",
+              "ko": "고르다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/pick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "spring",
+              "ko": "봄",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/spring.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-04.webp",
+                "x": 1,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "kick",
+              "ko": "차다",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/kick.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-03.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ],
+      "collision_check": {
+        "reused_for": [
+          "decide",
+          "choose",
+          "pick"
+        ],
+        "simultaneous_duplicate_groups": []
+      }
+    },
+    {
+      "word": "face",
+      "meaning": "얼굴",
+      "original": {
+        "src": "/kids/media/letter-island/words-06.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "method": "APPROVED_SOURCE_CROP",
+      "definition": "눈·코·입이 있는 얼굴 부위",
+      "contrast": "온몸·머리카락·옷을 중심으로 보이지 않고 눈·코·입이 중심인 동물 얼굴을 보인다",
+      "minimum_art": "기존 성체 곰의 얼굴을 원본에서 추출, 새 동물이나 표정 제작 없음",
+      "source": {
+        "path": "art-src/game/phonics-new-r34/assets/child.png",
+        "sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "left": 530,
+          "top": 80,
+          "width": 450,
+          "height": 410
+        },
+        "extracted_size": [
+          450,
+          410
+        ]
+      },
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/legacy/face.png",
+          "sha256": "445bfbe0293199f75dc2c47d1b2ee53a72ba8a65adcdad40e8fbe6dec2693893",
+          "size": [
+            512,
+            512
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/legacy/face.webp",
+          "sha256": "c68c984fa1b915b1d46875cec792ed7f9c71c7bde96e7efdc34ee89a360ee779",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "actual_uses": [
+        {
+          "course_id": "i3-l12-u2-day-5",
+          "unit_id": "i3-l12-u2",
+          "activity_id": "i3-l12-u2-day-5-activity-4",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "field": "$.courses[39].activities[3].choices",
+          "words": [
+            {
+              "word": "face",
+              "ko": "얼굴",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/letter-island/words/face.wav",
+              "picture": {
+                "src": "/kids/media/letter-island/words-06.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "plan",
+              "ko": "계획",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/plan.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-05.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "class",
+              "ko": "수업",
+              "kind": "shape",
+              "value": "box",
+              "audio": "/kids/media/phonics-island/words/class.wav",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-05.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ],
+      "resolution_note": "Existing raw is 1254px; extracted face is 450×410, reduced to at most432 and padded512. No claim of a new1024px face original."
+    }
+  ]
+}

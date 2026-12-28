@@ -1,0 +1,42 @@
+{
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "독립 AI 원화 및 재사용 적합성 판정. 앱 연결이나 책 판정은 아님.",
+  "input": "art-src/game/I3/home/_wip/home3-mid.r1.webp",
+  "input_sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+  "source_png": "art-src/game/I3/home/_wip/home3-mid.r1.png",
+  "source_png_sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9",
+  "checks": {
+    "composition": {
+      "verdict": "PASS",
+      "findings": "기존 길과 언덕, 꽃, 바다 및 중앙 공간을 대체로 유지하면서 뒤편 중앙에 종이 폭포와 왼쪽 언덕 뒤로 사라지는 개울을 더했다. 재사용 전경과 겹칠 하단 형태도 유지된다."
+    },
+    "water_and_path": {
+      "verdict": "PASS",
+      "findings": "개울은 주 경로 뒤에 있고 크림색 길을 가로막거나 끊지 않는다. 물결과 물보라의 종이 표현은 섬 3 지도와 어울린다."
+    },
+    "materials_and_edges": {
+      "verdict": "PASS",
+      "findings": "펠트 같은 풀, 종이 물과 골판지 단면은 기준 재질과 유사하다. 투명 영역이 실제 존재하며 PNG와 WebP의 alpha는 0–254 범위이고 픽셀마다 일치한다. 눈에 띄는 윤곽 손상은 없다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "사람·얼굴·캐릭터·문자·로고는 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP는 모두 1536×1024이며 폭포와 길의 형태가 유지된다. 양쪽 SHA를 직접 확인했다."
+    },
+    "app_visibility": {
+      "verdict": "PASS",
+      "findings": "원화 단독에서는 폭포가 읽힌다. 다만 폭포는 원본 약 x=840–965, y=420–525에 있어 R29 참고 화면의 중앙 놀이터와 겹쳐 전부 또는 대부분 가려질 위험이 높다. 실제 섬 3 화면 합성 검증은 수행하지 않았고 연결 후 별도 확인이 필요하다."
+    }
+  },
+  "verdict": "PASS"
+}

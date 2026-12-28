@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "busy",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "word": "buy",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "word": "call",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "word": "chance",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 5,
+   "word": "change",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 6,
+   "word": "cheap",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 7,
+   "word": "check",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 8,
+   "word": "cheese",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 9,
+   "word": "chicken",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  }
+ ]
+}

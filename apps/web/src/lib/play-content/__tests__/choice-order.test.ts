@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { KidsActivity } from '@/components/kids/contracts'
 import { buildIslandOne } from '@/lib/play-content/island-one'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
-import { choiceSeed, isOrderedKind, nextChoiceAttempt, ORDERED_KINDS, orderActivityChoices, seededOrder, soundCompareSides } from '@/lib/play-content/choice-order'
+import { choiceSeed, isOrderedKind, nextChoiceAttempt, ORDERED_KINDS, orderActivityChoices, seededOrder, shuffleChoices, soundCompareSides } from '@/lib/play-content/choice-order'
 
 type Item = { id: string; kind: string; n: number; slots: number[] }
 
@@ -28,6 +28,22 @@ function memoryStorage() {
 }
 
 describe('choice order (R16)', () => {
+  it('gives a fixed-position guesser chance-level passage on five independent shuffled questions', () => {
+    const positions: number[] = []
+    for (const first of [0, 1 / 3, 2 / 3]) for (const second of [0, 1 / 2]) {
+      const draws = [first, second]
+      positions.push(shuffleChoices(['answer', 'other-a', 'other-b'], () => draws.shift()!).indexOf('answer'))
+    }
+    expect(positions.filter(position => position === 0)).toHaveLength(2)
+    let trials = 0, passed = 0
+    function enumerate(round: number, correct: number) {
+      if (round === 5) { trials++; if (correct >= 4) passed++; return }
+      for (const position of positions) enumerate(round + 1, correct + Number(position === 0))
+    }
+    enumerate(0, 0)
+    expect(trials).toBe(6 ** 5)
+    expect(passed / trials).toBeCloseTo(11 / 243, 10)
+  })
   it('is deterministic for the same activity id and attempt, and changes with the attempt', () => {
     const items = ['a', 'b', 'c', 'd']
     expect(seededOrder(items, choiceSeed('x', 0))).toEqual(seededOrder(items, choiceSeed('x', 0)))

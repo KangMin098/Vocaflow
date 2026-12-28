@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "status": "FROZEN_FOR_INDEPENDENT_RECHECK",
+  "refs": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-pip.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-island1.r2.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-props.png"
+  ],
+  "books": [],
+  "cards": [
+    {
+      "id": "pic:baseball",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\pics\\baseball.webp",
+      "image_sha256": "6f9d6efe789f87f0a54528f66920b78dfecdd06ec92a33b04fa1c79605947dff",
+      "word": "baseball",
+      "meaning": "야구공"
+    },
+    {
+      "id": "pic:chicken",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\pics\\chicken.webp",
+      "image_sha256": "08939abea0ab686ca463ad987e1b550a513be2ef9849fa713204fe20b77d0de8",
+      "word": "chicken",
+      "meaning": "닭"
+    },
+    {
+      "id": "pic:long",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\pics\\long.webp",
+      "image_sha256": "39d10f11e549769bd3446900bc34a657c825769c70765c20e42b5eee9ad8cecc",
+      "word": "long",
+      "meaning": "긴"
+    },
+    {
+      "id": "pic:low",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\pics\\low.webp",
+      "image_sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04",
+      "word": "low",
+      "meaning": "낮은"
+    },
+    {
+      "id": "pic:new",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\pics\\new.webp",
+      "image_sha256": "480d67c0c4c1ca005e9cb403395b90b21ea1d840372170e04b3cbc6507f23c0f",
+      "word": "new",
+      "meaning": "새것인"
+    },
+    {
+      "id": "pic:ready",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\pics\\ready.webp",
+      "image_sha256": "bc071d48d16aeab4bdd6958ccac8e5903abeee8768e8454a43f0160226742d51",
+      "word": "ready",
+      "meaning": "준비된"
+    },
+    {
+      "id": "words-06:travel",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\words-06.webp",
+      "image_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "word": "travel",
+      "meaning": "여행하다",
+      "crop": [
+        600,
+        0,
+        800,
+        200
+      ]
+    },
+    {
+      "id": "words-06:stop",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\words-isl3\\_wip\\r23\\out\\words-06.webp",
+      "image_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "word": "stop",
+      "meaning": "멈추다",
+      "crop": [
+        600,
+        600,
+        800,
+        800
+      ]
+    }
+  ],
+  "card_contacts": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-cards.png"
+  ],
+  "large": [
+    {
+      "id": "large:van",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\r23\\van.r2.png",
+      "image_sha256": "2ed00cfd816cc4765f6c99f2eaa6858d024d0dd4800b506e78f7d33f2a5dca53",
+      "word": "van",
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W2\\_wip\\van.cell.png"
+    }
+  ],
+  "large_contacts": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-van.png"
+  ],
+  "cutouts": [],
+  "props": [
+    {
+      "id": "prop:book",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\_wip\\r23\\props\\book.r2.png",
+      "image_sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+    }
+  ],
+  "prop_contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\corrected-book.png",
+  "policy": {
+    "claude": "SKIP by user",
+    "gemini": "EXCLUDED by user",
+    "review_models": [
+      "gpt-6.1-terra",
+      "gpt-6.2-sol"
+    ],
+    "do_not_read_other_verdicts": true,
+    "contacts": "Display-only composites of exact final files; captions are NOT part of learner artwork. Open original files for uncertain details.",
+    "book_scope": "Check whole-book consistency and actual question. For pages marked full_page_review, additionally judge seven+admin. Other pages already have SHA-bound page reviews; do not redo that work."
+  },
+  "scope": "Only 8 failed card images, failed van and failed book. Inspect originals on light/dark alpha composites; white body surfaces must be opaque. Reuse all unrelated pass images. Words06 other 14 cells verified byte-identical decoded RGBA."
+}

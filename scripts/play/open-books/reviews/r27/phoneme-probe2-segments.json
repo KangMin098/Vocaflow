@@ -1,0 +1,278 @@
+{
+ "made": "2026-12-25",
+ "task": "27차-2 낱소리 가능성 시험 2 — 섬 3 남은 15소리(R2 늘인·되풀이 표기) + 유성 터짐 d·b·g·dʒ 다른 표기 둘 · 시험 몫(test) 4요청 · 23조각",
+ "status": "QUEUED for 한도 날 2026-12-26(17:00 KST 뒤 정기 run) — main-serving 2dbe9c364 cli.mjs enqueue-probe. 판정 r27/phoneme-probe-judge.mjs → phoneme-probe2-result.md",
+ "canon": "생산은 정본대로 막힘(PLAY_TTS_DESIGN §13 · PLAY_ADMIN_MASTER_DESIGN:96 · targets.mjs phoneme/letter_phoneme). 이것은 27차-2 사용자 지시의 시험 몫 예외이고 출력은 scripts/kids/voice/checks/ 만.",
+ "budget": "2026-12-26 시험 몫 10 = 이미 대기 check7 -t7 1 + 이 시험 4 = 5(≤6 지시). 생산·고침 몫 0.",
+ "common": {
+  "group": "check",
+  "kind": "phoneme_probe",
+  "lane": "test",
+  "priority": 3,
+  "lang": "en",
+  "voice": "Sulafat",
+  "model": "gemini-3.8-flash-tts"
+ },
+ "requests": [
+  {
+   "variant": "R2-held",
+   "notation_label": "R2 늘인 표기(끄는 소리)",
+   "idea": "26차 R2 `sssss` 방식을 끄는 소리 무리(f m n l r θ ŋ w)에 넓힌다. 늘인 글자 하나를 1초쯤 끈다.",
+   "style": "Phonics teacher making speech sounds, not letter names, General American. Each line is ONE sound stretched and held steadily for about one second, then stop. 'fffff' is a steady f hiss between lip and teeth. 'thhhhh' is the soft th of 'think', no voice. 'mmmmm' and 'nnnnn' are a steady hum. 'lllll' and 'rrrrr' are a held l and a held r. 'ngggg' is the hum at the end of 'sing', held, with no g release. 'wwww' is the start of 'we', a short rounded glide. Never say a letter name (no 'ef', 'em', 'en', 'el', 'ar', 'double-u'). Nothing before or after the sound, no 'uh'.",
+   "segments": [
+    {
+     "id": "probe/phoneme2/r2h/f",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-f.wav",
+     "text": "fffff",
+     "order": 1,
+     "target": "f",
+     "class": "fricative_voiceless",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/th",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-th.wav",
+     "text": "thhhhh",
+     "order": 2,
+     "target": "θ",
+     "class": "fricative_voiceless",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/m",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-m.wav",
+     "text": "mmmmm",
+     "order": 3,
+     "target": "m",
+     "class": "sonorant",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/n",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-n.wav",
+     "text": "nnnnn",
+     "order": 4,
+     "target": "n",
+     "class": "sonorant",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/l",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-l.wav",
+     "text": "lllll",
+     "order": 5,
+     "target": "l",
+     "class": "sonorant",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/r",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-r.wav",
+     "text": "rrrrr",
+     "order": 6,
+     "target": "r",
+     "class": "sonorant",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/ng",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-ng.wav",
+     "text": "ngggg",
+     "order": 7,
+     "target": "ŋ",
+     "class": "sonorant",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2h/w",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2h-w.wav",
+     "text": "wwww",
+     "order": 8,
+     "target": "w",
+     "class": "glide",
+     "tokens": 1
+    }
+   ]
+  },
+  {
+   "variant": "R2-short",
+   "notation_label": "R2 되풀이·늘인 표기(터짐·짧은 모음)",
+   "idea": "26차 R2 `t t t` · `aaa` 방식을 p k tʃ b 와 짧은 모음 ɪ ɑ ɛ 에 넓힌다. 되풀이는 가운데 하나를 쓴다.",
+   "style": "Phonics teacher making speech sounds, not letter names, General American. 'p p p', 'k k k', 'ch ch ch' and 'b b b' are three separate crisp releases with a small gap, no vowel after any of them (no 'puh', 'kuh', 'chuh', 'buh', never 'pee', 'kay', 'bee'). 'ihh' is the short i in 'sit', 'ahh' is the short o in 'stop', 'ehh' is the short e in 'bed' — each a short clear vowel held about half a second. Say exactly the sound, nothing else.",
+   "segments": [
+    {
+     "id": "probe/phoneme2/r2s/p",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-p.wav",
+     "text": "p p p",
+     "order": 1,
+     "target": "p",
+     "class": "stop_voiceless",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/r2s/k",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-k.wav",
+     "text": "k k k",
+     "order": 2,
+     "target": "k",
+     "class": "stop_voiceless",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/r2s/ch",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-ch.wav",
+     "text": "ch ch ch",
+     "order": 3,
+     "target": "tʃ",
+     "class": "affricate_voiceless",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/r2s/b",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-b.wav",
+     "text": "b b b",
+     "order": 4,
+     "target": "b",
+     "class": "stop_voiced",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/r2s/i",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-i.wav",
+     "text": "ihh",
+     "order": 5,
+     "target": "ɪ",
+     "class": "vowel",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2s/o",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-o.wav",
+     "text": "ahh",
+     "order": 6,
+     "target": "ɑ",
+     "class": "vowel",
+     "tokens": 1
+    },
+    {
+     "id": "probe/phoneme2/r2s/e",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-r2s-e.wav",
+     "text": "ehh",
+     "order": 7,
+     "target": "ɛ",
+     "class": "vowel",
+     "tokens": 1
+    }
+   ]
+  },
+  {
+   "variant": "A-whisper-release",
+   "notation_label": "대안 A 속삭인 터짐(무성 놓기 말투)",
+   "idea": "26차 R2 `d d d` 는 뒤 모음(də · diː) 유성 100~110ms 로 실패. 같은 되풀이 글에 「소리 끄고 속삭여 놓기」 말투를 붙여 교사식 clipped 발음([d̥])을 노린다. b · g · dʒ 도 함께.",
+   "style": "Phonics teacher modelling voiced stop sounds the clipped way teachers use with young children, General American. 'd d d', 'b b b', 'g g g' and 'j j j' are three separate tiny releases with a small gap. Whisper each release: the tongue or lips let go with only a small puff and the voice switches off at once — no vowel at all after it (no 'duh', 'buh', 'guh', 'juh', never 'dee', 'bee', 'gee', 'jay'). Quiet, very short, crisp.",
+   "segments": [
+    {
+     "id": "probe/phoneme2/alta/d",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-alta-d.wav",
+     "text": "d d d",
+     "order": 1,
+     "target": "d",
+     "class": "stop_voiced",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/alta/b",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-alta-b.wav",
+     "text": "b b b",
+     "order": 2,
+     "target": "b",
+     "class": "stop_voiced",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/alta/g",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-alta-g.wav",
+     "text": "g g g",
+     "order": 3,
+     "target": "g",
+     "class": "stop_voiced",
+     "tokens": 3
+    },
+    {
+     "id": "probe/phoneme2/alta/j",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-alta-j.wav",
+     "text": "j j j",
+     "order": 4,
+     "target": "dʒ",
+     "class": "affricate_voiced",
+     "tokens": 3
+    }
+   ]
+  },
+  {
+   "variant": "B-word-onset-cut",
+   "notation_label": "대안 B 낱말 첫소리 잘라내기(dog → d)",
+   "idea": "「d as in dog, only the first sound」를 글이 아니라 자르기로 한다. 낱말 하나를 또렷이 말하게 하고, 판정 스크립트가 터짐부터 모음 유성 시작 + 40ms 까지만 잘라 낸다(앞 유성 · 모음 꼬리 ≤ 60ms 기대). 낱말은 섬 2·3 낱말 무리(dog · bed · gum · job).",
+   "style": "Phonics teacher saying single words clearly so a child can hear the FIRST sound, General American. Each line is one short word said once, with a firm, clean start on the first consonant and no sound before it (no 'uh-dog', no humming in), then a clear falling ending. Leave a clear pause between the words.",
+   "excise": "onset",
+   "segments": [
+    {
+     "id": "probe/phoneme2/altb/d",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-altb-dog.wav",
+     "text": "dog",
+     "order": 1,
+     "target": "d",
+     "class": "stop_voiced",
+     "tokens": 1,
+     "word": "dog"
+    },
+    {
+     "id": "probe/phoneme2/altb/b",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-altb-bed.wav",
+     "text": "bed",
+     "order": 2,
+     "target": "b",
+     "class": "stop_voiced",
+     "tokens": 1,
+     "word": "bed"
+    },
+    {
+     "id": "probe/phoneme2/altb/g",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-altb-gum.wav",
+     "text": "gum",
+     "order": 3,
+     "target": "g",
+     "class": "stop_voiced",
+     "tokens": 1,
+     "word": "gum"
+    },
+    {
+     "id": "probe/phoneme2/altb/j",
+     "out": "scripts/kids/voice/checks/queue/phoneme2-altb-job.wav",
+     "text": "job",
+     "order": 4,
+     "target": "dʒ",
+     "class": "affricate_voiced",
+     "tokens": 1,
+     "word": "job"
+    }
+   ]
+  }
+ ],
+ "judging": {
+  "script": "node D:/workspace/Vocaflow-play-method-admin/scripts/play/open-books/reviews/r27/phoneme-probe-judge.mjs",
+  "transcription": "gemini-3.5-flash 만(요청 모델). 응답 modelVersion 을 적고 3.8 · 3.7 · flash-latest 면 판정을 버리고 멈춘다. 토막 앞뒤에 무음 0.35초를 붙여 보낸다. 목표를 알린 판정 1번 + 목표를 알리지 않은 판정 3번(글자 이름 / 말소리 하나 / 낱말·음절 + IPA).",
+  "measures": "26차와 같은 tts-checks.mjs readWav · frameDb · pitchTrack · findSilences. 길이 · 유성 틀(가장 긴 연속 · 비율) · 앞 100ms 유성 · 4kHz 위 / 2~4kHz 띠 에너지.",
+  "gates": {
+   "fricative_voiceless": "≥ 0.5초 · 유성 비율 < 10% · 앞 100ms 유성 틀 ≤ 2",
+   "sonorant": "≥ 0.5초 · 유성 비율 ≥ 50%(뒤 모음은 판정 모델로만 본다)",
+   "glide": "≥ 0.2초 · 유성 비율 ≥ 50%",
+   "stop_voiceless": "≤ 0.25초 · 가장 긴 유성 ≤ 30ms",
+   "affricate_voiceless": "≤ 0.35초 · 가장 긴 유성 ≤ 30ms",
+   "stop_voiced": "≤ 0.30초 · 가장 긴 유성 ≤ 60ms(26차 d 는 90~110ms 로 실패)",
+   "affricate_voiced": "≤ 0.35초 · 가장 긴 유성 ≤ 60ms",
+   "vowel": "0.25~0.7초 · 유성 비율 ≥ 40%"
+  },
+  "pass_rule": "토막 통과 = 기계 관문 + 목표를 알린 판정(맞음 · 글자 이름 아님 · 앞뒤 모음 없음) + 블라인드 3번 중 2번 이상 「말소리 하나 · IPA 가 목표」. 소리 통과 = 통과 토막 ≥ 1 이고 절반 이상. 하나라도 통과했거나 판정이 갈렸으면 보류."
+ }
+}

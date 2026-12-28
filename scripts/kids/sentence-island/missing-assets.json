@@ -1,0 +1,4134 @@
+{
+  "manifest_sha256": "f5839b3726e4b673a96eba36c2f27c396c8c8e074d270db93b36547182ae5598",
+  "audio": [
+    {
+      "id": "sentence-island-check-i5-l21-u1-1",
+      "path": "/kids/media/sentence-island/check-i5-l21-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "brain"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u1-2",
+      "path": "/kids/media/sentence-island/check-i5-l21-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cage"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u1-3",
+      "path": "/kids/media/sentence-island/check-i5-l21-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pepper"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u1-4",
+      "path": "/kids/media/sentence-island/check-i5-l21-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cinema"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u1-5",
+      "path": "/kids/media/sentence-island/check-i5-l21-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "triangle"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u2-1",
+      "path": "/kids/media/sentence-island/check-i5-l21-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "menu"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u2-2",
+      "path": "/kids/media/sentence-island/check-i5-l21-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "calendar"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u2-3",
+      "path": "/kids/media/sentence-island/check-i5-l21-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dentist"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u2-4",
+      "path": "/kids/media/sentence-island/check-i5-l21-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "triangle"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u2-5",
+      "path": "/kids/media/sentence-island/check-i5-l21-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "menu"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u3-1",
+      "path": "/kids/media/sentence-island/check-i5-l21-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "village"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u3-2",
+      "path": "/kids/media/sentence-island/check-i5-l21-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cottage"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u3-3",
+      "path": "/kids/media/sentence-island/check-i5-l21-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "gate"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u3-4",
+      "path": "/kids/media/sentence-island/check-i5-l21-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "menu"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u3-5",
+      "path": "/kids/media/sentence-island/check-i5-l21-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "village"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u4-1",
+      "path": "/kids/media/sentence-island/check-i5-l21-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "toilet"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u4-2",
+      "path": "/kids/media/sentence-island/check-i5-l21-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sign"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u4-3",
+      "path": "/kids/media/sentence-island/check-i5-l21-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bench"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u4-4",
+      "path": "/kids/media/sentence-island/check-i5-l21-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "flag"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u4-5",
+      "path": "/kids/media/sentence-island/check-i5-l21-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "toilet"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u5-1",
+      "path": "/kids/media/sentence-island/check-i5-l21-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "machine"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u5-2",
+      "path": "/kids/media/sentence-island/check-i5-l21-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tool"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u5-3",
+      "path": "/kids/media/sentence-island/check-i5-l21-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "machine"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u5-4",
+      "path": "/kids/media/sentence-island/check-i5-l21-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tool"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u5-5",
+      "path": "/kids/media/sentence-island/check-i5-l21-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "machine"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u6-1",
+      "path": "/kids/media/sentence-island/check-i5-l21-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cottage"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u6-2",
+      "path": "/kids/media/sentence-island/check-i5-l21-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "laugh"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u6-3",
+      "path": "/kids/media/sentence-island/check-i5-l21-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fur"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u6-4",
+      "path": "/kids/media/sentence-island/check-i5-l21-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "gate"
+    },
+    {
+      "id": "sentence-island-check-i5-l21-u6-5",
+      "path": "/kids/media/sentence-island/check-i5-l21-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bench"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u1-1",
+      "path": "/kids/media/sentence-island/check-i5-l22-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ride"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u1-2",
+      "path": "/kids/media/sentence-island/check-i5-l22-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "block"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u1-3",
+      "path": "/kids/media/sentence-island/check-i5-l22-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "throw"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u1-4",
+      "path": "/kids/media/sentence-island/check-i5-l22-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rope"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u1-5",
+      "path": "/kids/media/sentence-island/check-i5-l22-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ride"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u2-1",
+      "path": "/kids/media/sentence-island/check-i5-l22-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "blow"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u2-2",
+      "path": "/kids/media/sentence-island/check-i5-l22-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "plane"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u2-3",
+      "path": "/kids/media/sentence-island/check-i5-l22-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hide"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u2-4",
+      "path": "/kids/media/sentence-island/check-i5-l22-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "feed"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u2-5",
+      "path": "/kids/media/sentence-island/check-i5-l22-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "blow"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u3-1",
+      "path": "/kids/media/sentence-island/check-i5-l22-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shake"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u3-2",
+      "path": "/kids/media/sentence-island/check-i5-l22-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u3-3",
+      "path": "/kids/media/sentence-island/check-i5-l22-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "factory"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u3-4",
+      "path": "/kids/media/sentence-island/check-i5-l22-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hole"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u3-5",
+      "path": "/kids/media/sentence-island/check-i5-l22-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shake"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u4-1",
+      "path": "/kids/media/sentence-island/check-i5-l22-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u4-2",
+      "path": "/kids/media/sentence-island/check-i5-l22-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u4-3",
+      "path": "/kids/media/sentence-island/check-i5-l22-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "factory"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u4-4",
+      "path": "/kids/media/sentence-island/check-i5-l22-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u4-5",
+      "path": "/kids/media/sentence-island/check-i5-l22-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u5-1",
+      "path": "/kids/media/sentence-island/check-i5-l22-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u5-2",
+      "path": "/kids/media/sentence-island/check-i5-l22-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u5-3",
+      "path": "/kids/media/sentence-island/check-i5-l22-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u5-4",
+      "path": "/kids/media/sentence-island/check-i5-l22-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u5-5",
+      "path": "/kids/media/sentence-island/check-i5-l22-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u6-1",
+      "path": "/kids/media/sentence-island/check-i5-l22-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "feed"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u6-2",
+      "path": "/kids/media/sentence-island/check-i5-l22-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hole"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u6-3",
+      "path": "/kids/media/sentence-island/check-i5-l22-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u6-4",
+      "path": "/kids/media/sentence-island/check-i5-l22-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "feed"
+    },
+    {
+      "id": "sentence-island-check-i5-l22-u6-5",
+      "path": "/kids/media/sentence-island/check-i5-l22-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "hole"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u1-1",
+      "path": "/kids/media/sentence-island/check-i5-l23-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u1-2",
+      "path": "/kids/media/sentence-island/check-i5-l23-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u1-3",
+      "path": "/kids/media/sentence-island/check-i5-l23-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u1-4",
+      "path": "/kids/media/sentence-island/check-i5-l23-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u1-5",
+      "path": "/kids/media/sentence-island/check-i5-l23-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u2-1",
+      "path": "/kids/media/sentence-island/check-i5-l23-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u2-2",
+      "path": "/kids/media/sentence-island/check-i5-l23-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u2-3",
+      "path": "/kids/media/sentence-island/check-i5-l23-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u2-4",
+      "path": "/kids/media/sentence-island/check-i5-l23-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u2-5",
+      "path": "/kids/media/sentence-island/check-i5-l23-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u3-1",
+      "path": "/kids/media/sentence-island/check-i5-l23-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u3-2",
+      "path": "/kids/media/sentence-island/check-i5-l23-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u3-3",
+      "path": "/kids/media/sentence-island/check-i5-l23-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u3-4",
+      "path": "/kids/media/sentence-island/check-i5-l23-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u3-5",
+      "path": "/kids/media/sentence-island/check-i5-l23-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u4-1",
+      "path": "/kids/media/sentence-island/check-i5-l23-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u4-2",
+      "path": "/kids/media/sentence-island/check-i5-l23-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u4-3",
+      "path": "/kids/media/sentence-island/check-i5-l23-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u4-4",
+      "path": "/kids/media/sentence-island/check-i5-l23-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u4-5",
+      "path": "/kids/media/sentence-island/check-i5-l23-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u5-1",
+      "path": "/kids/media/sentence-island/check-i5-l23-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u5-2",
+      "path": "/kids/media/sentence-island/check-i5-l23-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u5-3",
+      "path": "/kids/media/sentence-island/check-i5-l23-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u5-4",
+      "path": "/kids/media/sentence-island/check-i5-l23-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u5-5",
+      "path": "/kids/media/sentence-island/check-i5-l23-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u6-1",
+      "path": "/kids/media/sentence-island/check-i5-l23-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u6-2",
+      "path": "/kids/media/sentence-island/check-i5-l23-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u6-3",
+      "path": "/kids/media/sentence-island/check-i5-l23-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u6-4",
+      "path": "/kids/media/sentence-island/check-i5-l23-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l23-u6-5",
+      "path": "/kids/media/sentence-island/check-i5-l23-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u1-1",
+      "path": "/kids/media/sentence-island/check-i5-l24-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u1-2",
+      "path": "/kids/media/sentence-island/check-i5-l24-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u1-3",
+      "path": "/kids/media/sentence-island/check-i5-l24-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "plant"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u1-4",
+      "path": "/kids/media/sentence-island/check-i5-l24-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u1-5",
+      "path": "/kids/media/sentence-island/check-i5-l24-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u2-1",
+      "path": "/kids/media/sentence-island/check-i5-l24-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u2-2",
+      "path": "/kids/media/sentence-island/check-i5-l24-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "plant"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u2-3",
+      "path": "/kids/media/sentence-island/check-i5-l24-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pull"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u2-4",
+      "path": "/kids/media/sentence-island/check-i5-l24-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "target"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u2-5",
+      "path": "/kids/media/sentence-island/check-i5-l24-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u3-1",
+      "path": "/kids/media/sentence-island/check-i5-l24-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "mix"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u3-2",
+      "path": "/kids/media/sentence-island/check-i5-l24-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "plant"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u3-3",
+      "path": "/kids/media/sentence-island/check-i5-l24-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "target"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u3-4",
+      "path": "/kids/media/sentence-island/check-i5-l24-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pull"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u3-5",
+      "path": "/kids/media/sentence-island/check-i5-l24-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "mix"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u4-1",
+      "path": "/kids/media/sentence-island/check-i5-l24-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "roll"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u4-2",
+      "path": "/kids/media/sentence-island/check-i5-l24-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wave"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u4-3",
+      "path": "/kids/media/sentence-island/check-i5-l24-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scale"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u4-4",
+      "path": "/kids/media/sentence-island/check-i5-l24-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "net"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u4-5",
+      "path": "/kids/media/sentence-island/check-i5-l24-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "roll"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u5-1",
+      "path": "/kids/media/sentence-island/check-i5-l24-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scale"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u5-2",
+      "path": "/kids/media/sentence-island/check-i5-l24-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "branch"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u5-3",
+      "path": "/kids/media/sentence-island/check-i5-l24-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "path"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u5-4",
+      "path": "/kids/media/sentence-island/check-i5-l24-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "net"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u5-5",
+      "path": "/kids/media/sentence-island/check-i5-l24-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scale"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u6-1",
+      "path": "/kids/media/sentence-island/check-i5-l24-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "branch"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u6-2",
+      "path": "/kids/media/sentence-island/check-i5-l24-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pull"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u6-3",
+      "path": "/kids/media/sentence-island/check-i5-l24-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "roll"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u6-4",
+      "path": "/kids/media/sentence-island/check-i5-l24-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "plant"
+    },
+    {
+      "id": "sentence-island-check-i5-l24-u6-5",
+      "path": "/kids/media/sentence-island/check-i5-l24-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "mix"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u1-1",
+      "path": "/kids/media/sentence-island/check-i5-l25-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "root"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u1-2",
+      "path": "/kids/media/sentence-island/check-i5-l25-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scale"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u1-3",
+      "path": "/kids/media/sentence-island/check-i5-l25-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "path"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u1-4",
+      "path": "/kids/media/sentence-island/check-i5-l25-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "branch"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u1-5",
+      "path": "/kids/media/sentence-island/check-i5-l25-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "root"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u2-1",
+      "path": "/kids/media/sentence-island/check-i5-l25-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u2-2",
+      "path": "/kids/media/sentence-island/check-i5-l25-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "empty"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u2-3",
+      "path": "/kids/media/sentence-island/check-i5-l25-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "branch"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u2-4",
+      "path": "/kids/media/sentence-island/check-i5-l25-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "root"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u2-5",
+      "path": "/kids/media/sentence-island/check-i5-l25-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u3-1",
+      "path": "/kids/media/sentence-island/check-i5-l25-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u3-2",
+      "path": "/kids/media/sentence-island/check-i5-l25-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "slide"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u3-3",
+      "path": "/kids/media/sentence-island/check-i5-l25-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "knock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u3-4",
+      "path": "/kids/media/sentence-island/check-i5-l25-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "empty"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u3-5",
+      "path": "/kids/media/sentence-island/check-i5-l25-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u4-1",
+      "path": "/kids/media/sentence-island/check-i5-l25-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "empty"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u4-2",
+      "path": "/kids/media/sentence-island/check-i5-l25-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u4-3",
+      "path": "/kids/media/sentence-island/check-i5-l25-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "knock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u4-4",
+      "path": "/kids/media/sentence-island/check-i5-l25-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "slide"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u4-5",
+      "path": "/kids/media/sentence-island/check-i5-l25-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "empty"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u5-1",
+      "path": "/kids/media/sentence-island/check-i5-l25-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pour"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u5-2",
+      "path": "/kids/media/sentence-island/check-i5-l25-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u5-3",
+      "path": "/kids/media/sentence-island/check-i5-l25-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "knock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u5-4",
+      "path": "/kids/media/sentence-island/check-i5-l25-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "slide"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u5-5",
+      "path": "/kids/media/sentence-island/check-i5-l25-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pour"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u6-1",
+      "path": "/kids/media/sentence-island/check-i5-l25-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pour"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u6-2",
+      "path": "/kids/media/sentence-island/check-i5-l25-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u6-3",
+      "path": "/kids/media/sentence-island/check-i5-l25-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pour"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u6-4",
+      "path": "/kids/media/sentence-island/check-i5-l25-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-check-i5-l25-u6-5",
+      "path": "/kids/media/sentence-island/check-i5-l25-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pour"
+    },
+    {
+      "id": "sentence-island-fsent-activity",
+      "path": "/kids/media/sentence-island/fsent-activity.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This is a fun activity."
+    },
+    {
+      "id": "sentence-island-fsent-actually",
+      "path": "/kids/media/sentence-island/fsent-actually.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Actually, I like it."
+    },
+    {
+      "id": "sentence-island-fsent-allow",
+      "path": "/kids/media/sentence-island/fsent-allow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Mom will allow one cake."
+    },
+    {
+      "id": "sentence-island-fsent-anymore",
+      "path": "/kids/media/sentence-island/fsent-anymore.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I am not sad anymore."
+    },
+    {
+      "id": "sentence-island-fsent-anywhere",
+      "path": "/kids/media/sentence-island/fsent-anywhere.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "You can sit anywhere."
+    },
+    {
+      "id": "sentence-island-fsent-beep",
+      "path": "/kids/media/sentence-island/fsent-beep.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Beep! goes the car."
+    },
+    {
+      "id": "sentence-island-fsent-born",
+      "path": "/kids/media/sentence-island/fsent-born.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The puppy was born today."
+    },
+    {
+      "id": "sentence-island-fsent-buzz",
+      "path": "/kids/media/sentence-island/fsent-buzz.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Buzz! goes the bee."
+    },
+    {
+      "id": "sentence-island-fsent-careful",
+      "path": "/kids/media/sentence-island/fsent-careful.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Be careful on the stairs."
+    },
+    {
+      "id": "sentence-island-fsent-caw",
+      "path": "/kids/media/sentence-island/fsent-caw.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Caw! says the crow."
+    },
+    {
+      "id": "sentence-island-fsent-chew",
+      "path": "/kids/media/sentence-island/fsent-chew.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Chew your food well."
+    },
+    {
+      "id": "sentence-island-fsent-discover",
+      "path": "/kids/media/sentence-island/fsent-discover.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We discover a cave."
+    },
+    {
+      "id": "sentence-island-fsent-either",
+      "path": "/kids/media/sentence-island/fsent-either.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "You can have either one."
+    },
+    {
+      "id": "sentence-island-fsent-elder",
+      "path": "/kids/media/sentence-island/fsent-elder.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "My elder sister is ten."
+    },
+    {
+      "id": "sentence-island-fsent-entire",
+      "path": "/kids/media/sentence-island/fsent-entire.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I ate the entire cake."
+    },
+    {
+      "id": "sentence-island-fsent-especially",
+      "path": "/kids/media/sentence-island/fsent-especially.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I like fruit, especially apples."
+    },
+    {
+      "id": "sentence-island-fsent-exactly",
+      "path": "/kids/media/sentence-island/fsent-exactly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "That is exactly right."
+    },
+    {
+      "id": "sentence-island-fsent-excitement",
+      "path": "/kids/media/sentence-island/fsent-excitement.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I jump with excitement."
+    },
+    {
+      "id": "sentence-island-fsent-famous",
+      "path": "/kids/media/sentence-island/fsent-famous.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This is a famous song."
+    },
+    {
+      "id": "sentence-island-fsent-frown",
+      "path": "/kids/media/sentence-island/fsent-frown.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Do not frown at me."
+    },
+    {
+      "id": "sentence-island-fsent-gently",
+      "path": "/kids/media/sentence-island/fsent-gently.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Pet the cat gently."
+    },
+    {
+      "id": "sentence-island-fsent-granny",
+      "path": "/kids/media/sentence-island/fsent-granny.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Granny reads me a book."
+    },
+    {
+      "id": "sentence-island-fsent-harvest",
+      "path": "/kids/media/sentence-island/fsent-harvest.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We harvest the corn."
+    },
+    {
+      "id": "sentence-island-fsent-haven_t",
+      "path": "/kids/media/sentence-island/fsent-haven_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I haven't seen it."
+    },
+    {
+      "id": "sentence-island-fsent-higher",
+      "path": "/kids/media/sentence-island/fsent-higher.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Jump higher, Pip!"
+    },
+    {
+      "id": "sentence-island-fsent-highest",
+      "path": "/kids/media/sentence-island/fsent-highest.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This is the highest tree."
+    },
+    {
+      "id": "sentence-island-fsent-itself",
+      "path": "/kids/media/sentence-island/fsent-itself.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat cleans itself."
+    },
+    {
+      "id": "sentence-island-fsent-learnt",
+      "path": "/kids/media/sentence-island/fsent-learnt.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I learnt a new song."
+    },
+    {
+      "id": "sentence-island-fsent-mamma",
+      "path": "/kids/media/sentence-island/fsent-mamma.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Mamma, I love you!"
+    },
+    {
+      "id": "sentence-island-fsent-nearly",
+      "path": "/kids/media/sentence-island/fsent-nearly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is nearly time for bed."
+    },
+    {
+      "id": "sentence-island-fsent-nodded",
+      "path": "/kids/media/sentence-island/fsent-nodded.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Pip nodded and smiled."
+    },
+    {
+      "id": "sentence-island-fsent-object",
+      "path": "/kids/media/sentence-island/fsent-object.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "What is that object?"
+    },
+    {
+      "id": "sentence-island-fsent-powerful",
+      "path": "/kids/media/sentence-island/fsent-powerful.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The wind is powerful."
+    },
+    {
+      "id": "sentence-island-fsent-practise",
+      "path": "/kids/media/sentence-island/fsent-practise.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I practise every day."
+    },
+    {
+      "id": "sentence-island-fsent-produce",
+      "path": "/kids/media/sentence-island/fsent-produce.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Cows produce milk."
+    },
+    {
+      "id": "sentence-island-fsent-realise",
+      "path": "/kids/media/sentence-island/fsent-realise.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Now I realise it."
+    },
+    {
+      "id": "sentence-island-fsent-receive",
+      "path": "/kids/media/sentence-island/fsent-receive.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I receive a letter."
+    },
+    {
+      "id": "sentence-island-fsent-rhyme",
+      "path": "/kids/media/sentence-island/fsent-rhyme.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Cat and hat rhyme."
+    },
+    {
+      "id": "sentence-island-fsent-sadly",
+      "path": "/kids/media/sentence-island/fsent-sadly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Sadly, it is raining."
+    },
+    {
+      "id": "sentence-island-fsent-seek",
+      "path": "/kids/media/sentence-island/fsent-seek.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Let us play hide and seek."
+    },
+    {
+      "id": "sentence-island-fsent-smaller",
+      "path": "/kids/media/sentence-island/fsent-smaller.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "My cup is smaller."
+    },
+    {
+      "id": "sentence-island-fsent-snap",
+      "path": "/kids/media/sentence-island/fsent-snap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Snap! The stick breaks."
+    },
+    {
+      "id": "sentence-island-fsent-sniff",
+      "path": "/kids/media/sentence-island/fsent-sniff.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog likes to sniff."
+    },
+    {
+      "id": "sentence-island-fsent-state",
+      "path": "/kids/media/sentence-island/fsent-state.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the state of my room!"
+    },
+    {
+      "id": "sentence-island-fsent-steal",
+      "path": "/kids/media/sentence-island/fsent-steal.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Do not steal the cake."
+    },
+    {
+      "id": "sentence-island-fsent-suck",
+      "path": "/kids/media/sentence-island/fsent-suck.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Babies suck their thumbs."
+    },
+    {
+      "id": "sentence-island-fsent-themselves",
+      "path": "/kids/media/sentence-island/fsent-themselves.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "They did it themselves."
+    },
+    {
+      "id": "sentence-island-fsent-tick",
+      "path": "/kids/media/sentence-island/fsent-tick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Tick, tock goes the clock."
+    },
+    {
+      "id": "sentence-island-fsent-tickle",
+      "path": "/kids/media/sentence-island/fsent-tickle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Do not tickle me!"
+    },
+    {
+      "id": "sentence-island-fsent-usual",
+      "path": "/kids/media/sentence-island/fsent-usual.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We eat at the usual time."
+    },
+    {
+      "id": "sentence-island-fsent-we_ll",
+      "path": "/kids/media/sentence-island/fsent-we_ll.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We'll play after lunch."
+    },
+    {
+      "id": "sentence-island-fsent-we_ve",
+      "path": "/kids/media/sentence-island/fsent-we_ve.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We've got a new pet."
+    },
+    {
+      "id": "sentence-island-fsent-whenever",
+      "path": "/kids/media/sentence-island/fsent-whenever.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Come whenever you like."
+    },
+    {
+      "id": "sentence-island-fsent-won",
+      "path": "/kids/media/sentence-island/fsent-won.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Our team won the game."
+    },
+    {
+      "id": "sentence-island-fsent-woof",
+      "path": "/kids/media/sentence-island/fsent-woof.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Woof! says the dog."
+    },
+    {
+      "id": "sentence-island-fsent-yourself",
+      "path": "/kids/media/sentence-island/fsent-yourself.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at yourself!"
+    },
+    {
+      "id": "sentence-island-guide-scene-order",
+      "path": "/kids/media/sentence-island/guide-scene-order.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "이야기를 듣고 장면을 차례로 놓아요."
+    },
+    {
+      "id": "sentence-island-guide-sentence-build",
+      "path": "/kids/media/sentence-island/guide-sentence-build.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "문장을 듣고 낱말 조각을 차례로 놓아요."
+    },
+    {
+      "id": "sentence-island-guide-sight-pop",
+      "path": "/kids/media/sentence-island/guide-sight-pop.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "소리를 듣고 그 낱말 풍선을 터뜨려요."
+    },
+    {
+      "id": "sentence-island-guide-word-sort",
+      "path": "/kids/media/sentence-island/guide-word-sort.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요."
+    },
+    {
+      "id": "sentence-island-pair-brain-fur",
+      "path": "/kids/media/sentence-island/pair-brain-fur.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "brain. fur."
+    },
+    {
+      "id": "sentence-island-pair-calendar-menu",
+      "path": "/kids/media/sentence-island/pair-calendar-menu.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "calendar. menu."
+    },
+    {
+      "id": "sentence-island-pair-dig-thick",
+      "path": "/kids/media/sentence-island/pair-dig-thick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "dig. thick."
+    },
+    {
+      "id": "sentence-island-pair-empty-lock",
+      "path": "/kids/media/sentence-island/pair-empty-lock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "empty. lock."
+    },
+    {
+      "id": "sentence-island-pair-factory-thin",
+      "path": "/kids/media/sentence-island/pair-factory-thin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "factory. thin."
+    },
+    {
+      "id": "sentence-island-pair-feed-hide",
+      "path": "/kids/media/sentence-island/pair-feed-hide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "feed. hide."
+    },
+    {
+      "id": "sentence-island-pair-flag-bench",
+      "path": "/kids/media/sentence-island/pair-flag-bench.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "flag. bench."
+    },
+    {
+      "id": "sentence-island-pair-gate-cottage",
+      "path": "/kids/media/sentence-island/pair-gate-cottage.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "gate. cottage."
+    },
+    {
+      "id": "sentence-island-pair-hotel-cinema",
+      "path": "/kids/media/sentence-island/pair-hotel-cinema.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "hotel. cinema."
+    },
+    {
+      "id": "sentence-island-pair-knock-lock",
+      "path": "/kids/media/sentence-island/pair-knock-lock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "knock. lock."
+    },
+    {
+      "id": "sentence-island-pair-knock-slide",
+      "path": "/kids/media/sentence-island/pair-knock-slide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "knock. slide."
+    },
+    {
+      "id": "sentence-island-pair-lamb-mushroom",
+      "path": "/kids/media/sentence-island/pair-lamb-mushroom.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lamb. mushroom."
+    },
+    {
+      "id": "sentence-island-pair-laugh-tool",
+      "path": "/kids/media/sentence-island/pair-laugh-tool.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "laugh. tool."
+    },
+    {
+      "id": "sentence-island-pair-lock-empty",
+      "path": "/kids/media/sentence-island/pair-lock-empty.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lock. empty."
+    },
+    {
+      "id": "sentence-island-pair-lock-knock",
+      "path": "/kids/media/sentence-island/pair-lock-knock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lock. knock."
+    },
+    {
+      "id": "sentence-island-pair-machine-rope",
+      "path": "/kids/media/sentence-island/pair-machine-rope.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "machine. rope."
+    },
+    {
+      "id": "sentence-island-pair-mix-pull",
+      "path": "/kids/media/sentence-island/pair-mix-pull.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "mix. pull."
+    },
+    {
+      "id": "sentence-island-pair-museum-dentist",
+      "path": "/kids/media/sentence-island/pair-museum-dentist.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "museum. dentist."
+    },
+    {
+      "id": "sentence-island-pair-net-scale",
+      "path": "/kids/media/sentence-island/pair-net-scale.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "net. scale."
+    },
+    {
+      "id": "sentence-island-pair-path-branch",
+      "path": "/kids/media/sentence-island/pair-path-branch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "path. branch."
+    },
+    {
+      "id": "sentence-island-pair-path-scale",
+      "path": "/kids/media/sentence-island/pair-path-scale.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "path. scale."
+    },
+    {
+      "id": "sentence-island-pair-pepper-airport",
+      "path": "/kids/media/sentence-island/pair-pepper-airport.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pepper. airport."
+    },
+    {
+      "id": "sentence-island-pair-plane-blow",
+      "path": "/kids/media/sentence-island/pair-plane-blow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "plane. blow."
+    },
+    {
+      "id": "sentence-island-pair-plant-rat",
+      "path": "/kids/media/sentence-island/pair-plant-rat.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "plant. rat."
+    },
+    {
+      "id": "sentence-island-pair-plant-target",
+      "path": "/kids/media/sentence-island/pair-plant-target.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "plant. target."
+    },
+    {
+      "id": "sentence-island-pair-pour-slide",
+      "path": "/kids/media/sentence-island/pair-pour-slide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pour. slide."
+    },
+    {
+      "id": "sentence-island-pair-pull-mix",
+      "path": "/kids/media/sentence-island/pair-pull-mix.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pull. mix."
+    },
+    {
+      "id": "sentence-island-pair-rat-dig",
+      "path": "/kids/media/sentence-island/pair-rat-dig.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "rat. dig."
+    },
+    {
+      "id": "sentence-island-pair-rat-thin",
+      "path": "/kids/media/sentence-island/pair-rat-thin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "rat. thin."
+    },
+    {
+      "id": "sentence-island-pair-ride-rope",
+      "path": "/kids/media/sentence-island/pair-ride-rope.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "ride. rope."
+    },
+    {
+      "id": "sentence-island-pair-root-branch",
+      "path": "/kids/media/sentence-island/pair-root-branch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "root. branch."
+    },
+    {
+      "id": "sentence-island-pair-root-empty",
+      "path": "/kids/media/sentence-island/pair-root-empty.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "root. empty."
+    },
+    {
+      "id": "sentence-island-pair-scale-net",
+      "path": "/kids/media/sentence-island/pair-scale-net.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "scale. net."
+    },
+    {
+      "id": "sentence-island-pair-shake-hole",
+      "path": "/kids/media/sentence-island/pair-shake-hole.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shake. hole."
+    },
+    {
+      "id": "sentence-island-pair-shell-station",
+      "path": "/kids/media/sentence-island/pair-shell-station.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shell. station."
+    },
+    {
+      "id": "sentence-island-pair-sign-toilet",
+      "path": "/kids/media/sentence-island/pair-sign-toilet.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sign. toilet."
+    },
+    {
+      "id": "sentence-island-pair-slide-knock",
+      "path": "/kids/media/sentence-island/pair-slide-knock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "slide. knock."
+    },
+    {
+      "id": "sentence-island-pair-slide-pour",
+      "path": "/kids/media/sentence-island/pair-slide-pour.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "slide. pour."
+    },
+    {
+      "id": "sentence-island-pair-target-plant",
+      "path": "/kids/media/sentence-island/pair-target-plant.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "target. plant."
+    },
+    {
+      "id": "sentence-island-pair-target-pull",
+      "path": "/kids/media/sentence-island/pair-target-pull.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "target. pull."
+    },
+    {
+      "id": "sentence-island-pair-thick-dig",
+      "path": "/kids/media/sentence-island/pair-thick-dig.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "thick. dig."
+    },
+    {
+      "id": "sentence-island-pair-thick-thin",
+      "path": "/kids/media/sentence-island/pair-thick-thin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "thick. thin."
+    },
+    {
+      "id": "sentence-island-pair-thin-factory",
+      "path": "/kids/media/sentence-island/pair-thin-factory.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "thin. factory."
+    },
+    {
+      "id": "sentence-island-pair-throw-block",
+      "path": "/kids/media/sentence-island/pair-throw-block.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "throw. block."
+    },
+    {
+      "id": "sentence-island-pair-triangle-break",
+      "path": "/kids/media/sentence-island/pair-triangle-break.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "triangle. break."
+    },
+    {
+      "id": "sentence-island-pair-triangle-dentist",
+      "path": "/kids/media/sentence-island/pair-triangle-dentist.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "triangle. dentist."
+    },
+    {
+      "id": "sentence-island-pair-village-menu",
+      "path": "/kids/media/sentence-island/pair-village-menu.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "village. menu."
+    },
+    {
+      "id": "sentence-island-pair-wave-roll",
+      "path": "/kids/media/sentence-island/pair-wave-roll.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wave. roll."
+    },
+    {
+      "id": "sentence-island-pair-wing-cage",
+      "path": "/kids/media/sentence-island/pair-wing-cage.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wing. cage."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u1-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cage."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u1-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lamb."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u1-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the mushroom."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u2-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the dentist."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u2-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the calendar."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u2-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the menu."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u3-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the menu."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u3-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the gate."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u3-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cottage."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u4-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the toilet."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u4-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the flag."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u4-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bench."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u5-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the station."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u5-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the machine."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u5-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rope."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u6-d3-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u6-d3-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the calendar."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u6-d3-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u6-d3-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the menu."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u6-d3-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u6-d3-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the gate."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u6-d5-1",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bench."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u6-d5-2",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can laugh."
+    },
+    {
+      "id": "sentence-island-scene-i5-l21-u6-d5-3",
+      "path": "/kids/media/sentence-island/scene-i5-l21-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tool."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u1-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rope."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u1-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can throw."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u1-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the block."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u2-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can blow."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u2-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can feed."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u2-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hide."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u3-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u3-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shake."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u3-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the hole."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u4-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the factory."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u4-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thick."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u4-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u5-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u5-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u5-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u6-d3-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u6-d3-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can feed."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u6-d3-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u6-d3-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hide."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u6-d3-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u6-d3-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shake."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u6-d5-1",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u6-d5-2",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l22-u6-d5-3",
+      "path": "/kids/media/sentence-island/scene-i5-l22-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can throw."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u1-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u1-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u1-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u2-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u2-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u2-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u3-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u3-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u3-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u4-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u4-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u4-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u5-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u5-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u5-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u6-d5-1",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u6-d5-2",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l23-u6-d5-3",
+      "path": "/kids/media/sentence-island/scene-i5-l23-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u1-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thick."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u1-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the plant."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u1-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u2-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u2-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the target."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u2-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can pull."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u3-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the plant."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u3-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can mix."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u3-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can pull."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u4-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the scale."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u4-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wave."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u4-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can roll."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u5-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the net."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u5-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the path."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u5-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the branch."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u6-d3-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u6-d3-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can pull."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u6-d3-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u6-d3-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can mix."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u6-d3-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u6-d3-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wave."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u6-d5-1",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the branch."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u6-d5-2",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the plant."
+    },
+    {
+      "id": "sentence-island-scene-i5-l24-u6-d5-3",
+      "path": "/kids/media/sentence-island/scene-i5-l24-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the target."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u1-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u1-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the scale."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u1-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u1-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the root."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u1-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u1-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the branch."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u2-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u2-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the branch."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u2-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u2-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is empty."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u2-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u2-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u3-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u3-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is empty."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u3-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u3-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can knock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u3-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u3-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the slide."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u4-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u4-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is empty."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u4-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u4-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the slide."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u4-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u4-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can knock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u5-d4-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u5-d4-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u5-d4-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u5-d4-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can pour."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u5-d4-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u5-d4-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the slide."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u6-d3-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u6-d3-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u6-d3-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u6-d3-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can knock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u6-d3-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u6-d3-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the slide."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u6-d5-1",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u6-d5-1.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is empty."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u6-d5-2",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u6-d5-2.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lock."
+    },
+    {
+      "id": "sentence-island-scene-i5-l25-u6-d5-3",
+      "path": "/kids/media/sentence-island/scene-i5-l25-u6-d5-3.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can knock."
+    },
+    {
+      "id": "sentence-island-sent-airport",
+      "path": "/kids/media/sentence-island/sent-airport.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the airport."
+    },
+    {
+      "id": "sentence-island-sent-bench",
+      "path": "/kids/media/sentence-island/sent-bench.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bench."
+    },
+    {
+      "id": "sentence-island-sent-block",
+      "path": "/kids/media/sentence-island/sent-block.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the block."
+    },
+    {
+      "id": "sentence-island-sent-blow",
+      "path": "/kids/media/sentence-island/sent-blow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can blow."
+    },
+    {
+      "id": "sentence-island-sent-brain",
+      "path": "/kids/media/sentence-island/sent-brain.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the brain."
+    },
+    {
+      "id": "sentence-island-sent-branch",
+      "path": "/kids/media/sentence-island/sent-branch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the branch."
+    },
+    {
+      "id": "sentence-island-sent-cage",
+      "path": "/kids/media/sentence-island/sent-cage.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cage."
+    },
+    {
+      "id": "sentence-island-sent-calendar",
+      "path": "/kids/media/sentence-island/sent-calendar.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the calendar."
+    },
+    {
+      "id": "sentence-island-sent-cinema",
+      "path": "/kids/media/sentence-island/sent-cinema.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cinema."
+    },
+    {
+      "id": "sentence-island-sent-cottage",
+      "path": "/kids/media/sentence-island/sent-cottage.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the cottage."
+    },
+    {
+      "id": "sentence-island-sent-dentist",
+      "path": "/kids/media/sentence-island/sent-dentist.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the dentist."
+    },
+    {
+      "id": "sentence-island-sent-dig",
+      "path": "/kids/media/sentence-island/sent-dig.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can dig."
+    },
+    {
+      "id": "sentence-island-sent-empty",
+      "path": "/kids/media/sentence-island/sent-empty.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is empty."
+    },
+    {
+      "id": "sentence-island-sent-factory",
+      "path": "/kids/media/sentence-island/sent-factory.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the factory."
+    },
+    {
+      "id": "sentence-island-sent-feed",
+      "path": "/kids/media/sentence-island/sent-feed.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can feed."
+    },
+    {
+      "id": "sentence-island-sent-flag",
+      "path": "/kids/media/sentence-island/sent-flag.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the flag."
+    },
+    {
+      "id": "sentence-island-sent-fur",
+      "path": "/kids/media/sentence-island/sent-fur.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the fur."
+    },
+    {
+      "id": "sentence-island-sent-gate",
+      "path": "/kids/media/sentence-island/sent-gate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the gate."
+    },
+    {
+      "id": "sentence-island-sent-hide",
+      "path": "/kids/media/sentence-island/sent-hide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hide."
+    },
+    {
+      "id": "sentence-island-sent-hole",
+      "path": "/kids/media/sentence-island/sent-hole.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the hole."
+    },
+    {
+      "id": "sentence-island-sent-hotel",
+      "path": "/kids/media/sentence-island/sent-hotel.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the hotel."
+    },
+    {
+      "id": "sentence-island-sent-knock",
+      "path": "/kids/media/sentence-island/sent-knock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can knock."
+    },
+    {
+      "id": "sentence-island-sent-lamb",
+      "path": "/kids/media/sentence-island/sent-lamb.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lamb."
+    },
+    {
+      "id": "sentence-island-sent-laugh",
+      "path": "/kids/media/sentence-island/sent-laugh.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can laugh."
+    },
+    {
+      "id": "sentence-island-sent-lock",
+      "path": "/kids/media/sentence-island/sent-lock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lock."
+    },
+    {
+      "id": "sentence-island-sent-menu",
+      "path": "/kids/media/sentence-island/sent-menu.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the menu."
+    },
+    {
+      "id": "sentence-island-sent-mix",
+      "path": "/kids/media/sentence-island/sent-mix.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can mix."
+    },
+    {
+      "id": "sentence-island-sent-mushroom",
+      "path": "/kids/media/sentence-island/sent-mushroom.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the mushroom."
+    },
+    {
+      "id": "sentence-island-sent-net",
+      "path": "/kids/media/sentence-island/sent-net.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the net."
+    },
+    {
+      "id": "sentence-island-sent-path",
+      "path": "/kids/media/sentence-island/sent-path.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the path."
+    },
+    {
+      "id": "sentence-island-sent-plane",
+      "path": "/kids/media/sentence-island/sent-plane.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the plane."
+    },
+    {
+      "id": "sentence-island-sent-plant",
+      "path": "/kids/media/sentence-island/sent-plant.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the plant."
+    },
+    {
+      "id": "sentence-island-sent-pour",
+      "path": "/kids/media/sentence-island/sent-pour.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can pour."
+    },
+    {
+      "id": "sentence-island-sent-pull",
+      "path": "/kids/media/sentence-island/sent-pull.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can pull."
+    },
+    {
+      "id": "sentence-island-sent-rat",
+      "path": "/kids/media/sentence-island/sent-rat.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rat."
+    },
+    {
+      "id": "sentence-island-sent-ride",
+      "path": "/kids/media/sentence-island/sent-ride.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can ride."
+    },
+    {
+      "id": "sentence-island-sent-roll",
+      "path": "/kids/media/sentence-island/sent-roll.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can roll."
+    },
+    {
+      "id": "sentence-island-sent-root",
+      "path": "/kids/media/sentence-island/sent-root.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the root."
+    },
+    {
+      "id": "sentence-island-sent-rope",
+      "path": "/kids/media/sentence-island/sent-rope.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rope."
+    },
+    {
+      "id": "sentence-island-sent-scale",
+      "path": "/kids/media/sentence-island/sent-scale.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the scale."
+    },
+    {
+      "id": "sentence-island-sent-shake",
+      "path": "/kids/media/sentence-island/sent-shake.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can shake."
+    },
+    {
+      "id": "sentence-island-sent-shell",
+      "path": "/kids/media/sentence-island/sent-shell.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shell."
+    },
+    {
+      "id": "sentence-island-sent-sign",
+      "path": "/kids/media/sentence-island/sent-sign.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sign."
+    },
+    {
+      "id": "sentence-island-sent-slide",
+      "path": "/kids/media/sentence-island/sent-slide.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the slide."
+    },
+    {
+      "id": "sentence-island-sent-station",
+      "path": "/kids/media/sentence-island/sent-station.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the station."
+    },
+    {
+      "id": "sentence-island-sent-target",
+      "path": "/kids/media/sentence-island/sent-target.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the target."
+    },
+    {
+      "id": "sentence-island-sent-thick",
+      "path": "/kids/media/sentence-island/sent-thick.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thick."
+    },
+    {
+      "id": "sentence-island-sent-thin",
+      "path": "/kids/media/sentence-island/sent-thin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is thin."
+    },
+    {
+      "id": "sentence-island-sent-throw",
+      "path": "/kids/media/sentence-island/sent-throw.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can throw."
+    },
+    {
+      "id": "sentence-island-sent-toilet",
+      "path": "/kids/media/sentence-island/sent-toilet.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the toilet."
+    },
+    {
+      "id": "sentence-island-sent-tool",
+      "path": "/kids/media/sentence-island/sent-tool.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tool."
+    },
+    {
+      "id": "sentence-island-sent-triangle",
+      "path": "/kids/media/sentence-island/sent-triangle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the triangle."
+    },
+    {
+      "id": "sentence-island-sent-village",
+      "path": "/kids/media/sentence-island/sent-village.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the village."
+    },
+    {
+      "id": "sentence-island-sent-wave",
+      "path": "/kids/media/sentence-island/sent-wave.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wave."
+    },
+    {
+      "id": "sentence-island-sent-wing",
+      "path": "/kids/media/sentence-island/sent-wing.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wing."
+    },
+    {
+      "id": "sentence-island-words-act",
+      "path": "/kids/media/sentence-island/words/act.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "act"
+    },
+    {
+      "id": "sentence-island-words-activity",
+      "path": "/kids/media/sentence-island/words/activity.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "activity"
+    },
+    {
+      "id": "sentence-island-words-actually",
+      "path": "/kids/media/sentence-island/words/actually.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "actually"
+    },
+    {
+      "id": "sentence-island-words-add",
+      "path": "/kids/media/sentence-island/words/add.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "add"
+    },
+    {
+      "id": "sentence-island-words-airport",
+      "path": "/kids/media/sentence-island/words/airport.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "airport"
+    },
+    {
+      "id": "sentence-island-words-allow",
+      "path": "/kids/media/sentence-island/words/allow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "allow"
+    },
+    {
+      "id": "sentence-island-words-answer",
+      "path": "/kids/media/sentence-island/words/answer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "answer"
+    },
+    {
+      "id": "sentence-island-words-anymore",
+      "path": "/kids/media/sentence-island/words/anymore.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "anymore"
+    },
+    {
+      "id": "sentence-island-words-anywhere",
+      "path": "/kids/media/sentence-island/words/anywhere.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "anywhere"
+    },
+    {
+      "id": "sentence-island-words-army",
+      "path": "/kids/media/sentence-island/words/army.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "army"
+    },
+    {
+      "id": "sentence-island-words-beam",
+      "path": "/kids/media/sentence-island/words/beam.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beam"
+    },
+    {
+      "id": "sentence-island-words-beep",
+      "path": "/kids/media/sentence-island/words/beep.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beep"
+    },
+    {
+      "id": "sentence-island-words-bench",
+      "path": "/kids/media/sentence-island/words/bench.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bench"
+    },
+    {
+      "id": "sentence-island-words-bill",
+      "path": "/kids/media/sentence-island/words/bill.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bill"
+    },
+    {
+      "id": "sentence-island-words-block",
+      "path": "/kids/media/sentence-island/words/block.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "block"
+    },
+    {
+      "id": "sentence-island-words-blow",
+      "path": "/kids/media/sentence-island/words/blow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "blow"
+    },
+    {
+      "id": "sentence-island-words-born",
+      "path": "/kids/media/sentence-island/words/born.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "born"
+    },
+    {
+      "id": "sentence-island-words-brain",
+      "path": "/kids/media/sentence-island/words/brain.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "brain"
+    },
+    {
+      "id": "sentence-island-words-branch",
+      "path": "/kids/media/sentence-island/words/branch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "branch"
+    },
+    {
+      "id": "sentence-island-words-buzz",
+      "path": "/kids/media/sentence-island/words/buzz.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "buzz"
+    },
+    {
+      "id": "sentence-island-words-cabbage",
+      "path": "/kids/media/sentence-island/words/cabbage.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cabbage"
+    },
+    {
+      "id": "sentence-island-words-cage",
+      "path": "/kids/media/sentence-island/words/cage.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cage"
+    },
+    {
+      "id": "sentence-island-words-calendar",
+      "path": "/kids/media/sentence-island/words/calendar.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "calendar"
+    },
+    {
+      "id": "sentence-island-words-careful",
+      "path": "/kids/media/sentence-island/words/careful.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "careful"
+    },
+    {
+      "id": "sentence-island-words-cattle",
+      "path": "/kids/media/sentence-island/words/cattle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cattle"
+    },
+    {
+      "id": "sentence-island-words-cave",
+      "path": "/kids/media/sentence-island/words/cave.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cave"
+    },
+    {
+      "id": "sentence-island-words-caw",
+      "path": "/kids/media/sentence-island/words/caw.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "caw"
+    },
+    {
+      "id": "sentence-island-words-chameleon",
+      "path": "/kids/media/sentence-island/words/chameleon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chameleon"
+    },
+    {
+      "id": "sentence-island-words-chew",
+      "path": "/kids/media/sentence-island/words/chew.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chew"
+    },
+    {
+      "id": "sentence-island-words-chicks",
+      "path": "/kids/media/sentence-island/words/chicks.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "chicks"
+    },
+    {
+      "id": "sentence-island-words-cinema",
+      "path": "/kids/media/sentence-island/words/cinema.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cinema"
+    },
+    {
+      "id": "sentence-island-words-colourful",
+      "path": "/kids/media/sentence-island/words/colourful.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "colourful"
+    },
+    {
+      "id": "sentence-island-words-cottage",
+      "path": "/kids/media/sentence-island/words/cottage.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cottage"
+    },
+    {
+      "id": "sentence-island-words-dentist",
+      "path": "/kids/media/sentence-island/words/dentist.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dentist"
+    },
+    {
+      "id": "sentence-island-words-dig",
+      "path": "/kids/media/sentence-island/words/dig.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dig"
+    },
+    {
+      "id": "sentence-island-words-discover",
+      "path": "/kids/media/sentence-island/words/discover.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "discover"
+    },
+    {
+      "id": "sentence-island-words-donkey",
+      "path": "/kids/media/sentence-island/words/donkey.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "donkey"
+    },
+    {
+      "id": "sentence-island-words-either",
+      "path": "/kids/media/sentence-island/words/either.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "either"
+    },
+    {
+      "id": "sentence-island-words-elder",
+      "path": "/kids/media/sentence-island/words/elder.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "elder"
+    },
+    {
+      "id": "sentence-island-words-empty",
+      "path": "/kids/media/sentence-island/words/empty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "empty"
+    },
+    {
+      "id": "sentence-island-words-energy",
+      "path": "/kids/media/sentence-island/words/energy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "energy"
+    },
+    {
+      "id": "sentence-island-words-enter",
+      "path": "/kids/media/sentence-island/words/enter.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "enter"
+    },
+    {
+      "id": "sentence-island-words-entire",
+      "path": "/kids/media/sentence-island/words/entire.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "entire"
+    },
+    {
+      "id": "sentence-island-words-especially",
+      "path": "/kids/media/sentence-island/words/especially.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "especially"
+    },
+    {
+      "id": "sentence-island-words-exactly",
+      "path": "/kids/media/sentence-island/words/exactly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "exactly"
+    },
+    {
+      "id": "sentence-island-words-excitement",
+      "path": "/kids/media/sentence-island/words/excitement.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "excitement"
+    },
+    {
+      "id": "sentence-island-words-fabric",
+      "path": "/kids/media/sentence-island/words/fabric.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fabric"
+    },
+    {
+      "id": "sentence-island-words-factory",
+      "path": "/kids/media/sentence-island/words/factory.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "factory"
+    },
+    {
+      "id": "sentence-island-words-famous",
+      "path": "/kids/media/sentence-island/words/famous.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "famous"
+    },
+    {
+      "id": "sentence-island-words-feast",
+      "path": "/kids/media/sentence-island/words/feast.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "feast"
+    },
+    {
+      "id": "sentence-island-words-feed",
+      "path": "/kids/media/sentence-island/words/feed.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "feed"
+    },
+    {
+      "id": "sentence-island-words-fibre",
+      "path": "/kids/media/sentence-island/words/fibre.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fibre"
+    },
+    {
+      "id": "sentence-island-words-flag",
+      "path": "/kids/media/sentence-island/words/flag.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "flag"
+    },
+    {
+      "id": "sentence-island-words-frighten",
+      "path": "/kids/media/sentence-island/words/frighten.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "frighten"
+    },
+    {
+      "id": "sentence-island-words-frown",
+      "path": "/kids/media/sentence-island/words/frown.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "frown"
+    },
+    {
+      "id": "sentence-island-words-fur",
+      "path": "/kids/media/sentence-island/words/fur.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fur"
+    },
+    {
+      "id": "sentence-island-words-gate",
+      "path": "/kids/media/sentence-island/words/gate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "gate"
+    },
+    {
+      "id": "sentence-island-words-gently",
+      "path": "/kids/media/sentence-island/words/gently.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "gently"
+    },
+    {
+      "id": "sentence-island-words-germ",
+      "path": "/kids/media/sentence-island/words/germ.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "germ"
+    },
+    {
+      "id": "sentence-island-words-get",
+      "path": "/kids/media/sentence-island/words/get.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "get"
+    },
+    {
+      "id": "sentence-island-words-goodbye",
+      "path": "/kids/media/sentence-island/words/goodbye.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "goodbye"
+    },
+    {
+      "id": "sentence-island-words-granny",
+      "path": "/kids/media/sentence-island/words/granny.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "granny"
+    },
+    {
+      "id": "sentence-island-words-grumpy",
+      "path": "/kids/media/sentence-island/words/grumpy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grumpy"
+    },
+    {
+      "id": "sentence-island-words-guava",
+      "path": "/kids/media/sentence-island/words/guava.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "guava"
+    },
+    {
+      "id": "sentence-island-words-harvest",
+      "path": "/kids/media/sentence-island/words/harvest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "harvest"
+    },
+    {
+      "id": "sentence-island-words-haven_t",
+      "path": "/kids/media/sentence-island/words/haven_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "haven't"
+    },
+    {
+      "id": "sentence-island-words-healthy",
+      "path": "/kids/media/sentence-island/words/healthy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "healthy"
+    },
+    {
+      "id": "sentence-island-words-hello",
+      "path": "/kids/media/sentence-island/words/hello.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hello"
+    },
+    {
+      "id": "sentence-island-words-hide",
+      "path": "/kids/media/sentence-island/words/hide.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hide"
+    },
+    {
+      "id": "sentence-island-words-higher",
+      "path": "/kids/media/sentence-island/words/higher.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "higher"
+    },
+    {
+      "id": "sentence-island-words-highest",
+      "path": "/kids/media/sentence-island/words/highest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "highest"
+    },
+    {
+      "id": "sentence-island-words-hole",
+      "path": "/kids/media/sentence-island/words/hole.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hole"
+    },
+    {
+      "id": "sentence-island-words-hotel",
+      "path": "/kids/media/sentence-island/words/hotel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hotel"
+    },
+    {
+      "id": "sentence-island-words-image",
+      "path": "/kids/media/sentence-island/words/image.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "image"
+    },
+    {
+      "id": "sentence-island-words-invite",
+      "path": "/kids/media/sentence-island/words/invite.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "invite"
+    },
+    {
+      "id": "sentence-island-words-itself",
+      "path": "/kids/media/sentence-island/words/itself.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "itself"
+    },
+    {
+      "id": "sentence-island-words-juicy",
+      "path": "/kids/media/sentence-island/words/juicy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "juicy"
+    },
+    {
+      "id": "sentence-island-words-kite",
+      "path": "/kids/media/sentence-island/words/kite.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "kite"
+    },
+    {
+      "id": "sentence-island-words-knock",
+      "path": "/kids/media/sentence-island/words/knock.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "knock"
+    },
+    {
+      "id": "sentence-island-words-lamb",
+      "path": "/kids/media/sentence-island/words/lamb.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lamb"
+    },
+    {
+      "id": "sentence-island-words-laugh",
+      "path": "/kids/media/sentence-island/words/laugh.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "laugh"
+    },
+    {
+      "id": "sentence-island-words-laughter",
+      "path": "/kids/media/sentence-island/words/laughter.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "laughter"
+    },
+    {
+      "id": "sentence-island-words-leader",
+      "path": "/kids/media/sentence-island/words/leader.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "leader"
+    },
+    {
+      "id": "sentence-island-words-learnt",
+      "path": "/kids/media/sentence-island/words/learnt.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "learnt"
+    },
+    {
+      "id": "sentence-island-words-lightning",
+      "path": "/kids/media/sentence-island/words/lightning.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lightning"
+    },
+    {
+      "id": "sentence-island-words-lizard",
+      "path": "/kids/media/sentence-island/words/lizard.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lizard"
+    },
+    {
+      "id": "sentence-island-words-lock",
+      "path": "/kids/media/sentence-island/words/lock.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lock"
+    },
+    {
+      "id": "sentence-island-words-machine",
+      "path": "/kids/media/sentence-island/words/machine.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "machine"
+    },
+    {
+      "id": "sentence-island-words-mamma",
+      "path": "/kids/media/sentence-island/words/mamma.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mamma"
+    },
+    {
+      "id": "sentence-island-words-march",
+      "path": "/kids/media/sentence-island/words/march.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "march"
+    },
+    {
+      "id": "sentence-island-words-menu",
+      "path": "/kids/media/sentence-island/words/menu.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "menu"
+    },
+    {
+      "id": "sentence-island-words-metre",
+      "path": "/kids/media/sentence-island/words/metre.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "metre"
+    },
+    {
+      "id": "sentence-island-words-mix",
+      "path": "/kids/media/sentence-island/words/mix.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mix"
+    },
+    {
+      "id": "sentence-island-words-monster",
+      "path": "/kids/media/sentence-island/words/monster.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "monster"
+    },
+    {
+      "id": "sentence-island-words-mosquito",
+      "path": "/kids/media/sentence-island/words/mosquito.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mosquito"
+    },
+    {
+      "id": "sentence-island-words-museum",
+      "path": "/kids/media/sentence-island/words/museum.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "museum"
+    },
+    {
+      "id": "sentence-island-words-mushroom",
+      "path": "/kids/media/sentence-island/words/mushroom.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mushroom"
+    },
+    {
+      "id": "sentence-island-words-nearly",
+      "path": "/kids/media/sentence-island/words/nearly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nearly"
+    },
+    {
+      "id": "sentence-island-words-neighbour",
+      "path": "/kids/media/sentence-island/words/neighbour.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "neighbour"
+    },
+    {
+      "id": "sentence-island-words-net",
+      "path": "/kids/media/sentence-island/words/net.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "net"
+    },
+    {
+      "id": "sentence-island-words-nodded",
+      "path": "/kids/media/sentence-island/words/nodded.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nodded"
+    },
+    {
+      "id": "sentence-island-words-noisy",
+      "path": "/kids/media/sentence-island/words/noisy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "noisy"
+    },
+    {
+      "id": "sentence-island-words-object",
+      "path": "/kids/media/sentence-island/words/object.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "object"
+    },
+    {
+      "id": "sentence-island-words-ok",
+      "path": "/kids/media/sentence-island/words/ok.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ok"
+    },
+    {
+      "id": "sentence-island-words-parrot",
+      "path": "/kids/media/sentence-island/words/parrot.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "parrot"
+    },
+    {
+      "id": "sentence-island-words-path",
+      "path": "/kids/media/sentence-island/words/path.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "path"
+    },
+    {
+      "id": "sentence-island-words-peanut",
+      "path": "/kids/media/sentence-island/words/peanut.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "peanut"
+    },
+    {
+      "id": "sentence-island-words-pepper",
+      "path": "/kids/media/sentence-island/words/pepper.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pepper"
+    },
+    {
+      "id": "sentence-island-words-petal",
+      "path": "/kids/media/sentence-island/words/petal.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "petal"
+    },
+    {
+      "id": "sentence-island-words-plane",
+      "path": "/kids/media/sentence-island/words/plane.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "plane"
+    },
+    {
+      "id": "sentence-island-words-plant",
+      "path": "/kids/media/sentence-island/words/plant.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "plant"
+    },
+    {
+      "id": "sentence-island-words-pour",
+      "path": "/kids/media/sentence-island/words/pour.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pour"
+    },
+    {
+      "id": "sentence-island-words-powerful",
+      "path": "/kids/media/sentence-island/words/powerful.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "powerful"
+    },
+    {
+      "id": "sentence-island-words-practise",
+      "path": "/kids/media/sentence-island/words/practise.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "practise"
+    },
+    {
+      "id": "sentence-island-words-produce",
+      "path": "/kids/media/sentence-island/words/produce.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "produce"
+    },
+    {
+      "id": "sentence-island-words-pull",
+      "path": "/kids/media/sentence-island/words/pull.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pull"
+    },
+    {
+      "id": "sentence-island-words-quiz",
+      "path": "/kids/media/sentence-island/words/quiz.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "quiz"
+    },
+    {
+      "id": "sentence-island-words-rat",
+      "path": "/kids/media/sentence-island/words/rat.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rat"
+    },
+    {
+      "id": "sentence-island-words-raw",
+      "path": "/kids/media/sentence-island/words/raw.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "raw"
+    },
+    {
+      "id": "sentence-island-words-realise",
+      "path": "/kids/media/sentence-island/words/realise.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "realise"
+    },
+    {
+      "id": "sentence-island-words-receive",
+      "path": "/kids/media/sentence-island/words/receive.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "receive"
+    },
+    {
+      "id": "sentence-island-words-rhyme",
+      "path": "/kids/media/sentence-island/words/rhyme.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rhyme"
+    },
+    {
+      "id": "sentence-island-words-ride",
+      "path": "/kids/media/sentence-island/words/ride.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ride"
+    },
+    {
+      "id": "sentence-island-words-roll",
+      "path": "/kids/media/sentence-island/words/roll.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "roll"
+    },
+    {
+      "id": "sentence-island-words-root",
+      "path": "/kids/media/sentence-island/words/root.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "root"
+    },
+    {
+      "id": "sentence-island-words-rope",
+      "path": "/kids/media/sentence-island/words/rope.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rope"
+    },
+    {
+      "id": "sentence-island-words-sadly",
+      "path": "/kids/media/sentence-island/words/sadly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sadly"
+    },
+    {
+      "id": "sentence-island-words-scale",
+      "path": "/kids/media/sentence-island/words/scale.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "scale"
+    },
+    {
+      "id": "sentence-island-words-seek",
+      "path": "/kids/media/sentence-island/words/seek.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "seek"
+    },
+    {
+      "id": "sentence-island-words-seller",
+      "path": "/kids/media/sentence-island/words/seller.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "seller"
+    },
+    {
+      "id": "sentence-island-words-shake",
+      "path": "/kids/media/sentence-island/words/shake.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shake"
+    },
+    {
+      "id": "sentence-island-words-shark",
+      "path": "/kids/media/sentence-island/words/shark.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shark"
+    },
+    {
+      "id": "sentence-island-words-shell",
+      "path": "/kids/media/sentence-island/words/shell.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shell"
+    },
+    {
+      "id": "sentence-island-words-sign",
+      "path": "/kids/media/sentence-island/words/sign.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sign"
+    },
+    {
+      "id": "sentence-island-words-sleepy",
+      "path": "/kids/media/sentence-island/words/sleepy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sleepy"
+    },
+    {
+      "id": "sentence-island-words-slide",
+      "path": "/kids/media/sentence-island/words/slide.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "slide"
+    },
+    {
+      "id": "sentence-island-words-smaller",
+      "path": "/kids/media/sentence-island/words/smaller.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "smaller"
+    },
+    {
+      "id": "sentence-island-words-snap",
+      "path": "/kids/media/sentence-island/words/snap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "snap"
+    },
+    {
+      "id": "sentence-island-words-sniff",
+      "path": "/kids/media/sentence-island/words/sniff.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sniff"
+    },
+    {
+      "id": "sentence-island-words-soap",
+      "path": "/kids/media/sentence-island/words/soap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "soap"
+    },
+    {
+      "id": "sentence-island-words-state",
+      "path": "/kids/media/sentence-island/words/state.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "state"
+    },
+    {
+      "id": "sentence-island-words-station",
+      "path": "/kids/media/sentence-island/words/station.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "station"
+    },
+    {
+      "id": "sentence-island-words-steal",
+      "path": "/kids/media/sentence-island/words/steal.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "steal"
+    },
+    {
+      "id": "sentence-island-words-suck",
+      "path": "/kids/media/sentence-island/words/suck.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "suck"
+    },
+    {
+      "id": "sentence-island-words-target",
+      "path": "/kids/media/sentence-island/words/target.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "target"
+    },
+    {
+      "id": "sentence-island-words-themselves",
+      "path": "/kids/media/sentence-island/words/themselves.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "themselves"
+    },
+    {
+      "id": "sentence-island-words-thick",
+      "path": "/kids/media/sentence-island/words/thick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thick"
+    },
+    {
+      "id": "sentence-island-words-thief",
+      "path": "/kids/media/sentence-island/words/thief.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thief"
+    },
+    {
+      "id": "sentence-island-words-thin",
+      "path": "/kids/media/sentence-island/words/thin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thin"
+    },
+    {
+      "id": "sentence-island-words-thread",
+      "path": "/kids/media/sentence-island/words/thread.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thread"
+    },
+    {
+      "id": "sentence-island-words-throw",
+      "path": "/kids/media/sentence-island/words/throw.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "throw"
+    },
+    {
+      "id": "sentence-island-words-thunder",
+      "path": "/kids/media/sentence-island/words/thunder.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thunder"
+    },
+    {
+      "id": "sentence-island-words-tick",
+      "path": "/kids/media/sentence-island/words/tick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tick"
+    },
+    {
+      "id": "sentence-island-words-tickle",
+      "path": "/kids/media/sentence-island/words/tickle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tickle"
+    },
+    {
+      "id": "sentence-island-words-toilet",
+      "path": "/kids/media/sentence-island/words/toilet.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "toilet"
+    },
+    {
+      "id": "sentence-island-words-tool",
+      "path": "/kids/media/sentence-island/words/tool.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tool"
+    },
+    {
+      "id": "sentence-island-words-triangle",
+      "path": "/kids/media/sentence-island/words/triangle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "triangle"
+    },
+    {
+      "id": "sentence-island-words-usual",
+      "path": "/kids/media/sentence-island/words/usual.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "usual"
+    },
+    {
+      "id": "sentence-island-words-village",
+      "path": "/kids/media/sentence-island/words/village.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "village"
+    },
+    {
+      "id": "sentence-island-words-wave",
+      "path": "/kids/media/sentence-island/words/wave.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wave"
+    },
+    {
+      "id": "sentence-island-words-we_ll",
+      "path": "/kids/media/sentence-island/words/we_ll.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "we'll"
+    },
+    {
+      "id": "sentence-island-words-we_ve",
+      "path": "/kids/media/sentence-island/words/we_ve.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "we've"
+    },
+    {
+      "id": "sentence-island-words-web",
+      "path": "/kids/media/sentence-island/words/web.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "web"
+    },
+    {
+      "id": "sentence-island-words-whenever",
+      "path": "/kids/media/sentence-island/words/whenever.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "whenever"
+    },
+    {
+      "id": "sentence-island-words-wing",
+      "path": "/kids/media/sentence-island/words/wing.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wing"
+    },
+    {
+      "id": "sentence-island-words-won",
+      "path": "/kids/media/sentence-island/words/won.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "won"
+    },
+    {
+      "id": "sentence-island-words-woof",
+      "path": "/kids/media/sentence-island/words/woof.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "woof"
+    },
+    {
+      "id": "sentence-island-words-worm",
+      "path": "/kids/media/sentence-island/words/worm.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "worm"
+    },
+    {
+      "id": "sentence-island-words-yeah",
+      "path": "/kids/media/sentence-island/words/yeah.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "yeah"
+    },
+    {
+      "id": "sentence-island-words-year",
+      "path": "/kids/media/sentence-island/words/year.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "year"
+    },
+    {
+      "id": "sentence-island-words-young",
+      "path": "/kids/media/sentence-island/words/young.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "young"
+    },
+    {
+      "id": "sentence-island-words-yourself",
+      "path": "/kids/media/sentence-island/words/yourself.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "yourself"
+    }
+  ],
+  "borrowedAudio": [
+    "/kids/media/word-island/words/enough.wav"
+  ],
+  "picture": [
+    "/kids/media/sentence-island/words-01.webp",
+    "/kids/media/sentence-island/words-02.webp",
+    "/kids/media/sentence-island/words-03.webp",
+    "/kids/media/sentence-island/words-04.webp",
+    "/kids/media/sentence-island/words-05.webp",
+    "/kids/media/sentence-island/words-06.webp",
+    "/kids/media/sentence-island/words-07.webp"
+  ],
+  "other": []
+}

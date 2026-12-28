@@ -1,0 +1,38 @@
+{
+  "input": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.webp",
+  "input_sha256": "26c8c143b690df4e12b5b5b6fc9321ae888dc7f327efe785d610a4f3603c4303",
+  "source_png": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.png",
+  "source_png_sha256": "ebfb7bbc47471809cd103114eda0c94244f963cdf6cdaeed61c4347dc7edeb44",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "독립 원화 및 최종 인코딩 판정. 앱 연결과 쪽·책 판정은 범위 밖.",
+  "checks": {
+    "stump": {
+      "verdict": "PASS",
+      "findings": "기존 섬 1 원화와 비교해 중앙 빈 타원 그루터기 상판의 위치·크기·원근과 골판지 단면이 유지되며 상판에 물건이 없다."
+    },
+    "island_identity": {
+      "verdict": "PASS",
+      "findings": "양옆 가장자리의 글자 없는 색연필 숲이 섬 2 홈의 색연필과 일관되고, 가운데 상판이나 하늘을 막지 않는다."
+    },
+    "material_light": {
+      "verdict": "PASS",
+      "findings": "푸른 아침 하늘과 왼쪽의 따뜻한 빛, 펠트 같은 풀과 오린 종이 및 골판지 질감이 기준 이미지와 어울린다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "글자·숫자·로고·사람·얼굴·캐릭터 및 진행 표시가 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP 모두 1536×1024 불투명(alpha 255)이다. 양 파일을 직접 비교했을 때 상판과 종이 질감에 판정에 영향을 주는 손상이 없고 SHA를 확인했다."
+    }
+  },
+  "verdict": "PASS"
+}

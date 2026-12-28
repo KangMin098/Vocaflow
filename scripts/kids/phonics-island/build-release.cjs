@@ -13,8 +13,9 @@ const { createRequire } = require('node:module'), requireTool = createRequire(pa
 const esbuild = requireTool(requireTool.resolve('esbuild', { paths: [path.resolve('node_modules/.pnpm/node_modules')] }))
 
 const DIR = 'scripts/kids/phonics-island'
-const BASE_FILE = 'scripts/play/bundle/dev-channel/letter-island-release.manifest.json'
-const BASE_SHA = 'c4808bc09d6f27c811d524b9cae44999e5841fa8a5d7ed469ff056a1e11f525c'
+// 48차: 기준을 개발 채널에 실제로 발행된 뜻 고침 꾸러미(letter-island-release@1 · 3c473d16…)로 옮겼다. 옛 기준 c4808bc0… 은 발행되지 않았다.
+const BASE_FILE = 'scripts/play/bundle/dev-channel/letter-island-release.sense-fix.manifest.json'
+const BASE_SHA = '3c473d16634def4b68e4e87a87507244b1c25b1be9b955187e8464fb084d73d9'
 const RELEASE_ID = 'phonics-island-release'
 const RELEASE_REVISION = '1'
 

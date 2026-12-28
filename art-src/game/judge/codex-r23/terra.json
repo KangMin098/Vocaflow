@@ -1,0 +1,892 @@
+{
+  "_meta": {
+    "model": "gpt-6.1-terra",
+    "review_type": "ai_review",
+    "input_sha256": "c0522692fcd0ee7f25c46086f4ddef3d7ed5e7db9014abc59de04f70fe6da272",
+    "independent": true
+  },
+  "books": [
+    {
+      "id": "unit-fit-first-picnic",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Contact reviewed: door uniquely appears in the keyed choice; character and setting are coherent.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Horse appears only on keyed p4 among p3–p5; Pip outfit and outdoor setting agree.",
+      "new_pages": [
+        {
+          "id": "unit-fit-everyday-review/p2",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Pip runs with characteristic hat, compass, stubby hands and rounded feet; clear felt/paper scene.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Fish appears only on keyed p2 among p1–p3; shoes remain yellow and consistent across p5–p6.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Shoe appears only on keyed p5 among p1, p4, p5; bird and shoe designs repeat coherently.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Keyed p2 uniquely shows a green hat. Its separate shape alone does not establish that it is the same hat Pip wears later.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "question_ok": false,
+      "consistent": true,
+      "note": "Question asks which picture contains an ear: p1 also visibly contains a large ear, as does keyed p2; choose a different distractor or ask for the ear close-up.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-night-day",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Star appears only in keyed p4 among p2, p4, p5; day and night and bed remain coherent.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "question_ok": false,
+      "consistent": true,
+      "note": "Keyed p2 shows a cup already full of milk; no pouring action is shown in any choice. Reword question to ask for a cup of milk or depict pouring.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-together-review",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only p3 shows the baby among the choices; family clothing and setting are consistent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-together-review/p6",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches the sentence, with consistent friendly characters and clear paper texture.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-together-review/p7",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches the sentence, with consistent friendly characters and clear paper texture.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-color-room",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only keyed p5 has a yellow shoe among p4, p5, p7; the blue shoe is distinguishable.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only keyed p3 has three cups among p2, p3, p6; Pip clothing is consistent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-count-picnic/p7",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches the sentence, with consistent friendly characters and clear paper texture.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "question_ok": false,
+      "consistent": true,
+      "note": "Dad appears in both p2 and keyed p3 among the choices; change a distractor or ask a distinguishing question.",
+      "new_pages": [
+        {
+          "id": "unit-fit-family-trip/p5",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": false,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches the sentence, with consistent friendly characters and clear paper texture.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only keyed p4 contains a mouse among p2, p3, p4.",
+      "new_pages": []
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only keyed p4 contains a steaming cup among p3, p4, p5.",
+      "new_pages": [
+        {
+          "id": "unit-fit-opposite-play/p7",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-island-review",
+      "question_ok": true,
+      "consistent": true,
+      "note": "Only keyed p4 contains rain among p1, p4, p7; day and night settings are coherent.",
+      "new_pages": [
+        {
+          "id": "unit-fit-island-review/p5",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": false,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": false,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "The hand is nearly as large as the visible head and substantially larger than the stubby hands of Pip elsewhere.",
+          "fix": "Reduce the hand while preserving readable arm and hand."
+        },
+        {
+          "id": "unit-fit-island-review/p6",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-island-review/p7",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-island-review/p8",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "question_ok": true,
+      "consistent": false,
+      "note": "Only keyed p6 contains two yellow shoes among p1, p5, p6. The pink outdoor sky in p1 abruptly differs from blue outdoor sky in p2 to p4 without a time-change cue.",
+      "new_pages": [
+        {
+          "id": "unit-fit-colors-race-01/p1",
+          "verdict": "fail",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": false,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "The outdoor pink sky differs abruptly from the blue daytime outdoor scenes in p2 to p4.",
+          "fix": "Align the outdoor sky with the blue daytime scenes or establish a time transition."
+        },
+        {
+          "id": "unit-fit-colors-race-01/p2",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-colors-race-01/p3",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-colors-race-01/p4",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-colors-race-01/p5",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-colors-race-01/p6",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        },
+        {
+          "id": "unit-fit-colors-race-01/p7",
+          "verdict": "pass",
+          "checks": {
+            "paper": true,
+            "match": true,
+            "pip": true,
+            "no-text": true,
+            "original": true,
+            "edges": true,
+            "sentence": true
+          },
+          "admin": {
+            "match": true,
+            "extra": false,
+            "kid_ok": true,
+            "consistent": true,
+            "question_ok": true,
+            "gaze_ok": true
+          },
+          "note": "Original inspected: scene matches sentence and shows clean paper and felt artwork.",
+          "fix": ""
+        }
+      ]
+    }
+  ],
+  "cards": {
+    "reviewed_ids": [
+      "words-06:grow",
+      "words-06:try",
+      "words-06:cross",
+      "words-06:travel",
+      "words-06:pretty",
+      "words-06:dry",
+      "words-06:bright",
+      "words-06:brave",
+      "words-06:spaghetti",
+      "words-06:swim",
+      "words-06:stand",
+      "words-06:smile",
+      "words-06:speak",
+      "words-06:study",
+      "words-06:start",
+      "words-06:stop",
+      "words-17:teacher",
+      "words-17:colour",
+      "words-17:birthday",
+      "words-17:beautiful",
+      "words-17:crocodile",
+      "words-17:goat",
+      "words-17:turtle",
+      "words-17:hen",
+      "words-17:tortoise",
+      "words-17:mango",
+      "words-17:angry",
+      "words-17:butterfly",
+      "words-17:snail",
+      "words-17:horn",
+      "words-17:crow",
+      "words-17:feather",
+      "words-18:pumpkin",
+      "words-18:firefly",
+      "words-18:creature",
+      "words-18:coconut",
+      "words-18:sparrow",
+      "words-18:golden",
+      "words-18:trunk",
+      "words-18:eagle",
+      "words-18:bicycle",
+      "words-18:kitten",
+      "words-18:bucket",
+      "words-18:warthog",
+      "words-18:yard",
+      "words-18:hungry",
+      "words-18:farmer",
+      "pic:afraid",
+      "pic:arrive",
+      "pic:baseball",
+      "pic:board",
+      "pic:busy",
+      "pic:cheese",
+      "pic:chicken",
+      "pic:chocolate",
+      "pic:class",
+      "pic:clothes",
+      "pic:cover",
+      "pic:cry",
+      "pic:customer",
+      "pic:decide",
+      "pic:drive",
+      "pic:earth",
+      "pic:fall",
+      "pic:far",
+      "pic:fast",
+      "pic:feel",
+      "pic:flower",
+      "pic:fly",
+      "pic:forest",
+      "pic:future",
+      "pic:go",
+      "pic:good",
+      "pic:grandfather",
+      "pic:gray",
+      "pic:hard",
+      "pic:hunt",
+      "pic:ice",
+      "pic:introduce",
+      "pic:knife",
+      "pic:know",
+      "pic:large",
+      "pic:lazy",
+      "pic:long",
+      "pic:low",
+      "pic:need",
+      "pic:new",
+      "pic:place",
+      "pic:plan",
+      "pic:ready",
+      "pic:safe",
+      "pic:say",
+      "pic:school",
+      "pic:shop",
+      "pic:sick",
+      "pic:smile",
+      "pic:space",
+      "pic:stand",
+      "pic:street",
+      "pic:swim",
+      "pic:talk",
+      "pic:tall",
+      "pic:teach",
+      "pic:think",
+      "pic:ticket",
+      "pic:touch",
+      "pic:town",
+      "pic:track",
+      "pic:turn",
+      "pic:wait",
+      "pic:wake",
+      "pic:watch",
+      "pic:way",
+      "pic:wish"
+    ],
+    "pass_ids": [],
+    "fail": [],
+    "defer_ids": [
+      "words-06:grow",
+      "words-06:try",
+      "words-06:cross",
+      "words-06:travel",
+      "words-06:pretty",
+      "words-06:dry",
+      "words-06:bright",
+      "words-06:brave",
+      "words-06:spaghetti",
+      "words-06:swim",
+      "words-06:stand",
+      "words-06:smile",
+      "words-06:speak",
+      "words-06:study",
+      "words-06:start",
+      "words-06:stop",
+      "words-17:teacher",
+      "words-17:colour",
+      "words-17:birthday",
+      "words-17:beautiful",
+      "words-17:crocodile",
+      "words-17:goat",
+      "words-17:turtle",
+      "words-17:hen",
+      "words-17:tortoise",
+      "words-17:mango",
+      "words-17:angry",
+      "words-17:butterfly",
+      "words-17:snail",
+      "words-17:horn",
+      "words-17:crow",
+      "words-17:feather",
+      "words-18:pumpkin",
+      "words-18:firefly",
+      "words-18:creature",
+      "words-18:coconut",
+      "words-18:sparrow",
+      "words-18:golden",
+      "words-18:trunk",
+      "words-18:eagle",
+      "words-18:bicycle",
+      "words-18:kitten",
+      "words-18:bucket",
+      "words-18:warthog",
+      "words-18:yard",
+      "words-18:hungry",
+      "words-18:farmer",
+      "pic:afraid",
+      "pic:arrive",
+      "pic:baseball",
+      "pic:board",
+      "pic:busy",
+      "pic:cheese",
+      "pic:chicken",
+      "pic:chocolate",
+      "pic:class",
+      "pic:clothes",
+      "pic:cover",
+      "pic:cry",
+      "pic:customer",
+      "pic:decide",
+      "pic:drive",
+      "pic:earth",
+      "pic:fall",
+      "pic:far",
+      "pic:fast",
+      "pic:feel",
+      "pic:flower",
+      "pic:fly",
+      "pic:forest",
+      "pic:future",
+      "pic:go",
+      "pic:good",
+      "pic:grandfather",
+      "pic:gray",
+      "pic:hard",
+      "pic:hunt",
+      "pic:ice",
+      "pic:introduce",
+      "pic:knife",
+      "pic:know",
+      "pic:large",
+      "pic:lazy",
+      "pic:long",
+      "pic:low",
+      "pic:need",
+      "pic:new",
+      "pic:place",
+      "pic:plan",
+      "pic:ready",
+      "pic:safe",
+      "pic:say",
+      "pic:school",
+      "pic:shop",
+      "pic:sick",
+      "pic:smile",
+      "pic:space",
+      "pic:stand",
+      "pic:street",
+      "pic:swim",
+      "pic:talk",
+      "pic:tall",
+      "pic:teach",
+      "pic:think",
+      "pic:ticket",
+      "pic:touch",
+      "pic:town",
+      "pic:track",
+      "pic:turn",
+      "pic:wait",
+      "pic:wake",
+      "pic:watch",
+      "pic:way",
+      "pic:wish"
+    ],
+    "criteria": [
+      "meaning",
+      "flat_style",
+      "no_text",
+      "no_human_face",
+      "original",
+      "edges"
+    ]
+  },
+  "large": {
+    "reviewed_ids": [
+      "large:bus",
+      "large:taxi",
+      "large:van",
+      "large:truck",
+      "large:train",
+      "large:bike",
+      "large:boat",
+      "large:banana",
+      "large:carrot",
+      "large:apple",
+      "large:pizza",
+      "large:cookie",
+      "large:candy",
+      "large:meat",
+      "large:hamburger",
+      "large:grape",
+      "large:potato",
+      "large:doughnut",
+      "large:elephant",
+      "large:bee",
+      "large:duck",
+      "large:lion",
+      "large:fox",
+      "large:pig",
+      "large:puppy",
+      "large:tiger",
+      "large:rabbit",
+      "large:monkey",
+      "large:bat"
+    ],
+    "pass_ids": [],
+    "fail": [],
+    "defer_ids": [
+      "large:bus",
+      "large:taxi",
+      "large:van",
+      "large:truck",
+      "large:train",
+      "large:bike",
+      "large:boat",
+      "large:banana",
+      "large:carrot",
+      "large:apple",
+      "large:pizza",
+      "large:cookie",
+      "large:candy",
+      "large:meat",
+      "large:hamburger",
+      "large:grape",
+      "large:potato",
+      "large:doughnut",
+      "large:elephant",
+      "large:bee",
+      "large:duck",
+      "large:lion",
+      "large:fox",
+      "large:pig",
+      "large:puppy",
+      "large:tiger",
+      "large:rabbit",
+      "large:monkey",
+      "large:bat"
+    ],
+    "criteria": [
+      "reference_match",
+      "flat_style",
+      "no_text",
+      "original",
+      "edges"
+    ]
+  },
+  "cutouts": [
+    {
+      "id": "horse",
+      "verdict": "defer",
+      "failed_checks": [],
+      "note": "Not visually reviewed.",
+      "fix": "Complete visual review."
+    },
+    {
+      "id": "cow",
+      "verdict": "defer",
+      "failed_checks": [],
+      "note": "Not visually reviewed.",
+      "fix": "Complete visual review."
+    },
+    {
+      "id": "cat",
+      "verdict": "defer",
+      "failed_checks": [],
+      "note": "Not visually reviewed.",
+      "fix": "Complete visual review."
+    },
+    {
+      "id": "tower",
+      "verdict": "defer",
+      "failed_checks": [],
+      "note": "Not visually reviewed.",
+      "fix": "Complete visual review."
+    },
+    {
+      "id": "bird",
+      "verdict": "defer",
+      "failed_checks": [],
+      "note": "Not visually reviewed.",
+      "fix": "Complete visual review."
+    }
+  ],
+  "props": [
+    {
+      "id": "prop:book",
+      "verdict": "fail",
+      "failed_checks": [
+        "ground_shadow"
+      ],
+      "note": "Original has a broad dark attached shadow below the cover.",
+      "fix": "Remove the attached ground shadow and clean the alpha edge."
+    },
+    {
+      "id": "prop:pencil",
+      "verdict": "defer",
+      "failed_checks": [],
+      "note": "Contact viewed; original alpha edge not inspected.",
+      "fix": "Inspect original transparency and edges."
+    }
+  ]
+}

@@ -23,6 +23,8 @@ function attemptArgs(n: number, correctCount: number) {
 }
 const WRITE = 'SELECT public.play_decode_check_write($1,$2,$3,$4::date,$5::jsonb,$6::jsonb,$7,$8::jsonb,$9) AS id'
 const MARK = 'SELECT public.play_decode_check_mark_read($1,$2,$3,$4::jsonb) AS id'
+const ISSUE = 'SELECT public.play_decode_check_issue($1,$2,$3,$4::jsonb,$5::jsonb)'
+async function issue(a: ReturnType<typeof attemptArgs>) { await db.query(ISSUE, [guardian, kid, a.args[2], JSON.stringify(a.items.map(i => i.word)), JSON.stringify(a.items.map(i => i.choices))]) }
 
 beforeAll(async () => {
   db = new PGlite()
@@ -35,13 +37,15 @@ beforeAll(async () => {
   await db.exec(UP)
 })
 afterAll(async () => { await db.close() })
-beforeEach(async () => { await as('', ''); await db.exec('DELETE FROM public.play_decode_checks') })
+beforeEach(async () => { await as('', ''); await db.exec('DELETE FROM public.play_decode_checks; DELETE FROM public.play_decode_check_issues') })
 
 describe('play_decode_checks SQL', () => {
   it('server-computed passed equals the app score (8 of 10)', async () => {
     await as('service_role')
     for (const [n, correct] of [[1, 7], [2, 8]] as const) {
-      const { args, score } = attemptArgs(n, correct)
+      const submission = attemptArgs(n, correct)
+      const { args, score } = submission
+      await issue(submission)
       await db.query(WRITE, args)
       const row = (await db.query<{ passed: boolean; correct: number }>('SELECT passed, correct FROM public.play_decode_checks WHERE attempt=$1', [n])).rows[0]
       expect(row).toEqual({ passed: score.passed, correct: score.correct })
@@ -53,6 +57,7 @@ describe('play_decode_checks SQL', () => {
     await expect(db.query(WRITE, one.args)).rejects.toThrow(/Server writer required/)
     await as('service_role')
     await expect(db.query(WRITE, attemptArgs(2, 9).args)).rejects.toThrow(/out of order/)
+    await issue(one)
     const first = (await db.query<{ id: string }>(WRITE, one.args)).rows[0].id
     expect((await db.query<{ id: string }>(WRITE, one.args)).rows[0].id).toBe(first)
     const changed = [...one.args]; changed[8] = 99
@@ -69,10 +74,43 @@ describe('play_decode_checks SQL', () => {
     await expect(db.query(WRITE, bad(7, JSON.stringify(['zzz', 'yyy'])))).rejects.toThrow(/wrong words/)
     await expect(db.query(WRITE, bad(6, 9))).rejects.toThrow(/Invalid decode check/) // 틀린 낱말 2 인데 맞은 수 9
   })
+  it('rejects forged scores, wrong-word lists and unissued questions', async () => {
+    await as('service_role')
+    const one = attemptArgs(1, 8)
+    await expect(db.query(WRITE, one.args)).rejects.toThrow(/issue required/)
+    await issue(one)
+    const forged = [...one.args]
+    forged[5] = JSON.stringify(Array(10).fill(null)); forged[6] = 10; forged[7] = JSON.stringify([])
+    await expect(db.query(WRITE, forged)).rejects.toThrow(/score mismatch/)
+    const wrong = [...one.args]
+    wrong[7] = JSON.stringify(one.items.slice(0, 2).map(i => i.word))
+    await expect(db.query(WRITE, wrong)).rejects.toThrow(/score mismatch/)
+    await expect(db.query(ISSUE, [guardian, kid, 1, JSON.stringify(one.items.map(i => i.word)), JSON.stringify(one.items.map(i => [...i.choices].reverse()))])).rejects.toThrow(/issue conflict/)
+    await db.query(WRITE, one.args)
+  })
+  it('freezes all choices and derives answer positions, rejecting invalid question sets', async () => {
+    await as('service_role')
+    const one = attemptArgs(1, 8)
+    const words = JSON.stringify(one.items.map(item => item.word))
+    const choices = one.items.map(item => item.choices)
+    const invalid = choices.map(row => [...row]); invalid[0] = [one.items[0].word, one.items[0].word, 'other']
+    await expect(db.query(ISSUE, [guardian,kid,1,words,JSON.stringify(invalid)])).rejects.toThrow(/Invalid decode choices/)
+    await issue(one)
+    const row = (await db.query<{ choices: string[][]; answer_key: number[] }>('SELECT choices, answer_key FROM public.play_decode_check_issues')).rows[0]
+    expect(row.choices).toEqual(choices)
+    expect(row.answer_key).toEqual(one.items.map(item => item.answer))
+    await db.query(WRITE, one.args)
+  })
+  it('does not expose issued answer keys to guardians', async () => {
+    await as('service_role'); await issue(attemptArgs(1, 8)); await db.exec('SET ROLE authenticated'); await as('authenticated', guardian)
+    await expect(db.query('SELECT * FROM public.play_decode_check_issues')).rejects.toThrow(/permission denied/)
+    await expect(db.query(ISSUE, [guardian,kid,1,JSON.stringify(Array(10).fill('cat')),JSON.stringify(Array(10).fill(['cat','dog','pig']))])).rejects.toThrow(/permission denied/)
+    await db.exec('RESET ROLE')
+  })
   it('guardian read: once per child, 1..5 words from that check, guardian can read rows but not write', async () => {
     await as('service_role')
     const one = attemptArgs(1, 6), two = attemptArgs(2, 9)
-    await db.query(WRITE, one.args); await db.query(WRITE, two.args)
+    await issue(one); await db.query(WRITE, one.args); await issue(two); await db.query(WRITE, two.args)
     const words = one.items.slice(0, GUARDIAN_READ_WORDS).map(i => i.word)
     await expect(db.query(MARK, [guardian, kid, 1, JSON.stringify([...words, one.items[5].word])])).rejects.toThrow(/Invalid guardian read/)
     await expect(db.query(MARK, [guardian, kid, 1, JSON.stringify(['notthere'])])).rejects.toThrow(/read words/)

@@ -1,0 +1,171 @@
+{
+ "model_requested": "gemini-3.5-flash",
+ "served": [
+  "gemini-3.6-flash"
+ ],
+ "out": [
+  {
+   "name": "r1-s",
+   "target": "s",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r1-s.wav",
+   "seconds": 0.92,
+   "ipa_heard": "s",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "Clear isolated unvoiced alveolar fricative [s]."
+  },
+  {
+   "name": "r1-sh",
+   "target": "ʃ",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r1-sh.wav",
+   "seconds": 0.87,
+   "ipa_heard": "[ʃ]",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "The clip features a clear voiceless postalveolar fricative [ʃ] without any added vowels."
+  },
+  {
+   "name": "r1-t",
+   "target": "t",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r1-t.wav",
+   "seconds": 0.24,
+   "ipa_heard": "[tʰ]",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "The clip contains a clean, aspirated voiceless alveolar plosive [tʰ] without an added vowel."
+  },
+  {
+   "name": "r1-d",
+   "target": "d",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r1-d.wav",
+   "seconds": 0.25,
+   "ipa_heard": "[də]",
+   "is_letter_name": false,
+   "vowel_added_after": true,
+   "vowel_added_before": false,
+   "matches_intended": false,
+   "note": "The target sound [d] is pronounced with an added trailing schwa sound ('duh')."
+  },
+  {
+   "name": "r1-a",
+   "target": "æ",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r1-a.wav",
+   "seconds": 0.42,
+   "ipa_heard": "æ",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "The speaker correctly pronounces the short 'a' sound [æ]."
+  },
+  {
+   "name": "r2-s",
+   "target": "s",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-s.wav",
+   "seconds": 1.47,
+   "raw": "{\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"{\\\\n  \\\"ipa_heard\\\": \\\"[s:]\\\",\\\\n  \\\"is_letter_name\\\": false,\\\\n  \\\"vowel_added_after\\\": false,\\\\n  \\\"vowel_added_before\\\": false,\\\\n  \\\"matches_intended\\\""
+  },
+  {
+   "name": "r2-sh",
+   "target": "ʃ",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-sh.wav",
+   "seconds": 1.41,
+   "ipa_heard": "[ʃ]",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "The sound is a clear, isolated unvoiced postalveolar fricative [ʃ]."
+  },
+  {
+   "name": "r2-t1",
+   "target": "t",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-t1.wav",
+   "seconds": 0.23,
+   "ipa_heard": "[tʰ]",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "Clear release of the voiceless alveolar plosive [tʰ] matching the target sound."
+  },
+  {
+   "name": "r2-t2",
+   "target": "t",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-t2.wav",
+   "seconds": 0.24,
+   "ipa_heard": "[t]",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "The sound is a clear, unvoiced alveolar stop [t] with no added vowel."
+  },
+  {
+   "name": "r2-t3",
+   "target": "t",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-t3.wav",
+   "seconds": 0.25,
+   "ipa_heard": "tʰ",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "Clear unvoiced alveolar stop [tʰ] without an added vowel."
+  },
+  {
+   "name": "r2-d1",
+   "target": "d",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-d1.wav",
+   "seconds": 0.29,
+   "ipa_heard": "diː",
+   "is_letter_name": true,
+   "vowel_added_after": true,
+   "vowel_added_before": false,
+   "matches_intended": false,
+   "note": "The clip contains the English letter name 'D' (/diː/) rather than the isolated consonant sound [d]."
+  },
+  {
+   "name": "r2-d2",
+   "target": "d",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-d2.wav",
+   "seconds": 0.28,
+   "ipa_heard": "[də]",
+   "is_letter_name": false,
+   "vowel_added_after": true,
+   "vowel_added_before": false,
+   "matches_intended": false,
+   "note": "The consonant sound [d] is pronounced with an added schwa vowel at the end ('duh')."
+  },
+  {
+   "name": "r2-d3",
+   "target": "d",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-d3.wav",
+   "seconds": 0.32,
+   "ipa_heard": "[də]",
+   "is_letter_name": false,
+   "vowel_added_after": true,
+   "vowel_added_before": false,
+   "matches_intended": false,
+   "note": "The target consonant [d] is followed by an added schwa vowel ([də])."
+  },
+  {
+   "name": "r2-a",
+   "target": "æ",
+   "file": "scripts/kids/voice/checks/queue/phoneme-recut-r2-a.wav",
+   "seconds": 0.58,
+   "ipa_heard": "æ",
+   "is_letter_name": false,
+   "vowel_added_after": false,
+   "vowel_added_before": false,
+   "matches_intended": true,
+   "note": "The clip contains a clear production of the short 'a' vowel sound [æ]."
+  }
+ ]
+}

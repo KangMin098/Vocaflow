@@ -1,0 +1,168 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-solo-read-judge-r32-c03",
+  "at": "2026-12-27T15:30:00.000Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "8017bfc9-7ca6-4ace-a1ae-445abc21d66a",
+      "pagesSha": "9bed73c9cfe4112d6fe7842bad28efd149e6b57bea67e87387b551315f7b1430",
+      "pages_seen": 5,
+      "text_picture": { "verdict": "agree", "note": "5쪽 모두 그림이 그 쪽 장면과 맞음(할아버지와 대화, 기린 생일 파티, 엄마의 위로, 아기 기린에게 책 읽기, 반 친구들과 기린). 0쪽 umlabalaba 놀이판은 그림에 없지만 어긋나는 정도는 아님." },
+      "usage": { "verdict": "reject", "note": "긴 원작에서 5쪽만 남아 이야기가 끊김: 2쪽 'Oh no!'와 아기 기린이 우는 까닭이 나오지 않고, 3쪽 'They found the baby giraffe'의 배경, 4쪽 'outing'과 Thokozani가 누구인지 설명이 없음. 혼자 읽는 아이가 흐름을 따라갈 수 없고, 2쪽은 아이가 계속 우는 장면이라 무거움." },
+      "question": { "prompt_ko": "아기 기린에게 책을 읽어 주는 그림은 무엇인가요?", "choices": [1, 3, 0], "answer": 1, "evidence": { "illustration": 3, "basis": "text", "quote": "she began to read to the baby giraffe" } },
+      "question_note": "",
+      "premeet": [
+        { "word": "giraffe", "point_illustration": 3 },
+        { "word": "baby", "point_illustration": 3 },
+        { "word": "book", "point_illustration": 3 },
+        { "word": "read", "point_illustration": 3 },
+        { "word": "birthday", "point_illustration": 1 },
+        { "word": "party", "point_illustration": 1 },
+        { "word": "voice", "point_illustration": null },
+        { "word": "game", "point_illustration": null }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "64441baa-6b3d-412a-9d80-6a3dab3c85ba",
+      "pagesSha": "b40a9eef8d537bfae2b9bc1acff9dd4824b94fb105cdd9f812e4be5d5b7b83dd",
+      "pages_seen": 11,
+      "text_picture": { "verdict": "reject", "note": "9쪽 글은 하이에나와 토끼가 대화하는 장면인데 그림은 하이에나가 토끼를 쫓는 장면(10쪽 글 내용). 10쪽 그림은 이를 드러낸 사실적인 하이에나 한 마리뿐이고 그림체도 다르며 쫓는 장면이 아님. 마지막 두 쪽에서 그림이 한 칸씩 밀려 있음." },
+      "usage": { "verdict": "reject", "note": "영어 오류가 많음('Once a upon a time', 'They use to', 'worked so good', 'Its so hard', 'what Hyena was paying too little', 'Is if you gave me'). 품삯 인상·농장 절반 같은 어른스러운 흥정 주제이고, 'I will eat you' 위협과 쫓겨나는 결말." },
+      "question": { "prompt_ko": "토끼와 하이에나가 악수하는 그림은 무엇인가요?", "choices": [2, 3, 8], "answer": 0, "evidence": { "illustration": 2, "basis": "text", "quote": "they shook hands on it" } },
+      "question_note": "",
+      "premeet": [
+        { "word": "farm", "point_illustration": 3 },
+        { "word": "lazy", "point_illustration": null },
+        { "word": "plant", "point_illustration": null },
+        { "word": "help", "point_illustration": null },
+        { "word": "together", "point_illustration": null },
+        { "word": "friends", "point_illustration": null },
+        { "word": "hard", "point_illustration": null },
+        { "word": "steal", "point_illustration": null }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+      "pagesSha": "7d73b84774b906cdc60f6366b3ab7fa6a0f819bc2c55215a5771e619c2941130",
+      "pages_seen": 12,
+      "text_picture": { "verdict": "agree", "note": "쪽마다 드론 사진이 글과 맞음(농약 뿌리기, 양 떼, 코끼리, 상자 배달, 구급 상자, 레이싱, 물속, 군용). 11쪽은 Q&A 아이콘이고 글은 질문 목록." },
+      "usage": { "verdict": "reject", "note": "낱말이 섬 6 수준을 훨씬 넘음(retrofitted, propulsion, reconnaissance, differentiate, infrastructure, pesticides). 10쪽은 무기와 공격(군용 드론) 내용. 11쪽은 이야기가 아닌 퀴즈이고, 첫 질문 'What is a UAV?'의 답이 본문에 없음. 혼자 읽기에 맞지 않음." },
+      "question": { "prompt_ko": "상자를 배달하는 드론은 어느 그림인가요?", "choices": [5, 8, 9], "answer": 0, "evidence": { "illustration": 5, "basis": "text", "quote": "This can be used for package delivery over short distances." } },
+      "question_note": "",
+      "premeet": [
+        { "word": "pilot", "point_illustration": null },
+        { "word": "farm", "point_illustration": 2 },
+        { "word": "farmers", "point_illustration": null },
+        { "word": "animals", "point_illustration": 4 },
+        { "word": "weather", "point_illustration": null },
+        { "word": "ocean", "point_illustration": 9 },
+        { "word": "cameras", "point_illustration": 0 },
+        { "word": "medicine", "point_illustration": 6 }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "51a471aa-e909-4116-9642-9cb39b167a00",
+      "pagesSha": "b0c9d4b5ad35d972f44c3109911d702303135db3ed18cf087ba8e770f0f39e23",
+      "pages_seen": 12,
+      "text_picture": { "verdict": "agree", "note": "12쪽 모두 맞음: 집과 숲, 나무 아래에서 책 읽기, 머리에 맞음, 숨은 겨울잠쥐, Bushy와 만남, 날아가는 책(Bushy의 설명), 풍선 타고 오르기, 책과 리본 건네기, 박쥐, 나무개구리, 코뿔새, 함께 먹기." },
+      "usage": { "verdict": "agree", "note": "친구가 되는 따뜻한 이야기이고 행복하게 끝남. 영어가 바르고 쪽이 짧으며 흐름이 분명함. 박쥐·나무개구리 정보도 쉬움." },
+      "question": { "prompt_ko": "알록달록한 개구리를 만난 그림은 무엇인가요?", "choices": [9, 6, 10], "answer": 0, "evidence": { "illustration": 9, "basis": "text", "quote": "Next, they came across a colourful frog." } },
+      "question_note": "",
+      "premeet": [
+        { "word": "forest", "point_illustration": 6 },
+        { "word": "book", "point_illustration": 1 },
+        { "word": "balloons", "point_illustration": 6 },
+        { "word": "friend", "point_illustration": null },
+        { "word": "tree", "point_illustration": 2 },
+        { "word": "ribbon", "point_illustration": 7 },
+        { "word": "frogs", "point_illustration": 9 },
+        { "word": "tiny", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+      "pagesSha": "154a536fefa17cc7b7816716b7d9547a50d8b45d6e5bfb6ab1a4dd153574dab6",
+      "pages_seen": 16,
+      "text_picture": { "verdict": "agree", "note": "16쪽 모두 차례가 맞음: 레오파드 왕, 전령들, 춤추는 동물들, 연설, 창 들기, 코끼리 등장과 던지기, 멧돼지 등장과 던지기, 놀란 동물들, 원숭이 던지기와 실망, 영양 등장과 비웃음, 왕의 꾸짖음, 영양 던지기, 영양 칭찬. 14쪽에서 영양이 입이 아닌 앞발로 던지는 차이는 사소함." },
+      "usage": { "verdict": "agree", "note": "되풀이 구조와 숫자 세기가 있는 우화이고, 작아도 똑똑하면 이긴다는 결말. 영어가 바름. 마지막 'when leopard died'는 가볍게 지나가는 말이라 겁주지 않음." },
+      "question": { "prompt_ko": "코끼리가 코로 창을 던지는 그림은 무엇인가요?", "choices": [6, 10, 14], "answer": 0, "evidence": { "illustration": 6, "basis": "text", "quote": "Elephant took the spear and held it up with his trunk." } },
+      "question_note": "",
+      "premeet": [
+        { "word": "count", "point_illustration": null },
+        { "word": "king", "point_illustration": 0 },
+        { "word": "biggest", "point_illustration": null },
+        { "word": "strong", "point_illustration": null },
+        { "word": "tiny", "point_illustration": null },
+        { "word": "queen", "point_illustration": null },
+        { "word": "crowd", "point_illustration": 3 },
+        { "word": "wise", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "5ed911ea-7d74-4537-b271-598d3339b6d1",
+      "pagesSha": "ec6fdda3c70a905d49c5d8a3583b1db8a6fbda16d817405651bb1ab1077de13b",
+      "pages_seen": 20,
+      "text_picture": { "verdict": "agree", "note": "20쪽 모두 그 쪽 장면과 맞음(같이 일하기, 땅 파기, 씨 뿌리기, 빈둥거림, 곳간, 기장 한 이삭, 닭, 달걀과 망고, 앵무새, 호수와 숯 굽는 사람, 도끼, 소, 진흙, 마을 사람들, 소 떼)." },
+      "usage": { "verdict": "reject", "note": "14~15쪽 그림에 잡은 소와 피 웅덩이가 또렷이 나옴(아이용으로 잔인함). 속임수로 마을 사람들에게서 소를 받아 내는 결말이라 교훈이 어긋남. 뒤쪽 쪽들은 되풀이 문장이 길게 쌓여 한 쪽에 90낱말이 넘고 전체도 1,000낱말이 넘어 혼자 읽기에 무리." },
+      "question": { "prompt_ko": "앵무새가 망고를 쪼는 그림은 무엇인가요?", "choices": [11, 7, 16], "answer": 0, "evidence": { "illustration": 11, "basis": "text", "quote": "The parrot pierced the mango." } },
+      "question_note": "",
+      "premeet": [
+        { "word": "friend", "point_illustration": null },
+        { "word": "egg", "point_illustration": null },
+        { "word": "mango", "point_illustration": 10 },
+        { "word": "feather", "point_illustration": null },
+        { "word": "garden", "point_illustration": 2 },
+        { "word": "share", "point_illustration": null },
+        { "word": "king", "point_illustration": null },
+        { "word": "mud", "point_illustration": 16 }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+      "pagesSha": "3fa58f4d674e8649f7fa95944eac90bcaad8c90bc1010653c44f728b85f253e8",
+      "pages_seen": 23,
+      "text_picture": { "verdict": "agree", "note": "쪽마다 글이 길어 여러 장면을 담지만 그림은 그중 한 장면과 맞음(앵무새, 학교, 코코넛과 원숭이, 냇가, 코끼리 Hathi 타기, 세 덤불 밭, 잎을 손에 든 모습). 9쪽 그림(바위 오르기)과 글(나무 아래에서 쉬고 새벽)이 조금 어긋나지만 여정 중이라 심하지는 않음." },
+      "usage": { "verdict": "reject", "note": "한 쪽이 100~250낱말로 매우 길고 낱말이 어려움(despondent, apprehension, reverence, aghast, rejuvenate, pilgrimage). 'war' 주제와 Vedas 같은 종교 내용이 있음. 1,000낱말이 넘는 원문 그대로라 섬 6을 마친 아이가 혼자 읽기에 맞지 않음." },
+      "question": { "prompt_ko": "소녀가 코끼리를 타고 가는 그림은 무엇인가요?", "choices": [12, 8, 16], "answer": 0, "evidence": { "illustration": 12, "basis": "text", "quote": "Climb up, little girl" } },
+      "question_note": "",
+      "premeet": [
+        { "word": "jungles", "point_illustration": null },
+        { "word": "tea", "point_illustration": null },
+        { "word": "smell", "point_illustration": null },
+        { "word": "parrot", "point_illustration": 1 },
+        { "word": "journey", "point_illustration": null },
+        { "word": "village", "point_illustration": null },
+        { "word": "peace", "point_illustration": null },
+        { "word": "coconuts", "point_illustration": 8 }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+      "pagesSha": "12b13dab71d7946a9db2476bab818801bf5ec8838f2590b760455cefe7ecfcc1",
+      "pages_seen": 23,
+      "text_picture": { "verdict": "reject", "note": "7쪽 그림은 나무 가장자리만 있는 빈 배경인데, 글은 풍선을 달고 떠오르는 장면. 16쪽 그림은 나뭇잎 몇 장뿐인 빈 배경인데, 글은 Vaidya가 집을 잃고 우는 장면. 18쪽 그림도 빈 배경인데, 글은 파티 장면. 19쪽은 글이 없고 그림이 파티 장면. 20쪽 글은 숲 위층 정보인데 그림은 풍선 타는 소녀. 빈 그림 쪽과 그림이 밀린 쪽이 여럿임." },
+      "usage": { "verdict": "agree", "note": "친구가 되고 서로 돕는 따뜻한 이야기에 행복한 결말. 영어가 바르고 끝에 동물 정보가 붙어 있음. 다만 쪽 그림 정렬 문제로 지금 상태로는 쓸 수 없음." },
+      "question": { "prompt_ko": "무지개처럼 알록달록한 개구리를 만난 그림은 무엇인가요?", "choices": [12, 8, 13], "answer": 0, "evidence": { "illustration": 12, "basis": "text", "quote": "Next, they bumped into Firki the canopy frog." } },
+      "question_note": "",
+      "premeet": [
+        { "word": "tree", "point_illustration": 2 },
+        { "word": "book", "point_illustration": 2 },
+        { "word": "balloons", "point_illustration": 8 },
+        { "word": "friends", "point_illustration": null },
+        { "word": "home", "point_illustration": null },
+        { "word": "help", "point_illustration": null },
+        { "word": "party", "point_illustration": 19 },
+        { "word": "forest", "point_illustration": 8 }
+      ],
+      "verdict": "fail"
+    }
+  ]
+}

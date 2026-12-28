@@ -7,15 +7,15 @@
 // 기준 지문은 기출이라 청크에 본문을 넣지 않는다(경로 · unit id 만). 판정할 글은 본문 전체를 넣는다(G 의 candidateSpans 로 읽음 · G 도구는 import 만).
 // 현재 띠는 answer-key.json 에 따로 둔다(판정자에게 주지 않는다). 기출 글(key exam|…)은 고르지 않는다. DB 를 읽지도 쓰지도 않는다. 폴더가 있으면 멈춘다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/band-blind-export.mjs [--run band-blind-01] [--per 15] [--size 10]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/band-blind-export.mjs [--run band-blind-01] [--per 15] [--size 10]
 
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const G = (process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census').replace(/\\/g, '/')
+const G = (process.env.G_CENSUS_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census').replace(/\\/g, '/')
 const EB = `${G}/out/exam-band`
 const { candidateSpans } = await import(`file:///${G}/tools/census-band-place.mjs`)
 

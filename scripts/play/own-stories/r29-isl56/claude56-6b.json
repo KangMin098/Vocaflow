@@ -1,0 +1,22 @@
+{ "model": "claude-opus-5-5", "reviewed_at": "2026-12-27T00:00:00+09:00", "kind": "ai_review", "actor": "claude-unit-fit-reviewer-r29", "stories": [
+{ "id": "unit-fit6-i6-l27-u5", "picture_match": true, "language_ok": false, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail",
+  "why": "9쪽 'Now I want to press my diary shut.' 은 어색한 영어(자연스럽게는 'close my diary'); 1·9쪽 'a huge day'·'tomorrow is huge'·7쪽 'too huge' 도 아이 책 영어로 부자연스러움(big day / too big). 그림은 모두 맞음(설탕 그릇·점 무늬 케이크·줄무늬 빨강 목도리·분홍 단추·얼룩말·코끼리·점선 지도)." },
+{ "id": "unit-fit6-i6-l27-u6", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+  "why": "모든 쪽 그림 일치(자는 아이·열린 창·핀 빨간 장미·빨간 사과·회색 돌·종이와 가위 관계 없음·사람 없는 공원·침대). because 되짚기 갈래 유지, 잠으로 끝나는 흐름. 물음 정답 2=3쪽 장미 맞음." },
+{ "id": "unit-fit6-i6-l28-u1", "picture_match": false, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail",
+  "why": "3쪽 'Look at its long neck and long tail.' — 기린 카드의 꼬리는 술 달린 짧은 꼬리로 길어 보이지 않음(사실 문장이 그림과 어긋남). 나머지(가지 위 올빼미·두 다리 노란 새·긴 꼬리 원숭이·고릴라·큰 꼬리 다람쥐·고양이·강아지)는 맞음. 참고: 'can not' 은 보통 'cannot'." },
+{ "id": "unit-fit6-i6-l28-u2", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+  "why": "해·잎 날리는 바람·초록 잎·구름 비·싹 튼 씨·나무·눈송이와 눈사람·구름 낀 무지개 모두 그림 일치. 자연 설명글 + lift 물음 흐름. 물음 정답 7=8쪽 무지개, 인용 그대로." },
+{ "id": "unit-fit6-i6-l28-u3", "picture_match": false, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail",
+  "why": "견주기 규칙 위반: 2쪽 train/car 'longer… I think so!', 4쪽 doll/robot 'taller? I think so.', 8쪽 pencil/crayon 'longer? Yes, I think so.', 6·7쪽 balloon/ball 'higher' — 떨어진 두 카드는 같은 크기로 그려져 길이·키 차이가 카드에서 보이지 않는데 답을 긍정함(높이 나는 것은 아예 안 보임). 3·5쪽 'the longer/taller toy' 는 견줄 둘이 그 쪽 그림에 없음. 이야기도 누가 무엇을 가졌는지 흐릿해 9쪽 'my car again' 이 앞과 이어지지 않음." },
+{ "id": "unit-fit6-i6-l28-u4", "picture_match": true, "language_ok": false, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "fail",
+  "why": "3쪽 'After that, I stretch tape on it. Now it can not slip.' — 테이프를 '늘여 붙인다'는 부자연스러운 영어(put tape on it)이고, 무엇이 미끄러지지 않는지 뜻이 불분명함. 그림(종이 여러 장·가위·노란 테이프·빨간 크레용·물 위 돛단배·물컵·팔·노란 오리)은 맞음." },
+{ "id": "unit-fit6-i6-l28-u5", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+  "why": "하트 카드·공원 풀밭·시계(시각 말 없음)·케이크와 풍선 셋 파티 상·개·노란 신발·다리·선물 모두 일치. 초대 카드 갈래(장소·때·준비물·할 일) 따름. 물음 정답 2=3쪽 시계." },
+{ "id": "unit-fit6-i6-l28-u6", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+  "why": "빨간 자동차·트럭·자전거·굽은 길·전등·신발·종이 세 장·다리·강아지 모두 일치; 엔진·스위치·넓고 좁음은 앎·하는 법 일반 설명. 레벨 28 설명글 되짚기 갈래. 물음 정답 2=3쪽 자전거." },
+{ "id": "unit-fit6-i6-l29-u1", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+  "why": "봉투 편지·수염 아빠·물 위 배·흙 속 씨 하나 싹틈·꽃 정원·라디오·꽃 우표·남자아이 모두 일치. 인사-소식-부탁-서명의 편지 갈래, 기다림으로 따뜻하게 끝남. 물음 정답 5=6쪽 라디오." },
+{ "id": "unit-fit6-i6-l29-u2", "picture_match": true, "language_ok": true, "kid_ok": true, "frame_ok": true, "question_ok": true, "verdict": "pass",
+  "why": "초록 개구리·개·굽은 강·초록 가방·손·노란 신발·파란 셔츠·청록 물고기 모두 일치; 통나무·장화·다리미·어항은 물음·바람 말. 짧은 시 운율(frog/log/dog · stream/ice cream · bag/drag · hand/sand · tank/bank) 따름. 참고: iron/lion 은 약한 운, 3쪽 river 보며 stream 바람은 살짝 어색하나 시로서 허용. 물음 정답 7=8쪽 물고기." }
+] }

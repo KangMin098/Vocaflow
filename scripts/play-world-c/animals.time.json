@@ -1,0 +1,92 @@
+{
+  "book_id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+  "bundle_id": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+  "revision": 2,
+  "elements_sha256": "8ee0e82330480fb18f951b8e04396a6a8cb8f1fec1ad47281b817e7fe74c4c52",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "I see an orange cat.",
+      "sceneStart": 0,
+      "start": 0.8666666666666667,
+      "end": 3.8862916666666667,
+      "sceneEnd": 4.6,
+      "sha256": "f6b992147065ae375da245536ef4c018d8e0df113f8c242b9d67c99cb84b6e04",
+      "art": "b5568e2efa0d13e6aeafa6718485cae04e60ef2e7f6f1828c273306faf0ff5dd",
+      "accent": 3.336666666666667
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "I see a brown dog.",
+      "sceneStart": 4.6,
+      "start": 5.466666666666667,
+      "end": 8.514291666666667,
+      "sceneEnd": 9.233333333333333,
+      "sha256": "dd22cce6df2a8e83b404ab129ddadf1736b49b7eef129cb22a6b83c399b038d7",
+      "art": "15125b01f45891b766af24d97f215c495e64f2cfbc2d994025820f56b3477e54",
+      "accent": 7.926666666666667
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "I see a yellow bird.",
+      "sceneStart": 9.233333333333333,
+      "start": 10.1,
+      "end": 13.1235,
+      "sceneEnd": 13.866666666666667,
+      "sha256": "2d1bd07f50d9c9b9caca7ee7bc39f165a6d9c5d94bf9b82c3342f9e6536e1bed",
+      "art": "07118163380d02189ad29ec037884698d89b1e67fd4b3e1ae787b9fed06114ff",
+      "accent": 12.53
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "I see a black and white cow.",
+      "sceneStart": 13.866666666666667,
+      "start": 14.733333333333333,
+      "end": 18.315458333333332,
+      "sceneEnd": 19.033333333333335,
+      "sha256": "0bd062a8ecfd0f1463faeaa54b999002b99b81490b7baf93935a5b1de79c3ccd",
+      "art": "ccaadf18c706a7cbb79e35f2b7418ec0ed8ace07257fa5181c35e8181ad6a154",
+      "accent": 17.69333333333333
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "Is it a bird?",
+      "sceneStart": 19.033333333333335,
+      "start": 19.9,
+      "end": 21.33,
+      "sceneEnd": 22.066666666666666,
+      "sha256": "573cbfc3c713dd76ab66ecf871f72c27274a92aed0fda833a17f8fa788976073",
+      "art": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d",
+      "accent": 20.869999999999997
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "It is a fish!",
+      "sceneStart": 22.066666666666666,
+      "start": 22.933333333333334,
+      "end": 24.664125,
+      "sceneEnd": 25.4,
+      "sha256": "41acc86ce0de96d9a5938d79e60adcc881a66c63b3d586fe0443884843c59bde",
+      "art": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2",
+      "accent": 23.993333333333332
+    },
+    {
+      "page": 7,
+      "id": "p07s1",
+      "text": "And here is my brown bear!",
+      "sceneStart": 25.4,
+      "start": 26.266666666666666,
+      "end": 29.27975,
+      "sceneEnd": 30,
+      "sha256": "5af95043c576edaeed4ac1d84be6f699b6abe718da4176cf382b31eae8027fdd",
+      "art": "4d759e9710566c1e1ae700595383d2608a2f2850fd45d15ae0924934c2a3b12d",
+      "accent": 28.646666666666665
+    }
+  ]
+}

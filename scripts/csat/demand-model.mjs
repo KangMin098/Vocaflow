@@ -12,7 +12,7 @@
 //
 // ── 출처 ─────────────────────────────────────────────────────────────
 //   기출·모의 : `scripts/csat/data/corpus.json` (1,302문항 · 수능 630 · 모의 672)
-//   시중 교재 : `d:/workspace/textbook-corpus/market-spec.json` (79종 · 94문서 · 5,229쪽)
+//   시중 교재 : `D:/workspace/projects/_workspace-materials/textbook-corpus/market-spec.json` (79종 · 94문서 · 5,229쪽)
 //   재고      : `library_articles` 직접 질의
 //
 // ⚠️ **초·중등 대역은 기출 원장에 없다.** corpus.json 은 고3 수능·모의만 담는다.
@@ -126,7 +126,7 @@ const typeRows = [...byType.values()]
   .sort((a, b) => b.items - a.items)
 
 // ── ② 시중 교재 — 학년대별 길이 창 ────────────────────────────────────
-const MARKET = 'd:/workspace/textbook-corpus/market-spec.json'
+const MARKET = 'D:/workspace/projects/_workspace-materials/textbook-corpus/market-spec.json'
 let marketBands = null
 let marketStems = null
 if (existsSync(MARKET)) {
@@ -143,7 +143,7 @@ if (existsSync(MARKET)) {
 
 // ── ③ 시중 교재 고등 — 지문 문체 (기출과 대조군) ──────────────────────
 let marketStyle = null
-const CORPUS_DB = 'd:/workspace/textbook-corpus/corpus.db'
+const CORPUS_DB = 'D:/workspace/projects/_workspace-materials/textbook-corpus/corpus.db'
 if (existsSync(CORPUS_DB)) {
   const db = new DatabaseSync(CORPUS_DB, { readOnly: true })
   const rows = []
@@ -206,7 +206,7 @@ const out = {
   measuredAt: new Date().toISOString(),
   evidence: {
     기출: 'scripts/csat/data/corpus.json',
-    시중교재: 'd:/workspace/textbook-corpus/market-spec.json · corpus.db',
+    시중교재: 'D:/workspace/projects/_workspace-materials/textbook-corpus/market-spec.json · corpus.db',
     재고: 'library_articles (PostgREST count)',
   },
   limits: [

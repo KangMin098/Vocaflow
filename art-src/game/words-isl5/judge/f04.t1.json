@@ -1,0 +1,115 @@
+{
+ "model": "gpt-6-luna",
+ "kind": "ai_review",
+ "exit": 0,
+ "cells": [
+  {
+   "n": 1,
+   "word": "mushroom",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 2,
+   "word": "net",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 3,
+   "word": "path",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 4,
+   "word": "plane",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 5,
+   "word": "plant",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 6,
+   "word": "pour",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 7,
+   "word": "pull",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 8,
+   "word": "rat",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  },
+  {
+   "n": 9,
+   "word": "ride",
+   "shows_meaning": true,
+   "text_free": true,
+   "no_human_face": true,
+   "no_lookalike": true,
+   "felt_style": true,
+   "clean_edge": true,
+   "pass": true,
+   "fix": ""
+  }
+ ]
+}

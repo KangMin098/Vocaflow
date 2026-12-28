@@ -1,0 +1,1493 @@
+{
+  "round": 36,
+  "batch": "01",
+  "scope": "Actual PNG and padded lossless WebP candidates; no app or full-book acceptance",
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "records": [
+    {
+      "word": "city",
+      "meaning": "도시",
+      "original": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "건물과 도로가 밀집한 도시",
+      "contrast": "작은 마을·한 건물인 회사/도서관과 구별",
+      "minimum_art": "여러 중고층 건물이 모인 도시 전경",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "prompt": "Use case: scientific-educational. Create ONE finished flat2D vocabulary-card illustration on a genuinely transparent square background,1024x1024. The target concept is CITY: a dense urban settlement, clearly different from a small village, a single company office, and a library building. Show a compact recognizable urban skyline of several mid-rise and taller buildings, dense streets and a junction, with a small bus for scale; a whole coherent city vignette, not one isolated building. Use the two references only for simple rounded shapes, clean colored outlines, solid bright fills and minimal shading, not their subjects. Entire skyline visible with10percent transparent margin. No people, human faces, faces on vehicles, text, lettering, words, digits, numerals, logos, brands, signs, signatures, watermarks or UI. No resemblance to an existing entertainment character or real landmark. No papercraft, clay,3D render or photographic texture. Large readable city silhouettes at145px, no tiny decorative detail. No painted checkerboard.",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/city.png",
+          "sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/city.webp",
+          "sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "actual_uses": [
+        {
+          "course_id": "i3-l15-u5-day-1",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-1-activity-2",
+          "kind": "listen",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-1",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-1",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-2",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-3",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-3",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-4",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-4-activity-1",
+          "kind": "read-match",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-4",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l15-u5-day-5",
+          "unit_id": "i3-l15-u5",
+          "activity_id": "i3-l15-u5-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[0]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l15-u5-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[0].choices[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l15-u5-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[1].choices[0]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "id": "i3-l15-u5-day-1-activity-2",
+          "role": "learning",
+          "kind": "listen",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "busy",
+              "meaning": "바쁜",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/busy.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-1-activity-5",
+          "role": "learning",
+          "kind": "chant",
+          "field": "$.words",
+          "words": [
+            {
+              "word": "party",
+              "meaning": "파티",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "money",
+              "meaning": "돈",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/reviewed-r34/money.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-1-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[3].words",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-2-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[2].words",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-3-activity-3",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "history",
+              "meaning": "역사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-3-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[1].words",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-4-activity-1",
+          "role": "learning",
+          "kind": "read-match",
+          "field": "$.words",
+          "words": [
+            {
+              "word": "party",
+              "meaning": "파티",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "money",
+              "meaning": "돈",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/reviewed-r34/money.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-4-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[0].words",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-day-5-activity-1",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[5].words",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-quiz",
+          "role": "assessment",
+          "kind": "unit-quiz",
+          "field": "$.questions[0].choices",
+          "words": [
+            {
+              "word": "money",
+              "meaning": "돈",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/reviewed-r34/money.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "party",
+              "meaning": "파티",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l15-u5-quiz",
+          "role": "assessment",
+          "kind": "unit-quiz",
+          "field": "$.questions[1].choices",
+          "words": [
+            {
+              "word": "city",
+              "meaning": "도시",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "thirty",
+              "meaning": "서른",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "company",
+              "meaning": "회사",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-16.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": "afternoon",
+      "meaning": "오후",
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "정오 뒤부터 해 지기 전의 오후",
+      "contrast": "아침의 낮은 해·저녁의 지는 해와 구별",
+      "minimum_art": "같은 풍경에서 정오의 높은 해를 기준으로 먼저 보이고, 시간이 흘러 해가 서쪽으로 내려가되 지평선에 닿기 전인 구간만 강조한다.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept afternoon, Korean sense 오후. Exact semantic boundary: 정오 뒤부터 해 지기 전의 오후. Required distinction: 아침의 낮은 해·저녁의 지는 해와 구별. Required visual evidence: 같은 풍경에서 정오의 높은 해를 기준으로 먼저 보이고, 시간이 흘러 해가 서쪽으로 내려가되 지평선에 닿기 전인 구간만 강조한다.. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard.",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.png",
+          "sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.webp",
+          "sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "actual_uses": [
+        {
+          "course_id": "i3-l14-u4-day-1",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-1-activity-2",
+          "kind": "listen",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-1",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-1",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-2",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-3",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-3",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-4",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-5",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l14-u4-day-5",
+          "unit_id": "i3-l14-u4",
+          "activity_id": "i3-l14-u4-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l14-u4-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[3].choices[0]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l14-u4-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[4].choices[2]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "id": "i3-l14-u4-day-1-activity-2",
+          "role": "learning",
+          "kind": "listen",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "poor",
+              "meaning": "가난한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "cook",
+              "meaning": "요리하다",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/reviewed-r34/cook.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-1-activity-5",
+          "role": "learning",
+          "kind": "chant",
+          "field": "$.words",
+          "words": [
+            {
+              "word": "cool",
+              "meaning": "시원한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 1,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "poor",
+              "meaning": "가난한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-1-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[3].words",
+          "words": [
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fool",
+              "meaning": "바보",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-13.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-2-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[2].words",
+          "words": [
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fool",
+              "meaning": "바보",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-13.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-3-activity-3",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "new",
+              "meaning": "새것인",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/new.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "fool",
+              "meaning": "바보",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-13.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-3-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[1].words",
+          "words": [
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fool",
+              "meaning": "바보",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-13.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-4-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[0].words",
+          "words": [
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fool",
+              "meaning": "바보",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-13.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-5-activity-1",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[5].words",
+          "words": [
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "fool",
+              "meaning": "바보",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-13.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-day-5-activity-2",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "poor",
+              "meaning": "가난한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "cool",
+              "meaning": "시원한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 1,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-quiz",
+          "role": "assessment",
+          "kind": "unit-quiz",
+          "field": "$.questions[3].choices",
+          "words": [
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "good",
+              "meaning": "좋은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 0,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "cool",
+              "meaning": "시원한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 1,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l14-u4-quiz",
+          "role": "assessment",
+          "kind": "unit-quiz",
+          "field": "$.questions[4].choices",
+          "words": [
+            {
+              "word": "poor",
+              "meaning": "가난한",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 2,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "school",
+              "meaning": "학교",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/school.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "afternoon",
+              "meaning": "오후",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-12.webp",
+                "x": 3,
+                "y": 3,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "word": "age",
+      "meaning": "나이",
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "생물이 살아온 나이",
+      "contrast": "키·크기만으로 나이를 단정하지 않음",
+      "minimum_art": "같은 동물의 아기→성체→노년 순서",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "prompt": "Use case: scientific-educational. Create ONE finished flat 2D vocabulary-card illustration with a truly transparent background, square1024. Style reference images are only for rounded flat shapes, colored outlines, solid fills and minimal shading; do not copy their subjects. Target concept age, Korean sense 나이. Exact semantic boundary: 생물이 살아온 나이. Required distinction: 키·크기만으로 나이를 단정하지 않음. Required visual evidence: 같은 동물의 아기→성체→노년 순서. The Korean text describes what to draw; NEVER render any words. Use only ordinary original generic animals if an actor is needed. No humans, human faces, humanoid children, existing entertainment characters, logos, lettering, digits, numerals, writing, signatures, watermarks, UI buttons or labels. Broad readable shapes at145px. If the evidence requires before/after or comparison, include only the minimum two or three clearly separated scenes for THIS SAME concept with a simple semantic flow arrow; never a sheet of different words. Emphasize only the target side/result with a plain outline or pointing cue. Keep every subject entirely visible with10percent transparent outer margin. No papercraft, clay,3D rendering or photo texture. No painted checkerboard.",
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+          "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.webp",
+          "sha256": "190d6773ab50e69c3896e3c7d04a920c2249e12070feb697831d806b23fe4f90",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "actual_uses": [
+        {
+          "course_id": "i3-l13-u1-day-1",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-2",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-2",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-3",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-3",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-3-activity-5",
+          "kind": "repeat",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-3",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-4",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-5",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u1-day-5",
+          "unit_id": "i3-l13-u1",
+          "activity_id": "i3-l13-u1-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "id": "i3-l13-u1-day-1-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[5].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-2-activity-2",
+          "role": "learning",
+          "kind": "rhyme-match",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "score",
+              "meaning": "점수",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-07.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "late",
+              "meaning": "늦은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-2-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[4].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-3-activity-3",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "case",
+              "meaning": "상자",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 1,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-3-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[3].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-4-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[2].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-5-activity-1",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[1].words",
+          "words": [
+            {
+              "word": "name",
+              "meaning": "이름",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 2,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u1-day-5-activity-2",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "age",
+              "meaning": "나이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 3,
+                "y": 2,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "score",
+              "meaning": "점수",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-07.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "hate",
+              "meaning": "싫어하다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-08.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 // scripts/source-order/_order.mjs — 원천 자리 주문(source_slot_order) 집행의 순수 판단(DB · 파일 없음 · 시험 대상)
 //
-// 옛 작업 E 집필 길(D:/workspace/vocaflow-csat-redesign-20261114/_h/write · e8-*):
+// 옛 작업 E 집필 길(D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_h/write · e8-*):
 //   입력 = 집필 계획(chunks/<무리>/PLAN.json 의 글 자리: level H1|H2|H3 · target_type · seed · target_requirement)
 //   출력 = out/<무리>/articles/*.article.json + E8_RESULT.json { planned, passed, rate, by_level } + JUDGE.json(되읽기 판정).
 //   씨앗 · 설계 · 집필 · 되읽기는 Codex/에이전트가 돈다(e8-orders-r* → e8-continue). 이 도구는 그 입력(요청)을 만들고 결과를 주문에 되돌린다.

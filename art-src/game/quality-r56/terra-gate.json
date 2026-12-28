@@ -1,0 +1,126 @@
+{
+  "input_sha256": "a397f41bac77164fd11e257b843dce34a9463b760bb437aa363e58704d936f00",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "verdict": "HOLD",
+  "checks": {
+    "background": {
+      "verdict": "PASS",
+      "findings": "양 폭에서 계곡·나뭇잎 배경이 표시되고 성과 선택 상자를 주요하게 가리지 않는다."
+    },
+    "boxes_assembly": {
+      "verdict": "PASS",
+      "findings": "크고 작은 상자 몸통과 뚜껑이 맞물려 보이고 색상 선택에서도 구별된다."
+    },
+    "grounding": {
+      "verdict": "PASS",
+      "findings": "캐릭터와 상자의 바닥이 전경 발판에 닿아 보인다. 중앙 뒤편 잔디는 배경 풍경으로 보인다."
+    },
+    "press_and_response": {
+      "verdict": "PASS",
+      "findings": "누른 상자의 테두리와 되돌림·체크 모양이 22개 정지 화면에서 보인다. 실제 터치나 채점 동작 판정은 아니다."
+    },
+    "whole_r41": {
+      "verdict": "HOLD",
+      "findings": "풍부한 바늘펠트 계곡과 입체 상자에 비해 성과 전경 발판·물은 단순한 평면 도형으로 보여 재질·원근이 크게 분리된다. 예쁜 배경 추가만으로 화면 전체가 참조 수준에 도달한 것은 아니다."
+    },
+    "sha_binding": {
+      "verdict": "PASS",
+      "mismatches": []
+    }
+  },
+  "inspected_captures": [
+    {
+      "path": "output/island-one-r50/r56/1024-gate-choose-press.jpg",
+      "sha256": "1fbc0102ff54f329d249febbdef2ca447805991f16cfc41b9a0708edbafe7e0f"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-choose-reaction.jpg",
+      "sha256": "e6c6e70b6b4eb4b77b5721c6ee89e940e79c2ed227fe17ffbaae82fc4a423926"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-choose.jpg",
+      "sha256": "08849b8697e0f3343becb5de40547e34f0b36f6018cb4a5846faf7880d58b3a9"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-hint-press.jpg",
+      "sha256": "f91264bd3e0e2c20a09c29c824bb63190f6ed58c4791c5f3ab67b74f5d9bea8d"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-hint-reaction.jpg",
+      "sha256": "9c686548609503e9d6a7faf7593cf2e27c57f7b59b0bba9e641b7bc038f75c05"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-hint.jpg",
+      "sha256": "5e3afd42d1b97e171621bdd41b6277442567f802dd305f5141ea745d69c40738"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-next.jpg",
+      "sha256": "96e027bfa32cd63ea2a803808897ea096d397ca6abae0fdc5bddc0fc398aa5fc"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-retry-press.jpg",
+      "sha256": "a1cc4de62a46859cec6025bda182b76e85cb3a557ad699d84c5d1dc7c2db913d"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-retry-reaction.jpg",
+      "sha256": "8c0a3d98c0f3c9d74ee5cc972fa7494ddb8fe1de462d0323af49de0603504ed0"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-retry.jpg",
+      "sha256": "92925db517bbc3dc635d472a3add0375bbce767ba10054243280b60e0b338b18"
+    },
+    {
+      "path": "output/island-one-r50/r56/1024-gate-start.jpg",
+      "sha256": "ba820daf6ffb221c0c7eedb8e9eba5801daff7c5cdabf90a093648de7806553e"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-choose-press.jpg",
+      "sha256": "f43e5fe978268b164ae7654580191e3a7954c77b23b52944c671e93f91db7ca6"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-choose-reaction.jpg",
+      "sha256": "5b0f975c1019699faf167426c5fb3f5fa468405181be2d150ec7f94174955129"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-choose.jpg",
+      "sha256": "d8ee388eb5ad9e61611c0a07ecd7bfb8ff364d333fddee1423f83a4eeb26471a"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-hint-press.jpg",
+      "sha256": "2f58567c7724e7db4a82071739d1dcc629cfa99c350a20fdcf19f665f45b812b"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-hint-reaction.jpg",
+      "sha256": "35d2bbfcda2074cff6d7c27568786ca54af8c2319d72d60d5949f891a8f2dfa8"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-hint.jpg",
+      "sha256": "3c72660163a6f779275ce5060c6135c9130d20846cdbe47cce85466a2c03d54a"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-next.jpg",
+      "sha256": "e5fe7722a4d25b12a8af663e92538127721f1fc17ecfd0eef5c34ba27a219f4c"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-retry-press.jpg",
+      "sha256": "efd519b1f17d54668e071591aba134dbcba5bd9524a973153295d171dc08eb99"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-retry-reaction.jpg",
+      "sha256": "9e0ceb6f58701d56d335c7119d27bf3445b03b0af67ddf5e7dfda200fbac21bf"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-retry.jpg",
+      "sha256": "740ca5ce198a1e9966aec29e755d8a4c5f1fab68bdf300713b7bed2dac696974"
+    },
+    {
+      "path": "output/island-one-r50/r56/1180-gate-start.jpg",
+      "sha256": "a53c674ae9e03af6a95bcdb31e23086ffa8ad18dca42a9b1c23445a7070a28de"
+    }
+  ],
+  "limitations": [
+    "22개 정지 화면의 표시 판정이다. 실제 기기 터치·채점·음성·전체 게임은 검증하지 않았다."
+  ]
+}

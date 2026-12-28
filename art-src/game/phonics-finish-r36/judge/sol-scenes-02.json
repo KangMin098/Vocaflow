@@ -1,0 +1,93 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "46b8918b2e868d49df0f62526be46310de9a97600a3ac1083272a03505c77cb5",
+  "scope": "네 낱말 원화와 표시용 파일의 독립 시각 검토. 실제 학습·평가의 해당 보기와 대조했다. 앱 표시, 채점과 책 전체는 별도 검토 범위다.",
+  "visual_checks": "네 원본 PNG와 네 표시용 WebP를 직접 열어 보고 각각 145px 및 140px로 축소해 확인했다. 둥근 외곽과 넓은 색면이 유지된다. 동물만 등장하고 사람 얼굴·글자·숫자·수학 연산 기호·상표·워터마크가 보이지 않는다. 활동 순서를 잇는 화살표와 강조선은 대상을 가리지 않는다.",
+  "margin_check": "표시본 4개는 모두 512px 무손실 VP8L이다. 일부 파일의 외곽 여백은 제작 요청의 10%보다 좁다. 표시본의 사방에는 최소 40px의 완전 투명 여백이 있으며 피사체나 전환 화살표의 잘림은 보이지 않는다.",
+  "items": [
+    {
+      "word": "autumn",
+      "meaning": "가을",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "source_png_sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "input_sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b",
+      "verdict": "PASS",
+      "reason": "나무에 남은 붉고 노란 단풍, 공중에서 떨어지는 두 잎과 바닥에 여럿 쌓인 잎이 모두 보인다. 두 크기에서도 나무와 지면이 함께 보여 같은 쪽의 fall 동작 한 번이나 꽃핀 계절과 구별된다. 도토리를 든 다람쥐가 낙엽을 가리지 않는다."
+    },
+    {
+      "word": "believe",
+      "meaning": "믿다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "source_png_sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/believe.webp",
+      "input_sha256": "f3baef1af2d5b89a8b06d5c5a78f740ddc4ce7272f3ba373e3d3bbba8bacd329",
+      "verdict": "HOLD",
+      "reason": "말하는 여우와 책을 든 토끼, 아래에서 토끼가 여우에게 책을 건네는 순서는 읽힌다. 위 말풍선에는 파란 책 둘과 오른쪽 화살표만 있고 돌려주는 이와 원주인이 보이지 않는다. 아래에서 두 동물이 자리를 바꿔 약속과 실제 전달 모두 왼쪽에서 오른쪽으로 읽힌다. 145px와 140px에서는 책을 달라는 말에 응한 모습과 구분하기 어렵다. 첫 장면 말풍선에서 같은 여우가 같은 책을 토끼에게 돌려주겠다는 관계를 명확히 해야 토끼가 약속을 믿고 맡긴 행동이 드러난다."
+    },
+    {
+      "word": "birth",
+      "meaning": "태어남",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "source_png_sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "input_sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6",
+      "verdict": "PASS",
+      "reason": "왼쪽 둥지의 온전한 알에서 화살표가 오른쪽으로 이어지고 병아리가 갈라진 아래 껍데기에서 막 나오는 모습이 강조된다. 140px에서도 위아래로 벌어진 껍데기와 날개가 분리되어 생일 축하나 성장 과정과 구별된다. earth·north·mathematics와 함께 제시될 때 식별할 수 있다."
+    },
+    {
+      "word": "borrow",
+      "meaning": "빌리다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "source_png_sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.webp",
+      "input_sha256": "6da5791f55e6ac7071874795fb31e1e80148aa156019c45598396c72b36f4503",
+      "verdict": "PASS",
+      "reason": "위에서 여우와 파란 수달이 빨간 책을 주고받고, 가운데에서 그 수달이 책을 펼쳐 읽은 뒤 아래에서 같은 표지의 책을 여우의 열린 두 손 쪽으로 내민다. 아래 화살표 둘이 순서를 안내하고 처음과 끝에서 두 동물의 위치가 유지된다. 145px와 140px에도 책의 색, 읽는 주체와 돌려받는 상대를 식별할 수 있다. 지불 단서가 없으며 hold·textbook과 구별된다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+      "sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.webp",
+      "sha256": "f3baef1af2d5b89a8b06d5c5a78f740ddc4ce7272f3ba373e3d3bbba8bacd329"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+      "sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.webp",
+      "sha256": "6da5791f55e6ac7071874795fb31e1e80148aa156019c45598396c72b36f4503"
+    }
+  ]
+}

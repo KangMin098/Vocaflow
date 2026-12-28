@@ -1,0 +1,913 @@
+{
+  "integration": "922441f6103d21e7f525372c951828a9192663c2",
+  "source": {
+    "path": "../Vocaflow-play-integration/apps/web/src/lib/play-content/phonics-island.ts",
+    "sha256": "f3c234fa1afc28403e9d44bcdfc0b55c9430b90ddeeec4fde9068e94a538c316"
+  },
+  "fixture": {
+    "path": "apps/web/tests/e2e/play-unit-r43.check.mts",
+    "sha256": "3d83060f4e1045b051c9bd800eaaf25230c7c7f5e50df66491a6cab9afc963ed"
+  },
+  "meaning": {
+    "path": "art-src/game/quality-r56/meaning.json",
+    "sha256": "98165a681d55c5facc5e28ceb8e2101b97f958bf662bc32baaed6f0396dab7d8"
+  },
+  "method": "Prior 7 (including 3 rechecks) + remaining 23. Rotated left by one, 1-based slots. Browser fixture only. Empty lesson binding also scans non-quiz dependencies. i3-l14-u1 has know in day 5 activity 3, not the quiz. No change to authored answers or choices.",
+  "questions": 150,
+  "emptyQuestions": 11,
+  "unitsWithBlankChoice": 10,
+  "localPromptAudioAbsent": 150,
+  "units": [
+    {
+      "id": "i3-l11-u1",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l11-u1/results.json",
+        "sha256": "aadee046790e04d7384f9f0c372f8903c8a6a5998b4a7693d63a54d1c04881df"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l11-u2",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l11-u2/results.json",
+        "sha256": "314fce526267744685f62a6b0b1f429ac53ef21ed59dd0693236d671f3815752"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l11-u2-check-3",
+          "word": "rich",
+          "ko": "부자인",
+          "role": "answer",
+          "answer": "rich",
+          "original": [
+            "rich",
+            "choose",
+            "change"
+          ],
+          "rotated": [
+            "choose",
+            "change",
+            "rich"
+          ],
+          "originalSlot": 1,
+          "rotatedSlot": 3,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-02.webp",
+            "x": 2,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l11-u2/1180x820-normal-quiz-2.jpg",
+              "sha256": "10c205fee794478fc34e9d19263bdc066167161e8725ed5916595221f24b3dc0"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l11-u2/1024x768-reduced-quiz-2.jpg",
+              "sha256": "0c8cd4604dddb6c87c7ce72d4f155c57a8400a2687e3536614fad75b263d40f2"
+            }
+          ]
+        },
+        {
+          "question": "i3-l11-u2-check-4",
+          "word": "rich",
+          "ko": "부자인",
+          "role": "distractor",
+          "answer": "chair",
+          "original": [
+            "rich",
+            "chair",
+            "cheap"
+          ],
+          "rotated": [
+            "chair",
+            "cheap",
+            "rich"
+          ],
+          "originalSlot": 1,
+          "rotatedSlot": 3,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-02.webp",
+            "x": 2,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l11-u2/1180x820-normal-quiz-3.jpg",
+              "sha256": "814e83a53ae2297426eec2181700a040d84377ecd4353e0bded9e36845a8ca88"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l11-u2/1024x768-reduced-quiz-3.jpg",
+              "sha256": "e68f20b93ab86bde0b50b9e54788ad34a0bf938d4f146468e7b7466ef86b15fb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l11-u3",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l11-u3/results.json",
+        "sha256": "9d031239c59152411acad890da2e149316239ba373fece6df27d696698e068c0"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l11-u4",
+      "scope": "prior4",
+      "evidence": {
+        "path": "output/course-r43/shuffled/i3-l11-u4/results.json",
+        "sha256": "4ff2b75f1180ffdd403039eecc7af5d6d090c0d30b1f6d5fdc392e962f4122c2"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l11-u5",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l11-u5/results.json",
+        "sha256": "a38fef0b649f541a912feff0f62dff19df7e6e6c375e92eb431598462f7374ca"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l11-u6",
+      "scope": "prior4",
+      "evidence": {
+        "path": "output/course-r43/shuffled/i3-l11-u6/results.json",
+        "sha256": "655fcb3dcfcf6151e3c6d0115a10c1379496dd755577fcc72a4c850d92fd4f63"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l12-u1",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l12-u1/results.json",
+        "sha256": "46510790b2a77e4ef0b3034b31b1cdb22931dea5f05f1b1cfbd3faf653d0e02a"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l12-u2",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l12-u2/results.json",
+        "sha256": "651b7695b085e30bcfee82b4018091c39f0fd390055d93d6fc81d57b5d77a78a"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l12-u3",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l12-u3/results.json",
+        "sha256": "55b08ac4c5335d80e8ee8912be2a67a422f275f6e3f3d229f80016aaec5c4fb9"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l12-u4",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l12-u4/results.json",
+        "sha256": "83b8c21ef5f608c901adf965055f3760b6f54a639e5a030c76c38b54dac10d67"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l12-u5",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l12-u5/results.json",
+        "sha256": "2e0f2e12633a1a44d4130134297602da7c4becc0f4c186474fc54f9808dfecd2"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l12-u6",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l12-u6/results.json",
+        "sha256": "e849844bb08e1e54deb7fca3466ab4c2298ef967cb71c719fa10e9ebc33a5e63"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l13-u1",
+      "scope": "prior3",
+      "evidence": {
+        "path": "output/course-r43/recheck56/i3-l13-u1/results.json",
+        "sha256": "6793328cc7254d03c03192253470ccb02a898e60d12291ecbc6607d6d71099c3"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l13-u1-check-5",
+          "word": "name",
+          "ko": "이름",
+          "role": "distractor",
+          "answer": "bake",
+          "original": [
+            "case",
+            "bake",
+            "name"
+          ],
+          "rotated": [
+            "bake",
+            "name",
+            "case"
+          ],
+          "originalSlot": 3,
+          "rotatedSlot": 2,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-08.webp",
+            "x": 2,
+            "y": 2,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/recheck56/i3-l13-u1/1180x820-normal-quiz-4.jpg",
+              "sha256": "70a917902dde7aec8c0f18be3ee36a703474c06a3d070211b99e8547e9f77698"
+            },
+            {
+              "path": "output/course-r43/recheck56/i3-l13-u1/1024x768-reduced-quiz-4.jpg",
+              "sha256": "4b82af790153e1e5d23372e66f1d6f92f014f603f8880cf8d4e0b1228f6c9c0d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u2",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l13-u2/results.json",
+        "sha256": "a0464afaaa2689da5d3c1bd8719a2bda543be09a9d4c84621d541b4d8c6a3ed4"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l13-u3",
+      "scope": "prior4",
+      "evidence": {
+        "path": "output/course-r43/shuffled/i3-l13-u3/results.json",
+        "sha256": "22169c862d92b607ba458fcb5fff2ec6e80f9e911e325e4a0e5a514efc0fd69f"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l13-u4",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l13-u4/results.json",
+        "sha256": "6df35e5345679eecafe1f364ceac34a28b63464d10d18c6d28e950c65d73ddee"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l13-u4-check-3",
+          "word": "believe",
+          "ko": "믿다",
+          "role": "answer",
+          "answer": "believe",
+          "original": [
+            "hike",
+            "nice",
+            "believe"
+          ],
+          "rotated": [
+            "nice",
+            "believe",
+            "hike"
+          ],
+          "originalSlot": 3,
+          "rotatedSlot": 2,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-09.webp",
+            "x": 2,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l13-u4/1180x820-normal-quiz-2.jpg",
+              "sha256": "d9feee696828f217156704b0064127fb433b90204c99e87680b891e2b22cc9cd"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l13-u4/1024x768-reduced-quiz-2.jpg",
+              "sha256": "d12ab1f4cd5a26eb49b037570eb67481521808378e2bcb9c75d00d98e1a00e70"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l13-u5",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l13-u5/results.json",
+        "sha256": "88318901456d335f944bc4c3799ae242f61537eabd633455e8d32387bb271a4e"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l13-u6",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l13-u6/results.json",
+        "sha256": "8464811a9af189adf971e8343266e3a8e5ea86996f7f5e327fbc445fadd4738a"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l13-u6-check-1",
+          "word": "believe",
+          "ko": "믿다",
+          "role": "answer",
+          "answer": "believe",
+          "original": [
+            "hope",
+            "use",
+            "believe"
+          ],
+          "rotated": [
+            "use",
+            "believe",
+            "hope"
+          ],
+          "originalSlot": 3,
+          "rotatedSlot": 2,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-09.webp",
+            "x": 2,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l13-u6/1180x820-normal-quiz-0.jpg",
+              "sha256": "c60cf364c31c5e9063d38751d60e3f76acb74441ef70b5fa4a1a85347a21215c"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l13-u6/1024x768-reduced-quiz-0.jpg",
+              "sha256": "bb7980765ab76823022da4486f24fa30c43e0c417c44d1854d49376c032de6fa"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u1",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l14-u1/results.json",
+        "sha256": "c93bbe33921c4ecca9531e11e5107972a1621e9ca8056d7083b87f9232ba70bc"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": []
+    },
+    {
+      "id": "i3-l14-u2",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l14-u2/results.json",
+        "sha256": "cc9e2fe7bfca3eac57532710fe6a2488a16f50aac1d025e4431f738ceadeac95"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l14-u3",
+      "scope": "prior3",
+      "evidence": {
+        "path": "output/course-r43/recheck56/i3-l14-u3/results.json",
+        "sha256": "177be227dd289cc522f70b00903a2363c122bf29673f08714b8a4d6cc2ea05f3"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l14-u3-check-3",
+          "word": "know",
+          "ko": "알다",
+          "role": "distractor",
+          "answer": "hold",
+          "original": [
+            "know",
+            "hold",
+            "borrow"
+          ],
+          "rotated": [
+            "hold",
+            "borrow",
+            "know"
+          ],
+          "originalSlot": 1,
+          "rotatedSlot": 3,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/recheck56/i3-l14-u3/1180x820-normal-quiz-2.jpg",
+              "sha256": "b7475b96807c0930ba9e86dd98854b441a50704a0be3ba162e0a82025197eb01"
+            },
+            {
+              "path": "output/course-r43/recheck56/i3-l14-u3/1024x768-reduced-quiz-2.jpg",
+              "sha256": "0625c8c121f88ff81533e81d42f268543ab49876e691499baaf00288dd1316e8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u4",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l14-u4/results.json",
+        "sha256": "4618f40603e08f1d04850f8cd88846c3bbe0b73823e4e166d882f68cae70ef4c"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l14-u4-check-5",
+          "word": "poor",
+          "ko": "가난한",
+          "role": "distractor",
+          "answer": "school",
+          "original": [
+            "poor",
+            "school",
+            "afternoon"
+          ],
+          "rotated": [
+            "school",
+            "afternoon",
+            "poor"
+          ],
+          "originalSlot": 1,
+          "rotatedSlot": 3,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 2,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l14-u4/1180x820-normal-quiz-4.jpg",
+              "sha256": "bf6c8de48266b280a361dd5042ee802d45ad23204a4d81fe847a0b2a16d6ac34"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l14-u4/1024x768-reduced-quiz-4.jpg",
+              "sha256": "f5295b2598040be95f475f3daca33fc1e8f3b10a4cc331f176830833b557dd80"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u5",
+      "scope": "prior3",
+      "evidence": {
+        "path": "output/course-r43/recheck56/i3-l14-u5/results.json",
+        "sha256": "e44c9b59c1b107d9a6f7b1caf59797365e561ed3ee5b0b769d5f2e5684b876f5"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l14-u5-check-4",
+          "word": "know",
+          "ko": "알다",
+          "role": "distractor",
+          "answer": "hour",
+          "original": [
+            "flower",
+            "hour",
+            "know"
+          ],
+          "rotated": [
+            "hour",
+            "know",
+            "flower"
+          ],
+          "originalSlot": 3,
+          "rotatedSlot": 2,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/recheck56/i3-l14-u5/1180x820-normal-quiz-3.jpg",
+              "sha256": "5f83b49fc385f82755ddd6833f0c3df435162d68ce0e77094a714b4e157cc5e9"
+            },
+            {
+              "path": "output/course-r43/recheck56/i3-l14-u5/1024x768-reduced-quiz-3.jpg",
+              "sha256": "bd2d353c961bcefbb24c306ab54bdda1c417516622bc984f2cf148a28c941bd2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l14-u6",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l14-u6/results.json",
+        "sha256": "017ed5e5a9de25ec84a66f553121b8dd860bb62e017e50f6b08e19f3625b4ef1"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l14-u6-check-3",
+          "word": "know",
+          "ko": "알다",
+          "role": "distractor",
+          "answer": "hour",
+          "original": [
+            "see",
+            "hour",
+            "know"
+          ],
+          "rotated": [
+            "hour",
+            "know",
+            "see"
+          ],
+          "originalSlot": 3,
+          "rotatedSlot": 2,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l14-u6/1180x820-normal-quiz-2.jpg",
+              "sha256": "c1084fc4d0d2d0e09d9d278505302802d9fee2f0db8b1a4fb2ff25f7b4245c87"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l14-u6/1024x768-reduced-quiz-2.jpg",
+              "sha256": "fcfce1251518291415fc0b2be944078c524e78acffac956e68db69297766ca36"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u1",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l15-u1/results.json",
+        "sha256": "1243be172a9dc7b2f51a9afcccb82c22a60310235db24949526f6be368bd6164"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l15-u1-check-5",
+          "word": "know",
+          "ko": "알다",
+          "role": "distractor",
+          "answer": "dark",
+          "original": [
+            "know",
+            "dark",
+            "deep"
+          ],
+          "rotated": [
+            "dark",
+            "deep",
+            "know"
+          ],
+          "originalSlot": 1,
+          "rotatedSlot": 3,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l15-u1/1180x820-normal-quiz-4.jpg",
+              "sha256": "f5907d252276d0f658c7d1600e76c1d99836e1b6032e1387afcbd40b9bb9fbeb"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l15-u1/1024x768-reduced-quiz-4.jpg",
+              "sha256": "7e536511e6db3c21e87a019260dc8acd72bd186c7d89764895f2eba7080212a9"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u2",
+      "scope": "prior4",
+      "evidence": {
+        "path": "output/course-r43/shuffled/i3-l15-u2/results.json",
+        "sha256": "310dfab572369a5121c32e68255eaa4e9386c6d0a352b170af1a691f23ea4300"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l15-u3",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l15-u3/results.json",
+        "sha256": "3ec974a2b96e60bb0aee43f39ebd1d70df9a12e73dd63fb3e392441576ada5bc"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "question": "i3-l15-u3-check-5",
+          "word": "fool",
+          "ko": "바보",
+          "role": "distractor",
+          "answer": "turn",
+          "original": [
+            "turn",
+            "customer",
+            "fool"
+          ],
+          "rotated": [
+            "customer",
+            "fool",
+            "turn"
+          ],
+          "originalSlot": 3,
+          "rotatedSlot": 2,
+          "cell": {
+            "src": "/kids/media/phonics-island/words-13.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "captures": [
+            {
+              "path": "output/course-r43/r57/i3-l15-u3/1180x820-normal-quiz-4.jpg",
+              "sha256": "1be583c04ddfdc605cd098877facc42844c1cfff6a2708d78517eb66d4efcf22"
+            },
+            {
+              "path": "output/course-r43/r57/i3-l15-u3/1024x768-reduced-quiz-4.jpg",
+              "sha256": "36b13d6ef431eb4d53b9928eb6bfba6013cb06905df926a7249b83dcb7e4839e"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "i3-l15-u4",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l15-u4/results.json",
+        "sha256": "3f3ea32176d3961c29599c631131b09925092a78417954a253c7279862e8f623"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l15-u5",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l15-u5/results.json",
+        "sha256": "bd331b7ea01a026a7e0006241f23c2997885a34161cf3172a2f1ccebcde93257"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    },
+    {
+      "id": "i3-l15-u6",
+      "scope": "remaining23",
+      "evidence": {
+        "path": "output/course-r43/r57/i3-l15-u6/results.json",
+        "sha256": "981e4b1bc3ec9d014235d113a1a14dd957733b1e987a808e7b06b9568c27c64a"
+      },
+      "captures": 10,
+      "missingAudio": 5,
+      "errors": [],
+      "unexpected": [],
+      "writes": [],
+      "failures": [],
+      "empty": []
+    }
+  ],
+  "choiceCount": 450,
+  "transparentChoices": 11
+}

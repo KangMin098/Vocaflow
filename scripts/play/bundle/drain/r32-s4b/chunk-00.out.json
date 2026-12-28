@@ -1,0 +1,73 @@
+{
+ "items": [
+  {
+   "bookId": "482b9330-12a2-421b-b938-b81b9272caa9",
+   "opening": {
+    "illustration": 0,
+    "word": "night"
+   },
+   "words": [
+    "bird",
+    "sleep",
+    "night",
+    "king",
+    "noise",
+    "cage"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "작은 새가 구멍에서 나와 그릇으로 뛰어드는 장면은?",
+     "choices": [
+      11,
+      12,
+      6
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "두 사람이 같은 소가 자기 것이라고 다투는 장면은?",
+     "choices": [
+      7,
+      4
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "새가 국경 군인들을 밤새 깨어 있게 하는 장면은?",
+     "choices": [
+      0,
+      16,
+      13
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "「톡톡 톡톡!」 소리를 손가락으로 책상을 두드리며 따라 해 봐요."
+   },
+   "home_mission_ko": "밤에 집에서 들리는 작은 소리를 함께 찾아 보세요.",
+   "talk_card": {
+    "question_ko": "톡톡 소리를 낸 것은 누구였어?",
+    "answer_en": "A small red bird."
+   },
+   "taught": [
+    "noise",
+    "sound",
+    "king",
+    "palace",
+    "sleep",
+    "night",
+    "cage",
+    "worms"
+   ],
+   "names": [
+    "Petuchand",
+    "Suruchi",
+    "Ranveer Singh",
+    "Chintamani",
+    "Pasupati"
+   ]
+  }
+ ]
+}

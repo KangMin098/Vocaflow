@@ -2,6 +2,7 @@
 'use client'
 /* eslint-disable @next/next/no-img-element -- Render the selected published book page. */
 import { flatArt } from '@/lib/play-content/flat-art'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, BookOpen, Ear, Mic, Play, RotateCcw, Square, X } from 'lucide-react'
 import type { KidsActivity } from './contracts'
@@ -62,7 +63,7 @@ export function PlayReadAloud({ activity, canRead, play, stop, onClose, audioRec
   return <dialog ref={dialog} className="kids-book-dialog play-read-aloud-dialog" lang="en" aria-label="Read the book out loud" onCancel={event => { event.preventDefault(); close() }}>
     <header><BookOpen size={36} aria-hidden="true" /><button className="kids-button" aria-label="Close" disabled={busy} onClick={close}><X size={36} /></button></header>
     <div className="play-read-aloud-page" style={{ width: `min(100%, ${44 * imageRatio}dvh)`, aspectRatio: imageRatio }}>
-      {!imageFailed ? <img key={page.image} src={flatArt(page.image)} alt={page.imageAlt} draggable={false} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth > 0 && image.naturalHeight > 0) setImageRatio(image.naturalWidth / image.naturalHeight) }} onError={() => { cancel(); setImageFailed(true) }} /> : <button className="kids-button" aria-label="Load the picture again" onClick={() => setImageFailed(false)}><RotateCcw size={40} /></button>}
+      {!imageFailed ? <img key={page.image} src={flatArt(reviewedStoryImage(page.image, pageIndex, page.line?.text ?? ''))} alt={page.imageAlt} draggable={false} onLoad={event => { const image = event.currentTarget; if (image.naturalWidth > 0 && image.naturalHeight > 0) setImageRatio(image.naturalWidth / image.naturalHeight) }} onError={() => { cancel(); setImageFailed(true) }} /> : <button className="kids-button" aria-label="Load the picture again" onClick={() => setImageFailed(false)}><RotateCcw size={40} /></button>}
       {!imageFailed && page.hotspots.map((spot, index) => <button key={index} className="kids-button play-read-aloud-hotspot" aria-label={`Hear ${page.words[spot.wordIndex].word}`} disabled={busy || !canRead} style={{ left: `${spot.x}%`, top: `${spot.y}%` }} onClick={() => { silence(); play(page.words[spot.wordIndex].audio) }}><Ear size={30} /></button>)}
     </div>
     <div className="play-read-aloud-controls">

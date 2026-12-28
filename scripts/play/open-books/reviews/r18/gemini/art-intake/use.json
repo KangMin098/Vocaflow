@@ -1,0 +1,32 @@
+{
+ "id": "use",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/use.webp",
+ "sha256": "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79",
+ "must_show": [
+  "a boy using a spoon to eat soup from a bowl"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": false,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "숟가락을 든 소년",
+  "수프 그릇",
+  "식탁"
+ ],
+ "note": "그림을 보면 'use'보다는 'eat'이나 'soup'이 먼저 연상되어 낱말 전달력이 떨어집니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:32:33.405Z",
+  "table": "art-intake-r16",
+  "consistent": true,
+  "flattened_on_white": true
+ }
+}

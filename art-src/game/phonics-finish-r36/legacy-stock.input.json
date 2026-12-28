@@ -1,0 +1,4250 @@
+{
+  "scope": "Existing same-word inventory, reuse candidates only; not accepted",
+  "sheet": {
+    "path": "output/phonics-finish/r36/legacy-stock/contact.png",
+    "sha256": "ce9fbd9b032fac5fc4bc5514dba4d8e2c9250329c3ed8185e2a92211de6afd95"
+  },
+  "rows": [
+    {
+      "word": "bake",
+      "original": {
+        "word": "bake",
+        "meanings": [
+          "굽다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+        "sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+        "cell": [
+          0,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/bake.png",
+        "preview_sha256": "d5afbffebbac605b665356669b42f8a38cefa523382a5f024d57bc464170c3b8",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-2",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-3",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-4",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-4",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-5",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-7",
+            "kind": "sentence-blank",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[1].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-1",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-3",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-4",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[3]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[1]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/bake.webp",
+          "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "bring",
+      "original": {
+        "word": "bring",
+        "meanings": [
+          "가져오다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+        "sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+        "cell": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/bring.png",
+        "preview_sha256": "e3559d6e25f071c9cca3c5978086f4f7a861b84dcfb90f3d2a6f6b60bb6c2b38",
+        "visual_uses": [
+          {
+            "course_id": "i3-l11-u4-day-1",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-1",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-2",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.sequence[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-4",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-4-activity-2",
+            "kind": "spell-pick",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-4",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-5",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/bring.webp",
+          "sha256": "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "choose",
+      "original": {
+        "word": "choose",
+        "meanings": [
+          "고르다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-02.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-02.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-02.webp",
+        "sha256": "e2ab49ed7a2e3e3977c2aa010e6629d15db1ca6dcf2047e4c15ebc3431b22398",
+        "cell": [
+          0,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/choose.png",
+        "preview_sha256": "ec096fce7b783d1237c03a501bdac8d6606ec70fcd3ff72d67e96234d28e4d2e",
+        "visual_uses": [
+          {
+            "course_id": "i3-l11-u2-day-1",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-1-activity-2",
+            "kind": "listen",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-1",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-1-activity-5",
+            "kind": "chant",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-1",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-2",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-2",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-3",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-4",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-4",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-5",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-5",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-5-activity-2",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-5",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u2-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u2-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[1]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/choose.webp",
+          "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "dad",
+      "original": {
+        "word": "dad",
+        "meanings": [
+          "아빠"
+        ],
+        "picture": {
+          "src": "/kids/media/expansion/words-2.webp",
+          "x": 1,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/expansion/words-2.svg",
+          "x": 1,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/expansion/words-2.svg",
+        "sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+        "cell": [
+          200,
+          400,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/dad.png",
+        "preview_sha256": "385a85527784d4c2738d7501f3cc664b90ce33dd0e61d4a6e7cf588be982a410",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u2-day-2",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "art-src/game/W/words/dad.png",
+          "sha256": "808ddf7337e9e08b3118c38d87eb155029dfd3e5f85d1195c071cdb69d14b436",
+          "width": 608,
+          "height": 608,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "dance",
+      "original": {
+        "word": "dance",
+        "meanings": [
+          "춤"
+        ],
+        "picture": {
+          "src": "/kids/media/letter-island/words-05.webp",
+          "x": 2,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/letter-island/words-05.webp",
+          "x": 2,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/letter-island/words-05.webp",
+        "sha256": "3a705089a676be1b695ec57ff0062bd0cf729b6e959a7eb27c307cea1e5a799c",
+        "cell": [
+          400,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/dance.png",
+        "preview_sha256": "d65725165c0d7f4e60e5d8970c187e9581a78e3abc1c79c4afaba2cb66fe8cd9",
+        "visual_uses": [
+          {
+            "course_id": "i3-l11-u2-day-2",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u2-day-5",
+            "unit_id": "i3-l11-u2",
+            "activity_id": "i3-l11-u2-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": []
+    },
+    {
+      "word": "draw",
+      "original": {
+        "word": "draw",
+        "meanings": [
+          "그리다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-05.webp",
+          "x": 0,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-05.webp",
+          "x": 0,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+        "sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+        "cell": [
+          0,
+          600,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/draw.png",
+        "preview_sha256": "f3a32042a45b9f63f52d943d0bea939be146406ce7c41a0bc050af55f9787b25",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u3-day-1",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-1",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-2",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-2",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-3",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-4",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-4",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-5",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-5",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-5",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-5-activity-5",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u3-day-5",
+            "unit_id": "i3-l12-u3",
+            "activity_id": "i3-l12-u3-day-5-activity-7",
+            "kind": "sentence-blank",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-1",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-2",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-2-activity-1",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-2",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-3",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-4",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-4-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-4",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-4-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-4",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-5",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-5",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-5",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-5",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u3-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/draw.webp",
+          "sha256": "7f0f08a231b63d2ac92a9693e54697a605c499cf41f58fa813682e1b2f22d25f",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "drink",
+      "original": {
+        "word": "drink",
+        "meanings": [
+          "마시다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-04.webp",
+          "x": 2,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-04.webp",
+          "x": 2,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-04.webp",
+        "sha256": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
+        "cell": [
+          400,
+          400,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/drink.png",
+        "preview_sha256": "ce79c943606c53b2e8e9d4948c60b6754ec05a9796d77ad2b42ce9a9bb541ed5",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u1-day-1",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-1",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-1-activity-5",
+            "kind": "chant",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-1",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-2",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-2",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-3",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-4",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-4",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-5",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-5",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[1].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-1",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-1-activity-1",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-1",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-1-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-1",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-2",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-2-activity-1",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-2",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-3",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-4",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-4-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-4",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-5",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u6-day-5",
+            "unit_id": "i3-l12-u6",
+            "activity_id": "i3-l12-u6-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[1].example",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/drink.webp",
+          "sha256": "876f6dd488091f3ceb9a57376271c8fbd65f189d2987e7d2c1819f23f7153d0b",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "face",
+      "original": {
+        "word": "face",
+        "meanings": [
+          "얼굴"
+        ],
+        "picture": {
+          "src": "/kids/media/letter-island/words-06.webp",
+          "x": 3,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/letter-island/words-06.webp",
+          "x": 3,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/letter-island/words-06.webp",
+        "sha256": "eae1046a8551cebe6d161c22e4f29c911052135b94d95dfc3f3ad3e98b15fa90",
+        "cell": [
+          600,
+          400,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/face.png",
+        "preview_sha256": "1c4359ba538b9254552e9bd81cfbfc6a1003f0d386a21b0746e0b4f2369f9ad0",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u2-day-5",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": []
+    },
+    {
+      "word": "friend",
+      "original": {
+        "word": "friend",
+        "meanings": [
+          "친구"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-07.webp",
+          "x": 3,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-07.webp",
+          "x": 3,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-07.webp",
+        "sha256": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
+        "cell": [
+          600,
+          400,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/friend.png",
+        "preview_sha256": "0179d18bda3fb1bd43d8b56b3a701dd602d4f9865c0f69582fb9e0d30b5592be",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u5-day-1",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-2",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-2",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-2",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-2-activity-4",
+            "kind": "missing-letter",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-2",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-3",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-4",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-4",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u5-day-5",
+            "unit_id": "i3-l12-u5",
+            "activity_id": "i3-l12-u5-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[1]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/friend.webp",
+          "sha256": "418a2cf312842d67572f77a19cfabf8d96488175ec7eeed54d707c0af8a4e00a",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "game",
+      "original": {
+        "word": "game",
+        "meanings": [
+          "놀이"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-10.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-10.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-10.webp",
+        "sha256": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
+        "cell": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/game.png",
+        "preview_sha256": "68c28a1ba98b7fe6cc6888fd9b0f9012a1699454d1a3d275ed3558400c64d59d",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u5-day-1",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-2",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-3",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-3-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-3",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-4",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-5",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-5",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-5-activity-2",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-5",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/game.webp",
+          "sha256": "9d06597e89749878b156642b600368442a3690e4a71cdccac0bf0ccd255477f1",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "hike",
+      "original": {
+        "word": "hike",
+        "meanings": [
+          "산을 걷다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-09.webp",
+          "x": 2,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-09.webp",
+          "x": 2,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+        "sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+        "cell": [
+          400,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/hike.png",
+        "preview_sha256": "3763e4b20ee238faf7e8282a3ca0749b0c055b25fa96ccd255ac0d83216a19ca",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u2-day-1",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-1-activity-5",
+            "kind": "chant",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-1",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-2",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-2",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-2",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-3",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-4",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-2",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u3-day-2",
+            "unit_id": "i3-l13-u3",
+            "activity_id": "i3-l13-u3-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u3-day-2",
+            "unit_id": "i3-l13-u3",
+            "activity_id": "i3-l13-u3-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u3-day-4",
+            "unit_id": "i3-l13-u3",
+            "activity_id": "i3-l13-u3-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u3-day-5",
+            "unit_id": "i3-l13-u3",
+            "activity_id": "i3-l13-u3-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-2",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-3",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-3-activity-1",
+            "kind": "word-change",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-3",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.sequence[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-3",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[3]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-4",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-5",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-5-activity-2",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-5",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-4",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u2-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u3-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u4-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/hike.webp",
+          "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "kick",
+      "original": {
+        "word": "kick",
+        "meanings": [
+          "차다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+        "sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+        "cell": [
+          600,
+          600,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/kick.png",
+        "preview_sha256": "adf5ae46314036b3d65d71332a844bb494d492b39350206416be33971529e482",
+        "visual_uses": [
+          {
+            "course_id": "i3-l11-u5-day-1",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-1",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-1-activity-2",
+            "kind": "listen",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-1",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-2",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-2",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-2",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-3",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-3-activity-3",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-3",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-4",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-4-activity-2",
+            "kind": "spell-pick",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-4",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-5",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-5",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-5",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-1",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-1-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-1",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-2",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-2-activity-5",
+            "kind": "chant",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-2",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-3",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-3-activity-2",
+            "kind": "missing-letter",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-3",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-4",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-4",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-5",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-5",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-5-activity-4",
+            "kind": "spell-pick",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-4",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-4",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[3]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/kick.webp",
+          "sha256": "cb6358ae5d4a8dcb2e3b0c514d38b44e378e9efb590c16b063d5041d981b2b32",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "make",
+      "original": {
+        "word": "make",
+        "meanings": [
+          "만들다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 0,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 0,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+        "sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+        "cell": [
+          0,
+          200,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/make.png",
+        "preview_sha256": "5c06ae442fad19406c1b4714611b64ec0fb6bae67708904c1941531a9aa9a182",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-2",
+            "kind": "listen",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-5",
+            "kind": "chant",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-2",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-3",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-4",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[2].choices[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/make.webp",
+          "sha256": "4cd5f70987706680b86601e4010cf394723becfbebddcee672b5be52cb113b18",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "paint",
+      "original": {
+        "word": "paint",
+        "meanings": [
+          "칠하다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-11.webp",
+          "x": 2,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-11.webp",
+          "x": 2,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-11.webp",
+        "sha256": "4d323fe05d47ed4f7d34b018a83801d701c26731f98f00911f143c8b2060c113",
+        "cell": [
+          400,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/paint.png",
+        "preview_sha256": "20125260cf00e16a4bee3c74e4195880f0f45ea8fa206a5c4c37671a954cc4ba",
+        "visual_uses": [
+          {
+            "course_id": "i3-l14-u1-day-1",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-1-activity-2",
+            "kind": "listen",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-1",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-2",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-2",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-2-activity-4",
+            "kind": "missing-letter",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-2",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-2-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-2",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-3",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.sequence[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-3",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-3",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-4",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-5",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-5",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-5-activity-2",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u1-day-5",
+            "unit_id": "i3-l14-u1",
+            "activity_id": "i3-l14-u1-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l14-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l14-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l14-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[1]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/paint.webp",
+          "sha256": "72cc509b7de1d395dcd38aba12d24079b815b7158e9fb50473074200f7d2d7ae",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "pick",
+      "original": {
+        "word": "pick",
+        "meanings": [
+          "고르다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-04.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-04.webp",
+          "x": 0,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-04.webp",
+        "sha256": "146d695d2b8dae0fa5fbfc53e556dc51dfe1bc49693403a8d62b78b680f42373",
+        "cell": [
+          0,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/pick.png",
+        "preview_sha256": "73185cbe15af3b20ddd5b458d0783afead09af51271152d67709fb08f5ea6939",
+        "visual_uses": [
+          {
+            "course_id": "i3-l11-u5-day-1",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-1",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-2",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-2",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-2",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-3",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-4",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-4",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-4-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-4",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-5",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-5",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[3]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u5-day-5",
+            "unit_id": "i3-l11-u5",
+            "activity_id": "i3-l11-u5-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-2",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-4",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-4",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u1-day-5",
+            "unit_id": "i3-l12-u1",
+            "activity_id": "i3-l12-u1-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/pick.webp",
+          "sha256": "21c824dcd81f0e5ff64b1660acfadb7ae61899e3996e71fa3bcfb97e433f8b9a",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "play",
+      "original": {
+        "word": "play",
+        "meanings": [
+          "놀다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-05.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-05.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-05.webp",
+        "sha256": "e85b9e230af95d466c4af57c638a85043c7284910d153a443dc48d083845928d",
+        "cell": [
+          600,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/play.png",
+        "preview_sha256": "0d0848bc326c8780a35bec37f26bb4abc0594b1347e129bc047df1d1cdb160d7",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u2-day-1",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-2",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-2",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-3",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-4",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-5",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-5",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u2-day-5",
+            "unit_id": "i3-l12-u2",
+            "activity_id": "i3-l12-u2-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-2",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-2",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-3",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.sequence[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-3",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-5",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[1].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-5",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u2-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u4-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/play.webp",
+          "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "score",
+      "original": {
+        "word": "score",
+        "meanings": [
+          "점수"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-07.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-07.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-07.webp",
+        "sha256": "dbe617884e41bc3a035cc3742f22f593f784780661dbb83a84ecb4d99a632651",
+        "cell": [
+          600,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/score.png",
+        "preview_sha256": "dd7dd784afe39e33139832a12b4b0aff0ce850a5d5a2c4f2561cc71da2f7b73f",
+        "visual_uses": [
+          {
+            "course_id": "i3-l12-u4-day-1",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-2",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-3",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.sequence[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-3",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-3",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-3-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-3",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-4",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l12-u4-day-5",
+            "unit_id": "i3-l12-u4",
+            "activity_id": "i3-l12-u4-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-2",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-2",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[1].example",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l12-u4-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/score.webp",
+          "sha256": "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "sing",
+      "original": {
+        "word": "sing",
+        "meanings": [
+          "노래하다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 3,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-03.webp",
+        "sha256": "80fe0ae0a5d694579e5cf91eaa077623b2d450a3a94d3464c024e2642909005a",
+        "cell": [
+          600,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/sing.png",
+        "preview_sha256": "644baf284ff909523463e2e40ecbbecfed6a4b0ee87966d9860f83d12319be64",
+        "visual_uses": [
+          {
+            "course_id": "i3-l11-u4-day-1",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-1",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-2",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-2-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[3]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-2",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-1",
+            "kind": "word-change",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-2",
+            "kind": "letter-tiles",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-3",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-4",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u4-day-5",
+            "unit_id": "i3-l11-u4",
+            "activity_id": "i3-l11-u4-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-1",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-1-activity-1",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-1",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-1-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[3]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-1",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-2",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-3",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-4",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-4-activity-2",
+            "kind": "word-change",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-4",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-5",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l11-u6-day-5",
+            "unit_id": "i3-l11-u6",
+            "activity_id": "i3-l11-u6-day-5-activity-2",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u4-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l11-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[0]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/sing.webp",
+          "sha256": "636201a6c949ee6ea6967aee08c9153454c5e4ff0e471850b18f59d96b5ea8de",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "skate",
+      "original": {
+        "word": "skate",
+        "meanings": [
+          "스케이트를 타다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-10.webp",
+          "x": 1,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-10.webp",
+          "x": 1,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-10.webp",
+        "sha256": "015c8e220951588529328bb58539b23b6ddf8c54dc5b4ac3863b68d18f10577d",
+        "cell": [
+          200,
+          400,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/skate.png",
+        "preview_sha256": "11749267ea16177607d06a4528d51d40b21cda11e20fc3478a65031f59ec3869",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u5-day-1",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-2",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-2",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-2-activity-4",
+            "kind": "missing-letter",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-2",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-3",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-4",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-4",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-5",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u5-day-5",
+            "unit_id": "i3-l13-u5",
+            "activity_id": "i3-l13-u5-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u3-day-2",
+            "unit_id": "i3-l14-u3",
+            "activity_id": "i3-l14-u3-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u3-day-3",
+            "unit_id": "i3-l14-u3",
+            "activity_id": "i3-l14-u3-day-3-activity-4",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u3-day-4",
+            "unit_id": "i3-l14-u3",
+            "activity_id": "i3-l14-u3-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u3-day-5",
+            "unit_id": "i3-l14-u3",
+            "activity_id": "i3-l14-u3-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u5-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l14-u3-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[1].choices[1]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/skate.webp",
+          "sha256": "b7d5b7e23c304305e65b125d44467d38471ceba1fbfdff941bbd62566a9a661c",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "sleep",
+      "original": {
+        "word": "sleep",
+        "meanings": [
+          "잠자다"
+        ],
+        "picture": {
+          "src": "/kids/media/expansion/words-2.webp",
+          "x": 3,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/expansion/words-2.svg",
+          "x": 3,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/expansion/words-2.svg",
+        "sha256": "03a66bd73601d977eadbf8cd134d741eaf61c51d55548cf7a870467143924d38",
+        "cell": [
+          600,
+          600,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/sleep.png",
+        "preview_sha256": "35b8b0615283ebed749873556145090e6ba6cc25e78023f47c3bc113ee24f130",
+        "visual_uses": [
+          {
+            "course_id": "i3-l14-u4-day-2",
+            "unit_id": "i3-l14-u4",
+            "activity_id": "i3-l14-u4-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l14-u4-day-5",
+            "unit_id": "i3-l14-u4",
+            "activity_id": "i3-l14-u4-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "art-src/game/W/words/sleep.png",
+          "sha256": "37ab43d268fc35b6d263dcde30c08dc75656437e0cff13784ca7861c108fd72c",
+          "width": 608,
+          "height": 608,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "take",
+      "original": {
+        "word": "take",
+        "meanings": [
+          "가져가다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 1,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 1,
+          "y": 0,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+        "sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+        "cell": [
+          200,
+          0,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/take.png",
+        "preview_sha256": "871aac627788439d5300046c9b49b0d13193d0755b33cea1c52bb9b2915ca5fd",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-2",
+            "kind": "listen",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-1",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-2",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-3",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-4",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-4-activity-1",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-4",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-4-activity-2",
+            "kind": "spell-pick",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-4",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-5",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[3]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u1-day-5",
+            "unit_id": "i3-l13-u1",
+            "activity_id": "i3-l13-u1-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-3",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-4",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-4",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u1-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[1]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/take.webp",
+          "sha256": "72ab2b1663eacb711da570c95cdfb9cce7bdcd7d71ce58b9c595f26da2fe3849",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "use",
+      "original": {
+        "word": "use",
+        "meanings": [
+          "쓰다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-09.webp",
+          "x": 1,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-09.webp",
+          "x": 1,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-09.webp",
+        "sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea",
+        "cell": [
+          200,
+          600,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/use.png",
+        "preview_sha256": "8c38410d0a43cef629076b185f0d452e3e3313c0b3e1538a50efe62569d6c2ad",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u4-day-1",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-1",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-1-activity-5",
+            "kind": "chant",
+            "role": "learning",
+            "field": "$.words[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-1",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-2",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-2-activity-2",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-2",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-3",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-3-activity-2",
+            "kind": "letter-tiles",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-3",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-3-activity-3",
+            "kind": "read-pick",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-3",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-4",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-4-activity-2",
+            "kind": "spell-pick",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-4",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-5",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-5",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-5",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-5-activity-4",
+            "kind": "rhyme-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u4-day-5",
+            "unit_id": "i3-l13-u4",
+            "activity_id": "i3-l13-u4-day-5-activity-5",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-3",
+            "kind": "odd-one-out",
+            "role": "learning",
+            "field": "$.choices[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-4",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u4-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[0]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u4-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[2]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[0].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/use.webp",
+          "sha256": "91ab6fb691aca53f408630bd1e0e3fde8cc3a03a2654510d10385538a316f19e",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    },
+    {
+      "word": "write",
+      "original": {
+        "word": "write",
+        "meanings": [
+          "쓰다"
+        ],
+        "picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 0,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "rendered_picture": {
+          "src": "/kids/media/phonics-island/words-08.webp",
+          "x": 0,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+        "sha256": "b41d7bf0bdf4f4425a462e492ad8dea8fe97010c3cd1849f9d21a9e555c5e04a",
+        "cell": [
+          0,
+          600,
+          200,
+          200
+        ],
+        "preview": "output/phonics-finish/r36/existing-final/write.png",
+        "preview_sha256": "e946c0276ac47643fa78519d1fa4ea08fd40a7fe3b23eaaaeabbb2ee585ae072",
+        "visual_uses": [
+          {
+            "course_id": "i3-l13-u2-day-1",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-1-activity-1",
+            "kind": "picture-card",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-1",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-2",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[5].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-3",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-3-activity-5",
+            "kind": "repeat",
+            "role": "learning",
+            "field": "$.target",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-3",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-4",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-4",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u2-day-5",
+            "unit_id": "i3-l13-u2",
+            "activity_id": "i3-l13-u2-day-5-activity-5",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-1",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-1-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[1].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-1",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[1].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-3",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-2",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-2-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[0].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-3",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.sequence[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-3",
+            "kind": "word-bingo",
+            "role": "learning",
+            "field": "$.choices[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-3",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-3-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[4].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-4",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-4-activity-4",
+            "kind": "listen-order",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-4",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-4-activity-6",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[3].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-1",
+            "kind": "book",
+            "role": "learning",
+            "field": "$.pages[2].words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-2",
+            "kind": "read-match",
+            "role": "learning",
+            "field": "$.words[0]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-3",
+            "kind": "word-sort",
+            "role": "learning",
+            "field": "$.groups[0].example",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.sequence[2]",
+            "visual": true
+          },
+          {
+            "course_id": "i3-l13-u6-day-5",
+            "unit_id": "i3-l13-u6",
+            "activity_id": "i3-l13-u6-day-5-activity-6",
+            "kind": "picture-match",
+            "role": "learning",
+            "field": "$.choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u2-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[3].choices[1]",
+            "visual": true
+          },
+          {
+            "quiz_id": "i3-l13-u6-quiz",
+            "kind": "unit-quiz",
+            "role": "assessment",
+            "field": "$.questions[4].choices[2]",
+            "visual": true
+          }
+        ]
+      },
+      "candidates": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/write.webp",
+          "sha256": "099a3e440bb06d1066340ecd0a91a067d95603449dad769dd4a3d1d3424ab45e",
+          "width": 400,
+          "height": 400,
+          "hasAlpha": true
+        }
+      ]
+    }
+  ]
+}

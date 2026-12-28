@@ -3,6 +3,7 @@
 import { useCallback, useMemo } from 'react'
 import type { RereadBook, TodayBookMode } from '@/lib/play-content/book-reads'
 import { flatArt } from '@/lib/play-content/flat-art'
+import { reviewedBookImage, reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import type { BookReadMode } from '@/lib/play-content/guide-moments'
 import { KidsFigure } from '../KidsFigure'
 import { GuideBookReader } from './GuideBookReader'
@@ -14,9 +15,9 @@ import type { ShelfMode } from './reader-modes'
 
 // 질문과 보호자 자료는 재생기·음성 보관함에 넘기지 않는다.
 export function todayReaderBook(book: RereadBook): GuideBook {
-  const pages = book.pages.map(({ image, imageAlt, text, audio, voice }) => ({ image: flatArt(image), imageAlt, text, audio, voice }))
+  const pages = book.pages.map(({ image, imageAlt, text, audio, voice }, index) => ({ image: flatArt(reviewedStoryImage(image, index, text)), imageAlt, text, audio, voice }))
   return {
-    id: book.id, title: book.title, cover: flatArt(book.cover), level: book.level, revision: book.revision ?? 1, pages,
+    id: book.id, title: book.title, cover: flatArt(reviewedBookImage(book.pages, book.cover)), level: book.level, revision: book.revision ?? 1, pages,
     narrationMissing: pages.some(page => !page.audio && !page.voice?.length),
     twoVoice: pages.some(page => !!page.voice?.length),
     clearMissing: pages.some(page => page.voice?.some(s => !s.clear)),

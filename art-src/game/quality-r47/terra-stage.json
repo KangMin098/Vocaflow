@@ -1,0 +1,117 @@
+{
+  "input_sha256": "36d2925c02fcb2af8c155eb936aae6dda32eed6a1dfa123ad06bd98b7f98a169",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "material_verdict": "PASS",
+  "layout_verdict": "HOLD",
+  "screen_verdict": "HOLD",
+  "blank_choices_verdict": "PASS",
+  "checks": {
+    "material": "검토한 공용 화면에 종이 작업면·나무 테두리·상단 진행띠가 보인다.",
+    "layout": "네 선택지를 가로로 놓는 odd-one-out과 picture-match에서 양쪽 카드가 종이 작업면 테두리를 넘어 겹친다. 화면 밖으로 잘린 것은 아니다.",
+    "response": "word-change의 재시도와 완료 상태가 구별된다. 다른 모든 활동의 반응 상태를 통과시킨 것은 아니다.",
+    "blank_choices": "이 76개 캡처 모음에서 빈 선택지는 발견하지 못했다. 다른 수업 전체에 대한 판정은 아니다."
+  },
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg0.jpg",
+        "sha256": "4dc3f7d911f49816906c1a3fa507bca4fca80f1234067a7ab91fb948657853bf"
+      },
+      "image_count": 16,
+      "verdict": "HOLD",
+      "reason": "1024 활동 화면: 재질은 보이나 네 선택지 활동의 바깥 카드가 종이 작업면 경계를 덮고 넘어간다. 기존 평면 그림도 혼재한다."
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg16.jpg",
+        "sha256": "152f850bf42b97248fffba5e59eeabe2f6be56f4b5eb80f4c87bf0ab526bc6d5"
+      },
+      "image_count": 16,
+      "verdict": "HOLD",
+      "reason": "재시도·완료 반응은 식별된다. 1180 네 선택지 화면의 바깥 카드가 종이면을 넘어가며 기존 평면 그림이 혼재한다."
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg32.jpg",
+        "sha256": "404bdf38eb53c0779bfd7e661026353a47d6735829148aed5ad4882e50ebb385"
+      },
+      "image_count": 16,
+      "verdict": "HOLD",
+      "reason": "1180 활동 및 1024 퀴즈: 그림 맞추기 네 카드가 종이면 경계를 덮고, 새 입체 무대와 기존 평면 그림의 재료 깊이가 다르다."
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg48.jpg",
+        "sha256": "70e21672a3de49d9beae4bc644b928c639f5c4dbe622c9f08ea6829637c1e4c5"
+      },
+      "image_count": 16,
+      "verdict": "HOLD",
+      "reason": "두 크기 퀴즈: 무대와 선택지는 보이나 다수 기존 평면 그림과 무대의 재료·깊이가 달라 전체 R41 완성도는 보류한다."
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/stg64.jpg",
+        "sha256": "bb691958dc242268d1cb7909f06c08ae6da6c62734609d5be3d23446935a135e"
+      },
+      "image_count": 12,
+      "verdict": "HOLD",
+      "reason": "두 크기 퀴즈: 기존 평면 그림과 입체 무대의 재료·깊이 차이로 전체 R41 완성도를 보류한다."
+    }
+  ],
+  "issues": [
+    "1024 및 1180 odd-one-out·picture-match의 바깥 선택지 카드가 종이 작업면의 좌우 테두리를 덮는다.",
+    "일부 학습 그림은 평면 아이콘으로 남아 종이·나무 무대와의 R41 전체 재료·깊이 완성도에 미달한다."
+  ],
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/stg0.jpg",
+      "sha256": "4dc3f7d911f49816906c1a3fa507bca4fca80f1234067a7ab91fb948657853bf"
+    },
+    {
+      "path": "output/course-r43/r2/stg16.jpg",
+      "sha256": "152f850bf42b97248fffba5e59eeabe2f6be56f4b5eb80f4c87bf0ab526bc6d5"
+    },
+    {
+      "path": "output/course-r43/r2/stg32.jpg",
+      "sha256": "404bdf38eb53c0779bfd7e661026353a47d6735829148aed5ad4882e50ebb385"
+    },
+    {
+      "path": "output/course-r43/r2/stg48.jpg",
+      "sha256": "70e21672a3de49d9beae4bc644b928c639f5c4dbe622c9f08ea6829637c1e4c5"
+    },
+    {
+      "path": "output/course-r43/r2/stg64.jpg",
+      "sha256": "bb691958dc242268d1cb7909f06c08ae6da6c62734609d5be3d23446935a135e"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-odd-one-out-1.jpg",
+      "sha256": "99b38559330f6eb161833817478321c1c1da1e56893736997cfd1b98b50253d5"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-odd-one-out-1.jpg",
+      "sha256": "db2cbcb8b445150a56d17baecc5095ea93eb81e4da0f944a0d7688e04405e9d4"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-picture-match-1.jpg",
+      "sha256": "b7efe7a7674bc269586ae8bbb1460eb997f331c3108029aae68d46fa32e6368f"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1180-picture-match-1.jpg",
+      "sha256": "7fb7357245b452db51f2647394dbec459b3a66b233e95f10f60a1c18a00205c7"
+    },
+    {
+      "path": "output/course-r43/r2/stage/1024-word-change-retry.jpg",
+      "sha256": "57f37a16c09b60226cf33edb150f4f3a9c2c7c30da6a25d70848cb3410c5b1ff"
+    },
+    {
+      "path": "output/course-r43/quiz/i3-l11-u4/1024x768-reduced-quiz-1.jpg",
+      "sha256": "2b286f130c86a4ff8a1accee5101af34e329fc72326261e33ff99ab18bdabb56"
+    }
+  ],
+  "hash_verification": "기준 이미지, 모음 5장 및 개별 캡처 76장의 82개 참조 SHA 일치. 직접 연 것은 5개 모음과 6개 확대 화면이다.",
+  "limitations": [
+    "정적 캡처에 대한 판정이다. 실제 터치·채점·마이크·음성·실기기는 검증하지 않았다.",
+    "캡처되지 않은 선택지와 활동의 빈칸 및 응답 상태는 미검증."
+  ]
+}

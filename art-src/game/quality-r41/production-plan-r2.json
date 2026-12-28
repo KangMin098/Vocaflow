@@ -1,0 +1,179 @@
+{
+  "scope": "One bounded repair after both new-floor HOLD reviews. Reuse accepted stage; repair shared tile alpha; improve existing ribbon and real-controller material/feedback integration.",
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "previous_input": {
+    "path": "art-src/game/quality-r41/preview.input.json",
+    "sha256": "5f3224a0e8d42d910378e47cd83493a0fe43a4ba08a0862553d6877831eb13b9"
+  },
+  "previous_reviews": [
+    {
+      "path": "art-src/game/quality-r41/judge/sol-preview.json",
+      "sha256": "b114681146ff4fc8a026428e49b6e5fc0a7a2cd224db2765cac2d3e2b71020c0"
+    },
+    {
+      "path": "art-src/game/quality-r41/judge/terra-preview.json",
+      "sha256": "5c29e2d4d449fe16131e8ee1ad0c689b24fe82014aa2054f71d474aa55e719ac"
+    }
+  ],
+  "preserved_stage": {
+    "id": "stage-desk-island3-quality-r41",
+    "method": "EXISTING_STAGE_EDIT",
+    "source": {
+      "path": "apps/web/public/kids/papercut/stage-desk-island3.webp",
+      "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670"
+    },
+    "purpose": "Raise material/light/depth/framing finish while preserving island3 identity and unobstructed learning/controls",
+    "status": "NEW_FLOOR_PENDING",
+    "prompt": "Use case: high-fidelity game environment edit. The FIRST attached image is the existing project illustration to improve, retaining its sunny green-island identity, distant hills and right-side waterfall, view angle, desk footprint and usable learning layout. The SECOND attached image is a user-provided MINIMUM FINISH BENCHMARK ONLY: study its deliberate material craft, coherent warm light, contact shadows, layered depth, balanced saturation and exceptionally finished visual surfaces. Do not copy any of its characters, headphone design, machines, flower horn, gear buttons, map icon, pond house, exact flowers or composition. Produce a substantially more polished sibling of our EXISTING island desk stage, not an unrelated scene. Landscape3:2 high resolution, aim1536x1024 or larger. Art direction: beautifully hand-built layered-paper woodland workshop, richly crafted paper fibers and curled edges, convincing thickness and precise overlaps, no plastic/clay toy rendering or flat generic clip art. Keep the existing broad central teaching surface clear for REAL interactive UI, with a quiet warm ivory layered-paper work area spanning approximately x18..82 percent,y20..86 percent. Shape it as an organically curved, elegantly made tabletop inset with a raised honey-warm paper/bark edge, softly shaded contact and light falloff, not a floating featureless beige rectangle. Central prompt at x50,y28, answer slots at y51 and dynamic letter pieces at y73 must remain unobstructed and legible. Around this reserved teaching area, create rich asymmetric botanical framing: varied layered leaves curling in from upper corners, a carefully crafted small flower planter on left, the existing blue paper crayon holder on right, a few folded-petal blossoms and cut-paper sprouts at front corners. Keep all props outside the central active footprint; no decorative object crosses the learning surface. Preserve the backdrop horizon in the upper15percent, with atmospheric green hills and the recognizable waterfall, more nuanced foliage and sunlit air. One consistent warm upper-left key light, restrained paper texture, distinct foreground/middle/distance, subtle bounced light and physical contact shadows; finely finished edges, intentional gradients from lighting, no grain overlay or glow haze. This is an actual learning-game stage plate, not a poster or UI mockup. No characters, people, human faces, lettering, words, digits, symbols, logos, watermark, buttons, fixed slots, drawn letter tiles or baked learning content. All interactive content is placed by the app later. Entire image opaque, no checkerboard. Preserve existing scene and usable geometry while raising finish to the second reference level.",
+    "references": [
+      {
+        "path": "apps/web/public/kids/papercut/stage-desk-island3.webp",
+        "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670"
+      },
+      {
+        "path": "art-src/game/quality-r41/reference-quality-floor.png",
+        "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+      }
+    ],
+    "production_tool": "image_gen",
+    "production_model_variant": null,
+    "calls": 1,
+    "candidates": [
+      {
+        "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.png",
+        "sha256": "a3ee832187099b07a791e5da15ef819b5f282bcc7645385de34dece502b75b32",
+        "size": [
+          1536,
+          1024
+        ]
+      },
+      {
+        "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.webp",
+        "sha256": "9dd08426c7df2a16b5aa751a9f5762951ff9bd92aeb6a28fe9a1a03c7f898d8e",
+        "size": [
+          1536,
+          1024
+        ]
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "letter-tile-material-r41-r2",
+      "kind": "tile",
+      "source": {
+        "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.png",
+        "sha256": "7923c9de0554bba92d127aac1dff6e21ef2816adfbabd2cff438a7f6327074b1",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "references": [
+        {
+          "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.png",
+          "sha256": "7923c9de0554bba92d127aac1dff6e21ef2816adfbabd2cff438a7f6327074b1",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/quality-r41/reference-quality-floor.png",
+          "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+        }
+      ],
+      "prompt": "Use case: exact alpha-edge cleanup. FIRST attachment is the existing reusable medallion edit target, SECOND is finish benchmark only. Preserve the medallion shape, dark teal paper rim, gold folded inner edge, warm ivory blank center, all lighting, texture, proportions and physical depth EXACTLY. Remove ONLY unintended detached pale-white/green/gray semi-transparent fringe just outside its upper-left outer edge. This is the independently identified halo around normalized source x0.23,y0.225, including the pixels corresponding to runtime512 x132..135,y131. Entire outside must be genuinely transparent with a clean antialiased contour, no milky color cloud, green specks, new shadow or glow. Do not erase the intentional upper-left material highlight INSIDE the silhouette or redraw the asset. One finished transparent square original at least1024px, entire medallion and its intentional thickness visible with margin. No letters, digits, symbols, icons, faces, characters, logos, watermark or extra objects. Same original asset with bounded edge correction, no competing version.",
+      "status": "NEW_FLOOR_PENDING",
+      "calls": 1,
+      "candidates": [
+        {
+          "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41-r2.png",
+          "sha256": "d095745ac1f842759153c019b96873461707d5644e011ad1f831b848227ac2d2",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41-r2.webp",
+          "sha256": "048e5c95bbb54503eb06c8b5d46e92fe792dc2abfd24cd89437c4b96fffdf053",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "production_tool": "image_gen",
+      "production_model_variant": null
+    },
+    {
+      "id": "progress-rail-material-r41",
+      "kind": "rail",
+      "source": {
+        "path": "apps/web/public/kids/papercut/prop-ribbon.webp",
+        "sha256": "47abd23ebc7688c0f27f9377ccde61e1ea494ee644d5b76fbdbf75e047269e2e"
+      },
+      "references": [
+        {
+          "path": "apps/web/public/kids/papercut/prop-ribbon.webp",
+          "sha256": "47abd23ebc7688c0f27f9377ccde61e1ea494ee644d5b76fbdbf75e047269e2e"
+        },
+        {
+          "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.png",
+          "sha256": "a3ee832187099b07a791e5da15ef819b5f282bcc7645385de34dece502b75b32",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.png",
+          "sha256": "7923c9de0554bba92d127aac1dff6e21ef2816adfbabd2cff438a7f6327074b1",
+          "size": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "prompt": "Use case: existing UI-material artwork edit. FIRST attachment is the existing blank horizontal paper ribbon shape to reuse, SECOND is the accepted paper woodland desk finish to match, THIRD is our blank medallion palette and edge-thickness reference. Upgrade the existing ribbon into ONE elegant reusable horizontal progress rail. Preserve a broadly horizontal soft organic cut-paper outline with slightly irregular ends, about6:1 visible width-to-height, no bow or tails. Material: deep teal layered paper with a restrained honey-gold rolled inner lip and a quietly lit teal face, consistent upper-left warm light and fine paper grain. Precise thickness, beautiful corner construction, coherent small lower-right contact shadow tightly attached to the form. Center MUST remain blank and calm for real app progress footprints, not a repeated pattern of fixed slots. No icons, footprints, dots, letters, digits, labels, characters, faces, logos, text, watermark, gear teeth or unrelated decoration. Truly transparent background, full rail in view with margin; no detached haze or white/green fringe. High resolution, at least1024px canvas short side, horizontal rail at least1200px across if possible. Match the existing stage and medallion as one deliberately manufactured material family; do not copy any other app or character. Deliver one blank rail only.",
+      "status": "NEW_FLOOR_PENDING",
+      "calls": 1,
+      "candidates": [
+        {
+          "path": "art-src/game/quality-r41/candidates/progress-rail-material-r41.png",
+          "sha256": "79a648941b1ffe237f0dea2f0eac52fd63dc597e878aa95374da464071e55291",
+          "size": [
+            2172,
+            724
+          ]
+        },
+        {
+          "path": "art-src/game/quality-r41/candidates/progress-rail-material-r41.webp",
+          "sha256": "76054232df10663f0036396e2f4c3eb43811d5c5deab45f5190b83ab5045aa3c",
+          "size": [
+            1568,
+            549
+          ]
+        }
+      ],
+      "source_crop": {
+        "left": 51,
+        "top": 0,
+        "width": 2081,
+        "height": 700,
+        "threshold": "all alpha >0 preserved"
+      },
+      "resolution_note": "Wide component original; actual dimensions retained. Only fully transparent margins extracted, no upscaling or claim of1024px short side.",
+      "production_tool": "image_gen",
+      "production_model_variant": null
+    }
+  ]
+}

@@ -11,7 +11,7 @@
 //   같은 지문 문항의 블라인드가 무효가 되기 때문이다(csat_review_run_check · assertExposureSafe).
 // 평가원: 독립 검수 드레인이 없다(review-drain 은 학평만). 대상 문항 · 분석 id 목록만 낸다.
 //
-// 실행(저장소 루트): node scripts/csat/work-f/a2-review-input.mjs --now <ISO> [--size 8] [--out D:/workspace/work-f-data/research/a2/review-input]
+// 실행(저장소 루트): node scripts/csat/work-f/a2-review-input.mjs --now <ISO> [--size 8] [--out D:/workspace/projects/_workspace-materials/work-f-data/research/a2/review-input]
 //   --source <값>  다른 묶음(예: a4-fill-20261117)의 in_review 행 **전부**를 대상으로 한다(그때는 major 거르기 없음)
 
 import fs from 'node:fs'
@@ -26,8 +26,8 @@ const arg = (n, d = null) => {
 const NOW = arg('now')
 if (!NOW || Number.isNaN(Date.parse(NOW))) throw new Error('--now <ISO 시각> 이 필요하다')
 const SIZE = Number(arg('size', '8'))
-const OUT = path.resolve(arg('out', 'D:/workspace/work-f-data/research/a2/review-input'))
-const REPORT = 'D:/workspace/work-f-data/research/a2/new-version/build-report.json'
+const OUT = path.resolve(arg('out', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2/review-input'))
+const REPORT = 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2/new-version/build-report.json'
 const PERSONAS = ['setter', 'analyst', 'tutor']
 
 for (const line of fs.existsSync('apps/web/.env.local') ? fs.readFileSync('apps/web/.env.local', 'utf8').split(/\r?\n/) : []) {

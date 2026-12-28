@@ -1,0 +1,54 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "R30 섬 3 홈에서 채택된 1안의 가운데 배경만 아래 중앙 기준으로 1.24배 확대한 앱 표시를 독립 검토했다. 1안의 최초 표시 판정과 미채택 2안의 원화 FAIL 기록을 보존한다. 실제 터치 결과는 컨트롤러의 별도 검사 범위다.",
+  "asset": "apps/web/public/kids/papercut/home3-mid.webp",
+  "asset_sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+  "source_webp": "art-src/game/I3/home/_wip/home3-mid.r1.webp",
+  "source_webp_sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+  "css": "apps/web/src/components/kids/papercut/home-island-layers.css",
+  "css_working_sha256": "2a8186cfb1e49471651bd3083de231c8bb9f70f7ed4271aa6032791eb14338b6",
+  "css_lf_sha256": "2a8186cfb1e49471651bd3083de231c8bb9f70f7ed4271aa6032791eb14338b6",
+  "framing": {
+    "scale": 1.24,
+    "transform_origin": "50% 100%"
+  },
+  "captures": [
+    {
+      "path": "output/play-home-island/r30/1180x820-normal-phonics.png",
+      "sha256": "b0d103cdb7fa1134885313269e47f9f1d87fb33bbbf88fcad47430c82b6f5773"
+    },
+    {
+      "path": "output/play-home-island/r30/1194x834-normal-phonics.png",
+      "sha256": "3bcccf231e00c0fbb314e8ceae07d67b27b5d31786bc30eeae877531b5c28820"
+    },
+    {
+      "path": "output/play-home-island/r30/1024x768-reduced-phonics.png",
+      "sha256": "d705069e33a68b08452f606e07c5849abcb433dc64aaacad163ed6585b3c4e64"
+    }
+  ],
+  "checks": {
+    "waterfall_and_foam": {
+      "verdict": "PASS",
+      "findings": "세 해상도 모두 Books와 Me 사이에서 폭포 꼭대기와 두 줄의 푸른 낙차, 흰 물거품이 Play 기구 위로 온전히 드러난다. 1024×768에서도 물거품과 그네 윗부분에 여백이 있다."
+    },
+    "terrain": {
+      "verdict": "PASS",
+      "findings": "왼쪽 개울은 Books 뒤에 일부 가리지만 폭포와 이어진 구간과 핍 오른쪽의 물줄기가 보인다. 앞쪽 녹지와 크림색 길, 뒤 언덕이 화면을 채우며 빈 틈이나 잘린 폭포가 없다."
+    },
+    "learning_objects": {
+      "verdict": "PASS",
+      "findings": "핍, 꽃 두 송이와 나팔새·소라·확성기가 놓인 디딤돌 다섯, 고양이·강아지와 각각의 이름표, 오늘의 책 외곽이 화면 안에 보인다. 중앙 길과 물건을 구분할 수 있다."
+    },
+    "signs": {
+      "verdict": "PASS",
+      "findings": "Books·Play·Me·Map 네 표지의 모든 글자를 읽을 수 있다. 오늘의 책이 Map 표지 왼쪽 아래 모서리에 조금 겹치지만 글자와 종이배는 선명하다."
+    }
+  },
+  "score": 9,
+  "score_max": 10,
+  "score_basis": "폭포와 주요 사용 영역은 세 화면에서 모두 읽힌다. Books가 개울 일부를 가리고 책과 Map의 여백이 좁아 1점을 뺐다.",
+  "verdict": "PASS"
+}

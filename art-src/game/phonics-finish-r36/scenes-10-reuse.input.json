@@ -1,0 +1,629 @@
+{
+  "round": 39,
+  "batch": "10-reuse",
+  "scope": "Newly possible exact reuse for sale, not a new illustration or app/whole-book acceptance",
+  "production_tool": null,
+  "production_model_variant": null,
+  "production_calls": 0,
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "records": [
+    {
+      "word": "sale",
+      "meaning": "팔기",
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "definition": "물건을 상대에게 팔기",
+      "contrast": "할인이라는 다른 뜻 제외; 돈 자체와 구별",
+      "minimum_art": "동물 판매자가 물건을 건네고 동전을 받는 거래",
+      "method": "EXACT_APPROVED_REUSE",
+      "production_calls": 0,
+      "prompt": null,
+      "reuse_reason": "The now-approved buy artwork shows the owl seller receiving a coin and handing over a bag of goods. No actual group contains both buy and sale. Reuse exact existing files and draw nothing.",
+      "references": [
+        {
+          "path": "art-src/game/phonics-finish-r36/scenes-delivery.json",
+          "sha256": "363249b86cd72a87d456ba38d65120f1964f1c5fdcd5623d665872fb5cfe81df",
+          "role": "prior_accepted_delivery"
+        }
+      ],
+      "candidates": [
+        {
+          "path": "art-src/game/phonics-finish-r36/assets/scenes/buy.png",
+          "sha256": "b26c4f68b4998d81435689ef5930a31c682b8326bdfa65d91da38dcc42d57044",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+          "sha256": "8da84dfe1d4af106688d6fa7531072dca72351785d5e1b6ecc3ec6662160aa46",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "technical_ok": true,
+      "reuse_picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r37/buy.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "reuse_collision_check": {
+        "shared_with": [
+          "buy"
+        ],
+        "simultaneous_duplicate_groups": []
+      },
+      "actual_uses": [
+        {
+          "course_id": "i3-l13-u5-day-1",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-1-activity-5",
+          "kind": "chant",
+          "role": "learning",
+          "field": "$.words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-1",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-2",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-2-activity-3",
+          "kind": "odd-one-out",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-2",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-3",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-3-activity-3",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-3",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-4",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.sequence[0]",
+          "visual": false
+        },
+        {
+          "course_id": "i3-l13-u5-day-4",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-4",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-5",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[0]",
+          "visual": true
+        },
+        {
+          "course_id": "i3-l13-u5-day-5",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-5-activity-3",
+          "kind": "word-sort",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true
+        },
+        {
+          "quiz_id": "i3-l13-u5-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[4].choices[2]",
+          "visual": true
+        }
+      ],
+      "display_groups": [
+        {
+          "id": "i3-l13-u5-day-1-activity-5",
+          "role": "learning",
+          "kind": "chant",
+          "field": "$.words",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "space",
+              "meaning": "우주",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/space.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-1-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[2].words",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-2-activity-3",
+          "role": "learning",
+          "kind": "odd-one-out",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "side",
+              "meaning": "옆",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "base",
+              "meaning": "바탕",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "space",
+              "meaning": "우주",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/space.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-2-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[1].words",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-3-activity-3",
+          "role": "learning",
+          "kind": "read-pick",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "base",
+              "meaning": "바탕",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 0,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-3-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[0].words",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-4-activity-4",
+          "role": "learning",
+          "kind": "listen-order",
+          "field": "$.sequence",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "nice",
+              "meaning": "좋은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-09.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-4-activity-4",
+          "role": "learning",
+          "kind": "listen-order",
+          "field": "$.choices",
+          "words": [
+            {
+              "word": "hike",
+              "meaning": "산을 걷다",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-09.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "nice",
+              "meaning": "좋은",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-09.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-4-activity-6",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[3].words",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-5-activity-1",
+          "role": "learning",
+          "kind": "book",
+          "field": "$.pages[2].words",
+          "words": [
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "date",
+              "meaning": "날짜",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-day-5-activity-3",
+          "role": "learning",
+          "kind": "word-sort",
+          "field": "$.words",
+          "words": [
+            {
+              "word": "game",
+              "meaning": "놀이",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 1,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "arrive",
+              "meaning": "도착하다",
+              "picture": {
+                "src": "/kids/media/phonics-island/pics/arrive.webp",
+                "x": 0,
+                "y": 0,
+                "columns": 1,
+                "rows": 1
+              }
+            },
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "side",
+              "meaning": "옆",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "i3-l13-u5-quiz",
+          "role": "assessment",
+          "kind": "unit-quiz",
+          "field": "$.questions[4].choices",
+          "words": [
+            {
+              "word": "line",
+              "meaning": "줄",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "side",
+              "meaning": "옆",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 3,
+                "y": 0,
+                "columns": 4,
+                "rows": 4
+              }
+            },
+            {
+              "word": "sale",
+              "meaning": "팔기",
+              "picture": {
+                "src": "/kids/media/phonics-island/words-10.webp",
+                "x": 2,
+                "y": 1,
+                "columns": 4,
+                "rows": 4
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

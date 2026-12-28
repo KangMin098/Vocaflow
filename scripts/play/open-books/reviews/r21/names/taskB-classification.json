@@ -1,0 +1,567 @@
+{
+ "made": "2026-12-25 read-only",
+ "total": 76,
+ "count": {
+  "a": 71,
+  "b": 5,
+  "c": 0
+ },
+ "by_class_source": {
+  "a:storyweaver": 1,
+  "a:lets_read": 2,
+  "b:lets_read": 1,
+  "b:book_dash": 1,
+  "a:manual": 66,
+  "a:african_storybook": 2,
+  "b:manual": 3
+ },
+ "rows": [
+  {
+   "cls": "a",
+   "title": "How Many?",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "source": "storyweaver",
+   "note": "Snail + Fish + … 목록 대문자(일반 명사)"
+  },
+  {
+   "cls": "a",
+   "title": "Cube Cat, Cone Cat",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "source": "lets_read",
+   "note": "Meoww = 소리말(늘인 소리 거르기)"
+  },
+  {
+   "cls": "b",
+   "title": "How Do You Sleep?",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "source": "lets_read",
+   "missed": [
+    "Pula"
+   ],
+   "rule": "pula = 사전 낱말(shared_dictionary 'pula') — 마지막 쪽 'How do you sleep, Pula?' 가운데 대문자 1회"
+  },
+  {
+   "cls": "b",
+   "title": "Sleepy Mr Sloth",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "source": "book_dash",
+   "missed": [
+    "Mr Sloth"
+   ],
+   "rule": "mr = 호칭 거르기(TITLES) · sloth = 사전 낱말(judgeNames inDictionary) — 'Mr Sloth' 꼴 7회 가운데 대문자"
+  },
+  {
+   "cls": "a",
+   "title": "Animal Sounds",
+   "bundle_id": "243b112a-065a-4ef6-8c43-e0e07a7c1bd0",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Everyday Review",
+   "bundle_id": "cc555475-c6d7-41dd-afc4-7f5732671f52",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Feelings",
+   "bundle_id": "dee511f5-8579-4069-bce6-abac2bcbb54e",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "My Family",
+   "bundle_id": "67792c71-10c9-451d-a9c8-760dd1052373",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Snack Party",
+   "bundle_id": "4d9690da-5b2f-4abd-b64b-33ffec394874",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Opposite Play",
+   "bundle_id": "3e114aa1-9f2c-4ef1-b700-f5b0d59686df",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "We Play to Learn",
+   "bundle_id": "2153c9f3-bc8b-4705-b71e-4248a3cac92b",
+   "source": "african_storybook",
+   "note": "T-Shirt·See-Saw 하이픈 대문자(일반 명사)"
+  },
+  {
+   "cls": "b",
+   "title": "Pip and the Yellow Bag",
+   "bundle_id": "ea20651d-82a1-40e8-b4fc-f7cc586b9a6b",
+   "source": "manual",
+   "missed": [
+    "Pip"
+   ],
+   "rule": "pip = 사전 낱말 — 'Here is Pip…'(가운데 대문자 1 · 첫머리 2)"
+  },
+  {
+   "cls": "a",
+   "title": "I Run and I Sit",
+   "bundle_id": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "Breakfast",
+   "bundle_id": "68be4ee1-e507-45e6-8c11-17c6d5d8aa7b",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "b",
+   "title": "Pip Snack",
+   "bundle_id": "0a088dab-e3f6-459d-80ed-e1afb5b1008d",
+   "source": "manual",
+   "missed": [
+    "Pip"
+   ],
+   "rule": "제목에만 있음(쪽 글에 Pip 없음) — 규칙은 쪽 글만 봄 · §34 nameInPages 검사도 실패하므로 premeet.names 로 넣을 수 없음"
+  },
+  {
+   "cls": "a",
+   "title": "This Is My Head",
+   "bundle_id": "41a90264-4611-4687-9355-d65511dbab5d",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Sun and the Moon",
+   "bundle_id": "c7ccc19d-3578-40b9-96fd-3245d69a7cb6",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Here Is My Bread",
+   "bundle_id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Yellow Shoe",
+   "bundle_id": "4ccae302-e4a0-4027-9928-6b1468d3f7fe",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Sun, Rain, and Me",
+   "bundle_id": "0e8507d4-2c18-4250-9afa-51edc30c9641",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Is This My Leg?",
+   "bundle_id": "5803ceec-851b-4d61-bfe5-26565abf417e",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Yellow Shoe",
+   "bundle_id": "47028155-1ebd-4191-889b-c97cf4088b9a",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Big and Small",
+   "bundle_id": "4494b876-ecda-41ff-94cd-ad892bd248e9",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Sun and the Moon",
+   "bundle_id": "e40f918c-2afc-479d-9f0f-9b08cde14226",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Bread and Milk",
+   "bundle_id": "89b03e99-2752-4542-88c9-af3add50bd09",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Family and Our Car",
+   "bundle_id": "15a4b22b-4fd8-48ef-acc9-d1ed577db705",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "The Sun and the Moon",
+   "bundle_id": "d76c4954-4c09-4d98-961f-b6893b2fc103",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "I Can Run",
+   "bundle_id": "c1d3cc46-febb-4c6c-99a3-87d83032a624",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Sun, the Moon, and My Egg",
+   "bundle_id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Sea and the Snow",
+   "bundle_id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "One, Two, Three",
+   "bundle_id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Is It a Bird?",
+   "bundle_id": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Is a Toy Inside?",
+   "bundle_id": "714e1cdf-ca88-434f-9858-e2389429eb63",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Happy Family",
+   "bundle_id": "07459d9d-1436-456b-b173-fe757e53afd3",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "Is a Hero Here?",
+   "bundle_id": "ee85cec3-5257-4bb7-ac60-eb0fad717163",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Mail Is Here!",
+   "bundle_id": "3abb9dd9-8eb3-4c3a-a992-cec79204b799",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "I Am a Bee",
+   "bundle_id": "2c7ebbeb-00bd-4557-b6c6-0810cf2b4e97",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Yellow Bus",
+   "bundle_id": "bb7bde26-a77c-4324-9de9-84c383ee0bbb",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Elephant and Me",
+   "bundle_id": "b5d8542b-8f1d-49aa-9faf-1c79432b0d92",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "I Want a Kind Friend",
+   "bundle_id": "171ed4d5-5773-401c-b14f-fc3f53c15d97",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Uncle and a Puppy",
+   "bundle_id": "08901dc9-4290-4fd5-8a68-51629c445a9b",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Leg and Me",
+   "bundle_id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Up the Mountain",
+   "bundle_id": "13901a58-a28b-4403-a3c2-035639d02458",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "I Am Mad",
+   "bundle_id": "2535b660-ec93-485f-9a1a-d2f5d0cae81e",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "One, Two, Three",
+   "bundle_id": "2bb7acb0-64d2-4f1c-bf0a-ec164215c734",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "This Is My Arm",
+   "bundle_id": "2e299f40-080c-4ed7-952f-747a3f737144",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Ear",
+   "bundle_id": "3903538b-8c00-439c-b571-cd758578bf88",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Body Friends",
+   "bundle_id": "4ae43a42-b4b8-4210-abe5-302b4e7c0147",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Island Review",
+   "bundle_id": "534940e9-f97b-4ba7-91e2-2f919b1dd440",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Rain or Sun, I Am Happy",
+   "bundle_id": "543fbe82-b1be-41e5-867d-6efe77081037",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "Let's Count Legs",
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "source": "lets_read",
+   "note": "Bird/Egret… 문장 첫머리 일반 명사"
+  },
+  {
+   "cls": "a",
+   "title": "A Big Zoo",
+   "bundle_id": "68a59f47-a524-4b90-9aec-d874c0b11fcb",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Big Small",
+   "bundle_id": "7c6504d3-7763-47a2-9d4e-71bf3a22359f",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "A Horse and a Mouse",
+   "bundle_id": "80ccc3b8-83f8-4a1a-bb2d-a7c6d78790f4",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "A Hot Cup",
+   "bundle_id": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "My Hat and My Shoe",
+   "bundle_id": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My school uniform",
+   "bundle_id": "872bf1ea-8cb9-4717-b1e8-6df9b2864c04",
+   "source": "african_storybook",
+   "note": "sister's/brother's 소유격은 일반 명사"
+  },
+  {
+   "cls": "a",
+   "title": "Feet Go",
+   "bundle_id": "92a5bd14-1bd5-490c-99cd-8bfa30f5c305",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Here Is My Box",
+   "bundle_id": "954f1ec1-1db4-45ff-bd97-483093181559",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "I See a Mouse and My Shoe",
+   "bundle_id": "97dcdb55-3845-4729-a480-1ede65f61193",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Is the Ring Here?",
+   "bundle_id": "a1a4645d-ce8a-427a-bb6c-bbb34d46297b",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Look Listen",
+   "bundle_id": "aa6e675e-3f72-4fc8-94fa-5c95faf33a75",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Color Room",
+   "bundle_id": "abd868cd-51bf-42a7-860e-53ca18ef4748",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Daughter Can Dance",
+   "bundle_id": "b3e456ce-f8e4-460e-9780-8a926abe8852",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "A Nose Inside the Box",
+   "bundle_id": "cc1ebcc9-b119-44cf-96d1-418253c5bdb2",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The King and the Camp",
+   "bundle_id": "cf08d96a-4f79-4e50-ad0a-c1f828461d51",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Pencil and My Page",
+   "bundle_id": "d1e30ec4-58b8-4eb8-98a9-bb08f6444d89",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Is It My Sock?",
+   "bundle_id": "db4d2372-8f7c-4351-8028-cbd9ba6d0e52",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Animal Homes",
+   "bundle_id": "dd35de6f-d0ed-456f-9d60-1c1aab38ba2d",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "The Woman at the Window",
+   "bundle_id": "df118222-71b2-4100-830e-f56bcdb1458e",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Garden Trip",
+   "bundle_id": "e01f10f7-7ed5-439b-841d-bd53a2c7c62e",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  },
+  {
+   "cls": "a",
+   "title": "Together Review",
+   "bundle_id": "e55bd643-67d4-4372-befe-7a77c1585ac4",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "b",
+   "title": "Pip Is Pink",
+   "bundle_id": "e62cd349-880e-436f-9483-640fa0ab0930",
+   "source": "manual",
+   "missed": [
+    "Pip"
+   ],
+   "rule": "pip = 사전 낱말 — 'And Pip is pink!'(가운데 대문자 1)"
+  },
+  {
+   "cls": "a",
+   "title": "Is It a Toy?",
+   "bundle_id": "f5e160d8-e84a-4cfe-8ee6-3838df65818c",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "My Sport at the Store",
+   "bundle_id": "f97400c6-5471-4d01-a30d-ee7a963f50f7",
+   "source": "manual",
+   "note": ""
+  },
+  {
+   "cls": "a",
+   "title": "Family Trip",
+   "bundle_id": "ff22aaaf-fecf-40ae-b51d-bd3fed2ececf",
+   "source": "manual",
+   "note": "Mom/Dad 대문자(가족 호칭 · 아는 낱말 · 이름 아님)"
+  }
+ ]
+}

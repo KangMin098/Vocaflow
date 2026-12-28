@@ -1,0 +1,101 @@
+{
+ "plan_sha": "47a2095ba4bd7471b20dd9135fd274004097636551c0da993e3d4ba6727d10c2",
+ "pass": [
+  {
+   "id": "b5d8542b-8f1d-49aa-9faf-1c79432b0d92",
+   "bookId": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "sha": "868c6e0695758f5c8464263370b1212367038463d61e0061cd2f016b3469b4b3"
+  },
+  {
+   "id": "5472c540-17ac-41fe-8fc1-90f3a3c96931",
+   "bookId": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "title": "Sell, Sell, Sell!",
+   "sha": "7d8132ea55277cae7086f7e2a2765ead7754fc9bc1643fc27ff157c50481f529"
+  },
+  {
+   "id": "5e27e07d-7662-4fa7-bb4b-414821e9e656",
+   "bookId": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "title": "The Lion and the Letter",
+   "sha": "123d3e601f1e5f58da84970ff22f0f25de57d432319ecc5c7fab6cad35247978"
+  },
+  {
+   "id": "0b951ecf-162e-4948-bc58-5daeb38f4d3e",
+   "bookId": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+   "title": "Come and Kick!",
+   "sha": "b455eabbf450882534974779159629387c9466a37fe21c0f32a8d83321961060"
+  },
+  {
+   "id": "eb49dab9-1657-4dba-8917-157120a66084",
+   "bookId": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "title": "Can I Choose My Lunch?",
+   "sha": "353739bfdb492ce4b2eefd32ef95c088647ed255e7035b58e0abca19a536a3fb"
+  },
+  {
+   "id": "f8c42c4c-a147-4bb6-9d12-532b9f5dacad",
+   "bookId": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+   "title": "Show Me a Ship!",
+   "sha": "fe9f79165b8f63e8c3794238b669ea9f6679c4d24077d365d4b4f2f18d21e8b1"
+  },
+  {
+   "id": "f4953d1e-47ea-4588-b5ff-341507e63b49",
+   "bookId": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "title": "Morning! Can You Sing?",
+   "sha": "96270ded4efb887976880d8418d599d4456c455c70cbbb7df0edc0758dc3e136"
+  },
+  {
+   "id": "4ee99830-1759-4ace-b52b-cf4283c5e1f6",
+   "bookId": "181d4732-56b7-4ce3-853c-653ae8e84027",
+   "title": "The Girl and the Gold",
+   "sha": "f6384743264067dbc4c6ae3137217dc2fc41b869c73b7a11220c0449a0fca435"
+  },
+  {
+   "id": "bf7464a2-d6e9-4c1b-879f-0c6b0dd6204b",
+   "bookId": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+   "title": "Is It My Hobby?",
+   "sha": "01f6f042dbf48c7e5dcb40061160c3ad162423e5fc5dcf72a4b0b61b09ab1e66"
+  },
+  {
+   "id": "869fdef5-00d2-4e78-8246-044f1c8e7638",
+   "bookId": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+   "title": "Uncle and the Puppy",
+   "sha": "fb16ffe6163f2db6f0aa18d6a7032544d86781d91c9bf1bff9dc051bc4c7c336"
+  },
+  {
+   "id": "8874908e-98bd-414d-af43-7f44340f5193",
+   "bookId": "94ad4fbb-039b-4a46-b794-a71817916c81",
+   "title": "Jump at the Zoo",
+   "sha": "060c1eff1821b17776e3f568a1cd16650a1ada04b93f66e136a0c146ae114e5e"
+  },
+  {
+   "id": "80c74d5c-4d42-4379-b335-cb3e9d092898",
+   "bookId": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+   "title": "The Robot and the Soup",
+   "sha": "e9991255b02b74f39397cff7033f59057ff04e3bbc70b512ce0aaffbb759bd89"
+  },
+  {
+   "id": "cde988fd-0615-4218-af8f-0c3333057228",
+   "bookId": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+   "title": "The Kid Can Win",
+   "sha": "25464182dfa85a856a3f4537b3e5ebfd1ecf8569b5ab7fb0c86d8a55a8ac87b8"
+  }
+ ],
+ "lines": [
+  "✓ 2138f47b The Elephant and Me r1",
+  "✓ 52a30c16 Sell, Sell, Sell! r1",
+  "✓ 9792dd5d The Lion and the Letter r1",
+  "✓ 185a4d4b Come and Kick! r1",
+  "✓ 3b47a069 Can I Choose My Lunch? r1",
+  "✓ d7f4115d Show Me a Ship! r1",
+  "✓ e0662d8c Morning! Can You Sing? r1",
+  "· e04c1db0 My Aunt and Her Album: narration.clear_all",
+  "✓ 181d4732 The Girl and the Gold r1",
+  "✓ 22a38682 Is It My Hobby? r1",
+  "✓ d996e1d2 Uncle and the Puppy r1",
+  "· 48f6e551 The Queen and the Fox: narration.clear_all",
+  "✓ 94ad4fbb Jump at the Zoo r1",
+  "✓ 8525f386 The Robot and the Soup r1",
+  "· 11043d47 The Man and the Map: narration.clear_all",
+  "✓ 8667fb2b The Kid Can Win r1"
+ ]
+}

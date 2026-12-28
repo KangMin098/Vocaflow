@@ -1,0 +1,140 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "1a3b9e26ad525b09c9ee7ca30c31bc03778d2030216b96cb24c79e914b6d4020",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "scenes-17-r2 학습·평가 보기와 승인 정의 및 후보 원화 여섯 축의 독립 검토. 앱 표시와 책 수용은 범위 밖이다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "PNG와 WebP 각각 2장을 직접 열고 크림색과 남색 바탕에 각각 140·145px로 합성해 대조했다. WebP를 512px로도 두 바탕에서 확인했다. 원래 셀·쓰임·표시 그룹·대조·정의·최소 장면을 승인 자료와 대조했다.",
+  "delivery_check": "입력·기준·후보 파일과 참조 SHA-256 확인. PNG 1254×1254를 432×432로 줄이고 사방 40px 투명 패딩 후 무손실 512×512 WebP로 재현해 제출본 바이트와 RGBA 일치. 최종 알파가 1 이상인 경계 바깥의 실제 여백을 좌·상·우·하 순으로 기록했다.",
+  "items": [
+    {
+      "word": "find",
+      "meaning": "찾다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.png",
+      "source_png_sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.webp",
+      "input_sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518",
+      "runtime_sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518",
+      "verdict": "PASS",
+      "reason": "수달의 시선이 잎 밑의 금빛 열쇠에 닿고 다음 칸에서 한 손으로 잎을 젖히고 다른 손에 열쇠를 들어 올린다. send의 전달, friend의 관계와 달리 찾은 결과가 강조된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "수달의 시선이 잎 밑의 금빛 열쇠에 닿고 다음 칸에서 한 손으로 잎을 젖히고 다른 손에 열쇠를 들어 올린다. send의 전달, friend의 관계와 달리 찾은 결과가 강조된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "참조 수달의 파랑과 밝은 입가를 살리고 넓은 녹색 잎과 노랑 열쇠에 짙은 외곽을 썼다. 두 장면의 빛이 같다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "같은 돌기 두 개와 둥근 고리가 전후에 남아 있다. 잎을 쥔 손과 열쇠를 들어 올린 손이 분리되고 위 세 강조선도 독립적이다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 바탕 140·145px 모두 잎에 가린 노란 일부와 손에 들린 열쇠 전체가 이어진다. 붉은 윤곽이 회수한 물건만 짚는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "512px 상단 귀 옆의 노란 세 획 사이와 바깥, 전환 화살표 주위가 투명하다. 주변부 저알파 픽셀은 최대 1/255로 양 바탕에 번짐이 드러나지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 수달과 잎·열쇠에 동작 강조선과 전환 화살표만 있다. 사람 얼굴, 활자, 숫자, 상표가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        47,
+        45,
+        40
+      ]
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.png",
+      "source_png_sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.webp",
+      "input_sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461",
+      "runtime_sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461",
+      "verdict": "PASS",
+      "reason": "같은 화분·같은 용도의 두 물뿌리개를 비교한다. 화살표와 붉은 외곽이 물을 흙에 보내는 위 도구만 지목하고 아래 깨진 도구는 바닥에 샌다. 기능에 따른 평가가 look·cook·afternoon·cool과 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 화분·같은 용도의 두 물뿌리개를 비교한다. 화살표와 붉은 외곽이 물을 흙에 보내는 위 도구만 지목하고 아래 깨진 도구는 바닥에 샌다. 기능에 따른 평가가 look·cook·afternoon·cool과 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "파란 수달과 노란 도구, 초록 새싹 세 색면이 분리되고 두 단의 광원과 밝은 입가, 앞발 표현이 일치한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "위쪽 구멍에서 나온 물은 흙에 닿고 아래쪽 밑판 틈에서 나온 물은 웅덩이에 이어진다. 붉은 화살표 끝은 위 손잡이와 맞닿는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 모두 위 손잡이를 향한 화살표와 두 물줄기의 착지점이 보인다. 화분은 양쪽 모두 같은 형태여서 도구에 시선이 간다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "물뿌리개 손잡이 구멍으로 배경이 비치고 위쪽 화분 둘레에 전안의 노란 강조가 남지 않았다. 경계 밖 잔여 알파는 WebP 검사에서 최대 1/255다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "동물과 무지 도구, 화분 및 평가 대상을 가리키는 화살표를 썼다. 사람·글자·숫자·로고나 수학 기호가 없다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        48,
+        41,
+        45,
+        44
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.png",
+      "sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.r2.webp",
+      "sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.png",
+      "sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.r2.webp",
+      "sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+      "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+      "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa"
+    }
+  ]
+}

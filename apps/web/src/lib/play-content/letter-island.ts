@@ -38,7 +38,7 @@ gum:껌 girl:여자아이 gold:금 glass:유리잔 grass:풀 grape:포도 ground
 oil:기름 money:돈 robot:로봇 mother:어머니 police:경찰 coffee:커피 bottle:병 button:단추
 uncle:삼촌 umbrella:우산 sugar:설탕 puppy:강아지 butter:버터 beach:바닷가 fruit:과일 tooth:이
 lip:입술 fox:여우 face:얼굴 food:음식 fire:불 farm:농장 lady:숙녀 lake:호수
-boy:남자아이 bus:버스 bat:방망이 bee:벌 body:몸 bank:은행 ball:공 boat:보트
+boy:남자아이 bus:버스 bat:박쥐 bee:벌 body:몸 bank:은행 ball:공 boat:보트
 zoo:동물원 jam:잼 juice:주스 jacket:재킷 cloud:구름 cream:크림 spoon:숟가락 steak:스테이크
 wife:아내 wall:벽 wind:바람 wood:나무 woman:여자 window:창문 violin:바이올린 vegetable:채소
 queen:여왕 school:학교 friend:친구 street:거리 church:교회 flower:꽃 circle:동그라미 cousin:사촌
@@ -53,7 +53,7 @@ ask:묻다 add:더하다 answer:대답 act:행동하다 inside:안쪽 internet:�
 end:끝 energy:힘 enter:들어가다 exercise:운동 hero:영웅 dance:춤 dress:원피스 dinner:저녁밥
 comic:만화 hobby:취미 model:모형 bottom:바닥 ugly:못생긴 understand:알다 jump:뛰다 join:함께하다
 year:해 young:어린 fix:고치다 quick:빠른 quiet:조용한 quiz:퀴즈 fan:선풍기 van:승합차 bad:나쁜 mad:화난
-hit:치다 win:이기다 kiss:뽀뽀하다 fill:채우다 bill:지폐 top:꼭대기 job:일 cut:자르다 fun:재미 luck:행운
+hit:치다 win:이기다 kiss:뽀뽀하다 fill:채우다 bill:지폐 top:팽이 job:일 cut:자르다 fun:재미 luck:행운
 wet:젖은 get:얻다 set:놓다 sell:팔다 tell:말하다`
   .split(/\s+/).filter(Boolean).map(pair => pair.split(':') as [string, string]))
 

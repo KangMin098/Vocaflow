@@ -1,0 +1,4423 @@
+{
+ "made_with": "scripts/play/open-books/na-stock-r17.mts — loadStockBooks · devOpenOf · devOpenForIsland(이 worktree apps/web) · 읽기만",
+ "now": "2026-12-24T00:00:00.000Z",
+ "inputs": [
+  {
+   "path": "C:/Users/kille/AppData/Local/Temp/claude/409945cbfe235030/b5384fb1-8a39-419d-be38-567e22a37b41/scratchpad/r15/own57.txt",
+   "sha256": "e696ecb4ff0c6c087fd7796ff435eb6a047e02f9804f4661489eed8f41d27024"
+  },
+  {
+   "path": "D:/workspace/Vocaflow-main-serving/scripts/kids/voice/queue/queue.json",
+   "sha256": "88969b8dec79ad60fd1fb65c99bcd439a03b974d82ce4320e510f92c2b12bfa3"
+  },
+  {
+   "path": "D:\\workspace\\Vocaflow-play-method-admin\\scripts\\play\\own-stories\\unit-fit-steps-isl23.json",
+   "sha256": "f236be0230a8fdb21be6a625f1a3d76e74eba11301f75065828f04111e7b54dd"
+  },
+  {
+   "path": "D:\\workspace\\Vocaflow-play-method-admin\\scripts\\play\\open-books\\reviews\\r15\\listen-threshold.json",
+   "sha256": "5f9188783505df9a2a2e7164ba2fb66001e198afd3baf5e20aeb6dfe105bd98c"
+  },
+  {
+   "path": "D:\\workspace\\Vocaflow-play-method-admin\\scripts\\play\\open-books\\reviews\\r16\\narration-80.json",
+   "sha256": "98c9d8c9b850cafb3f2f48d420499753c40dce920d4733c1400e65c76fd2f4a0"
+  },
+  {
+   "path": "D:\\workspace\\Vocaflow-play-method-admin\\scripts\\play\\open-books\\reviews\\r15\\publish-books-27.txt",
+   "sha256": "6650f4ca6d726805914e0631cb05b72a0f77382ae2ab9b4ddf56811e93992fcd"
+  }
+ ],
+ "basis": {
+  "r16_eight": "16차 「나 8」 = 15차 listen-threshold.json books_rows 의 base_island 2·3 — 쪽 글 있는 575권을 코스 낱말 셈(섬 1~3 읽어 주기 95% · 혼자 98%)으로 처음 읽히는 섬에 놓은 「가진 책」 수. 낭독·쓰임·관문(개발 열림)과 무관. 585권 18 = 같은 셈에 오늘 쪽 글 생긴 섬 2 이야기 10권을 더한 것.",
+  "dev_open": "개발 열림 = devOpenOf(loadStockBooks()) — 읽어 줄 책 관문(조건 일곱) 또는 그림 산책 관문 통과 + 그 관문 개발 발행(dev_gates).",
+  "na_group": "구간 나(그룹) = 개발 열림 중 groups 에 나(꾸러미 elements.level 2·3).",
+  "na_reach": "나 재고(이 보고의 주 수) = devOpenForIsland(섬2) ∪ devOpenForIsland(섬3) — 나 그룹이면서 쓰임 판정 구간에 1-2(섬 2) 또는 3-4(섬 3). 한 책은 한 번만.",
+  "after": "열린 뒤(주) = 57편(own57 = 오늘 열린 10 + 낭독 대기 47)의 또렷한 벌 모든 문장 완성 + 읽어 줄 책 관문 개발 발행(dev_gates — 오늘 10권이 거친 마지막 단계) 가정 · 관문 사유는 narration.clear_all 만 제거 · 다른 사유는 남김. 57편 밖 책은 지금 그대로. 낭독만 채운 경우(A)는 after_narration_only.",
+  "unit": "유닛 = 자체 이야기는 library_books.curation_metadata.own_story.unit · 그 밖은 15차 base_open 코스가 든 유닛(unit-fit-steps-isl23.json courses 범위) · 둘 다 없으면 미배정.",
+  "target": "나 최소 40 · 쉬운 책 최소 10(쉬움 판정은 앱 몫 — 여기서 재지 않음). 유닛별 목표는 정본에 없음 → 모자란 수를 열린 뒤 0권 유닛부터 한 권씩 배정(추천)."
+ },
+ "r16_eight": {
+  "count": 8,
+  "island2": 1,
+  "island3": 7,
+  "books": [
+   {
+    "id": "1a0f7f9b-a097-49dc-84ff-e13dc136a77a",
+    "title": "Friends",
+    "island": 3,
+    "first_course": 371,
+    "unit": "i3-l13-u2",
+    "narrated_r15": false,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 2
+   },
+   {
+    "id": "23049aa0-d139-4c0c-951d-913f71e8b5cf",
+    "title": "Snack Party ★",
+    "island": 3,
+    "first_course": 371,
+    "unit": "i3-l13-u2",
+    "narrated_r15": true,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 1
+   },
+   {
+    "id": "252a231b-6987-4cb1-80d1-447bd8f1dfbf",
+    "title": "Water",
+    "island": 3,
+    "first_course": 381,
+    "unit": "i3-l13-u4",
+    "narrated_r15": true,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 2
+   },
+   {
+    "id": "357b336f-ccc1-4f59-84c7-dbb732d28dc3",
+    "title": "My Family ★",
+    "island": 3,
+    "first_course": 371,
+    "unit": "i3-l13-u2",
+    "narrated_r15": true,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 1
+   },
+   {
+    "id": "68763f98-394f-43eb-bff6-3b5c1387e806",
+    "title": "My Aunt Sells Fish",
+    "island": 2,
+    "first_course": 296,
+    "unit": "i2-l10-u5",
+    "narrated_r15": false,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 2
+   },
+   {
+    "id": "93a184a0-5730-4649-8bd9-a29f92e60057",
+    "title": "Island Review ★",
+    "island": 3,
+    "first_course": 411,
+    "unit": "i3-l14-u4",
+    "narrated_r15": true,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 1
+   },
+   {
+    "id": "af4dab62-3c86-4172-902b-da1b9488bbcd",
+    "title": "Garden Trip ★",
+    "island": 3,
+    "first_course": 411,
+    "unit": "i3-l14-u4",
+    "narrated_r15": true,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 1
+   },
+   {
+    "id": "bd130160-34f9-4f7c-a852-5d6c71c4049f",
+    "title": "Feet Go ★",
+    "island": 3,
+    "first_course": 406,
+    "unit": "i3-l14-u3",
+    "narrated_r15": true,
+    "dev_open_now": false,
+    "in_na_group_now": false,
+    "level": 1
+   }
+  ]
+ },
+ "ten": [
+  {
+   "title": "Is a Toy Inside?",
+   "id": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e"
+  },
+  {
+   "title": "Mail Is Here!",
+   "id": "5764ad02-0dea-40cb-a73e-c5ef78c63265"
+  },
+  {
+   "title": "Is a Hero Here?",
+   "id": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a"
+  },
+  {
+   "title": "The Sea and the Snow",
+   "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7"
+  },
+  {
+   "title": "Is the Ring Here?",
+   "id": "a6b3439d-dd13-4c28-b98f-e9555c17b04b"
+  },
+  {
+   "title": "My Pencil and My Page",
+   "id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7"
+  },
+  {
+   "title": "Is It a Toy?",
+   "id": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce"
+  },
+  {
+   "title": "The King and the Camp",
+   "id": "d47d4c8a-8760-40da-ab04-60b8ef4287da"
+  },
+  {
+   "title": "The Daughter Can Dance",
+   "id": "e4124708-9939-41a5-b8bb-b83b9ed3e762"
+  },
+  {
+   "title": "A Nose Inside the Box",
+   "id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1"
+  }
+ ],
+ "stock_books": 712,
+ "now_counts": {
+  "dev_open_total": 75,
+  "na_group": 10,
+  "na_reach": 10,
+  "island2_pick": 10,
+  "island3_pick": 0,
+  "books": [
+   {
+    "id": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+    "title": "Is a Toy Inside?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u6",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+    "title": "Mail Is Here!",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u4",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+    "title": "Is a Hero Here?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u3",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+    "title": "The Sea and the Snow",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u1",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+    "title": "Is the Ring Here?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u6",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+    "title": "My Pencil and My Page",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u4",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+    "title": "Is It a Toy?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u3",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+    "title": "The King and the Camp",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u1",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+    "title": "The Daughter Can Dance",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u5",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+    "title": "A Nose Inside the Box",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u5",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   }
+  ],
+  "na_group_outside_usage": [],
+  "unit_unassigned": []
+ },
+ "after_narration_only": {
+  "na_reach": 10,
+  "island2_pick": 10,
+  "island3_pick": 0,
+  "note": "낭독만 채우고 개발 발행 전 — 관문 gate 남음"
+ },
+ "after_if_isl3_usage_34": {
+  "na_reach": 57,
+  "island2_pick": 57,
+  "island3_pick": 27,
+  "isl3_own": 27,
+  "note": "참고 — 섬 3 유닛 자체 이야기 쓰임 판정이 3-4 를 더 가진다면"
+ },
+ "after_counts": {
+  "dev_open_total": 122,
+  "na_group": 57,
+  "na_reach": 57,
+  "island2_pick": 57,
+  "island3_pick": 0,
+  "short": 0,
+  "books": [
+   {
+    "id": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+    "title": "I Want a Kind Friend",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l12-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+    "title": "A Gray Day",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l14-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+    "title": "Is the Puppy Home Alone?",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l13-u3",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "11043d47-c851-4943-8a6f-129660a103ec",
+    "title": "The Man and the Map",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l10-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "181d4732-56b7-4ce3-853c-653ae8e84027",
+    "title": "The Girl and the Gold",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l08-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+    "title": "Come and Kick!",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l11-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+    "title": "The Elephant and Me",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+    "title": "Is It My Hobby?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l08-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "31eb1c00-f437-4559-a565-312f8244b363",
+    "title": "Is the Market Far?",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l15-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "32607d96-bfaa-43bd-8f67-26209537de32",
+    "title": "My Good Day",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l14-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "3292396e-f0f6-432f-b626-ed803fae2e31",
+    "title": "Can I Pick the Gold?",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l11-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+    "title": "Can I Draw It?",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l12-u3",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+    "title": "Is a Toy Inside?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u6",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+    "title": "Can I Choose My Lunch?",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l11-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+    "title": "An Autumn Party",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l15-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "40787b43-462d-4471-be2c-217463351e79",
+    "title": "A Nice Place to Skate",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l13-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "48f6e551-59bf-42f5-b39b-22c895a327f6",
+    "title": "The Queen and the Fox",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l09-u3",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+    "title": "Sell, Sell, Sell!",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l10-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+    "title": "Mail Is Here!",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u4",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+    "title": "Is a Hero Here?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u3",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "69981517-a85e-4cb5-aff6-4765ca95e707",
+    "title": "I Want to Draw Autumn",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l15-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "71dccc33-f259-4221-9476-5aaeb37b0829",
+    "title": "The Yellow Bus",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l10-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+    "title": "I Am a Bee",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l08-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+    "title": "The Sea and the Snow",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u1",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+    "title": "The Robot and the Soup",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l09-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+    "title": "The Kid Can Win",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l10-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+    "title": "The Evening Song",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l12-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+    "title": "Lunch at the Beach",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l14-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+    "title": "It Is Time to Hike",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l13-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "94ad4fbb-039b-4a46-b794-a71817916c81",
+    "title": "Jump at the Zoo",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l09-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "9636a967-908c-4cb5-8382-95941c6ecf41",
+    "title": "I Want Good Soup",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l14-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+    "title": "The Lion and the Letter",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l08-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+    "title": "The Woman at the Window",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l09-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+    "title": "My Uncle and a Puppy",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l08-u3",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+    "title": "I Am Mad",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l10-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+    "title": "Is the Ring Here?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u6",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+    "title": "We Plan to Travel",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l12-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+    "title": "My Pencil and My Page",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u4",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+    "title": "Is It a Toy?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u3",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+    "title": "We Make a Cake",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l13-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+    "title": "The King and the Camp",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u1",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+    "title": "Up the Mountain",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l09-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+    "title": "I Want to Play a Game",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l13-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+    "title": "Stop and Smile!",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l12-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+    "title": "Show Me a Ship!",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l11-u1",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+    "title": "Uncle and the Puppy",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l08-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+    "title": "Is It My Sock?",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l10-u3",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "de6747d9-c597-44c6-be11-04d415c116db",
+    "title": "Hurry, Hurry!",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l15-u3",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "df15f4d7-3724-43c5-be1a-e53c97565347",
+    "title": "I Introduce My Robot",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l13-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+    "title": "My Aunt and Her Album",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+    "title": "Morning! Can You Sing?",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l11-u4",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+    "title": "The Daughter Can Dance",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l07-u5",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   },
+   {
+    "id": "e92773ab-a612-4b87-a91f-926d6a265eba",
+    "title": "A Big Zoo",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l09-u6",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+    "title": "Party Day",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l15-u5",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "eca71449-b364-4dfc-8b77-f05774bca81a",
+    "title": "My Sport at the Store",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l15-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+    "title": "A Clean Place to Play",
+    "level": 3,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i3-l12-u2",
+    "unit_via": "own_story",
+    "own57": "wait47"
+   },
+   {
+    "id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+    "title": "A Nose Inside the Box",
+    "level": 2,
+    "usage_bands": [
+     "1-2"
+    ],
+    "kind": "read_aloud",
+    "unit": "i2-l06-u5",
+    "unit_via": "own_story",
+    "own57": "opened10"
+   }
+  ],
+  "na_group_outside_usage": [],
+  "unit_unassigned": []
+ },
+ "own57": [
+  {
+   "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "title": "The Sea and the Snow",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l06-u1",
+   "narration_now": {
+    "sentences": 17,
+    "clearDone": 17,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+   "title": "My Aunt and Her Album",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l06-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 1,
+    "segs": 1,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+   "title": "Is It a Toy?",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l06-u3",
+   "narration_now": {
+    "sentences": 15,
+    "clearDone": 15,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+   "title": "My Pencil and My Page",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l06-u4",
+   "narration_now": {
+    "sentences": 16,
+    "clearDone": 16,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+   "title": "A Nose Inside the Box",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l06-u5",
+   "narration_now": {
+    "sentences": 14,
+    "clearDone": 14,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+   "title": "Is a Toy Inside?",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l06-u6",
+   "narration_now": {
+    "sentences": 17,
+    "clearDone": 17,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+   "title": "Is a Hero Here?",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l07-u3",
+   "narration_now": {
+    "sentences": 15,
+    "clearDone": 15,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+   "title": "Mail Is Here!",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l07-u4",
+   "narration_now": {
+    "sentences": 16,
+    "clearDone": 16,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+   "title": "The Daughter Can Dance",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l07-u5",
+   "narration_now": {
+    "sentences": 18,
+    "clearDone": 18,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+   "title": "Is the Ring Here?",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l07-u6",
+   "narration_now": {
+    "sentences": 15,
+    "clearDone": 15,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "181d4732-56b7-4ce3-853c-653ae8e84027",
+   "title": "The Girl and the Gold",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l08-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+   "title": "Is It My Hobby?",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l08-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+   "title": "My Uncle and a Puppy",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l08-u3",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 14,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+   "title": "I Am a Bee",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l08-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+   "title": "Uncle and the Puppy",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l08-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 13,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "94ad4fbb-039b-4a46-b794-a71817916c81",
+   "title": "Jump at the Zoo",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l09-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 14,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+   "title": "The Woman at the Window",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l09-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 12,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "48f6e551-59bf-42f5-b39b-22c895a327f6",
+   "title": "The Queen and the Fox",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l09-u3",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 14,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+   "title": "Up the Mountain",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l09-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+   "title": "The Robot and the Soup",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l09-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "e92773ab-a612-4b87-a91f-926d6a265eba",
+   "title": "A Big Zoo",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l09-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 11,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "11043d47-c851-4943-8a6f-129660a103ec",
+   "title": "The Man and the Map",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l10-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+   "title": "The Kid Can Win",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l10-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 13,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+   "title": "Is It My Sock?",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l10-u3",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 2,
+    "segs": 8,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "71dccc33-f259-4221-9476-5aaeb37b0829",
+   "title": "The Yellow Bus",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l10-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+   "title": "I Am Mad",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l10-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 12,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "title": "The King and the Camp",
+   "part": "opened10",
+   "level": 2,
+   "unit": "i2-l07-u1",
+   "narration_now": {
+    "sentences": 19,
+    "clearDone": 19,
+    "storyDone": 0
+   },
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [
+    "read_aloud"
+   ],
+   "status": "draft",
+   "unmet_now": [],
+   "reasons_now": [],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": true,
+   "in_na_now": true,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l07-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 0,
+    "segs": 0,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "title": "The Lion and the Letter",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l08-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "title": "Sell, Sell, Sell!",
+   "part": "wait47",
+   "level": 2,
+   "unit": "i2-l10-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 13,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+   "title": "Show Me a Ship!",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l11-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 11,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "title": "Can I Choose My Lunch?",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l11-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+   "title": "Come and Kick!",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l11-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 12,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "3292396e-f0f6-432f-b626-ed803fae2e31",
+   "title": "Can I Pick the Gold?",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l11-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 13,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+   "title": "The Evening Song",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l12-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 18,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+   "title": "Can I Draw It?",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l12-u3",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+   "title": "Stop and Smile!",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l12-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+   "title": "I Want a Kind Friend",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l12-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 16,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+   "title": "We Plan to Travel",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l12-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 16,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+   "title": "It Is Time to Hike",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l13-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 17,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "df15f4d7-3724-43c5-be1a-e53c97565347",
+   "title": "I Introduce My Robot",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l13-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 16,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+   "title": "I Want to Play a Game",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l13-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 12,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+   "title": "Lunch at the Beach",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l14-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 16,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "32607d96-bfaa-43bd-8f67-26209537de32",
+   "title": "My Good Day",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l14-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "31eb1c00-f437-4559-a565-312f8244b363",
+   "title": "Is the Market Far?",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l15-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l15-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 16,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "de6747d9-c597-44c6-be11-04d415c116db",
+   "title": "Hurry, Hurry!",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l15-u3",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 14,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "69981517-a85e-4cb5-aff6-4765ca95e707",
+   "title": "I Want to Draw Autumn",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l15-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 11,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+   "title": "Party Day",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l15-u5",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 11,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+   "title": "An Autumn Party",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l15-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 8,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "title": "Morning! Can You Sing?",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l11-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 11,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "title": "A Clean Place to Play",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l12-u2",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+   "title": "We Make a Cake",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l13-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 5,
+    "segs": 19,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "title": "Is the Puppy Home Alone?",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l13-u3",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 3,
+    "segs": 10,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "40787b43-462d-4471-be2c-217463351e79",
+   "title": "A Nice Place to Skate",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l13-u6",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+   "title": "A Gray Day",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l14-u1",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  },
+  {
+   "id": "9636a967-908c-4cb5-8382-95941c6ecf41",
+   "title": "I Want Good Soup",
+   "part": "wait47",
+   "level": 3,
+   "unit": "i3-l14-u4",
+   "narration_now": null,
+   "usage_bands": [
+    "1-2"
+   ],
+   "dev_gates": [],
+   "status": "draft",
+   "unmet_now": [
+    "narration",
+    "gate"
+   ],
+   "reasons_now": [
+    "narration.clear_all"
+   ],
+   "unmet_after": [],
+   "reasons_after": [],
+   "open_now": false,
+   "in_na_now": false,
+   "open_after_reach": true,
+   "reach_island": "2",
+   "in_na_after": true,
+   "queue_clear": {
+    "items": 4,
+    "segs": 15,
+    "blocked": 0
+   }
+  }
+ ],
+ "units": [
+  {
+   "island": 2,
+   "unit": "i2-l06-u1",
+   "label": "2-1",
+   "title": "s 소리",
+   "courses": [
+    156,
+    160
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l06-u2",
+   "label": "2-2",
+   "title": "a 소리",
+   "courses": [
+    161,
+    165
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l06-u3",
+   "label": "2-3",
+   "title": "t 소리",
+   "courses": [
+    166,
+    170
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l06-u4",
+   "label": "2-4",
+   "title": "p 소리",
+   "courses": [
+    171,
+    175
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l06-u5",
+   "label": "2-5",
+   "title": "i·n 소리",
+   "courses": [
+    176,
+    180
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l06-u6",
+   "label": "2-6",
+   "title": "s a t p i n 되짚기",
+   "courses": [
+    181,
+    185
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l07-u1",
+   "label": "2-7",
+   "title": "c·k 소리",
+   "courses": [
+    186,
+    190
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l07-u2",
+   "label": "2-8",
+   "title": "e 소리",
+   "courses": [
+    191,
+    195
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l07-u3",
+   "label": "2-9",
+   "title": "h 소리",
+   "courses": [
+    196,
+    200
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l07-u4",
+   "label": "2-10",
+   "title": "r·m 소리",
+   "courses": [
+    201,
+    205
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l07-u5",
+   "label": "2-11",
+   "title": "d 소리",
+   "courses": [
+    206,
+    210
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l07-u6",
+   "label": "2-12",
+   "title": "c k e h r m d 되짚기",
+   "courses": [
+    211,
+    215
+   ],
+   "now": 1,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l08-u1",
+   "label": "2-13",
+   "title": "g 소리",
+   "courses": [
+    216,
+    220
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l08-u2",
+   "label": "2-14",
+   "title": "o 소리",
+   "courses": [
+    221,
+    225
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l08-u3",
+   "label": "2-15",
+   "title": "u 소리",
+   "courses": [
+    226,
+    230
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l08-u4",
+   "label": "2-16",
+   "title": "l·f 소리",
+   "courses": [
+    231,
+    235
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l08-u5",
+   "label": "2-17",
+   "title": "b 소리",
+   "courses": [
+    236,
+    240
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l08-u6",
+   "label": "2-18",
+   "title": "g o u l f b 되짚기",
+   "courses": [
+    241,
+    245
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l09-u1",
+   "label": "2-19",
+   "title": "j·z 소리",
+   "courses": [
+    246,
+    250
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l09-u2",
+   "label": "2-20",
+   "title": "w·v 소리",
+   "courses": [
+    251,
+    255
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l09-u3",
+   "label": "2-21",
+   "title": "y·x·qu 소리",
+   "courses": [
+    256,
+    260
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l09-u4",
+   "label": "2-22",
+   "title": "글자 이름 A~M",
+   "courses": [
+    261,
+    265
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l09-u5",
+   "label": "2-23",
+   "title": "글자 이름 N~Z",
+   "courses": [
+    266,
+    270
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l09-u6",
+   "label": "2-24",
+   "title": "j z w v y x qu · 글자 이름 되짚기",
+   "courses": [
+    271,
+    275
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l10-u1",
+   "label": "2-25",
+   "title": "짧은 a 이어 읽기",
+   "courses": [
+    276,
+    280
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l10-u2",
+   "label": "2-26",
+   "title": "짧은 i 이어 읽기",
+   "courses": [
+    281,
+    285
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l10-u3",
+   "label": "2-27",
+   "title": "짧은 o 이어 읽기",
+   "courses": [
+    286,
+    290
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l10-u4",
+   "label": "2-28",
+   "title": "짧은 u 이어 읽기",
+   "courses": [
+    291,
+    295
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l10-u5",
+   "label": "2-29",
+   "title": "짧은 e 이어 읽기",
+   "courses": [
+    296,
+    300
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 2,
+   "unit": "i2-l10-u6",
+   "label": "2-30",
+   "title": "CVC 이어 읽기 되짚기",
+   "courses": [
+    301,
+    305
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l11-u1",
+   "label": "3-1",
+   "title": "sh 낱말",
+   "courses": [
+    306,
+    310
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l11-u2",
+   "label": "3-2",
+   "title": "ch 낱말",
+   "courses": [
+    311,
+    315
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l11-u3",
+   "label": "3-3",
+   "title": "th 낱말",
+   "courses": [
+    316,
+    320
+   ],
+   "now": 0,
+   "after": 0,
+   "own57_in_unit": 0
+  },
+  {
+   "island": 3,
+   "unit": "i3-l11-u4",
+   "label": "3-4",
+   "title": "두 글자 섞기 낱말",
+   "courses": [
+    321,
+    325
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l11-u5",
+   "label": "3-5",
+   "title": "k 소리 낱말",
+   "courses": [
+    326,
+    330
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l11-u6",
+   "label": "3-6",
+   "title": "두 글자 한 소리 되짚기",
+   "courses": [
+    331,
+    335
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l12-u1",
+   "label": "3-7",
+   "title": "ng·nk 낱말",
+   "courses": [
+    336,
+    340
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l12-u2",
+   "label": "3-8",
+   "title": "l 이어 소리 낱말",
+   "courses": [
+    341,
+    345
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l12-u3",
+   "label": "3-9",
+   "title": "r 이어 소리 낱말",
+   "courses": [
+    346,
+    350
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l12-u4",
+   "label": "3-10",
+   "title": "s 이어 소리 낱말",
+   "courses": [
+    351,
+    355
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l12-u5",
+   "label": "3-11",
+   "title": "끝 이어 소리 낱말",
+   "courses": [
+    356,
+    360
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l12-u6",
+   "label": "3-12",
+   "title": "이어진 자음 되짚기",
+   "courses": [
+    361,
+    365
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l13-u1",
+   "label": "3-13",
+   "title": "a_e 낱말",
+   "courses": [
+    366,
+    370
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l13-u2",
+   "label": "3-14",
+   "title": "i_e 낱말",
+   "courses": [
+    371,
+    375
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l13-u3",
+   "label": "3-15",
+   "title": "o_e 낱말",
+   "courses": [
+    376,
+    380
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l13-u4",
+   "label": "3-16",
+   "title": "u_e·e_e 낱말",
+   "courses": [
+    381,
+    385
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l13-u5",
+   "label": "3-17",
+   "title": "마법의 e 모음 낱말",
+   "courses": [
+    386,
+    390
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l13-u6",
+   "label": "3-18",
+   "title": "마법의 e 되짚기",
+   "courses": [
+    391,
+    395
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l14-u1",
+   "label": "3-19",
+   "title": "ai·ay 낱말",
+   "courses": [
+    396,
+    400
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l14-u2",
+   "label": "3-20",
+   "title": "ee·ea 낱말",
+   "courses": [
+    401,
+    405
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l14-u3",
+   "label": "3-21",
+   "title": "긴 o 낱말",
+   "courses": [
+    406,
+    410
+   ],
+   "now": 0,
+   "after": 0,
+   "own57_in_unit": 0
+  },
+  {
+   "island": 3,
+   "unit": "i3-l14-u4",
+   "label": "3-22",
+   "title": "oo·ew 낱말",
+   "courses": [
+    411,
+    415
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l14-u5",
+   "label": "3-23",
+   "title": "ou·ow 낱말",
+   "courses": [
+    416,
+    420
+   ],
+   "now": 0,
+   "after": 0,
+   "own57_in_unit": 0
+  },
+  {
+   "island": 3,
+   "unit": "i3-l14-u6",
+   "label": "3-24",
+   "title": "모음 짝꿍 되짚기",
+   "courses": [
+    421,
+    425
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l15-u1",
+   "label": "3-25",
+   "title": "ar 낱말",
+   "courses": [
+    426,
+    430
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l15-u2",
+   "label": "3-26",
+   "title": "or 낱말",
+   "courses": [
+    431,
+    435
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l15-u3",
+   "label": "3-27",
+   "title": "er·ir·ur 낱말",
+   "courses": [
+    436,
+    440
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l15-u4",
+   "label": "3-28",
+   "title": "oi·oy·aw·au·al 낱말",
+   "courses": [
+    441,
+    445
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l15-u5",
+   "label": "3-29",
+   "title": "끝 y 낱말",
+   "courses": [
+    446,
+    450
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  },
+  {
+   "island": 3,
+   "unit": "i3-l15-u6",
+   "label": "3-30",
+   "title": "r이 바꾸는 모음 되짚기",
+   "courses": [
+    451,
+    455
+   ],
+   "now": 0,
+   "after": 1,
+   "own57_in_unit": 1
+  }
+ ],
+ "zero_units_after": [
+  "i3-l11-u3",
+  "i3-l14-u3",
+  "i3-l14-u5"
+ ],
+ "fill_order": [],
+ "level_outside_usage_fit": [
+  {
+   "id": "025bcea7-9654-4489-8d80-7d54ddad576c",
+   "title": "Everyday Review",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "title": "Is It a Bird?",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "title": "The Sun and the Moon",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "title": "The Sun, the Moon, and My Egg",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "0a567106-bcbe-483a-b62e-4a923ff87783",
+   "title": "Dog's Day",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "0e5d5e97-072d-4c3c-9629-4596ab8cdf77",
+   "title": "Animal Sounds",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "1008b391-6cb1-412f-b054-974939c418f7",
+   "title": "The Sun and the Moon",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "title": "One, Two, Three",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "148ddec6-7fa8-489d-94fe-2b8792e4430a",
+   "title": "Breakfast",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "1531d4ca-3203-4639-b572-34fa4ee7c97a",
+   "title": "Josias goes shopping",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+   "title": "Is This My Leg?",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "20a4341e-b87a-4f10-baa3-a9836e177246",
+   "title": "Pip Snack",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "title": "I Can Run",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "title": "I Run and I Sit",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "23049aa0-d139-4c0c-951d-913f71e8b5cf",
+   "title": "Snack Party",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": "snack-party",
+   "unit_via": "own_story",
+   "own57": null
+  },
+  {
+   "id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+   "title": "This Is My Head",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "2d649d1b-e06a-454b-b888-f00cf70b0562",
+   "title": "My Street",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "350419bc-c3f1-4ebd-95d9-b83973d5bc91",
+   "title": "My Family and Our Car",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "357b336f-ccc1-4f59-84c7-dbb732d28dc3",
+   "title": "My Family",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": "my-family",
+   "unit_via": "own_story",
+   "own57": null
+  },
+  {
+   "id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "title": "Pip and the Yellow Bag",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "3ac9dbc9-946f-4a67-836d-810606ed09bc",
+   "title": "ABCD - A Nature Alphabet Book",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "3c3cb594-cf48-44fc-8283-1bde5e9b83e5",
+   "title": "Day with my doll",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "468710dc-f493-4220-a351-b51025cb6f57",
+   "title": "Opposite Play",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "46ea5250-0d41-4b94-ac0c-5fd7f416864f",
+   "title": "I Lost My Puppy",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "47c13874-25ba-431a-8309-dd16425f4881",
+   "title": "The Sun and the Moon",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "49b7e962-a0f7-466b-acd3-e7b909994969",
+   "title": "I Like",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "title": "Here Is My Bread",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+   "title": "Big and Small",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "title": "Sun, Rain, and Me",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "655bb0f3-2072-4b2c-90f0-cd9bcd181d57",
+   "title": "We Play to Learn",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "6aa2bcb6-fb19-41d2-af3a-16514f8b2f58",
+   "title": "I know colours",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "6b4a9585-8d1d-455c-8b3c-1317dac9b938",
+   "title": "My Happy Family",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+   "title": "Bread and Milk",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "76d2bd7b-c064-4601-990c-827b716647a5",
+   "title": "I Can Dress Myself!",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "77f37c4b-2dc2-4e40-a7c2-a09a6dee7b40",
+   "title": "The Little Red String",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "7ba74557-3f55-4fb1-b5b7-44be0508a459",
+   "title": "Feelings",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "7c659843-cb1b-4045-89f5-9d4525e93c90",
+   "title": "Lost Toy",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "81014e84-5d18-4303-9261-3d179c7b71aa",
+   "title": "My Yellow Shoe",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "title": "My Yellow Shoe",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "93a184a0-5730-4649-8bd9-a29f92e60057",
+   "title": "Island Review",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": "island-review",
+   "unit_via": "own_story",
+   "own57": null
+  },
+  {
+   "id": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+   "title": "I See a Mouse and My Shoe",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "title": "A Hot Cup",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "9eabc6f9-d32d-46a9-8b28-17bb5039ca71",
+   "title": "Color Room",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "title": "Here Is My Box",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "title": "Pip Is Pink",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "af4dab62-3c86-4172-902b-da1b9488bbcd",
+   "title": "Garden Trip",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": "garden-trip",
+   "unit_via": "own_story",
+   "own57": null
+  },
+  {
+   "id": "b56d7db9-b15d-463a-b23a-eac262a5b493",
+   "title": "Big Small",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "b5af451b-f361-4ecc-b4b5-ff2d89fd76af",
+   "title": "Together Review",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+   "title": "A Horse and a Mouse",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+   "title": "One, Two, Three",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "bbae8d1a-bed8-4e71-9c45-8400f6435095",
+   "title": "I Am a Girl",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "bd130160-34f9-4f7c-a852-5d6c71c4049f",
+   "title": "Feet Go",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": "feet-go",
+   "unit_via": "own_story",
+   "own57": null
+  },
+  {
+   "id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "title": "Rain or Sun, I Am Happy",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "title": "My Hat and My Shoe",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "c9942e57-e9ec-4d3a-a85d-9db802be40e4",
+   "title": "Family Trip",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "d459db26-cf97-489d-9403-d9d99bf97ae6",
+   "title": "Day with my doll",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "d9abf26c-a08d-4d9a-8351-a46d0e2d0bc5",
+   "title": "Body Friends",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "db59b22b-343f-4256-a7bc-98678bc638d2",
+   "title": "My Little Garden",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "picture_walk",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "dfbcf2c4-00eb-4900-8ea3-7d8ee2bf5250",
+   "title": "I like",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "title": "My Ear",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "title": "My Leg and Me",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "title": "This Is My Arm",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "f002e755-5ab0-4b01-9c58-96f370e257c4",
+   "title": "Animal Homes",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "fa8ad130-f2a6-4fbe-a35e-f7a5c8a4b160",
+   "title": "Look Listen",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  },
+  {
+   "id": "fd2d88a0-8df9-41e9-bbef-c523b15b3963",
+   "title": "My school uniform",
+   "level": 1,
+   "usage_bands": [
+    "1-2"
+   ],
+   "kind": "read_aloud",
+   "unit": null,
+   "unit_via": "none",
+   "own57": null
+  }
+ ]
+}

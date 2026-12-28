@@ -1,3 +1,39 @@
 {
-  "extends": ["next/core-web-vitals", "next/typescript"]
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "overrides": [
+    {
+      "files": ["src/**/*.{ts,tsx,js,jsx,mts}"],
+      "excludedFiles": [
+        "src/components/kids/**", "src/components/play-kid/**", "src/app/kids/**", "src/lib/play-*/**",
+        "src/app/api/play/**", "src/app/api/kids/**", "src/app/everyen/play/**",
+        "src/app/admin/play/**", "src/app/api/admin/play/**", "src/app/dev/play-*/**", "src/lib/admin/help/play.ts",
+        "src/**/__tests__/**", "src/**/*.test.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": ["warn", { "patterns": [{
+          "group": ["@/components/kids", "@/components/kids/*", "@/components/play-kid", "@/components/play-kid/*", "@/app/kids", "@/app/kids/*", "@/lib/play-*", "@/app/api/play/*", "@/app/api/kids/*"],
+          "message": "Play 경계(PLAY_INTEGRATION_STATUS §11): 플랫폼 코드는 kids/Play 코드를 직접 import 하지 않는다. Play 관리 화면은 app/admin/play · app/api/admin/play 안에서만."
+        }] }]
+      }
+    },
+    {
+      "files": [
+        "src/components/kids/**", "src/components/play-kid/**", "src/app/kids/**", "src/lib/play-*/**",
+        "src/app/api/play/**", "src/app/api/kids/**", "src/app/everyen/play/**"
+      ],
+      "rules": {
+        "no-restricted-imports": ["warn", { "patterns": [{
+          "group": [
+            "@/components/*", "!@/components/kids", "!@/components/play-kid", "!@/components/ui",
+            "@/lib/*", "!@/lib/play-*", "!@/lib/supabase", "!@/lib/analytics", "!@/lib/auth", "!@/lib/brand", "!@/lib/legal",
+            "@/hooks/*", "!@/hooks/useReduceMotion",
+            "@/app/*", "!@/app/kids", "!@/app/api", "@/app/api/*", "!@/app/api/play", "!@/app/api/kids", "!@/app/everyen", "@/app/everyen/*", "!@/app/everyen/play",
+            "@/stores/*",
+            "**/scripts/**"
+          ],
+          "message": "Play 경계(PLAY_INTEGRATION_STATUS §11): kids/Play 코드는 플랫폼 내부를 직접 import 하지 않는다. 공용 면(supabase · analytics · auth · brand · legal · ui · useReduceMotion · types)만 쓴다."
+        }] }]
+      }
+    }
+  ]
 }

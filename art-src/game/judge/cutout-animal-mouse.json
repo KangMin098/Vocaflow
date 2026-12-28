@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:54:16.248Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/mouse/rig.json": "73127247cf3bc42b7047c66c13e16739a068e58d182b6edc326802fefae039e1",
+      "cutout/animals/mouse/body.png": "f97109055ae4750d8b016ef4489b09ffd038eae3c229dae83f28078af7cd9826",
+      "cutout/animals/mouse/head.png": "5afae532ba04e9c163baaad6b5b37b6c315043b0a7a5e6deb4c0df0379f08634",
+      "cutout/animals/mouse/tail.png": "dfcb9ec9fc0311ad86a7dda5c276925b4c775e13459c39db165ca7470335cacf",
+      "cutout/animals/mouse/leg-upper-front-near.png": "e06950c61cac99761d77751a2c34c9327811b36bf5bd39b188c10cad84057a1e",
+      "cutout/animals/mouse/leg-upper-front-far.png": "d126ec1bca4e37cbe5e3f760406b1143ab2bf6a524fa3a898c281d633f753dc9",
+      "cutout/animals/mouse/leg-upper-back-near.png": "3294296faf7c58e2a64e4c02a95d80d213b99f84d42c445fd78c4a02959c9c1e",
+      "cutout/animals/mouse/leg-upper-back-far.png": "94fe3fa4d6f36188620d8cb5f7c607f3c09421288640d3a7dc8d2e01bec0dc91",
+      "cutout/animals/mouse/leg-lower-front-near.png": "61552fb8fff99e871b650ce32a2aa30ef7daea7f14d3dde7056252aafdb790d5",
+      "cutout/animals/mouse/leg-lower-front-far.png": "1d67a0745c6d7323ff1d4f3a01ab2912469ed7cf22da7cd350901d13a6277268",
+      "cutout/animals/mouse/leg-lower-back-near.png": "b6e7b3f5a1ca86c311852c8e6fc1aef6e2578b48825b5c25d297099b68db06d5",
+      "cutout/animals/mouse/leg-lower-back-far.png": "725a8c0113f8db3eb1fbc3cde9c239dfe5cc63e5335d74dffa57d1dcc5eaa774"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "완성 그림은 낱말 그림과 같은 주황 펠트 생쥐(분홍 귀·코·볼, 흰 수염, 분홍 긴 꼬리)로 읽히고, 조각 11개가 모두 따로 온전하다. 다리 위·아래 조각과 꼬리 밑에 둥근 이음 원이 있고 완성 그림에서 틈 없이 겹치며, 2배 확대에서 수염·꼬리 끝·다리 가장자리에 청록 번짐·흰 테·잘림이 보이지 않았다.",
+  "seen": [
+    "완성 그림: 왼쪽을 보고 네 다리로 선 주황 펠트 생쥐, 큰 둥근 이음 원이 어깨·엉덩이와 무릎 자리에 겹쳐 보이고 분홍 꼬리가 엉덩이 뒤에서 위로 휘어 나온다. 글자 없음",
+    "조각 그림: 머리(수염·귀 포함)·몸통·꼬리(밑에 둥근 원)·윗다리 4개(위쪽 둥근 원)·아랫다리 4개(둥근 원+분홍 발) 총 11개가 따로 떨어져 있다",
+    "낱말 그림: 같은 색·무늬의 주황 펠트 생쥐, 분홍 귀·코·볼·발과 분홍 꼬리",
+    "재료 기준: 바느질 점선이 있는 펠트·종이 공예 소품(새·크레용·소라·확성기·책)",
+    "확대 조각: 흰 수염 끝·분홍 꼬리 끝·다리 이음 원 가장자리 모두 깨끗하고 청록 점·흰 테·잘림 없음"
+  ]
+}

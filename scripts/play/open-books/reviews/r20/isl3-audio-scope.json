@@ -1,0 +1,96 @@
+{
+ "worktree_head": "7c4a4590ec8e6b3ec9376e9d265dc7d19fbdda36",
+ "source_files": {
+  "src/lib/play-content/phonics-island.ts": "cbd899a95c6fa00e22802f17388548a0e07c662d4163976f53bf0fbeda875d03",
+  "src/lib/play-content/curriculum-plan.ts": "555039a5d14eb21ab81aec4149487dfae5432152b330b6a49778becb0e5e94ae",
+  "src/lib/play-content/letter-frames.ts": "eefeaf2cb9fd13d78fdb7b9ec7104965bb5610232f2aaa55188de557a9cb3d8a",
+  "src/lib/play-factory/model.ts": "90124667d101b284b6dd05a208480fa5af1bb9c5eff0aee7ecb372c944453aad"
+ },
+ "cast_revision": "voice-g1",
+ "model": "gemini-3.8-flash-tts",
+ "cfg_used": {
+  "words_per_request": 25,
+  "sentences_per_request_max": 14,
+  "request_max_seconds": 180,
+  "max_voices_per_request": 2,
+  "word_daily_max": 6
+ },
+ "units": 30,
+ "courses": 150,
+ "quizzes": 30,
+ "art_order": 251,
+ "clips_total": 567,
+ "clips_by_role": {
+  "quiz": 150,
+  "guide": 4,
+  "book": 162,
+  "word": 251
+ },
+ "clips_by_sub": {
+  "quiz": 150,
+  "guide": 4,
+  "book_pair": 133,
+  "sentence": 29,
+  "word": 251
+ },
+ "clips_by_lang": {
+  "en": 563,
+  "ko": 4
+ },
+ "scope_sha_clips": "d03dcf9022cccfdb41b7516fd7d641b973c969680db629ea8f6a69a039f5d2f4",
+ "scope_sha_segments": "7676cc4bce1879ef9e33290f40484accd0acd94c66b834e7634f5f33ca091383",
+ "queue_blocked_korean_guides": [
+  {
+   "id": "phonics-island-guide-sentence-picture",
+   "text": "문장을 읽고 들어 보고 맞는 그림을 골라요."
+  },
+  {
+   "id": "phonics-island-guide-spell-pick",
+   "text": "그림을 보고 바르게 쓴 낱말을 골라요."
+  },
+  {
+   "id": "phonics-island-guide-word-change",
+   "text": "한 글자를 바꿔 그림 낱말을 만들어요."
+  },
+  {
+   "id": "phonics-island-guide-word-sort",
+   "text": "낱말을 읽고 같은 소리 글자 바구니에 넣어요."
+  }
+ ],
+ "requests_raw": {
+  "total": 29,
+  "by_kind_voice": {
+   "word|Achird": 6,
+   "course_sentence|Sulafat": 12,
+   "word|Sulafat": 11
+  },
+  "seconds": 1381
+ },
+ "reuse": {
+  "in_ledger": 142,
+  "in_queue": 14,
+  "duplicate_within": 37,
+  "fresh": 370,
+  "in_ledger_sample": [
+   "phonics-island-words-afternoon",
+   "phonics-island-words-age",
+   "phonics-island-words-arrive",
+   "phonics-island-words-bath",
+   "phonics-island-words-believe",
+   "phonics-island-words-bright",
+   "phonics-island-words-bring",
+   "phonics-island-words-busy",
+   "phonics-island-words-buy",
+   "phonics-island-words-call"
+  ]
+ },
+ "requests_after_reuse": {
+  "total": 21,
+  "by_kind_voice": {
+   "word|Achird": 5,
+   "course_sentence|Sulafat": 12,
+   "word|Sulafat": 4
+  },
+  "seconds": 937
+ }
+}

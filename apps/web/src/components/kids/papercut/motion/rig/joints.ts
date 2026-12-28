@@ -14,7 +14,7 @@ export function buildJoints(PIXI: SceneContext['PIXI'], data: RigData, sprite: (
   for (const n of names) {
     const d = data.parts[n], up = d.parent ? data.parts[d.parent].joint : [middle, data.ground], me = joint[n], x = d.joint[0] - up[0], y = d.joint[1] - up[1]
     // 몸통보다 뒤에 있는 것(꼬리·다리)은 몸 그림 뒤로
-    const z = d.parent === 'body' || d.parent === 'head' ? d.z - data.parts[d.parent].z : 1
+    const z = d.parent ? d.z - data.parts[d.parent].z : 1
     me.position.set(x, y); me.zIndex = z; rest[n] = { x, y, z }; (d.parent ? joint[d.parent] : root).addChild(me)
     const hold = new PIXI.Container(), s = sprite(n); s.scale.set(1 / data.scale); s.position.set(d.off[0], d.off[1]); hold.addChild(s); hold.position.set(d.center[0] - d.joint[0], d.center[1] - d.joint[1]); hold.rotation = (d.rot * Math.PI) / 180; hold.zIndex = 0
     me.addChild(hold)

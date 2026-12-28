@@ -1,0 +1,48 @@
+{
+  "input": "art-src/game/I3/_wip/island3-level-map.r3.png",
+  "input_sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "controller explicit spawn_agent selector",
+  "response_model": null,
+  "review_method": "3차 원화를 섬 3 월드맵과 섬 1 디오라마에 대조하고 선착장부터 길 전체를 직접 따라갔다.",
+  "checks": {
+    "midday_phonics": {
+      "verdict": "PASS",
+      "finding": "밝은 하늘과 연두색 언덕, 폭포와 여덟 음판의 무지개 실로폰 다리가 한낮의 파닉스 섬을 드러낸다."
+    },
+    "materials": {
+      "verdict": "PASS",
+      "finding": "말아 만든 종이 나무, 펠트 결이 있는 풀밭, 골판지 절벽과 겹친 종이 물결이 기준 그림과 어울린다."
+    },
+    "five_zones": {
+      "verdict": "PASS",
+      "finding": "왼쪽 아래, 오른쪽 아래, 왼쪽 가운데, 왼쪽 위, 오른쪽 위에 각각 여섯 표식을 놓을 여백이 보인다. 왼쪽 위는 흰 꽃 안쪽과 굽은 길을 함께 쓸 수 있다."
+    },
+    "scenery": {
+      "verdict": "PASS",
+      "finding": "진행 순서대로 선착장 옆 부들, 물가의 꽃무리, 회색 돌과 고사리, 흰 꽃이 둘러싼 짙은 잔디, 실로폰 앞 언덕이 구역을 구별해 준다."
+    },
+    "path": {
+      "verdict": "PASS",
+      "finding": "선착장에서 하단을 오른쪽으로 돌아 첫 다리를 건넌다. 왼쪽 중단과 상단을 감아 두 번째 다리를 건너면 다섯 번째 언덕 끝의 실로폰과 짧은 착지면까지 한 길로 이어진다. 갈림길과 자기 교차가 없다."
+    },
+    "bridges_and_water": {
+      "verdict": "PASS",
+      "finding": "첫 다리 양쪽의 굽은 길, 폭포 아래 다리 양쪽 길, 실로폰 첫 음판과 끝 음판 바깥의 길이 모두 맞닿는다. 개울이 길을 끊는 곳이 없다."
+    },
+    "clearance": {
+      "verdict": "PASS",
+      "finding": "꽃과 돌, 나뭇잎은 풀밭 가장자리에 있고 세 다리의 진입과 이탈을 가리지 않는다."
+    },
+    "excluded_content": {
+      "verdict": "PASS",
+      "finding": "사람·동물 얼굴, 캐릭터나 기존 캐릭터의 외형, 글자·숫자·로고, UI·진행 표시가 보이지 않는다. 둥근 핀은 음판의 양쪽 끝에만 있다."
+    }
+  },
+  "scope": "배경의 배치 여백을 판정했다. 30개 터치 영역의 실제 좌표와 조작은 앱 검증 항목이다.",
+  "verdict": "PASS"
+}

@@ -14,6 +14,7 @@ import { USAGE_DEFAULTS } from '@/lib/play-content/storyweaver-usage'
 import { FUNCTION_WORDS } from './book-workbench'
 import { normalizeQuotes } from '@/lib/play-content/word-tokens'
 import picturableAi from './bridge-picturable-ai-20261216.json'
+import { judgeNames, normalizeNameText } from './name-words'
 import { readPremeet, type PremeetMaterial, type PremeetWord, type WordLayer } from './story-words'
 
 /** 가르치는 낱말 상한(본문 §3.4 의 8 — 보완에서 가르치는 낱말에만 건다). */
@@ -78,31 +79,14 @@ export function countedMetWords(met: readonly string[], opts: MetCountOptions = 
 }
 
 /**
- * 본문에서 이름으로 보이는 낱말(소문자) — 문장 첫머리가 아닌 자리에서 대문자로만 나오고 소문자로는 한 번도 안 나온 낱말.
- * 줄 첫머리도 문장 첫머리로 본다. inDictionary 를 주면 사전에 있는 낱말(제목·강조 대문자 Cube·Look 등)은 이름으로 보지 않고,
- * 대신 사전에 없는 대문자 전용 낱말은 문장 첫머리에만 나와도 이름으로 본다.
+ * 본문에서 이름으로 보이는 낱말(소문자 열쇠 · 끝 's 뗌) — 계약 판 14 §33 규칙(name-words.judgeNames).
+ * 문장 처음 = 쪽·줄 처음 · `. ! ? … :` 뒤 · 여는 따옴표 뒤. 모두 대문자 꼴은 증거로 치지 않는다.
+ * 사전을 모르면 문장 가운데 대문자로 나오고 소문자로는 한 번도 안 나온 낱말(§33 ①)만.
+ * inDictionary 를 주면 사전 낱말(제목·강조 대문자 Cube·Look 등)은 빼고, 문장 첫머리에만 나온 사전 밖 낱말(§33 ②)도 이름으로 본다.
  * guide.names 가 비어 있는 꾸러미의 이름 보충용(guideNameTokens 와 함께 쓴다).
  */
 export function capitalizedNameWords(pages: readonly string[], inDictionary?: (w: string) => boolean): Set<string> {
-  const capMid = new Set<string>()
-  const capAny = new Set<string>()
-  const lower = new Set<string>()
-  for (const text of pages) {
-    const re = /[A-Za-z][A-Za-z'’]*/g
-    let m: RegExpExecArray | null
-    while ((m = re.exec(text))) {
-      const raw = m[0].replace(/['’]s$/, '')
-      const w = raw.toLowerCase()
-      if (raw[0] !== raw[0].toUpperCase()) { lower.add(w); continue }
-      capAny.add(w)
-      const before = text.slice(0, m.index).trimEnd()
-      const lineStart = /(^|\n)[ \t"“‘'(]*$/.test(text.slice(0, m.index))
-      if (!lineStart && before.length > 0 && !/[.!?:"“”‘'’—-]$/.test(before)) capMid.add(w)
-    }
-  }
-  // 사전을 주면: 대문자로만 나오고 사전에 없는 낱말은 문장 첫머리에만 나와도 이름(Dhimi·Pula)
-  const pool = inDictionary ? capAny : capMid
-  return new Set([...pool].filter((w) => !lower.has(w) && w !== 'i' && !(inDictionary && inDictionary(w))))
+  return new Set(judgeNames(pages, inDictionary).keys())
 }
 
 /** 단계의 다리 기준(%) — 1단계 10 · 2~3단계 15 · 모름/그 밖 10(엄격). */
@@ -214,8 +198,19 @@ export function readPremeetSplit(elements: unknown): PremeetSplit {
   return { ...base, words, met }
 }
 
-/** 꾸러미 premeet 형식 검사(어드민 발행 전) — 문제 목록. */
-export function checkPremeetSplit(elements: unknown): string[] {
+/** 이름이 쪽 글에 그 꼴 그대로(대소문자 같게 · 낱말 경계) 있는가. 어퍼스트로피·따옴표 꼴은 정리해 비교한다. */
+export function nameInPages(name: string, pages: readonly string[]): boolean {
+  const n = normalizeNameText(name.trim())
+  if (!n) return false
+  const re = new RegExp('(?<![A-Za-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])')
+  return pages.some((p) => re.test(normalizeNameText(p)))
+}
+
+/**
+ * 꾸러미 premeet 형식 검사(어드민 발행 전) — 문제 목록.
+ * pages(쪽 글)를 주면 premeet.names 의 각 이름이 그 책 쪽 글에 그 꼴로 있는지도 본다(§34). 안 주면 그 검사는 하지 않는다.
+ */
+export function checkPremeetSplit(elements: unknown, pages?: readonly string[]): string[] {
   const p = elements && typeof elements === 'object' ? (elements as { premeet?: unknown }).premeet : undefined
   if (p === undefined) return []
   if (!p || typeof p !== 'object' || !Array.isArray((p as { words?: unknown }).words)) return ['미리 만날 낱말: 목록 필요']
@@ -226,6 +221,10 @@ export function checkPremeetSplit(elements: unknown): string[] {
   if (met !== undefined) {
     if (!Array.isArray(met) || !met.every((m) => typeof m === 'string' && m.trim().length > 0 && m.length <= 40)) issues.push('만나는 낱말: 낱말 목록')
     else if (met.some((m) => words.includes(norm(m)))) issues.push('만나는 낱말: 가르치는 낱말과 겹친다')
+  }
+  const names = (p as { names?: unknown }).names
+  if (pages && Array.isArray(names)) {
+    for (const n of names) if (typeof n === 'string' && n.trim() && !nameInPages(n, pages)) issues.push(`이름: 쪽 글에 그 꼴로 없다 — ${n.trim()}`)
   }
   return issues
 }

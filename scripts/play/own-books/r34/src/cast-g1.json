@@ -1,0 +1,317 @@
+{
+ "writer": "claude-opus-5-5",
+ "books": [
+  {
+   "id": "own-cast-pip",
+   "kind": "cast",
+   "who": "pip",
+   "theme": "nature",
+   "title": "Pip and the Bird Song",
+   "title_ko": "핍과 새 노래",
+   "summary_ko": "아침에 작은 새를 본 핍이 먼저 다가가 노래를 따라 부르다 숲 깊이 들어갑니다.\n집이 멀어지자 가슴의 나침반을 보고 남쪽으로 걸어 집에 돌아와, 저녁에 새 노래를 부르며 잠듭니다.",
+   "premeet": [
+    "compass"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Pip wakes up in bed.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 아침 햇살이 드는 작은 방, 침대에서 막 일어나 두 팔을 뻗는 핍. 졸린 듯 웃는 얼굴."
+    },
+    {
+     "n": 2,
+     "text": "Pip sees a small bird in a tree.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 창밖 나무 가지에 앉은 작은 새를 발견하고 눈이 동그래진 핍. 창가에 바짝 붙어 있다."
+    },
+    {
+     "n": 3,
+     "text": "Pip walks to the tree and looks up.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 나무 아래로 다가가 고개를 한껏 젖히고 가지 위 작은 새를 들여다보는 핍. 궁금한 표정."
+    },
+    {
+     "n": 4,
+     "text": "The bird sings a song. Pip sings with it.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 가지 위에서 노래하는 작은 새, 그 아래에서 입을 동그랗게 열고 따라 부르는 핍. 음표 같은 작은 소리 표시."
+    },
+    {
+     "n": 5,
+     "text": "The bird flies far. Pip goes to the forest.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 작은 새가 멀리 숲 쪽으로 날아가고, 핍이 그 뒤를 따라 숲길로 걸어 들어간다."
+    },
+    {
+     "n": 6,
+     "text": "The forest is big and dark. Home is far.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 키 큰 나무가 빽빽한 어둑한 숲 가운데 멈춰 선 핍. 고개를 갸웃하며 두리번거린다. 새는 보이지 않는다."
+    },
+    {
+     "n": 7,
+     "text": "Pip looks at the compass. The compass shows the way south.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 노란 웃옷 가슴의 나침반을 두 손으로 들고 들여다보는 핍. 나침반 바늘이 남쪽 길을 가리킨다."
+    },
+    {
+     "n": 8,
+     "text": "Home is south! Pip walks south.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 환하게 웃으며 숲길을 씩씩하게 걸어 나오는 핍. 숲 끝에 작은 집이 보인다."
+    },
+    {
+     "n": 9,
+     "text": "In the evening, Pip sings the bird song.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 저녁, 침대 위에 앉아 창밖 달을 보며 입을 열고 노래하는 핍. 창가 나무에 작은 새가 앉아 있다."
+    },
+    {
+     "n": 10,
+     "text": "Good evening, bird. Good evening, Pip.",
+     "art": "주인공 Pip(시트 pip-stages.jpg 닻 그대로 — 양쪽 분홍 깃 아가미 · 초록 줄무늬 털모자 위 노란 조개 · 가슴의 나침반 · 말린 분홍 꼬리). 침대에서 이불을 덮고 눈을 감은 핍. 창밖 나무 가지에서 작은 새도 잠든다. 달과 별."
+    }
+   ],
+   "question": {
+    "prompt_ko": "핍이 나침반을 들여다본 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     6,
+     8
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Pip looks at the compass."
+    }
+   }
+  },
+  {
+   "id": "own-cast-tug",
+   "kind": "cast",
+   "who": "tug",
+   "theme": "feelings",
+   "title": "Brave Tug",
+   "title_ko": "씩씩한 터그",
+   "summary_ko": "아침부터 뛰는 터그가 핍과 함께 높은 언덕에 가서 먼저 올라갑니다.\n바람에 날아간 빨간 깃털을 나무에 올라 되찾고 핍을 불러, 저녁엔 깃털과 함께 잠듭니다.",
+   "premeet": [
+    "feather"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Tug wakes up and jumps.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 아침, 침대에서 일어나자마자 두 팔을 들고 크게 뛰어오르는 터그. 신난 얼굴."
+    },
+    {
+     "n": 2,
+     "text": "A red feather is on Tug's head.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 거울 앞에 서서 머리 위 빨간 깃털을 손으로 살짝 만지며 웃는 터그."
+    },
+    {
+     "n": 3,
+     "text": "Tug and Pip walk to a big hill.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이) · 친구 Pip(시트 pip-stages.jpg). 둘이 나란히 걸어 큰 언덕 아래에 도착한다. 언덕 위에 큰 바위들."
+    },
+    {
+     "n": 4,
+     "text": "The hill is tall. The rocks are big.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이) · 친구 Pip(시트 pip-stages.jpg). 높은 언덕과 큰 바위를 올려다보는 둘. 핍은 고개를 갸웃, 터그는 굵은 눈썹을 올리고 씩 웃는다."
+    },
+    {
+     "n": 5,
+     "text": "Tug says, I can climb first!",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 가슴을 펴고 한 손을 번쩍 든 터그. 뒤에 친구 Pip(시트 pip-stages.jpg)이 보고 있다."
+    },
+    {
+     "n": 6,
+     "text": "Tug jumps up the rocks to the top.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 큰 바위에서 바위로 크게 뛰어 언덕 꼭대기로 올라가는 터그."
+    },
+    {
+     "n": 7,
+     "text": "The wind takes Tug's feather! It is in a tall tree.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 언덕 위에서 바람이 불어 빨간 깃털이 날아가 키 큰 나무 가지에 걸린다. 깜짝 놀라 입을 동그랗게 연 터그."
+    },
+    {
+     "n": 8,
+     "text": "Tug is brave. Tug climbs the tree.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 키 큰 나무 줄기를 두 손으로 잡고 씩씩하게 오르는 터그. 가지 끝에 빨간 깃털."
+    },
+    {
+     "n": 9,
+     "text": "Tug holds the feather. Come up, Pip!",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 나무 가지에서 빨간 깃털을 손에 쥐고 아래를 향해 손짓하는 터그. 아래에서 친구 Pip(시트 pip-stages.jpg)이 웃으며 올려다본다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Tug sleeps with the feather.",
+     "art": "주인공 Tug(시트 cast-tug.jpg 닻 그대로 — 크게 말린 크림색 두 뿔 · 흰 곱슬 털 위 빨간 깃털 하나 · 굵은 눈썹 · 크림색 주둥이). 저녁, 침대에서 잠든 터그. 머리 위 빨간 깃털. 창밖에 달."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바람이 터그의 깃털을 가져간 그림은 어느 것인가요?",
+    "choices": [
+     1,
+     6,
+     9
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "The wind takes Tug's feather!"
+    }
+   }
+  },
+  {
+   "id": "own-cast-fen",
+   "kind": "cast",
+   "who": "fen",
+   "theme": "nature",
+   "title": "Fen and the Dry Garden",
+   "title_ko": "펜과 마른 꽃밭",
+   "summary_ko": "펜이 아침 꽃밭에서 꽃들이 말라 있는 것을 가만히 보고, 호수 물을 컵에 떠 옵니다.\n빨리 걷다 물이 쏟아지자 천천히 걸어 꽃과 떡잎에 물을 주고, 저녁에 따뜻한 풀밭에서 잠듭니다.",
+   "premeet": [
+    "sprout"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Fen sits in the garden.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 아침 햇살 속 작은 꽃밭 가에 조용히 앉은 펜."
+    },
+    {
+     "n": 2,
+     "text": "A small green sprout is on Fen's head.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 가까이 본 펜의 얼굴. 정수리의 떡잎 두 장이 햇빛에 반짝인다. 반쯤 감은 차분한 눈."
+    },
+    {
+     "n": 3,
+     "text": "The flowers in the garden are dry.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 고개 숙인 꽃들과 마른 흙. 펜이 꽃 하나를 가만히 내려다본다."
+    },
+    {
+     "n": 4,
+     "text": "Fen stands and looks. Fen is quiet.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 꽃밭 가운데 가만히 서서 주위를 천천히 둘러보는 펜. 멀리 호수가 보인다."
+    },
+    {
+     "n": 5,
+     "text": "Fen sees the lake. The water is clean and cold.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 맑은 호숫가에 다다라 물을 조용히 들여다보는 펜."
+    },
+    {
+     "n": 6,
+     "text": "Fen fills a cup with water.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 호숫가에 쪼그려 앉아 작은 컵에 물을 조심스럽게 담는 펜."
+    },
+    {
+     "n": 7,
+     "text": "Fen walks fast. The water falls!",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 컵을 들고 빨리 걷다가 물이 컵 밖으로 튀어 떨어진다. 펜의 눈이 살짝 커진다."
+    },
+    {
+     "n": 8,
+     "text": "Fen stops. Fen walks slow, slow, slow.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 두 손으로 컵을 받쳐 들고 아주 작은 걸음으로 천천히 걷는 펜. 차분한 얼굴."
+    },
+    {
+     "n": 9,
+     "text": "Fen waters the flowers and the sprout.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 꽃밭에서 꽃에 물을 조금씩 붓는 펜. 정수리의 떡잎에도 물방울이 맺혀 있다."
+    },
+    {
+     "n": 10,
+     "text": "It is evening. Fen sleeps in the soft grass.",
+     "art": "주인공 Fen(시트 cast-fen.jpg 닻 그대로 — 끝이 노란 나뭇가지 뿔 · 정수리의 떡잎 두 장 · 반쯤 감은 눈 · 이마의 크림색 점 셋). 저녁, 고개를 든 꽃들 옆 부드러운 풀밭에 웅크려 잠든 펜. 하늘에 달과 별."
+    }
+   ],
+   "question": {
+    "prompt_ko": "펜이 컵에 물을 담은 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     5,
+     9
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Fen fills a cup with water."
+    }
+   }
+  },
+  {
+   "id": "own-cast-zig",
+   "kind": "cast",
+   "who": "zig",
+   "theme": "school_play",
+   "title": "Zig and the Paper Boat",
+   "title_ko": "지그와 종이배",
+   "summary_ko": "지그와 펜이 종이배를 만들어 호수에 띄우지만, 바람이 없어 배가 가만히 있습니다.\n지그가 모래 위에서 춤추며 빙글 돌자 바람개비가 돌고 바람이 배를 밀어 주고, 지그는 「나는 바람이야!」 하고 장난칩니다.",
+   "premeet": [
+    "pinwheel"
+   ],
+   "pages": [
+    {
+     "n": 1,
+     "text": "It is morning. Zig dances and turns.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 아침, 방 한가운데서 두 팔을 벌리고 빙글 도는 지그. 신난 얼굴."
+    },
+    {
+     "n": 2,
+     "text": "A pinwheel is on Zig's head.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 정수리의 바람개비가 크게 보이는 지그의 얼굴. 크고 동그란 눈이 위를 본다."
+    },
+    {
+     "n": 3,
+     "text": "Zig and Fen make a paper boat.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀) · 친구 Fen(시트 cast-fen.jpg). 둘이 탁자에 앉아 종이를 접어 작은 종이배를 만든다."
+    },
+    {
+     "n": 4,
+     "text": "They walk to the lake. The boat is ready.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀) · 친구 Fen(시트 cast-fen.jpg). 종이배를 들고 호숫가로 걸어가는 둘."
+    },
+    {
+     "n": 5,
+     "text": "The boat stays in one place. The water is quiet.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 잔잔한 호수 위에 가만히 떠 있는 종이배. 호숫가에서 바라보는 지그."
+    },
+    {
+     "n": 6,
+     "text": "Zig waits. The pinwheel is quiet.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 모래 위에 앉아 턱을 괴고 기다리는 지그. 바람개비도 멈춰 있다."
+    },
+    {
+     "n": 7,
+     "text": "Zig dances on the sand. The pinwheel turns!",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 모래 위에서 빙글 돌며 춤추는 지그. 정수리의 바람개비가 돌기 시작한다."
+    },
+    {
+     "n": 8,
+     "text": "The wind pushes the boat. Go, boat, go!",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀) · 친구 Fen(시트 cast-fen.jpg). 바람에 종이배가 호수 위로 미끄러져 간다. 지그는 손을 흔들고 펜은 조용히 웃는다."
+    },
+    {
+     "n": 9,
+     "text": "Zig turns and says, I am the wind!",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 한쪽 발로 빙글 돌며 장난스럽게 웃는 지그. 옆에서 친구 Fen(시트 cast-fen.jpg)이 미소 짓는다."
+    },
+    {
+     "n": 10,
+     "text": "In the evening, Zig sleeps. Good evening, wind.",
+     "art": "주인공 Zig(시트 cast-zig.jpg 닻 그대로 — 보라·노랑 고리 등딱지와 꼬리 · 정수리의 바람개비 · 크고 동그란 눈 · 뾰족한 귀). 저녁, 침대에서 잠든 지그. 창가에 종이배. 정수리의 바람개비가 살짝 돈다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "바람개비가 돌기 시작한 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     6,
+     9
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "The pinwheel turns!"
+    }
+   }
+  }
+ ]
+}

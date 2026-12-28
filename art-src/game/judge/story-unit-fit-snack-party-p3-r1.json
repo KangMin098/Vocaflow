@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-snack-party-p3.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": false,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": false,
+      "sentence": true
+    },
+    "count": "family 3, bread 3",
+    "fix": "Give mom exactly three feathery gill stalks on EACH side like the mom master (her left side currently shows four); pull the camera back slightly so mom's left gills and the sister's right gills stay fully inside the frame with a small margin.",
+    "note": "엄마(보라 옷·흰 꽃)·형(파란 티)·누나/여동생(노란 옷) 셋이 둥근 손으로 원화와 같은 식빵을 한 장씩 들고 베어 물어 문장은 맞다. 그러나 엄마 왼쪽 아가미가 네 가닥으로 원화(한쪽 세 가닥)와 다르고, 엄마 왼쪽·동생 오른쪽 아가미 끝이 화면 끝에 닿아 잘린다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

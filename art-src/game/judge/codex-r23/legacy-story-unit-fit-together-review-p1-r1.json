@@ -1,0 +1,54 @@
+{
+  "story-unit-fit-together-review-p1": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": null,
+    "count": "인물 2",
+    "note": "엄마의 연보라 원피스·흰 꽃과 아빠의 갈색 콧수염·청록 티셔츠가 원화와 같고 두 인물만 초원에 서 있다.",
+    "fix": null,
+    "seen": [
+      "p1.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "mom.png",
+      "dad.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:41:50.007729+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-together-review/p1.r1.png",
+    "image_sha256": "f177d94db0ea57e5c15df2d7a0601efd80ec11543306ad679847ce788c21ebd2",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-together-review/p1.r1.png": "f177d94db0ea57e5c15df2d7a0601efd80ec11543306ad679847ce788c21ebd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/mom.png": "220662878fbe2142ff9e15dfe9a531fea21fbada4a96b0f87f40bd7ba26b098a",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/dad.png": "2b5ff873e4e0ee2de0d4b2d4c6a92990b22cf448078d0363f0240a59b4d73ec9"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

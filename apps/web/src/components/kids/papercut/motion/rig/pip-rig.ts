@@ -81,6 +81,9 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
   const head = data.parts.head.joint, mouths = {} as Record<Drawn, Sprite>, palms = {} as Record<Side, Sprite>
   for (const m of ['mouthSmile', 'mouthOpen', 'mouthChew'] as const) { const s = sprite(m), k = m === 'mouthOpen' ? 1.75 : 1.6; s.scale.set(s.scale.x * k); s.position.set(PIP_AT.mouth[0] - head[0], PIP_AT.mouth[1] - head[1] + (m === 'mouthOpen' ? 14 : 0)); s.zIndex = 1.5; joints.head.addChild(s); mouths[m] = s }
   for (const side of ['l', 'r'] as const) { const e = data.parts[`arm-lower-${side}`].joint, p = PIP_AT.hand[side], s = sprite('palm', 0.5, 0.86); s.scale.set(s.scale.x * 2.3 * (side === 'l' ? -1 : 1), s.scale.y * 2.3); s.position.set((p[0] - e[0]) * 0.72, (p[1] - e[1]) * 0.72); s.rotation = Math.atan2(p[1] - e[1], p[0] - e[0]) + Math.PI / 2; s.zIndex = 2; joints[`arm-lower-${side}`].addChild(s); palms[side] = s }
+  /** 따로 그린 손 관절(hand-l · hand-r)이 있으면 핍은 그 손을 쓴다. 손 그림이 없는 주인공은 위의 펼친 손 조각을 그대로 쓴다 */
+  const hands: Partial<Record<Side, Container>> = {}
+  for (const side of ['l', 'r'] as const) { const hand = joints[`hand-${side}`]; if (hand) hands[side] = hand }
   const mid = [PIP_AT.eyes[0] - head[0], PIP_AT.eyes[1] - head[1]]
   // ── 누구인가: 관절과 이름은 그대로 두고 그림과 관절 자리만 갈아 끼운다 ──
   let now: Who = 'pip', group: Stage = 1, gone = false, sized = 1, hatted = false, asked = 0
@@ -186,8 +189,17 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
       const low = (r: { upper: number }) => (e[0] - s[0]) * Math.sin(r.upper) + (e[1] - s[1]) * Math.cos(r.upper)
       const a = go(bend), r = group === 3 && y < 1060 && y > 560 ? ((b: { upper: number; lower: number }) => (low(b) > low(a) ? b : a))(go(-bend)) /* 손이 얼굴에 가면 팔꿈치를 떨군다. 들면 얼굴을 가린다 */ : group === 1 || Math.abs(x - PIP_AT.middle) > 300 ? a : ((b: { upper: number; lower: number }) => (out(b) > out(a) + 1 ? b : a))(go(-bend)); joints[`arm-upper-${side}`].rotation = r.upper; joints[`arm-lower-${side}`].rotation = r.lower
     },
-    openHand(side, on) { rig.hand(side, on ? 'open' : null) },
-    hand(side, shape) { const t = shape && shape !== 'open' ? shapes[shape] : null; palms[side].visible = shape === 'open' || !!t || (group < 3 && shape === 'point'); if (shape) palms[side].texture = t ?? palmNow[side] },
+    // 핍의 펼친 손은 R24 그린 손(기울이기 · 손바닥 조각 숨김), 다른 주인공과 다른 손 모양은 D2 의 손바닥 조각
+    openHand(side, on) {
+      const hand = hands[side]
+      if (hand && now === 'pip') { palms[side].visible = false; hand.visible = true; hand.rotation = on ? (side === 'l' ? -0.1 : 0.1) : 0 }
+      else rig.hand(side, on ? 'open' : null)
+    },
+    hand(side, shape) {
+      const hand = hands[side]
+      if (hand && now === 'pip' && (shape === 'open' || shape === null)) { rig.openHand(side, shape === 'open'); return }
+      const t = shape && shape !== 'open' ? shapes[shape] : null; palms[side].visible = shape === 'open' || !!t || (group < 3 && shape === 'point'); if (shape) palms[side].texture = t ?? palmNow[side]
+    },
     bare(on) { if (now === 'pip') joints.beanie.visible = !on; else { const k = extra.get('crest'); if (k) k.pin.visible = !on && !hatted } },
     tuck(v) { for (const n of ['cloak', 'wing-low-l', 'wing-low-r', 'coat-l', 'coat-r']) { const e = extra.get(n); if (e) e.pin.scale.y = v } },
     front(n, on) { joints[n].zIndex = on ? 50 : rest[n].z },

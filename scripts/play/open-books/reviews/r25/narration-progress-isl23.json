@@ -1,0 +1,4113 @@
+{
+ "made_at": "2026-12-25T08:00:55.515Z",
+ "summary": {
+  "snapshot": {
+   "dir": "C:/Users/kille/AppData/Local/Temp/claude/409945cbfe235030/b5384fb1-8a39-419d-be38-567e22a37b41/scratchpad/snap",
+   "queue": {
+    "sha256": "ae598f59b8f09475712781730dd60b39e612cea10c3ffc03e17b0c3d0a45e996",
+    "mtime": "2026-12-25T06:03:58.088Z"
+   },
+   "ledger": {
+    "sha256": "3e6b86d047c7195c818a68275d11f2d2009eab1464957d249178f67b5a29c4eb",
+    "mtime": "2026-12-25T06:03:58.304Z"
+   },
+   "book_order": {
+    "sha256_file": "a88eadc8b9bcb1f1bfbe9828bdd8c310012b28ecfcc1d620a77dab7e56f9ad1c",
+    "sha_field": "99a69c22fb2e5d15e39312d527d4b7258172c97477427370d0afaa2a9ebd530a",
+    "mtime": "2026-12-24T11:54:03.591Z"
+   },
+   "quota_days": [
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "today_run_in_snapshot": false,
+   "last_log": "2026-12-24 · 요청 92(생산 70·고침 20·시험 2) · 받아 적기 260 · 만든 1009초 · 통과 조각 177 · 실패 조각 53 · 남은 요청 394 · 예상 끝 2027-01-03"
+  },
+  "start_run": "2026-12-25 17:00 KST",
+  "per_day": 90,
+  "retry_same_day": 2,
+  "sentence_cap": 9,
+  "queued_interactive": 516,
+  "ahead_of_first_isl23_request": 16,
+  "last_isl2_request_position": 53,
+  "measured": {
+   "days": [
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "production": {
+    "req": 151,
+    "seg": 532,
+    "pass": 454
+   },
+   "fix": {
+    "req": 80,
+    "seg": 154,
+    "pass": 84
+   },
+   "p_prod": 0.853,
+   "p_fix": 0.545,
+   "stop_rate": 0.125,
+   "audit_fail": "1/94 (23차 82권 1 · 24차 12/12)"
+  },
+  "counts": {
+   "isl2": {
+    "stories": 30,
+    "passed": 18
+   },
+   "isl3": {
+    "units": 30,
+    "stories": 27,
+    "passed": 2
+   },
+   "status": {
+    "통과·열림": 20,
+    "낭독 대기": 37,
+    "이야기 없음(설계 예외 · 22차)": 3
+   }
+  },
+  "eta": {
+   "best": {
+    "prod": 1,
+    "fix": 1,
+    "audit": 0,
+    "stop": 0,
+    "trials": 1,
+    "note": "실패 0 · 판정 막힘 0 · 429 0",
+    "isl2_all_p50": "2026-12-25",
+    "isl2_all_p90": "2026-12-25",
+    "isl3_all_p50": "2026-12-26",
+    "isl3_all_p90": "2026-12-26"
+   },
+   "measured": {
+    "prod": 0.8533834586466166,
+    "fix": 0.5454545454545454,
+    "audit": 0.010638297872340425,
+    "stop": 0,
+    "trials": 2000,
+    "note": "최근 3 한도 날 실측 통과율 생산 0.853 · 고침 0.545 · 판정 막힘 1/94 · 429 없음",
+    "isl2_all_p50": "2026-12-27",
+    "isl2_all_p90": "2026-12-29",
+    "isl3_all_p50": "2026-12-30",
+    "isl3_all_p90": "2026-12-31"
+   },
+   "worst": {
+    "prod": 0.8,
+    "fix": 0.417,
+    "audit": 0.02127659574468085,
+    "stop": 0.125,
+    "trials": 2000,
+    "note": "생산 실패 20% · 고침 통과 0.417(최근 가장 나쁜 날 12-24) · 판정 막힘 2/94 · 429 멈춤 날 실측 0.125",
+    "isl2_all_p50": "2026-12-29",
+    "isl2_all_p90": "2026-12-31",
+    "isl3_all_p50": "2027-01-01",
+    "isl3_all_p90": "2027-01-03"
+   }
+  }
+ },
+ "rows": [
+  {
+   "island": 2,
+   "unitNo": 1,
+   "rank": 2501,
+   "book_id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "title": "The Sea and the Snow",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 17,
+   "clips_passing": 17,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 17,
+    "nv_clear": 17
+   },
+   "audit": {
+    "file": "audit-records/b7d6e632-e82b-40bb-a6a6-648284e9c494.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 17,
+    "heard": 17,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:56:01.617Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 2,
+   "rank": 2502,
+   "book_id": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+   "title": "My Aunt and Her Album",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 15,
+   "clips_passing": 14,
+   "missing_clear": 2,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "2bdbbf6f10ae7b82",
+     "lane": "production",
+     "priority": 1,
+     "position": 17,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 1,
+    "meaning": 0,
+    "pages": 1
+   },
+   "bundle": {
+    "id": "be5fa93f-6e1b-4772-b2c6-7bdb246d81b9",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "worst": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-26"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 3,
+   "rank": 2503,
+   "book_id": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+   "title": "Is It a Toy?",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 15,
+   "clips_passing": 15,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "f5e160d8-e84a-4cfe-8ee6-3838df65818c",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 15,
+    "nv_clear": 15
+   },
+   "audit": {
+    "file": "audit-records/f5e160d8-e84a-4cfe-8ee6-3838df65818c.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 15,
+    "heard": 15,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:59:18.098Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 4,
+   "rank": 2504,
+   "book_id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+   "title": "My Pencil and My Page",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 16,
+   "clips_passing": 16,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "d1e30ec4-58b8-4eb8-98a9-bb08f6444d89",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 16,
+    "nv_clear": 16
+   },
+   "audit": {
+    "file": "audit-records/d1e30ec4-58b8-4eb8-98a9-bb08f6444d89.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 16,
+    "heard": 16,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:58:30.523Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 5,
+   "rank": 2505,
+   "book_id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+   "title": "A Nose Inside the Box",
+   "book_status": "ready",
+   "sentences": 14,
+   "clips_made": 14,
+   "clips_passing": 14,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "cc1ebcc9-b119-44cf-96d1-418253c5bdb2",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 14,
+    "nv_clear": 14
+   },
+   "audit": {
+    "file": "audit-records/cc1ebcc9-b119-44cf-96d1-418253c5bdb2.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 14,
+    "heard": 14,
+    "meaning_changes": 0,
+    "at": "2026-12-25T06:00:47.433Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 6,
+   "rank": 2506,
+   "book_id": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+   "title": "Is a Toy Inside?",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 17,
+   "clips_passing": 17,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "714e1cdf-ca88-434f-9858-e2389429eb63",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 17,
+    "nv_clear": 17
+   },
+   "audit": {
+    "file": "audit-records/714e1cdf-ca88-434f-9858-e2389429eb63.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 17,
+    "heard": 17,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:52:02.302Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 7,
+   "rank": 2507,
+   "book_id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+   "title": "The King and the Camp",
+   "book_status": "ready",
+   "sentences": 19,
+   "clips_made": 19,
+   "clips_passing": 19,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "cf08d96a-4f79-4e50-ad0a-c1f828461d51",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 19,
+    "nv_clear": 19
+   },
+   "audit": {
+    "file": "audit-records/cf08d96a-4f79-4e50-ad0a-c1f828461d51.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 19,
+    "heard": 19,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:38:58.673Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 8,
+   "rank": 2508,
+   "book_id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+   "title": "The Elephant and Me",
+   "book_status": "ready",
+   "sentences": 14,
+   "clips_made": 12,
+   "clips_passing": 11,
+   "missing_clear": 3,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "c68e8be296c96351",
+     "lane": "fix",
+     "priority": 0,
+     "position": 18,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 1,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "b5d8542b-8f1d-49aa-9faf-1c79432b0d92",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 14,
+    "nv_clear": 14
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-26"
+    },
+    "worst": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-27"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 9,
+   "rank": 2509,
+   "book_id": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+   "title": "Is a Hero Here?",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 15,
+   "clips_passing": 15,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "ee85cec3-5257-4bb7-ac60-eb0fad717163",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 15,
+    "nv_clear": 15
+   },
+   "audit": {
+    "file": "audit-records/ee85cec3-5257-4bb7-ac60-eb0fad717163.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 15,
+    "heard": 15,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:53:34.532Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 10,
+   "rank": 2510,
+   "book_id": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+   "title": "Mail Is Here!",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 16,
+   "clips_passing": 16,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "3abb9dd9-8eb3-4c3a-a992-cec79204b799",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 16,
+    "nv_clear": 16
+   },
+   "audit": {
+    "file": "audit-records/3abb9dd9-8eb3-4c3a-a992-cec79204b799.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 16,
+    "heard": 16,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:53:05.405Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 11,
+   "rank": 2511,
+   "book_id": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+   "title": "The Daughter Can Dance",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 18,
+   "clips_passing": 18,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "b3e456ce-f8e4-460e-9780-8a926abe8852",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 18,
+    "nv_clear": 18
+   },
+   "audit": {
+    "file": "audit-records/b3e456ce-f8e4-460e-9780-8a926abe8852.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 18,
+    "heard": 18,
+    "meaning_changes": 0,
+    "at": "2026-12-25T06:00:24.113Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 12,
+   "rank": 2512,
+   "book_id": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+   "title": "Is the Ring Here?",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 15,
+   "clips_passing": 15,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "a1a4645d-ce8a-427a-bb6c-bbb34d46297b",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 15,
+    "nv_clear": 15
+   },
+   "audit": {
+    "file": "audit-records/a1a4645d-ce8a-427a-bb6c-bbb34d46297b.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 15,
+    "heard": 15,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:58:06.335Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 13,
+   "rank": 2513,
+   "book_id": "181d4732-56b7-4ce3-853c-653ae8e84027",
+   "title": "The Girl and the Gold",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 14,
+   "clips_passing": 1,
+   "missing_clear": 17,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "adae38d361e0c33c",
+     "lane": "fix",
+     "priority": 1,
+     "position": 19,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "d5b3f86885cfe7c4",
+     "lane": "fix",
+     "priority": 1,
+     "position": 20,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "e844e1e77accfa68",
+     "lane": "fix",
+     "priority": 1,
+     "position": 21,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "f6b8df90638d12bf",
+     "lane": "fix",
+     "priority": 1,
+     "position": 22,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "443d287f8d6a09fc",
+     "lane": "production",
+     "priority": 1,
+     "position": 23,
+     "segs": 13,
+     "clear_segs_this_book": 13
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 13,
+    "meaning": 0,
+    "pages": 5
+   },
+   "bundle": {
+    "id": "4ee99830-1759-4ace-b52b-cf4283c5e1f6",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 14,
+   "rank": 2514,
+   "book_id": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+   "title": "Is It My Hobby?",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 13,
+   "clips_passing": 0,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "224df91077874553",
+     "lane": "fix",
+     "priority": 1,
+     "position": 24,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "0ac88d11c6f5e041",
+     "lane": "fix",
+     "priority": 1,
+     "position": 25,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "84b7089904e71572",
+     "lane": "production",
+     "priority": 1,
+     "position": 26,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "d0cff9009fae3115",
+     "lane": "production",
+     "priority": 1,
+     "position": 27,
+     "segs": 4,
+     "clear_segs_this_book": 4
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 13,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "bf7464a2-d6e9-4c1b-879f-0c6b0dd6204b",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 15,
+   "rank": 2515,
+   "book_id": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+   "title": "My Uncle and a Puppy",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 15,
+   "clips_passing": 15,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "08901dc9-4290-4fd5-8a68-51629c445a9b",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 15,
+    "nv_clear": 15
+   },
+   "audit": {
+    "file": "audit-records/08901dc9-4290-4fd5-8a68-51629c445a9b.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 15,
+    "heard": 15,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:57:40.762Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 16,
+   "rank": 2516,
+   "book_id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+   "title": "The Lion and the Letter",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 14,
+   "clips_passing": 0,
+   "missing_clear": 18,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "7b835bbec4fce389",
+     "lane": "fix",
+     "priority": 1,
+     "position": 28,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "774ceb51a0a35981",
+     "lane": "fix",
+     "priority": 1,
+     "position": 29,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "8ac3db080a752ab2",
+     "lane": "fix",
+     "priority": 1,
+     "position": 30,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "4d5a47d5fcd3c13e",
+     "lane": "production",
+     "priority": 1,
+     "position": 31,
+     "segs": 5,
+     "clear_segs_this_book": 5
+    },
+    {
+     "id": "9f5d9b1883440e9a",
+     "lane": "production",
+     "priority": 1,
+     "position": 32,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 14,
+    "meaning": 0,
+    "pages": 8
+   },
+   "bundle": {
+    "id": "5e27e07d-7662-4fa7-bb4b-414821e9e656",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 17,
+   "rank": 2517,
+   "book_id": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+   "title": "I Am a Bee",
+   "book_status": "ready",
+   "sentences": 20,
+   "clips_made": 20,
+   "clips_passing": 20,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "2c7ebbeb-00bd-4557-b6c6-0810cf2b4e97",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 20,
+    "nv_clear": 20
+   },
+   "audit": {
+    "file": "audit-records/2c7ebbeb-00bd-4557-b6c6-0810cf2b4e97.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 20,
+    "heard": 20,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:55:33.433Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 18,
+   "rank": 2518,
+   "book_id": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+   "title": "Uncle and the Puppy",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 16,
+   "clips_passing": 4,
+   "missing_clear": 14,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "6de6648fdb63db48",
+     "lane": "fix",
+     "priority": 1,
+     "position": 33,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "4ee30a45d428a6f3",
+     "lane": "production",
+     "priority": 1,
+     "position": 34,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "ae52d5a51106f8e7",
+     "lane": "production",
+     "priority": 1,
+     "position": 35,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 12,
+    "meaning": 0,
+    "pages": 8
+   },
+   "bundle": {
+    "id": "869fdef5-00d2-4e78-8246-044f1c8e7638",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-28"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 19,
+   "rank": 2519,
+   "book_id": "94ad4fbb-039b-4a46-b794-a71817916c81",
+   "title": "Jump at the Zoo",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 16,
+   "clips_passing": 3,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "903936e131f76b09",
+     "lane": "fix",
+     "priority": 1,
+     "position": 36,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "1fcce7e04db81281",
+     "lane": "production",
+     "priority": 1,
+     "position": 37,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "5690de8309aad44c",
+     "lane": "production",
+     "priority": 1,
+     "position": 38,
+     "segs": 4,
+     "clear_segs_this_book": 4
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 13,
+    "meaning": 0,
+    "pages": 8
+   },
+   "bundle": {
+    "id": "8874908e-98bd-414d-af43-7f44340f5193",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 20,
+   "rank": 2520,
+   "book_id": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+   "title": "The Woman at the Window",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 17,
+   "clips_passing": 17,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "df118222-71b2-4100-830e-f56bcdb1458e",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 17,
+    "nv_clear": 17
+   },
+   "audit": {
+    "file": "audit-records/df118222-71b2-4100-830e-f56bcdb1458e.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 17,
+    "heard": 17,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:57:15.799Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 21,
+   "rank": 2521,
+   "book_id": "48f6e551-59bf-42f5-b39b-22c895a327f6",
+   "title": "The Queen and the Fox",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 13,
+   "clips_passing": 3,
+   "missing_clear": 14,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "773b62cf6144fe59",
+     "lane": "fix",
+     "priority": 1,
+     "position": 39,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "c49c90ae22be35af",
+     "lane": "fix",
+     "priority": 1,
+     "position": 40,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "77bbeb26d381ffc0",
+     "lane": "production",
+     "priority": 1,
+     "position": 41,
+     "segs": 10,
+     "clear_segs_this_book": 10
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 10,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "9b126d25-adce-4106-b36d-0763559489ec",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 22,
+   "rank": 2522,
+   "book_id": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+   "title": "Up the Mountain",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 18,
+   "clips_passing": 18,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "13901a58-a28b-4403-a3c2-035639d02458",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 18,
+    "nv_clear": 18
+   },
+   "audit": {
+    "file": "audit-records/13901a58-a28b-4403-a3c2-035639d02458.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 18,
+    "heard": 18,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:39:29.299Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 23,
+   "rank": 2523,
+   "book_id": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+   "title": "The Robot and the Soup",
+   "book_status": "ready",
+   "sentences": 19,
+   "clips_made": 18,
+   "clips_passing": 2,
+   "missing_clear": 17,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "1fb74892c4252415",
+     "lane": "fix",
+     "priority": 1,
+     "position": 42,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "53b73311e8e3bf28",
+     "lane": "production",
+     "priority": 1,
+     "position": 43,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "c4153eba6ab5e5da",
+     "lane": "production",
+     "priority": 1,
+     "position": 44,
+     "segs": 7,
+     "clear_segs_this_book": 7
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 16,
+    "meaning": 0,
+    "pages": 9
+   },
+   "bundle": {
+    "id": "80c74d5c-4d42-4379-b335-cb3e9d092898",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 24,
+   "rank": 2524,
+   "book_id": "e92773ab-a612-4b87-a91f-926d6a265eba",
+   "title": "A Big Zoo",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 13,
+   "clips_passing": 13,
+   "missing_clear": 3,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "68a59f47-a524-4b90-9aec-d874c0b11fcb",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 16,
+    "nv_clear": 16
+   },
+   "audit": {
+    "file": "audit-records/68a59f47-a524-4b90-9aec-d874c0b11fcb.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 16,
+    "heard": 16,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:40:59.210Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 25,
+   "rank": 2525,
+   "book_id": "11043d47-c851-4943-8a6f-129660a103ec",
+   "title": "The Man and the Map",
+   "book_status": "ready",
+   "sentences": 19,
+   "clips_made": 18,
+   "clips_passing": 2,
+   "missing_clear": 17,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "b92ede329ead88d9",
+     "lane": "fix",
+     "priority": 1,
+     "position": 45,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "5462cf372bc695fc",
+     "lane": "production",
+     "priority": 1,
+     "position": 46,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "cd1dc87fe472146b",
+     "lane": "production",
+     "priority": 1,
+     "position": 47,
+     "segs": 7,
+     "clear_segs_this_book": 7
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 16,
+    "meaning": 0,
+    "pages": 9
+   },
+   "bundle": {
+    "id": "6aa1364f-2a66-4853-a032-217bb978aa25",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 26,
+   "rank": 2526,
+   "book_id": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+   "title": "The Kid Can Win",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 11,
+   "clips_passing": 1,
+   "missing_clear": 14,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "c6d57b54aa3be9b2",
+     "lane": "fix",
+     "priority": 1,
+     "position": 48,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "53b796a8665d223a",
+     "lane": "fix",
+     "priority": 1,
+     "position": 49,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "89be8e02def1a8fd",
+     "lane": "production",
+     "priority": 1,
+     "position": 50,
+     "segs": 10,
+     "clear_segs_this_book": 10
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 10,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "cde988fd-0615-4218-af8f-0c3333057228",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 27,
+   "rank": 2527,
+   "book_id": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+   "title": "Is It My Sock?",
+   "book_status": "ready",
+   "sentences": 12,
+   "clips_made": 12,
+   "clips_passing": 12,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "db4d2372-8f7c-4351-8028-cbd9ba6d0e52",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 12,
+    "nv_clear": 12
+   },
+   "audit": {
+    "file": "audit-records/db4d2372-8f7c-4351-8028-cbd9ba6d0e52.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 12,
+    "heard": 12,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:40:07.295Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 28,
+   "rank": 2528,
+   "book_id": "71dccc33-f259-4221-9476-5aaeb37b0829",
+   "title": "The Yellow Bus",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 15,
+   "clips_passing": 15,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "bb7bde26-a77c-4324-9de9-84c383ee0bbb",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 15,
+    "nv_clear": 15
+   },
+   "audit": {
+    "file": "audit-records/bb7bde26-a77c-4324-9de9-84c383ee0bbb.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 15,
+    "heard": 15,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:47:07.793Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 2,
+   "unitNo": 29,
+   "rank": 2529,
+   "book_id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+   "title": "Sell, Sell, Sell!",
+   "book_status": "ready",
+   "sentences": 13,
+   "clips_made": 12,
+   "clips_passing": 0,
+   "missing_clear": 13,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "60cc973975ee219e",
+     "lane": "fix",
+     "priority": 1,
+     "position": 51,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "54eabe234d1fb69f",
+     "lane": "production",
+     "priority": 1,
+     "position": 52,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "b52529ece2183247",
+     "lane": "production",
+     "priority": 1,
+     "position": 53,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 12,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "5472c540-17ac-41fe-8fc1-90f3a3c96931",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 2,
+   "unitNo": 30,
+   "rank": 2530,
+   "book_id": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+   "title": "I Am Mad",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 15,
+   "clips_passing": 15,
+   "missing_clear": 2,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "2535b660-ec93-485f-9a1a-d2f5d0cae81e",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 17,
+    "nv_clear": 17
+   },
+   "audit": {
+    "file": "audit-records/2535b660-ec93-485f-9a1a-d2f5d0cae81e.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 17,
+    "heard": 17,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:49:14.114Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 3,
+   "unitNo": 1,
+   "rank": 2601,
+   "book_id": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+   "title": "Show Me a Ship!",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 17,
+   "clips_passing": 1,
+   "missing_clear": 11,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "6fa35e74a947c3b1",
+     "lane": "fix",
+     "priority": 1,
+     "position": 54,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "04842e22ee3704fe",
+     "lane": "production",
+     "priority": 1,
+     "position": 55,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "2005a959e6ef123a",
+     "lane": "production",
+     "priority": 1,
+     "position": 56,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 10,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "f8c42c4c-a147-4bb6-9d12-532b9f5dacad",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-27"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 2,
+   "rank": 2602,
+   "book_id": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+   "title": "Can I Choose My Lunch?",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 9,
+   "clips_passing": 0,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "81a14f03d4c55c8a",
+     "lane": "fix",
+     "priority": 1,
+     "position": 57,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "e65c7a8f53b17bb9",
+     "lane": "fix",
+     "priority": 1,
+     "position": 58,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "81051135bde2822e",
+     "lane": "fix",
+     "priority": 1,
+     "position": 59,
+     "segs": 4,
+     "clear_segs_this_book": 4
+    },
+    {
+     "id": "e9bcdb16f38f86c7",
+     "lane": "production",
+     "priority": 1,
+     "position": 60,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 9,
+    "meaning": 0,
+    "pages": 3
+   },
+   "bundle": {
+    "id": "eb49dab9-1657-4dba-8917-157120a66084",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 3,
+   "book_id": null,
+   "title": "Think, Think! The Weather Can Change",
+   "status": "이야기 없음(설계 예외 · 22차)"
+  },
+  {
+   "island": 3,
+   "unitNo": 4,
+   "rank": 2604,
+   "book_id": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+   "title": "Morning! Can You Sing?",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 14,
+   "clips_passing": 0,
+   "missing_clear": 11,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "486d951828fe482f",
+     "lane": "fix",
+     "priority": 1,
+     "position": 61,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "f059a460299a2bb6",
+     "lane": "production",
+     "priority": 1,
+     "position": 62,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 9,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "f4953d1e-47ea-4588-b5ff-341507e63b49",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 5,
+   "rank": 2605,
+   "book_id": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+   "title": "Come and Kick!",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 14,
+   "clips_passing": 0,
+   "missing_clear": 12,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "7a11378891af8515",
+     "lane": "fix",
+     "priority": 1,
+     "position": 63,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "30c2f4919db28e2e",
+     "lane": "production",
+     "priority": 1,
+     "position": 64,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "5ba1fa8b67bcafff",
+     "lane": "production",
+     "priority": 1,
+     "position": 65,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 10,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "0b951ecf-162e-4948-bc58-5daeb38f4d3e",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 6,
+   "rank": 2606,
+   "book_id": "3292396e-f0f6-432f-b626-ed803fae2e31",
+   "title": "Can I Pick the Gold?",
+   "book_status": "ready",
+   "sentences": 13,
+   "clips_made": 12,
+   "clips_passing": 0,
+   "missing_clear": 13,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "27ffc3340ba4e109",
+     "lane": "fix",
+     "priority": 1,
+     "position": 66,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "162d3cb974a56f39",
+     "lane": "production",
+     "priority": 1,
+     "position": 67,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "9bd7bcae46a554a3",
+     "lane": "production",
+     "priority": 1,
+     "position": 68,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 12,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "0f973a9b-c383-4f8a-8e8b-8092db79a719",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 7,
+   "rank": 2607,
+   "book_id": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+   "title": "The Evening Song",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 15,
+   "clips_passing": 0,
+   "missing_clear": 18,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "b78f1a8c8ea14ed0",
+     "lane": "fix",
+     "priority": 1,
+     "position": 69,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "153a951274912b9f",
+     "lane": "fix",
+     "priority": 1,
+     "position": 70,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "b540519c93f57d2e",
+     "lane": "production",
+     "priority": 1,
+     "position": 71,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "f03835671a88451f",
+     "lane": "production",
+     "priority": 1,
+     "position": 72,
+     "segs": 6,
+     "clear_segs_this_book": 6
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 15,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "ec057488-0238-4213-84ff-1812802493c9",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 8,
+   "rank": 2608,
+   "book_id": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+   "title": "A Clean Place to Play",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 15,
+   "clips_passing": 1,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "c84c306302b9eee1",
+     "lane": "fix",
+     "priority": 1,
+     "position": 73,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "0ed0d5ce9c56e092",
+     "lane": "production",
+     "priority": 1,
+     "position": 74,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "5f54eaff29528352",
+     "lane": "production",
+     "priority": 1,
+     "position": 75,
+     "segs": 5,
+     "clear_segs_this_book": 5
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 14,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "997de57e-58a6-4f73-9e62-34c7bea67a62",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 9,
+   "rank": 2609,
+   "book_id": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+   "title": "Can I Draw It?",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 16,
+   "clips_passing": 0,
+   "missing_clear": 17,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "204aedcb3620be91",
+     "lane": "fix",
+     "priority": 1,
+     "position": 76,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "016f68ae1aea87a8",
+     "lane": "fix",
+     "priority": 1,
+     "position": 77,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "cc6638119c8d9706",
+     "lane": "production",
+     "priority": 1,
+     "position": 78,
+     "segs": 6,
+     "clear_segs_this_book": 6
+    },
+    {
+     "id": "ded5aa10ec7068df",
+     "lane": "production",
+     "priority": 1,
+     "position": 79,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 15,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "ad075d8d-5c1f-416f-8422-fe55f9efa57b",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 10,
+   "rank": 2610,
+   "book_id": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+   "title": "Stop and Smile!",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 14,
+   "clips_passing": 1,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "a07c9720a5446ea6",
+     "lane": "fix",
+     "priority": 1,
+     "position": 80,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "7e248f9cf6ccbd06",
+     "lane": "fix",
+     "priority": 1,
+     "position": 81,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "ef55d7a29063ff79",
+     "lane": "fix",
+     "priority": 1,
+     "position": 82,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "146c8b70bd6fade0",
+     "lane": "fix",
+     "priority": 1,
+     "position": 83,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "817659191ed86b5f",
+     "lane": "production",
+     "priority": 1,
+     "position": 84,
+     "segs": 11,
+     "clear_segs_this_book": 11
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 11,
+    "meaning": 0,
+    "pages": 5
+   },
+   "bundle": {
+    "id": "4fa51deb-58b4-4785-a08d-7fbcd54593eb",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 11,
+   "rank": 2611,
+   "book_id": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+   "title": "I Want a Kind Friend",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 16,
+   "clips_passing": 16,
+   "missing_clear": 0,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "171ed4d5-5773-401c-b14f-fc3f53c15d97",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 16,
+    "nv_clear": 16
+   },
+   "audit": {
+    "file": "audit-records/171ed4d5-5773-401c-b14f-fc3f53c15d97.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 16,
+    "heard": 16,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:42:35.206Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 3,
+   "unitNo": 12,
+   "rank": 2612,
+   "book_id": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+   "title": "We Plan to Travel",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 14,
+   "clips_passing": 0,
+   "missing_clear": 16,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "a914f6700797733c",
+     "lane": "fix",
+     "priority": 1,
+     "position": 85,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "2fea1b8fef4425a2",
+     "lane": "production",
+     "priority": 1,
+     "position": 86,
+     "segs": 5,
+     "clear_segs_this_book": 5
+    },
+    {
+     "id": "f88a824a029e6d42",
+     "lane": "production",
+     "priority": 1,
+     "position": 87,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 14,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "ca7d7542-b465-4374-99ec-336f75e9437c",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-25",
+     "p90": "2026-12-25"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 13,
+   "rank": 2613,
+   "book_id": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+   "title": "We Make a Cake",
+   "book_status": "ready",
+   "sentences": 20,
+   "clips_made": 15,
+   "clips_passing": 0,
+   "missing_clear": 20,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "d74d3cea1359f98d",
+     "lane": "fix",
+     "priority": 1,
+     "position": 88,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "bd5a683d95be6724",
+     "lane": "fix",
+     "priority": 1,
+     "position": 89,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "25630b893f5c90fd",
+     "lane": "fix",
+     "priority": 1,
+     "position": 90,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "f2cf1e8af2cb80f9",
+     "lane": "fix",
+     "priority": 1,
+     "position": 91,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "6953cc4348afbf5e",
+     "lane": "production",
+     "priority": 1,
+     "position": 92,
+     "segs": 14,
+     "clear_segs_this_book": 14
+    },
+    {
+     "id": "e32cdc5a67f7b6ed",
+     "lane": "production",
+     "priority": 1,
+     "position": 93,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 15,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "a6ac0302-9aa7-4759-8d72-fe3b9f97107f",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-29",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 14,
+   "rank": 2614,
+   "book_id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+   "title": "It Is Time to Hike",
+   "book_status": "ready",
+   "sentences": 20,
+   "clips_made": 19,
+   "clips_passing": 2,
+   "missing_clear": 17,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "091ecea86a3335ba",
+     "lane": "fix",
+     "priority": 1,
+     "position": 94,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "257e4e763d07a562",
+     "lane": "production",
+     "priority": 1,
+     "position": 95,
+     "segs": 7,
+     "clear_segs_this_book": 7
+    },
+    {
+     "id": "c8d0d58d88de47e4",
+     "lane": "production",
+     "priority": 1,
+     "position": 96,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 16,
+    "meaning": 0,
+    "pages": 9
+   },
+   "bundle": {
+    "id": "baed7428-1edd-48d1-99a4-6bf571518958",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-29",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 15,
+   "rank": 2615,
+   "book_id": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+   "title": "Is the Puppy Home Alone?",
+   "book_status": "ready",
+   "sentences": 13,
+   "clips_made": 9,
+   "clips_passing": 0,
+   "missing_clear": 13,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "7d474ad7c239b9ac",
+     "lane": "fix",
+     "priority": 1,
+     "position": 97,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "6ad097f0bec08332",
+     "lane": "production",
+     "priority": 1,
+     "position": 98,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 9,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "3260ad0a-d655-44ee-b7b6-cc3e01566eec",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-28"
+    },
+    "worst": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-30"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 16,
+   "rank": 2616,
+   "book_id": "df15f4d7-3724-43c5-be1a-e53c97565347",
+   "title": "I Introduce My Robot",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 15,
+   "clips_passing": 0,
+   "missing_clear": 18,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "f4def6bb2b6c9b00",
+     "lane": "fix",
+     "priority": 1,
+     "position": 99,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "53e2c8c2b3941f25",
+     "lane": "production",
+     "priority": 1,
+     "position": 100,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "cf81d59e791c0ef6",
+     "lane": "production",
+     "priority": 1,
+     "position": 101,
+     "segs": 6,
+     "clear_segs_this_book": 6
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 15,
+    "meaning": 0,
+    "pages": 8
+   },
+   "bundle": {
+    "id": "7c991edb-f26a-4c54-8de4-2f9051975ec1",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-27",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-29",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 17,
+   "rank": 2617,
+   "book_id": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+   "title": "I Want to Play a Game",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 13,
+   "clips_passing": 2,
+   "missing_clear": 14,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "597c558a599ec05e",
+     "lane": "fix",
+     "priority": 1,
+     "position": 102,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "977bec23fd1dc80d",
+     "lane": "production",
+     "priority": 1,
+     "position": 103,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "a9f53a069cb116f2",
+     "lane": "production",
+     "priority": 1,
+     "position": 104,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 11,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "3f93ec1e-9698-4468-b060-b9c5584aba8d",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-29",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 18,
+   "rank": 2618,
+   "book_id": "40787b43-462d-4471-be2c-217463351e79",
+   "title": "A Nice Place to Skate",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 14,
+   "clips_passing": 1,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "a35ac51156fd408f",
+     "lane": "fix",
+     "priority": 1,
+     "position": 105,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "8b20e71b9f7e8a3a",
+     "lane": "fix",
+     "priority": 1,
+     "position": 106,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "518dca2eef9637ac",
+     "lane": "production",
+     "priority": 1,
+     "position": 107,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "d4501a3464b680a8",
+     "lane": "production",
+     "priority": 1,
+     "position": 108,
+     "segs": 4,
+     "clear_segs_this_book": 4
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 13,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "1911cb76-e7c8-4bb8-a940-1fe1862bcc21",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-29",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 19,
+   "rank": 2619,
+   "book_id": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+   "title": "A Gray Day",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 14,
+   "clips_passing": 1,
+   "missing_clear": 16,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "e77c5abd745d6ea1",
+     "lane": "fix",
+     "priority": 1,
+     "position": 109,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "7236304b2710550b",
+     "lane": "fix",
+     "priority": 1,
+     "position": 110,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "281460da6924bb87-t2",
+     "lane": "production",
+     "priority": 1,
+     "position": 111,
+     "segs": 4,
+     "clear_segs_this_book": 4
+    },
+    {
+     "id": "fcd1db8ba90370e5",
+     "lane": "production",
+     "priority": 1,
+     "position": 112,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 13,
+    "meaning": 0,
+    "pages": 8
+   },
+   "bundle": {
+    "id": "c73d7044-de56-4189-9db1-78c5bf264854",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-29",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 20,
+   "rank": 2620,
+   "book_id": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+   "title": "Lunch at the Beach",
+   "book_status": "ready",
+   "sentences": 17,
+   "clips_made": 12,
+   "clips_passing": 1,
+   "missing_clear": 16,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "f77435ab1ce51ed1",
+     "lane": "fix",
+     "priority": 1,
+     "position": 113,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "71dc88dcd4cd6725",
+     "lane": "fix",
+     "priority": 1,
+     "position": 114,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "e9d3ea416c3f6dab",
+     "lane": "fix",
+     "priority": 1,
+     "position": 115,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "a45bc3e1b3d67570",
+     "lane": "production",
+     "priority": 1,
+     "position": 116,
+     "segs": 11,
+     "clear_segs_this_book": 11
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 11,
+    "meaning": 0,
+    "pages": 5
+   },
+   "bundle": {
+    "id": "8161ccbf-60e5-40fc-a946-c920b9a97f2c",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2027-01-01"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 21,
+   "book_id": null,
+   "title": "Go, Go to the Park",
+   "status": "이야기 없음(설계 예외 · 22차)"
+  },
+  {
+   "island": 3,
+   "unitNo": 22,
+   "rank": 2622,
+   "book_id": "9636a967-908c-4cb5-8382-95941c6ecf41",
+   "title": "I Want Good Soup",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 13,
+   "clips_passing": 1,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "8269d3dd79a6975c",
+     "lane": "fix",
+     "priority": 1,
+     "position": 117,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "673532bb4480e66c",
+     "lane": "production",
+     "priority": 1,
+     "position": 118,
+     "segs": 12,
+     "clear_segs_this_book": 12
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 12,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "646ccd1e-e34d-4597-ba50-7d907ecbd627",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2027-01-01"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 23,
+   "book_id": null,
+   "title": "A Flower in the Town",
+   "status": "이야기 없음(설계 예외 · 22차)"
+  },
+  {
+   "island": 3,
+   "unitNo": 24,
+   "rank": 2624,
+   "book_id": "32607d96-bfaa-43bd-8f67-26209537de32",
+   "title": "My Good Day",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 13,
+   "clips_passing": 0,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "2c9c10ed7cd89e1f",
+     "lane": "fix",
+     "priority": 1,
+     "position": 119,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "84fe4880a266ef07",
+     "lane": "fix",
+     "priority": 1,
+     "position": 120,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "60269182be43c061",
+     "lane": "production",
+     "priority": 1,
+     "position": 121,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    },
+    {
+     "id": "6a345bf4c3444a3a",
+     "lane": "production",
+     "priority": 1,
+     "position": 122,
+     "segs": 4,
+     "clear_segs_this_book": 4
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 13,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "01db4e44-51e4-45c0-9934-63d5f8c89ee6",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2026-12-31"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 25,
+   "rank": 2625,
+   "book_id": "31eb1c00-f437-4559-a565-312f8244b363",
+   "title": "Is the Market Far?",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 15,
+   "clips_passing": 1,
+   "missing_clear": 15,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "041370b237cd950b",
+     "lane": "fix",
+     "priority": 1,
+     "position": 123,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "56dd0c6fd42172b1",
+     "lane": "production",
+     "priority": 1,
+     "position": 124,
+     "segs": 12,
+     "clear_segs_this_book": 12
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 12,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "2d38471e-9ce4-474c-8b67-9237e2ac0d0b",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2027-01-01"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 26,
+   "rank": 2626,
+   "book_id": "eca71449-b364-4dfc-8b77-f05774bca81a",
+   "title": "My Sport at the Store",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 17,
+   "clips_passing": 17,
+   "missing_clear": 1,
+   "missing_not_queued": [],
+   "queued": [],
+   "lane": "batch",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 0,
+    "meaning": 0,
+    "pages": 0
+   },
+   "bundle": {
+    "id": "f97400c6-5471-4d01-a30d-ee7a963f50f7",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "narration_v2_sentences": 18,
+    "nv_clear": 18
+   },
+   "audit": {
+    "file": "audit-records/f97400c6-5471-4d01-a30d-ee7a963f50f7.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "clips": 18,
+    "heard": 18,
+    "meaning_changes": 0,
+    "at": "2026-12-25T05:41:37.356Z"
+   },
+   "gate": {
+    "ok": true,
+    "kind": "read_aloud",
+    "reasons": []
+   },
+   "passed": true,
+   "status": "통과·열림"
+  },
+  {
+   "island": 3,
+   "unitNo": 27,
+   "rank": 2627,
+   "book_id": "de6747d9-c597-44c6-be11-04d415c116db",
+   "title": "Hurry, Hurry!",
+   "book_status": "ready",
+   "sentences": 18,
+   "clips_made": 9,
+   "clips_passing": 0,
+   "missing_clear": 14,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "4a86c446d68a8c58",
+     "lane": "fix",
+     "priority": 1,
+     "position": 125,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "4ba0ac453eb05ffc",
+     "lane": "fix",
+     "priority": 1,
+     "position": 126,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "dd666ce7dfe2ef39",
+     "lane": "production",
+     "priority": 1,
+     "position": 127,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 9,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "e0e6c7a0-f1a2-4015-9b35-d92a14ea7863",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2027-01-01"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 28,
+   "rank": 2628,
+   "book_id": "69981517-a85e-4cb5-aff6-4765ca95e707",
+   "title": "I Want to Draw Autumn",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 9,
+   "clips_passing": 1,
+   "missing_clear": 14,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "195287b697799f9c",
+     "lane": "fix",
+     "priority": 1,
+     "position": 128,
+     "segs": 3,
+     "clear_segs_this_book": 3
+    },
+    {
+     "id": "3dae0c3d05005f8a",
+     "lane": "production",
+     "priority": 1,
+     "position": 129,
+     "segs": 8,
+     "clear_segs_this_book": 8
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 8,
+    "meaning": 0,
+    "pages": 6
+   },
+   "bundle": {
+    "id": "48441af8-66ed-4569-b7f1-7044f616b6c1",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2027-01-01"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 29,
+   "rank": 2629,
+   "book_id": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+   "title": "Party Day",
+   "book_status": "ready",
+   "sentences": 16,
+   "clips_made": 12,
+   "clips_passing": 2,
+   "missing_clear": 13,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "4c5eedd99df759fe",
+     "lane": "fix",
+     "priority": 1,
+     "position": 130,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "7b95b2350843b871",
+     "lane": "production",
+     "priority": 1,
+     "position": 131,
+     "segs": 1,
+     "clear_segs_this_book": 1
+    },
+    {
+     "id": "8a48fc774d7ca956",
+     "lane": "production",
+     "priority": 1,
+     "position": 132,
+     "segs": 9,
+     "clear_segs_this_book": 9
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 10,
+    "meaning": 0,
+    "pages": 7
+   },
+   "bundle": {
+    "id": "4d492425-e559-4f47-ba32-0ca58fe9bfac",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2027-01-01"
+    }
+   }
+  },
+  {
+   "island": 3,
+   "unitNo": 30,
+   "rank": 2630,
+   "book_id": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+   "title": "An Autumn Party",
+   "book_status": "ready",
+   "sentences": 15,
+   "clips_made": 9,
+   "clips_passing": 3,
+   "missing_clear": 12,
+   "missing_not_queued": [],
+   "queued": [
+    {
+     "id": "37d0f6c4b23d81d6",
+     "lane": "fix",
+     "priority": 1,
+     "position": 133,
+     "segs": 2,
+     "clear_segs_this_book": 2
+    },
+    {
+     "id": "1915c81960291314",
+     "lane": "production",
+     "priority": 1,
+     "position": 134,
+     "segs": 6,
+     "clear_segs_this_book": 6
+    }
+   ],
+   "lane": "interactive",
+   "batch_queued": 0,
+   "blocked": 0,
+   "aside": {
+    "batch": 6,
+    "meaning": 0,
+    "pages": 5
+   },
+   "bundle": {
+    "id": "7c83de27-90cc-4006-bcd6-c8e959b7a795",
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "narration_v2_sentences": 0,
+    "nv_clear": 0
+   },
+   "audit": null,
+   "gate": {
+    "ok": false,
+    "kind": "read_aloud",
+    "reasons": [
+     "narration.clear_all",
+     "narration.audit_missing"
+    ]
+   },
+   "passed": false,
+   "status": "낭독 대기",
+   "eta": {
+    "best": {
+     "p50": "2026-12-26",
+     "p90": "2026-12-26"
+    },
+    "measured": {
+     "p50": "2026-12-28",
+     "p90": "2026-12-29"
+    },
+    "worst": {
+     "p50": "2026-12-30",
+     "p90": "2026-12-31"
+    }
+   }
+  }
+ ]
+}

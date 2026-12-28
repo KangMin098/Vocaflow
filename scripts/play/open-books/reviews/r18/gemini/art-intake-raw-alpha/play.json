@@ -1,0 +1,32 @@
+{
+ "id": "play",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/play.webp",
+ "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+ "must_show": [
+  "two children (a girl and a boy) playing in a yard, tossing one red ball to each other"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": false,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "여자아이",
+  "남자아이",
+  "빨간 공",
+  "잔디밭"
+ ],
+ "note": "아이들의 다리 및 발목 부위에 그래픽 결함으로 인한 잘림과 분리 현상이 있어 형태가 자연스럽지 않습니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:29:13.445Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

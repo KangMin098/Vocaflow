@@ -1,0 +1,17 @@
+start 2026-12-27T17:05:16+09:00
+(node:22516) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/workspace/projects/vocaflow/main/apps/web/src/lib/play-content/narration.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\workspace\projects\vocaflow\main\apps\web\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+한도 날 2026-12-27 · 보낼 차례 95 · 받아 적기 gemini-3.8-flash · 차례 책 끝내기(finish-books-r10+isl2-r11+isl2isl3-r13+isl3-r13b+narration80-r17+r29(isl3코스·이야기·내린4·다라맨뒤) · 62d6aaa3e170) · 생산·고침 몫 한 줄 · 같은 날 다시 2회까지
+429 — 2026-12-27 멈춤
+2026-12-27 · 요청 95(생산 70·고침 20·시험 5) · 받아 적기 261 · 만든 1213초 · 통과 조각 165 · 실패 조각 195 · 멈춤 429 · 남은 요청 609 · 예상 끝 2027-01-15
+하루 낭독 완성(두 벌·모든 문장) 책 수: 아직 0 · 누적 0 · 미완 22
+exit 0 2026-12-27T17:48:12+09:00
+(node:22508) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///D:/workspace/projects/vocaflow/main/apps/web/src/lib/play-content/narration.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\D:\workspace\projects\vocaflow\main\apps\web\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-27 · 요청 95 · 통과 조각 46%(165/360) · 오늘 열린 책 모름 · 개발 열림 누계 모름
+하루 낭독 완성(두 벌·모든 문장) 책 수: 아직 0 · 누적 0 · 미완 22
+2026-12-27 · 요청 95(생산 70·고침 20·시험 5) · 받아 적기 261 · 만든 1213초 · 통과 조각 165 · 실패 조각 195 · 멈춤 429 · 남은 요청 609 · 예상 끝 2027-01-15

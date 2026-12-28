@@ -1,0 +1,50 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-27T14:31:47.267Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "23056e1a-02d5-450f-b4a3-423e0d327057",
+      "title": "What Is Green",
+      "verdict": "kids",
+      "why": "초록색 사물을 소개하는 아주 짧은 그림책"
+    },
+    {
+      "bookId": "257ee571-37ca-4fe7-8a66-0fa9e0901e15",
+      "title": "Alex’s Super Medicine",
+      "verdict": "kids",
+      "why": "약 먹기 싫은 아이가 용기 내 마셔 보는 이야기, 질병 묘사 없음"
+    },
+    {
+      "bookId": "2906deca-444e-414c-b82c-3ae6cc33a317",
+      "title": "What Colors Do You Like?",
+      "verdict": "kids",
+      "why": "사람들이 좋아하는 색을 소개하는 쉬운 그림책"
+    },
+    {
+      "bookId": "2c8240df-6a0d-4137-ac98-70230057eac0",
+      "title": "Ennie the elephant",
+      "verdict": "kids",
+      "why": "코끼리 에니를 소개하는 짧은 그림책"
+    },
+    {
+      "bookId": "42f3b6eb-931a-44c9-901f-d4066b8d8098",
+      "title": "I want to!",
+      "verdict": "not_kids",
+      "why": "모든 쪽 글이 \"I want to\" 로 똑같아 본문 내용이 사실상 깨져 장면 구분 불가"
+    },
+    {
+      "bookId": "4ed95c0b-9261-490f-a603-e0fe6d77622c",
+      "title": "Butterfly and Hornbill",
+      "verdict": "kids",
+      "why": "동물 크기 비교 그림책, 마지막 쪽은 출판 기관 소개문(질문에서 제외)"
+    },
+    {
+      "bookId": "594ccde3-8659-4613-9bbc-b6879b449878",
+      "title": "Where is the Rat?",
+      "verdict": "kids",
+      "why": "집 안 곳곳에서 쥐를 찾는 숨바꼭질 그림책"
+    }
+  ]
+}

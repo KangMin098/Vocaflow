@@ -52,7 +52,9 @@ describe('세 무리', () => {
   it('조각 이름과 관절 이름이 모두 핍과 같고, 그림이 있다', () => {
     for (const w of WHOS) {
       expect(TEMPER[w]).toBeTruthy(); expect(INTRO_NAME[w]).toMatch(/^[A-Z][aeiou][bcdfgklmnprstvxz]+$/); if (w === 'pip') continue
-      const C = CAST[w]; for (const n of [...Object.keys(BODY_RIG.parts), 'palm']) expect(C.frames[n], `${w} ${n}`).toBeTruthy()
+      const C = CAST[w]
+      // 핍만 따로 그린 손 관절(hand-l · hand-r · R24)을 가진다. 다른 주인공은 펼친 손 조각(palm)을 쓴다
+      for (const n of [...Object.keys(BODY_RIG.parts).filter(n => !/^hand-/.test(n)), 'palm']) expect(C.frames[n], `${w} ${n}`).toBeTruthy()
       for (const [n, f] of Object.entries(C.frames)) if (f.extra) expect(BODY_RIG.parts[f.extra.parent] ?? C.frames[f.extra.parent]?.extra, `${w} ${n}`).toBeTruthy()
       expect(existsSync(join(process.cwd(), 'public', castSheet(w))), w).toBe(true)
     }

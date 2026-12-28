@@ -1,0 +1,249 @@
+{
+  "scope": "Next ten actual unmade approved semantic requests; no accepted asset regenerated. Four jobs edit existing assets. Mere planning is not production or PASS.",
+  "words": [
+    "feel",
+    "find",
+    "future",
+    "good",
+    "hang",
+    "hate",
+    "holiday",
+    "honest",
+    "kind",
+    "late"
+  ],
+  "items": [
+    {
+      "word": "feel",
+      "definition": "촉감/온도 같은 감각을 느끼다",
+      "contrast": "단순 마시기·감정 상태 하나와 구별",
+      "minimum_art": "컵을 마시기 전 온기에 손을 대어 감각 반응이 일어나는 전후. 입은 컵에 닿지 않으며 단순 기쁨·냄새와 구별되는 손/온기 관계를 강조한다.",
+      "method": "EXISTING_ASSET_EDIT",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        },
+        {
+          "path": "output/phonics-finish/r36/edit-targets/feel.png",
+          "sha256": "e379d6e778feb12399123410cebaad8003c7808455d09aaebf3e338e169f684f",
+          "role": "edit_target",
+          "source": "art-src/game/words-isl3/_wip/r22/out/pics/feel.webp",
+          "source_sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+          "crop": [
+            0,
+            0,
+            400,
+            400
+          ]
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "find",
+      "definition": "찾던 대상을 발견하다",
+      "contrast": "찾는 과정만·보내기와 구별",
+      "minimum_art": "가려진 열쇠를 발견해 꺼내는 전후 장면",
+      "method": "VERIFIED_MISSING_SCENE",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "future",
+      "definition": "현재 이후에 올 미래",
+      "contrast": "현재 시각·날짜·과거와 구별",
+      "minimum_art": "현재 묘목과 앞으로 자랄 나무를 이어 보이는 시각 자료",
+      "method": "EXISTING_ASSET_EDIT",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        },
+        {
+          "path": "output/phonics-finish/r36/edit-targets/future.png",
+          "sha256": "c2ee775e0dbf8b338d0f8b648788a36b79cf58b7c3b4a928cd0091381dc8e64e",
+          "role": "edit_target",
+          "source": "art-src/game/words-isl3/_wip/r22/out/pics/future.webp",
+          "source_sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+          "crop": [
+            0,
+            0,
+            400,
+            400
+          ]
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "good",
+      "definition": "긍정적으로 좋다고 평가되는",
+      "contrast": "기분 좋음만·예쁜 외모와 구별",
+      "minimum_art": "같은 목적의 두 도구 중 기대한 기능을 제대로 수행하는 도구와 그 결과만 긍정 지목한다. 사과 선호·웃음·좋아함과 구별한다.",
+      "method": "EXISTING_ASSET_EDIT",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        },
+        {
+          "path": "output/phonics-finish/r36/edit-targets/good.png",
+          "sha256": "0e817039c22feade5435d1c36ed4c48884dff926260a636a398b5e8fd1a054da",
+          "role": "edit_target",
+          "source": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+          "source_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+          "crop": [
+            0,
+            0,
+            400,
+            400
+          ]
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "hang",
+      "definition": "물건을 매달아 걸다",
+      "contrast": "물건 자체·들고 있음과 구별",
+      "minimum_art": "동물이 손에 든 옷을 고리에 매달고 손을 떼도 매달려 있는 전후. 걸린 옷만 있는 기존 결과 그림은 clothes와 구별되지 않아 제외한다.",
+      "method": "EXISTING_ASSET_EDIT",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        },
+        {
+          "path": "output/phonics-finish/r36/edit-targets/hang.png",
+          "sha256": "63ac1ba1298a7ce02f5e7aa4e464b14db5d8eb3d71947e19009f7ba2abf67e87",
+          "role": "edit_target",
+          "source": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+          "source_sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+          "crop": [
+            0,
+            0,
+            400,
+            400
+          ]
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "hate",
+      "definition": "대상/행동을 강하게 싫어하다",
+      "contrast": "단순 화난 표정·슬픔과 구별",
+      "minimum_art": "같은 대상이 다시 제시돼도 동물이 지속적으로 강하게 거부하는 두 장면. 순간적 악취 회피·화남만으로 대신하지 않는다.",
+      "method": "VERIFIED_MISSING_SCENE",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "holiday",
+      "definition": "일상 학습/일을 쉬는 휴일",
+      "contrast": "파티·해가 떠 있는 날 모두를 휴일로 보지 않음",
+      "minimum_art": "닫힌 학교와 나들이 준비가 대조되는 달력 맥락",
+      "method": "VERIFIED_MISSING_SCENE",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "honest",
+      "definition": "사실을 숨기지 않고 정직하게 행동하는",
+      "contrast": "친절함·기쁜 표정·가난과 구별",
+      "minimum_art": "깨진 화분을 자신이 깼다고 몸짓으로 알리는 전후 장면",
+      "method": "VERIFIED_MISSING_SCENE",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "kind",
+      "definition": "타인을 배려하여 친절한",
+      "contrast": "친구 관계·외모·머리 좋음과 구별",
+      "minimum_art": "손 닿지 않는 물건을 다른 동물에게 건네 돕는 장면",
+      "method": "VERIFIED_MISSING_SCENE",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    },
+    {
+      "word": "late",
+      "definition": "정해진 시각보다 늦은",
+      "contrast": "그냥 저녁·느린 동물과 구별",
+      "minimum_art": "친구들이 떠난 모임 장소에 뒤늦게 도착하는 동물",
+      "method": "VERIFIED_MISSING_SCENE",
+      "references": [
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+          "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+        },
+        {
+          "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+          "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+        }
+      ],
+      "status": "PLANNED_NOT_PRODUCED"
+    }
+  ]
+}

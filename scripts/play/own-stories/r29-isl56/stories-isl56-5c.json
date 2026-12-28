@@ -1,0 +1,1112 @@
+{
+ "writer": "claude-opus-5-5",
+ "stories": [
+  {
+   "id": "unit-fit5-i5-l24-u3",
+   "island": 5,
+   "unitNo": 21,
+   "unit": "i5-l24-u3",
+   "title": "A Juicy Mix",
+   "title_ko": "즙 많은 과일 섞기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "strawberry"
+      ]
+     },
+     "text": "Here is a juicy strawberry. It is red, not green!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "lemon"
+      ]
+     },
+     "text": "Is the lemon red? No, it is yellow!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "melon"
+      ]
+     },
+     "text": "Here is a melon. It is green and orange."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "grape"
+      ]
+     },
+     "text": "Look at the grapes. They are not red!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tomato"
+      ]
+     },
+     "text": "Is the tomato yellow? No, it is red and green."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "strawberry",
+       "lemon"
+      ]
+     },
+     "text": "I want to mix all the fruit. What a fun activity!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "juice"
+      ]
+     },
+     "text": "Here is my juice. It is orange!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "It is night, and I am so sleepy. I hope my gift is under the tree."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "gift"
+      ]
+     },
+     "text": "In the morning, I receive a gift. It is red and green!"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "gift"
+      ]
+     },
+     "text": "What is in it? I hope it is not a lemon!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "레몬은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     2
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Is the lemon red?"
+    }
+   },
+   "why_pictures": "1 딸기 카드 빨강·초록 잎 / 2 레몬 노랑 / 3 멜론 겉 초록·속 주황 / 4 포도 송이 여러 알·보라(빨강 아님) / 5 토마토 빨강·초록 꼭지 / 6 딸기·레몬 두 장(섞고 싶다 = 바람) / 7 주스 주황 / 8 잠든 소년(sleepy) · 선물 바람은 hope / 9 선물 상자 빨강·초록 리본 / 10 선물 속은 바람으로만"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u4",
+   "island": 5,
+   "unitNo": 22,
+   "unit": "i5-l24-u4",
+   "title": "We've Come to the Beach",
+   "title_ko": "바닷가에 왔어요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "beach"
+      ]
+     },
+     "text": "We've come to the beach for the entire day. I am so happy now!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "sea"
+      ]
+     },
+     "text": "I look at the sea now. I see a big blue wave!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "swim"
+      ]
+     },
+     "text": "Look! It can swim and wave now."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "swim"
+      ]
+     },
+     "text": "It laughs now. I like its laughter!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "fish"
+      ]
+     },
+     "text": "Now I look at a fish. I can see every scale!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "boat"
+      ]
+     },
+     "text": "I see a boat now. I want a net for fish!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "sand"
+      ]
+     },
+     "text": "I dig in the sand now. After that, I roll in it!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "Is it a parrot? No, I see a little yellow bird now."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "beach"
+      ]
+     },
+     "text": "After the beach, I am sleepy now. But I want to come back!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "물고기는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Now I look at a fish."
+    }
+   },
+   "why_pictures": "1 바닷가 카드 / 2 바다 카드 파란 물결 / 3 헤엄치며 팔을 흔드는 동물 / 4 같은 카드 웃는 얼굴(laughs) / 5 물고기 비늘 / 6 돛단배 · 그물은 바람 / 7 모래 더미와 빨간 삽(dig) · 구르기는 뒤에 / 8 노란 작은 새(앵무새 아님) / 9 바닷가 · 다시 오고 싶다"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u5",
+   "island": 5,
+   "unitNo": 23,
+   "unit": "i5-l24-u5",
+   "title": "What Do You Do?",
+   "title_ko": "너는 무엇을 하니?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "road"
+      ]
+     },
+     "text": "I walk on this road. I hope I find a path to the farm."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "Bee, what do you do? I buzz, buzz all day!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "honey"
+      ]
+     },
+     "text": "Here is the honey. I think bees produce it."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "Tree, what do you do? I grow big and tall."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "Look at the tree. Every branch is brown."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "leaf"
+      ]
+     },
+     "text": "Leaf, what do you do? I stay green!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "horse"
+      ]
+     },
+     "text": "Are you a donkey? No, I am a horse!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "hill"
+      ]
+     },
+     "text": "If I go up the hill, I see the farm."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "hill"
+      ]
+     },
+     "text": "And what do I do now? I go home for honey!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "말은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     4,
+     6
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "No, I am a horse!"
+    }
+   },
+   "why_pictures": "1 굽은 길 카드 · 오솔길은 바람(hope) / 2 벌 카드 윙윙 줄이 그려짐 / 3 꿀 단지 · 벌이 만든다는 생각(I think) / 4 나무가 크고 높다 / 5 갈색 줄기가 갈라진 가지 / 6 초록 잎 / 7 말 카드(당나귀가 아니라 말이라 바로잡음) / 8 언덕 · if 생각 / 9 언덕 · 집에 간다"
+  },
+  {
+   "id": "unit-fit5-i5-l24-u6",
+   "island": 5,
+   "unitNo": 24,
+   "unit": "i5-l24-u6",
+   "title": "Rain or Sun?",
+   "title_ko": "비일까 해일까?",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "Look at the sun! It is yellow, not red."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "umbrella"
+      ]
+     },
+     "text": "Here is my red umbrella. If it rains, I need it."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "Here comes the rain! What do you do if it rains?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "I want to roll and wave in the rain!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "wind"
+      ]
+     },
+     "text": "After the rain, here is the wind. Every leaf goes around!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "snow"
+      ]
+     },
+     "text": "What do I see now? I see snow, and its arms are branches."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "rainbow"
+      ]
+     },
+     "text": "Here is a rainbow. It is a mix of red, yellow, green and blue!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "It is night now. I am sleepy after the entire day."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "sleep"
+      ]
+     },
+     "text": "What do I want tomorrow? Sun, a rainbow and a donkey on a path!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "무지개는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     4,
+     6
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 6,
+     "basis": "text",
+     "quote": "Here is a rainbow."
+    }
+   },
+   "why_pictures": "1 노란 해 / 2 빨간 우산 · 비 오면 필요(if) / 3 구름과 빗방울 / 4 같은 비 카드 · 구르기·손 흔들기는 바람(want) / 5 바람 줄과 나뭇잎 셋이 돈다 / 6 눈사람·눈송이 · 팔이 나뭇가지 / 7 무지개 빨강·주황·노랑·초록·파랑·보라(넷만 말함) / 8 잠든 소년 / 9 같은 카드 · 내일 바람"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u1",
+   "island": 5,
+   "unitNo": 25,
+   "unit": "i5-l25-u1",
+   "title": "She Is My Aunt",
+   "title_ko": "우리 이모예요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "aunt"
+      ]
+     },
+     "text": "She is my aunt. She is happy every day."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "aunt"
+      ]
+     },
+     "text": "I think she likes cabbage. She is a cabbage fan!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "uncle"
+      ]
+     },
+     "text": "He is my uncle. He waves hello!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "vegetable"
+      ]
+     },
+     "text": "Here are the vegetables. I think the green one is a cabbage."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "carrot"
+      ]
+     },
+     "text": "Here is a carrot. It is orange, and it is a root!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "sister"
+      ]
+     },
+     "text": "She is my sister. Her shirt is yellow."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "brother"
+      ]
+     },
+     "text": "He is my brother. His shirt is blue."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "Caw, caw! I think it is a little yellow bird."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "Look at the sun. Every beam is yellow!"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "baby"
+      ]
+     },
+     "text": "And here is our baby. Our baby is the happy one!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "당근은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "Here is a carrot."
+    }
+   },
+   "why_pictures": "1 이모 카드 웃는 얼굴 / 2 같은 카드 · 양배추 좋아함은 생각(I think) / 3 삼촌 카드 손을 든다(waves) / 4 채소 바구니 · 초록 잎채소를 양배추로 생각 / 5 주황 당근(뿌리) / 6 언니 카드 노란 옷 / 7 형 카드 파란 옷 / 8 노란 작은 새 · 깍깍은 생각 / 9 해 둘레 빛줄기 노랑 / 10 웃는 아기"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u2",
+   "island": 5,
+   "unitNo": 26,
+   "unit": "i5-l25-u2",
+   "title": "My Empty Basket",
+   "title_ko": "텅 빈 내 바구니",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "basket"
+      ]
+     },
+     "text": "Here is my basket. It is empty."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "key"
+      ]
+     },
+     "text": "Here is my key. I need it for the lock."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "market"
+      ]
+     },
+     "text": "I go to the market. I see red apples and carrots."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "mom"
+      ]
+     },
+     "text": "Can I have apples, Mom? I think she nodded!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "zoo"
+      ]
+     },
+     "text": "I go to the zoo. I think the giraffe was born here."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "park"
+      ]
+     },
+     "text": "I go to the park. I like the path."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "lake"
+      ]
+     },
+     "text": "I go to the lake. Sadly, I see no boat."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "basket"
+      ]
+     },
+     "text": "I realise my basket is empty!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "market"
+      ]
+     },
+     "text": "I go back to the market. Now I can buy enough apples!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "기린은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     4,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 4,
+     "basis": "text",
+     "quote": "I go to the zoo."
+    }
+   },
+   "why_pictures": "1 빈 바구니 / 2 노란 열쇠 · 자물쇠는 필요(need) / 3 시장 가게 빨간 사과·당근 / 4 엄마 카드 · 끄덕임은 생각(I think) / 5 동물원 문 위 기린 · 태어남은 생각 / 6 공원 카드에 오솔길이 그려짐 / 7 호수 카드에 배가 없다 / 8 빈 바구니 / 9 시장 사과"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u3",
+   "island": 5,
+   "unitNo": 27,
+   "unit": "i5-l25-u3",
+   "title": "Knock, Knock, Get Up!",
+   "title_ko": "똑똑, 일어나!",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "Here is my bed. I get up at seven."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "Look at the clock. It is not seven!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Knock, knock! Who is at the door?"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "dad"
+      ]
+     },
+     "text": "It is Dad! I think he wants to tickle me."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "breakfast"
+      ]
+     },
+     "text": "Here is my breakfast. I see an egg, toast and milk."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "toast"
+      ]
+     },
+     "text": "Here is the toast. I chew it slowly."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "park"
+      ]
+     },
+     "text": "I get to the park at ten. I want to go down a slide!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "park"
+      ]
+     },
+     "text": "I want to play hide and seek here, too."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "What do I discover? A big green tree for hide and seek!"
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "bed"
+      ]
+     },
+     "text": "At night, I get in bed. I get up at seven, I hope!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "시계는 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     1,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "Look at the clock."
+    }
+   },
+   "why_pictures": "1 침대 카드 / 2 시계 바늘이 일곱 시가 아니다 / 3 문 카드 · 누구인지 묻기만 / 4 아빠 카드 웃음 · 간지럼은 생각 / 5 아침 쟁반 달걀·토스트·우유 / 6 토스트 / 7 공원 · 미끄럼틀은 바람(want) / 8 공원 · 숨바꼭질 바람 / 9 크고 초록인 나무 / 10 침대"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u4",
+   "island": 5,
+   "unitNo": 28,
+   "unit": "i5-l25-u4",
+   "title": "Don't Stop Now",
+   "title_ko": "지금 멈추지 마",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "hike"
+      ]
+     },
+     "text": "The girl can hike. She goes up the path."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "farm"
+      ]
+     },
+     "text": "Don't enter the farm. I think it is for cattle."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cow"
+      ]
+     },
+     "text": "Here is a cow. Don't pull its ear!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "fence"
+      ]
+     },
+     "text": "Look at the fence. Don't climb it!"
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "field"
+      ]
+     },
+     "text": "Here is a big field. I think the cattle like it."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "rock"
+      ]
+     },
+     "text": "Here is a rock. If you see a web on it, don't touch it."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "rain"
+      ]
+     },
+     "text": "Here comes the rain. If you see lightning, don't go up!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "mountain"
+      ]
+     },
+     "text": "Look at the mountain. Don't go up the highest one in the rain."
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "hike"
+      ]
+     },
+     "text": "Now the rain stops, and the girl is happy. Don't stop now!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "소는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "Here is a cow."
+    }
+   },
+   "why_pictures": "1 산길을 오르는 소녀 카드 / 2 농장 헛간 · 소 떼는 생각 / 3 소 얼굴 귀가 보인다 / 4 울타리 / 5 넓은 밀밭 · 소 떼는 생각 / 6 바위 · 거미줄은 if / 7 비구름 · 번개는 if / 8 산 · 가장 높은 산에 가지 말라는 말(사실 견주기 아님) / 9 웃으며 오르는 소녀"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u5",
+   "island": 5,
+   "unitNo": 29,
+   "unit": "i5-l25-u5",
+   "title": "I Will Have a Party",
+   "title_ko": "파티를 열 거예요",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "party"
+      ]
+     },
+     "text": "I will have a party. I will invite every friend!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "friend"
+      ]
+     },
+     "text": "Here are my two friends. They will come first!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "hand"
+      ]
+     },
+     "text": "I will wash my hand. Go away, germs!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "milk"
+      ]
+     },
+     "text": "Here is the milk. I will pour it for my friends."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "market"
+      ]
+     },
+     "text": "I will go to the market. I will ask the seller for apples."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "Here is a cake. I will eat it with my friends!"
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "rooster"
+      ]
+     },
+     "text": "Here is a rooster. I will invite the chicks, too!"
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "bug"
+      ]
+     },
+     "text": "What will the chicks eat? I think a worm or a bug!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "bug"
+      ]
+     },
+     "text": "Look at the green bug. Bug, you can come too, but run fast!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "케이크는 어느 그림에 있었나요?",
+    "choices": [
+     3,
+     5,
+     7
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "Here is a cake."
+    }
+   },
+   "why_pictures": "1 풍선·케이크 파티 상 · 초대는 will / 2 친구 둘 / 3 손 카드 · 씻기는 will / 4 우유 한 잔 · 따르기는 will / 5 시장 빨간 사과 · 파는 사람은 will 문장 / 6 케이크 / 7 수탉 · 병아리 초대는 will / 8 초록 벌레 · 벌레·지렁이는 생각 / 9 초록 벌레"
+  },
+  {
+   "id": "unit-fit5-i5-l25-u6",
+   "island": 5,
+   "unitNo": 30,
+   "unit": "i5-l25-u6",
+   "title": "A Day at the Farm",
+   "title_ko": "농장에서 하루",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "farm"
+      ]
+     },
+     "text": "I go to the farm every summer. I get up at six!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "door"
+      ]
+     },
+     "text": "Knock, knock! Can I enter?"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "uncle"
+      ]
+     },
+     "text": "He is my uncle. He waves hello!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "rooster"
+      ]
+     },
+     "text": "Here is the rooster. I think the chicks want a worm."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "basket"
+      ]
+     },
+     "text": "My basket is empty. I will ask the seller for eggs."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "vegetable"
+      ]
+     },
+     "text": "Look at the vegetables! I see a carrot, and it is a root."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cow"
+      ]
+     },
+     "text": "Here is a cow. I think the cattle are in the field."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "sun"
+      ]
+     },
+     "text": "Look at every beam of the sun. It is a hot day!"
+    },
+    {
+     "n": 9,
+     "picture": {
+      "words": [
+       "milk"
+      ]
+     },
+     "text": "I will pour the milk and invite my uncle."
+    },
+    {
+     "n": 10,
+     "picture": {
+      "words": [
+       "farm"
+      ]
+     },
+     "text": "I realise I do not want to go home!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "수탉은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     4
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "Here is the rooster."
+    }
+   },
+   "why_pictures": "1 농장 헛간 / 2 문 카드 · 들어가도 되는지 묻기 / 3 손 든 삼촌 / 4 수탉 · 병아리 찾기는 will / 5 빈 바구니 · 달걀은 will / 6 채소 바구니에 당근이 보인다 / 7 소 얼굴 · 소 떼는 생각 / 8 해 빛줄기 / 9 우유 한 잔 / 10 농장"
+  }
+ ]
+}

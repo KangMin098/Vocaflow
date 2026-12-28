@@ -1,0 +1,227 @@
+{
+  "input_sha256": "74999d26d3564a1f1398bf99e47d0681940cadbc4fa89554a0435b53f4236e21",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "C voice-relative time sceneStart + frame/30 - start. page5 last poses, original turn, proposed joint, page6. Candidate only.",
+  "verdict": "PASS",
+  "original_turn_verdict": "HOLD",
+  "joint_verdict": "PASS",
+  "visual_identity": "PASS",
+  "silhouette_continuity": "PASS",
+  "question_boundary": "PASS",
+  "findings": [
+    "5쪽은 연분홍 꼬리와 좌우 지느러미를 펼친 상태에서 질문이 끝난 뒤 낮게 접힌다. 6쪽에서 오른쪽을 본 채 주황 비늘·등지느러미·분홍 볼·밝은 배가 유지된다.",
+    "원본 6-004의 좁은 종이 양옆에 기존 눈과 웃음, 새 눈과 웃음이 함께 노출되고 6-005에서 등지느러미가 둘로 늘어난다.",
+    "후보 3에서 이전 얼굴이 남고, 4에서 눈과 입을 모두 가리며 오른쪽에 볼 가장자리만 조금 비친다. 5에서 새 얼굴 하나만 드러난다. 6에서 이전의 펼친 지느러미가 왼쪽에 남지만 새 몸통과 접점은 종이 뒤에 숨고 7·8에 꼬리가 하나로 나온다.",
+    "동일한 물고기가 오른쪽으로 향하며 페이지를 넘길 때 몸이 길어지고 꼬리가 높아지는 변화가 종이 뒤에서 일어난다. 가림 밖에서 두 얼굴이 겹치거나 분리된 조각이 떠 있지 않다. 9에서 6쪽 010으로 이어질 때 얼굴과 꼬리 위치가 유지된다."
+  ],
+  "timing": "제출한 sceneStart + frame / 30 - start 기준. 5쪽 068은 21.30초, 071은 21.40초로 발화 종료 21.33초를 사이에 둔다. 6쪽 넘김 표본은 22.067초부터 22.367초까지다.",
+  "previews": [
+    {
+      "path": "output/joint52-0.jpg",
+      "sha256": "7ff5663e1b12e978eafc37cebfa227d070a0806fe99c0da82297acd1581b5136"
+    },
+    {
+      "path": "output/joint52-10.jpg",
+      "sha256": "9b20cc7400d9099eb6e197362428f133053401c60219f5cb5b3f840685590061"
+    },
+    {
+      "path": "output/joint52-20.jpg",
+      "sha256": "67caf1a1ca669ce5584c3da41e43e3f6eb84858b89c5253451e44231af6406c8"
+    },
+    {
+      "path": "output/joint52-30.jpg",
+      "sha256": "908392baa126ced4386e691614592e214e0da54195599d75319af8304bf1a3ce"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/animals-r52-actual/5-010.png",
+      "sha256": "cfad4ba1011f9abeece1cdd47dc4153def5ba1e0751c9fe9a3b2fe3a4a6db40a"
+    },
+    {
+      "path": "output/animals-r52-actual/5-026.png",
+      "sha256": "841abeadcf3879f5a6e6b7588cbb8ec90b8dd5f1ee6c1df7cb502da726a79b53"
+    },
+    {
+      "path": "output/animals-r52-actual/5-055.png",
+      "sha256": "442d30a880c812e040c6df604977904dd021b3adc3be63718e2428f507936cf8"
+    },
+    {
+      "path": "output/animals-r52-actual/5-068.png",
+      "sha256": "cbd382dfd64c4cc0fc58eba12c1854e7a6275acf5793a59a367bc9da6b5ba83e"
+    },
+    {
+      "path": "output/animals-r52-actual/5-071.png",
+      "sha256": "8cf82de74147767b64c4cbebea00678ffdba967c30cde8ca53e45844abffb06c"
+    },
+    {
+      "path": "output/animals-r52-actual/5-076.png",
+      "sha256": "f12dac41b2b10dabfd294ac63eac143e485a56eacd00f4f2a77be4bef019e2a8"
+    },
+    {
+      "path": "output/animals-r52-actual/5-081.png",
+      "sha256": "a472a5b0a2e3d3cacace4b47702ce9a1f831585060af2bc8909076aaadcdf4f0"
+    },
+    {
+      "path": "output/animals-r52-actual/5-085.png",
+      "sha256": "819b43a8bbf9734e827377714ee7f1b98b08437133c9a89199c830c430610f87"
+    },
+    {
+      "path": "output/animals-r52-actual/5-088.png",
+      "sha256": "868aceb768b0751618ef1b0e8542cad3148931ce5ef97063c0ee080320b4001d"
+    },
+    {
+      "path": "output/animals-r52-actual/5-090.png",
+      "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+    },
+    {
+      "path": "output/animals-r52-actual/6-000.png",
+      "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+    },
+    {
+      "path": "output/animals-r52-actual/6-001.png",
+      "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+    },
+    {
+      "path": "output/animals-r52-actual/6-002.png",
+      "sha256": "6c173780f5c423c0fc7184bb61fd6b36ea9800f311c434beec6826b76400326f"
+    },
+    {
+      "path": "output/animals-r52-actual/6-003.png",
+      "sha256": "f0b80e29e8c9e7990888be44fb82e74c77d8e50918c36c5b2708c28ee27ee4e1"
+    },
+    {
+      "path": "output/animals-r52-actual/6-004.png",
+      "sha256": "0c4d3863c08433debd69eafccc5ee2e35a8707a39dddb7335d7d2d51de05b6a3"
+    },
+    {
+      "path": "output/animals-r52-actual/6-005.png",
+      "sha256": "78958566d8033c815da141788e194da9213c506e151baf6dba5b7ea29904df0f"
+    },
+    {
+      "path": "output/animals-r52-actual/6-006.png",
+      "sha256": "abd9a2a0d1ac45521cbc6f15755f73fa1b48bcb4166da68ba696a254819be641"
+    },
+    {
+      "path": "output/animals-r52-actual/6-007.png",
+      "sha256": "af25674ba5ccc539fdfe2412890e61eefc7546f2c9667846d1c10fdb2f390a2c"
+    },
+    {
+      "path": "output/animals-r52-actual/6-008.png",
+      "sha256": "c9fc159ca37a76f2da1cba15418ac6e8330e2cf122fbce4ceed744845ace4fc9"
+    },
+    {
+      "path": "output/animals-r52-actual/6-009.png",
+      "sha256": "151caee2082054c13ac82d264e2e4d560e6e9cd98851f4a3fc965923d4526711"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-0.png",
+      "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-1.png",
+      "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-2.png",
+      "sha256": "93e3d32956b4b3e0dc192880f14f2c765d7d50fb754e0f8bc73c3a48fb221ed7"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-3.png",
+      "sha256": "b820bed603cec63059b3d11508d73fa3f16c75871d9775350044bd1b6f175f92"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-4.png",
+      "sha256": "0308039efe884ff73e8b227294997c6e0283c414eeb93ac2bb1301841db5c052"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-5.png",
+      "sha256": "558eee84c3dafbcedc12ed31568799613dd223ef37a0fa689fab1ecbdf1e959f"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-6.png",
+      "sha256": "4932c6841bf4dffa3e7649a0316d7675f27c6e4d20a9c6192df72bd504e5ff7d"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-7.png",
+      "sha256": "3cc4adde9093663221c3cf85d4f7ce8636f1f44f44ead20c0da2d38d123d6717"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-8.png",
+      "sha256": "8d7706d58031427cd58248a63ecb6df9d8c51218f80791fa5af5683fc8254539"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-9.png",
+      "sha256": "7db884377fdbd96a469d2d3fafa0b53e4ce6a0248a9564866a5e2a4f9bcf9f35"
+    },
+    {
+      "path": "output/animals-r52-actual/6-010.png",
+      "sha256": "1105b977eb1859184af58e4021e17765f7c7726c60224ef5dd7362f861baeb9e"
+    },
+    {
+      "path": "output/animals-r52-actual/6-026.png",
+      "sha256": "b234086ad637260a44d80737405ccc395d9a04403583ff7df474ecb99518a574"
+    },
+    {
+      "path": "output/animals-r52-actual/6-058.png",
+      "sha256": "df88fd68f0ca97d9c9f87257f5ac2cb12a89eb0992579f88acaeb8537af2d8cc"
+    },
+    {
+      "path": "output/animals-r52-actual/6-099.png",
+      "sha256": "64920b845ceb6fe2cd0f208f2567a3a884f4165c21b5ca906a52f8dfc4b5b623"
+    }
+  ],
+  "enlarged": [
+    {
+      "path": "output/animals-r52-actual/5-090.png",
+      "sha256": "13303452b128d1421c5c3d691540f6a4423152a7a1a72ae1e0d0baad43df4287"
+    },
+    {
+      "path": "output/animals-r52-actual/6-004.png",
+      "sha256": "0c4d3863c08433debd69eafccc5ee2e35a8707a39dddb7335d7d2d51de05b6a3"
+    },
+    {
+      "path": "output/animals-r52-actual/6-005.png",
+      "sha256": "78958566d8033c815da141788e194da9213c506e151baf6dba5b7ea29904df0f"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-3.png",
+      "sha256": "b820bed603cec63059b3d11508d73fa3f16c75871d9775350044bd1b6f175f92"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-4.png",
+      "sha256": "0308039efe884ff73e8b227294997c6e0283c414eeb93ac2bb1301841db5c052"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-5.png",
+      "sha256": "558eee84c3dafbcedc12ed31568799613dd223ef37a0fa689fab1ecbdf1e959f"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-6.png",
+      "sha256": "4932c6841bf4dffa3e7649a0316d7675f27c6e4d20a9c6192df72bd504e5ff7d"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-7.png",
+      "sha256": "3cc4adde9093663221c3cf85d4f7ce8636f1f44f44ead20c0da2d38d123d6717"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-8.png",
+      "sha256": "8d7706d58031427cd58248a63ecb6df9d8c51218f80791fa5af5683fc8254539"
+    },
+    {
+      "path": "output/animals-r52-actual/joint-9.png",
+      "sha256": "7db884377fdbd96a469d2d3fafa0b53e4ce6a0248a9564866a5e2a4f9bcf9f35"
+    },
+    {
+      "path": "output/animals-r52-actual/6-010.png",
+      "sha256": "1105b977eb1859184af58e4021e17765f7c7726c60224ef5dd7362f861baeb9e"
+    }
+  ],
+  "limitations": [
+    "후보와 기존 넘김의 34개 정지 표본 비교. 실제 연속 영상·음성 청취·프레임 간 동기·최종 채택은 미검증."
+  ],
+  "video_verdict": "UNVERIFIED",
+  "audio_verdict": "UNVERIFIED"
+}

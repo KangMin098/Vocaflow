@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-look-listen-p4.r2": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Make Momo's paw the SAME light-brown furry paper as the arm, joined smoothly with no straight cuff line, so it does not look like a separate tan glove; show a little more of Momo's face at the top-left so he is clearly recognisable.",
+    "note": "팔은 가운데에 크고 분명하지만, 손이 팔과 다른 연한 살색이고 곧은 경계선으로 끊겨 따로 낀 장갑처럼 보인다(9회차 손·발 규칙). 모모 얼굴은 왼쪽 위 모서리에 볼 일부만 잘려 보인다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r2",
+    "date": "2026-12-25"
+  }
+}

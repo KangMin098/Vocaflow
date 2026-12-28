@@ -1,0 +1,32 @@
+{
+ "id": "oil",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/oil.webp",
+ "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+ "must_show": [
+  "one yellow oil bottle pouring a thin stream of oil into a frying pan"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": false,
+  "people_ok": true,
+  "no_text": true,
+  "style": false
+ },
+ "verdict": "fail",
+ "seen": [
+  "노란 기름병",
+  "기름 줄기",
+  "프라이팬",
+  "배경의 분홍색 사각 블록 및 깨진 줄"
+ ],
+ "note": "기름병과 프라이팬은 잘 표현되었으나, 배경에 불필요한 분홍색 블록과 그래픽 깨짐 아티팩트가 크게 남아있습니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:30:01.231Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

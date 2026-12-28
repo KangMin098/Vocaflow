@@ -1,0 +1,300 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "scope": "R31 섬 2·3의 고르기 시작과 본문, 책 시작과 첫 본문 4개 사용 경로 표시 판정. 로컬 활동 캡처 10장을 직접 열어 검토했다. 원화 판정, 책 콘텐츠 수용, 터치·채점·저장 동작은 제외했다.",
+  "context": "기존 코스의 듣기 활동과 ChoiceActivity, 검토된 그림책 첫 장을 사용한 BookActivity, 진행 띠·안내틀을 포함한 로컬 화면이다. 보기 그림의 빈칸과 의미를 확인했다. i3-l11-u1 초안은 검토 대상에서 제외했다.",
+  "source_assets": [
+    {
+      "path": "art-src/game/I2/stage/stage-stump-island2.png",
+      "sha256": "ebfb7bbc47471809cd103114eda0c94244f963cdf6cdaeed61c4347dc7edeb44"
+    },
+    {
+      "path": "art-src/game/I3/stage/stage-stump-island3.png",
+      "sha256": "e04ba95e4fff651efccf5722926b98c86f3ca75d1c5995a42885d41810dbc4ae"
+    },
+    {
+      "path": "art-src/game/F/stage-book-island1.png",
+      "sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528"
+    }
+  ],
+  "runtime_assets": [
+    {
+      "path": "apps/web/public/kids/papercut/stage-stump-island2.webp",
+      "sha256": "26c8c143b690df4e12b5b5b6fc9321ae888dc7f327efe785d610a4f3603c4303"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-stump-island3.webp",
+      "sha256": "59b8ef2a6e812baa858d3d46e6a0618d14acd1fe400eb39bda63ca9c71c247f7"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-book-island1.webp",
+      "sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/pip-pose-point.webp",
+      "sha256": "470a06d95a2d0f4a672ac8f8b40f9ddc9ef4e018935c7ccce1fcb17a67b4d7f9"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/pip-pose-read.webp",
+      "sha256": "230d6a528524cb0e802a821476c8e3c12ff04d32eedf283ae1d4df65bff02aa5"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/prop-openbook.webp",
+      "sha256": "a91531f136bedcbf8157779112c82687a079b872f9baf05f7f70a4b163133aa9"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/prop-hornbird.webp",
+      "sha256": "173fd1c8859aa0249dba376e72c198973640e296487aaebd33d62640a5b4b77a"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/prop-footprint.webp",
+      "sha256": "f0a47f68a4bafd12286bde6bbb99e0922843821642c15752b04717242a46b7d7"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/prop-star.webp",
+      "sha256": "a181da37e800ae68a876ca13b3dfd22afe19288a6708ff312d87d9285e65c034"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/story/unit-fit-first-picnic/p1.webp",
+      "sha256": "a58d75dd5c6e924594afcab907fde7ff49fd13561e767db03bd006e8faf09caa"
+    },
+    {
+      "path": "apps/web/public/kids/media/letter-island/words-01.webp",
+      "sha256": "8522ff8ecb488853546087c3521dfb464e078f8eccd78ab93e1f76e936c6195b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0"
+    }
+  ],
+  "renderers": [
+    {
+      "path": "apps/web/src/components/kids/KidsApp.tsx",
+      "sha256": "5525d06f4f956e34c68a0e7a0e81b34d8fe67a21e244298075b54c8434eed437",
+      "lf_sha256": "5525d06f4f956e34c68a0e7a0e81b34d8fe67a21e244298075b54c8434eed437"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/ChoiceActivity.tsx",
+      "sha256": "455b5a2bcf7f08b82c03a388b65915d736fef434a45013c7d1a61e936a43b0c7",
+      "lf_sha256": "455b5a2bcf7f08b82c03a388b65915d736fef434a45013c7d1a61e936a43b0c7"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/BookActivity.tsx",
+      "sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67",
+      "lf_sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperChoice.tsx",
+      "sha256": "1994fbe76f7b9ab4c7459348ec5a4bfe39833db02c0c7a589cd690673f11acc7",
+      "lf_sha256": "1700cdfa85d7e13042d17d768a99cc4fca019681148f35c8866deba5d8fed161"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperFrame.tsx",
+      "sha256": "451e3588a0696b106e85e3b22e0e5ca9fbaa4710d55f0e9c91f531eae736fbc3",
+      "lf_sha256": "451e3588a0696b106e85e3b22e0e5ca9fbaa4710d55f0e9c91f531eae736fbc3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695",
+      "lf_sha256": "69e2422ef6da6bde59abba88222e483310d18d005a2cec3ddfb6278f70f8e695"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperTrail.tsx",
+      "sha256": "bc7a69bb09dc8d56418e434054fbce0d0afce13a3382043536fae4f7f6862163",
+      "lf_sha256": "bc7a69bb09dc8d56418e434054fbce0d0afce13a3382043536fae4f7f6862163"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperCourseGuide.tsx",
+      "sha256": "12119c995c1ebc9a1520cc45f3fe2ccc7fd4f286b87618a8711f31a0bf09b02e",
+      "lf_sha256": "12119c995c1ebc9a1520cc45f3fe2ccc7fd4f286b87618a8711f31a0bf09b02e"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "b48e9318b16a3689591ad853686660e7c3b4cb819916a58cf541535048f07896",
+      "lf_sha256": "b48e9318b16a3689591ad853686660e7c3b4cb819916a58cf541535048f07896"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/screen-context.ts",
+      "sha256": "044e274c7ad9b4981e3b012ebd499bcd9da1aff629fa9c7257c348a73fe71ec9",
+      "lf_sha256": "044e274c7ad9b4981e3b012ebd499bcd9da1aff629fa9c7257c348a73fe71ec9"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/assets.generated.ts",
+      "sha256": "3bc0a5bee6053f861c1c93fd38e44d79d46f4f9dd4ba71c666560231febcdb01",
+      "lf_sha256": "3bc0a5bee6053f861c1c93fd38e44d79d46f4f9dd4ba71c666560231febcdb01"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/use-activity-stage.ts",
+      "sha256": "685360f27986878df48404f0984c7fabade1d76bf598b30113df274885c78afa",
+      "lf_sha256": "685360f27986878df48404f0984c7fabade1d76bf598b30113df274885c78afa"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/scenes.ts",
+      "sha256": "254ac22afb847559945605d0aec04e2ef3b174f7e538d6eb10c587be18ad0ec7",
+      "lf_sha256": "254ac22afb847559945605d0aec04e2ef3b174f7e538d6eb10c587be18ad0ec7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/home-layers.ts",
+      "sha256": "ff296b1f10b387bb30fc526f7591987b7eecf2b6a9efb49d76bb3d15e408900b",
+      "lf_sha256": "ff296b1f10b387bb30fc526f7591987b7eecf2b6a9efb49d76bb3d15e408900b"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/context.tsx",
+      "sha256": "669611270319ece6010978855811b1005bdd5b0b8939056c2732248b1607b66f",
+      "lf_sha256": "669611270319ece6010978855811b1005bdd5b0b8939056c2732248b1607b66f"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids.css",
+      "sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a",
+      "lf_sha256": "d0187e43a17c9efaed8b906835fb924a0a32236667a5d743e6dd5f929a99c02a"
+    },
+    {
+      "path": "apps/web/src/components/kids/kids-tablet.css",
+      "sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966",
+      "lf_sha256": "e83df9f20de07a1d2702596ddd4948c8fa3a3593304e052f166b3a3f9d574966"
+    },
+    {
+      "path": "apps/web/src/components/kids/play-motion.css",
+      "sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9",
+      "lf_sha256": "9a24c505400e73cb682b964761f8d23765ced52b83b7d0731a9224ea7cdbead9"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-frame.css",
+      "sha256": "f32919cbeb93090aa19844280f8f702066c1bba7fdc19179004b4d709aee285d",
+      "lf_sha256": "f32919cbeb93090aa19844280f8f702066c1bba7fdc19179004b4d709aee285d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity.css",
+      "sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29",
+      "lf_sha256": "840113311a9907570e87c5a03e54d33e1fd211fcd5eca9e430fe577af7ea1f29"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book.css",
+      "sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c",
+      "lf_sha256": "2b524bc879796e48835e11e1afd261f779c8e72a190af5a5af1ca3edad7ef98c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-motion.css",
+      "sha256": "2396b7c4316bb1593b0bf4cc76f5a8b3e6e06fbe53cd841b9cc7c67b7ea5e597",
+      "lf_sha256": "2396b7c4316bb1593b0bf4cc76f5a8b3e6e06fbe53cd841b9cc7c67b7ea5e597"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/play-papercut.css",
+      "sha256": "d2f176ae289781035f4f4f3474ea8ac11846689e0e2ba02b52b096343d9d1021",
+      "lf_sha256": "6135d3d91760fb62a6996f0beeda6995cb5879c4379462a3c30200c223ceeef3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/ambient.css",
+      "sha256": "ae82a3d49f05335b5113033690f49ecc94dab0187c677feb0407311d8786e1ff",
+      "lf_sha256": "ae82a3d49f05335b5113033690f49ecc94dab0187c677feb0407311d8786e1ff"
+    }
+  ],
+  "hash_method": "파일 바이트를 직접 읽어 SHA-256을 구했다. 소스의 sha256은 작업 파일 그대로, lf_sha256은 CRLF 및 CR을 LF로 통일한 값이다. 현재 변경된 앱 TS·TSX와 이 경로의 기존 CSS 및 렌더링 파일을 포함했다. 변경된 앱 CSS는 없다.",
+  "fixture_sources": [
+    {
+      "path": "apps/web/tests/e2e/play-stage-batch.check.ts",
+      "sha256": "67a213501824dce873ee72fdc09b2decd5903de7c75bcc17253f9f9fc53e4e5a",
+      "lf_sha256": "67a213501824dce873ee72fdc09b2decd5903de7c75bcc17253f9f9fc53e4e5a"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/play-stage-batch-entry.tsx",
+      "sha256": "8c75d4a8c5d748dcb4f1a80354547210c9247667b2d1089f0ed7734d38c46251",
+      "lf_sha256": "8c75d4a8c5d748dcb4f1a80354547210c9247667b2d1089f0ed7734d38c46251"
+    },
+    {
+      "path": "apps/web/tests/e2e/fixtures/kids-curriculum-shims.tsx",
+      "sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981",
+      "lf_sha256": "2b5043427cf62bcb8d5b6db9f765f17b542d46335555a33e51b9acf2f3920981"
+    },
+    {
+      "path": "scripts/kids/phonics-island/phonics-island-release.bundle.json",
+      "sha256": "41756325c63d9f8d9079945c50babb21ea8041648beac44504121b56c253d8a9",
+      "lf_sha256": "41756325c63d9f8d9079945c50babb21ea8041648beac44504121b56c253d8a9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-story-art.generated.json",
+      "sha256": "1ec9970ca131474f4c716ea717d19077e3f9dfd4bbb536298ed39a401bacf8c7",
+      "lf_sha256": "1ec9970ca131474f4c716ea717d19077e3f9dfd4bbb536298ed39a401bacf8c7"
+    },
+    {
+      "path": "output/play-stage-batch/r31/results.json",
+      "sha256": "220249ba889fda0ab249bd2a51542f4fd846176706e86ce13e308507c02e06e8",
+      "lf_sha256": "220249ba889fda0ab249bd2a51542f4fd846176706e86ce13e308507c02e06e8"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-letter-island-choose-invite.png",
+      "sha256": "0548e4e415d79099f58521df6350e5a12495a2ec02880977ac0aff49e28e9284"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-letter-island-choose-body.png",
+      "sha256": "4fca20312d0c02822e3de34f8a5cd2ee91597345e7ae77fb4c1685d65d81eb08"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-phonics-island-choose-invite.png",
+      "sha256": "5d0993dd7297b7e6fac93781a6261343efa454d0e61dfd30432a7ee300c72674"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1180x820-reduced-phonics-island-choose-body.png",
+      "sha256": "79a2bfa0eb87a1c814a0de574071340564d25fc4eadb69d05127cc7ef2186369"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1024x768-reduced-letter-island-choose-body.png",
+      "sha256": "3a82c98157744adbcfcff51a3d98ab34f50f0691bc43a03d323540b8f2d2ec06"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1024x768-reduced-phonics-island-choose-body.png",
+      "sha256": "adce782f92a8df9c8a5be2e76fc86f596fbfe8249ecfe1349a3b31b34515d587"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1194x834-normal-letter-island-book-body.png",
+      "sha256": "72b5dbab5a0f703e681521d4cd64d10c16c3bcab3a22e64573145c7cc1cb9bf3"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1194x834-normal-phonics-island-book-body.png",
+      "sha256": "a31d0246af2ef873cbaef6d80aa40313942382adb5e6650188515f60c6475ed7"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1194x834-normal-letter-island-book-invite.png",
+      "sha256": "62fc9487d071d072614f69c31bb12e9febf4e58f505b213c8dab106ee2026d85"
+    },
+    {
+      "path": "output/play-stage-batch/r31/1194x834-normal-phonics-island-book-invite.png",
+      "sha256": "379be54935fc9ac010d112c8d9ad14b34173911f0b78e8c2fb13be721a5af720"
+    }
+  ],
+  "checks": {
+    "letter_choose": {
+      "verdict": "PASS",
+      "course": "i2-l06-u1-day-1",
+      "stage": "stage-stump-island2",
+      "findings": "1180×820 시작에서 핍과 나팔새가 색연필 사이 빈 상판에 보이고 위쪽 진행 띠가 분리된다. 1180×820과 1024×768 본문 모두 눈사람·샐러드·파도 그림이 온전히 보여 snow·salad·sea를 구분할 수 있다. 빈 그림은 없다."
+    },
+    "phonics_choose": {
+      "verdict": "PASS",
+      "course": "i3-l12-u4-day-1",
+      "stage": "stage-stump-island3",
+      "findings": "1180×820 시작에서 뒤쪽 폭포와 흰 물거품이 드러나고 핍과 새의 자리가 분리된다. 두 본문 크기 모두 포크와 스파게티, 두 발로 선 수달, 물보라 속에서 헤엄치는 수달이 보인다. 같은 수달의 자세와 물결로 stand와 swim을 구별할 수 있다. words-06 그림 세 칸 모두 채워졌다."
+    },
+    "letter_book": {
+      "verdict": "PASS",
+      "stage": "stage-book-island1",
+      "findings": "1194×834 시작의 펼친 책과 핍이 탁자 위에서 분리되고 본문에서는 노란 해 전체와 초록 언덕, ‘I see the sun.’ 문장이 보인다. 오른쪽 책갈피와 발자국, 상단 진행 띠가 페이지나 문장에 겹치지 않는다."
+    },
+    "phonics_book": {
+      "verdict": "PASS",
+      "stage": "stage-book-island1",
+      "findings": "1194×834 시작에서 중앙의 빈 탁자에 책이 보이고 책 옆 핍과 표식을 구별할 수 있다. 본문에서 해의 광선 끝과 문장 끝 마침표까지 보인다. 양옆 화분과 방석이 본문을 가리지 않는다."
+    },
+    "occlusion": {
+      "verdict": "PASS",
+      "findings": "두 섬 모두 첫 보기 종이가 왼쪽 핍의 얼굴과 뻗은 팔 일부를 덮는다. 1024×768에서 더 두드러지지만 세 보기의 그림, 나팔새, 진행 띠와 책 본문이 잘리거나 가려지지 않는다. 진행을 막는 시각 결함은 없다."
+    }
+  },
+  "empty_choice_images": 0,
+  "blocking_visual_defects": [],
+  "verdict": "PASS"
+}

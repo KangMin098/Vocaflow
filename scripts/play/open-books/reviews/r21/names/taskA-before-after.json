@@ -1,0 +1,531 @@
+[
+ {
+  "id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+  "title": "Ammachi's Amazing Machines",
+  "island": 2,
+  "revision_before": 4,
+  "revision_after": 4,
+  "sha_before": "16714b605156226c0c34477bac3e53e47fb7162ed0d9caba7fc51873d1fdfa60",
+  "sha_after": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+  "only_names_changed": true,
+  "names_in_stored_bridge_words": [],
+  "decision_changed": [],
+  "before": {
+   "names": [],
+   "stored_bridge": {
+    "needed": true,
+    "counted": 33,
+    "pct": 18.1,
+    "tokens": 182,
+    "stage": 2
+   },
+   "bridge_nodict": {
+    "counted": 36,
+    "needed": true,
+    "excluded_name": []
+   },
+   "bridge_dict": {
+    "counted": 27,
+    "needed": false,
+    "excluded_name": [],
+    "names_were_fragment_before": 37
+   },
+   "listen_read_at_island": {
+    "island": 2,
+    "mode": null,
+    "ratio": 0.1263,
+    "press": 83
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.5368,
+    "press": 44,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.0379,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": []
+  },
+  "after": {
+   "names": [
+    "Ammachi",
+    "Sooraj"
+   ],
+   "stored_bridge": {
+    "needed": true,
+    "counted": 33,
+    "pct": 18.1,
+    "tokens": 182,
+    "stage": 2
+   },
+   "bridge_nodict": {
+    "counted": 34,
+    "needed": true,
+    "excluded_name": [
+     "ammachi",
+     "sooraj"
+    ]
+   },
+   "bridge_dict": {
+    "counted": 27,
+    "needed": false,
+    "excluded_name": [
+     "ammachi",
+     "sooraj"
+    ]
+   },
+   "listen_read_at_island": {
+    "island": 2,
+    "mode": null,
+    "ratio": 0.1474,
+    "press": 81
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.5579,
+    "press": 42,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.0379,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": [
+    "Ammachi",
+    "Sooraj"
+   ]
+  }
+ },
+ {
+  "id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+  "title": "How Do You Eat?",
+  "island": 3,
+  "revision_before": 3,
+  "revision_after": 3,
+  "sha_before": "908db70a87e2dd715cdf96e63b1e1e0fb32219c482549952c6e87ef59b21a4de",
+  "sha_after": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+  "only_names_changed": true,
+  "names_in_stored_bridge_words": [],
+  "decision_changed": [],
+  "before": {
+   "names": [],
+   "stored_bridge": {
+    "needed": true,
+    "counted": 32,
+    "pct": 18.6,
+    "tokens": 172,
+    "stage": null
+   },
+   "bridge_nodict": {
+    "counted": 33,
+    "needed": true,
+    "excluded_name": []
+   },
+   "bridge_dict": {
+    "counted": 29,
+    "needed": true,
+    "excluded_name": [],
+    "names_were_fragment_before": 16
+   },
+   "listen_read_at_island": {
+    "island": 3,
+    "mode": null,
+    "ratio": 0.4051,
+    "press": 47
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.7975,
+    "press": 16,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.3679,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": []
+  },
+  "after": {
+   "names": [
+    "Miri"
+   ],
+   "stored_bridge": {
+    "needed": true,
+    "counted": 32,
+    "pct": 18.6,
+    "tokens": 172,
+    "stage": null
+   },
+   "bridge_nodict": {
+    "counted": 32,
+    "needed": true,
+    "excluded_name": [
+     "miri"
+    ]
+   },
+   "bridge_dict": {
+    "counted": 29,
+    "needed": true,
+    "excluded_name": [
+     "miri"
+    ]
+   },
+   "listen_read_at_island": {
+    "island": 3,
+    "mode": null,
+    "ratio": 0.4177,
+    "press": 46
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.8101,
+    "press": 15,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.3679,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": [
+    "Miri"
+   ]
+  }
+ },
+ {
+  "id": "96630482-38d0-47f2-867e-06347fa09791",
+  "title": "Can We Count Our Cats?",
+  "island": 1,
+  "revision_before": 4,
+  "revision_after": 4,
+  "sha_before": "a0ee1154b1c54332fe1d1fd1bc4d4c754cd2030e3be7b3acd44159ce20019b47",
+  "sha_after": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+  "only_names_changed": true,
+  "names_in_stored_bridge_words": [],
+  "decision_changed": [],
+  "before": {
+   "names": [],
+   "stored_bridge": {
+    "needed": false,
+    "counted": 5,
+    "pct": 3.9,
+    "tokens": 128,
+    "stage": null
+   },
+   "bridge_nodict": {
+    "counted": 6,
+    "needed": false,
+    "excluded_name": []
+   },
+   "bridge_dict": {
+    "counted": 4,
+    "needed": false,
+    "excluded_name": [],
+    "names_were_fragment_before": 5
+   },
+   "listen_read_at_island": {
+    "island": 1,
+    "mode": null,
+    "ratio": 0.55,
+    "press": 18
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.875,
+    "press": 5,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.5294,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": []
+  },
+  "after": {
+   "names": [
+    "Paul"
+   ],
+   "stored_bridge": {
+    "needed": false,
+    "counted": 5,
+    "pct": 3.9,
+    "tokens": 128,
+    "stage": null
+   },
+   "bridge_nodict": {
+    "counted": 5,
+    "needed": false,
+    "excluded_name": [
+     "paul"
+    ]
+   },
+   "bridge_dict": {
+    "counted": 4,
+    "needed": false,
+    "excluded_name": [
+     "paul"
+    ]
+   },
+   "listen_read_at_island": {
+    "island": 1,
+    "mode": null,
+    "ratio": 0.575,
+    "press": 17
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.9,
+    "press": 4,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.5294,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": [
+    "Paul"
+   ]
+  }
+ },
+ {
+  "id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+  "title": "Angry Akku",
+  "island": 2,
+  "revision_before": 3,
+  "revision_after": 3,
+  "sha_before": "ea9bbd623ddf2fc0336291293391d0e6e63203ea075adff5d374b408fa6692e4",
+  "sha_after": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+  "only_names_changed": true,
+  "names_in_stored_bridge_words": [],
+  "decision_changed": [],
+  "before": {
+   "names": [],
+   "stored_bridge": {
+    "needed": false,
+    "counted": 74,
+    "pct": 12.9,
+    "tokens": 572,
+    "stage": 2
+   },
+   "bridge_nodict": {
+    "counted": 79,
+    "needed": false,
+    "excluded_name": []
+   },
+   "bridge_dict": {
+    "counted": 59,
+    "needed": false,
+    "excluded_name": [],
+    "names_were_fragment_before": 55
+   },
+   "listen_read_at_island": {
+    "island": 2,
+    "mode": null,
+    "ratio": 0.1739,
+    "press": 152
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.7283,
+    "press": 50,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.0959,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": []
+  },
+  "after": {
+   "names": [
+    "Akku",
+    "Amala",
+    "Appa",
+    "Bikku"
+   ],
+   "stored_bridge": {
+    "needed": false,
+    "counted": 74,
+    "pct": 12.9,
+    "tokens": 572,
+    "stage": 2
+   },
+   "bridge_nodict": {
+    "counted": 75,
+    "needed": false,
+    "excluded_name": [
+     "akku",
+     "amala",
+     "appa",
+     "bikku"
+    ]
+   },
+   "bridge_dict": {
+    "counted": 59,
+    "needed": false,
+    "excluded_name": [
+     "akku",
+     "amala",
+     "appa",
+     "bikku"
+    ]
+   },
+   "listen_read_at_island": {
+    "island": 2,
+    "mode": null,
+    "ratio": 0.1957,
+    "press": 148
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.75,
+    "press": 46,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.0959,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": [
+    "Akku",
+    "Amala",
+    "Appa",
+    "Bikku"
+   ]
+  }
+ },
+ {
+  "id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+  "title": "Hugs in the City",
+  "island": 3,
+  "revision_before": 4,
+  "revision_after": 4,
+  "sha_before": "5202b55a674bba53b3afb9589c41eb360cf85e1185fdb6407a8287e8043e3000",
+  "sha_after": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+  "only_names_changed": true,
+  "names_in_stored_bridge_words": [],
+  "decision_changed": [],
+  "before": {
+   "names": [],
+   "stored_bridge": {
+    "needed": true,
+    "counted": 23,
+    "pct": 14.4,
+    "tokens": 160,
+    "stage": 1
+   },
+   "bridge_nodict": {
+    "counted": 27,
+    "needed": true,
+    "excluded_name": []
+   },
+   "bridge_dict": {
+    "counted": 15,
+    "needed": false,
+    "excluded_name": [],
+    "names_were_fragment_before": 25
+   },
+   "listen_read_at_island": {
+    "island": 3,
+    "mode": null,
+    "ratio": 0.3968,
+    "press": 38
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.6032,
+    "press": 25,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.4,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": []
+  },
+  "after": {
+   "names": [
+    "Ben",
+    "Jilly",
+    "Lilly"
+   ],
+   "stored_bridge": {
+    "needed": true,
+    "counted": 23,
+    "pct": 14.4,
+    "tokens": 160,
+    "stage": 1
+   },
+   "bridge_nodict": {
+    "counted": 24,
+    "needed": true,
+    "excluded_name": [
+     "ben",
+     "jilly",
+     "lilly"
+    ]
+   },
+   "bridge_dict": {
+    "counted": 15,
+    "needed": false,
+    "excluded_name": [
+     "ben",
+     "jilly",
+     "lilly"
+    ]
+   },
+   "listen_read_at_island": {
+    "island": 3,
+    "mode": null,
+    "ratio": 0.4444,
+    "press": 35
+   },
+   "listen_read_at_island6": {
+    "mode": null,
+    "ratio": 0.6508,
+    "press": 22,
+    "pressNames": []
+   },
+   "app_readAloudChoice": {
+    "eligible": false,
+    "ratio": 0.4,
+    "premeetNeeded": null
+   },
+   "check_with_pages": [],
+   "meet_step_shown": true,
+   "names_screen": [
+    "Ben",
+    "Jilly",
+    "Lilly"
+   ]
+  }
+ }
+]

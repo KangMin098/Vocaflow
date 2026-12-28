@@ -1,0 +1,80 @@
+{
+  "scope": "Only explicit independently reviewed scene candidates; not whole-book acceptance",
+  "entries": [
+    {
+      "word": "city",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-01.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/quality-01.input.json"
+    },
+    {
+      "word": "afternoon",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-01.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/quality-01.input.json"
+    },
+    {
+      "word": "age",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-01-r2.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/quality-01.input.json"
+    },
+    {
+      "word": "autumn",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/quality-01.input.json"
+    },
+    {
+      "word": "birth",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/quality-01.input.json"
+    },
+    {
+      "word": "believe",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "quality_input": null
+    },
+    {
+      "word": "borrow",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-02.input.json",
+      "quality_input": null
+    },
+    {
+      "word": "buy",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "call",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "chance",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "change",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "cheap",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "check",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "clever",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    },
+    {
+      "word": "climb",
+      "meaning_input": "art-src/game/phonics-finish-r36/scenes-03.input.json",
+      "quality_input": "art-src/game/phonics-finish-r36/scenes-03.input.json"
+    }
+  ]
+}

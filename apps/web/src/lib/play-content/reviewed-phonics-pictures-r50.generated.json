@@ -1,0 +1,42 @@
+[
+  {
+    "word": "late",
+    "meanings": [
+      "늦은"
+    ],
+    "original": {
+      "src": "/kids/media/phonics-island/words-08.webp",
+      "x": 3,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/reviewed-r50/late.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    }
+  },
+  {
+    "word": "ring",
+    "meanings": [
+      "반지"
+    ],
+    "original": {
+      "src": "/kids/media/letter-island/words-04.webp",
+      "x": 3,
+      "y": 1,
+      "columns": 4,
+      "rows": 4
+    },
+    "picture": {
+      "src": "/kids/media/phonics-island/reviewed-r50/ring.webp",
+      "x": 0,
+      "y": 0,
+      "columns": 1,
+      "rows": 1
+    }
+  }
+]

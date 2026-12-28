@@ -1,0 +1,160 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "최종 1180×820 및 1024×768 reduced 캡처의 화면 표시 판정. 원화 승인과 실제 터치·채점·마이크 동작은 별도이며 이 검토에서 통과 처리하지 않았다.",
+  "source_assets": [
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-desk-island2.png",
+      "sha256": "d541268c70999360802cfbb14d8afcc8720a6b630e1760267f88d0dfee466524"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-desk-island2.webp",
+      "sha256": "d098ec4f2b7c19b634713a34b0dc1f4b30fc82d48e81ea86952d8f1f9a608a27"
+    },
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-desk-island3.png",
+      "sha256": "77e7fdbcb59780fa9333ac1dddc5a34cbe27f7bb1d3965488d6fb1feb1990502"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-desk-island3.webp",
+      "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670"
+    },
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-cave-island2.png",
+      "sha256": "885dc9c12f5d6d643d2eb6f7d8968d94079a3d4d15220ea4b59c0bc6dbbc610e"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-cave-island2.webp",
+      "sha256": "63fe1b3af9c3975f35dc920892cc57659330cb4700fd1e1ec3cc02c348ee7039"
+    },
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-cave-island3.png",
+      "sha256": "13edfb7813c1d96f7b65d63536b5fb6c0211306b91e4a4b18b27c998edb6acf2"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-cave-island3.webp",
+      "sha256": "c37bba0b359beb65e59a086717bce046a9d5fdbba9654c5ca5fde58497cd3b05"
+    }
+  ],
+  "renderer_files": [
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperActivityStage.tsx",
+      "working_sha256": "9a57582d9982ccc31908650a59f9d6c5899f646349f2a0ec40794734ee984bfe",
+      "lf_normalized_sha256": "9a57582d9982ccc31908650a59f9d6c5899f646349f2a0ec40794734ee984bfe"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+      "working_sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7",
+      "lf_normalized_sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/use-activity-stage.ts",
+      "working_sha256": "b4552e931ce0ee895d994e69435d48adc607e553368fc7e08c1b8015b042cba6",
+      "lf_normalized_sha256": "b4552e931ce0ee895d994e69435d48adc607e553368fc7e08c1b8015b042cba6"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/TraceActivity.tsx",
+      "working_sha256": "0339b7ab87770e226fa0e8dc40e33af7425111ab5c1a1bdc756502af80547a79",
+      "lf_normalized_sha256": "0339b7ab87770e226fa0e8dc40e33af7425111ab5c1a1bdc756502af80547a79"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/RepeatActivity.tsx",
+      "working_sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272",
+      "lf_normalized_sha256": "3a9cd74bd3f13edd06cd2b593be02090e8adf3ed5788a9ffb3dbe20597c7a272"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/MottoActivity.tsx",
+      "working_sha256": "c3f1bbf51aa8abeb47228c5c14be093931379fac844d53f5ed58fb360cbcc3ab",
+      "lf_normalized_sha256": "c3f1bbf51aa8abeb47228c5c14be093931379fac844d53f5ed58fb360cbcc3ab"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-activity-stage.css",
+      "working_sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f",
+      "lf_normalized_sha256": "9faa8d30b57bd69097c257fc4ae8d032092783f1c67d4c40a3aceb64cc55162f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-letter-tiles.css",
+      "working_sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43",
+      "lf_normalized_sha256": "b5ddb7ffb38f9eb431dc89e66d894ee725086357782cba720f3a4a8034e07a43"
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-letter-island-letter-tiles-invite.png",
+      "sha256": "acab4ae162e76918b3e13acd57e6673a27e148a79caec2a86fd191e9c872dca4"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-letter-island-letter-tiles-body.png",
+      "sha256": "59e4e6123ed4a21d2df5ba85d7f81939ee7ad6fb5a2beccb3abaf69a0bb7dfb5"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-letter-island-repeat-invite.png",
+      "sha256": "57c4816a44f44ce1ea86c5f0673f24c384ed406d5e28e11adb65f927999f16c1"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-letter-island-repeat-body.png",
+      "sha256": "a9a28a1516dd155657d8a28e747dbe0772f2dc692aedc1542cfef33945429744"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-phonics-island-letter-tiles-invite.png",
+      "sha256": "d02d44ffcabe7a10efd117981b6fe9c9cf4de73db4a335594ce470986fd84ead"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-phonics-island-letter-tiles-body.png",
+      "sha256": "9ed4f67231843790d08a22f07a4ee4a0aff1f66f68d472d8bbb0af9612fcc0c1"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-phonics-island-repeat-invite.png",
+      "sha256": "c084608214c492b748fa99550ce43c15cca21f20aa517fec00664e9bcc4fdacb"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-phonics-island-repeat-body.png",
+      "sha256": "f0681cd5c5f888cb68643b7437a1804acac1f08f03f8510ca050f4a348be7592"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1180x820-reduced-letter-island-trace-body.png",
+      "sha256": "88a89a0b0c1d18fdb7c83ae526b214f2226d566da60d1aaf7a4744eb6ef6dcb4"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1024x768-reduced-letter-island-letter-tiles-body.png",
+      "sha256": "4061cdee4f77a8ccee4647059c6f813d16baacc2ebdf3a03051bcc3cdad9ff04"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1024x768-reduced-letter-island-repeat-body.png",
+      "sha256": "c4261977701d981824234a633771334b86e17e0f72a5dc467e6c3dad27261b54"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1024x768-reduced-phonics-island-letter-tiles-body.png",
+      "sha256": "8d452154e95360227cfc9b5fdc25c69419f1d4c71d2ccf0dc7b9e20c804a8b94"
+    },
+    {
+      "path": "output/play-desk-cave/r32/1024x768-reduced-phonics-island-repeat-body.png",
+      "sha256": "bd6b386cbf6df028440a403f0caa8e3874cde51df9d60aadb030608684a78e1c"
+    }
+  ],
+  "checks": {
+    "desk_island2": {
+      "verdict": "PASS",
+      "findings": "1180 초대·본문 및 1024 본문에서 고양이 그림, 세 칸과 a·c·t 버튼이 빈 종이 위에 모두 보인다. 1180 따라 쓰기의 S 획과 두 버튼도 잘리지 않는다."
+    },
+    "desk_island3": {
+      "verdict": "PASS",
+      "findings": "1180 초대·본문 및 1024 본문에서 배 그림, 네 칸과 글자 버튼이 식별되고 뒤쪽 작은 폭포가 보인다."
+    },
+    "cave_island2": {
+      "verdict": "PASS",
+      "findings": "1180 초대·본문 및 1024 본문에서 모래와 삽 그림, 듣기 아이콘과 Tap and talk 버튼이 가려지지 않는다."
+    },
+    "cave_island3": {
+      "verdict": "PASS",
+      "findings": "1180 초대·본문 및 1024 본문에서 식사 그림, 듣기 아이콘과 Tap and talk 버튼이 가려지지 않는다."
+    },
+    "input_actions": {
+      "verdict": "NOT_TESTED",
+      "findings": "정적 캡처는 터치, 마이크, 채점 또는 따라 쓰기 재설정 성공을 입증하지 않는다."
+    }
+  },
+  "verdict": "PASS"
+}

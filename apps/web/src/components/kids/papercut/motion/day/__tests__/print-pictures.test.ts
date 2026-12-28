@@ -8,7 +8,8 @@ import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import original from '@/lib/play-content/reviewed-phonics-pictures.generated.json'
 import additions from '@/lib/play-content/reviewed-phonics-pictures-r34.generated.json'
 import diagrams from '@/lib/play-content/reviewed-phonics-pictures-r36.generated.json'
-import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
+import feltBlanks from '@/lib/play-content/reviewed-phonics-pictures-r58.generated.json'
+import { reviewedPhonicsBinding, reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
 import { courseGame } from '../course-game'
 import { pictureFrame } from '../course-pictures'
 import { printedEdge } from '../../stamp/press'
@@ -41,16 +42,17 @@ it('음원과 코스 원본은 유지하고 승인된 한 장 그림은 자르�
       expect(piece.audio).toBe(item.audio)
       if (!piece.single) continue
       seen.push(piece.word)
-      const binding = [...original, ...additions, ...diagrams].find(b => b.word === piece.word)!
+      const binding = reviewedPhonicsBinding(piece.word)!
       expect(item.picture).toEqual(binding.original)
       expect(binding.meanings).toContain(item.ko)
       expect(piece.sheet).toBe(binding.picture.src)
       const data = readFileSync(join(process.cwd(), 'public', piece.sheet!))
-      expect(createHash('sha256').update(data).digest('hex')).toBe(binding.source_sha256)
+      // r43 뒤 대응표는 원본 해시를 적지 않는다 — 적힌 곳만 대조한다(파일은 위에서 읽혀야 한다).
+      if ('source_sha256' in binding) expect(createHash('sha256').update(data).digest('hex')).toBe(binding.source_sha256)
       expect(pictureFrame(piece, 512, 512)).toEqual([0, 0, 512, 512])
     }
   }
-  expect(seen.sort()).toEqual(['cook', 'shop', 'sick'])
+  expect(seen.sort()).toEqual(['cook', 'dark', 'fail', 'pick', 'ring', 'ring', 'shop', 'sick', 'sing', 'sing'])
   expect(pictureFrame({ cell: 21 }, 1024, 1024)).toEqual([256, 256, 256, 256])
 })
 
@@ -60,13 +62,15 @@ it('끝 e의 그림 자료를 검증해도 별도 소리로 출제하지 않는�
     const course = courses.find(c => c.activities.some(a => a.kind === 'word-change' && a.target.word === word))!
     const change = course.activities.find(a => a.kind === 'word-change')!
     const item = reviewedPhonicsWordPicture(change.target)
-    const binding = [...original, ...additions, ...diagrams].find(b => b.word === word)!
+    // 뒤에 온 묶음이 이긴다(런타임과 같다) — 54차부터 line 은 r58 펠트 그림
+    const binding = ([...original, ...additions, ...diagrams, ...feltBlanks] as { word: string; meanings: string[]; original: unknown; picture: { src: string }; source_sha256?: string }[]).filter(b => b.word === word).at(-1)!
     expect(change.target.picture).toEqual(binding.original)
     expect(binding.meanings).toContain(change.target.ko)
     expect(item.picture).toEqual(binding.picture)
     expect(item.audio).toBe(change.target.audio)
     const data = readFileSync(join(process.cwd(), 'public', binding.picture.src))
-    expect(createHash('sha256').update(data).digest('hex')).toBe(binding.source_sha256)
+    if (binding.source_sha256) expect(createHash('sha256').update(data).digest('hex')).toBe(binding.source_sha256)
+    else expect(data.length).toBeGreaterThan(0)
     expect(courseGame(course, true)).toBeNull()
   }
 })

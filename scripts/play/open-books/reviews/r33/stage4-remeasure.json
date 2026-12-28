@@ -1,0 +1,168 @@
+{
+ "made": "2026-12-28 33차 ①",
+ "asb": "www.africanstorybook.org 20초 시간 초과 두 번(04:10 뒤) — import-r32-asb.mts 못 이음",
+ "rule": "open-sea-stage.ts openSeaStage 그대로: StoryWeaver level → 원천 수준 → 저장된 단계 → 낱말 수(740 이상 = 4)",
+ "stage4_now": 31,
+ "need": 40,
+ "short": 9,
+ "stage3": 71,
+ "stage3_by_basis": {
+  "storyweaver_level": 18,
+  "source_level": 44,
+  "stored_stage": 7,
+  "word_count": 2
+ },
+ "long_but_source_fixed": [
+  {
+   "title": "A Butterfly Smile",
+   "source": "storyweaver",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 805
+  },
+  {
+   "title": "Big-Eyed Bee",
+   "source": "lets_read",
+   "basis": "source_level",
+   "source_level": "3",
+   "words": 891
+  },
+  {
+   "title": "Jadav and The Tree-Place",
+   "source": "lets_read",
+   "basis": "source_level",
+   "source_level": "3",
+   "words": 937
+  },
+  {
+   "title": "Lazy Mama",
+   "source": "storyweaver",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 768
+  },
+  {
+   "title": "Let's Go Seed Collecting!",
+   "source": "storyweaver",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 1300
+  },
+  {
+   "title": "Sister, Sister, Why Don't Things Fall Up?",
+   "source": "lets_read",
+   "basis": "source_level",
+   "source_level": "3",
+   "words": 740
+  },
+  {
+   "title": "The Birthday Present",
+   "source": "lets_read",
+   "basis": "source_level",
+   "source_level": "3",
+   "words": 975
+  },
+  {
+   "title": "The Girl Who Could Not Stop Laughing",
+   "source": "gdl",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 789
+  },
+  {
+   "title": "The Magical Glasses",
+   "source": "storyweaver",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 789
+  },
+  {
+   "title": "The Night the Moon Went Missing",
+   "source": "storyweaver",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 836
+  },
+  {
+   "title": "The Storybook Princess",
+   "source": "lets_read",
+   "basis": "source_level",
+   "source_level": "3",
+   "words": 754
+  },
+  {
+   "title": "Unni's Wish",
+   "source": "gdl",
+   "basis": "storyweaver_level",
+   "source_level": 3,
+   "words": 748
+  }
+ ],
+ "no_source_level": [
+  {
+   "title": "A Dancer’s Tale",
+   "source": "book_dash",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 414
+  },
+  {
+   "title": "A Fish and a Gift",
+   "source": "book_dash",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 655
+  },
+  {
+   "title": "Goat, The False King",
+   "source": "gdl",
+   "basis": "word_count",
+   "stored": null,
+   "words": 546
+  },
+  {
+   "title": "Is This My Home?",
+   "source": "gdl",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 679
+  },
+  {
+   "title": "Peter's Peanuts",
+   "source": "gdl",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 236
+  },
+  {
+   "title": "Singing the Truth",
+   "source": "book_dash",
+   "basis": "word_count",
+   "stored": null,
+   "words": 469
+  },
+  {
+   "title": "Tara Finds Her Stars",
+   "source": "gdl",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 348
+  },
+  {
+   "title": "The Bounce",
+   "source": "book_dash",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 344
+  },
+  {
+   "title": "Thembi and the Singing Tree",
+   "source": "gdl",
+   "basis": "stored_stage",
+   "stored": 3,
+   "words": 639
+  }
+ ],
+ "moved": 0,
+ "why": "740 낱말 이상 단계 3 책 12권은 모두 원천이 스스로 매긴 수준(Let's Read 3 · StoryWeaver 3)이 단계를 정해 기준 안에서 옮길 수 없다 · 원천 수준 없는 9권은 모두 740 미만"
+}

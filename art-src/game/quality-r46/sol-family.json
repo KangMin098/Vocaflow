@@ -1,0 +1,117 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "5e884e1a21bd7f874f8089c6614f8cce3a9142e9d10050c72f0f0b3432bbe938",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "friend",
+      "png_sha256": "a8d5dca78d0ad44a6c4324ced6ae2e2fe594a8acb2ac15089c905e87d41a6461",
+      "webp_sha256": "778e310e42f3b8bfdc338819f24fa6b0aaa4606c4cc7d7b417020272c6629037",
+      "verdict": "PASS",
+      "reason": "크기가 비슷한 수달과 곰이 서로 어깨동무하고 같은 짜임의 팔찌를 바깥쪽 두 손목에 나누어 찼다. 동등한 또래와 지속적인 관계가 함께 드러나 kind의 도움 행동과 다르다. 작은 보기에서 팔찌의 두 색과 상대 어깨를 감싼 손이 보인다. 털 면과 꽃잎, 손이 닿은 어깨의 음영이 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "score",
+      "png_sha256": "1fd39e29817cc4ad8c0a1c5bbe416866899c29026aaefe9f12dde887331cf6f3",
+      "webp_sha256": "1e82f0c8117d5b52e615acaa2ca7f60791adb8b849ab581804951edf1491d33f",
+      "verdict": "PASS",
+      "reason": "골문 안 공 아래 접이식 판을 두 팀의 깃발 색으로 나누고 파랑 세 별과 빨강 한 별을 배치했다. 파랑의 셋째 별만 반짝여 새로 더한 점수가 보인다. 같은 보기의 play와 달리 판이 가장 크고 축소해도 별을 따로 셀 수 있다. 경첩, 금색 별의 경사면과 발판의 그림자가 명확하다.",
+      "art_only": true
+    },
+    {
+      "word": "face",
+      "png_sha256": "a12ce11c19a8b6890858df1e0b6957cbe9a52d3d9a4e32357fbaa8ae96455d6f",
+      "webp_sha256": "c4b9deaad8fb2ab033ce68e71fd19bc5b0884d5ed294fbc2820222b30f9b8970",
+      "verdict": "PASS",
+      "reason": "두 앞발이 양쪽 볼을 향한다. 수달의 두 귀부터 턱까지 한 화면에 들어오며 눈·코·입·수염이 중앙에 모인다. face와 함께 나오는 plan·class와 구별된다. 겹친 앞발과 주둥이 아래 그림자가 이어지며 가슴에서 끝나는 의도적인 상반신 구도다.",
+      "art_only": true
+    },
+    {
+      "word": "make",
+      "png_sha256": "453da8b926226843b5f0a15cda4a7e11219e93c46d4a6d425ec36b6c21870651",
+      "webp_sha256": "019ec09d269ed4d97af29b3449d98f03faf47f8b8ecad4ad13f34e61cda74763",
+      "verdict": "PASS",
+      "reason": "수달이 목재 선체를 한 손으로 고정하고 다른 손으로 돛대를 끼운다. 같은 재료의 남은 블록과 망치, 조립된 선체 이음이 보여 물건을 가져가는 take와 구별된다. 작업대의 접촉 음영과 블록 모서리, 삼각 돛이 축소 후에도 읽힌다.",
+      "art_only": true
+    },
+    {
+      "word": "dad",
+      "png_sha256": "808ddf7337e9e08b3118c38d87eb155029dfd3e5f85d1195c071cdb69d14b436",
+      "webp_sha256": "cb50bf94ad3ed56d44fbbc540ba149da5c3f37e107987f7207ded97af76e4bd8",
+      "verdict": "HOLD",
+      "reason": "안경과 조끼, 나비넥타이를 한 성체 한 명만 있다. 가족이나 자녀와의 상호작용이 없어 아빠와 다른 어른을 구별할 수 없다. 실제 운 맞추기의 climb·fly와 모양이 달라도 아빠라는 관계를 특정할 증거가 부족하다. 조끼의 단추와 안경, 종이 결은 깨끗하다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r46/friends.png",
+      "sha256": "3d6bdb4dd16e9c613daf468e474fc2114e476d1e3782b902903e059035f045d6"
+    },
+    {
+      "path": "art-src/game/quality-r46/friend.png",
+      "sha256": "a8d5dca78d0ad44a6c4324ced6ae2e2fe594a8acb2ac15089c905e87d41a6461"
+    },
+    {
+      "path": "art-src/game/quality-r46/friend.webp",
+      "sha256": "778e310e42f3b8bfdc338819f24fa6b0aaa4606c4cc7d7b417020272c6629037"
+    },
+    {
+      "path": "art-src/game/quality-r46/score.png",
+      "sha256": "1fd39e29817cc4ad8c0a1c5bbe416866899c29026aaefe9f12dde887331cf6f3"
+    },
+    {
+      "path": "art-src/game/quality-r46/score.webp",
+      "sha256": "1e82f0c8117d5b52e615acaa2ca7f60791adb8b849ab581804951edf1491d33f"
+    },
+    {
+      "path": "art-src/game/quality-r46/face.png",
+      "sha256": "a12ce11c19a8b6890858df1e0b6957cbe9a52d3d9a4e32357fbaa8ae96455d6f"
+    },
+    {
+      "path": "art-src/game/quality-r46/face.webp",
+      "sha256": "c4b9deaad8fb2ab033ce68e71fd19bc5b0884d5ed294fbc2820222b30f9b8970"
+    },
+    {
+      "path": "art-src/game/quality-r46/make.png",
+      "sha256": "453da8b926226843b5f0a15cda4a7e11219e93c46d4a6d425ec36b6c21870651"
+    },
+    {
+      "path": "art-src/game/quality-r46/make.webp",
+      "sha256": "019ec09d269ed4d97af29b3449d98f03faf47f8b8ecad4ad13f34e61cda74763"
+    },
+    {
+      "path": "art-src/game/W/words/dad.png",
+      "sha256": "808ddf7337e9e08b3118c38d87eb155029dfd3e5f85d1195c071cdb69d14b436"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/words/dad.webp",
+      "sha256": "cb50bf94ad3ed56d44fbbc540ba149da5c3f37e107987f7207ded97af76e4bd8"
+    },
+    {
+      "path": "output/course-r43/current-factory.json",
+      "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+    }
+  ],
+  "scope": "분리본 넷과 기존 재사용 후보 dad의 원화 및 변환본만 검토했다. 정본 한국어 뜻과 현재 보기의 차이를 확인했다.",
+  "visual_checks": "각 PNG와 WebP를 직접 열고 110·145px 크기로 밝고 어두운 바탕에서 두 형식을 비교했다. WebP 512px 네 장과 dad 384px의 알파 128 이상 윤곽이 가장자리에서 최소 13px 떨어진다. 손과 동작 대상이 남고 알파 찌꺼기나 잘림, 실제 활자·숫자·로고·사람 얼굴은 보이지 않는다. score의 도형은 팀별 점수를 나타낸다. 원본 시트와 캐릭터 참조는 SHA로 대조했다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

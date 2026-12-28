@@ -6,8 +6,8 @@
 // 판정자는 register 하나 + reason_ko 를 chunk-NN.out.json { items:[{ item_id, register, reason_ko }] } 로 쓴다(규칙 docs/source-admin/GENRE_RULES.md register 절).
 // 재실행 안전: 이미 source_span_register 에 같은 해시로 있는 구간 · 같은 run 폴더에 이미 낸 구간은 다시 내지 않는다. 번호는 이어 붙인다. 읽기만 한다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/register-export.mjs --run register-01 [--limit 400] [--seed register-1] [--exclude-runs register-05] [--dry-run]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/register-export.mjs --run register-01 [--limit 400] [--seed register-1] [--exclude-runs register-05] [--dry-run]
 
 import fs from 'node:fs'
 import path from 'node:path'

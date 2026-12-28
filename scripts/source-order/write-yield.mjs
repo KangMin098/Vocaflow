@@ -2,7 +2,7 @@
 //
 // 집필량 실측 표(지시판 02:16) — write-yield.input.json → 유형 × 학년 「한 권(16문항)에 글 몇 편」 · docs/source-admin/WRITE_YIELD.md 생성
 // · 주문 결과 표(source_slot_order_result)에 넣을 행 dry-run 목록(work/write-yield/order-result-rows.json). DB 를 읽지도 쓰지도 않는다.
-// 실행: node D:/workspace/Vocaflow-source-admin/scripts/source-order/write-yield.mjs [--input <json>]
+// 실행: node D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-order/write-yield.mjs [--input <json>]
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -48,7 +48,7 @@ md.push('- 표본 20 미만 칸은 어림이다. 라운드마다 집필 지시(�
 md.push(`- 주문 결과 표 행은 dry-run 목록만 \`scripts/source-order/work/write-yield/order-result-rows.json\`(${rows.length}행 · 띠 단계 · route P4) — 2026-11-23 사용자 승인으로 42행 DB 적재(그 뒤 라운드는 order_id 를 못 찾으면 목록에서 빠진다).`)
 for (const n of input.unknown_notes ?? []) md.push(`- ${n}`)
 md.push('')
-md.push('## 다시 만들기', '', '```', 'node D:/workspace/Vocaflow-source-admin/scripts/source-order/write-yield.mjs', '```', '')
+md.push('## 다시 만들기', '', '```', 'node D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-order/write-yield.mjs', '```', '')
 fs.writeFileSync(path.join(ROOT, 'docs/source-admin/WRITE_YIELD.md'), md.join('\n') + '\n')
 
 console.log(JSON.stringify({ cells: table.length, known: table.filter((r) => r.texts_per_book != null).length, order_result_rows: rows.length, skipped: skipped.length }))

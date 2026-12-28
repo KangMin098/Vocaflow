@@ -1,0 +1,407 @@
+{
+ "writer": "Claude Opus 5.5",
+ "books": [
+  {
+   "id": "own4-c-1",
+   "kind": "stage4",
+   "theme": "home_town",
+   "title": "Mina Draws a Map",
+   "title_ko": "미나의 동네 지도",
+   "summary_ko": "새 동네로 이사 온 미나가 큰 종이에 동네 지도를 그려 가며 빵집·공원·학교·도서관을 하나씩 채운다.\n길을 잃었을 때 빵 냄새를 따라가 만난 하나와 함께 지도를 채우고, 지도에 친구의 파란 문이 생긴다.",
+   "new_words": [
+    {
+     "word": "something",
+     "ko": "무언가"
+    },
+    {
+     "word": "more",
+     "ko": "더"
+    },
+    {
+     "word": "different",
+     "ko": "다른, 낯선"
+    },
+    {
+     "word": "best",
+     "ko": "가장 좋은"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "A big truck stops in front of a small white house. Mina gets out with her bag and looks around. The street is new, the trees are new, and even the air is new. “I do not know this town at all,” Mina says. “Then we can learn it together,” says Mom.",
+     "art": "작은 흰 집 앞에 큰 이삿짐 트럭이 서 있다. 노란 비옷에 빨간 가방을 멘 아이 미나가 트럭에서 내려 낯선 거리와 나무를 둘러본다. 초록 스웨터를 입은 엄마가 옆에 서 있다."
+    },
+    {
+     "n": 2,
+     "text": "Inside, the rooms are full of boxes. Mina finds a big sheet of paper in one box. She puts it on the floor and draws a white house in the middle. “This is our house,” she says. “Now I need the rest of the town.” Under the house, she writes “Home.”",
+     "art": "상자가 가득 쌓인 빈 방. 같은 모습의 미나가 바닥에 큰 흰 종이를 펴고 연필로 가운데에 작은 흰 집을 그리고, 그 아래에 Home 이라고 쓴다."
+    },
+    {
+     "n": 3,
+     "text": "In the morning, Mina and Mom walk down the street. At the corner, there is a shop with bread in the window. The smell is warm and sweet. A man in a white hat smiles and waves at Mina. “Good morning, fresh bread for you,” he says. Mina takes out her pencil and adds the bread shop to the map.",
+     "art": "아침 길모퉁이의 빵 가게. 창에 빵이 놓여 있고, 흰 모자를 쓴 아저씨가 문 앞에서 웃으며 손을 흔든다. 같은 모습의 미나와 엄마가 지나가고, 미나가 연필로 종이에 빵 가게를 그려 넣는다."
+    },
+    {
+     "n": 4,
+     "text": "Next to the bread shop is a narrow lane. It goes up a little hill. At the top, there is a park with an oak tree and two swings. A brown dog runs after a ball. Mina takes out her pencil and adds the park to the map.",
+     "art": "빵 가게 옆 좁은 골목이 작은 언덕 위로 이어진다. 언덕 꼭대기 공원에 큰 참나무 한 그루와 그네 두 개가 있고, 갈색 개 한 마리가 공을 쫓아 달린다. 같은 모습의 미나가 지도에 공원을 그린다."
+    },
+    {
+     "n": 5,
+     "text": "On the second day, Mina walks to school with Mom. The school is big and red, with a tall clock on the front. Mina feels shy at the gate. “Everybody here knows everybody,” she says in a small voice. Mom gives her a warm hug. After school, Mina adds the school to the map.",
+     "art": "앞쪽에 높은 시계가 달린 크고 빨간 학교 건물. 교문 앞에서 같은 모습의 미나가 수줍게 서 있고, 엄마가 미나를 따뜻하게 안아 준다."
+    },
+    {
+     "n": 6,
+     "text": "That night, Mina looks at her map. On the map, there is a house, a shop, a park and a school. But the map still looks a little empty. “Something is missing,” Mina says. She looks at the map for a long time, and then she knows. “There is no friend on my map,” she says sadly.",
+     "art": "밤, 방 안 스탠드 불빛 아래. 같은 모습의 미나가 바닥의 지도를 들여다본다. 지도에는 집·빵 가게·공원·학교 네 개만 있고 빈 곳이 많다. 미나 얼굴이 조금 쓸쓸하다."
+    },
+    {
+     "n": 7,
+     "text": "On Saturday, Mina goes out alone with her map and her pencil. “Stay on our street and the next one,” says Mom. Mina walks past the bread shop and turns at the corner. There is a library with green doors. Mina takes out her pencil and adds the library to the map.",
+     "art": "같은 모습의 미나가 지도와 연필을 들고 혼자 걷는다. 빵 가게를 지나 모퉁이를 돌자 초록 문이 달린 도서관이 보인다."
+    },
+    {
+     "n": 8,
+     "text": "Inside the library, it is quiet and cool. Mina finds a book about maps. In the book, maps use small pictures, lines for roads, and blue for water. “My map needs more,” Mina thinks. She reads and reads until the clock says four o’clock.",
+     "art": "조용한 도서관 안. 같은 모습의 미나가 책상에 앉아 지도 책을 펼쳐 본다. 책에는 작은 그림, 길을 나타내는 선, 파란 물이 그려져 있다. 벽시계가 네 시를 가리킨다."
+    },
+    {
+     "n": 9,
+     "text": "When Mina comes out, the street looks different. The library is on a corner, and this is the other door! She turns left, then right, then left again. Nothing looks familiar. Mina stops under a tree and holds her map tight.",
+     "art": "도서관의 다른 쪽 문 밖, 낯선 거리. 같은 모습의 미나가 나무 아래 멈춰 서서 지도를 꼭 쥐고 두리번거린다."
+    },
+    {
+     "n": 10,
+     "text": "Then she looks at the map again. On the map, the library is next to the bread shop. “Where is the bread shop?” she says. Mina lifts her nose and breathes in. There is a warm, sweet smell in the air.",
+     "art": "같은 모습의 미나가 나무 아래에서 지도를 펴 보고, 고개를 들어 코로 냄새를 맡는다. 공기 속에 따뜻한 빵 냄새가 흐르는 듯한 느낌."
+    },
+    {
+     "n": 11,
+     "text": "Mina follows the smell around the corner. There is the bread shop! The man in the white hat waves again. Next to the shop, a girl sits on the steps with some bread. She looks up at Mina’s map.",
+     "art": "모퉁이를 돌자 빵 가게가 나온다. 흰 모자 아저씨가 손을 흔든다. 가게 옆 계단에 파란 멜빵바지를 입은 여자아이 하나가 빵 봉지를 들고 앉아 같은 모습의 미나의 지도를 올려다본다."
+    },
+    {
+     "n": 12,
+     "text": "“Is that our street?” the girl asks. “Yes, I am drawing my new town,” says Mina. “I am Mina, and I just moved here.” “I am Hana,” says the girl. “My house is right there, the one with the blue door.”",
+     "art": "빵 가게 앞에서 같은 모습의 하나(파란 멜빵바지)와 미나가 마주 보고 이야기한다. 길 건너에 파란 문이 달린 집이 보인다."
+    },
+    {
+     "n": 13,
+     "text": "Hana looks at the map with a big smile. “You do not have the little lake,” she says. “Or the old bridge, or the best bench for watching ducks.” Hana takes the pencil and draws a little lake with three ducks.",
+     "art": "계단에 나란히 앉은 같은 모습의 하나와 미나. 하나가 연필로 지도에 작은 호수와 오리 세 마리를 그린다."
+    },
+    {
+     "n": 14,
+     "text": "Then the two girls walk together all afternoon. Hana shows Mina the stone bridge and the tiny shop that sells ice cream. Mina adds each place to the map. The map is not empty now. It is full of roads, trees, and little pictures.",
+     "art": "오후, 같은 모습의 두 아이가 돌다리 위를 함께 걷는다. 다리 너머 작은 아이스크림 가게가 있다. 미나 손의 지도는 길·나무·작은 그림으로 가득하다."
+    },
+    {
+     "n": 15,
+     "text": "With their ice cream, the girls sit on a bench by the lake. They watch the ducks swim in a line, one, two, three. “This is the best bench,” Hana says. Mina laughs. “You are right, and I will put a star on it.” She draws a little star on the map, right next to the lake.",
+     "art": "같은 모습의 두 아이가 아이스크림을 들고 작은 호수 옆 벤치에 앉아 있다. 오리 세 마리가 줄지어 헤엄친다. 미나가 무릎 위 지도에서 호수 옆에 작은 별을 그린다."
+    },
+    {
+     "n": 16,
+     "text": "Before dinner, Hana walks Mina home. “Now you know the way,” Hana says. Mina smiles. At home, she takes out her pencil one more time. She draws a blue door on the map and writes “Hana” next to it.",
+     "art": "저녁 무렵 같은 모습의 하나가 미나를 흰 집 앞까지 바래다준다. 이어 방 안에서 미나가 지도 위에 파란 문을 그리고 옆에 Hana 라고 쓴다."
+    },
+    {
+     "n": 17,
+     "text": "That night, Mom puts the map on the wall above Mina’s bed. There is the house, the bread shop, the park, the school, and the library. And on the next street, there is a blue door. Mina looks at it and smiles. “This town is not new now,” she says. “It is my town.”",
+     "art": "밤, 미나의 침대 위 벽에 가득 채워진 지도가 붙어 있다. 집·빵 가게·공원·학교·도서관·호수와 오리 세 마리·돌다리, 옆 길의 파란 문. 같은 모습의 미나가 침대에 앉아 지도를 보며 웃고, 엄마가 옆에 서 있다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "빵을 든 여자아이가 계단에 앉아 있던 그림은 어느 것인가요?",
+    "choices": [
+     3,
+     7,
+     10
+    ],
+    "answer": 2,
+    "evidence": {
+     "illustration": 10,
+     "basis": "text",
+     "quote": "Next to the shop, a girl sits on the steps with some bread."
+    }
+   }
+  },
+  {
+   "id": "own4-c-2",
+   "kind": "stage4",
+   "theme": "stem",
+   "title": "The Shadow Clock",
+   "title_ko": "그림자 시계",
+   "summary_ko": "부엌 시계가 멈춘 날, 주노는 할머니와 마당에 막대를 꽂고 그림자 끝에 돌을 놓아 해의 자리를 살핀다.\n아침·낮·저녁 그림자의 길이와 방향을 알아낸 주노는 그림자 시계로 저녁과 점심 때를 맞힌다.",
+   "new_words": [
+    {
+     "word": "something",
+     "ko": "무언가"
+    },
+    {
+     "word": "later",
+     "ko": "나중에"
+    },
+    {
+     "word": "fourth",
+     "ko": "네 번째"
+    },
+    {
+     "word": "more",
+     "ko": "더"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "On a bright Saturday morning, the kitchen clock stops. Its hands do not move at all. “The battery is empty,” says Grandma. “We can buy a new one tomorrow.” Juno frowns. “But how can I know the time today?”",
+     "art": "햇살 드는 부엌. 벽의 둥근 시계 바늘이 멈춰 있다. 노란 셔츠를 입은 아이 주노가 시계를 올려다보며 얼굴을 찌푸리고, 회색 카디건을 입은 할머니가 옆에 서 있다."
+    },
+    {
+     "n": 2,
+     "text": "Grandma smiles and takes Juno out to the garden. “The sun can tell you,” she says. “Your shadow is a little clock.” Juno looks down. His shadow is long and thin, and it stretches far across the grass.",
+     "art": "아침 마당. 같은 모습의 할머니와 주노가 잔디밭에 서 있다. 낮은 해 때문에 주노의 그림자가 잔디 위로 길고 가늘게 뻗어 있다."
+    },
+    {
+     "n": 3,
+     "text": "Grandma finds a straight stick and pushes it into the ground. The stick makes a shadow too. “Look for the sun first,” says Grandma. “Do not look right at it. Just see where it is.” The sun is low, over the roofs in the east.",
+     "art": "같은 모습의 할머니가 곧은 막대를 땅에 꽂는다. 막대에도 그림자가 생겼다. 주노는 손으로 눈을 가리고 동쪽 지붕들 위 낮게 뜬 해 쪽을 본다(해를 똑바로 보지 않는다)."
+    },
+    {
+     "n": 4,
+     "text": "“When the sun is low, shadows are long,” Grandma says. “And a shadow is always on the other side of the light.” The sun is in the east, so the stick’s shadow lies toward the west. Juno puts a small stone at the end of the shadow.",
+     "art": "막대의 긴 그림자가 해 반대쪽(서쪽)으로 뻗어 있다. 같은 모습의 주노가 그림자 끝에 작은 돌 하나를 놓는다."
+    },
+    {
+     "n": 5,
+     "text": "Juno looks around the garden. The tree, the gate, and the sleepy cat all make shadows too. Every shadow lies toward the west, the same way as the stick’s shadow. “They all look away from the sun,” Juno says. “Yes,” says Grandma. “One sun makes every shadow in the garden.”",
+     "art": "아침 마당 전체. 나무, 대문, 졸고 있는 고양이 한 마리, 막대의 그림자가 모두 같은 쪽(서쪽)으로 뻗어 있다. 같은 모습의 주노와 할머니가 둘러본다."
+    },
+    {
+     "n": 6,
+     "text": "Juno wants to try something. He runs, and his shadow runs too. He jumps, and his shadow jumps at the same time. Then he hides in the shade of the big tree. His shadow disappears! “It is still there, just inside the big shadow,” he laughs.",
+     "art": "마당에서 같은 모습의 주노가 뛰고 점프하고, 그림자도 똑같이 움직인다. 이어 큰 나무 그늘 안에 들어가 서자 주노의 그림자가 나무 그늘 속에 묻혀 보이지 않는다. 주노가 웃는다."
+    },
+    {
+     "n": 7,
+     "text": "Later, Juno looks at the stick again. The shadow is not at the stone now! It is smaller, and it lies in a new place. “The sun is higher in the sky,” says Grandma. “As the sun climbs, the shadow gets small.” Juno puts a second stone at the end of the shadow.",
+     "art": "해가 좀 더 높이 올라왔다. 막대 그림자가 첫 번째 돌에서 떨어져 더 짧아졌다. 같은 모습의 주노가 새 그림자 끝에 두 번째 돌을 놓는다."
+    },
+    {
+     "n": 8,
+     "text": "At lunch time, the sun is high in the south. Juno looks for the stick’s shadow. It is tiny, and it lies close to the stick, on the north side. Juno puts a third stone right next to the stick. “This is the short shadow stone,” he says. “It means lunch.”",
+     "art": "한낮, 해가 남쪽 하늘 높이 떠 있다. 막대 그림자는 아주 짧게 막대 북쪽 바로 옆에 있다. 같은 모습의 주노가 막대 바로 옆에 세 번째 돌을 놓는다."
+    },
+    {
+     "n": 9,
+     "text": "Over lunch, Juno asks a question. “Does the sun move across the sky?” Grandma laughs. “It looks like it moves. But the truth is, the earth turns, like a slow spinning ball. We turn toward the sun in the morning and away from it at night.”",
+     "art": "식탁에서 같은 모습의 주노와 할머니가 점심을 먹는다. 할머니가 사과 하나를 손에 들고 천천히 돌리며 지구가 도는 모습을 보여 준다."
+    },
+    {
+     "n": 10,
+     "text": "In the afternoon, Juno’s friend Bo comes over. They make shadow animals on the white wall of the house. Juno makes a rabbit with two fingers. Bo makes a bird with both hands. The bird flies and the rabbit hops across the wall.",
+     "art": "오후 햇빛이 비치는 집의 흰 벽. 같은 모습의 주노와 초록 모자를 쓴 친구 보가 벽 앞에서 손으로 그림자를 만든다. 벽에 토끼 그림자 하나와 새 그림자 하나가 비친다."
+    },
+    {
+     "n": 11,
+     "text": "Then a big cloud moves in front of the sun. The rabbit and the bird disappear from the wall. “Where are our animals?” Bo asks. “No sun, no shadow,” says Juno. Soon the cloud moves away, and the animals come back.",
+     "art": "큰 구름 하나가 해를 가리자 흰 벽의 토끼·새 그림자가 사라졌다. 같은 모습의 주노와 보가 손을 든 채 하늘의 구름을 올려다본다."
+    },
+    {
+     "n": 12,
+     "text": "“Look at our shadows,” says Bo. “They are getting long again.” It is true. The sun is low again, and now it is in the west. The stick’s shadow lies toward the east. Juno puts a fourth stone at its end.",
+     "art": "늦은 오후, 해가 서쪽에 낮게 떠 있다. 같은 모습의 주노와 보의 그림자가 동쪽으로 길게 늘어난다. 막대 그림자도 동쪽으로 길게 뻗고, 주노가 그 끝에 네 번째 돌을 놓는다."
+    },
+    {
+     "n": 13,
+     "text": "Bo asks, “Why does the shadow change sides?” Juno thinks of Grandma’s words. “A shadow is always on the other side of the light,” he says. “In the morning, the sun is in the east, so the shadow goes west. In the evening, the sun is in the west, so the shadow goes east.” Bo claps.",
+     "art": "막대와 돌 네 개 옆에 같은 모습의 주노가 서서 손으로 동쪽과 서쪽을 가리키며 설명하고, 같은 모습의 보가 손뼉을 친다."
+    },
+    {
+     "n": 14,
+     "text": "Grandma calls from the kitchen window. “Juno, can you tell me when it is time to start dinner?” Juno looks at the sky. The sun is low over the hill in the west. Every shadow in the garden is long and thin, like at breakfast time.",
+     "art": "같은 모습의 할머니가 부엌 창문에서 부른다. 서쪽 언덕 위로 해가 낮게 걸려 있고, 마당의 모든 그림자가 길고 가늘다. 주노와 보가 하늘을 본다."
+    },
+    {
+     "n": 15,
+     "text": "“The sun is almost at the hill,” Juno shouts. “That means evening!” Grandma looks at her phone and laughs. “You are exactly right,” she says. “Your shadow clock works.” Bo and Juno give each other a high five.",
+     "art": "해가 언덕에 거의 닿았다. 같은 모습의 주노가 창문 쪽으로 외치고, 할머니가 휴대전화를 보며 웃는다. 주노와 보가 손바닥을 마주친다."
+    },
+    {
+     "n": 16,
+     "text": "That night, Juno draws a picture of the stick and the four stones. Next to each stone, he writes a word: morning, later, lunch, evening. “Long, small, tiny, long,” he says. “The shadow goes around the stick like a clock hand.”",
+     "art": "밤, 책상 앞의 같은 모습의 주노. 종이에 막대와 돌 네 개를 그리고 돌마다 morning, later, lunch, evening 이라고 적었다. 그림자 길이가 길다·작다·아주 짧다·길다로 그려져 있다."
+    },
+    {
+     "n": 17,
+     "text": "In the morning, Grandma puts a new battery in the kitchen clock. Tick, tick, tick. “Now you do not need the sun,” she says. Juno shakes his head. “I like my clock more,” he says. “It never needs a battery.”",
+     "art": "아침 부엌. 같은 모습의 할머니가 시계에 새 건전지를 넣자 시계 바늘이 다시 움직인다. 주노가 웃으며 고개를 젓는다."
+    },
+    {
+     "n": 18,
+     "text": "At lunch time, Juno runs out to the garden. The stick’s shadow is tiny again, right at the third stone. His tummy makes a little noise. “Grandma!” he calls. “My shadow clock says it is lunch time!”",
+     "art": "한낮의 마당. 막대 그림자가 다시 아주 짧아져 세 번째 돌 바로 옆에 있다. 같은 모습의 주노가 배에 손을 얹고 집 쪽을 보며 할머니를 부른다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "주노가 막대 바로 옆에 세 번째 돌을 놓은 그림은 어느 것인가요?",
+    "choices": [
+     3,
+     7,
+     11
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 7,
+     "basis": "text",
+     "quote": "Juno puts a third stone right next to the stick."
+    }
+   }
+  },
+  {
+   "id": "own4-c-3",
+   "kind": "stage4",
+   "theme": "stem",
+   "title": "Sora's Bean Diary",
+   "title_ko": "소라의 콩 관찰 일기",
+   "summary_ko": "소라는 콩 두 알을 심어 하나는 창가 햇빛에, 하나는 어두운 상자 속에 두고 날마다 일기를 쓴다.\n뿌리가 먼저 나고 싹이 트고, 어둠 속 콩은 길고 노랗게 자라다 빛을 받아 초록이 되며, 끝내 꽃과 꼬투리에서 새 콩이 나온다.",
+   "new_words": [
+    {
+     "word": "sprout",
+     "ko": "싹(이 트다)"
+    },
+    {
+     "word": "stem",
+     "ko": "줄기"
+    },
+    {
+     "word": "pod",
+     "ko": "꼬투리"
+    },
+    {
+     "word": "later",
+     "ko": "나중에"
+    },
+    {
+     "word": "something",
+     "ko": "무언가"
+    },
+    {
+     "word": "more",
+     "ko": "더"
+    }
+   ],
+   "source_tale": null,
+   "pages": [
+    {
+     "n": 1,
+     "text": "Sora’s class is growing beans. Miss Han gives each child two dry beans and two small pots. Sora holds the beans in her hand. They are brown, smooth, and hard, like tiny stones. Sora asks, “Can a stone grow?” “Watch every day and write what you see,” says Miss Han.",
+     "art": "교실. 선생님 한 분(남색 원피스)이 아이들에게 마른 콩 두 알과 작은 화분 두 개씩을 나눠 준다. 노란 머리띠를 한 아이 소라가 손바닥 위의 갈색 콩 두 알을 들여다본다."
+    },
+    {
+     "n": 2,
+     "text": "At home, Sora opens a new notebook. On the cover, she writes “My Bean Diary.” Then she fills both pots with dark brown soil. She pushes one bean into each pot, not too deep. She gives each pot a little water.",
+     "art": "집 식탁. 같은 모습의 소라가 새 공책 표지에 My Bean Diary 라고 쓴다. 옆에 짙은 갈색 흙을 채운 화분 두 개가 있고, 소라가 손가락으로 콩을 흙에 하나씩 넣는다."
+    },
+    {
+     "n": 3,
+     "text": "Day one. Sora puts one pot on the window shelf, in the sun. She puts the other pot inside a big box, in the dark. She writes a question, “Do seeds need light to grow?” “I will find out.” Then she closes the box.",
+     "art": "같은 모습의 소라가 화분 하나를 햇빛 드는 창가 선반에 두고, 다른 화분 하나는 큰 종이 상자 안에 넣어 뚜껑을 닫는다. 공책이 펼쳐져 있다."
+    },
+    {
+     "n": 4,
+     "text": "Day three. Sora looks at both pots. Nothing is happening at all. “Hurry up, bean,” she whispers. Mom laughs from the kitchen. “Seeds are slow at first.”",
+     "art": "같은 모습의 소라가 창가 화분과 열린 상자 속 화분을 번갈아 들여다본다. 두 화분 모두 흙만 평평하다. 부엌에서 엄마(줄무늬 앞치마)가 웃는다."
+    },
+    {
+     "n": 5,
+     "text": "Day four. Sora wants to help, so she pours lots of water into the pot. Water runs out of the bottom and onto the shelf. Mom helps her clean it up. “Soil needs water,” Mom says, “but not too much. Seeds and roots need air too.”",
+     "art": "창가 선반 위, 화분 밑으로 물이 흘러넘친다. 같은 모습의 소라가 물뿌리개를 들고 놀라고, 같은 모습의 엄마가 수건으로 선반을 닦아 준다."
+    },
+    {
+     "n": 6,
+     "text": "Day five. At school, Miss Han shows the class a glass jar. Inside, a bean sits on wet paper, so everybody can see it. The bean skin is open! A small white root comes out and grows down. “The root goes first, and it looks for water,” says Miss Han.",
+     "art": "교실. 같은 모습의 선생님이 유리병을 들어 보인다. 병 안 젖은 종이 위의 콩 껍질이 갈라져 작은 흰 뿌리가 아래로 나와 있다. 같은 모습의 소라와 아이들이 들여다본다."
+    },
+    {
+     "n": 7,
+     "text": "Day seven. Sora runs to the window pot before breakfast. There is a crack in the soil! A tiny green stem pushes up in the shape of a bow. Sora shouts, “It is a sprout!” She writes the word in her diary in big letters.",
+     "art": "아침 창가. 화분 흙에 금이 가고, 작은 초록 줄기가 활처럼 굽은 채 흙을 밀고 올라온다. 같은 모습의 소라가 기뻐 외치며 공책에 큰 글씨로 sprout 라고 쓴다."
+    },
+    {
+     "n": 8,
+     "text": "Then Sora opens the box. There is a sprout in that pot too! So seeds do not need light to sprout. They need water, air, and a warm place. Sora writes it down and closes the box again. “Good night, little bean,” she says.",
+     "art": "같은 모습의 소라가 상자 뚜껑을 열자, 어둠 속 화분에도 작은 싹이 올라와 있다. 소라가 공책에 적는다."
+    },
+    {
+     "n": 9,
+     "text": "Day ten. The window bean stands up straight now. It opens two round green leaves, and they face the window. Sora turns the pot around. In a day, the leaves turn back to the sun. “You love the light,” Sora says.",
+     "art": "창가 화분의 콩이 곧게 서서 둥근 초록 잎 두 장을 창 쪽으로 펼쳤다. 같은 모습의 소라가 화분을 돌려놓는 모습과, 하루 뒤 잎이 다시 창 쪽으로 돌아선 모습."
+    },
+    {
+     "n": 10,
+     "text": "Day eleven. Sora lifts the window pot to give it water. A thin white root comes out of the little hole in the bottom! “Your roots are looking for water down there,” Sora says. She puts a small plate under the pot. Now the extra water stays on the plate, and the roots can drink it.",
+     "art": "같은 모습의 소라가 창가 화분을 들어 올리자, 화분 밑 작은 구멍으로 가는 흰 뿌리 하나가 삐져나와 있다. 소라가 화분 밑에 작은 접시를 받친다."
+    },
+    {
+     "n": 11,
+     "text": "Day twelve. Sora opens the box and stares. The dark bean is very tall and thin. Its stem is weak, and it bends over. Its little leaves are small and yellow, not green. “It grows fast,” she writes, “but it is not strong.”",
+     "art": "열린 상자 안 화분의 콩이 길고 가늘게 자라 줄기가 휘어 있고, 작은 잎이 노랗다. 같은 모습의 소라가 놀라서 바라본다."
+    },
+    {
+     "n": 12,
+     "text": "Sora shows her diary to Miss Han. “Why is the dark bean yellow?” she asks. “Leaves need light to make food,” says Miss Han. “Light helps the leaves turn green. In the dark, the plant grows tall to look for light.”",
+     "art": "교실. 같은 모습의 소라가 같은 모습의 선생님에게 공책을 보여 준다. 공책에는 초록 콩과 노란 콩 그림이 나란히 그려져 있다."
+    },
+    {
+     "n": 13,
+     "text": "Day thirteen. Sora takes the yellow bean out of the box. She puts it on the window shelf next to the green bean. “Here is the sun,” she says. “You can have some too.” She gives both pots a little water, not too much.",
+     "art": "같은 모습의 소라가 노란 콩 화분을 상자에서 꺼내 창가 선반의 초록 콩 화분 옆에 놓고, 두 화분에 물을 조금씩 준다."
+    },
+    {
+     "n": 14,
+     "text": "Day twenty. The yellow bean is not yellow now. Its leaves are turning green, one by one. The stem is still thin, so Sora ties it to a pencil. She uses a piece of soft string. Both beans grow taller every day.",
+     "art": "창가의 두 콩. 노랗던 콩의 잎이 초록으로 바뀌고 있다. 가는 줄기는 연필에 부드러운 끈으로 묶여 있다. 같은 모습의 소라가 끈을 매만진다."
+    },
+    {
+     "n": 15,
+     "text": "Day thirty. The window beans are as tall as Sora’s water bottle. New leaves come out at the top. Sora measures each plant and draws a picture in her diary. Now the diary is almost full.",
+     "art": "창가의 두 콩이 옆에 놓인 물병만큼 자랐다. 꼭대기에 새 잎이 나 있다. 같은 모습의 소라가 자로 키를 재고, 거의 다 찬 공책에 그림을 그린다."
+    },
+    {
+     "n": 16,
+     "text": "Day thirty-five. The beans are too tall for the little pencil now. Mom gives Sora two long, thin sticks, and Sora puts one in each pot. A few days later, the stems twist around the sticks and climb up. “You are climbing toward the light,” Sora says.",
+     "art": "같은 모습의 엄마가 소라에게 길고 가는 막대 두 개를 건네고, 소라가 화분마다 하나씩 꽂는다. 며칠 뒤 그림에서 콩 줄기가 막대를 감고 위로 올라간다."
+    },
+    {
+     "n": 17,
+     "text": "Many weeks later, Sora sees something new. A small white flower opens on the green bean. A few days after that, the flower falls off. In its place, a thin green pod grows. Sora draws the flower and the pod in her diary.",
+     "art": "창가 콩 줄기에 작은 흰 꽃 한 송이가 피어 있다. 옆 그림에서는 꽃이 떨어진 자리에 가늘고 초록색인 꼬투리 하나가 자라고 있다. 같은 모습의 소라가 들여다본다."
+    },
+    {
+     "n": 18,
+     "text": "Sora waits until the pod is dry and brown. Then she opens it very gently. Inside, there are four brown, smooth, hard beans. They look like tiny stones. Sora smiles and writes the last line in her diary. “One bean makes more beans.”",
+     "art": "같은 모습의 소라가 마른 갈색 꼬투리를 조심스레 연다. 안에 매끄럽고 단단한 갈색 콩 네 알이 들어 있다. 소라가 웃으며 공책 마지막 줄을 쓴다."
+    }
+   ],
+   "question": {
+    "prompt_ko": "어둠 속 콩이 길고 가늘게 자란 것을 본 그림은 어느 것인가요?",
+    "choices": [
+     6,
+     10,
+     14
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 10,
+     "basis": "text",
+     "quote": "The dark bean is very tall and thin."
+    }
+   }
+  }
+ ]
+}

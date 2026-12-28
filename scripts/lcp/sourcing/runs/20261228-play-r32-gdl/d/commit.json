@@ -1,0 +1,53 @@
+{
+  "committed_at": "2026-12-27T14:53:48.043Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 5,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "puppy s story|",
+      "title": "Puppy's Story",
+      "source": "gdl",
+      "source_id": "puppys-story",
+      "book_id": "f4de8524-0f50-4a2f-81bb-4ee41ecb16ee",
+      "state": "신규"
+    },
+    {
+      "key": "poki pig|",
+      "title": "Poki Pig",
+      "source": "gdl",
+      "source_id": "poki-pig",
+      "book_id": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+      "state": "신규"
+    },
+    {
+      "key": "who will help me|",
+      "title": "Who Will Help Me",
+      "source": "gdl",
+      "source_id": "who-will-help-me",
+      "book_id": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+      "state": "신규"
+    },
+    {
+      "key": "rooster and the sun|",
+      "title": "The Rooster and the Sun",
+      "source": "gdl",
+      "source_id": "the-rooster-and-the-sun",
+      "book_id": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+      "state": "신규"
+    },
+    {
+      "key": "naughty millipede|",
+      "title": "Naughty Millipede",
+      "source": "gdl",
+      "source_id": "naughty-millipede",
+      "book_id": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+      "state": "신규"
+    }
+  ]
+}

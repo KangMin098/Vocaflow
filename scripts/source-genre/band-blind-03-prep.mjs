@@ -10,7 +10,7 @@
 //   배치: j1 = A(반1)+B(반2) · j2 = A(반2)+B(반1) · j3 = A(반1)+B(반2) → 글마다 A 2판정 이하 · B 1판정 이상.
 // 현재 띠는 answer-key.json 에만. DB 는 읽지도 쓰지도 않는다. 폴더가 있으면 멈춘다. 판정자 배정 · 실행은 하지 않는다(준비만).
 //
-// 실행: node D:/workspace/Vocaflow-source-admin/scripts/source-genre/band-blind-03-prep.mjs
+// 실행: node D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/band-blind-03-prep.mjs
 
 import fs from 'node:fs'
 import path from 'node:path'

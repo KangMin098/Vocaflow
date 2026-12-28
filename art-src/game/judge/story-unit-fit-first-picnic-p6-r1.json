@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-first-picnic-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "4+1",
+    "fix": null,
+    "note": "family4 원화와 같은 가족 넷(보라 원피스+흰 꽃 엄마, 콧수염·청록 셔츠 아빠, 파란 티 오빠, 노란 원피스 동생)과 원화 모양의 노란 배낭 하나가 앞 풀밭에 있다. 핍·아기·다른 대상·글자 없음, 가족에 핍 비니·나침반 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

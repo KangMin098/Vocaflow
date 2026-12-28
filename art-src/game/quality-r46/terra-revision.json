@@ -1,0 +1,24 @@
+{
+  "input_sha256": "54777b03b462ffb0ddd3f23f88c2d968cdae7bef96b1a070c03994233f8f57e8",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "nice",
+      "png_sha256": "6fb51645a684cdc2370ac0f1b278c0c38c8a7261bd3cbdb0b5eaf43c026f6b01",
+      "webp_sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0",
+      "verdict": "PASS",
+      "reason": "쾌적한 벤치와 호수를 가리키는 장면이 읽히고 기존 햇빛의 사각형 잘림이 둥근 외곽으로 해소됐다."
+    },
+    {
+      "word": "dad",
+      "png_sha256": "8bd8e969817fa424a8d2ff6f5b7c17c5f40f14087306b885c10dd91ceefdb7ed",
+      "webp_sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1",
+      "verdict": "PASS",
+      "reason": "어른이 작은 아이를 보호하며 손잡고 있으며 화살표가 어른을 지목해 아빠 관계가 이전 단독 그림보다 분명하다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "PNG·WebP를 직접 확인하고 110px 밝은 배경과 145px 어두운 배경에서 판독했다. 실제 앱 연결과 동작은 별도다."
+}

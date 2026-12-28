@@ -44,7 +44,12 @@ export const spokenWordCount = text => {
 }
 
 /** 속도 판정에 넣는가 — 한 낱말 클립은 뺀다. */
-export const speedApplies = text => !(CHECK_RULES.speed_excludes_single_word && isSingleWord(text))
+/**
+ * 낱말 목록(29차 · 2026-12-27): 문장마다 한 낱말뿐인 글(「afraid. way.」 섬 3 짝 문장)은 마침표 쉼이 낱말 사이에 들어가
+ * 낱말당 시간이 길게 재진다 — 한 낱말 클립과 같은 까닭으로 빠르기 판정에서 뺀다(배치 시범 짝 22/22 가 pace 로만 걸림 · 받아 적기 21/22 일치).
+ */
+export const isWordList = text => { const parts = String(text ?? '').split(/[.!?]+/).map((x) => x.trim()).filter(Boolean); return parts.length > 1 && parts.every((p) => isSingleWord(p)) }
+export const speedApplies = text => !(CHECK_RULES.speed_excludes_single_word && (isSingleWord(text) || isWordList(text)))
 
 const NUMS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 export const NUMBER_WORDS = NUMS

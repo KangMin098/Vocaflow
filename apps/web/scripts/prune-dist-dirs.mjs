@@ -9,10 +9,10 @@
 //
 // 옵션: --keep N (워크트리마다 남길 최신 격리 사본 수, 기본 2) · --min-age-hours H (기본 2)
 // 살아 있는 서버의 사본과 `.next` · `.next-dev` 는 지우지 않는다. 재실행 안전.
-import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { DEFAULT_MAX_KEEP, DEFAULT_MIN_AGE_MS, planDistDirPrune, pruneDistDirs } from './dist-dir-retention.mjs'
+import { discoverWebDirs } from './workspace-web-dirs.mjs'
 
 const args = process.argv.slice(2)
 const flag = (name) => args.includes(name)
@@ -33,11 +33,7 @@ if (!Number.isInteger(maxKeep) || maxKeep < 0 || !Number.isFinite(minAgeMs) || m
 
 const selfWebDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const webDirs = root
-  ? fs
-      .readdirSync(root, { withFileTypes: true })
-      .filter((e) => e.isDirectory())
-      .map((e) => path.join(root, e.name, 'apps', 'web'))
-      .filter((d) => fs.existsSync(d))
+  ? discoverWebDirs(root)
   : [selfWebDir]
 
 const now = Date.now()

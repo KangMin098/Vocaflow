@@ -6,7 +6,7 @@ import path from 'node:path'
 import {parseEnv} from 'node:util'
 import {createClient} from '@supabase/supabase-js'
 const repo=path.resolve(__dirname,'../../../..'),evidence=path.join(repo,'work/lcp-story-redesign-20261116/finish-20261117/live-e2e'),shots=path.join(evidence,'screenshots')
-const cfg=parseEnv(fs.readFileSync('D:/workspace/Vocaflow-main-serving/apps/web/.env.local','utf8'))
+const cfg=parseEnv(fs.readFileSync('D:/workspace/projects/vocaflow/main/apps/web/.env.local','utf8'))
 const adminCreds=parseEnv(fs.readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local','utf8'))
 const keys=['lsr_58490bbd38131e1b2e536c5fe08179e8','lsr_b9f96eca7e378606b80cff6e925733de','lsr_6b40c858b3932819aa542151b852e5e7','lsr_2a4687f137145af7ece96fce4b01d055']
 type Release={release_key:string;title:string;work_key:string;kind:string;unit_count:number;hook_text:string}

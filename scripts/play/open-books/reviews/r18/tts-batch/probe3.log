@@ -1,0 +1,6 @@
+create 200 {
+poll 3 200 BATCH_STATE_SUCCEEDED true
+audio T/apple audio/wav 261228
+audio P/apple audio/wav 41068
+audio T/narr3 audio/wav 588908
+audio P/narr3 audio/wav 377068

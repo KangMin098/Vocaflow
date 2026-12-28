@@ -1,0 +1,360 @@
+{
+ "f01.t1": {
+  "airport": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.52
+  },
+  "bench": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.53
+  },
+  "block": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.39
+  },
+  "blow": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "branch": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.74
+  },
+  "calendar": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.34
+  },
+  "cinema": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "cottage": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.45
+  },
+  "dentist": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  }
+ },
+ "f02.t1": {
+  "dig": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.58
+  },
+  "empty": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.46
+  },
+  "factory": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "feed": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.63
+  },
+  "flag": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.6
+  },
+  "fur": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.49
+  },
+  "gate": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.4
+  },
+  "hide": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.44
+  },
+  "hole": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  }
+ },
+ "f03.t1": {
+  "hotel": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.4
+  },
+  "knock": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.42
+  },
+  "lamb": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "laugh": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  },
+  "lock": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "machine": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.44
+  },
+  "menu": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.35
+  },
+  "mix": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "museum": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.4
+  }
+ },
+ "f04.t1": {
+  "mushroom": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "net": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "path": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.71
+  },
+  "plane": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.59
+  },
+  "plant": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "pour": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  },
+  "pull": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.66
+  },
+  "rat": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.72
+  },
+  "ride": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  }
+ },
+ "f05.t1": {
+  "roll": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "root": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.63
+  },
+  "rope": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.43
+  },
+  "scale": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.68
+  },
+  "shake": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "shell": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "sign": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "slide": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  },
+  "station": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.51
+  }
+ },
+ "f06.t1": {
+  "target": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.48
+  },
+  "thick": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "thin": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.79
+  },
+  "throw": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "toilet": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.56
+  },
+  "tool": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.6
+  },
+  "triangle": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.57
+  },
+  "wave": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.55
+  },
+  "wing": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.54
+  }
+ },
+ "f07.t1": {
+  "cage": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.6
+  }
+ },
+ "f07.t2": {
+  "cage": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.6
+  },
+  "station": {
+   "ok": true,
+   "problems": [],
+   "fill": 0.88,
+   "transparent": 0.5
+  }
+ }
+}

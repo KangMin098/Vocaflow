@@ -1,0 +1,14 @@
+ok unit-fit3-i3-l15-u1 3
+FAIL unit-fit3-i3-l15-u1 4
+FAIL unit-fit3-i3-l15-u1 5
+FAIL unit-fit3-i3-l15-u1 9
+FAIL unit-fit3-i3-l15-u4 6
+FAIL unit-fit3-i3-l15-u4 7
+FAIL unit-fit3-i3-l15-u4 8
+Traceback (most recent call last):
+  File "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\story-isl3b\check.py", line 11, in <module>
+    n=re.search(r'p(\d+)\.png',f).group(1); im=Image.open(f); pr=[]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'group'
+5 FAIL Show the moon against a dark night sky; adjust the lighting to match.
+9 FAIL Make the scene read as a market being set up at home, with a clear home setting.

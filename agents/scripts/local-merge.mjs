@@ -237,7 +237,7 @@ export function localMerge({ repo = ROOT, sha, agent, pid, message, preserveUntr
 }
 
 /** CLI 대상은 중앙 dev-mode 의 LOCAL_FAST main_worktree 와 같아야 한다(임의 저장소·잠금 경로로 우회 금지). */
-export function configuredMain(cfgPath = process.env.VFC_DEV_MODE_FILE || 'D:/workspace/Vocaflow-AI-Control/config/dev-mode.json') {
+export function configuredMain(cfgPath = process.env.VFC_DEV_MODE_FILE || path.join(ROOT, 'agents/config/dev-mode.json')) {
   try {
     const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'))
     if (cfg.mode !== 'LOCAL_FAST' || !cfg.main_worktree) return { ok: false, msg: `dev-mode 가 LOCAL_FAST 가 아니거나 main_worktree 가 없다(${cfg.mode})` }
@@ -278,7 +278,7 @@ function main() {
   const pidArg = flag('--pid')
   // 기본은 조상에서 찾은 살아 있는 에이전트 pid(옛 pid 를 계속 넣지 않게). --pid 는 그 값이 살아 있을 때만 acquire 가 받는다.
   const pid = pidArg !== undefined ? Number(pidArg) : agent ? lock.findAgentPid(agent) : null
-  const r = localMerge({ repo: ROOT, sha, agent, pid: pid ?? NaN, message: flag('-m'), preserveUntracked, configPath: process.env.VFC_DEV_MODE_FILE || 'D:/workspace/Vocaflow-AI-Control/config/dev-mode.json' })
+  const r = localMerge({ repo: ROOT, sha, agent, pid: pid ?? NaN, message: flag('-m'), preserveUntracked, configPath: process.env.VFC_DEV_MODE_FILE || path.join(ROOT, 'agents/config/dev-mode.json') })
   ;(r.code ? console.error : console.log)(r.msg)
   process.exit(r.code)
 }

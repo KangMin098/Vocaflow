@@ -24,7 +24,7 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic'
 
-export default async function AdminJudgePage({ searchParams }: { searchParams?: { draft?: string; story?: string; storyRevision?: string; storyHash?: string } } = {}) {
+export default async function AdminJudgePage({ searchParams }: { searchParams?: { draft?: string; story?: string; storyRevision?: string; storyHash?: string } }) {
   const supabase = (await createClient()) as unknown as SupabaseClient
 
   const [{ data: bookRows }, { data: articleRows }] = await Promise.all([

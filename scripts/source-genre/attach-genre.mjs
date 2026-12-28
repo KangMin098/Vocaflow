@@ -14,8 +14,8 @@
 //   (지금 해시로 source_span_structure 에 있으면 건너뜀 · 표가 아직 없으면 전부 낸다) → 판정자 struct-chunk-NN.out.json { items:[{ item_id, item_type, met, missing, unsure, reason_ko }] }
 //   → structure-import.mjs --run <run> --commit. order-run --import 가 이 판정으로 안 맞음 까닭 structure_missing 을 주문 결과에 남긴다.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/attach-genre.mjs --ids-file <_f/W_<무리>-ids.json> [--run genre-<무리>] [--commit]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/attach-genre.mjs --ids-file <_f/W_<무리>-ids.json> [--run genre-<무리>] [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

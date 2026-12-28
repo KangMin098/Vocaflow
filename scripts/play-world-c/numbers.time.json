@@ -1,0 +1,97 @@
+{
+  "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+  "bundle_id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+  "revision": 3,
+  "elements_sha256": "fa2349b81f1761a62725eb76d22bf18bbfa9ecc33cd21541aaf1d11f678dc84f",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "I see one sun.",
+      "sceneStart": 0,
+      "start": 0.65,
+      "end": 4.153875,
+      "sceneEnd": 5.5,
+      "sha256": "0be202b2abc64213d892bb16fafc7950ebfab8d4f0aba025eaabb0006012be35",
+      "art": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
+      "hinges": [
+        1.61
+      ]
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "I see two stars.",
+      "sceneStart": 5.5,
+      "start": 6.15,
+      "end": 9.034,
+      "sceneEnd": 10.5,
+      "sha256": "c38b28014a92bc6f40a4408be2db039f2b33d4d10922ebe95c26cc5f2e4f5f11",
+      "art": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
+      "hinges": [
+        6.94,
+        7.43
+      ]
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "I see three cups.",
+      "sceneStart": 10.5,
+      "start": 11.15,
+      "end": 13.630916667,
+      "sceneEnd": 15,
+      "sha256": "6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd",
+      "art": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
+      "hinges": [
+        11.86,
+        12.23,
+        12.6
+      ]
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "Here are two green hats.",
+      "sceneStart": 15,
+      "start": 15.65,
+      "end": 19.178583333,
+      "sceneEnd": 20.5,
+      "sha256": "17ac68c13f138186bd441fb5b940d27a2fa8051346894f4d5ff34461b0014200",
+      "art": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
+      "hinges": [
+        16.33,
+        16.94
+      ]
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "Here is one egg.",
+      "sceneStart": 20.5,
+      "start": 21.15,
+      "end": 23.4255,
+      "sceneEnd": 25,
+      "sha256": "a15e149fd3dc03782fcdeb09b4cdc14af3f31182c5474cbdf0c98ab0663dd792",
+      "art": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
+      "hinges": [
+        21.89
+      ]
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "Here are two eggs!",
+      "sceneStart": 25,
+      "start": 25.65,
+      "end": 28.69,
+      "sceneEnd": 30,
+      "sha256": "e5cae08c1585f31690c7f3d9750472ec501c6dfa86a8e20894e1d0eb8456da22",
+      "art": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
+      "hinges": [
+        26.63,
+        27.24
+      ]
+    }
+  ]
+}

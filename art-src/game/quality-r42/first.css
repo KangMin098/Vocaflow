@@ -1,0 +1,27 @@
+/* apps/web/src/components/kids/papercut/paper-course-material.css */
+@media (orientation: landscape) and (min-width: 1024px) and (min-height: 768px) {
+  .pc-root[data-course-material]:not(:has(.pc-tiles)) .pc-trail-strip {
+    inset: 0;
+    background: url('/kids/papercut/quality-r41/rail.webp') center / 100% 200% no-repeat;
+    filter: drop-shadow(2px 4px 2px #5e351e38);
+  }
+  .pc-root[data-course-material]:not(:has(.pc-tiles)) .pc-trail-strip > .pc-cut-bg { visibility: hidden; }
+  .pc-root[data-course-material]:not(:has(.pc-tiles)) .pc-foot[data-side] { translate: 0 0; rotate: 0deg; }
+  .pc-root[data-course-material][data-game-art='on']:not(:has(.pc-tiles)) .pc-trail .pc-glint::after {
+    top: 8px;
+    right: -8px;
+    width: 16px;
+    height: 16px;
+  }
+  .pc-root[data-course-material] .pb-scene[data-art-on='on'] .pb-tools :is(.pb-back, .pb-read, .kids-next) {
+    background: url('/kids/papercut/quality-r41/tile.webp') center / 136% auto no-repeat;
+    filter: drop-shadow(2px 4px 2px #71462b38);
+  }
+  .pc-root[data-course-material] .pb-scene[data-art-on='on'] .pb-tools :is(.pb-back, .pb-read, .kids-next) > svg {
+    width: 62%;
+    height: 62%;
+  }
+  .pc-root[data-course-material] .pb-scene[data-art-on='on'] .pb-page {
+    box-shadow: 0 0 0 3px #efb947, 0 0 0 8px #155b54, 0 5px 0 8px #103c38, 2px 12px 16px #51341059;
+  }
+}

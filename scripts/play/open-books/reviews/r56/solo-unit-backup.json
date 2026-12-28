@@ -1,0 +1,456 @@
+{
+ "plan_sha": "3c62f80202b0dcd0757867b938d95c3e96c62e2229bf0820849d003fed4f3dba",
+ "at": "2026-12-27T19:57:52.246Z",
+ "bundles": [
+  {
+   "bookId": "9f42cfd2-e232-4eff-a0de-19f542b751dc",
+   "revision": 1,
+   "elements_sha256": "72302c77ec4953a44b692e66eaa0a73c4e54ca7930f164fa159d31bf00690b0c"
+  },
+  {
+   "bookId": "b1188cd5-9240-4e6f-8e10-e2d2ca2c27b7",
+   "revision": 1,
+   "elements_sha256": "69575a96d98aca28f6d35e87c341d769ddc442203949c0d9fed8490449b65d2e"
+  },
+  {
+   "bookId": "a0c23d01-5e73-41b5-90a9-014330bd289a",
+   "revision": 1,
+   "elements_sha256": "5fbd63fe7c80cfa01de0b19a3ced53c45d3bc006b5550e799f92f5e77b56f3f6"
+  },
+  {
+   "bookId": "539f606b-f4a4-4db6-8a9f-266b480b13a5",
+   "revision": 1,
+   "elements_sha256": "092860dbbfb68444acf98bcaa788963196095534985ec9b02153671f89f83a70"
+  },
+  {
+   "bookId": "95aeb13e-df77-40d8-8947-c6d892852c04",
+   "revision": 1,
+   "elements_sha256": "08d13c414fbcc8d6b37d57251940afc055f082d59fcf8b6ab1580a120789dd51"
+  },
+  {
+   "bookId": "dc791e69-e42e-4028-8eb5-9d1b5e453f61",
+   "revision": 1,
+   "elements_sha256": "a4c8326a5740d27dd721335efa9661af07260bf568ba61e2a79fa74dc3193972"
+  },
+  {
+   "bookId": "4278ba86-b69a-4772-8734-9d052888a728",
+   "revision": 1,
+   "elements_sha256": "5fc5a29326684d5e04d1e2d56b5519866315f17ef5757f6420bd3fc7f95fb630"
+  },
+  {
+   "bookId": "a663df60-e2a3-4c17-ba36-5390db5f79a5",
+   "revision": 1,
+   "elements_sha256": "3890a190df338bed064021ab2bb31d53b2f238d7eeb0b453aaa37b0b432c00ae"
+  },
+  {
+   "bookId": "cd810582-f12d-41ff-be6f-ece946666950",
+   "revision": 1,
+   "elements_sha256": "05b1a47e5a8d029043273e465d633713ca48e19a7f4a48feaed2e3bd5b267221"
+  },
+  {
+   "bookId": "de6f092b-3371-4a52-8d68-d1324b628de2",
+   "revision": 1,
+   "elements_sha256": "895215518cf9ad9dad9f592c824f9b199df13bdf6576fc4bba89793594bf44ca"
+  },
+  {
+   "bookId": "e01e5a7c-9a32-4436-87ff-f1b0040866ac",
+   "revision": 1,
+   "elements_sha256": "9f911078fb7a04307864377c8d23b49ba5d96d07ef848a4910f018ec6c938753"
+  },
+  {
+   "bookId": "76fbcadb-e28b-477e-b0b6-38cfffd9e5e5",
+   "revision": 1,
+   "elements_sha256": "fde6941722b912cdfbdcb2db40c7b07de691d243eff1bde1557785d9c208bb95"
+  },
+  {
+   "bookId": "f7edbc84-de5f-4a65-873c-a6679d39b159",
+   "revision": 1,
+   "elements_sha256": "3c27aeecb6ef765e3ceaa9e660e02111d4f84d4a9fe866198c717038c9e67c48"
+  },
+  {
+   "bookId": "b7132833-4e6b-47f2-9bbe-5a73a656e39f",
+   "revision": 1,
+   "elements_sha256": "fbc3bbfc8ee2bd44d9049162242061c038f839fef3b4f095e0242eb3d0d7a777"
+  },
+  {
+   "bookId": "3c888f64-f071-4ba2-8cd6-12a771f00aa2",
+   "revision": 1,
+   "elements_sha256": "8474e4847a34637108a07b68d3f8a60bbb9f6a1ac0f06452aad72ce738ff3614"
+  },
+  {
+   "bookId": "7a2a99b4-ae65-4b69-bd97-21b2e5b15f12",
+   "revision": 1,
+   "elements_sha256": "44e8df7f00fae950db9803c8f5ba3b58fcda591e8145ad1f014a29616f840ca2"
+  },
+  {
+   "bookId": "938e5037-e780-4d39-9381-aa36da0eb0cf",
+   "revision": 1,
+   "elements_sha256": "f4dadb46df8c9b510482952a1842638400929107c6713b3c542870b335f95f6d"
+  },
+  {
+   "bookId": "53b054a9-1547-4c73-9b9a-4fff33c53ada",
+   "revision": 1,
+   "elements_sha256": "8d52a9d546e11f12a6bbe556ddf3ddc6416397e260e62aa924089c8d9634b4a4"
+  },
+  {
+   "bookId": "d20a6646-0d17-484c-a862-183cbf0de4a0",
+   "revision": 1,
+   "elements_sha256": "0858b07f85bc6eb3b1cd0638238d2354fb0411d50ce67f00d14e5593a1b7b546"
+  },
+  {
+   "bookId": "daba4cee-97b7-414d-aad3-e0aadca45908",
+   "revision": 1,
+   "elements_sha256": "2cc8c68a59b7db3c94e8c54b66ba3ed61a3b10e8f417a6bccacdc742d047cacc"
+  },
+  {
+   "bookId": "7cca0853-0cf6-444b-ba41-f2ff617237ab",
+   "revision": 1,
+   "elements_sha256": "868b56d24a269bbd426e27d394599022f48f86d45fbff15b7947427f623f41e4"
+  },
+  {
+   "bookId": "27b8464d-dc6f-4582-b53f-749bbd3ea1c0",
+   "revision": 1,
+   "elements_sha256": "3b0d303a764047f3ea21fe986f1a08d8b5e1b367cd2eacf51fc04948a9e84622"
+  },
+  {
+   "bookId": "75f9a78e-b0f0-4891-80f3-da87693c62ab",
+   "revision": 1,
+   "elements_sha256": "35b802495f28b685d257ca8b5146337b3e6c726ca582158a1ffb93b6d31e222e"
+  },
+  {
+   "bookId": "d16f9e1c-d728-436b-b413-e0823810d468",
+   "revision": 1,
+   "elements_sha256": "6e1dbb118ce7b032b29716f888b8a80665af6a0ba3b7e827f8c142e6e9f32320"
+  },
+  {
+   "bookId": "cf316548-cda4-4258-9ada-b8ceff9012ee",
+   "revision": 1,
+   "elements_sha256": "e5089aa186427946bd6962f8ba52bea423424f2fce3863fe141af367a4dc8788"
+  },
+  {
+   "bookId": "0d10a4e3-de99-4336-8b56-eeef92a6c4d1",
+   "revision": 1,
+   "elements_sha256": "ca221c973ebdcec0ca7f36c9e5ac2bc62b37f46ed29a8511ee435b4688e12b38"
+  },
+  {
+   "bookId": "c3d5cef8-68a0-4579-82a9-23e0b450e2bf",
+   "revision": 1,
+   "elements_sha256": "67b189c1b13568946243bd6b6985d6c2fd8c1cf4115fc15ac17d3186bc8a910c"
+  },
+  {
+   "bookId": "c7ecc7fe-405c-4802-a4bf-2200fd67175b",
+   "revision": 1,
+   "elements_sha256": "87dab135090747a519e85ed97ceaff02504a93ffc5734dbb2f46d2cc7697ecfc"
+  },
+  {
+   "bookId": "6cba1ba1-7810-4032-bc88-4cb48c606c9c",
+   "revision": 1,
+   "elements_sha256": "5866fb30a1f21ac9a0311a3ba655232c20708ec207ebd35d6bef39782216ce18"
+  },
+  {
+   "bookId": "44b0d052-38d6-41c4-b954-cce663a25884",
+   "revision": 1,
+   "elements_sha256": "1d09f0545ddb3f39260a795c2e14a64946c9174e15e63eebeb5572f6d9c5ac8b"
+  },
+  {
+   "bookId": "b276e0ac-088d-4162-97da-aa716de8d1e0",
+   "revision": 1,
+   "elements_sha256": "24562603d9104b4f74cc1930b3e0f8b7f836e8db93ffea461537ca4d80636361"
+  },
+  {
+   "bookId": "f2090560-33ed-42e5-9290-714ec005fe11",
+   "revision": 1,
+   "elements_sha256": "4066eea10b11a37ed6945f11412f50e2995e3c399037b075bd10431fb3a178e2"
+  },
+  {
+   "bookId": "c8fe80c4-afa0-49b5-bccc-aaf4b3551fdb",
+   "revision": 1,
+   "elements_sha256": "f4e2c712fd68dc7a8cf4304569121b6ab6811174e60e56fc836d23f9e46ff229"
+  },
+  {
+   "bookId": "04947f3b-21e0-4ddc-af0c-c46b556a11ea",
+   "revision": 1,
+   "elements_sha256": "bdd8f39592a9bc3895d1dd65bc03ff7bd532d708dcec5c65b05ee2b9d2fddb15"
+  },
+  {
+   "bookId": "cb4ef8d3-faf1-403e-a815-b0de853c5363",
+   "revision": 1,
+   "elements_sha256": "f1ade15741fc87ece7ce6d767f0782ed79b8c207e561e3c6f41886bc5e0db98a"
+  },
+  {
+   "bookId": "c6ae70d7-3959-45c3-a4d7-68723bc6d27d",
+   "revision": 1,
+   "elements_sha256": "22747ace53b4f31d8cc2c24edadc89a66d1a2e7452dfa3fda4e9ae6ad2f36753"
+  },
+  {
+   "bookId": "eb8ed0d7-1e52-4143-8511-01c890db7295",
+   "revision": 1,
+   "elements_sha256": "248996155fc3f33e827cd519003c2dcfcf248da394ddd778dcc7c09d42f46905"
+  },
+  {
+   "bookId": "f8a9e083-47f0-4258-82de-283c5a308117",
+   "revision": 1,
+   "elements_sha256": "7d8f00cbb33bba49d9db80b2f93ff590e1f649d0ba5da7cb237037dda59945ed"
+  },
+  {
+   "bookId": "787dc041-852a-4356-b03e-02d0ec5bdd9a",
+   "revision": 1,
+   "elements_sha256": "2671d118caf4fac7c65324c2f1018c6fff9a1b9c3419ae65917ad8178b39b29a"
+  },
+  {
+   "bookId": "4bb91d10-3e6c-435e-9dd7-0157acde4320",
+   "revision": 1,
+   "elements_sha256": "87b2d6f2e69affbc201e757a3be023b48c5cd7b3a15f5162d916dd7d8339cbae"
+  },
+  {
+   "bookId": "61cb3ead-a751-4f0c-89eb-dd5387209de2",
+   "revision": 1,
+   "elements_sha256": "09ed24775e45f61edadbd39cd8ba5e3b7fbbf5a713b93ae0bf770d4c26a6913a"
+  },
+  {
+   "bookId": "bb4ff9c5-a3fa-423b-bca2-02c03ba3f03f",
+   "revision": 1,
+   "elements_sha256": "5e49defdfe24006aa0a082783483389dce0d8333b65f632da44e7f4a3b4a4457"
+  },
+  {
+   "bookId": "eef47668-120b-4ae6-919c-a32c8de01d99",
+   "revision": 1,
+   "elements_sha256": "61de98a0e2f64f433119e74ad65a8f8820932943acb629f0859906160709171e"
+  },
+  {
+   "bookId": "f4246b22-1c52-4f09-a882-a5265206af78",
+   "revision": 1,
+   "elements_sha256": "6f91442abd7ed24a1deaf87f638579bdd3069d90f2a9ae50256cf9e6b2aa64e1"
+  },
+  {
+   "bookId": "f662883f-0940-4cec-9767-54e109e0a0fa",
+   "revision": 1,
+   "elements_sha256": "66dbd861e1a7cd7ac1e398daecee3f76a2f29a2e1551f7a6c3d5337cde0eaa16"
+  },
+  {
+   "bookId": "732d9172-6e5c-432e-a075-9c859bb464f3",
+   "revision": 1,
+   "elements_sha256": "eeae6ea80e06d76192ae2e24a08d9ea6eae0c8f6072c777f2c01473464c760bd"
+  },
+  {
+   "bookId": "721dcb96-8701-4585-bdd6-a46dd42b5db8",
+   "revision": 1,
+   "elements_sha256": "cf07879f534a202e9785a15e3cccea70ed37d6a6e6ff017da99acd25a8da246f"
+  },
+  {
+   "bookId": "bb73ecb0-8a19-4196-8529-ede4e8567176",
+   "revision": 1,
+   "elements_sha256": "d7591b594ca24d9d0db64092f1064b8a12b7fd4ab4d4bd3401dd4662fcb9bd0c"
+  },
+  {
+   "bookId": "b274ae62-271a-45dc-819d-76a117f10b1d",
+   "revision": 1,
+   "elements_sha256": "8e423673e6860e4cf0680aa5a3f37a4de07a72f02e7242fd2bd7f4bae8646ce7"
+  },
+  {
+   "bookId": "40681d5d-9b60-419d-829e-b645b6976d6e",
+   "revision": 1,
+   "elements_sha256": "4ebc2f6e16e0760e62b5bffc63772bd8c0429cb437935ee100a60a7ff9663bf7"
+  },
+  {
+   "bookId": "3bd89dbd-8da1-402f-aa93-48511ae76d22",
+   "revision": 1,
+   "elements_sha256": "93ae094eb476695a04487de4221a690434b5701e3cc6550d429e8c207d2e5449"
+  },
+  {
+   "bookId": "fac03922-3862-48bf-862b-eba79ac34883",
+   "revision": 1,
+   "elements_sha256": "314c9f705af997e499bc1c144020b54acfe9c6603cea3dda2bbb257dcc8ea50d"
+  },
+  {
+   "bookId": "cedaa7ec-3699-411a-99fb-8e000ff269f2",
+   "revision": 1,
+   "elements_sha256": "bef70e466acdbf02a3c1511e9fc46824e1ceb052d0eb86a36ee19480c9304ad5"
+  },
+  {
+   "bookId": "0e80333b-ea18-45b2-bf27-d05b6add3b3e",
+   "revision": 1,
+   "elements_sha256": "0db950cb19cada3ffccf07f7064c2c5f2aef439d17075fa7c3c38ed6451a9380"
+  },
+  {
+   "bookId": "6f33e38e-8549-4e19-873f-431e334e7955",
+   "revision": 1,
+   "elements_sha256": "44d0a7120a921466e93bcb129a25aa7b3c3c2b4d6978e6885a5626df02299477"
+  },
+  {
+   "bookId": "dae4c8f1-3ad4-4140-ab07-153ad2496705",
+   "revision": 1,
+   "elements_sha256": "96f3c27e383d03197a5d45f76bfca1896781b89010c6060b3b09871c0791e70c"
+  },
+  {
+   "bookId": "f7940790-6100-4053-bf39-146c37b14d44",
+   "revision": 1,
+   "elements_sha256": "e5bb1a2006cd482ba280fdb1871548715de80faf87bdfa670531602e5958fd85"
+  },
+  {
+   "bookId": "57937eda-4288-4168-a00c-deed30003acf",
+   "revision": 1,
+   "elements_sha256": "74363f6cc93265927d073acaba53526617a6a3f80966dfcdb5bec32f55b98509"
+  },
+  {
+   "bookId": "ebb09725-a5a6-4a33-b2b5-416511b40965",
+   "revision": 1,
+   "elements_sha256": "44ac83f7b23e701ab6b3471bc653a74679cccab6611e83ff171fb32263eb7ffb"
+  },
+  {
+   "bookId": "6b19ece6-39f4-453e-bf84-ffd006f68585",
+   "revision": 1,
+   "elements_sha256": "bc2aace93b5da69403b7b57eb83e31e51bd5cdce7770dfdd83b54a28ec492b4b"
+  },
+  {
+   "bookId": "6faeac0f-62ab-4cc1-897f-e349681fed23",
+   "revision": 1,
+   "elements_sha256": "726726aff78a71d90831c01e1630ebcf36222208df9a695f2bcf0799d1a31ecf"
+  },
+  {
+   "bookId": "786a3d9c-519a-4e4d-8094-1a46b8fd393b",
+   "revision": 1,
+   "elements_sha256": "94faf130670327ba4df91b8a99adc17632bd42b63d1be7ab398f7862173afebe"
+  },
+  {
+   "bookId": "15a0b87b-9d02-429b-984e-bce124f9fb47",
+   "revision": 1,
+   "elements_sha256": "259cb96e358dee9864f858c49dbe580dbd6be0ad03db912b6082065bcb3db703"
+  },
+  {
+   "bookId": "d5e007e1-bc1f-4116-95d0-221023d81ad1",
+   "revision": 1,
+   "elements_sha256": "57ef564e9dc0d3e77c3bf63fda83aa28680621f290d3055d208bcfe210fd0883"
+  },
+  {
+   "bookId": "c4fc5552-6f41-478f-8db9-44598951696e",
+   "revision": 1,
+   "elements_sha256": "31fbc60ada55996038769fe59dd5f8b4082f2da89ed5353f3397bb0c92bda7fc"
+  },
+  {
+   "bookId": "c1a800fc-a780-42ac-9d95-6e305bfff4aa",
+   "revision": 1,
+   "elements_sha256": "feb5765f66d1066bc43bd7d697ac2e4a19a5ddf2b0d0280f069f44fbdf441a1f"
+  },
+  {
+   "bookId": "181cab0e-087a-4a2c-a266-ffdf8034bf34",
+   "revision": 1,
+   "elements_sha256": "751f7d6e535dd0b77dd50bf53cd9bf7a817f5445d3b7cb17960be509c8f3c535"
+  },
+  {
+   "bookId": "0e5be467-75e7-4e1a-aeab-9d65087e1a41",
+   "revision": 1,
+   "elements_sha256": "6649711edbff8ca3f032c5acab50657287fa9bcf2e4fe5993f09bffe01b4f4f6"
+  },
+  {
+   "bookId": "d8085aed-d858-4af0-a818-57eb4d172450",
+   "revision": 1,
+   "elements_sha256": "35c90217d1c517f6c529ab7704fb63829ae239ea657961d6b42315cd2a577074"
+  },
+  {
+   "bookId": "de9797dd-1d02-49da-8ee0-f0604a4e4f4a",
+   "revision": 1,
+   "elements_sha256": "2ee24db69b8ac08c4e4b310cfaae86212fc0051a7cefbd125630381379f15ffb"
+  },
+  {
+   "bookId": "81ab0f51-427a-4f32-9d61-09438ea28b2f",
+   "revision": 1,
+   "elements_sha256": "bff5fe45fa17d849ac1702dde204a4b0e1d18e2b6f4e2070ea1e3a832b2aaf65"
+  },
+  {
+   "bookId": "f0b17c8e-4768-4db3-9b86-ca9b6f39453e",
+   "revision": 1,
+   "elements_sha256": "bdee2242fd7744bfcbb501da8d44583e8b5ccfad2e4b2639720f264070a454e3"
+  },
+  {
+   "bookId": "7ade447b-0a61-41df-9e96-4043c3891025",
+   "revision": 1,
+   "elements_sha256": "4df9511489c4f7ede139a7f7a5dac3ed29f537a312e0f73b6b6856b809ac8416"
+  },
+  {
+   "bookId": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "revision": 1,
+   "elements_sha256": "baa8fd73a2df8fda0b3341f70d863450110181bbb1341f9e48ce97693ba031ac"
+  },
+  {
+   "bookId": "5482ab47-211f-44f5-a249-173b465647c4",
+   "revision": 1,
+   "elements_sha256": "4a3a00e411670cebf3d1a9c622e7fc27f76c145b80e5697bad5babebba1a6088"
+  },
+  {
+   "bookId": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "revision": 1,
+   "elements_sha256": "b82478c811d37ad705e2a0b4e97e99109755526774b806993308051796dd6a51"
+  },
+  {
+   "bookId": "10b08213-1d30-4acd-9de8-cd2b5135e584",
+   "revision": 1,
+   "elements_sha256": "e5922da6d6581dac52b96de82207508d46239041d5b6471a40007a1c976af2f9"
+  },
+  {
+   "bookId": "6d8e3e0a-117c-4083-8a0f-b4b20fa9dd4b",
+   "revision": 1,
+   "elements_sha256": "0609320f3b21d4c2aa0dfcef003db55ca3f9fa3842cd8ffb2e9a500ede3445f5"
+  },
+  {
+   "bookId": "8950cce7-64b4-44d7-b3fc-23b8e20401eb",
+   "revision": 1,
+   "elements_sha256": "502bad39eaca4669f579a02f6f6db0fa41bedc293cc22c6e6f811bc5fd556a5b"
+  },
+  {
+   "bookId": "13f1b73c-6609-493d-88b6-9f49ca9ccdae",
+   "revision": 1,
+   "elements_sha256": "da2d3c12f1d5e8aff431b49b696e943bcb82600e07a45ad6825f80565fb2e7ff"
+  },
+  {
+   "bookId": "4f91c16c-ce5c-4fc2-b476-6ff85d926fe4",
+   "revision": 1,
+   "elements_sha256": "c470c9845d6080cf7e04978b76ae6f02aa0c20bb61216e026621f949d34fea69"
+  },
+  {
+   "bookId": "8f67181a-7b60-4c7e-aad1-abf46daa57b3",
+   "revision": 1,
+   "elements_sha256": "ec2a2a7bcc7403ec41b43ae135214483ceca140709faebd0d77d65b9ba92672e"
+  },
+  {
+   "bookId": "1d9d1241-9ed6-46dc-965e-4771d7dd7801",
+   "revision": 1,
+   "elements_sha256": "d387271d66ff17d89ec0cf9b0b15985700578100a1e4e4bfa4ab10ee34210467"
+  },
+  {
+   "bookId": "eaa069f6-14cc-449a-bf80-48aa81c44a8d",
+   "revision": 1,
+   "elements_sha256": "358067819419e07b2e04f2a28dd76cf793c5eb240530406480df701560c1b7f7"
+  },
+  {
+   "bookId": "80743106-3c9d-4ba0-9f08-9ea9ff317e2e",
+   "revision": 1,
+   "elements_sha256": "7a0f47ae8c4887f14d3e8f05c5dabfe5c3d6949f586bd9901aa5ccc47f6d0565"
+  },
+  {
+   "bookId": "80627327-0164-4b6e-b161-39431ba14846",
+   "revision": 1,
+   "elements_sha256": "49773baeb37ff480a5d0a543806480860488a6f574fb16046abcc70d22e341cc"
+  },
+  {
+   "bookId": "8bdefc0a-5cb5-4d2b-a8e3-360271f73ae3",
+   "revision": 1,
+   "elements_sha256": "7295c3e50197b90a17c0ec5a1c519135ef9fb049003f735c71232772e25fa760"
+  },
+  {
+   "bookId": "d9a0a204-3e85-49c2-9c43-f73f06096b65",
+   "revision": 1,
+   "elements_sha256": "2d7a6ca071b360184865b4d163e57f98a35ca1f6d0b967264e94b1c4ea5db732"
+  },
+  {
+   "bookId": "dc3739ac-f1ec-49f6-af84-6b6b71328c48",
+   "revision": 2,
+   "elements_sha256": "e382ca8f724763c109216fc78cceb073c7f72149db9e1267ab0daa1e013a92ae"
+  },
+  {
+   "bookId": "3ea0414b-11c2-44f7-a420-17cbe081dd76",
+   "revision": 1,
+   "elements_sha256": "4655a245cf2625d4360ab95109ccc708ea16b4cdf0d69f8aadaea3dc7ecd6317"
+  }
+ ]
+}

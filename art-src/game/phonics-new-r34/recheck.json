@@ -1,0 +1,749 @@
+{
+  "round": 34,
+  "scope": "Existing stock recheck before 24 planned productions; no old image replaced",
+  "usable_subject_reuses": 0,
+  "existing_style_references_reused": 2,
+  "rows": [
+    {
+      "word": "airplane",
+      "meanings": [
+        "비행기"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "apartment",
+      "meanings": [
+        "아파트"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [
+        {
+          "path": "art-src/game/W/words/one-flat.png",
+          "sha256": "5bbd4d60e3de7f943a96823e5ea7e18b76abdcb18fc857dc02a8a2b23065f5cf"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "The one-flat filename means a flat number-one dot; it is not an apartment building."
+    },
+    {
+      "word": "bath",
+      "meanings": [
+        "목욕"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "beef",
+      "meanings": [
+        "소고기"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "cash",
+      "meanings": [
+        "현금"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "catch",
+      "meanings": [
+        "잡다"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "chair",
+      "meanings": [
+        "의자"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "REUSE_REVIEW_PENDING",
+      "prior_review": {
+        "word": "chair",
+        "meanings": [
+          "의자"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-02.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "votes": [
+          {
+            "model": "gpt-6.2-sol",
+            "verdict": "HOLD",
+            "reason": "한 사람이 앉는 의자는 명확하나 원본이 192×192로 기존 400 정사각 낱말 그림의 절반 이하다. 붉은 하트 쿠션과 담요가 붙은 작은 홈 소품의 확대 선명도가 불확실하다."
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "verdict": "HOLD",
+            "reason": "의자는 분명하지만 작은 저해상도 입체 홈 소품으로, 기존 납작한 단어 그림과 재질·시점이 다르다."
+          }
+        ]
+      },
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/home-heart-chair.webp",
+          "sha256": "d61a3aa35268be4104c4012671d3c8082ddfcff285b049aadb0580499f1499ba"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing scene/prop/pose received a prior independent HOLD for word-card style/geometry; retain it, create a separate flat card."
+    },
+    {
+      "word": "child",
+      "meanings": [
+        "아이"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": {
+        "word": "child",
+        "meanings": [
+          "아이"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-03.webp",
+          "x": 2,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "votes": [
+          {
+            "model": "gpt-6.2-sol",
+            "verdict": "FAIL",
+            "reason": "kid와 child의 뜻은 맞지만 해당 칸에 머리카락, 눈, 코 주변과 입이 있는 사람 아이의 정면 얼굴이 크고 명확하게 나온다. 사람 얼굴 제외 조건을 위반한다."
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "verdict": "FAIL",
+            "reason": "아이의 얼굴이 그려져 있어 사람 얼굴을 쓰지 않는 이번 기준에 맞지 않는다."
+          }
+        ]
+      },
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Prior kid candidate had a human face and was independently rejected; do not reuse it."
+    },
+    {
+      "word": "cloud",
+      "meanings": [
+        "구름"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "REUSE_REVIEW_PENDING",
+      "prior_review": {
+        "word": "cloud",
+        "meanings": [
+          "구름"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-13.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "votes": [
+          {
+            "model": "gpt-6.2-sol",
+            "verdict": "HOLD",
+            "reason": "흰 구름은 선명하고 배경도 투명하지만 원본이 512×288 가로형이며 종이 구름 여러 겹을 정사각으로 압축하면 단일 구름보다 장식 무더기로 읽힐 수 있다. 정사각 낱말 화면에서 식별 확인이 필요하다."
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "verdict": "HOLD",
+            "reason": "구름은 식별되지만 입체적인 지도용 조각으로 기존 낱작한 단어 카드 화풍과 차이가 크다."
+          }
+        ]
+      },
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/home-cloud-bed.webp",
+          "sha256": "6515cf8d307be1c9767670be2aa1100afb9649dbb74617cd1cd3587817133951"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/map-cloud-a.webp",
+          "sha256": "5413f67fb9d7f07ee266f22d7652e4400fbd7b4e7458765d22cced98c06bf800"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/map-cloud-b.webp",
+          "sha256": "37ce23c6c80b01019716dbdb66fd98ee03f351753beebb24d4620f65b43863b8"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/map-cloud-c.webp",
+          "sha256": "1b4cd2b034de815496e776bba093f20d53b16cb0d5ab8f22649e9285af1652b7"
+        },
+        {
+          "path": "art-src/game/C/map-cloud-a.png",
+          "sha256": "9783a8e0311e75eb2c6f87d0e98de475827e192b19030de2cb94097a7fe0d98f"
+        },
+        {
+          "path": "art-src/game/C/map-cloud-b.png",
+          "sha256": "0b6cb7355841a08b9c15f74271b2ff011ce80d48304fa08bba75ca9c72b1aed5"
+        },
+        {
+          "path": "art-src/game/C/map-cloud-c.png",
+          "sha256": "27428a05cb064512ec6d575d6563ec7066594f03a96b09ea5afc207491f29750"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing scene/prop/pose received a prior independent HOLD for word-card style/geometry; retain it, create a separate flat card."
+    },
+    {
+      "word": "cook",
+      "meanings": [
+        "요리하다"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "cream",
+      "meanings": [
+        "크림"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [
+        {
+          "path": "art-src/game/W/words/one-cream.png",
+          "sha256": "a4285f8b181e4d067c6086de3096deac32d2f8d4484d489828779dfe6401e5b3"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "The one-cream filename names a number-one prop color, not dairy cream."
+    },
+    {
+      "word": "football",
+      "meanings": [
+        "축구공"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/care-ball.webp",
+          "sha256": "2daca33302ddda172cfccb7429d2307003a5290b8bae56bafb3ff9be11cd579b"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing care-ball is a striped beach/play ball with a star, not the authored soccer-ball meaning."
+    },
+    {
+      "word": "library",
+      "meanings": [
+        "도서관"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "REUSE_REVIEW_PENDING",
+      "prior_review": {
+        "word": "library",
+        "meanings": [
+          "도서관"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-15.webp",
+          "x": 3,
+          "y": 3,
+          "columns": 4,
+          "rows": 4
+        },
+        "votes": [
+          {
+            "model": "gpt-6.2-sol",
+            "verdict": "HOLD",
+            "reason": "책장이 양쪽에 있지만 중앙의 지구와 망원경이 크게 보이는 불투명 1536×1024 우주 장면이다. 정사각 낱말 그림에서 도서관과 우주 관찰실을 혼동할 가능성이 있다."
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "verdict": "HOLD",
+            "reason": "책이 많은 공간은 도서관처럼 보이지만 우주 장면 전체가 세부와 배경을 채워 작은 단어 카드에서 식별과 기존 화풍 일치가 불확실하다."
+          }
+        ]
+      },
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/scene/place-moon-library.webp",
+          "sha256": "e04ed4f1b00e37e3d7d5ef7171bc9e517196a2dfdc0ebfc38cf6337f11a7b258"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing scene/prop/pose received a prior independent HOLD for word-card style/geometry; retain it, create a separate flat card."
+    },
+    {
+      "word": "marathon",
+      "meanings": [
+        "마라톤"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "money",
+      "meanings": [
+        "돈"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-16.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "pants",
+      "meanings": [
+        "바지"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "point",
+      "meanings": [
+        "가리키다"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 0,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "REUSE_REVIEW_PENDING",
+      "prior_review": {
+        "word": "point",
+        "meanings": [
+          "가리키다"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-15.webp",
+          "x": 0,
+          "y": 2,
+          "columns": 4,
+          "rows": 4
+        },
+        "votes": [
+          {
+            "model": "gpt-6.2-sol",
+            "verdict": "PASS",
+            "reason": "핍이 한쪽 팔과 손가락을 오른쪽으로 뚜렷하게 뻗었다. 투명 611×720 원본에서 손끝이 온전히 보여 종이 재질과 세로 비율에도 가리키는 동작이 선명하다."
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "verdict": "HOLD",
+            "reason": "가리키는 몸짓은 분명하지만 입체 핍 자세로 기존 납작한 단어 카드와 화풍이 다르다."
+          }
+        ]
+      },
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/pip-pose-point.webp",
+          "sha256": "e2772a939896c922c7f04a827f31bb6ec9fa4fe440ebc03a3b9f879285e6a866"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/pip-pose-point.webp",
+          "sha256": "470a06d95a2d0f4a672ac8f8b40f9ddc9ef4e018935c7ccce1fcb17a67b4d7f9"
+        },
+        {
+          "path": "art-src/game/B/pip-pose-point.png",
+          "sha256": "17ced584d3deddd0c2c11c6001f61ea1bb9f4c6bf3c8a3168f21c6a19546255a"
+        },
+        {
+          "path": "art-src/game/rig/weights/pip-pose-point.check.png",
+          "sha256": "5ed8fafc47316be9d61add83243a36a167b1760b243500cbd8e96f6b4131432d"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing scene/prop/pose received a prior independent HOLD for word-card style/geometry; retain it, create a separate flat card."
+    },
+    {
+      "word": "sandwich",
+      "meanings": [
+        "샌드위치"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 0,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "skirt",
+      "meanings": [
+        "치마"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "textbook",
+      "meanings": [
+        "교과서"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/decor-book-tower.webp",
+          "sha256": "f78851c93d55fbb48fa8f8dd24dc216d495b380bc7115ea115cb9de3f4ff2ada"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/stage-book-island1.webp",
+          "sha256": "4af538126abaaddadfb180cc94567da9d1607840ef01c9ddc0b7a963420189bc"
+        },
+        {
+          "path": "apps/web/public/kids/scene/book-nook.webp",
+          "sha256": "372a772232d5afa35c15d632595342c47a9256295711653917cb711519c26f5d"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/words/book.webp",
+          "sha256": "5f23e5ecd8826cafdb4aa04e0d62c0a0cc00342feb1327c4036ed2427a41928c"
+        },
+        {
+          "path": "apps/web/public/kids/media/expansion/book-stage.webp",
+          "sha256": "b6e184d0b0d170448af77bb123e547720279a13f3c80e4dc269c8095bcdf6ce6"
+        },
+        {
+          "path": "art-src/game/F/stage-book-island1.png",
+          "sha256": "d86da658eda6f26066bbff16a6601010b7b0108e7d64d2a89c5eeac8a84eb528"
+        },
+        {
+          "path": "art-src/game/W/try-r7/book.prev-r1.png",
+          "sha256": "866c0945e644a3bf79f4ea7fd68c8a02796ff9740dea7dd85a91ce8fecdd137f"
+        },
+        {
+          "path": "art-src/game/W/try-r7/book.r7a.512.png",
+          "sha256": "ccc5a0840ffb1ebdfd8e73234b45798cad2824a9a35c0aac77311f774c01bd9e"
+        },
+        {
+          "path": "art-src/game/W/try-r7/book.r7a.png",
+          "sha256": "930fbc9d86718d726919d5246d1a16f97ccdb25213cf2c4e0aa02bb8118fe5f9"
+        },
+        {
+          "path": "art-src/game/W/try-r7/book.r7b.512.png",
+          "sha256": "53b8257aeaaa46800debf1f3d9c63b9ebb3a52a534d33ac21e09ebb8bb9f2f43"
+        },
+        {
+          "path": "art-src/game/W/try-r7/book.r7b.png",
+          "sha256": "a7aab29543b043f78cf91c5dbf016e29a17a5b37562c6216f5f984d0d52cd764"
+        },
+        {
+          "path": "art-src/game/W/words/book.png",
+          "sha256": "53b8257aeaaa46800debf1f3d9c63b9ebb3a52a534d33ac21e09ebb8bb9f2f43"
+        },
+        {
+          "path": "art-src/game/W/words/book.r7.png",
+          "sha256": "53b8257aeaaa46800debf1f3d9c63b9ebb3a52a534d33ac21e09ebb8bb9f2f43"
+        },
+        {
+          "path": "art-src/game/cutout/props/book.png",
+          "sha256": "f6fcad05b597fbb59cd25498138724c1bcf82207100e94e751e5d1d86847f40a"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing general books are not an accepted flat educational textbook illustration; preserve them."
+    },
+    {
+      "word": "tooth",
+      "meanings": [
+        "이"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "walk",
+      "meanings": [
+        "걷다"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "REUSE_REVIEW_PENDING",
+      "prior_review": {
+        "word": "walk",
+        "meanings": [
+          "걷다"
+        ],
+        "original": {
+          "src": "/kids/media/phonics-island/words-07.webp",
+          "x": 1,
+          "y": 1,
+          "columns": 4,
+          "rows": 4
+        },
+        "votes": [
+          {
+            "model": "gpt-6.2-sol",
+            "verdict": "PASS",
+            "reason": "핍이 양팔을 엇갈리게 흔들고 한쪽 발을 들어 보폭을 벌린다. 투명 552×720에서 다리와 발끝이 분리되어 작은 카드에서도 걷는 동작이 분명하다."
+          },
+          {
+            "model": "gpt-6.1-terra",
+            "verdict": "HOLD",
+            "reason": "걷는 자세는 보이지만 입체 핍 조각으로 기존 납작한 단어 카드와 화풍이 다르다."
+          }
+        ]
+      },
+      "named_matches": [
+        {
+          "path": "apps/web/public/kids/papercut/pip-pose-walk-a.webp",
+          "sha256": "919e449959c8d4b013f962c01150c172528a67188bd6f6423238ebe61baf596e"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/pip-pose-walk-b.webp",
+          "sha256": "8c44fff2e428465fc1bb602c5351bdf17909111aca8328a7892494fc37801468"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/pip-sheet-walk.webp",
+          "sha256": "2a27d9475b7c3645700a40abdf1270ab0f26d7a338563019152b322446db7306"
+        },
+        {
+          "path": "art-src/game/B/pip-pose-walk-a.png",
+          "sha256": "7bab1ecc7e232e810f865673841c6e28c664cd0b86aff8a729f439b6bfa83361"
+        },
+        {
+          "path": "art-src/game/B/pip-pose-walk-b.png",
+          "sha256": "e8195b1b8e627f568a2fa46a693c1687cd2123abc9c347fa799a33c188ec0d88"
+        },
+        {
+          "path": "art-src/game/B/pip-sheet-walk-jump.png",
+          "sha256": "78aa0098480164107782e6d74c59d2e9d833a1f64563653a30bd0e3752dcf178"
+        },
+        {
+          "path": "art-src/game/B/pip-sheet-walk-jump.r2.png",
+          "sha256": "34430f9264d3cc4d2b75b43f56e77a043991dc8b473844c065092ac5a1132f1f"
+        },
+        {
+          "path": "art-src/game/B/pip-sheet-walk-jump.r3.png",
+          "sha256": "bae2ae27f8d44ec5513b6ccbe0433bcfed430fff510be98fec115969ee6f1bf7"
+        },
+        {
+          "path": "art-src/game/rig/weights/pip-pose-walk-b.check.png",
+          "sha256": "696898548d4c05144e0b535a15c861ca5cf865de9c4e45dde6444385c9fec082"
+        }
+      ],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "Existing scene/prop/pose received a prior independent HOLD for word-card style/geometry; retain it, create a separate flat card."
+    },
+    {
+      "word": "wash",
+      "meanings": [
+        "씻다"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-01.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    },
+    {
+      "word": "watermelon",
+      "meanings": [
+        "수박"
+      ],
+      "original_binding": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "prior_inventory_state": "NO_EXACT_EXISTING_SOURCE",
+      "prior_review": null,
+      "named_matches": [],
+      "decision": "NEW_CARD_NEEDED",
+      "reason": "No existing exact-meaning usable card was found in the current libraries, individual pictures or named assets."
+    }
+  ]
+}

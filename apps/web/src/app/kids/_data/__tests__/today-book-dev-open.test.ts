@@ -101,7 +101,8 @@ describe('loadTodayBookShelf — 개발에서만 열린 책 합치기', () => {
     const { loadDevOpenBooks } = await import('@/lib/play-factory/band-stock-server')
     vi.mocked(loadDevOpenBooks).mockClear()
     const { createAdminClient } = await import('@/lib/supabase/admin')
-    const fake = client([row('a', 'approved', 1)], [row('d', 'draft', 2, { release: 'dev' })], [shelfBook('a'), shelfBook('d')])
+    // 운영 소리 관문(audio-provenance.ts) — 운영은 출처가 확인된 소리만. 'a' 는 출처를 적고, 'u' 는 출처 모름 소리('/a/*.wav')라 빠진다.
+    const fake = client([row('a', 'approved', 1, { audio_source: 'human' }), row('u', 'approved', 1)], [row('d', 'draft', 2, { release: 'dev' })], [shelfBook('a'), shelfBook('u'), shelfBook('d')])
     vi.mocked(createAdminClient).mockReturnValue(fake.client as never)
     const { loadTodayBookShelf } = await import('../today-book-server')
     expect((await loadTodayBookShelf('retry', 0)).map(b => b.id)).toEqual(['a'])

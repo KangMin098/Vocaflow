@@ -1,0 +1,68 @@
+{
+  "round": 31,
+  "design": "PLAY_GAME_ART_DESIGN §3.4 and §5 phase 2",
+  "asset": "stage-stump-island2",
+  "size": [
+    1536,
+    1024
+  ],
+  "transparent": false,
+  "edit_target": "art-src/game/F/stage-stump-island1.png",
+  "prompt": "Use case: precise-object-edit. EDIT TARGET: stage-stump-island1.png. The home2-mid picture is ONLY the blank colored-paper PENCIL design reference. The three reference pictures are MATERIAL AND LIGHT references only; never copy their characters or extra objects. Create ONE 1536x1024 opaque activity-stage background for the original Letter island in clear MORNING light. Preserve the enormous empty oval tree-stump tabletop EXACTLY: same screen position, silhouette, perspective, width, height, layered corrugated rim, wood-paper texture, trunk, bottom grass and corner flowers. Do not shrink or move this empty usable surface: the app overlays choice figures and touch controls on it. Preserve the simple distant hills and cloud positions. Change only the peach dawn sky to clean gentle blue morning sky with warm cream fill from upper left. Replace the two tall decorative trees at the extreme left and right edges with small groves of oversized blunt-tipped blank paper PENCILS in those same framing footprints. Keep pencil groves confined to the outer left 20 percent and outer right 18 percent, behind the table; the tabletop and broad middle sky remain unobstructed. Three to four chunky pencils per side, solid red/yellow/blue/green/violet colored-paper shafts with cream folded-paper wood and rounded colored tips, no marks, lettering, erasers or faces. Same matte cardstock, felt and corrugated cardboard, visible paper thickness, soft upper-left light and coherent shadows; no plastic, clay, gloss, metal, glass or realistic wood. NO people, faces, animals, characters, books or props from references, letters, text, numbers, musical notation, logos, signatures, watermark, UI, buttons, frames, markers or additional objects on the table. This is a single localized island-theme variant of the existing stage, not a new layout.",
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "generation_calls": 0,
+  "planned_edit_calls": 1,
+  "reuse": [
+    "existing stump layout",
+    "existing Pip and objects",
+    "existing choice word pictures",
+    "existing scoring and progress logic"
+  ],
+  "status": "INDEPENDENT_REVIEW_PENDING",
+  "app_connected": false,
+  "candidates": [
+    {
+      "path": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.png",
+      "sha256": "ebfb7bbc47471809cd103114eda0c94244f963cdf6cdaeed61c4347dc7edeb44",
+      "bytes": 2555083,
+      "size": [
+        1536,
+        1024
+      ]
+    },
+    {
+      "path": "art-src/game/I2/stage/_wip/stage-stump-island2.r1.webp",
+      "sha256": "26c8c143b690df4e12b5b5b6fc9321ae888dc7f327efe785d610a4f3603c4303",
+      "bytes": 289434,
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "references": [
+    {
+      "path": "art-src/game/F/stage-stump-island1.png",
+      "sha256": "d1b99895699128481e6d66d9019dd3ba5ee2a7ef7c90919b1e7559e2ae2a66d8"
+    },
+    {
+      "path": "art-src/game/I2/home/home2-mid.png",
+      "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438"
+    },
+    {
+      "path": "art-src/game/ref/ref-pip.png",
+      "sha256": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6"
+    },
+    {
+      "path": "art-src/game/ref/ref-island1.r2.png",
+      "sha256": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850"
+    },
+    {
+      "path": "art-src/game/ref/ref-props.png",
+      "sha256": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    }
+  ],
+  "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-2c425631-8f2e-42dd-b2d1-72d46ec8e5ba.png",
+  "edit_calls": 1
+}

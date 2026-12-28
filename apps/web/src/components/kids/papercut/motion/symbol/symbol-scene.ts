@@ -115,7 +115,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   // 재주를 부리는 핍. 그때만 서 있는 핍과 자리를 바꾼다
   const star = input.trick ? trickActor(PIXI, { pip: tex(A.pip), props: tex(TRICK_ATLAS) }, 330, { reduced }) : null; if (star) { star.view.position.set(feet.x + 40, feet.y); star.view.visible = false; front.addChild(star.view) }
   const swap = (on: boolean) => { if (star) { star.view.visible = on; pip.view.visible = shade.visible = !on } }
-  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 290) : null, spot = { x: 1186, y: GROUND + 6 }
+  const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 270) : null, spot = { x: 1060, y: GROUND + 6 }
   if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
   const mates = by.map((w, i) => { const h = 206, x = [100, groupOf(leadNow()) === 3 ? 418 : 356][i], y = GROUND - 12, R = pipRig(PIXI, BODY_RIG, body.sprite, h, w); back.addChild(new PIXI.Graphics().ellipse(x, y, 44, 7).fill({ color: 0x2c4a1c, alpha: 0.24 }), R.view); return { R, x, y, k: h / BODY_RIG.height } })
   let joy = 0, clock = 0, endAt = -1; const ending: Ending = n % 6 ? 'unit' : n === PIECES ? 'island' : 'level'

@@ -1,0 +1,4991 @@
+{
+ "books": 11,
+ "models": [
+  "gemini-3.7-flash"
+ ],
+ "sentences": 408,
+ "ok": 79,
+ "mismatch_rows": 329,
+ "kinds": {
+  "negation": 0,
+  "number": 0,
+  "name": 2,
+  "other_text": 0,
+  "wrong_sentence": 2,
+  "no_clip": 326,
+  "non_text_other": 0
+ },
+ "unrelease_plan": {
+  "rule": "부정어·수 어긋남 · 다른 문장(글 낱말 절반 미만) · 클립 내려받기/sha 문제가 있는 책. 이름 어긋남은 표기 차이가 많아 따로 보고, no_clip 은 제품이 narrationMissing/clearMissing 으로 이미 표시·섬1~2 듣기 제외(계약 §12)하므로 내리기 사유가 아니라 낭독 범위 빈칸으로 따로 센다",
+  "books": 2,
+  "plan_sha": "f7f017b8c1a8fc052782bdf55986a62444069b8ff00d39b14d81b48f29e3c551",
+  "rows": [
+   {
+    "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+    "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+    "title": "Angry Akku",
+    "expected_sha": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+    "why": [
+     "p13s6 name+wrong_sentence: 「said Akku, and started drawing some more.」→「You're a real artist.」"
+    ]
+   },
+   {
+    "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+    "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+    "title": "Cube Cat, Cone Cat",
+    "expected_sha": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+    "why": [
+     "p04s1 wrong_sentence: 「Cat with a RHOMBUS kite」→「Cat on a square board」"
+    ]
+   }
+  ]
+ },
+ "rows": [
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "Cat in a RECTANGLE window",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "Ice CUBE on a shi-ver-ing cat Meoww...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "brrr...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p03s3",
+   "text": "brrr",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p04s1",
+   "text": "Cat with a RHOMBUS kite",
+   "heard": "Cat on a square board",
+   "heard_batch": "Cat on a square board.",
+   "result": "mismatch",
+   "kinds": [
+    "wrong_sentence"
+   ],
+   "names_missing": [],
+   "meaning": true
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "Cat on a SQUARE board",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "Meoww...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "scratch...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p06s3",
+   "text": "scratch A tree trunk CYLINDER for a H-A-P-P-Y cat",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "Cat on a CIRCLE mat",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "Cat in an OVAL mirror",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p09s1",
+   "text": "Meoww...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p09s2",
+   "text": "slurp...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p09s3",
+   "text": "slurp An ice cream CONE for a S-U-N-N-Y cat",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "Cat near a HEXAGON honeycomb",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p11s1",
+   "text": "Cat on a CRESCENT moon",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "A samosa PYRAMID for a hun-gry cat Meoww...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p12s2",
+   "text": "crunch...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p12s3",
+   "text": "munch",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p13s1",
+   "text": "1.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p13s2",
+   "text": "TRIANGLE 2.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p13s4",
+   "text": "RECTANGLE 4.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p14s1",
+   "text": "1.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p14s2",
+   "text": "CUBE 2.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p14s6",
+   "text": "SPHERE",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94",
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "elements_sha256": "b1da55555f833ac76f8c81a664cd40e2a6b12d60b372a4d01debb8edab65f08a",
+   "title": "Cube Cat, Cone Cat",
+   "model": "gemini-3.7-flash",
+   "id": "p15s1",
+   "text": "Can you look around and find any more SHAPES and CATS ?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p01s2",
+   "text": "0 Zero cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "1 One cat.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "2 Two cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p03s3",
+   "text": "A white cat and a grey cat are sleeping.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "3 Three cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p05s2",
+   "text": "4 Four cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p05s3",
+   "text": "Four cats are Paul's friends.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "5 Five cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "6 Six cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s3",
+   "text": "Six cats waiting for the dog.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p08s2",
+   "text": "7 Seven cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p08s3",
+   "text": "Seven cats playing in the compound.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p09s2",
+   "text": "8 Eight cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p09s3",
+   "text": "Eight cats and one dog!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "A kitten is stuck in a tree!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p10s3",
+   "text": "says Paul.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s3",
+   "text": "9 Nine cats.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s4",
+   "text": "\"That is too many cats!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "title": "Can We Count Our Cats?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s5",
+   "text": "says Mama.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "I hugged the neighbor’s cat, Ben.",
+   "heard": "I hugged the neighbor's cat. Then",
+   "heard_batch": "I hugged the neighbor's cat, then",
+   "result": "mismatch",
+   "kinds": [
+    "name"
+   ],
+   "names_missing": [
+    "Ben"
+   ],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "Ben said, “Meow?”",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "I hugged the old cat who lives under the park bench.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "He squiggled and he wriggled.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p04s1",
+   "text": "I hugged Mrs Lilly’s tubby, ginger cat.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "He licked my face.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p04s3",
+   "text": "“Slurp, slurp, slurp.”",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "I hugged the cat who eats outside the fish and chips shop.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p05s2",
+   "text": "He went,",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "I even hugged the grumpy cat who doesn’t like hugs!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "He yowled and yowled!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "I hugged a long cat.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "I hugged a short cat.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p07s4",
+   "text": "I hugged a young cat.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p11s1",
+   "text": "I went home and got into bed.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "Some furry things snuck in...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "title": "Hugs in the City",
+   "model": "gemini-3.7-flash",
+   "id": "p12s2",
+   "text": "and hugged me.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p01s2",
+   "text": "He said: I’m sleepy!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p01s3",
+   "text": "I need a good branch for a bed!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "I’m quite good at climbing.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "I know how to swing.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p02s3",
+   "text": "But sleeping’s my favourite, favourite thing!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "This branch looks lovely!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "I think I’ll sleep here.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p03s3",
+   "text": "And you?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p03s4",
+   "text": "Don’t you think that’s a splendid idea?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p04s1",
+   "text": "Oh no, Mr Sloth!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "A giraffe’s eating there!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p04s3",
+   "text": "He might think you’re lunch and start nibbling your hair!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "This branch looks lovely!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p05s2",
+   "text": "I think I’ll sleep here.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p05s3",
+   "text": "And you?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p05s4",
+   "text": "Don’t you think that’s a splendid idea?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "Oh no, Mr Sloth!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "There’s a beehive right there!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p06s3",
+   "text": "You’ll never get sleep with those bees everywhere!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "This branch looks lovely!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "I think I’ll sleep here.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p07s3",
+   "text": "And you?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p07s4",
+   "text": "Don’t you think that’s a splendid idea?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "Oh no, Mr Sloth, that’s a snake over there!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p08s2",
+   "text": "Not a branch!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p08s3",
+   "text": "Poor old snake.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p08s4",
+   "text": "You gave him quite a scare.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p09s1",
+   "text": "This branch looks lovely!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p09s2",
+   "text": "I think I’ll sleep here.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p09s3",
+   "text": "And you?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p09s4",
+   "text": "Don’t you think that’s a splendid idea?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "Oh no, Mr Sloth!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p10s2",
+   "text": "There’s a bird squawking there!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p11s2",
+   "text": "they all said.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p11s3",
+   "text": "And that branch was just the right one for his bed.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "title": "Sleepy Mr Sloth",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "The bird and the snake, the giraffe and each bee were happy to have Mr Sloth in their tree.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "elements_sha256": "3a296da1792996e0ac170e40c82269aa3518edadf822ee56fb63be45924fbdc5",
+   "title": "Let's Count Legs",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "Egret has two legs too.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "elements_sha256": "3a296da1792996e0ac170e40c82269aa3518edadf822ee56fb63be45924fbdc5",
+   "title": "Let's Count Legs",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "Cow has four legs.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "elements_sha256": "3a296da1792996e0ac170e40c82269aa3518edadf822ee56fb63be45924fbdc5",
+   "title": "Let's Count Legs",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "Cicada has six legs.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "elements_sha256": "3a296da1792996e0ac170e40c82269aa3518edadf822ee56fb63be45924fbdc5",
+   "title": "Let's Count Legs",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "Firefly has six legs too.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "d2955483-4c51-4176-89bd-f1f1feaae2d8",
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "elements_sha256": "3a296da1792996e0ac170e40c82269aa3518edadf822ee56fb63be45924fbdc5",
+   "title": "Let's Count Legs",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "Octopus has eight legs too.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p01s3",
+   "text": "Could we make coconut barfi today?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p01s4",
+   "text": "Sooraj asked his grandmother.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p01s5",
+   "text": "\"PLEEEEEAASE?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "\"Hee hee hee!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "Only if you help me make it, eh?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p02s3",
+   "text": "replied Ammachi.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p02s4",
+   "text": "\"YAY!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "\"Ready?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "shouted Sooraj.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p03s3",
+   "text": "\"Ready!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p04s1",
+   "text": "\"We’ll only pick the ripe ones, okay?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "The ones that are brown all over...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p04s3",
+   "text": "Watch out!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p04s4",
+   "text": "Here they come!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p04s5",
+   "text": "WHOOOSH...",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p04s6",
+   "text": "WHUMP!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "\"Now to get the husk off…\" POTCH!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p05s2",
+   "text": "CRAANKK!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "Sooraj’s stomach went: \"GRRRRRR!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "\"Then we crACK the shell… like THIS!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "KHATAK!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "\"And grrrrrraaaaate the frrrrrrrruuuit!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p09s1",
+   "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "\"Then we pour it all out on to a tray… Wait for it to cool, baba!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "\"YIPPEE!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p12s2",
+   "text": "Our coconut barfi is r eady to be eaten!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p12s3",
+   "text": "\" YUM YUM YUM!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p13s1",
+   "text": "Ammachi's barfi was made using SIMPLE MACHINES!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p13s2",
+   "text": "Simple machines make it easier to do work.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p13s3",
+   "text": "There are six kinds of simple machines: 1.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p13s4",
+   "text": "Inclined plane 2.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p13s5",
+   "text": "Lever 3.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p13s6",
+   "text": "Wheel and Axle",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p14s1",
+   "text": "4.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p14s2",
+   "text": "Wedge 5.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p14s3",
+   "text": "Pulley 6.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "title": "Ammachi's Amazing Machines",
+   "model": "gemini-3.7-flash",
+   "id": "p14s4",
+   "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "1 snail tells them a joke.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "How many snails can you see?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "1 + 2 = 3 snails",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "How many fish?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "2 + 3 = 5 fish",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "How many pigs can you see?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "3 + 4 = 7 pigs",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "4 butterflies flit and fly, 5 butterflies wave bye-bye.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p08s2",
+   "text": "How many butterflies can you see?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p09s1",
+   "text": "4 + 5 = 9 butterflies",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "5 worms slip and slide, How many worms can you see?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p10s2",
+   "text": "5 more worms join the ride.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s1",
+   "text": "5 + 5 = 10 worms",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "10 ants all in a row, Look, here come 2 more.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p12s2",
+   "text": "How many ants can you see?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p13s1",
+   "text": "10 + 2 = 12 ants",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p14s1",
+   "text": "How many creatures can you count?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p14s2",
+   "text": "Snail + Fish + Butterfly + Pig + Ant + Worm",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5a487be3-9e43-4535-9898-d63e8ad68a01",
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "elements_sha256": "279408ce612b76d4d7ac0c588e1e5800ad110d08c3e76a7ba149369963b6547f",
+   "title": "How Many?",
+   "model": "gemini-3.7-flash",
+   "id": "p15s1",
+   "text": "1 +1 +1 +1 +1 +1 =6",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p01s1",
+   "text": "When the last school bell rang, all the children laughed and screamed with joy.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p01s2",
+   "text": "All, except Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p01s3",
+   "text": "Akku was ANGRY !",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "\"Akku!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "Akku!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s3",
+   "text": "Look at the pretty sunflowers!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s4",
+   "text": "said Appa, as they rode through a field.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s5",
+   "text": "\"GRRMPH!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s6",
+   "text": "They’re TOO YELLOW!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s7",
+   "text": "They’re making my eyes hurt!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p02s8",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "\"Akku!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "Akku!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s3",
+   "text": "Look!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s4",
+   "text": "Look at all the monkeys!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s5",
+   "text": "said Appa, pointing at the roof of their house.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s6",
+   "text": "\"CHEEE!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s7",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s8",
+   "text": "\"SHOOO!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s9",
+   "text": "Go AWAY!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p03s10",
+   "text": "SHOOO!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s1",
+   "text": "\"Here, drink some buttermilk,\" said Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "\"It’ll cool you down.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s3",
+   "text": "\"HRRRM!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s4",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s5",
+   "text": "\"I DON’T WANT ANY!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s6",
+   "text": "\"Try a sip, at least?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s7",
+   "text": "\"OKAY!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s8",
+   "text": "FINE!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s9",
+   "text": "said Akku, and tried a sip.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p04s12",
+   "text": "And another.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "\"Would you like a vada?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s2",
+   "text": "asked Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s3",
+   "text": "\"FFEHH!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s4",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s5",
+   "text": "\"Just one little bite?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s6",
+   "text": "\"Okay, FINE!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s7",
+   "text": "said Akku, and took a bite.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s8",
+   "text": "It was quite good.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s9",
+   "text": "She took another bite.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s10",
+   "text": "And another.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p05s11",
+   "text": "In no time, the plate was empty.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "\"Good girl,\" said Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "\"Now will you tell me why you’re so angry?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s3",
+   "text": "\"NO!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s4",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s5",
+   "text": "\"Was it something I did?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s6",
+   "text": "\"NO!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s7",
+   "text": "\"Was it something Amma did?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s8",
+   "text": "\"NO!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s9",
+   "text": "\"Did something bad happen in school today?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s10",
+   "text": "\"MAYBE!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p06s11",
+   "text": "\"Oho.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "\"Would you like to draw it?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "asked Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p07s3",
+   "text": "\"Here’s a nice sheet of paper and some crayons.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p07s4",
+   "text": "\"Okay, FINE!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p07s5",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "Akku drew a brick… \"This is the STUPID BRICK that I tripped over this morning,\" said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p08s2",
+   "text": "\"You’re right.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p08s3",
+   "text": "That IS a VERY STUPID brick!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p08s4",
+   "text": "said Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p09s1",
+   "text": "And Akku drew a boy… \"This is Bikku, a VERY BAD BOY!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p09s2",
+   "text": "He laughed when I fell down!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p09s3",
+   "text": "said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "And Akku drew an idli… \"This is my idli,\" said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p11s1",
+   "text": "And Akku drew a crow… \"This is the VERY BAD CROW that flew off with my idli,\" said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p11s2",
+   "text": "\"The crow must have been very hungry,\" said Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "And Akku drew her teacher… \"This is my teacher, Amala Miss,\" said Akku.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s2",
+   "text": "\"She helped me up when I fell down.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s3",
+   "text": "And then she hugged me.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s4",
+   "text": "\"That’s nice of her,\" said Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s5",
+   "text": "\"And then she pinched my cheeks.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s6",
+   "text": "I DON’T LIKE IT when my cheeks are pinched.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s7",
+   "text": "\"Oho!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s8",
+   "text": "That must have HURT, no?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s9",
+   "text": "\"A little bit.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s10",
+   "text": "But I’m okay now.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p12s11",
+   "text": "\"That’s good.\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s1",
+   "text": "\"See how well you draw, Akku?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s2",
+   "text": "said Appa.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s3",
+   "text": "\"You’re a real artist!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s4",
+   "text": "Will you draw something for Amma too?\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s5",
+   "text": "\"OH-kay!\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s6",
+   "text": "said Akku, and started drawing some more.",
+   "heard": "You're a real artist.",
+   "heard_batch": "You're a real artist.",
+   "result": "mismatch",
+   "kinds": [
+    "name",
+    "wrong_sentence"
+   ],
+   "names_missing": [
+    "Akku"
+   ],
+   "meaning": true
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p13s7",
+   "text": "\"This is a little white mouse… and this is a boat… and this is a coconut tree…\"",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p14s1",
+   "text": "\"And this is a sunflower… and this is your cycle, Appa… and this is a dog… and this is a frog…\" In no time, Akku had forgotten all about the STUPID BRICK that made her trip and fall.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p14s2",
+   "text": "And about the BAD BOY who laughed at her.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p14s3",
+   "text": "And about the IDLI-STEALING CROW.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p14s4",
+   "text": "And Akku even forgot about being ANGRY.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s1",
+   "text": "10 Things to Do If You Feel ANGRY like Akku: 1.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s2",
+   "text": "Laugh loudly and jump around with your arms in the air!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s3",
+   "text": "2.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s4",
+   "text": "Slowly – very, very slowly – breathe in, and breathe out!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s5",
+   "text": "3.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s6",
+   "text": "Drink some water!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s7",
+   "text": "Or buttermilk!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s8",
+   "text": "4.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s9",
+   "text": "Eat a piece of fruit!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s10",
+   "text": "Or a vada!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s11",
+   "text": "5.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s12",
+   "text": "Tell a grown-up about how you’re feeling!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s13",
+   "text": "6.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s14",
+   "text": "Write about how you’re feeling!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s15",
+   "text": "7.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s16",
+   "text": "Draw it out!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s17",
+   "text": "Paint it!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s18",
+   "text": "8.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s19",
+   "text": "Play with a pile of clay!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s20",
+   "text": "9.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s21",
+   "text": "Make up a song about your anger!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s22",
+   "text": "Sing it aloud!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "title": "Angry Akku",
+   "model": "gemini-3.7-flash",
+   "id": "p15s23",
+   "text": "10.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "Thaka dhimi thai!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "“Lift your left hand high.”",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p03s1",
+   "text": "Uh-oh!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "Gappu lifts her right hand.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p03s3",
+   "text": "Gappu can’t dance!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p04s1",
+   "text": "Bippity bop bop boom!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "Uh-oh!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p05s2",
+   "text": "Gappu is too slow .",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p05s3",
+   "text": "Gappu can’t dance!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p06s1",
+   "text": "Thaka-dina-din tak!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p06s2",
+   "text": "“Everybody jump up.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "Uh-oh!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "Gappu sits down .",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p07s3",
+   "text": "Gappu can’t dance!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p08s1",
+   "text": "Dooby doop diddly din din!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p08s2",
+   "text": "“Put your right leg in .”",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p09s1",
+   "text": "Uh-oh!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p09s2",
+   "text": "Gappu puts her right leg out .",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p09s3",
+   "text": "Gappu can’t dance!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "Everyone giggles and points, As Gappu gets it wrong.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p10s2",
+   "text": "But Komal Ma’am knows what to do.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p10s3",
+   "text": "She tells the class, “Follow Gappu!”",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s1",
+   "text": "Thaka dhimi thai!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s2",
+   "text": "Some hands low, some hands high.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s3",
+   "text": "Bippity bop bop boom!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s4",
+   "text": "Fast and slow around the room.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s5",
+   "text": "Thaka-dina-din tak!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s6",
+   "text": "It doesn’t matter if you’re down or up.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s7",
+   "text": "Dooby doop diddly din din!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p11s8",
+   "text": "Just make sure you join in.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "Gappu CAN dance.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+   "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+   "elements_sha256": "b4a6b0402df5fbf6e76b8f7d724aeb349181fe5001674108bb4841bfe9028a76",
+   "title": "Gappu Can't Dance",
+   "model": "gemini-3.7-flash",
+   "id": "p12s2",
+   "text": "And so can you!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p01s2",
+   "text": "I fly in my sleep.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p02s1",
+   "text": "How do you sleep, bat?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p03s2",
+   "text": "I rest on my side.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "I change colour in my dreams.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "How do you sleep, duck?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "How do you sleep, otter?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s2",
+   "text": "We sleep holding hands.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p09s2",
+   "text": "We sleep on each other.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p10s2",
+   "text": "We sleep in a heap.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s1",
+   "text": "How do you sleep, Pula?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s2",
+   "text": "Goodnight!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "title": "How Do You Sleep?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s3",
+   "text": "Sleep tight",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p01s1",
+   "text": "Miri likes to crunch her toast.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p02s2",
+   "text": "I eat upside down!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p02s3",
+   "text": "I trap shrimp in my beak.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p04s2",
+   "text": "I lick up ants with my long, sticky tongue.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p05s1",
+   "text": "How do you eat, earthworm?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p05s3",
+   "text": "I swallow soil!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s1",
+   "text": "How do you eat, whale?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p07s3",
+   "text": "The sound bounces off the fish!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p08s2",
+   "text": "I munch prickly pears with my hard mouth.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p09s3",
+   "text": "I slurp them up!",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p10s1",
+   "text": "How do you eat, giraffe?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p11s2",
+   "text": "I swallow little stones to break up my food.",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  },
+  {
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "title": "How Do You Eat?",
+   "model": "gemini-3.7-flash",
+   "id": "p12s1",
+   "text": "Miri, what is the best way to eat?",
+   "result": "no_clip",
+   "kinds": [
+    "no_clip"
+   ],
+   "names_missing": [],
+   "meaning": false
+  }
+ ]
+}

@@ -11,17 +11,18 @@ import { PixiStage, type SceneContext } from '../PixiStage'
 import { buildMeetScene, type MeetHandle } from './meet-scene'
 import '../castle/gate-bridge.css'
 
-export function MeetMoment({ group, before, reduced = false, onReady, onPick, onEnd }: {
+export function MeetMoment({ group, before, order, reduced = false, onReady, onPick, onEnd }: {
   /** 만날 무리(2 = 섬 3 을 마친 뒤 · 3 = 섬 5 를 마친 뒤) */ group: Group
   /** 지금까지의 주인공들, 앞에서부터(growth 의 journey) */ before: readonly Who[]
+  /** 넷이 서는 차례(보호자가 넣은 나이대에서). 없으면 정한 차례. 고르지 않으면 되는 아이(첫째)는 그대로다 */ order?: readonly Who[]
   reduced?: boolean; onReady?: () => void
   /** 고른 아이. 한 번만 부른다 */ onPick: (who: Who) => void
   onEnd: () => void
 }) {
-  const scene = useRef<MeetHandle | null>(null), [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 }), [open, setOpen] = useState(false), /** 장면이 서기 전에는 바탕을 비워, 뒤에 남은 떠나는 장면의 마지막 모습이 그대로 보인다(빈 하늘색이 뜨지 않게) */ [stood, setStood] = useState(false), [who, setWho] = useState<Who>(firstOf(group)), closed = useRef(false), alive = useRef(true), p = useRef({ onPick, onEnd, onReady, before }); p.current = { onPick, onEnd, onReady, before }
+  const scene = useRef<MeetHandle | null>(null), [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 }), [open, setOpen] = useState(false), /** 장면이 서기 전에는 바탕을 비워, 뒤에 남은 떠나는 장면의 마지막 모습이 그대로 보인다(빈 하늘색이 뜨지 않게) */ [stood, setStood] = useState(false), [who, setWho] = useState<Who>(firstOf(group)), closed = useRef(false), alive = useRef(true), p = useRef({ onPick, onEnd, onReady, before, order }); p.current = { onPick, onEnd, onReady, before, order }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   const sound = useRef((n: string) => { sfx(n as SfxName) }).current
-  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await buildMeetScene(ctx, { group, before: p.current.before, onFit: setFit }); return s }, [group])
+  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await buildMeetScene(ctx, { group, before: p.current.before, order: p.current.order, onFit: setFit }); return s }, [group])
   const finish = (w: Who) => { if (closed.current) return; closed.current = true; setOpen(false); p.current.onPick(w); void (scene.current?.done(sound) ?? Promise.resolve()).then(() => { if (alive.current) p.current.onEnd() }) }
   return (
     <div className="gb-root" data-moment="meet" style={stood ? undefined : { background: 'transparent' }}>

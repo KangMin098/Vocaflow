@@ -1,0 +1,323 @@
+{
+ "note": "Codex 는 시트(4×4) 그림을, Claude·Gemini 는 앱 자리 낱말 그림(webp)을 보고 판정했다. 투명 칸을 눕히지 않고 보낸 첫 실행은 숨은 분홍 조각을 「깨짐」으로 보아 Claude–Gemini verdict 10/20 — 쓰지 않고 art-intake-raw-alpha/ 에 남김. Gemini 는 temperature 0 에서도 같은 그림 판정이 바뀔 수 있다(south: 첫 실행 fail · 이번 pass).",
+ "title": "r18 · 섬 3 낱말 그림 20장",
+ "unit": "그림 한 장(낱말 그림 · packet isl3-words-40 · commit ada624976) 20장",
+ "pick": "judge-ledger.json 에 codex·claude 판정이 모두 있는 isl3-words-40 그림 40장 중 sha256(그림 sha256) 오름차순 앞 20장(judge.mjs pick) — Claude·Codex 가 어긋난 5장 중 4장(take·alone·home·use)이 들어 있다",
+ "models": {
+  "claude": "claude-opus-5-5",
+  "codex": "default",
+  "gemini": "gemini-3.8-flash"
+ },
+ "decision": "Claude–Gemini verdict 일치 15/20 = 75.0% → 90% 미만: 아직 Codex 를 Gemini 로 바꾸지 않음",
+ "ids": [
+  "score",
+  "weather",
+  "play",
+  "bring",
+  "north",
+  "sound",
+  "shirt",
+  "alone",
+  "bake",
+  "hike",
+  "choose",
+  "lunch",
+  "use",
+  "take",
+  "ship",
+  "oil",
+  "home",
+  "clean",
+  "beach",
+  "south"
+ ],
+ "decision_rate": 0.75,
+ "table": {
+  "verdict": {
+   "claude-codex": {
+    "n": 16,
+    "d": 20
+   },
+   "claude-gemini": {
+    "n": 15,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 11,
+    "d": 20
+   },
+   "all3": {
+    "n": 11,
+    "d": 20
+   }
+  },
+  "shows": {
+   "claude-codex": {
+    "n": 0,
+    "d": 0
+   },
+   "claude-gemini": {
+    "n": 19,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 0,
+    "d": 0
+   },
+   "all3": {
+    "n": 0,
+    "d": 0
+   }
+  },
+  "word_from_picture": {
+   "claude-codex": {
+    "n": 0,
+    "d": 0
+   },
+   "claude-gemini": {
+    "n": 16,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 0,
+    "d": 0
+   },
+   "all3": {
+    "n": 0,
+    "d": 0
+   }
+  },
+  "no_extra": {
+   "claude-codex": {
+    "n": 0,
+    "d": 0
+   },
+   "claude-gemini": {
+    "n": 20,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 0,
+    "d": 0
+   },
+   "all3": {
+    "n": 0,
+    "d": 0
+   }
+  },
+  "people_ok": {
+   "claude-codex": {
+    "n": 0,
+    "d": 0
+   },
+   "claude-gemini": {
+    "n": 20,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 0,
+    "d": 0
+   },
+   "all3": {
+    "n": 0,
+    "d": 0
+   }
+  },
+  "no_text": {
+   "claude-codex": {
+    "n": 20,
+    "d": 20
+   },
+   "claude-gemini": {
+    "n": 20,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 20,
+    "d": 20
+   },
+   "all3": {
+    "n": 20,
+    "d": 20
+   }
+  },
+  "style": {
+   "claude-codex": {
+    "n": 20,
+    "d": 20
+   },
+   "claude-gemini": {
+    "n": 19,
+    "d": 20
+   },
+   "codex-gemini": {
+    "n": 19,
+    "d": 20
+   },
+   "all3": {
+    "n": 19,
+    "d": 20
+   }
+  }
+ },
+ "total": {
+  "claude-codex": {
+   "n": 56,
+   "d": 60
+  },
+  "claude-gemini": {
+   "n": 129,
+   "d": 140
+  },
+  "codex-gemini": {
+   "n": 50,
+   "d": 60
+  },
+  "all3": {
+   "n": 50,
+   "d": 60
+  }
+ },
+ "rows": [
+  {
+   "id": "score",
+   "sha256": "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "weather",
+   "sha256": "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "play",
+   "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "bring",
+   "sha256": "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "north",
+   "sha256": "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "sound",
+   "sha256": "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "shirt",
+   "sha256": "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "alone",
+   "sha256": "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d",
+   "claude": "fail",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "bake",
+   "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "hike",
+   "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "choose",
+   "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "lunch",
+   "sha256": "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "use",
+   "sha256": "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79",
+   "claude": "fail",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "take",
+   "sha256": "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca",
+   "claude": "fail",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "ship",
+   "sha256": "da188f8f5da5abf3fa0cc0aac5516e7aa741ddadf9f721eeed537286a36259ce",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "oil",
+   "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "home",
+   "sha256": "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f",
+   "claude": "fail",
+   "codex": "pass",
+   "gemini": "fail"
+  },
+  {
+   "id": "clean",
+   "sha256": "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "beach",
+   "sha256": "d51c350644fde89408a11da95b0171f589b723ec92c61a7a48443aa92e5f1e93",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  },
+  {
+   "id": "south",
+   "sha256": "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec",
+   "claude": "pass",
+   "codex": "pass",
+   "gemini": "pass"
+  }
+ ]
+}

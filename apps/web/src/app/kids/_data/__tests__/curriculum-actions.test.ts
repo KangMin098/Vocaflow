@@ -6,6 +6,7 @@ import { LEGACY_PLAY_PATH, PLAY_APP_PATH } from '@/lib/brand'
 import { KIDS_COURSES, KIDS_UNITS } from '../catalog'
 import { KIDS_UNIT_QUIZZES } from '../quiz-catalog'
 import type { CurriculumProgress, CurriculumQuizReceipt, KidsCurriculumState } from '../curriculum'
+import { activityWords } from '@/components/kids/contracts'
 
 const mocks = vi.hoisted(() => ({ context: vi.fn(), rpc: vi.fn(), service: vi.fn(), course: vi.fn(), enabled: vi.fn(), revalidate: vi.fn(), rewardsEnabled: vi.fn(), beginCourse: vi.fn() }))
 vi.mock('server-only', () => ({}))
@@ -26,7 +27,7 @@ let progress: CurriculumProgress[]
 const receipt = (score = 3): CurriculumQuizReceipt => ({ id: 'receipt', unit_id: authored.unitId, revision: authored.revision, attempt_no: 1, answers, score, assisted: false, submitted_at: '2026-12-07T01:00:00Z', support_answers: [], support_completed_at: null })
 
 describe('Kids curriculum bounded server mutations', () => {
-  afterEach(()=>{vi.unstubAllEnvs()})
+  afterEach(()=>{vi.unstubAllEnvs(); vi.useRealTimers()})
   beforeEach(() => {
     vi.stubEnv('PLAY_BUNDLES_ENABLED', '')
     vi.clearAllMocks()
@@ -58,6 +59,64 @@ describe('Kids curriculum bounded server mutations', () => {
     mocks.rpc.mockImplementation(async(_name:string,args:Record<string,unknown>)=>{progress=[{course_id:state.courseId!,revision:'1',ordinal:0,activity_index:Number(args.p_activity_index),completed_at:null}];return {error:null}})
     await saveKidsProgress(child,state.courseId!,'1',1,{activityId:activity.id,kind:'listen',firstCorrect:true,assisted:true,firstResponse:['moon']})
     expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write',expect.objectContaining({p_answers:{activityId:activity.id,kind:'listen',firstResponse:['moon'],assisted:true,correct:false,independent:false,unseen:false}}))
+  })
+  it('does not claim unseen evidence when the prior receipt query reaches its limit', async () => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '1')
+    state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 0 }
+    const activity = KIDS_COURSES[0].activities[0]
+    const range = vi.fn().mockResolvedValue({ data: Array.from({ length: 1000 }, () => ({ course_id: 'old', revision: '1', activity_id: 'old' })), count: 10000, error: null })
+    const query = { select: vi.fn(), eq: vi.fn(), order: vi.fn(), range }; query.select.mockReturnValue(query); query.eq.mockReturnValue(query); query.order.mockReturnValue(query)
+    mocks.context.mockImplementation(async () => ({ guardianId: 'guardian', state, quizzes, progress, db: { from: () => query }, catalog: { courses: KIDS_COURSES, units: KIDS_UNITS, islands: [] } }))
+    mocks.rpc.mockImplementation(async (_name: string, args: Record<string, unknown>) => { progress = [{ course_id: state.courseId!, revision: '1', ordinal: 0, activity_index: Number(args.p_activity_index), completed_at: null }]; return { error: null } })
+    await saveKidsProgress(child, state.courseId!, '1', 1, { activityId: activity.id, kind: 'listen', firstCorrect: true, assisted: false, independent: true, firstResponse: ['sun'] })
+    expect(range).toHaveBeenCalledTimes(1)
+    expect(range).toHaveBeenNthCalledWith(1, 0, 999)
+    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write', expect.objectContaining({ p_answers: expect.objectContaining({ unseen: false }) }))
+  })
+  it.each([true, false])('checks the second page and distinguishes same-day exposure: %s', async metToday => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '1')
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-14T03:00:00Z'))
+    state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 0 }
+    const activity = KIDS_COURSES[0].activities[0]
+    const currentWords = new Set(activityWords(activity).map(word => word.word))
+    const other = KIDS_COURSES.flatMap(course => course.activities.flatMap(activityWords)).find(word => !currentWords.has(word.word))!
+    const historical = Array.from({ length: 1000 }, (_, i) => ({ ...KIDS_COURSES[0], id: `old-${i}`, activities: [{ id: 'old-activity', kind: 'repeat' as const, instruction: '', instructionAudio: '', target: other }] }))
+    const range = vi.fn().mockResolvedValueOnce({ data: historical.map(course => ({ course_id: course.id, revision: course.revision, activity_id: 'old-activity', created_at: '2026-12-14T02:00:00Z' })), count: 1001, error: null })
+      .mockResolvedValueOnce({ data: [{ course_id: state.courseId, revision: '1', activity_id: activity.id, created_at: metToday ? '2026-12-14T01:00:00Z' : '2026-12-13T01:00:00Z' }], count: 1001, error: null })
+    const query = { select: vi.fn(), eq: vi.fn(), order: vi.fn(), range }; query.select.mockReturnValue(query); query.eq.mockReturnValue(query); query.order.mockReturnValue(query)
+    mocks.context.mockImplementation(async () => ({ guardianId: 'guardian', state, quizzes, progress, db: { from: () => query }, catalog: { courses: [...KIDS_COURSES, ...historical], units: KIDS_UNITS, islands: [] } }))
+    mocks.rpc.mockImplementation(async (_name: string, args: Record<string, unknown>) => { progress = [{ course_id: state.courseId!, revision: '1', ordinal: 0, activity_index: Number(args.p_activity_index), completed_at: null }]; return { error: null } })
+    await saveKidsProgress(child, state.courseId!, '1', 1, { activityId: activity.id, kind: 'listen', firstCorrect: true, assisted: false, independent: true, firstResponse: ['sun'] })
+    expect(range).toHaveBeenNthCalledWith(2, 1000, 1999)
+    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write', expect.objectContaining({ p_answers: expect.objectContaining({ unseen: !metToday }) }))
+  })
+  it.each(['missing course', 'missing date'])('does not claim unseen when prior material has %s', async problem => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '1')
+    state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 0 }
+    const activity = KIDS_COURSES[0].activities[0]
+    const row = { course_id: problem === 'missing course' ? 'unknown' : state.courseId, revision: '1', activity_id: activity.id, created_at: problem === 'missing date' ? null : '2026-12-14T01:00:00Z' }
+    const query = { select: vi.fn(), eq: vi.fn(), order: vi.fn(), range: vi.fn().mockResolvedValue({ data: [row], count: 1, error: null }) }; query.select.mockReturnValue(query); query.eq.mockReturnValue(query); query.order.mockReturnValue(query)
+    mocks.context.mockImplementation(async () => ({ guardianId: 'guardian', state, quizzes, progress, db: { from: () => query }, catalog: { courses: KIDS_COURSES, units: KIDS_UNITS, islands: [] } }))
+    mocks.rpc.mockImplementation(async (_name: string, args: Record<string, unknown>) => { progress = [{ course_id: state.courseId!, revision: '1', ordinal: 0, activity_index: Number(args.p_activity_index), completed_at: null }]; return { error: null } })
+    await saveKidsProgress(child, state.courseId!, '1', 1, { activityId: activity.id, kind: 'listen', firstCorrect: true, assisted: false, independent: true, firstResponse: ['sun'] })
+    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write', expect.objectContaining({ p_answers: expect.objectContaining({ unseen: false }) }))
+  })
+  it.each(['smaller server page', 'count changed', 'count missing', 'empty partial page'])('handles %s without assuming a short page is complete', async scenario => {
+    vi.stubEnv('PLAY_BUNDLES_ENABLED', '1')
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-14T03:00:00Z'))
+    state = { ...state, status: 'course', courseId: KIDS_COURSES[0].id, activityIndex: 0 }
+    const activity = KIDS_COURSES[0].activities[0]
+    const historical = Array.from({ length: 3 }, (_, i) => ({ ...KIDS_COURSES[0], id: `older-${i}` }))
+    const rows = historical.map(course => ({ course_id: course.id, revision: course.revision, activity_id: activity.id, created_at: '2026-12-13T01:00:00Z' }))
+    const range = vi.fn().mockResolvedValueOnce({ data: rows.slice(0, 2), count: 3, error: null })
+      .mockResolvedValueOnce({ data: scenario === 'empty partial page' ? [] : rows.slice(2), count: scenario === 'count changed' ? 4 : scenario === 'count missing' ? null : 3, error: null })
+    const query = { select: vi.fn(), eq: vi.fn(), order: vi.fn(), range }; query.select.mockReturnValue(query); query.eq.mockReturnValue(query); query.order.mockReturnValue(query)
+    mocks.context.mockImplementation(async () => ({ guardianId: 'guardian', state, quizzes, progress, db: { from: () => query }, catalog: { courses: [...KIDS_COURSES, ...historical], units: KIDS_UNITS, islands: [] } }))
+    mocks.rpc.mockImplementation(async (_name: string, args: Record<string, unknown>) => { progress = [{ course_id: state.courseId!, revision: '1', ordinal: 0, activity_index: Number(args.p_activity_index), completed_at: null }]; return { error: null } })
+    await saveKidsProgress(child, state.courseId!, '1', 1, { activityId: activity.id, kind: 'listen', firstCorrect: true, assisted: false, independent: true, firstResponse: ['sun'] })
+    expect(query.select).toHaveBeenCalledWith('course_id,revision,activity_id,created_at', { count: 'exact' })
+    expect(range).toHaveBeenNthCalledWith(2, 2, 1001)
+    expect(mocks.rpc).toHaveBeenCalledWith('play_curriculum_write', expect.objectContaining({ p_answers: expect.objectContaining({ unseen: scenario === 'smaller server page' }) }))
   })
   it('does not accept arbitrary child text or a bare cursor acknowledgement as an activity receipt',async()=>{
     vi.stubEnv('PLAY_BUNDLES_ENABLED','1')

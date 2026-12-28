@@ -4,7 +4,8 @@
  * - 정답(correct)·도움(assisted)·첫 응답만 근거라는 뜻은 그대로다. 여러 정답 틀(문장 틀 쓰기)은 그중 하나와 같으면 정답.
  * - independent = 클라이언트 값 AND !assisted. 모범을 먼저 주는 틀(MODEL_FIRST_KINDS)은 서버가 거짓으로 강제한다.
  * - unseen = 서버가 정한다(§1.2 「처음」= 과제가 처음): 낱말 과제는 같은 서울 날짜에 그 낱말을 먼저 만나지 않았으면 참(다른 날 만난 것은 상관없다),
- *   문장 과제는 그 문장을 만난 적 없으면 참(낱말은 보지 않는다), 이야기·책·산출 과제는 과제·이야기가 처음일 때 참.
+ *   그림 낱말 산출은 같은 날의 낱말과 과제 둘 다 처음이어야 한다. 문장 과제는 그 문장을 만난 적 없으면 참,
+ *   나머지 이야기·책·산출 과제는 과제·이야기가 처음일 때 참.
  *   이전 기록을 못 읽었거나 지금 날짜를 모르면 거짓(추측하지 않는다).
  * - stair = 코스가 속한 섬 번호(1~6). 섬 정보가 없으면 키를 넣지 않는다.
  * - heard = 말하기 틀(say-*)에서 기기 인식기가 첫 시도에 알아들었다(§7.3 확인의 1번 길). 스스로(independent)일 때만 참으로 남긴다.
@@ -29,10 +30,15 @@ const SENTENCE_KINDS = new Set(['sentence-picture', 'sentence-build', 'sentence-
 const SAY_KINDS = new Set(['say-picture', 'say-frame'])
 
 /**
- * 활동 하나의 재료 열쇠: 이야기·산출 틀은 과제 id(+이야기 소리), 문장 틀은 문장, 나머지는 「그날의 낱말」(서울 날짜 + 소문자 낱말).
+ * 활동 하나의 재료 열쇠: 그림 낱말 산출은 과제 id와 「그날의 낱말」, 이야기·다른 산출 틀은 과제 id(+이야기 소리),
+ * 문장 틀은 문장, 나머지는 「그날의 낱말」(서울 날짜 + 소문자 낱말).
  * day 는 그 응답의 서울 날짜(growth.seoulDay). 낱말 과제인데 day 가 없으면 열쇠를 낼 수 없어 null — 호출부가 unseen 을 거짓으로 둔다.
  */
 export function activityMaterial(activity: KidsActivity, day?: number): string[] | null {
+  if (activity.kind === 'say-picture' || activity.kind === 'write-picture') {
+    if (day === undefined) return null
+    return [`activity:${activity.id}`, `word:${day}:${activity.target.word.toLowerCase()}`]
+  }
   if (STORY_OR_OUTPUT_KINDS.has(activity.kind)) {
     const keys = [`activity:${activity.id}`]
     if (activity.kind === 'listen-story') keys.push(`story:${activity.audio}`)
@@ -66,6 +72,16 @@ export function seenMaterial(rows: readonly PriorReceiptRow[], courses: readonly
     if (activity) for (const key of activityMaterial(activity, day) ?? []) seen.add(key)
   }
   return seen
+}
+
+/** 누락된 코스·활동·날짜가 있으면 처음 만난 재료인지 확정할 수 없다. */
+export function seenMaterialIfComplete(rows: readonly PriorReceiptRow[], courses: readonly KidsCourse[]): Set<string> | null {
+  const byKey = new Map(courses.map(course => [`${course.id}:${course.revision}`, course]))
+  for (const row of rows) {
+    if (!row.created_at || !Number.isFinite(Date.parse(row.created_at))) return null
+    if (!byKey.get(`${row.course_id}:${row.revision}`)?.activities.some(activity => activity.id === row.activity_id)) return null
+  }
+  return seenMaterial(rows, courses)
 }
 
 type IslandLike = { levels: readonly { unitIds: readonly string[] }[] }

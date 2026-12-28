@@ -1,6 +1,6 @@
 """Offline sidecar for everyen.full/1. No sign-off or request modification.
 
-python full-origin.py --requests current --store D:/workspace/Vocaflow-main-serving/work/everyen-studio --out origin.json
+python full-origin.py --requests current --store D:/workspace/projects/vocaflow/main/work/everyen-studio --out origin.json
 First run without --evidence supplies volumeDigest and unitDigest. Optional --evidence
 points to JSON {"schema":"origin-links/1","links":[{"kind":1,"unit":1,
 "volumeDigest":"...","unitDigest":"...","type":"source","file":"proof.pdf",

@@ -4,6 +4,7 @@
 // 계약 판 1 §4: elements.release='dev' 는 개발 환경에서만 읽힌다(dev-release.ts). 앱은 거기에 「테스트 자녀」 조건을 더한다.
 // 표시가 붙은 꾸러미가 아직 없어(2026-12-15 DB 0권) 그 사이에는 「AI 검수까지 끝난 draft」(isDevReviewedDraft)도 같은 조건으로 읽는다 — 표시가 생기면 없앨 것.
 import 'server-only'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { PlayGuidePack } from '@/lib/play-factory/guide-pack'
 import { toGuideView, type GuideView } from '@/lib/play-content/guide-view'
@@ -14,6 +15,7 @@ import { wordClipSrc } from '@/lib/play-content/voice'
 import { listenVoiceSet, readNarrationV2 } from '@/lib/play-content/narration'
 import { createAdminClient } from '@/lib/supabase/admin'
 import { bundleRelease, currentReleaseEnv, isReadableRelease } from '@/lib/play-factory/dev-release'
+import { productionAudioReadable } from '@/lib/play-factory/audio-provenance'
 import { readDevGates } from '@/lib/play-factory/open-book-gate'
 
 /** 두 벌 낭독의 한 클립(계약 판 2 §10) — 주소·해시·길이만 아이 쪽으로 */
@@ -63,6 +65,8 @@ export function isDevReviewedDraft(guide: PlayGuidePack | null | undefined, revi
 export function guideReadable(row: { status: string; revision: number; elements: { guide?: PlayGuidePack } & Record<string, unknown> }, childId: string, env: Record<string, string | undefined> = process.env): { ok: boolean; devOnly: boolean } {
   const release = bundleRelease(row.elements)
   if (!isReadableRelease(release, currentReleaseEnv(env.NODE_ENV))) return { ok: false, devOnly: false }
+  // 소리 길 결정(audio-provenance.ts) — 운영 환경은 Gemini · 출처 모름 소리가 든 꾸러미를 읽히지 않는다. 개발 · 시험은 그대로.
+  if (!productionAudioReadable(row.elements, env.NODE_ENV)) return { ok: false, devOnly: false }
   if (row.status === 'approved' && release === 'prod') return { ok: true, devOnly: false }
   if (!devGuideBranchOpen(childId, env)) return { ok: false, devOnly: true }
   // 계약 판 11 — 개발 발행이 이끎 관문을 통과한 것일 때만(dev_gates 에 'guide', 칸 없는 옛 발행 = 이끎 관문). 읽어 줄 책·그림 산책만 통과한 발행은 이끎이 아니다.
@@ -99,7 +103,7 @@ export function bundleToGuideBook(row: BundleRow, book: BookRow, devOnly: boolea
     const list = voiceOf(i + 1)
     const clean = (s: string) => s.trim().replace(/\s+/g, ' ')
     const voice = list && clean(list.map(v => v.text).join(' ')) === clean(text) ? list : undefined
-    return { image: ill.url!, imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
+    return { image: reviewedStoryImage(ill.url!, i, text), imageAlt: ill.alt?.trim() || `${book.title} ${i + 1}쪽`, text, audio: narration.get(i + 1) ?? null, ...(voice ? { voice } : {}) }
   })
   const voiced = (page: GuideBookPage) => page.voice ? page.voice.every(s => s.story || s.clear) : !!page.audio
   const twoVoice = !!v2?.sentences.length

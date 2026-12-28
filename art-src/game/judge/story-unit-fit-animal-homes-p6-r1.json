@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-animal-homes-p6": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "1",
+    "fix": null,
+    "note": "원화와 같은 회색 쥐 한 마리가 왼쪽, 원화와 같은 노란 운동화 한 짝이 오른쪽에 나란히 있고 쥐는 신발 안·위에 있지 않다. 다른 동물·물건·글자 없음, 잘린 대상 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

@@ -1,0 +1,431 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "24개 새 단어 그림의 PNG·WebP와 뜻에 대한 독립 원화 판정. 앱 표시 및 DB 적용은 포함하지 않는다.",
+  "items": [
+    {
+      "word": "airplane",
+      "meaning": "비행기",
+      "source_png": "art-src/game/phonics-new-r34/_wip/airplane.png",
+      "source_png_sha256": "2a4108878e398fdfd4c9231784dfbca50267423f44300fb4f9f7984368d4747f",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/airplane.webp",
+      "input_sha256": "1c45f2d4be990a1b7711e1a789e7f5d5a709923001665e6a9a0a2b3ee1ace47b",
+      "verdict": "PASS",
+      "reason": "기체·날개·꼬리와 창이 비행기로 읽힌다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "apartment",
+      "meaning": "아파트",
+      "source_png": "art-src/game/phonics-new-r34/_wip/apartment.png",
+      "source_png_sha256": "579d969e1be74d3291b419cdd1a51851718f2db4e12943fd095a3198089703f8",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/apartment.webp",
+      "input_sha256": "3d46f27e41075197f3d4e5d4192149f34da75d6aaf46229f00f19460fea68dae",
+      "verdict": "PASS",
+      "reason": "여러 층의 창과 발코니, 공용 출입구가 아파트를 나타낸다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "bath",
+      "meaning": "목욕",
+      "source_png": "art-src/game/phonics-new-r34/_wip/bath.png",
+      "source_png_sha256": "fb19eab178f5f82b37d23cc8c9f56b55ef5fbea46f1817425fd6ce78f0d0d465",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/bath.webp",
+      "input_sha256": "6eb2714a083cbcb99f8af12ce32cd3f52758e657541a8c2206c976953a9e4595",
+      "verdict": "PASS",
+      "reason": "거품이 있는 욕조와 비누·수건이 목욕을 나타낸다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "beef",
+      "meaning": "소고기",
+      "source_png": "art-src/game/phonics-new-r34/_wip/beef.png",
+      "source_png_sha256": "264f16f31ec99e2e7128087304d9b185256dd4e367679939599313816dfbcc14",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/beef.webp",
+      "input_sha256": "1dda1dfb64241c3602caba97d9197c36d74bd8cde50fb96387d337aa1acdd655",
+      "verdict": "PASS",
+      "reason": "접시의 고기와 작은 소 그림이 소고기를 가리킨다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "cash",
+      "meaning": "현금",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cash.png",
+      "source_png_sha256": "87c554dcf9032da9593075452a61df05e9d05214c301294d7625e0559c08697c",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cash.webp",
+      "input_sha256": "1f694b407faa280cf366aab431b419645acfd875b7ddcc994bd55c7950c72917",
+      "verdict": "PASS",
+      "reason": "글자 없는 지폐와 동전이 현금을 나타낸다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "catch",
+      "meaning": "잡다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/catch.png",
+      "source_png_sha256": "10d42af86262a45c73aa31ae8110e6eb3af9647be93154d4d200b6089eafc86a",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/catch.webp",
+      "input_sha256": "4907b6b3577c8825b02b180db8e8e8aa666403584ea8f6e647c628d0158250a0",
+      "verdict": "PASS",
+      "reason": "곰이 날아오는 공을 두 앞발로 받는다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "chair",
+      "meaning": "의자",
+      "source_png": "art-src/game/phonics-new-r34/_wip/chair.png",
+      "source_png_sha256": "87ec5a1649f51d9f9c20a7b29cc6585b751d32ce086b9051dacc80025e41f367",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/chair.webp",
+      "input_sha256": "ba9c3d215ca017b0114503718a54f0a05e9c8b4cb5524fa2d9fbe83741761db3",
+      "verdict": "PASS",
+      "reason": "등받이와 좌석·다리가 있는 의자다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "child",
+      "meaning": "아이",
+      "source_png": "art-src/game/phonics-new-r34/_wip/child.png",
+      "source_png_sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/child.webp",
+      "input_sha256": "313c49eb537df2c0c9081c966e06950dc92b8ab5aa7806196290e3aa50d9ba1a",
+      "verdict": "PASS",
+      "reason": "작은 곰과 어른 곰의 크기·가방 차이로 아이를 구별하며 사람 얼굴은 없다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "cloud",
+      "meaning": "구름",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cloud.png",
+      "source_png_sha256": "2827d73742a27d4cd01dcaeb38d4676ceb76b7ec875b2bb94d292dbfeab52e13",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cloud.webp",
+      "input_sha256": "bcd8843614c7c97555053459631c8ffe223d45b6e56d431ec1a8ed25fc904b33",
+      "verdict": "PASS",
+      "reason": "흰 구름 형태가 명료하다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "cook",
+      "meaning": "요리하다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cook.png",
+      "source_png_sha256": "913b3746b5cad2b7f1b4126d4aa1df207776e050fa2b66ebb689642096b249c6",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cook.webp",
+      "input_sha256": "7fc4cdfbabb6e4d537deae814283df25fb1cb3a4cc397d7a0d429d2e561e1e45",
+      "verdict": "PASS",
+      "reason": "동물이 냄비를 저어 음식을 요리한다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "cream",
+      "meaning": "크림",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cream.png",
+      "source_png_sha256": "b0b6b99da10a486544d37e812f028fb389dc38ccac1ddd67982ed55b0b04b7af",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cream.webp",
+      "input_sha256": "e04769f22c35debe58762d11f40286204cbc9d729a5cafcd992d3db4606957fa",
+      "verdict": "PASS",
+      "reason": "그릇과 숟가락에 담긴 밝고 부드러운 크림이 읽힌다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "football",
+      "meaning": "축구공",
+      "source_png": "art-src/game/phonics-new-r34/_wip/football.png",
+      "source_png_sha256": "debfa5858ead8b0c1c5ba29c2d05472c48efba676949eac35c5b447bbb0f6534",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/football.webp",
+      "input_sha256": "541873806ccc6c0e59047dcfcfa6e2bc83440037a553da927d7ada3a0509a4d9",
+      "verdict": "PASS",
+      "reason": "검정·흰색 축구공의 형태가 분명하다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "library",
+      "meaning": "도서관",
+      "source_png": "art-src/game/phonics-new-r34/_wip/library.png",
+      "source_png_sha256": "5f144a1217c22cb8fa15d434f11b7f0acada92fe4440720907f3a0711593e8a8",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/library.webp",
+      "input_sha256": "8b8cfa9e1e7c9ab85dea06e68c0b324a55931cdae02fe7013045eaa67bc07a33",
+      "verdict": "PASS",
+      "reason": "책장과 독서용 탁자가 도서관으로 읽힌다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "marathon",
+      "meaning": "마라톤",
+      "source_png": "art-src/game/phonics-new-r34/_wip/marathon.png",
+      "source_png_sha256": "ee31e657a738b41553e9563c8b76aa41fc527ba10009f6931d7111dc4d4af85b",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/marathon.webp",
+      "input_sha256": "73d95fedee7fd9ffacbe7037422b7a5e2f4916bd7e21ab0979a7400124d7629f",
+      "verdict": "PASS",
+      "reason": "여러 동물이 긴 구불길을 달리고 급수대와 결승 표식이 있어 마라톤 장면으로 읽힌다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "money",
+      "meaning": "돈",
+      "source_png": "art-src/game/phonics-new-r34/_wip/money.png",
+      "source_png_sha256": "871367f6143752d03306c072dc526be875d3ad7181f86ba21c14319f1d704765",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/money.webp",
+      "input_sha256": "78abc9eb82b06e6c728743fe2ac73a071b060d1ee6c755dc255e97310b126c0f",
+      "verdict": "PASS",
+      "reason": "지갑과 여러 동전이 돈을 나타낸다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "pants",
+      "meaning": "바지",
+      "source_png": "art-src/game/phonics-new-r34/_wip/pants.png",
+      "source_png_sha256": "de26e6fc2725560667fe99df87f066235cf0b747927ac682050795d8ddb2d4f5",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/pants.webp",
+      "input_sha256": "60badd4e0f87bb698a8fed94deff63d697628e5b14ca8e466bbdddc6dae45c4f",
+      "verdict": "PASS",
+      "reason": "두 다리가 있는 바지가 명료하다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "point",
+      "meaning": "가리키다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/point.png",
+      "source_png_sha256": "da3b4620fadda5dc685e82623f465925ce141706949fa8235325883a0b947fbc",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/point.webp",
+      "input_sha256": "f12e4426118c254c8aa722e894a59fedaac158b20f29418c55fabd82adc13ad9",
+      "verdict": "PASS",
+      "reason": "동물이 사과를 손가락으로 가리킨다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "sandwich",
+      "meaning": "샌드위치",
+      "source_png": "art-src/game/phonics-new-r34/_wip/sandwich.png",
+      "source_png_sha256": "dd0ded53f2f44f02bac1717b3ce2ef2e4f1aff57d99ba608b4fe60eda9007cab",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/sandwich.webp",
+      "input_sha256": "ca517284a4aee224aeb11b2dd7a7867ec8187b5467601a70759e39cb42aaa0ab",
+      "verdict": "PASS",
+      "reason": "빵 사이 채소가 든 샌드위치다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "skirt",
+      "meaning": "치마",
+      "source_png": "art-src/game/phonics-new-r34/_wip/skirt.png",
+      "source_png_sha256": "61a7dc0948c32bbb3715d61b88de11c2f55c246cee66c7706ba544300b73177f",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/skirt.webp",
+      "input_sha256": "88ba81a8c13bf14362a4f26ada7fb6b5d37e6da8b418f72e70bb859216c04a52",
+      "verdict": "PASS",
+      "reason": "허리띠와 넓은 밑단이 있는 치마다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "textbook",
+      "meaning": "교과서",
+      "source_png": "art-src/game/phonics-new-r34/_wip/textbook.png",
+      "source_png_sha256": "15e04bbb158b88fe7d12a0c4f7aa83bab37cad1ff044ef6ca1c88c32b28aa0d0",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/textbook.webp",
+      "input_sha256": "c4df03be325e243e9f881bb47890c08f4088287330a7d45e85b78826500dde84",
+      "verdict": "PASS",
+      "reason": "열린 교육용 책의 무문자 도형·지구본과 연필이 교과서를 나타낸다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "tooth",
+      "meaning": "이",
+      "source_png": "art-src/game/phonics-new-r34/_wip/tooth.png",
+      "source_png_sha256": "2a2d178e45152af08037a3e2536d7fea98ad01b77cc14da2ec99b798240691bc",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/tooth.webp",
+      "input_sha256": "c1508fab965fa445fe885fbf426810dcabebf94bbea8caa3d821c31695abb6bd",
+      "verdict": "PASS",
+      "reason": "치아 한 개의 모양이 명료하다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "walk",
+      "meaning": "걷다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/walk.png",
+      "source_png_sha256": "6ac8f4cc90ef7feb860bfbe4a466c62f749c86a58f2f1d4ee557b3efd42d79da",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/walk.webp",
+      "input_sha256": "25e98ae329e9aec18c414030294ce0da08b91a478e69b4eb4b8d8ab98ada6894",
+      "verdict": "PASS",
+      "reason": "동물이 한 발을 앞으로 내딛는 걷는 자세다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "wash",
+      "meaning": "씻다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/wash.png",
+      "source_png_sha256": "063e456838275ea818e41ff27523743b77415583acb5b2765e0ed0fff862f5ed",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/wash.webp",
+      "input_sha256": "9a795ced5677879cbc445f1e72a4802a105acc4a6b4bf2cc0d35f25d02c8770d",
+      "verdict": "PASS",
+      "reason": "수도 아래 비누 거품으로 발을 씻는 모습이다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    },
+    {
+      "word": "watermelon",
+      "meaning": "수박",
+      "source_png": "art-src/game/phonics-new-r34/_wip/watermelon.png",
+      "source_png_sha256": "df1dae45104d00f9df8fb4c3cb64d20ff91aa36e485fbf18c5794c9bcc712a1a",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/watermelon.webp",
+      "input_sha256": "59c52cf9cf34c75472f8fb43a17d818da4d7d1f524d828308ed67026c6176b03",
+      "verdict": "PASS",
+      "reason": "줄무늬 수박과 붉은 단면이 명료하다.",
+      "checks": {
+        "meaning": "PASS",
+        "flat_style": "PASS",
+        "complete_shape": "PASS",
+        "no_human_face_text_logo": "PASS",
+        "encoding_legibility": "PASS"
+      }
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-new/r34/candidates-01.png",
+      "sha256": "7d357718b9e516616f5832828cc570c9270483f92fa98820a3b1e74a0e24b8f6"
+    },
+    {
+      "path": "output/phonics-new/r34/candidates-02.png",
+      "sha256": "41416f15a903cbc13bcf32f23c693527d41e71f05c33870551e6ba3b8ddbb2c4"
+    },
+    {
+      "path": "output/phonics-new/r34/candidates-03.png",
+      "sha256": "891b09b4928d88374588cdb8117639a6ac4bc4ae35303379572d6f49e887ab50"
+    }
+  ]
+}

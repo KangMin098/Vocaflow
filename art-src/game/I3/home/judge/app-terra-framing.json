@@ -1,0 +1,58 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "R1 원화의 별도 배경 프레이밍을 실제 앱 캡처로 확인한 표시 검토. R2 원화 FAIL을 변경하거나 R2 보정 좌표 기준을 완화한 것이 아니다. 터치 동작은 별도 테스트다.",
+  "asset": "art-src/game/I3/home/_wip/home3-mid.r1.webp",
+  "asset_sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+  "css": "apps/web/src/components/kids/papercut/home-island-layers.css",
+  "css_working_sha256": "2a8186cfb1e49471651bd3083de231c8bb9f70f7ed4271aa6032791eb14338b6",
+  "css_lf_normalized_sha256": "2a8186cfb1e49471651bd3083de231c8bb9f70f7ed4271aa6032791eb14338b6",
+  "captures": [
+    {
+      "path": "output/play-home-island/r30/1180x820-normal-phonics.png",
+      "sha256": "b0d103cdb7fa1134885313269e47f9f1d87fb33bbbf88fcad47430c82b6f5773"
+    },
+    {
+      "path": "output/play-home-island/r30/1194x834-normal-phonics.png",
+      "sha256": "3bcccf231e00c0fbb314e8ceae07d67b27b5d31786bc30eeae877531b5c28820"
+    },
+    {
+      "path": "output/play-home-island/r30/1024x768-reduced-phonics.png",
+      "sha256": "d705069e33a68b08452f606e07c5849abcb433dc64aaacad163ed6585b3c4e64"
+    }
+  ],
+  "checks": {
+    "waterfall": {
+      "verdict": "PASS",
+      "findings": "세 화면 모두 폭포의 푸른 낙수와 흰 물거품이 놀이터 위에 뚜렷하게 드러난다. 작은 화면에서는 오른쪽 집과 가깝지만 폭포와 물거품은 구별된다."
+    },
+    "terrain": {
+      "verdict": "PASS",
+      "findings": "확대된 언덕과 길은 화면에서 이어져 읽히며 의도된 가장자리 잘림 외 눈에 띄는 부자연스러운 틈이 없다."
+    },
+    "learning_objects": {
+      "verdict": "PASS",
+      "findings": "세 화면에서 핍, 나팔새, 소라, 확성기와 학습 물건이 대체로 읽히며 화면 바깥으로 잘리지 않는다."
+    },
+    "navigation_labels": {
+      "verdict": "PASS",
+      "findings": "Books, Play, Me, Map 표지가 세 크기에서 가려지거나 잘리지 않고 읽힌다."
+    },
+    "touch": {
+      "verdict": "NOT_TESTED",
+      "findings": "정적 캡처에서 실제 터치 동작을 판정할 수 없으며 별도 테스트 범위다."
+    }
+  },
+  "score": {
+    "scale": "표시 검토 4항목, 각 0–2점",
+    "waterfall": 2,
+    "terrain": 2,
+    "learning_objects": 2,
+    "navigation_labels": 2,
+    "total": 8,
+    "max": 8
+  },
+  "verdict": "PASS"
+}

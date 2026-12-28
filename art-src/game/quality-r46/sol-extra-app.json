@@ -1,0 +1,315 @@
+{
+  "input_sha256": "e552fc4f29fda05c051a1e1e0ebcbfad0c24f869f3bf38afa2ef5467767baa20",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "drink",
+      "webp_sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c",
+      "verdict": "PASS",
+      "reason": "왼쪽에서 수달이 물컵을 입에 기울인다. 옆의 저녁 풍경과 노래 단서가 구별된다."
+    },
+    {
+      "word": "play",
+      "webp_sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b",
+      "verdict": "PASS",
+      "reason": "네 보기 중 세 번째에서 둘이 공을 주고받는다. 듣기와 손 배지가 공을 가리지 않는다."
+    },
+    {
+      "word": "take",
+      "webp_sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe",
+      "verdict": "PASS",
+      "reason": "사과 바구니를 뒤에 두고 사과를 들고 가는 방향이 화살표와 일치한다."
+    },
+    {
+      "word": "bake",
+      "webp_sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a",
+      "verdict": "PASS",
+      "reason": "첫 보기에 오븐과 쿠키 판이 함께 보인다. 장갑 낀 동물의 손과 오븐의 경계가 선명하다."
+    },
+    {
+      "word": "song",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "오른쪽에 노래하는 수달과 입에서 이어지는 음표가 보인다. 저녁·마시기와 구별된다."
+    },
+    {
+      "word": "sport",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "오른쪽 아래의 축구공과 발이 맞닿는 동작이 보인다. 같은 네 칸의 판자·모서리·숲과 구별된다."
+    },
+    {
+      "word": "lazy",
+      "webp_sha256": "fc78228fea929d0eca5a8937249712c21ec24fcedd66a7222ed40ec8df7c2310",
+      "verdict": "PASS",
+      "reason": "해먹에 누운 수달과 일하는 동물이 오른쪽 보기 안에서 함께 읽힌다."
+    },
+    {
+      "word": "game",
+      "webp_sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d",
+      "verdict": "PASS",
+      "reason": "가운데에서 두 동물이 말판을 마주하고 있다. 양옆의 위치 도식과 구별된다."
+    },
+    {
+      "word": "holiday",
+      "webp_sha256": "10955f85b0c2dd8b6f8177b09decd46311cb3c90e872fa488550759aa2261458",
+      "verdict": "PASS",
+      "reason": "오른쪽 보기의 달력에서 등교일 뒤 해가 표시된 날과 바구니를 든 외출 장면이 읽힌다."
+    },
+    {
+      "word": "thing",
+      "webp_sha256": "4497f2bc668836753f7c555426a57a871d8c4a7d70c990ef447dd7f457653e1b",
+      "verdict": "PASS",
+      "reason": "공·자동차·빗·신발·컵을 모은 구도가 사람 역할과 생각 동작 옆에 보인다."
+    },
+    {
+      "word": "meet",
+      "webp_sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8",
+      "verdict": "PASS",
+      "reason": "street 문항 왼쪽에서 두 동물이 마주 달려와 손을 들며 만난다."
+    },
+    {
+      "word": "sleep",
+      "webp_sha256": "68dbe9d1e3bc7a9f703323668a9c8eec073b488b421b2a6928dc096ec78587ca",
+      "verdict": "PASS",
+      "reason": "오른쪽 침대의 감은 눈과 이불·달이 읽힌다."
+    },
+    {
+      "word": "dance",
+      "webp_sha256": "9536a0f04683879fbefb571ee5940a33a45866ebf6b8ef80da6ab700149e10b0",
+      "verdict": "PASS",
+      "reason": "회전선과 발을 든 자세, 음표가 왼쪽에서 보인다."
+    },
+    {
+      "word": "friend",
+      "webp_sha256": "778e310e42f3b8bfdc338819f24fa6b0aaa4606c4cc7d7b417020272c6629037",
+      "verdict": "PASS",
+      "reason": "둘째 카드에서 두 동물이 어깨를 붙인 모습과 같은 팔찌가 보인다."
+    },
+    {
+      "word": "score",
+      "webp_sha256": "1e82f0c8117d5b52e615acaa2ca7f60791adb8b849ab581804951edf1491d33f",
+      "verdict": "PASS",
+      "reason": "가운데의 두 색 점수판에 별 개수가 다르고 뒤편 골대도 보인다."
+    },
+    {
+      "word": "face",
+      "webp_sha256": "c4b9deaad8fb2ab033ce68e71fd19bc5b0884d5ed294fbc2820222b30f9b8970",
+      "verdict": "PASS",
+      "reason": "왼쪽에서 앞발이 두 뺨을 가리키며 얼굴이 크게 드러난다."
+    },
+    {
+      "word": "make",
+      "webp_sha256": "019ec09d269ed4d97af29b3449d98f03faf47f8b8ecad4ad13f34e61cda74763",
+      "verdict": "PASS",
+      "reason": "왼쪽 돛·선체를 조립하는 동작이 가리지 않는다. 같은 판의 오른쪽 사과를 가져가는 장면과 구별된다."
+    },
+    {
+      "word": "nice",
+      "webp_sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0",
+      "verdict": "PASS",
+      "reason": "왼쪽 보기에 햇빛과 꽃, 쉬기 좋은 벤치를 향해 웃는 수달이 함께 보인다."
+    },
+    {
+      "word": "dad",
+      "webp_sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1",
+      "verdict": "PASS",
+      "reason": "오른쪽의 아이가 기대는 큰 동물의 머리를 화살표가 지목한다. 작은 표시에서도 아이와 어른이 구별된다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "layout_verdict": "PASS",
+  "issues": [
+    {
+      "area": "other_choice",
+      "key": "meet",
+      "positions": [
+        3
+      ],
+      "reason": "street 오른쪽 보기에 손 배지만 보인다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/extra/1024-meet-1.jpg",
+          "sha256": "cb4531d786831427a64650e18cb44b56877e5cb4ef82c27d1d77a16307e6bfef"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-meet-1.jpg",
+          "sha256": "514a34dfa0ccab05ac8f37fcf73fea0187607c4b06bb11812dabc43c11101b63"
+        }
+      ]
+    },
+    {
+      "area": "other_choice",
+      "key": "friend",
+      "positions": [
+        1,
+        4
+      ],
+      "reason": "첫째와 넷째 보기의 바탕이 모두 비어 있어 서로 구별할 수 없다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/extra/1024-friend-1.jpg",
+          "sha256": "c5fa8dec99bd7ddcb8a491540ddcf503d6bf34234cec19c4a9adaa8f41a6bc05"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-friend-1.jpg",
+          "sha256": "21534e82765b587fbed60538d0ae7ac49ed3e972e7dcd787ab191d351d42468a"
+        }
+      ]
+    },
+    {
+      "area": "other_choice",
+      "key": "score",
+      "positions": [
+        3
+      ],
+      "reason": "hate의 오른쪽 보기가 비어 있어 지시어에 맞는 그림을 찾을 수 없다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/extra/1024-score-1.jpg",
+          "sha256": "bdd1e65ad55ba41516b6d66238cfc577a1cabbaa007b7d818451cf76902b143a"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-score-1.jpg",
+          "sha256": "24ae6098812ef4b325233b9d1cb6302606fe7bdbe072599dfaafea1d97ff5a64"
+        }
+      ]
+    },
+    {
+      "area": "other_choice",
+      "key": "make",
+      "positions": [
+        2
+      ],
+      "reason": "중앙 돌판은 그림이 비어 있고 왼쪽 판은 안내 캐릭터의 얼굴 일부를 덮는다. 만들기 동작과 재료는 보인다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/extra/1024-make-1.jpg",
+          "sha256": "2730e9fcc262ccbd244a711176c88fb97d2e7a40c269152e8d5c6e2507c1c0eb"
+        },
+        {
+          "path": "output/course-r43/r2/extra/1180-make-1.jpg",
+          "sha256": "eefe97da8519180ddefc36baa6704c8d80c42376c663de1d3569e1682b37fab4"
+        }
+      ]
+    }
+  ],
+  "scope": "초기 화면 19종의 두 가로 폭 38장과 4개 모음. 각 활동에 등장한 지정 그림 경로와 의미를 평가했다. song은 sing, sport는 kick과 같은 WebP이다. 그림을 불러온 사실과 그 그림이 문항 정답인지는 구별했다.",
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/extra/grid-0.jpg",
+      "sha256": "1669250c314e0a7427282f7b192d9251da9db9cc7952e61d261751f8cf89d705"
+    },
+    {
+      "path": "output/course-r43/r2/extra/grid-12.jpg",
+      "sha256": "6e992b21dfccb89600f72e93cefca7effc68493f267d16bde10deb28c022c5a1"
+    },
+    {
+      "path": "output/course-r43/r2/extra/grid-24.jpg",
+      "sha256": "a2392bc08924366ce40ec3b18a403665f085163453b5fe05c6240356c1a6d390"
+    },
+    {
+      "path": "output/course-r43/r2/extra/grid-36.jpg",
+      "sha256": "79054e0cd3f50d93ea9ad4a211f3a493d30c61940b752146f796542cdc80a2ac"
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/extra/1024-play-1.jpg",
+      "sha256": "b30e54dba88197bfd382f7375dee2253ce8aace8e44ea249f0bef0ec14798fc1"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-sport-1.jpg",
+      "sha256": "feee3eac4a2647ff6d933b5297a47942fd9712fbf5b1058298b3814847d85b35"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-thing-1.jpg",
+      "sha256": "81cf8674a66a2b88dc8cd0a0d47cc3a81e0307d6f7d99021b2901277c43f1b4e"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-holiday-1.jpg",
+      "sha256": "54ff7633b834d9abd3b3929e2b50a8d2da0801bc0a9df521dba14efe4e0983d2"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-game-1.jpg",
+      "sha256": "b8646ac799f70a945b3d78c8607e50fbf233b72cbefb3603c2efc984effb5191"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-sleep-1.jpg",
+      "sha256": "6dcd29068a40825912862ad0e73cdc4f468a848d34a3f2debdcac92583d2e24a"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-meet-1.jpg",
+      "sha256": "cb4531d786831427a64650e18cb44b56877e5cb4ef82c27d1d77a16307e6bfef"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-dance-1.jpg",
+      "sha256": "07ac3a4da3728241afbe9c8c852b5ff0d3149ec8cdc885d3515702c84259237c"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-friend-1.jpg",
+      "sha256": "c5fa8dec99bd7ddcb8a491540ddcf503d6bf34234cec19c4a9adaa8f41a6bc05"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-score-1.jpg",
+      "sha256": "bdd1e65ad55ba41516b6d66238cfc577a1cabbaa007b7d818451cf76902b143a"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-make-1.jpg",
+      "sha256": "2730e9fcc262ccbd244a711176c88fb97d2e7a40c269152e8d5c6e2507c1c0eb"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-nice-1.jpg",
+      "sha256": "8c38d25c4832da9638bbee83ca70fad1733759fe461e6239f1f18fbc6f6151a0"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-dad-1.jpg",
+      "sha256": "d7cfa64952723052c085433c5386d7b5bf8eabce3974c9e20a0d10f75f51fe7f"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1024-face-1.jpg",
+      "sha256": "08a4094ce72f69c26fd7849c99acfe31816c452ce7af0919e5ff30ee7f59af49"
+    },
+    {
+      "path": "output/course-r43/r2/extra/1180-make-1.jpg",
+      "sha256": "eefe97da8519180ddefc36baa6704c8d80c42376c663de1d3569e1682b37fab4"
+    }
+  ],
+  "report_refs": [
+    {
+      "path": "output/course-r43/r2/extra/results.json",
+      "sha256": "4dba3da2e5c349c15e45ced966c531edd16bafafdcc06f7651b075c37a83cc41"
+    }
+  ],
+  "source_hashes_verified": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r46.generated.json",
+      "sha256": "9ddc67e76da3cb5b23d7e6dd9d9cad2a96edd1313f1475ed7a4c9f1c6c8acaf3"
+    },
+    {
+      "path": "art-src/game/quality-r46/targets.json",
+      "sha256": "3339ffe6c9d428ea78038e7c6d44d4496105e659d6eecb6b94fc791db2ab98d1"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "1cac85c0fc1ada96acf081c7db5324a2ae66d9320daba7b86ede0e208e703acd"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "721b4c41be59ccbeb89a93ce149c03f70bf835416f57d7b7630e668d5a39f267"
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "physical_pad_touch": "UNVERIFIED",
+  "live_auth_and_audio": "UNVERIFIED"
+}

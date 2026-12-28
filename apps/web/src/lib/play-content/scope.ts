@@ -52,8 +52,17 @@ export const OPEN_SEA_MIN_BOOKS = 1
 export type OpenSeaState = { open: true; books: number } | { open: false; reason: 'no-books' }
 
 /** 열린 바다에 쓸 책(이끎이 붙고 StoryWeaver 2단계 이상)이 있으면 연다. 섬 1~6 진행·보상 계산과 무관하다. */
-export function openSeaState(openSeaBooks: number): OpenSeaState {
-  return openSeaBooks >= OPEN_SEA_MIN_BOOKS ? { open: true, books: openSeaBooks } : { open: false, reason: 'no-books' }
+/** entrance = 섬 6 을 다 마쳤다 — 책이 모자라도 들머리는 연다(빈 책장으로 · 책은 어드민 계약이 오면 찬다). */
+export function openSeaState(openSeaBooks: number, entrance = false): OpenSeaState {
+  return openSeaBooks >= OPEN_SEA_MIN_BOOKS || entrance ? { open: true, books: openSeaBooks } : { open: false, reason: 'no-books' }
+}
+
+/** 섬 6(꾸러미의 마지막 섬)의 유닛을 모두 마쳤는가 — 섬이 여섯이 아니면 닫는다(섬 6 이 아직 꾸러미에 없다). */
+export function openSeaEntrance(islands: readonly { levels: readonly { unitIds: readonly string[] }[] }[], completedUnitIds: readonly string[]): boolean {
+  if (islands.length < 6) return false
+  const done = new Set(completedUnitIds)
+  const last = islands[5].levels.flatMap(level => level.unitIds)
+  return last.length > 0 && last.every(id => done.has(id))
 }
 
 /** 코스 없는 하루(§4.1): 오늘의 책이 첫 순서, 다음이 다시 만나기. 주 1회 탐험 유닛은 탐험 판이 오면 붙는다. */

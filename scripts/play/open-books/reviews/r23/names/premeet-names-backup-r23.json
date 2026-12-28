@@ -1,0 +1,4458 @@
+{
+ "at": "2026-12-25T07:37:19.932Z",
+ "rows": [
+  {
+   "id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+   "edition_id": null,
+   "revision": 3,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "How do you sleep? 를 따라 말하고 동물처럼 자는 흉내를 내요"
+    },
+    "guide": {
+     "loop": {
+      "kind": "sort_pattern",
+      "check": {
+       "answer": "different",
+       "method": "drag_group"
+      },
+      "reason": "4쪽 한 그림에 눈 감고 자는 오리 넷(같다)과 눈 뜨고 지키는 오리 하나(다르다)가 함께 있다 — 다른 오리를 끌어 모으면 어림(같다/다르다)을 확인한다. 섬 2 모으기.",
+      "options": [
+       "same",
+       "different"
+      ],
+      "signals": [
+       "p4 「We take turns to guard each other.」",
+       "오리 다섯 — 눈 감고 자는 넷 · 눈 뜨고 지키는 하나",
+       "한 그림 안의 두 무리 — 같다/다르다 모으기"
+      ],
+      "question_en": "Are the ducks the same?",
+      "evidence_page": 4,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "names": [
+      "Pula"
+     ],
+     "voice": {
+      "link": "guide/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-link",
+      "open": "guide/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-open",
+      "point": "guide/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-point"
+     },
+     "island": 2,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "오리 다섯 마리 가운데 자는 오리와 깨어 지키는 오리를 나눠 모아 보며 같은 것과 다른 것을 알아봐요",
+     "moments": {
+      "link": {
+       "en": "Where is the different one?",
+       "pipKo": "누가 지키는지 그림으로 보여 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 멋진 그림이야!",
+        "누가 지키고 있어?",
+        "그림 작가네!"
+       ],
+       "parentKo": "한 사람은 깨어 지키고 나머지는 자는 모습을 그림으로 그려 보자. 누가 다른 사람일까?",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "잘 그리지 않아도 돼요. 동그라미로 사람을 그려도 충분해요."
+      },
+      "open": {
+       "en": "Are the ducks the same?",
+       "pipKo": "오리들이 다 자는 것 같아. 너는 어떻게 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 확인해 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "오리들이 모두 똑같이 자고 있을까, 다른 오리가 있을까? 먼저 골라 봐.",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "어떤 답이든 그대로 받아 주세요. 짚기에서 직접 모아 봐요."
+      },
+      "point": {
+       "en": "Which duck is different?",
+       "pipKo": "눈 뜬 오리를 찾아서 따로 모아 줘!",
+       "replies": [
+        "다른 오리를 찾았네!",
+        "나눠서 모았구나.",
+        "꼼꼼하게 봤어."
+       ],
+       "parentKo": "4쪽 오리를 눈 감은 오리와 눈 뜬 오리로 나눠 끌어 모아 보자. 다른 오리는 무엇을 하고 있을까?",
+       "laterLineKo": "○○는 [어림]을 골랐고, 직접 모아 보니 [확인]이었어요.",
+       "parentTipKo": "눈을 보면 알 수 있어요. 아이가 먼저 찾게 기다려 주세요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "English lines are short, grammatical, aligned with the Korean prompts, and meet the stated question/answer checks.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "Page references, supplied counts, and factual claims are consistent with the provided evidence.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "그림 그리기 활동으로 안전. 어림을 그대로 받아 주라는 안내가 따뜻함.",
+       "role": "tone_safety",
+       "actor": "ai:claude-subagent:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "version": 1,
+     "hasFacts": true,
+     "linkKind": "draw",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "classify"
+     ],
+     "page_notes": {
+      "page": 4,
+      "items": [
+       {
+        "x": 14,
+        "y": 22,
+        "group": "same",
+        "label": "sleeping duck 1"
+       },
+       {
+        "x": 36,
+        "y": 25,
+        "group": "same",
+        "label": "sleeping duck 2"
+       },
+       {
+        "x": 51,
+        "y": 40,
+        "group": "same",
+        "label": "sleeping duck 3"
+       },
+       {
+        "x": 57,
+        "y": 68,
+        "group": "same",
+        "label": "sleeping duck 4"
+       },
+       {
+        "x": 84,
+        "y": 62,
+        "group": "different",
+        "label": "awake duck"
+       }
+      ],
+      "confirmed_at": "2026-12-16T10:00:00.000Z",
+      "confirmed_by": "ai:claude-subagent:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T09:30:00.000Z",
+        "kind": "ai_review",
+        "note": "Four sleeping white ducks and one awake white duck; an empty speech bubble and green grass/reeds.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli / gpt-6-luna"
+       },
+       {
+        "at": "2026-12-16T10:00:00.000Z",
+        "kind": "ai_review",
+        "note": "The five points correspond to the four sleeping ducks and one awake duck. Grouping them as four the same and one different supports the expected answer “different”; no important duck is missing.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna",
+        "notes_sha": "1e09efdf69eb4559e29da474fc8cbe4b89078c11f37d5cdee6baf954a9838139"
+       }
+      ],
+      "confirmed_sha": "1e09efdf69eb4559e29da474fc8cbe4b89078c11f37d5cdee6baf954a9838139",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5"
+     },
+     "contentRevision": 1
+    },
+    "level": 2,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "bird",
+     "sleep",
+     "water",
+     "land",
+     "side"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "bird",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "baby",
+      "bullfrog",
+      "do",
+      "down",
+      "dreams",
+      "each",
+      "face",
+      "giraffe",
+      "goodnight",
+      "guard",
+      "hands",
+      "heap",
+      "holding",
+      "in",
+      "land",
+      "meerkat",
+      "my",
+      "octopus",
+      "on",
+      "other",
+      "otter",
+      "owl",
+      "pula",
+      "take",
+      "tight",
+      "to",
+      "turns",
+      "under",
+      "walrus",
+      "water",
+      "we"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "fly",
+       "layer": "story",
+       "book_count": 7
+      },
+      {
+       "page": 1,
+       "word": "sleep",
+       "layer": "story",
+       "book_count": 8
+      },
+      {
+       "page": 2,
+       "word": "bat",
+       "layer": "story",
+       "book_count": 2
+      },
+      {
+       "page": 2,
+       "word": "upside",
+       "layer": "story",
+       "book_count": 3
+      },
+      {
+       "page": 3,
+       "word": "rest",
+       "layer": "story",
+       "book_count": 5
+      },
+      {
+       "page": 3,
+       "word": "side",
+       "layer": "story",
+       "book_count": 4
+      },
+      {
+       "page": 4,
+       "word": "change",
+       "layer": "story",
+       "book_count": 2
+      },
+      {
+       "page": 4,
+       "word": "colour",
+       "layer": "story",
+       "book_count": 4
+      }
+     ],
+     "bridge": {
+      "pct": 8.8,
+      "over": 0,
+      "basis": "bridge-proposal-20261216",
+      "stage": 2,
+      "words": [
+       "dreams",
+       "goodnight",
+       "guard",
+       "hands",
+       "heap",
+       "holding",
+       "land",
+       "take",
+       "tight",
+       "turns"
+      ],
+      "needed": false,
+      "tokens": 114,
+      "limit_pct": 15
+     }
+    },
+    "release": "dev",
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-01-8cc11ce38167.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "8cc11ce38167324ff6e5e0a23899bff57ced3b66b358b86b9e7bd4279d7dc1d0",
+      "seconds": 5.31,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       },
+       {
+        "start": 2.907,
+        "sentence": "p01s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-02-7bcfe1a8ea21.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "7bcfe1a8ea21ce34587da9de86aed3ae48ac7a0493a53db501cf91ee91203191",
+      "seconds": 5.59,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       },
+       {
+        "start": 3.074,
+        "sentence": "p02s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-03-066738871a22.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "066738871a228f87b7c6cc5026f365965d1c9d18b8238eefef4aa5c6b025b502",
+      "seconds": 5.72,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       },
+       {
+        "start": 3.269,
+        "sentence": "p03s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-04-6e40c4e286e7.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "6e40c4e286e734b02277b46c13996f9aab844417698dc85e99d8884cc59401d0",
+      "seconds": 6.48,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       },
+       {
+        "start": 3.161,
+        "sentence": "p04s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-05-61b7b64c93f8.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "61b7b64c93f8128512197f265e4afce40aaf6086e78991c4ac69f20f9ab0b6ff",
+      "seconds": 6.04,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       },
+       {
+        "start": 2.646,
+        "sentence": "p05s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-06-e1a5ec5d0b0c.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "e1a5ec5d0b0c0c0ff565159163d52cfbe285e41c5598d509ba09412ed76b2dcb",
+      "seconds": 5.04,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       },
+       {
+        "start": 2.903,
+        "sentence": "p06s2"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/page-06-5617d21154af.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+      "sha256": "5617d21154af3618e996527e5e6a37e3a50b50c89f7f73169160c0665f4f2fc0",
+      "seconds": 5.12,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       },
+       {
+        "start": 2.551,
+        "sentence": "p06s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 7,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-07-3eb78bbb90e1.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "3eb78bbb90e1b53e80ba3fb7077b7be78016915fd04a7977425ee10623e63a0f",
+      "seconds": 4.99,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p07s1"
+       },
+       {
+        "start": 2.68,
+        "sentence": "p07s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-08-26fbd39db69e.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "26fbd39db69ecc4c7b3ce3f324fd141c3a7232e7966176987ab038931a537de5",
+      "seconds": 6.17,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       },
+       {
+        "start": 2.683,
+        "sentence": "p08s2"
+       }
+      ]
+     },
+     {
+      "set": "story",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/page-08-118a5e120e5b.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+      "sha256": "118a5e120e5b49fa6bf238b6fb714d4f09437b055b8cf27d995a96f447a9ed3a",
+      "seconds": 6.87,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       },
+       {
+        "start": 2.991,
+        "sentence": "p08s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 9,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-09-aa536c776eda.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "aa536c776edae5d0b8ae6c934452541605bfcca60f2c5eb7c1d07a88001b8751",
+      "seconds": 4.25,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p09s1"
+       },
+       {
+        "start": 2.431,
+        "sentence": "p09s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 10,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-10-d574fc26a4d0.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "d574fc26a4d0b8fee36cdaab1e05af25356616a83e9c86bbbba5ac597aa08eeb",
+      "seconds": 5.17,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p10s1"
+       },
+       {
+        "start": 2.855,
+        "sentence": "p10s2"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 11,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/page-11-6e07517b7760.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "6e07517b7760a1be7b89a94297ed4b3d22fb4add4fa973b2cc566ad72cec5c01",
+      "seconds": 4.71,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p11s1"
+       },
+       {
+        "start": 2.59,
+        "sentence": "p11s2"
+       },
+       {
+        "start": 3.682,
+        "sentence": "p11s3"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       1,
+       2,
+       9
+      ],
+      "prompt_ko": "거꾸로 매달려 자는 동물은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       8,
+       6
+      ],
+      "prompt_ko": "손을 잡고 자는 동물은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "I sleep on the land.",
+     "question_ko": "바다코끼리는 어디에서 자?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "How do you sleep, bird? I fly in my sleep.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "bird",
+       "i",
+       "fly",
+       "in",
+       "my"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "How do you sleep, bat? I sleep upside down.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "bat",
+       "i",
+       "upside",
+       "down"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "How do you sleep, bullfrog? I rest on my side.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "bullfrog",
+       "i",
+       "rest",
+       "on",
+       "my",
+       "side"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "How do you sleep, octopus? I change colour in my dreams.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "octopus",
+       "i",
+       "change",
+       "colour",
+       "in",
+       "my",
+       "dreams"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "How do you sleep, duck? We take turns to guard each other.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "duck",
+       "we",
+       "take",
+       "turns",
+       "to",
+       "guard",
+       "each",
+       "other"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "How do you sleep, baby owl? I sleep on my face.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "baby",
+       "owl",
+       "i",
+       "on",
+       "my",
+       "face"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "How do you sleep, otter? We sleep holding hands.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "otter",
+       "we",
+       "holding",
+       "hands"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "How do you sleep, walrus? I sleep on the land and under the water.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "walrus",
+       "i",
+       "on",
+       "the",
+       "land",
+       "and",
+       "under",
+       "water"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "How do you sleep, giraffe? We sleep on each other.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "giraffe",
+       "we",
+       "on",
+       "each",
+       "other"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "How do you sleep, meerkat? We sleep in a heap.",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "meerkat",
+       "we",
+       "in",
+       "a",
+       "heap"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "How do you sleep, Pula? Goodnight! Sleep tight",
+      "words": [
+       "how",
+       "do",
+       "you",
+       "sleep",
+       "pula",
+       "goodnight",
+       "tight"
+      ]
+     }
+    ],
+    "word_count": 114,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "How Do You Sleep?",
+      "flavor": "bedtime",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "5139e2e2-c6b4-4c13-9faf-c56d893f7acb",
+      "narrator": "warm",
+      "refrains": [],
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "wh",
+        "page": 1,
+        "text": "How do you sleep, bird?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, bird?"
+       },
+       {
+        "id": "p01s2",
+        "kind": "statement",
+        "page": 1,
+        "text": "I fly in my sleep.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "I fly in my sleep."
+       },
+       {
+        "id": "p02s1",
+        "kind": "wh",
+        "page": 2,
+        "text": "How do you sleep, bat?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, bat?"
+       },
+       {
+        "id": "p02s2",
+        "kind": "statement",
+        "page": 2,
+        "text": "I sleep upside down.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "I sleep upside down."
+       },
+       {
+        "id": "p03s1",
+        "kind": "wh",
+        "page": 3,
+        "text": "How do you sleep, bullfrog?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, bullfrog?"
+       },
+       {
+        "id": "p03s2",
+        "kind": "statement",
+        "page": 3,
+        "text": "I rest on my side.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "I rest on my side."
+       },
+       {
+        "id": "p04s1",
+        "kind": "wh",
+        "page": 4,
+        "text": "How do you sleep, octopus?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, octopus?"
+       },
+       {
+        "id": "p04s2",
+        "kind": "statement",
+        "page": 4,
+        "text": "I change colour in my dreams.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "I change colour in my dreams."
+       },
+       {
+        "id": "p05s1",
+        "kind": "wh",
+        "page": 5,
+        "text": "How do you sleep, duck?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, duck?"
+       },
+       {
+        "id": "p05s2",
+        "kind": "statement",
+        "page": 5,
+        "text": "We take turns to guard each other.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "We take turns to guard each other."
+       },
+       {
+        "id": "p06s1",
+        "kind": "wh",
+        "page": 6,
+        "text": "How do you sleep, baby owl?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, baby owl?"
+       },
+       {
+        "id": "p06s2",
+        "kind": "statement",
+        "page": 6,
+        "text": "I sleep on my face.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "I sleep on my face."
+       },
+       {
+        "id": "p07s1",
+        "kind": "wh",
+        "page": 7,
+        "text": "How do you sleep, otter?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, otter?"
+       },
+       {
+        "id": "p07s2",
+        "kind": "statement",
+        "page": 7,
+        "text": "We sleep holding hands.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "We sleep holding hands."
+       },
+       {
+        "id": "p08s1",
+        "kind": "wh",
+        "page": 8,
+        "text": "How do you sleep, walrus?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, walrus?"
+       },
+       {
+        "id": "p08s2",
+        "kind": "statement",
+        "page": 8,
+        "text": "I sleep on the land and under the water.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c2",
+        "say_text": "I sleep on the land and under the water."
+       },
+       {
+        "id": "p09s1",
+        "kind": "wh",
+        "page": 9,
+        "text": "How do you sleep, giraffe?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, giraffe?"
+       },
+       {
+        "id": "p09s2",
+        "kind": "statement",
+        "page": 9,
+        "text": "We sleep on each other.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c3",
+        "say_text": "We sleep on each other."
+       },
+       {
+        "id": "p10s1",
+        "kind": "wh",
+        "page": 10,
+        "text": "How do you sleep, meerkat?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, meerkat?"
+       },
+       {
+        "id": "p10s2",
+        "kind": "statement",
+        "page": 10,
+        "text": "We sleep in a heap.",
+        "style": "Answering happily in its own voice.",
+        "speaker": "c1",
+        "say_text": "We sleep in a heap."
+       },
+       {
+        "id": "p11s1",
+        "kind": "wh",
+        "page": 11,
+        "text": "How do you sleep, Pula?",
+        "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "speaker": "narrator",
+        "say_text": "How do you sleep, Pula?"
+       },
+       {
+        "id": "p11s2",
+        "kind": "exclaim",
+        "page": 11,
+        "text": "Goodnight!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Goodnight!"
+       },
+       {
+        "id": "p11s3",
+        "kind": "statement",
+        "page": 11,
+        "text": "Sleep tight",
+        "speaker": "narrator",
+        "say_text": "Sleep tight"
+       }
+      ],
+      "characters": [
+       {
+        "id": "c1",
+        "name": "인물 1",
+        "voice": "Puck"
+       },
+       {
+        "id": "c2",
+        "name": "인물 2",
+        "voice": "Leda"
+       },
+       {
+        "id": "c3",
+        "name": "인물 3",
+        "voice": "Zephyr"
+       }
+      ],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "How do you sleep, bird?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/a8118d5cc711d9de65b2cb06b3a4a0552925063100220d6ab62783a2a077a154.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a8118d5cc711d9de65b2cb06b3a4a0552925063100220d6ab62783a2a077a154",
+        "made_at": "2026-12-16",
+        "seconds": 2.56
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/24d54b372d0d028813eda5c5590397732d356d850a411261e41e1be380244e45.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "24d54b372d0d028813eda5c5590397732d356d850a411261e41e1be380244e45",
+        "made_at": "2026-12-16",
+        "seconds": 2.18
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s2",
+       "page": 1,
+       "text": "I fly in my sleep.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/b94a037ceed389a33e009b4b02501b8f86a872b1f7b67bbc662fc56152e00c74.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b94a037ceed389a33e009b4b02501b8f86a872b1f7b67bbc662fc56152e00c74",
+        "made_at": "2026-12-16",
+        "seconds": 2.4
+       },
+       "start": 2.907,
+       "speaker": "c1"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "How do you sleep, bat?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/99c9b3a783710d901723dce513f8b77d7a4bdb677575254d17197fea4dc72016.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "99c9b3a783710d901723dce513f8b77d7a4bdb677575254d17197fea4dc72016",
+        "made_at": "2026-12-16",
+        "seconds": 2.72
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s2",
+       "page": 2,
+       "text": "I sleep upside down.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/fa6a9a1e3e51715ba372563a8c450fa6b7b26360d78dd208441abbda632d607d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "fa6a9a1e3e51715ba372563a8c450fa6b7b26360d78dd208441abbda632d607d",
+        "made_at": "2026-12-16",
+        "seconds": 2.52
+       },
+       "start": 3.074,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/36a4d09b049378bbc7e4da3cb7a20f5295c367acd8f83251b5fd6e8c2933405e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Answering happily in its own voice.",
+        "voice": "Leda",
+        "sha256": "36a4d09b049378bbc7e4da3cb7a20f5295c367acd8f83251b5fd6e8c2933405e",
+        "made_at": "2026-12-16",
+        "seconds": 3.08
+       },
+       "speaker": "c2"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "How do you sleep, bullfrog?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/b9bb204e00231a93602aae93e9e4ce121cd28006035e3436ec852567adcfc518.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b9bb204e00231a93602aae93e9e4ce121cd28006035e3436ec852567adcfc518",
+        "made_at": "2026-12-16",
+        "seconds": 2.92
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/411089a8d20e1ba1aec5e97b150e5762f9a2f12777f91c5611ebab1acf850c4d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "411089a8d20e1ba1aec5e97b150e5762f9a2f12777f91c5611ebab1acf850c4d",
+        "made_at": "2026-12-16",
+        "seconds": 2.2
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s2",
+       "page": 3,
+       "text": "I rest on my side.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/fed33cd819f48942260b9db877167f7c8892ea753905562c04c97f0245a8b70d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "fed33cd819f48942260b9db877167f7c8892ea753905562c04c97f0245a8b70d",
+        "made_at": "2026-12-16",
+        "seconds": 2.46
+       },
+       "start": 3.269,
+       "speaker": "c3"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "How do you sleep, octopus?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/288eb4dcfa76bfdae5e3292a6d689329b5c85fce5ca22368f8ff95f7b2498782.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "288eb4dcfa76bfdae5e3292a6d689329b5c85fce5ca22368f8ff95f7b2498782",
+        "made_at": "2026-12-17",
+        "seconds": 2.81
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/463ca9276f82be60846a294baf23645e5dd3fb150ccabea8c06eddbf9edd5a37.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "463ca9276f82be60846a294baf23645e5dd3fb150ccabea8c06eddbf9edd5a37",
+        "made_at": "2026-12-16",
+        "seconds": 2.45
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s2",
+       "page": 4,
+       "text": "I change colour in my dreams.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/dc7fcad6a2c3f201ebc2c8e42656ec7674623e69db10b5ae73a87928a4ae6b72.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "dc7fcad6a2c3f201ebc2c8e42656ec7674623e69db10b5ae73a87928a4ae6b72",
+        "made_at": "2026-12-16",
+        "seconds": 3.31
+       },
+       "start": 3.161,
+       "speaker": "c1"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "How do you sleep, duck?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/1e7489f94fdaf0fc0a45a57f1bda7294d9b160c0135e0670bc84260dbd0cc906.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "1e7489f94fdaf0fc0a45a57f1bda7294d9b160c0135e0670bc84260dbd0cc906",
+        "made_at": "2026-12-16",
+        "seconds": 2.3
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s2",
+       "page": 5,
+       "text": "We take turns to guard each other.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/dc77f4806449f891b22b1e1b3e7f660e2fe06ed2975c5941a9e8623fe5c7ac67.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "dc77f4806449f891b22b1e1b3e7f660e2fe06ed2975c5941a9e8623fe5c7ac67",
+        "made_at": "2026-12-17",
+        "seconds": 3.4
+       },
+       "start": 2.646,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/5c2c2b8486ec659132062bf59a1134cd6068c2f579220eccb85fcc176fb8e791.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Answering happily in its own voice.",
+        "voice": "Leda",
+        "sha256": "5c2c2b8486ec659132062bf59a1134cd6068c2f579220eccb85fcc176fb8e791",
+        "made_at": "2026-12-16",
+        "seconds": 2.54
+       },
+       "speaker": "c2"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "How do you sleep, baby owl?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/dc80e3e492b42510f9b52a0cb2cf8582a54948ef13b8821e12e04f2757ca263d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "dc80e3e492b42510f9b52a0cb2cf8582a54948ef13b8821e12e04f2757ca263d",
+        "made_at": "2026-12-16",
+        "seconds": 2.55
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/6c089643e6d94d94fc1076fa9b558c2d1a184c8fdb373f7ca65d992fece1c8ba.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "6c089643e6d94d94fc1076fa9b558c2d1a184c8fdb373f7ca65d992fece1c8ba",
+        "made_at": "2026-12-16",
+        "seconds": 2.2
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "I sleep on my face.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/817b3468f7c3e0cfb77213cac5d899436e95156b7eb32497489d71bc7ce86f8c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "817b3468f7c3e0cfb77213cac5d899436e95156b7eb32497489d71bc7ce86f8c",
+        "made_at": "2026-12-16",
+        "seconds": 2.14
+       },
+       "start": 2.903,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/44bb3d2464cc0c2ee0892d91353e3163dee34808b479f5679bbbfb88166c5ce8.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Answering happily in its own voice.",
+        "voice": "Zephyr",
+        "sha256": "44bb3d2464cc0c2ee0892d91353e3163dee34808b479f5679bbbfb88166c5ce8",
+        "made_at": "2026-12-16",
+        "seconds": 2.57
+       },
+       "speaker": "c3"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "How do you sleep, otter?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/03ba601600dac29bbd2b62fa3c545055845d6c6c00b57a6d7dc60089cc896047.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "03ba601600dac29bbd2b62fa3c545055845d6c6c00b57a6d7dc60089cc896047",
+        "made_at": "2026-12-16",
+        "seconds": 2.33
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s2",
+       "page": 7,
+       "text": "We sleep holding hands.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/fa3bd268a5456c57fb22000821a531ace9548a884a530fded966213ee2a7bc69.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "fa3bd268a5456c57fb22000821a531ace9548a884a530fded966213ee2a7bc69",
+        "made_at": "2026-12-16",
+        "seconds": 2.31
+       },
+       "start": 2.68,
+       "speaker": "c1"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "How do you sleep, walrus?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/9101db059a33c74e587c6fb02b3a7a2f511bd81375a3f2257eae2eb17cc6f7b4.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "9101db059a33c74e587c6fb02b3a7a2f511bd81375a3f2257eae2eb17cc6f7b4",
+        "made_at": "2026-12-16",
+        "seconds": 2.33
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/7d7bdb140695951284b58389cd7c42169d7d36d1191294ebfd879715b7a3c079.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "7d7bdb140695951284b58389cd7c42169d7d36d1191294ebfd879715b7a3c079",
+        "made_at": "2026-12-16",
+        "seconds": 2.64
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s2",
+       "page": 8,
+       "text": "I sleep on the land and under the water.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/0b9861547d8569f368a805597d5a9fa85a6a316cf7d9aa631d8dc43ea148632a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "0b9861547d8569f368a805597d5a9fa85a6a316cf7d9aa631d8dc43ea148632a",
+        "made_at": "2026-12-16",
+        "seconds": 3.49
+       },
+       "start": 2.683,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/84474fe10ad7abf8e93bc15e2bd6ad238ea160b96f539b01bc387711e2657a98.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Answering happily in its own voice.",
+        "voice": "Leda",
+        "sha256": "84474fe10ad7abf8e93bc15e2bd6ad238ea160b96f539b01bc387711e2657a98",
+        "made_at": "2026-12-16",
+        "seconds": 3.88
+       },
+       "speaker": "c2"
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "How do you sleep, giraffe?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/f1a7c55bd5cd211789b8a50b547aa3e53fb60c212ad3f948d4c0cc9bb793c035.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f1a7c55bd5cd211789b8a50b547aa3e53fb60c212ad3f948d4c0cc9bb793c035",
+        "made_at": "2026-12-16",
+        "seconds": 2.09
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/182515dfd18e4f46ab5dfa97d15df26f644ce17788a053675e4a9472449c8032.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "182515dfd18e4f46ab5dfa97d15df26f644ce17788a053675e4a9472449c8032",
+        "made_at": "2026-12-16",
+        "seconds": 2.6
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s2",
+       "page": 9,
+       "text": "We sleep on each other.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/d635f2e80e127d2e8abc2a1f80774c086fb0c1f128b4be9d88eaa3035f097097.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d635f2e80e127d2e8abc2a1f80774c086fb0c1f128b4be9d88eaa3035f097097",
+        "made_at": "2026-12-16",
+        "seconds": 1.82
+       },
+       "start": 2.431,
+       "speaker": "c3"
+      },
+      {
+       "id": "p10s1",
+       "page": 10,
+       "text": "How do you sleep, meerkat?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/db50b35f46bffaade33326e80623a91502ad7a3db618c052f0cde57eb38e5312.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "db50b35f46bffaade33326e80623a91502ad7a3db618c052f0cde57eb38e5312",
+        "made_at": "2026-12-16",
+        "seconds": 2.51
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/story/dc3b42c3ef4acf83d9084c4b3e3e17f82fa15df0941b948369454f10381e8556.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end.",
+        "voice": "Sulafat",
+        "sha256": "dc3b42c3ef4acf83d9084c4b3e3e17f82fa15df0941b948369454f10381e8556",
+        "made_at": "2026-12-16",
+        "seconds": 2.63
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s2",
+       "page": 10,
+       "text": "We sleep in a heap.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/ccaf4025083f8d0e09c671340183e1c58a56d067ffb01180473460b1b7d3b84f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ccaf4025083f8d0e09c671340183e1c58a56d067ffb01180473460b1b7d3b84f",
+        "made_at": "2026-12-17",
+        "seconds": 2.318
+       },
+       "start": 2.855,
+       "speaker": "c1"
+      },
+      {
+       "id": "p11s1",
+       "page": 11,
+       "text": "How do you sleep, Pula?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/d199e362ef76c81949d70ac19664f69766687944387db894cfafff5ecb1af028.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d199e362ef76c81949d70ac19664f69766687944387db894cfafff5ecb1af028",
+        "made_at": "2026-12-22",
+        "seconds": 2.24
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s2",
+       "page": 11,
+       "text": "Goodnight!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/46f86c898568de20d4a83cf06d545fe33a203d064ad1a6926f7d5bc5692457af.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "46f86c898568de20d4a83cf06d545fe33a203d064ad1a6926f7d5bc5692457af",
+        "made_at": "2026-12-17",
+        "seconds": 0.74
+       },
+       "start": 2.59,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s3",
+       "page": 11,
+       "text": "Sleep tight",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/5139e2e2-c6b4-4c13-9faf-c56d893f7acb/clear/ae83f7153f97743982007d130258d0851f8f71184a3c867f2e7da1cd1556a1c9.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "ae83f7153f97743982007d130258d0851f8f71184a3c867f2e7da1cd1556a1c9",
+        "made_at": "2026-12-17",
+        "seconds": 1.227
+       },
+       "start": 3.682,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "잠자기 전에 오늘 본 동물처럼 자는 흉내를 내 봐요",
+    "motto_questions": [
+     {
+      "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/d193dd60d3b2d7c7546d5605ca813b37bb9f1ba4ff9cd79addb5d4e718feb30c.png",
+      "prompt": "Which animal sleeps upside down?",
+      "choices": [
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/80b6499439a4d5817770e701c6f58b34cf342916cce4ecb22635197209d3b15b.png",
+        "imageAlt": "How do you sleep, bullfrog? I rest on my side."
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/d193dd60d3b2d7c7546d5605ca813b37bb9f1ba4ff9cd79addb5d4e718feb30c.png",
+        "imageAlt": "How do you sleep, bat? I sleep upside down."
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/3615afa4bf8422aea77f1f588ea21482387e80bc65d208f86cd699a7bbe4a771.png",
+        "imageAlt": "How do you sleep, meerkat? We sleep in a heap."
+       }
+      ],
+      "promptAudio": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q1-clean.wav"
+     },
+     {
+      "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/0f1a4b85cef11648958c86d7697bd115e662c3b988fe55bcda4ff9605213b7a2.png",
+      "prompt": "Which animals hold hands when they sleep?",
+      "choices": [
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/5d666ffb1b8bf39a774212d697f4604f5a875dbab1df42291dc80e7b55e0dce9.png",
+        "imageAlt": "How do you sleep, giraffe? We sleep on each other."
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/1f1f81d6e64f0987902969206a0c6968ce32f07d64223f02dd6151ec43f39619.png",
+        "imageAlt": "How do you sleep, duck? We take turns to guard each other."
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/0f1a4b85cef11648958c86d7697bd115e662c3b988fe55bcda4ff9605213b7a2.png",
+        "imageAlt": "How do you sleep, otter? We sleep holding hands."
+       }
+      ],
+      "promptAudio": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q2-clean.wav"
+     },
+     {
+      "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/90aecb8c57bcb24aeaa7bb09d48a19c65d9445fb3a988e097424f17095a55dcd.png",
+      "prompt": "Which animal changes color while asleep?",
+      "choices": [
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/90aecb8c57bcb24aeaa7bb09d48a19c65d9445fb3a988e097424f17095a55dcd.png",
+        "imageAlt": "How do you sleep, octopus? I change colour in my dreams."
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/6ce4985788916736e4021f967f3e40c8ea7bc095dc4ff21904ab4a331d7be9fc.png",
+        "imageAlt": "How do you sleep, walrus? I sleep on the land and under the water."
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/5cceb970-aa14-43ba-adc3-535223cc3bc2/a57c1b760963809477969bac274c56e667a6670a74852d8483026f07287ffd48.png",
+        "imageAlt": "How do you sleep, baby owl? I sleep on my face."
+       }
+      ],
+      "promptAudio": "/kids/media/voice-g1/book-questions/5139e2e2-c6b4-4c13-9faf-c56d893f7acb-q3-clean.wav"
+     }
+    ],
+    "word_count_basis": {
+     "pages": 11,
+     "counts": [
+      114,
+      114
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-21T02:36:52.077Z"
+    }
+   },
+   "elements_sha256": "4ca863ff53a6d5b9f8c3d48d96d9a77d92f210324da96d7047700ec792e519d8",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-17T13:21:25.328898+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "ea20651d-82a1-40e8-b4fc-f7cc586b9a6b",
+   "book_id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "edition_id": null,
+   "revision": 1,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "hidden_picture",
+     "note_ko": "컵 그림에서 컵 세 개를 하나씩 짚으며 세어 보세요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "sun",
+     "bag",
+     "cup",
+     "rain",
+     "door",
+     "yellow"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 6,
+     "judged": []
+    },
+    "opening": {
+     "word": "sun",
+     "illustration": 0
+    },
+    "premeet": {
+     "met": [
+      "at",
+      "bag",
+      "cups",
+      "door",
+      "rain",
+      "sun",
+      "with"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 2,
+       "word": "pip",
+       "clips": [
+        "word/pip",
+        "word/pip@382995f1-ff44-4ffe-b7db-eeb8ca39c182"
+       ],
+       "layer": "story"
+      }
+     ]
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/page-02-7167e31ec956.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "7167e31ec9564ea71a59f90d67a51319c92fe62acd9e6e77494ebf13720f24d7",
+      "seconds": 4.41,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 4,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/page-04-5bde93da8705.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "5bde93da87050a9ff7464604def17b64ac72668a320eeb28816a279df756f01b",
+      "seconds": 2.28,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p04s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 5,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/page-05-3914e8feb454.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "3914e8feb4548f99d2e06de8775c435e3c706553015421eff1439da0a65f92cb",
+      "seconds": 2.12,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p05s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/page-06-ba6e9305d8e0.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "ba6e9305d8e077bbd5ea8ab7b311cd592a5f334f18d458959e81c86285848bd7",
+      "seconds": 6.38,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       0
+      ],
+      "prompt_ko": "비가 내리는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       1,
+       2,
+       4
+      ],
+      "prompt_ko": "컵 세 개가 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       2,
+       4
+      ],
+      "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "It is a yellow bag.",
+     "question_ko": "핍의 주머니는 무슨 색이니?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "I see the sun.",
+      "words": [
+       "i",
+       "see",
+       "the",
+       "sun"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "Here is Pip with a yellow bag.",
+      "words": [
+       "here",
+       "is",
+       "pip",
+       "with",
+       "a",
+       "yellow",
+       "bag"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see three cups.",
+      "words": [
+       "i",
+       "see",
+       "three",
+       "cups"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Pip can see the rain.",
+      "words": [
+       "pip",
+       "can",
+       "see",
+       "the",
+       "rain"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "Pip is at the door.",
+      "words": [
+       "pip",
+       "is",
+       "at",
+       "the",
+       "door"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "One, two, three, four, and one yellow bag!",
+      "words": [
+       "one",
+       "two",
+       "three",
+       "four",
+       "and",
+       "yellow",
+       "bag"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        2,
+        3,
+        4
+       ],
+       "evidence": {
+        "basis": "picture",
+        "quote": "Pip is at the door.",
+        "illustration": 4
+       },
+       "prompt_ko": "핍이 문 앞에 있는 그림은 어느 것인가요?"
+      }
+     ],
+     "point_only": [
+      "pip"
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "d04f8a921497293e5ca030026f9d528278674262dafd71709ce607f171e171db",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "d04f8a921497293e5ca030026f9d528278674262dafd71709ce607f171e171db",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "f20fdffa588751885c2aeb51ad787974ad2acec1bbdf1ecc5b3904caa6402580",
+       "kind": "ai_review",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "f20fdffa588751885c2aeb51ad787974ad2acec1bbdf1ecc5b3904caa6402580",
+       "kind": "ai_review",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 33,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Playful counting picture book for a 7-year-old: bright and steady, enjoying each number, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Pip and the Yellow Bag",
+      "flavor": "counting",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "I see the sun.",
+        "speaker": "narrator",
+        "say_text": "I see the sun."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "Here is Pip with a yellow bag.",
+        "speaker": "narrator",
+        "say_text": "Here is Pip with a yellow bag."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see three cups.",
+        "speaker": "narrator",
+        "say_text": "I see three cups."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "Pip can see the rain.",
+        "speaker": "narrator",
+        "say_text": "Pip can see the rain."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "Pip is at the door.",
+        "speaker": "narrator",
+        "say_text": "Pip is at the door."
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "One, two, three, four, and one yellow bag!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "One, two, three, four, and one yellow bag!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "I see the sun.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3",
+        "made_at": "2026-12-22",
+        "seconds": 2.03
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "Here is Pip with a yellow bag.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/7167e31ec9564ea71a59f90d67a51319c92fe62acd9e6e77494ebf13720f24d7.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "7167e31ec9564ea71a59f90d67a51319c92fe62acd9e6e77494ebf13720f24d7",
+        "made_at": "2026-12-23",
+        "seconds": 4.41
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see three cups.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "6a885934fe0fa7d076f021f524c45093776d6a62538715720d46e72f187612cd",
+        "made_at": "2026-12-22",
+        "seconds": 2.48
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Pip can see the rain.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/67d7d41a437b1fdfc4ea2c8d340267b9cf1a03be91d7143313b20d2725db0f56.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "67d7d41a437b1fdfc4ea2c8d340267b9cf1a03be91d7143313b20d2725db0f56",
+        "made_at": "2026-12-23",
+        "seconds": 2.29
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "Pip is at the door.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/e2446691df87dc8f89404ba059fa72bc8936cc95d6794fcd9ba0805302701bd4.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "e2446691df87dc8f89404ba059fa72bc8936cc95d6794fcd9ba0805302701bd4",
+        "made_at": "2026-12-23",
+        "seconds": 2.12
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "One, two, three, four, and one yellow bag!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/382995f1-ff44-4ffe-b7db-eeb8ca39c182/clear/78928d62245a5e69ef9b33b2af1fb953af5c840874faa23b8539ec58776aeccf.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "78928d62245a5e69ef9b33b2af1fb953af5c840874faa23b8539ec58776aeccf",
+        "made_at": "2026-12-23",
+        "seconds": 6.38
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "집에서 노란 물건을 하나 찾아 yellow 하고 말해 보세요.",
+    "word_count_basis": {
+     "pages": 6,
+     "counts": [
+      33,
+      33
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "3b511cee717c62cd3da036ed14776bbf9cb86e1c587d6119bf72308826e18e81",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-23T07:29:47.105475+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "e62cd349-880e-436f-9483-640fa0ab0930",
+   "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "edition_id": null,
+   "revision": 2,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "repeat",
+     "note_ko": "물감 그림을 보며 색깔 이름을 하나씩 따라 말해 봐요."
+    },
+    "level": 1,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "sun",
+     "hat",
+     "egg",
+     "pink",
+     "green",
+     "yellow"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "series": {
+     "id": "theme:island-1-units",
+     "kind": "theme",
+     "name": "Sound Island unit stories",
+     "order": 2,
+     "judged": []
+    },
+    "opening": {
+     "word": "sun",
+     "illustration": 3
+    },
+    "premeet": {
+     "met": [
+      "egg",
+      "hat",
+      "sun"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 7,
+       "word": "pip",
+       "clips": [
+        "word/pip",
+        "word/pip@accd0950-b97c-4dc5-80b8-f07f67c63901"
+       ],
+       "layer": "story"
+      }
+     ]
+    },
+    "release": "dev",
+    "dev_gates": [
+     "read_aloud"
+    ],
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/page-01-9c2075ca37b9.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "9c2075ca37b9982c4c0417f74aeceb3ed411de6491c2df9676fdd406d40625f4",
+      "seconds": 4.54,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 2,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/page-02-f50f9c3a7a3e.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "f50f9c3a7a3ec13977136100199ba3f55e19fa67a19913bd5c1a0b657f547c46",
+      "seconds": 4.47,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p02s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/page-03-fdd7a726f36e.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "fdd7a726f36eba49e053ffc2670569dd35f98cd05b4e7fc237866a139a102a2c",
+      "seconds": 4.34,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 6,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/page-06-9e0b5b4f1e33.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554",
+      "seconds": 2.87,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p06s1"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 7,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/page-07-03b6650359f4.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85",
+      "seconds": 2.45,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p07s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 1,
+      "choices": [
+       3,
+       4,
+       5
+      ],
+      "prompt_ko": "모자가 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       6,
+       5,
+       4
+      ],
+      "prompt_ko": "달걀이 있는 그림은 어느 것일까요?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       0,
+       1,
+       2
+      ],
+      "prompt_ko": "분홍 물감이 있는 그림은 어느 것일까요?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "The hat is green.",
+     "question_ko": "모자는 무슨 색이야?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "I see red, blue, and yellow.",
+      "words": [
+       "i",
+       "see",
+       "red",
+       "blue",
+       "and",
+       "yellow"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I see green, orange, and pink.",
+      "words": [
+       "i",
+       "see",
+       "green",
+       "orange",
+       "and",
+       "pink"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "I see brown, black, and white.",
+      "words": [
+       "i",
+       "see",
+       "brown",
+       "black",
+       "and",
+       "white"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "The sun is yellow.",
+      "words": [
+       "the",
+       "sun",
+       "is",
+       "yellow"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "My hat is green.",
+      "words": [
+       "my",
+       "hat",
+       "is",
+       "green"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "My egg is white.",
+      "words": [
+       "my",
+       "egg",
+       "is",
+       "white"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "And Pip is pink!",
+      "words": [
+       "and",
+       "pip",
+       "is",
+       "pink"
+      ]
+     }
+    ],
+    "read_aloud": {
+     "version": 1,
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        4,
+        5
+       ],
+       "evidence": {
+        "basis": "text",
+        "quote": "My hat is green.",
+        "illustration": 4
+       },
+       "prompt_ko": "초록 모자는 어느 그림에 있었나요?"
+      }
+     ],
+     "point_only": [
+      "pip"
+     ],
+     "question_judges": [
+      {
+       "at": "2026-12-23T03:58:58.588Z",
+       "sha": "8bfe07bc55999498c45a11b861e08f145ec146a33a1a634f5d66a912259e6304",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "claude-r8-unitfit-r1",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T03:59:01.000Z",
+       "sha": "8bfe07bc55999498c45a11b861e08f145ec146a33a1a634f5d66a912259e6304",
+       "kind": "ai_review",
+       "note": "열리는 책 8차 1회차 질문 판정(question_ok)",
+       "actor": "codex-r8-unitfit-r1",
+       "model": "GPT-6",
+       "verdict": "agree"
+      }
+     ],
+     "text_picture_judges": [
+      {
+       "at": "2026-12-23T23:30:47.000Z",
+       "sha": "64c86146e13b419077c93bb2108135cacf126226603bb505893687c0545b3474",
+       "kind": "ai_review",
+       "actor": "claude-r11-page-art",
+       "model": "claude-sonnet-5-5",
+       "verdict": "agree"
+      },
+      {
+       "at": "2026-12-23T23:31:03.155Z",
+       "sha": "64c86146e13b419077c93bb2108135cacf126226603bb505893687c0545b3474",
+       "kind": "ai_review",
+       "actor": "codex-r11-page-art",
+       "model": "gpt-6.3-astra",
+       "verdict": "agree"
+      }
+     ]
+    },
+    "word_count": 34,
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Warm everyday picture book for a 7-year-old: friendly and natural, every word clear.",
+      "pace": "slow",
+      "grade": "B",
+      "title": "Pip Is Pink",
+      "flavor": "everyday",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+      "narrator": "warm",
+      "refrains": [],
+      "own_story": true,
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "I see red, blue, and yellow.",
+        "speaker": "narrator",
+        "say_text": "I see red, blue, and yellow."
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I see green, orange, and pink.",
+        "speaker": "narrator",
+        "say_text": "I see green, orange, and pink."
+       },
+       {
+        "id": "p03s1",
+        "kind": "statement",
+        "page": 3,
+        "text": "I see brown, black, and white.",
+        "speaker": "narrator",
+        "say_text": "I see brown, black, and white."
+       },
+       {
+        "id": "p04s1",
+        "kind": "statement",
+        "page": 4,
+        "text": "The sun is yellow.",
+        "speaker": "narrator",
+        "say_text": "The sun is yellow."
+       },
+       {
+        "id": "p05s1",
+        "kind": "statement",
+        "page": 5,
+        "text": "My hat is green.",
+        "speaker": "narrator",
+        "say_text": "My hat is green."
+       },
+       {
+        "id": "p06s1",
+        "kind": "statement",
+        "page": 6,
+        "text": "My egg is white.",
+        "speaker": "narrator",
+        "say_text": "My egg is white."
+       },
+       {
+        "id": "p07s1",
+        "kind": "exclaim",
+        "page": 7,
+        "text": "And Pip is pink!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "And Pip is pink!"
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "I see red, blue, and yellow.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/deeecf9b48b4022f9fc839e69bbbe2033a67379766c7b160b4f9d866406041e6.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "deeecf9b48b4022f9fc839e69bbbe2033a67379766c7b160b4f9d866406041e6",
+        "made_at": "2026-12-23",
+        "seconds": 4.55
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I see green, orange, and pink.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/23bc3bad3889cbf757d9869ad372af5e0543b8c31958cb4067e4a635e4ac9dcd.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "23bc3bad3889cbf757d9869ad372af5e0543b8c31958cb4067e4a635e4ac9dcd",
+        "made_at": "2026-12-23",
+        "seconds": 4.49
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "I see brown, black, and white.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/5896cda6c3243fe5fe3bafe93c2a2f6bb819a1616d5d7183a61af70411b54030.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "5896cda6c3243fe5fe3bafe93c2a2f6bb819a1616d5d7183a61af70411b54030",
+        "made_at": "2026-12-23",
+        "seconds": 4.34
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "The sun is yellow.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/7196b84ea8647a57f9877b077a40342d49768f816285d073788f2f6b7d6f4325.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "7196b84ea8647a57f9877b077a40342d49768f816285d073788f2f6b7d6f4325",
+        "made_at": "2026-12-22",
+        "seconds": 2.03
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "My hat is green.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/0952f334e982a20d8dbdecc428024f8c745f95d902cbfb49cf93dc3900e83c43.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "0952f334e982a20d8dbdecc428024f8c745f95d902cbfb49cf93dc3900e83c43",
+        "made_at": "2026-12-22",
+        "seconds": 2.33
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "My egg is white.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "9e0b5b4f1e337eb6a026b967aeca0ac5b3d90185c6d5ed17f1322c25d9df6554",
+        "made_at": "2026-12-23",
+        "seconds": 2.87
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "And Pip is pink!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/accd0950-b97c-4dc5-80b8-f07f67c63901/clear/03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "03b6650359f4838bda10ca73856397d86d043a4b2fc08a05d19eae2c7fdd6b85",
+        "made_at": "2026-12-23",
+        "seconds": 2.45
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [
+     "clear"
+    ],
+    "home_mission_ko": "집에서 분홍·초록 물건을 찾아 색 이름을 말해 보기",
+    "word_count_basis": {
+     "pages": 7,
+     "counts": [
+      34,
+      34
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-23T12:00:00.000Z"
+    }
+   },
+   "elements_sha256": "5a4c3084a0f7a3cd97a05b8f7b574558f9ccd26edd814b663e16eab9ca65e12f",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-24T00:11:40.061328+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  },
+  {
+   "id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+   "edition_id": null,
+   "revision": 4,
+   "status": "draft",
+   "elements": {
+    "try": {
+     "kind": "order",
+     "note_ko": "나무늘보가 만난 기린·벌·뱀·새 그림을 나온 차례대로 놓아요"
+    },
+    "guide": {
+     "loop": {
+      "kind": "compare_order",
+      "check": {
+       "answer": "tree",
+       "method": "side_by_side"
+      },
+      "reason": "11쪽 한 그림에 기린과 나무가 같은 땅에 나란히 서 있어 키를 대어 보는 확인이 된다. 기린 머리는 나뭇잎 아래에 머문다 — 섬 3 견주기.",
+      "options": [
+       "tree",
+       "giraffe"
+      ],
+      "signals": [
+       "p11 「the giraffe … in their tree」",
+       "기린 머리가 나무 줄기 중간 높이",
+       "나무 꼭대기에 늘보가 잠"
+      ],
+      "question_en": "Which is tall?",
+      "evidence_page": 11,
+      "estimate_scored": false
+     },
+     "grade": "B",
+     "voice": {
+      "link": "guide/0793464b-8211-455e-963f-045fc98ce301-link",
+      "open": "guide/0793464b-8211-455e-963f-045fc98ce301-open",
+      "point": "guide/0793464b-8211-455e-963f-045fc98ce301-point"
+     },
+     "island": 3,
+     "editors": [
+      "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8"
+     ],
+     "learnKo": "기린과 나무를 나란히 대어 보고 어느 쪽이 더 큰지 견줘 봐요",
+     "moments": {
+      "link": {
+       "en": "Where is a tall tree?",
+       "pipKo": "기린처럼 쭉 늘려 봤어? 알려 줘!",
+       "answer": {
+        "kind": "did_it"
+       },
+       "replies": [
+        "우와, 키가 쑥 컸다!",
+        "한 번 더 해 볼까?",
+        "기린 같아!"
+       ],
+       "parentKo": "까치발로 서서 손을 쭉 뻗어 기린처럼 키를 늘려 보고, 문틀이랑 대어 보자.",
+       "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+       "parentTipKo": "넘어지지 않게 벽이나 어른 손을 잡고 해요."
+      },
+      "open": {
+       "en": "Which is tall?",
+       "pipKo": "기린이 클까, 나무가 클까? 너는 어떻게 생각해?",
+       "replies": [
+        "재밌는 생각이다!",
+        "같이 대어 보자.",
+        "잘 골랐어."
+       ],
+       "parentKo": "기린이랑 나무 중에 누가 더 키가 클까? 먼저 골라 봐.",
+       "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+       "parentTipKo": "기린이 크다고 해도 괜찮아요. 짚기에서 나란히 대어 봐요."
+      },
+      "point": {
+       "en": "The tree is tall.",
+       "pipKo": "누가 더 높이 올라가는지 대어 봐!",
+       "replies": [
+        "대어 보니 알겠지?",
+        "높이를 잘 쟀네!",
+        "눈이 좋다!"
+       ],
+       "parentKo": "11쪽 그림 봐. 기린 머리 높이에 손가락을 대고 나무 꼭대기까지 올려 보자.",
+       "laterLineKo": "○○는 [어림]이 더 클 거라고 했고, 대어 보니 [확인]이었어요.",
+       "parentTipKo": "손가락 두 개로 기린 키와 나무 키를 나란히 재 보면 쉬워요."
+      }
+     },
+     "reviews": [
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "English lines are short, grammatical, aligned with the Korean prompts, and meet the stated question/answer checks.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "Page references, supplied counts, and factual claims are consistent with the provided evidence.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "codex",
+       "decision": "approved",
+       "revision": 1,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-14T23:42:12.175Z",
+       "note": "까치발 활동에 '벽이나 어른 손을 잡고' 지지 안내 있음. '기린이 크다고 해도 괜찮아요' 말투 좋음.",
+       "role": "tone_safety",
+       "actor": "ai:claude-subagent:tone_safety",
+       "ai_model": "claude-opus-5-5",
+       "decision": "approved",
+       "revision": 1,
+       "similarityOk": true,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "version": 1,
+     "hasFacts": false,
+     "linkKind": "move",
+     "producer": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+     "abilities": [
+      "observe",
+      "compare",
+      "measure"
+     ],
+     "page_notes": {
+      "page": 11,
+      "items": [
+       {
+        "x": 74,
+        "y": 45,
+        "label": "tree"
+       },
+       {
+        "x": 66,
+        "y": 68,
+        "label": "giraffe"
+       }
+      ],
+      "pairs": [
+       [
+        "tree",
+        "giraffe"
+       ]
+      ],
+      "confirmed_at": "2026-12-16T10:00:00.000Z",
+      "confirmed_by": "ai:claude-subagent:notes",
+      "confirmations": [
+       {
+        "at": "2026-12-16T00:00:00.000Z",
+        "kind": "ai_review",
+        "note": "A tall tree and a giraffe are visible; the tree is taller.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna"
+       },
+       {
+        "at": "2026-12-16T10:00:00.000Z",
+        "kind": "ai_review",
+        "note": "The tree and giraffe points land on the labeled objects, and comparing them side by side supports “tree” as the taller one. No important item appears to be missing for this question.",
+        "actor": "ai:codex:notes",
+        "verdict": "confirmed",
+        "ai_model": "codex-cli 0.169 / gpt-6-luna",
+        "notes_sha": "05c2d765cdbd8cd7abc1295e5bde1da1dde02c6a6102250d84314ae9034244a6"
+       }
+      ],
+      "confirmed_sha": "05c2d765cdbd8cd7abc1295e5bde1da1dde02c6a6102250d84314ae9034244a6",
+      "confirmed_kind": "ai_review",
+      "confirmed_model": "claude-opus-5-5"
+     },
+     "contentRevision": 1
+    },
+    "level": 3,
+    "story": {
+     "source": "original"
+    },
+    "words": [
+     "tree",
+     "bird",
+     "bed",
+     "sleep"
+    ],
+    "schema": "vocaflow/play-book-bundle@1",
+    "opening": {
+     "word": "tree",
+     "illustration": 11
+    },
+    "premeet": {
+     "met": [
+      "air",
+      "all",
+      "at",
+      "beehive",
+      "but",
+      "came",
+      "climb",
+      "don't",
+      "each",
+      "eating",
+      "everywhere",
+      "favourite",
+      "for",
+      "gave",
+      "get",
+      "giraffe",
+      "hair",
+      "happy",
+      "have",
+      "he",
+      "him",
+      "his",
+      "i'll",
+      "i'm",
+      "idea",
+      "in",
+      "just",
+      "know",
+      "looks",
+      "lovely",
+      "lunch",
+      "might",
+      "mr",
+      "my",
+      "never",
+      "nibbling",
+      "noise",
+      "not",
+      "oh",
+      "old",
+      "over",
+      "poor",
+      "quite",
+      "right",
+      "said",
+      "scare",
+      "sleep",
+      "sleeping",
+      "sloth",
+      "splendid",
+      "squawking",
+      "start",
+      "swing",
+      "that",
+      "their",
+      "there",
+      "they",
+      "think",
+      "this",
+      "those",
+      "to",
+      "tree",
+      "try",
+      "was",
+      "were",
+      "with",
+      "you'll",
+      "you're",
+      "your"
+     ],
+     "names": [],
+     "words": [
+      {
+       "page": 1,
+       "word": "bed",
+       "layer": "story",
+       "book_count": 11
+      },
+      {
+       "page": 1,
+       "word": "branch",
+       "layer": "story",
+       "book_count": 1
+      },
+      {
+       "page": 1,
+       "word": "day",
+       "layer": "story",
+       "book_count": 23
+      },
+      {
+       "page": 1,
+       "word": "good",
+       "layer": "story",
+       "book_count": 11
+      },
+      {
+       "page": 1,
+       "word": "need",
+       "layer": "story",
+       "book_count": 10
+      },
+      {
+       "page": 1,
+       "word": "sleepy",
+       "layer": "story",
+       "book_count": 3
+      },
+      {
+       "page": 1,
+       "word": "visit",
+       "layer": "story",
+       "book_count": 3
+      },
+      {
+       "page": 2,
+       "word": "climbing",
+       "layer": "story",
+       "book_count": 2
+      }
+     ],
+     "bridge": {
+      "pct": 12.6,
+      "over": 0,
+      "basis": "bridge-proposal-20261216",
+      "stage": 2,
+      "words": [
+       "air",
+       "climb",
+       "eating",
+       "everywhere",
+       "favourite",
+       "gave",
+       "hair",
+       "happy",
+       "idea",
+       "know",
+       "looks",
+       "lovely",
+       "lunch",
+       "never",
+       "nibbling",
+       "noise",
+       "old",
+       "poor",
+       "quite",
+       "scare",
+       "sleep",
+       "sleeping",
+       "splendid",
+       "squawking",
+       "start",
+       "swing",
+       "think",
+       "try"
+      ],
+      "needed": false,
+      "tokens": 222,
+      "limit_pct": 15
+     }
+    },
+    "release": "dev",
+    "narration": [
+     {
+      "set": "clear",
+      "page": 1,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/page-01-46592accf623.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "46592accf62306296f35c3f76b6cf8cd26c8152ed49b1f19f9c31fcc3a2ce71a",
+      "seconds": 9.33,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p01s1"
+       },
+       {
+        "start": 3.679,
+        "sentence": "p01s2"
+       },
+       {
+        "start": 6.621,
+        "sentence": "p01s3"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 3,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/page-03-dbc33e2d9e3b.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "dbc33e2d9e3b12be58925caeb3a5726a06a221efa1ba3ce71988feb8885afbf9",
+      "seconds": 8.1,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p03s1"
+       },
+       {
+        "start": 2.171,
+        "sentence": "p03s2"
+       },
+       {
+        "start": 4.2,
+        "sentence": "p03s3"
+       },
+       {
+        "start": 5.239,
+        "sentence": "p03s4"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 8,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/page-08-70b0249fe60f.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "70b0249fe60f3d6beaff7781430b36cbed718881e297e371ad414dbd95c88dfd",
+      "seconds": 11.03,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p08s1"
+       },
+       {
+        "start": 4.368,
+        "sentence": "p08s2"
+       },
+       {
+        "start": 6.153,
+        "sentence": "p08s3"
+       },
+       {
+        "start": 7.98,
+        "sentence": "p08s4"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 10,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/page-10-dca10fbfa983.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "dca10fbfa9835454dfdf08e5c7e20f7329892a39b7f00e830cff60f3e6ac59b7",
+      "seconds": 6.89,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p10s2"
+       },
+       {
+        "start": 3.201,
+        "sentence": "p10s3"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 11,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/page-11-50c2ca3e4aab.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "50c2ca3e4aab5a993a4ef5510217eb7120ab957523717718c423fc2616b9f5e0",
+      "seconds": 11.1,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p11s1"
+       },
+       {
+        "start": 4.766,
+        "sentence": "p11s2"
+       },
+       {
+        "start": 6.097,
+        "sentence": "p11s3"
+       }
+      ]
+     },
+     {
+      "set": "clear",
+      "page": 12,
+      "audio": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/page-12-a177af49c28c.wav",
+      "model": "gemini-3.8-flash-tts",
+      "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+      "sha256": "a177af49c28ce5ddabfd3dd503e644e55bbafeede3f55065129b15207871316c",
+      "seconds": 8.86,
+      "sentence_starts": [
+       {
+        "start": 0,
+        "sentence": "p12s1"
+       }
+      ]
+     }
+    ],
+    "questions": [
+     {
+      "answer": 0,
+      "choices": [
+       3,
+       5,
+       9
+      ],
+      "prompt_ko": "기린이 잎을 먹고 있던 그림은?"
+     },
+     {
+      "answer": 1,
+      "choices": [
+       7,
+       5
+      ],
+      "prompt_ko": "벌집 때문에 잠을 못 자는 그림은?"
+     },
+     {
+      "answer": 0,
+      "choices": [
+       10,
+       3
+      ],
+      "prompt_ko": "나무늘보가 딱 맞는 나뭇가지를 찾은 그림은?"
+     }
+    ],
+    "talk_card": {
+     "answer_en": "He sleeps in the tree.",
+     "question_ko": "나무늘보는 어디에서 자고 싶었어?"
+    },
+    "page_words": [
+     {
+      "page": 1,
+      "text": "One day, Mr Sloth came to visit. He said: I’m sleepy! I need a good branch for a bed!",
+      "words": [
+       "one",
+       "day",
+       "mr",
+       "sloth",
+       "came",
+       "to",
+       "visit",
+       "he",
+       "said",
+       "i",
+       "m",
+       "sleepy",
+       "need",
+       "a",
+       "good",
+       "branch",
+       "for",
+       "bed"
+      ]
+     },
+     {
+      "page": 2,
+      "text": "I’m quite good at climbing. I know how to swing. But sleeping’s my favourite, favourite thing!",
+      "words": [
+       "i",
+       "m",
+       "quite",
+       "good",
+       "at",
+       "climbing",
+       "know",
+       "how",
+       "to",
+       "swing",
+       "but",
+       "sleeping",
+       "s",
+       "my",
+       "favourite",
+       "thing"
+      ]
+     },
+     {
+      "page": 3,
+      "text": "This branch looks lovely! I think I’ll sleep here. And you? Don’t you think that’s a splendid idea?",
+      "words": [
+       "this",
+       "branch",
+       "looks",
+       "lovely",
+       "i",
+       "think",
+       "ll",
+       "sleep",
+       "here",
+       "and",
+       "you",
+       "don",
+       "t",
+       "that",
+       "s",
+       "a",
+       "splendid",
+       "idea"
+      ]
+     },
+     {
+      "page": 4,
+      "text": "Oh no, Mr Sloth! A giraffe’s eating there! He might think you’re lunch and start nibbling your hair!",
+      "words": [
+       "oh",
+       "no",
+       "mr",
+       "sloth",
+       "a",
+       "giraffe",
+       "s",
+       "eating",
+       "there",
+       "he",
+       "might",
+       "think",
+       "you",
+       "re",
+       "lunch",
+       "and",
+       "start",
+       "nibbling",
+       "your",
+       "hair"
+      ]
+     },
+     {
+      "page": 5,
+      "text": "This branch looks lovely! I think I’ll sleep here. And you? Don’t you think that’s a splendid idea?",
+      "words": [
+       "this",
+       "branch",
+       "looks",
+       "lovely",
+       "i",
+       "think",
+       "ll",
+       "sleep",
+       "here",
+       "and",
+       "you",
+       "don",
+       "t",
+       "that",
+       "s",
+       "a",
+       "splendid",
+       "idea"
+      ]
+     },
+     {
+      "page": 6,
+      "text": "Oh no, Mr Sloth! There’s a beehive right there! You’ll never get sleep with those bees everywhere!",
+      "words": [
+       "oh",
+       "no",
+       "mr",
+       "sloth",
+       "there",
+       "s",
+       "a",
+       "beehive",
+       "right",
+       "you",
+       "ll",
+       "never",
+       "get",
+       "sleep",
+       "with",
+       "those",
+       "bees",
+       "everywhere"
+      ]
+     },
+     {
+      "page": 7,
+      "text": "This branch looks lovely! I think I’ll sleep here. And you? Don’t you think that’s a splendid idea?",
+      "words": [
+       "this",
+       "branch",
+       "looks",
+       "lovely",
+       "i",
+       "think",
+       "ll",
+       "sleep",
+       "here",
+       "and",
+       "you",
+       "don",
+       "t",
+       "that",
+       "s",
+       "a",
+       "splendid",
+       "idea"
+      ]
+     },
+     {
+      "page": 8,
+      "text": "Oh no, Mr Sloth, that’s a snake over there! Not a branch! Poor old snake. You gave him quite a scare.",
+      "words": [
+       "oh",
+       "no",
+       "mr",
+       "sloth",
+       "that",
+       "s",
+       "a",
+       "snake",
+       "over",
+       "there",
+       "not",
+       "branch",
+       "poor",
+       "old",
+       "you",
+       "gave",
+       "him",
+       "quite",
+       "scare"
+      ]
+     },
+     {
+      "page": 9,
+      "text": "This branch looks lovely! I think I’ll sleep here. And you? Don’t you think that’s a splendid idea?",
+      "words": [
+       "this",
+       "branch",
+       "looks",
+       "lovely",
+       "i",
+       "think",
+       "ll",
+       "sleep",
+       "here",
+       "and",
+       "you",
+       "don",
+       "t",
+       "that",
+       "s",
+       "a",
+       "splendid",
+       "idea"
+      ]
+     },
+     {
+      "page": 10,
+      "text": "Oh no, Mr Sloth! There’s a bird squawking there! You’ll never get sleep with that noise in the air!",
+      "words": [
+       "oh",
+       "no",
+       "mr",
+       "sloth",
+       "there",
+       "s",
+       "a",
+       "bird",
+       "squawking",
+       "you",
+       "ll",
+       "never",
+       "get",
+       "sleep",
+       "with",
+       "that",
+       "noise",
+       "in",
+       "the",
+       "air"
+      ]
+     },
+     {
+      "page": 11,
+      "text": "Try climb one more branch, Mr Sloth! they all said. And that branch was just the right one for his bed.",
+      "words": [
+       "try",
+       "climb",
+       "one",
+       "more",
+       "branch",
+       "mr",
+       "sloth",
+       "they",
+       "all",
+       "said",
+       "and",
+       "that",
+       "was",
+       "just",
+       "the",
+       "right",
+       "for",
+       "his",
+       "bed"
+      ]
+     },
+     {
+      "page": 12,
+      "text": "The bird and the snake, the giraffe and each bee were happy to have Mr Sloth in their tree.",
+      "words": [
+       "the",
+       "bird",
+       "and",
+       "snake",
+       "giraffe",
+       "each",
+       "bee",
+       "were",
+       "happy",
+       "to",
+       "have",
+       "mr",
+       "sloth",
+       "in",
+       "their",
+       "tree"
+      ]
+     }
+    ],
+    "word_count": 222,
+    "bundle_core": {
+     "at": "2026-12-15T22:57:49.248Z",
+     "fields": [
+      "words",
+      "questions",
+      "try",
+      "home_mission_ko",
+      "talk_card"
+     ],
+     "reviews": [
+      {
+       "at": "2026-12-15T22:57:49.248Z",
+       "note": "“He sleeps in the tree” is short, grammatical, child-friendly, and matches the question; the try and home lines use “bed” correctly.",
+       "role": "english",
+       "actor": "ai:codex:english",
+       "ai_model": "gpt-6-luna",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-15T22:57:49.248Z",
+       "note": "All three keyed pages match their prompts, the alternate choices do not, and the try, home, and talk card claims fit the story.",
+       "role": "fact",
+       "actor": "ai:codex:fact",
+       "ai_model": "gpt-6-luna",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review"
+      },
+      {
+       "at": "2026-12-15T22:57:49.248Z",
+       "note": "The Korean prompts are warm and neutral, and the bed-pointing home mission is safe, with no animal-touching or heights activity.",
+       "role": "tone_safety",
+       "actor": "ai:claude:tone_safety",
+       "ai_model": "claude-sonnet",
+       "decision": "approved",
+       "revision": 2,
+       "reviewer_kind": "ai_review",
+       "safetyChecklist": true
+      }
+     ],
+     "ai_model": "claude-opus-5-5",
+     "producer": "ai:claude:bundle-writer"
+    },
+    "narration_v2": {
+     "schema": "vocaflow/play-narration@2",
+     "direction": {
+      "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+      "pace": "normal",
+      "grade": "B",
+      "title": "Sleepy Mr Sloth",
+      "flavor": "bedtime",
+      "say_as": [],
+      "schema": "vocaflow/play-narration@2",
+      "status": "draft",
+      "book_id": "0793464b-8211-455e-963f-045fc98ce301",
+      "narrator": "warm",
+      "refrains": [
+       "p03s1",
+       "p03s2",
+       "p03s3",
+       "p03s4",
+       "p04s1"
+      ],
+      "sentences": [
+       {
+        "id": "p01s1",
+        "kind": "statement",
+        "page": 1,
+        "text": "One day, Mr Sloth came to visit.",
+        "speaker": "narrator",
+        "say_text": "One day, Mr Sloth came to visit."
+       },
+       {
+        "id": "p01s2",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "He said: I’m sleepy!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "He said: I’m sleepy!"
+       },
+       {
+        "id": "p01s3",
+        "kind": "exclaim",
+        "page": 1,
+        "text": "I need a good branch for a bed!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "I need a good branch for a bed!"
+       },
+       {
+        "id": "p02s1",
+        "kind": "statement",
+        "page": 2,
+        "text": "I’m quite good at climbing.",
+        "speaker": "narrator",
+        "say_text": "I’m quite good at climbing."
+       },
+       {
+        "id": "p02s2",
+        "kind": "statement",
+        "page": 2,
+        "text": "I know how to swing.",
+        "speaker": "narrator",
+        "say_text": "I know how to swing."
+       },
+       {
+        "id": "p02s3",
+        "kind": "exclaim",
+        "page": 2,
+        "text": "But sleeping’s my favourite, favourite thing!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "But sleeping’s my favourite, favourite thing!"
+       },
+       {
+        "id": "p03s1",
+        "kind": "exclaim",
+        "page": 3,
+        "text": "This branch looks lovely!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "This branch looks lovely!"
+       },
+       {
+        "id": "p03s2",
+        "kind": "statement",
+        "page": 3,
+        "text": "I think I’ll sleep here.",
+        "speaker": "narrator",
+        "say_text": "I think I’ll sleep here."
+       },
+       {
+        "id": "p03s3",
+        "kind": "yesno",
+        "page": 3,
+        "text": "And you?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "And you?"
+       },
+       {
+        "id": "p03s4",
+        "kind": "yesno",
+        "page": 3,
+        "text": "Don’t you think that’s a splendid idea?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Don’t you think that’s a splendid idea?"
+       },
+       {
+        "id": "p04s1",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "Oh no, Mr Sloth!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Oh no, Mr Sloth!"
+       },
+       {
+        "id": "p04s2",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "A giraffe’s eating there!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "A giraffe’s eating there!"
+       },
+       {
+        "id": "p04s3",
+        "kind": "exclaim",
+        "page": 4,
+        "text": "He might think you’re lunch and start nibbling your hair!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "He might think you’re lunch and start nibbling your hair!"
+       },
+       {
+        "id": "p05s1",
+        "kind": "exclaim",
+        "page": 5,
+        "text": "This branch looks lovely!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "This branch looks lovely!",
+        "refrain_of": "p03s1"
+       },
+       {
+        "id": "p05s2",
+        "kind": "statement",
+        "page": 5,
+        "text": "I think I’ll sleep here.",
+        "speaker": "narrator",
+        "say_text": "I think I’ll sleep here.",
+        "refrain_of": "p03s2"
+       },
+       {
+        "id": "p05s3",
+        "kind": "yesno",
+        "page": 5,
+        "text": "And you?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "And you?",
+        "refrain_of": "p03s3"
+       },
+       {
+        "id": "p05s4",
+        "kind": "yesno",
+        "page": 5,
+        "text": "Don’t you think that’s a splendid idea?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Don’t you think that’s a splendid idea?",
+        "refrain_of": "p03s4"
+       },
+       {
+        "id": "p06s1",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "Oh no, Mr Sloth!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Oh no, Mr Sloth!",
+        "refrain_of": "p04s1"
+       },
+       {
+        "id": "p06s2",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "There’s a beehive right there!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "There’s a beehive right there!"
+       },
+       {
+        "id": "p06s3",
+        "kind": "exclaim",
+        "page": 6,
+        "text": "You’ll never get sleep with those bees everywhere!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "You’ll never get sleep with those bees everywhere!"
+       },
+       {
+        "id": "p07s1",
+        "kind": "exclaim",
+        "page": 7,
+        "text": "This branch looks lovely!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "This branch looks lovely!",
+        "refrain_of": "p03s1"
+       },
+       {
+        "id": "p07s2",
+        "kind": "statement",
+        "page": 7,
+        "text": "I think I’ll sleep here.",
+        "speaker": "narrator",
+        "say_text": "I think I’ll sleep here.",
+        "refrain_of": "p03s2"
+       },
+       {
+        "id": "p07s3",
+        "kind": "yesno",
+        "page": 7,
+        "text": "And you?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "And you?",
+        "refrain_of": "p03s3"
+       },
+       {
+        "id": "p07s4",
+        "kind": "yesno",
+        "page": 7,
+        "text": "Don’t you think that’s a splendid idea?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Don’t you think that’s a splendid idea?",
+        "refrain_of": "p03s4"
+       },
+       {
+        "id": "p08s1",
+        "kind": "exclaim",
+        "page": 8,
+        "text": "Oh no, Mr Sloth, that’s a snake over there!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Oh no, Mr Sloth, that’s a snake over there!"
+       },
+       {
+        "id": "p08s2",
+        "kind": "exclaim",
+        "page": 8,
+        "text": "Not a branch!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Not a branch!"
+       },
+       {
+        "id": "p08s3",
+        "kind": "statement",
+        "page": 8,
+        "text": "Poor old snake.",
+        "speaker": "narrator",
+        "say_text": "Poor old snake."
+       },
+       {
+        "id": "p08s4",
+        "kind": "statement",
+        "page": 8,
+        "text": "You gave him quite a scare.",
+        "speaker": "narrator",
+        "say_text": "You gave him quite a scare."
+       },
+       {
+        "id": "p09s1",
+        "kind": "exclaim",
+        "page": 9,
+        "text": "This branch looks lovely!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "This branch looks lovely!",
+        "refrain_of": "p03s1"
+       },
+       {
+        "id": "p09s2",
+        "kind": "statement",
+        "page": 9,
+        "text": "I think I’ll sleep here.",
+        "speaker": "narrator",
+        "say_text": "I think I’ll sleep here.",
+        "refrain_of": "p03s2"
+       },
+       {
+        "id": "p09s3",
+        "kind": "yesno",
+        "page": 9,
+        "text": "And you?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "And you?",
+        "refrain_of": "p03s3"
+       },
+       {
+        "id": "p09s4",
+        "kind": "yesno",
+        "page": 9,
+        "text": "Don’t you think that’s a splendid idea?",
+        "style": "Asking a real yes-or-no question to a child; let the voice rise at the end.",
+        "speaker": "narrator",
+        "say_text": "Don’t you think that’s a splendid idea?",
+        "refrain_of": "p03s4"
+       },
+       {
+        "id": "p10s1",
+        "kind": "exclaim",
+        "page": 10,
+        "text": "Oh no, Mr Sloth!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Oh no, Mr Sloth!",
+        "refrain_of": "p04s1"
+       },
+       {
+        "id": "p10s2",
+        "kind": "exclaim",
+        "page": 10,
+        "text": "There’s a bird squawking there!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "There’s a bird squawking there!"
+       },
+       {
+        "id": "p10s3",
+        "kind": "exclaim",
+        "page": 10,
+        "text": "You’ll never get sleep with that noise in the air!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "You’ll never get sleep with that noise in the air!"
+       },
+       {
+        "id": "p11s1",
+        "kind": "exclaim",
+        "page": 11,
+        "text": "Try climb one more branch, Mr Sloth!",
+        "style": "A happy little exclamation, bright but gentle.",
+        "speaker": "narrator",
+        "say_text": "Try climb one more branch, Mr Sloth!"
+       },
+       {
+        "id": "p11s2",
+        "kind": "statement",
+        "page": 11,
+        "text": "they all said.",
+        "speaker": "narrator",
+        "say_text": "they all said."
+       },
+       {
+        "id": "p11s3",
+        "kind": "statement",
+        "page": 11,
+        "text": "And that branch was just the right one for his bed.",
+        "speaker": "narrator",
+        "say_text": "And that branch was just the right one for his bed."
+       },
+       {
+        "id": "p12s1",
+        "kind": "statement",
+        "page": 12,
+        "text": "The bird and the snake, the giraffe and each bee were happy to have Mr Sloth in their tree.",
+        "speaker": "narrator",
+        "say_text": "The bird and the snake, the giraffe and each bee were happy to have Mr Sloth in their tree."
+       }
+      ],
+      "characters": [],
+      "drafted_by": "auto"
+     },
+     "sentences": [
+      {
+       "id": "p01s1",
+       "page": 1,
+       "text": "One day, Mr Sloth came to visit.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/74e3c76587351d773f7e98266cff37e4fe0c4d0e919f9cb5475106472fdafb83.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "74e3c76587351d773f7e98266cff37e4fe0c4d0e919f9cb5475106472fdafb83",
+        "made_at": "2026-12-16",
+        "seconds": 3.33
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/story/ce1d3ec5165b1ce23d6a74455418f4671054acecf0ae3cc1de3407dadd86c8db.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+        "voice": "Sulafat",
+        "sha256": "ce1d3ec5165b1ce23d6a74455418f4671054acecf0ae3cc1de3407dadd86c8db",
+        "made_at": "2026-12-16",
+        "seconds": 3.8
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s2",
+       "page": 1,
+       "text": "He said: I’m sleepy!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/c0f0e56b87d43ee430754c65e6211ff7b33d88ab2237efcb966c25de8e53b17b.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "c0f0e56b87d43ee430754c65e6211ff7b33d88ab2237efcb966c25de8e53b17b",
+        "made_at": "2026-12-22",
+        "seconds": 2.59
+       },
+       "start": 3.679,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p01s3",
+       "page": 1,
+       "text": "I need a good branch for a bed!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/972813283901b8591faf87950591640926a57f4b5ecee5aa029afd26d82aeef4.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "972813283901b8591faf87950591640926a57f4b5ecee5aa029afd26d82aeef4",
+        "made_at": "2026-12-22",
+        "seconds": 2.71
+       },
+       "start": 6.621,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s1",
+       "page": 2,
+       "text": "I’m quite good at climbing.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/decafb3da4026ad2faacd86cf965647b09bd0959d18525e991a8163b3ee097f2.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "decafb3da4026ad2faacd86cf965647b09bd0959d18525e991a8163b3ee097f2",
+        "made_at": "2026-12-16",
+        "seconds": 2.39
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s2",
+       "page": 2,
+       "text": "I know how to swing.",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p02s3",
+       "page": 2,
+       "text": "But sleeping’s my favourite, favourite thing!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s1",
+       "page": 3,
+       "text": "This branch looks lovely!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c",
+        "made_at": "2026-12-22",
+        "seconds": 1.82
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s2",
+       "page": 3,
+       "text": "I think I’ll sleep here.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04",
+        "made_at": "2026-12-22",
+        "seconds": 1.68
+       },
+       "start": 2.171,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s3",
+       "page": 3,
+       "text": "And you?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e",
+        "made_at": "2026-12-22",
+        "seconds": 0.69
+       },
+       "start": 4.2,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p03s4",
+       "page": 3,
+       "text": "Don’t you think that’s a splendid idea?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d",
+        "made_at": "2026-12-16",
+        "seconds": 2.87
+       },
+       "start": 5.239,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s1",
+       "page": 4,
+       "text": "Oh no, Mr Sloth!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s2",
+       "page": 4,
+       "text": "A giraffe’s eating there!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/5ae5f2e999e52e3b30da6741a9317cb42d8b101a76b3fb4bc8bbadb7300dce9a.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "5ae5f2e999e52e3b30da6741a9317cb42d8b101a76b3fb4bc8bbadb7300dce9a",
+        "made_at": "2026-12-16",
+        "seconds": 1.75
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p04s3",
+       "page": 4,
+       "text": "He might think you’re lunch and start nibbling your hair!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/27b58fe33d9f064895df59d93110c21417ecb38112a1b3026b7f771848a407cb.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "27b58fe33d9f064895df59d93110c21417ecb38112a1b3026b7f771848a407cb",
+        "made_at": "2026-12-16",
+        "seconds": 4.41
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s1",
+       "page": 5,
+       "text": "This branch looks lovely!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c",
+        "made_at": "2026-12-22",
+        "seconds": 1.82
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s2",
+       "page": 5,
+       "text": "I think I’ll sleep here.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04",
+        "made_at": "2026-12-22",
+        "seconds": 1.68
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s3",
+       "page": 5,
+       "text": "And you?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e",
+        "made_at": "2026-12-22",
+        "seconds": 0.69
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p05s4",
+       "page": 5,
+       "text": "Don’t you think that’s a splendid idea?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d",
+        "made_at": "2026-12-16",
+        "seconds": 2.87
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s1",
+       "page": 6,
+       "text": "Oh no, Mr Sloth!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s2",
+       "page": 6,
+       "text": "There’s a beehive right there!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/55820df46923a9c972bb770d5c55f3a94a08ed598430cc487a804113880e6350.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "55820df46923a9c972bb770d5c55f3a94a08ed598430cc487a804113880e6350",
+        "made_at": "2026-12-16",
+        "seconds": 2.4
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p06s3",
+       "page": 6,
+       "text": "You’ll never get sleep with those bees everywhere!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/0ce3d25365e9ce02893581a5add62498388311556894526d3b629e92cddac223.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "0ce3d25365e9ce02893581a5add62498388311556894526d3b629e92cddac223",
+        "made_at": "2026-12-22",
+        "seconds": 3.32
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s1",
+       "page": 7,
+       "text": "This branch looks lovely!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c",
+        "made_at": "2026-12-22",
+        "seconds": 1.82
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s2",
+       "page": 7,
+       "text": "I think I’ll sleep here.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04",
+        "made_at": "2026-12-22",
+        "seconds": 1.68
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s3",
+       "page": 7,
+       "text": "And you?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e",
+        "made_at": "2026-12-22",
+        "seconds": 0.69
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p07s4",
+       "page": 7,
+       "text": "Don’t you think that’s a splendid idea?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d",
+        "made_at": "2026-12-16",
+        "seconds": 2.87
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s1",
+       "page": 8,
+       "text": "Oh no, Mr Sloth, that’s a snake over there!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/8326726a77c01c798a3ae37a9ec1780e8bbacb7411489574a98f6ed5aec9e36f.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "8326726a77c01c798a3ae37a9ec1780e8bbacb7411489574a98f6ed5aec9e36f",
+        "made_at": "2026-12-16",
+        "seconds": 4.02
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s2",
+       "page": 8,
+       "text": "Not a branch!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/337ff177b419f02c16d3025a60ec874aa0fb1878b645e93bc123b6fec382b1c8.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "337ff177b419f02c16d3025a60ec874aa0fb1878b645e93bc123b6fec382b1c8",
+        "made_at": "2026-12-16",
+        "seconds": 1.44
+       },
+       "start": 4.368,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s3",
+       "page": 8,
+       "text": "Poor old snake.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/d804ad818c7a8bca323e17c78dcbd3fe3bbe9b7827d262118dfaf48bb3f58a53.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d804ad818c7a8bca323e17c78dcbd3fe3bbe9b7827d262118dfaf48bb3f58a53",
+        "made_at": "2026-12-22",
+        "seconds": 1.48
+       },
+       "start": 6.153,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p08s4",
+       "page": 8,
+       "text": "You gave him quite a scare.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/8fad4f4300835ba3d1b8aeb6a5482998a8ed2842ab83e182ad6a3fcc620b28cf.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "8fad4f4300835ba3d1b8aeb6a5482998a8ed2842ab83e182ad6a3fcc620b28cf",
+        "made_at": "2026-12-16",
+        "seconds": 3.05
+       },
+       "start": 7.98,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s1",
+       "page": 9,
+       "text": "This branch looks lovely!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "92381e7d5b66dbffe8122a75eef7f1fc36bba6a100290cec1d7b2be2724f731c",
+        "made_at": "2026-12-22",
+        "seconds": 1.82
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s2",
+       "page": 9,
+       "text": "I think I’ll sleep here.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "b7e0ddd0816a057694420bdcac29b849e9161f6111a660f49650dfcfb61a1b04",
+        "made_at": "2026-12-22",
+        "seconds": 1.68
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s3",
+       "page": 9,
+       "text": "And you?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "a5be52c0825d0bc423ef3b4d1d4103deef31e9bca940b999954a473b9ebeb92e",
+        "made_at": "2026-12-22",
+        "seconds": 0.69
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p09s4",
+       "page": 9,
+       "text": "Don’t you think that’s a splendid idea?",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "47da052bb9ce8a7a4e0347e466e38faea1de7388086cbeec89958541164d859d",
+        "made_at": "2026-12-16",
+        "seconds": 2.87
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s1",
+       "page": 10,
+       "text": "Oh no, Mr Sloth!",
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s2",
+       "page": 10,
+       "text": "There’s a bird squawking there!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/cf4aeead7787c0d10c1fac7b93f71a933f796439fce4c6a0809bc08c24e8a960.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "cf4aeead7787c0d10c1fac7b93f71a933f796439fce4c6a0809bc08c24e8a960",
+        "made_at": "2026-12-16",
+        "seconds": 2.853
+       },
+       "start": 0,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p10s3",
+       "page": 10,
+       "text": "You’ll never get sleep with that noise in the air!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/6af350228df3f3a7492dccb42c86d08700f24b2f99eb6399f32317fab0088f38.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "6af350228df3f3a7492dccb42c86d08700f24b2f99eb6399f32317fab0088f38",
+        "made_at": "2026-12-16",
+        "seconds": 3.69
+       },
+       "start": 3.201,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/story/ab4c87e4580eb2d6ae77b106a1a5e35a233b024712e46c10a4542e22346f3610.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. A happy little exclamation, bright but gentle.",
+        "voice": "Sulafat",
+        "sha256": "ab4c87e4580eb2d6ae77b106a1a5e35a233b024712e46c10a4542e22346f3610",
+        "made_at": "2026-12-16",
+        "seconds": 3.86
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s1",
+       "page": 11,
+       "text": "Try climb one more branch, Mr Sloth!",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/d5c5d0176cc49078789a9ec171f9cc82974aec6f20de3a56c21c4c78f6bd28c7.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "d5c5d0176cc49078789a9ec171f9cc82974aec6f20de3a56c21c4c78f6bd28c7",
+        "made_at": "2026-12-22",
+        "seconds": 4.42
+       },
+       "start": 0,
+       "story": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/story/88f14871b9adca7a1335196bf22fb99ba9e94bf5848c284e2ba2ddde8edc9760.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear. A happy little exclamation, bright but gentle.",
+        "voice": "Sulafat",
+        "sha256": "88f14871b9adca7a1335196bf22fb99ba9e94bf5848c284e2ba2ddde8edc9760",
+        "made_at": "2026-12-16",
+        "seconds": 3.62
+       },
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s2",
+       "page": 11,
+       "text": "they all said.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/c2f9e4a1d7165d39cb99f698054e69c51abde7605554420393ed4778672ec9e4.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "c2f9e4a1d7165d39cb99f698054e69c51abde7605554420393ed4778672ec9e4",
+        "made_at": "2026-12-16",
+        "seconds": 0.98
+       },
+       "start": 4.766,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p11s3",
+       "page": 11,
+       "text": "And that branch was just the right one for his bed.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/2c7806572f0e8149bab2ddcd3f1168b3de91e5eeb223320db146f4c95f4c275d.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "2c7806572f0e8149bab2ddcd3f1168b3de91e5eeb223320db146f4c95f4c275d",
+        "made_at": "2026-12-22",
+        "seconds": 5
+       },
+       "start": 6.097,
+       "speaker": "narrator"
+      },
+      {
+       "id": "p12s1",
+       "page": 12,
+       "text": "The bird and the snake, the giraffe and each bee were happy to have Mr Sloth in their tree.",
+       "clear": {
+        "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/0793464b-8211-455e-963f-045fc98ce301/clear/f76a9ab48ea5f768b3693d5dbda11532eb00b614a89d5d677198113aa0426908.wav",
+        "model": "gemini-3.8-flash-tts",
+        "style": "Clear model reading for a child to repeat and write down. General American English, a little slower than normal, even and steady, no acting, every word fully pronounced.",
+        "voice": "Sulafat",
+        "sha256": "f76a9ab48ea5f768b3693d5dbda11532eb00b614a89d5d677198113aa0426908",
+        "made_at": "2026-12-22",
+        "seconds": 8.87
+       },
+       "start": 0,
+       "speaker": "narrator"
+      }
+     ]
+    },
+    "narration_sets": [],
+    "home_mission_ko": "잠자기 전에 내 침대를 가리키며 bed 라고 말해 봐요",
+    "motto_questions": [
+     {
+      "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/81661780c032bb47c92f011b920526096e4e2114687d970dfe1c48967eea5fca.webp",
+      "prompt": "Where is the giraffe eating?",
+      "choices": [
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/c7999acfffa616a3d94100e91713f610fe351dd311d80bc847fe4c2425a8aab9.webp",
+        "imageAlt": "Oh no, Mr Sloth! There’s a beehive right there! You’ll never get sleep with thos"
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/81661780c032bb47c92f011b920526096e4e2114687d970dfe1c48967eea5fca.webp",
+        "imageAlt": "Oh no, Mr Sloth! A giraffe’s eating there! He might think you’re lunch and start"
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/60284c4dfde0757fec975de7ee1a7acacf004ce56d58ed0a48b9a7c708bcaaa1.webp",
+        "imageAlt": "Oh no, Mr Sloth! There’s a bird squawking there! You’ll never get sleep with tha"
+       }
+      ],
+      "promptAudio": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q1-clean.wav"
+     },
+     {
+      "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/c7999acfffa616a3d94100e91713f610fe351dd311d80bc847fe4c2425a8aab9.webp",
+      "prompt": "Which branch has a beehive?",
+      "choices": [
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/22f05252576fa04b070cf26f2e0b0b5db90446bbd04ebc884f2554d237a81d64.webp",
+        "imageAlt": "Oh no, Mr Sloth, that’s a snake over there! Not a branch! Poor old snake. You ga"
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/60284c4dfde0757fec975de7ee1a7acacf004ce56d58ed0a48b9a7c708bcaaa1.webp",
+        "imageAlt": "Oh no, Mr Sloth! There’s a bird squawking there! You’ll never get sleep with tha"
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/c7999acfffa616a3d94100e91713f610fe351dd311d80bc847fe4c2425a8aab9.webp",
+        "imageAlt": "Oh no, Mr Sloth! There’s a beehive right there! You’ll never get sleep with thos"
+       }
+      ],
+      "promptAudio": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q2-clean.wav"
+     },
+     {
+      "answer": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/22f05252576fa04b070cf26f2e0b0b5db90446bbd04ebc884f2554d237a81d64.webp",
+      "prompt": "Which picture shows a snake instead of a branch?",
+      "choices": [
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/22f05252576fa04b070cf26f2e0b0b5db90446bbd04ebc884f2554d237a81d64.webp",
+        "imageAlt": "Oh no, Mr Sloth, that’s a snake over there! Not a branch! Poor old snake. You ga"
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/c7999acfffa616a3d94100e91713f610fe351dd311d80bc847fe4c2425a8aab9.webp",
+        "imageAlt": "Oh no, Mr Sloth! There’s a beehive right there! You’ll never get sleep with thos"
+       },
+       {
+        "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/sleepy-mr-sloth/81661780c032bb47c92f011b920526096e4e2114687d970dfe1c48967eea5fca.webp",
+        "imageAlt": "Oh no, Mr Sloth! A giraffe’s eating there! He might think you’re lunch and start"
+       }
+      ],
+      "promptAudio": "/kids/media/voice-g1/book-questions/0793464b-8211-455e-963f-045fc98ce301-q3-v2-clean.wav"
+     }
+    ],
+    "word_count_basis": {
+     "pages": 12,
+     "counts": [
+      222,
+      222
+     ],
+     "method": "pages@1",
+     "excluded": [],
+     "counted_at": "2026-12-21T02:36:52.077Z"
+    }
+   },
+   "elements_sha256": "c114a0a25b439c34ea7b885a9c1f8fa233fbc0d0b9bd087d807742c9b77f7d0d",
+   "created_by": "cc8cf2ed-6f27-49c9-903a-8da8e05d2db8",
+   "updated_at": "2026-12-17T13:43:44.604152+00:00",
+   "reviewed_by": null,
+   "reviewed_at": null,
+   "review_note": null
+  }
+ ]
+}

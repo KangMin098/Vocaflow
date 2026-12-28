@@ -1,0 +1,192 @@
+{
+ "bus.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1312x1199",
+  "out": "1024x1024"
+ },
+ "taxi.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1312x1199",
+  "out": "1024x1024"
+ },
+ "van.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1312x1199",
+  "out": "1024x1024"
+ },
+ "truck.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "train.t1": {
+  "ok": false,
+  "problems": [
+   "원본이 작음 1774x887"
+  ],
+  "src": "1774x887",
+  "out": "1024x1024"
+ },
+ "bike.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1312x1199",
+  "out": "1024x1024"
+ },
+ "boat.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "banana.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "carrot.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "apple.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "pizza.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "cookie.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "candy.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "meat.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "hamburger.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "grape.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "potato.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "doughnut.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "elephant.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "bee.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "duck.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "lion.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "fox.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "pig.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "puppy.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "tiger.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "rabbit.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "monkey.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "bat.t1": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ },
+ "train.t2": {
+  "ok": false,
+  "problems": [
+   "투명 바탕 아님"
+  ],
+  "src": "1536x1024",
+  "out": "1024x1024"
+ },
+ "train.t3": {
+  "ok": true,
+  "problems": [],
+  "src": "1254x1254",
+  "out": "1024x1024"
+ }
+}

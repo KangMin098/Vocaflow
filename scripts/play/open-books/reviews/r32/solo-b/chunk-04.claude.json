@@ -1,0 +1,208 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-solo-read-judge-r32-c04b",
+  "at": "2026-12-28T00:00:00.000Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+      "pagesSha": "989b67a2630db029d24f85c79c7a93dec65253b0adab4f3565ec44a9689b6e4a",
+      "pages_seen": 8,
+      "text_picture": { "verdict": "agree", "note": "8쪽 모두 글과 그림이 맞다(교실 소개 · 짝 · 나무 밑 · 공 · 농구대 · 조의 말 · 마누 슛 · 두 친구). 글자 겹침 없음. 스톡 사진 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "장애를 놀리던 아이들이 마누의 농구 실력을 보고 바뀌는 따뜻한 학교 이야기, 끝이 밝다. 영어 바르고 흐름 분명." },
+      "question": {
+        "prompt_ko": "마누가 농구공을 골대에 넣고 아이들이 숫자를 세는 그림은 무엇인가요?",
+        "choices": [3, 6, 0],
+        "answer": 1,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Manu was shooting baskets." }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "new", "point_illustration": null },
+        { "word": "boy", "point_illustration": 3 },
+        { "word": "baskets", "point_illustration": 6 },
+        { "word": "friends", "point_illustration": 7 },
+        { "word": "ball", "point_illustration": 3 },
+        { "word": "kick", "point_illustration": null },
+        { "word": "teach", "point_illustration": null },
+        { "word": "welcome", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+      "pagesSha": "128297ff50d6b9ad03984edc9e62848e026459a9157beaccbc9792e2d24d51d5",
+      "pages_seen": 10,
+      "text_picture": { "verdict": "agree", "note": "10쪽 모두 맞다(집에 남는 돼지 · 학교 상상 · 뒤따라감 · 의자에 앉음 · 발견 · 선생님 고함 · 쫓김 · 꼬리 잡힘 · 데려감 · 밤 대화). 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "돼지가 학교에 따라가 소동 뒤 집으로 돌아오는 유쾌한 이야기. 영어 바름(learnt 영국식). 겁주는 내용 없음." },
+      "question": {
+        "prompt_ko": "포키가 교실 의자에 올라가 앉아 있는 그림은 무엇인가요?",
+        "choices": [0, 3, 9],
+        "answer": 1,
+        "evidence": { "illustration": 3, "basis": "text", "quote": "I jumped up and sat on a chair." }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "school", "point_illustration": 3 },
+        { "word": "pigs", "point_illustration": 0 },
+        { "word": "stay", "point_illustration": null },
+        { "word": "follow", "point_illustration": 2 },
+        { "word": "classroom", "point_illustration": 3 },
+        { "word": "teacher", "point_illustration": 5 },
+        { "word": "desk", "point_illustration": 3 },
+        { "word": "home", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+      "pagesSha": "6e0bfe76ad59f6f0bc477e2af6913d7767ccd0a8a7afb66d60636d5bd216b3f8",
+      "pages_seen": 10,
+      "text_picture": { "verdict": "agree", "note": "10쪽 모두 맞다(지붕 위 울음 · 해 깨움 · 해돋이 · 세수 · 빗자루질 · 빨래 · 먹이 찾기 · 해질녘 · 집 안 잠 · 달과 별). 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "수탉과 해의 하루를 되풀이 문형으로 보여 주는 평온한 이야기. 영어 바름(7쪽 여는 따옴표 모양 차이만 사소)." },
+      "question": {
+        "prompt_ko": "수탉이 빗자루로 마당을 쓸고 있는 그림은 무엇인가요?",
+        "choices": [3, 4, 9],
+        "answer": 1,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "I am sweeping" }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "rooster", "point_illustration": 0 },
+        { "word": "sun", "point_illustration": 3 },
+        { "word": "morning", "point_illustration": null },
+        { "word": "light", "point_illustration": null },
+        { "word": "sleeps", "point_illustration": 8 },
+        { "word": "dark", "point_illustration": 9 },
+        { "word": "moon", "point_illustration": 9 },
+        { "word": "stars", "point_illustration": 9 }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "3cb81ded-01a6-4810-9783-e3cd89f98602",
+      "pagesSha": "de51888ffcd5297909655b3298f43fa424c474a71d669df6dbafabf8f569a5a0",
+      "pages_seen": 11,
+      "text_picture": { "verdict": "agree", "note": "대체로 맞다. 다만 3쪽 pipit(작은 갈색 새)을 빨강·노랑·초록 새로 그렸고, 4쪽 velvet flower(늘어진 술 모양)가 둥근 자홍 꽃으로 그려졌으며, 9쪽 '친구에게 꽃을 준다'는 장면은 그림에 없다. 아이가 헷갈릴 정도는 아니라 agree. 워터마크 없음." },
+      "usage": { "verdict": "reject", "note": "혼자 읽기에 부적합: 5·6쪽 글에 라틴 학명 'Amaranthus caudatus', 'Euphorbia pulcherrima' 가 들어가 9~12살이 소리 없이 읽을 수 없고, 두 곳 모두 마침표 앞에 띄어쓰기 오류(' .')가 있다. 이야기 흐름도 꽃·곤충 나열에 가깝다." },
+      "question": {
+        "prompt_ko": "여러 색의 작은 새들이 꽃나무 사이를 나는 그림은 무엇인가요?",
+        "choices": [1, 3, 5],
+        "answer": 1,
+        "evidence": { "illustration": 3, "basis": "text", "quote": "My garden has so many flowers that pipits visit it too." }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "garden", "point_illustration": null },
+        { "word": "flowers", "point_illustration": 0 },
+        { "word": "bees", "point_illustration": 1 },
+        { "word": "butterfly", "point_illustration": 6 },
+        { "word": "honey", "point_illustration": null },
+        { "word": "grow", "point_illustration": null },
+        { "word": "sun", "point_illustration": 9 },
+        { "word": "shy", "point_illustration": null }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+      "pagesSha": "b9b9b7b79c43f26f9673c535910f94d6a423371c88009f717f2acd220264f10c",
+      "pages_seen": 11,
+      "text_picture": { "verdict": "agree", "note": "11쪽 맞다(화분 든 손 · 누나 · 할아버지께 묻기 · 필요한 것 넷 · 다시 심기 · 그늘/햇빛 · 싹 · 다시 묻기 · 설명 · 깨달음 · 화분 보여 주기). 1쪽은 물 주는 누나만 보여 '할아버지께 가자'는 행동은 안 보이나 모순은 아님. 비료 봉지에 타이 글자 작은 라벨 있음(읽기 방해 없음). 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "씨앗이 햇빛이 있어야 싹튼다는 것을 실험으로 알게 되는 정보형 이야기. 영어 바름(fertilizer 정도가 어려움)." },
+      "question": {
+        "prompt_ko": "소네가 나무 그늘 아래에 콩 씨앗을 심는 그림은 무엇인가요?",
+        "choices": [3, 5, 10],
+        "answer": 1,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "Sone sows the bean seed under a tree where there is shade" }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "seed", "point_illustration": 4 },
+        { "word": "sunlight", "point_illustration": 6 },
+        { "word": "soil", "point_illustration": 8 },
+        { "word": "water", "point_illustration": 4 },
+        { "word": "plants", "point_illustration": 8 },
+        { "word": "grow", "point_illustration": null },
+        { "word": "shade", "point_illustration": 5 },
+        { "word": "bean", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "36a33000-b117-48f2-9b10-bd33bcb9ad2a",
+      "pagesSha": "4b206c3fa1fe2c8df29dd2f3fcf4751cbf0af4be4d91fea85d89f9cf54f270d0",
+      "pages_seen": 12,
+      "text_picture": { "verdict": "reject", "note": "10쪽 글은 'Rabbit, Monkey, and Dog get in a boat ... Little Pig is very happy.' 인데 그림은 돼지가 눈물을 흘리며 울고 있고, 개는 다른 배에 따로 있다. 혼자 읽는 아이가 '행복하다'와 우는 그림 사이에서 헷갈린다. 나머지 쪽은 맞음. 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "뽐내던 돼지가 친구 도움을 받고 바뀌는 교훈 이야기로 아이용. 다만 9쪽 따옴표가 깨져 있다('Help me!“I want to go home!”') — 고쳐야 함." },
+      "question": {
+        "prompt_ko": "작은 돼지가 혼자 배에 앉아 울고 있는 그림은 무엇인가요?",
+        "choices": [0, 8, 11],
+        "answer": 1,
+        "evidence": { "illustration": 8, "basis": "text", "quote": "I cannot paddle back to shore." }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "boat", "point_illustration": 4 },
+        { "word": "friends", "point_illustration": 11 },
+        { "word": "help", "point_illustration": null },
+        { "word": "alone", "point_illustration": null },
+        { "word": "shore", "point_illustration": 7 },
+        { "word": "better", "point_illustration": null },
+        { "word": "strong", "point_illustration": null },
+        { "word": "cries", "point_illustration": 8 }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+      "pagesSha": "2c56ec996e411227b377cdc40c00ba50238094f9648863e05901d64b2efe6df5",
+      "pages_seen": 12,
+      "text_picture": { "verdict": "agree", "note": "12쪽 맞다(굴 · 긴 몸 · 비늘 · 토끼 · 뛰는 토끼 · 고양이 · 나무 오르기 · 물고기 · 헤엄 · 친구 떠올리기 · 자기도 할 수 있다 · 부모 곁). 9쪽 '친구와 놀아 행복'은 떠올리는 그림이라 약하지만 모순 아님. 워터마크 없음." },
+      "usage": { "verdict": "agree", "note": "작은 뱀이 다른 동물을 관찰하고 자기도 할 수 있음을 깨닫는 짧고 쉬운 이야기. 영어 바름." },
+      "question": {
+        "prompt_ko": "고양이가 나무 위로 올라가는 그림은 무엇인가요?",
+        "choices": [3, 6, 8],
+        "answer": 1,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Cat climbs the tree." }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "slithers", "point_illustration": null },
+        { "word": "hole", "point_illustration": 0 },
+        { "word": "legs", "point_illustration": null },
+        { "word": "watches", "point_illustration": null },
+        { "word": "climb", "point_illustration": 6 },
+        { "word": "swim", "point_illustration": 8 },
+        { "word": "fast", "point_illustration": null },
+        { "word": "friends", "point_illustration": null }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+      "pagesSha": "008b4b94626be2eab35d6f2f8eb866ce1b6089591e66f978ef4c4a0bc3f3948b",
+      "pages_seen": 13,
+      "text_picture": { "verdict": "agree", "note": "글 있는 쪽은 그림과 맞다(소파 밑 · 바구니 · 커튼 · 문밖 · 양말 실 · 달팽이 · 닭 · 깃털 · 바구니 낮잠 · 빈 바구니). 워터마크 없음." },
+      "usage": { "verdict": "reject", "note": "12쪽은 깃털 무늬만 반복된 면지(장식 쪽)인데 excluded 에 없이 이야기 쪽으로 들어가 있다. 4·11·12쪽 세 쪽이 글 없고, 글은 'Come back, cat!' 되풀이 위주로 매우 짧다. 최소한 12쪽을 빼야 혼자 읽기 책으로 쓸 수 있다." },
+      "question": {
+        "prompt_ko": "고양이가 닭을 보고 깜짝 놀란 그림은 무엇인가요?",
+        "choices": [1, 5, 7],
+        "answer": 2,
+        "evidence": { "illustration": 7, "basis": "text", "quote": "That’s not your friend!" }
+      },
+      "question_note": "",
+      "premeet": [
+        { "word": "come", "point_illustration": null },
+        { "word": "back", "point_illustration": null },
+        { "word": "basket", "point_illustration": 1 },
+        { "word": "stay", "point_illustration": null },
+        { "word": "outside", "point_illustration": null },
+        { "word": "friend", "point_illustration": null },
+        { "word": "play", "point_illustration": null },
+        { "word": "hello", "point_illustration": null }
+      ],
+      "verdict": "fail"
+    }
+  ]
+}

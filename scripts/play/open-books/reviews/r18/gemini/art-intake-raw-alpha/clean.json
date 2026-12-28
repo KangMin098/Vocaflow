@@ -1,0 +1,32 @@
+{
+ "id": "clean",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/clean.webp",
+ "sha256": "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897",
+ "must_show": [
+  "a tidy room: a neatly made bed, toys put away inside a box, an empty floor and three small sparkle marks"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "pass",
+ "seen": [
+  "정돈된 침대",
+  "장난감 상자",
+  "반짝이 표시 3개",
+  "바닥"
+ ],
+ "note": "정리된 침대와 장난감 상자, 반짝이 효과를 통해 깨끗한 방의 상태가 잘 드러나며 제시된 요구 조건을 모두 충족합니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:29:20.515Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "baed7428-1edd-48d1-99a4-6bf571518958",
+ "book_id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+ "model": "onnx-community/whisper-small.en",
+ "served_models": [
+  "claude-opus-5-5",
+  "onnx-community/whisper-small.en (@huggingface/transformers 3.7.5 (Whisper ONNX))"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "fa3227176ffc59ea9584a25729a955f7124bea5ee9bfaf2981b172bc5ede73c2",
+ "clips_sha": "a1f59dd9fe32af6c8f905b11daf7101339b07b88d74116d51bb360ff062bb98e",
+ "sets": [
+  "clear"
+ ],
+ "clips": 3,
+ "heard": 3,
+ "meaning_changes": [],
+ "name_only": [],
+ "minor": [],
+ "at": "2026-12-27T10:08:33.624Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

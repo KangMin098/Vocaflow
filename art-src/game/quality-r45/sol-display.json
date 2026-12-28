@@ -1,0 +1,123 @@
+{
+  "input_sha256": "e489ccb85e4ace817fbfaf7dc0d0834dbabca0faa17da4723d4a19043228e8f8",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "draw",
+      "webp_sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4",
+      "verdict": "PASS",
+      "reason": "빨간 연필 끝과 종이의 집 윤곽이 연결되어 그리는 동작이 읽힌다."
+    },
+    {
+      "word": "write",
+      "webp_sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991",
+      "verdict": "PASS",
+      "reason": "펜촉이 공책의 일렁이는 줄에 닿고 왼쪽 카드 안에서 손과 펜이 보인다."
+    },
+    {
+      "word": "paint",
+      "webp_sha256": "435dddec9bb3efa197e4e573513186e553d265f1afcc1ba27e16de4d106dbd7e",
+      "verdict": "PASS",
+      "reason": "넓은 붓과 나무판의 청록색 칠 경계가 작아져도 뚜렷하다."
+    },
+    {
+      "word": "use",
+      "webp_sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7",
+      "verdict": "PASS",
+      "reason": "망치로 못을 박는 모습이 세 칸 위에 온전히 표시된다."
+    },
+    {
+      "word": "skate",
+      "webp_sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476",
+      "verdict": "PASS",
+      "reason": "오른쪽 보기의 빨간 스케이트와 얼음 궤적이 선·도형과 구별된다."
+    },
+    {
+      "word": "open",
+      "webp_sha256": "1668baa96b1ba49a57c6359dc53169d377450d560a03e790cdc2d2bd50042b4c",
+      "verdict": "PASS",
+      "reason": "들린 뚜껑 아래 상자 안쪽이 보인다."
+    },
+    {
+      "word": "warm",
+      "webp_sha256": "c531c9c013aa90f9d2d9b983b25830ef3f1ad8fd1db71572a91bb7da8c555340",
+      "verdict": "PASS",
+      "reason": "붉은 담요와 컵의 김이 함께 보여 보온 단서가 살아 있다."
+    },
+    {
+      "word": "thank",
+      "webp_sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e",
+      "verdict": "PASS",
+      "reason": "비를 막아 준 뒤 고개를 숙이는 모습이 두 칸에 걸쳐 읽힌다."
+    },
+    {
+      "word": "story",
+      "webp_sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533",
+      "verdict": "PASS",
+      "reason": "펼친 책과 이어지는 장면이 한 묶음으로 표시된다."
+    },
+    {
+      "word": "time",
+      "webp_sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930",
+      "verdict": "PASS",
+      "reason": "같은 나무 주위의 해와 달이 보이고 듣기 배지가 시간 순서를 가리지 않는다."
+    },
+    {
+      "word": "soft",
+      "webp_sha256": "5a6178f147ce652061a699ff0cba442bbd5aec4c5552678ff61c2cbb087b7310",
+      "verdict": "PASS",
+      "reason": "화살표와 눌린 방석의 홈이 보이고 오른쪽 돌과 구분된다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "layout_verdict": "PASS",
+  "issues": [
+    "R45의 write·skate 등 기존 선택 활동은 얇은 흰 점무늬 카드와 평면 기호에 의존해 그림과 조작부의 재질·깊이가 R41 기준에 미달한다."
+  ],
+  "scope": "R45 두 가로 폭의 실제 활동 22장 및 use·thank·story·time·soft의 50장. 초기·재시도·완료와 재료 미도착·늦은 도착 시 기존 판 유지 상태를 7개 모음에서 확인. 이후 R46 화면은 별도 판정.",
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/new-art/grid-0.jpg",
+      "sha256": "6381b1db0cdf20ed590822e17b3950722675391c4f115e93f8d8b2b6ec70fb81"
+    },
+    {
+      "path": "output/course-r43/r2/new-art/grid-12.jpg",
+      "sha256": "89301372d76a85cd2f602f88ba20ec2cbb0792d566036d6d54e971d88baf0773"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-0.jpg",
+      "sha256": "a1cfb12116e1d03e70ef3051b57ae00e5d7b355d0a1bb289da072e156c0795c3"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-10.jpg",
+      "sha256": "d587e8b728b2c748c1be3b561c7d479d6d02905faf9b878aea1ea761b8b4dcbf"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-20.jpg",
+      "sha256": "0d1f2ad6372e241aada7da39f92dc6d6268c6534f59ae51b8d6778929630ab83"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-30.jpg",
+      "sha256": "7aab724a4ee1966a82ee566f46102c2db9ff8f94570b871417b97867101d5752"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/grid-40.jpg",
+      "sha256": "820e47f6dd22bd44dd200f3ba42753ce238d37d43c1c9ce79950c39a62408944"
+    }
+  ],
+  "report_refs": [
+    {
+      "path": "output/course-r43/r2/new-art/results.json",
+      "sha256": "ea3c18170181a16c9bddee88582c60d33a37d1bdc370df954e96b91984075201"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/results.json",
+      "sha256": "db677b6eaa709a05dbe81b23fd954903706bac65a91155c320aac38a1b3aab33"
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "physical_pad_touch": "UNVERIFIED",
+  "live_auth_and_audio": "UNVERIFIED"
+}

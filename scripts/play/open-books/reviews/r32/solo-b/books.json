@@ -1,0 +1,3119 @@
+{
+ "made_at": "2026-12-27T15:17:59.194Z",
+ "pool": 40,
+ "poolByStage": {
+  "1": 22,
+  "2": 16,
+  "3": 2,
+  "4": 0
+ },
+ "items": [
+  {
+   "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+   "title": "A Sweet Apple",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "85a95f22-d4bc-42fa-9682-eb222996ad0f",
+   "pagesSha": "3696b4b26d35bae8a517c32a11a34705e3118a05447509ab58546f4ffabb0e98",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "color",
+      "page": 1
+     },
+     {
+      "word": "sun",
+      "page": 2
+     },
+     {
+      "word": "leaf",
+      "page": 3
+     },
+     {
+      "word": "flower",
+      "page": 5
+     },
+     {
+      "word": "sky",
+      "page": 6
+     },
+     {
+      "word": "apple",
+      "page": 7
+     },
+     {
+      "word": "sweet",
+      "page": 8
+     },
+     {
+      "word": "mother",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Rajani"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+   "title": "Who Will Help Me",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "280fbcaf-cf80-43d6-b053-49c080af532b",
+   "pagesSha": "70ba246d8b307ba7242d477c18016f845db037c2ba256e2dbc3af6493761e956",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "cake",
+      "page": 1
+     },
+     {
+      "word": "help",
+      "page": 8
+     },
+     {
+      "word": "flour",
+      "page": 2
+     },
+     {
+      "word": "eggs",
+      "page": 3
+     },
+     {
+      "word": "butter",
+      "page": 5
+     },
+     {
+      "word": "milk",
+      "page": 5
+     },
+     {
+      "word": "store",
+      "page": 2
+     },
+     {
+      "word": "oven",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Mama",
+     "Peter",
+     "Josie",
+     "Sam",
+     "Bubu",
+     "Aunty Mary"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+   "title": "Bobo Gets Ready",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "af51f3b2-22d6-484f-9e19-f23b35a873d6",
+   "pagesSha": "0fde7e720bcea55f80b595fdc65ab48e989ff9929937d3955a210dcb4c08e781",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bath",
+      "page": 1
+     },
+     {
+      "word": "breakfast",
+      "page": 3
+     },
+     {
+      "word": "water",
+      "page": 4
+     },
+     {
+      "word": "bag",
+      "page": 5
+     },
+     {
+      "word": "helmet",
+      "page": 6
+     },
+     {
+      "word": "school",
+      "page": 7
+     },
+     {
+      "word": "takes",
+      "page": 1
+     },
+     {
+      "word": "eats",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Bobo"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 9
+  },
+  {
+   "bookId": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+   "title": "If Animals Could Dance",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "fa1ed99c-5493-4e66-9efb-6c52f425c07f",
+   "pagesSha": "cb4cd74a19597b3994fb941316e73e5b903dacb9bcf25e9653988df4f9f8c341",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "dance",
+      "page": 1
+     },
+     {
+      "word": "animals",
+      "page": 8
+     },
+     {
+      "word": "leg",
+      "page": 1
+     },
+     {
+      "word": "trunk",
+      "page": 3
+     },
+     {
+      "word": "tail",
+      "page": 6
+     },
+     {
+      "word": "wings",
+      "page": 5
+     },
+     {
+      "word": "chicken",
+      "page": 5
+     },
+     {
+      "word": "owl",
+      "page": 7
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 9
+  },
+  {
+   "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+   "title": "Who can help me?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "8aa37c91-850b-4a23-bdc0-a8aeef7609e8",
+   "pagesSha": "b29b4e6ab4cb484999d6e08939c22e537f69d6e61ce65b008ce70e4076f41c2d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "book",
+      "page": 1
+     },
+     {
+      "word": "picture",
+      "page": 3
+     },
+     {
+      "word": "draw",
+      "page": 3
+     },
+     {
+      "word": "paint",
+      "page": 3
+     },
+     {
+      "word": "cut",
+      "page": 4
+     },
+     {
+      "word": "glue",
+      "page": 5
+     },
+     {
+      "word": "write",
+      "page": 6
+     },
+     {
+      "word": "story",
+      "page": 6
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 9
+  },
+  {
+   "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+   "title": "Crab and Fish Are Friends",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "55dfc711-7fe4-4f65-8b69-3d49bc8db545",
+   "pagesSha": "3cfc9a0b14678bf0ece95e0873f51d2014f3b3eed04a65e8618414c03a07d42c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "friends",
+      "page": 1
+     },
+     {
+      "word": "swim",
+      "page": 7
+     },
+     {
+      "word": "legs",
+      "page": 4
+     },
+     {
+      "word": "tail",
+      "page": 3
+     },
+     {
+      "word": "eyes",
+      "page": 2
+     },
+     {
+      "word": "sea",
+      "page": 10
+     },
+     {
+      "word": "together",
+      "page": 9
+     },
+     {
+      "word": "play",
+      "page": 9
+     }
+    ],
+    "names": [
+     "Crab",
+     "Fish"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+   "title": "Naughty Millipede",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "084736f7-764e-4503-8697-b4a036c444cd",
+   "pagesSha": "e46df400d71570f831e2f2c9aa4ca56c566763861997f18c80c687bca6cd3873",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "legs",
+      "page": 1
+     },
+     {
+      "word": "walks",
+      "page": 3
+     },
+     {
+      "word": "scares",
+      "page": 4
+     },
+     {
+      "word": "chicken",
+      "page": 6
+     },
+     {
+      "word": "chases",
+      "page": 8
+     },
+     {
+      "word": "ball",
+      "page": 9
+     },
+     {
+      "word": "rolls",
+      "page": 9
+     },
+     {
+      "word": "tree",
+      "page": 10
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+   "title": "The Visitors",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "67da5fea-b261-4f5e-b9e0-7ec44327735f",
+   "pagesSha": "d2983e831a23b94f55c044207b8ca0b0a27b4d1d9ad2af0dad6eaf5667923cce",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "welcome",
+      "page": 7
+     },
+     {
+      "word": "gift",
+      "page": 3
+     },
+     {
+      "word": "dance",
+      "page": 8
+     },
+     {
+      "word": "share",
+      "page": 10
+     },
+     {
+      "word": "food",
+      "page": 2
+     },
+     {
+      "word": "clean",
+      "page": 1
+     },
+     {
+      "word": "sing",
+      "page": 6
+     },
+     {
+      "word": "greet",
+      "page": 4
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+   "title": "A Little Monkey and a Fish",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "b0303652-1e3b-4193-9568-a4b75a7b8b3a",
+   "pagesSha": "7a5d95439516ba37a3cf4e6e08d2af26159ed6f7a029be6731599659e7ae3dff",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "leaves",
+      "page": 2
+     },
+     {
+      "word": "branch",
+      "page": 4
+     },
+     {
+      "word": "tree",
+      "page": 1
+     },
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "strong",
+      "page": 7
+     },
+     {
+      "word": "safe",
+      "page": 11
+     },
+     {
+      "word": "water",
+      "page": 6
+     },
+     {
+      "word": "smart",
+      "page": 10
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "5e243995-6578-46fa-87fd-29fe51543552",
+   "title": "Helping Bird",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "8f14a99f-d30c-4582-87b3-0737e361b0c8",
+   "pagesSha": "d4d421d3ad4fc29be2a2a1dd552e50bbd37325a3c29d5c0cb13de01f6043c7d4",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "nest",
+      "page": 4
+     },
+     {
+      "word": "weak",
+      "page": 5
+     },
+     {
+      "word": "strong",
+      "page": 11
+     },
+     {
+      "word": "feeds",
+      "page": 6
+     },
+     {
+      "word": "fly",
+      "page": 11
+     },
+     {
+      "word": "buffalo",
+      "page": 2
+     },
+     {
+      "word": "returns",
+      "page": 8
+     },
+     {
+      "word": "mom",
+      "page": 8
+     }
+    ],
+    "names": [
+     "Bouavanh"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+   "title": "I Am Not Scared Of The Rain",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "b5f3d1a9-4cac-4db6-8e6b-96ffc74adeef",
+   "pagesSha": "aafa7aaf4861d51b5d699c8e96da7206d951a70bbfed9c0a0a9de48fb9e78559",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "umbrella",
+      "page": 3
+     },
+     {
+      "word": "rain",
+      "page": 5
+     },
+     {
+      "word": "wet",
+      "page": 3
+     },
+     {
+      "word": "cold",
+      "page": 7
+     },
+     {
+      "word": "sick",
+      "page": 10
+     },
+     {
+      "word": "catch",
+      "page": 7
+     },
+     {
+      "word": "need",
+      "page": 5
+     },
+     {
+      "word": "school",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Cat",
+     "Dog"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+   "title": "I Can Climb!",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "773399fd-6dcf-40c3-9085-528faecfb991",
+   "pagesSha": "0901078219799d4c4d1f9159f751c927202a5adf5d2810cfba33f8a196b50104",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "climb",
+      "page": 2
+     },
+     {
+      "word": "down",
+      "page": 3
+     },
+     {
+      "word": "up",
+      "page": 2
+     },
+     {
+      "word": "chair",
+      "page": 4
+     },
+     {
+      "word": "table",
+      "page": 6
+     },
+     {
+      "word": "steps",
+      "page": 2
+     },
+     {
+      "word": "afraid",
+      "page": 9
+     },
+     {
+      "word": "slowly",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Sonu",
+     "Papa"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "4d8d4d57-46d8-4501-8e33-3ba546936b83",
+   "title": "My Pets",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "96a448c4-f49c-4cff-a491-95ad596b6c84",
+   "pagesSha": "7d88d3c24471620cce935fdff29912bacaef449b6e8dd28c65cb7b530a056167",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "count",
+      "page": 3
+     },
+     {
+      "word": "chicks",
+      "page": 7
+     },
+     {
+      "word": "ducks",
+      "page": 10
+     },
+     {
+      "word": "pigs",
+      "page": 11
+     },
+     {
+      "word": "feed",
+      "page": 9
+     },
+     {
+      "word": "brother",
+      "page": 1
+     },
+     {
+      "word": "sound",
+      "page": 5
+     },
+     {
+      "word": "hurry",
+      "page": 9
+     }
+    ],
+    "names": [
+     "Somsy"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+   "title": "Wild Cat! Wild Cat!",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "f54b3086-cd87-4f0f-a17b-bbff598a99ef",
+   "pagesSha": "01b717996df3e352b20e1c155874166fc7d4570538410fb13e0cd4d5967facad",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "wild",
+      "page": 1
+     },
+     {
+      "word": "cats",
+      "page": 1
+     },
+     {
+      "word": "spots",
+      "page": 3
+     },
+     {
+      "word": "manes",
+      "page": 2
+     },
+     {
+      "word": "mountains",
+      "page": 5
+     },
+     {
+      "word": "desert",
+      "page": 6
+     },
+     {
+      "word": "jungle",
+      "page": 10
+     },
+     {
+      "word": "ears",
+      "page": 7
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "b53acc34-3d53-4644-93b4-88b547f7138e",
+   "title": "Donkey And Ox",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "dcc4045b-6acc-4c5a-9dc8-768396d3af5b",
+   "pagesSha": "f21efe9ae10ae909dbd2fb6b80f6a957d6519d2333c2cee14223a93b90b2cf07",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "farmer",
+      "page": 1
+     },
+     {
+      "word": "donkey",
+      "page": 2
+     },
+     {
+      "word": "home",
+      "page": 10
+     },
+     {
+      "word": "rest",
+      "page": 4
+     },
+     {
+      "word": "work",
+      "page": 12
+     },
+     {
+      "word": "friends",
+      "page": 2
+     },
+     {
+      "word": "day",
+      "page": 6
+     },
+     {
+      "word": "tomorrow",
+      "page": 12
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "27630120-af55-4a9a-9996-b34a391a85dd",
+   "title": "One Big Cake",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "fec90d75-0ef2-4a91-bf05-946ea4e298b5",
+   "pagesSha": "23b94fbec8bc42507950173b7928fa334a2fbbe9a6a9a750266296c7eff89f0c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "cake",
+      "page": 1
+     },
+     {
+      "word": "pieces",
+      "page": 2
+     },
+     {
+      "word": "cuts",
+      "page": 2
+     },
+     {
+      "word": "grandma",
+      "page": 3
+     },
+     {
+      "word": "grandpa",
+      "page": 4
+     },
+     {
+      "word": "uncle",
+      "page": 8
+     },
+     {
+      "word": "sister",
+      "page": 9
+     },
+     {
+      "word": "eat",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Dom Dom"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+   "title": "Thambu's Kite",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "3cfa5c39-94e5-4ccd-a3f9-9fe95f875df7",
+   "pagesSha": "91060cb664ec468f97b89351985670220da27b43745eca4a863fa39f3d029c51",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "kite",
+      "page": 2
+     },
+     {
+      "word": "runs",
+      "page": 3
+     },
+     {
+      "word": "after",
+      "page": 3
+     },
+     {
+      "word": "family",
+      "page": 1
+     },
+     {
+      "word": "everyone",
+      "page": 10
+     },
+     {
+      "word": "catches",
+      "page": 12
+     },
+     {
+      "word": "stops",
+      "page": 11
+     },
+     {
+      "word": "flies",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Thambu",
+     "Appa",
+     "Amma",
+     "Akka",
+     "Chinamma",
+     "Mama"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+   "title": "The Lost Duckling",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "b5e0802d-c58f-4a57-9dcb-fbaebdd45306",
+   "pagesSha": "09da41c606b7e673d6ff3ccdf5d73cb3b7f79555e6fee9ca0791cf23c584a72c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "hurt",
+      "page": 1
+     },
+     {
+      "word": "friends",
+      "page": 9
+     },
+     {
+      "word": "mother",
+      "page": 11
+     },
+     {
+      "word": "home",
+      "page": 12
+     },
+     {
+      "word": "goodbye",
+      "page": 13
+     },
+     {
+      "word": "little",
+      "page": 11
+     },
+     {
+      "word": "away",
+      "page": 4
+     },
+     {
+      "word": "back",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Tharul",
+     "Ducky"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "dbcec802-1462-4b78-b07e-1da596089820",
+   "title": "The Three Little Kittens",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "6e78aeb4-6af3-482a-8c68-c13f0de620cc",
+   "pagesSha": "5a3d0e657accd4696eb035198bd7a63089b696cd1a55cbcfa5eb25dd5cb9cb4c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "kittens",
+      "page": 1
+     },
+     {
+      "word": "run",
+      "page": 3
+     },
+     {
+      "word": "follows",
+      "page": 4
+     },
+     {
+      "word": "faster",
+      "page": 5
+     },
+     {
+      "word": "help",
+      "page": 11
+     },
+     {
+      "word": "happy",
+      "page": 12
+     },
+     {
+      "word": "friend",
+      "page": 13
+     },
+     {
+      "word": "surprise",
+      "page": 13
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+   "title": "Who Can Fly without Wings?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "7f07cd3e-f666-4735-83da-93641a08c18b",
+   "pagesSha": "c2ef3f10ffb7025e179d1344fb97a3207ba5471622c0e49a994596a1a7ebef79",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "wings",
+      "page": 1
+     },
+     {
+      "word": "fly",
+      "page": 1
+     },
+     {
+      "word": "birds",
+      "page": 1
+     },
+     {
+      "word": "butterflies",
+      "page": 3
+     },
+     {
+      "word": "clouds",
+      "page": 6
+     },
+     {
+      "word": "kites",
+      "page": 7
+     },
+     {
+      "word": "imagination",
+      "page": 13
+     },
+     {
+      "word": "without",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Tithi",
+     "Anu",
+     "Kushum"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 14
+  },
+  {
+   "bookId": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+   "title": "Putu and Gutu",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "84ec8c42-1ce5-40f2-aaea-60b6fe676933",
+   "pagesSha": "e1e008ad8bd88d0f448453a30517e5647875a62500afe9732156242498d87089",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "swims",
+      "page": 1
+     },
+     {
+      "word": "hides",
+      "page": 9
+     },
+     {
+      "word": "dives",
+      "page": 7
+     },
+     {
+      "word": "pond",
+      "page": 1
+     },
+     {
+      "word": "leaps",
+      "page": 6
+     },
+     {
+      "word": "follows",
+      "page": 5
+     },
+     {
+      "word": "eat",
+      "page": 1
+     },
+     {
+      "word": "find",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Putu",
+     "Gutu"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "70c07231-3bde-4232-8956-5b1ce3a07f16",
+   "title": "Tractor Gets Help",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 1,
+   "catalogId": "929d5f21-3d6a-4ef3-8893-0994117038a0",
+   "pagesSha": "eda7c77bb9d44e575e9a9aa669769ec1aab69fbcd410ec26b3f4f12aa4f8ec47",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sick",
+      "page": 4
+     },
+     {
+      "word": "friends",
+      "page": 3
+     },
+     {
+      "word": "medicine",
+      "page": 9
+     },
+     {
+      "word": "careful",
+      "page": 7
+     },
+     {
+      "word": "well",
+      "page": 10
+     },
+     {
+      "word": "celebrate",
+      "page": 12
+     },
+     {
+      "word": "party",
+      "page": 13
+     },
+     {
+      "word": "fast",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Lorry",
+     "Scooter",
+     "Tractor"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "1-2",
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 혼자 읽기 · 열린 바다 혼자 읽기(빠르게 여러 권)"
+    }
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "8d1634c9-efb4-4154-9d6b-abc0ea48719d",
+   "title": "Dancing",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "28c19f6e-59e1-43cf-ac42-bc88693d1135",
+   "pagesSha": "080e8dee07ef3e29071234e6f658eaef0a3611c7183a1d0a32c48d9c9ae8da22",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "dance",
+      "page": 1
+     },
+     {
+      "word": "happy",
+      "page": 1
+     },
+     {
+      "word": "sad",
+      "page": 1
+     },
+     {
+      "word": "angry",
+      "page": 1
+     },
+     {
+      "word": "teacher",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 3
+     },
+     {
+      "word": "healthy",
+      "page": 3
+     },
+     {
+      "word": "surprise",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 5
+  },
+  {
+   "bookId": "f7f2ea63-7e9f-43eb-8a70-ee319d812be3",
+   "title": "Spider, Spider",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "ab682374-ae51-4e76-a606-70326ed0da0a",
+   "pagesSha": "92e747c19998734a9e7a2c4c48bc3028880b65af7c69fa4d39e886c0bbe88410",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "spider",
+      "page": 3
+     },
+     {
+      "word": "eyes",
+      "page": 2
+     },
+     {
+      "word": "legs",
+      "page": 4
+     },
+     {
+      "word": "crawl",
+      "page": 4
+     },
+     {
+      "word": "wall",
+      "page": 4
+     },
+     {
+      "word": "night",
+      "page": 5
+     },
+     {
+      "word": "catch",
+      "page": 6
+     },
+     {
+      "word": "insects",
+      "page": 6
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "a21c10de-af36-42a0-b783-f2d8441ae211",
+   "title": "The New Boy",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "eaf15e3a-f049-4dc3-a14b-4e408075d0c9",
+   "pagesSha": "989b67a2630db029d24f85c79c7a93dec65253b0adab4f3565ec44a9689b6e4a",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "new",
+      "page": 3
+     },
+     {
+      "word": "boy",
+      "page": 3
+     },
+     {
+      "word": "baskets",
+      "page": 5
+     },
+     {
+      "word": "friends",
+      "page": 6
+     },
+     {
+      "word": "ball",
+      "page": 4
+     },
+     {
+      "word": "kick",
+      "page": 4
+     },
+     {
+      "word": "teach",
+      "page": 8
+     },
+     {
+      "word": "welcome",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Manu",
+     "Peter",
+     "Maria",
+     "Tom",
+     "Joe"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 8
+  },
+  {
+   "bookId": "d731c482-1286-42c6-98d7-55c7d0aa5246",
+   "title": "Poki Pig",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "1f1283f9-7885-4ff9-9e2c-921ba70950a2",
+   "pagesSha": "128297ff50d6b9ad03984edc9e62848e026459a9157beaccbc9792e2d24d51d5",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "school",
+      "page": 1
+     },
+     {
+      "word": "pigs",
+      "page": 6
+     },
+     {
+      "word": "stay",
+      "page": 1
+     },
+     {
+      "word": "follow",
+      "page": 3
+     },
+     {
+      "word": "classroom",
+      "page": 4
+     },
+     {
+      "word": "teacher",
+      "page": 6
+     },
+     {
+      "word": "desk",
+      "page": 6
+     },
+     {
+      "word": "home",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Poki",
+     "Telu"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "da5b0c3b-94ca-4b74-94da-9b391f0a3790",
+   "title": "The Rooster and the Sun",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "03014e3e-9a16-4cac-b7c4-3ffda80331fb",
+   "pagesSha": "6e0bfe76ad59f6f0bc477e2af6913d7767ccd0a8a7afb66d60636d5bd216b3f8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "rooster",
+      "page": 1
+     },
+     {
+      "word": "sun",
+      "page": 2
+     },
+     {
+      "word": "morning",
+      "page": 2
+     },
+     {
+      "word": "light",
+      "page": 3
+     },
+     {
+      "word": "sleeps",
+      "page": 9
+     },
+     {
+      "word": "dark",
+      "page": 8
+     },
+     {
+      "word": "moon",
+      "page": 10
+     },
+     {
+      "word": "stars",
+      "page": 10
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 10
+  },
+  {
+   "bookId": "3cb81ded-01a6-4810-9783-e3cd89f98602",
+   "title": "My Garden",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "a1c11c50-bfa8-4d8d-a377-5542cd0ce53d",
+   "pagesSha": "de51888ffcd5297909655b3298f43fa424c474a71d669df6dbafabf8f569a5a0",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "garden",
+      "page": 1
+     },
+     {
+      "word": "flowers",
+      "page": 1
+     },
+     {
+      "word": "bees",
+      "page": 2
+     },
+     {
+      "word": "butterfly",
+      "page": 7
+     },
+     {
+      "word": "honey",
+      "page": 2
+     },
+     {
+      "word": "grow",
+      "page": 10
+     },
+     {
+      "word": "sun",
+      "page": 10
+     },
+     {
+      "word": "shy",
+      "page": 7
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+   "title": "Why Don't They Sprout?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "543cf31b-b6b9-4730-827c-12de07acec16",
+   "pagesSha": "b9b9b7b79c43f26f9673c535910f94d6a423371c88009f717f2acd220264f10c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "seed",
+      "page": 1
+     },
+     {
+      "word": "sunlight",
+      "page": 4
+     },
+     {
+      "word": "soil",
+      "page": 4
+     },
+     {
+      "word": "water",
+      "page": 4
+     },
+     {
+      "word": "plants",
+      "page": 4
+     },
+     {
+      "word": "grow",
+      "page": 9
+     },
+     {
+      "word": "shade",
+      "page": 6
+     },
+     {
+      "word": "bean",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Sone",
+     "Noud",
+     "Grandpa"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 11
+  },
+  {
+   "bookId": "36a33000-b117-48f2-9b10-bd33bcb9ad2a",
+   "title": "Little Pig Shows Off",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "00050546-dee6-4592-b625-24a5dd322b8a",
+   "pagesSha": "4b206c3fa1fe2c8df29dd2f3fcf4751cbf0af4be4d91fea85d89f9cf54f270d0",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "boat",
+      "page": 2
+     },
+     {
+      "word": "friends",
+      "page": 1
+     },
+     {
+      "word": "help",
+      "page": 8
+     },
+     {
+      "word": "alone",
+      "page": 5
+     },
+     {
+      "word": "shore",
+      "page": 8
+     },
+     {
+      "word": "better",
+      "page": 3
+     },
+     {
+      "word": "strong",
+      "page": 1
+     },
+     {
+      "word": "cries",
+      "page": 9
+     }
+    ],
+    "names": [
+     "Little Pig",
+     "Monkey",
+     "Rabbit",
+     "Mouse",
+     "Dog"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "f2e5fd89-6440-42ed-ac37-fd762f892b5a",
+   "title": "The Observant Little Snake",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "059e468d-4799-42d4-9112-d5bf5f4acc61",
+   "pagesSha": "2c56ec996e411227b377cdc40c00ba50238094f9648863e05901d64b2efe6df5",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "slithers",
+      "page": 4
+     },
+     {
+      "word": "hole",
+      "page": 1
+     },
+     {
+      "word": "legs",
+      "page": 2
+     },
+     {
+      "word": "watches",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 7
+     },
+     {
+      "word": "swim",
+      "page": 9
+     },
+     {
+      "word": "fast",
+      "page": 5
+     },
+     {
+      "word": "friends",
+      "page": 10
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "bf99600f-a344-422c-80e1-cbbcf966ecae",
+   "title": "Come Back, Cat!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "55a1dde3-d9cc-4a4b-a176-46131f2f133f",
+   "pagesSha": "008b4b94626be2eab35d6f2f8eb866ce1b6089591e66f978ef4c4a0bc3f3948b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "come",
+      "page": 1
+     },
+     {
+      "word": "back",
+      "page": 1
+     },
+     {
+      "word": "basket",
+      "page": 2
+     },
+     {
+      "word": "stay",
+      "page": 2
+     },
+     {
+      "word": "outside",
+      "page": 4
+     },
+     {
+      "word": "friend",
+      "page": 8
+     },
+     {
+      "word": "play",
+      "page": 1
+     },
+     {
+      "word": "hello",
+      "page": 9
+     }
+    ],
+    "names": []
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+   "title": "Too Big, Too Small",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "960af76d-f4c8-4a9e-8430-5d191c49efab",
+   "pagesSha": "908a4203fcbefd643bdde2df3accf8175428369d7deb8c82b1128717cb07af6b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "size",
+      "page": 8
+     },
+     {
+      "word": "carry",
+      "page": 4
+     },
+     {
+      "word": "baby",
+      "page": 3
+     },
+     {
+      "word": "hug",
+      "page": 13
+     },
+     {
+      "word": "school",
+      "page": 2
+     },
+     {
+      "word": "enough",
+      "page": 9
+     },
+     {
+      "word": "lift",
+      "page": 1
+     },
+     {
+      "word": "stories",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Shanu",
+     "Ammi",
+     "Abbu",
+     "Dadu",
+     "Dadi"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 13
+  },
+  {
+   "bookId": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+   "title": "Cat & Dog and the Rain",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "0273aea5-ed8e-40c9-8717-a81179aa3b18",
+   "pagesSha": "dae07163fd587ce3f2ade6ccb7171351cda1663bcbaa2c0fd2ffa9dc8e0376e1",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "rain",
+      "page": 9
+     },
+     {
+      "word": "umbrella",
+      "page": 11
+     },
+     {
+      "word": "clouds",
+      "page": 7
+     },
+     {
+      "word": "sun",
+      "page": 5
+     },
+     {
+      "word": "school",
+      "page": 6
+     },
+     {
+      "word": "sky",
+      "page": 4
+     },
+     {
+      "word": "moon",
+      "page": 4
+     },
+     {
+      "word": "stars",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Cat",
+     "Dog",
+     "Elephant"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "e49134f4-6a22-4cda-84a0-c0da54b55f94",
+   "title": "Chunu and Munu Read",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "b77c784e-b5c9-437e-b051-c84cc6ac03c4",
+   "pagesSha": "f69efc7708d154071c3ebd520edc9639dd763c9a52eb48e3bc862d5f83fa887c",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "library",
+      "page": 2
+     },
+     {
+      "word": "books",
+      "page": 5
+     },
+     {
+      "word": "read",
+      "page": 6
+     },
+     {
+      "word": "story",
+      "page": 7
+     },
+     {
+      "word": "pictures",
+      "page": 5
+     },
+     {
+      "word": "together",
+      "page": 9
+     },
+     {
+      "word": "flowers",
+      "page": 3
+     },
+     {
+      "word": "butterflies",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Chunu",
+     "Munu"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "342b1668-ff44-41a2-a0b6-91ec1b461854",
+   "title": "The Peacock Who Wished to Fly",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "b5be8884-e357-452f-8f02-05f349a4ff68",
+   "pagesSha": "850af81b265a4ca49f3ed1c70791055c9c8e3e0b494917d919393fd04f10f164",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "feathers",
+      "page": 7
+     },
+     {
+      "word": "birds",
+      "page": 2
+     },
+     {
+      "word": "tail",
+      "page": 13
+     },
+     {
+      "word": "beautiful",
+      "page": 8
+     },
+     {
+      "word": "dream",
+      "page": 2
+     },
+     {
+      "word": "collect",
+      "page": 7
+     },
+     {
+      "word": "wings",
+      "page": 6
+     },
+     {
+      "word": "fly",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Tausi"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 15
+  },
+  {
+   "bookId": "2d826202-89eb-46bd-953b-2d23942cea25",
+   "title": "Missing a Friend",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "e4da6fa3-b7d3-4aee-a0f2-1a473217cd7a",
+   "pagesSha": "b6d7c51e0620a96188fca9bc1bcc4f200549c232e1f868d14747bfc11c189244",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "misses",
+      "page": 9
+     },
+     {
+      "word": "aunt",
+      "page": 1
+     },
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "visit",
+      "page": 1
+     },
+     {
+      "word": "sad",
+      "page": 1
+     },
+     {
+      "word": "sorry",
+      "page": 13
+     },
+     {
+      "word": "river",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Yangjee",
+     "Lucky"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 17
+  },
+  {
+   "bookId": "c3ec7b38-fb7b-4a79-9c61-a80d074b8d3a",
+   "title": "Sani and Suri",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 2,
+   "catalogId": "830e56d3-7651-4c01-a253-b48510396259",
+   "pagesSha": "bb9677df20f0803b88729c70f0241147009b2eb3e31280a5ba7946d5d6145bb3",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "find",
+      "page": 6
+     },
+     {
+      "word": "home",
+      "page": 4
+     },
+     {
+      "word": "tree",
+      "page": 11
+     },
+     {
+      "word": "street",
+      "page": 9
+     },
+     {
+      "word": "clean",
+      "page": 23
+     },
+     {
+      "word": "dirty",
+      "page": 24
+     },
+     {
+      "word": "little",
+      "page": 14
+     },
+     {
+      "word": "cry",
+      "page": 27
+     }
+    ],
+    "names": [
+     "Sani",
+     "Suri"
+    ]
+   },
+   "usageDraft": {
+    "walk": {
+     "bands": [],
+     "status": "rejected",
+     "reason": "그림만으로 장면이 이해되지 않음"
+    },
+    "aloud": {
+     "bands": [
+      "3-4"
+     ],
+     "status": "draft"
+    },
+    "read": {
+     "bands": [
+      "3-4",
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 3~4 같이 읽기 · 섬 5~6 같이 → 혼자 읽기 · 열린 바다 혼자 읽기"
+    }
+   },
+   "pages": 28
+  },
+  {
+   "bookId": "e876fa24-4add-42a1-8804-3a490bcee507",
+   "title": "Mod the Toad",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 3,
+   "catalogId": "8b3e1638-b37a-4cb9-bc1b-329a2da9845a",
+   "pagesSha": "cbf63d327ab01e6e3b7fe93cc66e941ead24915bfd0f036cd76c1765de6c57ec",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "skin",
+      "page": 1
+     },
+     {
+      "word": "dry",
+      "page": 2
+     },
+     {
+      "word": "adventure",
+      "page": 1
+     },
+     {
+      "word": "fire",
+      "page": 8
+     },
+     {
+      "word": "pond",
+      "page": 9
+     },
+     {
+      "word": "chameleon",
+      "page": 5
+     },
+     {
+      "word": "hyena",
+      "page": 7
+     },
+     {
+      "word": "rough",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Mod"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "3-4",
+      "5-6"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 3~4 나눠서"
+    },
+    "read": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+    }
+   },
+   "pages": 12
+  },
+  {
+   "bookId": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+   "title": "Goat, The False King",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "seaStage": 3,
+   "catalogId": "78960021-d320-4a63-b262-7d01abc2a718",
+   "pagesSha": "114a8bf89bf0b297ebe6bc6798972d4f69ae9be6b3c2775c4d5190b9170bf6f4",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "king",
+      "page": 1
+     },
+     {
+      "word": "food",
+      "page": 3
+     },
+     {
+      "word": "store",
+      "page": 4
+     },
+     {
+      "word": "rule",
+      "page": 5
+     },
+     {
+      "word": "ropes",
+      "page": 5
+     },
+     {
+      "word": "tie",
+      "page": 5
+     },
+     {
+      "word": "dream",
+      "page": 2
+     },
+     {
+      "word": "farm",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Igodhoobe"
+    ]
+   },
+   "usageDraft": {
+    "aloud": {
+     "bands": [
+      "3-4",
+      "5-6"
+     ],
+     "status": "draft",
+     "mode": "split",
+     "reason": "섬 3~4 나눠서"
+    },
+    "read": {
+     "bands": [
+      "5-6",
+      "open"
+     ],
+     "status": "draft",
+     "mode": "together_to_alone",
+     "reason": "섬 5~6 같이 읽기 · 열린 바다 같이 → 혼자 읽기"
+    }
+   },
+   "pages": 18
+  }
+ ]
+}

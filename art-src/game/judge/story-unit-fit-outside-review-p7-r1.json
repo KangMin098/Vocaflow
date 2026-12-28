@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-outside-review-p7": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "기준 핍과 같은 차림(초록 줄무늬 비니·노란 조개·노란 민소매·남색 반바지·나침반)의 핍이 왼쪽에서 오른쪽으로 달리고 뒤에 움직임 선 두 개가 있다. 아가미 한쪽 세 가닥씩, 발은 둥근 콩 모양, 다른 대상·글자 없음.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-28T00:00:00.000Z",
+  "kind": "ai_review",
+  "items": [
+    { "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f", "title": "The Visitors", "verdict": "kids", "why": "학교에 손님을 맞아 준비하고 춤추며 음식을 나누는 밝은 이야기다." },
+    { "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34", "title": "Crab and Fish Are Friends", "verdict": "kids", "why": "게와 물고기의 생김새를 비교하며 함께 노는 쉬운 우정 이야기다." },
+    { "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01", "title": "I Can Climb!", "verdict": "kids", "why": "올라가기만 하던 아이가 무서움을 이기고 내려오기를 배우는 성장 이야기다." },
+    { "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460", "title": "Too Big, Too Small", "verdict": "kids", "why": "너무 크고 너무 작다는 말에 헷갈린 아이를 가족이 따뜻하게 안아 주는 이야기다." },
+    { "bookId": "5e243995-6578-46fa-87fd-29fe51543552", "title": "Helping Bird", "verdict": "kids", "why": "둥지에서 떨어진 새를 돌봐 엄마에게 돌려보내는 다정한 이야기다." },
+    { "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3", "title": "Who Can Fly without Wings?", "verdict": "kids", "why": "날개 있는 것과 없는 것을 견주다 상상으로 나는 아이들로 끝나는 그림책이다(마지막 쪽만 글 없음)." },
+    { "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8", "title": "Why Don't They Sprout?", "verdict": "kids", "why": "남매가 할아버지에게 배워 씨앗이 햇빛을 받아야 싹튼다는 것을 알아가는 이야기다." },
+    { "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc", "title": "The Lost Duckling", "verdict": "kids", "why": "다친 아기 오리를 돌봐 엄마에게 돌려보내는 이야기로, 다침·고양이 장면은 가볍고 글 없는 쪽이 일부 있다." },
+    { "bookId": "70c07231-3bde-4232-8956-5b1ce3a07f16", "title": "Tractor Gets Help", "verdict": "kids", "why": "아픈 트랙터를 친구들이 도와 낫게 하고 함께 축하하는 이야기다." }
+  ]
+}

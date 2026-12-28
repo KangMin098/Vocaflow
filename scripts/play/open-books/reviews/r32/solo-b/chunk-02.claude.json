@@ -1,0 +1,512 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-solo-read-judge-r32-c02b",
+  "at": "2026-12-27T15:26:25.816Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+      "pagesSha": "7a5d95439516ba37a3cf4e6e08d2af26159ed6f7a029be6731599659e7ae3dff",
+      "pages_seen": 11,
+      "text_picture": {
+        "verdict": "agree",
+        "note": "11쪽 모두 글과 그림이 맞다(나무 위 원숭이 모자 · 잎 따기 · 가지 부러짐 · 물고기가 뛰어오름 · 엄마 손이 잡아 줌 · 덩굴로 물고기를 피함). 그림 위 글자·스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "agree",
+        "note": "아이용 · 영어 바름 · 위험→구출→스스로 지키는 법을 배우는 흐름. 물고기 이빨이 크게 그려졌지만 결말이 밝고 잔인하지 않다."
+      },
+      "question": {
+        "prompt_ko": "나뭇가지가 부러져 아기 원숭이가 떨어지는 그림은 무엇인가요?",
+        "choices": [
+          4,
+          1,
+          10
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 4,
+          "basis": "text",
+          "quote": "The branch broke!"
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "leaves",
+          "point_illustration": 1
+        },
+        {
+          "word": "branch",
+          "point_illustration": 3
+        },
+        {
+          "word": "tree",
+          "point_illustration": 0
+        },
+        {
+          "word": "baby",
+          "point_illustration": 0
+        },
+        {
+          "word": "strong",
+          "point_illustration": null
+        },
+        {
+          "word": "safe",
+          "point_illustration": null
+        },
+        {
+          "word": "water",
+          "point_illustration": 8
+        },
+        {
+          "word": "smart",
+          "point_illustration": null
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "5e243995-6578-46fa-87fd-29fe51543552",
+      "pagesSha": "d4d421d3ad4fc29be2a2a1dd552e50bbd37325a3c29d5c0cb13de01f6043c7d4",
+      "pages_seen": 11,
+      "text_picture": {
+        "verdict": "reject",
+        "note": "삽화 1: 글은 「Bouavanh 과 아빠가 물소를 논으로 몰고 간다」인데 그림은 연 날리는 남자아이와 자전거 탄 남자아이뿐이고 Bouavanh·아빠·물소가 없다. 혼자 읽는 아이가 헷갈린다. 삽화 0 은 제목 글만 있는 새 그림. 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "agree",
+        "note": "아이용 · 다친 새를 돌봐 돌려보내는 따뜻한 흐름. 다만 삽화 4 「She brings its home with her」는 문법 오류(its → it)."
+      },
+      "question": {
+        "prompt_ko": "소녀가 새에게 먹이를 주는 그림은 무엇인가요?",
+        "choices": [
+          5,
+          8,
+          10
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 5,
+          "basis": "text",
+          "quote": "She feeds the bird rice and water."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "nest",
+          "point_illustration": 7
+        },
+        {
+          "word": "weak",
+          "point_illustration": null
+        },
+        {
+          "word": "strong",
+          "point_illustration": null
+        },
+        {
+          "word": "feeds",
+          "point_illustration": 5
+        },
+        {
+          "word": "fly",
+          "point_illustration": 10
+        },
+        {
+          "word": "buffalo",
+          "point_illustration": 2
+        },
+        {
+          "word": "returns",
+          "point_illustration": null
+        },
+        {
+          "word": "mom",
+          "point_illustration": null
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+      "pagesSha": "aafa7aaf4861d51b5d699c8e96da7206d951a70bbfed9c0a0a9de48fb9e78559",
+      "pages_seen": 11,
+      "text_picture": {
+        "verdict": "agree",
+        "note": "글 쪽과 그림이 맞다(개가 우산 없이 빗속으로 나감 · 고양이가 우산을 쓰고 감 · 젖은 개가 학교에 도착 · 담요를 덮고 아픔 · 마지막에 함께 우산). 삽화 4 는 개의 말인데 그림은 우산 쓴 고양이라 약간 어긋나지만 고양이에게 하는 말이라 헷갈릴 정도는 아니다. 그림만 있는 쪽 3개(1·3·5). 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "agree",
+        "note": "아이용 · 영어 바름 · 충고를 안 듣고 감기에 걸린 뒤 깨닫는 짧은 교훈 흐름, 밝게 끝난다. 그림만 있는 쪽은 소수."
+      },
+      "question": {
+        "prompt_ko": "개가 감기에 걸려 아픈 그림은 무엇인가요?",
+        "choices": [
+          9,
+          7,
+          2
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 9,
+          "basis": "text",
+          "quote": "Dog caught a cold and felt sick."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "umbrella",
+          "point_illustration": 3
+        },
+        {
+          "word": "rain",
+          "point_illustration": 5
+        },
+        {
+          "word": "wet",
+          "point_illustration": 7
+        },
+        {
+          "word": "cold",
+          "point_illustration": null
+        },
+        {
+          "word": "sick",
+          "point_illustration": 9
+        },
+        {
+          "word": "catch",
+          "point_illustration": null
+        },
+        {
+          "word": "need",
+          "point_illustration": null
+        },
+        {
+          "word": "school",
+          "point_illustration": 8
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+      "pagesSha": "0901078219799d4c4d1f9159f751c927202a5adf5d2810cfba33f8a196b50104",
+      "pages_seen": 11,
+      "text_picture": {
+        "verdict": "agree",
+        "note": "11쪽 모두 맞다(계단 오르기 · 계단 위에서 못 내려옴 · 의자 · 의자에서 못 내려옴 · 탁자 · 아빠가 가리킴 · 겁난 얼굴 · 천천히 내려옴 · 해냄). 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "agree",
+        "note": "아이용 · 영어 바름(learnt 는 영국식) · 반복 구조에 스스로 해내는 결말."
+      },
+      "question": {
+        "prompt_ko": "소년이 계단을 올라가는 그림은 무엇인가요?",
+        "choices": [
+          1,
+          3,
+          5
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "I can climb up the steps."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "climb",
+          "point_illustration": 1
+        },
+        {
+          "word": "down",
+          "point_illustration": null
+        },
+        {
+          "word": "up",
+          "point_illustration": null
+        },
+        {
+          "word": "chair",
+          "point_illustration": 3
+        },
+        {
+          "word": "table",
+          "point_illustration": 5
+        },
+        {
+          "word": "steps",
+          "point_illustration": 2
+        },
+        {
+          "word": "afraid",
+          "point_illustration": null
+        },
+        {
+          "word": "slowly",
+          "point_illustration": null
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "4d8d4d57-46d8-4501-8e33-3ba546936b83",
+      "pagesSha": "7d88d3c24471620cce935fdff29912bacaef449b6e8dd28c65cb7b530a056167",
+      "pages_seen": 11,
+      "text_picture": {
+        "verdict": "agree",
+        "note": "대체로 맞다(돼지·새끼 오리·병아리 세기, 닭·오리·돼지 먹이 주기). 삽화 4 는 꽥꽥 소리를 듣는 장면인데 오리가 안 보이지만 소리를 듣는 장면이라 허용. 그림 모서리에 원본 쪽 번호가 작게 찍혀 있다(워터마크 아님). 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "reject",
+        "note": "영어가 바르지 않다: 대사에 따옴표가 없어 서술과 섞인다(삽화 2 「Mom, we’re going to go and count the piglets.」 · 삽화 4 「Children, what is that sound? The sound of ducklings.」). 혼자 읽는 아이가 누가 말하는지 알 수 없다. 「1, 2, 3, 4, and five, including their mom」도 어색하다."
+      },
+      "question": {
+        "prompt_ko": "아이들이 돼지에게 먹이를 주는 그림은 무엇인가요?",
+        "choices": [
+          10,
+          3,
+          7
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 10,
+          "basis": "text",
+          "quote": "Somsy and her younger brother hurry to feed the pigs."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "count",
+          "point_illustration": null
+        },
+        {
+          "word": "chicks",
+          "point_illustration": 7
+        },
+        {
+          "word": "ducks",
+          "point_illustration": 5
+        },
+        {
+          "word": "pigs",
+          "point_illustration": 3
+        },
+        {
+          "word": "feed",
+          "point_illustration": 10
+        },
+        {
+          "word": "brother",
+          "point_illustration": null
+        },
+        {
+          "word": "sound",
+          "point_illustration": null
+        },
+        {
+          "word": "hurry",
+          "point_illustration": null
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+      "pagesSha": "01b717996df3e352b20e1c155874166fc7d4570538410fb13e0cd4d5967facad",
+      "pages_seen": 11,
+      "text_picture": {
+        "verdict": "agree",
+        "note": "쪽마다 말한 들고양이가 그림에 있다(호랑이 · 사자 갈기 · 표범 무늬 · 나무 위 구름표범 · 눈표범과 마눌 · 사막 고양이 · 털 난 귀의 카라칼·스라소니 · 물고기 문 삵 · 가장 작은 고양이 · 정글살쾡이). 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "agree",
+        "note": "아이용 정보책 · 반복 구조로 흐름이 있다 · 영어 바름(느낌표 앞 띄어쓰기만 사소). 마지막 쪽 쥐를 쫓는 장면은 잔인하지 않다."
+      },
+      "question": {
+        "prompt_ko": "물고기를 입에 문 들고양이가 있는 그림은 무엇인가요?",
+        "choices": [
+          7,
+          0,
+          5
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 7,
+          "basis": "text",
+          "quote": "Some wild cats love to fish."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "wild",
+          "point_illustration": null
+        },
+        {
+          "word": "cats",
+          "point_illustration": 6
+        },
+        {
+          "word": "spots",
+          "point_illustration": 2
+        },
+        {
+          "word": "manes",
+          "point_illustration": 1
+        },
+        {
+          "word": "mountains",
+          "point_illustration": 4
+        },
+        {
+          "word": "desert",
+          "point_illustration": 5
+        },
+        {
+          "word": "jungle",
+          "point_illustration": null
+        },
+        {
+          "word": "ears",
+          "point_illustration": 6
+        }
+      ],
+      "verdict": "pass"
+    },
+    {
+      "bookId": "b53acc34-3d53-4644-93b4-88b547f7138e",
+      "pagesSha": "f21efe9ae10ae909dbd2fb6b80f6a957d6519d2333c2cee14223a93b90b2cf07",
+      "pages_seen": 12,
+      "text_picture": {
+        "verdict": "reject",
+        "note": "삽화 2: 글은 소가 「I am very tired today」라고 말하는데 그림의 생각 풍선은 당나귀 쪽에서 나오며 짐을 진 당나귀를 보여 준다(당나귀 대사 「I worked harder」에 맞는 그림). 누가 말하는지 헷갈린다. 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "reject",
+        "note": "아이용이 아니다: 삽화 10 에 가죽이 벗겨져 매달린 동물 사체를 두 사람이 다루는 그림과 「he will kill you for meat」 글. 9~12살 혼자 읽기에 잔인·겁주는 장면이다. 영어도 따옴표 앞 띄어쓰기 누락 등 거칠다."
+      },
+      "question": {
+        "prompt_ko": "농부가 당나귀로 밭을 가는 그림은 무엇인가요?",
+        "choices": [
+          8,
+          9,
+          0
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 8,
+          "basis": "text",
+          "quote": "The farmer took the donkey out to plough the land."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "farmer",
+          "point_illustration": 0
+        },
+        {
+          "word": "donkey",
+          "point_illustration": 1
+        },
+        {
+          "word": "home",
+          "point_illustration": null
+        },
+        {
+          "word": "rest",
+          "point_illustration": null
+        },
+        {
+          "word": "work",
+          "point_illustration": null
+        },
+        {
+          "word": "friends",
+          "point_illustration": null
+        },
+        {
+          "word": "day",
+          "point_illustration": null
+        },
+        {
+          "word": "tomorrow",
+          "point_illustration": null
+        }
+      ],
+      "verdict": "fail"
+    },
+    {
+      "bookId": "27630120-af55-4a9a-9996-b34a391a85dd",
+      "pagesSha": "23b94fbec8bc42507950173b7928fa334a2fbbe9a6a9a750266296c7eff89f0c",
+      "pages_seen": 13,
+      "text_picture": {
+        "verdict": "agree",
+        "note": "쪽마다 말한 가족 코끼리와 케이크 조각이 그림에 있다(할머니 보행기 · 할아버지 신문 · 엄마 · 아빠 컴퓨터 · 이모 · 삼촌 사다리 · 누나 공 · 돔돔). 삽화 10 에 여섯 명, 삽화 11 에 둘이 먹음 — 글과 일치. 삽화 12 는 글 없는 마지막 케이크 그림. 스톡 사진 워터마크 없음."
+      },
+      "usage": {
+        "verdict": "agree",
+        "note": "아이용 · 영어 바름 · 나누기와 가족 낱말을 반복하는 흐름, 함께 먹는 밝은 결말. 그림만 있는 쪽은 1쪽."
+      },
+      "question": {
+        "prompt_ko": "돔돔이 케이크를 여덟 조각으로 자르는 그림은 무엇인가요?",
+        "choices": [
+          1,
+          10,
+          9
+        ],
+        "answer": 0,
+        "evidence": {
+          "illustration": 1,
+          "basis": "text",
+          "quote": "Dom Dom cuts the cake into eight pieces."
+        }
+      },
+      "question_note": "",
+      "premeet": [
+        {
+          "word": "cake",
+          "point_illustration": 0
+        },
+        {
+          "word": "pieces",
+          "point_illustration": 1
+        },
+        {
+          "word": "cuts",
+          "point_illustration": 1
+        },
+        {
+          "word": "grandma",
+          "point_illustration": 2
+        },
+        {
+          "word": "grandpa",
+          "point_illustration": 3
+        },
+        {
+          "word": "uncle",
+          "point_illustration": 7
+        },
+        {
+          "word": "sister",
+          "point_illustration": 8
+        },
+        {
+          "word": "eat",
+          "point_illustration": 11
+        }
+      ],
+      "verdict": "pass"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-27T14:30:54.298Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "7a79ffcf-49e9-4e6c-9594-fb85cdf61432",
+      "title": "My Vocabulary Book",
+      "verdict": "kids",
+      "why": "눈·옷·병 같은 생활 물건 이름을 한 쪽에 하나씩 보여 주는 낱말 그림책"
+    },
+    {
+      "bookId": "8178ca5c-26f6-441c-a3ec-020074a7d2e1",
+      "title": "Can you see them?",
+      "verdict": "kids",
+      "why": "쪽마다 숨은 동물을 찾는 반복 그림책"
+    },
+    {
+      "bookId": "8c6d750d-c9cf-4b89-94fb-34bf1821d68e",
+      "title": "Fruits",
+      "verdict": "kids",
+      "why": "사람과 동물이 과일을 즐겨 먹는다는 짧은 생활 그림책"
+    },
+    {
+      "bookId": "95a814fd-e791-434a-803c-2693c3561684",
+      "title": "We Have Fun",
+      "verdict": "kids",
+      "why": "학교와 집에서 즐겁게 지내는 하루를 반복 문장으로 보여 주는 책(6번 쪽 글 비어 있음)"
+    },
+    {
+      "bookId": "967a834a-01d8-4cff-9514-86f30837df5e",
+      "title": "The Big Juicy Apple",
+      "verdict": "kids",
+      "why": "싹이 사과나무로 자라 사과를 따 먹기까지의 운율 그림책"
+    },
+    {
+      "bookId": "9d091cab-b07c-4b25-bda5-25271c079df0",
+      "title": "The Moon and the Cap",
+      "verdict": "kids",
+      "why": "바람에 날아간 모자를 달님이 써 보고 모두 웃게 되는 따뜻한 이야기"
+    },
+    {
+      "bookId": "a490d67e-8d62-44ea-920c-add2b80afb33",
+      "title": "The cooking game",
+      "verdict": "not_kids",
+      "why": "토끼가 원숭이를 솥에 가둬 삶아 죽이고 친구를 먹는 결말 — 죽음·잔혹한 장면이 줄거리 중심"
+    }
+  ]
+}

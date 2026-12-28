@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/rig/friend-rig.ts
-// 섬 친구 — 연필 고슴도치(섬 2) · 메아리 개구리(섬 3) · 우편 다람쥐(섬 4) · 차장 펭귄(섬 5) · 이야기 부엉이(섬 6). 핍 곁에서 보고, 끄덕이고, 같이 기뻐한다.
-// 조각은 그래픽 세션의 원화다(art-src/game/friends/make_friends.py). 개구리와 부엉이는 scripts/play-world/grow/make_owl_frog.py 가 통과한 원화에서 모았다. 섬 1 은 핍 혼자이고, 건네주는 일만 나팔새가 한다(grow).
+// 섬 친구 — 연필 고슴도치(섬 2) · 우편 다람쥐(섬 4) · 차장 펭귄(섬 5). 핍 곁에서 보고, 끄덕이고, 같이 기뻐한다.
+// 통과한 조각만 publish-runtime-r24.py로 연결한다. 섬 1은 핍 혼자다.
 import type { Container, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import friends from './friends.json'

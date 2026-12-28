@@ -1,0 +1,91 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "d216ecb2-ff03-4735-9a3f-c2c602486cec",
+ "book_id": "ac5eecf0-c1ce-440d-8b11-16725c042677",
+ "model": "onnx-community/whisper-small.en",
+ "served_models": [
+  "claude-opus-5-5",
+  "onnx-community/whisper-small.en (@huggingface/transformers 3.7.5 (Whisper ONNX))"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "be4bc94028d459bc686c75cfe65d47fa706122cf0e38661fdc800b174601b7ef",
+ "clips_sha": "5b249987b9c7909f2058cbe4e395daa37342c9ade3fc8990cbdee7370c27a2e7",
+ "sets": [
+  "clear",
+  "story"
+ ],
+ "clips": 27,
+ "heard": 27,
+ "meaning_changes": [],
+ "name_only": [],
+ "minor": [
+  {
+   "id": "p01s1",
+   "set": "clear",
+   "text": "Komal Ma’am is showing 1A Dance steps for Wednesday’s class play.",
+   "heard": "Como Ma'am is showing 1A dance steps for Wednesday's class play.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · Komal heard as Como is a name spelling artifact; all content words present."
+  },
+  {
+   "id": "p01s1",
+   "set": "story",
+   "text": "Komal Ma’am is showing 1A Dance steps for Wednesday’s class play.",
+   "heard": "Como Ma'am is showing 1A Dance Steps for Wednesday's class play.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · Komal heard as Como is a name spelling artifact; casing only otherwise."
+  },
+  {
+   "id": "p04s1",
+   "set": "clear",
+   "text": "Bippity bop bop boom!",
+   "heard": "Pippity-pop-pop-boom.",
+   "kinds": [
+    "wrong_sentence"
+   ],
+   "judge": "same · Nonsense sound words; B/P voicing artifact and hyphenation only."
+  },
+  {
+   "id": "p08s1",
+   "set": "clear",
+   "text": "Dooby doop diddly din din!",
+   "heard": "Dooby-Doo-P, diddly-dinden.",
+   "kinds": [],
+   "judge": "same · Nonsense sound words segmented differently; same sounds."
+  },
+  {
+   "id": "p10s2",
+   "set": "clear",
+   "text": "But Komal Ma’am knows what to do.",
+   "heard": "But comalmam knows what to do.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · 'comalmam' is Komal Ma'am run together; same words."
+  },
+  {
+   "id": "p11s3",
+   "set": "clear",
+   "text": "Bippity bop bop boom!",
+   "heard": "Pippity-pop-pop-boom.",
+   "kinds": [
+    "wrong_sentence"
+   ],
+   "judge": "same · Nonsense sound words; B/P voicing artifact and hyphenation only."
+  },
+  {
+   "id": "p11s7",
+   "set": "clear",
+   "text": "Dooby doop diddly din din!",
+   "heard": "Dooby-Doo-P, diddly-dinden.",
+   "kinds": [],
+   "judge": "same · Nonsense sound words segmented differently; same sounds."
+  }
+ ],
+ "at": "2026-12-27T10:08:12.453Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

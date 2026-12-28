@@ -1,0 +1,28 @@
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl6b\raw\f01.t1.png
+engine OK
+furniture OK
+pattern OK
+press OK
+valley OK
+4 press FAIL Make the blue animal read clearly as an otter, with a longer body and a broad, flat tail.
+6  FAIL Add the intended felt picture for cell 6.
+7  FAIL Add the intended felt picture for cell 7.
+8  FAIL Add the intended felt picture for cell 8.
+9  FAIL Add the intended felt picture for cell 9.
+DONE
+saved D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-world-b\art-src\game\words-isl6b\raw\f01.t2.png
+engine ['빈 칸 또는 너무 작음']
+furniture ['빈 칸 또는 너무 작음']
+pattern ['빈 칸 또는 너무 작음']
+press ['빈 칸 또는 너무 작음']
+valley ['빈 칸 또는 너무 작음']
+1 engine PASS
+2 furniture PASS
+3 pattern PASS
+4 press FAIL Remove the otter body and show only a fuzzy pointing paw-shaped glove pressing the red button.
+5 valley PASS
+6  FAIL Add the intended felt vocabulary picture.
+7  FAIL Add the intended felt vocabulary picture.
+8  FAIL Add the intended felt vocabulary picture.
+9  FAIL Add the intended felt vocabulary picture.
+FIX2DONE

@@ -1,0 +1,17 @@
+{
+  "task": "Design phase 2: Phonics island interior map",
+  "mode": "one missing background derived from existing references",
+  "generation_tool": "image_gen",
+  "specific_model_variant": null,
+  "model_note": "Not exposed; do not infer",
+  "prompt": "Derive ONE new landscape background image, 1536 by 1024, for the interior learning map of the original Phonics island shown in the island-3 reference. The small island icon is the WORLD/TERRAIN reference; the other three images are MATERIAL AND ART DIRECTION references only. Expand this island into an explorable close overhead three-quarter papercraft diorama. Preserve its curled green paper trees, layered yellow-brown corrugated cliffs, bright blue paper stream/waterfall, and red-orange-yellow-green-blue-violet xylophone bridge. No characters from the references. It is midday, even soft diffuse light, bright clean blue sky strip, no visible sun, no bloom. Thick matte felt, colored cardstock and corrugated paper, visible cut edges and coherent soft contact shadows; no plastic or glossy surfaces.\nFUNCTIONAL LAYOUT: one broad continuous cream paper walking trail, never branching or crossing itself, from a small lower-left coast landing toward the xylophone bridge at the upper right. It winds through FIVE roomy distinct clearing areas in a rising loose S shape. Each clearing needs enough clear trail length and nearby empty ground for six interactive unit markers that the app will overlay later. Trail occupies the central 80 percent and is easy to visually follow. The trail must not be broken by the stream; use the xylophone bridge at the end and small plain paper bridges where strictly necessary. Keep decorative trees, flowers and rocks to the outside edges of the trail. The five zones can be coast meadow, stream bank, curled-tree grove, waterfall terrace and xylophone overlook. All five areas and the final bridge are visible within the frame. No baked-in stepping stones, circles, numbered checkpoints, flags, signposts, gates or UI: the app adds these separately. No characters, no faces, no humans, no animals, no writing, no letters, no numbers, no music notation, no logos, no watermark. No other islands, no conch shell or buildings from the style references. Fill the landscape frame with the single cohesive island and a narrow paper sea border, no book cover or frame.",
+  "raw_output": "D:/cx/generated_images/01a2b1cc-cd60-7903-aca8-a0f8c9d1520f/exec-704eb0e2-a4e8-40a4-9fba-78d91414038a.png",
+  "attempt": 1,
+  "status": "INDEPENDENT_REVIEW_PENDING",
+  "refs": [
+    "apps/web/public/kids/papercut/map-island-3.webp",
+    "art-src/game/ref/ref-island1.png",
+    "art-src/game/ref/ref-pip.png",
+    "art-src/game/ref/ref-props.png"
+  ]
+}

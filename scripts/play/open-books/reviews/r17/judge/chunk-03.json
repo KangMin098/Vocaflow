@@ -1,0 +1,1455 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "d810c619-573b-4e1c-9f54-0bd97d9460fa",
+   "title": "Elders",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "c56c756be3a9372111ea9d662ee162a342e6bb7ed6e6ed9187ceedb8ddad9d61",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "meat",
+      "page": 2
+     },
+     {
+      "word": "father",
+      "page": 2
+     },
+     {
+      "word": "mother",
+      "page": 1
+     },
+     {
+      "word": "family",
+      "page": 1
+     },
+     {
+      "word": "food",
+      "page": 1
+     },
+     {
+      "word": "old",
+      "page": 2
+     },
+     {
+      "word": "child",
+      "page": 2
+     },
+     {
+      "word": "piece",
+      "page": 3
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "eldest",
+    "even",
+    "forgiveness",
+    "mistake",
+    "portion",
+    "tiny",
+    "upon",
+    "usual",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Once upon a time there was a husband and wife with children. The mother prepared food for the family each day. She would bring the meal to the table for them to eat.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "The father would divide the meat. He would say to the eldest child, \"I am old enough for meat. Here is yours. Wait until you are older.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Then he would say to the next child, \"I am old enough for meat. Here is yours. Wait until you are older.\" Each small portion became even smaller. It went like this for all the children. The youngest child got a tiny piece of meat.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "The father kept the big pieces of meat for himself and his wife. The children were quiet and ate their food.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Years passed and the children grew up. The parents grew old. They became weak. The children looked after their old mother and father.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "One day at meal time, the eldest child served the meat, as usual. But this time she gave only a tiny piece to her father and a tiny piece to her mother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "She said to her parents, \"You ate yours, now it is our time. We are old enough.\" She served most of the meat to her brothers and sisters.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "The father remembered what he did while his children were young. Mother and father agreed that it was not the right thing to do. They asked for forgiveness. The children promised that they would not repeat this mistake with their own children.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\d810c619\\7.png"
+    }
+   ]
+  },
+  {
+   "bookId": "211f2b73-3f44-48c0-b5ac-d9430319e362",
+   "title": "The Biscuit Jar Must Fall",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "cb252a3791962b9212899e80a102c29257dfa8134fde02bf19bdfdbced699351",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "jar",
+      "page": 5
+     },
+     {
+      "word": "reach",
+      "page": 5
+     },
+     {
+      "word": "shelf",
+      "page": 5
+     },
+     {
+      "word": "climb",
+      "page": 6
+     },
+     {
+      "word": "rope",
+      "page": 8
+     },
+     {
+      "word": "push",
+      "page": 10
+     },
+     {
+      "word": "idea",
+      "page": 12
+     },
+     {
+      "word": "together",
+      "page": 12
+     }
+    ],
+    "names": [
+     "Micki",
+     "Lolo",
+     "Unathi",
+     "Prudence",
+     "Jonathan",
+     "Sakhi"
+    ]
+   },
+   "nameCandidates": [
+    "Micki",
+    "Lolo",
+    "Unathi",
+    "Jonathan",
+    "Sakhi"
+   ],
+   "pressWords": [
+    "afterwards",
+    "dangerous",
+    "instead",
+    "none",
+    "ourselves",
+    "prudence",
+    "stretch",
+    "tidy",
+    "yay"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Micki and her friends Lolo and Unathi were reading their favourite books. “If you help Micki clean her room,” Prudence said, “you can all have biscuits afterwards.” “YAY!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "But they carried on and read and read and read.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Then they stopped reading and cleaned Micki’s room.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“My room is tidy now,” Micki said. “Let’s go and get biscuits.” But they could not find Prudence anywhere.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Micki, Lolo and Unathi stared at the biscuit jar on the top shelf wondering how to reach it.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "So they found a chair and took turns to climb on it. But none of them could reach the biscuit jar. “My mama would say this is dangerous and we could fall and hurt ourselves,” Lolo said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "So Lolo sat on Unathi’s shoulders and stretched out his arms but could not reach the biscuit jar. “My father would say this is dangerous and we could fall and hurt ourselves,” Unathi said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "So they found a rope to throw around the biscuit jar and pull it down. But they could still not reach the biscuit jar. “My mummy would say this is dangerous and the jar could fall on us and hurt us,” Micki said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“What are you doing?” Jonathan and Sakhi asked. “We are trying to reach the biscuit jar,” Micki said. “We can help you,” they said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“Let’s push the table close to the shelf and climb on that instead,” Jonathan said. But still, none of them could reach the biscuit jar.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“Let’s throw a ball at the jar and knock it down so that the biscuits fall out,” Sakhi said. “Yes!” Lolo and Jonathan said. “No!” Unathi and Micki said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Finally, Micki had an idea… And that is how, together, they reached the biscuit jar!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\211f2b73\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e618046f-459e-4c52-bf39-3ecc6c61afa8",
+   "title": "Bheema, the Sleepyhead",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "49220f80179945374f0f275becee673335b693494bde1ce17a6542c2e82adf26",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sleep",
+      "page": 1
+     },
+     {
+      "word": "early",
+      "page": 1
+     },
+     {
+      "word": "morning",
+      "page": 2
+     },
+     {
+      "word": "wake",
+      "page": 2
+     },
+     {
+      "word": "fly",
+      "page": 6
+     },
+     {
+      "word": "crow",
+      "page": 4
+     },
+     {
+      "word": "rooster",
+      "page": 4
+     },
+     {
+      "word": "nose",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Bheema",
+     "Ramu",
+     "Gauri",
+     "Moti",
+     "Cheenu",
+     "Kalu"
+    ]
+   },
+   "nameCandidates": [
+    "Bheema",
+    "Ramu",
+    "Gauri",
+    "Moti",
+    "Cheenu",
+    "Kalu"
+   ],
+   "pressWords": [
+    "aaah",
+    "ahchhoo",
+    "bark",
+    "chhoooo",
+    "get",
+    "loud",
+    "moo",
+    "scold",
+    "washerman"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Bheema loves to sleep and just cannot get up early. Ramu, the washerman, scolds Bheema often.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "One day, Gauri, the cow, asked him, \"Bheema, why are you so sad?\" Bheema said, \"I cannot get up early and Ramu shouts at me every day. Will you wake me up every morning, please?\" \"Yes, I will,\" said Gauri. Early next morning, Gauri mooed loudly, but Bheema did not wake up.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Coming back from the river in the evening, Bheema met Moti, the dog. \"I can never get up in the morning on time. Will you wake me up?\" Bheema asked Moti. \"Yes, I will,\" said Moti and the next morning he barked and barked but did Bheema wake up? No Sir!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "That evening Bheema met Cheenu, the rooster. He said to Cheenu, \"You crow in the morning and everybody wakes up. Will you wake me up too?\" Cheenu agreed. The next morning, Cheenu crowed long and loud, but Bheema did not wake up.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "The next evening, Bheema saw Kalu, the crow, cawing away happily. \"Kalu, will you wake me up in the morning, please?\" he asked. Kalu said, \"Why not? I will caw and wake you up.\" The next morning Kalu cawed all he could but Bheema did not wake up.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Bheema was sad. The next morning, a fly came and sat on his nose. \"Aaah…chhoooo… ahchhoo!\" Bheema got up with a big sneeze.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Wow! I woke up. How did I wake up?\" he asked in wonder. \"I woke you up,\" said the fly.\"Will you wake me up like this early every morning?\" \"Sure,\" said the fly. Bheema was happy. Now he would have no problem getting up early every morning!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e618046f\\6.png"
+    }
+   ]
+  },
+  {
+   "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+   "title": "We Are All Nepali",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u1 d5 (#670)",
+   "via": "listen",
+   "pagesSha": "4a0c0779814b3e2e445d46635fdda3c3274fb35a863aaf0087cb6df8604008e7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "brother",
+      "page": 1
+     },
+     {
+      "word": "celebrate",
+      "page": 4
+     },
+     {
+      "word": "festivals",
+      "page": 5
+     },
+     {
+      "word": "languages",
+      "page": 3
+     },
+     {
+      "word": "friends",
+      "page": 2
+     },
+     {
+      "word": "important",
+      "page": 12
+     },
+     {
+      "word": "understand",
+      "page": 12
+     },
+     {
+      "word": "special",
+      "page": 10
+     }
+    ],
+    "names": [
+     "Aliza"
+    ]
+   },
+   "nameCandidates": [
+    "Aliza",
+    "Namaste",
+    "Tashi",
+    "Lhosar",
+    "Jwajalapa",
+    "Newars",
+    "Yomari",
+    "Punhi",
+    "Pranam",
+    "Maithils",
+    "Chhath",
+    "Fyafulla",
+    "Tamangs",
+    "Sonam",
+    "Tharus",
+    "Nepal",
+    "Nepali"
+   ],
+   "pressWords": [
+    "alike",
+    "community",
+    "dalek",
+    "difference",
+    "maghi",
+    "ram",
+    "reason",
+    "sadly",
+    "sherpa",
+    "though"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Aliza went to her brother’s school. There was a big fair on the school grounds.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "She met her brother there. She was very happy. “Let me introduce you to some of my friends,” said her brother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“Namaste!” Aliza said. Her brother’s friends greeted Aliza in their own languages.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“Tashi Dalek! We are Sherpas. We celebrate Lhosar.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“Jwajalapa! We are Newars. We celebrate many different festivals. Yomari Punhi is one of them.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“Pranam! We are Maithils. We also celebrate many different festivals. Chhath is one of them.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“Fyafulla! We are Tamangs. We celebrate Sonam Lhosar.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“Ram Ram! We are Tharus. There are many different types of Tharus. Some of us celebrate Maghi.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“What is the matter Aliza? Today was so much fun. Why are you so quiet?” Aliza’s brother asked. “We are so different from each other, I am surprised.” Aliza said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“You are right. And, that’s not all. People from so many different communities live in Nepal,\" said Aliza's brother. “Our languages are different. Our festivals are different,” Aliza said sadly. \"That’s the reason why we have so much fun. It is the differences that make everything so special here.” said Aliza's brother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "\"Would it be good if everybody looked the same? Imagine if all the flowers, animals, trees, and birds looked alike. Just think of it.” said Aliza's brother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Aliza thought for a while. “Oh no! That would be terrible.” she said. “Though our languages and our festivals are different, we are all Nepali. That is the most important thing to understand,\" said Aliza's brother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\4c1e764d\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "56fbded6-1baf-4848-a3d9-ca38975e43ee",
+   "title": "Abel and his sister's doll",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u2 d5 (#705)",
+   "via": "listen",
+   "pagesSha": "ccb04bf494ca51c0122729368236ddf2e0ecd357155229abbc7d51dfe2f208a7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "arm",
+      "page": 2
+     },
+     {
+      "word": "doctor",
+      "page": 4
+     },
+     {
+      "word": "car",
+      "page": 6
+     },
+     {
+      "word": "clean",
+      "page": 6
+     },
+     {
+      "word": "pay",
+      "page": 6
+     },
+     {
+      "word": "sorry",
+      "page": 11
+     },
+     {
+      "word": "angry",
+      "page": 2
+     },
+     {
+      "word": "sister",
+      "page": 1
+     }
+    ],
+    "names": [
+     "Abel",
+     "Meri"
+    ]
+   },
+   "nameCandidates": [
+    "Abel",
+    "Meri"
+   ],
+   "pressWords": [
+    "able",
+    "badly",
+    "behave",
+    "cart",
+    "delight",
+    "driver",
+    "dusty",
+    "ee",
+    "get",
+    "grab",
+    "ill",
+    "reply"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "There was a boy whose name was Abel. He made himself a cart. Abel had no driver for his new cart. He said to his sister Meri, \"I want a driver for my cart. Please give me your doll. She can sit in the cart.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "But Meri said, \"No, I want my doll.\" When Meri would not let him take the doll, Abel was very angry. He grabbed the doll and pulled her. Meri pulled the doll's other arm. Abel pulled and Meri pulled. The doll's arm came off!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Meri cried and ran to her mother. \"Look Mother,\" she said, \"Abel pulled my doll's arm and it came off. He wanted my doll to sit in his new cart but I wanted to play with her.\" Her mother said, \"Abel did not behave well.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Mother thought about how to teach her son not to touch his sister's toys. She had an idea. She went to her friend who was a doctor and she asked, \"I want you to help me please.\" The doctor replied, \"How can I help, my friend?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Mother answered, \"My son Abel is behaving badly these days. He pulled the arm off his sister's doll. He must not do that. Tomorrow I will tell him to bring the doll to you to put the doll's arm on again.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Please tell Abel that he must pay you for your work. He doesn't have any money, so you will tell him to clean your big old car that is always dusty,\" said mother. Her friend laughed and said, \"Ee–ee! That will be good.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Abel's mother went back to her house. She asked Abel, \"When you are ill or hurt where do you go?\" Abel answered, \"When I am ill or hurt, I must go to the doctor.\" Abel's mother said, \"You hurt the doll, now you must take her to the doctor.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "So Abel took the doll to the doctor. \"This doll is hurt very badly. My mother told me to bring the doll to you. Doctor, can you give her a new arm?\" The doctor agreed to look after the doll. She was able to make a new arm.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "The doctor said to Abel, \"The doll has a new arm. You must pay me. How much money do you have?\" Abel answered, \"Please doctor, I don't have any money. I can't pay you for your work.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "The doctor said, \"Well! You don't have any money? My big car is very dirty! Clean my car and that is how you will pay me.\" Abel got a bucket of water and a clean cloth. It took a long time to wash that dirty car.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Then Abel took the doll back to Meri. She was delighted and she said to Abel, \"You are a good brother. Thank you for fixing my doll.\" \"My sister, I'm sorry for getting angry and making you sad,\" said Abel.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "From that day, Abel never took his sister's things again. He tried his best not to get angry with her. Abel remembered how long it took him to wash the doctor's big, dirty car. He decided not to get angry or break things.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\56fbded6\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "title": "When Will Amma Be Back?",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u5 d5 (#750)",
+   "via": "listen",
+   "pagesSha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "back",
+      "page": 1
+     },
+     {
+      "word": "time",
+      "page": 2
+     },
+     {
+      "word": "morning",
+      "page": 2
+     },
+     {
+      "word": "sad",
+      "page": 1
+     },
+     {
+      "word": "school",
+      "page": 6
+     },
+     {
+      "word": "buy",
+      "page": 4
+     },
+     {
+      "word": "milk",
+      "page": 3
+     },
+     {
+      "word": "evening",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Roja",
+     "Amma",
+     "Appa",
+     "Thaatha",
+     "Paati",
+     "Akka",
+     "Selvi"
+    ]
+   },
+   "nameCandidates": [
+    "Roja",
+    "Appa",
+    "Thaatha",
+    "Paati",
+    "Akka",
+    "Selvi"
+   ],
+   "pressWords": [
+    "amma",
+    "ammmaaaa",
+    "bedtime",
+    "brinjal",
+    "dosai",
+    "excitedly",
+    "honk",
+    "kannamma",
+    "pappadam",
+    "reply",
+    "wide",
+    "yell"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Roja is sad. Amma is going to work. “I will be back before bedtime, kannamma,” says Amma.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "“But at what time?” asks Roja. “At exactly 9 o’clock tonight,” replies Amma. Tick tock! Tick tock! It is 6 o’clock in the morning.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“I want Amma to give me milk. Not you!” says Roja to Appa. Tick tock! Tick tock! It is 8 o’clock in the morning.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“Let’s buy potatoes, Thaatha!” says Roja. “But we had potatoes just yesterday. How about brinjal today?” Thaatha asks. Tick tock! Tick tock! It is 10 o’clock in the morning.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“Paati, let’s eat. Thaatha is making pappadam!” Roja yells. Tick tock! Tick tock! It is 1 o’clock in the afternoon.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Honk! Honk! Roja’s Akka is back from school. “Paati says I will go to school with you after this summer. Won’t that be fun, Akka?” says Roja, excitedly. Tick tock! Tick tock! It is 3 o’clock in the afternoon.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“It’s time to go home, Roja,” Appa calls out. “Just one last time!” shouts Roja. Tick tock! Tick tock! It is 5 o’clock in the evening.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“Selvi, eat your dosai quickly! Only then will you become big and strong,” says Roja. Tick tock! Tick tock! It is 7 o’clock at night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“And so, when the cap-seller threw down his cap, the monkeys threw their caps down too… ”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“AMMMAAAA!” Roja shouts. “What did you do all day, Roja?” Amma asks. Tick tock! Tick tock! It is almost 9 o’clock at night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“I had a lot of fun today, Amma! Appa fed me breakfast. I bought brinjal with Thaatha. He made pappadam for lunch.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "I picked up Akka from the school van. I played in the park. I fed Selvi dinner. Appa told me a story and now you are back!” Roja says, with a wide smile.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Tick tock! Tick tock! It is 9 o’clock at night!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "My Day Here are some things that Roja does at different times of the day. What did you do at the same time yesterday? Draw pictures of yourself doing these different things on a piece of paper. 1. Roja eats breakfast at 8 o’clock. What did you do at 8 o’clock yesterday? 2. Roja goes shopping at 10 o’clock. What did you do at 10 o’clock yesterday? 3. Roja eats lunch at 1 o’clock. What did you do at 1 o’clock yesterday?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "4. Roja picks up Akka from the school van at 3 o’clock. What did you do at 3 o’clock yesterday? 5. Roja plays in the park at 5 o’clock. What did you do at 5 o’clock yesterday? 6. Roja feeds Selvi at 7 o’clock. What did you do at 7 o’clock yesterday?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5da8a331\\14.png"
+    }
+   ]
+  },
+  {
+   "bookId": "80bd46bd-8071-477f-b051-0295c1e1a014",
+   "title": "The Drawing Game",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u1 d5 (#730)",
+   "via": "listen",
+   "pagesSha": "59bc01ff8a2285cbf8f8f4eaa080f683a48b940cac14743845e01009f68eea1e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "circle",
+      "page": 2
+     },
+     {
+      "word": "draw",
+      "page": 2
+     },
+     {
+      "word": "shape",
+      "page": 2
+     },
+     {
+      "word": "face",
+      "page": 2
+     },
+     {
+      "word": "square",
+      "page": 8
+     },
+     {
+      "word": "guess",
+      "page": 2
+     },
+     {
+      "word": "paint",
+      "page": 9
+     },
+     {
+      "word": "activity",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Jeenu",
+     "Ajji"
+    ]
+   },
+   "nameCandidates": [
+    "Jeenu",
+    "Ajji"
+   ],
+   "pressWords": [
+    "ah",
+    "bore",
+    "chalk",
+    "drawing",
+    "excited",
+    "exclaims",
+    "get",
+    "hmmm",
+    "length",
+    "painting",
+    "shout",
+    "silly",
+    "smiley"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Jeenu is spending her summer holidays at her grandma’s house. She has no friends here. She is bored. “Play with me, Ajji!” she says. Ajji says, “Go get a piece of chalk. Let’s play a game.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Jeenu is excited. What game will Ajji play? Ajji draws a shape. “Can you guess what this is?” she asks. “It is a circle.” Jeenu makes a face. She does not like this silly game.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“Yes, but it is also something more,” says Ajji. Jeenu thinks, then she smiles. “It is a smiley face!” she says. Ajji claps. “You understood the game!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“Look at what I have drawn!” says Jeenu. Activity: What can you draw with three circles?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Ajji draws another shape. “A triangle!” Jeenu shouts. Then she laughs.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“Look what I have made!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“Well done, Jeenu!” says Ajji. “Look who has come to play with us!” Activity: What can you draw with three circles and four triangles?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Ajji draws a shape with four sides. “Is it a rectangle?” Jeenu asks. “Look carefully. All the sides are the same length.” “It is a square! Hmmm...see Ajji, I have drawn a window.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“Do you want a tree near your window?” asks Ajji. “Yes Ajji, thank you!” says Jeenu. She looks at all the chalk drawings. Can she paint them now? Activity: What can you draw with a triangle and a rectangle?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Soon, Jeenu holds up her painting. “Ah, so many circles and triangles and squares!” says Ajji.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“Yes, but it is also something more, Ajji! It is a bird flying to its home in a tree. And guess who is coming to lunch? Her best friend, Mr. Giraffe!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "“That’s so clever, Jeenu!” Ajji exclaims. Jeenu wants to draw some more. What do she and Ajji draw next? Activity: What would you draw using circles, triangles and squares?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\80bd46bd\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "e8b40b06-b71a-46b7-ae60-44760c1bfd7f",
+   "title": "This is How You Count Eggs",
+   "source": "storyweaver",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "94538839427ed1cda796824a72da9325e959a29cd63da2fba67b64316689aa39",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "basket",
+      "page": 4
+     },
+     {
+      "word": "baskets",
+      "page": 6
+     },
+     {
+      "word": "collect",
+      "page": 2
+     },
+     {
+      "word": "count",
+      "page": 2
+     },
+     {
+      "word": "eggs",
+      "page": 2
+     },
+     {
+      "word": "group",
+      "page": 9
+     },
+     {
+      "word": "groups",
+      "page": 9
+     },
+     {
+      "word": "chicken",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Kavya",
+     "Raghu",
+     "Seena",
+     "Puneet",
+     "Ajji"
+    ]
+   },
+   "nameCandidates": [
+    "Kavya",
+    "Raghu",
+    "Oi",
+    "Seena",
+    "Puneet",
+    "Ajji"
+   ],
+   "pressWords": [
+    "aiyo",
+    "aloud",
+    "chase",
+    "crore",
+    "cycle",
+    "easier",
+    "fifteen",
+    "fifty",
+    "fourteen",
+    "frrrrr",
+    "sambar",
+    "sixteen",
+    "slipper",
+    "spicy",
+    "sunday"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T12:00:00.000Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Kavya was six years old. She loved to chase birds and feed cows on the farm. “Good morning!” she shouted one Sunday morning.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "“Kavya, come here!” called out her grandma. “Could you help Raghu collect and count the eggs, please?” FRRRRR!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Raghu began to count the eggs. “One, two, three...fourteen... Oi, Seena, drop my slipper now!” 4/13",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "He started to count again. “Twelve, thirteen...aiyo, had I counted till thirteen? Or twelve?” he wondered aloud. Raghu took out all the eggs from his basket and started counting again. “One, two...sixteen, Puneet, DON’T touch my cycle!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“Fifteen, sixteen...oh no, where was I? I’ll just collect the eggs now. We can count them later,” he told Kavya. “I learnt an easy way to count in school,” said Kavya. “All you have to do is count from one to ten. Counting up to ten is easier than counting bigger numbers, isn’t it?” “Ha! I can count up to crores!” said Raghu.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“But counting up to ten is so easy! Add ten eggs to a basket. Take another basket and add ten eggs to this too. Keep doing this till you have collected the last egg. In the end, you will have many baskets with ten eggs each.” Raghu made a face at Kavya.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Raghu counted ten eggs and put them in one basket. Then he picked up the second basket and collected ten eggs in it. Soon, he said, “I’ve collected all the eggs! Can YOU tell me how many we have?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“How many baskets of eggs do you have?” asked Kavya. “Five baskets with ten eggs each,” said Raghu. “Fifty eggs!” shouted Kavya.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“How did you count so fast?” asked their grandma. “Ajji, there are ten eggs in one basket. We have five baskets. So, that makes it five groups of ten eggs. That is ten plus ten plus ten plus ten plus ten. Fifty eggs,” said Kavya. Kavya and Raghu went to the market with Ajji. They had fun selling the eggs. 10/13",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "They helped Ajji count the money when they came back home. And for dinner, they had rice and spicy egg sambar.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Ones and Tens A TEN is a group of ten ONES One egg, one chicken, one basket",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "11 = One TEN + one ONE 23 = Two TENS + three ONES 12 = One TEN + two ONES",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\e8b40b06\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "6a96ff7a-e62a-4e18-b099-35f6f95dafe7",
+   "title": "Three Gifts",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "76c055d903ba719dbbe4bdc88e821a581e79295563fa95c62db602156fe11856",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "daughters",
+      "page": 1
+     },
+     {
+      "word": "house",
+      "page": 1
+     },
+     {
+      "word": "rice",
+      "page": 1
+     },
+     {
+      "word": "gold",
+      "page": 1
+     },
+     {
+      "word": "books",
+      "page": 1
+     },
+     {
+      "word": "learn",
+      "page": 6
+     },
+     {
+      "word": "village",
+      "page": 6
+     },
+     {
+      "word": "wise",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "ability",
+    "able",
+    "eldest",
+    "even",
+    "ever",
+    "honour",
+    "include",
+    "jewelry",
+    "magical",
+    "nobody",
+    "probably",
+    "since",
+    "spread",
+    "sprout",
+    "stream",
+    "stumble",
+    "upon",
+    "wisdom",
+    "wise",
+    "wiser",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Once upon a time, in a land far far away, there lived a wise man with magical powers. He lived with his three daughters in a house by a stream. Nobody knew about his powers, not even his daughters. One day, the old man called his daughters to his side and said, \"My dear daughters, I am getting old. One day, I will die. Before I die, I want to give each of you a special gift. The special gift will help you in your life, but you must know how to make good use of it.\" \"I have three special houses. One is full of rice, and no matter how much you eat, the house will always be filled with rice.\" \"The second house is a house full of gold. No matter how much you spend, you will never run out of gold.\" \"The last one is full of books, and no matter how much you read, there will always be new books for you.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6a96ff7a\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"Give me the house of rice!\" said the eldest daughter, \"so that I will never ever be hungry!\" \"Give me the house of gold!\" said the second daughter, \"so that I can buy all the beautiful clothes and jewelry.\" The old man turned to his youngest and favourite daughter. \"I have only the house of books left, my dear, but you will find that it is the best gift of them all.\" \"Dear father, you are the wise one. I will take what you have for me because it is a special gift from you.\" Soon after, the old man passed away.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6a96ff7a\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The eldest daughter lived in her house of rice. She never worked a day because she did not need any money to buy food. She ate and she ate, and she grew and she grew until she got so big that she could not get out of the house!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6a96ff7a\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "The second daughter lived in her house of gold. She too never worked a day since she could buy all the things she needed with the gold. Her things grew and grew until there was no space for her to move around anymore!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6a96ff7a\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "The youngest daughter read every day. She learned something new each day and her knowledge grew and grew! She was able to do many things for the people, and earned enough money to buy the food and things she needed. In fact, she didn’t need to buy many things because she learnt to cook and made things with her hands. News of her wisdom and ability spread, and people came from all over the land to seek her advice and help, including her sisters. She was more than happy to help, as the more she read to help the people, the wiser she became.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6a96ff7a\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Soon a village sprouted around the house of books. People came to learn from her and to read her books. She welcomed the villagers to her house, taught them to read and gave them books. Each time she gave away a book, a new one would appear. Soon the villagers called her \"the wise one\". On the day she received the honour from the villagers, she thought of her father. \"Father, I know you gave me the best of the best.\" If you stumble upon the house today, you would probably see her still reading and learning - in the house of books.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\6a96ff7a\\5.png"
+    }
+   ]
+  },
+  {
+   "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+   "title": "Waiting for baby",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u2 d5 (#735)",
+   "via": "listen",
+   "pagesSha": "9f8d3a5cd094e135ce62128f23cc561b9d8c45e23ed88f166037444f0abdbd5f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "baby",
+      "page": 1
+     },
+     {
+      "word": "hospital",
+      "page": 1
+     },
+     {
+      "word": "letter",
+      "page": 8
+     },
+     {
+      "word": "surprise",
+      "page": 2
+     },
+     {
+      "word": "tummy",
+      "page": 2
+     },
+     {
+      "word": "brave",
+      "page": 5
+     },
+     {
+      "word": "chair",
+      "page": 4
+     },
+     {
+      "word": "count",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Thabi",
+     "Zodwa",
+     "Brenda"
+    ]
+   },
+   "nameCandidates": [
+    "Thabi",
+    "Zodwa",
+    "Brenda"
+   ],
+   "pressWords": [
+    "alike",
+    "apart",
+    "april",
+    "centimetres",
+    "comfort",
+    "daddy",
+    "daydream",
+    "excited",
+    "february",
+    "get",
+    "height",
+    "hoot",
+    "least",
+    "lift",
+    "saturday",
+    "since",
+    "softly",
+    "sweetheart",
+    "taller",
+    "tummy",
+    "twin",
+    "wander",
+    "wednesday",
+    "whole",
+    "wipe"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T22:16:19.852Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Today is the big day! After 9 months of waiting, Thabi's mother is going to hospital to have her baby. She will be back in 3 days. Can you read the date and day of the week on the calendar? What will the date be when Thabi's mother comes home?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"Bye bye sweetheart!\" Thabi's mother says. \"Please help Dad. I'll be home very soon, with a big surprise for all of us!\" The baby has grown so big inside her mother's tummy that Thabi can't get her arms around her like she could before.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The taxi is hooting. It is time for her mother to leave. Thabi starts to cry. Her father lifts her up on his shoulders. She loves being so high up off the ground like this. She is now at least a whole head taller than her father! If Thabi's father is 1,6 metres or 160 centimetres tall. About how far off the ground is Thabi now?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Soon Thabi is sad again and starts to cry. This is the first time in her life that she and her mother have spent a night apart. Thabi's father puts her down on a chair in front of him. He wipes her tears and speaks softly to comfort her.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Thabi feels brave again, standing tall on her chair. \"I am 6! I am a big girl!\" she tells him. When she stands straight on the chair like this, Thabi is about the same height as her father. Do you remember how tall he is? How tall do you think Thabi is, when she stands on the floor not the chair?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Thabi only has to wait for three days from Wednesday to Saturday, but to her it feels like years. Thabi tries to work out how many hours she has to wait. She knows there are 24 hours in one day, so she says to herself, \"24 + 24 + 24 is_____.\" Do you know what the answer is?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Dad,\" Thabi says. \"I thought I was your baby! That is what you always call me. What will happen now? Will I stop being your baby?\" \"You will always be our special first born child, Thabi,\" her father tells her.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Dad answers many questions about the new baby. Then he has an idea. \"Why don't you write Mom a letter? You can tell her how much you miss her and ask her more questions about the baby.\" \"I would love to, Dad. Please will you help me?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "After lunch, Thabi's father helps her to write the letter to her mother. Read Thabi's letter: Dear Mom, I love and miss you! Daddy says you will be home on Saturday. I can't wait to see you and the new baby. I have so many questions. Is our baby a boy or a girl? Will it look like me? When will our baby start to walk or talk? Love from Thabi, your big baby.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "When she has finished writing her letter, Thabi starts to daydream. \"Maybe there are two babies.\" Thabi thinks to herself. \"Twins like some of my friends.\" Thabi thinks of Zodwa and Brenda, twin sisters who look exactly alike. \"What kind of twins could ours be?\" her mind wanders off.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "The big day has come and Thabi is so excited. She has waited 3 days (or, 72 hours), but it feels like many months since her mother went to hospital. They have waited 9 months for the baby to grow inside her mother's tummy. Thabi counts back in months, \"April to March is 1 month, to February is 2 months…\" Count back to find what month the baby first started growing inside Mom's tummy.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Thabi hears her parents at the front door. Thabi keeps very quiet. She wants to surprise them. But Thabi is in for a much bigger surprise. Her mother has come home with twins! Thabi has a sister and a brother!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a0c107d3\\11.png"
+    }
+   ]
+  }
+ ]
+}

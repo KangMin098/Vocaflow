@@ -1,0 +1,5 @@
+create 200 {
+poll 5 200 BATCH_STATE_SUCCEEDED true
+audio word/apple audio/wav 737388
+audio word/river audio/wav 640748
+audio word/jump audio/wav 620908

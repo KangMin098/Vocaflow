@@ -1,0 +1,103 @@
+{
+  "scope": "Apply user minimum finish to an actual existing letter-tiles scene. Two existing-work improvements only; no vocabulary/story regeneration.",
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "actual_activity": "i3-l11-u5-day-3-activity-2",
+  "items": [
+    {
+      "id": "stage-desk-island3-quality-r41",
+      "method": "EXISTING_STAGE_EDIT",
+      "source": {
+        "path": "apps/web/public/kids/papercut/stage-desk-island3.webp",
+        "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670"
+      },
+      "purpose": "Raise material/light/depth/framing finish while preserving island3 identity and unobstructed learning/controls",
+      "status": "NEW_FLOOR_PENDING",
+      "prompt": "Use case: high-fidelity game environment edit. The FIRST attached image is the existing project illustration to improve, retaining its sunny green-island identity, distant hills and right-side waterfall, view angle, desk footprint and usable learning layout. The SECOND attached image is a user-provided MINIMUM FINISH BENCHMARK ONLY: study its deliberate material craft, coherent warm light, contact shadows, layered depth, balanced saturation and exceptionally finished visual surfaces. Do not copy any of its characters, headphone design, machines, flower horn, gear buttons, map icon, pond house, exact flowers or composition. Produce a substantially more polished sibling of our EXISTING island desk stage, not an unrelated scene. Landscape3:2 high resolution, aim1536x1024 or larger. Art direction: beautifully hand-built layered-paper woodland workshop, richly crafted paper fibers and curled edges, convincing thickness and precise overlaps, no plastic/clay toy rendering or flat generic clip art. Keep the existing broad central teaching surface clear for REAL interactive UI, with a quiet warm ivory layered-paper work area spanning approximately x18..82 percent,y20..86 percent. Shape it as an organically curved, elegantly made tabletop inset with a raised honey-warm paper/bark edge, softly shaded contact and light falloff, not a floating featureless beige rectangle. Central prompt at x50,y28, answer slots at y51 and dynamic letter pieces at y73 must remain unobstructed and legible. Around this reserved teaching area, create rich asymmetric botanical framing: varied layered leaves curling in from upper corners, a carefully crafted small flower planter on left, the existing blue paper crayon holder on right, a few folded-petal blossoms and cut-paper sprouts at front corners. Keep all props outside the central active footprint; no decorative object crosses the learning surface. Preserve the backdrop horizon in the upper15percent, with atmospheric green hills and the recognizable waterfall, more nuanced foliage and sunlit air. One consistent warm upper-left key light, restrained paper texture, distinct foreground/middle/distance, subtle bounced light and physical contact shadows; finely finished edges, intentional gradients from lighting, no grain overlay or glow haze. This is an actual learning-game stage plate, not a poster or UI mockup. No characters, people, human faces, lettering, words, digits, symbols, logos, watermark, buttons, fixed slots, drawn letter tiles or baked learning content. All interactive content is placed by the app later. Entire image opaque, no checkerboard. Preserve existing scene and usable geometry while raising finish to the second reference level.",
+      "references": [
+        {
+          "path": "apps/web/public/kids/papercut/stage-desk-island3.webp",
+          "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670"
+        },
+        {
+          "path": "art-src/game/quality-r41/reference-quality-floor.png",
+          "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+        }
+      ],
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "calls": 1,
+      "candidates": [
+        {
+          "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.png",
+          "sha256": "a3ee832187099b07a791e5da15ef819b5f282bcc7645385de34dece502b75b32",
+          "size": [
+            1536,
+            1024
+          ]
+        },
+        {
+          "path": "art-src/game/quality-r41/candidates/stage-desk-island3-quality-r41.webp",
+          "sha256": "9dd08426c7df2a16b5aa751a9f5762951ff9bd92aeb6a28fe9a1a03c7f898d8e",
+          "size": [
+            1536,
+            1024
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letter-tile-material-r41",
+      "method": "SHARED_REUSABLE_COMPONENT_ART",
+      "source": {
+        "path": "apps/web/src/components/kids/papercut/PaperLetterTiles.tsx",
+        "sha256": "d769da3d33251f987400f40cf362a1ddf969b4e8870b8e706126e7d4785e2cf7"
+      },
+      "purpose": "One blank reusable tile skin, actual letters and variable count stay in UI. No fixed three-letter puzzle or baked glyphs.",
+      "status": "NEW_FLOOR_PENDING",
+      "prompt": "Use case: reusable game component artwork. Create exactly ONE blank reusable letter-tile medallion as a transparent isolated asset, square1024 or larger. Reference ONE is the user minimum finish benchmark, used ONLY for material precision, warm lighting, polished edges, convincing volume and sophisticated restrained color; do not copy its gear shape, machine design, character, horn, flower, or layout. Reference TWO is our existing project paper-desk scene, used for the handcrafted paper palette and soft natural environment. Original visual design: a slightly organic rounded seed medallion with a beautiful layered dark-teal paper outer rim, a narrow honey-gold inner folded edge and a smooth warm ivory paper center. Subtle paper fibers, precise beveled/cut thickness, deliberate asymmetric natural shape, upper-left warm key light and a small integrated lower-right contact shadow hugging the form. High-end handcrafted educational game asset, clean readable silhouette at64/100/150px, broad center completely blank and quiet so the app can place any actual letter. Center should occupy about72percent diameter, rim should be substantial enough to read but not ornate; no spokes or gear teeth. Whole medallion visible with10percent truly transparent outer margin, no detached floor shadow, no colored mist, white fringe, noise, extra decorations or multiple variants. No letters, digits, words, logos, icons, faces, characters, symbols, paper labels or watermark. No plastic/clay render or crude flat clip art. Draw one reusable blank component only; all letters, variable tile count and interactions belong to the app.",
+      "references": [
+        {
+          "path": "art-src/game/quality-r41/reference-quality-floor.png",
+          "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+        },
+        {
+          "path": "apps/web/public/kids/papercut/stage-desk-island3.webp",
+          "sha256": "8d6a79ed5bec855a0c763753820bcf85dc675fe2d1044b80842fffbcbc978670"
+        }
+      ],
+      "production_tool": "image_gen",
+      "production_model_variant": null,
+      "calls": 1,
+      "candidates": [
+        {
+          "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.png",
+          "sha256": "7923c9de0554bba92d127aac1dff6e21ef2816adfbabd2cff438a7f6327074b1",
+          "size": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "path": "art-src/game/quality-r41/candidates/letter-tile-material-r41.webp",
+          "sha256": "bdb3c392a73e5ddbddee63a6c32540c19b2781753ff3f76228dec35646336a7b",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  ],
+  "previous_criteria": {
+    "r38_commit": "6cef645a21b5417fbe28de4cd233245ebc80e906",
+    "r40": "Old-policy art/app PASS retained; new quality floor pending, not finalized as new-floor delivery"
+  },
+  "independent_quality_floor_status": "NEW_FLOOR_PENDING"
+}

@@ -1,0 +1,180 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "812d7c1db94ff314efe1877078818b1bc87a23287805aca1bb794b28f5e8aef6",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "기존 공개 파일의 동일 바이트 재사용 두 건과 기존 곰 그림의 얼굴 영역 재사용 한 건에 대한 독립 AI 판정이다. 신규 장면 제작, 앱 화면·책 전체 및 채점 수용은 이 검토에 포함되지 않는다.",
+  "visual_checks": "의미 정본 및 사용 입력의 SHA를 확인했다. 세 낱말의 동시 표시 33개 그룹을 현행 자료의 각 필드로 찾아 영단어·한국어 뜻·시트 좌표를 직접 대조했다. 학습 30개, 단원 평가 3개다. decide, choose, pick 중 둘 이상을 동시에 제시하는 그림 보기 배열이 현행 자료에 없다. 각 원본과 PNG·WebP를 직접 열고 밝은 배경 및 짙은 배경에서 두 파일을 각각 140px와 145px로 확인했다. 원본을 가공해 납품 파일이 재현되는지도 메모리에서 검증했다.",
+  "items": [
+    {
+      "word": "choose",
+      "meaning": "고르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/legacy/choose.png",
+      "source_png_sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "input_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "verdict": "PASS",
+      "reason": "서로 다른 두 접시를 앞에 두고 수달의 앞발이 왼쪽 빨간 사과 쪽으로만 뻗는다. 끝이 사과나 잎에 닿기 전에 멈추고 사과 옆의 노란 표시가 선택 대상을 짚는다. catch·touch와 달리 붙잡거나 접촉하지 않으며 두 물건을 모두 탁자에 둔 채 하나를 고른다. 동시 표시 13개에 pick·decide가 없다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "서로 다른 두 접시를 앞에 두고 수달의 앞발이 왼쪽 빨간 사과 쪽으로만 뻗는다. 끝이 사과나 잎에 닿기 전에 멈추고 사과 옆의 노란 표시가 선택 대상을 짚는다. catch·touch와 달리 붙잡거나 접촉하지 않으며 두 물건을 모두 탁자에 둔 채 하나를 고른다. 동시 표시 13개에 pick·decide가 없다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "파란 수달의 작은 귀와 짙은 코, 밝은 배와 수염은 기존 수영 그림과 이어진다. 과일은 큰 색면과 얕은 윗면 음영을 써서 납작한 2D 카드의 재질을 유지한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "뻗은 앞발이 어깨에서 이어지고 사과 잎과 앞발 사이에 바탕이 보인다. 두 타원 접시는 같은 탁자에 놓이고 과일과 구분된다. 가게나 카드의 다른 장식이 끼지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px에서 사과와 바나나의 외곽, 그 사이의 간격, 사과 위의 앞발과 노란 표시가 모두 보인다. 손끝을 확대해야 구별되는 접촉에 의존하지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "기존 400×400 무손실 WebP 자체가 입력과 표시 파일이다. 원본과 바이트가 같고 PNG 대조본과 보이는 RGBA가 일치한다. 알파가 있는 영역 바깥 좌·상·우·하 53·61·54·62px가 완전 투명하다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "수염과 둥근 귀가 있는 동물의 얼굴로 읽힌다. 금색 세 획은 고른 과일을 짚는 표시다. 사람 얼굴, 글자·숫자·계산 기호, 식별할 수 있는 상표나 기존 캐릭터의 고유 표식이 보이지 않는다."
+        }
+      },
+      "reuse_method": "EXACT_APPROVED_REUSE",
+      "approved_source": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "release_verdict": "PASS"
+    },
+    {
+      "word": "pick",
+      "meaning": "고르다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/legacy/pick.png",
+      "source_png_sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a",
+      "input_webp": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "input_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47",
+      "verdict": "PASS",
+      "reason": "현행 뜻은 고르다다. 이미 접시에 놓인 두 과일을 함께 제시하고 왼쪽 사과 하나를 지목한다. 나무나 채취 동작이 없고 입으로 가져가거나 들어 쥐지도 않는다. drink·hold와 함께 볼 때 물건을 입이나 손에 대는 행동과 구별된다. 19개 표시 그룹에서 choose·decide와 중복 노출이 없다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "현행 뜻은 고르다다. 이미 접시에 놓인 두 과일을 함께 제시하고 왼쪽 사과 하나를 지목한다. 나무나 채취 동작이 없고 입으로 가져가거나 들어 쥐지도 않는다. drink·hold와 함께 볼 때 물건을 입이나 손에 대는 행동과 구별된다. 19개 표시 그룹에서 choose·decide와 중복 노출이 없다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 동물과 동일한 파란 몸, 밝은 주둥이, 단순한 하이라이트를 유지한다. 빨간 사과와 노란 바나나는 둥근 평면 색면으로 나뉜다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "팔이 몸에서 대상 쪽으로 자연스럽게 이어지고 손끝과 사과가 분리된다. 두 접시의 간격이 유지되며 손, 바나나 끝, 수염, 탁자 모서리가 온전하다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "두 축소 크기와 밝고 어두운 바탕에서 두 대안을 바로 구별할 수 있다. 팔이 향한 쪽과 강조선이 모두 빨간 사과를 가리킨다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "원래 decide.webp와 최종 WebP 해시가 같고 크기는 400×400이다. PNG 대조본과 가시 픽셀 및 알파가 일치했다. 사방 투명 여백의 최솟값이 53px로 손과 두 접시가 모두 들어온다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 동물과 무표기 과일 두 접시만 등장한다. 사람이거나 상표를 연상시키는 얼굴, 문자, 숫자, 상호나 계산 기호가 없다."
+        }
+      },
+      "reuse_method": "EXACT_APPROVED_REUSE",
+      "approved_source": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      },
+      "release_verdict": "PASS"
+    },
+    {
+      "word": "face",
+      "meaning": "얼굴",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/legacy/face.png",
+      "source_png_sha256": "445bfbe0293199f75dc2c47d1b2ee53a72ba8a65adcdad40e8fbe6dec2693893",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/legacy/face.webp",
+      "input_sha256": "c68c984fa1b915b1d46875cec792ed7f9c71c7bde96e7efdc34ee89a360ee779",
+      "verdict": "PASS",
+      "reason": "같은 쪽의 plan·class와 달리 눈·코·입이 모인 곰 얼굴 하나를 지목한다. 학습 위치의 한국어 뜻은 얼굴이다. 어른 곰의 큰 얼굴만 화면을 차지하고 다른 곰과 옷 전체가 들어오지 않아 신체 부위가 명확하다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "같은 쪽의 plan·class와 달리 눈·코·입이 모인 곰 얼굴 하나를 지목한다. 학습 위치의 한국어 뜻은 얼굴이다. 어른 곰의 큰 얼굴만 화면을 차지하고 다른 곰과 옷 전체가 들어오지 않아 신체 부위가 명확하다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "기존 child 그림에서 어른 곰의 둥근 갈색 귀, 볼, 크림색 주둥이, 짙은 눈과 코, 윗부분의 약한 밝기 차가 유지된다. 원래 평면 동물 카드와 일치한다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "양쪽 귓바퀴와 볼, 아래턱 전체의 곡선이 이어진다. 아래에는 목과 초록 깃 윗부분만 짧게 남으며 절단선이 얼굴을 지나지 않는다. 작은 곰이나 원본 강조선 조각이 붙어 있지 않다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "밝고 어두운 140·145px 모두에서 두 귀, 양쪽 눈, 코와 입이 분명하다. 옷깃은 하단의 얇은 띠만 차지하므로 먼저 시선이 모이는 곳은 눈·코·입이다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "기존 1254×1254 child.png의 (530,80)에서 450×410 영역을 읽어 비율을 지켜 432px 이내로 줄인 뒤 투명 여백을 둔 512px 무손실 WebP다. 동일 경로의 메모리 재현 결과와 파일 바이트가 일치하고 512px PNG와 알파 및 가시 픽셀도 일치한다. 네 방향에 최소 40px 투명 여백이 있다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "원본에 있는 일반적인 성체 곰이다. 둥근 귀와 큰 주둥이가 남아 있어 사람 얼굴로 보이지 않는다. 그림 안에 글자·숫자·상표·워터마크·수학 기호가 없다."
+        }
+      },
+      "reuse_method": "APPROVED_SOURCE_CROP",
+      "approved_source": {
+        "path": "art-src/game/phonics-new-r34/assets/child.png",
+        "sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+        "size": [
+          1254,
+          1254
+        ],
+        "crop": {
+          "left": 530,
+          "top": 80,
+          "width": 450,
+          "height": 410
+        },
+        "extracted_size": [
+          450,
+          410
+        ]
+      },
+      "release_verdict": "PASS"
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/choose.png",
+      "sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+      "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/pick.png",
+      "sha256": "29ca019cd0894d66925eda8f76301a6207047784e53f4afc8360d6ddc174b34a"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/face.png",
+      "sha256": "445bfbe0293199f75dc2c47d1b2ee53a72ba8a65adcdad40e8fbe6dec2693893"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/legacy/face.webp",
+      "sha256": "c68c984fa1b915b1d46875cec792ed7f9c71c7bde96e7efdc34ee89a360ee779"
+    },
+    {
+      "path": "art-src/game/phonics-new-r34/assets/child.png",
+      "sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b"
+    }
+  ]
+}

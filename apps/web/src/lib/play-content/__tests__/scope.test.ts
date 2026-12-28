@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-content/__tests__/scope.test.ts
 import { describe, expect, it } from 'vitest'
-import { carryOver, koreanChildText, nextAppVerdict, openSeaDay, openSeaState, placeStart, readingStages, schoolWordCoverage, zoneAgeLine, zoneScope, ZONES, SCHOOL_COVERAGE_MIN_WORDS } from '../scope'
+import { carryOver, koreanChildText, nextAppVerdict, openSeaDay, openSeaEntrance, openSeaState, placeStart, readingStages, schoolWordCoverage, zoneAgeLine, zoneScope, ZONES, SCHOOL_COVERAGE_MIN_WORDS } from '../scope'
 
 describe('scope — PLAY_SCOPE_KR_DESIGN', () => {
   it('P1 islands carry the Korean real-life ages (not school grades)', () => {
@@ -64,5 +64,18 @@ describe('계약 판 5 읽기(S2 수 클립 · S5 book_count)', () => {
     expect(countClipSrc(4, voice)).toBeNull()
     expect(countClipSrc(0, voice)).toBeNull()
     expect(countClipSrc(21, voice)).toBeNull()
+  })
+})
+
+describe('열린 바다 들머리(빈 책장)', () => {
+  const islands = Array.from({ length: 6 }, (_, i) => ({ levels: [{ unitIds: [`i${i + 1}-a`, `i${i + 1}-b`] }] }))
+  it('섬 6 유닛을 모두 마치면 책이 없어도 연다', () => {
+    expect(openSeaEntrance(islands, ['i6-a'])).toBe(false)
+    expect(openSeaEntrance(islands, ['i6-a', 'i6-b'])).toBe(true)
+    expect(openSeaState(0, true)).toEqual({ open: true, books: 0 })
+    expect(openSeaState(0, false)).toEqual({ open: false, reason: 'no-books' })
+  })
+  it('섬이 여섯이 아니면 닫는다', () => {
+    expect(openSeaEntrance(islands.slice(0, 5), ['i5-a', 'i5-b'])).toBe(false)
   })
 })

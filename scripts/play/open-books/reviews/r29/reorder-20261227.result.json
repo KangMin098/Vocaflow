@@ -1,0 +1,57 @@
+{
+ "live": 643,
+ "front": 46,
+ "pulled_books": [
+  "e298f9cb-03f5-4cec-b11f-080a00207e40",
+  "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+  "ac5eecf0-c1ce-440d-8b11-16725c042677",
+  "370bacbe-e4b2-4ba4-8bf7-844ca0b72a94"
+ ],
+ "shifted_books": 80,
+ "shifted_keys": 0,
+ "before_days": [
+  {
+   "pulled4": 7,
+   "ga/U": 13,
+   "isl3-story": 65,
+   "isl2": 3,
+   "da/ra": 2
+  },
+  {
+   "isl3-story": 4,
+   "da/ra": 86
+  },
+  {
+   "da/ra": 90
+  },
+  {
+   "da/ra": 90
+  }
+ ],
+ "after_days": [
+  {
+   "pulled4": 7,
+   "ga/U": 13,
+   "isl3-course": 34,
+   "isl2": 3,
+   "isl3-story": 33
+  },
+  {
+   "isl3-story": 35,
+   "pulled4": 15,
+   "isl3-course": 5,
+   "nonbook": 35
+  },
+  {
+   "isl3-story": 1,
+   "pulled4": 5,
+   "nonbook": 8,
+   "other": 60,
+   "da/ra": 21
+  },
+  {
+   "da/ra": 90
+  }
+ ],
+ "order_sha": "62d6aaa3e170d06ee884d7f66b801ab68181134d589cda19a9a844bb18fe1c25"
+}

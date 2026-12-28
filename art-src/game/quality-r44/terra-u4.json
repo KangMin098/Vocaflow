@@ -1,0 +1,115 @@
+{
+  "input_sha256": "558a8b123dc13b02340d56b35ff19f28c81eff9d4b25e7c4343bf70c9adc9623",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "sing",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "수업·책·퀴즈에 노래 그림이 표시된다."
+    },
+    {
+      "word": "bring",
+      "webp_sha256": "046b12cf72549b139e0c483758b4986e717ba38ec45d1b5d72575f1cb149c64b",
+      "verdict": "PASS",
+      "reason": "지정된 수업·책·퀴즈의 해당 그림이 표시되고 주요 시각 요소가 잘리지 않는다."
+    },
+    {
+      "word": "morning",
+      "webp_sha256": "1d31efb1ff209cfc4e38fc4a63fa855531444fd33519d739f9dcd3eea3cf5155",
+      "verdict": "PASS",
+      "reason": "지정된 수업·책·퀴즈의 해당 그림이 표시되고 주요 시각 요소가 잘리지 않는다."
+    },
+    {
+      "word": "strong",
+      "webp_sha256": "ec5bb12781a7a05f1ec9a0da11fe9c0c0a966de4a6c489a4e52576eefa8f1afc",
+      "verdict": "PASS",
+      "reason": "지정된 수업·책·퀴즈의 해당 그림이 표시되고 주요 시각 요소가 잘리지 않는다."
+    },
+    {
+      "word": "wrong",
+      "webp_sha256": "410a708d1f0ea3b3ced6ea37225c104ec1602fbfe3deba869585d14490134d66",
+      "verdict": "PASS",
+      "reason": "지정된 수업·책·퀴즈의 해당 그림이 표시되고 주요 시각 요소가 잘리지 않는다."
+    },
+    {
+      "word": "hang",
+      "webp_sha256": "2b87ed84887c711e15fc5eeadb1a82ae9c89d8c5b9257e0d9a09006e68eb2d76",
+      "verdict": "PASS",
+      "reason": "지정된 수업·책·퀴즈의 해당 그림이 표시되고 주요 시각 요소가 잘리지 않는다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "issues": [
+    "5일차 activity-5의 best/different/through 선택지 그림이 서로 같은 갈색 사각형이며 대상을 그림으로 구별할 수 없다. activity-7도 유사한 사각형이다.",
+    "수업과 퀴즈의 평면 배경·기본 흰 카드 화면은 승인된 R41 입체 재료와 화면 통합 완성도에 미달한다."
+  ],
+  "captures": [
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-0.jpg",
+      "sha256": "db20a3cc8a5670333e543fc6db274072c525339ccc65a7832b585232fbd16e7d"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-12.jpg",
+      "sha256": "933364629050432ae58feeb5d927099da3d5cc0e897c377d3b0b5eb9a1d3d6a3"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-24.jpg",
+      "sha256": "b9664272c2ac41d6ecb890901b78902a4b710ae13876b9203523bc7af067ab9e"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-36.jpg",
+      "sha256": "d76a825465125ae2fc294ee92fb2382f49ee6883dfaab71c4adb01d7c9db5100"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-48.jpg",
+      "sha256": "c6bd5fe46251014cb84784c7b8f3b89cbed6c4d92cd174f27ff0365c7ecd8b8c"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-60.jpg",
+      "sha256": "0a91425f27409e836535e8bbd1a7306d4bb8a4e5875bfd20e173f385518d9277"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-72.jpg",
+      "sha256": "bad43b3d379fa008820b13186cf242a730daac9bb320022b2848e8a9bee6bff7"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-84.jpg",
+      "sha256": "5d94287a6ee77ed3d8682eb6a8841ba19786153af0902dfe60a8c52a73f6e778"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-96.jpg",
+      "sha256": "829bd213924a87e205d12be1a3a606755ce2dd73043dcfa93b2e3d847a2c11b2"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-108.jpg",
+      "sha256": "2ff703035f443e66c732c602033ff381b2e4c5c0bd1082e123ffb21939b5aa51"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/grid-120.jpg",
+      "sha256": "39f96d8f474ec7c8d381435b9e38e4617848e5ff993fbd2f312e432bfc7ff624"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-6-page-1.jpg",
+      "sha256": "dbc064f4b7b87cd4e27e4d23909b43fe5abc1515a21ec0135664141f02fe2857"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-5-activity-5.jpg",
+      "sha256": "1cde554dcfc535dd00ffc332dde4570dc18fdbde59d5e3fc3e1b4f316b2f7278"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-i3-l11-u4-day-1-activity-1.jpg",
+      "sha256": "80c466f1309d44a88f441bb38fe81c95e7932e89908ac8c66d3c155202205049"
+    },
+    {
+      "path": "output/course-r43/units/i3-l11-u4/1180x820-normal-quiz-0.jpg",
+      "sha256": "46af36ee96fe3f6f6476c60c477efadb3a340d88d630ab0543d06c896d53e7fd"
+    }
+  ],
+  "limitations": [
+    "직접 본 11개 모음과 대표 개별 화면의 실제 활동·책 페이지·퀴즈에 한정한다.",
+    "원화 개별 판정은 재사용했고 kick은 유닛에 실제 수업이 없어 이 항목에 넣지 않았다.",
+    "오디오·물리기기·실계정·전체 책 수용은 검증하지 않았다."
+  ]
+}

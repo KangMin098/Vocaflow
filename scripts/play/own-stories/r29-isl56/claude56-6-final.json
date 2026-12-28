@@ -1,0 +1,48 @@
+{
+ "model": "claude-opus-5-5",
+ "reviewed_at": "2026-12-27T00:00:00+09:00",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {
+   "id": "unit-fit6-i6-l26-u4",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "frame_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "10쪽 그림 모두 열어 봄. 바깥 서술은 전부 과거(was·put·could·nodded·agreed·exclaimed x4), 현재형은 따옴표 속 말(The battery is low! · Do not swallow it! · The highway is fast)에만 있어 시제가 맞다. p1 'Today was a big day' 는 일기체로 받아들일 만하다. 사실 문장이 카드와 맞는다: p2 작은 빨간 차, p3 좁고 굽은 길에 차선, p6 파란 바다, p7 김 나는 냄비(hot), p8 크고 분홍인 껌 풍선. highway·battery 는 말이나 '좋아하지 않았다' 안에만 나온다. 물음: choices [3,6,7]은 0부터 세는 자리이므로 4·7·8쪽(라디오·냄비·껌), answer 2 → 7번 = 8쪽 껌, 인용이 8쪽에 그대로 있다."
+  },
+  {
+   "id": "unit-fit6-i6-l27-u2",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "frame_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "9쪽 그림 모두 열어 봄. because 로 까닭을 대는 문장이 되풀이된다(p1·p3·p5·p6·p8). p3 크고 빨간 하트, p4 열린 빈 상자('It is empty' 맞음), p6 노란 테이프, p7 빨간 하트 카드가 카드와 맞는다. 풀이 없어 아쉬웠다가 테이프로 해결하고 다음 계획으로 끝나 흐름이 밝다. 'can not' 은 'cannot' 이 더 흔하지만 틀린 영어는 아니다. 물음: [3,5,8] → 4·6·9쪽(상자·테이프·아빠), answer 1 → 6쪽 노란 테이프(색 맞음), 인용이 6쪽에 있다."
+  },
+  {
+   "id": "unit-fit6-i6-l28-u3",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "frame_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "9쪽 그림 모두 열어 봄. 견주는 말 여섯이 모두 한 카드에 함께 그려진 두 것이고, 크기 차이가 눈에 보인다: p2 끝의 새싹이 가장 작은 새싹보다 큼, p3 노란 바나나가 초록 바나나보다 김, p4 주스 잔이 빈 잔보다 높음, p5 큰 상자가 작은 상자보다 높음, p6 병아리가 코끼리 발보다 작음('bird' 라 불러도 됨), p7 어깨 위 아이가 아래 사람보다 높음. 스위치는 어디에도 그려지지 않았다. 그러나 '-er' 로 견주는 일은 없고, 스위치는 이야기의 전제(p1 'too high' · p7 · p8 누르는 동작)로만 쓰여 그림과 어긋나지 않는다. p7 의 father 카드에서 아래 사람이 어려 보이지만, 'Dad' 는 카드 낱말과 같은 이름이다. p3·p4 는 줄거리에서 조금 벗어난 쪽이지만 흐름은 있다. 물음: [1,2,4] → 2·3·5쪽, answer 1 → 3쪽 바나나 두 개, 인용이 3쪽에 있다."
+  },
+  {
+   "id": "unit-fit6-i6-l28-u4",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "frame_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "8쪽 그림 모두 열어 봄. 'First, … After that' 차례로 만드는 법 글의 갈래를 따른다. 색이 카드와 맞는다: p6 paint 카드의 붓과 칠이 파랑이라 'paint the engine blue' 와 맞고, p7 기차는 파란 기관차·노란 굴뚝 꼭대기·빨간 뒤칸이어서 'blue engine and the yellow top'·'box red' 와 맞는다. 사소한 점: 기차 바퀴가 진한 파랑인데 칠하는 단계에는 바퀴가 없다. 물음: [1,4,6] → 2·5·7쪽(상자·테이프·기차), answer 2 → 7쪽 완성된 기차, 인용이 7쪽에 있다."
+  }
+ ]
+}

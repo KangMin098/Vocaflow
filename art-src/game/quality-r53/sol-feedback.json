@@ -1,0 +1,352 @@
+{
+  "input_sha256": "70048d2a39860bc90f9b358cd93e3058ffaebb069189087c27a0b51277a7c0d4",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "Gate+crane A controller, in-memory gate edits only",
+  "verdict": "HOLD",
+  "press_verdict": "HOLD",
+  "reaction_verdict": "HOLD",
+  "layout_verdict": "PASS",
+  "content_verdict": "PASS",
+  "grounding_verdict": "PASS",
+  "character_verdict": "PASS",
+  "screen_verdict": "HOLD",
+  "r41_verdict": "HOLD",
+  "activities": [
+    {
+      "id": "gate",
+      "press_verdict": "HOLD",
+      "reaction_verdict": "PASS",
+      "occlusion_verdict": "PASS",
+      "grounding_verdict": "PASS",
+      "visual_material": "HOLD",
+      "screen_verdict": "HOLD",
+      "findings": [
+        "누르는 중 크림색·짙은 녹색 피드백 선을 구별할 수 없다. 1024 choose와 retry는 직전과 파일 해시까지 같고 hint는 픽셀별 최대 채널 차이가 10이다. 1180은 주변 모션이 있지만 선택한 상자의 눌림을 구분할 수 없다.",
+        "틀린 뒤 좌우 크기 교환, 작은 상자 주변 빛, 정답 뒤 small 및 다리 변화가 읽힌다. 1024 힌트 정답 반응에서 판자가 얼굴 앞을 지나가던 겹침은 해소됐다. 1180의 같은 시점은 달리기 자세다.",
+        "잔디 위 두 겹의 바닥 그림자로 상자의 무게 중심이 보인다. 다음 보기의 빨강과 파랑 상자는 덮개와 세로 띠 경계에 비해 앞면이 넓은 단색으로 남아 성벽과 캐릭터의 입체 마감에 미치지 못한다."
+      ]
+    },
+    {
+      "id": "crane",
+      "press_verdict": "HOLD",
+      "reaction_verdict": "HOLD",
+      "occlusion_verdict": "PASS",
+      "grounding_verdict": "PASS",
+      "visual_material": "PASS",
+      "screen_verdict": "HOLD",
+      "findings": [
+        "두 폭 모두 처음 선택과 재시도 및 힌트의 누름 전·중 여섯 쌍이 바이트 단위로 동일하다. 오른쪽 한 상자 둘레의 테두리는 힌트 단계에서 누르기 전부터 있다.",
+        "첫 오답과 재시도 직후의 네 반응 표본은 바로 앞 선택 화면과 동일해 잘못 짚은 두 개 묶음이나 재시도 표시를 읽기 어렵다. 정답 뒤 손을 들고 one이 나타나며 짐 한 개가 배에 들어가는 결과는 보인다.",
+        "줄이 묶인 두 짐과 독립된 한 짐이 잘 분리된다. 부두의 음영, 상자 모서리·밧줄과 손의 레버 접점이 또렷하다."
+      ]
+    }
+  ],
+  "checks": {
+    "count": 44,
+    "press_pairs": 12,
+    "identical_press_pairs": 8,
+    "identical_reaction_pairs": 4
+  },
+  "pairs": [
+    {
+      "rest": "output/island-one-r50/feedback/1024-crane-choose.jpg",
+      "press": "output/island-one-r50/feedback/1024-crane-choose-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1024-crane-choose-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": true
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1024-crane-hint.jpg",
+      "press": "output/island-one-r50/feedback/1024-crane-hint-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1024-crane-hint-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1024-crane-retry.jpg",
+      "press": "output/island-one-r50/feedback/1024-crane-retry-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1024-crane-retry-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": true
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1024-gate-choose.jpg",
+      "press": "output/island-one-r50/feedback/1024-gate-choose-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1024-gate-choose-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1024-gate-hint.jpg",
+      "press": "output/island-one-r50/feedback/1024-gate-hint-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1024-gate-hint-reaction.jpg",
+      "press_hash_same": false,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1024-gate-retry.jpg",
+      "press": "output/island-one-r50/feedback/1024-gate-retry-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1024-gate-retry-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1180-crane-choose.jpg",
+      "press": "output/island-one-r50/feedback/1180-crane-choose-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1180-crane-choose-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": true
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1180-crane-hint.jpg",
+      "press": "output/island-one-r50/feedback/1180-crane-hint-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1180-crane-hint-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1180-crane-retry.jpg",
+      "press": "output/island-one-r50/feedback/1180-crane-retry-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1180-crane-retry-reaction.jpg",
+      "press_hash_same": true,
+      "reaction_hash_same": true
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1180-gate-choose.jpg",
+      "press": "output/island-one-r50/feedback/1180-gate-choose-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1180-gate-choose-reaction.jpg",
+      "press_hash_same": false,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1180-gate-hint.jpg",
+      "press": "output/island-one-r50/feedback/1180-gate-hint-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1180-gate-hint-reaction.jpg",
+      "press_hash_same": false,
+      "reaction_hash_same": false
+    },
+    {
+      "rest": "output/island-one-r50/feedback/1180-gate-retry.jpg",
+      "press": "output/island-one-r50/feedback/1180-gate-retry-press.jpg",
+      "reaction": "output/island-one-r50/feedback/1180-gate-retry-reaction.jpg",
+      "press_hash_same": false,
+      "reaction_hash_same": false
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-choose-press.jpg",
+      "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-choose-reaction.jpg",
+      "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-choose.jpg",
+      "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-hint-press.jpg",
+      "sha256": "57fb14f88c6811caf848e3115daa2bb2f247a5b1a487cbb903445f5b4965f01b"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-hint-reaction.jpg",
+      "sha256": "6e0b18c0f30a5ad7728fdfc31cf8f752735e46d932e40e61abb75eb3da2b5fbf"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-hint.jpg",
+      "sha256": "57fb14f88c6811caf848e3115daa2bb2f247a5b1a487cbb903445f5b4965f01b"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-next.jpg",
+      "sha256": "560bd1e981a4eb07488d88c6f9789bee096a97652b65dcb8eb50bd4137babfec"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-retry-press.jpg",
+      "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-retry-reaction.jpg",
+      "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-retry.jpg",
+      "sha256": "cada2dd16a0b5fca7d2ef52e0ae8eabe618a9232d1446b88f205b8b4522ff39a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-crane-start.jpg",
+      "sha256": "06727597e88d8fcbc1d9e5534f1c652bf4ee62b9d4cc58a492b5e0c97695255c"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-choose-press.jpg",
+      "sha256": "280d89afc4725b526ef007babef45dafdd574c1da34b276104ca41e88174f62d"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-choose-reaction.jpg",
+      "sha256": "e7615d75d5686e8bbfbbdabd44402ebacc2efb1a12f3bc51dc196ce90d105e9f"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-choose.jpg",
+      "sha256": "280d89afc4725b526ef007babef45dafdd574c1da34b276104ca41e88174f62d"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-hint-press.jpg",
+      "sha256": "fd120765dcb082ebfbd13381a3f0dd170b3c3a3a483e4ca6eb79accb5016ec8b"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-hint-reaction.jpg",
+      "sha256": "7e9549b5f9cf6a84ef20944240af21e7bb44fffa21876875999e853be81946da"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-hint.jpg",
+      "sha256": "7e7a1dfffe3d802b9990262fc2dcdaed2c4a6c9ab4c85184e081c1854de1a1e6"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-next.jpg",
+      "sha256": "4dc4ce819a3908bbb7c8dd4ee9764671c84fa1c4e7fc0d19ee991dce48e4fe08"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-retry-press.jpg",
+      "sha256": "eea77fb89ffaf7dd09250fb98089184c470fe6ad5527397f924b7013c66b3567"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-retry-reaction.jpg",
+      "sha256": "053f4b64cf575d7508bba9a0f9981ada112cd179b0377a19c47ba6cd9e50c75f"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-retry.jpg",
+      "sha256": "eea77fb89ffaf7dd09250fb98089184c470fe6ad5527397f924b7013c66b3567"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1024-gate-start.jpg",
+      "sha256": "847a310c9cb17b4684f1ca757171155ebc0eaff7e16962ab5fe258d1ecbf20c2"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-choose-press.jpg",
+      "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-choose-reaction.jpg",
+      "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-choose.jpg",
+      "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-hint-press.jpg",
+      "sha256": "7969216206f26dcf6152784e2cc3ab17a9bbe5790d583729e545ec8d8e8d62fb"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-hint-reaction.jpg",
+      "sha256": "386c177b39f18a251860e002e42a98ea7f483e4ad7642e6a7c6c0c78e909d112"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-hint.jpg",
+      "sha256": "7969216206f26dcf6152784e2cc3ab17a9bbe5790d583729e545ec8d8e8d62fb"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-next.jpg",
+      "sha256": "99b136c30671985514b6b8d4ff263287fbcaf3ed74ce8a2bbcb41b59453d1118"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-retry-press.jpg",
+      "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-retry-reaction.jpg",
+      "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-retry.jpg",
+      "sha256": "5aee75687ec8b85c48888675a58ba2b6ed2609d4990c85b98cefe03486673c96"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-crane-start.jpg",
+      "sha256": "043b9beacb1b36da9477bdda84f3cb6c620ae0739751028fc7c3c972db257956"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-choose-press.jpg",
+      "sha256": "328bf0037405870fc0e81e0ab944c0b9b2da4fd984070ba8919f0561b9909f3a"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-choose-reaction.jpg",
+      "sha256": "dcd7a0ca0af1fe2b4332cc10bf13ddffc0b35b54f4e27959bce3aced8d20f082"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-choose.jpg",
+      "sha256": "2bd31acafdd9c690a634f55ebb120f854292cdafab618a17ea618751eb0888e5"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-hint-press.jpg",
+      "sha256": "797cd3fc2dbf472de92a4696a4ae3d14714a780c21ab4dcb0f8a65452ee96c29"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-hint-reaction.jpg",
+      "sha256": "9984bcc3db27f09f474cbc0e7e968c9d33403e59a09eeb156c43f31d8fbf4acd"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-hint.jpg",
+      "sha256": "14a0672687d5aa199d19f22596dce85a086dcfc07664e3cf961dbb7ea1fce3f3"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-next.jpg",
+      "sha256": "e37b46885e73be56f676c640375c8e775a8a67f07a3182bcff162d96cd9e14d7"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-retry-press.jpg",
+      "sha256": "8e1f2805c959dac5c36044f70db2bc631b5d38add5f80dd5d5bcdb87c28c5975"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-retry-reaction.jpg",
+      "sha256": "83640fa43917f955301ae86d12ee867c3fd617a01606c7f1ec8da23996681f7b"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-retry.jpg",
+      "sha256": "b160a3505acfda29fd3812c12cf914bf47cb6f916d7065ce3ba7f122d6b24d47"
+    },
+    {
+      "path": "output/island-one-r50/feedback/1180-gate-start.jpg",
+      "sha256": "93b6455bd3f76cf2f36cdd73e3dc398521f7fcd123a26875509c986640e44001"
+    }
+  ],
+  "previews": [
+    {
+      "path": "output/island-one-r50/feedback/all-0.jpg",
+      "sha256": "e70be46d6450bf7df369da9ca3460e9a73fc80eb4b8d9966ed82ca042e2f95c8"
+    },
+    {
+      "path": "output/island-one-r50/feedback/all-12.jpg",
+      "sha256": "c5f34a4eb464742f7a01db156317268e5676d24449b848a87f2657e5d7a77f7d"
+    },
+    {
+      "path": "output/island-one-r50/feedback/all-24.jpg",
+      "sha256": "1a61f10fa3545197f30b09cb6cdfbeffdc98fb3bc1569d6b325ff7747c0c8b67"
+    },
+    {
+      "path": "output/island-one-r50/feedback/all-36.jpg",
+      "sha256": "ea970d74e4e89f32495474acfe190b04516378b2b9b473958247ec9dffa2eb57"
+    }
+  ],
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "working_source_changes": [
+    {
+      "path": "apps/web/tests/e2e/play-island-one-r50.check.mts",
+      "sha256": "164570ab20152e3eb1108c5722d1d6439d3f9fe3310d5507e9030241c4cb789c",
+      "current_sha256": "aa70fce8feaf4a205f4c6daf23e61422dede83509574f614d4b03a1de5304aae"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-games.css",
+      "sha256": "7ffcb210480fc401e61067c0cfecfb6798c2a4af30e95128050a418a49f65dc8",
+      "current_sha256": "f2a8e52059f6dea7d25417ecb4faade4f079df1addbe4464370cda3071c34197"
+    }
+  ],
+  "limitations": [
+    "제출 44장과 모음 4장 기준. 검사 스크립트와 CSS의 현재 바이트가 제출 기록과 달라 소스 재현이나 수정본 판정으로 확장하지 않는다.",
+    "실기기 터치·음성·연속 영상 사이의 짧은 반응은 별도 미검증."
+  ]
+}

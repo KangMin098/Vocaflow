@@ -41,6 +41,26 @@ async function compareBoth(selected: '해' | '달' = '달') {
 }
 
 describe('Kids independent unit quiz', () => {
+  it('shuffles once at the start, keeps the order during a response and preserves authored choices', async () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+    try {
+      const star: KidsWord = { word: 'star', ko: '별', kind: 'shape', value: 'star', audio: '/kids/media/test/star.wav' }
+      const three: KidsQuizView = { ...quiz, questions: quiz.questions.map(question => ({ ...question, choices: [sun, moon, star] })) }
+      await render(<KidsUnitQuiz quiz={three} onSubmit={vi.fn()} />)
+      random.mockClear()
+      const start = button('소리 찾기 시작')
+      act(() => { start.dispatchEvent(new MouseEvent('click', { bubbles: true })); start.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+      const order = () => [...host.querySelectorAll<HTMLButtonElement>('.kids-choices button')].map(item => item.getAttribute('aria-label'))
+      expect(random).toHaveBeenCalledTimes(10)
+      expect(order()).toEqual(['달', '별', '해'])
+      await click('달')
+      expect(order()).toEqual(['달', '별', '해'])
+      expect(three.questions[0].choices.map(word => word.word)).toEqual(['sun', 'moon', 'star'])
+      await click('다음 소리')
+      expect(order()).toEqual(['달', '별', '해'])
+      expect(random).toHaveBeenCalledTimes(10)
+    } finally { random.mockRestore() }
+  })
   it('does not refresh a replacement child quiz when the previous save resolves', async () => {
     const pending = deferred<unknown>()
     const previous = vi.fn(() => pending.promise)

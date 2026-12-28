@@ -1,0 +1,1745 @@
+{
+ "summary": {
+  "books": 24,
+  "pass": 6,
+  "passByStage": {
+   "1": 4,
+   "2": 0,
+   "3": 0,
+   "4": 2
+  },
+  "failByStage": {
+   "1": 11,
+   "2": 0,
+   "3": 1,
+   "4": 6
+  },
+  "why": {
+   "claude_fail": 17,
+   "text_picture": 11,
+   "usage": 14,
+   "same_title": 1
+  },
+  "plan_sha": "b61dbccad8716a1f16ab55c7ee7033438724bb99329cc888110003b09ac9755c",
+  "bundles": 6
+ },
+ "rows": [
+  {
+   "bookId": "23056e1a-02d5-450f-b4a3-423e0d327057",
+   "title": "What Is Green",
+   "stage": 1,
+   "pass": true,
+   "point_only": 3,
+   "premeet_dropped": []
+  },
+  {
+   "bookId": "2c8240df-6a0d-4137-ac98-70230057eac0",
+   "title": "Ennie the elephant",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail"
+   ],
+   "notes": {
+    "tp": "쪽마다 글과 그림이 맞다(1 뒷모습에 큰 귀 · 2 다리 · 4 바나나 · 5 파란 풍선 · 6 엄마·아빠·아기 코끼리). 3쪽(nine years old)은 0쪽 그림 재사용이지만 어긋나지 않음. 쪽마다 다른 클립아트 코끼리라 같은 Ennie 로 보이는 일관성은 약하다.",
+    "usage": "아이용 · 영어 바름 · 한 코끼리 소개 정보 흐름이 있다. 주의: 5쪽 풍선 그림에 스톡 이미지 워터마크가 비쳐 보여 권리 출처 확인이 필요하다(혼자 읽기 판정 범위 밖 · 사람 확인 권장).",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "fcc0b8c5-79cc-4f97-a257-ea1028925129",
+   "title": "My family and pets.",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "5쪽 'I am hot.' 그림은 구름 낀 풀밭에 아이 셋이 서 있을 뿐 더운 단서(해·땀·부채)가 없고 '나'가 누구인지도 알 수 없다. 앞쪽은 쪽마다 다른 그림체·다른 인물이라 한 가족으로 이어지지 않는다.",
+    "usage": "제목은 'family and pets' 인데 반려동물은 개 하나뿐이고, 가족 낱말 나열 뒤 hot/cold 로 갑자기 바뀌어 이야기·정보 흐름이 없다. 영어는 바름.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "4ed95c0b-9261-490f-a603-e0fe6d77622c",
+   "title": "Butterfly and Hornbill",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "0~6쪽은 글과 그림이 잘 맞는다(나비·딱정벌레·종달새·앵무새·부엉이·코뿔새 차례 비교). 그러나 7쪽은 인도네시아 교육부 로고와 인도네시아어 기관 소개문(판권·뒷면 쪽)이 읽을 쪽으로 들어가 있다 — excluded 에 빠져야 할 쪽이 남음.",
+    "usage": "본문 0~6쪽은 아이용·영어 바름·비교 흐름이 좋다. 하지만 마지막 쪽이 긴 인도네시아어 문단이라 혼자 읽는 아이가 그대로 만나게 된다. 7쪽을 excluded 로 옮기면 다시 판정할 가치가 있다.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "8c6d750d-c9cf-4b89-94fb-34bf1821d68e",
+   "title": "Fruits",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "여러 쪽이 어긋난다: 2 'People eat…' 는 사람 없는 빈 밭 · 3 'mangoes…pineapples' 는 나무만 있는 숲 · 4 'oranges' 는 호박밭 · 5 'Children enjoy apples' 는 사람 없는 과일 가판대(0쪽 재사용) · 6 'Birds enjoy corn' 은 새 없이 옥수수 자루 · 7 은 4쪽 호박밭 재사용.",
+    "usage": "그림이 글을 받쳐 주지 못해 혼자 읽기에 맞지 않는다. 'Oh fruits are good for health' 등 문장도 어색하다.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "7a79ffcf-49e9-4e6c-9594-fb85cdf61432",
+   "title": "My Vocabulary Book",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "0 'My eye.' 는 노란 눈매 두 개(무섭게 노려보는 만화 눈)라 '내 눈'으로 읽히지 않는다 · 5 'My mother's oven.' 는 'Okelo Kuc Stove' 글자가 찍힌 숯 화덕 사진이라 오븐이 아니다. 나머지(발굽·드레스·손전등·병·깃발·곡식 창고)는 맞다.",
+    "usage": "이야기·정보 흐름이 없는 낱말 이름표 목록이고, 사진·흑백 선화·클립아트가 뒤섞였다. torch·granary 같은 지역 낱말도 설명 없이 나온다.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "95a814fd-e791-434a-803c-2693c3561684",
+   "title": "We Have Fun",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "6쪽은 글이 비었는데 그림은 교실에서 노트북을 쓰는 장면이라, 5쪽 '집에 가는 길' 과 7쪽 '집' 사이에 학교 장면이 끼어 차례가 섞인다. 4쪽 'learning our lessons' 는 손 흔드는 아이들 사진이라 수업 장면이 아니다.",
+    "usage": "그림이 출처가 다른 저해상도 실제 아동 사진 모음이다(초상·권리 확인 필요). 글 없는 쪽이 하나 있고 같은 문장 반복이 많다. 영어는 대체로 바름.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "967a834a-01d8-4cff-9514-86f30837df5e",
+   "title": "The Big Juicy Apple",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "4쪽 글이 5쪽 글과 똑같이 'apples are picked…put into big baskets' 인데 그림은 가지에 매달린 사과 한 알이다(원래 열매 맺는 쪽 글이 빠지고 복제된 것으로 보임). 나머지 쪽(싹·자람·나무·가지·바구니·사과·한 입·속 심)은 맞다.",
+    "usage": "아이용·흐름은 좋지만 영어 오류가 있다: 'Spreading it's branches'(its) · 문장 첫 'Tiny shoot' 관사 빠짐. 같은 글 두 쪽 반복도 혼자 읽기에 혼란.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+   "title": "Vayu, the wind",
+   "stage": 1,
+   "pass": true,
+   "point_only": 4,
+   "premeet_dropped": [
+    "hot",
+    "cool",
+    "milk",
+    "train"
+   ]
+  },
+  {
+   "bookId": "594ccde3-8659-4613-9bbc-b6879b449878",
+   "title": "Where is the Rat?",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "서로 다른 클립아트를 모은 책. 1쪽 'Find the rat in the bucket'인데 물 든 양동이만 있고 쥐가 없음. 2쪽 'Where is it?'에 관계없는 남자 그림. 8쪽 매트 쪽은 매트 위 소녀. 9쪽 'I can see the rat in the case'인데 상자 안에 쥐가 보이지 않음(소년이 상자를 엶). 7쪽 찬장에 쥐 대신 고양이. 혼자 읽는 아이가 헷갈림.",
+    "usage": "그림체가 쪽마다 달라 이야기 흐름이 이어지지 않음. 6쪽 'saucepan?No' 띄어쓰기 오류. 정답 장면(쥐 찾기)이 그림에서 확인되지 않음.",
+    "q": "질문은 만들 수 있으나 글·그림 어긋남과 쓰임 부적합으로 fail."
+   }
+  },
+  {
+   "bookId": "8178ca5c-26f6-441c-a3ec-020074a7d2e1",
+   "title": "Can you see them?",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture"
+   ],
+   "notes": {
+    "tp": "0~9쪽은 숨은 동물(개미·달팽이·쥐·새·도마뱀·고양이 꼬리·암탉·개·돼지·염소)이 그림에 있어 맞음. 그러나 10쪽 'Can you see them all?'의 그림은 새 한 마리만 있는 잘린 그림이라 '모두'와 어긋남(모두 모인 장면은 9쪽 염소 쪽). 마지막 쪽이 헷갈림.",
+    "usage": "아이용 · 영어 바름 · 숨은 동물 찾기 누적 흐름. 문장이 한 줄 반복이라 열린 바다용으로는 매우 쉬움.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+   "title": "Protect the Environment",
+   "stage": 1,
+   "pass": true,
+   "point_only": 8,
+   "premeet_dropped": []
+  },
+  {
+   "bookId": "9d091cab-b07c-4b25-bda5-25271c079df0",
+   "title": "The Moon and the Cap",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "same_title"
+   ]
+  },
+  {
+   "bookId": "0465b125-a4db-450e-863b-92e51834a4e4",
+   "title": "Children Like to Play",
+   "stage": 1,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "2쪽 'Connie likes hide and seek'인데 그림은 앉아 있는 승려 같은 두 사람(숨바꼭질 아님). 5쪽 'Some girls play net ball'인데 그림은 학생들이 뛰며 환호하는 사진(넷볼 없음). 0쪽 'play with Toys'는 소용돌이 사이 춤추는 소녀로 장난감이 불분명. 9쪽 결혼 놀이는 신랑신부 클립아트뿐. 7쪽 'Girls play with water'는 양동이 든 소년 중심. 여러 쪽 어긋남.",
+    "usage": "삽화·사진·클립아트가 섞인 모음이라 일관성이 없고 'Toys' 대문자·'net ball' 표기 등 영어 다듬음 부족. 글-그림 어긋남으로 혼자 읽기에 부적합.",
+    "q": "질문은 만들 수 있으나 글·그림 어긋남과 쓰임 부적합으로 fail."
+   }
+  },
+  {
+   "bookId": "01be88d1-1fb5-4524-975c-a5368d37d7a3",
+   "title": "Happy Akai",
+   "stage": 1,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "new",
+    "happy"
+   ]
+  },
+  {
+   "bookId": "530d524a-f26b-4a7f-b87d-4013b18a2d0c",
+   "title": "The Time-Travelling River",
+   "stage": 3,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "강의 계절·색·역사·생물·인더스 도시·무역·홍수·댐·오염·두 미래·법정·스텔라·기후 시위 그림이 각 쪽 글과 대체로 맞음. 원래 글 상자 자리가 빈 흰/노란 칸으로 남아 있고 10·21쪽은 거의 빈 칸 그림이지만 다른 장면을 말하지는 않음.",
+    "usage": "섬 6 직후 9~12살 혼자 읽기에 너무 어려움(긴 정보문·monsoons·civilisations·meddling·contaminated 등). 내용도 무거움: 문명 멸망, 홍수가 생명을 앗아감, 강을 두고 벌이는 전쟁, 황무지, 'fecal bacteria'·poop. 19·20쪽 끝에 그림 속 글자('This river is contaminated with fecal bacteria!', 'AMAZON sea levels rising! Climate Strike')가 본문에 섞여 문장이 어색함.",
+    "q": "질문은 만들 수 있으나 쓰임 부적합으로 fail."
+   }
+  },
+  {
+   "bookId": "8017bfc9-7ca6-4ace-a1ae-445abc21d66a",
+   "title": "Sisanda\\'s gift",
+   "stage": 4,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "5쪽 모두 그림이 그 쪽 장면과 맞음(할아버지와 대화, 기린 생일 파티, 엄마의 위로, 아기 기린에게 책 읽기, 반 친구들과 기린). 0쪽 umlabalaba 놀이판은 그림에 없지만 어긋나는 정도는 아님.",
+    "usage": "긴 원작에서 5쪽만 남아 이야기가 끊김: 2쪽 'Oh no!'와 아기 기린이 우는 까닭이 나오지 않고, 3쪽 'They found the baby giraffe'의 배경, 4쪽 'outing'과 Thokozani가 누구인지 설명이 없음. 혼자 읽는 아이가 흐름을 따라갈 수 없고, 2쪽은 아이가 계속 우는 장면이라 무거움.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "64441baa-6b3d-412a-9d80-6a3dab3c85ba",
+   "title": "Hare and Hyena fight",
+   "stage": 4,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture",
+    "usage"
+   ],
+   "notes": {
+    "tp": "9쪽 글은 하이에나와 토끼가 대화하는 장면인데 그림은 하이에나가 토끼를 쫓는 장면(10쪽 글 내용). 10쪽 그림은 이를 드러낸 사실적인 하이에나 한 마리뿐이고 그림체도 다르며 쫓는 장면이 아님. 마지막 두 쪽에서 그림이 한 칸씩 밀려 있음.",
+    "usage": "영어 오류가 많음('Once a upon a time', 'They use to', 'worked so good', 'Its so hard', 'what Hyena was paying too little', 'Is if you gave me'). 품삯 인상·농장 절반 같은 어른스러운 흥정 주제이고, 'I will eat you' 위협과 쫓겨나는 결말.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "9345746f-d83d-4463-93f5-b1de1c5b8e60",
+   "title": "Drones in our Modern World",
+   "stage": 4,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "쪽마다 드론 사진이 글과 맞음(농약 뿌리기, 양 떼, 코끼리, 상자 배달, 구급 상자, 레이싱, 물속, 군용). 11쪽은 Q&A 아이콘이고 글은 질문 목록.",
+    "usage": "낱말이 섬 6 수준을 훨씬 넘음(retrofitted, propulsion, reconnaissance, differentiate, infrastructure, pesticides). 10쪽은 무기와 공격(군용 드론) 내용. 11쪽은 이야기가 아닌 퀴즈이고, 첫 질문 'What is a UAV?'의 답이 본문에 없음. 혼자 읽기에 맞지 않음.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "51a471aa-e909-4116-9642-9cb39b167a00",
+   "title": "Nomfundo and the forest animals",
+   "stage": 4,
+   "pass": true,
+   "point_only": 6,
+   "premeet_dropped": [
+    "friend",
+    "tiny"
+   ]
+  },
+  {
+   "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+   "title": "Who can count to ten?",
+   "stage": 4,
+   "pass": true,
+   "point_only": 2,
+   "premeet_dropped": [
+    "count",
+    "biggest",
+    "strong",
+    "tiny",
+    "queen",
+    "wise"
+   ]
+  },
+  {
+   "bookId": "5ed911ea-7d74-4537-b271-598d3339b6d1",
+   "title": "Magezi and the finger of millet",
+   "stage": 4,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "20쪽 모두 그 쪽 장면과 맞음(같이 일하기, 땅 파기, 씨 뿌리기, 빈둥거림, 곳간, 기장 한 이삭, 닭, 달걀과 망고, 앵무새, 호수와 숯 굽는 사람, 도끼, 소, 진흙, 마을 사람들, 소 떼).",
+    "usage": "14~15쪽 그림에 잡은 소와 피 웅덩이가 또렷이 나옴(아이용으로 잔인함). 속임수로 마을 사람들에게서 소를 받아 내는 결말이라 교훈이 어긋남. 뒤쪽 쪽들은 되풀이 문장이 길게 쌓여 한 쪽에 90낱말이 넘고 전체도 1,000낱말이 넘어 혼자 읽기에 무리.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "a27e3f6a-2f6e-4d8d-94cb-b500a953ac6b",
+   "title": "Jungle Brew",
+   "stage": 4,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "usage"
+   ],
+   "notes": {
+    "tp": "쪽마다 글이 길어 여러 장면을 담지만 그림은 그중 한 장면과 맞음(앵무새, 학교, 코코넛과 원숭이, 냇가, 코끼리 Hathi 타기, 세 덤불 밭, 잎을 손에 든 모습). 9쪽 그림(바위 오르기)과 글(나무 아래에서 쉬고 새벽)이 조금 어긋나지만 여정 중이라 심하지는 않음.",
+    "usage": "한 쪽이 100~250낱말로 매우 길고 낱말이 어려움(despondent, apprehension, reverence, aghast, rejuvenate, pilgrimage). 'war' 주제와 Vedas 같은 종교 내용이 있음. 1,000낱말이 넘는 원문 그대로라 섬 6을 마친 아이가 혼자 읽기에 맞지 않음.",
+    "q": ""
+   }
+  },
+  {
+   "bookId": "58a060bf-0013-48ac-9d39-4a8649efa3ee",
+   "title": "Up World, down world",
+   "stage": 4,
+   "pass": false,
+   "why": [
+    "claude_fail",
+    "text_picture"
+   ],
+   "notes": {
+    "tp": "7쪽 그림은 나무 가장자리만 있는 빈 배경인데, 글은 풍선을 달고 떠오르는 장면. 16쪽 그림은 나뭇잎 몇 장뿐인 빈 배경인데, 글은 Vaidya가 집을 잃고 우는 장면. 18쪽 그림도 빈 배경인데, 글은 파티 장면. 19쪽은 글이 없고 그림이 파티 장면. 20쪽 글은 숲 위층 정보인데 그림은 풍선 타는 소녀. 빈 그림 쪽과 그림이 밀린 쪽이 여럿임.",
+    "usage": "친구가 되고 서로 돕는 따뜻한 이야기에 행복한 결말. 영어가 바르고 끝에 동물 정보가 붙어 있음. 다만 쪽 그림 정렬 문제로 지금 상태로는 쓸 수 없음.",
+    "q": ""
+   }
+  }
+ ],
+ "plan": {
+  "bundles": [
+   {
+    "bookId": "23056e1a-02d5-450f-b4a3-423e0d327057",
+    "title": "What Is Green",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "1eab4b9a8f8f4a09d1c93d23dedac06f326f08e0e18a142b66c058dbbfed64dd",
+    "after_sha": "bd8937d2a0067591cb2226c4b6b3b451e4a1c547e7d8f34c995901ab3f0d130f",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "그림 속 초록색 나무, 잎, 책을 하나씩 찾아 짚어 봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "green",
+      "tree",
+      "book",
+      "leaves"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "tree",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "be"
+      ],
+      "names": [],
+      "words": [
+       {
+        "page": 1,
+        "word": "tree",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 2,
+        "word": "leaves",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "book",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        0
+       ],
+       "prompt_ko": "초록색 책이 나오는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        3
+       ],
+       "prompt_ko": "원숭이도 초록색일 수 있는지 묻는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "The tree is green.",
+      "question_ko": "나무는 무슨 색인가요?"
+     },
+     "home_mission_ko": "집에서 초록색 물건 세 가지 찾아보기",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "초록색 책이 있는 그림은 무엇인가요?",
+        "choices": [
+         0,
+         1,
+         2
+        ],
+        "answer": 2,
+        "evidence": {
+         "illustration": 2,
+         "basis": "text",
+         "quote": "The book is green."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "cec5969759b7397377ce55916df671e4da1c8554ec91cc1e6d6e83243785ec37"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "9e356bd22454a535a7c1f8cdbaa3f7d9ee89126fcf8d4616371b60b2c285ef67",
+        "note": "0 초록 나무 · 1 초록 잎 세 장 · 2 소년이 청록색 책을 읽음 · 3 회색 원숭이(글이 '초록일 수 있나?' 질문이라 어긋나지 않음). 그림체가 쪽마다 다르지만 글과 맞다."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c01",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "9e356bd22454a535a7c1f8cdbaa3f7d9ee89126fcf8d4616371b60b2c285ef67",
+        "note": "아이용 · 영어 바름 · '초록인 것' 정보 흐름과 마지막 질문이 있다. 4쪽으로 아주 짧고 쉬워 열린 바다에서는 빠르게 읽는 한 권 수준."
+       }
+      ],
+      "point_only": [
+       "tree",
+       "leaves",
+       "book"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+    "title": "Vayu, the wind",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "8934cb4e820f53ea25165a030f1fe7ed646b50198c561f55a2def6701699ee8c",
+    "after_sha": "c4a642e4f1aea2cd9fda01af1d974adc4497c9aab8454b64776ec9c38e4cc504",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "쪽마다 \"Who makes that happen? Vayu, the wind!\" 를 함께 외쳐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "wind",
+      "hot",
+      "cool",
+      "window",
+      "train",
+      "glass"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "train",
+      "illustration": 7
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "around",
+       "away",
+       "bath",
+       "be",
+       "blows",
+       "body",
+       "branches",
+       "brush",
+       "but",
+       "cannot",
+       "course",
+       "crashes",
+       "cup",
+       "curtains",
+       "face",
+       "fall",
+       "far",
+       "feels",
+       "finish",
+       "flowers",
+       "food",
+       "for",
+       "from",
+       "gently",
+       "glad",
+       "glass",
+       "ground",
+       "happen",
+       "hear",
+       "house",
+       "in",
+       "leaves",
+       "makes",
+       "me",
+       "mother",
+       "not",
+       "of",
+       "on",
+       "ready",
+       "rolls",
+       "sip",
+       "smell",
+       "so",
+       "soon",
+       "that",
+       "to",
+       "too",
+       "way",
+       "we",
+       "wet",
+       "what",
+       "whistle",
+       "who",
+       "without",
+       "word",
+       "works",
+       "yet"
+      ],
+      "names": [
+       "Vayu"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "wind",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "window",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "clouds",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 4,
+        "word": "lightning",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        1,
+        4,
+        7
+       ],
+       "prompt_ko": "뜨거운 우유가 식는 그림은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        2,
+        6
+       ],
+       "prompt_ko": "창가의 유리컵이 떨어지는 그림은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        5,
+        7,
+        3
+       ],
+       "prompt_ko": "기차가 들어오는 그림은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I hear a train.",
+      "question_ko": "호루라기 소리 뒤에 무엇이 왔나요?"
+     },
+     "home_mission_ko": "창문을 열고 바람에 무엇이 움직이는지 함께 보기",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "멀리서 번개가 치는 그림은 무엇인가요?",
+        "choices": [
+         3,
+         1,
+         4
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 3,
+         "basis": "text",
+         "quote": "I see a bolt of lightning far away."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "90cbe502489e921a6aa1d137a68af6a0e5cce03409355b38c0fadc109290b8cf"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "06a5083a7b2b4fad425b33beb20a99816e81629293926c8113ca22cd635e4b59",
+        "note": "10쪽 모두 글과 그림이 맞음(목욕·찻잔 불기·커튼·번개와 먹구름·흔들리는 나무와 꽃·음식 냄새·깨진 유리·마을과 먼 기찻길·바람 모습·끝 장면). 기차는 뒤쪽에 작게만 보이나 글도 '보이지 않는다'고 해 어긋나지 않음. 9쪽에 쪽 번호 '20'이 작게 있으나 읽기 방해 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "06a5083a7b2b4fad425b33beb20a99816e81629293926c8113ca22cd635e4b59",
+        "note": "아이용 · 따뜻한 내용 · 반복 구조의 수수께끼 흐름(바람이 한 일 → 누구일까 → 바람). 영어 바름(6쪽 'windowsill,' 뒤 쉼표는 사소함)."
+       }
+      ],
+      "point_only": [
+       "wind",
+       "window",
+       "clouds",
+       "lightning"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+    "title": "Protect the Environment",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "60a2eaf1abe5b03ecce3699ff09a43dd8158b0797ed5768d35bfd0710f559a45",
+    "after_sha": "9fabe33b61451bb9c3b290a2f14568a20b983da0e875818c54665dbbcc770a63",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "줍기→봉투에 담기→쓰레기통에 버리기→손 씻기 순서로 그림을 짚어요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "teacher",
+      "student",
+      "bag",
+      "bin",
+      "wash",
+      "hand"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "teacher",
+      "illustration": 4
+     },
+     "premeet": {
+      "met": [
+       "all",
+       "bin",
+       "bottles",
+       "empty",
+       "every",
+       "flowers",
+       "happy",
+       "into",
+       "on",
+       "outside",
+       "park",
+       "public",
+       "put",
+       "say",
+       "says",
+       "school",
+       "should",
+       "take",
+       "takes",
+       "time",
+       "to",
+       "today",
+       "up",
+       "we",
+       "who",
+       "will"
+      ],
+      "names": [
+       "Bounmy"
+      ],
+      "words": [
+       {
+        "page": 2,
+        "word": "students",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "teacher",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 3,
+        "word": "bags",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "bins",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "throw",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "pick",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 8,
+        "word": "wash",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 8,
+        "word": "hands",
+        "layer": "story",
+        "book_count": 2
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        7
+       ],
+       "prompt_ko": "꽃 위에 버려진 봉지와 병이 나오는 그림은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        5,
+        7,
+        10
+       ],
+       "prompt_ko": "학생들이 손을 씻는 그림은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        0,
+        9
+       ],
+       "prompt_ko": "쓰레기를 쓰레기통에 버리는 그림은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "The teacher is happy.",
+      "question_ko": "선생님은 기분이 어땠나요?"
+     },
+     "home_mission_ko": "집에서 쓰레기 하나를 주워 쓰레기통에 버리기",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "학생들이 손을 씻는 그림은 무엇인가요?",
+        "choices": [
+         7,
+         6,
+         1
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 7,
+         "basis": "text",
+         "quote": "The students wash their hands."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "247f2d4545078a1bdb8dec0b7e459b02a5a939c881b21acfa6fff15ff4bf39de"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "4a9f5c146df06dd004a7d9beb270d9b7f596edf13971e6e671eaddddd0acf0c9",
+        "note": "교실에서 선생님이 알림 → 공원으로 이동 → 화분 속 쓰레기 → 줍기 → 분리수거통 → 손 씻기 → 다짐 → 칭찬까지 글과 그림이 맞음. 3쪽은 글이 '.'뿐인 그림 쪽(쓰레기 든 화분)으로 흐름상 어긋나지 않음. 그림 구석의 쪽 번호·라오어 표지판은 읽기 방해 없음."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "4a9f5c146df06dd004a7d9beb270d9b7f596edf13971e6e671eaddddd0acf0c9",
+        "note": "아이용 · 환경 보호 정보/이야기 흐름 분명 · 영어 바름. 3쪽 '.' 빈 글은 화면에서 정리 권장(사소)."
+       }
+      ],
+      "point_only": [
+       "students",
+       "teacher",
+       "bags",
+       "bins",
+       "throw",
+       "pick",
+       "wash",
+       "hands"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "01be88d1-1fb5-4524-975c-a5368d37d7a3",
+    "title": "Happy Akai",
+    "seaStage": 1,
+    "expectedRevision": 1,
+    "before_sha": "eb9f7502782424077a83a922b2a1aa8be2c9c1ac3eeed6e862c9b6a4659e17cf",
+    "after_sha": "dac373f3553ae51bd189cb0adfe8fee834adec72b7185e309806c11625336ca3",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "일찍 일어나기, 시장 가기, 신발 사기, 새 신발 신기를 차례대로 말해 봐요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "shoe",
+      "new",
+      "mother",
+      "shop",
+      "happy",
+      "bed"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "shoe",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "again",
+       "age",
+       "around",
+       "at",
+       "bed",
+       "early",
+       "for",
+       "have",
+       "in",
+       "into",
+       "morning",
+       "must",
+       "not",
+       "off",
+       "on",
+       "other",
+       "play",
+       "put",
+       "room",
+       "she",
+       "shoe",
+       "show",
+       "so",
+       "they",
+       "think",
+       "thought",
+       "time",
+       "to",
+       "up",
+       "without",
+       "would"
+      ],
+      "names": [
+       "Akai"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "shoes",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 5,
+        "word": "market",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "mother",
+        "layer": "story",
+        "book_count": 3
+       },
+       {
+        "page": 6,
+        "word": "shop",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 11,
+        "word": "wear",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "night",
+        "layer": "story",
+        "book_count": 1
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        9,
+        3
+       ],
+       "prompt_ko": "엄마가 신발 가게에서 신발을 사 주는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        1,
+        9,
+        4
+       ],
+       "prompt_ko": "아카이가 방에서 춤추는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        10,
+        6
+       ],
+       "prompt_ko": "엄마가 침대에서는 신발을 신지 말라고 하는 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "She is happy.",
+      "question_ko": "새 신발을 신은 아카이는 기분이 어땠나요?"
+     },
+     "home_mission_ko": "처음 새 물건을 받았던 날 기분을 함께 이야기하기",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "아카이와 엄마가 신발 가게에 있는 그림은 무엇인가요?",
+        "choices": [
+         5,
+         0,
+         9
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 5,
+         "basis": "text",
+         "quote": "They went into a shoe shop."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "fff5f6f67ad3fda5bee900b074f275ddec23a8e299d4d64b0ba0262da1a1e723"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "2c8fec9d37e6adcaa21506c6cda1d6c671a3458fa265ec2734ee8a68b36fd2b1",
+        "note": "신발 없는 아카이와 신발 신은 아이들 → 엄마와 대화 → 엄마와 함께 걷기 → 아침에 깨움 → 시장 → 신발 가게 → 촛불 밤에 새 신발 생각 → 신기 → 침대에서 상상 → 춤 → 침대에서 신발 신지 말라는 엄마 → 기뻐하는 아카이까지 맞음. 2쪽은 엄마 말 쪽에 시장 가는 길 그림이지만 엄마와 아카이가 함께 있어 헷갈릴 정도는 아님."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c02",
+        "at": "2026-12-27T15:10:00.000Z",
+        "verdict": "agree",
+        "sha": "2c8fec9d37e6adcaa21506c6cda1d6c671a3458fa265ec2734ee8a68b36fd2b1",
+        "note": "아이용 · 기쁜 결말 · 영어 바름 · 시간 흐름 분명."
+       }
+      ],
+      "point_only": [
+       "shoes",
+       "market",
+       "mother",
+       "shop",
+       "wear",
+       "night"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "51a471aa-e909-4116-9642-9cb39b167a00",
+    "title": "Nomfundo and the forest animals",
+    "seaStage": 4,
+    "expectedRevision": 1,
+    "before_sha": "bddf6740c28af8c2415f35f0e4f1bff53818e21a55c9b20e25465a5ff33f0320",
+    "after_sha": "1eca5482d223a99636098688944e11c08dca799199f73aa5fee857de71bb0b13",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "삽화 속에서 작은 도르마우스와 꼬리에 맨 리본을 찾아보세요."
+     },
+     "level": 5,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "book",
+      "tree",
+      "frog",
+      "bird",
+      "friend"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "book",
+      "illustration": 2
+     },
+     "premeet": {
+      "met": [
+       "across",
+       "afraid",
+       "after",
+       "again",
+       "already",
+       "an",
+       "animals",
+       "anyone",
+       "around",
+       "as",
+       "asleep",
+       "at",
+       "back",
+       "bat",
+       "bats",
+       "be",
+       "behind",
+       "birds",
+       "birthday",
+       "branches",
+       "brother",
+       "but",
+       "colourful",
+       "come",
+       "completely",
+       "cool",
+       "could",
+       "day",
+       "don't",
+       "down",
+       "during",
+       "end",
+       "enough",
+       "explore",
+       "family",
+       "feeling",
+       "food",
+       "for",
+       "forward",
+       "friends",
+       "from",
+       "fruit",
+       "fur",
+       "furry",
+       "get",
+       "go",
+       "good",
+       "ground",
+       "hand",
+       "happy",
+       "have",
+       "head",
+       "hello",
+       "high",
+       "hit",
+       "holidays",
+       "home",
+       "hot",
+       "house",
+       "human",
+       "i'm",
+       "idea",
+       "imagination",
+       "in",
+       "inside",
+       "itself",
+       "kind",
+       "leaf",
+       "leave",
+       "little",
+       "live",
+       "lives",
+       "loud",
+       "lunch",
+       "moment",
+       "most",
+       "must",
+       "near",
+       "night",
+       "nose",
+       "not",
+       "nothing",
+       "of",
+       "off",
+       "on",
+       "only",
+       "out",
+       "please",
+       "quietly",
+       "rare",
+       "return",
+       "ribbons",
+       "safe",
+       "search",
+       "shade",
+       "she",
+       "shy",
+       "sleep",
+       "something",
+       "sound",
+       "stay",
+       "string",
+       "suddenly",
+       "summer",
+       "sun",
+       "tail",
+       "that",
+       "them",
+       "then",
+       "there",
+       "they",
+       "this",
+       "thought",
+       "through",
+       "time",
+       "to",
+       "tops",
+       "trees",
+       "up",
+       "very",
+       "voice",
+       "we",
+       "welcome",
+       "what",
+       "when",
+       "while",
+       "why",
+       "will",
+       "wind",
+       "with",
+       "world"
+      ],
+      "names": [
+       "Nomfundo",
+       "Bushy",
+       "Benji"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "forest",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 1,
+        "word": "book",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 7,
+        "word": "balloons",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "tree",
+        "layer": "story",
+        "book_count": 2
+       },
+       {
+        "page": 8,
+        "word": "ribbon",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 10,
+        "word": "frogs",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        4,
+        9,
+        1
+       ],
+       "prompt_ko": "도르마우스가 잃어버린 책 이야기를 하는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        6,
+        8
+       ],
+       "prompt_ko": "놈푼도가 풍선을 달고 나무 위로 떠오른 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        9,
+        3,
+        11
+       ],
+       "prompt_ko": "나무 위에서 개구리를 만난 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "I see a bird in the tree.",
+      "question_ko": "놈푼도는 나무 위에서 무엇을 보았나요?"
+     },
+     "home_mission_ko": "집에 있는 책 한 권을 골라 아이와 함께 읽어 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "알록달록한 개구리를 만난 그림은 무엇인가요?",
+        "choices": [
+         9,
+         6,
+         10
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 9,
+         "basis": "text",
+         "quote": "Next, they came across a colourful frog."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03",
+        "at": "2026-12-27T15:30:00.000Z",
+        "verdict": "agree",
+        "sha": "6f9fc1258f9ac68a5496ebaccf6d1b43452ba33c5eb4d54d95b3c232698b4fb1"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03",
+        "at": "2026-12-27T15:30:00.000Z",
+        "verdict": "agree",
+        "sha": "b0c9d4b5ad35d972f44c3109911d702303135db3ed18cf087ba8e770f0f39e23",
+        "note": "12쪽 모두 맞음: 집과 숲, 나무 아래에서 책 읽기, 머리에 맞음, 숨은 겨울잠쥐, Bushy와 만남, 날아가는 책(Bushy의 설명), 풍선 타고 오르기, 책과 리본 건네기, 박쥐, 나무개구리, 코뿔새, 함께 먹기."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03",
+        "at": "2026-12-27T15:30:00.000Z",
+        "verdict": "agree",
+        "sha": "b0c9d4b5ad35d972f44c3109911d702303135db3ed18cf087ba8e770f0f39e23",
+        "note": "친구가 되는 따뜻한 이야기이고 행복하게 끝남. 영어가 바르고 쪽이 짧으며 흐름이 분명함. 박쥐·나무개구리 정보도 쉬움."
+       }
+      ],
+      "point_only": [
+       "forest",
+       "book",
+       "balloons",
+       "tree",
+       "ribbon",
+       "frogs"
+      ],
+      "sound": "waiting"
+     }
+    }
+   },
+   {
+    "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+    "title": "Who can count to ten?",
+    "seaStage": 4,
+    "expectedRevision": 1,
+    "before_sha": "4c462b4ebb76b1fbc64b6fdf75224dc547c23a9a5078fc5d60cb44b0818df9bf",
+    "after_sha": "b171626e7e0c12b95563669315f2c801c49dd5dffe81d22f529da54c0b7fe692",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "동물들처럼 열까지 함께 소리 내어 세어 보세요."
+     },
+     "level": 5,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "ten",
+      "five",
+      "small",
+      "big",
+      "animal"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "ten",
+      "illustration": 4
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "above",
+       "after",
+       "again",
+       "ago",
+       "air",
+       "all",
+       "among",
+       "an",
+       "angrily",
+       "angry",
+       "animals",
+       "another",
+       "arm",
+       "around",
+       "as",
+       "ask",
+       "at",
+       "away",
+       "back",
+       "be",
+       "because",
+       "before",
+       "behind",
+       "believe",
+       "body",
+       "breath",
+       "but",
+       "by",
+       "can't",
+       "chance",
+       "choose",
+       "clouds",
+       "come",
+       "corners",
+       "could",
+       "couldn't",
+       "day",
+       "decide",
+       "deep",
+       "dirt",
+       "do",
+       "either",
+       "eyes",
+       "find",
+       "for",
+       "forest",
+       "forests",
+       "forward",
+       "from",
+       "front",
+       "fun",
+       "future",
+       "get",
+       "going",
+       "great",
+       "ground",
+       "have",
+       "he",
+       "head",
+       "healthy",
+       "high",
+       "him",
+       "hit",
+       "home",
+       "i'm",
+       "i've",
+       "idea",
+       "if",
+       "important",
+       "in",
+       "into",
+       "kingdom",
+       "know",
+       "leave",
+       "let",
+       "little",
+       "loud",
+       "love",
+       "make",
+       "me",
+       "members",
+       "middle",
+       "moon",
+       "most",
+       "mouth",
+       "move",
+       "night",
+       "noise",
+       "not",
+       "of",
+       "oh",
+       "old",
+       "on",
+       "once",
+       "only",
+       "other",
+       "out",
+       "palace",
+       "party",
+       "pick",
+       "put",
+       "quiet",
+       "quietly",
+       "really",
+       "right",
+       "round",
+       "ruler",
+       "say",
+       "she",
+       "should",
+       "sky",
+       "so",
+       "some",
+       "sound",
+       "speak",
+       "stand",
+       "still",
+       "stop",
+       "talk",
+       "than",
+       "that",
+       "them",
+       "themselves",
+       "then",
+       "there",
+       "they",
+       "things",
+       "think",
+       "this",
+       "thought",
+       "through",
+       "throw",
+       "time",
+       "to",
+       "touches",
+       "trees",
+       "trunk",
+       "try",
+       "up",
+       "upset",
+       "wait",
+       "wants",
+       "way",
+       "when",
+       "while",
+       "who",
+       "will",
+       "win",
+       "with",
+       "words",
+       "young"
+      ],
+      "names": [
+       "Leopard",
+       "Elephant",
+       "Boar",
+       "Ape",
+       "Antelope"
+      ],
+      "words": [
+       {
+        "page": 1,
+        "word": "king",
+        "layer": "story",
+        "book_count": 1
+       },
+       {
+        "page": 6,
+        "word": "crowd",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        6,
+        13,
+        2
+       ],
+       "prompt_ko": "코끼리가 던진 창이 넷에서 떨어진 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        10,
+        14,
+        1
+       ],
+       "prompt_ko": "작은 영양이 다섯 더하기 다섯은 열이라고 외친 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        12,
+        5,
+        8
+       ],
+       "prompt_ko": "동물들이 영양을 보고 웃은 장면은?"
+      }
+     ],
+     "talk_card": {
+      "answer_en": "Five and five is ten.",
+      "question_ko": "영양은 어떻게 열을 셌나요?"
+     },
+     "home_mission_ko": "물건 열 개를 다섯 개씩 두 묶음으로 나눠 세어 보세요.",
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "코끼리가 코로 창을 던지는 그림은 무엇인가요?",
+        "choices": [
+         6,
+         10,
+         14
+        ],
+        "answer": 0,
+        "evidence": {
+         "illustration": 6,
+         "basis": "text",
+         "quote": "Elephant took the spear and held it up with his trunk."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03",
+        "at": "2026-12-27T15:30:00.000Z",
+        "verdict": "agree",
+        "sha": "4ddf82649e78f4f108b800149e4230280ca1ff9ff8222a523898ee1c4cc26bee"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03",
+        "at": "2026-12-27T15:30:00.000Z",
+        "verdict": "agree",
+        "sha": "154a536fefa17cc7b7816716b7d9547a50d8b45d6e5bfb6ab1a4dd153574dab6",
+        "note": "16쪽 모두 차례가 맞음: 레오파드 왕, 전령들, 춤추는 동물들, 연설, 창 들기, 코끼리 등장과 던지기, 멧돼지 등장과 던지기, 놀란 동물들, 원숭이 던지기와 실망, 영양 등장과 비웃음, 왕의 꾸짖음, 영양 던지기, 영양 칭찬. 14쪽에서 영양이 입이 아닌 앞발로 던지는 차이는 사소함."
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-solo-read-judge-r32-c03",
+        "at": "2026-12-27T15:30:00.000Z",
+        "verdict": "agree",
+        "sha": "154a536fefa17cc7b7816716b7d9547a50d8b45d6e5bfb6ab1a4dd153574dab6",
+        "note": "되풀이 구조와 숫자 세기가 있는 우화이고, 작아도 똑똑하면 이긴다는 결말. 영어가 바름. 마지막 'when leopard died'는 가볍게 지나가는 말이라 겁주지 않음."
+       }
+      ],
+      "point_only": [
+       "king",
+       "crowd"
+      ],
+      "sound": "waiting"
+     }
+    }
+   }
+  ]
+ }
+}

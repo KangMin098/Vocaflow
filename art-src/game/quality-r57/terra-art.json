@@ -1,0 +1,36 @@
+{
+  "input_sha256": "3441f025478d0540914189a106dfe2ba47a410593d58f7ee7580568c6a4b44d9",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "ice",
+      "webp_sha256": "84bbb7c8c1d66cd6b3c8f22d5282e72adb54543a03589f3d9c4e824f0ac79eb9",
+      "verdict": "PASS",
+      "reason": "겹친 푸른 얼음 덩어리의 투명감과 녹은 물이 얼음으로 읽히며 어두운 바탕 160px에서도 형태가 구별된다."
+    },
+    {
+      "word": "decide",
+      "webp_sha256": "7778829be3d9f33d544a05e23e3a9d6eec18d6deb2909f9cfe0428bfe4f22e5b",
+      "verdict": "PASS",
+      "reason": "사과를 들어 선택하고 다른 접시에 바나나가 남아 두 대안 중 결정한 행위를 나타낸다."
+    },
+    {
+      "word": "arrive",
+      "webp_sha256": "41d347daf272b37173d7bea1a9cbd31657913f20ef163a349780856deaecfcfa",
+      "verdict": "PASS",
+      "reason": "여행가방을 든 동물이 열린 집 문턱에 있고 발자국이 바깥에서 이어져 도착 장면으로 읽힌다."
+    },
+    {
+      "word": "cheese",
+      "webp_sha256": "36afa8451312f1ce9bcff68ccd375447bf5c205417c674ead219080dfee4778f",
+      "verdict": "PASS",
+      "reason": "구멍이 난 노란 삼각 치즈 조각으로 명확하게 식별된다."
+    }
+  ],
+  "source_sha256": "ccfa46c6f924f01b2faf2375ee30dd2c86b2d661ab3f8817757ed8d6ee0eef11",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "sha_mismatches": [],
+  "scope": "원본 4개, 합성 원화와 납품 4 WebP의 의미·재질 및 제시된 보기 그룹 대조. 동물 외 사람 얼굴이나 실제 글자·로고는 보이지 않는다. 실제 앱 화면·채점은 별도."
+}

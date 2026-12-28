@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 import { AXES, cellAxes } from './_band-fit-axes.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const G = process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'
+const G = process.env.G_CENSUS_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census'
 const EB = path.join(G, 'out/exam-band')
 const nd = (f) => fs.readFileSync(f, 'utf8').split(/\r?\n/).filter(Boolean).map((l) => JSON.parse(l))
 
@@ -28,7 +28,7 @@ for (const f of fs.readdirSync(EB).filter((n) => /^v21-judge-newtext-order-.*\.n
 const cells = new Map()
 const rounds = []
 // 입력에 없는 뒤 라운드(같은 주문 -rN)도 센다 — 목표 띠는 주문(order id 앞 8자)이 같으면 같다. 라운드 목록 = W 기록 _f/W_order-*-ids.json.
-const W_DIR = process.env.W_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_f'
+const W_DIR = process.env.W_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_f'
 const byOrder = new Map(input.band_rounds.map((r) => [r.round_name.split('-')[0], r]))
 const listed = new Set(input.band_rounds.map((r) => r.round_name))
 const allRounds = [...input.band_rounds]

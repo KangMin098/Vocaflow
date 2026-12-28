@@ -1,0 +1,413 @@
+{
+  "input_sha256": "7a1da3a74ef349396eefe88c775bd58ee17e045b1981ff1429c8540e257c3957",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "return",
+      "webp_sha256": "e62c75b131c134c4eb571b9191f0c5edc13a703626842cfeabe472a561cc8ad2",
+      "verdict": "PASS",
+      "reason": "네 번째 보기에서 열매를 든 수달과 문으로 향하는 곡선 화살표가 온전하다.",
+      "linked_captures": [
+        "1024-return-1.jpg",
+        "1180-return-1.jpg"
+      ]
+    },
+    {
+      "word": "slow",
+      "webp_sha256": "77adf55cdc9196b2e3c15b3359c0e006e5cac1874b2fa1c4dde981ee18d414e5",
+      "verdict": "PASS",
+      "reason": "세 번째 경주 보기에서 뒤처진 선수 위의 화살표와 앞선 토끼가 분리된다.",
+      "linked_captures": [
+        "1024-slow-1.jpg",
+        "1180-slow-1.jpg"
+      ]
+    },
+    {
+      "word": "kind",
+      "webp_sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83",
+      "verdict": "PASS",
+      "reason": "kind 가운데와 find 왼쪽에 닿지 않는 병과 건네는 두 번째 동작이 보인다.",
+      "linked_captures": [
+        "1024-kind-1.jpg",
+        "1024-honest-1.jpg",
+        "1024-send-1.jpg",
+        "1024-find-1.jpg",
+        "1180-kind-1.jpg",
+        "1180-honest-1.jpg",
+        "1180-send-1.jpg",
+        "1180-find-1.jpg"
+      ]
+    },
+    {
+      "word": "future",
+      "webp_sha256": "200e896c7d8b89a8c8edd19bb01d45f1e4badec855c45c941bd60b3d778e5a32",
+      "verdict": "PASS",
+      "reason": "오른쪽 보기에서 싹과 미래의 사과나무가 화살표로 이어진다. 가운데 별도 보기의 공백은 전체 판정에 기록했다.",
+      "linked_captures": [
+        "1024-future-1.jpg",
+        "1180-future-1.jpg"
+      ]
+    },
+    {
+      "word": "stay",
+      "webp_sha256": "cf6fc7045f4099792c035ddfd37b5a06f2a93317656b5909ad942d2a27ba443d",
+      "verdict": "PASS",
+      "reason": "청취 단서 위·아래로 해와 달이 바뀌어도 같은 수달과 침대가 보인다.",
+      "linked_captures": [
+        "1024-stay-1.jpg",
+        "1180-stay-1.jpg"
+      ]
+    },
+    {
+      "word": "thirst",
+      "webp_sha256": "0db8952974b481e8a15e40e099511c3d6afaee50cff7b0becddbf68617bbb497",
+      "verdict": "PASS",
+      "reason": "오른쪽과 수학 활동 가운데에 뒤집은 물병과 생각 속 물이 보인다.",
+      "linked_captures": [
+        "1024-mathematics-1.jpg",
+        "1024-thirst-1.jpg",
+        "1180-thirst-1.jpg",
+        "1180-mathematics-1.jpg"
+      ]
+    },
+    {
+      "word": "life",
+      "webp_sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1",
+      "verdict": "PASS",
+      "reason": "동일한 수달의 성장과 노년이 한 줄에 읽히며 옆의 시간대별 나무와 구분된다.",
+      "linked_captures": [
+        "1024-life-1.jpg",
+        "1180-life-1.jpg"
+      ]
+    },
+    {
+      "word": "honest",
+      "webp_sha256": "4fd0af5b132f07e9e44eda2ec845abb533483cde3c03f80b4ef8ebafe209a5bd",
+      "verdict": "PASS",
+      "reason": "find의 오른쪽에서 물건을 엎지른 수달이 자신을 가리키는 두 번째 장면이 보인다.",
+      "linked_captures": [
+        "1024-honest-1.jpg",
+        "1024-find-1.jpg",
+        "1180-honest-1.jpg",
+        "1180-find-1.jpg"
+      ]
+    },
+    {
+      "word": "mathematics",
+      "webp_sha256": "6989238e156e1d4d37ada608165bf583942e7e1578987d05815de1fcc590b2b0",
+      "verdict": "PASS",
+      "reason": "나무 주판의 줄과 하단 도형이 오른쪽 돌 안에 온전히 보인다.",
+      "linked_captures": [
+        "1024-mathematics-1.jpg",
+        "1180-mathematics-1.jpg"
+      ]
+    },
+    {
+      "word": "remember",
+      "webp_sha256": "c903f05887165c0f83ff0b6de71e6813d6003d3d821781bb66d9dd0a0fa31806",
+      "verdict": "PASS",
+      "reason": "cover 왼쪽에 같은 버섯 옆 도토리를 떠올렸다가 파내는 두 장면이 보인다.",
+      "linked_captures": [
+        "1024-remember-1.jpg",
+        "1180-remember-1.jpg"
+      ]
+    },
+    {
+      "word": "staff",
+      "webp_sha256": "a9b65edae871abb6d133fb8109437ac7750f09bc87e51c58c239f2c3365562e3",
+      "verdict": "PASS",
+      "reason": "가운데 모자와 앞치마를 한 점원이 진열대 안쪽에서 손님 쪽으로 빵을 든다.",
+      "linked_captures": [
+        "1024-staff-1.jpg",
+        "1180-staff-1.jpg"
+      ]
+    },
+    {
+      "word": "wedding",
+      "webp_sha256": "101aa22984ad1cf44f141f1d67c691a404b739b809609709c28b15328e8dace9",
+      "verdict": "PASS",
+      "reason": "왼쪽에 꽃 아치, 예복과 가운데 금반지가 보인다.",
+      "linked_captures": [
+        "1024-wedding-1.jpg",
+        "1180-wedding-1.jpg"
+      ]
+    },
+    {
+      "word": "need",
+      "webp_sha256": "d1b91699fc7c6bb6ccadc0bf57d682bec79a8589f64f3f40544c91e24bc8f982",
+      "verdict": "PASS",
+      "reason": "가운데에 시든 잎과 떠오른 물방울, 물을 들고 다가가는 수달이 보인다.",
+      "linked_captures": [
+        "1024-need-1.jpg",
+        "1180-need-1.jpg"
+      ]
+    },
+    {
+      "word": "send",
+      "webp_sha256": "4d4888e4d6c9335ec0b43efbe63ac835e62e4f5ade8ab8fd485b5b95368877af",
+      "verdict": "PASS",
+      "reason": "오른쪽에서 빨간 우체통과 봉투, 집 쪽을 가리키는 점선이 보인다.",
+      "linked_captures": [
+        "1024-send-1.jpg",
+        "1180-send-1.jpg"
+      ]
+    },
+    {
+      "word": "spring",
+      "webp_sha256": "5816a40d8648cc5f924b2f53c322ae3c5eed90a43613feaa76dd38c956f5c95c",
+      "verdict": "PASS",
+      "reason": "첫 보기에서 분홍 꽃과 새싹·꽃봉오리가 작아져도 보인다.",
+      "linked_captures": [
+        "1024-spring-1.jpg",
+        "1180-spring-1.jpg"
+      ]
+    },
+    {
+      "word": "want",
+      "webp_sha256": "d654a5c32e138af5334a4e1c758478c93e01d9dc4558ef0686bbff8e8e96cda1",
+      "verdict": "PASS",
+      "reason": "네 보기 중 첫째에서 빨간 비행기가 생각 구름과 진열대에 반복되고 손이 진열대를 향한다.",
+      "linked_captures": [
+        "1024-want-1.jpg",
+        "1180-want-1.jpg"
+      ]
+    },
+    {
+      "word": "save",
+      "webp_sha256": "59ffa6bec56485b3fa5fc6a70a1d328902e5a095298190a55b580f6c594e4002",
+      "verdict": "PASS",
+      "reason": "세 번째 보기의 튜브와 강가로 당겨지는 줄이 위아래로 분리된다.",
+      "linked_captures": [
+        "1024-save-1.jpg",
+        "1180-save-1.jpg"
+      ]
+    },
+    {
+      "word": "feel",
+      "webp_sha256": "efbb21cecccc4e2aba005b44508c8a294d0a88eef5e72bb46af419122cca4622",
+      "verdict": "PASS",
+      "reason": "street 오른쪽과 need 왼쪽 모두 컵과 손의 접점에 색이 변한다. 입은 떨어져 있다.",
+      "linked_captures": [
+        "1024-need-1.jpg",
+        "1024-feel-1.jpg",
+        "1180-need-1.jpg",
+        "1180-feel-1.jpg"
+      ]
+    },
+    {
+      "word": "find",
+      "webp_sha256": "e1f325f8c385cf7ac55e309a89d20a1fdf40b14cd473cd12be2e325b5dc6c67b",
+      "verdict": "PASS",
+      "reason": "find 중앙과 want의 넷째에서 잎 밑에 있던 열쇠를 들어 보이는 동작이 남는다.",
+      "linked_captures": [
+        "1024-honest-1.jpg",
+        "1024-send-1.jpg",
+        "1024-want-1.jpg",
+        "1024-find-1.jpg",
+        "1180-honest-1.jpg",
+        "1180-send-1.jpg",
+        "1180-want-1.jpg",
+        "1180-find-1.jpg"
+      ]
+    },
+    {
+      "word": "good",
+      "webp_sha256": "8e8e063b1d5246d364f0dc3b7a45a6aae7920a8097d5df78f35d2a6f4269d284",
+      "verdict": "PASS",
+      "reason": "제출한 낱말책의 두 번째 화면 오른쪽에서 정상적으로 물을 주는 통과 새는 통의 결과가 다르고 별이 위에만 보인다.",
+      "linked_captures": [
+        "1024-good-2.jpg",
+        "1180-good-2.jpg"
+      ]
+    },
+    {
+      "word": "hate",
+      "webp_sha256": "0ba3568d9f7edcbe31a6a990b644be0946694ac00f6f177afc019674d3da0419",
+      "verdict": "PASS",
+      "reason": "두 번 거절하는 몸짓이 hate 오른쪽과 hate-listen 가운데 판에서 보인다. 작은 판에서도 팔짱과 밀어내기가 다르다.",
+      "linked_captures": [
+        "1024-hate-listen-1.jpg",
+        "1024-hate-1.jpg",
+        "1180-hate-1.jpg",
+        "1180-hate-listen-1.jpg"
+      ]
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "layout_verdict": "PASS",
+  "issues": [
+    {
+      "area": "other_choice",
+      "key": "future",
+      "positions": [
+        2
+      ],
+      "reason": "두 폭에서 왼쪽 도구 사용과 오른쪽 열매 맺는 나무 사이에 음성 단추만 보인다. 가운데 단서가 없어 보기 셋을 비교할 수 없다. 로그에는 words-09.webp가 등록되어 있지만 그림이 보이지 않는다.",
+      "examples": [
+        {
+          "path": "output/course-r43/r2/context/1024-future-1.jpg",
+          "sha256": "fe1f5348e261584af295b08c6af664f9bff82465bbe7863d16c9749448fddda3"
+        },
+        {
+          "path": "output/course-r43/r2/context/1180-future-1.jpg",
+          "sha256": "edbd378c1b976ded35101cd721b1d99eddb29aa1e1acdbb02ccab2ed3e54d6a3"
+        }
+      ]
+    }
+  ],
+  "scope": "두 규격 27장씩 총 54장을 모음 5장과 아래 원본으로 직접 확인했다. 21종 파일의 실제 전달 경로와 화면 노출을 결속했다. good은 여섯 낱말책 화면 중 둘째 쪽 우측이다. want의 첫째·넷째, hate-listen 둘째, hate 셋째, feel 셋째의 기존 다섯 칸에 단서가 나타난다. 학습 화면 전체의 완성도에는 다른 보기 공백을 반영했다.",
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/context/grid-0.jpg",
+      "sha256": "5e10d9fc4fd7021b174178fc9748a2f1dfab94a446de83ef882fac28735d46b3"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-12.jpg",
+      "sha256": "3f40cee512e598f9831ee50bd56b53d5880db7747098ea396cbb701c3b2a4789"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-24.jpg",
+      "sha256": "48c6455764b8ab3f49daea1b27bba87e2a828d839696f6d36b399e7511891d96"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-36.jpg",
+      "sha256": "46c8e14278e65cdb9f4602abf45d691e0e8d59250778e7d162464197ed2165e9"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-48.jpg",
+      "sha256": "1303908264a6d2e2c2bc3d86a7b1e4dd9d355f68b6e4ce9e407291227574b0cf"
+    }
+  ],
+  "individual_screens": [
+    {
+      "path": "output/course-r43/r2/context/1024-future-1.jpg",
+      "sha256": "fe1f5348e261584af295b08c6af664f9bff82465bbe7863d16c9749448fddda3"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-return-1.jpg",
+      "sha256": "2e7ad543ed87c6832d0cb5fdb3790831c8ad6edcbe24b04f4a282c5cd6a1411b"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-slow-1.jpg",
+      "sha256": "5479a0e3e14791e283c387ae352b32905289234643d011e5c03883e870e85976"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-mathematics-1.jpg",
+      "sha256": "0307cf718b33846f0626890428814728802bfc0f65b5355438561beeee4c8da6"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-life-1.jpg",
+      "sha256": "517a17aaec2231c9e1bd2a8e70a4aa0b442ccd2703bada53aee1989332e1326a"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-remember-1.jpg",
+      "sha256": "28dfe03f0478a8053a130ba2c33037b56e23621f57e33681446a36d0d8ffd1aa"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-wedding-1.jpg",
+      "sha256": "1b50caaaa7552ab649f1be8c1d634388035f532877da7aba1427e23d129be525"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-send-1.jpg",
+      "sha256": "4db706645b22111bae438ade354ec804c8241eab953c27b17e5a1e83f6fb72db"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-spring-1.jpg",
+      "sha256": "4573733b579ff45dd82a582018fbd66e30e2fb288ba9aeba1754908d742b0f4c"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-feel-1.jpg",
+      "sha256": "56b6dabddb55d18f26e06fb349bff5e2eebce2a9f71fbf4d62a63e1760b8e477"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-want-1.jpg",
+      "sha256": "66e3f05f8602ae0affe53a3e089e6da4dedc3212e8241a64e3e9c03a8e3db1b2"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-good-2.jpg",
+      "sha256": "0bd3465383eada23f57e4e93c02f3804d48e2d428d47411548cfd7b1246ffeae"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-hate-listen-1.jpg",
+      "sha256": "602a229387d2ec9d69b1170413058595b132de281e47ab47d451911249846ce5"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-find-1.jpg",
+      "sha256": "ca917a4e81ad67934afba68fc4bb79a264529833d6808abae99dec964e0bc946"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-hate-1.jpg",
+      "sha256": "cffb138ba5eec51a9cbd3239e08f04c66781a7b09aa4cf5d3e8b0c44077e5ba8"
+    },
+    {
+      "path": "output/course-r43/r2/context/1180-future-1.jpg",
+      "sha256": "edbd378c1b976ded35101cd721b1d99eddb29aa1e1acdbb02ccab2ed3e54d6a3"
+    },
+    {
+      "path": "output/course-r43/r2/context/1180-want-1.jpg",
+      "sha256": "0b799c0a8b04ff7f53a384565a353cb770f6711aef5629a60bcff08354690b2d"
+    },
+    {
+      "path": "output/course-r43/r2/context/1180-feel-1.jpg",
+      "sha256": "a9af1ec93d8a64352594ed165b049b943c2e09f9a1daed9568ff181bd6f7ac64"
+    },
+    {
+      "path": "output/course-r43/r2/context/1180-find-1.jpg",
+      "sha256": "4cb46de720b43053f4bbc55c44427b7aa782449d1d72e584bfbd7f3927f740a5"
+    },
+    {
+      "path": "output/course-r43/r2/context/1180-hate-1.jpg",
+      "sha256": "1b6505231637adc06fc25f8e75246a0515d31f23bf5ebf56e9952551fcb8cbfe"
+    },
+    {
+      "path": "output/course-r43/r2/context/1180-hate-listen-1.jpg",
+      "sha256": "eb180c9c199b4dcff71f4cc9adf29e249541735f9a1150d21567b381119065f9"
+    }
+  ],
+  "report_refs": [
+    {
+      "path": "output/course-r43/r2/context/results.json",
+      "sha256": "ff0177a4bb61f65f3fe6820af890b2d41f74c9fe6a3ed3fb26749bc82f2e3a11"
+    }
+  ],
+  "source_hashes_verified": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "6aed4225a8e8d244ceb20db3b764a8d0d5d15b33a4918dd093a9ef5eb9ccf9c5"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r48.generated.json",
+      "sha256": "e958a00ac5d5f2dc543c27faf708203cc300446d2027650d7cb862bcc7a83d08"
+    },
+    {
+      "path": "art-src/game/quality-r48/targets.json",
+      "sha256": "5f69a27a90912276d1114f9c967ecd3486bf8798b656891771cca70bf5eeb4dc"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "9ea6030680f079bc35c1e9f03efbbdf899455fe6f1d0cde7cde5fcdabedb8886"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "86fbff43a3a9cb64f4b6355a9850c6adb5f108968fbb98b26922a9b01aad7137"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "395ddae462ad13aaca88c2a61287966bb11c791bf7bbe0c7c09f360691d2d7a1"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/hold.ts",
+      "sha256": "27a8c9395c447ca8d1d2af017c369720f4cba963f97eb609392c6ea8f4c66b69"
+    }
+  ],
+  "verification_timing": "최초 8개 일치. CSS와 검사 스크립트의 임시 변경 중 불일치 2건. 복원 통보 후 지정 시점에서 8개 모두 재일치. 최종 기록은 이 입력의 54장만을 평가했다.",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "physical_pad_touch": "UNVERIFIED",
+  "live_auth_and_audio": "UNVERIFIED"
+}

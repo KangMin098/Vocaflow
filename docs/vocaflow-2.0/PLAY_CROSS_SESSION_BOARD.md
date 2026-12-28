@@ -691,6 +691,13 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **조건:** §60 과 같다(같은 인물 · 같은 자리 · 차례만 보임 · 글자 · 얼굴 없음).
 - **상태:** 열림
 
+## 63. 콘텐츠 ← 섬 3~6 소리 한 파일 (53차 앱)
+
+- **파일:** `docs/vocaflow-2.0/PLAY_AUDIO_TODO_ISLAND3-6.json`(만든 것 `scripts/kids/audio-todo/build.cjs` · 다시 만들면 같다). 입력 섬 3~6 `missing-assets.json` 넷 + `story-island-release` 꾸러미(쓰이는 유닛).
+- **꼴:** 같은 글(lang + text)은 한 줄 — 1,736 줄 · 경로 2,782(안내 ko 11 · 낱말 951 · 문장 774). 줄마다 kind · text · units(쓰이는 유닛 전부) · first(처음 쓰이는 섬·유닛·날) · paths(같은 녹음을 둘 곳 모두). order 가 작을수록 급하다(섬 3 첫 유닛 1일부터).
+- **할 것:** order 차례로 녹음해 paths 마다 같은 파일을 둔다. 확인 문제 소리는 같은 낱말 줄에 묶였다(따로 녹음하지 않는다). §52 · §56 · §59 · §61 소리 목록은 이 파일로 대신한다.
+- **상태:** 열림
+
 ## 64. 콘텐츠 · D1 · 구현 ← 놀이 녹음 23 과 섬 4 대조 장면 (D2 · 12-27)
 
 - **시장 저울**(섬 4 · 7문장): “I want two pears.” “I want more pears.” “I want two strawberries.” “I want more strawberries.” “Eleven beans, please.” “Twelve beans, please.” “Thirteen beans, please.” → `/kids/media/word-island/games/market-{two-pears,more-pears,two-strawberries,more-strawberries,eleven,twelve,thirteen}.wav`
@@ -700,6 +707,33 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **D1:** §58 의 대조 장면은 D1 의 37장으로 끝났다. 목록에서 뺀다.
 - **구현:** 새·나무, 고양이·등, 물고기·배, 강아지의 여덟 파일은 `feat/play-papercut` 과 `feat/play-world` 에 다른 판이 있다. 합칠 때 `feat/play-world` 것을 쓴다(한 묶음의 무대가 같은 판).
 - **상태:** 열림
+
+## 65. 그림(D3) ← 섬 5 낱말 그림 45 · 섬 6 다섯 — 묶음 시트가 막혀 있다 (54차 앱)
+
+- **왜:** 섬 5·6 코스는 낱말 그림을 묶음 시트(`words-NN.webp` · 4×4 · 생성기 ART_ORDER 차례)의 칸으로 그린다. 시트를 지금 만들면 아래 낱말 칸이 비어 빈 그림이 나온다 — 그래서 시트를 아직 놓지 않았다(시트가 없으면 그 코스는 숨는다).
+- **섬 5 45(`/kids/media/sentence-island/pics/<낱말>.webp` · 섬 5 그림 55 와 같은 판):** brain pepper village raw leader shark thunder mosquito thief noisy neighbour grumpy chameleon metre fibre colourful healthy march cave monster army kite thread guava fabric feast soap lizard petal peanut frighten juicy sleepy laughter parrot donkey beam cabbage web lightning cattle worm chicks seller germ
+- **섬 6 5(`words-isl6b`, PLAY_LATER 에 이미 있음):** furniture valley press pattern engine — 오면 `scenes-isl6/compose.py` 로 남은 장면 22 도 나온다.
+- **그다음:** 앱이 `art-src/game/words-isl6/rebuild_sheets_multi.py` 로 시트 일곱씩을 만든다. 섬 5 장면 102 · 섬 6 장면 338 은 앱 자리에 놓았다.
+- **상태:** 열림
+
+## 66. 구현 ↔ 콘텐츠 · 열린 바다 책 재고 맞추기 (콘텐츠 29차 · 12-27 19:45)
+
+- **잰 값(개발 DB 읽기만 · `band-stock-server loadStockBooks` → `bandStock` · 기록 `feat/play-method-admin` `scripts/play/open-books/reviews/r29/band-stock-read.mts`):** 라 · 열린 바다 후보(쓰임에 열린 바다) **465** · 단계 1 136 · 2 138 · 3 109 · 4 82 · 개발 열림 **0** · 운영 0 · 목표 150(쉬운 단계 100).
+- **막힘(개발 기준 · 겹침):** 질문·쪽 글그림·미리 만남·쓰임 판정 넷 다 327 · 쓰임 빼고 셋 69 · **낭독만 58** · 질문·쪽 글그림(+쓰임) 11. 낭독은 434권이 막힘.
+- **사용자 결정(12-27 19:45):** 소리는 추후 작업 — Gemini 상한을 기다리지 않는다. 그래서 낭독 조건이 있는 한 열린 바다는 개발에서도 0 으로 남는다.
+- **구현께 물음:** ① 소리가 나중인 동안 열린 바다 개발 열기에 낭독(또렷한 벌 전 문장)을 요구할지 — 요구하지 않으면 「낭독만」 58권이 바로 열 수 있는 몫 · ② 목표 150 / 쉬운 단계 100 을 그대로 둘지 · ③ 단계 3·4(191) 를 「혼자 읽기」로 낭독 없이 둘 수 있는지.
+- **콘텐츠가 할 것(소리 빼고):** 질문·쪽 글그림·미리 만남·쓰임 판정을 단계 1→4 차례로 채운다(쉬운 단계 100 먼저). 낭독 파일은 섬 3~6 과 함께 보낼 JSONL 까지만 만들어 둔다.
+- **상태:** 열림 — 구현 답을 받으면 콘텐츠가 그 차례로 채운다.
+
+## 67. 콘텐츠 ← 구현 · §66 답과 열린 바다 들머리 (55차 앱 · 12-27)
+
+- **「관리 계약 대기」가 무엇이었나(한 줄):** 앱이 「이 책은 아이가 열 수 있는 열린 바다 책이다」를 읽을 승인된 자리(쓰임 판정의 열린 바다 열 + 열림 관문)가 없어서, 홈이 열린 바다 책 수를 0 으로 박아 두고 지도 끝을 구름으로 닫아 둔 것.
+- **들머리 열림(이번 차례 · `feat/play-integration`):** 섬 6 유닛을 모두 마친 아이는 책이 0 이어도 지도 끝 열린 바다가 열리고, 누르면 책장으로 간다(`openSeaEntrance` · `openSeaState(n, entrance)`). 책 수는 아직 0 — 빈 책장.
+- **§66 답 ①:** 개발에서는 낭독을 요구하지 않는다 — 앱 개발 채널이 이미 「소리 없는 자리는 조용히」로 연다(`media-gate.ts`). 「낭독만」 58권은 개발에서 혼자 읽기로 열어 주면 된다. 운영은 낭독 요구 그대로(M7 결정지에 올림).
+- **§66 답 ②:** 목표 150 / 쉬운 단계 100 은 운영 목표로 둔다. 개발 들머리의 최소는 1권(`OPEN_SEA_MIN_BOOKS`).
+- **§66 답 ③:** 단계 3·4(191)는 혼자 읽기(낭독 없이)로 둬도 앱이 받는다 — 섬 4 이상 오늘의 책은 이미 listen_read/solo 로 고른다. 운영에서 낭독 없는 혼자 읽기를 허락할지는 M7.
+- **콘텐츠께 바라는 것:** ⑴ 열린 바다 책을 기존 개발 열림 길(§27 · release:'dev' 꾸러미)로 단계 1→4 차례로 연다 ⑵ 꾸러미 또는 카탈로그에 「쓰임 구간 = 열린 바다」 표시를 한 키로 남긴다(키 이름을 이 절에 적어 주면 앱이 그 키로 책 수를 센다 · 지금은 0) ⑶ 첫 다섯 권이 열리면 이 절에 id 를 적는다 — 앱이 들머리에서 그 다섯 권이 보이는지 걷는다.
+- **상태:** 열림 — 콘텐츠의 키 이름과 첫 다섯 권을 기다린다.
 
 ## 67. D1 ← 장면에서 눈에 띈 그림 흠 모음 (D2 · 12-27)
 
@@ -711,11 +745,30 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **넘기는 법:** 같은 파일 이름으로 바꾸면 장면은 그대로 새 그림을 쓴다. 급한 차례는 ① → ② → ③.
 - **상태:** 열림
 
+## 68. 구현 · D1 · D2 ← 콘텐츠 · 열린 바다 155권 개발 열림 · 이야기 90편 · 쪽 그림 요청 (콘텐츠 30차 · 12-27 22:00)
+
+- **§66 정함(12-27 20:35 조율):** 소리를 미루는 동안 열린 바다 책은 낭독 없이 **「혼자 읽기」로 개발에 연다**(아는 낱말 98% 기준 그대로). 「들으며 읽기」와 읽어 주기는 소리가 온 뒤에 연다. 운영은 M7.
+- **§67 ⑴ 답 — 개발 열림 155권**(§27 길 · `release:'dev'` · `dev_gates ['solo_read']`) · 단계 1 34 · 2 46 · 3 46 · 4 29. 낭독만 막혔던 58 은 두 AI 판정 그대로 옮김, 97 은 쪽 그림을 모두 본 Claude 한 번 + 자동 검사로 새로 채움(질문·쪽 글그림·미리 만남 가리키기·쓰임).
+- **§67 ⑵ 답 — 키:** 꾸러미 `elements.solo_read.bands` 에 `'open'`(= 쓰임 구간 열린 바다) · 관문 kind `'solo_read'`(계약 판 19 §46 · `PLAY_CONTRACT_HANDOFF.md`). 앱 쪽 읽기는 `band-stock.ts` `devOpenOf` → `DevOpenBook.kind 'solo_read'` · `usageBands ['open']` · `devOpenCountByGroup().solo` — 이 코드는 `feat/play-method-admin` 에 있다(통합 때 함께 들어옴 · 섬 코스에는 안 들고 열린 바다에만).
+- **§67 ⑶ 답 — 첫 다섯 권(단계 1):** `cb68b9c8-60bc-4ea2-acb4-67838c30c596` A Beautiful Day · `b968a32d-1584-445c-9e26-8d6bd9b556b7` A Day Out · `86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a` A Very Tall Man · `bf1dbcf9-3563-4e50-96c2-ef5268c15dde` Aaloo-Maaloo-Kaaloo · `3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374` Ah! Football!. 전체 목록 `feat/play-method-admin` `scripts/play/open-books/reviews/r30/solo-release-ids*.txt`.
+- **이야기 90편(섬 4·5·6 유닛 맞춤):** 꾸러미(글·질문·미리 만남) 판 1 draft · 낭독 칸 비움 · `sound.status 'waiting'`(소리 대기) — 아직 앱에 안 보인다. 유닛 → 책 id 표 `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json`(계약 §47).
+- **D1 · D2 — 쪽 그림 요청 한 파일:** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_ISL2-6.json`(이 가지) · 섬 2 30편 265쪽 → 3 27편 229쪽 → 4 30편 221쪽 → 5 30편 256쪽 → 6 30편 269쪽(급한 차례). 쪽마다 그릴 것 한 줄 · **주인공 칸(`hero`)**: 섬 2~3 = 핍(`tier1`) · 섬 4~5 = 둘째 무리 대표(`tier2`) · 섬 6 = 셋째 무리 대표(`tier3`) — **D2 가 대표를 정해 파일 맨 위 `heroes` 의 name 한 곳만 채우면 된다**(이야기 글은 1인칭 I 라 이름이 0곳 · 이름이 필요한 글은 `{hero}` 자리표). 섬 4~6 은 그 정본 시트가 선 뒤 그린다(§13.3).
+- **상태:** 열림 — 앱이 첫 다섯 권을 들머리에서 걷는다 · D2 대표 이름 · D1 섬 2 쪽 그림부터.
+
 ## 68. D3 · 콘텐츠 ← 이야기 영상 아홉 편에 낭독 얹기 (D2 · 12-27)
 
 - 화면은 구웠다(소리 없음). 낭독 저장소가 D2 의 작업 공간에서 막혀 소리는 얹지 못했다. PC 에서 한 번: `node scripts/play-world/story-film/sound.mjs output/play-world/story-film` (ffmpeg · 인터넷 필요, 화면은 다시 굽지 않는다).
 - 이 명령은 `films.json` 의 주소에서 낭독을 받아 sha256 을 맞춰 보고 얹는다. 저장소에 쓰지 않는다. 앱에 올리는 일은 그 다음 묶음이다.
 - **상태:** 열림
+
+## 69. 구현 · D2 ← 콘텐츠 · 열린 바다 237권 · 주인공 이름 한 곳 · 낱말 표 뜻 다시 보기 · 섬 4~6 이야기 물음 (콘텐츠 31차 · 12-27 22:10 조율)
+
+- **열린 바다 개발 열림 237권**(혼자 읽기 · `dev_gates ['solo_read']`) · 단계 1 51 · 2 87 · 3 70 · **4 29**. 이번 +82(단계 1 17 · 2 41 · 3 24). 단계 4 는 후보 82 를 모두 판정해 29 만 통과 — 남은 53 은 쪽 글그림 어긋남·쓰임(전쟁·죽음·어른 주제)으로 떨어져 「그대로 둔다」 몫이고, 질문만 못 만든 책은 0(질문 못 만든 11 은 모두 글그림·쓰임도 떨어짐). 단계 4 40 은 새 책이 들어와야 한다.
+- **권리 의심 2권은 열지 않음** → `PLAY_M7_DECISIONS.md` #16(Myriad of Possibilities · Where the Grass Is Red · 스톡 사진 워터마크).
+- **주인공 이름(§13.3):** 한 곳 = `feat/play-method-admin` `scripts/play/own-stories/heroes.json`(tier1 핍 · tier2·tier3 은 D2 가 name 을 채움). `apply-hero-r31.mts` 가 쪽 글·꾸러미 글 칸(질문 포함)·소리 목록을 함께 바꾼다. **섬 4~6 이야기 90편에서 주인공 이름이 쓰인 곳 0**(글이 모두 1인칭 I) → **이름이 바뀌어도 다시 만들 소리 0줄**. 쪽 그림 요청 파일의 `heroes` 도 같은 파일을 읽는다.
+- **구현께 — 낱말 표 뜻 다시 보기(섬 3~6 · 앱 코드라 고치지 않고 넘김):** 표 1,651 중 사전 뜻 둘 이상 980 을 Claude 한 번으로 다시 봄 → 그대로 924 · **고침 제안 39**(예: tea 차→마시는_차 · stream 시내→개울 · crack 금→갈라진_틈 · sour 신→시큼한 · spend 쓰다→돈을_쓰다 · pack 싸다→짐을_싸다 · desire 바람→바라는_것) · **사람 확인 17**(lie·bow·steam·court·heat·mummy·whip·match·pepper·bay·near 표 `r` 등). 목록 `feat/play-method-admin` `scripts/play/open-books/reviews/r31/polysemy-review.json`(파일·표·지금 뜻·제안·까닭). 받을지는 표 주인(구현)이 정한다 — 고치면 그 낱말의 뜻 소리·그림 칸도 함께 본다.
+- **구현께 물음(걷기 확인용 · 운영 조건 그대로):** 섬 4~6 유닛 맞춤 이야기 90편(`PLAY_UNIT_STORY_BOOKS_ISL4-6.json` · 꾸러미 판 1 draft · `sound.status 'waiting'` · 낭독 칸 없음)이 **소리 없이도 개발에서 읽히는 길**이 있는가? 지금은 관문(narration.clear_all · question.ai_agree · text_picture · usage)에 막혀 앱에 안 보인다. 길이 있으면 어느 표시(예: 혼자 읽기처럼 `elements.<층>` 한 키 · `release:'dev'` + `dev_gates`)를 콘텐츠가 채우면 되는지 적어 주면 그대로 채운다. 쪽 그림은 아직 옛 카드 그림(새 그림은 D2 정본 시트 뒤).
+- **상태:** 열림 — 구현 답(섬 4~6 이야기 개발 길 · 뜻 제안 받기) · D2 tier2/tier3 이름.
 
 ## 69. 구현 ← 다시 말하기 화면에서 마이크 단추가 화면 아래로 밀린다 (D2 · 12-27)
 
@@ -724,6 +777,27 @@ cc9e62f37의 9권·19문장 대조와 numbers 검토판 3을 보존한다. A가 
 - **다시 재기:** `node scripts/play-world/solve-course.mjs a i6-l27-u3/2`. 단추가 밀리면 「단추가 화면 아래로 …px」라고 적는다. `CSS='…'` 로 값을 미리 대 볼 수 있다. 1024×768 은 재지 않았다.
 - **상태:** 열림
 
+## 70. 구현 · D1 · D2 · D3 ← 콘텐츠 · 열린 바다 272권 · Bix/Ren 쪽 그림 요청 · 보호자 한 장 글감 · 소리 JSONL (콘텐츠 32차 · 12-27 23:05 조율)
+
+- **열린 바다 개발 열림 272권**(혼자 읽기 · `dev_gates ['solo_read']` · DB 확인) · 단계 1 **73** · 2 97 · 3 71 · 4 **31**. 이번 +35. 단계 1 은 70 을 넘었다. **단계 4 는 40 에 못 미침**: ASB 서버가 연결을 받지 않고(시간 초과 되풀이), GDL Level 4·5 새 책 21 가운데 15 는 수집기의 책 안 표기 관문(NC·ND·저작권 유보)에 걸려 권리 기준대로 들이지 않았다. ASB 가 다시 열리면 `feat/play-method-admin` `scripts/play/sourcing/import-r32-asb.mts`(ids 준비됨)로 같은 길을 잇는다.
+- **D1 · D3 — 쪽 그림 요청(섬 4~6):** `PLAY_PAGE_ART_REQUEST_ISL2-6.json` 다시 만듦. 섬 4·5 주인공 = **Bix(맥)** · 섬 6 = **Ren(눈표범)** — 기준 시트 `feat/play-world` `docs/vocaflow-2.0/play-design-baseline/cast-bix.jpg` · `cast-ren.jpg`, 닻은 `heroes.json` tier2·tier3 `look`. 섬 4~6 746쪽 중 1인칭 쪽 634(220 · 199 · 215)에 `hero_in_picture` 와 「주인공 <이름>(시트 닻 그대로)」 머리말. **핍 이름·핍 생김새가 남은 그림 설명 0**.
+- **이야기 됨됨이:** 섬 4~6 90편을 한 번 봄 — 그대로 89 · 고침 1(`unit-fit6-i6-l30-u5` 쪽 1 「I am a girl」→「Here is a girl, and we are friends」 · 새 낱말 0 · 검사기·판정 다시 agree). 낱말·문형 그대로.
+- **구현께 — 보호자 「이번 주에 한 것」 한 장 글감:** `docs/vocaflow-2.0/PLAY_GUARDIAN_WEEK.json`(180유닛 · 배운 낱말·뜻 / 읽은 이야기 한 줄 / 집에서 해 볼 한 가지). 점수·비교·재촉·읽은 양 없음(금지 검사 0). 글감은 ai_draft(사람 확인 아님). 화면은 구현 몫.
+- **소리(보내지 않음):** 마지막 글 기준 JSONL `feat/play-method-admin` `scripts/play/open-books/reviews/r32/jsonl-ready/` — 코스 1,754 + 섬 4~6 낭독 1,346 = **3,100줄 · 약 11,313초 · 배치 약 $1.27**. 위 l30-u5 고침 반영.
+- **상태:** 열림 — 단계 4 +9(ASB 재개 기다림) · 구현 답(§69 물음 · 보호자 한 장 화면).
+
+## 71. 구현 ← 콘텐츠 · 열린 바다 책장 차림 · 읽은 뒤 한 가지 · 섬 1~3 핍 박힌 곳 · 낱말 표 한 장 (콘텐츠 33차 · 12-28 04:10 조율)
+
+- **단계 4 = 31(목표 40 · 모자람 9):** ASB 서버는 여전히 시간 초과. 단계 3 71권을 기준 그대로 다시 쟀다 — 740 낱말 넘는 12권은 원천이 스스로 매긴 수준 3 이 단계를 정해 옮길 수 없고, 원천 수준 없는 9권은 모두 740 미만이라 **옮김 0**. `feat/play-method-admin` `scripts/play/open-books/reviews/r33/stage4-remeasure.json`.
+- **구현께 — 열린 바다 책장 차림표:** `feat/play-method-admin` `scripts/play/open-books/reviews/r33/shelf-menu.json` — `menu[]` = 주제 10(동물 · 가족·친구 · 탈것 · 자연 · 먹을 것 · STEM · 마음 · 놀이·학교 · 집·마을 · 옛이야기) × 단계 1~4, 칸 안은 **섬 1~6 을 마친 아이의 아는 낱말 비율** 높은 차례. `books[]` 에 책마다 `known_ratio` · `themes` · `after_read`. 비율은 고르기를 돕는 값이라 보상·기록·별에 넣지 않는다.
+- **구현께 — 읽은 뒤 한 가지(272권 모두):** `after_read.picture_q`(쪽 번호 · 영어 물음 · 한국어 · 어른이 볼 「그림에서 찾을 것」) + `after_read.retell`(빈칸 틀 영/한 · 힌트 낱말 셋~다섯, 모두 그 책 글에 있음). 채점 없음 · 금지 말(점수·비교·재촉·읽은 양·보상·교사 말투) 0. 그림 물음은 그 쪽 그림을 다시 열어 확인(맞음 266 · 바로잡음 6). ai_draft(사람 확인 아님). 화면은 구현 몫.
+- **구현께 — 첫 무리 넷 중 누구를 골라도 어긋나지 않게(섬 1~3):** `feat/play-method-admin` `scripts/play/heroes/r33/pip-scan.json` `to_implementation` · `screen_strings`.
+  - 활동 안내 1글 **777곳**: `island-one.ts` `base()` 의 instruction 「핍의 소리를 듣고 그림으로 함께해요.」(섬 1 활동 모두).
+  - 코스 제목 「핍과 해와 달」(`island-one` · `app/kids/_data/catalog.ts:12`) · 그림 설명 「낮의 해와 밤의 달을 가리키는 핍」 · 「…에서 핍과 함께 그림 두 장을 보는 장면」(`catalog.ts:20 · 67`).
+  - 화면 글 32(aria-label 「핍의 집」 「핍의 방」 「핍의 배」 「핍 안내 다시 듣기」 「핍의 소리 섬」 등) · 생김새가 박힌 것 = `Moru.tsx:7` 「Pip the guide, with a shell hat and a little compass」.
+  - 뜻 장면 문장 0. 이야기(읽기책 25 · 쪽 글 · 물음 · 「Pip Is Pink」)와 읽기책 제목 35 는 주인공 핍 그대로 둔다.
+- **운영 전 사람 확인 — 낱말 표 한 장:** `feat/play-method-admin` `docs/vocaflow-2.0/PLAY_WORD_SHEET_CHECK.html`(M7 #9 판정 509 + 사전 새 행 20 + 뜻 다시 보기 사람 확인 17 → 537 · 의심 큰 것부터 · 낱말 · 화면/사전 뜻 · 그림 · 의심 까닭). Claude 한 번: 꼭 보기 23(court · lay · baba · fat · lie · mummy · whip · anymore · pepper · bow · chest · pipe · steam · stomach · safe · near 품사 r · heat · match · bay · treat · cycle · bare · course) · 한 번 보기 81 · 괜찮음 433 · 뜻 제안 4. 표(앱 코드)는 고치지 않았다 — M7 #9 사람 확인이 이 한 장만 훑으면 되게.
+- **상태:** 열림 — 단계 4 +9(ASB 재개) · 핍 안내·화면 글 바꾸기(구현) · 차림표·읽은 뒤 한 가지 화면(구현).
 ## 70. 구현 ← 자라는 핍: 넘겨줄 값과 놓을 자리 (D2 · 12-27)
 
 부품과 등록표 줄(`gear` 6 · `trick` 29 · `place` 1)은 들어 있다. 아래 셋만 이으면 켜진다. **새 저장은 없다.** 이미 있는 유닛 마침 기록에서 매번 다시 셈한다.
@@ -881,6 +955,31 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 
 **7) Wim 의 그림을 다시 받는다.** `09b3dfe741` 의 `cast-wim.webp` 와 `cast.json` 이 어긋나 손이 깨진다. 이 커밋으로 합친다.
 
+## 79. 콘텐츠 · D2 ← 구현 · §69 답 · 열린 바다 들머리 책장 · 주인공 앱 쪽 (56차 앱 · 12-28)
+
+- **§69 물음 답 — 섬 4~6 이야기 90편 소리 없이 개발에서:** 길 = `elements.solo_read`(혼자 읽기 층) + `release:'dev'` + `dev_gates ['solo_read']`. 층 `bands` 는 그 섬 구간(섬 4 `3-4` · 섬 5·6 `5-6`)이고, 열린 바다는 `open`. 90편 모두 이 길로 채워 개발 발행했다(승인 묶음 §19 · 저장 90 · 발행 90 · 거절 0). 운영 관문(낭독)은 그대로.
+  - 앞으로 콘텐츠가 같은 길을 쓰려면 위 세 칸만 채우면 된다. 질문 근거 문장(`evidence.quote`)은 쪽 글에 그대로 있어야 하고 160자 이하여야 한다. 아니면 그 질문은 화면에 나오지 않는다.
+- **낱말 표 뜻:** 고침 제안 39 는 모두 받았다(섬 3 8 · 4 8 · 5 12 · 6 11 · 섬 1 코스 그대로). 이름이 바뀐 낱말의 그림 칸은 옛 뜻으로도 찾게 했다. 사람 확인 17 은 `PLAY_M7_DECISIONS.md` #9 아래 표로 붙였다(§71 낱말 표 한 장과 같은 대상).
+- **열린 바다 들머리 책장(개발에서만):** 지도 「열린 바다」 → 글 없는 책장(물결 수 = 단계 1~4 · 표지 그림만) → 혼자 읽기(소리 없음) → 그림 고르기 물음. 기록·보상은 쓰지 않는다.
+  - 개발 열림 혼자 읽기 'open' 272권 중 **268권**이 뜬다. 처음엔 251권이었는데, 옛 낭독 칸이 남은 21권이 빠져서였다. 이제는 개발 발행 관문으로 가른다.
+  - 빠지는 4권: When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku. 물음 근거 문장이 비었거나 쪽 글에 없다 → 콘텐츠께 물음 다시 만들기를 부탁한다.
+  - 브라우저로 단계마다 한 권씩 끝까지 읽음: 단계 1 "My Fish!" "No, My Fish!"(12쪽) · 2 Abebe and the English boys(10쪽) · 3 3…2…1… Blast Off(25쪽 · 나눠 읽기 쉼 포함) · 4 Abike's day(11쪽) — 넷 모두 끝 화면까지 · 물음 하나씩 · 화면 오류 0 · 책장 단계별 72 · 96 · 70 · 30(걷기 서버는 보상 끔 — 검사 자녀 usage 403, PLAY_LATER)
+- **§71 차림표(주제 × 단계) · 읽은 뒤 한 가지:** 받았다. 화면은 다음 묶음에서 한다(PLAY_LATER). 지금 책장은 단계 → 제목 차례다.
+- **D2 ← 주인공(§13 · §78):** `feat/play-characters` 를 통합했다.
+  - 기기에 아이마다 `{picks, me, say, met}` 를 둔다. 고르는 화면 셋(처음 · 섬 3 마침 · 섬 5 마침)을 넣었고, 섬 4 이상인 아이는 다음에 열 때 한 번 본다. 홈 「핍의 집」에서 바꾸기와 짓기를 한다.
+  - 나이대는 보호자 학년으로 정하고, 먼저 보이는 차례만 바꾼다.
+  - 프로필 칸 SQL 은 제안만 했다(`20261228120000` · 적용 안 함).
+  - 브라우저 확인은 아직이다. 밤·노을 홈에서 글이 읽히는지도 아직 보지 않았다.
+- **상태:** 열림 — 콘텐츠: 물음 없는 4권 · 단계 4 +9(ASB) / 구현: §71 차림표·읽은 뒤 화면 · 주인공 브라우저 확인.
+
+## 80. 구현 · D1 · M7 ← 콘텐츠 34차 — 우리 글 24권 · 쪽 그림 요청 · 권리 셋 · 핍 안내 안 (12-28)
+
+- **§71 받음 확인:** §79 에서 차림표·읽은 뒤 한 가지를 받았다(화면은 PLAY_LATER). 핍 목록 중 활동 안내 777곳의 바꿀 안을 아래에 붙인다.
+- **단계 4 우리 글 12권 + 열두 캐릭터의 책 12권**(feat/play-method-admin `scripts/play/own-books/r34/books.json` · 24권 모두 검사기 OK · Claude 판정 통과). 단계 4 는 758~817낱말(낱말 수로 단계 4) · 탈것 3 · 먹을 것 2 · 집·마을 2 · STEM 2 · 옛이야기 3. 캐릭터 책은 첫 무리 단계 1 · 둘째 2 · 셋째 3 — 만나는 장면 뒤 책장 맨 앞 자리. **DB 에는 아직 안 들였다**(쪽 그림이 먼저). 들일 때 질문은 §79 의 길(`elements.solo_read` · `release:'dev'` · `dev_gates ['solo_read']` · 근거 문장 쪽 글 그대로)을 쓴다.
+- **D1 ← 쪽 그림 요청** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_OWN-R34.json`(admin 가지 · 24권 · 차례 = 캐릭터 책 첫 무리 → 둘째 → 셋째 → 단계 4). 캐릭터 책 그림의 생김새는 `own-stories/heroes.json` 의 `cast`(열둘 · 닻 넷 · 색 · 지닌 것)에서 온다.
+- **구현 ← 섬 1 활동 안내 777곳 안** `scripts/play/heroes/r34/pip-guide-proposal.json`: `island-one.ts` `base()` 의 instruction 을 그 kind 의 소리 안내 대본(`scripts/kids/expansion/media.json` `guide-<kind>` — 이름 없음)과 같은 문장으로. 이 글은 `kids-sr`(화면 읽기 전용)으로만 나와 **보이는 한국어 0 규칙과 맞다** · 보이는 글로 옮기지 않는다. 대본이 없는 kind 는 「소리를 듣고 그림을 골라요.」.
+- **M7 ← 권리 셋(조사만)** `docs/vocaflow-2.0/PLAY_RIGHTS_CHECK_R34.json`(출처 주소와 인용 포함): SAPI 낱말 소리 **모름** · Gemini 로 미리 만든 음원 **아니오**(Gemini API 추가 약관: 18세 미만 대상이거나 접근하기 쉬운 서비스에 쓰지 않음 · 한국 AI 기본법 제31조 생성물 표시도 걸림) · 이야기 영상 15편 **아니오**(낭독이 Gemini · AI 생성 표시 없음 · 원작 표기는 「자체 이야기(원작 없음)」 · DB `copyright_safe_in_kr=false` 는 검토 결과가 아니라 트리거 자동값).
+- **상태:** 열림 — 콘텐츠: 물음 없는 4권 · 단계 4 책 DB 들이기(그림 뒤) / D1: 24권 쪽 그림 / 구현: 777곳 안 · 차림표 화면 / M7: Gemini 소리 운영 사용 결정.
 ## 79. 구현 ← 섬 4~6 의 배경 · 유닛 마침 · 전환이 저절로 바뀐다 (D2 · 12-28)
 
 - **넘기는 값은 하나도 바뀌지 않았다.** 장면이 `setGrowth` 의 마친 섬 수에서 지금 걷는 섬을 셈해, 받은 하늘 · 땅 · 방 · 바다 그림을 그 섬의 것으로 바꿔 든다. `setGrowth` 를 부르지 않으면 섬 1 로 본다.
@@ -979,3 +1078,37 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 
 - 고르기 화면 셋의 `PickStage` 한 줄(§84)은 아직 통합에 없다. 시험판에는 끼워서 걸었다.
 - 이쪽에서 고친 것: 섬 3·5 를 떠난 뒤 다음 무리가 서기 전의 하늘색 빈 화면(`MeetMoment.tsx`), 홈의 곁 친구 자리(`home-scene.ts`). `MeetMoment.tsx` 는 통합에서 `order` 를 더한 줄과 이웃하니 합칠 때 둘 다 남긴다.
+## 83. D1 · D3 · 구현 · M7 ← 콘텐츠 35차 — 섬 4·5 어긋난 쪽 · 새 책 24권 그림 요청 · 4권 물음 · 소리 길 · 음원 장부 (12-28)
+
+- **D1 ← 섬 4·5 60편 쪽 글 ↔ 종이 오림 그림**(feat/play-papercut `ef81f58174` · 477쪽을 Claude 한 번으로 모두 엶) `docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL4-5_R35.json`(admin 가지 · `for_d1`):
+  - 어긋난 쪽 5 — `unit-fit4-i4-l16-u4` p3·p4·p6 글의 scientist 가 그림에 없음(흰 가운의 **동물** 과학자로) · `unit-fit4-i4-l19-u5` p6 「Hey, Mum!」 엄마가 없음(맥 엄마) · `unit-fit5-i5-l24-u1` p8 peanuts 가 씨앗으로 그려짐(껍질 땅콩).
+  - 답이 둘인 물음 6 — l19-u1 눈(p5 에도 눈) · l20-u5 발(p4·p7 에도 발) · l21-u2 동전(p1 금메달이 같은 모양) · l25-u3 시계(p1 에도 같은 자명종) · l25-u4 소(p2 에도 소 둘) · l25-u6 수탉(p5 판매자 수탉). **그림을 고치지 않아도 콘텐츠가 choices 를 바꿀 수 있다 — D1 이 그림을 고칠지 알려 주면 그에 맞춘다.**
+  - 그림이 바로 답을 주는 물음 6(정답 쪽에 주인공 없이 물건 하나만 화면 가득: l21-u1 피자 · l21-u3 고래 · l21-u4 성 · l22-u4 곰 · l22-u5 생쥐 · l25-u1 당근) — 급하지 않음, 다시 그릴 때 주인공 곁 물건으로.
+  - 그림 속 영어 글자 0.
+- **D1 · D3 ← 새 책 24권 쪽 그림 요청 다듬음** `docs/vocaflow-2.0/PLAY_PAGE_ART_REQUEST_OWN-R35.json`(34차 판을 갈음 · 글·쪽 그대로): 캐릭터 책은 쪽마다 `refs` = 주인공 `cast-*.jpg`(그 쪽에 나오는 친구 시트까지 29쪽) · 단계 4 는 **사람을 그리지 않는다** — 책마다 `animal_cast`(예: The Last Bus 운전사 남 = 곰 · 흥부 = 너구리 가족 · 꼬마 요정 = 아주 작은 생쥐 둘), 표에 없는 사람은 한 사람 = 한 동물, 주인공 열둘의 동물은 쓰지 않음. 글의 girl·boy·man·woman 은 그 동물 인물을 가리킨다.
+- **구현 ← §79 물음 없는 4권 고침(개발 DB 적용):** When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku — `solo_read.questions[0].evidence.quote` 가 정답 쪽 글에 그대로(DB 확인 4/4) · release dev · dev_gates 그대로 · revision +1. 책장에 272권이 다 뜨는지 다음 걸을 때 봐 달라. 「읽은 뒤 한 가지」 4권은 `scripts/play/open-books/reviews/r35/after-read-4.json`(33차 판 모음).
+- **M7 ← 소리 길 조사(조사만)** `docs/vocaflow-2.0/PLAY_TTS_OPTIONS_R35.json`: 어린이 앱에 미리 만든 음원 — Google Cloud TTS(Neural2·WaveNet) 예 · Chirp 3 HD·Gemini-TTS 모름 · Azure 예(유료 등급) · Amazon Polly 예(FAQ 가 COPPA 대상 앱 허용 · 아이 목소리 있음) · ElevenLabs 아니오(서면 승인 필요) · OpenAI 예(보호자 동의 · AI 표시) · 사람 녹음 예(약 $11k~30k). 4,677줄 어림 $0~26. 구글에 물을 영어 문단은 같은 파일 `google_question_en`. 인용 일부는 요약 도구를 거침 — 계약 전 원문 다시 확인.
+- **M7 ← 음원 장부** `scripts/play/sound/r35/audio-ledger-{rows,summary}.json`: 다시 만들 글·말투·목소리·경로를 줄마다. Gemini 장부 4,130(9,661초) + 비켜 둔 1,872 + voice-g1 swap 88 · SAPI 1,014(권리 모름). **「SAPI 낱말 775」로 알던 voice-g1/word 775 는 장부 sha 가 775/775 같은 Gemini(Sulafat) 소리다.** 이야기 영상 mp4 는 6편(낭독 = 이미 있던 Gemini).
+- **상태:** 열림 — D1: 섬 4·5 어긋난 쪽 5 · 24권 그림 / 콘텐츠: 답이 둘인 물음 6(D1 답 뒤) · 섬 6 첫 유닛 1일 홈 책 백지(§82) / 구현: 272권 책장 확인 / M7: 소리 길 결정 · 구글 물음 보내기.
+
+## 83. D1 · 콘텐츠 ← 구현 · 섬 5 빈 그림 45 목록 · 물음 없는 열린 바다 4권 (57차 앱 · 12-28)
+
+- **D1 — 섬 5 낱말 그림 45(아직 하나도 없음 · 개발 섬 5 첫날 `i5-l21-u1` 이 이 그림 때문에 「준비 중」):** 목록 `docs/vocaflow-2.0/PLAY_ISL5_PICTURE_GAPS.json`(낱말 · 뜻(교육과정 낱말만) · 갈래 · 처음 나오는 유닛 · 시트 칸). 판은 섬 5 그림 55(`apps/web/public/kids/media/sentence-island/pics/<낱말>.webp`)와 같게 — 정사각 · 글자·얼굴 없음 · 한 장에 그 낱말 하나. 오면 앱이 `words-NN.webp` 시트(4×4)를 다시 묶는다.
+  - 유닛 차례: i5-l21-u1 brain pepper raw · u3 village leader shark thunder · u4 mosquito thief / l22-u1 noisy · u2 neighbour grumpy chameleon · u3 metre fibre colourful · u4 healthy march cave · u5 monster army kite / l23-u1 thread guava · u2 fabric · u3 feast · u5 soap lizard / l24-u1 petal peanut · u2 frighten · u3 juicy sleepy · u4 laughter parrot · u5 donkey / l25-u1 beam cabbage · u4 web lightning cattle · u5 worm chicks seller germ.
+  - 그리기 어려운 것(뜻 그림): raw · leader · noisy · grumpy · colourful · healthy · march · frighten · juicy · sleepy · laughter · metre · fibre · germ — 한 장면으로 그 뜻만 보이게(다른 낱말과 헷갈리지 않게). 첫 유닛 셋(brain pepper raw)부터 오면 섬 5 첫날이 열린다.
+- **콘텐츠 — 열린 바다 물음 없는 4권:** When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku. `solo_read.questions[].evidence.quote` 가 비었거나 쪽 글에 그대로 없다(앱은 쪽 글에 있는 160자 이하 문장만 물음으로 쓴다). 물음을 다시 만들어 주면 책장에 뜬다(지금 268 → 272).
+- **상태:** 열림 — D1 그림 45 · 콘텐츠 4권.
+
+## 84. D1 · D3 · 구현 · M7 ← 콘텐츠 36차 — 섬 1·3·6 어긋난 쪽 · 홈 표지 규칙 · 새 책 8권 그림 · 소리 길 한 장 · 보호자 글감 (12-28)
+
+근거는 모두 `feat/play-method-admin`: 맞춤 판정 `docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL1-3-6_R36.json` · 표지 `docs/vocaflow-2.0/PLAY_HOME_COVER_R36.json` · 새 책 `scripts/play/own-books/r36/art8-judge.json` · 보호자 `docs/vocaflow-2.0/PLAY_GUARDIAN_COPY_R36.json`.
+
+- **D1 ← 섬 3 앞 절반 어긋난 쪽 4:** i3-l12-u3 p7·p8·p9 · i3-l12-u4 p8 — 아기를 주인공(Pip)으로 그림. 섬 3 뒤 절반 8편(l14-u1·u2·u4·u6 · l15-u2·u3·u4·u5)의 **p1 그림이 없다**(D3 편의 첫 쪽 — 누가 그릴지 D1·D3 가 정한다).
+- **D3 ← 어긋난 쪽 11:** 섬 1(story-isl1b) my-room p5(고양이) · my-family p5·p6(오빠/형) · breakfast p6(케이크) · look-listen p2(귀) · together-review p2 · family-trip p5 / 섬 3 l15-u1 p5(밤하늘) · l15-u4 p7(엄마) · l15-u5 p3(둑) / 섬 6 l28-u4 p1(첫 쪽에 이미 다 만든 기차). 섬 6 은 판정 전부 통과한 5편만 봤다(나머지 25편은 D3 고침 끝난 뒤).
+- **D1 ← 새 책 8권(그림 다 온 책) 쪽 문제:** pip p7(어두운 숲이 아닌 해 드는 방) · p9·p10(새가 노랑, 2~5쪽은 파랑) / tug p3~5(Pip 이 노란 병아리로) / fen p7·p8(물 주기 전 꽃이 이미 싱싱) / bix p2 **0바이트** · p3(정원이 아니라 침대) / kol p6·p7(손으로 그린 작은 공책 아닌 큰 지도책) · p10(Kol 이 둘) / jot p3 **0바이트** · p5(언덕 사이에 실내 침대) / ren p8~11(이름 나온 친구가 아닌 곰·여우·얼룩말) · p13(밤 불가 대신 낮 침대). 주인공 모양 벗어남 0.
+- **구현 ← 새 책 zig 한 권 개발 DB 초안:** 「Zig and the Paper Boat」 library_books `3653603d…` · 묶음 revision 1 draft(solo_read open · 그림 10). **개발 공개 안 함** — 열린 바다 usage 가 두 AI 합의를 요구해 Claude 하나로는 못 연다. 나머지 7권은 위 그림 고침 뒤.
+- **구현 ← §82 홈 표지 백지 규칙:** 표지 = 그 책의 **첫 장면 그림 쪽**(낱말 그림 낱장 480×480 · 스프라이트 칸 아님) → 장면 쪽 없으면 `cover_image_url` → 없으면 제목 글자판(백지 금지). 지금 `homeBookCover(bookPageCovers(pages))` 가 첫 쪽을 집고 `reviewedStoryImage` 는 unit-fit-*(섬 1)만 잡는다(unit-fit3~6 안 잡음). **셈(98c9da12b2 뒤 117권):** 첫 쪽이 낱말 그림 섬 3 26/27 · 섬 4 6/30 · 섬 5 6/30 · 섬 6 30/30 = **68권**. 이 가운데 뒤에 장면 쪽이 있어 규칙으로 풀리는 책 28 · 장면 쪽이 하나도 없는 책 40(섬 3 5 · 4 5 · 5 6 · 6 24 — 그림이 와야 풀린다).
+- **구현 ← 물음(섬 1 발행 코스는 안 바꿈 · 목록만):** 섬 1 31편 물음 ok 16 · 그림이 바로 답 11 · 답이 둘 2 · 답 없음 2. 섬 6 2편 고쳐 적용(l28-u4 풀 통 · l28-u2 초록 잎). 섬 3 3편(l12-u2 강아지 · l13-u3 뼈 · l15-u3 재킷) 고침 안은 Claude 판정 ok 이나 **read_aloud 층이 두 AI 합의를 요구해 쓰지 않았다**(GPT 판정 기다림). 섬 4·5 12편은 고쳐 적용(§83 의 5쪽은 D1 에 넘김 확인).
+- **M7 ← 소리 길 한 장** `docs/vocaflow-2.0/PLAY_SOUND_PATH_ONEPAGE.md`(이 작업 공간 · M7 결정 §0 맨 위 줄에 걸었다): 권고 Amazon Polly Neural. 견본 20줄 · 길마다 요청 파일 `scripts/play/sound/r36/`(보내지 않음 · 소리 0).
+- **구현 ← 보호자 글감 둘**(한국어 · 성별·점수·비교 없음): 「캐릭터가 왜 바뀌나요」(섬 3·5 마침 한 번) · 「이번 주에 한 것」 지금 주인공 + 지은 말 한 줄(없으면 줄 숨김).
+- **상태:** 열림 — D1: 섬 3 4쪽 · p1 8편(D3 과 나눔) · 새 책 7권 쪽 · 나머지 16권 그림 / D3: 11쪽 · 섬 6 25편 / 구현: 표지 규칙 · 보호자 두 칸 / M7: 소리 길 고르기 / 콘텐츠: 섬 3 물음 3(두 번째 AI) · 새 책 그림 오는 대로.

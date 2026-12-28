@@ -1,0 +1,2474 @@
+{
+ "items": [
+  {
+   "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+   "title": "The Visitors",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Tomorrow visitors will come to our school. Who will clean the classroom?"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Who will bring food?"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Who will make a gift?"
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Who will greet the visitors?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Who will paint our faces?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Who will sing?"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Here come the visitors. Welcome to our school."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "We give them gifts. We dance."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "The visitors dance too. They clap their hands."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "We share our food. We are proud of our school."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "are",
+    "bring",
+    "clean",
+    "come",
+    "dance",
+    "food",
+    "give",
+    "hand",
+    "here",
+    "make",
+    "of",
+    "paint",
+    "school",
+    "share",
+    "sing",
+    "the",
+    "they",
+    "to",
+    "tomorrow",
+    "too",
+    "visitor",
+    "we",
+    "who",
+    "will"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "bring",
+    "clap",
+    "classroom",
+    "clean",
+    "come",
+    "dance",
+    "faces",
+    "food",
+    "gift",
+    "gifts",
+    "give",
+    "greet",
+    "hands",
+    "here",
+    "make",
+    "of",
+    "paint",
+    "proud",
+    "school",
+    "share",
+    "sing",
+    "the",
+    "them",
+    "they",
+    "to",
+    "tomorrow",
+    "too",
+    "we",
+    "welcome",
+    "who",
+    "will"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "bring",
+     "page": 2
+    },
+    {
+     "word": "clap",
+     "page": 9
+    },
+    {
+     "word": "classroom",
+     "page": 1
+    },
+    {
+     "word": "clean",
+     "page": 1
+    },
+    {
+     "word": "come",
+     "page": 1
+    },
+    {
+     "word": "dance",
+     "page": 8
+    },
+    {
+     "word": "faces",
+     "page": 5
+    },
+    {
+     "word": "food",
+     "page": 2
+    },
+    {
+     "word": "gift",
+     "page": 3
+    },
+    {
+     "word": "gifts",
+     "page": 8
+    },
+    {
+     "word": "give",
+     "page": 8
+    },
+    {
+     "word": "greet",
+     "page": 4
+    },
+    {
+     "word": "hands",
+     "page": 9
+    },
+    {
+     "word": "make",
+     "page": 3
+    },
+    {
+     "word": "of",
+     "page": 10
+    },
+    {
+     "word": "paint",
+     "page": 5
+    },
+    {
+     "word": "proud",
+     "page": 10
+    },
+    {
+     "word": "school",
+     "page": 1
+    },
+    {
+     "word": "share",
+     "page": 10
+    },
+    {
+     "word": "sing",
+     "page": 6
+    },
+    {
+     "word": "them",
+     "page": 8
+    },
+    {
+     "word": "they",
+     "page": 9
+    },
+    {
+     "word": "to",
+     "page": 1
+    },
+    {
+     "word": "tomorrow",
+     "page": 1
+    },
+    {
+     "word": "too",
+     "page": 9
+    },
+    {
+     "word": "we",
+     "page": 8
+    },
+    {
+     "word": "welcome",
+     "page": 7
+    },
+    {
+     "word": "who",
+     "page": 1
+    },
+    {
+     "word": "will",
+     "page": 1
+    }
+   ]
+  },
+  {
+   "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+   "title": "Crab and Fish Are Friends",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 10,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Crab and Fish are friends."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Crab has two beautiful eyes."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Fish has a forked tail."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Crab has many legs."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Fish has no legs."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Crab walks sideways."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Fish moves its tail from side to side to swim."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Fish swims to Crab."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Crab and Fish play together happily."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Crab and Fish like to explore the big sea."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "and",
+    "are",
+    "beautiful",
+    "big",
+    "eye",
+    "fish",
+    "friend",
+    "from",
+    "happily",
+    "has",
+    "it",
+    "leg",
+    "like",
+    "many",
+    "move",
+    "no",
+    "play",
+    "sea",
+    "side",
+    "swim",
+    "the",
+    "to",
+    "together",
+    "two",
+    "walk"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "and",
+    "beautiful",
+    "big",
+    "explore",
+    "eyes",
+    "fish",
+    "friends",
+    "from",
+    "happily",
+    "legs",
+    "like",
+    "many",
+    "moves",
+    "no",
+    "play",
+    "sea",
+    "side",
+    "swim",
+    "swims",
+    "tail",
+    "the",
+    "to",
+    "together",
+    "two",
+    "walks"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "beautiful",
+     "page": 2
+    },
+    {
+     "word": "explore",
+     "page": 10
+    },
+    {
+     "word": "eyes",
+     "page": 2
+    },
+    {
+     "word": "friends",
+     "page": 1
+    },
+    {
+     "word": "from",
+     "page": 7
+    },
+    {
+     "word": "happily",
+     "page": 9
+    },
+    {
+     "word": "legs",
+     "page": 4
+    },
+    {
+     "word": "like",
+     "page": 10
+    },
+    {
+     "word": "moves",
+     "page": 7
+    },
+    {
+     "word": "play",
+     "page": 9
+    },
+    {
+     "word": "sea",
+     "page": 10
+    },
+    {
+     "word": "side",
+     "page": 7
+    },
+    {
+     "word": "swim",
+     "page": 7
+    },
+    {
+     "word": "swims",
+     "page": 8
+    },
+    {
+     "word": "tail",
+     "page": 3
+    },
+    {
+     "word": "to",
+     "page": 7
+    },
+    {
+     "word": "together",
+     "page": 9
+    },
+    {
+     "word": "walks",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+   "title": "I Can Climb!",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "I am a big boy now."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "I can climb up the steps."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "But I cannot climb down again."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "I can climb on a chair."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "But I cannot climb down again."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "I climb on to the chair, and then on the table!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "But I cannot climb down again."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "“Papa! Papa!” I shout. Papa laughs. “Sonu, learn to climb down!” he says."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "I am afraid. But I do not cry."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Slowly, I get down from the table, and down from the chair."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "At last, I have learnt to climb down too!"
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "again",
+    "am",
+    "and",
+    "at",
+    "big",
+    "boy",
+    "but",
+    "can",
+    "cannot",
+    "do",
+    "down",
+    "from",
+    "get",
+    "have",
+    "he",
+    "i",
+    "last",
+    "laugh",
+    "learn",
+    "not",
+    "now",
+    "on",
+    "say",
+    "slowly",
+    "step",
+    "table",
+    "the",
+    "then",
+    "to",
+    "too",
+    "up"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "afraid",
+    "again",
+    "and",
+    "at",
+    "big",
+    "boy",
+    "but",
+    "can",
+    "cannot",
+    "chair",
+    "climb",
+    "cry",
+    "do",
+    "down",
+    "from",
+    "get",
+    "have",
+    "he",
+    "i",
+    "last",
+    "laughs",
+    "learn",
+    "learnt",
+    "not",
+    "now",
+    "on",
+    "papa",
+    "says",
+    "shout",
+    "slowly",
+    "steps",
+    "table",
+    "the",
+    "then",
+    "to",
+    "too",
+    "up"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "afraid",
+     "page": 9
+    },
+    {
+     "word": "again",
+     "page": 3
+    },
+    {
+     "word": "at",
+     "page": 11
+    },
+    {
+     "word": "boy",
+     "page": 1
+    },
+    {
+     "word": "but",
+     "page": 3
+    },
+    {
+     "word": "cannot",
+     "page": 3
+    },
+    {
+     "word": "chair",
+     "page": 4
+    },
+    {
+     "word": "climb",
+     "page": 2
+    },
+    {
+     "word": "cry",
+     "page": 9
+    },
+    {
+     "word": "do",
+     "page": 9
+    },
+    {
+     "word": "down",
+     "page": 3
+    },
+    {
+     "word": "from",
+     "page": 10
+    },
+    {
+     "word": "get",
+     "page": 10
+    },
+    {
+     "word": "have",
+     "page": 11
+    },
+    {
+     "word": "he",
+     "page": 8
+    },
+    {
+     "word": "last",
+     "page": 11
+    },
+    {
+     "word": "laughs",
+     "page": 8
+    },
+    {
+     "word": "learn",
+     "page": 8
+    },
+    {
+     "word": "learnt",
+     "page": 11
+    },
+    {
+     "word": "not",
+     "page": 9
+    },
+    {
+     "word": "now",
+     "page": 1
+    },
+    {
+     "word": "on",
+     "page": 4
+    },
+    {
+     "word": "papa",
+     "page": 8
+    },
+    {
+     "word": "says",
+     "page": 8
+    },
+    {
+     "word": "shout",
+     "page": 8
+    },
+    {
+     "word": "slowly",
+     "page": 10
+    },
+    {
+     "word": "steps",
+     "page": 2
+    },
+    {
+     "word": "table",
+     "page": 6
+    },
+    {
+     "word": "then",
+     "page": 6
+    },
+    {
+     "word": "to",
+     "page": 6
+    },
+    {
+     "word": "too",
+     "page": 11
+    },
+    {
+     "word": "up",
+     "page": 2
+    }
+   ]
+  },
+  {
+   "bookId": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+   "title": "Too Big, Too Small",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 13,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "\"I can’t lift you up, Shanu!\" says Ammi. \"You are too big!\""
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "\"You can’t walk to school alone, Shanu!\" says Abbu. \"You are too small!\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"You can’t sleep in the baby’s cot, Shanu!\" says Dadu. \"You are too big!\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "\"You can’t carry the baby to the park, Shanu!\" says Dadi. \"You are too small!\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Shanu is puzzled. Too big! Too small! How can she be too big and too small all at once?"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Too big to wear her old pink frock. Too small to make dosas at the stove."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Too big to climb up on Dadu’s back? Too small to carry the baby on hers?"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "\"What am I the right size for?\" Shanu wonders."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Ammi smiles and says, \"Why, you are just big enough to go to big school.\""
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "\"And you are just small enough for me to carry you on my shoulders,\" says Abbu."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "\"You are just big enough to take me for my morning walks,\" says Dadu."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "\"And you are just small enough for me to tell stories to,\" says Dadi."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "\"And you will always, always be the perfect size... for this!\" all say, and give her a warm, wonderful hug."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "all",
+    "always",
+    "am",
+    "and",
+    "are",
+    "at",
+    "baby",
+    "back",
+    "be",
+    "big",
+    "can",
+    "carry",
+    "enough",
+    "for",
+    "give",
+    "go",
+    "how",
+    "i",
+    "in",
+    "is",
+    "just",
+    "make",
+    "morning",
+    "old",
+    "on",
+    "once",
+    "pink",
+    "right",
+    "say",
+    "school",
+    "she",
+    "size",
+    "sleep",
+    "small",
+    "take",
+    "tell",
+    "the",
+    "this",
+    "to",
+    "too",
+    "up",
+    "walk",
+    "wear",
+    "what",
+    "why",
+    "will",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "all",
+    "alone",
+    "always",
+    "and",
+    "at",
+    "baby",
+    "back",
+    "be",
+    "big",
+    "can",
+    "carry",
+    "climb",
+    "enough",
+    "for",
+    "give",
+    "go",
+    "how",
+    "hug",
+    "i",
+    "in",
+    "just",
+    "lift",
+    "make",
+    "me",
+    "morning",
+    "old",
+    "on",
+    "once",
+    "park",
+    "perfect",
+    "pink",
+    "right",
+    "say",
+    "says",
+    "school",
+    "she",
+    "shoulders",
+    "size",
+    "sleep",
+    "small",
+    "smiles",
+    "stories",
+    "stove",
+    "take",
+    "tell",
+    "the",
+    "this",
+    "to",
+    "too",
+    "up",
+    "walk",
+    "walks",
+    "warm",
+    "wear",
+    "what",
+    "why",
+    "will",
+    "wonderful",
+    "wonders",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "all",
+     "page": 5
+    },
+    {
+     "word": "alone",
+     "page": 2
+    },
+    {
+     "word": "always",
+     "page": 13
+    },
+    {
+     "word": "at",
+     "page": 5
+    },
+    {
+     "word": "baby",
+     "page": 3
+    },
+    {
+     "word": "back",
+     "page": 7
+    },
+    {
+     "word": "be",
+     "page": 5
+    },
+    {
+     "word": "carry",
+     "page": 4
+    },
+    {
+     "word": "climb",
+     "page": 7
+    },
+    {
+     "word": "enough",
+     "page": 9
+    },
+    {
+     "word": "for",
+     "page": 8
+    },
+    {
+     "word": "give",
+     "page": 13
+    },
+    {
+     "word": "go",
+     "page": 9
+    },
+    {
+     "word": "hug",
+     "page": 13
+    },
+    {
+     "word": "in",
+     "page": 3
+    },
+    {
+     "word": "just",
+     "page": 9
+    },
+    {
+     "word": "lift",
+     "page": 1
+    },
+    {
+     "word": "make",
+     "page": 6
+    },
+    {
+     "word": "me",
+     "page": 10
+    },
+    {
+     "word": "morning",
+     "page": 11
+    },
+    {
+     "word": "old",
+     "page": 6
+    },
+    {
+     "word": "on",
+     "page": 7
+    },
+    {
+     "word": "once",
+     "page": 5
+    },
+    {
+     "word": "park",
+     "page": 4
+    },
+    {
+     "word": "perfect",
+     "page": 13
+    },
+    {
+     "word": "right",
+     "page": 8
+    },
+    {
+     "word": "say",
+     "page": 1
+    },
+    {
+     "word": "says",
+     "page": 1
+    },
+    {
+     "word": "school",
+     "page": 2
+    },
+    {
+     "word": "she",
+     "page": 5
+    },
+    {
+     "word": "shoulders",
+     "page": 10
+    },
+    {
+     "word": "size",
+     "page": 8
+    },
+    {
+     "word": "sleep",
+     "page": 3
+    },
+    {
+     "word": "smiles",
+     "page": 9
+    },
+    {
+     "word": "stories",
+     "page": 12
+    },
+    {
+     "word": "stove",
+     "page": 6
+    },
+    {
+     "word": "take",
+     "page": 11
+    },
+    {
+     "word": "tell",
+     "page": 12
+    },
+    {
+     "word": "this",
+     "page": 13
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "too",
+     "page": 1
+    },
+    {
+     "word": "up",
+     "page": 1
+    },
+    {
+     "word": "walk",
+     "page": 2
+    },
+    {
+     "word": "walks",
+     "page": 11
+    },
+    {
+     "word": "warm",
+     "page": 13
+    },
+    {
+     "word": "wear",
+     "page": 6
+    },
+    {
+     "word": "what",
+     "page": 8
+    },
+    {
+     "word": "why",
+     "page": 9
+    },
+    {
+     "word": "will",
+     "page": 13
+    },
+    {
+     "word": "wonderful",
+     "page": 13
+    },
+    {
+     "word": "wonders",
+     "page": 8
+    }
+   ]
+  },
+  {
+   "bookId": "5e243995-6578-46fa-87fd-29fe51543552",
+   "title": "Helping Bird",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Helping Bird"
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "One morning Bouavanh and her dad led their buffaloes to the rice paddock."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "A man and his daughter, Bouavanh are walking their buffaloes."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Bouavanh hears a bird chirping. She sees a small bird that has fallen from its nest."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "The small bird is weak. She brings its home with her."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "She feeds the bird rice and water."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Many days go by and the bird becomes stronger."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Bouavanh returns the bird to its mom."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "One morning, Bouavanh hears a bird chirping near her window."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Later that day, Bouavanh and her dad led the buffalo home and the bird came to sit on the buffalo's back."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Bouavanh is happy to see the bird strong and able to fly around."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "able",
+    "and",
+    "are",
+    "around",
+    "back",
+    "bird",
+    "bring",
+    "by",
+    "came",
+    "dad",
+    "daughter",
+    "day",
+    "from",
+    "go",
+    "happy",
+    "has",
+    "hear",
+    "helping",
+    "hi",
+    "home",
+    "i",
+    "is",
+    "it",
+    "later",
+    "man",
+    "many",
+    "mom",
+    "morning",
+    "near",
+    "on",
+    "one",
+    "see",
+    "she",
+    "sit",
+    "small",
+    "strong",
+    "that",
+    "the",
+    "to",
+    "walking",
+    "water",
+    "window",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "able",
+    "and",
+    "around",
+    "back",
+    "becomes",
+    "bird",
+    "brings",
+    "buffalo",
+    "buffaloes",
+    "by",
+    "dad",
+    "daughter",
+    "day",
+    "days",
+    "feeds",
+    "fly",
+    "from",
+    "go",
+    "happy",
+    "hears",
+    "home",
+    "later",
+    "man",
+    "many",
+    "mom",
+    "morning",
+    "near",
+    "nest",
+    "on",
+    "one",
+    "returns",
+    "rice",
+    "see",
+    "sees",
+    "she",
+    "sit",
+    "small",
+    "strong",
+    "that",
+    "the",
+    "to",
+    "water",
+    "weak",
+    "window",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "able",
+     "page": 11
+    },
+    {
+     "word": "around",
+     "page": 11
+    },
+    {
+     "word": "back",
+     "page": 10
+    },
+    {
+     "word": "becomes",
+     "page": 7
+    },
+    {
+     "word": "brings",
+     "page": 5
+    },
+    {
+     "word": "buffalo",
+     "page": 2
+    },
+    {
+     "word": "buffaloes",
+     "page": 2
+    },
+    {
+     "word": "by",
+     "page": 7
+    },
+    {
+     "word": "dad",
+     "page": 2
+    },
+    {
+     "word": "daughter",
+     "page": 3
+    },
+    {
+     "word": "day",
+     "page": 7
+    },
+    {
+     "word": "days",
+     "page": 7
+    },
+    {
+     "word": "feeds",
+     "page": 6
+    },
+    {
+     "word": "fly",
+     "page": 11
+    },
+    {
+     "word": "from",
+     "page": 4
+    },
+    {
+     "word": "go",
+     "page": 7
+    },
+    {
+     "word": "happy",
+     "page": 11
+    },
+    {
+     "word": "hears",
+     "page": 4
+    },
+    {
+     "word": "home",
+     "page": 5
+    },
+    {
+     "word": "later",
+     "page": 10
+    },
+    {
+     "word": "man",
+     "page": 3
+    },
+    {
+     "word": "mom",
+     "page": 8
+    },
+    {
+     "word": "morning",
+     "page": 2
+    },
+    {
+     "word": "near",
+     "page": 9
+    },
+    {
+     "word": "nest",
+     "page": 4
+    },
+    {
+     "word": "on",
+     "page": 10
+    },
+    {
+     "word": "returns",
+     "page": 8
+    },
+    {
+     "word": "rice",
+     "page": 2
+    },
+    {
+     "word": "sees",
+     "page": 4
+    },
+    {
+     "word": "she",
+     "page": 4
+    },
+    {
+     "word": "sit",
+     "page": 10
+    },
+    {
+     "word": "strong",
+     "page": 11
+    },
+    {
+     "word": "that",
+     "page": 4
+    },
+    {
+     "word": "to",
+     "page": 2
+    },
+    {
+     "word": "water",
+     "page": 6
+    },
+    {
+     "word": "weak",
+     "page": 5
+    },
+    {
+     "word": "window",
+     "page": 9
+    },
+    {
+     "word": "with",
+     "page": 5
+    }
+   ]
+  },
+  {
+   "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+   "title": "Who Can Fly without Wings?",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 14,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Birds have wings. Birds fly."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Dragonflies have wings. Dragonflies fly."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Butterflies have wings. Butterflies fly."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Can anyone fly without wings?"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Of course!"
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Clouds do not have wings. Clouds fly."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Kites do not have wings. Kites fly."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Here are Tithi, Anu, and Kushum..."
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "They do not have wings. Can they fly?"
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "They are not birds, nor dragonflies, nor butterflies."
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "They are not clouds."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "They are not kites either. Can they fly?"
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Yes! With their imagination !"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": ""
+    }
+   ],
+   "playWordsInBook": [
+    "and",
+    "anyone",
+    "are",
+    "bird",
+    "can",
+    "course",
+    "do",
+    "either",
+    "have",
+    "here",
+    "not",
+    "of",
+    "they",
+    "with",
+    "without",
+    "yes"
+   ],
+   "storyWordsInBook": [
+    "and",
+    "anyone",
+    "birds",
+    "butterflies",
+    "can",
+    "clouds",
+    "course",
+    "do",
+    "either",
+    "fly",
+    "have",
+    "here",
+    "imagination",
+    "kites",
+    "not",
+    "of",
+    "they",
+    "wings",
+    "with",
+    "without",
+    "yes"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "anyone",
+     "page": 4
+    },
+    {
+     "word": "birds",
+     "page": 1
+    },
+    {
+     "word": "butterflies",
+     "page": 3
+    },
+    {
+     "word": "clouds",
+     "page": 6
+    },
+    {
+     "word": "course",
+     "page": 5
+    },
+    {
+     "word": "do",
+     "page": 6
+    },
+    {
+     "word": "either",
+     "page": 12
+    },
+    {
+     "word": "fly",
+     "page": 1
+    },
+    {
+     "word": "have",
+     "page": 1
+    },
+    {
+     "word": "imagination",
+     "page": 13
+    },
+    {
+     "word": "kites",
+     "page": 7
+    },
+    {
+     "word": "not",
+     "page": 6
+    },
+    {
+     "word": "of",
+     "page": 5
+    },
+    {
+     "word": "they",
+     "page": 9
+    },
+    {
+     "word": "wings",
+     "page": 1
+    },
+    {
+     "word": "with",
+     "page": 13
+    },
+    {
+     "word": "without",
+     "page": 4
+    }
+   ]
+  },
+  {
+   "bookId": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+   "title": "Why Don't They Sprout?",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 11,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Sone planted a bean seed many days ago, but it has not sprouted. He asks his sister, Noud, about it."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Noud answers, \"I’m not sure. Let’s go ask Grandpa.\""
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "\"Grandpa! I sowed this bean seed many days ago, but I don’t know why it is not sprouting.\""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "Grandpa answers, \"Plants need soil, water, fertilizer, and sunlight.\""
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Sone and Noud try to sow the bean seeds again."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Sone sows the bean seed under a tree where there is shade, while Noud sows the bean seed where there is sunlight."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "One week later, Noud’s bean seed sprouts very nicely and thickly."
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Sone is curious, so he asks his grandpa, \"Grandpa, why doesn't my bean seed sprout?\""
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "\"Oh! Plants need soil, water, fertilizer, and enough sunlight for them to sprout and grow,\" Grandpa replies."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "Sone shouts, \"Oh, now I understand! My bean seed didn’t sprout because it didn’t get sunlight.\""
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "The boy shows the girl his pot with a sprouting seed."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "about",
+    "again",
+    "ago",
+    "and",
+    "ask",
+    "because",
+    "boy",
+    "but",
+    "day",
+    "enough",
+    "for",
+    "get",
+    "girl",
+    "go",
+    "has",
+    "he",
+    "hi",
+    "i",
+    "is",
+    "it",
+    "know",
+    "later",
+    "let",
+    "m",
+    "many",
+    "need",
+    "not",
+    "now",
+    "oh",
+    "one",
+    "show",
+    "sister",
+    "so",
+    "sure",
+    "the",
+    "there",
+    "this",
+    "to",
+    "tree",
+    "try",
+    "under",
+    "understand",
+    "very",
+    "water",
+    "week",
+    "where",
+    "while",
+    "why",
+    "with"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "about",
+    "again",
+    "ago",
+    "and",
+    "answers",
+    "ask",
+    "asks",
+    "bean",
+    "because",
+    "boy",
+    "but",
+    "curious",
+    "days",
+    "doesn't",
+    "enough",
+    "for",
+    "get",
+    "girl",
+    "go",
+    "grandpa",
+    "grow",
+    "he",
+    "i",
+    "it",
+    "know",
+    "later",
+    "let",
+    "many",
+    "need",
+    "not",
+    "now",
+    "oh",
+    "one",
+    "plants",
+    "pot",
+    "replies",
+    "seed",
+    "seeds",
+    "shade",
+    "shouts",
+    "shows",
+    "sister",
+    "so",
+    "soil",
+    "sunlight",
+    "sure",
+    "the",
+    "them",
+    "there",
+    "this",
+    "to",
+    "tree",
+    "try",
+    "under",
+    "understand",
+    "very",
+    "water",
+    "week",
+    "where",
+    "while",
+    "why",
+    "with"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "about",
+     "page": 1
+    },
+    {
+     "word": "again",
+     "page": 5
+    },
+    {
+     "word": "ago",
+     "page": 1
+    },
+    {
+     "word": "answers",
+     "page": 2
+    },
+    {
+     "word": "ask",
+     "page": 1
+    },
+    {
+     "word": "asks",
+     "page": 1
+    },
+    {
+     "word": "bean",
+     "page": 1
+    },
+    {
+     "word": "because",
+     "page": 10
+    },
+    {
+     "word": "boy",
+     "page": 11
+    },
+    {
+     "word": "but",
+     "page": 1
+    },
+    {
+     "word": "curious",
+     "page": 8
+    },
+    {
+     "word": "days",
+     "page": 1
+    },
+    {
+     "word": "doesn't",
+     "page": 8
+    },
+    {
+     "word": "enough",
+     "page": 9
+    },
+    {
+     "word": "for",
+     "page": 9
+    },
+    {
+     "word": "get",
+     "page": 10
+    },
+    {
+     "word": "girl",
+     "page": 11
+    },
+    {
+     "word": "go",
+     "page": 2
+    },
+    {
+     "word": "grandpa",
+     "page": 2
+    },
+    {
+     "word": "grow",
+     "page": 9
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "know",
+     "page": 3
+    },
+    {
+     "word": "later",
+     "page": 7
+    },
+    {
+     "word": "let",
+     "page": 2
+    },
+    {
+     "word": "need",
+     "page": 4
+    },
+    {
+     "word": "not",
+     "page": 1
+    },
+    {
+     "word": "now",
+     "page": 10
+    },
+    {
+     "word": "oh",
+     "page": 9
+    },
+    {
+     "word": "plants",
+     "page": 4
+    },
+    {
+     "word": "pot",
+     "page": 11
+    },
+    {
+     "word": "replies",
+     "page": 9
+    },
+    {
+     "word": "seed",
+     "page": 1
+    },
+    {
+     "word": "seeds",
+     "page": 5
+    },
+    {
+     "word": "shade",
+     "page": 6
+    },
+    {
+     "word": "shouts",
+     "page": 10
+    },
+    {
+     "word": "shows",
+     "page": 11
+    },
+    {
+     "word": "sister",
+     "page": 1
+    },
+    {
+     "word": "so",
+     "page": 8
+    },
+    {
+     "word": "soil",
+     "page": 4
+    },
+    {
+     "word": "sunlight",
+     "page": 4
+    },
+    {
+     "word": "sure",
+     "page": 2
+    },
+    {
+     "word": "them",
+     "page": 9
+    },
+    {
+     "word": "there",
+     "page": 6
+    },
+    {
+     "word": "this",
+     "page": 3
+    },
+    {
+     "word": "to",
+     "page": 5
+    },
+    {
+     "word": "tree",
+     "page": 6
+    },
+    {
+     "word": "try",
+     "page": 5
+    },
+    {
+     "word": "under",
+     "page": 6
+    },
+    {
+     "word": "understand",
+     "page": 10
+    },
+    {
+     "word": "very",
+     "page": 7
+    },
+    {
+     "word": "water",
+     "page": 4
+    },
+    {
+     "word": "week",
+     "page": 7
+    },
+    {
+     "word": "while",
+     "page": 6
+    },
+    {
+     "word": "why",
+     "page": 3
+    },
+    {
+     "word": "with",
+     "page": 11
+    }
+   ]
+  },
+  {
+   "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+   "title": "The Lost Duckling",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 13,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "Tharul found a duckling. He was hurt."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "Tharul cleaned and fed him, and named him Ducky."
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": ""
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "The cat saw Ducky. Ducky ran away!"
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": ""
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "But, he was hurt again."
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": ""
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": ""
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Tharul and his friends looked after Ducky."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": ""
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "One day, the mother found her little duckling."
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "They went back home."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "Tharul and his friends said goodbye to their friend."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "after",
+    "again",
+    "and",
+    "away",
+    "back",
+    "but",
+    "cat",
+    "day",
+    "friend",
+    "goodbye",
+    "he",
+    "hi",
+    "home",
+    "little",
+    "mother",
+    "one",
+    "said",
+    "saw",
+    "the",
+    "they",
+    "to",
+    "was",
+    "went"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "after",
+    "again",
+    "and",
+    "away",
+    "back",
+    "but",
+    "cat",
+    "day",
+    "friend",
+    "friends",
+    "goodbye",
+    "he",
+    "him",
+    "home",
+    "hurt",
+    "little",
+    "mother",
+    "one",
+    "the",
+    "they",
+    "to"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "after",
+     "page": 9
+    },
+    {
+     "word": "again",
+     "page": 6
+    },
+    {
+     "word": "away",
+     "page": 4
+    },
+    {
+     "word": "back",
+     "page": 12
+    },
+    {
+     "word": "but",
+     "page": 6
+    },
+    {
+     "word": "day",
+     "page": 11
+    },
+    {
+     "word": "friend",
+     "page": 9
+    },
+    {
+     "word": "friends",
+     "page": 9
+    },
+    {
+     "word": "goodbye",
+     "page": 13
+    },
+    {
+     "word": "he",
+     "page": 1
+    },
+    {
+     "word": "him",
+     "page": 2
+    },
+    {
+     "word": "home",
+     "page": 12
+    },
+    {
+     "word": "hurt",
+     "page": 1
+    },
+    {
+     "word": "little",
+     "page": 11
+    },
+    {
+     "word": "mother",
+     "page": 11
+    },
+    {
+     "word": "they",
+     "page": 12
+    },
+    {
+     "word": "to",
+     "page": 13
+    }
+   ]
+  },
+  {
+   "bookId": "70c07231-3bde-4232-8956-5b1ce3a07f16",
+   "title": "Tractor Gets Help",
+   "slate": {
+    "stage": 1,
+    "type": "story",
+    "stem": false
+   },
+   "pageCount": 15,
+   "pages": [
+    {
+     "illustration": 0,
+     "page": 1,
+     "text": "This is Lorry ."
+    },
+    {
+     "illustration": 1,
+     "page": 2,
+     "text": "This is Scooter"
+    },
+    {
+     "illustration": 2,
+     "page": 3,
+     "text": "Lorry and Scooter are friends."
+    },
+    {
+     "illustration": 3,
+     "page": 4,
+     "text": "They are rushing to see their sick friend, Tractor."
+    },
+    {
+     "illustration": 4,
+     "page": 5,
+     "text": "Scooter is going very fast."
+    },
+    {
+     "illustration": 5,
+     "page": 6,
+     "text": "Oh no!"
+    },
+    {
+     "illustration": 6,
+     "page": 7,
+     "text": "Be careful!"
+    },
+    {
+     "illustration": 7,
+     "page": 8,
+     "text": "Hello friends. I am sick!"
+    },
+    {
+     "illustration": 8,
+     "page": 9,
+     "text": "Let’s get medicine."
+    },
+    {
+     "illustration": 9,
+     "page": 10,
+     "text": "You will be well again!"
+    },
+    {
+     "illustration": 10,
+     "page": 11,
+     "text": "Tractor is well again!"
+    },
+    {
+     "illustration": 11,
+     "page": 12,
+     "text": "All of tractor’s friends came to celebrate."
+    },
+    {
+     "illustration": 12,
+     "page": 13,
+     "text": "What a party!"
+    },
+    {
+     "illustration": 13,
+     "page": 14,
+     "text": "Thank you!"
+    },
+    {
+     "illustration": 14,
+     "page": 15,
+     "text": "Tractor is well again."
+    }
+   ],
+   "playWordsInBook": [
+    "a",
+    "again",
+    "all",
+    "am",
+    "and",
+    "are",
+    "be",
+    "came",
+    "careful",
+    "friend",
+    "get",
+    "going",
+    "hello",
+    "i",
+    "is",
+    "let",
+    "no",
+    "of",
+    "oh",
+    "see",
+    "sick",
+    "thank",
+    "they",
+    "this",
+    "to",
+    "very",
+    "well",
+    "what",
+    "will",
+    "you"
+   ],
+   "storyWordsInBook": [
+    "a",
+    "again",
+    "all",
+    "and",
+    "be",
+    "careful",
+    "celebrate",
+    "fast",
+    "friend",
+    "friends",
+    "get",
+    "going",
+    "hello",
+    "i",
+    "let",
+    "medicine",
+    "no",
+    "of",
+    "oh",
+    "party",
+    "see",
+    "sick",
+    "thank",
+    "they",
+    "this",
+    "to",
+    "tractor",
+    "very",
+    "well",
+    "what",
+    "will",
+    "you"
+   ],
+   "premeetCandidates": [
+    {
+     "word": "again",
+     "page": 10
+    },
+    {
+     "word": "all",
+     "page": 12
+    },
+    {
+     "word": "be",
+     "page": 7
+    },
+    {
+     "word": "careful",
+     "page": 7
+    },
+    {
+     "word": "celebrate",
+     "page": 12
+    },
+    {
+     "word": "fast",
+     "page": 5
+    },
+    {
+     "word": "friend",
+     "page": 3
+    },
+    {
+     "word": "friends",
+     "page": 3
+    },
+    {
+     "word": "get",
+     "page": 9
+    },
+    {
+     "word": "going",
+     "page": 5
+    },
+    {
+     "word": "hello",
+     "page": 8
+    },
+    {
+     "word": "let",
+     "page": 9
+    },
+    {
+     "word": "medicine",
+     "page": 9
+    },
+    {
+     "word": "of",
+     "page": 12
+    },
+    {
+     "word": "oh",
+     "page": 6
+    },
+    {
+     "word": "party",
+     "page": 13
+    },
+    {
+     "word": "sick",
+     "page": 4
+    },
+    {
+     "word": "thank",
+     "page": 14
+    },
+    {
+     "word": "they",
+     "page": 4
+    },
+    {
+     "word": "this",
+     "page": 1
+    },
+    {
+     "word": "to",
+     "page": 4
+    },
+    {
+     "word": "tractor",
+     "page": 4
+    },
+    {
+     "word": "very",
+     "page": 5
+    },
+    {
+     "word": "well",
+     "page": 10
+    },
+    {
+     "word": "what",
+     "page": 13
+    },
+    {
+     "word": "will",
+     "page": 10
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+  "input": "art-src/game/I3/home/_wip/home3-mid.r1.webp",
+  "input_sha256": "1e50c70ce5d6f9145103ad974895f20ed3f51daf8fa21280a2030593eaead685",
+  "source_png": "art-src/game/I3/home/_wip/home3-mid.r1.png",
+  "source_png_sha256": "84ddc5890fd42454c13a87587f225c1f39bd610c311d9938684de431fbb8ece9",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "independent_of_producer": true,
+  "scope": "섬 3 홈 배경의 독립 원화·인코딩 및 하늘 재사용 검토. 앱 연결, 쪽과 책은 검토 범위에서 제외했다.",
+  "method": "후보 PNG와 WebP를 각각 직접 열어 대조했다. 섬 3 지도, 섬 1 지형과 앞층을 비교하고 세 층을 메모리에서 합성해 살폈다. R29 화면은 배치 위험을 추정하는 데만 썼다.",
+  "checks": {
+    "terrain_and_space": {
+      "verdict": "PASS",
+      "findings": "왼쪽 아래에서 오른쪽 위까지 크림색 길의 폭·굽이·양 끝이 이어진다. 중앙 빈 땅, 왼쪽 아래 핍 자리, 앞쪽 풀과 꽃, 오른쪽 물가가 기존 지형과 맞는다."
+    },
+    "water_and_path": {
+      "verdict": "PASS",
+      "findings": "뒤편의 낮은 골판지 언덕에서 접은 청록색 종이 폭포가 흰 물거품으로 이어진다. 개울은 왼쪽 잔디 능선 뒤로 사라진다. 물길과 크림색 길이 갈라져 있고 새 다리나 길의 단절이 없다."
+    },
+    "materials_and_light": {
+      "verdict": "PASS",
+      "findings": "폭포의 밝은 종이 띠와 물거품, 골판지 단면, 무광 풀밭과 꽃잎의 그림자가 섬 3 지도와 기존 앞층의 재료·왼쪽 위 조명에 맞는다."
+    },
+    "transparency_and_edges": {
+      "verdict": "PASS",
+      "findings": "두 파일의 알파는 0~254이고 알파 채널 해시가 일치한다. 완전 투명 픽셀은 각각 647,958개다. 기존 하늘 위에 합성하면 폭포 위와 잔디 외곽에 색 띠나 계단형 잔상이 보이지 않는다."
+    },
+    "excluded_content": {
+      "verdict": "PASS",
+      "findings": "하늘이나 별도 원경, 건물, 색연필, 인물·얼굴·동물·유사 캐릭터, 문자·숫자·서명·로고·워터마크·진행 표식이 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "원본과 WebP 모두 1536×1024이고 종이 물결의 층과 폭포의 흰 거품, 굽은 길 경계가 구별된다."
+    }
+  },
+  "app_visibility_risk": "기존 1180×820 배치로 환산하면 폭포가 대략 x648~744, y336~421에 놓인다. Play 놀이터와 표지가 폭포 하단과 흰 물거품 대부분을 가릴 수 있고, Books가 개울 일부를 가릴 수 있다. 앱 연결 후 폭포 노출은 미확인이다.",
+  "verdict": "PASS"
+}

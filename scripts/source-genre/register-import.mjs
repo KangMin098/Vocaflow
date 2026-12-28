@@ -4,8 +4,8 @@
 // 넣는 줄: 청크에 낸 구간 · 닫힌 값 · 한글 근거 · **지금 구간 해시가 청크의 해시와 같은 것만**. 건너뛴 수를 사유별로 찍는다.
 // 재실행 안전: span_id 가 이미 있으면 넣지 않는다(덮지 않음 · already_loaded 로 셈). --commit 이 없으면 dry-run.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/register-import.mjs --run register-01 [--commit]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/register-import.mjs --run register-01 [--commit]
 
 import fs from 'node:fs'
 import path from 'node:path'

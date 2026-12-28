@@ -1,0 +1,633 @@
+{
+  "input_sha256": "db0710057428b0d43cc4bf24d8f317befa5534ed146371083beeca88f3404fc5",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "material_verdict": "HOLD",
+  "material_findings": [
+    "1024와 1180에서 액자·띠·발바닥 단추의 종이 질감과 빛, 그림 및 문장은 읽힌다.",
+    "중간 쪽에서 이전과 다음 단추가 서로 동일한 분홍 발바닥으로 표시되어 방향을 구별하는 시각 단서가 없다. 예: 1180-unit-fit-sky-things-4.jpg. 학습 화면 통합 축을 HOLD로 둔다."
+  ],
+  "quality_axes": {
+    "learning_accuracy": "PASS",
+    "material": "PASS",
+    "light_depth": "PASS",
+    "color_composition": "PASS",
+    "craftsmanship": "PASS",
+    "screen_integration": "HOLD",
+    "delivery_originality": "PASS"
+  },
+  "books": [
+    {
+      "id": "unit-fit-sky-things",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-colors",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-numbers",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-animals",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-my-room",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-body-friends",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-my-family",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-breakfast",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-move-together",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-big-small",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-dress-up",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-warm-cold",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-feelings",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-hands-help",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-feet-go",
+      "source": "stock",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-first-picnic",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-night-day",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-together-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "HOLD"
+      ],
+      "whole_visual": "HOLD",
+      "reason": "3쪽에 등장한 아기가 마지막 가족 그림에서 빠져 7쪽의 전체 가족 표현과 시각적 연속성이 맞지 않는다."
+    },
+    {
+      "id": "unit-fit-color-room",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "HOLD"
+      ],
+      "whole_visual": "HOLD",
+      "reason": "4쪽에 등장한 아기가 마지막 가족과 차 그림에서 빠져 가족 구성의 시각적 연속성이 끊긴다."
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-island-review",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "source": "runtime",
+      "pages": [
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS",
+        "PASS"
+      ],
+      "whole_visual": "PASS",
+      "reason": "쪽별 그림과 문장 및 앞뒤 시각 대조를 확인했다."
+    }
+  ],
+  "captures": [
+    {
+      "path": "output/course-material/stories/1024-unit-fit-sky-things.jpg",
+      "sha256": "1b8e52f6fc8df09ad285964ee292b510e221e6ee1826c8bdd7cb408eba9fe83d"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-colors.jpg",
+      "sha256": "8dba8b2c3b0db621eb41b58e1b8f81a039d9154304253e06330318a6a1cdea30"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-numbers.jpg",
+      "sha256": "d627dac8b27c5cb34d6aea453931c9ca51d8d7de3a23032c8b91c9a99881f110"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-animals.jpg",
+      "sha256": "48bfc542d11a9891c11023c2083aee559a83e306b1f7bbcdf78f790189050d10"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-my-room.jpg",
+      "sha256": "f3612be94efb4565c98a10a5b2039ab33b723b27026f6577436e47c9ccc5fdd8"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-body-friends.jpg",
+      "sha256": "313b3e4e8beefb66522cf0583f973b683f7d5b67659147f1add3340cbd852467"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-my-family.jpg",
+      "sha256": "bfa0dd869042d45ae9255e2050615ab333dd17bc3c8a779ddb4e58e8b55a89ac"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-breakfast.jpg",
+      "sha256": "d3920a640b7ce3744205204c5f30e7ceb09d212a6a0ce84033475f6aabe4604b"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-move-together.jpg",
+      "sha256": "5ce3f83c6c9932cb5bbf30185c5448d6062f54bd9fa2042898393936af311ddf"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-big-small.jpg",
+      "sha256": "a56e8adef6f1a1fcf93ee400bce349b14f61a004234018db0f361411754dba87"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-dress-up.jpg",
+      "sha256": "55226795839ca8997626d1d3f597db613fb5d5bbca7ca700d919341c113227ff"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-warm-cold.jpg",
+      "sha256": "c824d8d682ed51a52926f99a3c5f7f803b158b2f63eebcc50b53ca5f4288c4c4"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-feelings.jpg",
+      "sha256": "58ab1f8e5b9032387eb443482b21e73649bc414ca2d0e4c54d3dd45b2dedb3dc"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-hands-help.jpg",
+      "sha256": "d5f40d8832e6a9125e3f6a1b0cf32f783690f90a35258c2cce8004dfc7fdb34c"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-feet-go.jpg",
+      "sha256": "0a62ee51ea7b28da8a2a8b6f386b2052cacfa40424f50a4a31572ad2dfb96d55"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-first-picnic.jpg",
+      "sha256": "fac38c8dcf9036f10da6def16895a0574c8bde7008f3631e7560d47992dc2d4e"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-everyday-review.jpg",
+      "sha256": "e86b298b578a9a6219494ef678342697115a6c2a6f54e2f45b91b559d80041e3"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-animal-homes.jpg",
+      "sha256": "6f27dcd8b0df294fe9a24ea111d95fd9b689d8b9e945f1b09feb0e3fbce2d5e0"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-garden-trip.jpg",
+      "sha256": "e866274c475ac38cf93709940074fd918dfb96d634d2746b0faf17cb006cb472"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-outside-review.jpg",
+      "sha256": "82d615a844a691227543a63f6aaef03d9d3fb4dc677021888974116f24dddadd"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-look-listen.jpg",
+      "sha256": "2a96a806118c7497becdb3691ad52a584e16f27413040d0889e780412e1cc81e"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-night-day.jpg",
+      "sha256": "d786f33a7f47e164885a22a8f96ea8c9075d984fb0010bd619b94de5b6f78a16"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-snack-party.jpg",
+      "sha256": "fe5164756906f93fa8472b9f688c01fc8893e7d394aad338cf3357586cd2de84"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-together-review.jpg",
+      "sha256": "d1283ca35315d8ebd77be450b9ce76f3e4738c01c5630e1e948d8c9ecc36eca1"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-color-room.jpg",
+      "sha256": "ea0f586264cd139f40b47150d131dda66709cd5d98e0cf7a97bf99f7207655b1"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-count-picnic.jpg",
+      "sha256": "b1e310dc4dce0f280b74c726252bba9ac2dc12a71257dc7dc258d16054dbfb03"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-family-trip.jpg",
+      "sha256": "bf9adb85e75329ba6f81e7aeef6713e3a66915990c4a96811c91696867d46bca"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-animal-sounds.jpg",
+      "sha256": "fbb7e28a7083d2068af20ae9435770798b241165ffc9f59f91a2ab927efd170f"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-opposite-play.jpg",
+      "sha256": "267fd0ecbb2e97b86702f179fe76d3d196886ea356a730fb06c7cb4e07ec8cb3"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-island-review.jpg",
+      "sha256": "a225d96d7bed1e1957f7061eef58ee852e2c4082b68ab3a67558d83897ea255c"
+    },
+    {
+      "path": "output/course-material/stories/1024-unit-fit-colors-race-01.jpg",
+      "sha256": "ee7f62d798b13c266bd3247275004eeeb53fe47891d2ba774180ac5ed35b585a"
+    },
+    {
+      "path": "output/course-material/stories/1180-unit-fit-sky-things-4.jpg",
+      "sha256": "4a5a4aa79b1c917de9d145828c4035cf280da5f5ac6942226b17c7da6c315e0b"
+    },
+    {
+      "path": "output/course-material/stories/1180-unit-fit-colors-3.jpg",
+      "sha256": "67fe6df5ab84077522e0c4babf9cf5d214bc4ae109b6b2d1f1491eb4f1d9a01e"
+    },
+    {
+      "path": "output/course-material/stories/1180-unit-fit-my-room-5.jpg",
+      "sha256": "bd6c6a210de7c3da6267f0f9d339e27c09c175ce28debad2996b48e5ffcd7145"
+    },
+    {
+      "path": "output/course-material/stories/1180-unit-fit-animals-5.jpg",
+      "sha256": "b49ae2505311acc4a3c05ff851930878fe737239cd8a7810412f14ae7fecf3ad"
+    }
+  ],
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "limitations": [
+    "1024 책별 전체 모아보기 31장과 1180 대표 쪽 4장을 직접 확인했다.",
+    "재고 15권은 재고 화면, 앱 16권은 제공 화면 범위로 구분한다.",
+    "음성, 실제 터치 및 실계정은 검증하지 않았다.",
+    "책별 원화의 시각 판정과 공통 조작부의 화면 판정은 별개다."
+  ]
+}

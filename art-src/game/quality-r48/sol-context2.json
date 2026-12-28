@@ -1,0 +1,233 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "77fdd66898b539f55523303b817db2d8f9c34e1dce3b5069c4ddb5e68ff4bb20",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "honest",
+      "png_sha256": "2ffe0b4f9e7324bf5fe8e5700d01a04811374a79d324e6ea5d0c1508908e1231",
+      "webp_sha256": "4fd0af5b132f07e9e44eda2ec845abb533483cde3c03f80b4ef8ebafe209a5bd",
+      "verdict": "PASS",
+      "reason": "등을 돌린 여우 앞에서 화분을 건드린 수달이 같은 깨진 조각 옆에서 자기 가슴을 짚고 직접 말한다. 110px에서도 여우가 돌아본 뒤의 몸짓과 도자기 파편이 분리된다.",
+      "art_only": true
+    },
+    {
+      "word": "mathematics",
+      "png_sha256": "202009ee7e1ea51b92ff5f50068f57e4ae324ac8c0594081fcee52a994ea282f",
+      "webp_sha256": "6989238e156e1d4d37ada608165bf583942e7e1578987d05815de1fcc590b2b0",
+      "verdict": "PASS",
+      "reason": "색으로 묶은 다섯 줄의 주판알에 삼각형·구·정육면체가 함께 보인다. 수량과 모양 학습을 같이 나타내며 목재 틀과 구슬의 음영이 선명하다.",
+      "art_only": true
+    },
+    {
+      "word": "remember",
+      "png_sha256": "5e1aacee39a0f6ac3d1c9f7915d52e91eb975b7887d001f50f85183758381d09",
+      "webp_sha256": "c903f05887165c0f83ff0b6de71e6813d6003d3d821781bb66d9dd0a0fa31806",
+      "verdict": "PASS",
+      "reason": "생각 구름 안에서 버섯 옆에 묻은 도토리를 떠올린다. 아래의 동일한 버섯과 파낸 구멍이 기억한 위치를 확인해 줘 우연한 발견과 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "save",
+      "png_sha256": "4e3c3da1fc275d9008aae030ce37a8c432888f8cdcd85dadacfe7f5000056f25",
+      "webp_sha256": "dc6d220a79830cddd6ebcb5a4c2eead6be08803914c10cb892e6c3cd63531ca0",
+      "verdict": "PASS",
+      "reason": "물속 곰을 감싼 주황색 구명환과 강둑에서 몸을 뒤로 젖힌 수달 사이에 굵은 밧줄이 팽팽하다. 한 장면 안에서 구조하는 쪽과 물에서 끌어 올릴 쪽이 드러난다.",
+      "art_only": true
+    },
+    {
+      "word": "staff",
+      "png_sha256": "322372c0f3595cb413c6b9fa35249e969f3340458afa7db926d5657c780c194b",
+      "webp_sha256": "a9b65edae871abb6d133fb8109437ac7750f09bc87e51c58c239f2c3365562e3",
+      "verdict": "PASS",
+      "reason": "모자와 앞치마를 맞춰 입은 동물이 빵 진열대 안쪽에서 집게로 빵을 내민다. 바깥의 가방 든 토끼와 가게 직원의 역할이 읽힌다.",
+      "art_only": true
+    },
+    {
+      "word": "wedding",
+      "png_sha256": "fa0113069e5e61bb0e9a25db6291791a778aa2b1b268726b6d64160ba9475a02",
+      "webp_sha256": "101aa22984ad1cf44f141f1d67c691a404b739b809609709c28b15328e8dace9",
+      "verdict": "PASS",
+      "reason": "꽃 아치와 예복을 갖춘 두 동물이 마주 들고 있는 금반지 두 개가 작게도 분리된다. 꽃잎·베일의 겹침과 고리의 빛이 의식의 중심을 강조한다.",
+      "art_only": true
+    },
+    {
+      "word": "feel",
+      "png_sha256": "aa065f27e4b4c56766d2c5656a78114b3fbd5abeb1d96f660f67ab947d4a0baa",
+      "webp_sha256": "ea448898bf3abdd3f5227f7a43e1faac752abfc3c22ebe0abf8c7218cf7034d2",
+      "verdict": "PASS",
+      "reason": "김 나는 컵에 가까워진 앞발이 아래에서 컵 옆면에 닿고 빨간 열감 표시가 생긴다. 두 장면에서 모두 입은 컵에서 멀다. 마시기와 달리 손의 감각이 중심이다.",
+      "art_only": true
+    },
+    {
+      "word": "find",
+      "png_sha256": "b182b980829719aff5da7a3763e35ffa21b05f316a4c8733a9ea8a1b91033144",
+      "webp_sha256": "f27e01e690ea24e9ccb4d1055615c211c93a733cfe3c2ec64502683fcab1a9ac",
+      "verdict": "PASS",
+      "reason": "잎 밑에 일부 드러난 금색 열쇠를 살피고 이어서 잎을 젖힌 자리에서 열쇠를 들어 보인다. 생각 구름이 있는 기억 장면과 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "good",
+      "png_sha256": "4411b1f02de4718afe279141617fec8117218e604ca6e2a62389430f262df4ea",
+      "webp_sha256": "3c58f58f7b0312f9865bff9164d0124d923d6a36a3cbcc982000954d7ae0d976",
+      "verdict": "PASS",
+      "reason": "주둥이에서 물이 나와 잎이 선 경우에만 물뿌리개와 결과에 별이 붙는다. 아래의 갈라진 통에서 물이 새고 식물이 처지는 대비가 작은 보기에서도 읽힌다.",
+      "art_only": true
+    },
+    {
+      "word": "hate",
+      "png_sha256": "9594d04c2a404f1f614435c17f86584425108ebb4ce8b929c1898e105461dd6a",
+      "webp_sha256": "570d9b17665b8618b1549aadf99aab4d6b68c34ed3405f994de6c2523a822af3",
+      "verdict": "PASS",
+      "reason": "동일한 브로콜리 접시 앞에서 두 손으로 밀어내고 다음에도 팔을 교차하고 얼굴을 돌린다. 두 장면에 걸친 적극적인 거부가 선명하다.",
+      "art_only": true
+    },
+    {
+      "word": "need",
+      "png_sha256": "9430d95bdfc2573b23a642b199a71dff7e4f9b74633bb131f55eea1bd14ec34f",
+      "webp_sha256": "d1b91699fc7c6bb6ccadc0bf57d682bec79a8589f64f3f40544c91e24bc8f982",
+      "verdict": "PASS",
+      "reason": "갈라진 땅과 시든 잎 위로 떠오른 물방울이 부족한 것을 지목한다. 그쪽으로 달려오는 수달의 물병에 물이 담겨 있다. 잎과 투명 용기가 밝고 어두운 바탕 모두에서 구별된다.",
+      "art_only": true
+    },
+    {
+      "word": "send",
+      "png_sha256": "54b642311fe0f944ba9cfd744ef18630423b70c0cdb8c2d22e6315468abc271e",
+      "webp_sha256": "4d4888e4d6c9335ec0b43efbe63ac835e62e4f5ade8ab8fd485b5b95368877af",
+      "verdict": "PASS",
+      "reason": "봉투가 빨간 우체통의 투입구에 걸쳐 있고 우체통에서 멀리 있는 집을 향해 화살표가 이어진다. 110px에서도 도착점과 봉인이 보인다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r48/source2.png",
+      "sha256": "96f397a2de97e904464a919b4dc570a90912c6503f4543f8e8aa4d879576cdbf"
+    },
+    {
+      "path": "art-src/game/quality-r48/source3.png",
+      "sha256": "2fd0d38a1bad4d3e836a598167485de05d2ff7553890c81c1b04dd0b2c1dfd00"
+    },
+    {
+      "path": "art-src/game/quality-r48/source4.png",
+      "sha256": "b99fadb116eef6a177462629ea746031336485ed96781747fb48ed351ba225b7"
+    },
+    {
+      "path": "art-src/game/quality-r48/honest.png",
+      "sha256": "2ffe0b4f9e7324bf5fe8e5700d01a04811374a79d324e6ea5d0c1508908e1231"
+    },
+    {
+      "path": "art-src/game/quality-r48/honest.webp",
+      "sha256": "4fd0af5b132f07e9e44eda2ec845abb533483cde3c03f80b4ef8ebafe209a5bd"
+    },
+    {
+      "path": "art-src/game/quality-r48/mathematics.png",
+      "sha256": "202009ee7e1ea51b92ff5f50068f57e4ae324ac8c0594081fcee52a994ea282f"
+    },
+    {
+      "path": "art-src/game/quality-r48/mathematics.webp",
+      "sha256": "6989238e156e1d4d37ada608165bf583942e7e1578987d05815de1fcc590b2b0"
+    },
+    {
+      "path": "art-src/game/quality-r48/remember.png",
+      "sha256": "5e1aacee39a0f6ac3d1c9f7915d52e91eb975b7887d001f50f85183758381d09"
+    },
+    {
+      "path": "art-src/game/quality-r48/remember.webp",
+      "sha256": "c903f05887165c0f83ff0b6de71e6813d6003d3d821781bb66d9dd0a0fa31806"
+    },
+    {
+      "path": "art-src/game/quality-r48/save.png",
+      "sha256": "4e3c3da1fc275d9008aae030ce37a8c432888f8cdcd85dadacfe7f5000056f25"
+    },
+    {
+      "path": "art-src/game/quality-r48/save.webp",
+      "sha256": "dc6d220a79830cddd6ebcb5a4c2eead6be08803914c10cb892e6c3cd63531ca0"
+    },
+    {
+      "path": "art-src/game/quality-r48/staff.png",
+      "sha256": "322372c0f3595cb413c6b9fa35249e969f3340458afa7db926d5657c780c194b"
+    },
+    {
+      "path": "art-src/game/quality-r48/staff.webp",
+      "sha256": "a9b65edae871abb6d133fb8109437ac7750f09bc87e51c58c239f2c3365562e3"
+    },
+    {
+      "path": "art-src/game/quality-r48/wedding.png",
+      "sha256": "fa0113069e5e61bb0e9a25db6291791a778aa2b1b268726b6d64160ba9475a02"
+    },
+    {
+      "path": "art-src/game/quality-r48/wedding.webp",
+      "sha256": "101aa22984ad1cf44f141f1d67c691a404b739b809609709c28b15328e8dace9"
+    },
+    {
+      "path": "art-src/game/quality-r48/feel.png",
+      "sha256": "aa065f27e4b4c56766d2c5656a78114b3fbd5abeb1d96f660f67ab947d4a0baa"
+    },
+    {
+      "path": "art-src/game/quality-r48/feel.webp",
+      "sha256": "ea448898bf3abdd3f5227f7a43e1faac752abfc3c22ebe0abf8c7218cf7034d2"
+    },
+    {
+      "path": "art-src/game/quality-r48/find.png",
+      "sha256": "b182b980829719aff5da7a3763e35ffa21b05f316a4c8733a9ea8a1b91033144"
+    },
+    {
+      "path": "art-src/game/quality-r48/find.webp",
+      "sha256": "f27e01e690ea24e9ccb4d1055615c211c93a733cfe3c2ec64502683fcab1a9ac"
+    },
+    {
+      "path": "art-src/game/quality-r48/good.png",
+      "sha256": "4411b1f02de4718afe279141617fec8117218e604ca6e2a62389430f262df4ea"
+    },
+    {
+      "path": "art-src/game/quality-r48/good.webp",
+      "sha256": "3c58f58f7b0312f9865bff9164d0124d923d6a36a3cbcc982000954d7ae0d976"
+    },
+    {
+      "path": "art-src/game/quality-r48/hate.png",
+      "sha256": "9594d04c2a404f1f614435c17f86584425108ebb4ce8b929c1898e105461dd6a"
+    },
+    {
+      "path": "art-src/game/quality-r48/hate.webp",
+      "sha256": "570d9b17665b8618b1549aadf99aab4d6b68c34ed3405f994de6c2523a822af3"
+    },
+    {
+      "path": "art-src/game/quality-r48/need.png",
+      "sha256": "9430d95bdfc2573b23a642b199a71dff7e4f9b74633bb131f55eea1bd14ec34f"
+    },
+    {
+      "path": "art-src/game/quality-r48/need.webp",
+      "sha256": "d1b91699fc7c6bb6ccadc0bf57d682bec79a8589f64f3f40544c91e24bc8f982"
+    },
+    {
+      "path": "art-src/game/quality-r48/send.png",
+      "sha256": "54b642311fe0f944ba9cfd744ef18630423b70c0cdb8c2d22e6315468abc271e"
+    },
+    {
+      "path": "art-src/game/quality-r48/send.webp",
+      "sha256": "4d4888e4d6c9335ec0b43efbe63ac835e62e4f5ade8ab8fd485b5b95368877af"
+    }
+  ],
+  "scope": "R48 context2 단어 12개의 뜻·사건·대조와 R41 단품 품질을 독립 판정했다.",
+  "visual_checks": "R41 참조 및 세 원본 시트, PNG·WebP 낱개 24파일을 직접 확인했다. 110px와 145px에서 두 형식을 밝고 어두운 바탕에 각각 표시했다. 종이 단면과 접촉 그림자, 천의 결, 색상 대비가 유지된다. 금지 문자·숫자·사람 얼굴·상표, 주변 칸의 조각이나 사용 크기에서 눈에 띄는 알파 잔여가 보이지 않았다. 512px WebP에서 알파 128 이상 영역의 네 면 여백은 최소 16px였다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

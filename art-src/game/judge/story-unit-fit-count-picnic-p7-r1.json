@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-count-picnic-p7.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": false,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": "Pip's feet must be smooth rounded bean-shaped feet with NO toes, like the reference Pip (no split toe lobes on the soles).",
+    "note": "핍이 원화와 같은 식빵을 두 손으로 들고 베어 무는 모습은 문장에 맞다. 그러나 앉은 핍의 두 발바닥에 갈라진 발가락 세 개가 그려져 있어 기준 핍의 둥근 발과 다르다. 나침반은 빵에 가려 보이지 않음.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "toes",
+    "hand": "stubby",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

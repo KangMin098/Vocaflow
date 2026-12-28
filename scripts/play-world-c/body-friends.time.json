@@ -1,0 +1,92 @@
+{
+  "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+  "bundle_id": "41a90264-4611-4687-9355-d65511dbab5d",
+  "revision": 2,
+  "elements_sha256": "55f2a6d62948c3685d35d216246daab7ee9108c2b27ddc93472d7963bd615068",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "This is my head.",
+      "sceneStart": 0,
+      "start": 1,
+      "end": 2.930041666666667,
+      "sceneEnd": 3.8,
+      "sha256": "eba554646764e5d83c381e57362610757f384e84c1a9790cf7dffde03ca47d90",
+      "art": "a9f5bd2d57df431b0335092c3cc7707e9631d36e19fa7ec48a7f6c692c1509a7",
+      "accent": 2.26
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "Here are my two eyes.",
+      "sceneStart": 3.8,
+      "start": 4.8,
+      "end": 7.663625,
+      "sceneEnd": 8.533333333333333,
+      "sha256": "67f54e242311a79f7fa0649d4741f079cbfe3672669adad5d96a1151839debea",
+      "art": "70c5a8070b610b68dd5f3a8dabcac1a8861b1d9843c61e1cf8192575c9b5133e",
+      "accent": 6.9
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "This is my ear.",
+      "sceneStart": 8.533333333333333,
+      "start": 9.533333333333333,
+      "end": 11.51275,
+      "sceneEnd": 12.366666666666667,
+      "sha256": "c9cfc9a0f44f3cee1bd2677030b345b10183cec9cda411e94c23ab91ca4be435",
+      "art": "491412b01d865803b25b2e3c793d2786a6091a0dcc8948cb3eecb682f838783f",
+      "accent": 10.823333333333334
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "This is my mouth.",
+      "sceneStart": 12.366666666666667,
+      "start": 13.366666666666667,
+      "end": 16.0625,
+      "sceneEnd": 16.933333333333334,
+      "sha256": "712b9bed0ca7ce9fe9fa90d7dca36787fd3cfb59dbd9b6ccef3b33e48947f1ee",
+      "art": "673beb232d4ebb01673c6b66faddafb49ac33483ca8a2d7ef071296307a2ef40",
+      "accent": 15.236666666666668
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "This is my hand.",
+      "sceneStart": 16.933333333333334,
+      "start": 17.933333333333334,
+      "end": 19.943416666666668,
+      "sceneEnd": 20.8,
+      "sha256": "48e927e7cc4be0bbe1a024087b40688c7cdfa27137e4e3a9da12740609623a38",
+      "art": "25d28d141445dec759e3716d89dda8e0bc9a8dfe251db7a50c8b41d13647e72d",
+      "accent": 19.283333333333335
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "This is my foot.",
+      "sceneStart": 20.8,
+      "start": 21.8,
+      "end": 23.728833333333334,
+      "sceneEnd": 24.6,
+      "sha256": "af9e62e09089024bd8bfb1d5e15bbf603f092e1fd0139ebe603aa42a2b4a6bd8",
+      "art": "7ca79d3fc9ccfd0e8da872223109789e00c665fbaa89b69f728ee3c7eaf170b0",
+      "accent": 23.11
+    },
+    {
+      "page": 7,
+      "id": "p07s1",
+      "text": "I see my hand and my foot!",
+      "sceneStart": 24.6,
+      "start": 25.6,
+      "end": 29.203666666666667,
+      "sceneEnd": 30,
+      "sha256": "2130177854954aabf4117be8984abedcd64bf049a11b5e3e91184ac474af008c",
+      "art": "be84cece7d8e696fc3b0afb594486ec2d6b3976558df698cd2afb2e3974b9fe7",
+      "accent": 28.580000000000002
+    }
+  ]
+}
