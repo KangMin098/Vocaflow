@@ -165,9 +165,11 @@
   "topdiff": 30
  },
  "unit-fit3-i3-l15-u1/p5": {
-  "ok": true,
-  "problems": [],
-  "topdiff": 16
+  "ok": false,
+  "problems": [
+   "위쪽 색이 첫 쪽과 다름(179)"
+  ],
+  "topdiff": 179
  },
  "unit-fit3-i3-l15-u1/p6": {
   "ok": true,
@@ -297,7 +299,7 @@
  "unit-fit3-i3-l15-u4/p7": {
   "ok": true,
   "problems": [],
-  "topdiff": 18
+  "topdiff": 26
  },
  "unit-fit3-i3-l15-u4/p8": {
   "ok": true,
@@ -312,7 +314,7 @@
  "unit-fit3-i3-l15-u5/p3": {
   "ok": true,
   "problems": [],
-  "topdiff": 7
+  "topdiff": 17
  },
  "unit-fit3-i3-l15-u5/p4": {
   "ok": true,
@@ -373,5 +375,45 @@
   "ok": true,
   "problems": [],
   "topdiff": 21
+ },
+ "unit-fit3-i3-l14-u1/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 16
+ },
+ "unit-fit3-i3-l14-u2/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 3
+ },
+ "unit-fit3-i3-l14-u4/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 7
+ },
+ "unit-fit3-i3-l14-u6/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 2
+ },
+ "unit-fit3-i3-l15-u2/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 2
+ },
+ "unit-fit3-i3-l15-u3/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 8
+ },
+ "unit-fit3-i3-l15-u4/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 26
+ },
+ "unit-fit3-i3-l15-u5/p1": {
+  "ok": true,
+  "problems": [],
+  "topdiff": 2
  }
 }
