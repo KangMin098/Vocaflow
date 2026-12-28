@@ -17,7 +17,8 @@ import type { TodayBookPick } from '@/lib/play-content/book-reads'
 /** 바다 위에 얹는 단추 — 항구의 돌아가기 단추와 같은 노란 동그라미 */
 const SEA_BUTTON = { display: 'grid', placeItems: 'center', width: 76, height: 76, padding: 0, border: 0, borderRadius: '50%', background: '#ffcf47', color: '#fff', boxShadow: 'inset 0 0 0 6px #fff1c2, 0 5px 0 #d99b2b, 0 10px 12px rgb(40 70 90 / .3)' } as const
 
-export function PlayOpenSea({ childId, onClose }: { childId: string; onClose: () => void }) {
+/** initialBook: 만남 뒤 「새 친구의 책」(D2 §95) — 열 때 그 책을 바로 연다. 못 열면 항구 그대로. */
+export function PlayOpenSea({ childId, onClose, initialBook = null }: { childId: string; onClose: () => void; initialBook?: string | null }) {
   const [harbor, setHarbor] = useState<OpenSeaHarborTheme[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [tries, setTries] = useState(0)
@@ -45,6 +46,8 @@ export function PlayOpenSea({ childId, onClose }: { childId: string; onClose: ()
       if (next) { setPick(next); setAfter(item); setAfterOpen(false) }
     }, () => setOpening(null))
   }
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- 열 때 한 번
+  useEffect(() => { if (initialBook) open(initialBook) }, [])
   function backToHarbor() { setPick(null); setAfter(null); setAfterOpen(false) }
   function bookDone(bookId: string) {
     if (after && pick?.book.id === bookId) setAfterOpen(true)

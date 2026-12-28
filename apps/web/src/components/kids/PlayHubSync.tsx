@@ -103,9 +103,12 @@ const NOTE_STYLE: CSSProperties = {
   boxShadow: '0 2px 8px rgba(0, 0, 0, 0.12)', pointerEvents: 'none',
 }
 
-export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_IDLE_BEFORE_APPLY_MS, token = syncToken }: {
+export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_IDLE_BEFORE_APPLY_MS, token = syncToken, silent = false, onStatus }: {
   childId?: string
   onApplied: () => void
+  /** 아이 화면(D2 §95 라): 맞추기만 하고 한국어 안내는 그리지 않는다 — 안내는 onStatus 로 받아 보호자 화면(PlayHubSyncNote)에 둔다. */
+  silent?: boolean
+  onStatus?: (status: HubSyncStatus, largest: string) => void
   /** 단조 시계(ms). 테스트는 고정 시계를 넘긴다. */
   now?: () => number
   idleMs?: number
@@ -315,7 +318,17 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
     }
   }, [childId])
 
+  const statusCb = useRef(onStatus)
+  statusCb.current = onStatus
+  useEffect(() => { statusCb.current?.(status, largest) }, [status, largest])
+  if (silent) return <span hidden data-sync-status={status} />
+  return <PlayHubSyncNote status={status} largest={largest} />
+}
+
+/** 맞추기 안내(한국어 · 보호자용). 문제가 있을 때만 작은 구름 그림과 글. */
+export function PlayHubSyncNote({ status, largest = '', guardian = false }: { status: HubSyncStatus; largest?: string; guardian?: boolean }) {
   const note = NOTE[status]
+  if (guardian) return note ? <p role="status" className="kids-guardian-sync break-keep" data-sync-status={status}>{status === 'offline' ? <CloudOff aria-hidden size={18} /> : <CloudAlert aria-hidden size={18} />} {note}</p> : null
   // 보호자 안내: 문제가 있을 때만 섬 아래 모서리에 작은 구름 그림이 보인다. 아이 화면에 한국어를 보이지 않게(57차) 글은 읽어 주기에만 둔다.
   // 알림 영역은 늘 두어 바뀔 때 읽히게 한다.
   return <p role="status" className={note ? 'play-hub-sync-note' : 'kids-sr'} style={note ? NOTE_STYLE : undefined} data-sync-status={status} data-largest-keys={status === 'too-large' ? largest : undefined}>
