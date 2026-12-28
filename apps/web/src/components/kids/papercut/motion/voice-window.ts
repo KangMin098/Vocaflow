@@ -25,8 +25,8 @@ export function measureVoice(src: string): Promise<VoiceWindow | null> {
   const old = seen.get(src); if (old) return old
   const job = (async (): Promise<VoiceWindow | null> => {
     try {
-      const r = await fetch(voiceSrc(src))
-      if (r.status === 404 || r.status === 410) { const w = { start: 0, end: 0, missing: true } as const; known.set(src, w); return w }
+      const url = voiceSrc(src), r = url ? await fetch(url) : null // '' = 일부러 비워 둔 자리(받아 적기에서 떨어진 낱말)
+      if (!r || r.status === 404 || r.status === 410) { const w = { start: 0, end: 0, missing: true } as const; known.set(src, w); return w }
       const C = (globalThis as { OfflineAudioContext?: Ctor; webkitOfflineAudioContext?: Ctor }).OfflineAudioContext ?? (globalThis as { webkitOfflineAudioContext?: Ctor }).webkitOfflineAudioContext
       if (!r.ok || !C) return null
       const b = await new C(1, 1, 44_100).decodeAudioData(await r.arrayBuffer()), w = windowOf(b.getChannelData(0), b.sampleRate)
