@@ -79,3 +79,9 @@
 - look-listen: 이미 1쪽부터 핍(0702cb294a, Opus 7/7). 섬 3 p1 없는 편은 앞 절반(11~13)에 없음 — 8편 모두 뒤 절반(l14 l15)이라 그릴 것 없음.
 - believe(두 수달이 손 잡고 다리 건너기) · money(동전 더미 + 지갑) 한 번씩 다시 그려 앱(papercut/phonics-island · reviewed-r34/money) 교체, Opus 통과. thunder 통과 · beam 탈락(통나무처럼 보임 → PLAY_LATER).
 - 자리: 커밋은 webp 만. 이쪽 untracked raw png 2,917장 ≈5.26GB — story/_wip 840장 2,097MB · cutout/_wip 738장 351MB · story-own/own-cast-* 합 ≈520MB · phonics-finish-r36/_wip 76MB · W2/_wip 45MB. 지우지 않음(⓪ 묶음 승인 몫).
+
+## 2026-12-29 (조율 21:20 묶음 5 — 01:15 방향 바뀜으로 여기서 멈춤)
+- 방향: 일본 애니풍으로 바뀌어(사용자 결정) 종이 오림 결의 Pip · Bix · Ren 그림은 더 그리지 않는다. 열두 캐릭터 「새 친구의 책」 표지 · ren 13 · 섬 3 빈 유닛은 종이 결로 그리다 멈췄다(전달 안 함 · 원본은 `C:/vf-raw/cover-friend/` 에 둠).
+- beam: 「긴 들보가 두 기둥 위에 놓인 집의 뼈대」로 다시(`words-isl5c` F07) → `media/sentence-island/pics/beam.webp`, 눈으로 확인(다른 모델 판정은 안 함).
+- Bix 옷 훑기: 섬 4·5 60편의 첫 쪽·끝 쪽을 나란히(Opus 5명) — 옷 · 고글 · 조끼 색이 달라진 편 없음(l24-u2 끝 쪽 파란 외투는 글 「coat」 대로). Bix 가 한쪽에 없어 비교 못 한 편: l21-u4 p1 · l22-u3 · l22-u5 · l22-u6 p1 · l23-u5(두 쪽 다) — 콘텐츠 몫 판단.
+- 새 원본 png 는 저장소 밖 `C:/vf-raw/` (cover-friend · friend-ref · friend-sheet). 기존 5.26GB 는 그대로.
