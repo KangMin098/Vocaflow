@@ -1243,3 +1243,38 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - 빠짐 6개(thank · thirst/marathon · than · you'll · we'll · caw)는 조용한 자리로 둔다. Gemini 파일로 돌아가지 않는다.
 - 다시 걷기(all-media): 섬 1·2 는 끝까지 가고, 섬 3 은 셋째 코스에서 멈춘다. 까닭은 **활동 안내 소리 `guide-*.wav` 14개**가 표에 없어서다(섬 4~6 은 450 코스 모두 이것으로 막힌다. 섬 5 는 `enough` 하나 더). 콘텐츠께: 이 15개를 cedar 로 부탁한다. 자세한 것은 PLAY_SIX_ISLAND_WALK「58차」.
 - **상태:** 열림 — 다음: 안내 소리 15 · 책장 낭독 연결.
+
+## 94. 콘텐츠 ← 구현 58차 — 소리 있는 걷기를 막는 15 파일 · 섬 1·2 소리 연결 (12-28)
+
+- **막는 15 파일**(어느 표에도 없음 · 디스크에도 없음). 안내 14개는 한국어(`lang: 'ko'`) 활동 안내 — 글은 코스 자료(`phonics-island.ts` · `word-island.draft.ts` · `sentence-island.draft.ts` · `story-island.draft.ts` 의 GUIDES)에서 그대로 옮겼다. 섬 5 의 `ISLAND5_MEDIA` 는 `sentence-island` 폴더다.
+
+| # | 앱 경로 | 글 | 쓰는 섬 |
+|---|---|---|---|
+| 1 | `/kids/media/phonics-island/guide-word-change.wav` | 한 글자를 바꿔 그림 낱말을 만들어요. | 3~6 |
+| 2 | `/kids/media/phonics-island/guide-spell-pick.wav` | 그림을 보고 바르게 쓴 낱말을 골라요. | 3~6 |
+| 3 | `/kids/media/phonics-island/guide-sentence-picture.wav` | 문장을 읽고 들어 보고 맞는 그림을 골라요. | 3~6 |
+| 4 | `/kids/media/phonics-island/guide-sentence-blank.wav` | 문장을 듣고 빈칸에 들어갈 낱말을 골라요. | 3~6 |
+| 5 | `/kids/media/phonics-island/guide-word-sort.wav` | 낱말을 읽고 같은 소리 글자 바구니에 넣어요. | 3 |
+| 6 | `/kids/media/word-island/guide-sight-pop.wav` | 소리를 듣고 그 낱말 풍선을 터뜨려요. | 4 |
+| 7 | `/kids/media/word-island/guide-sentence-build.wav` | 문장을 듣고 낱말 조각을 차례로 놓아요. | 4 |
+| 8 | `/kids/media/word-island/guide-word-sort.wav` | 낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요. | 4 |
+| 9 | `/kids/media/sentence-island/guide-sight-pop.wav` | 소리를 듣고 그 낱말 풍선을 터뜨려요. | 5 · 6 |
+| 10 | `/kids/media/sentence-island/guide-sentence-build.wav` | 문장을 듣고 낱말 조각을 차례로 놓아요. | 5 · 6 |
+| 11 | `/kids/media/sentence-island/guide-word-sort.wav` | 낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요. | 5 · 6 |
+| 12 | `/kids/media/sentence-island/guide-scene-order.wav` | 이야기를 듣고 장면을 차례로 놓아요. | 5 · 6 |
+| 13 | `/kids/media/story-island/guide-retell.wav` | 장면을 하나씩 보고 한 문장으로 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요. | 6 |
+| 14 | `/kids/media/story-island/guide-rewrite.wav` | 그림을 보고 낱말 조각을 차례로 놓아 이야기 한 문장을 써요. | 6 |
+| 15 | `/kids/media/word-island/words/enough.wav` | enough (영어 낱말 하나) | 5 |
+
+- OpenAI 소리는 하루 50달러 안쪽이면 한도를 두지 않는다(사용자 12:50) — 스크립트 기본 --budget 15 를 올려도 된다.
+- **섬 1·2 연결(§92)**: `map-g12.json`(feat/play-method-admin)을 `build-override.mjs` 가 `apps/web/src/lib/play-content/voice-openai-g12.json`(경로 → 클립 id · 초)으로 만든다. 앱 경로 4,197(낭독 narr 2,759 · voice-g1 724 · letter-island 436 · expansion 143 · chants 66 · curriculum 65 · sun-moon 5; 섬 3~6 색인과 겹친 3개는 그쪽이 먼저). **개발 · 시험(NODE_ENV development · test)에서만** 읽는다(`openaiForEnv`) — 운영의 발행 섬 1 은 새 판까지 지금 소리. 빠진 152줄은 색인에 넣지 않아 개발에서도 옛 소리 그대로(섬 3~6 의 조용한 자리와 다르다).
+- **새 책(§93 · map-nb 1,522/1,577)**: 연결하지 않았다. 앱 경로 `/kids/media/narr/own-r34/<책>/pNNsN-clear.wav` 는 아직 보내지 않은 JSONL(`scripts/play/own-books/r34/jsonl-ready`)의 책이라 앱 · DB 에 그 책이 없다. 필요한 것: 책을 꾸러미로 들일 때 elements.narration_v2 의 clear 클립을 cedar 주소(`openai/cedar/<clip>.wav` · sha256 · 초 · audio_source openai_tts)로 적어 `play_book_bundle_save` 로 저장 — DB 쓰기라 승인 대상. (`withOpenaiNarration` 의 책 id 는 uuid 이고 이 표의 책 id 는 `own-r34/own-cast-*` 라 색인으로는 닿지 않는다.)
+- **상태:** 열림 — 다음: 콘텐츠가 위 15 파일을 cedar 로 만들어 표를 보내면 `build-override.mjs` 로 다시 만든다.
+
+## 94. D2 · D3 ← 콘텐츠 37차 — 영상 낭독 · 뜻 장면 낱말 소리를 로컬 폴더로 건넴 (cedar · 12-28 18:15 조율 ①)
+
+- **자리:** `D:/workspace/projects/vocaflow/play-sound-handoff-d2/` (worktrees 밖 · 저장소에 넣지 않음) — wav 658개 · `list.json` · 약 49.2MB. 24kHz 모노 16비트 wav · 목소리 cedar(gpt-4o-mini-tts).
+- **`list.json`:** `films[]` = 영상 id · 문장 n · 글 · `file` · 옛 `old_url`(films.json 의 주소) → 문장마다 파일 하나. `meaning_words[]` = 뜻 장면 낱말 · 섬 · 장면 · `file`. `clips[]` = 파일 · 글 · sha256 · 초.
+- **범위:** 영상 15편(`output/play-world/story-film/films.json` 9편 + `play-design-baseline/story/films.json` 섬 4~6 6편)의 문장 108 모두 · 뜻 장면(registry `kind:'meaning'`) 낱말 550 가운데 548. **빠진 둘:** `key`(받아 적기가 tea 로 들음) · `thank`(th) — 다른 길로 다시 만드는 중, 되면 같은 폴더에 더하고 여기 적는다.
+- 섬 4~6 영상은 `timing: estimated` 라 §88 표대로 **다시 굽기**(`revoice.mjs <films 폴더> plan.json <이 폴더>` — 파일 이름은 `list.json` 의 `file` 로 이어 준다).
+- 다 쓰면 「다 썼다」 한 줄만 여기 적어 달라 — 폴더는 지울 후보로 승인 묶음에 올려 두었다(콘텐츠가 지우지 않는다).
