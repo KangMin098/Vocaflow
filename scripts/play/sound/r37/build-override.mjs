@@ -6,11 +6,13 @@
 // - silent: missing_list 의 앱 경로 — 조용한 자리(Gemini 로 돌아가지 않는다).
 // - role(배역 · 59차): 지도 줄의 role 칸(teacher · tier1~3 · open-sea-N)을 받는다. castProblems 로 「책 한 권 = 낭독자 하나」를 검사하고
 //   어긋나면 멈춘다. role 이 있는 책만 narr_role 에 싣는다 — role 없는 지금 지도는 색인이 그대로다(앱 동작 변화 없음).
+// - 60차: 배역 검사는 assertCast 로 모든 지도(g12 포함)에서 강제 — 어긋나면 색인을 쓰지 않고 멈춘다.
+//   g12 의 cedar 밖 주소(예: cedar-rt Realtime 보충)는 cedar 에 같은 클립이 없으므로 색인에서 빼고 outside_cedar 에 적는다(개발에서도 옛 소리 그대로).
 // 재실행 안전: 같은 표면 같은 결과. 실행: node scripts/play/sound/r37/build-override.mjs [--ref feat/play-method-admin]
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { bookRoles, castProblems } from '../../../../apps/web/src/lib/play-content/voice-cast.mjs'
+import { assertCast, bookRoles, splitByBase } from '../../../../apps/web/src/lib/play-content/voice-cast.mjs'
 
 const ref = process.argv.includes('--ref') ? process.argv[process.argv.indexOf('--ref') + 1] : 'feat/play-method-admin'
 const GROUPS = ['c3', 'c4', 'c5', 'c6', 'n4', 'n5', 'n6']
@@ -32,8 +34,7 @@ const swap = {}, seconds = {}, narr = {}, silent = new Set(), counts = {}, narrR
 let model = null, voice = null
 for (const g of GROUPS) {
   const map = read(g)
-  const cast = castProblems(map.entries)
-  if (cast.length) throw new Error(`${g} 배역 검사: ${cast.slice(0, 5).join(' · ')}${cast.length > 5 ? ` 외 ${cast.length - 5}` : ''}`)
+  assertCast(g, map.entries)
   Object.assign(narrRole, bookRoles(map.entries))
   let paths = 0
   for (const e of map.entries) {
@@ -71,11 +72,10 @@ console.log(JSON.stringify({ file, counts, swap: Object.keys(swap).length, books
 // missing_list(받아 적기 못 넘은 줄)는 색인에 넣지 않는다 — 개발에서도 옛 소리를 그대로 튼다(섬 3~6 의 조용한 자리와 다르다).
 {
   const map = read('g12')
-  const cast = castProblems(map.entries)
-  if (cast.length) throw new Error(`g12 배역 검사: ${cast.slice(0, 5).join(' · ')}`)
+  assertCast('g12', map.entries)
+  const { inside, outside } = splitByBase(map.entries, BASE)
   const dev = {}, devSeconds = {}, prefixes = {}
-  for (const e of map.entries) {
-    if (!e.url || e.url !== `${BASE}${e.clip}.wav`) throw new Error(`g12 ${e.key}: 주소가 cedar 경로가 아니다`)
+  for (const e of inside) {
     if (e.source?.provider !== 'openai') throw new Error(`g12 ${e.key}: 출처가 openai 가 아니다`)
     for (const p of e.app_paths) {
       if (!p.startsWith('/kids/media/') || swap[p]) continue // 앱 경로만 · 섬 3~6 색인이 먼저
@@ -85,7 +85,8 @@ console.log(JSON.stringify({ file, counts, swap: Object.keys(swap).length, books
   }
   const g12 = {
     revision: 'r37-g12', audio_source: 'openai_tts', scope: 'dev', from: `${ref} scripts/play/sound/r37/map/map-g12.json`, base: BASE,
-    counts: { clips: map.entries.length, app_paths: Object.keys(dev).length, missing_kept_old: (map.missing_list ?? []).length, prefixes },
+    counts: { clips: map.entries.length, app_paths: Object.keys(dev).length, missing_kept_old: (map.missing_list ?? []).length, outside_cedar: outside.length, prefixes },
+    outside_cedar: outside.map(e => ({ key: e.key, url: e.url, text: e.text })),
     swap: dev, seconds: devSeconds,
   }
   const f = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-g12.json')

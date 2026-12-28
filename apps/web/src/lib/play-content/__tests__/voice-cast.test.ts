@@ -1,6 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/voice-cast.test.ts
 import { describe, expect, it } from 'vitest'
-import { bookRoles, castProblems, isCastRole, narrBookOf } from '../voice-cast.mjs'
+import { assertCast, bookRoles, castProblems, isCastRole, narrBookOf, splitByBase } from '../voice-cast.mjs'
+import g12 from '../voice-openai-g12.json'
 
 const n = (book: string, s: string, role?: string, voice = 'cedar') => ({ key: `narr/${book}/${s}-clear`, role, source: { voice } })
 
@@ -34,5 +35,23 @@ describe('voice cast', () => {
 
   it('maps each book to its narrator role', () => {
     expect(bookRoles([n('a', 'p01s1', 'tier3'), n('b', 'p01s1'), { key: 'word/cat', role: 'teacher' }])).toEqual({ a: 'tier3' })
+  })
+
+  it('stops hard on two narrators in one book (build-override gate)', () => {
+    expect(() => assertCast('g12', [n('a', 'p01s1', 'tier1'), n('a', 'p02s1', 'tier2')])).toThrow(/g12 배역 검사: book_roles:a:tier1,tier2/)
+    expect(() => assertCast('g12', [n('a', 'p01s1', undefined, 'cedar'), n('a', 'p02s1', undefined, 'coral')])).toThrow(/book_voices:a/)
+    expect(() => assertCast('c3', [n('a', 'p01s1'), n('a', 'p02s1')])).not.toThrow()
+  })
+
+  it('splits map lines outside the cedar path and keeps them out of the dev index', () => {
+    const base = 'https://x/play-book-audio/openai/cedar/'
+    const { inside, outside } = splitByBase([{ clip: 'a1', url: base + 'a1.wav' }, { clip: 'b2', url: 'https://x/play-book-audio/openai/cedar-rt/b2.wav' }, { clip: 'c3' }], base)
+    expect(inside.map(e => e.clip)).toEqual(['a1'])
+    expect(outside.map(e => e.clip)).toEqual(['b2', 'c3'])
+    const idx = g12 as unknown as { base: string; swap: Record<string, string>; outside_cedar?: { key: string; url: string }[] }
+    for (const o of idx.outside_cedar ?? []) {
+      expect(o.url.startsWith(idx.base)).toBe(false)
+      expect(idx.swap[`/kids/media/${o.key}.wav`]).toBeUndefined()
+    }
   })
 })

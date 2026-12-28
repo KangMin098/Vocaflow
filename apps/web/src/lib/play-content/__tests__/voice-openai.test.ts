@@ -11,13 +11,13 @@ const BASE = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/
 const noDisk = () => false
 
 describe('37차 cedar 색인', () => {
-  it('색인(3f8c80c4ac 표): 코스 클립 2,250 + 낭독 1,346 · 조용한 자리 6 · 출처 openai_tts', () => {
+  it('색인(60차 지도 · Realtime 보충 포함): 코스 클립 2,254 + 낭독 1,346 · 조용한 자리 2 · 출처 openai_tts', () => {
     const c = OPENAI_VOICE as unknown as { counts: Record<string, { clips: number; missing: number }> }
     expect(OPENAI_VOICE.audio_source).toBe('openai_tts')
     expect(OPENAI_VOICE.voice).toBe('cedar')
-    expect(['c3', 'c4', 'c5', 'c6'].reduce((n, g) => n + c.counts[g].clips, 0)).toBe(2250)
+    expect(['c3', 'c4', 'c5', 'c6'].reduce((n, g) => n + c.counts[g].clips, 0)).toBe(2254)
     expect(['n4', 'n5', 'n6'].reduce((n, g) => n + c.counts[g].clips, 0)).toBe(1346)
-    expect(OPENAI_VOICE.silent).toHaveLength(6)
+    expect(OPENAI_VOICE.silent).toHaveLength(2)
     for (const clip of Object.values(OPENAI_VOICE.swap)) expect(clip).toMatch(/^[0-9a-f]{20}$/)
   })
 
@@ -36,9 +36,9 @@ describe('37차 cedar 색인', () => {
       expect(openaiOverride(p), p).toBe('silent')
       expect(voiceSrc(p), p).toBe('')
     }
-    const thank = '/kids/media/phonics-island/words/thank.wav'
-    expect(voiceSrc(thank, { swap: { [thank]: '/kids/media/voice-g1/gemini-thank.wav' }, cheers: {} })).toBe('')
-    expect(wordClipSrc('word/thank', { swap: {}, cheers: {}, word: { 'word/thank': thank } })).toBeNull()
+    const caw = '/kids/media/sentence-island/words/caw.wav'
+    expect(voiceSrc(caw, { swap: { [caw]: '/kids/media/voice-g1/gemini-caw.wav' }, cheers: {} })).toBe('')
+    expect(wordClipSrc('word/caw', { swap: {}, cheers: {}, word: { 'word/caw': caw } })).toBeNull()
   })
 
   it('색인 밖 경로는 앞 판 그대로(섬 1·2)', () => {
@@ -105,10 +105,11 @@ describe('섬 1·2 지금 앱 소리(§92 · map-g12) — 개발 · 시험 전�
   const devVoice = openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, 'development')
   const prodVoice = openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, 'production')
 
-  it('색인: 앱 경로 4,197 · 빠진 152줄은 색인에 없다 · 주소는 클립 id 만', () => {
+  it('색인: 앱 경로 4,337 · 빠진 11줄과 cedar 밖 1줄은 색인에 없다 · 주소는 클립 id 만', () => {
     const c = (OPENAI_VOICE_G12 as unknown as { counts: { app_paths: number; missing_kept_old: number } }).counts
     expect(c.app_paths).toBe(Object.keys(OPENAI_VOICE_G12.swap).length)
-    expect(c.missing_kept_old).toBe(152)
+    expect(c.missing_kept_old).toBe(11)
+    expect((OPENAI_VOICE_G12 as unknown as { counts: { outside_cedar: number } }).counts.outside_cedar).toBe(1)
     for (const clip of Object.values(OPENAI_VOICE_G12.swap)) expect(clip).toMatch(/^[0-9a-f]{20}$/)
   })
 

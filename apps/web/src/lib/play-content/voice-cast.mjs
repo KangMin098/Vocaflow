@@ -67,3 +67,16 @@ export function bookRoles(entries) {
   }
   return out
 }
+
+/** 「책 한 권 = 낭독자 하나」 강제 검사(60차) — 문제가 하나라도 있으면 멈춘다. build-override 가 지도마다 부른다. */
+export function assertCast(label, entries) {
+  const p = castProblems(entries)
+  if (p.length) throw new Error(`${label} 배역 검사: ${p.slice(0, 5).join(' · ')}${p.length > 5 ? ` 외 ${p.length - 5}` : ''}`)
+}
+
+/** 지도 줄을 주소로 가른다: inside = base + clip + .wav 인 줄 · outside = 그 밖(다른 Storage 경로 · 주소 없음). */
+export function splitByBase(entries, base) {
+  const inside = [], outside = []
+  for (const e of entries) (e.url && e.url === `${base}${e.clip}.wav` ? inside : outside).push(e)
+  return { inside, outside }
+}
