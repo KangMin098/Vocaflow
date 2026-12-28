@@ -16,6 +16,8 @@ vi.mock('../papercut/motion/day/UnitEndGate', () => ({ UnitEndGate: (props: Reco
 import { FriendMeet, placeholderBuddy, useFriendMeet } from '../PlayWordFriends'
 import { growAt, HeroUnitEndGate, setHeroFriends } from '../PlayHeroes'
 import { cleanHeroes, deviceMemory, readHeroes } from '@/lib/play-device/hero-picks'
+import { WHOS } from '../papercut/motion/grow/cast'
+import { wearLayered, type LayeredArt } from '../papercut/motion/rig/layered-art'
 import { checkBuddy } from '../papercut/motion/rig/buddy-rig'
 import type { WordFriendsView } from '@/lib/play-world/friends/friends'
 import type { UnitEndMeet } from '../papercut/motion/day/UnitEndGate'
@@ -23,7 +25,9 @@ import type { UnitEndMeet } from '../papercut/motion/day/UnitEndGate'
 let host: HTMLDivElement, root: Root
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 beforeEach(() => { moments.length = 0; gates.length = 0; reduce = false; localStorage.clear(); host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
-afterEach(async () => { await act(async () => root.unmount()); host.remove(); setHeroFriends(false) })
+const ART = { sheet: '/x.webp' } as unknown as LayeredArt
+const register = () => { for (const w of WHOS) wearLayered(w, ART) }
+afterEach(async () => { await act(async () => root.unmount()); host.remove(); setHeroFriends(false); for (const w of WHOS) wearLayered(w, null) })
 
 const view: WordFriendsView = { friends: [{ level: 1, id: 'word-friend-01', name: 'Momo', image: '/kids/media/friends/friend-sound-1.webp', look: 1 }] }
 function Home({ child, v }: { child: string | null; v: WordFriendsView | undefined }) {
@@ -63,19 +67,30 @@ describe('meeting a friend (level finish)', () => {
 })
 
 describe('hero growing (island 3 · 5 finish)', () => {
-  it('growAt: same child, previous look → next look', () => {
+  it('growAt: empty registry → no grow step (no wrong animal)', () => {
+    expect(growAt(cleanHeroes({ picks: { 1: 'fen' } }), 2)).toBeNull()
+  })
+  it('growAt: registered → same child, previous look → next look', () => {
+    register()
     const store = cleanHeroes({ picks: { 1: 'fen' } })
     expect(growAt(store, 2)).toEqual({ from: 'fen', to: 'kol' })
     expect(growAt(store, 3)).toEqual({ from: 'kol', to: 'ren' })
     expect(growAt(store, 1)).toBeNull()
   })
   const course = { unitId: 'u' } as never
-  it('switch on: leaving island 3 opens the growing scene once, then never again', async () => {
+  it('switch on, empty registry: leaving island 3 shows no scene but marks the look as met', async () => {
     setHeroFriends(true)
+    await act(async () => root.render(<HeroUnitEndGate child="c" course={course} enabled><i /></HeroUnitEndGate>))
+    expect((gates.at(-1)!.meetAfter as (island: number) => UnitEndMeet | null)(3)).toBeNull()
+    expect(readHeroes(deviceMemory(), 'c').met).toContain(2)
+  })
+  it('switch on, registered: leaving island 3 opens the growing scene once, then never again', async () => {
+    register(); setHeroFriends(true)
     await act(async () => root.render(<HeroUnitEndGate child="c" course={course} enabled><i /></HeroUnitEndGate>))
     const meetAfter = gates.at(-1)!.meetAfter as (island: number) => UnitEndMeet | null
     const m = meetAfter(3)!
     expect(m.grow).toEqual(growAt(cleanHeroes({}), 2))
+    expect(m.grow).not.toBeNull()
     expect(m.group).toBe(2)
     m.onEnd()
     expect(readHeroes(deviceMemory(), 'c').met).toContain(2)

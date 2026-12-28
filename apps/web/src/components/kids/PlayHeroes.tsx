@@ -22,6 +22,7 @@ import { growthOf } from './papercut/motion/grow/progress'
 import type { TrickWord } from './papercut/motion/grow/tricks'
 import { UnitEndGate, type UnitEndMeet } from './papercut/motion/day/UnitEndGate'
 import { endsUnit } from './papercut/motion/day/unit-end'
+import { layeredOf } from './papercut/motion/rig/layered-art'
 import { grownPicks, pickOnOpen, setHeroNames } from '@/lib/play-world/friends/hero-looks'
 
 const MeetMoment = dynamic(() => import('./papercut/motion/cast/MeetMoment').then(m => m.MeetMoment), { ssr: false })
@@ -37,11 +38,12 @@ let session: { child: string; done: readonly string[]; band: AgeBand | null } | 
 /** 61차 PLAY_FRIENDS: 켜지면 한 아이가 세 모습으로 자란다(첫 모습의 고른 아이 → 같은 결의 무리 2 · 3). 꺼져 있으면 무리마다 고른 아이(지금 그대로) */
 let friendsMode = false
 export function setHeroFriends(on: boolean): void { friendsMode = on; setHeroNames(on) }
-/** 62차 PLAY_FRIENDS: 섬 3 · 5 를 떠난 뒤 자라는 장면의 두 모습 — 앞 무리의 모습 → 같은 아이의 그 무리 모습 */
+/** 62차 PLAY_FRIENDS: 섬 3 · 5 를 떠난 뒤 자라는 장면의 두 모습 — 앞 무리의 모습 → 같은 아이의 그 무리 모습.
+ *  두 모습의 층 그림(rig/layered.json · layeredOf)이 다 등록됐을 때만 연다(게시판 §109 · 지금 그림이면 다른 동물로 바뀌어 보인다). 아니면 null — 모습은 홈에서 조용히 바뀐다 */
 export function growAt(store: HeroStore, group: Group): { from: Who; to: Who } | null {
   if (group < 2) return null
   const looks = grownPicks(store.picks), from = looks[(group - 1) as Group], to = looks[group]
-  return from && to ? { from, to } : null
+  return from && to && layeredOf(from) && layeredOf(to) ? { from, to } : null
 }
 /** 장면에 넘길 무리별 이름 */
 export const scenePicks = (store: HeroStore): HeroStore['picks'] => (friendsMode ? grownPicks(store.picks) : store.picks)
