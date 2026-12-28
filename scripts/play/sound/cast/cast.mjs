@@ -29,7 +29,8 @@ export const PACE = {
   mid: { wps: 2.3, gap: 0.4, page: 0.9, say: 'Speak at a gentle, slightly slow pace, pausing briefly at commas.' }, // 섬 4~5
   natural: { wps: 2.6, gap: 0.35, page: 0.8, say: 'Speak at a natural storytelling pace, pausing briefly at commas.' }, // 섬 6 · 열린 바다
 }
-export const paceOf = (role, island) => role === 'teacher' ? 'slow' : role === 'pip' ? 'slow' : role === 'bix' ? 'mid' : island && island <= 3 ? 'slow' : island && island <= 5 ? 'mid' : 'natural'
+// 선생님은 섬을 따른다(21:20 조율: 2.0/2.3/2.6) · 섬 없는 선생님 줄은 느리게 · 이야기꾼은 무리 결
+export const paceOf = (role, island) => role === 'pip' || role === 'tier1' ? 'slow' : role === 'bix' || role === 'tier2' ? 'mid' : !island || island <= 3 ? (role === 'teacher' || island ? 'slow' : 'natural') : island <= 5 ? 'mid' : 'natural'
 
 // 장면 감정 — 쪽 글에서 뽑는다(과장 금지 · 네 가지 + 보통)
 export function moodOf(text, note = '') {

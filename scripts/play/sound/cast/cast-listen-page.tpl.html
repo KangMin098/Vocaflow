@@ -105,7 +105,7 @@ for (const b of DATA.books) {
 }
 let lastRole = null;
 for (const it of DATA.items) {
-  if (it.role !== lastRole) { const h = mk('h2', null, it.role === 'teacher' ? '선생님 목소리' : '이야기꾼 — ' + it.voice); const p = mk('p', 'role', DATA.roles[it.role]); $('#lines').append(h, p); lastRole = it.role; }
+  if (it.role !== lastRole) { const h = mk('h2', null, it.role === 'teacher' ? '선생님 목소리' : it.role === 'bix-alt' ? 'Bix 이야기꾼 대안' : '이야기꾼 — ' + it.voice); const p = mk('p', 'role', DATA.roles[it.role]); $('#lines').append(h, p); lastRole = it.role; }
   const r = mk('article', 'row');
   r.append(mk('div', 'text', it.text));
   const v = mk('div', 'voices'); v.append(playBtn(it.gemini, 'g', '지금(Gemini)'), playBtn(it.openai, 'o', '새 배역 ' + it.voice)); r.append(v);

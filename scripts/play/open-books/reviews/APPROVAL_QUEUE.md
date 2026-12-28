@@ -325,3 +325,8 @@
 - 쓰기: Storage `play-book-audio/openai/cast-sample/<배역>/<id>.wav`(선생님 10 · 이야기꾼 9×5 · 책 셋 문장 · 책 통째 3) · 견줄 Gemini 앱 소리 복사 `openai/cast-sample/gemini/` · upsert false. DB 쓰기 없음.
 - 되돌리기: 쓰는 곳 없음(듣기 견본만) — 두면 된다.
 - **결과(20:00 ⑤):** Storage `openai/cast-sample/` 에 견본 131 클립, 책 통째 3, Gemini 복사본을 올림(upsert false · 삭제 없음 · DB 쓰기 없음). 듣기 쪽 https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp (판정은 db verdicts). 약 0.10달러.
+
+## 37차 21:20 ①② — 배역 소리: 선생님(marin) 섬 1~6 · 섬 1~3 이야기꾼(coral)(상시 승인 · 삭제 없음)
+- 계획 sha `698f26553345c0704c0d9b765f99b3a5eec8b601d27b9424bbd64cf750a321fa` · `scripts/play/sound/cast/cast-run.mjs` · 목록 `cast/scope-teacher-tier1.json`(줄 5,090 · 클립 4,242 · 어림 2.65달러).
+- 쓰기: Storage `play-book-audio/openai/cast/<voice>/<clip>.wav` 만(upsert false). cedar 클립은 그대로 둔다. DB 쓰기 없음.
+- 되돌리기: 지도가 이 클립을 가리키지 않게 하면 된다(앱은 지도로만 꽂는다).

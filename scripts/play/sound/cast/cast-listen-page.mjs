@@ -47,7 +47,25 @@ for (const b of j.books) {
   }
   books.push({ id: `book-${b.book_id.slice(0, 8)}`, title: b.title, role: b.role, voice: b.voice, island: b.island, n: b.sentences.length, openai, gemini, fails: b.sentences.filter((s) => !s.ok).map((s) => s.text) })
 }
+// 21:20 ④ 대안 견본(alt.json) — Bix 다섯 줄 × 네 목소리 · 섬 4 이야기 × 넷 · 열린 바다 넷 안 한 권 × 넷. 목소리마다 따로 판정.
+const alt = fs.existsSync(path.join(HERE, 'alt.json')) ? JSON.parse(fs.readFileSync(path.join(HERE, 'alt.json'), 'utf8')) : null
+if (alt) {
+  for (const l of alt.bix_lines) for (const [v, x] of Object.entries(l.voices)) items.push({ id: h(`bix-alt|${v}|${l.text}`), group: 'alt', role: 'bix-alt', voice: v, text: l.text, ok: x.ok, openai: await clip(x.url), gemini: await clip(l.gemini) })
+  for (const v of alt.bix_book.voices) books.push({ id: `bix4-${v.voice}`, title: `${alt.bix_book.title} — Bix 후보 ${v.voice}`, role: 'bix-alt', voice: v.voice, island: 4, n: v.n, openai: mp3(await raw(v.whole), `bix4-${v.voice}`), gemini: null, fails: v.fails })
+  let seaGem = null
+  if (alt.sea4_book.gemini.every(Boolean)) {
+    const files = []
+    for (const g of alt.sea4_book.gemini) { const r = await raw(g); const n = r.replace(/.wav$/, '-24k.wav'); if (!fs.existsSync(n)) execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', r, '-ac', '1', '-ar', '24000', '-c:a', 'pcm_s16le', n]); files.push(n) }
+    const pg = alt.sea4_book.pages
+    const whole = path.join(RAW, 'sea4-gemini.wav')
+    joinBook(files, whole, new Set(pg.map((p, i) => (i < pg.length - 1 && pg[i + 1] !== p ? i : -1)).filter((i) => i >= 0)), PACE.natural)
+    seaGem = mp3(whole, 'sea4-gemini')
+  }
+  for (const v of alt.sea4_book.voices) books.push({ id: `sea4-${v.voice}`, title: `${alt.sea4_book.title} — 열린 바다 넷 안 ${v.voice}`, role: 'sea4', voice: v.voice, island: null, n: v.n, openai: mp3(await raw(v.whole), `sea4-${v.voice}`), gemini: seaGem, fails: v.fails })
+}
 const ROLE_KO = Object.fromEntries(Object.entries(j.roles).map(([k, v]) => [k, v.who]))
+ROLE_KO['bix-alt'] = 'Bix 이야기꾼 대안 — ash(지금) · sage · ballad · marin(이야기 말투). 목소리마다 판정'
+ROLE_KO.sea4 = '열린 바다 여섯 → 넷 안(sage · verse · shimmer · cedar) — 같은 책'
 const data = { roles: ROLE_KO, items, books, judge }
 const tpl = fs.readFileSync(path.join(HERE, 'cast-listen-page.tpl.html'), 'utf8')
 fs.writeFileSync(path.join(outdir, 'index.html'), tpl.replace('__DATA__', JSON.stringify(data).replace(/</g, '\\u003c')))
