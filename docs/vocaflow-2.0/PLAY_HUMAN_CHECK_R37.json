@@ -2830,6 +2830,11 @@
   {
    "what": "보호자 화면 AI 문구를 「소리는 모두, 그림·글 일부는 AI로」로 바꿀지",
    "where": "PLAY_AI_LABEL_R37.md 정할 것 1"
+  },
+  {
+   "what": "친구 서른 · 주인공 넷 닮음 검사 한 장 — 중간 이상 5칸(쓰는 친구 2 · 쓰지 않은 그림 3) 정하기",
+   "where": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_RESEMBLANCE_SHEET.md",
+   "added": "2026-12-29 40차"
   }
  ]
 }
