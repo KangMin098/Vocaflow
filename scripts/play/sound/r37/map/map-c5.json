@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T08:27:30.648Z",
+ "made": "2026-12-28T09:42:23.875Z",
  "group": "c5",
  "name": "섬 5 코스",
  "rows": 422,
- "ready": 420,
- "missing": 2,
+ "ready": 421,
+ "missing": 1,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -4084,6 +4084,28 @@
     "made": "2026-12-28",
     "text_sha256": "4b125ec99a74470517f9f51ac1a70eafa3dbd1ddd4bae409fe59a98ed720a3a4",
     "file_sha256": "e382946f19999d6bd324f71a515b70a48af9b3967a8b2e7efb9a47c950202058"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-04"
+   }
+  },
+  {
+   "key": "sentence-island-words-we_ll",
+   "app_paths": [
+    "/kids/media/sentence-island/words/we_ll.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6c2bc99645419f5d2f51.wav",
+   "clip": "6c2bc99645419f5d2f51",
+   "seconds": 0.8,
+   "text": "we'll",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6631f4e7e39aeb78e47e90a4c2843720acbb6c13a46b2e31189b1bfa12290140",
+    "file_sha256": "78ac80a3319ed2e45c8cd9b207455ed02f11509da32f91912c5370e930fbf6e7"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -9819,11 +9841,6 @@
    "key": "sentence-island-words-caw",
    "text": "caw",
    "clip": "092715e371c7a3ccdc8d"
-  },
-  {
-   "key": "sentence-island-words-we_ll",
-   "text": "we'll",
-   "clip": "6c2bc99645419f5d2f51"
   }
  ]
 }

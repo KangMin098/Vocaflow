@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T08:27:30.625Z",
+ "made": "2026-12-28T09:42:23.840Z",
  "group": "c3",
  "name": "섬 3 코스",
  "rows": 797,
- "ready": 795,
- "missing": 2,
+ "ready": 797,
+ "missing": 0,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -3293,6 +3293,28 @@
     "made": "2026-12-28",
     "text_sha256": "16a9b27cd7bdf707d7d10fd1b8bca249610190f766ce3f4b37b43a80681f6e3b",
     "file_sha256": "18cd9cd31161aed41f34a601ddcbd16f6aa0535d92ee19afdd12f52494898a84"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-01"
+   }
+  },
+  {
+   "key": "phonics-island-words-thank",
+   "app_paths": [
+    "/kids/media/phonics-island/words/thank.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fc8ad0c362c644271ade.wav",
+   "clip": "fc8ad0c362c644271ade",
+   "seconds": 1.2,
+   "text": "thank",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "e67fd73a84918e64c84f082cdc04e34435eb98acc712c8e8384268a7e7c5e208",
+    "file_sha256": "ed0b410437831a3fbdb6e2f934dc3b0f546050e4d53b2d1892260ed957e1da21"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -8981,6 +9003,28 @@
     "made": "2026-12-28",
     "text_sha256": "6800d7d7fcf9ba35d27e50b2c9ec34c476af7499a321744a79c22c33ae850eb7",
     "file_sha256": "ba1db92bacbae00ee0a8d4d3f6ee0156afdaba685d65b8aa5552957ed5fbddd1"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-06"
+   }
+  },
+  {
+   "key": "phonics-island-pair-thirst-marathon",
+   "app_paths": [
+    "/kids/media/phonics-island/pair-thirst-marathon.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4afbf6923c58a3edc992.wav",
+   "clip": "4afbf6923c58a3edc992",
+   "seconds": 2.8,
+   "text": "thirst. marathon.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fd7fe0a6aae44d677d99befa3a4ce37d10d98a60e608c1073bee1fd00db7d328",
+    "file_sha256": "de58750ea7e8e48ed5750e28d03bb560480ee4b3ddd7059394e46aa4d206556d"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -19215,16 +19259,5 @@
    }
   }
  ],
- "missing_list": [
-  {
-   "key": "phonics-island-words-thank",
-   "text": "thank",
-   "clip": "fc8ad0c362c644271ade"
-  },
-  {
-   "key": "phonics-island-pair-thirst-marathon",
-   "text": "thirst. marathon.",
-   "clip": "4afbf6923c58a3edc992"
-  }
- ]
+ "missing_list": []
 }

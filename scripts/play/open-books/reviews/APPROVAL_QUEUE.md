@@ -313,3 +313,9 @@
 - 대상: play_book_bundles book_id 732d9172-6e5c-432e-a075-9c859bb464f3(i5-l23-u4) 판 3 → 4. `premeet.words` 에 let(1쪽) · us(1쪽) 더함 — 이야기 파일 premeet 와 같게. 다른 칸 그대로.
 - 까닭: 구현 58차 게시판 §92 — 96편 가운데 글 쪽으로 막는 낱말은 이 책의 let 하나.
 - 스크립트 `scripts/play/own-stories/premeet-fill-r37.mts`(계획 → --commit). 되돌리기 = 판 3 elements 로 다시 저장.
+
+## 37차 18:15 ③ — 캐릭터 책 둘(lum · vox) 들이기(상시 승인 · 삭제 없음)
+- 계획 sha `9eab1069820a36afe1226066867fe0411df7be859be3e50d54d96985a3b570fc` · 스크립트 `scripts/play/own-books/own-books-open-r37.mts` · 계획 `r37/open-plan.json`.
+- 쓰기: Storage `book-reader-assets/own-books/<id>/<sha>.webp` 28개(D1 이 낸 webp 그대로 · upsert false) · library_books INSERT 2(manual · own-book-own-cast-lum/vox · play_usage.ai_agreement 두 Claude 판정) · play_book_bundles 새 꾸러미 2(draft · 낭독 narration_v2 cedar · narration_sets clear) · 그다음 setDevRelease 시도(관문이 막으면 쓰지 않음).
+- 되돌리기: 꾸러미 release 칸 빼기 · 책 행 status archived(지우기 없음).
+- **결과(③):** 계획 sha `e72b3e84d0ab…`(꾸러미 검사로 lum·vox 여는 낱말·대화 카드 고친 뒤). Storage webp 28 올림 · library_books 2(lum `1b8e569a-1795-4400-93e8-f5fbac0b5724` · vox `73aabd9e-db8c-4a27-97dc-c22baeeb0f53`) · 꾸러미 판 1 둘 · **개발 공개 dev**(관문 devGateFor 통과 · sha 754a2d681641 · 970a53b38645). 앞 두 번은 꾸러미 검사가 거절해 꾸러미를 쓰지 않았다(책 행·그림만 먼저 들어감).

@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T08:27:30.642Z",
+ "made": "2026-12-28T09:42:23.864Z",
  "group": "c4",
  "name": "섬 4 코스",
  "rows": 663,
- "ready": 661,
- "missing": 2,
+ "ready": 662,
+ "missing": 1,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -7497,6 +7497,28 @@
     "made": "2026-12-28",
     "text_sha256": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2",
     "file_sha256": "283028bca4a9c0a2e4be9a4ea72a633434716be83a2cc3fbd6f3a89f88ab4ff8"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-03"
+   }
+  },
+  {
+   "key": "word-island-words-you_ll",
+   "app_paths": [
+    "/kids/media/word-island/words/you_ll.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/25de5fcce9715d7144a4.wav",
+   "clip": "25de5fcce9715d7144a4",
+   "seconds": 0.61,
+   "text": "you'll",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "ac4edf18ae2fdd7ce6dceb0c4b6c692c1023675829adca056ddfa3fdcfa6e861",
+    "file_sha256": "dce5dd66ead5ebc4f99e839d6469209e84276c3246f2b7fd096fc3b28aed56b8"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -15173,11 +15195,6 @@
    "key": "word-island-words-than",
    "text": "than",
    "clip": "173f7423cc6214fb30db"
-  },
-  {
-   "key": "word-island-words-you_ll",
-   "text": "you'll",
-   "clip": "25de5fcce9715d7144a4"
   }
  ]
 }

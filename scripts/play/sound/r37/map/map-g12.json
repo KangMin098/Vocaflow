@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T08:27:30.686Z",
+ "made": "2026-12-28T09:42:23.931Z",
  "group": "g12",
  "name": "지금 앱 Gemini·SAPI 바꾸기",
  "rows": 4355,
- "ready": 4203,
- "missing": 152,
+ "ready": 4344,
+ "missing": 11,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -459,6 +459,31 @@
    }
   },
   {
+   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p03s3-clear",
+   "app_paths": [
+    "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p03s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0999c74d0af7cadc77fa.wav",
+   "clip": "0999c74d0af7cadc77fa",
+   "seconds": 2.7,
+   "text": "Gappu can’t dance!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1c565cbb51ec86813ec6ff7b3fb85cde99870fc3fd9f87bc6a7aebe119675622",
+    "file_sha256": "d70fdceae91d1fc1a45904ae50f38889419bf7d9474acfa41b542ea20cbfe0d4"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p03s3-clear.wav",
+    "sha256": "a1a07ea3782bf73cf9eea35149a139d7e07f7fba671b3527edf6bb634d26e502"
+   }
+  },
+  {
    "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p04s2-clear",
    "app_paths": [
     "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p04s2-clear.wav"
@@ -481,6 +506,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p04s2-clear.wav",
     "sha256": "694147afeefc99677be516e8ed96cfd03e5fe7a313558c2934a7798500337667"
+   }
+  },
+  {
+   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p05s2-clear",
+   "app_paths": [
+    "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p05s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/90108ddb29ffa22144f7.wav",
+   "clip": "90108ddb29ffa22144f7",
+   "seconds": 2.45,
+   "text": "Gappu is too slow .",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "37292eef9c7bf65b454dcfa55365aa255622f5f04de2e73aac0ce9d7634d3819",
+    "file_sha256": "9e8c02ff351e5526da473a8093e3d766847a2389675e6ee42287cd2430dd2e5f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p05s2-clear.wav",
+    "sha256": "f69eaba08c58edd6b1474b2bce2c1e7e1eb23928ec5697a18c40eb1af7fa7f86"
    }
   },
   {
@@ -981,6 +1031,56 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/count/1-18.wav",
     "sha256": "ee0599892364fb79f3ffa141bc0ef379ffe6e4500d89c97e6dbb850f5fdde820"
+   }
+  },
+  {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bb23e56fd68414787a32.wav",
+   "clip": "bb23e56fd68414787a32",
+   "seconds": 1.6,
+   "text": "\"Ammachi!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "70791aa2d17846798f5170487c4b264325e4362c292239960238bd411fe199b0",
+    "file_sha256": "6937dec73f73c8467acf4b54397cf1532a96723b8b50cc1724d018dca52aaf3c"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-clear.wav",
+    "sha256": "90e035de2e561eab73de5745b26d1b80fe5cf52fe5d253c3a0f60be0011aa132"
+   }
+  },
+  {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-clear",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6ea34c646b7b88c436e5.wav",
+   "clip": "6ea34c646b7b88c436e5",
+   "seconds": 1.8,
+   "text": "Ammachi!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "8fad085023d4564c424114e44f6ef19b7c20caaa78f56da1e7d6bcd53d9a64d2",
+    "file_sha256": "9faf375eb95223c07eac42e9842b46d5a54c9230d3d49377b7afc2b7efe76537"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-clear.wav",
+    "sha256": "d2b068ab1925a3a1823914bbf83fe608b992a88d6a3a0c977c44e999e3ca12bb"
    }
   },
   {
@@ -2184,6 +2284,31 @@
    }
   },
   {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-clear",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8299a0cd479a9d9fe535.wav",
+   "clip": "8299a0cd479a9d9fe535",
+   "seconds": 1.6,
+   "text": "Ammachi giggled.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0ea721f71f73aa3cfe716f95fc832c19dd6fbdfc3275fdfe4be47de80be43d9b",
+    "file_sha256": "8e21a19f3cfc29fc5cfc235421c8a0e132da5390381893586b419268407179cd"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-clear.wav",
+    "sha256": "bb2f9e1159a5385c63a540acb37e02643e67b031a415b1ce6086de8afe7984cd"
+   }
+  },
+  {
    "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p07s1-clear",
    "app_paths": [
     "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p07s1-clear.wav"
@@ -3156,6 +3281,81 @@
     "voice": "Leda",
     "out": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p10s2-story.wav",
     "sha256": "a498bb3a5803285f7bc5d17409726bad0947fe124d837d88736998feb8532efa"
+   }
+  },
+  {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-story",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bb23e56fd68414787a32.wav",
+   "clip": "bb23e56fd68414787a32",
+   "seconds": 1.6,
+   "text": "\"Ammachi!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "70791aa2d17846798f5170487c4b264325e4362c292239960238bd411fe199b0",
+    "file_sha256": "6937dec73f73c8467acf4b54397cf1532a96723b8b50cc1724d018dca52aaf3c"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Puck",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-story.wav",
+    "sha256": "02646ce2c4f6af756bd97b94ba0ec243ff2738a1b45f7838a56a3e4f01bc754f"
+   }
+  },
+  {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-story",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6ea34c646b7b88c436e5.wav",
+   "clip": "6ea34c646b7b88c436e5",
+   "seconds": 1.8,
+   "text": "Ammachi!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "8fad085023d4564c424114e44f6ef19b7c20caaa78f56da1e7d6bcd53d9a64d2",
+    "file_sha256": "9faf375eb95223c07eac42e9842b46d5a54c9230d3d49377b7afc2b7efe76537"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-story.wav",
+    "sha256": "1bfb43c956f29a56cb83856f41dfcff6c434b470ec821fd08605e6af35f74c84"
+   }
+  },
+  {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-story",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8299a0cd479a9d9fe535.wav",
+   "clip": "8299a0cd479a9d9fe535",
+   "seconds": 1.6,
+   "text": "Ammachi giggled.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0ea721f71f73aa3cfe716f95fc832c19dd6fbdfc3275fdfe4be47de80be43d9b",
+    "file_sha256": "8e21a19f3cfc29fc5cfc235421c8a0e132da5390381893586b419268407179cd"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-story.wav",
+    "sha256": "7c26e1d955576a2de2242196b22eb575ba77758e029a2a37c726b432dfeb3583"
    }
   },
   {
@@ -4834,6 +5034,31 @@
    }
   },
   {
+   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s1-clear",
+   "app_paths": [
+    "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7568c23f1f0c649ff0a9.wav",
+   "clip": "7568c23f1f0c649ff0a9",
+   "seconds": 2.2,
+   "text": "Gappu CAN dance.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5edee94719ff6c4be9d06e67de34d2ddeb69589dec6039c789bee6f01ed79d65",
+    "file_sha256": "1c154777c6ef66874d6f084b4a802d216bb484410ec6e27c48f62aa3adca69a2"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s1-clear-clean.wav",
+    "sha256": "791e5ea1384d472351896ad500db11c4049194bc6653a12fd7f806c083a6e39a"
+   }
+  },
+  {
    "key": "narr/e4886200-0a88-4863-9324-b004f98238be/p03s1-clear",
    "app_paths": [
     "/kids/media/narr/e4886200-0a88-4863-9324-b004f98238be/p03s1-clear.wav"
@@ -4931,6 +5156,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p05s5-clear.wav",
     "sha256": "44ac15a71240355f71e17a8b8b5ca0520c12b09edbc0563866732d864880b16d"
+   }
+  },
+  {
+   "key": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p05s7-clear",
+   "app_paths": [
+    "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p05s7-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ee4de44b9968f77b5042.wav",
+   "clip": "ee4de44b9968f77b5042",
+   "seconds": 2.45,
+   "text": "said Akku, and took a bite.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9d227e636e0685fe59b00bce2e3e7d4fba856677c4384ea2e36276e867f831e0",
+    "file_sha256": "0c0eb69c34c2859adae16c03e48cc5bf2c908ab44b336bedc6c35b6911786e23"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p05s7-clear.wav",
+    "sha256": "8f7e33449c48f8812eec565114312ff40341c1896068c9e367e08c016f30d250"
    }
   },
   {
@@ -6334,6 +6584,31 @@
    }
   },
   {
+   "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f7e4cceb67036f059f33.wav",
+   "clip": "f7e4cceb67036f059f33",
+   "seconds": 4.5,
+   "text": "Did you know, when you eat fruits you are eating colours?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d8a0d9a324e1dbd333d6f5f4a6aa49611ccc4fb5a18de4c1e2cb1fe29c0226e0",
+    "file_sha256": "2d93b9f6f3b056306d236fac56da759c306fd16a6d472998ec040b8c58f38cbd"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p01s1-clear.wav",
+    "sha256": "d91a252322ecde764b75b2c5efabe6194c6f6b091cad33943e53cb32c73740b2"
+   }
+  },
+  {
    "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p02s1-clear",
    "app_paths": [
     "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p02s1-clear.wav"
@@ -6459,6 +6734,31 @@
    }
   },
   {
+   "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p05s3-clear",
+   "app_paths": [
+    "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p05s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/447ded318b84d05953fa.wav",
+   "clip": "447ded318b84d05953fa",
+   "seconds": 3,
+   "text": "You eat colours, when you eat fruits.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4bd9271c08eb57715f1e13722891eee6aec0829d505cd36ff71585b098d5540b",
+    "file_sha256": "89f68acebedc6e5d0bda518b415099f12a5ba16b6cfcf76dde4b9c02d91e1fc0"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p05s3-clear.wav",
+    "sha256": "ce15c4d878ad28de0266c63565e376449622a7fbce3a1a5f01c4baa405fb2e29"
+   }
+  },
+  {
    "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p06s1-clear",
    "app_paths": [
     "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p06s1-clear.wav"
@@ -6506,6 +6806,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p06s2-clear.wav",
     "sha256": "d6ac15dc03580ee68a185f225cd1ecb692a441fae190904873b512bd6b5064f1"
+   }
+  },
+  {
+   "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a2395e1012204c49627d.wav",
+   "clip": "a2395e1012204c49627d",
+   "seconds": 2.55,
+   "text": "What colours are these peppers?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3441f48667e7630a4413f216fad65015f48328931d7db647e52826ecf2e35745",
+    "file_sha256": "28ca416b51a9af38292ae884efe7612cb21b3700b3fb4ceba2917c14af4bc952"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/1b061424-e11b-4b1b-955c-c09efff60681/p07s1-clear.wav",
+    "sha256": "d4a49e79b651b2fc2c7df755245c5a02108542c7f186e238718ae1e90471d782"
    }
   },
   {
@@ -6981,6 +7306,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/6e8b3442-1404-4172-865b-3dcd6c5848d9/p10s4-clear-clean.wav",
     "sha256": "390a7a3b44cd6dd80761ca78d5bd5a1bf3e9b8ba5a04caeecb287cd5fe271d81"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p11s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p11s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f73bbd024a650238f6f2.wav",
+   "clip": "f73bbd024a650238f6f2",
+   "seconds": 2.4,
+   "text": "Uncle Socheat is an astronaut.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "293ef96ebd2cd56cc3d70537ac77ad565a49c353d40e67d124bbd40ae2120715",
+    "file_sha256": "4a2a792b9471060de4d76e64c9511dddbea34c9646d24550df306ad87ae24f20"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p11s1-clear.wav",
+    "sha256": "8d4be908c824aa325db5413d24f1ef68d5547ead476f19834de92fc1eb7c9fba"
    }
   },
   {
@@ -8409,6 +8759,31 @@
    }
   },
   {
+   "key": "narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c5e750575255c62c85eb.wav",
+   "clip": "c5e750575255c62c85eb",
+   "seconds": 2.15,
+   "text": "7 colours in a rainbow.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3ad2a2bb0c5000099d97a6e08b39dc4ff01e486a9fa1a9e431cce7948451e0eb",
+    "file_sha256": "9aeff50872e365e33ebef711e388d7474ef281125e289b7f611ff0ce76d6546e"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p01s1-clear.wav",
+    "sha256": "98e9ca5b236f5df31ae345e123579d208b9bba85b802b305a9ad7c2172c7139e"
+   }
+  },
+  {
    "key": "narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p03s1-clear",
    "app_paths": [
     "/kids/media/narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p03s1-clear.wav"
@@ -8506,6 +8881,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p01s2-clear.wav",
     "sha256": "1d6518839080b26109f7ec75c0bed501f2623cfe5aaf069c6cc28deb13575300"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6705592a7f1996eb0ed2.wav",
+   "clip": "6705592a7f1996eb0ed2",
+   "seconds": 3.3,
+   "text": "Aunt Sopha is a first grade teacher.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "44551c47506390a9c10ad9662ff76d1ef0924a9cbcb96e180be5828b2c433855",
+    "file_sha256": "dfb182a12a577a697f610549dbf9348b7406f5078267c021deb32f9abbded8a4"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-clear.wav",
+    "sha256": "dcc79bb048a6229e55e4b8efb5c894fbebd5981142135481b81991ebc9f53797"
    }
   },
   {
@@ -10184,6 +10584,31 @@
    }
   },
   {
+   "key": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-story",
+   "app_paths": [
+    "/kids/media/narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6b3229edc4ef13716fac.wav",
+   "clip": "6b3229edc4ef13716fac",
+   "seconds": 4.6,
+   "text": "For example, ‘An ant is small; an elephant is big’.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5c5d2f350941916fb3be08292d7094181464e5290f9d73e23a9a8e01d08a94a7",
+    "file_sha256": "93e024167ee0f31f29de33a4e6247b5f640aab27afe978a5f3209da017ff98b8"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-story-clean.wav",
+    "sha256": "51f6e04d0a3ae32c60f6e721bad018b90388a06af833428233a5dec5ee7651e8"
+   }
+  },
+  {
    "key": "narr/ad27fc90-c32e-44bd-b496-09755c5901d3/p05s4-story",
    "app_paths": [
     "/kids/media/narr/ad27fc90-c32e-44bd-b496-09755c5901d3/p05s4-story.wav"
@@ -10759,6 +11184,156 @@
    }
   },
   {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6239f59100393034803c.wav",
+   "clip": "6239f59100393034803c",
+   "seconds": 2.35,
+   "text": "Uncle Saroeun is a chef.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3c21699314709283cfc15460f24901a63e9d3843ea2532b1fbd3c680fc9a9ecf",
+    "file_sha256": "129d1fc516a15067cbb2845f1e892ff59774126e65470cbad70fd21375c08efe"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-clear.wav",
+    "sha256": "8702c4c40074cc53e3fdff5d4cbd36ff09aaa17df469632c27a2f5f9b8dfa3f7"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/565f02a739094c705d15.wav",
+   "clip": "565f02a739094c705d15",
+   "seconds": 3.2,
+   "text": "Sister Rany is a pediatrician.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "ff952a4a4546c56c5eb3649481a0f45ed8fcd329681568b2a33b4c9931543b6d",
+    "file_sha256": "d37bfd04ffb14c83a348cea4a9e528a12042bfc984816dc91f3eb2b297071942"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-clear.wav",
+    "sha256": "30b748769d8293a135a35bb17af7bcb4d389aad97543a2d0fe8fe04041bd6391"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/94da83bce4f8a86bc325.wav",
+   "clip": "94da83bce4f8a86bc325",
+   "seconds": 3.35,
+   "text": "Sister Tepy is a Tae Kwon Do athlete.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0644fbf11dcdfb930cdd57a8fce4de322e86814b6b6446061412c84cd5946ed3",
+    "file_sha256": "bdfb87349c1a925cc037a90969557b97ea2be03b40bbe15b2d12977a542e8202"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-clear.wav",
+    "sha256": "11375eafcdf46b4f454c3f82189f0e00438c9065c935b094282305b31efdeb34"
+   }
+  },
+  {
+   "key": "narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b43ade1c585a47e80727.wav",
+   "clip": "b43ade1c585a47e80727",
+   "seconds": 2,
+   "text": "Cheena is my best friend.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "836b6ac82d56858d0e939d45dbf4b0629d5cddcb9b3e5600c62613127bd8a140",
+    "file_sha256": "7c35b469d4b2a1d0b5163551f6e0aa07b6feb16f8b14f3c20d0ad1334fcbfb30"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p03s1-clear.wav",
+    "sha256": "a28f9b2289a0cb53526be9b7748e1534bfdeea2659c915e86daa3933fec712bf"
+   }
+  },
+  {
+   "key": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5bf13f94ef7fa68a7d0e.wav",
+   "clip": "5bf13f94ef7fa68a7d0e",
+   "seconds": 2.4,
+   "text": "I’ll keep you cosy like a mother hen.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "09e921edb3250f49cd06e7e4d615c923459cf2c40e38ab8d5298826aca0c3758",
+    "file_sha256": "202684cb1383b4352ed95fd892bded7932805a18b0e8866c7c5a760e8824d67d"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-clear.wav",
+    "sha256": "3a1e407238f60c78718358ada24a34159183834ccc306a83e63802ee792b022d"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-story",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6705592a7f1996eb0ed2.wav",
+   "clip": "6705592a7f1996eb0ed2",
+   "seconds": 3.3,
+   "text": "Aunt Sopha is a first grade teacher.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "44551c47506390a9c10ad9662ff76d1ef0924a9cbcb96e180be5828b2c433855",
+    "file_sha256": "dfb182a12a577a697f610549dbf9348b7406f5078267c021deb32f9abbded8a4"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-story.wav",
+    "sha256": "03db4767fe8d2ec8dd3d862708c8bedf23f012283688a7d2433662a3939d5566"
+   }
+  },
+  {
    "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p03s1-story",
    "app_paths": [
     "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p03s1-story.wav"
@@ -10806,6 +11381,81 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p04s1-story.wav",
     "sha256": "90576da17f214138411a7dc68f876f35e221656e6bc6b1e50b05d11d84dd539a"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-story",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6239f59100393034803c.wav",
+   "clip": "6239f59100393034803c",
+   "seconds": 2.35,
+   "text": "Uncle Saroeun is a chef.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3c21699314709283cfc15460f24901a63e9d3843ea2532b1fbd3c680fc9a9ecf",
+    "file_sha256": "129d1fc516a15067cbb2845f1e892ff59774126e65470cbad70fd21375c08efe"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-story.wav",
+    "sha256": "5f55106c8388ac6bc37c8fb851ce0191bb8218ec6f991e8dc3c583afc76286c5"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-story",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/565f02a739094c705d15.wav",
+   "clip": "565f02a739094c705d15",
+   "seconds": 3.2,
+   "text": "Sister Rany is a pediatrician.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "ff952a4a4546c56c5eb3649481a0f45ed8fcd329681568b2a33b4c9931543b6d",
+    "file_sha256": "d37bfd04ffb14c83a348cea4a9e528a12042bfc984816dc91f3eb2b297071942"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-story.wav",
+    "sha256": "cb346b784e673783dd5d582f1303d163be5f2bb0976983de0447f60312dead2f"
+   }
+  },
+  {
+   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-story",
+   "app_paths": [
+    "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/94da83bce4f8a86bc325.wav",
+   "clip": "94da83bce4f8a86bc325",
+   "seconds": 3.35,
+   "text": "Sister Tepy is a Tae Kwon Do athlete.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0644fbf11dcdfb930cdd57a8fce4de322e86814b6b6446061412c84cd5946ed3",
+    "file_sha256": "bdfb87349c1a925cc037a90969557b97ea2be03b40bbe15b2d12977a542e8202"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-story.wav",
+    "sha256": "5b3a7f8a1a2bced646feced6378cb84c09cf1859445fdeac8abfbeb34ad411b6"
    }
   },
   {
@@ -11131,6 +11781,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s2-clear.wav",
     "sha256": "eb48ab3a324fc1ca81da207a8bc370b39662707907ae5a59eac70a7763510c42"
+   }
+  },
+  {
+   "key": "narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p01s2-clear",
+   "app_paths": [
+    "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p01s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/40a99041965aeb5719fb.wav",
+   "clip": "40a99041965aeb5719fb",
+   "seconds": 3.75,
+   "text": "Ma, Pa and Cheena also live here.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9d667eda01aab821032401556a1d5fb1042f0dc2747877d3862e7637eef9cce8",
+    "file_sha256": "283834774b7f2fafb4bde60f0f6929da50e9e6ed98a9a752c34d39c385ed0f74"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p01s2-clear.wav",
+    "sha256": "410c9b72cfae3fa7f6f4e4fd10986a4bf921c22d05fc0cee3879ce21e4e11a08"
    }
   },
   {
@@ -11606,6 +12281,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/7724bc5b-0ad7-4b2d-a722-56df31f2476e/p02s1-clear.wav",
     "sha256": "b195899897f4396558319d7148c996e58de08f735e55e0f138a1045494eabe18"
+   }
+  },
+  {
+   "key": "narr/7724bc5b-0ad7-4b2d-a722-56df31f2476e/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/7724bc5b-0ad7-4b2d-a722-56df31f2476e/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f55f7a9d4b5d6d83f939.wav",
+   "clip": "f55f7a9d4b5d6d83f939",
+   "seconds": 4.85,
+   "text": "Rabbit told Chicken, “Something fell and I heard, ‘Run Rabbit run!'",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a97cdf042835f88f1f3640190d072435884a03e75ea443d79593ab3ff97fcce8",
+    "file_sha256": "e95c42f3a117daf57acb9984c3ec1c8a8436637a573282fd27e7f737d0cb0eb3"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/7724bc5b-0ad7-4b2d-a722-56df31f2476e/p03s1-clear.wav",
+    "sha256": "c10bbce4d8efeeb9787a9a5744dc850bb8a1d1c362f9a0d39dd6f5dacc8deda3"
    }
   },
   {
@@ -15459,6 +16159,31 @@
    }
   },
   {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p12s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p12s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/47b17afb43f47b32b35a.wav",
+   "clip": "47b17afb43f47b32b35a",
+   "seconds": 3.1,
+   "text": "How many dogs does Selemeng have?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fbb4e11b2915f389d06f7cbbebeb11e89b7eefd78cdb42a11b0e29bfb80c69f0",
+    "file_sha256": "9ea538b791374ee10b121804a516599208f61648f29ad1e28b03fede16a089ea"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p12s1-clear.wav",
+    "sha256": "18e6b7a1890482a1b9342f0227a33cd8f66b6a645ac16343dce324587f793f9a"
+   }
+  },
+  {
    "key": "narr/5ab8286f-941a-49ce-97ca-a459d21baeac/p07s2-clear",
    "app_paths": [
     "/kids/media/narr/5ab8286f-941a-49ce-97ca-a459d21baeac/p07s2-clear.wav"
@@ -16359,6 +17084,31 @@
    }
   },
   {
+   "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p12s1-clear",
+   "app_paths": [
+    "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p12s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6879d75553990167aec1.wav",
+   "clip": "6879d75553990167aec1",
+   "seconds": 4.6,
+   "text": "I declare war on the annoying Amos Quito!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5a671eccdd7c9bb7a0162045bb4c6f6a327ab82bf821096ba3b0e7e8e9a92cba",
+    "file_sha256": "6bc1fb7760751b15f52d5b086a9c94771f3cd13bcbb9656c5e3a4c342416825f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p12s1-clear.wav",
+    "sha256": "8b29ca0b40cc58ba1b06e56049ca01a1a7556cf2a9ea919a1c05868e5a4f362f"
+   }
+  },
+  {
    "key": "narr/6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1/p07s2-clear",
    "app_paths": [
     "/kids/media/narr/6d58cc61-3fc6-4dc7-b4ef-77af9459f5b1/p07s2-clear.wav"
@@ -16681,6 +17431,56 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/252a231b-6987-4cb1-80d1-447bd8f1dfbf/p01s1-clear.wav",
     "sha256": "d0086a582e8547ab9871d8c338766b4734279178e41fe3eae86af4e31f01a5aa"
+   }
+  },
+  {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3979233ef80e157d2764.wav",
+   "clip": "3979233ef80e157d2764",
+   "seconds": 2.55,
+   "text": "Selemeng has one black cat.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c9a0a46e038890b921ed03ece447cfc0e32782e400fe287a88c7b974bf6b8f66",
+    "file_sha256": "5bacb609558baaf0c74a783f1ca596e9c85447c3a729cd981717935c1428484f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p02s1-clear.wav",
+    "sha256": "3d57a2f9436b8c8d3dd9eb1b2aa76445cf0ffc25587c4482bd2e3e4f7990b10d"
+   }
+  },
+  {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8c31283de5312fa43721.wav",
+   "clip": "8c31283de5312fa43721",
+   "seconds": 2.6,
+   "text": "Selemeng has one fat cat.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9affebdb289b6e5d4bb41f3f20a4c5032d48f14da5b8ba30030acce5d2f00d79",
+    "file_sha256": "e853b21c67e406a5b1d7dbf5fcf358fd747fe65efbc77e9b19dc4494ca2d9e6e"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p03s1-clear.wav",
+    "sha256": "74e45ae20a62fbc7f234032ffad53cc91e818b21f531ba001b6399e05e2e7811"
    }
   },
   {
@@ -17809,6 +18609,31 @@
    }
   },
   {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p08s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/11b80d8739209e0a79a6.wav",
+   "clip": "11b80d8739209e0a79a6",
+   "seconds": 2.1,
+   "text": "Selemeng has one dog.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "15bc7a4b555cab4003725b2a116cf52748c20037c4b43e6326feb4170c979b29",
+    "file_sha256": "74d02cc792d8f88a82019a05ecb35622694c47a564683d8242572288ee5d30d5"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p08s1-clear.wav",
+    "sha256": "a43fdd61bc3f52fbd6475f3181e9843d991fe1a846d7277079bf89142a2f793b"
+   }
+  },
+  {
    "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p08s2-clear",
    "app_paths": [
     "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p08s2-clear.wav"
@@ -17884,6 +18709,81 @@
    }
   },
   {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/08e8723fe34a23960e8b.wav",
+   "clip": "08e8723fe34a23960e8b",
+   "seconds": 3.4,
+   "text": "Selemeng's cats do not like Lirafi.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "cecc1efc0a2629d17908a3b5e5bfa56f98413aa263744dc7e8065b3615a3f5f2",
+    "file_sha256": "a175667c47b4ecf00b6c6beaba21ae49d519a17c2873782cce28d9e1e6d3224c"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s1-clear.wav",
+    "sha256": "eeb463c71e5e124cee4cc028b876a32972704d20de060dbeb085ce555cd54609"
+   }
+  },
+  {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s3-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/038f8c9949c28039005a.wav",
+   "clip": "038f8c9949c28039005a",
+   "seconds": 1.7,
+   "text": "Lirafi runs away.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "08830f77b7d9dc833402a09b548b8749ec7ec3ba8b7658c4060c624377660a77",
+    "file_sha256": "286ea993f2e746b6f568f4e61d2ceaa7ccf140af56c032fd38ba841ce6693e7d"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s3-clear.wav",
+    "sha256": "1dc06fc81ed292ac670881243fc7668cb87b69f13def5dbe3fd76b69b1ce590a"
+   }
+  },
+  {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cbe172115e20a0a159c6.wav",
+   "clip": "cbe172115e20a0a159c6",
+   "seconds": 3.55,
+   "text": "Selemeng finds Lirafi and brings him home.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "508c1b4b331c6abfb6a6462a8ac8a4c41e717dd8e870dca2170cd29071a47861",
+    "file_sha256": "ce853956b17b81816e62ecf4f8801078a6dd9377d91da1695dd48cc7e3a62ebe"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s1-clear.wav",
+    "sha256": "6ab9941eda99742fb0070db75399a0d212e8efe455cfbb58d19a9b8b671840a0"
+   }
+  },
+  {
    "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s3-clear",
    "app_paths": [
     "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s3-clear.wav"
@@ -17906,6 +18806,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s3-clear.wav",
     "sha256": "4394ac3cbcc1564f04f42b651c03ca64c8420d82ba1e02e69aba1d1b93686610"
+   }
+  },
+  {
+   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p11s1-clear",
+   "app_paths": [
+    "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p11s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a4484815155487a0e453.wav",
+   "clip": "a4484815155487a0e453",
+   "seconds": 3.05,
+   "text": "How many cats does Selemeng have?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "990b8786067f38efa13d510aeeed94545af5d8834ad4c1941baad73c97998b55",
+    "file_sha256": "1d7cc9f567bc5b7dbc67791d01384143e446e5d8a1efb1294a4613fcdac165a6"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/98c15dac-6d2c-4081-bc58-0072dd474453/p11s1-clear.wav",
+    "sha256": "d4ec8437989eb446edd5969df24501b1105277a8015f1315d03429b81465add7"
    }
   },
   {
@@ -19934,6 +20859,31 @@
    }
   },
   {
+   "key": "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b7382a8927398e97e280.wav",
+   "clip": "b7382a8927398e97e280",
+   "seconds": 3,
+   "text": "Sokha eats pounded rice.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "bcc37059657f661a6b06b382f1c13883a81066116cd125420ef4dd004103b400",
+    "file_sha256": "21812f418383e7f9af6aca305e6fd6d112ce3ff35468406a62c11ce1270a32e3"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p03s1-clear.wav",
+    "sha256": "9ea990c3d7c532ab42b10604482f64b9b5843676957bacc121086756982b7ee3"
+   }
+  },
+  {
    "key": "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p04s1-clear",
    "app_paths": [
     "/kids/media/narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p04s1-clear.wav"
@@ -21059,6 +22009,81 @@
    }
   },
   {
+   "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f548e543e5fb5b07190c.wav",
+   "clip": "f548e543e5fb5b07190c",
+   "seconds": 5.3,
+   "text": "When he arrived to school, Thongdy saw Saeng taking off her seatbelt.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "73d0bc65b38f21a7f663134333d1fe05e2e7d49faeb4184e4d345fa779f0a513",
+    "file_sha256": "039e71d8691105de2abca8ae86efa61bb95c2930558bbf08b03ae6be638a37bf"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p07s1-clear.wav",
+    "sha256": "3ef5f18ff78a903431c26fe4f5aab68f73707303edf857284398ca2e0aee82c1"
+   }
+  },
+  {
+   "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p08s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4ad572a2e99564d29b4f.wav",
+   "clip": "4ad572a2e99564d29b4f",
+   "seconds": 2.55,
+   "text": "Saeng got out of the car.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "85539c597bce1b98512972269615d231075ba858f626cd5985586c14e82a81d4",
+    "file_sha256": "548aa65128b41920980c891a1b8a989d5683e718358c6229e7c03127ff72194a"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p08s1-clear.wav",
+    "sha256": "2fb109682df86099e62e36b45ddd71b4875ef48b79482dd435f7dc51e7f6a645"
+   }
+  },
+  {
+   "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p09s1-clear",
+   "app_paths": [
+    "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p09s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fe11c7c5c480ae2d52b5.wav",
+   "clip": "fe11c7c5c480ae2d52b5",
+   "seconds": 3.65,
+   "text": "Saeng walked towards Thongdy and her friends.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f0c06adb4bf2df9369f1de9591e8a71a389cee1af01b3371b49b729cb11a037a",
+    "file_sha256": "7db87d994edb0fbf883915502d5e8a3fa41b35ebca6eef3d9b2300ba5e648fb2"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p09s1-clear.wav",
+    "sha256": "658a561e454131595b4d8d499746592b909e552dcae3d1bfa0edb4ac572b2e3e"
+   }
+  },
+  {
    "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p10s1-clear",
    "app_paths": [
     "/kids/media/narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p10s1-clear.wav"
@@ -21106,6 +22131,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/book-questions/3f1d245b-3f5e-462b-8444-6526800fa2cc-q1.wav",
     "sha256": "77299d81c77d9ee6635cd2c3e3a1372e431d15d64f36bfe3a078b11c94ff91ad"
+   }
+  },
+  {
+   "key": "book-questions/3f1d245b-3f5e-462b-8444-6526800fa2cc-q2",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/3f1d245b-3f5e-462b-8444-6526800fa2cc-q2.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ebbeeae8ca6f8fa47dbe.wav",
+   "clip": "ebbeeae8ca6f8fa47dbe",
+   "seconds": 3.75,
+   "text": "Which picture shows Saeng taking off her seatbelt?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1941b18968095dff512f63282a61d3c566e85cf38cad3bda9125b18154ff8803",
+    "file_sha256": "0d426b37eab8f231196cda2c1e3d2d494d02863eac9098fe0b0559d219e43557"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/3f1d245b-3f5e-462b-8444-6526800fa2cc-q2.wav",
+    "sha256": "3ad831cd826d7c7a61cf637250558460c5b13111c1d1faf2e64de55b6463425f"
    }
   },
   {
@@ -21631,6 +22681,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p06s1-clear.wav",
     "sha256": "0b8a77886ee49f2159f6f006fa2ed70472178e3d63daa0b1fdb64ebd2f72d28d"
+   }
+  },
+  {
+   "key": "narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar-rt/8f7a7881b6a78b9bf0dc.wav",
+   "clip": "8f7a7881b6a78b9bf0dc",
+   "seconds": 1.45,
+   "text": "Thin",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-realtime-2.1-mini",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "da68daaecfea26bc4c982971d7e39669e66094e1f0c6544d813ce7c80ba624b6",
+    "file_sha256": "e4d392a16a35ec0c21cf0e734af9295fafb862fd54ff2af5743a8f6ef42483bd"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p07s1-clear.wav",
+    "sha256": "abbde5b7af730250ebc69bc268b4cfe3f4e9ddd3a6d0455e3c861e6e5210c716"
    }
   },
   {
@@ -22184,6 +23259,31 @@
    }
   },
   {
+   "key": "narr/8d8c62c0-1a17-4677-9db3-45e6984daf5f/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/8d8c62c0-1a17-4677-9db3-45e6984daf5f/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/36f8ca980e9e44379f7e.wav",
+   "clip": "36f8ca980e9e44379f7e",
+   "seconds": 2.65,
+   "text": "I love all the colours of the rainbow.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "767b7a9431f4aca13606766a2bfde820e22ae7d6da3fa39ffef0e7c6934c8fef",
+    "file_sha256": "09ca38070e04acfc6a6ec1e73fd3bd308e14970038687619f1a665fd06b4beff"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/8d8c62c0-1a17-4677-9db3-45e6984daf5f/p02s1-clear.wav",
+    "sha256": "92b409d0cec62ceb5525882b8919c8199a03a81502d0aaed4dd1d7cf7b9e408e"
+   }
+  },
+  {
    "key": "narr/8d8c62c0-1a17-4677-9db3-45e6984daf5f/p03s1-clear",
    "app_paths": [
     "/kids/media/narr/8d8c62c0-1a17-4677-9db3-45e6984daf5f/p03s1-clear.wav"
@@ -22556,6 +23656,56 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p05s2-clear.wav",
     "sha256": "6da68f3fcf0a6f3df35cda792c85ae72ecfa26ff58a98ecc8d1650be81564ec2"
+   }
+  },
+  {
+   "key": "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s2-clear",
+   "app_paths": [
+    "/kids/media/narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/14335e338e8119c5fd16.wav",
+   "clip": "14335e338e8119c5fd16",
+   "seconds": 1.45,
+   "text": "'S' for Sugar.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0e018f90a9c65094fab28107359eaa16e5f781814a1696a80923ba82542bb8f4",
+    "file_sha256": "a7959a254e987924beb81daaf0c51e994dca08bd234c068999c126b5e67b2792"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s2-clear.wav",
+    "sha256": "44e9c944523d2f6f72bf4e7d7d0f6f19831eb6b02ba732c67044ec16b0867634"
+   }
+  },
+  {
+   "key": "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s3-clear",
+   "app_paths": [
+    "/kids/media/narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/676cb4301ad642915d61.wav",
+   "clip": "676cb4301ad642915d61",
+   "seconds": 1.95,
+   "text": "'S' for Salt.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0078c25ba63da91658c7bd425fd8c12a1193ea286739b4d16e4ffa308097065a",
+    "file_sha256": "3965ffcc8f2d170d25307d660676b4280cf3f6c99745e3be8f6db3b83d776b9b"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s3-clear.wav",
+    "sha256": "db1a8259db16d1354ccf9fc3439bfcf1e4115f838da86400e373b6528d60a4f9"
    }
   },
   {
@@ -24934,6 +26084,31 @@
    }
   },
   {
+   "key": "narr/d49c80e3-06fb-4c99-9913-1df6fefd2a3b/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/d49c80e3-06fb-4c99-9913-1df6fefd2a3b/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/32d3bbd13f11113414cf.wav",
+   "clip": "32d3bbd13f11113414cf",
+   "seconds": 4.55,
+   "text": "Keo's older sister prepares to take him to school.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "65d867f2797c387185468363beca1775cd146b329044ebdac367248684414377",
+    "file_sha256": "ea85060afd07ba66649f2d633c1151adf6e62e714a3fee4d8dc07876c9b1e2f1"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/d49c80e3-06fb-4c99-9913-1df6fefd2a3b/p06s1-clear.wav",
+    "sha256": "67c4d760cd342b2aeecc36071b9acb980091248a89175021da8272a098fb00bf"
+   }
+  },
+  {
    "key": "book-questions/d49c80e3-06fb-4c99-9913-1df6fefd2a3b-q3",
    "app_paths": [
     "/kids/media/voice-g1/book-questions/d49c80e3-06fb-4c99-9913-1df6fefd2a3b-q3.wav"
@@ -26159,6 +27334,31 @@
    }
   },
   {
+   "key": "narr/70d4dff6-8d65-4ab0-b436-cae963cf7a52/p10s1-clear",
+   "app_paths": [
+    "/kids/media/narr/70d4dff6-8d65-4ab0-b436-cae963cf7a52/p10s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4f7fbbb1e085ebdae011.wav",
+   "clip": "4f7fbbb1e085ebdae011",
+   "seconds": 3.35,
+   "text": "Slurp, slurp, mm mm mm ...",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "46bf7d34ea60176a9c4ba7ff29c8bd96749d3d898a127ca836e9b69888c6e7e8",
+    "file_sha256": "880879a57b6545c237d611fb83945feaa0d3e174b1a2cd0c89530b4298815e07"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/70d4dff6-8d65-4ab0-b436-cae963cf7a52/p10s1-clear.wav",
+    "sha256": "fc29a51398bc58e4503385f3afdcdcb73a66a30e3f0ccef186dba281f36a5681"
+   }
+  },
+  {
    "key": "book-questions/70d4dff6-8d65-4ab0-b436-cae963cf7a52-q3",
    "app_paths": [
     "/kids/media/voice-g1/book-questions/70d4dff6-8d65-4ab0-b436-cae963cf7a52-q3.wav"
@@ -26206,6 +27406,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/book-questions/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9-q1.wav",
     "sha256": "253ede925b42eef5646a4ea0798d832055b0dc54cee31d9fc7d326049cb9a0cb"
+   }
+  },
+  {
+   "key": "book-questions/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9-q2",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9-q2.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1b9438023b7944929ff2.wav",
+   "clip": "1b9438023b7944929ff2",
+   "seconds": 2.3,
+   "text": "Which picture shows a cymbal?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "73fcb39cdb434c38b15ab23d8f57a888ff0a12c0adf4fbbb030e49d266297534",
+    "file_sha256": "e233c598295d4e94608885c45f683943fa0a99b6e2e8fc873d3daead4f0f06a4"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9-q2.wav",
+    "sha256": "f093416aa074b20e5aaf412141d81c5d73b631a14eae066ef754f316c06f0b07"
    }
   },
   {
@@ -26306,6 +27531,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p03s1-clear.wav",
     "sha256": "54f2c0c0fca58ac38bf95df97c934c0f168380089fae0ea141cbaccf1cadb718"
+   }
+  },
+  {
+   "key": "narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p04s1-clear",
+   "app_paths": [
+    "/kids/media/narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p04s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b3a6d653bed8d914f68a.wav",
+   "clip": "b3a6d653bed8d914f68a",
+   "seconds": 4.3,
+   "text": "When you see a rattle, like THIS, say “Tikky!”",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "db6be999b8565d1a70c7666b6fcc17e423e1f978c4ac5e568f9e64f45615a56c",
+    "file_sha256": "9b4e629627968c0fc069f5e121dbb672d3a3ac6cad3336b6971c1820e3fb2638"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p04s1-clear.wav",
+    "sha256": "bd2a30142db40d2c10db6fbe6011c5feda4948a706c643846edab31ef5ff2776"
    }
   },
   {
@@ -26834,6 +28084,31 @@
    }
   },
   {
+   "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p04s1-clear",
+   "app_paths": [
+    "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p04s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b7a179ec91eacf674b94.wav",
+   "clip": "b7a179ec91eacf674b94",
+   "seconds": 4.45,
+   "text": "Maggy enjoys watching Doris resting with mother cat.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "27228c493c6e3df24f42e12d419d9a664d1cd320ee4d813cb9b6f9e8aadc76aa",
+    "file_sha256": "5c1b421f460aa49d5025a107e7a18c6f8cdccd6706dea0d679beaa03a4309c07"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p04s1-clear.wav",
+    "sha256": "4c8cb923489c8fb5d4f60d936e2a2730a65171477342cff79412c9266a66b7fa"
+   }
+  },
+  {
    "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p04s2-clear",
    "app_paths": [
     "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p04s2-clear.wav"
@@ -26881,6 +28156,81 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p05s2-clear.wav",
     "sha256": "51e19b1f6dc76a3b971f6e64094f42f8576b91c78d29e064f37caa7d7f0153a8"
+   }
+  },
+  {
+   "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e640dcab55f00539bb6c.wav",
+   "clip": "e640dcab55f00539bb6c",
+   "seconds": 3.7,
+   "text": "Maggy's friend and her family came to visit Doris the cat.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d8f5a38e5831a580cf11ea0ac65fad148fcb95b498215b0b358708936089d488",
+    "file_sha256": "858474a0b1f416fa8402c0b5a44d5dd12b651eaafcd2edfa033c6ffcf07be4da"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s1-clear.wav",
+    "sha256": "a9e0679f425c1a4b2263c84ed4225109d4e0d71f5464d2cd14f3946dac85ba28"
+   }
+  },
+  {
+   "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s3-clear",
+   "app_paths": [
+    "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c12e12774f18ec1cc929.wav",
+   "clip": "c12e12774f18ec1cc929",
+   "seconds": 2.25,
+   "text": "Maggy is so happy about this.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d21129aaa2bce4555b267c2832b6d95ae52158ea3c89b341edbcffacb5e2602e",
+    "file_sha256": "a5a5896cd7ebfcb96ffd5e2f005593db049c905406867c5620cc6481dc2f9806"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s3-clear.wav",
+    "sha256": "e647896c2ab39368be1c3fc918c548997ea0d2a444f916f6cd474c8ac6ba9e10"
+   }
+  },
+  {
+   "key": "book-questions/88fc47ae-f153-421b-a823-87ddef9b3117-q3",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/88fc47ae-f153-421b-a823-87ddef9b3117-q3.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/dc6470e8e49c76de776b.wav",
+   "clip": "dc6470e8e49c76de776b",
+   "seconds": 3,
+   "text": "Which picture shows Maggy hugging a cat?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c492190deb8e46e262a8e60533abb61182e5af60644e65bbf6d21f0c828a23eb",
+    "file_sha256": "6185aca50fd1edfea4e21b6a36a15a782728d4a20491bbabc34352b9c3e495b8"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/88fc47ae-f153-421b-a823-87ddef9b3117-q3.wav",
+    "sha256": "436a3e2785b69c0b0773dce09cfa1602670734a5ccc2751f36e246e724dde2c0"
    }
   },
   {
@@ -28434,6 +29784,81 @@
    }
   },
   {
+   "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/48762d62925d8ada260b.wav",
+   "clip": "48762d62925d8ada260b",
+   "seconds": 4.3,
+   "text": "Shoes for when the sun shines go 'flip-flop'.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a29180dd5de6ef37ef830b39415f350f9b7c78f2af8f1a19f0e28286658ae683",
+    "file_sha256": "c83be5aac02e3df2583f0f889160e7da334ae6a75fee6dd48ebfc94a51b5e49b"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p02s1-clear.wav",
+    "sha256": "a8ab867ccfe705b96a8678e5f872504674719d349ed620fb2050818e04c413b8"
+   }
+  },
+  {
+   "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f604723894af8cd5d91c.wav",
+   "clip": "f604723894af8cd5d91c",
+   "seconds": 3.85,
+   "text": "Shoes for ladies at a party go 'clip-clop'.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "26aa2c39ddc83c872a78d04360457c42014e248a9d7fdedc80c9ac2e56f831e2",
+    "file_sha256": "0eb0c2fde0609461207a3321359f2906482230c9724774e37f5a2063fdb9c0ae"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p03s1-clear.wav",
+    "sha256": "4d3f4cf49d5ff53a5ac3477d9c3a0b417cb86f37ca9469271e1578363687d3ed"
+   }
+  },
+  {
+   "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p05s1-clear",
+   "app_paths": [
+    "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p05s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/412501042267bce619b3.wav",
+   "clip": "412501042267bce619b3",
+   "seconds": 4.25,
+   "text": "Shoes for daddies at work go 'shift-shaft'.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b729312640bd6670bb6ef61cc3e0f3a9b04c9bb1c12372653e76318118a57c03",
+    "file_sha256": "3a0609b5bc1688884b4c463727713ef3ccb3663d8ae833910d0e1b2844a10823"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p05s1-clear.wav",
+    "sha256": "c471df327b59051495b96da500f91b3c5654b5ab42dc906a4f57344ba9edb700"
+   }
+  },
+  {
    "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p06s1-clear",
    "app_paths": [
     "/kids/media/narr/a0879b4f-810c-470f-ac7d-037d25b54206/p06s1-clear.wav"
@@ -29534,6 +30959,31 @@
    }
   },
   {
+   "key": "narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2711000050d590ac52ab.wav",
+   "clip": "2711000050d590ac52ab",
+   "seconds": 2.9,
+   "text": "She loves books about travelling,",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "7aedb41f38849743f57a9f5c3a7a7691bdc013d0dde5eb613122912c393dc960",
+    "file_sha256": "6f67d73e9ad6dffff60daeeb6b1e5017b344791dc2e770c15e6bf7afb9f56456"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p06s1-clear.wav",
+    "sha256": "dc1b5ad90c306b3be67d0a6e4d24861d466a4094486726079dec9304aa221c1f"
+   }
+  },
+  {
    "key": "narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p07s1-clear",
    "app_paths": [
     "/kids/media/narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p07s1-clear.wav"
@@ -29681,6 +31131,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p12s1-clear.wav",
     "sha256": "3c91fbd016fd25e49bc15bca417464bcc50d9562dae8c729203a63e0482e86b7"
+   }
+  },
+  {
+   "key": "book-questions/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9-q3",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9-q3.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/07556deed026690b46c8.wav",
+   "clip": "07556deed026690b46c8",
+   "seconds": 2.8,
+   "text": "Which picture shows Julia travelling?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "77d2af60b7e2edd3e39401273f0653a9bb76c8fd67458da822fe39df34816181",
+    "file_sha256": "6fc39051a8170acd368369349b149332b9d2da4f5b0391751376c03f38ff9d9e"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9-q3.wav",
+    "sha256": "3d7b9c4e05c150ce4131734eaf3eede6b8355341c2bf983ba2e01f3d23ebedfa"
    }
   },
   {
@@ -30734,6 +32209,31 @@
    }
   },
   {
+   "key": "book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q2",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q2.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/edc58e15d4ad73259637.wav",
+   "clip": "edc58e15d4ad73259637",
+   "seconds": 4.4,
+   "text": "Which picture shows Nana and Nani kissing the boys?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "8942b0a3dacb61f1ff303620cce11edc14d18444c60fd3da44e922da16bf1a24",
+    "file_sha256": "2bfe7b328355d479beea4d8afb693845ea28608dbd77eeb182bab4e38296c626"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q2.wav",
+    "sha256": "cd5f37b6c96131b51345d6f83ce4ab88b8b7a3da1d6e694638eb29ff9939be0e"
+   }
+  },
+  {
    "key": "narr/1c1ff540-3bce-4540-b4c7-99f608ac2330/p01s1-clear",
    "app_paths": [
     "/kids/media/narr/1c1ff540-3bce-4540-b4c7-99f608ac2330/p01s1-clear.wav"
@@ -30756,6 +32256,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/1c1ff540-3bce-4540-b4c7-99f608ac2330/p01s1-clear.wav",
     "sha256": "9bddb67801e8bc72093c83fbc572d69a75d37fb5910b3fe3f8c53e7e089602f9"
+   }
+  },
+  {
+   "key": "book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q3",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q3.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f9754db6085817e5fee8.wav",
+   "clip": "f9754db6085817e5fee8",
+   "seconds": 3.25,
+   "text": "Which picture shows Mama tying up pyjamas?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5fa6b1d2757e492730e1b5d1635c6b4c8db6de9054d61889eb32a2efed134262",
+    "file_sha256": "732f5725c9fd899a3f31d16cd2b0bb11ef78443c3313962292e8efc02664db8f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q3.wav",
+    "sha256": "29e7d9a449d8a4df45133ecbb5ee0028ad88a94f7b3d6b1980045e8b846a6189"
    }
   },
   {
@@ -30959,6 +32484,31 @@
    }
   },
   {
+   "key": "narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3a8588235a68f54bfd83.wav",
+   "clip": "3a8588235a68f54bfd83",
+   "seconds": 2,
+   "text": "''Is that as far as you can throw?\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "33fbb3e03cdbdf6335cff60882935d883af7b56b3b812b419c545eea6b79d42c",
+    "file_sha256": "b62d718f7643a7ebf7b32c596a7f08cc995451649993bdaad95a939b47f42993"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p06s1-clear.wav",
+    "sha256": "d635e14da8ffd0b50e7bb2b9d16eedc6a63371e258b225bd55ad9869939f6190"
+   }
+  },
+  {
    "key": "narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p07s1-clear",
    "app_paths": [
     "/kids/media/narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p07s1-clear.wav"
@@ -31006,6 +32556,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p08s1-clear.wav",
     "sha256": "48d83b67b4d77d2da1f81338a225317eb41c2556e6499cd46f4c174de8bd1e2d"
+   }
+  },
+  {
+   "key": "narr/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8/p01s2-clear",
+   "app_paths": [
+    "/kids/media/narr/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8/p01s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c1cc6c1bc320dad21761.wav",
+   "clip": "c1cc6c1bc320dad21761",
+   "seconds": 3.9,
+   "text": "Aliko lives in a small village called Mempasem.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0bc8c35a4517005ea531fb94b3239b4ed731c540bc5be701453b314501d37535",
+    "file_sha256": "32c52f7b1c81aa682af39850d093c51f5694ab4ffe1dc59babcfe0e37e01db72"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8/p01s2-clear.wav",
+    "sha256": "b657e37ea204e1f16ff7f9434e28845680d5d3c0366204e14d8b6df33d2c53af"
    }
   },
   {
@@ -31106,6 +32681,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8/p05s1-clear.wav",
     "sha256": "d936af7f44bddfe8df49887393d748c98c76c0c0e6ce5de2456c2c0c8cb70059"
+   }
+  },
+  {
+   "key": "book-questions/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8-q1",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8-q1.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cc25e9b742eee57e474a.wav",
+   "clip": "cc25e9b742eee57e474a",
+   "seconds": 4,
+   "text": "Which picture shows Aliko resting under a tree?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "75002d98db37a52d867f0271a335cfb66b8a66829b09783109e1b4616a2b2921",
+    "file_sha256": "107550a30a6c0b4669fdffbc5f40b5b81e2d060b3627803fdff4e15d71d2f0da"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8-q1.wav",
+    "sha256": "40b495bb788516395cf55851e8b7b024d77a8341b4d0db26eb0f6707845b0465"
    }
   },
   {
@@ -35234,6 +36834,31 @@
    }
   },
   {
+   "key": "narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p09s1-clear",
+   "app_paths": [
+    "/kids/media/narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p09s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/16831ce3d9005d551fda.wav",
+   "clip": "16831ce3d9005d551fda",
+   "seconds": 2.5,
+   "text": "He loves Tatomkhulu.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "2dcdcd92cf799be9514cf51b72e3ae19699be7bf5b92e5999248eb4a8ab1da7c",
+    "file_sha256": "85f53972b1f31a04306f59b65bde21eb49b34c92c3813690a73fffbe9d0539d4"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p09s1-clear.wav",
+    "sha256": "0e94ee17c8b7ca7644e726ca3c34afd7cd4de1a35410d2bf419f31ef63cf1623"
+   }
+  },
+  {
    "key": "narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p10s1-clear",
    "app_paths": [
     "/kids/media/narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p10s1-clear.wav"
@@ -35709,6 +37334,31 @@
    }
   },
   {
+   "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e0e65427f84a397b44e2.wav",
+   "clip": "e0e65427f84a397b44e2",
+   "seconds": 2.9,
+   "text": "Urmu and Urgen are playing outside.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c50372e09ffad6b168386fed0620660fa49cc22049fa904cc9d83407df23ccf6",
+    "file_sha256": "365ffec573f3d9e6e72f09e2428e10d21756dd19b625cec2303f153f639821bb"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p01s1-clear.wav",
+    "sha256": "8e9b9ec0f0e71fca7eaa12d5286ee2d04ddb99e99164a210c0fa5361571d0100"
+   }
+  },
+  {
    "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p02s1-clear",
    "app_paths": [
     "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p02s1-clear.wav"
@@ -35781,6 +37431,56 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p04s1-clear.wav",
     "sha256": "1bf635f3b110b3e56a288d087d99f8836724d7df598da37ffa1ae00808e637e4"
+   }
+  },
+  {
+   "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p05s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p05s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fea82caab80ae3eaca68.wav",
+   "clip": "fea82caab80ae3eaca68",
+   "seconds": 5.1,
+   "text": "One by one, Urmu and Urgen start throwing marcha into the pond.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d7f2bb92a1482e66a6a6bf56edd8796456b9555a912d3c31c036a731d9948e44",
+    "file_sha256": "38d8e9e17c02d7eb4e64985b0c4f397249d7c151497530e3885245cbfcc60ede"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p05s1-clear.wav",
+    "sha256": "d2a1cb286b1d24f0b6a0a1afb83bbbf9a3835b6057973a76f6883bfed1fca710"
+   }
+  },
+  {
+   "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e3fdb2a461c43d3fcf7.wav",
+   "clip": "8e3fdb2a461c43d3fcf7",
+   "seconds": 4.35,
+   "text": "\"Oh no, I can see Aapa Aama.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "57de12f4302993be6ed342c19c0c8638c06648a8ab28960e93956a3f0aeb486d",
+    "file_sha256": "e035a9ccf776b28f179ee2fe7936cf626e635484a85805401b6ff7b355ebc218"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p06s1-clear.wav",
+    "sha256": "fcfe866141f8a4f063242652f9c5bf91d39ab93825bb22aa81d829927d66d0f2"
    }
   },
   {
@@ -35909,6 +37609,31 @@
    }
   },
   {
+   "key": "book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q1",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q1.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bb0e33d2b4143e3022c7.wav",
+   "clip": "bb0e33d2b4143e3022c7",
+   "seconds": 4.3,
+   "text": "Which picture shows Urmu and Urgen playing outside?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "e7140b14170cd759c8a7e54f963387cf8a7c5649029aa1e4fca25770191d5192",
+    "file_sha256": "da4449a4101db0ecc1d3520200f9d22972d41edc531e88d9869b715fe4bd96a2"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q1.wav",
+    "sha256": "ffe4c7eed372e6e09c9f11a574904e669a8df738b0b8eb78c8c276999830b480"
+   }
+  },
+  {
    "key": "book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q2",
    "app_paths": [
     "/kids/media/voice-g1/book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q2.wav"
@@ -35931,6 +37656,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q2.wav",
     "sha256": "05d5134d73e337084efbbb4e20b59b3d6fa4d32ebdec47e0756c358dcaa21d73"
+   }
+  },
+  {
+   "key": "book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q3",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q3.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f4b0af3a57b73e75f3ec.wav",
+   "clip": "f4b0af3a57b73e75f3ec",
+   "seconds": 3.85,
+   "text": "Which picture shows them making new marcha with Aama?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "2b9088bc34684acecffaab23d53ab15b280729625cefc9340054a8bb6b1a7a7f",
+    "file_sha256": "d409c101d1768bec7ca9ba573bba720df92bd147a7ae244a01dcd40a83d2308b"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q3.wav",
+    "sha256": "25b7633e61910ed94fa28f4a20006c05cfdbffcce32fb320b253aec03556ff09"
    }
   },
   {
@@ -36209,6 +37959,31 @@
    }
   },
   {
+   "key": "narr/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec/p11s1-clear",
+   "app_paths": [
+    "/kids/media/narr/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec/p11s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c8aac5158d1e301d9792.wav",
+   "clip": "c8aac5158d1e301d9792",
+   "seconds": 3.55,
+   "text": "That night, Mouse had warm and cosy dreams.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f6b9ce04348e97def4595a748e25b9c2e3edf175646270672adbbab02deabc65",
+    "file_sha256": "f06df8cff707a339e8340816e2d04eefd2fc6b998583e1c09575273446449e38"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec/p11s1-clear.wav",
+    "sha256": "8aa46398d8f5c4e5f65d35bb1640a7f486ea5c5dd668371183790ed00f79ffac"
+   }
+  },
+  {
    "key": "book-questions/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec-q1",
    "app_paths": [
     "/kids/media/voice-g1/book-questions/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec-q1.wav"
@@ -36281,6 +38056,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/book-questions/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec-q3.wav",
     "sha256": "7a11435d5873e7ea31ba9936c867e4f7a65b838f8cccea6eb4c8d545b149bb16"
+   }
+  },
+  {
+   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e9498cff4de35282e8b7.wav",
+   "clip": "e9498cff4de35282e8b7",
+   "seconds": 2.4,
+   "text": "My name is Abdou.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9d49147c5b1b6a50d42741d7755204c2cdbbc87447c1b46a2caf8b30a1b7dff5",
+    "file_sha256": "77a75940a6e32e125234fbe33b72f1342e7be5d5929ab557b76b59f7007e6588"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p01s1-clear.wav",
+    "sha256": "4d54bdffc854948b3b8837904f690d2bdcbe509688abc23626edb1fe4b397eab"
    }
   },
   {
@@ -36409,6 +38209,31 @@
    }
   },
   {
+   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/727249984a37db90ca32.wav",
+   "clip": "727249984a37db90ca32",
+   "seconds": 3.55,
+   "text": "My friend Oussou caught a fish with mud.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f14406337e2cb88009a2c4ed0f3313d0bc5d86498f5cd5e87f9095e182ac2d0a",
+    "file_sha256": "95f9aa59d5f62c6e58f611fb538c358f12361376d381245e2a90cd7f3b4de718"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p07s1-clear.wav",
+    "sha256": "28f0cb5d11ae47bc44f0fa3ede6f6236ef8a542103f44c1064672fc177159df1"
+   }
+  },
+  {
    "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p08s1-clear",
    "app_paths": [
     "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p08s1-clear.wav"
@@ -36456,6 +38281,81 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p09s1-clear.wav",
     "sha256": "67994564918da18f65f82db60499c8726872a2148679e2f1841816f959907aef"
+   }
+  },
+  {
+   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p10s2-clear",
+   "app_paths": [
+    "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p10s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a0963dad7dc49bae46ae.wav",
+   "clip": "a0963dad7dc49bae46ae",
+   "seconds": 4.2,
+   "text": "But Grandma explained, \"This Fish is called Noumbo.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b2fe61084484d76677d0932a6dde79e81d0b156c1c17489cd07c1e9b8ece1c40",
+    "file_sha256": "d8c7750b1b16d8575de5032b57d150676ad02c1f0bcfa83ef42f0773b690a388"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p10s2-clear.wav",
+    "sha256": "987ae993120da1f8b977037cccafaf59566c39cd80b4fa9a685a2d7d8663726b"
+   }
+  },
+  {
+   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p11s1-clear",
+   "app_paths": [
+    "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p11s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/79f9474ddaa087eea883.wav",
+   "clip": "79f9474ddaa087eea883",
+   "seconds": 5.4,
+   "text": "\"You must not touch Noumbo when it's alive,\" Grandma reminded us.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5b2d76c7672865e0681d8fd4088e223d52692bdd9f788ee5381ca71190eed4ec",
+    "file_sha256": "cb3bd681cc584015b22fbd514b3f4974f6ab14a8417d0546dc3718dcdaa66562"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p11s1-clear.wav",
+    "sha256": "b73746da9c5766b0b00d77be555e319b11d04c2559f1b3f60bd3a9d7bde4b255"
+   }
+  },
+  {
+   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p12s1-clear",
+   "app_paths": [
+    "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p12s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ed4a785fa3d7b8c8f5ec.wav",
+   "clip": "ed4a785fa3d7b8c8f5ec",
+   "seconds": 3.75,
+   "text": "From then on, the children looked out for Noumbo alive.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f4b94fa0f9fe871d775926956cb514fd1528594242c6a038e10487b0e32e2932",
+    "file_sha256": "7d95c40681bba08a149679026d630901f4b97aad46eea49beaef2893babf47b3"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p12s1-clear.wav",
+    "sha256": "16d916120d0ccf6f7d9b87459e81fa931d67cc8ce0bddc7ac5affdab88772f25"
    }
   },
   {
@@ -39559,6 +41459,31 @@
    }
   },
   {
+   "key": "narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p03s3-clear",
+   "app_paths": [
+    "/kids/media/narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p03s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8bd06d144e15570ca3f2.wav",
+   "clip": "8bd06d144e15570ca3f2",
+   "seconds": 3.3,
+   "text": "A white cat and a grey cat are sleeping.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c64e4d749ec11da090454a3e72c634ad54f171127154acbf71fd036013ec0b59",
+    "file_sha256": "d22b696762b16cde06dcea492b5c5a7f4ebf45bcbf7a0627ced8c953e7944bd2"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p03s3-clear.wav",
+    "sha256": "c13b991264c57dc4c35be9a0e240304728825d25e890bfc8da1495ee4af0db17"
+   }
+  },
+  {
    "key": "narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p02s3-clear",
    "app_paths": [
     "/kids/media/narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p02s3-clear.wav"
@@ -42209,6 +44134,31 @@
    }
   },
   {
+   "key": "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p01s2-clear",
+   "app_paths": [
+    "/kids/media/narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p01s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f59f63d3342c6bd6d20d.wav",
+   "clip": "f59f63d3342c6bd6d20d",
+   "seconds": 2.7,
+   "text": "His name is Olly.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4519d952b70bfae043863a707d8ac9c3306726bcd282ddc68e67da9ff7ec8cb0",
+    "file_sha256": "5e0e294fd9c522aa8d387a43434574abaacfb2b33c49d5a2f7f18ac6016ca887"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p01s2-clear.wav",
+    "sha256": "a6f1321590cea32aca303e442b595a1d523af330c1a1450548ca494f677fc7d3"
+   }
+  },
+  {
    "key": "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p02s2-clear",
    "app_paths": [
     "/kids/media/narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p02s2-clear.wav"
@@ -42584,6 +44534,31 @@
    }
   },
   {
+   "key": "narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/213eb0e2fd9950e3713d.wav",
+   "clip": "213eb0e2fd9950e3713d",
+   "seconds": 2.15,
+   "text": "We are wearing our pyjamas.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "541fd46f80f0b95a749c2a4156e8b2b4a058aff53bb44224d1948ec917efa089",
+    "file_sha256": "edbb5ed506764f2f3c087ac1af912b270218f882a311611a7755fef6a8095c4a"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p07s1-clear.wav",
+    "sha256": "42e819618d8c4a94236925edc03382ec7d6c9371bb5c20670a87622d2f3b3629"
+   }
+  },
+  {
    "key": "narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p08s1-clear",
    "app_paths": [
     "/kids/media/narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p08s1-clear.wav"
@@ -42606,6 +44581,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p08s1-clear.wav",
     "sha256": "814c1e3fce263aaff39925f93fd652239ac3e12f24e94fdc0c8e27da5e94cf1e"
+   }
+  },
+  {
+   "key": "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p13s2-clear",
+   "app_paths": [
+    "/kids/media/narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p13s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1a90524d9253cbca22c8.wav",
+   "clip": "1a90524d9253cbca22c8",
+   "seconds": 2.1,
+   "text": "Yes, I've found Olly.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "e35a0e0e8838523f6f6705ad18e94341953663fc2def7ce7e8276dd5af5c03c0",
+    "file_sha256": "64cfb99783c6e800a2bc7c108e8f404132086ce2b0307e7cdff089267ddc6264"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p13s2-clear.wav",
+    "sha256": "e239385473b3cc80c8f8dee02bb4fd2dcfee5f47998ea328da0c6e8b9da0b396"
    }
   },
   {
@@ -42756,6 +44756,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/0793464b-8211-455e-963f-045fc98ce301/p12s1-clear.wav",
     "sha256": "f76a9ab48ea5f768b3693d5dbda11532eb00b614a89d5d677198113aa0426908"
+   }
+  },
+  {
+   "key": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p14s4-clear",
+   "app_paths": [
+    "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p14s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4c9b886f3c4dee6eaa63.wav",
+   "clip": "4c9b886f3c4dee6eaa63",
+   "seconds": 2.9,
+   "text": "And Akku even forgot about being ANGRY.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "25ce4e0e77eb957a0d3a9660c9a622d70f4e84b9b891f13ca31e822d2d8780f9",
+    "file_sha256": "c229dfe2b2cd3bd987e9399dccfd1cb262517ae4f737d88e6c0b4c849af2dca0"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p14s4-clear.wav",
+    "sha256": "62680e9716c0ada5b29dfc606947758513104cc17616f790c171f3a0afc40843"
    }
   },
   {
@@ -43109,6 +45134,31 @@
    }
   },
   {
+   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p07s2-clear",
+   "app_paths": [
+    "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p07s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/21c3513d6e2895dc2e59.wav",
+   "clip": "21c3513d6e2895dc2e59",
+   "seconds": 1.7,
+   "text": "Gappu sits down .",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6dc637403eb2e02ecfbb7636a7a086e4d09b800a6b4c72687d7a3e663686ca79",
+    "file_sha256": "8764e494f0bba1f575cc4e4612109e5819ac48b3df5f6eae4c66e24200d481c9"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p07s2-clear.wav",
+    "sha256": "1ad9ded231bb46f7a1b7ba6cb22bf31b8a908bb3c9ee27c0a747598833e88d52"
+   }
+  },
+  {
    "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p09s2-clear",
    "app_paths": [
     "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p09s2-clear.wav"
@@ -43156,6 +45206,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s1-clear.wav",
     "sha256": "7c615b297236ca3a85868a56e3701de2d6b828c009f83324d6a5624239a5cf3b"
+   }
+  },
+  {
+   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s3-clear",
+   "app_paths": [
+    "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d9fa7d0c3cc9c3130342.wav",
+   "clip": "d9fa7d0c3cc9c3130342",
+   "seconds": 3.1,
+   "text": "She tells the class, “Follow Gappu!”",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f35d2bd386b77f82a14c24b112ec74098c1db374b72b10dc71e51f21b87cc15c",
+    "file_sha256": "ea2155baaf4edb9a96460f096d8efd98b68f2fba5edbb8bc995ca49111e1356e"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s3-clear.wav",
+    "sha256": "455cb547211cfe92f6032c4c040012aba2f580c9a8b5468e38d2135fc7cbb0e2"
    }
   },
   {
@@ -43606,6 +45681,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p15s2-clear.wav",
     "sha256": "07c77ee6b52d68da6ce203f0bd1d3915a4869ffb47478f0dca87b862746c1daf"
+   }
+  },
+  {
+   "key": "narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p16s1-clear",
+   "app_paths": [
+    "/kids/media/narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p16s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9886f6d289d01d8d6272.wav",
+   "clip": "9886f6d289d01d8d6272",
+   "seconds": 3.1,
+   "text": "What are the 7 colours of a rainbow?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "14c9125b3f50e604fca20f917d1286e31712a9f660c68c293baeb212a3ecd541",
+    "file_sha256": "b57c6a7204e4dc44ec02035ae5c349545651f2fd504028458ae41145cd4f674c"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p16s1-clear.wav",
+    "sha256": "bb77ba36682ba58a3b6f199112492b4d928af0507dd5a49b35de825b38b24f62"
    }
   },
   {
@@ -49634,6 +51734,31 @@
    }
   },
   {
+   "key": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-story",
+   "app_paths": [
+    "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5bf13f94ef7fa68a7d0e.wav",
+   "clip": "5bf13f94ef7fa68a7d0e",
+   "seconds": 2.4,
+   "text": "I’ll keep you cosy like a mother hen.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "09e921edb3250f49cd06e7e4d615c923459cf2c40e38ab8d5298826aca0c3758",
+    "file_sha256": "202684cb1383b4352ed95fd892bded7932805a18b0e8866c7c5a760e8824d67d"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-story.wav",
+    "sha256": "75c1c23e7ad9999fc1aea0bb37c2272386ea351fcfca82aca16dfadf623a7184"
+   }
+  },
+  {
    "key": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s2-story",
    "app_paths": [
     "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s2-story.wav"
@@ -49706,6 +51831,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/5c146c63-ae43-4283-a107-d102a0d080e3/p06s3-story.wav",
     "sha256": "cef9535fa8ad33721cf5c7e9b464a87648f62408e6f7b5f63b00ac13be692353"
+   }
+  },
+  {
+   "key": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p01s2-clear",
+   "app_paths": [
+    "/kids/media/narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p01s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a9bf6f8c3d493e24ec56.wav",
+   "clip": "a9bf6f8c3d493e24ec56",
+   "seconds": 3.75,
+   "text": "We hold a baci ceremony for her.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "06c81de1f588ce3714b7f4157dcc47c7ebb801fc39ee4e21bafc62e61044f513",
+    "file_sha256": "b875fc562c437632e106dd6dde2323b8bd26b321d038ce63d74e8dc335f33973"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p01s2-clear.wav",
+    "sha256": "99710163324291fb626fe5bfe5de4a368ff437ca664d44576f846ce7506b7af1"
    }
   },
   {
@@ -50306,6 +52456,131 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p02s2-clear.wav",
     "sha256": "64ea9ae8e72e71694978ca0bf5043e18731cf4488fcf2ad6e3f9497ed055392f"
+   }
+  },
+  {
+   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p05s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p05s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/49d61ee6844dea8058d6.wav",
+   "clip": "49d61ee6844dea8058d6",
+   "seconds": 3,
+   "text": "2 + 3 = 5 fish",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "ed1c0080d942d0b95bba348a8bb7cd6bf7c1171f0483faef58844e199296647d",
+    "file_sha256": "9013dca413c5335af9b3179ec98528f6eda0f5a1c99453c7bef0a9eb99ce104f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p05s1-clear.wav",
+    "sha256": "9e055ab31b7056a59b7fdcb6714c29ba3da31e779aa4bbd935bba949b4c49dde"
+   }
+  },
+  {
+   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/11e9de0ecc689e443e5b.wav",
+   "clip": "11e9de0ecc689e443e5b",
+   "seconds": 3.55,
+   "text": "3 + 4 = 7 pigs",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "238028612587aef2d051bab7cecd172c11502ec2828838e0675da7ed46a4c170",
+    "file_sha256": "87bcf7519bbd62ef7d9e627af59c5b0bfa5710a96817b9abb246d3f2dab1ddf3"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p07s1-clear.wav",
+    "sha256": "1eefdfe9974a43b2b45774633395c235c670c5868b9e6ec084365b7f9b019294"
+   }
+  },
+  {
+   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p09s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p09s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c882b45e434ce0204d3e.wav",
+   "clip": "c882b45e434ce0204d3e",
+   "seconds": 4.05,
+   "text": "4 + 5 = 9 butterflies",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "220b8d0b6993168343a1ecfe0786e82d0e8f7724437812db022f2ab8542d5ccb",
+    "file_sha256": "1cea6a12c2b9cce3a02b171f8240f7a79c3627e516c098d3782655ff81522f94"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p09s1-clear.wav",
+    "sha256": "5ba952b39d972cb28c084aa97a6cf6cbfa7b637a950ae3724f12a932cb7693fe"
+   }
+  },
+  {
+   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p11s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p11s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a192ebaa9003aa918611.wav",
+   "clip": "a192ebaa9003aa918611",
+   "seconds": 4,
+   "text": "5 + 5 = 10 worms",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "482ddf8b319b791e7af6980f746285d4930769548bc5756ffa74799ed91ea1b3",
+    "file_sha256": "5f7183a575faf82e6e2e3ce8f9cb86a51d5e2f4571f3ce2558a05eee7e5d4ade"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p11s1-clear.wav",
+    "sha256": "9d6c9b6afa2bd3de18f1171833d444315821a5635e7e91ee3f9bddc7282cb9ec"
+   }
+  },
+  {
+   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p15s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p15s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5e38189d8faf0256a3f4.wav",
+   "clip": "5e38189d8faf0256a3f4",
+   "seconds": 6.15,
+   "text": "1 +1 +1 +1 +1 +1 =6",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b67d300760651415ecaa27b8ef6d4a526843496376e6ce9f4e12e91836b3ab87",
+    "file_sha256": "20bf0cb592aa494ef52357893463a955c3b43cbe32801d84aee735e2d66afc83"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p15s1-clear.wav",
+    "sha256": "dc44084f1ddbca06756deb4f2ba1ab30ab191b47a93836b68717d34a92f23d4c"
    }
   },
   {
@@ -58909,6 +61184,31 @@
    }
   },
   {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s4-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fd7f4e70dcd11c7762d3.wav",
+   "clip": "fd7f4e70dcd11c7762d3",
+   "seconds": 3.25,
+   "text": "\"Ameena must be up to something,\" says Daadi.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9c0574c3a7671b071ca8ffeeac389d449b59b2f05e136524d5a5671220b640ef",
+    "file_sha256": "bb45930bd0153b193d71f6b22ada02af632666754e9f8009411ae5ef1a792add"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s4-clear.wav",
+    "sha256": "9544f37c9d6eb0d6f0ff81042ab8e614dbe0fdcdb369e0d600e4f827bfce9418"
+   }
+  },
+  {
    "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s1-clear",
    "app_paths": [
     "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s1-clear.wav"
@@ -58931,6 +61231,81 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s1-clear.wav",
     "sha256": "16d62fa2a3b821cbb8e58a533f7176d27c5074f2447597f801421267d6fd124a"
+   }
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s2-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/10447bdfdde1cae6dade.wav",
+   "clip": "10447bdfdde1cae6dade",
+   "seconds": 2.45,
+   "text": "Ameena smiles.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "617bdb82ebd086f7cb51c7e5d6e732117ddcf5e2e347de02ea967b04367208e0",
+    "file_sha256": "cc1a26911a9b651a82e54c2f1d483e1db3d2ce4d9b6cb6ad85acff279fa6cb94"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s2-clear.wav",
+    "sha256": "a760ea1bea6cdd2290cc20acd7b791530a6eeee7147d9ff988636b44005d3147"
+   }
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s4-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1c5501b81b8b1dccfada.wav",
+   "clip": "1c5501b81b8b1dccfada",
+   "seconds": 2.95,
+   "text": "So that is what Ameena was up to!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b723eb2e72a546123c9800c008e8b4d9ff29f14600d94d1b0bc47afbd2986fba",
+    "file_sha256": "2af09458e3b8002ecf0a621dd89e84d2d9780fda2be852ed208ab75f1bc563a9"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s4-clear.wav",
+    "sha256": "832cea1d8efdbb0836d37ef3f85a38aa6453e1aa49acf9dbb39aeb8ff8d0171a"
+   }
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s5-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s5-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d88252ac68377cc3a3b8.wav",
+   "clip": "d88252ac68377cc3a3b8",
+   "seconds": 1.3,
+   "text": "says Aapa.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "2b55d01edd08a23efed6290d0e85eec10b84aaccd5f98f073b1628733d236bee",
+    "file_sha256": "15149ebeb457810e1bfb1ded447b4b6d362d3a451cb327fe89d8900e041ee27d"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s5-clear.wav",
+    "sha256": "7f7a86817227ef6c749f9d09f43dd7823679235faeeeb470403eec2df324b545"
    }
   },
   {
@@ -59009,6 +61384,31 @@
    }
   },
   {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9fb520e2a7dd1cb65dd2.wav",
+   "clip": "9fb520e2a7dd1cb65dd2",
+   "seconds": 2.7,
+   "text": "Aapa wants to paint the sky.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f5071459fe2fc9c7c57d6c74bd0b2a069d5f50098cbf7e066040b9211c24443c",
+    "file_sha256": "ffba6fd4be12ad604e22c577a6a2fe294018e9812167a59d6da3c574c247d6b9"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s1-clear.wav",
+    "sha256": "3bda12aab7b4d2f75a9f44551357d095c660e45544987a45ba166548c30def0d"
+   }
+  },
+  {
    "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s2-clear",
    "app_paths": [
     "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s2-clear.wav"
@@ -59059,6 +61459,31 @@
    }
   },
   {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e6baf2bf7d070577fcac.wav",
+   "clip": "e6baf2bf7d070577fcac",
+   "seconds": 3.1,
+   "text": "Ammi is going to solve the crossword puzzle.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "2aec805bb38d55b5b84d9048a7402e6632f4d3f961988ec406a6395b793e29f6",
+    "file_sha256": "29d94ba1d43e85aedc016cfbe860323fd088d360538219800094b28e67943563"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s1-clear.wav",
+    "sha256": "bb1b862a2e07ce0870fbd61770c7d6cb32931ebf2af5df98a0a49d81e4901d3b"
+   }
+  },
+  {
    "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s3-clear",
    "app_paths": [
     "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s3-clear.wav"
@@ -59084,6 +61509,31 @@
    }
   },
   {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p04s1-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p04s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c89fe654ead5125f4385.wav",
+   "clip": "c89fe654ead5125f4385",
+   "seconds": 4.3,
+   "text": "Daadi’s needle moves like magic through the clothes.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "2f8827dd15d6c10679e9b8e9a05e50cc41ac27dd72e174f5d7163446d6d84d2c",
+    "file_sha256": "37e4e29049016d505cfa41b223418bc8dbff076490b2c6dead76243246abdc41"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p04s1-clear.wav",
+    "sha256": "ee197629aff8d60a2761d593884fa514f38495f9cacf05917fb88baebe1eb628"
+   }
+  },
+  {
    "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s1-clear",
    "app_paths": [
     "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s1-clear.wav"
@@ -59106,6 +61556,106 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s1-clear.wav",
     "sha256": "91a2eef2953c681ff565aa7b3c43fa1b0975bfa50c3dd55241e3eef7bd0a4d48"
+   }
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e5ce6d571a2b52340795.wav",
+   "clip": "e5ce6d571a2b52340795",
+   "seconds": 2.2,
+   "text": "\"Ameena must be up to something.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "bc8a5cf2ea8639da1bdd100a77790793003887023e7ab9ab7e61da7b750d90e3",
+    "file_sha256": "a2acae788ea215cc32786921210c1b921f0cba9b559c205f69610422bae2722e"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear.wav",
+    "sha256": "dcbed22c40f69df2ccacb57b494ff5b88e1e5e30c537e98ac112fdbcaee60a8c"
+   }
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ee89a06f10d36daea5bd.wav",
+   "clip": "ee89a06f10d36daea5bd",
+   "seconds": 2.05,
+   "text": "\"Where is Ameena?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "38b17b0b7ce19fe1f52331b4b82374b618ac8ebeb7d83985c55bad17b744b75a",
+    "file_sha256": "a80bb09a8c2e0c4057068123672c896fbe30861dd12ffcbc0f16c2e33b9518f4"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s1-clear.wav",
+    "sha256": "375fb52bcc21511479b3a79965945e6128b7566fddd46957e8bac8189a8e479f"
+   }
+  },
+  {
+   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s2-clear",
+   "app_paths": [
+    "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/65e54231672f3801cfc7.wav",
+   "clip": "65e54231672f3801cfc7",
+   "seconds": 2.15,
+   "text": "Have you seen Ameena?\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c6fdfb3b9d0674239b7889335b05efcbaf9780d39a8a7f641be8eef1c370f0fb",
+    "file_sha256": "691c0ca5c8d6c9b6c87bc6f521b31c78b426f055825944a0a6244fd53453bf3a"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s2-clear.wav",
+    "sha256": "17090699d4386ef28f0f6118280ebbffad77210db5ec4515e5d4d22c5f978ed1"
+   }
+  },
+  {
+   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p05s3-clear",
+   "app_paths": [
+    "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p05s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1f5828abeb9f0c414bd0.wav",
+   "clip": "1f5828abeb9f0c414bd0",
+   "seconds": 2.6,
+   "text": "Thabang's dog poops in the car!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f36c4821545386e4808db1c9ef966d2357472a4900fc58e3505a71dd6ec3b797",
+    "file_sha256": "333e7745fedd90db5f504aae382b7de6c1c176912ec8ab18483869f978e1bda0"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p05s3-clear.wav",
+    "sha256": "ee8f33cda543142559cf9577e2a865d830b9e73451734652cc14cf199736b356"
    }
   },
   {
@@ -59184,6 +61734,31 @@
    }
   },
   {
+   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ed27d55009a37191c94e.wav",
+   "clip": "ed27d55009a37191c94e",
+   "seconds": 1.8,
+   "text": "Khotso rides a donkey.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f0d1017683ef21e1c9a823d96abcbafcb35c20f612186f5c72b9fcaa4e7e4b27",
+    "file_sha256": "4a7d38705e5a24e9b833649dc792dd48a38ea3daf36d4b73c65fe06f30ef56b7"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s1-clear.wav",
+    "sha256": "fa1b8cd32e4c5e6482b993d7b10651bf00c2db83d4f9d73f662715710011d6cd"
+   }
+  },
+  {
    "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s2-clear",
    "app_paths": [
     "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s2-clear.wav"
@@ -59206,6 +61781,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s2-clear.wav",
     "sha256": "2eb64faf768a3a7659933ec51c29a740d63274f2f2551b32d1ae78253d938eb5"
+   }
+  },
+  {
+   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s3-clear",
+   "app_paths": [
+    "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e9e980ff87fc32d1a277.wav",
+   "clip": "e9e980ff87fc32d1a277",
+   "seconds": 2.4,
+   "text": "Khotso and his donkey eat together.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "cb3d2f6939621e6ec1fbc4af208cf7cef43d79d7efc16030b0f41e23fdce2fb0",
+    "file_sha256": "0354e6676b7e03cad6607b7fcae4e8f9d6fd2645b6cee3486d0c6aa29523b1bd"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s3-clear.wav",
+    "sha256": "e25c1f2fd532efb6ac43295a3f242c58b9974a4a007c13284f4606453116ffe5"
    }
   },
   {
@@ -59381,6 +61981,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p04s2-clear.wav",
     "sha256": "0ccee282861af74a9820ff3567055884a08dbfb180809d7529d4d75392d23864"
+   }
+  },
+  {
+   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p04s3-clear",
+   "app_paths": [
+    "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p04s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1625f3f47594d0babd94.wav",
+   "clip": "1625f3f47594d0babd94",
+   "seconds": 3.4,
+   "text": "The horse pulls the plough all by itself.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "e5ae1b651031453aef82cc86690f5202b419fca5b003298df3060e3d3abdcb50",
+    "file_sha256": "141e55f5bbbe845f581406885db53397abaa2583a45f82793bef3888a3a49f7c"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p04s3-clear.wav",
+    "sha256": "1bbcf66d6778ca3158d54162f82c630694ae3ec14c7b919b76183689fed70c44"
    }
   },
   {
@@ -62984,6 +65609,31 @@
    }
   },
   {
+   "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p10s1-clear",
+   "app_paths": [
+    "/kids/media/narr/69985581-b57e-4f1a-ac58-04895ecb524d/p10s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/10956c591733109fb888.wav",
+   "clip": "10956c591733109fb888",
+   "seconds": 4.8,
+   "text": "While uGogo bakes for the hungry travellers… Muzi builds.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1d2bdbae15e82cc4cf46fba48dea57b67400f9a101d79d61bf7e4a8ec2fd1b4e",
+    "file_sha256": "9534c4b90d82b2059603b52870003ce56908b42ea807961f8c499ebd55403304"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/69985581-b57e-4f1a-ac58-04895ecb524d/p10s1-clear.wav",
+    "sha256": "4c77e3e1db7833447faaf5ff695416698c6750c40a85135a44f333cb7b3982a0"
+   }
+  },
+  {
    "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p11s1-clear",
    "app_paths": [
     "/kids/media/narr/69985581-b57e-4f1a-ac58-04895ecb524d/p11s1-clear.wav"
@@ -63081,6 +65731,56 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/69985581-b57e-4f1a-ac58-04895ecb524d/p11s4-clear.wav",
     "sha256": "db4e161c517f1e4289320de77847bf082c8e2371b114dd1816e264baaa823ca7"
+   }
+  },
+  {
+   "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p12s1-clear",
+   "app_paths": [
+    "/kids/media/narr/69985581-b57e-4f1a-ac58-04895ecb524d/p12s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5d64ae867d19275ea992.wav",
+   "clip": "5d64ae867d19275ea992",
+   "seconds": 2.45,
+   "text": "Oh, Muzi, laughs Gogo.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9d29ded6504a43c53a2728239633104ae325dc712b12e94e55880d7679a1b5db",
+    "file_sha256": "2b535b0ee3960fe27fabab1580104139d80b868eefa79c6359c989724e48f7e7"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/69985581-b57e-4f1a-ac58-04895ecb524d/p12s1-clear.wav",
+    "sha256": "4bb898b5f9d331b5c93158115b7ee4305c1aeed157383b1a1ee4b7b20ad56b54"
+   }
+  },
+  {
+   "key": "narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3dcb1a8eeb7bd26e64b2.wav",
+   "clip": "3dcb1a8eeb7bd26e64b2",
+   "seconds": 4.6,
+   "text": "Odongo and Apiyo waited for the school holidays to come.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9842784ace5f6d18defffc8de389991061ef62ff754743826687d6df719ada2e",
+    "file_sha256": "fc4ddce9013767727279a422bc248b4fecf9cb8aa9f53fe14abd595be4fa72f5"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p01s1-clear.wav",
+    "sha256": "bfe9599148026fc39f712769aac0793a430adef622bc97c164bfddeaed2c7442"
    }
   },
   {
@@ -63256,6 +65956,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p07s1-clear.wav",
     "sha256": "94ad7d91e3eb5e70712748649e7b6319985782cb68f129f4e27ad9f88dd37810"
+   }
+  },
+  {
+   "key": "narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p08s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6fc8e5ed183cb053847a.wav",
+   "clip": "6fc8e5ed183cb053847a",
+   "seconds": 4.15,
+   "text": "Odongo and Apiyo played with butterflies and birds.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "efdc8898838fe7e867831ef3f80fbc08af00596f888f6799ab1d0086618ad8d6",
+    "file_sha256": "2fdc267c8f0667a8eab46a3f2370b955a75f93f1b9ca37051f79bdf65d1eab60"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p08s1-clear.wav",
+    "sha256": "d8f9350773626ec1dc2369835dbddfcb4d2d6ff5be6b3aa7133bdd94b06f0b8d"
    }
   },
   {
@@ -63456,6 +66181,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p13s1-clear.wav",
     "sha256": "0651528f5ed48c17d8ba2b56f7bec6f213e013498aeac93b426a039fc3109c74"
+   }
+  },
+  {
+   "key": "narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p13s2-clear",
+   "app_paths": [
+    "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p13s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3ca7150618a0dceae09a.wav",
+   "clip": "3ca7150618a0dceae09a",
+   "seconds": 2.25,
+   "text": "They ate a neighbour's crops.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "21f1cf81023b821feb8c5e7e486f7268fbe0927b61efb3439a4f9c7bc6a6bc9a",
+    "file_sha256": "565cff041d8e5677e6b743db3972a485da16e1819f3c893fba61d6e363771b79"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p13s2-clear.wav",
+    "sha256": "47d4dbf6c1a70b74f5558221c0f34a38160295df50eb6a782a24e001d07c35f3"
    }
   },
   {
@@ -66959,6 +69709,31 @@
    }
   },
   {
+   "key": "narr/4cd652fa-d087-4bfa-9169-36f58ab38957/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/4cd652fa-d087-4bfa-9169-36f58ab38957/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/85d74e84f30d4a304df3.wav",
+   "clip": "85d74e84f30d4a304df3",
+   "seconds": 3.35,
+   "text": "Amara lived with her mother, Margy.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "70a635c894f0d47989aed203e14fa5c3b4ed4ce1d5d03458df44fa729f3d190b",
+    "file_sha256": "538d68bf67fb1bafbb73b22b8e5cafa5b21692dd763b9b0f04abe7d5897e6102"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/4cd652fa-d087-4bfa-9169-36f58ab38957/p02s1-clear.wav",
+    "sha256": "872b820b69d480e83cfcc03e84b74da643b6d06ee8e54323dcdc681bc809ddd3"
+   }
+  },
+  {
    "key": "narr/4cd652fa-d087-4bfa-9169-36f58ab38957/p02s2-clear",
    "app_paths": [
     "/kids/media/narr/4cd652fa-d087-4bfa-9169-36f58ab38957/p02s2-clear.wav"
@@ -67581,6 +70356,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/416602f2-dedd-45af-9269-b917f83817fc/p13s1-clear.wav",
     "sha256": "e515fdb4a45a85f863d354b3e705e1ad5124b0da188bae2e09ec04300189b22e"
+   }
+  },
+  {
+   "key": "narr/416602f2-dedd-45af-9269-b917f83817fc/p13s2-clear",
+   "app_paths": [
+    "/kids/media/narr/416602f2-dedd-45af-9269-b917f83817fc/p13s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fa1069249e6d983bb27f.wav",
+   "clip": "fa1069249e6d983bb27f",
+   "seconds": 3.15,
+   "text": "And Adun ran away.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d61144511a66dd9438a72789d8b53513452c317223010be1d913cdab2fc0b631",
+    "file_sha256": "e67526425ac8aac9417430e936a2eb2291f8b2c042694658a135951aa1daf8a5"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/416602f2-dedd-45af-9269-b917f83817fc/p13s2-clear.wav",
+    "sha256": "d71a0e559304f5bb905dc5993097d23017b9fa11c44d411bcc608063aa68daac"
    }
   },
   {
@@ -68634,6 +71434,31 @@
    }
   },
   {
+   "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/05b449fdbe64b85be264.wav",
+   "clip": "05b449fdbe64b85be264",
+   "seconds": 4.95,
+   "text": "Mary Sangma and Josana Marak are next-door neighbours and best friends.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c91434aba26a3ecc53def83a6d990144b14d81f767266d3462b2689c16ee73cd",
+    "file_sha256": "49d9afa5e03240ffb64d1e5ca3a1e476b889d18580ba0cffd9aca2fee2544f62"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p01s1-clear.wav",
+    "sha256": "2448caba70bab949888e48f54f24d7fb06e97fccfa14296d5c2be49b6d781e4e"
+   }
+  },
+  {
    "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p02s1-clear",
    "app_paths": [
     "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p02s1-clear.wav"
@@ -69234,6 +72059,31 @@
    }
   },
   {
+   "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p12s1-clear",
+   "app_paths": [
+    "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p12s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cec62fdde2aff47babcf.wav",
+   "clip": "cec62fdde2aff47babcf",
+   "seconds": 5.3,
+   "text": "When Mary reached the other side, Josana was still frowning.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d4107f4c4630a04ddd9a9d8e0baf10c1138451aaf0d65131722dd27978c020f6",
+    "file_sha256": "4d9e8c5119dbedff9438d141bb4105deef8f1c3ed2dad713c1ee7621bb912ac7"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p12s1-clear.wav",
+    "sha256": "1d6122f564d1f1b3b87cc60b416efdb163d6eeda807f9f325c5f2ae288d669d6"
+   }
+  },
+  {
    "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p12s2-clear",
    "app_paths": [
     "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p12s2-clear.wav"
@@ -69431,6 +72281,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p08s2-clear.wav",
     "sha256": "96563eeb6d68788f9393a06210483af650971a11e52a39f6449cb60786261623"
+   }
+  },
+  {
+   "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p08s3-clear",
+   "app_paths": [
+    "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p08s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d200a9e2d0a709d76576.wav",
+   "clip": "d200a9e2d0a709d76576",
+   "seconds": 3.1,
+   "text": "\"To Josana’s,\" Mary replied.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6886f510089db5c0d97c59486c9839815367193812f4adfec474c7f2384bb16e",
+    "file_sha256": "c22027d2aefc069f6683728e3ba40f6f72cac6dc4eefc7ec197da2fe68b44247"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p08s3-clear.wav",
+    "sha256": "2e0a2f57d4b41085a5881d20abf86e9f41732ed2e011ef64efc32ec690b12217"
    }
   },
   {
@@ -70806,6 +73681,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/count/1-8.wav",
     "sha256": "7a0813494693ae9d9a1c3608679b23843cad798d7b576f022196986c1c11075e"
+   }
+  },
+  {
+   "key": "book-questions/1d66f456-e0f0-4cef-92ff-e257560f7293-q3",
+   "app_paths": [
+    "/kids/media/voice-g1/book-questions/1d66f456-e0f0-4cef-92ff-e257560f7293-q3.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/089d96dbea5bc256e093.wav",
+   "clip": "089d96dbea5bc256e093",
+   "seconds": 2.8,
+   "text": "Which picture shows Bopha drinking milk?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "72f02d36d06ed19d59932af49cf4bc7034515d81cb71f11cd46167a56e201d9e",
+    "file_sha256": "f78bbcc870a6f97e1bc05f73501c87c8a05666f03c25b65f90ba293ff9d4e596"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/book-questions/1d66f456-e0f0-4cef-92ff-e257560f7293-q3.wav",
+    "sha256": "75d593490458057cc0e4cdada4f2b7056d61fd71d0227f7ba2fdb3e2848211b7"
    }
   },
   {
@@ -72906,6 +75806,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/word/harder.wav",
     "sha256": "08edcd36ea5e054cfc05c47e45ce2d68700a7a59ec2be6a14a2c2f0409f4dad1"
+   }
+  },
+  {
+   "key": "word/mmmm",
+   "app_paths": [
+    "/kids/media/voice-g1/word/mmmm.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3411a38166a45dace500.wav",
+   "clip": "3411a38166a45dace500",
+   "seconds": 1.1,
+   "text": "mmmm",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "87eee136f73cd0a771068277f170bd4ad82d929fd17507e3939a5182186d40c1",
+    "file_sha256": "be627215062e7cc492efe4c63294f2f649a91783cb72f00acb1d343da8b4e150"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/mmmm.wav",
+    "sha256": "aa44b18474009f5982c6d05145898f19d6669d01735bb720e50c512f96cf0b77"
    }
   },
   {
@@ -75034,6 +77959,31 @@
    }
   },
   {
+   "key": "word/hmmm",
+   "app_paths": [
+    "/kids/media/voice-g1/word/hmmm.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1e679c519fe2f506ecf1.wav",
+   "clip": "1e679c519fe2f506ecf1",
+   "seconds": 1.85,
+   "text": "hmmm",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1d361e879f1bc0f0ed37c880c72fe4d15e6a3ba017c7bdc747dc4f5a72f8f27f",
+    "file_sha256": "a856e74390cf17c88640fee87d0e8e12056e9541da182ea5f2f81178d2aaec0f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/hmmm.wav",
+    "sha256": "0ed468f3c6a45b789a1c65c9fd9f4c87abf099644f840a5eca42c5271e93c2cd"
+   }
+  },
+  {
    "key": "word/length",
    "app_paths": [
     "/kids/media/voice-g1/word/length.wav"
@@ -75506,6 +78456,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/word/goodnight.wav",
     "sha256": "4f27ce2b2bc7070cb4359fe694094e0e9ab78c51a3d9997b0de7a22061f07aa7"
+   }
+  },
+  {
+   "key": "word/guide",
+   "app_paths": [
+    "/kids/media/voice-g1/word/guide.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/493b12e66f3512372ba9.wav",
+   "clip": "493b12e66f3512372ba9",
+   "seconds": 1.1,
+   "text": "guide",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "83ca68be6227af2feb15f227485ed18aff8ecae99416a4bd6df3be1b5e8059b4",
+    "file_sha256": "337cae78b7a6291ac372a073c5070b3c9039e656db402cd80a37dbc2dd41ef33"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/guide.wav",
+    "sha256": "35245155fdd23479a3e3ee706b873fc9b59b4adf4d8b032a247d2cc1af6d6563"
    }
   },
   {
@@ -77659,6 +80634,31 @@
    }
   },
   {
+   "key": "word/she'd",
+   "app_paths": [
+    "/kids/media/voice-g1/word/she'd.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/13c43ff1166fed789834.wav",
+   "clip": "13c43ff1166fed789834",
+   "seconds": 1.3,
+   "text": "she'd",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "78f02553e25998d19c0c091f133b9244f726e874c805d37a40f166b266e2a52e",
+    "file_sha256": "79b2454dfab16f5f03248dbf7704b0aff55c48d1361118091746abbbb4879b6b"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/she'd.wav",
+    "sha256": "c42d24aae26d6e96c9986709e9886d07e83f1c8439fd9e793cd2ec28d1411b3a"
+   }
+  },
+  {
    "key": "word/spotty",
    "app_paths": [
     "/kids/media/voice-g1/word/spotty.wav"
@@ -78306,6 +81306,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/voice-g1/word/pointy.wav",
     "sha256": "d38c6adcf6607cdcb4241330472f48bc3eec85caa8f5e5644536a69ea22523e9"
+   }
+  },
+  {
+   "key": "word/travellers",
+   "app_paths": [
+    "/kids/media/voice-g1/word/travellers.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a633d62b2e1940651f37.wav",
+   "clip": "a633d62b2e1940651f37",
+   "seconds": 1.15,
+   "text": "travellers",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5dd40cfcfbba23103de457ce779058d88af8410ada7113539816e1dc0ba6ff00",
+    "file_sha256": "5c92a188a3bd66ccfe22b0f8212949a83ea1e1679374d1f5acd87473172cb84a"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/travellers.wav",
+    "sha256": "8020bf9f116308df71b895d1d7980181771a32d5989dbb8381b6da58ab8ee33e"
    }
   },
   {
@@ -79959,6 +82984,31 @@
    }
   },
   {
+   "key": "word/hm",
+   "app_paths": [
+    "/kids/media/voice-g1/word/hm.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/298aa2a837c80c1ed0ba.wav",
+   "clip": "298aa2a837c80c1ed0ba",
+   "seconds": 1.33,
+   "text": "hm",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b82e2178ecf4d0c5859dc2e169d7fed8673f9f6eeb9f3591bed5f253b7742408",
+    "file_sha256": "56c1769b467a39bf38b7739c5f56c270207c1197202b5c8f498e5d3657d922f2"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/hm.wav",
+    "sha256": "0d6bf44521a82e0fdd3ad492617389ef4025e2e0c5ce4b601f2a0eae8d10c9b2"
+   }
+  },
+  {
    "key": "word/magical",
    "app_paths": [
     "/kids/media/voice-g1/word/magical.wav"
@@ -80534,6 +83584,31 @@
    }
   },
   {
+   "key": "word/dufff",
+   "app_paths": [
+    "/kids/media/voice-g1/word/dufff.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3498b25f2c0bd712d346.wav",
+   "clip": "3498b25f2c0bd712d346",
+   "seconds": 1.8,
+   "text": "dufff",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9d316541e8f78d3fecab475741a3b9501fb49da672cc2dec8d1831973fbf6a2a",
+    "file_sha256": "6b3a30737fda1597e23a027b94b68d74976de46d60bb0c9633bd2d4e4b96f5f9"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/dufff.wav",
+    "sha256": "77e69689f52109c97704d0e11b6068099dd3f568257efe09e70f4e3a45d92172"
+   }
+  },
+  {
    "key": "word/jaws",
    "app_paths": [
     "/kids/media/voice-g1/word/jaws.wav"
@@ -81009,6 +84084,31 @@
    }
   },
   {
+   "key": "word/honour",
+   "app_paths": [
+    "/kids/media/voice-g1/word/honour.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6fa32c1b3bd000ab5997.wav",
+   "clip": "6fa32c1b3bd000ab5997",
+   "seconds": 1.45,
+   "text": "honour",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a8e0fe140ed8c623c205f0804d3fdfb3fb05d2be77e71d44c00d95f7dbb97f86",
+    "file_sha256": "a2ff906bba0df59cb729a50bd3638e827ffba00e5662a6cb3a00b3c680d67d04"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/honour.wav",
+    "sha256": "8953cb7dc9ac2e260e96e7842e932c670dddfcdd7084eb3f4903aa8acc9fbd31"
+   }
+  },
+  {
    "key": "word/impossible",
    "app_paths": [
     "/kids/media/voice-g1/word/impossible.wav"
@@ -81234,6 +84334,56 @@
    }
   },
   {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p14s4-clear",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p14s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e9536fb008063163b06e.wav",
+   "clip": "e9536fb008063163b06e",
+   "seconds": 7.35,
+   "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "adee528010d057de421389b34d41a5423433f6d68cf45f0a23c5965aaeb41de9",
+    "file_sha256": "ba572afe686f0717aa85b04a7f2069b6a54ddbf8f5d5233c6393a3e8997b1312"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p14s4-clear.wav",
+    "sha256": "6b75e5ac6429fb6792bf4dec651bd672cdc763a9abf1b83a335eba82a15b179c"
+   }
+  },
+  {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p09s1-clear",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p09s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c99b811996d5ec96ebbf.wav",
+   "clip": "c99b811996d5ec96ebbf",
+   "seconds": 7.55,
+   "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "8daca2e935b408084e515f8c752f4b617ea8e235ef9ce00ebc7ba6fcf18c3659",
+    "file_sha256": "b4ad52813fff4274edf2e331e0695ce83b6d0d24944c1156cb00c1f5098023b6"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p09s1-clear.wav",
+    "sha256": "b60dc3fbab21937f50a284b7560ef01db9e1da9272eb8378f07b1ed4c7ba9a4c"
+   }
+  },
+  {
    "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p11s1-clear",
    "app_paths": [
     "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p11s1-clear.wav"
@@ -81306,6 +84456,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p03s2-clear.wav",
     "sha256": "37ad19067258d3f44d87cc37ed85f5a62a92158be4d01940fb668f7c55750a03"
+   }
+  },
+  {
+   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b453b6dfd225d4d197db.wav",
+   "clip": "b453b6dfd225d4d197db",
+   "seconds": 3.35,
+   "text": "1 + 2 = 3 snails",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "43fead383ac81d615ccb558856558a9b6b8503edcfb6872d1101525b3b24e61e",
+    "file_sha256": "ca02f7d5bc4bcac3ecd3c065385437ecc6a41ed8c840a31c8d7cb2cdfd58263f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p03s1-clear.wav",
+    "sha256": "d2644d797d48dd25e717026ce43f371363a43bb7585bc7bb46e13ba17b402932"
    }
   },
   {
@@ -86459,6 +89634,56 @@
    }
   },
   {
+   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story",
+   "app_paths": [
+    "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/48fdb2fd31b1558a354b.wav",
+   "clip": "48fdb2fd31b1558a354b",
+   "seconds": 2.5,
+   "text": "said Ammachi.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0f3f24667de92eaf68842781be0f0519338ba84b2cf92f0dd19d9a42ea81044f",
+    "file_sha256": "0b817677f977f31e6f0098a9f85c574745cd6e38ee68d595c9a9099587b62a26"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story.wav",
+    "sha256": "865f6a0cc7facf5a9ef59f6de1557d61aa56b8218360a4e9ef6d9ace6ad7d713"
+   }
+  },
+  {
+   "key": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story",
+   "app_paths": [
+    "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ef3a590d9f0bae20ef82.wav",
+   "clip": "ef3a590d9f0bae20ef82",
+   "seconds": 4.2,
+   "text": "said Akku, and started drawing some more.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "56adc79f29718622916df714c458b8870447970a1c6932012d7e0b01bfb78e64",
+    "file_sha256": "53dd4ab4756fd487eb29439630a94436669c6b4b049685d81f8e870815e6f670"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story.wav",
+    "sha256": "6f5c2f329c39b0160d07dcb2bbc91e0e4615c61c1b2d2aa3ab5ddb86a329b950"
+   }
+  },
+  {
    "key": "narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear",
    "app_paths": [
     "/kids/media/narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear.wav"
@@ -86609,6 +89834,31 @@
    }
   },
   {
+   "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s1-clear",
+   "app_paths": [
+    "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bb4b6c6a7953df785f2f.wav",
+   "clip": "bb4b6c6a7953df785f2f",
+   "seconds": 2.3,
+   "text": "\"Who is 'me'?\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "82fcbc2f7b5281daee5bfde70e0abcaa644a1684a5473ba3188db8afd161fc73",
+    "file_sha256": "1a9a00c513a378b1034c3299d9a51f081a9ee4ebb40a80dea47eb98d20be69bb"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s1-clear.wav",
+    "sha256": "6542694610d4b10e592ef5d86b190196f11c2dcc2181c4f707ef6339f09343e1"
+   }
+  },
+  {
    "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s2-clear",
    "app_paths": [
     "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s2-clear.wav"
@@ -86631,6 +89881,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s2-clear.wav",
     "sha256": "28c5a90a3f72b569e8b161fadcc1bc21f930df617002ba76f90bf24f85c2c428"
+   }
+  },
+  {
+   "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fed0faafd423d0ced0f1.wav",
+   "clip": "fed0faafd423d0ced0f1",
+   "seconds": 5.95,
+   "text": "\"I don't know anyone called, 'o-n-l-y m-e',\" I reply.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c716ced3613d8624842e5439d944356c42758f28961a2b3c424a3ed729755577",
+    "file_sha256": "b78c18a33d2dbb9f2e41372f62cdb57eff8244d511a97ca780c1ceb387b8d5b7"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p06s1-clear.wav",
+    "sha256": "8259399b7b9494c6c71dbcc34a93456530832d10bd7f2abc8a0eaa7dda41f5f4"
    }
   },
   {
@@ -88984,6 +92259,31 @@
    }
   },
   {
+   "key": "curriculum/bear",
+   "app_paths": [
+    "/kids/media/curriculum/bear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f5b5ac6b0f420ee75756.wav",
+   "clip": "f5b5ac6b0f420ee75756",
+   "seconds": 1.05,
+   "text": "bear.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5c50742e396bd76767710eac6cecdb407491651f2095da50b492e25bf438af7a",
+    "file_sha256": "89f200e25af7d1cacde21fb4d62cf7baad21cb5ae6a37b91a21499a606f7468d"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/curriculum/bear.wav",
+    "sha256": null
+   }
+  },
+  {
    "key": "curriculum/bird",
    "app_paths": [
     "/kids/media/curriculum/bird.wav"
@@ -89684,6 +92984,31 @@
    }
   },
   {
+   "key": "curriculum/letter-m",
+   "app_paths": [
+    "/kids/media/curriculum/letter-m.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1cb127f48b72990ad2f9.wav",
+   "clip": "1cb127f48b72990ad2f9",
+   "seconds": 1.2,
+   "text": "M.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d8b877d977aeaecf7e7158aefe31aa7b112450ff4618bfb7a9d2c2b1d83fb70b",
+    "file_sha256": "89efd70cb568452b7e51f22c2bc4cf217ee22a3c2767e520893f93c22b28c425"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/curriculum/letter-m.wav",
+    "sha256": null
+   }
+  },
+  {
    "key": "curriculum/letter-n",
    "app_paths": [
     "/kids/media/curriculum/letter-n.wav"
@@ -89830,6 +93155,31 @@
     "model": null,
     "voice": "Microsoft Zira Desktop",
     "out": "/kids/media/curriculum/letter-t.wav",
+    "sha256": null
+   }
+  },
+  {
+   "key": "curriculum/letter-y",
+   "app_paths": [
+    "/kids/media/curriculum/letter-y.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/645c9e5202c5362e0d6f.wav",
+   "clip": "645c9e5202c5362e0d6f",
+   "seconds": 1.75,
+   "text": "Y.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a24c081cae94bad691049f16061892e4bb669cb095b95126da1e9bf008de58d3",
+    "file_sha256": "20e5e20eae9c891a7076612c8184e7314780c7fa33d7ba71023ccbd303c8ba41"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/curriculum/letter-y.wav",
     "sha256": null
    }
   },
@@ -91184,6 +94534,31 @@
    }
   },
   {
+   "key": "expansion/eye",
+   "app_paths": [
+    "/kids/media/expansion/eye.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/21f558a324fb24cb3dd9.wav",
+   "clip": "21f558a324fb24cb3dd9",
+   "seconds": 0.85,
+   "text": "eye",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "47c215b5f70eb9c9b4bcb2c027007d6cf38a899f40d1d1da6922e49308b15b69",
+    "file_sha256": "48ae08c41eda6c8d337e5077c8a6e022164f1ed5b53c418f80f3241df9d82070"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/expansion/eye.wav",
+    "sha256": null
+   }
+  },
+  {
    "key": "expansion/family",
    "app_paths": [
     "/kids/media/expansion/family.wav"
@@ -92455,6 +95830,31 @@
     "model": null,
     "voice": "Microsoft Zira Desktop",
     "out": "/kids/media/expansion/pair-eye-ear.wav",
+    "sha256": null
+   }
+  },
+  {
+   "key": "expansion/pair-eye-moon",
+   "app_paths": [
+    "/kids/media/expansion/pair-eye-moon.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f4a0f9b69030e4a07262.wav",
+   "clip": "f4a0f9b69030e4a07262",
+   "seconds": 1.85,
+   "text": "eye. moon.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4dcc034d21e6854e09d61a98e11abd36932e3ea3f450ab5b5de9caaba55ab4d3",
+    "file_sha256": "3e92016916065d20348b6642482651aaad072bfdf84fdaa3c0f30d526ae77af0"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/expansion/pair-eye-moon.wav",
     "sha256": null
    }
   },
@@ -97809,6 +101209,31 @@
    }
   },
   {
+   "key": "letter-island/pair-album-aunt",
+   "app_paths": [
+    "/kids/media/letter-island/pair-album-aunt.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/542d3f132dec75264e88.wav",
+   "clip": "542d3f132dec75264e88",
+   "seconds": 1.9,
+   "text": "album. aunt.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "203214714a11e35e88058173504ca6361610c4e77e42837f64e9655dfd7606d6",
+    "file_sha256": "0ee3d3dcc20233826fe74033428832ebc4410a9f8499ae98cf08ede7c1d95f93"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/letter-island/pair-album-aunt.wav",
+    "sha256": null
+   }
+  },
+  {
    "key": "letter-island/pair-animal-album",
    "app_paths": [
     "/kids/media/letter-island/pair-animal-album.wav"
@@ -97880,6 +101305,31 @@
     "model": null,
     "voice": "Microsoft Zira Desktop",
     "out": "/kids/media/letter-island/pair-ask-cat.wav",
+    "sha256": null
+   }
+  },
+  {
+   "key": "letter-island/pair-bad-mad",
+   "app_paths": [
+    "/kids/media/letter-island/pair-bad-mad.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5990a6111c068feac340.wav",
+   "clip": "5990a6111c068feac340",
+   "seconds": 2,
+   "text": "bad. mad.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "765a3fda25c9d1281704d698ef9d5785228aaf3c48db2034815f84d7145260f3",
+    "file_sha256": "59eed974355f862022c0fc973f9a8c683fe603dbb357ca78e846f9e43d074a93"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/letter-island/pair-bad-mad.wav",
     "sha256": null
    }
   },
@@ -98580,6 +102030,31 @@
     "model": null,
     "voice": "Microsoft Zira Desktop",
     "out": "/kids/media/letter-island/pair-elephant-end.wav",
+    "sha256": null
+   }
+  },
+  {
+   "key": "letter-island/pair-end-exercise",
+   "app_paths": [
+    "/kids/media/letter-island/pair-end-exercise.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/622a1ecda4eb2fd386c4.wav",
+   "clip": "622a1ecda4eb2fd386c4",
+   "seconds": 1.75,
+   "text": "end. exercise.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "cc76a7171afb2f3278ba1811ce4f5ca44976cc78248bdaca7b6afd4cd7706e69",
+    "file_sha256": "b35a550fba21df7d5ac93223775d95a798876caf20b4419c97a3de0efac72055"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/letter-island/pair-end-exercise.wav",
     "sha256": null
    }
   },
@@ -99534,6 +103009,31 @@
    }
   },
   {
+   "key": "letter-island/pair-map-cap",
+   "app_paths": [
+    "/kids/media/letter-island/pair-map-cap.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/77b81f1ad5121784e271.wav",
+   "clip": "77b81f1ad5121784e271",
+   "seconds": 1.65,
+   "text": "map. cap.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f9a5a06d023b25d83046a6582b67d34e1cf2f51888cb608c4e09f5d592a3c3c6",
+    "file_sha256": "7c37ecba91f76c42084ae3fa75c30b822d559c3247a4b1e5df96cf4031d6dfea"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/letter-island/pair-map-cap.wav",
+    "sha256": null
+   }
+  },
+  {
    "key": "letter-island/pair-model-bottom",
    "app_paths": [
     "/kids/media/letter-island/pair-model-bottom.wav"
@@ -100305,6 +103805,31 @@
     "model": null,
     "voice": "Microsoft Zira Desktop",
     "out": "/kids/media/letter-island/pair-sock-top.wav",
+    "sha256": null
+   }
+  },
+  {
+   "key": "letter-island/pair-son-spoon",
+   "app_paths": [
+    "/kids/media/letter-island/pair-son-spoon.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0552ea7a114a1878eb52.wav",
+   "clip": "0552ea7a114a1878eb52",
+   "seconds": 2.5,
+   "text": "son. spoon.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3f0e1780f2b90124d2ef5260b09b39abf4d733e549ff8bfb157184da3ac0a4ff",
+    "file_sha256": "54cfc3b03c13d8d75644b2b1b6ffd734c962be37752937655bfefba59add685d"
+   },
+   "replaces": {
+    "engine": "sapi",
+    "model": null,
+    "voice": "Microsoft Zira Desktop",
+    "out": "/kids/media/letter-island/pair-son-spoon.wav",
     "sha256": null
    }
   },
@@ -105091,139 +108616,9 @@
    "clip": "41fed049c89cb3048ec3"
   },
   {
-   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p03s3-clear",
-   "text": "Gappu can’t dance!",
-   "clip": "0999c74d0af7cadc77fa"
-  },
-  {
-   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p05s2-clear",
-   "text": "Gappu is too slow .",
-   "clip": "90108ddb29ffa22144f7"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-clear",
-   "text": "\"Ammachi!",
-   "clip": "bb23e56fd68414787a32"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-clear",
-   "text": "Ammachi!",
-   "clip": "6ea34c646b7b88c436e5"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-clear",
-   "text": "Ammachi giggled.",
-   "clip": "8299a0cd479a9d9fe535"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s1-story",
-   "text": "\"Ammachi!",
-   "clip": "bb23e56fd68414787a32"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p01s2-story",
-   "text": "Ammachi!",
-   "clip": "6ea34c646b7b88c436e5"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p06s2-story",
-   "text": "Ammachi giggled.",
-   "clip": "8299a0cd479a9d9fe535"
-  },
-  {
-   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p12s1-clear",
-   "text": "Gappu CAN dance.",
-   "clip": "7568c23f1f0c649ff0a9"
-  },
-  {
-   "key": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p05s7-clear",
-   "text": "said Akku, and took a bite.",
-   "clip": "ee4de44b9968f77b5042"
-  },
-  {
-   "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p01s1-clear",
-   "text": "Did you know, when you eat fruits you are eating colours?",
-   "clip": "f7e4cceb67036f059f33"
-  },
-  {
-   "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p05s3-clear",
-   "text": "You eat colours, when you eat fruits.",
-   "clip": "447ded318b84d05953fa"
-  },
-  {
-   "key": "narr/1b061424-e11b-4b1b-955c-c09efff60681/p07s1-clear",
-   "text": "What colours are these peppers?",
-   "clip": "a2395e1012204c49627d"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p11s1-clear",
-   "text": "Uncle Socheat is an astronaut.",
-   "clip": "f73bbd024a650238f6f2"
-  },
-  {
-   "key": "narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p01s1-clear",
-   "text": "7 colours in a rainbow.",
-   "clip": "c5e750575255c62c85eb"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-clear",
-   "text": "Aunt Sopha is a first grade teacher.",
-   "clip": "6705592a7f1996eb0ed2"
-  },
-  {
-   "key": "narr/a19bfe12-cb12-4e24-907d-a8a6aecc636d/p11s4-story",
-   "text": "For example, ‘An ant is small; an elephant is big’.",
-   "clip": "6b3229edc4ef13716fac"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-clear",
-   "text": "Uncle Saroeun is a chef.",
-   "clip": "6239f59100393034803c"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-clear",
-   "text": "Sister Rany is a pediatrician.",
-   "clip": "565f02a739094c705d15"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-clear",
-   "text": "Sister Tepy is a Tae Kwon Do athlete.",
-   "clip": "94da83bce4f8a86bc325"
-  },
-  {
    "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p09s1-clear",
    "text": "Brother Khiev is an engineer.",
    "clip": "4f7fe35052f9e7532d66"
-  },
-  {
-   "key": "narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p03s1-clear",
-   "text": "Cheena is my best friend.",
-   "clip": "b43ade1c585a47e80727"
-  },
-  {
-   "key": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-clear",
-   "text": "I’ll keep you cosy like a mother hen.",
-   "clip": "5bf13f94ef7fa68a7d0e"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p02s1-story",
-   "text": "Aunt Sopha is a first grade teacher.",
-   "clip": "6705592a7f1996eb0ed2"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p05s1-story",
-   "text": "Uncle Saroeun is a chef.",
-   "clip": "6239f59100393034803c"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p06s1-story",
-   "text": "Sister Rany is a pediatrician.",
-   "clip": "565f02a739094c705d15"
-  },
-  {
-   "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p08s1-story",
-   "text": "Sister Tepy is a Tae Kwon Do athlete.",
-   "clip": "94da83bce4f8a86bc325"
   },
   {
    "key": "narr/a986bf6b-b8c0-4fa7-a5e5-2cae33da1c29/p09s1-story",
@@ -105231,69 +108626,9 @@
    "clip": "4f7fe35052f9e7532d66"
   },
   {
-   "key": "narr/54a314dd-6261-40cf-996c-ffd9b65dc22c/p01s2-clear",
-   "text": "Ma, Pa and Cheena also live here.",
-   "clip": "40a99041965aeb5719fb"
-  },
-  {
-   "key": "narr/7724bc5b-0ad7-4b2d-a722-56df31f2476e/p03s1-clear",
-   "text": "Rabbit told Chicken, “Something fell and I heard, ‘Run Rabbit run!'",
-   "clip": "f55f7a9d4b5d6d83f939"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p12s1-clear",
-   "text": "How many dogs does Selemeng have?",
-   "clip": "47b17afb43f47b32b35a"
-  },
-  {
-   "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p12s1-clear",
-   "text": "I declare war on the annoying Amos Quito!",
-   "clip": "6879d75553990167aec1"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p02s1-clear",
-   "text": "Selemeng has one black cat.",
-   "clip": "3979233ef80e157d2764"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p03s1-clear",
-   "text": "Selemeng has one fat cat.",
-   "clip": "8c31283de5312fa43721"
-  },
-  {
    "key": "narr/eaadd220-9a0d-4784-b103-b8de5e12dbe9/p17s2-clear",
    "text": "hourofcode.",
    "clip": "a514cdb6fe4bca1c1c97"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p08s1-clear",
-   "text": "Selemeng has one dog.",
-   "clip": "11b80d8739209e0a79a6"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s1-clear",
-   "text": "Selemeng's cats do not like Lirafi.",
-   "clip": "08e8723fe34a23960e8b"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p09s3-clear",
-   "text": "Lirafi runs away.",
-   "clip": "038f8c9949c28039005a"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p10s1-clear",
-   "text": "Selemeng finds Lirafi and brings him home.",
-   "clip": "cbe172115e20a0a159c6"
-  },
-  {
-   "key": "narr/98c15dac-6d2c-4081-bc58-0072dd474453/p11s1-clear",
-   "text": "How many cats does Selemeng have?",
-   "clip": "a4484815155487a0e453"
-  },
-  {
-   "key": "narr/1d66f456-e0f0-4cef-92ff-e257560f7293/p03s1-clear",
-   "text": "Sokha eats pounded rice.",
-   "clip": "b7382a8927398e97e280"
   },
   {
    "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p01s1-clear",
@@ -105306,199 +108641,9 @@
    "clip": "3dd381888dee6d58579f"
   },
   {
-   "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p07s1-clear",
-   "text": "When he arrived to school, Thongdy saw Saeng taking off her seatbelt.",
-   "clip": "f548e543e5fb5b07190c"
-  },
-  {
-   "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p08s1-clear",
-   "text": "Saeng got out of the car.",
-   "clip": "4ad572a2e99564d29b4f"
-  },
-  {
-   "key": "narr/3f1d245b-3f5e-462b-8444-6526800fa2cc/p09s1-clear",
-   "text": "Saeng walked towards Thongdy and her friends.",
-   "clip": "fe11c7c5c480ae2d52b5"
-  },
-  {
-   "key": "book-questions/3f1d245b-3f5e-462b-8444-6526800fa2cc-q2",
-   "text": "Which picture shows Saeng taking off her seatbelt?",
-   "clip": "ebbeeae8ca6f8fa47dbe"
-  },
-  {
-   "key": "narr/5548ad13-3b0e-49b8-af66-2757e63dd028/p07s1-clear",
-   "text": "Thin",
-   "clip": "8f7a7881b6a78b9bf0dc"
-  },
-  {
-   "key": "narr/8d8c62c0-1a17-4677-9db3-45e6984daf5f/p02s1-clear",
-   "text": "I love all the colours of the rainbow.",
-   "clip": "36f8ca980e9e44379f7e"
-  },
-  {
-   "key": "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s2-clear",
-   "text": "'S' for Sugar.",
-   "clip": "14335e338e8119c5fd16"
-  },
-  {
-   "key": "narr/a39f0e90-d4b3-47e0-adbf-bffbf6e75cca/p06s3-clear",
-   "text": "'S' for Salt.",
-   "clip": "676cb4301ad642915d61"
-  },
-  {
-   "key": "narr/d49c80e3-06fb-4c99-9913-1df6fefd2a3b/p06s1-clear",
-   "text": "Keo's older sister prepares to take him to school.",
-   "clip": "32d3bbd13f11113414cf"
-  },
-  {
    "key": "narr/70d4dff6-8d65-4ab0-b436-cae963cf7a52/p09s2-clear",
    "text": "It is kheer!",
    "clip": "76783a0d57681e223393"
-  },
-  {
-   "key": "narr/70d4dff6-8d65-4ab0-b436-cae963cf7a52/p10s1-clear",
-   "text": "Slurp, slurp, mm mm mm ...",
-   "clip": "4f7fbbb1e085ebdae011"
-  },
-  {
-   "key": "book-questions/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9-q2",
-   "text": "Which picture shows a cymbal?",
-   "clip": "1b9438023b7944929ff2"
-  },
-  {
-   "key": "narr/7fe45b97-674c-4d36-a0ee-ba47ffb12fc9/p04s1-clear",
-   "text": "When you see a rattle, like THIS, say “Tikky!”",
-   "clip": "b3a6d653bed8d914f68a"
-  },
-  {
-   "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p04s1-clear",
-   "text": "Maggy enjoys watching Doris resting with mother cat.",
-   "clip": "b7a179ec91eacf674b94"
-  },
-  {
-   "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s1-clear",
-   "text": "Maggy's friend and her family came to visit Doris the cat.",
-   "clip": "e640dcab55f00539bb6c"
-  },
-  {
-   "key": "narr/88fc47ae-f153-421b-a823-87ddef9b3117/p06s3-clear",
-   "text": "Maggy is so happy about this.",
-   "clip": "c12e12774f18ec1cc929"
-  },
-  {
-   "key": "book-questions/88fc47ae-f153-421b-a823-87ddef9b3117-q3",
-   "text": "Which picture shows Maggy hugging a cat?",
-   "clip": "dc6470e8e49c76de776b"
-  },
-  {
-   "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p02s1-clear",
-   "text": "Shoes for when the sun shines go 'flip-flop'.",
-   "clip": "48762d62925d8ada260b"
-  },
-  {
-   "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p03s1-clear",
-   "text": "Shoes for ladies at a party go 'clip-clop'.",
-   "clip": "f604723894af8cd5d91c"
-  },
-  {
-   "key": "narr/a0879b4f-810c-470f-ac7d-037d25b54206/p05s1-clear",
-   "text": "Shoes for daddies at work go 'shift-shaft'.",
-   "clip": "412501042267bce619b3"
-  },
-  {
-   "key": "narr/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9/p06s1-clear",
-   "text": "She loves books about travelling,",
-   "clip": "2711000050d590ac52ab"
-  },
-  {
-   "key": "book-questions/dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9-q3",
-   "text": "Which picture shows Julia travelling?",
-   "clip": "07556deed026690b46c8"
-  },
-  {
-   "key": "book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q2",
-   "text": "Which picture shows Nana and Nani kissing the boys?",
-   "clip": "edc58e15d4ad73259637"
-  },
-  {
-   "key": "book-questions/1c1ff540-3bce-4540-b4c7-99f608ac2330-q3",
-   "text": "Which picture shows Mama tying up pyjamas?",
-   "clip": "f9754db6085817e5fee8"
-  },
-  {
-   "key": "narr/48fec0bc-6451-4e6e-b8c3-991843cd37ef/p06s1-clear",
-   "text": "''Is that as far as you can throw?\"",
-   "clip": "3a8588235a68f54bfd83"
-  },
-  {
-   "key": "narr/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8/p01s2-clear",
-   "text": "Aliko lives in a small village called Mempasem.",
-   "clip": "c1cc6c1bc320dad21761"
-  },
-  {
-   "key": "book-questions/6c2bc602-31d9-4cf3-b45d-7895dabd2ba8-q1",
-   "text": "Which picture shows Aliko resting under a tree?",
-   "clip": "cc25e9b742eee57e474a"
-  },
-  {
-   "key": "narr/3b8d4d44-b42c-4420-8c63-041917daa64e/p09s1-clear",
-   "text": "He loves Tatomkhulu.",
-   "clip": "16831ce3d9005d551fda"
-  },
-  {
-   "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p01s1-clear",
-   "text": "Urmu and Urgen are playing outside.",
-   "clip": "e0e65427f84a397b44e2"
-  },
-  {
-   "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p05s1-clear",
-   "text": "One by one, Urmu and Urgen start throwing marcha into the pond.",
-   "clip": "fea82caab80ae3eaca68"
-  },
-  {
-   "key": "narr/5a20f641-d96e-426f-8123-3fb39d1ee81d/p06s1-clear",
-   "text": "\"Oh no, I can see Aapa Aama.\"",
-   "clip": "8e3fdb2a461c43d3fcf7"
-  },
-  {
-   "key": "book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q1",
-   "text": "Which picture shows Urmu and Urgen playing outside?",
-   "clip": "bb0e33d2b4143e3022c7"
-  },
-  {
-   "key": "book-questions/5a20f641-d96e-426f-8123-3fb39d1ee81d-q3",
-   "text": "Which picture shows them making new marcha with Aama?",
-   "clip": "f4b0af3a57b73e75f3ec"
-  },
-  {
-   "key": "narr/89ea0adc-c2a5-46ba-9e00-d3cc178b19ec/p11s1-clear",
-   "text": "That night, Mouse had warm and cosy dreams.",
-   "clip": "c8aac5158d1e301d9792"
-  },
-  {
-   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p01s1-clear",
-   "text": "My name is Abdou.",
-   "clip": "e9498cff4de35282e8b7"
-  },
-  {
-   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p07s1-clear",
-   "text": "My friend Oussou caught a fish with mud.",
-   "clip": "727249984a37db90ca32"
-  },
-  {
-   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p10s2-clear",
-   "text": "But Grandma explained, \"This Fish is called Noumbo.\"",
-   "clip": "a0963dad7dc49bae46ae"
-  },
-  {
-   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p11s1-clear",
-   "text": "\"You must not touch Noumbo when it's alive,\" Grandma reminded us.",
-   "clip": "79f9474ddaa087eea883"
-  },
-  {
-   "key": "narr/b3e9bd4f-c73b-4996-8975-2bcbcd534028/p12s1-clear",
-   "text": "From then on, the children looked out for Noumbo alive.",
-   "clip": "ed4a785fa3d7b8c8f5ec"
   },
   {
    "key": "narr/0b1473ce-4021-45e7-a9b4-c93183fcd20b/p04s1-clear",
@@ -105506,339 +108651,14 @@
    "clip": "ad28af54dfb44ab11dc2"
   },
   {
-   "key": "narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p03s3-clear",
-   "text": "A white cat and a grey cat are sleeping.",
-   "clip": "8bd06d144e15570ca3f2"
-  },
-  {
-   "key": "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p01s2-clear",
-   "text": "His name is Olly.",
-   "clip": "f59f63d3342c6bd6d20d"
-  },
-  {
-   "key": "narr/3c3cb594-cf48-44fc-8283-1bde5e9b83e5/p07s1-clear",
-   "text": "We are wearing our pyjamas.",
-   "clip": "213eb0e2fd9950e3713d"
-  },
-  {
-   "key": "narr/46ea5250-0d41-4b94-ac0c-5fd7f416864f/p13s2-clear",
-   "text": "Yes, I've found Olly.",
-   "clip": "1a90524d9253cbca22c8"
-  },
-  {
-   "key": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p14s4-clear",
-   "text": "And Akku even forgot about being ANGRY.",
-   "clip": "4c9b886f3c4dee6eaa63"
-  },
-  {
-   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p07s2-clear",
-   "text": "Gappu sits down .",
-   "clip": "21c3513d6e2895dc2e59"
-  },
-  {
-   "key": "narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s3-clear",
-   "text": "She tells the class, “Follow Gappu!”",
-   "clip": "d9fa7d0c3cc9c3130342"
-  },
-  {
-   "key": "narr/30ccd09b-db7f-4f91-84c2-b0b49192c1a3/p16s1-clear",
-   "text": "What are the 7 colours of a rainbow?",
-   "clip": "9886f6d289d01d8d6272"
-  },
-  {
-   "key": "narr/5c146c63-ae43-4283-a107-d102a0d080e3/p03s1-story",
-   "text": "I’ll keep you cosy like a mother hen.",
-   "clip": "5bf13f94ef7fa68a7d0e"
-  },
-  {
-   "key": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p01s2-clear",
-   "text": "We hold a baci ceremony for her.",
-   "clip": "a9bf6f8c3d493e24ec56"
-  },
-  {
    "key": "narr/f57cb380-9dac-44ad-965f-eb4ae37d7876/p08s1-clear",
    "text": "Older sister prepares the baci tree for Grandma.",
    "clip": "a90b26c396e0306592f3"
   },
   {
-   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p05s1-clear",
-   "text": "2 + 3 = 5 fish",
-   "clip": "49d61ee6844dea8058d6"
-  },
-  {
-   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p07s1-clear",
-   "text": "3 + 4 = 7 pigs",
-   "clip": "11e9de0ecc689e443e5b"
-  },
-  {
-   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p09s1-clear",
-   "text": "4 + 5 = 9 butterflies",
-   "clip": "c882b45e434ce0204d3e"
-  },
-  {
-   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p11s1-clear",
-   "text": "5 + 5 = 10 worms",
-   "clip": "a192ebaa9003aa918611"
-  },
-  {
-   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p15s1-clear",
-   "text": "1 +1 +1 +1 +1 +1 =6",
-   "clip": "5e38189d8faf0256a3f4"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s4-clear",
-   "text": "\"Ameena must be up to something,\" says Daadi.",
-   "clip": "fd7f4e70dcd11c7762d3"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s2-clear",
-   "text": "Ameena smiles.",
-   "clip": "10447bdfdde1cae6dade"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s4-clear",
-   "text": "So that is what Ameena was up to!\"",
-   "clip": "1c5501b81b8b1dccfada"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p07s5-clear",
-   "text": "says Aapa.",
-   "clip": "d88252ac68377cc3a3b8"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p02s1-clear",
-   "text": "Aapa wants to paint the sky.",
-   "clip": "9fb520e2a7dd1cb65dd2"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p03s1-clear",
-   "text": "Ammi is going to solve the crossword puzzle.",
-   "clip": "e6baf2bf7d070577fcac"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p04s1-clear",
-   "text": "Daadi’s needle moves like magic through the clothes.",
-   "clip": "c89fe654ead5125f4385"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p05s2-clear",
-   "text": "\"Ameena must be up to something.\"",
-   "clip": "e5ce6d571a2b52340795"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s1-clear",
-   "text": "\"Where is Ameena?",
-   "clip": "ee89a06f10d36daea5bd"
-  },
-  {
-   "key": "narr/19efb1ea-6210-423e-b57d-36ec960c72c0/p06s2-clear",
-   "text": "Have you seen Ameena?\"",
-   "clip": "65e54231672f3801cfc7"
-  },
-  {
-   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p05s3-clear",
-   "text": "Thabang's dog poops in the car!",
-   "clip": "1f5828abeb9f0c414bd0"
-  },
-  {
-   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s1-clear",
-   "text": "Khotso rides a donkey.",
-   "clip": "ed27d55009a37191c94e"
-  },
-  {
-   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p01s3-clear",
-   "text": "Khotso and his donkey eat together.",
-   "clip": "e9e980ff87fc32d1a277"
-  },
-  {
-   "key": "narr/2d7fb852-614a-40ea-ab69-f30aa82a1b9f/p04s3-clear",
-   "text": "The horse pulls the plough all by itself.",
-   "clip": "1625f3f47594d0babd94"
-  },
-  {
-   "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p10s1-clear",
-   "text": "While uGogo bakes for the hungry travellers… Muzi builds.",
-   "clip": "10956c591733109fb888"
-  },
-  {
-   "key": "narr/69985581-b57e-4f1a-ac58-04895ecb524d/p12s1-clear",
-   "text": "Oh, Muzi, laughs Gogo.",
-   "clip": "5d64ae867d19275ea992"
-  },
-  {
-   "key": "narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p01s1-clear",
-   "text": "Odongo and Apiyo waited for the school holidays to come.",
-   "clip": "3dcb1a8eeb7bd26e64b2"
-  },
-  {
-   "key": "narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p08s1-clear",
-   "text": "Odongo and Apiyo played with butterflies and birds.",
-   "clip": "6fc8e5ed183cb053847a"
-  },
-  {
-   "key": "narr/022d4269-e51f-41d3-a3f0-a69b397521ee/p13s2-clear",
-   "text": "They ate a neighbour's crops.",
-   "clip": "3ca7150618a0dceae09a"
-  },
-  {
-   "key": "narr/4cd652fa-d087-4bfa-9169-36f58ab38957/p02s1-clear",
-   "text": "Amara lived with her mother, Margy.",
-   "clip": "85d74e84f30d4a304df3"
-  },
-  {
-   "key": "narr/416602f2-dedd-45af-9269-b917f83817fc/p13s2-clear",
-   "text": "And Adun ran away.",
-   "clip": "fa1069249e6d983bb27f"
-  },
-  {
-   "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p01s1-clear",
-   "text": "Mary Sangma and Josana Marak are next-door neighbours and best friends.",
-   "clip": "05b449fdbe64b85be264"
-  },
-  {
-   "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p12s1-clear",
-   "text": "When Mary reached the other side, Josana was still frowning.",
-   "clip": "cec62fdde2aff47babcf"
-  },
-  {
-   "key": "narr/eb881fcd-fcd0-4e07-bc71-d47d943ae223/p08s3-clear",
-   "text": "\"To Josana’s,\" Mary replied.",
-   "clip": "d200a9e2d0a709d76576"
-  },
-  {
-   "key": "book-questions/1d66f456-e0f0-4cef-92ff-e257560f7293-q3",
-   "text": "Which picture shows Bopha drinking milk?",
-   "clip": "089d96dbea5bc256e093"
-  },
-  {
-   "key": "word/mmmm",
-   "text": "mmmm",
-   "clip": "3411a38166a45dace500"
-  },
-  {
-   "key": "word/hmmm",
-   "text": "hmmm",
-   "clip": "1e679c519fe2f506ecf1"
-  },
-  {
-   "key": "word/guide",
-   "text": "guide",
-   "clip": "493b12e66f3512372ba9"
-  },
-  {
-   "key": "word/she'd",
-   "text": "she'd",
-   "clip": "13c43ff1166fed789834"
-  },
-  {
-   "key": "word/travellers",
-   "text": "travellers",
-   "clip": "a633d62b2e1940651f37"
-  },
-  {
-   "key": "word/hm",
-   "text": "hm",
-   "clip": "298aa2a837c80c1ed0ba"
-  },
-  {
-   "key": "word/dufff",
-   "text": "dufff",
-   "clip": "3498b25f2c0bd712d346"
-  },
-  {
-   "key": "word/honour",
-   "text": "honour",
-   "clip": "6fa32c1b3bd000ab5997"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p14s4-clear",
-   "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
-   "clip": "e9536fb008063163b06e"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p09s1-clear",
-   "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
-   "clip": "c99b811996d5ec96ebbf"
-  },
-  {
-   "key": "narr/5a487be3-9e43-4535-9898-d63e8ad68a01/p03s1-clear",
-   "text": "1 + 2 = 3 snails",
-   "clip": "b453b6dfd225d4d197db"
-  },
-  {
-   "key": "narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story",
-   "text": "said Ammachi.",
-   "clip": "48fdb2fd31b1558a354b"
-  },
-  {
-   "key": "narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story",
-   "text": "said Akku, and started drawing some more.",
-   "clip": "ef3a590d9f0bae20ef82"
-  },
-  {
-   "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p04s1-clear",
-   "text": "\"Who is 'me'?\"",
-   "clip": "bb4b6c6a7953df785f2f"
-  },
-  {
-   "key": "narr/eadb7923-4ddd-4cf6-b811-fa6395df8bcd/p06s1-clear",
-   "text": "\"I don't know anyone called, 'o-n-l-y m-e',\" I reply.",
-   "clip": "fed0faafd423d0ced0f1"
-  },
-  {
-   "key": "curriculum/bear",
-   "text": "bear.",
-   "clip": "f5b5ac6b0f420ee75756"
-  },
-  {
-   "key": "curriculum/letter-m",
-   "text": "M.",
-   "clip": "1cb127f48b72990ad2f9"
-  },
-  {
-   "key": "curriculum/letter-y",
-   "text": "Y.",
-   "clip": "645c9e5202c5362e0d6f"
-  },
-  {
-   "key": "expansion/eye",
-   "text": "eye",
-   "clip": "21f558a324fb24cb3dd9"
-  },
-  {
-   "key": "expansion/pair-eye-moon",
-   "text": "eye. moon.",
-   "clip": "f4a0f9b69030e4a07262"
-  },
-  {
-   "key": "letter-island/pair-album-aunt",
-   "text": "album. aunt.",
-   "clip": "542d3f132dec75264e88"
-  },
-  {
-   "key": "letter-island/pair-bad-mad",
-   "text": "bad. mad.",
-   "clip": "5990a6111c068feac340"
-  },
-  {
-   "key": "letter-island/pair-end-exercise",
-   "text": "end. exercise.",
-   "clip": "622a1ecda4eb2fd386c4"
-  },
-  {
-   "key": "letter-island/pair-map-cap",
-   "text": "map. cap.",
-   "clip": "77b81f1ad5121784e271"
-  },
-  {
    "key": "letter-island/pair-medal-monkey",
    "text": "medal. monkey.",
    "clip": "deadbab06921bafbb8c4"
-  },
-  {
-   "key": "letter-island/pair-son-spoon",
-   "text": "son. spoon.",
-   "clip": "0552ea7a114a1878eb52"
   },
   {
    "key": "letter-island/key",

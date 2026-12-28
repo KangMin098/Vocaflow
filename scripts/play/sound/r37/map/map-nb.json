@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T08:27:30.718Z",
+ "made": "2026-12-28T09:42:23.989Z",
  "group": "nb",
  "name": "새 책",
  "rows": 1577,
- "ready": 1522,
- "missing": 55,
+ "ready": 1575,
+ "missing": 2,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -1725,6 +1725,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-bix/p05s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-bix/p05s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8a7ccffd182fa2ac9f9d.wav",
+   "clip": "8a7ccffd182fa2ac9f9d",
+   "seconds": 2.65,
+   "text": "Bix asks, \"Is there a fish down there?\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "5a05baa5b62514b6483d410bdbe68636046fcb9ff6db742133114bf7ea157cfb",
+    "file_sha256": "97e9821bc633f6777ef352ce663d2db4561d28d6f929accbeb51040138d23a3f"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-bix/p06s1-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-bix/p06s1-clear.wav"
@@ -1923,6 +1945,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-bix/p09s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-bix/p09s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6128e86bec8e77c610aa.wav",
+   "clip": "6128e86bec8e77c610aa",
+   "seconds": 2.85,
+   "text": "Bix and Pip smile.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6d92583315f4838810ab67be8a57a4f2f82586d743b51ecb0ca59026e45931fa",
+    "file_sha256": "9eb5775bc76e238a63ac938c6841fe98758f6101c7357c9598806ec820829d2f"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-bix/p10s1-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-bix/p10s1-clear.wav"
@@ -1989,6 +2033,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-rok/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1e4acc7ead138f9c263b.wav",
+   "clip": "1e4acc7ead138f9c263b",
+   "seconds": 2.15,
+   "text": "Rok wakes up in the morning.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3cef489dde203465b0250217141b6f165a44d2eb7c4b9eef38506a09d53fed25",
+    "file_sha256": "635dee9324ea1dbab191e18b21f86fd3ad2cff79479adbce127d00a82d39d6e7"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-rok/p01s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-rok/p01s2-clear.wav"
@@ -2033,6 +2099,50 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-rok/p02s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p02s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4a294e3b4bebef395342.wav",
+   "clip": "4a294e3b4bebef395342",
+   "seconds": 3,
+   "text": "Rok and his friends go on a hike.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "72c57f077e6664e01eb416aba54943500973156311f3fb7621a548adca6930a0",
+    "file_sha256": "5028681524d3f2d4b97f6b9b5c722f5a741917cbaf8cf22f151fb507b3a77cca"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p02s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p02s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0e284430a6b5a16a7e04.wav",
+   "clip": "0e284430a6b5a16a7e04",
+   "seconds": 3.2,
+   "text": "Tug and Kol come with Rok.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4bb2f8ecef05aa845ef1c3fa0e7409c808ead13b64379841cb718d35c8e45b94",
+    "file_sha256": "3c651df3f704859fe508f263fd282d8fe6a3a7855d372779fcd0804f196952b3"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-rok/p03s1-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-rok/p03s1-clear.wav"
@@ -2048,6 +2158,28 @@
     "made": "2026-12-28",
     "text_sha256": "44dacc78224a79534f686b68184f98ba4902ad2161e1d99d87f51adf2bce4a7e",
     "file_sha256": "383539316c0c6be64cebbc5d60cd183f88f3618a4ce75477e8ae22aaeb091847"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p03s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p03s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4fa16895892b77e847a9.wav",
+   "clip": "4fa16895892b77e847a9",
+   "seconds": 2.8,
+   "text": "Rok walks first and sings a song.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "37ee4969bdcd5985741a626ea4b4c8f7abc74e24a5d3a53f89b50d2c785e38f1",
+    "file_sha256": "ef366e217f970cd877a31c56813d2867ba2b21bada40b0daec30ff3b5631892b"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2121,6 +2253,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-rok/p05s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p05s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d795e54fd3c7d71588dc.wav",
+   "clip": "d795e54fd3c7d71588dc",
+   "seconds": 1.95,
+   "text": "Rok is brave.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c9f63bcd37f5fc6e3f5fdee5451dcc3fc3a0a2d43c212f272d383418b54e044b",
+    "file_sha256": "71e1a6911e0c1aa43d6c556d9e058d6cf1104093a5fa6eeb6345c4b04e4ae93b"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-rok/p05s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-rok/p05s2-clear.wav"
@@ -2158,6 +2312,28 @@
     "made": "2026-12-28",
     "text_sha256": "574075e5541afba57320024aa6e7a902feb843616b31dd5407a96f7975ad9659",
     "file_sha256": "aea00d8536c4659bede1a1c090444c3b0524db6a5e6a0e8c225e2a0ea1a852c8"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c3944c6c17cd36514f6f.wav",
+   "clip": "c3944c6c17cd36514f6f",
+   "seconds": 2,
+   "text": "Rok calls his friends.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "e09938e1cb3f3f59c05521d319529b5e771a23a32548dff8da0120d99487f98e",
+    "file_sha256": "156a26c08eaa1dc39c8e4d5496df4fc9ced449f7988aee1bfd143245b6551327"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2224,6 +2400,50 @@
     "made": "2026-12-28",
     "text_sha256": "7d95e17625b4c865dc12e3599d3ffee4468a066be0bcaefa58a76b15d06b0d71",
     "file_sha256": "4b018e4d739682476467ce93d5f0e564a44c90c50bb2ee3048a528122d71bec3"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p07s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p07s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7e9bb8ee764400a12764.wav",
+   "clip": "7e9bb8ee764400a12764",
+   "seconds": 3.1,
+   "text": "Kol climbs slow and quiet.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9c75026b0838cd30daeac65bc28f7a4f801eab820dede284a33ab852521f3450",
+    "file_sha256": "00ca33805718bf2b5441b05ac356598f6fa2e4a95bbf209de5cb384ed1380a78"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p07s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p07s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b6789eb4348cf7ef56e3.wav",
+   "clip": "b6789eb4348cf7ef56e3",
+   "seconds": 3.1,
+   "text": "Rok holds the rope with his strong arms.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "753954ddb760042244345609c4504678c0f82fd8fff0e8c9eb4bc99076702ee5",
+    "file_sha256": "c9adb36a3b0560913e6f85b4edcc50b50e86afc04285cb2060e235998d99079d"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2319,6 +2539,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-rok/p09s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p09s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f7ffa309cc51c9b3b033.wav",
+   "clip": "f7ffa309cc51c9b3b033",
+   "seconds": 2.25,
+   "text": "Rok turns on his lamp.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b6c31511cb099110855511eb0146aa561f318b79d4061cfabf17f18765fa4764",
+    "file_sha256": "58998cfb9064cfe1004dcf4831c71510173e4f23e075477f4bd7aece7e1660ef"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-rok/p09s3-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-rok/p09s3-clear.wav"
@@ -2334,6 +2576,94 @@
     "made": "2026-12-28",
     "text_sha256": "3df66012cc4f0ba762231e4581c8fffaf75b4cf2c5913e60480f38baeef26363",
     "file_sha256": "915559883772992742f882b87f90cc301981194152da5c8753507c1290d19f3b"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p10s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p10s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ec6ee85e491b45a598ed.wav",
+   "clip": "ec6ee85e491b45a598ed",
+   "seconds": 2.85,
+   "text": "Rok and his friends walk home.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "ae74b985b23c969e002cea2f47c5f67ba04d16f8798cefaac3a610bb201c2ecc",
+    "file_sha256": "5e367d3382ba64abdbad21df7ff130c1214477aa90dbc8d944716ee8ced1fed8"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p10s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p10s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3dd1263a1ef5b2be7fb2.wav",
+   "clip": "3dd1263a1ef5b2be7fb2",
+   "seconds": 2.5,
+   "text": "Rok eats a warm dinner.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d9c41513f5ff9799d1f062b05cd90783cb2c60718049adc2215abef81a6ec42f",
+    "file_sha256": "8e77b9fd187a8a6e76f0eecd01284ede6def9cd8468b5e00824c8e020e6ed61e"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-rok/p10s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-rok/p10s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ac05c263b5fe9ba49615.wav",
+   "clip": "ac05c263b5fe9ba49615",
+   "seconds": 3.85,
+   "text": "His helmet is on the chair, and Rok sleeps.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "278135fa8b7c35a17a51802d528aec3c9a5a20ed9a24cf300d2784ee9d0b3bf6",
+    "file_sha256": "7a04d893478a7e3c803d53a83ee5ae344110b751a8fe9817d07b52b484886fae"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p01s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p01s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/118512bb080f0645cd86.wav",
+   "clip": "118512bb080f0645cd86",
+   "seconds": null,
+   "text": "Kol wakes up in the morning.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1af07ea072806107d699388ed746311eed5eee2828e4ce1e16638ee619f98674",
+    "file_sha256": "2a660172a1eb3927e9ab47c5fa61f67e5e73107f8e0fe5b5539df3204c60a085"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2363,6 +2693,50 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-kol/p01s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p01s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c62160229cb55c3a316c.wav",
+   "clip": "c62160229cb55c3a316c",
+   "seconds": null,
+   "text": "Kol is quiet.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "8a07809bcd97292edf97ade87fca7cc01fd654fbbec79d7e0b9d70624d1d7a69",
+    "file_sha256": "317d6b7234f2f3d3f1e5c1d4e6576046834b4eb81815dd928b264c14ac226efd"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p02s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p02s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e10cdd3dc92d810a7a0.wav",
+   "clip": "8e10cdd3dc92d810a7a0",
+   "seconds": null,
+   "text": "Kol walks to the forest with Bix.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d184b70d86f722abe2bc2b11b3e3b4f7411ae1ffeb8f66636590a1b5d75f2768",
+    "file_sha256": "5d49d20d9ca6e06c03342d0950381f8e391ea07bc17cf5e8ba85186d423738ae"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-kol/p03s1-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-kol/p03s1-clear.wav"
@@ -2378,6 +2752,50 @@
     "made": "2026-12-28",
     "text_sha256": "8343a87f33812f9ace4340726af8939870fdf3a269e93b1c9c017d717b78fdbe",
     "file_sha256": "680a8d5c18a16c3f0d790acda9eee6cb876a34a2eab047d0de590629a0d56694"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p03s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p03s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/949e96b3fb62a98d2749.wav",
+   "clip": "949e96b3fb62a98d2749",
+   "seconds": null,
+   "text": "Kol stops and looks.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d783b411dfa0dec6372defd611a8338c8e9d0694e3f05329e81f78ed89761cbb",
+    "file_sha256": "8167aae80a7ae944265c16f1072bfc3c160107a15da035691ed04eaa41bafaf9"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p04s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p04s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b88e31b81a3038ca50c5.wav",
+   "clip": "b88e31b81a3038ca50c5",
+   "seconds": null,
+   "text": "Kol sees a tree, a river, and a red rock.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "581b7ae1d673b99b0da754cfbfea4f061a3a6abf6d1f8c3f53ec79113b9ea88c",
+    "file_sha256": "af8b7ab37ed6907a5f520f731bfe57476ba47509857af3ffa6e01e9f1de726e1"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2473,6 +2891,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-kol/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/afe84470a6e2df7ff434.wav",
+   "clip": "afe84470a6e2df7ff434",
+   "seconds": 1.7,
+   "text": "Kol stops.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b4612d93f2512d30c1788926f1ab6d6ffb3869b3443ddd1349d457a0d353e283",
+    "file_sha256": "3dcaf65ddfdf60f47ac040c8818f468e33558791dd31b25581eb38ad91d572d6"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-kol/p06s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-kol/p06s2-clear.wav"
@@ -2510,6 +2950,28 @@
     "made": "2026-12-28",
     "text_sha256": "775768ec0090eb1e81a169bf8f6cadfdc4a8cff9c8426df68af0090817917943",
     "file_sha256": "7c89a268fb86d32c2f262cd704250f60a95c5ddf0c8c4dece4bcd451b79e8a57"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p07s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p07s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f3135777bb0228042301.wav",
+   "clip": "f3135777bb0228042301",
+   "seconds": null,
+   "text": "\"Here are the river and the red rock,\" Kol says.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6ac4b705a4df0c92fd089865422628bc205d15d06b93c2726fb547aabcc11d67",
+    "file_sha256": "7579513769cf3c76c2bf12fd9fdd3f44ca54d85d24c4d31f183c2b3bc966dce0"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2627,6 +3089,50 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-kol/p09s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p09s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/dc3b6df511a8a02d66b1.wav",
+   "clip": "dc3b6df511a8a02d66b1",
+   "seconds": null,
+   "text": "Kol smiles a small smile.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "672af279d5592a61c7ebb1b069acd14bbad5a49e0e35b1c8e180d7d03627d3cd",
+    "file_sha256": "8acf2e0dd2c7d76ff2c46e8b77864eb326c748607cdc79228aba9efaecae7ee0"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p10s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p10s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/29f013c250cd4b0e3b12.wav",
+   "clip": "29f013c250cd4b0e3b12",
+   "seconds": null,
+   "text": "In the evening, Kol writes in his notebook.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "350f40cd30813329ff8b801fc7023a6b43665cc934ae7d5f5a49baccbc5885c5",
+    "file_sha256": "650906f0ae27a757df93b4d89647ded6b970891552ae7d339d14d203c6fb9283"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-kol/p10s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-kol/p10s2-clear.wav"
@@ -2642,6 +3148,28 @@
     "made": "2026-12-28",
     "text_sha256": "a1ca2b685f653b73c82541d9b2feb158477535d023c58f9745c36aa427ac144d",
     "file_sha256": "c58cd9d1608d367bac9b51eb8177c35ea9ac3075b95d5b7f6e4048a39e32c743"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-01"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-kol/p10s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-kol/p10s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cff11a0b742eae9ee908.wav",
+   "clip": "cff11a0b742eae9ee908",
+   "seconds": null,
+   "text": "Kol sleeps.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "64a5620d2f5d10d3c7d8b31a0c5f22d4738dbde48f618ea150f1bd6eec9e744d",
+    "file_sha256": "1ca44471c6498558e1a2a1b5d993ab78facc7218ca35160f2345fd3ddd012add"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -3896,6 +4424,28 @@
     "made": "2026-12-28",
     "text_sha256": "8df2864c27258a13125d6de579f7e79e32a53d9b0043df5cd989ab2d2bd55030",
     "file_sha256": "97db3a99b25b895a121732c281aba32422b57ce0f89116ffc6c2422ad040154d"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-02"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-ren/p08s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-ren/p08s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/88ec20d1b9f103144221.wav",
+   "clip": "88ec20d1b9f103144221",
+   "seconds": 3.35,
+   "text": "Bix, Rok, Kol and Jot are there.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f6f4bcfe4c52789ef835deca19523258b8109e5aabd9a9ff548e89d9b6c8d922",
+    "file_sha256": "52ff4becdbbb4d83fe4d6d06f7b2606213cb473639b89a0a38cbb37a9d8f5909"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -7203,6 +7753,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own-cast-wim/p06s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-wim/p06s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e6903bbb4623547ddf1.wav",
+   "clip": "8e6903bbb4623547ddf1",
+   "seconds": 3.5,
+   "text": "Lum is busy too, in a cave on the hill.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "435ee58134e821d7067a34db2fcdc31ed3c1c1b785ca17843d3f81b9843b816f",
+    "file_sha256": "16b9f7ef8773cb35013a5f5ac5f123a5a9a8965ed09745d07cfe8a68fb6144f3"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-02"
+   }
+  },
+  {
    "key": "narr/own-r34/own-cast-wim/p06s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own-cast-wim/p06s2-clear.wav"
@@ -7570,6 +8142,28 @@
     "made": "2026-12-28",
     "text_sha256": "2bf4a5f28b4b0685f6cdebe09e777858d7b03c1e33d898df7be45108e69479a0",
     "file_sha256": "1042bdcf8594d1c751a2e7ba9ab475ef3fb381063f34d2152ca8b524700ee8fb"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-02"
+   }
+  },
+  {
+   "key": "narr/own-r34/own-cast-wim/p11s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own-cast-wim/p11s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2dd7b410b0f98bc16ec1.wav",
+   "clip": "2dd7b410b0f98bc16ec1",
+   "seconds": 2.05,
+   "text": "Now Wim is the sun.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "f4a02159029d63709c42d969b673be871b237cc50b83e28f644d8e17e2a5f6bf",
+    "file_sha256": "70dd2720d3d599a055f190a9aeb8403bc8ac355c67e9270233d022d3fa26d0e2"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -10327,6 +10921,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-a-2/p02s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-a-2/p02s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0eaad685fb1aebb464d5.wav",
+   "clip": "0eaad685fb1aebb464d5",
+   "seconds": 3.7,
+   "text": "Hana rings the ferry bell, and people come to the boat.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "83e6d023eabb4b5069da738156543e5828e9412be509c43b69ba791306209032",
+    "file_sha256": "7d82735097b04be2b6ad25fca778eef67090db8f67a9c1eba980587281bda0a6"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-03"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-a-2/p02s3-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-a-2/p02s3-clear.wav"
@@ -12285,6 +12901,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-a-2/p19s4-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-a-2/p19s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c9d1605e8e43f97ce67d.wav",
+   "clip": "c9d1605e8e43f97ce67d",
+   "seconds": 2.75,
+   "text": "Hana rings her ferry bell back.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d24ef501ae0b5a212be504abee422b5d68f8741cfe2070b7df1c46e8b4885370",
+    "file_sha256": "784154440577d6d87c216e97e50b4c3a4a278e75230641d4da6bedaf5faa3eaf"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-03"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-a-2/p19s5-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-a-2/p19s5-clear.wav"
@@ -13972,6 +14610,28 @@
     "made": "2026-12-28",
     "text_sha256": "9dd3182d8d64bcc967b001610b49eda165688528c6cc5cf5258edadb4b8721b7",
     "file_sha256": "259107bc686093cf1b64cf6d7a8677b935bcaac62c67c41eecfb164f91baea26"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-04"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-a-3/p15s5-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-a-3/p15s5-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/26d13cb66eb5885e665c.wav",
+   "clip": "26d13cb66eb5885e665c",
+   "seconds": 2.35,
+   "text": "Get your bag, Ari.\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "810730882e812a3cbb9313e030222ea625e2b3d866b20db6eef13ba45fb25f44",
+    "file_sha256": "a3f304593b5825c486b91775994947598df875b8b58aa035c87e0d48436df06d"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -22691,6 +23351,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-c-1/p15s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-c-1/p15s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a543e53622f3b0795df0.wav",
+   "clip": "a543e53622f3b0795df0",
+   "seconds": 4.8,
+   "text": "They watch the ducks swim in a line, one, two, three.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "bb3844113507e5896e0578567e78e890077661ac660ed54feadcc60829980018",
+    "file_sha256": "9c120024a12264943a2ea5f0b385e30077df4c93f451db9bc97c6147eef1d527"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-06"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-c-1/p15s3-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-c-1/p15s3-clear.wav"
@@ -26915,6 +27597,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-c-3/p14s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-c-3/p14s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/46c38841fe95273c5e65.wav",
+   "clip": "46c38841fe95273c5e65",
+   "seconds": 1.51,
+   "text": "Day twenty.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d0994f36a3075ce8d5f7ea7b72276fd9294bec6d71d8d33d9ce143c2d400d9a7",
+    "file_sha256": "ab0ec8b84d07a4d65fb60d1183ee5344c43a53abe242c213d3bb8e9180fb7258"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-07"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-c-3/p14s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-c-3/p14s2-clear.wav"
@@ -29621,6 +30325,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-2/p01s4-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p01s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4e10fae21b85dd77ef05.wav",
+   "clip": "4e10fae21b85dd77ef05",
+   "seconds": 3.85,
+   "text": "Every morning, Kapi eats the sweet pink fruit for breakfast.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "9928df2d8789d585e0255f7d8c18edb4032d46e0145dccd64ae5f207d311451b",
+    "file_sha256": "84c3de83706fb7649435a3cef4dda78abfdf47a96cdfcb8415b5f7a9eab83d83"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-07"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-2/p02s1-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-2/p02s1-clear.wav"
@@ -29680,6 +30406,50 @@
     "made": "2026-12-28",
     "text_sha256": "7588bdc6783bd0033a5ebbdd6781a6f6217ddcb1c507f551f6bcb089c940e6ce",
     "file_sha256": "8b68dd407c74b928558adb2eadab12b530e67e28f6151bcc63783195fe79fb8f"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-07"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p02s4-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p02s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7207c4138a654deed2fb.wav",
+   "clip": "7207c4138a654deed2fb",
+   "seconds": 3,
+   "text": "Kapi looks down from a high branch.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4664a37037186d7658bdb77026f42ae39e02c87e484deeae695c7cfeb2ca90ea",
+    "file_sha256": "b1d66196847ba61d201be347bd0b196ddb498514f77848959a0e666b590f4637"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-07"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p02s5-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p02s5-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3d3593b81198fb9663f5.wav",
+   "clip": "3d3593b81198fb9663f5",
+   "seconds": 2.35,
+   "text": "Kapi calls, \"Hello, friend!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a1d2a14bea0f177689acf88e6d46d50f747329ff76c01f02693841fe8b59f9e2",
+    "file_sha256": "566270343935b8d6519c0891ae0cf2bb6317b0f67f2a210291f0c168cb915136"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -29790,6 +30560,28 @@
     "made": "2026-12-28",
     "text_sha256": "4c314323a94e91ff87b89f8a4a467d03239c556412ab1fde57f7590f4d3d2004",
     "file_sha256": "9a875ca2724d5b030aca008f78a0a049c055fc83b8fc48381e09859a2e58a3db"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-07"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p03s5-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p03s5-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e35b4843303667a3956e.wav",
+   "clip": "e35b4843303667a3956e",
+   "seconds": 3.55,
+   "text": "Kapi laughs and throws down another three.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "7b31c10204b4902e3689154c381b15bcc27177d368fae208e498584c2992d532",
+    "file_sha256": "93a54ea54de362b67c29d27c6919e54e980bae6ba68d6a9e8f9317e19ea9d069"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -30391,6 +31183,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-2/p09s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p09s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9a1984358e70b07a7f71.wav",
+   "clip": "9a1984358e70b07a7f71",
+   "seconds": 3.15,
+   "text": "\"Kapi, my wife wants to meet you,\" he says.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "aa3a981333a2400294f0627adf192eddc5c2ca60dbfd00a6d88d4a68daeab5c7",
+    "file_sha256": "58809e888f8a42668981717d138a33c37d28b3b7413241900e7c5bd0db0747da"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-2/p09s3-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-2/p09s3-clear.wav"
@@ -30611,6 +31425,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-2/p11s4-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p11s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1be29334e4c5711729b2.wav",
+   "clip": "1be29334e4c5711729b2",
+   "seconds": 3.3,
+   "text": "Kapi shouts, \"Look, Gaha, a rainbow!\"",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "3f78768b5cc7089300e08a8aad62b7b5224df6b346464751664c30d90c21eb5a",
+    "file_sha256": "f82613096ec5aa5285477326fa87d0aeb5dced2a2c5ecc81e8c6a86870d88b78"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-2/p11s5-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-2/p11s5-clear.wav"
@@ -30692,6 +31528,28 @@
     "made": "2026-12-28",
     "text_sha256": "7c820d027a75b1f26665ccf8982c5775cf24a3dded16fd81171e3f4a32a8ff97",
     "file_sha256": "77f435bb0222bd68a4eec72bfeffb703ba61a3786d0801e91a5adf4e0d2ff05e"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p12s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p12s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e779d2831e629a00c493.wav",
+   "clip": "e779d2831e629a00c493",
+   "seconds": 3.3,
+   "text": "\"Kapi, there is no feast,\" he says.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6cc544de34e4360896c75e36e5e8a20b9ec8c0e09bfbb284a8eda0eee4420318",
+    "file_sha256": "f3b36e44b01612ba56b9b7506eb638b3fd067c2c8517afabe46f4cdf0b150472"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -30787,6 +31645,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-2/p13s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p13s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e2e364735ff6da2f98ed.wav",
+   "clip": "e2e364735ff6da2f98ed",
+   "seconds": 4.35,
+   "text": "But Kapi is clever, and he stays calm.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4b1deeba1a79637c2a2e955c18b4c0c91c31d219edd733e42961de45abb56763",
+    "file_sha256": "d29d8de5b0e8ae094d1e2530a173eb15947a4dba619ddab19aa2d84626139b79"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-2/p13s4-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-2/p13s4-clear.wav"
@@ -30846,6 +31726,28 @@
     "made": "2026-12-28",
     "text_sha256": "9c43f0b5b96f61e2aaadd0c2a001bafc855384842f22dd9a4a4edcb2980fd217",
     "file_sha256": "86449a7629d47e7f1df46534677d4fcdf0e7eadf87c0f34b88b9ee0c2d71aea4"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p14s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p14s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b0bd1d24a40f21bd3685.wav",
+   "clip": "b0bd1d24a40f21bd3685",
+   "seconds": 1.75,
+   "text": "says Kapi.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a5ac64390650f1324aea7f1b5ab038f9c5178bc1e1a077c64f4b75b72397f82e",
+    "file_sha256": "a0cb22c4ce66c4ac637d184ad1049494b05c161191e5d90135e8e9fc427cbcc0"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -31183,6 +32085,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-2/p17s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p17s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/73f499b4c127aa1d9b4e.wav",
+   "clip": "73f499b4c127aa1d9b4e",
+   "seconds": 4.2,
+   "text": "\"You are right, Kapi,\" he says in a low voice.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6d39eb06fb3248519100096eb9f7b9b461911407b6e0c71149c2eb00fcb5ebaa",
+    "file_sha256": "d8d551c41a2807e2515106824a9925ce51b2e621868c16be255c6c9a5ea30360"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-2/p17s3-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-2/p17s3-clear.wav"
@@ -31264,6 +32188,28 @@
     "made": "2026-12-28",
     "text_sha256": "21fd890155e33bfe93e5c7e8b34c14ab57189123fe4a5b59336b57ccf3b8af35",
     "file_sha256": "cb5fb1c486508853c4a9c390890a79f070c72dfd5ac324917d2f22c907e56da8"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p18s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p18s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/db577c269e01e59bd309.wav",
+   "clip": "db577c269e01e59bd309",
+   "seconds": 4.2,
+   "text": "So Kapi drops a big pile of rose apples onto the bank.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdb20e4ecdcce3c46cea67736a4fb42d8f5cb613158dc754f2a2ff41f1117b32",
+    "file_sha256": "f26aff44b2a55088e7ffcf17ee39579618797640c7fc78e086e952d098e35f02"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -31374,6 +32320,28 @@
     "made": "2026-12-28",
     "text_sha256": "f2c67c6dc3cc270081e11fc83fbe595dea2cdf670540dec63a3b233b116e7443",
     "file_sha256": "16dad017bfbc9b9f846a2a801297e988130a08fbb83f9c7c015275a3ddad4fc2"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-2/p19s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-2/p19s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ecf8898bca3269d855ca.wav",
+   "clip": "ecf8898bca3269d855ca",
+   "seconds": 3.05,
+   "text": "She looks up at Kapi with a shy smile.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "0b6060726f9c762db931f27564a540d51f86255aab24f8327c9d62b4139d88f3",
+    "file_sha256": "c93307bd73f797828058a87509c4f9f9a55108bba04aac534d7136d429773800"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -31704,6 +32672,28 @@
     "made": "2026-12-28",
     "text_sha256": "a6f1569c3d5d0122ccd3f1724ca61d366d644b093ab75d3bfcd18c0b610045a9",
     "file_sha256": "0e482c788d479e7e799482a52ea13762767cd6390979c4829c59e2e35c041cec"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-3/p03s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p03s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/697a715d9dbc575d1f62.wav",
+   "clip": "697a715d9dbc575d1f62",
+   "seconds": 2.65,
+   "text": "Heungbu walks home with empty hands.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "916910e01be9c0c9f39147f913fe7141a784248d9524734c2f1a26a488c8b202",
+    "file_sha256": "756118432910e1804140f79deaca1ee4a821a6f5cd2076019fb0d0f5503243aa"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -32569,6 +33559,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-3/p11s3-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p11s3-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9025c0c66c98eda257d0.wav",
+   "clip": "9025c0c66c98eda257d0",
+   "seconds": 1.05,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a88668a504e4a3a5426381681ed28ff78de201876776f4f6d51e03d4fc85a937"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-3/p11s4-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-3/p11s4-clear.wav"
@@ -32628,6 +33640,28 @@
     "made": "2026-12-28",
     "text_sha256": "61ef7d75b548f880abbde845c1a8506302ccf4cbab12a922697b4b48a9ae8bd5",
     "file_sha256": "4a903f64d88fc32b4fa77a26930e7968706661d1055b15139eddb70e1e17480a"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-3/p12s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p12s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9025c0c66c98eda257d0.wav",
+   "clip": "9025c0c66c98eda257d0",
+   "seconds": 1.05,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a88668a504e4a3a5426381681ed28ff78de201876776f4f6d51e03d4fc85a937"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -32723,6 +33757,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-3/p13s2-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p13s2-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9025c0c66c98eda257d0.wav",
+   "clip": "9025c0c66c98eda257d0",
+   "seconds": 1.05,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a88668a504e4a3a5426381681ed28ff78de201876776f4f6d51e03d4fc85a937"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-3/p13s3-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-3/p13s3-clear.wav"
@@ -32760,6 +33816,50 @@
     "made": "2026-12-28",
     "text_sha256": "49283efac0a7f36fb9789e21a0c61c7f85b32cac7949b7760a3dfac5e36f77f2",
     "file_sha256": "2da8eaf8aca58d2a0d5cd2c68c4e3d866e2e5cb83248c09e4852e299e63b9d74"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-3/p13s5-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p13s5-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5ca01f7c4f3cfb2055d6.wav",
+   "clip": "5ca01f7c4f3cfb2055d6",
+   "seconds": 4.45,
+   "text": "Neighbours come to help, and soon a fine new house stands by the road.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d2eda86b9d19a99a7361a387b5c06d137e0e66784b07636ae70e4d6789578efb",
+    "file_sha256": "8ffffdff775a3513487f46c418085e9931a1cee8b086c33747e99e0572ba3003"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-3/p14s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p14s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c2b99d4c4abb1be265f0.wav",
+   "clip": "c2b99d4c4abb1be265f0",
+   "seconds": 3.9,
+   "text": "Heungbu shares his rice with every family in the village.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c6b0c3ab2dfe679d86da8fae148b1765b1c294456747c5eecbd89e46412028a6",
+    "file_sha256": "f01d9f364e24f3db65ff52e1e55819763e9b5ad2f8e935539e58ef4d93806069"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -33119,6 +34219,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-3/p17s4-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p17s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9025c0c66c98eda257d0.wav",
+   "clip": "9025c0c66c98eda257d0",
+   "seconds": 1.05,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a88668a504e4a3a5426381681ed28ff78de201876776f4f6d51e03d4fc85a937"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-3/p17s5-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-3/p17s5-clear.wav"
@@ -33163,6 +34285,28 @@
    }
   },
   {
+   "key": "narr/own-r34/own4-d-3/p18s1-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p18s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9025c0c66c98eda257d0.wav",
+   "clip": "9025c0c66c98eda257d0",
+   "seconds": 1.05,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a88668a504e4a3a5426381681ed28ff78de201876776f4f6d51e03d4fc85a937"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
    "key": "narr/own-r34/own4-d-3/p18s2-clear",
    "app_paths": [
     "/kids/media/narr/own-r34/own4-d-3/p18s2-clear.wav"
@@ -33200,6 +34344,28 @@
     "made": "2026-12-28",
     "text_sha256": "55268a67f03a3571bc05d0fbb86370d15a5e971ca9bdd63246cc05ac913a25f0",
     "file_sha256": "f9ad4fc99b2e5f2076ac6e3e46df61250739431b7e01cecff02c979eeb28b7f7"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r34/own-08"
+   }
+  },
+  {
+   "key": "narr/own-r34/own4-d-3/p18s4-clear",
+   "app_paths": [
+    "/kids/media/narr/own-r34/own4-d-3/p18s4-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9025c0c66c98eda257d0.wav",
+   "clip": "9025c0c66c98eda257d0",
+   "seconds": 1.05,
+   "text": "Pop!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "fdcd55f4fe185fccb9704ce0e50ffee2b562056c5a17b112eef8a32d8b994b74",
+    "file_sha256": "a88668a504e4a3a5426381681ed28ff78de201876776f4f6d51e03d4fc85a937"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -33495,279 +34661,14 @@
  ],
  "missing_list": [
   {
-   "key": "narr/own-r34/own-cast-bix/p05s3-clear",
-   "text": "Bix asks, \"Is there a fish down there?\"",
-   "clip": "8a7ccffd182fa2ac9f9d"
-  },
-  {
-   "key": "narr/own-r34/own-cast-bix/p09s3-clear",
-   "text": "Bix and Pip smile.",
-   "clip": "6128e86bec8e77c610aa"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p01s1-clear",
-   "text": "Rok wakes up in the morning.",
-   "clip": "1e4acc7ead138f9c263b"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p02s1-clear",
-   "text": "Rok and his friends go on a hike.",
-   "clip": "4a294e3b4bebef395342"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p02s2-clear",
-   "text": "Tug and Kol come with Rok.",
-   "clip": "0e284430a6b5a16a7e04"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p03s2-clear",
-   "text": "Rok walks first and sings a song.",
-   "clip": "4fa16895892b77e847a9"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p05s1-clear",
-   "text": "Rok is brave.",
-   "clip": "d795e54fd3c7d71588dc"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p06s1-clear",
-   "text": "Rok calls his friends.",
-   "clip": "c3944c6c17cd36514f6f"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p07s2-clear",
-   "text": "Kol climbs slow and quiet.",
-   "clip": "7e9bb8ee764400a12764"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p07s3-clear",
-   "text": "Rok holds the rope with his strong arms.",
-   "clip": "b6789eb4348cf7ef56e3"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p09s2-clear",
-   "text": "Rok turns on his lamp.",
-   "clip": "f7ffa309cc51c9b3b033"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p10s1-clear",
-   "text": "Rok and his friends walk home.",
-   "clip": "ec6ee85e491b45a598ed"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p10s2-clear",
-   "text": "Rok eats a warm dinner.",
-   "clip": "3dd1263a1ef5b2be7fb2"
-  },
-  {
-   "key": "narr/own-r34/own-cast-rok/p10s3-clear",
-   "text": "His helmet is on the chair, and Rok sleeps.",
-   "clip": "ac05c263b5fe9ba49615"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p01s1-clear",
-   "text": "Kol wakes up in the morning.",
-   "clip": "118512bb080f0645cd86"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p01s3-clear",
-   "text": "Kol is quiet.",
-   "clip": "c62160229cb55c3a316c"
-  },
-  {
    "key": "narr/own-r34/own-cast-kol/p02s1-clear",
    "text": "Kol's notebook and pen are on his belt.",
    "clip": "f850179795b6b9299ca9"
   },
   {
-   "key": "narr/own-r34/own-cast-kol/p02s2-clear",
-   "text": "Kol walks to the forest with Bix.",
-   "clip": "8e10cdd3dc92d810a7a0"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p03s2-clear",
-   "text": "Kol stops and looks.",
-   "clip": "949e96b3fb62a98d2749"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p04s1-clear",
-   "text": "Kol sees a tree, a river, and a red rock.",
-   "clip": "b88e31b81a3038ca50c5"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p06s1-clear",
-   "text": "Kol stops.",
-   "clip": "afe84470a6e2df7ff434"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p07s1-clear",
-   "text": "\"Here are the river and the red rock,\" Kol says.",
-   "clip": "f3135777bb0228042301"
-  },
-  {
    "key": "narr/own-r34/own-cast-kol/p09s1-clear",
    "text": "Bix smiles at Kol.",
    "clip": "62af6d77aa56ecdeba35"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p09s3-clear",
-   "text": "Kol smiles a small smile.",
-   "clip": "dc3b6df511a8a02d66b1"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p10s1-clear",
-   "text": "In the evening, Kol writes in his notebook.",
-   "clip": "29f013c250cd4b0e3b12"
-  },
-  {
-   "key": "narr/own-r34/own-cast-kol/p10s3-clear",
-   "text": "Kol sleeps.",
-   "clip": "cff11a0b742eae9ee908"
-  },
-  {
-   "key": "narr/own-r34/own-cast-ren/p08s3-clear",
-   "text": "Bix, Rok, Kol and Jot are there.",
-   "clip": "88ec20d1b9f103144221"
-  },
-  {
-   "key": "narr/own-r34/own-cast-wim/p06s1-clear",
-   "text": "Lum is busy too, in a cave on the hill.",
-   "clip": "8e6903bbb4623547ddf1"
-  },
-  {
-   "key": "narr/own-r34/own-cast-wim/p11s1-clear",
-   "text": "Now Wim is the sun.",
-   "clip": "2dd7b410b0f98bc16ec1"
-  },
-  {
-   "key": "narr/own-r34/own4-a-2/p02s2-clear",
-   "text": "Hana rings the ferry bell, and people come to the boat.",
-   "clip": "0eaad685fb1aebb464d5"
-  },
-  {
-   "key": "narr/own-r34/own4-a-2/p19s4-clear",
-   "text": "Hana rings her ferry bell back.",
-   "clip": "c9d1605e8e43f97ce67d"
-  },
-  {
-   "key": "narr/own-r34/own4-a-3/p15s5-clear",
-   "text": "Get your bag, Ari.\"",
-   "clip": "26d13cb66eb5885e665c"
-  },
-  {
-   "key": "narr/own-r34/own4-c-1/p15s2-clear",
-   "text": "They watch the ducks swim in a line, one, two, three.",
-   "clip": "a543e53622f3b0795df0"
-  },
-  {
-   "key": "narr/own-r34/own4-c-3/p14s1-clear",
-   "text": "Day twenty.",
-   "clip": "46c38841fe95273c5e65"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p01s4-clear",
-   "text": "Every morning, Kapi eats the sweet pink fruit for breakfast.",
-   "clip": "4e10fae21b85dd77ef05"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p02s4-clear",
-   "text": "Kapi looks down from a high branch.",
-   "clip": "7207c4138a654deed2fb"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p02s5-clear",
-   "text": "Kapi calls, \"Hello, friend!",
-   "clip": "3d3593b81198fb9663f5"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p03s5-clear",
-   "text": "Kapi laughs and throws down another three.",
-   "clip": "e35b4843303667a3956e"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p09s2-clear",
-   "text": "\"Kapi, my wife wants to meet you,\" he says.",
-   "clip": "9a1984358e70b07a7f71"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p11s4-clear",
-   "text": "Kapi shouts, \"Look, Gaha, a rainbow!\"",
-   "clip": "1be29334e4c5711729b2"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p12s3-clear",
-   "text": "\"Kapi, there is no feast,\" he says.",
-   "clip": "e779d2831e629a00c493"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p13s3-clear",
-   "text": "But Kapi is clever, and he stays calm.",
-   "clip": "e2e364735ff6da2f98ed"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p14s2-clear",
-   "text": "says Kapi.",
-   "clip": "b0bd1d24a40f21bd3685"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p17s2-clear",
-   "text": "\"You are right, Kapi,\" he says in a low voice.",
-   "clip": "73f499b4c127aa1d9b4e"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p18s1-clear",
-   "text": "So Kapi drops a big pile of rose apples onto the bank.",
-   "clip": "db577c269e01e59bd309"
-  },
-  {
-   "key": "narr/own-r34/own4-d-2/p19s2-clear",
-   "text": "She looks up at Kapi with a shy smile.",
-   "clip": "ecf8898bca3269d855ca"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p03s1-clear",
-   "text": "Heungbu walks home with empty hands.",
-   "clip": "697a715d9dbc575d1f62"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p11s3-clear",
-   "text": "Pop!",
-   "clip": "9025c0c66c98eda257d0"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p12s2-clear",
-   "text": "Pop!",
-   "clip": "9025c0c66c98eda257d0"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p13s2-clear",
-   "text": "Pop!",
-   "clip": "9025c0c66c98eda257d0"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p13s5-clear",
-   "text": "Neighbours come to help, and soon a fine new house stands by the road.",
-   "clip": "5ca01f7c4f3cfb2055d6"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p14s1-clear",
-   "text": "Heungbu shares his rice with every family in the village.",
-   "clip": "c2b99d4c4abb1be265f0"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p17s4-clear",
-   "text": "Pop!",
-   "clip": "9025c0c66c98eda257d0"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p18s1-clear",
-   "text": "Pop!",
-   "clip": "9025c0c66c98eda257d0"
-  },
-  {
-   "key": "narr/own-r34/own4-d-3/p18s4-clear",
-   "text": "Pop!",
-   "clip": "9025c0c66c98eda257d0"
   }
  ]
 }

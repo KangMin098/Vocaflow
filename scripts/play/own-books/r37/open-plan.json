@@ -1,0 +1,3361 @@
+{
+ "plan_sha": "e72b3e84d0ab17eac02af2241bb53591d710053acc89b44bfca396de5db468d2",
+ "rows": [
+  {
+   "id": "own-cast-pip",
+   "title": "Pip and the Bird Song",
+   "ok": false,
+   "why": [
+    "usage_bands_differ:1-2/3-4≠open"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-tug",
+   "title": "Brave Tug",
+   "ok": false,
+   "why": [
+    "usage_bands_differ:1-2/3-4≠open"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-fen",
+   "title": "Fen and the Dry Garden",
+   "ok": false,
+   "why": [
+    "usage_bands_differ:1-2/3-4≠open"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-zig",
+   "title": "Zig and the Paper Boat",
+   "ok": false,
+   "why": [
+    "page_issues:1",
+    "usage_bands_differ:1-2/3-4≠open"
+   ],
+   "book_exists": "3653603d-26e9-404b-bb5e-12c5097d5fcf"
+  },
+  {
+   "id": "own-cast-bix",
+   "title": "Bix and the White Stone",
+   "ok": false,
+   "why": [
+    "usage_bands_differ:3-4/5-6≠open",
+    "no_clip:p05s3/p09s3"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-rok",
+   "title": "Rok Climbs First",
+   "ok": false,
+   "why": [
+    "page_issues:1",
+    "usage_bands_differ:3-4/5-6≠open",
+    "no_clip:p01s1/p02s1/p02s2/p03s2/p05s1/p06s1/p07s2/p07s3/p09s2/p10s1/p10s2/p10s3"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-kol",
+   "title": "Kol and the Map",
+   "ok": false,
+   "why": [
+    "page_issues:2",
+    "usage_bands_differ:3-4/5-6≠open",
+    "no_clip:p01s1/p01s3/p02s1/p02s2/p03s2/p04s1/p06s1/p07s1/p09s1/p09s3/p10s1/p10s3"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-jot",
+   "title": "Jot Is the Wind",
+   "ok": false,
+   "why": [
+    "page_issues:1",
+    "usage_bands_differ:3-4/5-6≠open"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-ren",
+   "title": "Ren and the Quiet Story",
+   "ok": false,
+   "why": [
+    "page_issues:3",
+    "usage_reject",
+    "no_clip:p08s3"
+   ],
+   "book_exists": null
+  },
+  {
+   "id": "own-cast-lum",
+   "title": "Lum and the Dark Cave",
+   "ok": true,
+   "why": [],
+   "book_exists": "1b8e569a-1795-4400-93e8-f5fbac0b5724"
+  },
+  {
+   "id": "own-cast-vox",
+   "title": "Vox Goes First",
+   "ok": true,
+   "why": [],
+   "book_exists": "73aabd9e-db8c-4a27-97dc-c22baeeb0f53"
+  },
+  {
+   "id": "own-cast-wim",
+   "title": "Wim Plays Every Part",
+   "ok": false,
+   "why": [
+    "page_issues:1",
+    "no_clip:p06s1/p08s1/p11s1"
+   ],
+   "book_exists": null
+  }
+ ],
+ "plan": {
+  "plans": [
+   {
+    "id": "own-cast-lum",
+    "uploads": [
+     {
+      "object": "own-books/own-cast-lum/00b63f0574f16842c2760f8d66207179606be29b5387c3e6f44df438d3bee1dc.webp",
+      "sha256": "00b63f0574f16842c2760f8d66207179606be29b5387c3e6f44df438d3bee1dc"
+     },
+     {
+      "object": "own-books/own-cast-lum/df451375985e04e9966f790b7928e4d033a8badedb0ce335642fcd591f8ceba0.webp",
+      "sha256": "df451375985e04e9966f790b7928e4d033a8badedb0ce335642fcd591f8ceba0"
+     },
+     {
+      "object": "own-books/own-cast-lum/a2fb3069797801d0c1cfa30dde9256549d38065a5c3906eeea8f8bba4d188d35.webp",
+      "sha256": "a2fb3069797801d0c1cfa30dde9256549d38065a5c3906eeea8f8bba4d188d35"
+     },
+     {
+      "object": "own-books/own-cast-lum/c9a81f59d5c151ae33d4b9ab98d8f7f3f35ccdfc2bf365a3420c2e678de33d93.webp",
+      "sha256": "c9a81f59d5c151ae33d4b9ab98d8f7f3f35ccdfc2bf365a3420c2e678de33d93"
+     },
+     {
+      "object": "own-books/own-cast-lum/08e1bf6747502f3008d7b76044896a915915cbebacf64b2e57405eaa1ecff01c.webp",
+      "sha256": "08e1bf6747502f3008d7b76044896a915915cbebacf64b2e57405eaa1ecff01c"
+     },
+     {
+      "object": "own-books/own-cast-lum/81f797260e0faf3324bee5886f5f9be13e542549b2e7662c336a554b9e999272.webp",
+      "sha256": "81f797260e0faf3324bee5886f5f9be13e542549b2e7662c336a554b9e999272"
+     },
+     {
+      "object": "own-books/own-cast-lum/fb8adac1fd5894d48a1b110ec8fce3ce9bee6f06768570f403a8061e9e03f87a.webp",
+      "sha256": "fb8adac1fd5894d48a1b110ec8fce3ce9bee6f06768570f403a8061e9e03f87a"
+     },
+     {
+      "object": "own-books/own-cast-lum/b2b0058ea582ed171948ffe5bfe6fc94837884f7d3a7fb5a695ef33458e71c07.webp",
+      "sha256": "b2b0058ea582ed171948ffe5bfe6fc94837884f7d3a7fb5a695ef33458e71c07"
+     },
+     {
+      "object": "own-books/own-cast-lum/db9eaa4afe89a757e505088de1020cf2849fd94efa7b083d3caeaf9949f06c84.webp",
+      "sha256": "db9eaa4afe89a757e505088de1020cf2849fd94efa7b083d3caeaf9949f06c84"
+     },
+     {
+      "object": "own-books/own-cast-lum/6a7f810dedd7843d3fe074c6e8e1901fa56a7321717402f012c0b284725681b3.webp",
+      "sha256": "6a7f810dedd7843d3fe074c6e8e1901fa56a7321717402f012c0b284725681b3"
+     },
+     {
+      "object": "own-books/own-cast-lum/2fb791ebc2dd6bb0021697404a436dc6c66630eb27173990e349c7451161343e.webp",
+      "sha256": "2fb791ebc2dd6bb0021697404a436dc6c66630eb27173990e349c7451161343e"
+     },
+     {
+      "object": "own-books/own-cast-lum/87abc1f9e2ab4bc972a841943317521f00b39b088d4e88f593d20fd3fa46da8f.webp",
+      "sha256": "87abc1f9e2ab4bc972a841943317521f00b39b088d4e88f593d20fd3fa46da8f"
+     },
+     {
+      "object": "own-books/own-cast-lum/e7f25637c26e78454633e5248d119402889e6d4f78b534b69d21a4df76ac9dcf.webp",
+      "sha256": "e7f25637c26e78454633e5248d119402889e6d4f78b534b69d21a4df76ac9dcf"
+     },
+     {
+      "object": "own-books/own-cast-lum/4c8eb59c21efa0628e9db4f1402b9a5ccd4f3528ab67395091e48968ea47d171.webp",
+      "sha256": "4c8eb59c21efa0628e9db4f1402b9a5ccd4f3528ab67395091e48968ea47d171"
+     }
+    ],
+    "row": {
+     "source": "manual",
+     "source_id": "own-book-own-cast-lum",
+     "title": "Lum and the Dark Cave",
+     "language": "en",
+     "license": "Vocaflow original (own work)",
+     "copyright_safe_in_kr": true,
+     "status": "ready",
+     "age_band": "kids",
+     "author": "Vocaflow",
+     "word_count": 374,
+     "illustrations": [
+      {
+       "idx": 0,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/00b63f0574f16842c2760f8d66207179606be29b5387c3e6f44df438d3bee1dc.webp",
+       "alt": "It is morning in the forest. Lum opens the wings and looks around. On the orange wings, there are two big eyes. Lum likes to ask about every new thing.",
+       "sha256": "00b63f0574f16842c2760f8d66207179606be29b5387c3e6f44df438d3bee1dc"
+      },
+      {
+       "idx": 1,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/df451375985e04e9966f790b7928e4d033a8badedb0ce335642fcd591f8ceba0.webp",
+       "alt": "Lum picks up a little lantern. The lantern is gold, with a small light inside. Lum carries it every day and asks, “What will I find today?”",
+       "sha256": "df451375985e04e9966f790b7928e4d033a8badedb0ce335642fcd591f8ceba0"
+      },
+      {
+       "idx": 2,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/a2fb3069797801d0c1cfa30dde9256549d38065a5c3906eeea8f8bba4d188d35.webp",
+       "alt": "Lum walks down the path to the river. A frog sits on a green stone. Lum goes closer and asks, “Why are you so green?” The frog just jumps into the water.",
+       "sha256": "a2fb3069797801d0c1cfa30dde9256549d38065a5c3906eeea8f8bba4d188d35"
+      },
+      {
+       "idx": 3,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/c9a81f59d5c151ae33d4b9ab98d8f7f3f35ccdfc2bf365a3420c2e678de33d93.webp",
+       "alt": "Lum sees a bee on a pink flower. Lum looks inside the flower too. “What do you eat, bee?” asks Lum.",
+       "sha256": "c9a81f59d5c151ae33d4b9ab98d8f7f3f35ccdfc2bf365a3420c2e678de33d93"
+      },
+      {
+       "idx": 4,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/08e1bf6747502f3008d7b76044896a915915cbebacf64b2e57405eaa1ecff01c.webp",
+       "alt": "Lum flies up the hill. At the top, there is a big rock with a hole. It is a cave! The cave is very dark inside.",
+       "sha256": "08e1bf6747502f3008d7b76044896a915915cbebacf64b2e57405eaa1ecff01c"
+      },
+      {
+       "idx": 5,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/81f797260e0faf3324bee5886f5f9be13e542549b2e7662c336a554b9e999272.webp",
+       "alt": "Lum stops at the cave. It is too dark to see. There is a small, soft sound. Lum asks, “Who is there?”",
+       "sha256": "81f797260e0faf3324bee5886f5f9be13e542549b2e7662c336a554b9e999272"
+      },
+      {
+       "idx": 6,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/fb8adac1fd5894d48a1b110ec8fce3ce9bee6f06768570f403a8061e9e03f87a.webp",
+       "alt": "Lum holds up the little lantern. The light goes into the dark cave. Now Lum can see the walls and the floor. Lum walks in, slow and quiet.",
+       "sha256": "fb8adac1fd5894d48a1b110ec8fce3ce9bee6f06768570f403a8061e9e03f87a"
+      },
+      {
+       "idx": 7,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/b2b0058ea582ed171948ffe5bfe6fc94837884f7d3a7fb5a695ef33458e71c07.webp",
+       "alt": "Behind a rock, there is a little mouse. The mouse is cold and sad. “I can not find my way home,” says the mouse. “It is too dark.”",
+       "sha256": "b2b0058ea582ed171948ffe5bfe6fc94837884f7d3a7fb5a695ef33458e71c07"
+      },
+      {
+       "idx": 8,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/db9eaa4afe89a757e505088de1020cf2849fd94efa7b083d3caeaf9949f06c84.webp",
+       "alt": "Lum sits down beside the mouse. “Where is your home?” asks Lum. “Deep in the cave, by the water,” says the mouse.",
+       "sha256": "db9eaa4afe89a757e505088de1020cf2849fd94efa7b083d3caeaf9949f06c84"
+      },
+      {
+       "idx": 9,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/6a7f810dedd7843d3fe074c6e8e1901fa56a7321717402f012c0b284725681b3.webp",
+       "alt": "“Come with me,” says Lum. “My lantern can show the way.” Lum and the mouse walk deep into the cave together. The little light shows the path.",
+       "sha256": "6a7f810dedd7843d3fe074c6e8e1901fa56a7321717402f012c0b284725681b3"
+      },
+      {
+       "idx": 10,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/2fb791ebc2dd6bb0021697404a436dc6c66630eb27173990e349c7451161343e.webp",
+       "alt": "Lum looks at all the walls with big eyes. There are shiny stones on the walls. There is a long line of little ants too.",
+       "sha256": "2fb791ebc2dd6bb0021697404a436dc6c66630eb27173990e349c7451161343e"
+      },
+      {
+       "idx": 11,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/87abc1f9e2ab4bc972a841943317521f00b39b088d4e88f593d20fd3fa46da8f.webp",
+       "alt": "They find a small hole by the water. “My home!” says the mouse. The mouse family runs out and says hello to Lum.",
+       "sha256": "87abc1f9e2ab4bc972a841943317521f00b39b088d4e88f593d20fd3fa46da8f"
+      },
+      {
+       "idx": 12,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/e7f25637c26e78454633e5248d119402889e6d4f78b534b69d21a4df76ac9dcf.webp",
+       "alt": "In the evening, Lum flies back to the friends. Ren, Vox and Wim sit by the fire. Lum tells the friends about the cave and the shiny stones. Lum tells about the little mouse family too.",
+       "sha256": "e7f25637c26e78454633e5248d119402889e6d4f78b534b69d21a4df76ac9dcf"
+      },
+      {
+       "idx": 13,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-lum/4c8eb59c21efa0628e9db4f1402b9a5ccd4f3528ab67395091e48968ea47d171.webp",
+       "alt": "At night, Lum puts the lantern beside the bed. The little light is warm and soft. Lum closes both eyes and thinks, “What will I find tomorrow?”",
+       "sha256": "4c8eb59c21efa0628e9db4f1402b9a5ccd4f3528ab67395091e48968ea47d171"
+      }
+     ],
+     "curation_metadata": {
+      "own_book": {
+       "id": "own-cast-lum",
+       "kind": "cast",
+       "who": "lum",
+       "theme": "nature",
+       "title_ko": "Lum 과 깜깜한 동굴",
+       "text": "scripts/play/own-books/r34/books.json",
+       "art": "feat/play-papercut public/kids/papercut/story",
+       "round": "r37"
+      },
+      "open_sea_stage": 3,
+      "play_usage": {
+       "drafted_at": "2026-12-28T09:35:36.444Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "at": "2026-12-28T09:35:36.444Z",
+        "drafted_at": "2026-12-28T09:35:36.444Z",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-28T09:35:36.444Z"
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "at": "2026-12-28T09:30:41.279Z"
+         }
+        ],
+        "entries": {
+         "read": {
+          "bands": [
+           "open"
+          ],
+          "mode": "alone"
+         },
+         "aloud": {
+          "bands": [
+           "5-6",
+           "open"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "story": {
+      "source": "original"
+     },
+     "level": 3,
+     "opening": {
+      "word": "river",
+      "illustration": 2
+     },
+     "words": [
+      "frog",
+      "bee",
+      "flower",
+      "cave",
+      "mouse",
+      "fire"
+     ],
+     "premeet": {
+      "met": [],
+      "names": [
+       "Lum",
+       "Ren",
+       "Vox",
+       "Wim"
+      ],
+      "words": []
+     },
+     "questions": [
+      {
+       "prompt_ko": "길을 잃은 작은 생쥐는 어느 그림에 있었나요?",
+       "choices": [
+        2,
+        7,
+        12
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "「frog」 그림이 있는 쪽은 어디인가요?",
+       "choices": [
+        2,
+        7,
+        13
+       ],
+       "answer": 0
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+     },
+     "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+     "talk_card": {
+      "question_ko": "이야기에서 무엇을 보았나요?",
+      "answer_en": "I can see a little light."
+     },
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "길을 잃은 작은 생쥐는 어느 그림에 있었나요?",
+        "choices": [
+         2,
+         7,
+         12
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 7,
+         "basis": "text",
+         "quote": "Behind a rock, there is a little mouse."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-fit-judge-r37",
+        "at": "2026-12-28T09:35:36.444Z",
+        "verdict": "agree",
+        "sha": "99eea12d78f01305302675c600dcfaa8138509c49a46d24d00d3acce2d41111b",
+        "note": "37차 캐릭터 책 — 정답·보기 그림을 모두 열어 봄"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-fit-judge-r37",
+        "at": "2026-12-28T09:35:36.444Z",
+        "verdict": "agree",
+        "sha": "bbeef3c02aa8c42e4fc3fdc26fb0d0765aa16ca477e4338da037f827e4d92ffa",
+        "note": "37차 캐릭터 책 — 모든 쪽 글·그림 대조(어긋난 쪽 0)"
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-fit-judge-r37",
+        "at": "2026-12-28T09:35:36.444Z",
+        "verdict": "agree",
+        "sha": "bbeef3c02aa8c42e4fc3fdc26fb0d0765aa16ca477e4338da037f827e4d92ffa",
+        "note": "37차 — 열린 바다 혼자 읽기(open)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "claude-sonnet-5-5",
+        "actor": "claude-usage-judge-r37",
+        "at": "2026-12-28T09:30:41.279Z",
+        "verdict": "agree",
+        "sha": "bbeef3c02aa8c42e4fc3fdc26fb0d0765aa16ca477e4338da037f827e4d92ffa",
+        "note": "37차 — 둘째 판정(쪽 몇을 열어 봄)"
+       }
+      ],
+      "point_only": [],
+      "sound": "ready"
+     },
+     "narration_v2": {
+      "schema": "vocaflow/play-narration@2",
+      "direction": {
+       "schema": "vocaflow/play-narration@2",
+       "book_id": "own-cast-lum",
+       "title": "Lum and the Dark Cave",
+       "flavor": "bedtime",
+       "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+       "narrator": "warm",
+       "pace": "normal",
+       "characters": [
+        {
+         "id": "c1",
+         "name": "인물 1",
+         "voice": "Puck"
+        },
+        {
+         "id": "c2",
+         "name": "인물 2",
+         "voice": "Leda"
+        },
+        {
+         "id": "c3",
+         "name": "인물 3",
+         "voice": "Zephyr"
+        }
+       ],
+       "sentences": [
+        {
+         "id": "p01s1",
+         "page": 1,
+         "text": "It is morning in the forest.",
+         "say_text": "It is morning in the forest.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p01s2",
+         "page": 1,
+         "text": "Lum opens the wings and looks around.",
+         "say_text": "Lum opens the wings and looks around.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p01s3",
+         "page": 1,
+         "text": "On the orange wings, there are two big eyes.",
+         "say_text": "On the orange wings, there are two big eyes.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p01s4",
+         "page": 1,
+         "text": "Lum likes to ask about every new thing.",
+         "say_text": "Lum likes to ask about every new thing.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p02s1",
+         "page": 2,
+         "text": "Lum picks up a little lantern.",
+         "say_text": "Lum picks up a little lantern.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p02s2",
+         "page": 2,
+         "text": "The lantern is gold, with a small light inside.",
+         "say_text": "The lantern is gold, with a small light inside.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p02s3",
+         "page": 2,
+         "text": "Lum carries it every day and asks, “What will I find today?”",
+         "say_text": "Lum carries it every day and asks, “What will I find today?”",
+         "kind": "yesno",
+         "speaker": "narrator",
+         "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+        },
+        {
+         "id": "p03s1",
+         "page": 3,
+         "text": "Lum walks down the path to the river.",
+         "say_text": "Lum walks down the path to the river.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p03s2",
+         "page": 3,
+         "text": "A frog sits on a green stone.",
+         "say_text": "A frog sits on a green stone.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p03s3",
+         "page": 3,
+         "text": "Lum goes closer and asks, “Why are you so green?”",
+         "say_text": "Lum goes closer and asks, “Why are you so green?”",
+         "kind": "yesno",
+         "speaker": "narrator",
+         "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+        },
+        {
+         "id": "p03s4",
+         "page": 3,
+         "text": "The frog just jumps into the water.",
+         "say_text": "The frog just jumps into the water.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s1",
+         "page": 4,
+         "text": "Lum sees a bee on a pink flower.",
+         "say_text": "Lum sees a bee on a pink flower.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s2",
+         "page": 4,
+         "text": "Lum looks inside the flower too.",
+         "say_text": "Lum looks inside the flower too.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s3",
+         "page": 4,
+         "text": "“What do you eat, bee?”",
+         "say_text": "“What do you eat, bee?”",
+         "kind": "wh",
+         "speaker": "c1",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p04s4",
+         "page": 4,
+         "text": "asks Lum.",
+         "say_text": "asks Lum.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s1",
+         "page": 5,
+         "text": "Lum flies up the hill.",
+         "say_text": "Lum flies up the hill.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s2",
+         "page": 5,
+         "text": "At the top, there is a big rock with a hole.",
+         "say_text": "At the top, there is a big rock with a hole.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s3",
+         "page": 5,
+         "text": "It is a cave!",
+         "say_text": "It is a cave!",
+         "kind": "exclaim",
+         "speaker": "narrator",
+         "style": "A happy little exclamation, bright but gentle."
+        },
+        {
+         "id": "p05s4",
+         "page": 5,
+         "text": "The cave is very dark inside.",
+         "say_text": "The cave is very dark inside.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p06s1",
+         "page": 6,
+         "text": "Lum stops at the cave.",
+         "say_text": "Lum stops at the cave.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p06s2",
+         "page": 6,
+         "text": "It is too dark to see.",
+         "say_text": "It is too dark to see.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p06s3",
+         "page": 6,
+         "text": "There is a small, soft sound.",
+         "say_text": "There is a small, soft sound.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p06s4",
+         "page": 6,
+         "text": "Lum asks, “Who is there?”",
+         "say_text": "Lum asks, “Who is there?”",
+         "kind": "yesno",
+         "speaker": "narrator",
+         "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+        },
+        {
+         "id": "p07s1",
+         "page": 7,
+         "text": "Lum holds up the little lantern.",
+         "say_text": "Lum holds up the little lantern.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p07s2",
+         "page": 7,
+         "text": "The light goes into the dark cave.",
+         "say_text": "The light goes into the dark cave.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p07s3",
+         "page": 7,
+         "text": "Now Lum can see the walls and the floor.",
+         "say_text": "Now Lum can see the walls and the floor.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p07s4",
+         "page": 7,
+         "text": "Lum walks in, slow and quiet.",
+         "say_text": "Lum walks in, slow and quiet.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s1",
+         "page": 8,
+         "text": "Behind a rock, there is a little mouse.",
+         "say_text": "Behind a rock, there is a little mouse.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s2",
+         "page": 8,
+         "text": "The mouse is cold and sad.",
+         "say_text": "The mouse is cold and sad.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s3",
+         "page": 8,
+         "text": "“I can not find my way home,” says the mouse.",
+         "say_text": "“I can not find my way home,” says the mouse.",
+         "kind": "statement",
+         "speaker": "c2",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p08s4",
+         "page": 8,
+         "text": "“It is too dark.”",
+         "say_text": "“It is too dark.”",
+         "kind": "statement",
+         "speaker": "c3",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p09s1",
+         "page": 9,
+         "text": "Lum sits down beside the mouse.",
+         "say_text": "Lum sits down beside the mouse.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p09s2",
+         "page": 9,
+         "text": "“Where is your home?”",
+         "say_text": "“Where is your home?”",
+         "kind": "wh",
+         "speaker": "c1",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p09s3",
+         "page": 9,
+         "text": "asks Lum.",
+         "say_text": "asks Lum.",
+         "kind": "statement",
+         "speaker": "narrator",
+         "refrain_of": "p04s4"
+        },
+        {
+         "id": "p09s4",
+         "page": 9,
+         "text": "“Deep in the cave, by the water,” says the mouse.",
+         "say_text": "“Deep in the cave, by the water,” says the mouse.",
+         "kind": "statement",
+         "speaker": "c2",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p10s1",
+         "page": 10,
+         "text": "“Come with me,” says Lum.",
+         "say_text": "“Come with me,” says Lum.",
+         "kind": "statement",
+         "speaker": "c3",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p10s2",
+         "page": 10,
+         "text": "“My lantern can show the way.”",
+         "say_text": "“My lantern can show the way.”",
+         "kind": "statement",
+         "speaker": "c1",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p10s3",
+         "page": 10,
+         "text": "Lum and the mouse walk deep into the cave together.",
+         "say_text": "Lum and the mouse walk deep into the cave together.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p10s4",
+         "page": 10,
+         "text": "The little light shows the path.",
+         "say_text": "The little light shows the path.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p11s1",
+         "page": 11,
+         "text": "Lum looks at all the walls with big eyes.",
+         "say_text": "Lum looks at all the walls with big eyes.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p11s2",
+         "page": 11,
+         "text": "There are shiny stones on the walls.",
+         "say_text": "There are shiny stones on the walls.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p11s3",
+         "page": 11,
+         "text": "There is a long line of little ants too.",
+         "say_text": "There is a long line of little ants too.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s1",
+         "page": 12,
+         "text": "They find a small hole by the water.",
+         "say_text": "They find a small hole by the water.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s2",
+         "page": 12,
+         "text": "“My home!”",
+         "say_text": "“My home!”",
+         "kind": "exclaim",
+         "speaker": "c2",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p12s3",
+         "page": 12,
+         "text": "says the mouse.",
+         "say_text": "says the mouse.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s4",
+         "page": 12,
+         "text": "The mouse family runs out and says hello to Lum.",
+         "say_text": "The mouse family runs out and says hello to Lum.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s1",
+         "page": 13,
+         "text": "In the evening, Lum flies back to the friends.",
+         "say_text": "In the evening, Lum flies back to the friends.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s2",
+         "page": 13,
+         "text": "Ren, Vox and Wim sit by the fire.",
+         "say_text": "Ren, Vox and Wim sit by the fire.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s3",
+         "page": 13,
+         "text": "Lum tells the friends about the cave and the shiny stones.",
+         "say_text": "Lum tells the friends about the cave and the shiny stones.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s4",
+         "page": 13,
+         "text": "Lum tells about the little mouse family too.",
+         "say_text": "Lum tells about the little mouse family too.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p14s1",
+         "page": 14,
+         "text": "At night, Lum puts the lantern beside the bed.",
+         "say_text": "At night, Lum puts the lantern beside the bed.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p14s2",
+         "page": 14,
+         "text": "The little light is warm and soft.",
+         "say_text": "The little light is warm and soft.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p14s3",
+         "page": 14,
+         "text": "Lum closes both eyes and thinks, “What will I find tomorrow?”",
+         "say_text": "Lum closes both eyes and thinks, “What will I find tomorrow?”",
+         "kind": "yesno",
+         "speaker": "narrator",
+         "style": "Asking a real yes-or-no question to a child; let the voice rise at the end."
+        }
+       ],
+       "refrains": [
+        "p04s4"
+       ],
+       "say_as": [],
+       "grade": "B",
+       "status": "draft",
+       "drafted_by": "auto"
+      },
+      "sentences": [
+       {
+        "id": "p01s1",
+        "page": 1,
+        "text": "It is morning in the forest.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0001b9b250ffbdaad73d.wav",
+         "sha256": "4e8631003b311c2546c346c9ab72e54d4c96576b7aa98dcca304a27ff0bddf15",
+         "seconds": 2.65,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p01s2",
+        "page": 1,
+        "text": "Lum opens the wings and looks around.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/586ceb3849c8071c94e3.wav",
+         "sha256": "ac232f926b08f1e4ec18c9fbf3d8d9052105b5e6bbd89fee02fd1bff3acd6461",
+         "seconds": 2.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p01s3",
+        "page": 1,
+        "text": "On the orange wings, there are two big eyes.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f1bfab7b4132163ea52e.wav",
+         "sha256": "db8db73607cca4ffdae999622ace5db716147cd42b26e79042ec38fea25a2cdb",
+         "seconds": 4.05,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p01s4",
+        "page": 1,
+        "text": "Lum likes to ask about every new thing.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5e719cb5e9ccbee63755.wav",
+         "sha256": "8efcc26e8f7c047c14700ef96189b1b63368046dc7afcd80d772398ddbc5d310",
+         "seconds": 2.95,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s1",
+        "page": 2,
+        "text": "Lum picks up a little lantern.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2936f8ed7060dbb7c104.wav",
+         "sha256": "8f78ea202e7046c4d229b0c8b98d7ad86ed3b3b043cd2167dc145a7f54c2aa65",
+         "seconds": 2.95,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s2",
+        "page": 2,
+        "text": "The lantern is gold, with a small light inside.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5f8709883056da275499.wav",
+         "sha256": "2f72d758e7df623bba679d0c90ec839ecc06fc3612e03211023778bcf33c68ec",
+         "seconds": 3.4,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s3",
+        "page": 2,
+        "text": "Lum carries it every day and asks, “What will I find today?”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/65c702366a50a43f5577.wav",
+         "sha256": "a41ced552e3fa1c9b2d55850aa65728d21729caa0ed6307c574295baf9f5ba24",
+         "seconds": 4.4,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s1",
+        "page": 3,
+        "text": "Lum walks down the path to the river.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/12c0f5db9a66fc821d30.wav",
+         "sha256": "518545ed4e1bcc1957b87dc5b6183685914b5f4b8454cf26be3501e08f4725d4",
+         "seconds": 3.7,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s2",
+        "page": 3,
+        "text": "A frog sits on a green stone.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d44bec6129febe23466c.wav",
+         "sha256": "140242261dde74ea7688ad7b039b490b5e8a01f17214791a73e5c287e38ab182",
+         "seconds": 2.95,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s3",
+        "page": 3,
+        "text": "Lum goes closer and asks, “Why are you so green?”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8619281700c70d99c499.wav",
+         "sha256": "e703af082ee2f457d94e5edbaa0e7d79704dd319a5109f8b9f3eb057c090b2c5",
+         "seconds": 3.9,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s4",
+        "page": 3,
+        "text": "The frog just jumps into the water.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2fd7363b4e2a48a8e5da.wav",
+         "sha256": "1be209d87e27380f1d6ea67c9a7840eabff3c81b300139adaba25dd6e2c96171",
+         "seconds": 2.7,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s1",
+        "page": 4,
+        "text": "Lum sees a bee on a pink flower.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9c44c8dc3008ba0187b5.wav",
+         "sha256": "129238f31403b3539f7d741b92b1ad6fbc9b4966c079f51b7f081900a3f4f38f",
+         "seconds": 3.15,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s2",
+        "page": 4,
+        "text": "Lum looks inside the flower too.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/276bab8b139ee658ded6.wav",
+         "sha256": "c3e9907b943ed8cf87177e2131a5b3e9626030fad1164a4628e859799d04abd9",
+         "seconds": 2.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s3",
+        "page": 4,
+        "text": "“What do you eat, bee?”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/67fc86c7a6a0241c3fc0.wav",
+         "sha256": "bd06dc7c8440b1e0ef613f6c1a723b448a9ac07600da29cb676c053fe46f7ab0",
+         "seconds": 2.1,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s4",
+        "page": 4,
+        "text": "asks Lum.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d04f78b5fd6d95db586f.wav",
+         "sha256": "92349feb551a8a10b11fb4cd14922b2f9c386504f566824896e490e5e56f18fe",
+         "seconds": 2.9,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s1",
+        "page": 5,
+        "text": "Lum flies up the hill.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a2c29570f6ca24999ec9.wav",
+         "sha256": "018e6ad97170098993574ebd61adc972996c2b68fc0251fcac13c17c9c6badad",
+         "seconds": 2.05,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s2",
+        "page": 5,
+        "text": "At the top, there is a big rock with a hole.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8e3a603a5f24873ac724.wav",
+         "sha256": "bebc7ad122701b63445f981db52bedf7772cf8d7c66de2a2452a0225d38e2c6c",
+         "seconds": 3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s3",
+        "page": 5,
+        "text": "It is a cave!",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fd924dc34a5fb0119260.wav",
+         "sha256": "deea30c40f171fb5c5ff1db0657d56f0a99ba7986704942a42722f428b198da1",
+         "seconds": 1.6,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s4",
+        "page": 5,
+        "text": "The cave is very dark inside.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d7e0b412898fe1b7e5a3.wav",
+         "sha256": "4d0b5f32420f03b58da1b066f835bef50580a59a1f3592a8640a2c9d37264c0c",
+         "seconds": 2.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s1",
+        "page": 6,
+        "text": "Lum stops at the cave.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0845b248d23fc1ece5b1.wav",
+         "sha256": "9b10769f6cac0d2c02752801f9d5eac08ee62862881a213576f22de12a7fe92c",
+         "seconds": 1.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s2",
+        "page": 6,
+        "text": "It is too dark to see.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e46710eb82d072784e15.wav",
+         "sha256": "4b048959f3001c9dc9b0901a3a15d919da242b9218223b0b1b7e389d80c567e2",
+         "seconds": 2.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s3",
+        "page": 6,
+        "text": "There is a small, soft sound.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8b190be6adc4b6e89bb6.wav",
+         "sha256": "c1a448ad9277834485a45738f984c0681ed63d8f453299e746e5e3bb50618b78",
+         "seconds": 2.85,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s4",
+        "page": 6,
+        "text": "Lum asks, “Who is there?”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6fed873da77d67a17c63.wav",
+         "sha256": "c808541369b1ca89d329053b763df9144940607cbd0a81cf0927cbaa47886165",
+         "seconds": 3.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s1",
+        "page": 7,
+        "text": "Lum holds up the little lantern.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/dc8743f9b5a6944f6bce.wav",
+         "sha256": "e9c9754cab1203d0c821d8dc69014fa84fd6ca380354e704d8dd0907674c453e",
+         "seconds": 2.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s2",
+        "page": 7,
+        "text": "The light goes into the dark cave.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/49757006048ac617686f.wav",
+         "sha256": "e13db61daf669acafc1dfd81bb6dfb63afd6b482b2e259642d24f76d207429aa",
+         "seconds": 3.45,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s3",
+        "page": 7,
+        "text": "Now Lum can see the walls and the floor.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/af00d47dd973ea0d6576.wav",
+         "sha256": "d457991182542f456dd5ae18cef00a22e5337dde8a83f74e0d69400bba478b96",
+         "seconds": 3.85,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s4",
+        "page": 7,
+        "text": "Lum walks in, slow and quiet.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/94d1cf4cb0c8a22dc122.wav",
+         "sha256": "2a62988824e3bdfb324e6605febd09c334a3f45e1ba9bdaf4bed264b7ec0937e",
+         "seconds": 3.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s1",
+        "page": 8,
+        "text": "Behind a rock, there is a little mouse.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bd160392c88b7dd4b4de.wav",
+         "sha256": "48d00f024613f27d3a5f6e7dd34eb0c09f73d2f7bb8b19112a63cc902a35f4f2",
+         "seconds": 3.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s2",
+        "page": 8,
+        "text": "The mouse is cold and sad.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b200b2551d9be1b20156.wav",
+         "sha256": "5397a89d79e2285f00568ad18128273e5caf4f0cd175a2582b814bb6c7191c41",
+         "seconds": 3.4,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s3",
+        "page": 8,
+        "text": "“I can not find my way home,” says the mouse.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7a8c715b2e5ceabef274.wav",
+         "sha256": "c0f24023fdbef11967849f94a6fb6453785d20478d659f9cbfa777659b8db542",
+         "seconds": 3.15,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s4",
+        "page": 8,
+        "text": "“It is too dark.”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cc3ff01af1e159743be2.wav",
+         "sha256": "703a39a7fe096448b923c1f1204c6a5ed68029276f62aa8060b6801cb8b552fe",
+         "seconds": 1.75,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s1",
+        "page": 9,
+        "text": "Lum sits down beside the mouse.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b2566c8502a8e8cf69df.wav",
+         "sha256": "5e4d3d2971caccb80953ca1f144a218f3f3b0f5eb200ea9e727adbc3021b73f9",
+         "seconds": 2.65,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s2",
+        "page": 9,
+        "text": "“Where is your home?”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6bd2569029c5bff832a5.wav",
+         "sha256": "a4baffb6533617b1b76eb515ae69564c7f4c587ef6117278cf213697a8607d90",
+         "seconds": 2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s3",
+        "page": 9,
+        "text": "asks Lum.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d04f78b5fd6d95db586f.wav",
+         "sha256": "92349feb551a8a10b11fb4cd14922b2f9c386504f566824896e490e5e56f18fe",
+         "seconds": 2.9,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s4",
+        "page": 9,
+        "text": "“Deep in the cave, by the water,” says the mouse.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2794e15731375279c026.wav",
+         "sha256": "ef7a41af74998ee6260d55446a24f93291762004f7eaf8857383ce3aafb73986",
+         "seconds": 3.6,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s1",
+        "page": 10,
+        "text": "“Come with me,” says Lum.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3d48858041151b487187.wav",
+         "sha256": "950aec1e79eed35cccadc85d451c57a1ce759f865c94e14725b9cdc5c5658e9b",
+         "seconds": 2.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s2",
+        "page": 10,
+        "text": "“My lantern can show the way.”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/539626d4d8308ae1fac3.wav",
+         "sha256": "7036f70c2aa1457d2cac962a7467e5212947268646fbf35743fb8931536f2273",
+         "seconds": 2.4,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s3",
+        "page": 10,
+        "text": "Lum and the mouse walk deep into the cave together.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/572953193611dfb54bb3.wav",
+         "sha256": "b14b40fccdff09e756aff8d712a80cb287376d3f4cf75729c59bd23800d0a2a9",
+         "seconds": 4.25,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s4",
+        "page": 10,
+        "text": "The little light shows the path.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/102cdf620d6ceb23e5ec.wav",
+         "sha256": "1b292321332243603c45148f3fed8e7df29c4e17b95ca8856e902ec240b59a88",
+         "seconds": 3.35,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s1",
+        "page": 11,
+        "text": "Lum looks at all the walls with big eyes.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/12d2ab385b9c74c2ffb3.wav",
+         "sha256": "19513a3f854719acbe83507276cf1c2ed06d416213d7bd4d4803b623216f5680",
+         "seconds": 3.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s2",
+        "page": 11,
+        "text": "There are shiny stones on the walls.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/71821e80bfb8c83bfd67.wav",
+         "sha256": "a12f2be599858e1042d1f6f05bc716b89003a4ae34d43054e895f52499316667",
+         "seconds": 3.05,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s3",
+        "page": 11,
+        "text": "There is a long line of little ants too.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/aab6b5f162b8ccfb289d.wav",
+         "sha256": "ca28dc3fca831f33dec532557604919d435e14bc902e559b2d3242e619f66d96",
+         "seconds": 2.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s1",
+        "page": 12,
+        "text": "They find a small hole by the water.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/88dc2691db0a2f92cf13.wav",
+         "sha256": "d5ce18c91762b58b7ce5a6f9ef5952ae06cb081732d3478862e929fb4c6765fd",
+         "seconds": 4.45,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s2",
+        "page": 12,
+        "text": "“My home!”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bbe82c90a9c3da098ac0.wav",
+         "sha256": "5c3de142126a4ae948b7745630b4c6b130c9bd98e1f4e094d533ebefada00460",
+         "seconds": 1.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s3",
+        "page": 12,
+        "text": "says the mouse.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6b41e02cb1b6884e99a2.wav",
+         "sha256": "d129282b9cb11767a664ec896ff330e1368302dc89604c2ba5ea5c9a9790d278",
+         "seconds": 2.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s4",
+        "page": 12,
+        "text": "The mouse family runs out and says hello to Lum.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b03df118cf09d3405929.wav",
+         "sha256": "70f0c280ed17b22cd8bd2f8524937a19f667c9b19b49f95c3a39ea9903b29714",
+         "seconds": 3.35,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s1",
+        "page": 13,
+        "text": "In the evening, Lum flies back to the friends.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/62e2b1406b863c118e20.wav",
+         "sha256": "1dab965cb6db82b7f56250c4f89d625255f0f42003a8a10b3996273b9ffd6956",
+         "seconds": 3.35,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s2",
+        "page": 13,
+        "text": "Ren, Vox and Wim sit by the fire.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1e497b88becee39c0f2d.wav",
+         "sha256": "a1b40573949831165eb96ce5dc1afe2b46155c8a241b1db6c0859efb92f04fe6",
+         "seconds": 4.05,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s3",
+        "page": 13,
+        "text": "Lum tells the friends about the cave and the shiny stones.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3faae1035f6abfdaf86a.wav",
+         "sha256": "867c3febc672864d5545aa862abeb7bc374bd12bfca3d361647027ec80be0328",
+         "seconds": 5.4,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s4",
+        "page": 13,
+        "text": "Lum tells about the little mouse family too.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/965164b7a36e3feb79bf.wav",
+         "sha256": "25b130531f151c27acb7a2b1611b0a77f45e3f3bfbcaed337f310d626aed6cc4",
+         "seconds": 3.4,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p14s1",
+        "page": 14,
+        "text": "At night, Lum puts the lantern beside the bed.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a2a0f5355955a35410df.wav",
+         "sha256": "75a28474533dab23edbddfdaeb75f2460ac4e78b845ce970b964739927771efa",
+         "seconds": 3.7,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p14s2",
+        "page": 14,
+        "text": "The little light is warm and soft.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1a6818cb9daa431fa35a.wav",
+         "sha256": "a00fff6308d4fd3f60b93a2903c61d12e3c74d7df960254bd6c8c926d3166867",
+         "seconds": 3.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p14s3",
+        "page": 14,
+        "text": "Lum closes both eyes and thinks, “What will I find tomorrow?”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/43f363944dc7ed83a6b5.wav",
+         "sha256": "a0356e9100afde4929595e93a592765064336040ea420cc84243f2a6022dfc29",
+         "seconds": 4.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       }
+      ]
+     },
+     "narration_sets": [
+      "clear"
+     ],
+     "sound": {
+      "status": "ready",
+      "since": "2026-12-28T09:35:36.444Z",
+      "note": "37차 OpenAI gpt-4o-mini-tts · cedar · 문장 클립(scripts/play/sound/r37/map/map-nb.json)"
+     }
+    }
+   },
+   {
+    "id": "own-cast-vox",
+    "uploads": [
+     {
+      "object": "own-books/own-cast-vox/30f0445be27f7c5541e1baecab697974e6621bebb8a71e0238fa4e810aa99c34.webp",
+      "sha256": "30f0445be27f7c5541e1baecab697974e6621bebb8a71e0238fa4e810aa99c34"
+     },
+     {
+      "object": "own-books/own-cast-vox/f0cbdb4bbb904f4b90b93ec5609261eb8a5fe9ce935e2933119bcd016b0bd188.webp",
+      "sha256": "f0cbdb4bbb904f4b90b93ec5609261eb8a5fe9ce935e2933119bcd016b0bd188"
+     },
+     {
+      "object": "own-books/own-cast-vox/2d29f4005ff95d1f7add423410e65eeb42c1d83cfe7a32aa3942ced381174b4a.webp",
+      "sha256": "2d29f4005ff95d1f7add423410e65eeb42c1d83cfe7a32aa3942ced381174b4a"
+     },
+     {
+      "object": "own-books/own-cast-vox/052d9e5652fac06e5e6a345d2c33f4050f54980ad2f0919101ed8ec8b2aaba9f.webp",
+      "sha256": "052d9e5652fac06e5e6a345d2c33f4050f54980ad2f0919101ed8ec8b2aaba9f"
+     },
+     {
+      "object": "own-books/own-cast-vox/d15264df19185d58816b3b11cd8b504fc293cf3e06982363d40626df3f2a9f70.webp",
+      "sha256": "d15264df19185d58816b3b11cd8b504fc293cf3e06982363d40626df3f2a9f70"
+     },
+     {
+      "object": "own-books/own-cast-vox/ff779ace88acc16384298e022c6f27286e23631187b7f3625d450de282cc93a2.webp",
+      "sha256": "ff779ace88acc16384298e022c6f27286e23631187b7f3625d450de282cc93a2"
+     },
+     {
+      "object": "own-books/own-cast-vox/377da2a6327a093fd207db9bb12c1e01aceb4390c08aee72fc428faf1c1f2553.webp",
+      "sha256": "377da2a6327a093fd207db9bb12c1e01aceb4390c08aee72fc428faf1c1f2553"
+     },
+     {
+      "object": "own-books/own-cast-vox/1e5d533ceaf6fd1e912b1dfb5e97ebbdb0df1ff9422a96b8a1636cddc46e634d.webp",
+      "sha256": "1e5d533ceaf6fd1e912b1dfb5e97ebbdb0df1ff9422a96b8a1636cddc46e634d"
+     },
+     {
+      "object": "own-books/own-cast-vox/f3332fd6d21d2d1a7a4db9811f7392f52e13cd6d96c6e451a05299260b779efb.webp",
+      "sha256": "f3332fd6d21d2d1a7a4db9811f7392f52e13cd6d96c6e451a05299260b779efb"
+     },
+     {
+      "object": "own-books/own-cast-vox/28c34fb6796f7539c2ed6de997d6691cd64253fdd2ec4834da06f4b879cc14f8.webp",
+      "sha256": "28c34fb6796f7539c2ed6de997d6691cd64253fdd2ec4834da06f4b879cc14f8"
+     },
+     {
+      "object": "own-books/own-cast-vox/04bbdb50056369cb579177a222b27c05f836feb9958b7ffdb62ad97450df7eba.webp",
+      "sha256": "04bbdb50056369cb579177a222b27c05f836feb9958b7ffdb62ad97450df7eba"
+     },
+     {
+      "object": "own-books/own-cast-vox/8ba89103719404056a18159fe80fdee2e7438b0c4e22ae3f4c1f67727f454098.webp",
+      "sha256": "8ba89103719404056a18159fe80fdee2e7438b0c4e22ae3f4c1f67727f454098"
+     },
+     {
+      "object": "own-books/own-cast-vox/54cc439e16ba580e96d402a3b2919db177bc43f9b4a99262714ede5ecd9a454d.webp",
+      "sha256": "54cc439e16ba580e96d402a3b2919db177bc43f9b4a99262714ede5ecd9a454d"
+     },
+     {
+      "object": "own-books/own-cast-vox/ee192451635e4b87092b4fa805416b4ee90c03a1cc97e75a67dd0262458dae24.webp",
+      "sha256": "ee192451635e4b87092b4fa805416b4ee90c03a1cc97e75a67dd0262458dae24"
+     }
+    ],
+    "row": {
+     "source": "manual",
+     "source_id": "own-book-own-cast-vox",
+     "title": "Vox Goes First",
+     "language": "en",
+     "license": "Vocaflow original (own work)",
+     "copyright_safe_in_kr": true,
+     "status": "ready",
+     "age_band": "kids",
+     "author": "Vocaflow",
+     "word_count": 357,
+     "illustrations": [
+      {
+       "idx": 0,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/30f0445be27f7c5541e1baecab697974e6621bebb8a71e0238fa4e810aa99c34.webp",
+       "alt": "It is morning on the mountain. Vox the dragon wakes up and stands tall. Vox picks up a white story horn. Vox blows the horn, and the sound goes far.",
+       "sha256": "30f0445be27f7c5541e1baecab697974e6621bebb8a71e0238fa4e810aa99c34"
+      },
+      {
+       "idx": 1,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/f0cbdb4bbb904f4b90b93ec5609261eb8a5fe9ce935e2933119bcd016b0bd188.webp",
+       "alt": "The friends come out of their houses. Lum, Ren, Wim, Pip and Tug run up the hill. “Today we go to the lake for a picnic!” says Vox.",
+       "sha256": "f0cbdb4bbb904f4b90b93ec5609261eb8a5fe9ce935e2933119bcd016b0bd188"
+      },
+      {
+       "idx": 2,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/2d29f4005ff95d1f7add423410e65eeb42c1d83cfe7a32aa3942ced381174b4a.webp",
+       "alt": "Vox walks first, at the front. The friends walk behind Vox. They carry bread, apples and juice in a big basket. The sun is warm, and the sky is blue.",
+       "sha256": "2d29f4005ff95d1f7add423410e65eeb42c1d83cfe7a32aa3942ced381174b4a"
+      },
+      {
+       "idx": 3,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/052d9e5652fac06e5e6a345d2c33f4050f54980ad2f0919101ed8ec8b2aaba9f.webp",
+       "alt": "They walk into the forest. The trees are tall and green. Birds sing in the branches. Vox sings too, in a big voice.",
+       "sha256": "052d9e5652fac06e5e6a345d2c33f4050f54980ad2f0919101ed8ec8b2aaba9f"
+      },
+      {
+       "idx": 4,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/d15264df19185d58816b3b11cd8b504fc293cf3e06982363d40626df3f2a9f70.webp",
+       "alt": "Now they come to a river. The water is fast and cold. There is no bridge. How can they go across?",
+       "sha256": "d15264df19185d58816b3b11cd8b504fc293cf3e06982363d40626df3f2a9f70"
+      },
+      {
+       "idx": 5,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/ff779ace88acc16384298e022c6f27286e23631187b7f3625d450de282cc93a2.webp",
+       "alt": "The friends stop. “The water is too fast,” says Wim. Lum looks at the river with big eyes. Nobody wants to go first.",
+       "sha256": "ff779ace88acc16384298e022c6f27286e23631187b7f3625d450de282cc93a2"
+      },
+      {
+       "idx": 6,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/377da2a6327a093fd207db9bb12c1e01aceb4390c08aee72fc428faf1c1f2553.webp",
+       "alt": "Vox looks at the river for a long time. There are big stones in the water, in a line. “I will try first,” says Vox. Vox jumps onto the first big stone.",
+       "sha256": "377da2a6327a093fd207db9bb12c1e01aceb4390c08aee72fc428faf1c1f2553"
+      },
+      {
+       "idx": 7,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/1e5d533ceaf6fd1e912b1dfb5e97ebbdb0df1ff9422a96b8a1636cddc46e634d.webp",
+       "alt": "The stone is strong, and it does not roll. Vox jumps to another stone, and another. Vox checks every stone with a foot. Now Vox is across the river!",
+       "sha256": "1e5d533ceaf6fd1e912b1dfb5e97ebbdb0df1ff9422a96b8a1636cddc46e634d"
+      },
+      {
+       "idx": 8,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/f3332fd6d21d2d1a7a4db9811f7392f52e13cd6d96c6e451a05299260b779efb.webp",
+       "alt": "Vox blows the story horn, and the sound is big and happy. “Come, friends! Jump where I jump!” says Vox.",
+       "sha256": "f3332fd6d21d2d1a7a4db9811f7392f52e13cd6d96c6e451a05299260b779efb"
+      },
+      {
+       "idx": 9,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/28c34fb6796f7539c2ed6de997d6691cd64253fdd2ec4834da06f4b879cc14f8.webp",
+       "alt": "Wim jumps first, with a big smile. Ren jumps slowly and well. Lum flies above the water. Vox holds out a hand to Pip and Tug.",
+       "sha256": "28c34fb6796f7539c2ed6de997d6691cd64253fdd2ec4834da06f4b879cc14f8"
+      },
+      {
+       "idx": 10,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/04bbdb50056369cb579177a222b27c05f836feb9958b7ffdb62ad97450df7eba.webp",
+       "alt": "Now all the friends are across. “Thank you, Vox!” says Lum. They walk to the lake together.",
+       "sha256": "04bbdb50056369cb579177a222b27c05f836feb9958b7ffdb62ad97450df7eba"
+      },
+      {
+       "idx": 11,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/8ba89103719404056a18159fe80fdee2e7438b0c4e22ae3f4c1f67727f454098.webp",
+       "alt": "The lake is big and blue. The friends sit on the grass and open the basket. They eat bread and apples and drink juice. Vox laughs, and the orange wings shake.",
+       "sha256": "8ba89103719404056a18159fe80fdee2e7438b0c4e22ae3f4c1f67727f454098"
+      },
+      {
+       "idx": 12,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/54cc439e16ba580e96d402a3b2919db177bc43f9b4a99262714ede5ecd9a454d.webp",
+       "alt": "In the evening, they go home across the river. Vox goes first again. At home, Vox blows the horn, soft and low: “Good night, friends.”",
+       "sha256": "54cc439e16ba580e96d402a3b2919db177bc43f9b4a99262714ede5ecd9a454d"
+      },
+      {
+       "idx": 13,
+       "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-books/own-cast-vox/ee192451635e4b87092b4fa805416b4ee90c03a1cc97e75a67dd0262458dae24.webp",
+       "alt": "Vox puts the story horn beside the bed. Vox is sleepy and happy. Vox closes both eyes and sleeps with a smile.",
+       "sha256": "ee192451635e4b87092b4fa805416b4ee90c03a1cc97e75a67dd0262458dae24"
+      }
+     ],
+     "curation_metadata": {
+      "own_book": {
+       "id": "own-cast-vox",
+       "kind": "cast",
+       "who": "vox",
+       "theme": "family_friends",
+       "title_ko": "Vox 가 먼저 가요",
+       "text": "scripts/play/own-books/r34/books.json",
+       "art": "feat/play-papercut public/kids/papercut/story",
+       "round": "r37"
+      },
+      "open_sea_stage": 3,
+      "play_usage": {
+       "drafted_at": "2026-12-28T09:35:36.444Z",
+       "ai_agreement": {
+        "kind": "ai_review",
+        "at": "2026-12-28T09:35:36.444Z",
+        "drafted_at": "2026-12-28T09:35:36.444Z",
+        "judges": [
+         {
+          "model": "claude-opus-5-5",
+          "at": "2026-12-28T09:35:36.444Z"
+         },
+         {
+          "model": "claude-sonnet-5-5",
+          "at": "2026-12-28T09:30:41.279Z"
+         }
+        ],
+        "entries": {
+         "read": {
+          "bands": [
+           "open"
+          ],
+          "mode": "alone"
+         },
+         "aloud": {
+          "bands": [
+           "5-6",
+           "open"
+          ]
+         }
+        }
+       }
+      }
+     }
+    },
+    "elements": {
+     "schema": "vocaflow/play-book-bundle@1",
+     "story": {
+      "source": "original"
+     },
+     "level": 3,
+     "opening": {
+      "word": "river",
+      "illustration": 4
+     },
+     "words": [
+      "horn",
+      "basket",
+      "bread",
+      "apples",
+      "river",
+      "stone"
+     ],
+     "premeet": {
+      "met": [],
+      "names": [
+       "Vox",
+       "Pip",
+       "Tug",
+       "Ren",
+       "Lum",
+       "Wim"
+      ],
+      "words": []
+     },
+     "questions": [
+      {
+       "prompt_ko": "Vox 가 맨 먼저 돌 위로 뛰어오른 것은 어느 그림이었나요?",
+       "choices": [
+        3,
+        6,
+        11
+       ],
+       "answer": 1
+      },
+      {
+       "prompt_ko": "「basket」 그림이 있는 쪽은 어디인가요?",
+       "choices": [
+        0,
+        2,
+        13
+       ],
+       "answer": 1
+      }
+     ],
+     "try": {
+      "kind": "repeat",
+      "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+     },
+     "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+     "talk_card": {
+      "question_ko": "이야기에서 무엇을 보았나요?",
+      "answer_en": "We go to the river."
+     },
+     "solo_read": {
+      "version": 1,
+      "bands": [
+       "open"
+      ],
+      "questions": [
+       {
+        "prompt_ko": "Vox 가 맨 먼저 돌 위로 뛰어오른 것은 어느 그림이었나요?",
+        "choices": [
+         3,
+         6,
+         11
+        ],
+        "answer": 1,
+        "evidence": {
+         "illustration": 6,
+         "basis": "text",
+         "quote": "Vox jumps onto the first big stone."
+        }
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-fit-judge-r37",
+        "at": "2026-12-28T09:35:36.444Z",
+        "verdict": "agree",
+        "sha": "fbe4f84f64848d1efdd5c3e51cff935d490decb2d86057f6cac899c7503c842b",
+        "note": "37차 캐릭터 책 — 정답·보기 그림을 모두 열어 봄"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-fit-judge-r37",
+        "at": "2026-12-28T09:35:36.444Z",
+        "verdict": "agree",
+        "sha": "081807da11b06d1ac79322d50eff230c276a7a0062e17add267a30e8495af27f",
+        "note": "37차 캐릭터 책 — 모든 쪽 글·그림 대조(어긋난 쪽 0)"
+       }
+      ],
+      "usage_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-fit-judge-r37",
+        "at": "2026-12-28T09:35:36.444Z",
+        "verdict": "agree",
+        "sha": "081807da11b06d1ac79322d50eff230c276a7a0062e17add267a30e8495af27f",
+        "note": "37차 — 열린 바다 혼자 읽기(open)"
+       },
+       {
+        "kind": "ai_review",
+        "model": "claude-sonnet-5-5",
+        "actor": "claude-usage-judge-r37",
+        "at": "2026-12-28T09:30:41.279Z",
+        "verdict": "agree",
+        "sha": "081807da11b06d1ac79322d50eff230c276a7a0062e17add267a30e8495af27f",
+        "note": "37차 — 둘째 판정(쪽 몇을 열어 봄)"
+       }
+      ],
+      "point_only": [],
+      "sound": "ready"
+     },
+     "narration_v2": {
+      "schema": "vocaflow/play-narration@2",
+      "direction": {
+       "schema": "vocaflow/play-narration@2",
+       "book_id": "own-cast-vox",
+       "title": "Vox Goes First",
+       "flavor": "bedtime",
+       "line": "Calm bedtime picture book read to a 7-year-old: soft, cozy and gently curious, unhurried, every word clear.",
+       "narrator": "warm",
+       "pace": "normal",
+       "characters": [
+        {
+         "id": "c1",
+         "name": "인물 1",
+         "voice": "Puck"
+        },
+        {
+         "id": "c2",
+         "name": "인물 2",
+         "voice": "Leda"
+        },
+        {
+         "id": "c3",
+         "name": "인물 3",
+         "voice": "Zephyr"
+        }
+       ],
+       "sentences": [
+        {
+         "id": "p01s1",
+         "page": 1,
+         "text": "It is morning on the mountain.",
+         "say_text": "It is morning on the mountain.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p01s2",
+         "page": 1,
+         "text": "Vox the dragon wakes up and stands tall.",
+         "say_text": "Vox the dragon wakes up and stands tall.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p01s3",
+         "page": 1,
+         "text": "Vox picks up a white story horn.",
+         "say_text": "Vox picks up a white story horn.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p01s4",
+         "page": 1,
+         "text": "Vox blows the horn, and the sound goes far.",
+         "say_text": "Vox blows the horn, and the sound goes far.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p02s1",
+         "page": 2,
+         "text": "The friends come out of their houses.",
+         "say_text": "The friends come out of their houses.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p02s2",
+         "page": 2,
+         "text": "Lum, Ren, Wim, Pip and Tug run up the hill.",
+         "say_text": "Lum, Ren, Wim, Pip and Tug run up the hill.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p02s3",
+         "page": 2,
+         "text": "“Today we go to the lake for a picnic!”",
+         "say_text": "“Today we go to the lake for a picnic!”",
+         "kind": "exclaim",
+         "speaker": "c1",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p02s4",
+         "page": 2,
+         "text": "says Vox.",
+         "say_text": "says Vox.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p03s1",
+         "page": 3,
+         "text": "Vox walks first, at the front.",
+         "say_text": "Vox walks first, at the front.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p03s2",
+         "page": 3,
+         "text": "The friends walk behind Vox.",
+         "say_text": "The friends walk behind Vox.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p03s3",
+         "page": 3,
+         "text": "They carry bread, apples and juice in a big basket.",
+         "say_text": "They carry bread, apples and juice in a big basket.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p03s4",
+         "page": 3,
+         "text": "The sun is warm, and the sky is blue.",
+         "say_text": "The sun is warm, and the sky is blue.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s1",
+         "page": 4,
+         "text": "They walk into the forest.",
+         "say_text": "They walk into the forest.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s2",
+         "page": 4,
+         "text": "The trees are tall and green.",
+         "say_text": "The trees are tall and green.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s3",
+         "page": 4,
+         "text": "Birds sing in the branches.",
+         "say_text": "Birds sing in the branches.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p04s4",
+         "page": 4,
+         "text": "Vox sings too, in a big voice.",
+         "say_text": "Vox sings too, in a big voice.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s1",
+         "page": 5,
+         "text": "Now they come to a river.",
+         "say_text": "Now they come to a river.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s2",
+         "page": 5,
+         "text": "The water is fast and cold.",
+         "say_text": "The water is fast and cold.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s3",
+         "page": 5,
+         "text": "There is no bridge.",
+         "say_text": "There is no bridge.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p05s4",
+         "page": 5,
+         "text": "How can they go across?",
+         "say_text": "How can they go across?",
+         "kind": "wh",
+         "speaker": "narrator",
+         "style": "Asking a curious question to a child; sound like you are really asking, but the voice does not need to rise at the end."
+        },
+        {
+         "id": "p06s1",
+         "page": 6,
+         "text": "The friends stop.",
+         "say_text": "The friends stop.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p06s2",
+         "page": 6,
+         "text": "“The water is too fast,” says Wim.",
+         "say_text": "“The water is too fast,” says Wim.",
+         "kind": "statement",
+         "speaker": "c2",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p06s3",
+         "page": 6,
+         "text": "Lum looks at the river with big eyes.",
+         "say_text": "Lum looks at the river with big eyes.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p06s4",
+         "page": 6,
+         "text": "Nobody wants to go first.",
+         "say_text": "Nobody wants to go first.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p07s1",
+         "page": 7,
+         "text": "Vox looks at the river for a long time.",
+         "say_text": "Vox looks at the river for a long time.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p07s2",
+         "page": 7,
+         "text": "There are big stones in the water, in a line.",
+         "say_text": "There are big stones in the water, in a line.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p07s3",
+         "page": 7,
+         "text": "“I will try first,” says Vox.",
+         "say_text": "“I will try first,” says Vox.",
+         "kind": "statement",
+         "speaker": "c3",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p07s4",
+         "page": 7,
+         "text": "Vox jumps onto the first big stone.",
+         "say_text": "Vox jumps onto the first big stone.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s1",
+         "page": 8,
+         "text": "The stone is strong, and it does not roll.",
+         "say_text": "The stone is strong, and it does not roll.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s2",
+         "page": 8,
+         "text": "Vox jumps to another stone, and another.",
+         "say_text": "Vox jumps to another stone, and another.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s3",
+         "page": 8,
+         "text": "Vox checks every stone with a foot.",
+         "say_text": "Vox checks every stone with a foot.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p08s4",
+         "page": 8,
+         "text": "Now Vox is across the river!",
+         "say_text": "Now Vox is across the river!",
+         "kind": "exclaim",
+         "speaker": "narrator",
+         "style": "A happy little exclamation, bright but gentle."
+        },
+        {
+         "id": "p09s1",
+         "page": 9,
+         "text": "Vox blows the story horn, and the sound is big and happy.",
+         "say_text": "Vox blows the story horn, and the sound is big and happy.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p09s2",
+         "page": 9,
+         "text": "“Come, friends!",
+         "say_text": "“Come, friends!",
+         "kind": "exclaim",
+         "speaker": "c1",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p09s3",
+         "page": 9,
+         "text": "Jump where I jump!”",
+         "say_text": "Jump where I jump!”",
+         "kind": "exclaim",
+         "speaker": "narrator",
+         "style": "A happy little exclamation, bright but gentle."
+        },
+        {
+         "id": "p09s4",
+         "page": 9,
+         "text": "says Vox.",
+         "say_text": "says Vox.",
+         "kind": "statement",
+         "speaker": "narrator",
+         "refrain_of": "p02s4"
+        },
+        {
+         "id": "p10s1",
+         "page": 10,
+         "text": "Wim jumps first, with a big smile.",
+         "say_text": "Wim jumps first, with a big smile.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p10s2",
+         "page": 10,
+         "text": "Ren jumps slowly and well.",
+         "say_text": "Ren jumps slowly and well.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p10s3",
+         "page": 10,
+         "text": "Lum flies above the water.",
+         "say_text": "Lum flies above the water.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p10s4",
+         "page": 10,
+         "text": "Vox holds out a hand to Pip and Tug.",
+         "say_text": "Vox holds out a hand to Pip and Tug.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p11s1",
+         "page": 11,
+         "text": "Now all the friends are across.",
+         "say_text": "Now all the friends are across.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p11s2",
+         "page": 11,
+         "text": "“Thank you, Vox!”",
+         "say_text": "“Thank you, Vox!”",
+         "kind": "exclaim",
+         "speaker": "c2",
+         "style": "Answering happily in its own voice."
+        },
+        {
+         "id": "p11s3",
+         "page": 11,
+         "text": "says Lum.",
+         "say_text": "says Lum.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p11s4",
+         "page": 11,
+         "text": "They walk to the lake together.",
+         "say_text": "They walk to the lake together.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s1",
+         "page": 12,
+         "text": "The lake is big and blue.",
+         "say_text": "The lake is big and blue.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s2",
+         "page": 12,
+         "text": "The friends sit on the grass and open the basket.",
+         "say_text": "The friends sit on the grass and open the basket.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s3",
+         "page": 12,
+         "text": "They eat bread and apples and drink juice.",
+         "say_text": "They eat bread and apples and drink juice.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p12s4",
+         "page": 12,
+         "text": "Vox laughs, and the orange wings shake.",
+         "say_text": "Vox laughs, and the orange wings shake.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s1",
+         "page": 13,
+         "text": "In the evening, they go home across the river.",
+         "say_text": "In the evening, they go home across the river.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s2",
+         "page": 13,
+         "text": "Vox goes first again.",
+         "say_text": "Vox goes first again.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p13s3",
+         "page": 13,
+         "text": "At home, Vox blows the horn, soft and low: “Good night, friends.”",
+         "say_text": "At home, Vox blows the horn, soft and low: “Good night, friends.”",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p14s1",
+         "page": 14,
+         "text": "Vox puts the story horn beside the bed.",
+         "say_text": "Vox puts the story horn beside the bed.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p14s2",
+         "page": 14,
+         "text": "Vox is sleepy and happy.",
+         "say_text": "Vox is sleepy and happy.",
+         "kind": "statement",
+         "speaker": "narrator"
+        },
+        {
+         "id": "p14s3",
+         "page": 14,
+         "text": "Vox closes both eyes and sleeps with a smile.",
+         "say_text": "Vox closes both eyes and sleeps with a smile.",
+         "kind": "statement",
+         "speaker": "narrator"
+        }
+       ],
+       "refrains": [
+        "p02s4"
+       ],
+       "say_as": [],
+       "grade": "B",
+       "status": "draft",
+       "drafted_by": "auto"
+      },
+      "sentences": [
+       {
+        "id": "p01s1",
+        "page": 1,
+        "text": "It is morning on the mountain.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/56a7f4a992fbb9002043.wav",
+         "sha256": "c129382e52cb2450a44e928aeeb274e1a3db787d5e831ddcb7f38b63b2e7e530",
+         "seconds": 2.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p01s2",
+        "page": 1,
+        "text": "Vox the dragon wakes up and stands tall.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3939fb3116cf536b0d59.wav",
+         "sha256": "2e6c2a5d7401cd7c803f4c39b87f7cf44d3137ae419de8a55a96cf35c23f3c85",
+         "seconds": 3.95,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p01s3",
+        "page": 1,
+        "text": "Vox picks up a white story horn.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3c1a3fc62bf3bb84d002.wav",
+         "sha256": "f62267ce1edfc82727fcb902a79c01e309b351e655492c2745b22406b245095f",
+         "seconds": 2.6,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p01s4",
+        "page": 1,
+        "text": "Vox blows the horn, and the sound goes far.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cbfa63eb2b18fd6cc03e.wav",
+         "sha256": "087b01f93322fb7be92ed73ef502a428515375b1e46d0b327d990a2d779ac152",
+         "seconds": 4.25,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s1",
+        "page": 2,
+        "text": "The friends come out of their houses.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5162886eaebb003a8751.wav",
+         "sha256": "150f2e22cf1d52270aa3166853397b60af75f7667ddacce6b0926dc941405f15",
+         "seconds": 2.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s2",
+        "page": 2,
+        "text": "Lum, Ren, Wim, Pip and Tug run up the hill.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a1017fe4b45fae72ce1f.wav",
+         "sha256": "e238d0152f684488afc68a967fceeb8c048017f14e4a89b62edbe8240213e831",
+         "seconds": 5.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s3",
+        "page": 2,
+        "text": "“Today we go to the lake for a picnic!”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/acc90a0897613d478f5d.wav",
+         "sha256": "547c1ff20433030a1ab127111f6aa2401bdac938301a490d2f29b6a3c5d99ba9",
+         "seconds": 3.1,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p02s4",
+        "page": 2,
+        "text": "says Vox.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b36ab153e68418265dda.wav",
+         "sha256": "2ea69e6c7612ceaa42caa337705dee8afa93f49c293c05b99f9d90f3ce7491a0",
+         "seconds": 1.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s1",
+        "page": 3,
+        "text": "Vox walks first, at the front.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/074119cef8323507f354.wav",
+         "sha256": "c435f75dae3fd7f264ab34677bddda145db5466cf47136ca9843cd8d7e6ddb99",
+         "seconds": 3.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s2",
+        "page": 3,
+        "text": "The friends walk behind Vox.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/21281a08fa543bf6be7b.wav",
+         "sha256": "bbf60c31a20a929e34390be49606135fe1fc83b6031bbe3d71581b2d6ad91e6e",
+         "seconds": 2.9,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s3",
+        "page": 3,
+        "text": "They carry bread, apples and juice in a big basket.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6c2c45f59ae0d9b24d46.wav",
+         "sha256": "9b4e755de9ca7e474bb9f16b8a25ad21324f44ed3a98027d275b016c07ca4401",
+         "seconds": 4.25,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p03s4",
+        "page": 3,
+        "text": "The sun is warm, and the sky is blue.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/47e27c7a62a12cd3bef8.wav",
+         "sha256": "e1a47f717e915760d2fae9ae3d21a43422330c92a4f159b872464859bfdb7154",
+         "seconds": 3.65,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s1",
+        "page": 4,
+        "text": "They walk into the forest.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/566f99e9f2aa13af2268.wav",
+         "sha256": "4113a5eb04a875f76ac4b94f6ad93819b5daf4eca053128e39a4540956e6bb33",
+         "seconds": 2.8,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s2",
+        "page": 4,
+        "text": "The trees are tall and green.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1cb775c0ed947b286fab.wav",
+         "sha256": "f92bba0b1bcddc9b3eebede562927fa28698a38006b9322f4f3fb5d8303eebdf",
+         "seconds": 2.9,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s3",
+        "page": 4,
+        "text": "Birds sing in the branches.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/234e8b987f178a48e324.wav",
+         "sha256": "fa5b21c4c6f246219c0129d4456a054781d5fe75c3750b7316931f69237965ea",
+         "seconds": 2.15,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p04s4",
+        "page": 4,
+        "text": "Vox sings too, in a big voice.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8daf0d7859843bc5fefa.wav",
+         "sha256": "763b6d3d62dac50466f27b1ba546e096ed1aa85b72da04c3f4e7851ee175262b",
+         "seconds": 3.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s1",
+        "page": 5,
+        "text": "Now they come to a river.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ca75b80a351de8406322.wav",
+         "sha256": "d25c58fc3874e77a58bead1442636c51de7ab8f8c9bedf00e473e2ab46be677f",
+         "seconds": 2.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s2",
+        "page": 5,
+        "text": "The water is fast and cold.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9f9d9110e9534c7a47ca.wav",
+         "sha256": "33a0e6df93e02cec995391a99cc80e5b4f2c16e4a77a76631550b8065bc71cc9",
+         "seconds": 2.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s3",
+        "page": 5,
+        "text": "There is no bridge.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/699dcdf8a3f93f69fe92.wav",
+         "sha256": "979f370409ab4fa810e32742de7013c7bad6002b19b9944dd63c4a21ec74133d",
+         "seconds": 1.75,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p05s4",
+        "page": 5,
+        "text": "How can they go across?",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/80a04c66e0864293e3e2.wav",
+         "sha256": "0538d77fe6cead0d4d436658a7322393bc6177af12ac82fa03527d8efa87abc4",
+         "seconds": 3.45,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s1",
+        "page": 6,
+        "text": "The friends stop.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b8537e41e6750a2f1648.wav",
+         "sha256": "98df97565a83188dffc4d0287a014718e8769d0085be497d601a7107eb5c70b6",
+         "seconds": 1.7,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s2",
+        "page": 6,
+        "text": "“The water is too fast,” says Wim.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/388c92cf396cc2521a0e.wav",
+         "sha256": "4bab28c3cf1cafcad08786e497c2948e613c82b7309a3258f1fab76f30c0f016",
+         "seconds": 3.25,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s3",
+        "page": 6,
+        "text": "Lum looks at the river with big eyes.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f206c74e3626804b43a0.wav",
+         "sha256": "6c55d3605c70be9155d11516d1d99e5f3d6f8e47b6716b9fb9f6e139ac3a4aec",
+         "seconds": 2.9,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p06s4",
+        "page": 6,
+        "text": "Nobody wants to go first.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3f867f36388652dd6462.wav",
+         "sha256": "c50ec52570cfd4f23ed46be0edfc60d8ca3c90ef77a6f955570c04e4de6e02ef",
+         "seconds": 2.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s1",
+        "page": 7,
+        "text": "Vox looks at the river for a long time.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/45b3c8d8fac43e7efa7b.wav",
+         "sha256": "4b657614278b3d473d854c6876d45565e9bae4664736e709282012eb573cbd2b",
+         "seconds": 3.45,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s2",
+        "page": 7,
+        "text": "There are big stones in the water, in a line.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d43891719880c5fad5ea.wav",
+         "sha256": "1a11f86fc8585eb065db015b41e3bdd61c4f5cd2d2ecca8e881f76bc76528034",
+         "seconds": 3.1,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s3",
+        "page": 7,
+        "text": "“I will try first,” says Vox.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a2da20ad4a12ed212f60.wav",
+         "sha256": "fd2fceba59a68e5bb977130466f89e7a917a4dc6e78e82b59d1f586702649925",
+         "seconds": 2.75,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p07s4",
+        "page": 7,
+        "text": "Vox jumps onto the first big stone.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/adad28f54e0fb1f669f9.wav",
+         "sha256": "01d2ec22b9c58cda3016d61b874454f30e6f3d9a718bba4b1096e6fc0faa38c1",
+         "seconds": 3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s1",
+        "page": 8,
+        "text": "The stone is strong, and it does not roll.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6b255903263fa4361e46.wav",
+         "sha256": "55b4e5ebd569f981d8eb59ffb825ef6ad19c4c1df63911194c99da90d3ec523f",
+         "seconds": 3.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s2",
+        "page": 8,
+        "text": "Vox jumps to another stone, and another.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/59c86f77a6acfe42ce0d.wav",
+         "sha256": "58457ba482b2a58cb2c544e9e595b1203780dd78dca069d0197dbfc9ebe7163c",
+         "seconds": 3.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s3",
+        "page": 8,
+        "text": "Vox checks every stone with a foot.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/da16a45b221dc698b266.wav",
+         "sha256": "0545cf961f7237fba42cdff8c81ed090c004dd9518a7a72c18aa5df6c82f84d9",
+         "seconds": 3.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p08s4",
+        "page": 8,
+        "text": "Now Vox is across the river!",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/681a2620533ca4aeb8db.wav",
+         "sha256": "c1ea6224afdba058ecc7e8d56a467743cacf5cdb665f84b254c2d365f8bcc817",
+         "seconds": 3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s1",
+        "page": 9,
+        "text": "Vox blows the story horn, and the sound is big and happy.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/82ec6cd52e4d1fbae951.wav",
+         "sha256": "1a946b9459598208756dd4d99f29002ce9c6e9b72aa0e9492f31e5a3698c0361",
+         "seconds": 4.65,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s2",
+        "page": 9,
+        "text": "“Come, friends!",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5bf50ff49288768d8508.wav",
+         "sha256": "cfcf857db3e7a55520616053e5cef4cd9f7901225dd65b60ca0dfdcab36a7635",
+         "seconds": 1.75,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s3",
+        "page": 9,
+        "text": "Jump where I jump!”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/69beaf4213649e68e97b.wav",
+         "sha256": "78608667e04699c190a21ac0a4c52fdfa971c54cca568c421bc4171c5b4a02da",
+         "seconds": 1.85,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p09s4",
+        "page": 9,
+        "text": "says Vox.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b36ab153e68418265dda.wav",
+         "sha256": "2ea69e6c7612ceaa42caa337705dee8afa93f49c293c05b99f9d90f3ce7491a0",
+         "seconds": 1.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s1",
+        "page": 10,
+        "text": "Wim jumps first, with a big smile.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/286be32c4150d39ebfa3.wav",
+         "sha256": "784afe23639c10b603f619a550b6792f70aad080c0fae8a10fe72e788a7368c4",
+         "seconds": 3.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s2",
+        "page": 10,
+        "text": "Ren jumps slowly and well.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8b17c21dfd6a15a9bb90.wav",
+         "sha256": "759d284f51360e58169c2843fabd0be8294a767e30f00200580a22732e557810",
+         "seconds": 2.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s3",
+        "page": 10,
+        "text": "Lum flies above the water.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6acb3ebb2f273803d9c4.wav",
+         "sha256": "ba39ac0372c32c742e820d4d9fbde90696e67a7d5a859c8775acd5ffec688fff",
+         "seconds": 2.7,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p10s4",
+        "page": 10,
+        "text": "Vox holds out a hand to Pip and Tug.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4841b0ac27e624ada502.wav",
+         "sha256": "4dd94b29a54b4e766cd937e13dff7d5ee1e0ee1b28425a9c7987535a8ea4f144",
+         "seconds": 3.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s1",
+        "page": 11,
+        "text": "Now all the friends are across.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6403d3954b5a3e048042.wav",
+         "sha256": "eea25f14e390afaaa2c197782348eafabb43ad489f187c67fa78b94e19a711e2",
+         "seconds": 2.3,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s2",
+        "page": 11,
+        "text": "“Thank you, Vox!”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/80dfd591ab8a4994f0d1.wav",
+         "sha256": "3b55da2102dad373d8cb61e443e5ef909512c63199189cb43cfea3e2c5aecb3c",
+         "seconds": 1.7,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s3",
+        "page": 11,
+        "text": "says Lum.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ddce33eaf4ea1bb887d9.wav",
+         "sha256": "7feb459a3c35015cf4bc2ccb922142d9a3c4c919001d578e787d47e3bc4c43b3",
+         "seconds": 2.45,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p11s4",
+        "page": 11,
+        "text": "They walk to the lake together.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cd7ae46cf104945f3f7b.wav",
+         "sha256": "8ef26b9349f83c99106da441a6c771b5e944954fa0863d44e021046b438e4f85",
+         "seconds": 2.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s1",
+        "page": 12,
+        "text": "The lake is big and blue.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/05aeff3635524f013bcc.wav",
+         "sha256": "6c80029f4598f62f73af493a5e8e3cf57c9507bd24b30c237578cdfab9ef22af",
+         "seconds": 2.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s2",
+        "page": 12,
+        "text": "The friends sit on the grass and open the basket.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5ead84d8f11903db25dc.wav",
+         "sha256": "0f692a277ec1906d92efe74be71ca4688139459d5294a1d518830982d46eb152",
+         "seconds": 3.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s3",
+        "page": 12,
+        "text": "They eat bread and apples and drink juice.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/01cb8189c7a8c4fe2dbc.wav",
+         "sha256": "1a79ce18ec59431eba29c4ecd11c9ab18e8181ac7cd87bbea3a7e3a4eb1d3a97",
+         "seconds": 3.65,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p12s4",
+        "page": 12,
+        "text": "Vox laughs, and the orange wings shake.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2877d019b07c919fbdbc.wav",
+         "sha256": "66ff4c3d5b08d13bb39ebafb3b764d95fdd7c2558b1aed5685bfd4051a541b69",
+         "seconds": 3.05,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s1",
+        "page": 13,
+        "text": "In the evening, they go home across the river.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/584d6f052ec4284bee00.wav",
+         "sha256": "179b361521b149563c19147d3466d60ec58233125d635bef2ef001f1f987a04b",
+         "seconds": 3.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s2",
+        "page": 13,
+        "text": "Vox goes first again.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cea6c1dcf7c6a3781a32.wav",
+         "sha256": "d549a87107600893115336f2eb00dc09bb4fe886e573d69748e01b320bb9a228",
+         "seconds": 2.5,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p13s3",
+        "page": 13,
+        "text": "At home, Vox blows the horn, soft and low: “Good night, friends.”",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/087db2cd39fe804443f4.wav",
+         "sha256": "db0ba9304afe9be0985ce83d148ee45a80daaf1d3ed989eab9ec2ab89a7485f2",
+         "seconds": 6.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p14s1",
+        "page": 14,
+        "text": "Vox puts the story horn beside the bed.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/681bfb8d16ddddaeb338.wav",
+         "sha256": "3352332affec5481311e08d580474bd84500632743be116fdb87979fc468732a",
+         "seconds": 3.05,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p14s2",
+        "page": 14,
+        "text": "Vox is sleepy and happy.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/eec7154a0cb74cb83984.wav",
+         "sha256": "92023000ddb06536618a5d8ec075da036e831b18b8cfbca839e1f0fc9757ca0a",
+         "seconds": 3.2,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       },
+       {
+        "id": "p14s3",
+        "page": 14,
+        "text": "Vox closes both eyes and sleeps with a smile.",
+        "speaker": "narrator",
+        "clear": {
+         "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/329ac3d04c2d21c30cf5.wav",
+         "sha256": "42c5e0ee1684b5ba9b0563d5cde751fe0f7912fac94fec95c290412d0460f0af",
+         "seconds": 3.55,
+         "model": "gpt-4o-mini-tts",
+         "voice": "cedar",
+         "style": "narration",
+         "made_at": "2026-12-28"
+        }
+       }
+      ]
+     },
+     "narration_sets": [
+      "clear"
+     ],
+     "sound": {
+      "status": "ready",
+      "since": "2026-12-28T09:35:36.444Z",
+      "note": "37차 OpenAI gpt-4o-mini-tts · cedar · 문장 클립(scripts/play/sound/r37/map/map-nb.json)"
+     }
+    }
+   }
+  ]
+ }
+}
