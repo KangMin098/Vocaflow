@@ -50,7 +50,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   const draw = () => {
     for (const a of all) {
       const pick = a.who === chosen && four.includes(a), going = a.walk > 0 && a.walk < 1, k = a.h / BODY_RIG.height
-      const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1 }
+      const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1, sy: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1, sy: 1 }
       if (!going && a.hi < 0) { // 서 있는 아이들은 나와 있는 아이를 본다
         const c = four.find(f => f.who === chosen)!; if (!pick && entered) { const d = Math.sign(c.x - a.x); a.P.turn(0.7 * d); a.P.joint('head').rotation += 0.05 * d } else if (pick && ended === 0) a.P.face('smile')
       }
@@ -61,7 +61,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
         if (!reduced) { a.P.joint('head').rotation += 0.035 * said * Math.sin(now * 5.2); if (a.hi < 0) { a.P.openHand('r', true); a.P.joint('arm-upper-r').rotation = -(a.P.stage() === 1 ? 0.95 : 1.1) * said } }
       }
       if (ended > 0 && (pick || a === old[old.length - 1])) { const s = pick ? 'l' : 'r', d = pick ? 1 : -1; a.P.front(`arm-upper-${s}`, true); a.P.openHand(s, true); a.P.joint(`arm-upper-${s}`).rotation = d * (a.P.stage() === 1 ? 1.75 : 2) * Math.min(1, ended * 2); a.P.face('happy') } // 손을 맞잡는다
-      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
+      const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k * o.sy); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
       a.P.view.alpha = 1
     }
   }

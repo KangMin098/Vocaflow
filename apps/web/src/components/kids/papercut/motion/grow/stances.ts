@@ -1,5 +1,6 @@
 // apps/web/src/components/kids/papercut/motion/grow/stances.ts
 // 멈춘 자세와 걸음 — 관절 주인공이 한 장 그림과 걷기 시트의 자리에 설 때 쓴다. 누구든 같은 함수, 결(TEMPER)만 다르다.
+import { arrive, beat, bowed, leap, twirl } from '../principles'
 import type { PipRig } from '../rig/pip-rig'
 import { TEMPER, type Who } from './cast'
 
@@ -79,7 +80,7 @@ export const clamp = (v: number) => Math.min(1, Math.max(0, v)), hump = (k: numb
 /** 팔을 지금 각에서 갈 각으로 on 만큼 옮긴다. 0 이면 그대로 */
 export function moveArm(P: PipRig, s: 'l' | 'r', upper: number, lower: number, on: number): void { const a = P.joint(`arm-upper-${s}`), b = P.joint(`arm-lower-${s}`), k = clamp(on); a.rotation += (upper - a.rotation) * k; b.rotation += (lower - b.rotation) * k }
 /** 손을 판 위의 (x, y) 로 on 만큼 */
-export function moveReach(P: PipRig, s: 'l' | 'r', x: number, y: number, on: number, bend?: 1 | -1): void { if (on <= 0) return; const a = P.joint(`arm-upper-${s}`), b = P.joint(`arm-lower-${s}`), a0 = a.rotation, b0 = b.rotation; const k = clamp(on), hx = s === 'l' ? 714 : 1214; P.reach(s, hx + (x - hx) * k, 1345 + (y - 1345) * k, bend); const a1 = a.rotation, b1 = b.rotation; a.rotation = a0; b.rotation = b0; moveArm(P, s, a1, b1, k * 4) } // 각이 아니라 손이 가는 길을 잇는다: 각을 이으면 팔이 얼굴 앞을 지난다
+export function moveReach(P: PipRig, s: 'l' | 'r', x: number, y: number, on: number, bend?: 1 | -1): void { if (on <= 0) return; const a = P.joint(`arm-upper-${s}`), b = P.joint(`arm-lower-${s}`), a0 = a.rotation, b0 = b.rotation; const k = clamp(on), hx = s === 'l' ? 714 : 1214, w = bowed(k) * Math.hypot(x - hx, y - 1345) * (s === 'l' ? -1 : 1) /* 곧은 길이 아니라 바깥으로 부푼 길 */; P.reach(s, hx + (x - hx) * k + w, 1345 + (y - 1345) * k, bend); const a1 = a.rotation, b1 = b.rotation; a.rotation = a0; b.rotation = b0; moveArm(P, s, a1, b1, k * 4) } // 각이 아니라 손이 가는 길을 잇는다: 각을 이으면 팔이 얼굴 앞을 지난다
 /** 장면이 끝나고 기뻐함(joy 0~1 · flap -1~1). 어린 무리는 두 팔을 다 들고, 팔이 긴 셋째 무리는 한 손을 들고 한 손은 가슴이나 허리에 — 두 팔을 옆으로 뻗으면 허수아비로 보인다 */
 export function glad(P: PipRig, joy: number, flap: number, open = 1.5): void {
   if (joy <= 0) return
@@ -105,16 +106,21 @@ export function rest(P: PipRig, t: number, still = false): Off {
   return o
 }
 /** 인사: 처음 만날 때와 고를 때(k 0 → 1). 결마다 다른 인사 — 다가와 손 흔들기 · 크게 뛰어오르기 · 가슴에 손 얹고 고개 숙이기 · 한 바퀴 돌고 짠. sx = 좌우 눌림(돌기) */
-export function hello(P: PipRig, k: number, t: number): Off & { sx: number } {
-  const T = TEMPER[P.who()], J = P.joint, on = ease(k / 0.25) * (1 - ease((k - 0.8) / 0.2)), o = { ...rest(P, t), sx: 1 }, up = (s: 'l' | 'r') => P.front(`arm-upper-${s}`, true)
-  if (P.stage() === 3) { // 셋째 무리: 하기 전에 무게를 뒤로 실어 숨을 들이쉬고, 하고 나서 한 번 가라앉는다
-    const ready = hump(k / 0.2), after = hump((k - 0.82) / 0.18); o.x -= 22 * ready; o.y += 20 * ready + 12 * after; J('body').rotation -= 0.07 * ready; J('head').rotation += 0.06 * ready - 0.05 * after; J('head').y += 10 * after
+export function hello(P: PipRig, k: number, t: number): Off & { sx: number; sy: number } {
+  const T = TEMPER[P.who()], J = P.joint, g = P.stage(), B = beat(k, 0.16, 0.8, 0.16), on = Math.max(0, B.on), o = { ...rest(P, t), sx: 1, sy: 1 }, up = (s: 'l' | 'r') => P.front(`arm-upper-${s}`, true)
+  if (k <= 0 || k >= 1) return o
+  // 하기 전에 반대로 눌리고, 하고 나서 한 번 가라앉는다. 셋째 무리는 무게를 뒤로 싣는다
+  const press = (g === 3 ? 0.055 : 0.07) * B.ready + 0.03 * B.settle; o.sy = 1 - press; o.sx = 1 / Math.sqrt(o.sy); J('head').rotation += 0.06 * B.ready - 0.05 * B.settle; J('head').y += 10 * B.ready + 10 * B.settle; if (g === 3) { o.x -= 22 * B.ready; J('body').rotation -= 0.07 * B.ready }
+  if (T === 'curious') { // 다가와 손을 흔든다: 팔이 먼저, 손목이 반 박자 늦게, 몸이 같이 까딱
+    const w = clamp((k - 0.3) / 0.08) * (1 - ease((k - 0.74) / 0.12)), s = Math.sin(t * 12.5); up('l'); P.openHand('l', on > 0.5); J('arm-upper-l').rotation = -0.22 * B.ready + ((g === 1 ? 1.6 : 1.95) + 0.1 * w * s) * on; J('arm-lower-l').rotation = on * (0.3 + 0.36 * w * Math.sin(t * 12.5 - 0.7)); J('body').rotation += 0.07 * on + 0.02 * w * s; J('head').rotation += 0.1 * on - 0.035 * w * Math.sin(t * 12.5 - 1.1); o.x += 26 * on; P.face('happy')
+  } else if (T === 'brave') { // 크게 뛰어오른다
+    const L = leap(k, 0.24, 0.6), lift = arrive((k - 0.2) / 0.16) * (1 - ease((k - 0.78) / 0.2)); o.y -= 230 * L.air; o.y += 34 * L.bend; o.sy = L.sy; o.sx = L.sx
+    both((s, d) => { up(s); J(`arm-upper-${s}`).rotation = d * ((g === 1 ? 1.75 : 2.1) * lift * (1 - 0.35 * L.bend) - 0.4 * (k < 0.24 ? L.bend : 0)); J(`arm-lower-${s}`).rotation = d * 0.35 * lift; J(`leg-upper-${s}`).rotation = d * (0.4 * L.tuck + 0.35 * L.bend); J(`leg-lower-${s}`).rotation = -d * (0.8 * L.tuck + 0.5 * L.bend) }); J('head').y += 16 * L.bend; P.face('laugh')
+  } else if (T === 'calm') { up('r'); moveReach(P, 'r', 1010, 1200, clamp(on), -1); const nod = beat(k, 0.3, 0.62, 0.16).on; J('head').rotation += 0.05 * on; J('head').y += 26 * nod; J('body').rotation += 0.02 * on; P.face(k > 0.3 && k < 0.7 ? 'proud' : 'calm') }
+  else { // 한 바퀴 돌고 짠, 짠에서 머문다
+    const L = leap(k, 0.14, 0.54), W = twirl((k - 0.14) / 0.38), ta = arrive((k - 0.5) / 0.13) * (1 - ease((k - 0.84) / 0.16)); o.y -= 110 * L.air; o.y += 24 * L.bend; o.sy = L.sy; o.sx = L.sx * W.sx; if (W.turn) P.turn(W.turn)
+    both((s, d) => { up(s); P.openHand(s, ta > 0.5); J(`arm-upper-${s}`).rotation = d * (0.5 * on * (1 - clamp(ta)) + 1.6 * ta - 0.3 * B.ready); J(`arm-lower-${s}`).rotation = d * 0.3 * ta }); J('body').rotation -= 0.08 * ta; J('head').rotation += 0.16 * ta; P.face(ta > 0.3 ? 'laugh' : 'happy')
   }
-  if (on <= 0) return o
-  if (T === 'curious') { up('l'); P.openHand('l', on > 0.5); J('arm-upper-l').rotation = (P.stage() === 1 ? 1.6 : 1.95) * on; J('arm-lower-l').rotation = on * (0.3 + 0.32 * Math.sin(t * 13)); J('body').rotation = 0.07 * on; J('head').rotation = 0.12 * on; o.x = 26 * on; P.face('happy') }
-  else if (T === 'brave') { const j = hump((k - 0.18) / 0.42), dip = hump(k / 0.2) + 0.7 * hump((k - 0.58) / 0.2); o.y = -230 * j + 46 * dip; both((s, d) => { up(s); J(`arm-upper-${s}`).rotation = d * (P.stage() === 1 ? 1.75 : 2.1) * on * (1 - 0.6 * dip); J(`arm-lower-${s}`).rotation = d * 0.35 * on; J(`leg-upper-${s}`).rotation = d * (0.4 * j + 0.35 * dip); J(`leg-lower-${s}`).rotation = -d * (0.8 * j + 0.5 * dip) }); P.face('laugh') }
-  else if (T === 'calm') { up('r'); P.reach('r', 1214 - (1214 - 1010) * on, 1344 - (1344 - 1200) * on, -1); J('head').rotation = 0.05 * on; J('head').y += 26 * on; J('body').rotation = 0.02 * on; P.face(k > 0.3 && k < 0.7 ? 'proud' : 'calm') }
-  else { const spin = ease((k - 0.1) / 0.5); o.sx = k > 0.1 && k < 0.6 ? Math.cos(spin * 2 * Math.PI) : 1; o.y = -90 * hump((k - 0.1) / 0.5); if (Math.abs(o.sx) < 0.08) o.sx = 0.08 * Math.sign(o.sx || 1); const ta = ease((k - 0.56) / 0.1) * (1 - ease((k - 0.86) / 0.14)); both((s, d) => { up(s); P.openHand(s, ta > 0.5); J(`arm-upper-${s}`).rotation = d * (0.5 * on + 1.1 * ta); J(`arm-lower-${s}`).rotation = d * 0.3 * ta }); J('body').rotation = -0.08 * ta; J('head').rotation = 0.16 * ta; P.face(ta > 0.3 ? 'laugh' : 'happy') }
   return o
 }
 /** 재주에 결을 얹는다: 같은 동사, 같은 뜻, 다른 몸버릇. poseTrick 다음에 부른다 */

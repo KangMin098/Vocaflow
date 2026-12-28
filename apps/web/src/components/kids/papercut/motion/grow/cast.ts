@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/papercut/motion/grow/cast.ts
 // 누구인가 — 세 무리의 주인공(PLAY_CHARACTER_GROWTH_DESIGN §13). 장면은 이 이름 하나만 받는다: 조각 이름 · 관절 이름 · 판의 좌표가 모두 같다.
 // 조각과 자리표(cast.json)는 scripts/play-world/grow/make_cast.py 가 만든다. 핍은 지금 조각(body-atlas)을 그대로 쓴다.
+import { layeredOf } from '../rig/layered-art'
 import data from './cast.json'
 
 export type Group = 1 | 2 | 3
@@ -14,7 +15,10 @@ export const groupOf = (w: Who): Group => (w === 'pip' ? 1 : CAST[w].group)
 export const castOf = (g: Group): Who[] => WHOS.filter(w => groupOf(w) === g)
 /** 고르지 않고 넘어가면 되는 아이 */
 export const firstOf = (g: Group): Who => castOf(g)[0]
-export const castSheet = (w: CastName): string => `/kids/papercut/grow/cast-${w}.webp`
+/** 그 주인공의 그림 한 장. 층 그림(rig/layered)을 받은 주인공은 그것이다. 장면은 이 주소를 미리 받아 두기만 한다 */
+export const castSheet = (w: CastName): string => layeredOf(w)?.sheet ?? `/kids/papercut/grow/cast-${w}.webp`
+/** 따로 받을 그림. 핍이 지금의 조각이면 없다 */
+export const artSheet = (w: Who): string | null => layeredOf(w)?.sheet ?? (w === 'pip' ? null : castSheet(w))
 /** 관절 핍의 조각(입 · 핍의 몸). 시트로 걷는 배우 자리에 다른 주인공이 설 때 함께 받는다 */
 export const BODY_SHEET = '/kids/papercut/body/body-atlas.webp'
 

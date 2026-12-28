@@ -56,11 +56,11 @@ export async function buildWalkScene(ctx: SceneContext, input: { start: number; 
   const me = make(guide, X(first) - 60, 0), crowd: Actor[] = []
   let clock = 0, at = first, nod = 0, lift = 0, push = 0, cam = me.x, W0 = 1, H0 = 1, settled = false, busy: Promise<unknown> = Promise.resolve()
   const pose = (a: Actor) => {
-    const k = TALL / BODY_RIG.height, o = a.walk > 0 && a.walk < 1 ? { ...step(a.R, ((clock + a.t0) * 13) % 8), sx: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.R, a.hi, clock + a.t0) : { ...rest(a.R, clock + a.t0, reduced), sx: 1 }
+    const k = TALL / BODY_RIG.height, o = a.walk > 0 && a.walk < 1 ? { ...step(a.R, ((clock + a.t0) * 13) % 8), sx: 1, sy: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.R, a.hi, clock + a.t0) : { ...rest(a.R, clock + a.t0, reduced), sx: 1, sy: 1 }
     if (a === me && a.walk <= 0 && a.hi < 0) { // 끄덕임: 고개가 한 번 내려갔다 오고 꼬리와 귀가 따라온다. 어떤 답이든 같다
       if (lift > 0.5) { a.R.turn(0.25); a.R.eyes(true, 0, 9) } const n = hump(nod); a.R.joint('head').rotation += 0.05 * n; a.R.joint('head').y += 26 * n; o.y -= 20 * hump(clamp(nod * 1.6 - 0.6)); if (nod > 0) a.R.face('happy')
     }
-    a.R.view.position.set(o.x * k, o.y * k); a.R.view.scale.set(k * o.sx, k); a.box.x = a.x; a.box.zIndex = a === me ? 5 : 4
+    a.R.view.position.set(o.x * k, o.y * k); a.R.view.scale.set(k * o.sx, k * o.sy); a.box.x = a.x; a.box.zIndex = a === me ? 5 : 4
   }
   /** 물을 때는 위로 물러나 아래 절반을 비운다. 세로 화면에서도 아이가 가운데 */
   const shoot = () => {

@@ -41,10 +41,10 @@ export async function buildMakerStage(ctx: SceneContext, input: { speaking: () =
   const hump = (v: number) => Math.sin(Math.PI * Math.min(1, Math.max(0, v)))
   const draw = () => {
     for (const [i, a] of beside.entries()) { const o = rest(a.R, clock + i * 1.3 + 0.6, reduced); a.R.view.position.set(o.x * a.k, o.y * a.k); a.R.turn(0.6); if (pop >= 0) a.R.face('happy') }
-    const o = hi >= 0 ? hello(pip, hi, clock) : { ...rest(pip, clock, reduced), sx: 1 }; holdPose(pip, pip.craft.things(), 1, reduced ? 0 : clock)
+    const o = hi >= 0 ? hello(pip, hi, clock) : { ...rest(pip, clock, reduced), sx: 1, sy: 1 }; holdPose(pip, pip.craft.things(), 1, reduced ? 0 : clock)
     if (pop >= 0) pip.face(pop < 0.3 ? 'oh' : 'happy')
     const tilt = odd >= 0 ? hump(odd) : 0; if (tilt > 0) { pip.joint('head').rotation = 0.3 * tilt; pip.joint('body').rotation = 0.04 * tilt; pip.front('arm-upper-l', true); pip.reach('l', 714 + 160 * tilt, 1346 - 380 * tilt, -1); pip.face('think'); pip.turn(-0.5 * tilt) } // 손을 턱에 대고 갸웃
-    const up = pop < 0 ? 0 : hump((pop - 0.24) / 0.6), dip = pop < 0 ? 0 : hump(pop / 0.26) + 0.7 * hump((pop - 0.8) / 0.2); pip.view.position.set(o.x * k, o.y * k - 46 * up); pip.view.scale.set(k * o.sx * (1 + 0.1 * dip), k * (1 - 0.13 * dip + 0.06 * up)); under.scale.set(1 - 0.3 * up)
+    const up = pop < 0 ? 0 : hump((pop - 0.24) / 0.6), dip = pop < 0 ? 0 : hump(pop / 0.26) + 0.7 * hump((pop - 0.8) / 0.2); pip.view.position.set(o.x * k, o.y * k - 46 * up); pip.view.scale.set(k * o.sx * (1 + 0.1 * dip), k * o.sy * (1 - 0.13 * dip + 0.06 * up)); under.scale.set(1 - 0.3 * up)
     if (pal) { const x = 420 - 190 * EASE.out(come), hop = reduced ? 0 : Math.abs(Math.sin(come * Math.PI * 3)) * 16 * (1 - come); guest.position.set(x, 4 - hop); guest.alpha = Math.min(1, come * 4); pal.friend?.pose(clock, { joy: pop >= 0 ? 0.6 : 0, look: -0.7, still: reduced }); if (pal.pic) pal.pic.rotation = reduced ? 0 : 0.03 * Math.sin(clock * 2.4) }
   }
   let W = 1, HH = 1, z = 1, at = { x: 0, y: 0 }

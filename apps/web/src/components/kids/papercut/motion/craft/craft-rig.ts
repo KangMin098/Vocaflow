@@ -7,6 +7,7 @@ import type { SceneContext } from '../PixiStage'
 import { onPart, STAGES, type Stage } from '../grow/stages'
 import { BODY_SHEET, CAST, castSheet, type Who } from '../grow/cast'
 import type { Worn } from '../grow/gear'
+import type { MeshBody } from '../rig/mesh-body'
 import body from '../body/body-atlas.json'
 import { clothOf } from './cloth'
 import { craftNow, watchCraft } from './craft-state'
@@ -27,7 +28,7 @@ export const SEATS: Readonly<Record<Spot, Seat>> = {
 /** 모자는 쓰고(모자 자리를 다 덮고), 왕관은 얹고, 메는 것은 등에서 양쪽으로 보인다(어깨가 좁고 긴 몸은 한쪽으로 비켜) */
 const seatFor = (t: Thing, grown: boolean): Seat => { const s = SEATS[t.at], k = nounKind(t.word); return t.at === 'on-head' && t.word === 'crown' ? { ...s, y: 330, size: 620, hang: 0.2 } : t.at === 'on-head' && k === 'hat' ? { ...s, y: 604, size: 1040, hang: 0.1 } : t.at === 'on-back' && k === 'pack' ? grown ? { ...s, x: 1130, y: 1130, size: 820, r: 0.16 } : { ...s, x: 963, y: 1150, size: 700, r: 0 } : s }
 
-type Rig = { view: Container; joint: (n: string) => Container; stage: () => Stage; who: () => Who; hat: (on: boolean) => void; worn: Worn; data: { scale: number; parts: Record<string, { joint: number[]; center: number[]; off: number[] }> } }
+type Rig = { view: Container; joint: (n: string) => Container; stage: () => Stage; who: () => Who; hat: (on: boolean) => void; worn: Worn; /** 그물 살을 입은 주인공이면 그 살 */ skin?: () => MeshBody | null; data: { scale: number; parts: Record<string, { joint: number[]; center: number[]; off: number[] }> } }
 export type Crafted = {
   /** 프레임마다 한 번: 매달린 것이 몸보다 늦게 따라오고, 든 것은 똑바로 선다 */ sway: () => void
   /** 다시 입힌다(단계가 바뀐 뒤) */ refit: () => void
@@ -44,7 +45,8 @@ export function wearCraft(PIXI: SceneContext['PIXI'], rig: Rig, resize: (k: numb
     if (gone || rig.view.destroyed || my !== turn) return
     clear(); list = cuts.flatMap(c => (c?.cut ? [c.t] : []))
     const k = look.size ? SIZES[look.size][0] : 1; resize(wide ? k : 1 + (k - 1) * 0.5)
-    if (look.color) {
+    const flesh = rig.skin?.() ?? null; flesh?.cloth(look.color ? COLORS[look.color] : null)
+    if (look.color && !flesh) {
       const who = rig.who(), C = who === 'pip' ? null : CAST[who], sheet = PIXI.Assets.get<Texture>(who === 'pip' ? BODY_SHEET : castSheet(who)), img = sheet?.source.resource as CanvasImageSource | undefined, u = 1 / rig.data.scale
       const lay = (n: string, top: readonly number[], hold: Container, at: (f: Box) => readonly number[], z: number) => {
         const f = (C ? C.frames[n] : (body.frames as Record<string, Box>)[n]) as Box | undefined; if (!f || !img) return
