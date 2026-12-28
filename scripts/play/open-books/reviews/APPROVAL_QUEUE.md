@@ -319,3 +319,9 @@
 - 쓰기: Storage `book-reader-assets/own-books/<id>/<sha>.webp` 28개(D1 이 낸 webp 그대로 · upsert false) · library_books INSERT 2(manual · own-book-own-cast-lum/vox · play_usage.ai_agreement 두 Claude 판정) · play_book_bundles 새 꾸러미 2(draft · 낭독 narration_v2 cedar · narration_sets clear) · 그다음 setDevRelease 시도(관문이 막으면 쓰지 않음).
 - 되돌리기: 꾸러미 release 칸 빼기 · 책 행 status archived(지우기 없음).
 - **결과(③):** 계획 sha `e72b3e84d0ab…`(꾸러미 검사로 lum·vox 여는 낱말·대화 카드 고친 뒤). Storage webp 28 올림 · library_books 2(lum `1b8e569a-1795-4400-93e8-f5fbac0b5724` · vox `73aabd9e-db8c-4a27-97dc-c22baeeb0f53`) · 꾸러미 판 1 둘 · **개발 공개 dev**(관문 devGateFor 통과 · sha 754a2d681641 · 970a53b38645). 앞 두 번은 꾸러미 검사가 거절해 꾸러미를 쓰지 않았다(책 행·그림만 먼저 들어감).
+
+## 37차 20:00 ⑤ — 배역 견본 소리 올리기(상시 승인 · 삭제 없음)
+- 계획 sha `b315124a38871a8afdfe63b4e6b91a880c955898a83ceb925a7846bd28745237` · 스크립트 `scripts/play/sound/cast/cast-samples.mjs` + `cast.mjs`.
+- 쓰기: Storage `play-book-audio/openai/cast-sample/<배역>/<id>.wav`(선생님 10 · 이야기꾼 9×5 · 책 셋 문장 · 책 통째 3) · 견줄 Gemini 앱 소리 복사 `openai/cast-sample/gemini/` · upsert false. DB 쓰기 없음.
+- 되돌리기: 쓰는 곳 없음(듣기 견본만) — 두면 된다.
+- **결과(20:00 ⑤):** Storage `openai/cast-sample/` 에 견본 131 클립, 책 통째 3, Gemini 복사본을 올림(upsert false · 삭제 없음 · DB 쓰기 없음). 듣기 쪽 https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp (판정은 db verdicts). 약 0.10달러.

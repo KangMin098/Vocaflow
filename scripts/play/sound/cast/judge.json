@@ -1,0 +1,79 @@
+{
+ "made": "2026-12-28 37차 20:00 ⑤ 다른 모델 한 번",
+ "model": "gpt-audio-1.5",
+ "teacher": "marin",
+ "rows": [
+  {
+   "role": "pip",
+   "voice": "coral",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 5,
+   "note": "The voices sound warm, engaging, and clearly distinct from each other."
+  },
+  {
+   "role": "bix",
+   "voice": "ash",
+   "friendly": 5,
+   "lively": 4,
+   "distinct": 4,
+   "note": "Warm and engaging with a moderately lively tone."
+  },
+  {
+   "role": "ren",
+   "voice": "ballad",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 5,
+   "note": "The voices are warm, energetic, and clearly distinct."
+  },
+  {
+   "role": "sea_calm",
+   "voice": "sage",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 5,
+   "note": "Narrator sounds warm and distinct from the teacher."
+  },
+  {
+   "role": "sea_play",
+   "voice": "verse",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 5,
+   "note": "The voices are warm, lively and clearly different."
+  },
+  {
+   "role": "sea_quest",
+   "voice": "echo",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 3,
+   "note": "The tone is warm and engaging but not very different from the teacher voice."
+  },
+  {
+   "role": "sea_fact",
+   "voice": "shimmer",
+   "friendly": 5,
+   "lively": 4,
+   "distinct": 5,
+   "note": "Warm teacher tone and lively distinct storytelling voice."
+  },
+  {
+   "role": "sea_life",
+   "voice": "alloy",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 3,
+   "note": "The voice is warm and engaging but not heavily distinct."
+  },
+  {
+   "role": "sea_tale",
+   "voice": "cedar",
+   "friendly": 4,
+   "lively": 4,
+   "distinct": 3,
+   "note": "Warm and engaging, but the difference in voices could be clearer."
+  }
+ ]
+}

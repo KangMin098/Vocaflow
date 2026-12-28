@@ -1436,3 +1436,15 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - 지도: 코스 2,254/2,256 · 낭독 1,346/1,346 · 섬 1·2 4,344/4,355 · 새 책 1,575/1,577. 지출 어림 누계 $8.07.
 - DB/Storage 쓰기(상시 승인 · APPROVAL_QUEUE): 소리 객체 · 듣기용 cedar-review 15 · webp 28 · 책 2 · 꾸러미 2(+공개) · We Can Act! 판 4. 삭제 0 · 운영 0 · 한국어·낱소리 소리 0.
 - 남은 일: 섬 3 22편 낭독 · D1 6권 쪽 · 사람 듣기 276 · M7 #18·#19 · 남은 탈락 15.
+
+## 37차 이어서 (20:00 배역)
+- 19:15 ⑤: Realtime 짧은 낱말은 틀 문장 속에서 가려 자름. 탈락 14 가운데 5 통과(than · caw · key 등), 남은 9 는 고유 이름(08a7e97584).
+- 과녁(Gemini Sulafat 60 클립): 낭독 218Hz · 2.0낱말/초 · 쉼 0.22초 · -17.6 LUFS. 문장 249Hz · 1.74.
+- 후보 13 목소리: fable · nova · onyx 는 Realtime 에 없어 뺌. marin 이 과녁 높이(213/202Hz).
+- 배역: 선생님 marin · 핍 coral · Bix ash · Ren ballad · 열린 바다 sage/verse/echo/shimmer/alloy/cedar(배정 규칙 표).
+- 말투: 빠르기 2.0/2.3/2.6 · 쉼 0.5/0.4/0.35 · 쪽 1.0/0.9/0.8 · 새 낱말 살짝 강세 · 장면 감정 다섯 · 모두 -17.5 LUFS.
+- 견본: 줄 53/55 · 책 셋 문장 75/76 통과 · 약 0.10달러. 다른 모델 평은 친근 4~5, 갈림은 echo · alloy · cedar 가 3.
+- 듣기 쪽 「Play 목소리 견주기」(전화기 · 판정 저장): https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp
+- 표: docs/vocaflow-2.0/PLAY_VOICE_CAST.md · 코드 scripts/play/sound/cast/.
+- 다음: 사용자 판정을 읽고, 다른 말이 없으면 선생님 목소리(섬 1→6)부터 다시 만든다(2027-01-04 까지).
+- 19:15 의 섬 3 낭독 22편 등은 지시대로 멈춤.

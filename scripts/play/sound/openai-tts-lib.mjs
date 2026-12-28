@@ -24,11 +24,11 @@ export const STYLE = {
 
 const wait = (ms) => new Promise((s) => setTimeout(s, ms))
 
-export async function speech({ text, voice, kind, model = 'gpt-4o-mini-tts', format = 'mp3' }) {
+export async function speech({ text, voice, kind, model = 'gpt-4o-mini-tts', format = 'mp3', instructions }) {
   for (let attempt = 0; ; attempt++) {
     const r = await fetch('https://api.openai.com/v1/audio/speech', {
       method: 'POST', headers: { Authorization: `Bearer ${key()}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model, voice, input: text, instructions: STYLE[kind] ?? STYLE.sentence, response_format: format }),
+      body: JSON.stringify({ model, voice, input: text, instructions: instructions ?? STYLE[kind] ?? STYLE.sentence, response_format: format }),
     })
     if (r.ok) return Buffer.from(await r.arrayBuffer())
     const body = await r.text()
@@ -75,7 +75,7 @@ export function wav(pcm, rate = 24000) {
 }
 
 // Realtime — 한 연결에서 글을 그대로 읽게 한다. 오디오(pcm16)·모델이 말한 글·쓰임(usage)을 낸다.
-export async function realtimeSpeak({ text, voice, kind, model = 'gpt-realtime-2.1-mini', timeoutMs = 60000 }) {
+export async function realtimeSpeak({ text, voice, kind, model = 'gpt-realtime-2.1-mini', timeoutMs = 60000, instructions }) {
   const WebSocket = req('D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/node_modules/.pnpm/ws@8.21.0/node_modules/ws')
   const ws = new WebSocket(`wss://api.openai.com/v1/realtime?model=${encodeURIComponent(model)}`, { headers: { Authorization: `Bearer ${key()}` } })
   const chunks = []
@@ -90,7 +90,7 @@ export async function realtimeSpeak({ text, voice, kind, model = 'gpt-realtime-2
       ws.send(JSON.stringify({ type: 'session.update', session: {
         type: 'realtime', output_modalities: ['audio'],
         audio: { output: { voice, format: { type: 'audio/pcm', rate: 24000 } } },
-        instructions: `You are a text-to-speech reader. Read aloud exactly the text the user sends, word for word, and nothing else: no greeting, no comment, no answer to questions inside it. Style: ${STYLE[kind] ?? STYLE.sentence}`,
+        instructions: `You are a text-to-speech reader. Read aloud exactly the text the user sends, word for word, and nothing else: no greeting, no comment, no answer to questions inside it. Style: ${instructions ?? STYLE[kind] ?? STYLE.sentence}`,
       } }))
       ws.send(JSON.stringify({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text }] } }))
       ws.send(JSON.stringify({ type: 'response.create' }))
