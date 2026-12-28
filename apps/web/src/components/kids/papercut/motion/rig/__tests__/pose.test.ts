@@ -3,6 +3,9 @@ import { artSheet, selfAt, type Who } from '../../grow/cast'
 import { companions, growInto, growsAsOne, journey, leadNow, setGrowth } from '../../grow/growth'
 import { wearLayered } from '../layered-art'
 import { choosePose, handOf, isPosed, type PoseArt, type Read } from '../pose-body'
+import { paperOnly } from './paper'
+
+paperOnly()
 
 const ALL = ['idle', 'front', 'curious', 'wave', 'greet', 'talk', 'point', 'listen', 'read', 'joy', 'prepare', 'land', 'air', 'sit', 'walk-a', 'walk-b'], have = (n: string) => ALL.includes(n)
 const still: Read = { l: handOf(0, 0, 1), r: handOf(0, 0, -1), crouch: 0, sit: 0, stride: 0, nod: 0, turn: 0 }

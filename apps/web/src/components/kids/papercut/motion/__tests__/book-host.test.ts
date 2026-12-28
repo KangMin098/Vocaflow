@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { groupOfIsland, islandOf } from '../cast/BookHost'
 import { tellerOf } from '../grow/growth'
+import { paperOnly } from '../rig/__tests__/paper'
+
+paperOnly()
 
 describe('책 곁의 이야기꾼', () => {
   it('섬 1~3 · 4~5 · 6 의 이야기는 저마다의 무리가 들려준다', () => { expect([1, 2, 3, 4, 5, 6].map(groupOfIsland)).toEqual([1, 1, 1, 2, 2, 3]) })

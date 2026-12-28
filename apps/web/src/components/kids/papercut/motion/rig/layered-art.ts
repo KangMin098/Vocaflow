@@ -4,6 +4,7 @@
 // 여기에 오른 「누구」는 관절 조각 대신 그물 살(mesh-body)을 입는다. 장면 · 자세 · 관절 이름은 그대로다. 비어 있으면 앱은 지금과 같다.
 import type { Group, Who } from '../grow/cast'
 import type { StageData } from '../grow/stages'
+import { HERO_KITS, openKit } from './heroes'
 import type { PoseArt } from './pose-body'
 import shipped from './layered.json'
 
@@ -48,7 +49,9 @@ export function checkArt(art: LayeredArt): string[] {
 
 /** 두 길: 층 그림을 휘는 것(LayeredArt)과 자세 그림을 넘기는 것(PoseArt) */
 export type SkinArt = LayeredArt | PoseArt
-const drawn = new Map<Who, SkinArt>(Object.entries(shipped as unknown as Record<string, SkinArt>) as [Who, SkinArt][])
+/** 한 아이의 세 모습이 앉는 자리(grow/cast.ts 의 TEMPER 와 같은 세로줄. 거기서 들여오면 서로 물린다) */
+export const HERO_SEAT: Readonly<Record<string, readonly [Who, Who, Who]>> = { pip: ['pip', 'bix', 'lum'], tug: ['tug', 'rok', 'vox'], fen: ['fen', 'kol', 'ren'], zig: ['zig', 'jot', 'wim'] }
+const drawn = new Map<Who, SkinArt>([...Object.entries(HERO_KITS).flatMap(([kit, first]) => ([1, 2, 3] as const).flatMap(n => { const a = openKit(kit, n); return a ? [[HERO_SEAT[first][n - 1], a] as [Who, SkinArt]] : [] })), ...(Object.entries(shipped as unknown as Record<string, SkinArt>) as [Who, SkinArt][])])
 /** 이 「누구」의 층 그림. 없으면 null — 지금의 관절 조각으로 선다 */
 export const layeredOf = (w: Who): SkinArt | null => drawn.get(w) ?? null
 /** 새 그림을 바꿔 끼운다(검사와 시험 화면). null 이면 도로 조각으로 */

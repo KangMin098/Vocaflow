@@ -1,10 +1,11 @@
 // apps/web/src/components/kids/papercut/motion/rig/buddy-rig.ts
-// 섬의 친구(말벗)의 가벼운 틀 — 그림 한 장과 점 몇 개면 선다. 하는 일은 다섯: 쉬기 · 인사 · 기쁨 · 한마디 · 자람. 걷기 · 손짓 · 옷 입기는 없다(주인공의 일).
+// 섬의 친구(말벗)의 가벼운 틀 — 그림 한 장과 점 몇 개면 선다. 하는 일은 여섯: 쉬기 · 인사 · 기쁨 · 한마디 · 자람 · 놀람. 걷기 · 손짓 · 옷 입기는 없다(주인공의 일).
 // 한 장의 그림에 그물을 씌워 등뼈를 따라 휘고, 숨 쉬고, 귀 · 꼬리 · 날개는 늦게 따라온다. 눈은 그물을 접어 깜박인다(따로 그린 눈이 없어도 된다).
 // 서른이 저마다 관절을 가지면 그림도 점도 서른 벌이다. 여기서는 친구 하나에 그물 하나, 그리기 부름 하나.
 import type { Container, Mesh, Texture } from 'pixi.js'
 import type { SceneContext } from '../PixiStage'
 import { arrive, beat, keepVolume, leap } from '../principles'
+import type { AnyBuddy } from './sheet-buddy'
 import { along, lookEye, Strand } from './bend'
 
 type P2 = readonly [number, number]
@@ -18,10 +19,10 @@ export type BuddyArt = {
   /** 감은 두 눈 한 조각(같은 묶음 안의 자리 · 그림에서의 자리). 눈이 큰 친구는 꼭 받는다: 접어 감으면 얼굴이 일그러진다 */ lids?: { frame: readonly [number, number, number, number]; at: P2 }
   grid: readonly [number, number]; cells: string
 }
-export const BUDDY_ACTS = ['rest', 'hello', 'joy', 'say', 'grow'] as const
+export const BUDDY_ACTS = ['rest', 'hello', 'joy', 'say', 'grow', 'wow'] as const
 export type BuddyAct = (typeof BUDDY_ACTS)[number]
 /** 한 번의 길이(초). 모두 2초 안 */
-export const BUDDY_S: Readonly<Record<Exclude<BuddyAct, 'rest'>, number>> = { hello: 1.3, joy: 1.2, say: 1.6, grow: 1.9 }
+export const BUDDY_S: Readonly<Record<Exclude<BuddyAct, 'rest'>, number>> = { hello: 1.3, joy: 1.2, say: 1.6, grow: 1.9, wow: 0.9 }
 export function checkBuddy(a: BuddyArt): string[] {
   const out: string[] = []; for (const n of ['sole', 'crown'] as const) if (!a.pins[n]) out.push(`점이 없다: ${n}`)
   if (a.pins['eye-l'] && (!a.pins['eye-r'] || !a.pins['eye-edge'])) out.push('눈의 점이 모자란다'); if (a.cells.length !== a.grid[0] * a.grid[1]) out.push('그물 칸이 맞지 않는다'); if ((a.soft?.length ?? 0) > 6) out.push('무른 곳은 여섯까지'); return out
@@ -37,6 +38,7 @@ export function buddyPose(act: BuddyAct, k: number, t: number, still = false): B
   if (act === 'hello') { const w = Math.sin(t * 12.5); p.lift = on; p.wag = 0.3 * w * on; p.bend += 0.09 * on - 0.08 * B.ready + 0.02 * w * on; p.x = 0.02 * on; p.mouth = 0.6 * on }
   else if (act === 'joy') { const a = leap(k, 0.2, 0.46), c = leap(k, 0.56, 0.78, 0.8); p.y = -(0.24 * a.air + 0.15 * c.air); p.sy *= a.sy * c.sy; p.sx *= a.sx * c.sx; p.lift = 0.7 * on; p.wag = 0.2 * Math.sin(t * 15) * on; p.mouth = on; p.shut = k > 0.24 && k < 0.84 ? 1 : 0; p.bend += 0.05 * Math.sin(k * 12) * on }
   else if (act === 'say') { p.bend += 0.05 * on + 0.03 * Math.sin(t * 5.2) * on; p.nod = 0.5 + 0.5 * Math.sin(t * 10.4); p.nod *= on; p.sy *= 1 + 0.018 * Math.sin(t * 15) * on }
+  else if (act === 'wow') { const up = Math.max(0, Math.sin(Math.PI * Math.min(1, k * 2.2))) * (k < 0.4546 ? 1 : 0); p.sy *= 1 + 0.07 * up; p.sx *= 1 - 0.05 * up; p.y = -0.05 * up; p.bend -= 0.04 * on; p.mouth = 0.8 * on }
   else { // 자람: 숨을 들이쉬고(움츠림) → 쭉 펴며 → 새 몸에 내려앉는다. 그림은 부르는 쪽이 절반에서 바꾼다(become)
     const inn = Math.sin(Math.PI * Math.min(1, k / 0.36)) * (k < 0.36 ? 1 : 0), up = k > 0.3 ? arrive((k - 0.3) / 0.3) * (1 - Math.min(1, Math.max(0, (k - 0.64) / 0.3))) : 0, land = k > 0.78 ? Math.sin(Math.PI * (k - 0.78) / 0.22) : 0; const v = keepVolume(1 - 0.13 * inn + 0.1 * up - 0.07 * land); p.sy *= v.sy; p.sx *= v.sx; p.y = -0.08 * up; p.lift = 0.9 * up; p.shut = k > 0.08 && k < 0.6 ? 1 : 0; p.mouth = k > 0.66 ? 1 : 0; p.bend = 0.04 * inn }
   return p
@@ -48,7 +50,7 @@ export type BuddyRig = {
   /** 한 장: 스프링과 숨이 한 칸 간다. talk = 지금 소리가 나는가(한마디) */ tick: (dt: number, talk?: boolean) => void
   look: (dx: number, dy: number) => void
   /** 누구를 볼 때: 1 오른쪽 · -1 왼쪽. 정면 그림은 뒤집지 않는다 */ toward: (d: 1 | -1) => void
-  /** 자란 모습으로. 두 그림의 키가 달라도 발 자리는 같다. tall = 그 모습의 키(배) */ become: (art: BuddyArt, sheet: Texture, tall?: number) => void
+  /** 자란 모습으로. 두 그림의 키가 달라도 발 자리는 같다. tall = 그 모습의 키(배) */ become: (art: AnyBuddy, sheet: Texture, tall?: number) => void
   points: () => number
 }
 /** h = 정수리까지의 키(장면 단위) */
@@ -96,5 +98,5 @@ export function buddyRig(PIXI: SceneContext['PIXI'], art0: BuddyArt, sheet0: Tex
   /** 든다 = 그 끝이 위로 가는 쪽으로 돈다 */
   const wrapUp = (a: number) => { const d = Math.atan2(Math.sin(-Math.PI / 2 - a), Math.cos(-Math.PI / 2 - a)); return Math.max(-1.3, Math.min(1.3, d)) }
   draw(0, false)
-  return { view, points: () => n, act(a, v) { act = a; at = v }, look(dx, dy) { gaze.tx = dx * flip; gaze.ty = dy }, toward(d) { facing = d; setSide(); first = true }, tick(dt, talk = false) { t += dt; draw(Math.min(dt, 0.05), talk) }, become(a, s, z = 1) { tall = z; sew(a, s); draw(0, false) } }
+  return { view, points: () => n, act(a, v) { act = a; at = v }, look(dx, dy) { gaze.tx = dx * flip; gaze.ty = dy }, toward(d) { facing = d; setSide(); first = true }, tick(dt, talk = false) { t += dt; draw(Math.min(dt, 0.05), talk) }, become(a, s, z = 1) { if ('friend' in a) return; tall = z; sew(a, s); draw(0, false) } }
 }

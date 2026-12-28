@@ -13,6 +13,7 @@ type Cell = { frame: readonly [number, number, number, number]; /** 판에서의
 export type PoseArt = {
   sheet: string; /** 점의 이름은 층 그림과 같다. 정면으로 선 그림에서 찍는다(비례를 여기서 잰다) */ pins: Readonly<Record<string, Pin>>; skull: { top: number; bottom: number }
   /** 발밑 */ foot: Pin
+  /** 눈에서 입까지(화소). 머리의 크기를 여기서 안다: 등신이 달라도 목과 머리카락의 자리가 맞는다 */ face?: number
   /** 자세마다: 머리 가운데, 손, 늦게 따라올 곳(가방 · 옷자락), 그려 둔 입이 벌어졌나 */
   poses: Readonly<Record<string, Cell & { head: Pin; hands?: { l?: Pin; r?: Pin }; loose?: readonly Pin[]; open?: boolean }>>
   /** <자세>-blink · -smile · -round · -open */ patches: Readonly<Record<string, Cell>>
@@ -49,11 +50,11 @@ export function choosePose(q: Read, have: (n: string) => boolean, now: Chosen | 
 export const handOf = (up: number, low: number, d: 1 | -1): Pin => { const a = d * up + 0.25, b = a + d * low; return [0.5 * (Math.sin(a) + Math.sin(b)), 0.5 * (Math.cos(a) + Math.cos(b))] }
 const soft = (a: number, b: number, v: number) => { const k = Math.min(1, Math.max(0, (v - a) / (b - a))); return k * k * (3 - 2 * k) }, cap = (v: number, m: number) => Math.min(m, Math.max(-m, v)), DT = 1 / 60
 const NX = 12, NY = 16, SHOULDER = 180
-export const POSE_LEAD = 0.05, POSE_EASE = 0.12, POSE_HOLD = 0.1
+export const POSE_LEAD = 0.05, POSE_EASE = 0.1, POSE_HOLD = 0.14, /** 잔상이 사는 동안(초)과 그것을 부르는 빠르기(키에 견준 손의 옮김 · 몸의 옮김) */ GHOST_S = 0.085, GHOST_AT = 0.34
 
 export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Texture, rig: { root: Container; view: Container; joint: (n: string) => Container; body: Body; still: boolean; /** 앉을 때 장면이 몸을 내리는 만큼. 앉은 그림은 이미 바닥에 닿아 있어 그만큼 올려 준다 */ seat: () => number; /** 관절의 쉬는 자리(제 부모 안에서) */ rest: (n: string) => { x: number; y: number } }): MeshBody & { pose: () => string } {
-  const box = new PIXI.Container(); box.label = 'own'; box.zIndex = -1; /* 머리에 쓴 것 · 손에 든 것은 관절에 매달려 그림보다 앞에 온다 */ rig.root.addChild(box); const J = rig.joint, W = sheet.source.width, H_ = sheet.source.height
-  const P = art.pins, k = SHOULDER / Math.max(1, (P['shoulder-r'][0] - P['shoulder-l'][0]) / 2), [fx, fy] = art.foot, tall = fy - (P.crown?.[1] ?? art.skull.top)
+  const box = new PIXI.Container(); box.label = 'own'; box.sortableChildren = true; box.zIndex = -1; /* 머리에 쓴 것 · 손에 든 것은 관절에 매달려 그림보다 앞에 온다 */ rig.root.addChild(box); const J = rig.joint, W = sheet.source.width, H_ = sheet.source.height
+  const P = art.pins, k = SHOULDER / Math.max(1, (P['shoulder-r'][0] - P['shoulder-l'][0]) / 2), [fx, fy] = art.foot, tall = fy - (P.crown?.[1] ?? art.skull.top), hs = art.face ? art.face * 13.2 : tall /* 머리의 크기로 잰 자 */
   type Skin = { mesh: Mesh; pos: Float32Array; rest: Float32Array }
   const made = new Map<string, Skin>(), sew = (id: string, c: Cell, nx: number, ny: number): Skin => {
     const had = made.get(id); if (had) return had
@@ -73,16 +74,23 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     const going = ll * lr >= 0 && Math.abs(ll) + Math.abs(lr) > 0.12, walk = !going ? 0 : Math.abs(ul - ur) > 0.18 ? Math.sign(ul - ur) : was.stride /* 두 다리가 엇갈리는 순간에 멈춰 선 그림이 끼지 않게 */, folded = Math.min(J('leg-upper-l').scale.y, J('leg-upper-r').scale.y) < 0.75 /* 걸상에 앉아 다리를 드리움 */, sit = folded || (!walk && both > 0.95 && ll * lr < 0) ? 1 : 0, crouch = walk || sit ? 0 : both > 0.8 ? 0.9 : Math.max(0, Math.min(1.35, Math.min(both / 0.5, Math.max(knees, 0) / 0.6)))
     was.stride = walk; return { l: handOf(J('arm-upper-l').rotation, J('arm-lower-l').rotation, 1), r: handOf(J('arm-upper-r').rotation, J('arm-lower-r').rotation, -1), crouch, sit, stride: walk, nod: J('head').rotation / 0.2, turn: mood.turn, point: aim.l || aim.r }
   }
+  // 잔상 한 장: 빠르게 바뀔 때만 앞 그림이 제자리에 옅게 남았다 사라진다
+  let ghost: { s: Skin; at: number; x: number; y: number; from: number } | null = null, wide_ = 0
+  const smear = (a: Chosen, b: Chosen) => {
+    const A = art.poses[a.name], B = art.poses[b.name], far = (s: 'l' | 'r') => { const p = A.hands?.[s], q = B.hands?.[s]; return p && q ? Math.hypot(p[0] - q[0], p[1] - q[1]) / tall : 0 }
+    const s = made.get(a.name); if (!s || a.name === b.name || Math.max(far('l'), far('r'), Math.hypot(head1(b)[0] - head1(a)[0], head1(b)[1] - head1(a)[1]) / tall * 1.6, wide_) < GHOST_AT) return
+    ghost = { s, at: 0, x: rig.view.x, y: rig.view.y, from: rig.view.scale.x || 1 }
+  }, head1 = (p: Chosen) => headOf(p)
   const fit = () => {
     const go = awake || first; if (!go && !dirty) return; awake = false; dirty = false
     const q = read(), snap = first || rig.still
     if (go) {
       if (!rig.still) clock += DT; since += DT; const c = choosePose(q, has, now, meant)
       if (snap) { now = { name: c.name, flip: c.flip, swap: c.swap }; since = 9; next = null }
-      else if (next) { lead += DT; if (lead >= POSE_LEAD) { from = headOf(now); now = next; next = null; since = 0 } }
+      else if (next) { lead += DT; if (lead >= POSE_LEAD) { from = headOf(now); smear(now, next); now = next; next = null; since = 0 } }
       else if ((c.name !== now.name || c.flip !== now.flip) && c.cost < c.held - (since < POSE_HOLD ? 0.8 : 0.1)) { next = { name: c.name, flip: c.flip, swap: c.swap }; lead = 0 }
       else if (c.name === now.name) now.swap = c.swap
-      const vx = first ? 0 : cap(rig.view.x - wasX, 40), vy = first ? 0 : cap(rig.view.y - wasY, 40); wasX = rig.view.x; wasY = rig.view.y; if (!snap) { hair.velocity -= vx * 5 * (now.flip ? -1 : 1); drop.velocity -= vy * 5 } hair.step(DT); drop.step(DT)
+      const vx = first ? 0 : cap(rig.view.x - wasX, 40), vy = first ? 0 : cap(rig.view.y - wasY, 40); wasX = rig.view.x; wasY = rig.view.y; if (!snap) { hair.velocity -= vx * 5 * (now.flip ? -1 : 1); drop.velocity -= vy * 5 } hair.step(DT); drop.step(DT); wide_ = Math.hypot(vx, vy) / 40; if (ghost) ghost.at += DT
       openFor = mood.open ? openFor + DT : 0; if (openFor > 4.32) openFor = 0
     }
     const pose = art.poses[now.name], f = now.flip ? -1 : 1, h = headOf(now), hx = pose.head[0], hy = pose.head[1]
@@ -91,13 +99,13 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     const sunk = now.name === 'sit' ? rig.seat() : 0, ring = since < 1 ? Math.sin(21 * since) * Math.exp(-6 * since) : 0, still = rig.still ? 0 : 1, sy = 1 + 0.008 * Math.sin(clock * 2.1) * still - 0.02 * ring, lean = cap(J('body').rotation, 0.3) * f * 0.7, like = LIKE[now.name][0], nod = cap(J('head').rotation, 0.3) * f * (now.name === 'curious' || now.name === 'listen' ? 0.3 : 0.7), lag = hair.value * 0.5 + 2.2 * Math.sin(clock * 2.7) * still
     const hands: { x: number; y: number; dx: number; dy: number }[] = []
     if (pose.hands) for (const s of ['l', 'r'] as const) { const at = pose.hands[s]; if (!at) continue; const real = (s === 'l') !== now.swap ? q.l : q.r, want = like[s] ?? DOWN, d = s === 'l' ? -1 : 1, arm = tall * 0.24, far = Math.hypot(real[0] - want[0], real[1] - want[1]), hold = far > 0.9 ? 0.9 / far : 1; hands.push({ x: at[0], y: at[1], dx: d * (real[0] - want[0]) * arm * 0.42 * hold, dy: (real[1] - want[1]) * arm * 0.42 * hold }) }
-    const n0 = hy + tall * 0.12, n1 = hy + tall * 0.38, neck = hy + tall * 0.2, r2 = (tall * 0.095) ** 2, rl = (tall * 0.12) ** 2, hw = tall * 0.2, turn = cap(mood.turn, 1) * f
+    const n0 = hy + hs * 0.12, n1 = hy + hs * 0.38, neck = hy + hs * 0.2, r2 = (tall * 0.085) ** 2, rl = (tall * 0.12) ** 2, hw = hs * 0.2, turn = cap(mood.turn, 1) * f
     const warp = (s: Skin) => {
       const { rest, pos } = s
       for (let i = 0; i < rest.length; i += 2) {
         const U = rest[i], V = rest[i + 1], head = 1 - soft(n0, n1, V), up = Math.min(1, Math.max(0, (fy - V) / (fy - hy))); let x = U + jx * head + jx * 0.35 * up * (1 - head), y = V + jy * up
         x += lean * (fy - V) * 0.8 - nod * (V - neck) * head; y += nod * (U - hx) * head
-        const out = Math.abs(U - hx) / hw, tip = head * Math.max(0, Math.min(1, (out - 0.55) / 0.6)); x += lag * tip; y += drop.value * 0.35 * tip + (V < hy - tall * 0.13 ? drop.value * 0.2 : 0); if (V < hy - tall * 0.15) x += lag * 1.4 * Math.min(1, (hy - tall * 0.15 - V) / (tall * 0.1)) // 머리카락 끝과 정수리 머리
+        const out = Math.abs(U - hx) / hw, tip = head * Math.max(0, Math.min(1, (out - 0.55) / 0.6)); x += lag * tip; y += drop.value * 0.35 * tip + (V < hy - hs * 0.13 ? drop.value * 0.2 : 0); if (V < hy - hs * 0.15) x += lag * 1.4 * Math.min(1, (hy - hs * 0.15 - V) / (hs * 0.1)) // 머리카락 끝과 정수리 머리
         x += turn * 3 * head * Math.max(0, 1 - out * out)
         for (const t of hands) { const e = ((U - t.x) ** 2 + (V - t.y) ** 2) / r2; if (e < 6) { const w = Math.exp(-e); x += t.dx * w; y += t.dy * w } }
         if (pose.loose) for (const t of pose.loose) { const e = ((U - t[0]) ** 2 + (V - t[1]) ** 2) / rl; if (e < 6) { const w = Math.exp(-e); x += lag * 1.2 * w - 5 * ring * w; y += drop.value * 0.3 * w } }
@@ -108,7 +116,8 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
     // 머리에 쓴 것이 그림의 머리를 따라가게 머리 관절을 옮긴다. 종이로 만든 지닌 것(가방 · 망토)은 새 그림에 제 것이 있어 걸지 않는다
     { const stand = art.poses.front ?? art.poses[start], r0 = rig.rest('head'); J('head').position.set(r0.x + ((h[0] - fx) - (stand.head[0] - fx)) * k + jx * f * k, r0.y + (h[1] - stand.head[1] + jy) * k - sunk) }
     for (const n of ['head', 'body', 'arm-lower-l', 'arm-lower-r', 'beanie']) for (const c of J(n)?.children ?? []) if (c.label?.startsWith('gear-') && c.label !== 'gear-craft') c.visible = false
-    for (const s of made.values()) s.mesh.visible = false
+    for (const s of made.values()) { s.mesh.visible = false; s.mesh.alpha = 1; s.mesh.position.set(0, 0) }
+    if (ghost && !rig.still) { const g = ghost, u = g.at / GHOST_S, q = made.get(now.name); if (u >= 1 || g.s === q) ghost = null; else { const z = made.size && rig.root.scale.x * (rig.view.scale.x || 1) || 1; g.s.mesh.visible = true; g.s.mesh.alpha = 0.34 * (1 - u); g.s.mesh.position.set((g.x - rig.view.x) / z, (g.y - rig.view.y) / z); g.s.mesh.zIndex = -1 } }
     warp(sew(now.name, pose, NX, NY)); const shut = !mood.open || mood.happy || (!rig.still && openFor > 4.2), over = (id: string) => { const c = art.patches[`${now.name}-${id}`]; if (c) warp(sew(`${now.name}-${id}`, c, 4, 3)) }
     if (shut) over('blink'); if (mood.mouth === 'open' ? !pose.open : pose.open || mood.mouth === 'small' || mood.mouth === 'sad') over(mood.mouth === 'open' ? 'open' : mood.mouth === 'small' || mood.mouth === 'sad' ? 'round' : 'smile')
     first = false
