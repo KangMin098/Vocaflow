@@ -1,0 +1,16 @@
+/* apps/web/src/components/kids/papercut/motion/place/place-walk.module.css — 위는 다리와 섬, 아래는 물음 */
+.root { position: absolute; inset: 0; overflow: hidden; background: #bfe3ea; }
+.skip { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; }
+.panel { position: absolute; inset: 50% 0 0; z-index: 3; display: grid; place-items: center; padding: 0 24px max(20px, env(safe-area-inset-bottom)); opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .2s, transform .28s cubic-bezier(.2, .8, .3, 1), visibility 0s .2s; }
+.panel[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .28s cubic-bezier(.2, .8, .3, 1); }
+@media (prefers-reduced-motion: reduce) { .panel, .panel[data-on] { transform: none; transition: none; } }
+/* 자리 찾기의 물음(PlayStartFinder)이 이 안에 설 때: 몇 문제인지 세는 점은 감추고(걷는 길이 곧 차례다), 보기는 종이 카드로 아래 절반에 다 보이게 */
+.panel :global(.kids-progress) { display: none; }
+.panel :global(.play-start-finder) { display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 1.8vh, 18px); }
+.panel :global(.play-start-finder .kids-choices) { display: flex; flex-wrap: nowrap; justify-content: center; gap: clamp(14px, 3vw, 36px); margin: 0; }
+.panel :global(.play-start-finder .kids-answer) { display: grid; place-items: center; width: clamp(104px, 25vh, 212px); height: clamp(104px, 25vh, 212px); min-width: 0; min-height: 0; padding: 10px; border: 0; border-radius: 20px 24px 18px 26px / 24px 18px 26px 20px; background: linear-gradient(180deg, #fffaf0, #fff3dc); box-shadow: inset 0 -5px 0 #e4d3b4, 0 12px 16px #06323a66; }
+.panel :global(.play-start-finder .kids-answer[aria-pressed='true']) { background: linear-gradient(180deg, #fffdf2, #ffeeb0); box-shadow: inset 0 -5px 0 #eac76c, 0 0 0 6px #ffd86f99, 0 12px 16px #06323a66; }
+.panel :global(.play-start-finder .kids-answer .kids-word-art), .panel :global(.play-start-finder .kids-answer .kids-word-art > *) { width: 100% !important; height: 100% !important; max-width: none; }
+.panel :global(.play-start-finder > .kids-button) { min-height: 72px; }
+.panel :global(.play-start-finder > .kids-next) { position: absolute; right: max(24px, 5vw); bottom: max(24px, 4vh); }
+.panel :global(.play-start-word) { margin: 0; padding: 4px 34px 10px; background: linear-gradient(180deg, #fffaf0, #fff3dc); color: #3b3247; font-family: 'Andika', 'Baloo 2', sans-serif; font-size: clamp(38px, 5vw, 60px); box-shadow: inset 0 -5px 0 #e4d3b4, 0 12px 16px #06323a66; }

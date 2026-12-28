@@ -4,6 +4,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
+import { paced } from '../voice-window'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
@@ -67,7 +68,7 @@ export async function stageAct(ctx: SceneContext, io: ShellIO, input: { back: Ba
       clock += dt; tw.advance(dt); player?.advance(dt); act.draw()
       for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.life += dt; if (p.life > p.max) { p.s.destroy(); bits.splice(i, 1); continue } p.vy += p.g * dt; p.s.x += p.vx * dt; p.s.y += p.vy * dt; p.s.alpha = 1 - (p.life / p.max) ** 4 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = input.plays[name]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = input.plays[name]; if (!q) { res(); return } player = new SequencePlayer(paced(q, io.voice?.()), (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

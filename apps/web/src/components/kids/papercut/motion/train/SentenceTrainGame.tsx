@@ -48,6 +48,7 @@ export function SentenceTrainGame({ lesson, onExit, onAttempt }: Props) {
   return <main className={styles.game} lang="en" aria-label="Sentence train">
     <div className={styles.stage} data-phase={phase}>
       <PlayTier place="valley" />
+      {phase === 'start' && <span className={styles.sign}>Train</span>}
       <div className={styles.train} data-go={phase === 'go' || undefined}>
         <span className={styles.engine} aria-hidden="true" /><HeroFace className={styles.driver} pose={phase === 'go' || phase === 'done' ? 'mouth-a' : wrong !== null ? 'think' : phase === 'listen' ? 'listen' : 'idle'} /><span className={styles.steam} aria-hidden="true"><i /><i /><i /></span>
       </div>

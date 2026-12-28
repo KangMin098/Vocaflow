@@ -16,6 +16,10 @@
 .stage[data-dark] .screen i { opacity: 0; }
 .card { position: absolute; width: 18.6%; height: 25.4%; padding: .5cqw; border: 0; border-radius: 1.3cqw; background: #fffaf0; box-shadow: 0 .5cqw 1cqw #1c0d0566; z-index: 2; transition: left .45s cubic-bezier(.3, 1.2, .5, 1), top .45s cubic-bezier(.3, 1.2, .5, 1), width .45s, height .45s, opacity .35s, filter .45s; }
 .card img { width: 100%; height: 100%; object-fit: contain; border-radius: 1cqw; display: block; }
+/* 놓기 전 · 놓은 뒤의 작은 그림은 가운데를 당겨 보여 준다. 막에 비출 때는 그림 전체 */
+.card { overflow: hidden; }
+.card:not([data-lit]) img { object-fit: cover; transform: scale(1.22); }
+.card[data-lit] { overflow: visible; }
 .card[data-tray='0'] { left: 17%; top: 71.5%; }
 .card[data-tray='1'] { left: 40.7%; top: 71.5%; }
 .card[data-tray='2'] { left: 64.4%; top: 71.5%; }

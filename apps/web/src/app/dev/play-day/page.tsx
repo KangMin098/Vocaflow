@@ -47,7 +47,7 @@ export default function Page({ searchParams }: { searchParams: { unit?: string; 
     // 정규 순서로 전날까지 마친 경우. 실제 앱과 같은 판정으로, 마지막 활동을 마친 다음에만 권한다.
     const previous = courses.slice(0, courses.indexOf(whole)).map(c => c.id)
     const gate = gateOffered(units, previous, whole.id)
-    const initialProgress = searchParams.resume === 'book' ? Math.max(0, whole.activities.findIndex(a => a.kind === 'book')) : 0
+    const initialProgress = searchParams.resume === 'book' ? Math.max(0, whole.activities.findIndex(a => a.kind === 'book')) : /^\d+$/.test(searchParams.resume ?? '') ? Math.min(Number(searchParams.resume), whole.activities.length - 1) : 0
     return <PlayDayDev motion={searchParams.motion !== 'off'} course={whole} storyBookId={story} gate={gate} initialProgress={initialProgress} devChild={devChild} />
   }
   const listens = own.flatMap(c => c.activities).filter(a => a.kind === 'listen').slice(0, 2)

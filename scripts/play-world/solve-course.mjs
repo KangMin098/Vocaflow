@@ -83,7 +83,7 @@ for (const key of keys) {
       // 넘어가는 동안: 뜻 장면이 떴는가
       tries = 0; const t0 = Date.now(); let word = null, first = 0, n = 0
       while (Date.now() - t0 < 16000) {
-        const s = await p.evaluate(() => { const e = document.querySelector('[data-word-scene]'), g = document.querySelector('[data-gears]'), nx = document.querySelector('main.kids-course .kids-next'); return { w: e?.getAttribute('data-word') ?? null, sc: e?.getAttribute('data-word-scene') ?? null, ready: e?.hasAttribute('data-ready') ?? false, gear: g ? getComputedStyle(g).visibility === 'visible' : false, next: !!nx } })
+        const s = await p.evaluate(() => { const e = document.querySelector('[data-word-scene]'), g = document.querySelector('[data-turn], [data-gears]'), nx = document.querySelector('main.kids-course .kids-next'); return { w: e?.getAttribute('data-word') ?? null, sc: e?.getAttribute('data-word-scene') ?? null, ready: e?.hasAttribute('data-ready') ?? false, gear: g ? getComputedStyle(g).visibility === 'visible' : false, next: !!nx } })
         if (s.w && s.ready) { if (!word) { word = `${s.sc}:${s.w}`; first = Date.now() - t0 } if (!s.gear) { await p.screenshot({ path:`${SHOTS}/${s.sc}-${s.w}.jpg`, type:'jpeg', quality:80 }); n++ } }
         else if (!s.w && !s.next && !s.gear && Date.now() - t0 > 900) break
         await p.waitForTimeout(350)

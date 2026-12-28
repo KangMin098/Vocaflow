@@ -10,6 +10,7 @@ import type { KidsActivity } from '../contracts'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { PaperWord } from '../PaperWord'
 import { Next } from './Next'
+import { QuietWord } from '../papercut/motion/pick/QuietWord'
 import { PickStage } from '../papercut/motion/pick/PickStage'
 import type { KidsActivityProps as Props, OfKind } from './types'
 import { sentenceChoiceDisplay } from '@/lib/play-content/reviewed-phonics-pictures'
@@ -18,7 +19,7 @@ import { replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
 type Option = { value: string; label: string; content: ReactNode }
 
 /** 고르기 공통: 1번 틀리면 고른 것을 접고 소리를 다시, 2번 틀리거나 정답만 남으면 정답을 비춘다. 첫 응답·도움 기록은 고르기 틀과 같다. */
-function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction, play, onComplete, onFeedback, playingAudio, className, listenIsHelp, onSolved, extra, answerAudio }: Pick<Props, 'play' | 'onComplete' | 'onFeedback' | 'playingAudio'> & { id: string; kind: KidsActivity['kind']; answer: string; promptAudio: string; prompt: ReactNode; options: Option[]; instruction: string; className: string; listenIsHelp?: boolean; onSolved?: () => void; extra?: ReactNode; answerAudio?: string | null }) {
+function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction, play, onComplete, onFeedback, playingAudio, className, listenIsHelp, onSolved, extra, quiet, answerAudio }: Pick<Props, 'play' | 'onComplete' | 'onFeedback' | 'playingAudio'> & { id: string; kind: KidsActivity['kind']; answer: string; promptAudio: string; prompt: ReactNode; options: Option[]; instruction: string; className: string; listenIsHelp?: boolean; onSolved?: () => void; extra?: ReactNode; quiet?: ReactNode; answerAudio?: string | null }) {
   const [out, setOut] = useState<string[]>([]), [solved, setSolved] = useState(false)
   const outRef = useRef<string[]>([]), solvedRef = useRef(false), first = useRef<boolean | null>(null), firstResponse = useRef<string[] | null>(null)
   const promptButton = useRef<HTMLButtonElement>(null), heard = useRef(false)
@@ -38,8 +39,8 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
   const material = useReviewedLetterMaterial(useMaterial)
   const state = (value: string) => solved ? (value === answer ? 'solved' : 'idle') : hinting && value === answer ? 'hint' : out.includes(value) ? 'out' : 'idle'
   return <div className={`kids-choice-scene kids-activity-board ${className}${material.ready ? ' pc-change-ready' : ''}`} onPointerDownCapture={useMaterial ? material.lockIfNotReady : undefined} onKeyDownCapture={useMaterial ? material.lockIfNotReady : undefined} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
-    {kind === 'read-pick' && <PickStage />}
-    <button ref={promptButton} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label="다시 듣기" onClick={() => { if (listenIsHelp && first.current === null) heard.current = true; play(promptAudio) }}>{prompt}<Volume2 size={32} aria-hidden="true" /></button>{extra}
+    {kind === 'read-pick' ? <PickStage /> : <PickStage kind={kind} />}
+    <button ref={promptButton} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label="다시 듣기" onClick={() => { if (listenIsHelp && first.current === null) heard.current = true; play(promptAudio) }}>{prompt}{quiet}<Volume2 size={32} aria-hidden="true" /></button>{extra}
     <div className="kids-choices">{options.map(option => <button key={option.value} className={`kids-answer ${state(option.value) === 'hint' ? 'kids-hint' : ''}`} data-choice-state={state(option.value)} aria-label={option.label} disabled={solved || out.includes(option.value)} onClick={() => choose(option.value)}>{option.content}{solved && option.value === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}</div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hinting ? '반짝이는 답을 눌러 봐요.' : out.length ? '고른 것을 접었어요. 다시 듣고 남은 것 중에서 골라 봐요.' : instruction}</p>
     <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ independent: true, activityId: id, kind, firstCorrect: first.current, assisted: out.length >= 2 || heard.current, firstResponse: firstResponse.current! })} />}</div>
@@ -91,13 +92,15 @@ export function SentenceBlankActivity({ activity, ...props }: Props & { activity
         const empty = word.word === 'know' && word.ko === '알다' &&
           pic?.src === '/kids/media/phonics-island/words-12.webp' &&
           pic.columns === 4 && pic.rows === 4 && pic.x === 0 && pic.y === 0
-        const textOnly = phonics && (empty || (!pic && word.kind === 'shape' && word.value === 'box'))
+        // 그림이 없는 낱말(기능어)은 빈 갈색 네모 대신 낱말만 크게(12-28)
+        const bare = !pic && word.kind === 'shape' && word.value === 'box' && word.word !== 'box'
+        const textOnly = phonics && (empty || bare)
         return {
           value: word.word,
           label: textOnly ? word.word : pictureOption(word).label,
           content: <span className="kids-card-art" aria-hidden="true">
-            {!textOnly && <Figure word={word} size={110} />}
-            <span className={textOnly ? 'pc-sentence-option' : 'kids-spelling-small'} lang="en">{word.word}</span>
+            {!textOnly && !bare && <Figure word={word} size={110} />}
+            <span className={textOnly ? 'pc-sentence-option' : bare ? 'kids-spelling-small kids-word-only' : 'kids-spelling-small'} lang="en">{word.word}</span>
           </span>,
         }
       })} />
@@ -124,6 +127,7 @@ export function SceneOrderActivity({ activity, play, onComplete, onFeedback }: P
   }
   const hint = !solved && mistakes >= 2 ? placed.length : -1
   return <div className="kids-choice-scene kids-activity-board kids-scene-order" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
+    <PickStage kind="scene-order" />
     <ol className="kids-scene-slots" aria-label="이야기 순서">{activity.scenes.map((_, slot) => { const scene = placed[slot]; return <li key={slot} className="kids-scene-slot" data-filled={scene !== undefined || undefined}>{scene !== undefined ? <button type="button" className="kids-scene-replay" aria-label={`${slot + 1}번째 장면 다시 듣기: ${activity.scenes[scene].imageAlt}`} onClick={() => play(activity.scenes[scene].audio)}><img src={activity.scenes[scene].image} alt="" draggable={false} /></button> : <span aria-hidden="true">{slot + 1}</span>}</li> })}</ol>
     <div className="kids-choices">{activity.shown.map(scene => <button key={scene} className={`kids-answer ${hint === scene ? 'kids-hint' : ''}`} data-choice-state={placed.includes(scene) ? 'out' : hint === scene ? 'hint' : 'idle'} aria-label={`장면 놓기: ${activity.scenes[scene].imageAlt}`} disabled={solved || placed.includes(scene)} onClick={() => place(scene)}><span className="kids-card-art kids-scene-art" aria-hidden="true"><img src={activity.scenes[scene].image} alt="" draggable={false} /></span></button>)}</div>
     {!solved && placed.length > 0 && <button className="kids-button" aria-label="처음부터 다시 놓기" onClick={() => setPlaced([])}><RotateCcw size={30} /></button>}
@@ -175,6 +179,7 @@ export function SentenceBuildActivity({ activity, play, onComplete, onFeedback }
   }
   const hint = !solved && mistakes >= 2 ? activity.shown.find(index => !placed.includes(index) && activity.pieces[index] === activity.pieces[placed.length]) ?? -1 : -1
   return <div className="kids-choice-scene kids-activity-board kids-sentence-build" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>
+    <PickStage kind="sentence-build" />
     <button className="kids-prompt" aria-label="문장 듣기" onClick={() => play(activity.audio)}><Ear size={44} aria-hidden="true" /><Volume2 size={30} aria-hidden="true" /></button>
     <p className="kids-build-line" lang="en" aria-label="만든 문장">{placed.length ? placed.map(index => <span key={index}>{activity.pieces[index]}</span>) : <span aria-hidden="true" className="kids-build-empty">…</span>}</p>
     <div className="kids-choices kids-build-pieces">{activity.shown.map(index => <button key={index} lang="en" className={`kids-answer kids-build-piece ${hint === index ? 'kids-hint' : ''}`} data-choice-state={placed.includes(index) ? 'out' : hint === index ? 'hint' : 'idle'} aria-label={`조각 ${activity.pieces[index]}`} disabled={solved || placed.includes(index)} onClick={() => place(index)}>{activity.pieces[index]}</button>)}</div>
@@ -233,6 +238,7 @@ export function WordSortActivity({ activity, play, onComplete, onFeedback }: Pro
   }
   const hint = !done && misses >= 2 ? activity.answer[current] : null
   return <div className="kids-choice-scene kids-activity-board kids-word-sort" data-state={done ? 'solved' : misses ? 'retry' : 'listening'}>
+    <PickStage kind="word-sort" />
     {word ? <button className="kids-prompt" aria-label={`${word.ko} 낱말 다시 듣기`} onClick={() => play(word.audio)}><span className="kids-card-art" aria-hidden="true"><Figure word={word} size={120} /></span><Volume2 size={30} aria-hidden="true" /></button> : <span className="kids-prompt" aria-hidden="true"><Check size={60} /></span>}
     <div className="kids-sort-bins">{activity.groups.map(group => <button key={group.id} className={`kids-answer kids-sort-bin ${hint === group.id ? 'kids-hint' : ''}`} data-choice-state={hint === group.id ? 'hint' : 'idle'} aria-label={`${group.ko} 바구니`} disabled={done} onClick={() => drop(group.id)}>
       <span className="kids-sort-example" aria-hidden="true"><Figure word={group.example} size={70} /></span>
@@ -247,5 +253,6 @@ export function WordSortActivity({ activity, play, onComplete, onFeedback }: Pro
 export function SightPopActivity({ activity, ...props }: Props & { activity: OfKind<'sight-pop'> }) {
   return <PickScene {...props} id={activity.id} kind="sight-pop" className="kids-sight-pop" answer={activity.answer} promptAudio={activity.audio} instruction={activity.instruction}
     prompt={<span className="kids-card-art" aria-hidden="true"><Ear size={56} /></span>}
+    quiet={<QuietWord word={{ word: activity.answer, audio: activity.audio }} />}
     options={activity.bubbles.map(word => ({ value: word, label: `풍선 ${word}`, content: <span className="kids-card-art kids-bubble" lang="en" aria-hidden="true">{word}</span> }))} />
 }

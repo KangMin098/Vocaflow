@@ -2,8 +2,8 @@
 // 하루 안의 움직임 자리(PLAY_MASTER_DESIGN §5) — 자리마다 전환을 하나로 고정한다. 그리는 도구를 모른다.
 // 켜기: 서버 환경값 PLAY_MOTION_ENABLED === '1'(app/kids/_data/motion-server.ts). 꺼져 있으면 앱은 이 파일의 어떤 것도 화면에 놓지 않는다.
 
-/** 활동 사이 = 톱니문 · 레벨 사이 = 문짝 · 책 = 책장 넘김 */
-export const MOTION_PLACES = { activity: 'gears', level: 'doors', book: 'page' } as const
+/** 활동 사이 = 무리마다 다른 이음(day/turn-scene) · 레벨 사이 = 문짝 · 책 = 책장 넘김 */
+export const MOTION_PLACES = { activity: 'turn', level: 'doors', book: 'page' } as const
 export type MotionPlace = keyof typeof MOTION_PLACES
 export type MotionCover = (typeof MOTION_PLACES)[MotionPlace]
 

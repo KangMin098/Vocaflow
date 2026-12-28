@@ -35,7 +35,7 @@ function fakeCover(cover: string) {
     return <div data-fake-cover={cover} data-reduced={String(reduced)} />
   })
 }
-vi.mock('@/components/kids/papercut/motion/machine/MachineMoment', () => ({ GearTransition: fakeCover('gears') }))
+vi.mock('@/components/kids/papercut/motion/day/TurnTransition', () => ({ TurnTransition: fakeCover('turn') }))
 vi.mock('@/components/kids/papercut/motion/castle/PaperMoment', () => ({ PaperTransition: fakeCover('doors') }))
 vi.mock('@/components/kids/papercut/motion/stage/StageMoments', () => ({ WorldTransition: fakeCover('page') }))
 // 낱말 뜻 장면은 제 시험(motion/day/__tests__/word-scenes.test.tsx)이 본다 — 여기서는 띄울 것이 없는 날로 둔다
@@ -85,7 +85,7 @@ async function finishActivity() {
   await click(host.querySelector('[data-testid="finish-activity"]'))
 }
 
-describe('코스 플레이어 — 활동 사이 톱니문', () => {
+describe('코스 플레이어 — 활동 사이의 이음', () => {
   it('꺼짐(motion 없음): 움직임 층이 없고 바로 다음 활동으로', async () => {
     const save = vi.fn(async () => undefined)
     await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={save} />)
@@ -108,11 +108,11 @@ describe('코스 플레이어 — 활동 사이 톱니문', () => {
     expect(ids(host.innerHTML)).toBe(off)
   })
 
-  it('켜짐: 톱니문이 덮은 뒤에 화면이 바뀌고, 초점이 새 화면의 첫 조작으로 간다', async () => {
+  it('켜짐: 이음이 덮은 뒤에 화면이 바뀌고, 초점이 새 화면의 첫 조작으로 간다', async () => {
     await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={async () => undefined} motion={{ gate: false }} />)
-    expect(host.querySelector('[data-play-motion="activity"][data-cover="gears"] [data-fake-cover="gears"]')).not.toBeNull()
+    expect(host.querySelector('[data-play-motion="activity"][data-cover="turn"] [data-fake-cover="turn"]')).not.toBeNull()
     await finishActivity()
-    expect(mocks.runs).toEqual([{ cover: 'gears', kind: undefined, reduced: false, before: true }])
+    expect(mocks.runs).toEqual([{ cover: 'turn', kind: undefined, reduced: false, before: true }])
     expect(host.querySelector('[data-testid="finish-activity"]')).toBeNull()
     const start = host.querySelector('[data-testid="kids-activity-invitation"] button')
     expect(start).not.toBeNull()
@@ -135,7 +135,7 @@ describe('코스 플레이어 — 활동 사이 톱니문', () => {
   it('움직임 줄이기를 넘긴다', async () => {
     reduce = true
     await render(<KidsCoursePlayer course={course} initialProgress={0} onProgress={async () => undefined} motion={{ gate: false }} />)
-    expect(host.querySelector('[data-fake-cover="gears"]')?.getAttribute('data-reduced')).toBe('true')
+    expect(host.querySelector('[data-fake-cover="turn"]')?.getAttribute('data-reduced')).toBe('true')
     await finishActivity()
     expect(mocks.runs[0]?.reduced).toBe(true)
   })
@@ -151,7 +151,7 @@ function BookProbe({ on, onTurn }: { on: boolean; onTurn: () => void }) {
 }
 
 describe('자리마다 전환 하나', () => {
-  it.each([['activity', 'gears', undefined], ['level', 'doors', 'doors'], ['book', 'page', 'page']] as const)('%s → %s', async (place, cover, kind) => {
+  it.each([['activity', 'turn', undefined], ['level', 'doors', 'doors'], ['book', 'page', 'page']] as const)('%s → %s', async (place, cover, kind) => {
     const swap = vi.fn()
     await render(<CoverProbe place={place} on onSwap={swap} />)
     expect(host.querySelectorAll('[data-fake-cover]')).toHaveLength(1)

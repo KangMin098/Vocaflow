@@ -10,6 +10,7 @@ import type { SpokenLine } from './castle/PaperMoment'
 import { INTRO_NAME } from './grow/cast'
 import { leadNow } from './grow/growth'
 import { placeHoldStill } from './hold-still'
+import type { VoiceWindow } from './voice-window'
 import { PixiStage, type SceneContext, type SceneHandle } from './PixiStage'
 import './castle/gate-bridge.css'
 
@@ -22,7 +23,7 @@ export type ShellHandle = SceneHandle & {
   /** 이 장면이 실제로 꺼내 쓴 그림 이름 */
   used: () => string[]
 }
-export type ShellIO = { listening: () => boolean; onFit: (fit: Fit) => void }
+export type ShellIO = { listening: () => boolean; onFit: (fit: Fit) => void; /** 이 낱말의 목소리가 나는 때(voice-window) */ voice?: () => VoiceWindow | null }
 export type MomentCommon = {
   /** 그 순간의 영어. 검증된 녹음이 없으면 넘기지 않는다 */
   line?: SpokenLine
@@ -60,7 +61,7 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
   const p = useRef({ line, onEnd, onUsed, onReady, build }); p.current = { line, onEnd, onUsed, onReady, build }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   const hooks = useRef<ShellHooks>({
-    sound: n => sfx(n as SfxName),
+    sound: n => { if (!(talking.current && p.current.line?.voice?.())) sfx(n as SfxName) }, // 낱말이 들리는 동안에는 효과음을 얹지 않는다
     say: () => {
       const l = p.current.line
       if (!l) return
@@ -82,7 +83,7 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
     if (!afterTap) { void run(first ?? ''); return }
     void (first ? scene.current?.play(first, hooks.current) ?? Promise.resolve() : Promise.resolve()).then(() => { if (alive.current) setWaiting(true) })
   }, [afterTap, first, hold, ready, run])
-  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [])
+  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit, voice: () => p.current.line?.voice?.() ?? null }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [])
   const hit = scene.current?.hit
   return (
     <div className="gb-root" data-moment={name} role="group" aria-label={INTRO_NAME[leadNow()]}>

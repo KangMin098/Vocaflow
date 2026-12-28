@@ -309,7 +309,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
   const { play, stop, retry, failed, playing, activeSrc, position } = useKidsAudio()
   const art = usePlayArt()
   const courseId = course.id, revision = course.revision, activityCount = course.activities.length
-  // 활동 사이 = 톱니문(자리마다 하나로 고정). 꺼져 있으면 layer 는 null 이고 아래 advance 는 지금 그대로다.
+  // 활동 사이 = 무리마다의 이음(motion/day/turn-scene). 꺼져 있으면 layer 는 null 이고 아래 advance 는 지금 그대로다.
   const stageRef = useRef<HTMLElement>(null)
   const activityCover = useMotionCover('activity', !!motion, stageRef)
   // 방금 다룬 낱말의 뜻 장면(하루 둘까지) — 톱니문 앞에. 꺼져 있거나 계획에 없으면 곧바로 풀린다.
