@@ -296,3 +296,11 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 - 검사: 자동 269/269 통과 · 다른 모델 판정 첫 번 211/269 → 한 번 고친 뒤 탈락 19쪽(PLAY_LATER 기재) · 자동 색 차이 표시 8쪽은 판정 통과.
 - 섬 1 쪽 그림 208쪽: 교체 준비됨 — `art-src/game/story-isl1b/<story>/p<n>.webp` + manifest.json. 첫 판정 탈락 37쪽 한 번 더 고침(30쪽 통과·7쪽 PLAY_LATER). 앱 연결·게시판 한 줄은 구현 몫(게시판 파일은 다른 가지라 쓰지 않음).
 - 앱 연결 없음 · 발행 코스 활동·정답·순서 변경 없음.
+
+## 2026-12-28 D3 — 단계 4 새 책 12권 (own4-a-1~d-3)
+1. 221쪽 전부 그림(0바이트 없음) · webp q92 + manifest.json 만 저장소, PNG 는 C:/Users/kille/art-archive-world-b/live/ (D: 가득 참 사고).
+2. 자동 검사 통과 · 다른 모델 판정 1차 59쪽 탈락 → 한 번 고침 → 26쪽 남음(PLAY_LATER).
+3. 위치: art-src/game/story-own-s4/<id>/p<n>.webp · 커밋 3묶음(fa5b3d067a · 32f69172d8 · e248229c81).
+4. 섬 6 두 번 탈락 19쪽(새 Ren 참조) · 섬 1 R36 7쪽 · 섬 3 1쪽 8편+3쪽은 이미 커밋(5d76668226 · 3e941ec773 · 3f812bc340).
+5. 홈 표지: covers-56/covers.json 42건 전부 파일 있음(그림 대응표, 새로 그리지 않음).
+6. 푸시·병합 안 함. 게시판은 다른 가지라 맨 위 「구현께」 줄 유지.
