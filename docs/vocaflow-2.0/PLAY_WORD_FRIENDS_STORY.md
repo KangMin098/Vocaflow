@@ -39,7 +39,7 @@
 | 3 | 처음 본 고요의 그림자가 Wen 의 종소리를 **따라 하려다 멈추고** 제 입을 만진다 | 고요도 소리를 내고 싶다. 그런데 못 한다 |
 | 4 | Lok 의 등에 새긴 첫 말벗들의 이름 가운데 **하나만 닳아 지워져** 있다. 그 둘레에 작은 발자국 | 고요에게도 이름이 있었다. 그 이름이 잊혔다 |
 | 5 | 고요의 둥지에서 가져간 색 · 글자 · 소리 · 이름이 **선물처럼 가지런히** 놓여 있고, 벽에 **말풍선이 빈 제 그림** | 고요는 말을 걸어 줄 누군가를 기다렸다 |
-| 6 | Pem 가 들려준다: 고요는 **첫 이야기에서 태어난 가장 오래된 말벗 Hum** 이다. 아무도 그 이야기를 들려주지 않자 말을 잊었고, 잊은 말을 찾으려고 남의 말을 모았다 | 아이가 이야기를 들려주면 고요가 제 이름을 떠올린다 |
+| 6 | Pem 이 들려준다: 고요는 **첫 이야기에서 태어난 가장 오래된 말벗 Hum** 이다. 아무도 그 이야기를 들려주지 않자 말을 잊었고, 잊은 말을 찾으려고 남의 말을 모았다 | 아이가 이야기를 들려주면 고요가 제 이름을 떠올린다 |
 
 ---
 
@@ -222,8 +222,8 @@
 | 초 | 그림 · 움직임 | 소리 · 대사 |
 |---|---|---|
 | 0–10 | 구름 위의 성. 책장으로 된 벽 · 계단 · 탑이 모두 하얗게 비었다 | 넘어가는 빈 책장 소리 |
-| 10–22 | 지느러미가 책장처럼 펼쳐지는 하늘고래 Pem 가 성 둘레를 천천히 돈다 | `[EN i6-open] Pem: "The stories are not here. No one tells stories now."` |
-| 22–34 | Pem 가 `{hero}` 앞에 내려앉는다 | `[EN i6-open] Pem: "You can tell the stories."` |
+| 10–22 | 지느러미가 책장처럼 펼쳐지는 하늘고래 Pem 이 성 둘레를 천천히 돈다 | `[EN i6-open] Pem: "The stories are not here. No one tells stories now."` |
+| 22–34 | Pem 이 `{hero}` 앞에 내려앉는다 | `[EN i6-open] Pem: "You can tell the stories."` |
 | 34–45 | 성 깊은 곳, 빈 책장 사이로 고요의 그림자가 웅크려 있다. 그림자가 `{hero}` 를 보고 숨지 않는다. 처음으로 | 음악 시작 |
 
 **레벨 만남 장면**
@@ -232,8 +232,8 @@
 |---|---|
 | i6-l1 · Ren | 0–5초 빈 책 한 권에서 깃펜 꼬리의 Ren 이 몸을 일으킨다 · 5–11초 `[EN i6-l1] Ren: "Who is in this story? Where are we?"` · 11–16초 `{hero}` 가 지난 섬들을 떠올리며 인물과 곳을 말하자 책장에 그림이 돌아온다 · 16–20초 `[EN i6-l1] Ren: "Tell me what happened first."` |
 | i6-l2 · `Lum` | 0–5초 비어 있는 큰 그림책 · 5–11초 `{hero}` 가 섬 4 의 일을 떠올린다 — 흐려지던 말벗의 이름을 불러 준 일 · 11–16초 말벗이 책장에서 나오며 `[EN i6-l2] Lum: "You called my name, so I am here."` · 16–19초 책장에 색이 돈다 |
-| i6-l3 · `Vox` | 0–5초 Pem 가 성의 가장 오래된 방으로 이끈다 · 5–12초 벽화: 첫 이야기에서 태어난 작은 말벗 하나와, 둘레에서 이야기를 들려주는 많은 이들. 시간이 흘러 이들이 떠나고, 작은 말벗만 남는다(그림으로) · 12–17초 `[EN i6-l3] Pem: "That is Hum. Hum was the first friend."` · 17–20초 새 말벗이 벽화 옆에서 조용히 나타나 `{hero}` 곁에 선다 |
-| i6-l4 · `Wim` | 0–5초 Pem 가 이어 말한다 · 5–11초 `[EN i6-l4] Pem: "No one talked to Hum. Hum could not remember its words."` · 11–16초 `[EN i6-l4] Pem: "Hum wanted other words. But words do not stay in a box."` · 16–20초 편지를 든 말벗이 다가와 `{hero}` 손에 빈 편지지를 쥐여 준다 |
+| i6-l3 · `Vox` | 0–5초 Pem 이 성의 가장 오래된 방으로 이끈다 · 5–12초 벽화: 첫 이야기에서 태어난 작은 말벗 하나와, 둘레에서 이야기를 들려주는 많은 이들. 시간이 흘러 이들이 떠나고, 작은 말벗만 남는다(그림으로) · 12–17초 `[EN i6-l3] Pem: "That is Hum. Hum was the first friend."` · 17–20초 새 말벗이 벽화 옆에서 조용히 나타나 `{hero}` 곁에 선다 |
+| i6-l4 · `Wim` | 0–5초 Pem 이 이어 말한다 · 5–11초 `[EN i6-l4] Pem: "No one talked to Hum. Hum could not remember its words."` · 11–16초 `[EN i6-l4] Pem: "Hum wanted other words. But words do not stay in a box."` · 16–20초 편지를 든 말벗이 다가와 `{hero}` 손에 빈 편지지를 쥐여 준다 |
 | i6-l5 · `Gav` | 0–5초 탑 꼭대기로 가는 마지막 계단 · 5–11초 말벗이 `{hero}` 와 함께 섬마다의 일을 짧은 글로 정리한다 `[EN i6-l5] Gav: "Write it. Your story can wake the sea."` · 11–16초 `{hero}` 가 고개를 끄덕이고 문을 연다 · 16–19초 탑 안, 고요가 기다리고 있다 |
 
 **마침 장면 · 마지막 · 60초** (이 장면만 길다. 가운데 20초는 아이의 글이 채운다)
@@ -263,7 +263,7 @@
 | 3 소리 없는 섬 | 말벗들이 소리를 내지 못합니다. 아이가 소리를 되찾아 주자 말벗들이 처음으로 제 이름을 말합니다. 이 섬부터 영어 대사가 나오며, 아이가 그때까지 배운 낱말만 씁니다. 고요의 그림자를 처음 보는데, 종소리를 따라 하려다 멈춥니다. 섬을 마치며 아이의 주인공이 씩씩한 모습으로 자랍니다. |
 | 4 이름을 잊은 섬 | 모두가 서로의 이름을 잊었습니다. 바위 거인 Lok 의 등에 새겨진 이름을 읽고 불러 주며 말벗(Bix 등)을 찾습니다. 흐려지던 말벗도 이름을 불러 주자 돌아옵니다. Lok 의 등에서 단 하나, 첫 말벗의 이름만 닳아 지워진 것을 발견합니다. |
 | 5 외치는 섬 | 말벗들이 낱말 하나씩만 외쳐 함께 일을 못 합니다. 여우 Zin 과 함께 문장으로 말하면 말벗 둘이 손을 잡고 힘을 모읍니다. 고요의 동굴에서 가져간 것들이 선물처럼 놓여 있고, 말풍선이 빈 고요의 그림을 봅니다. 「아무도 고요에게 말을 걸지 않았다」는 것을 알게 되고, 주인공이 멋진 모습으로 자랍니다. |
-| 6 이야기의 성 | 이야기가 모두 사라진 성에서 하늘고래 Pem 가 고요의 정체를 알려 줍니다. 아이는 이야기 읽기와 다시 말하기 · 다시 쓰기를 배우며 지나온 여행을 이야기로 엮습니다. 마지막에 아이가 쓴 이야기를 고요에게 들려주면 고요가 이름 「Hum」을 되찾고 친구가 되며, 바다가 깨어나 열린 바다로 나아갑니다. |
+| 6 이야기의 성 | 이야기가 모두 사라진 성에서 하늘고래 Pem 이 고요의 정체를 알려 줍니다. 아이는 이야기 읽기와 다시 말하기 · 다시 쓰기를 배우며 지나온 여행을 이야기로 엮습니다. 마지막에 아이가 쓴 이야기를 고요에게 들려주면 고요가 이름 「Hum」을 되찾고 친구가 되며, 바다가 깨어나 열린 바다로 나아갑니다. |
 
 ---
 
@@ -332,3 +332,292 @@
 
 고친 것(38줄): 아직 안 배운 불규칙 과거(told · forgot · took · kept · came · found · did · met · taught)를 배운 낱말이나 규칙 -ed(talked · arrived · turned · returned · walked)로, 섬 4 에서 아직 안 배운 let · us · ok · path · hear 를 바꿈(Let me → I want to / We can · OK → all right · path → road), 섬 3 의 for · will · night · ha · splash · shh 를 섬 3 낱말로(I like cake · I can hold you · Quiet), gone · them · were · everyone · something · best · feet · clue · has 를 아는 낱말로 바꿈. 검사기 쪽에서는 let's 를 섬 5 문형 「Let's ~.」(i5-l23-u4)로 가르치므로 let 하나로 보게 하고, -ies 복수(stories)를 허용했다. 문장 길이 초과는 없었다.
 검사 밖: 섬 1~2 장면(대사 없음), 섬 5 여는 장면의 외침 효과음, 섬 6 마침 장면 가운데 아이가 쓴 글.
+
+
+## 친구들의 이야기 — 섬 이야기책 정리 (2026-12-29)
+
+> 정본 자료: `docs/vocaflow-2.0/PLAY_WORD_FRIENDS_BOOKS.json` (책마다 말하는 이·주인공·수정 여부, 카메오 30). DB·Storage 미반영.
+
+### 셈
+
+- 이야기책 208권(섬 1: 61 · 섬 2~6: 각 30·27·30·30·30)
+- 본문 수정: 없음 206 · 작게 2 · 크게 0
+- 카메오: 30/30 (모두 제 섬의 책)
+
+### 말하는 이 규칙
+
+- 기본: 섬 1~3 = Pip(과 친구들) · 섬 4~5 = Bix · 섬 6 = Ren. 이야기 결에 맞으면 그 섬 말벗이 말한다 — 머리카락·기분 → Mip, 팔·다리·몸 → Tav, 동물 → Dov, 핍이 3인칭으로 나오는 두 권 → Tug, 「I Am a Bee」 → Mub, 「I Want a Chameleon」 → Jot(카멜레온 Kol 을 바라는 말이 되도록).
+- 가족·학교·나이 표현은 너그럽게 둔다. 고치는 곳은 말벗을 부모로 만들거나 다른 존재라고 밝히는 문장뿐이다.
+- 3인칭 이야기(소녀·아이·왕 등)는 말벗이 들려주는 이야기로 두고 본문은 그대로다.
+
+### 고칠 문장
+
+| 책 | 쪽 | 지금 | 바꿀 말 |
+|---|---|---|---|
+| The Sea and the Snow (`own-unitfit2-i2-l06-u1`) | 1 | This is my son. He is happy! | This is my friend. He is happy! |
+| The Sea and the Snow (`own-unitfit2-i2-l06-u1`) | 9 | I see my son and the snow. He is happy! | I see my friend and the snow. He is happy! |
+| I Am a Bee (`own-unitfit2-i2-l08-u5`) | title | I Am a Bee | I Am Mub |
+| I Am a Bee (`own-unitfit2-i2-l08-u5`) | 1 | I am a bee. I am small. | I am Mub. I am small. |
+| I Am a Bee (`own-unitfit2-i2-l08-u5`) | 10 | I see a boy and a bee. The bee is me! | I see a boy and a bee. The bee is my friend! |
+
+### 말벗 카메오 (본문은 그대로, 쪽 그림 요청에만 더함)
+
+| 말벗 | 책 | 쪽 | 그 쪽의 말벗 낱말 | 그림 요청에 더할 말 |
+|---|---|---|---|---|
+| Pip (섬 1) | Colors | 1 | red, blue | Pip (axolotl) is in the picture, splashing happily in a puddle that shines red and blue. |
+| Tug (섬 1) | Big Small | 3 | big, tree | Tug (ram) is in the picture, sitting small under the big tree, looking up at it. |
+| Mip (섬 1) | Opposite Play | 7 | hot, cold | Mip (little cloud fluff) is in the picture, floating over the hot cup, its fluff turning warm pink from the steam. |
+| Tav (섬 1) | Look Listen | 6 | eye, ear | Tav (six-armed starfish fairy) is in the picture, waving two of its six arms beside the face, touching its own eyes and ears. |
+| Dov (섬 1) | Count Picnic | 6 | one, two, three, four | Dov (echo seashell) is in the picture, sitting on the picnic blanket, counting the family one to four with tiny sound marks. |
+| Fen (섬 2) | My Aunt and Her Album | 6 | sand, sea | Fen (deer) is in the picture, standing at the edge of the sea, one hoof in the sand. |
+| Gub (섬 2) | Is the Ring Here? | 2 | monkey, room | Gub (moss-ball fairy) is in the picture, peeking out of a corner of the room beside the monkey. |
+| Mub (섬 2) | The Girl and the Gold | 2 | gold, garden | Mub (round beehive fairy) is in the picture, hovering over the garden, sniffing for the gold. |
+| Rup (섬 2) | The Queen and the Fox | 9 | fox, queen, quiet | Rup (paper-flag fox) is in the picture, fluttering behind the queen's fox, a finger-flag to its mouth for quiet. |
+| Nok (섬 2) | The Kid Can Win | 8 | pig, win | Nok (three-block caterpillar) is in the picture, cheering next to the pink pig, its three blocks bending in a happy arch. |
+| Zig (섬 3) | Show Me a Ship! | 1 | ship | Zig (armadillo) is in the picture, rolled into a ball on the shore, watching a ship far away. |
+| Fub (섬 3) | Stop and Smile! | 2 | smile, stop | Fub (bell-vine fairy) is in the picture, swinging from a vine above the cat, its bells smiling. |
+| Bim (섬 3) | Is the Puppy Home Alone? | 2 | home, phone | Bim (firefly fairy) is in the picture, glowing softly beside the phone like a small lamp. |
+| Teb (섬 3) | A Gray Day | 7 | paint, wait | Teb (twin-shell fairy) is in the picture, holding a paintbrush between its two shells, waiting beside the cat. |
+| Vun (섬 3) | Is the Market Far? | 5 | dark, far, market | Vun (drum-back forest turtle) is in the picture, walking on the dark road with the moon above, tapping its back drum. |
+| Bix (섬 4) | Help Me Find a Crayon | 6 | help, crayon | Bix (tapir) is in the picture, helping to lift the box lid to find the crayon. |
+| Rok (섬 4) | Big and Small | 7 | nest, leaf | Rok (badger) is in the picture, peeking from behind the tree trunk at the bird's nest and the leaf. |
+| Hev (섬 4) | A Light in the Night | 2 | night, light | Hev (pebble-block creature) is in the picture, clicking its two halves together under the night light by the window. |
+| Lod (섬 4) | Winter and Summer | 3 | dish, pot | Lod (round drawer-jar fairy) is in the picture, opening one of its drawers to hand over a dish beside the hot pot. |
+| Mox (섬 4) | Play in the Field | 5 | bubble, basket | Mox (crowned bubble jellyfish) is in the picture, floating above the basket, blowing a bubble. |
+| Kol (섬 5) | This Is My Village | 5 | village, cottage | Kol (chameleon) is in the picture, changing color on the cottage roof on the village map. |
+| Jot (섬 5) | Can You Do It? | 1 | ride | Jot (flying squirrel) is in the picture, gliding above the bike rider. |
+| Zun (섬 5) | How Many for Granny? | 8 | year | Zun (little sea-otter star sprite) is in the picture, sitting on its sundial stone next to Granny's birthday cake. |
+| Tob (섬 5) | My Little Plant | 4 | plant, path | Tob (acorn-cart fairy) is in the picture, rolling along the path between the growing plants. |
+| Wem (섬 5) | She Is My Aunt | 5 | root | Wem (silver hedgehog gatekeeper) is in the picture, standing by the carrot, pointing its silver quills at the orange root. |
+| Ren (섬 6) | My Story Map | 3 | valley, float | Ren (snow leopard) is in the picture, sitting at the front of the boat, floating down the river in the valley. |
+| Lum (섬 6) | The Boy and the Fog | 3 | bloom, fog | Lum (moth) is in the picture, fluttering through the fog near the rose bud. |
+| Vox (섬 6) | How I Make a Toy Train | 5 | stretch, engine | Vox (dragon) is in the picture, stretching its neck over the toy train engine, curious. |
+| Wim (섬 6) | Hop, Frog, Hop! | 3 | stream | Wim (hare) is in the picture, leaping across the little stream by the river. |
+| Gav (섬 6) | Come and See Our Town | 2 | bounce | Gav (little whale calf) is in the picture, bouncing the red ball on its blowhole spray in the park pond. |
+
+### 책별 표
+
+| 섬 | 유닛 | 제목 | 말하는 이 | 주인공 | 수정 |
+|---|---|---|---|---|---|
+| 1 | animals | Animals | Dov | Dov | none |
+| 1 | colors | Colors | Pip | Pip | none |
+| 1 | numbers | Numbers | Pip | Pip | none |
+| 1 | sky-things | Things | Pip | Pip | none |
+| 1 | animal-homes | Animal Homes | Pip | Pip | none |
+| 1 | animal-sounds | Animal Sounds | Dov | Dov | none |
+| 1 | big-small | Big Small | Pip | Pip | none |
+| 1 | body-friends | Body Friends | Tav | Tav | none |
+| 1 | breakfast | Breakfast | Pip | Pip | none |
+| 1 | color-room | Color Room | Pip | Pip | none |
+| 1 | count-picnic | Count Picnic | Pip | Pip | none |
+| 1 | dress-up | Dress Up | Mip | Mip | none |
+| 1 | everyday-review | Everyday Review | Pip | Pip | none |
+| 1 | family-trip | Family Trip | Pip | Pip | none |
+| 1 | feelings | Feelings | Pip | Pip | none |
+| 1 | feet-go | Feet Go | Pip | Pip | none |
+| 1 | first-picnic | First Picnic | Pip | Pip | none |
+| 1 | garden-trip | Garden Trip | Pip | Pip | none |
+| 1 | hands-help | Hands Help | Pip | Pip | none |
+| 1 | island-review | Island Review | Pip | Pip | none |
+| 1 | look-listen | Look Listen | Mip | Mip | none |
+| 1 | move-together | Move Together | Pip | Pip | none |
+| 1 | my-family | My Family | Pip | Pip | none |
+| 1 | my-room | My Room | Pip | Pip | none |
+| 1 | opposite-play | Opposite Play | Pip | Pip | none |
+| 1 | outside-review | Outside Review | Pip | Pip | none |
+| 1 | snack-party | Snack Party | Pip | Pip | none |
+| 1 | together-review | Together Review | Pip | Pip | none |
+| 1 | warm-cold | Warm Cold | Pip | Pip | none |
+| 1 | snack-party | Pip Snack | Pip | Pip | none |
+| 1 | animal-homes | I See a Mouse and My Shoe | Pip | Pip | none |
+| 1 | animal-sounds | My Ear | Dov | Dov | none |
+| 1 | animals | Is It a Bird? | Dov | Dov | none |
+| 1 | big-small | A Horse and a Mouse | Pip | Pip | none |
+| 1 | body-friends | This Is My Head | Tav | Tav | none |
+| 1 | breakfast | Here Is My Bread | Pip | Pip | none |
+| 1 | color-room | My Yellow Shoe | Pip | Pip | none |
+| 1 | colors | Pip Is Pink | Tug | Pip | none |
+| 1 | colors-race-01 | I Can Run | Pip | Pip | none |
+| 1 | count-picnic | One, Two, Three | Pip | Pip | none |
+| 1 | dress-up | My Hat and My Shoe | Mip | Mip | none |
+| 1 | everyday-review | The Sun and the Moon | Pip | Pip | none |
+| 1 | family-trip | My Family and Our Car | Pip | Pip | none |
+| 1 | feelings | Rain or Sun, I Am Happy | Mip | Mip | none |
+| 1 | feet-go | My Leg and Me | Tav | Tav | none |
+| 1 | first-picnic | Pip and the Yellow Bag | Tug | Pip | none |
+| 1 | garden-trip | My Yellow Shoe | Pip | Pip | none |
+| 1 | hands-help | This Is My Arm | Tav | Tav | none |
+| 1 | island-review | The Sun and the Moon | Pip | Pip | none |
+| 1 | look-listen | Is This My Leg? | Tav | Tav | none |
+| 1 | move-together | I Run and I Sit | Pip | Pip | none |
+| 1 | my-family | We Are a Family | Pip | Pip | none |
+| 1 | my-room | Here Is My Box | Pip | Pip | none |
+| 1 | night-day | The Sun and the Moon | Pip | Pip | none |
+| 1 | numbers | One, Two, Three | Pip | Pip | none |
+| 1 | opposite-play | Big and Small | Mip | Mip | none |
+| 1 | outside-review | Sun, Rain, and Me | Pip | Pip | none |
+| 1 | sky-things | The Sun, the Moon, and My Egg | Pip | Pip | none |
+| 1 | snack-party | Bread and Milk | Pip | Pip | none |
+| 1 | together-review | My Happy Family | Pip | Pip | none |
+| 1 | warm-cold | A Hot Cup | Pip | Pip | none |
+| 2 | i2-l06-u1 | The Sea and the Snow | Pip | Pip | small |
+| 2 | i2-l06-u2 | My Aunt and Her Album | Pip | Pip | none |
+| 2 | i2-l06-u3 | Is It a Toy? | Pip | Pip | none |
+| 2 | i2-l06-u4 | My Pencil and My Page | Pip | Pip | none |
+| 2 | i2-l06-u5 | A Nose Inside the Box | Pip | Pip | none |
+| 2 | i2-l06-u6 | Is a Toy Inside? | Pip | Pip | none |
+| 2 | i2-l07-u1 | The King and the Camp | Pip | Pip | none |
+| 2 | i2-l07-u2 | The Elephant and Me | Pip | the elephant | none |
+| 2 | i2-l07-u3 | Is a Hero Here? | Pip | the hero | none |
+| 2 | i2-l07-u4 | Mail Is Here! | Pip | Pip | none |
+| 2 | i2-l07-u5 | The Daughter Can Dance | Pip | the daughter (girl) | none |
+| 2 | i2-l07-u6 | Is the Ring Here? | Pip | the monkey | none |
+| 2 | i2-l08-u1 | The Girl and the Gold | Pip | the girl | none |
+| 2 | i2-l08-u2 | Is It My Hobby? | Pip | Pip | none |
+| 2 | i2-l08-u3 | My Uncle and a Puppy | Pip | Pip | none |
+| 2 | i2-l08-u4 | The Lion and the Letter | Pip | Pip | none |
+| 2 | i2-l08-u5 | I Am a Bee | Mub | Mub | small |
+| 2 | i2-l08-u6 | Uncle and the Puppy | Pip | Pip | none |
+| 2 | i2-l09-u1 | Jump at the Zoo | Pip | Pip | none |
+| 2 | i2-l09-u2 | The Woman at the Window | Pip | Pip | none |
+| 2 | i2-l09-u3 | The Queen and the Fox | Pip | the queen and her fox | none |
+| 2 | i2-l09-u4 | Up the Mountain | Pip | Pip | none |
+| 2 | i2-l09-u5 | The Robot and the Soup | Pip | Pip | none |
+| 2 | i2-l09-u6 | A Big Zoo | Pip | Pip | none |
+| 2 | i2-l10-u1 | The Man and the Map | Pip | the man | none |
+| 2 | i2-l10-u2 | The Kid Can Win | Pip | the kid | none |
+| 2 | i2-l10-u3 | Is It My Sock? | Pip | Pip | none |
+| 2 | i2-l10-u4 | The Yellow Bus | Pip | Pip | none |
+| 2 | i2-l10-u5 | Sell, Sell, Sell! | Pip | Pip | none |
+| 2 | i2-l10-u6 | I Am Mad | Pip | Pip | none |
+| 3 | i3-l11-u1 | Show Me a Ship! | Pip | Pip | none |
+| 3 | i3-l11-u2 | Can I Choose My Lunch? | Pip | Pip | none |
+| 3 | i3-l11-u4 | Morning! Can You Sing? | Pip | Pip | none |
+| 3 | i3-l11-u5 | Come and Kick! | Pip | Pip | none |
+| 3 | i3-l11-u6 | Can I Pick the Gold? | Pip | Pip | none |
+| 3 | i3-l12-u1 | The Evening Song | Pip | Pip | none |
+| 3 | i3-l12-u2 | A Clean Place to Play | Pip | Pip | none |
+| 3 | i3-l12-u3 | Can I Draw It? | Pip | Pip | none |
+| 3 | i3-l12-u4 | Stop and Smile! | Pip | Pip | none |
+| 3 | i3-l12-u5 | I Want a Kind Friend | Pip | Pip | none |
+| 3 | i3-l12-u6 | We Plan to Travel | Pip | Pip | none |
+| 3 | i3-l13-u1 | We Make a Cake | Pip | Pip | none |
+| 3 | i3-l13-u2 | It Is Time to Hike | Pip | Pip | none |
+| 3 | i3-l13-u3 | Is the Puppy Home Alone? | Pip | Pip | none |
+| 3 | i3-l13-u4 | I Introduce My Robot | Pip | Pip | none |
+| 3 | i3-l13-u5 | I Want to Play a Game | Pip | Pip | none |
+| 3 | i3-l13-u6 | A Nice Place to Skate | Pip | Pip | none |
+| 3 | i3-l14-u1 | A Gray Day | Pip | Pip | none |
+| 3 | i3-l14-u2 | Lunch at the Beach | Pip | Pip | none |
+| 3 | i3-l14-u4 | I Want Good Soup | Pip | Pip | none |
+| 3 | i3-l14-u6 | My Good Day | Pip | Pip | none |
+| 3 | i3-l15-u1 | Is the Market Far? | Pip | Pip | none |
+| 3 | i3-l15-u2 | My Sport at the Store | Pip | Pip | none |
+| 3 | i3-l15-u3 | Hurry, Hurry! | Pip | Pip | none |
+| 3 | i3-l15-u4 | I Want to Draw Autumn | Pip | Pip | none |
+| 3 | i3-l15-u5 | Party Day | Pip | Pip | none |
+| 3 | i3-l15-u6 | An Autumn Party | Pip | Pip | none |
+| 4 | i4-l16-u1 | Help Me Find a Crayon | Bix | Bix | none |
+| 4 | i4-l16-u2 | Is It Delicious? | Bix | Bix | none |
+| 4 | i4-l16-u3 | A Lovely Day | Bix | Bix | none |
+| 4 | i4-l16-u4 | This and That | Bix | Bix | none |
+| 4 | i4-l16-u5 | Listen! | Bix | Bix | none |
+| 4 | i4-l16-u6 | Baba, Help Me | Bix | Bix | none |
+| 4 | i4-l17-u1 | Whose Ribbon | Bix | Bix | none |
+| 4 | i4-l17-u2 | My Jungle Pet | Bix | Bix | none |
+| 4 | i4-l17-u3 | I Hope I See | Bix | Bix | none |
+| 4 | i4-l17-u4 | Big and Small | Bix | Bix | none |
+| 4 | i4-l17-u5 | The Picnic | Bix | Bix | none |
+| 4 | i4-l17-u6 | My Pet Frog | Bix | Bix | none |
+| 4 | i4-l18-u1 | The Treasure Box | Bix | Bix | none |
+| 4 | i4-l18-u2 | A Present for Bear | Bix | Bix | none |
+| 4 | i4-l18-u3 | A Light in the Night | Bix | Bix | none |
+| 4 | i4-l18-u4 | The Prince and the Race | Bix | Bix | none |
+| 4 | i4-l18-u5 | Aunty and the House | Bix | Bix | none |
+| 4 | i4-l18-u6 | I Need a Scarf | Bix | Bix | none |
+| 4 | i4-l19-u1 | Winter and Summer | Bix | Bix | none |
+| 4 | i4-l19-u2 | Hey, Everybody! | Bix | Bix | none |
+| 4 | i4-l19-u3 | The Rocket Is Somewhere | Bix | Bix | none |
+| 4 | i4-l19-u4 | The Villager and the Gift | Bix | Bix | none |
+| 4 | i4-l19-u5 | Mum's Desk | Bix | Bix | none |
+| 4 | i4-l19-u6 | Everybody Makes a Wish | Bix | Bix | none |
+| 4 | i4-l20-u1 | The Naughty Ghost | Bix | Bix | none |
+| 4 | i4-l20-u2 | A Picture of the Palace | Bix | Bix | none |
+| 4 | i4-l20-u3 | Breakfast Time | Bix | Bix | none |
+| 4 | i4-l20-u4 | Play in the Field | Bix | Bix | none |
+| 4 | i4-l20-u5 | Time to Celebrate | Bix | Bix | none |
+| 4 | i4-l20-u6 | Back to the Tower | Bix | Bix | none |
+| 5 | i5-l21-u1 | Things I Like | Bix | Bix | none |
+| 5 | i5-l21-u2 | I Have a Gold Medal | Bix | Bix | none |
+| 5 | i5-l21-u3 | This Is My Village | Bix | Bix | none |
+| 5 | i5-l21-u4 | It Is OK, Mamma! | Bix | Bix | none |
+| 5 | i5-l21-u5 | I Can Go Anywhere | Bix | Bix | none |
+| 5 | i5-l21-u6 | I Have Energy! | Bix | Bix | none |
+| 5 | i5-l22-u1 | Can You Do It? | Bix | Bix | none |
+| 5 | i5-l22-u2 | I Want a Chameleon | Jot | Jot | none |
+| 5 | i5-l22-u3 | There Is a Rainbow | Bix | Bix | none |
+| 5 | i5-l22-u4 | Where Is My Cookie? | Bix | Bix | none |
+| 5 | i5-l22-u5 | What Is This Object? | Bix | Bix | none |
+| 5 | i5-l22-u6 | Can I Add It? | Bix | Bix | none |
+| 5 | i5-l23-u1 | How Many for Granny? | Bix | Bix | none |
+| 5 | i5-l23-u2 | I Am Happy Again | Bix | Bix | none |
+| 5 | i5-l23-u3 | Do You Like This Quiz? | Bix | Bix | none |
+| 5 | i5-l23-u4 | We Can Act! | Bix | Bix | none |
+| 5 | i5-l23-u5 | Beep, Beep Again! | Bix | Bix | none |
+| 5 | i5-l23-u6 | A Gift for Granny | Bix | Bix | none |
+| 5 | i5-l24-u1 | What Day Is It in the Garden? | Bix | Bix | none |
+| 5 | i5-l24-u2 | How Is the Weather in Our Town? | Bix | Bix | none |
+| 5 | i5-l24-u3 | A Juicy Mix | Bix | Bix | none |
+| 5 | i5-l24-u4 | An Entire Day at the Beach | Bix | Bix | none |
+| 5 | i5-l24-u5 | What Do You Do? | Bix | Bix | none |
+| 5 | i5-l24-u6 | My Little Plant | Bix | Bix | none |
+| 5 | i5-l25-u1 | She Is My Aunt | Bix | Bix | none |
+| 5 | i5-l25-u2 | My Empty Basket | Bix | Bix | none |
+| 5 | i5-l25-u3 | Knock, Knock, Get Up! | Bix | Bix | none |
+| 5 | i5-l25-u4 | Don't Stop Now | Bix | the girl | none |
+| 5 | i5-l25-u5 | I Will Have a Party | Bix | Bix | none |
+| 5 | i5-l25-u6 | A Day at the Farm | Bix | Bix | none |
+| 6 | i6-l26-u1 | Who Is in My Story? | Ren | the girl (in the narrator's story) | none |
+| 6 | i6-l26-u2 | Where Is the Chest? | Ren | Ren | none |
+| 6 | i6-l26-u3 | First the Beach | Ren | Ren | none |
+| 6 | i6-l26-u4 | Our Captain Was Not a Fan | Ren | Ren | none |
+| 6 | i6-l26-u5 | Tell It Again | Ren | Ren | none |
+| 6 | i6-l26-u6 | My Story Map | Ren | Ren | none |
+| 6 | i6-l27-u1 | The Boy and the Fog | Ren | the boy | none |
+| 6 | i6-l27-u2 | A Card Without Glue | Ren | Ren | none |
+| 6 | i6-l27-u3 | Rain at the Window | Ren | Ren | none |
+| 6 | i6-l27-u4 | Is It Smooth? | Ren | Ren | none |
+| 6 | i6-l27-u5 | My Diary Day | Ren | Ren | none |
+| 6 | i6-l27-u6 | Why Am I Glad? | Ren | Ren | none |
+| 6 | i6-l28-u1 | Who Can Balance? | Ren | Ren | none |
+| 6 | i6-l28-u2 | What Can the Wind Lift? | Ren | Ren | none |
+| 6 | i6-l28-u3 | The Switch Is Too High | Ren | Ren | none |
+| 6 | i6-l28-u4 | How I Make a Toy Train | Ren | narrator and little brother | none |
+| 6 | i6-l28-u5 | Come to My Disc Party! | Ren | Ren | none |
+| 6 | i6-l28-u6 | How Things Help Us | Ren | Ren | none |
+| 6 | i6-l29-u1 | A Letter for Dad | Ren | Ren | none |
+| 6 | i6-l29-u2 | Hop, Frog, Hop! | Ren | Ren | none |
+| 6 | i6-l29-u3 | The King Wants a Laboratory | Ren | the king, scientist and twin princes | none |
+| 6 | i6-l29-u4 | What I See, What I Think | Ren | Ren | none |
+| 6 | i6-l29-u5 | A New End for the Cat | Ren | the cat and the mouse | none |
+| 6 | i6-l29-u6 | A Day in the Laboratory | Ren | Ren | none |
+| 6 | i6-l30-u1 | Who Can Do This Job? | Ren | Ren | none |
+| 6 | i6-l30-u2 | Come and See Our Town | Ren | Ren | none |
+| 6 | i6-l30-u3 | Away We Go! | Ren | Ren | none |
+| 6 | i6-l30-u4 | Where Does Rain Go? | Ren | Ren | none |
+| 6 | i6-l30-u5 | This Is Me | Ren | Ren | none |
+| 6 | i6-l30-u6 | My Diary Day | Ren | Ren | none |
+
+book_id 는 JSON 의 `stories[].book_id` 에 있다.
+
+## 판정 (Claude 한 번 · 2026-12-29)
+
+- 범위: 겨루기 · 대회 · 도감 · 잡기 판 · 열매가 없다. 학습 층은 바꾸지 않는다(이야기 책 글을 바꾸는 곳은 둘). 통과.
+- 대사: 112줄 모두 그 자리까지 배운 낱말 안이다(검사기). 섬 1~2 는 몸짓만이다. 통과.
+- 끝: 섬 6 의 다시 말하기 · 다시 쓰기가 Hum 의 이름을 되찾게 하고 바다를 깨운다. 아이가 쓴 글이 없으면 아이의 기록으로 다섯 줄을 만든다. 통과.
+- 고친 것: 섬 6 등대지기 Dov 가 섬 1 친구 Dov 와 겹쳐 Pem 으로 바꿨다(Nim 은 Nim's Island 와 겹쳐 뺐다).
+- 남은 것:
+  - 이름이 비슷한 짝(Tam · Tav · Tug, Lok · Rok · Lod)은 화면에서 함께 나올 때 헷갈릴 수 있다. 그림으로 먼저 가르면 된다.
+  - 마침 장면 60초(섬 6)는 길이 약속(45초)을 넘는다. 아이 글이 가운데 20초라서 둔다.
+  - 「등불」은 잡기 판이 들어오면 잠자리채 테가 된다는 안이다. 사용자가 정한다.
+  - Zig · Lum 이름은 알려진 작품과 겹친다(ROSTER name_check). 사용자가 정한다.
