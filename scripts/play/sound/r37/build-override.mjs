@@ -4,10 +4,13 @@
 // - swap: 앱 경로 → 클립 id(주소 = base + id + .wav) · 코스(c3~c6)와 낭독(n4~n6) 모두.
 // - narr: 책 → 문장 id → [클립, 초, file_sha256, 글] — 쪽 소리는 이 문장 클립을 차례로 잇는다(새 파일 없음).
 // - silent: missing_list 의 앱 경로 — 조용한 자리(Gemini 로 돌아가지 않는다).
+// - role(배역 · 59차): 지도 줄의 role 칸(teacher · tier1~3 · open-sea-N)을 받는다. castProblems 로 「책 한 권 = 낭독자 하나」를 검사하고
+//   어긋나면 멈춘다. role 이 있는 책만 narr_role 에 싣는다 — role 없는 지금 지도는 색인이 그대로다(앱 동작 변화 없음).
 // 재실행 안전: 같은 표면 같은 결과. 실행: node scripts/play/sound/r37/build-override.mjs [--ref feat/play-method-admin]
 import { execFileSync } from 'node:child_process'
 import { writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { bookRoles, castProblems } from '../../../../apps/web/src/lib/play-content/voice-cast.mjs'
 
 const ref = process.argv.includes('--ref') ? process.argv[process.argv.indexOf('--ref') + 1] : 'feat/play-method-admin'
 const GROUPS = ['c3', 'c4', 'c5', 'c6', 'n4', 'n5', 'n6']
@@ -25,10 +28,13 @@ export function missingPaths(key) {
   throw new Error(`앱 경로를 모르는 빠짐 키: ${key}`)
 }
 
-const swap = {}, seconds = {}, narr = {}, silent = new Set(), counts = {}
+const swap = {}, seconds = {}, narr = {}, silent = new Set(), counts = {}, narrRole = {}
 let model = null, voice = null
 for (const g of GROUPS) {
   const map = read(g)
+  const cast = castProblems(map.entries)
+  if (cast.length) throw new Error(`${g} 배역 검사: ${cast.slice(0, 5).join(' · ')}${cast.length > 5 ? ` 외 ${cast.length - 5}` : ''}`)
+  Object.assign(narrRole, bookRoles(map.entries))
   let paths = 0
   for (const e of map.entries) {
     if (!e.url || !e.url.startsWith(BASE) || e.url !== `${BASE}${e.clip}.wav`) throw new Error(`${g} ${e.key}: 주소가 cedar 경로가 아니다`)
@@ -54,6 +60,7 @@ for (const p of silent) if (swap[p]) silent.delete(p)
 const out = {
   revision: 'r37', audio_source: 'openai_tts', provider: 'openai', model, voice, from: `${ref} scripts/play/sound/r37/map`,
   base: BASE, counts, swap, seconds, narr, silent: [...silent].sort(),
+  ...(Object.keys(narrRole).length ? { narr_role: narrRole } : {}),
 }
 const file = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-r37.json')
 writeFileSync(file, JSON.stringify(out) + '\n')
@@ -64,6 +71,8 @@ console.log(JSON.stringify({ file, counts, swap: Object.keys(swap).length, books
 // missing_list(받아 적기 못 넘은 줄)는 색인에 넣지 않는다 — 개발에서도 옛 소리를 그대로 튼다(섬 3~6 의 조용한 자리와 다르다).
 {
   const map = read('g12')
+  const cast = castProblems(map.entries)
+  if (cast.length) throw new Error(`g12 배역 검사: ${cast.slice(0, 5).join(' · ')}`)
   const dev = {}, devSeconds = {}, prefixes = {}
   for (const e of map.entries) {
     if (!e.url || e.url !== `${BASE}${e.clip}.wav`) throw new Error(`g12 ${e.key}: 주소가 cedar 경로가 아니다`)
