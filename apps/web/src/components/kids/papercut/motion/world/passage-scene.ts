@@ -18,6 +18,7 @@ import { castSheet } from '../grow/cast'
 import { groupAt, growthNow, KEEPSAKES, leadOf, wornKeepsakes, type Keepsake } from '../grow/growth'
 import { seatOf } from '../grow/stages'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
+import { moveArm, moveReach } from '../grow/stances'
 import { PIP_AT, pipRig } from '../rig/pip-rig'
 import { airNow, fallOf, gradeOf, isDark, ISLE6_LIGHTS, orbOf, soften, worldTier } from './air'
 import { CLOUDS } from './island-scene'
@@ -153,13 +154,17 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
     for (const [i, g] of ['1', '2', '3'].entries()) { J(`gill-l${g}`).rotation = 0.05 * Math.sin(clock * 2.6 + i) * calm - lean.value * 0.5; J(`gill-r${g}`).rotation = -0.05 * Math.sin(clock * 2.6 + i) * calm - lean.value * 0.5 }
     if (waving > 0) { pip.front('arm-upper-l', true); J('arm-upper-l').rotation = 1.12 * waving + 0.08 * waving * Math.sin(clock * 8.4 - 0.7) * (reduced ? 0 : 1); J('arm-lower-l').rotation = waving * (0.55 + 0.46 * Math.sin(clock * 8.4) * (reduced ? 0 : 1)); J('head').rotation -= 0.1 * waving; pip.eyes(true, -9 * waving, -3 * waving); if (waving > 0.4) pip.mouth('mouthOpen') }
     if (pointing > 0) { pip.front('arm-upper-r', true); J('arm-upper-r').rotation = -1.42 * pointing; pip.openHand('r', false); J('arm-lower-r').rotation = -0.12 * pointing + 0.05 * breath; J('head').rotation += 0.09 * pointing; pip.eyes(true, 10 * pointing, -5 * pointing, 1 + 0.1 * pointing) }
-    if (joy > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, s === 'r' && joy > 0.5); J(`arm-upper-${s}`).rotation = d * 1.3 * joy; J(`arm-lower-${s}`).rotation = d * joy * (0.42 + 0.3 * flap) } if (joy > 0.4) pip.mouth('mouthOpen') }
+    if (joy > 0 && pip.stage() > 1) { // 깃발은 왼손에. 둘째는 앞을 가리키며 알려 주고, 셋째는 가슴에 손을 얹고 떠나온 이야기를 기억한다
+      const three = pip.stage() === 3; for (const s of ['l', 'r'] as const) pip.front(`arm-upper-${s}`, true)
+      moveArm(pip, 'l', three ? 1.5 : 1.35, 0.4 + (three ? 0.12 : 0.26) * flap, joy)
+      if (three) { moveReach(pip, 'r', 1010, 1176, joy, -1); pip.hand('r', joy > 0.5 ? 'soft' : null); J('head').rotation += 0.05 * joy; if (joy > 0.4) pip.face('proud') } else { moveArm(pip, 'r', -1.36, -0.1, joy); pip.hand('r', joy > 0.5 ? 'point' : null); if (joy > 0.4) pip.face('happy') }
+    } else if (joy > 0) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, s === 'r' && joy > 0.5); J(`arm-upper-${s}`).rotation = d * 1.3 * joy; J(`arm-lower-${s}`).rotation = d * joy * (0.42 + 0.3 * flap) } if (joy > 0.4) pip.mouth('mouthOpen') }
     const held = Math.max(waving, joy); flag.visible = held > 0.05
     if (flag.visible) { const h = pip.at(tilt, 'arm-lower-l', PIP_AT.hand.l[0], PIP_AT.hand.l[1]), drag = waving > joy ? Math.sin(clock * 8.4 - 0.9) : Math.sin(clock * 9.5 - 0.9); flag.position.set(h.x, h.y); flag.scale.set(EASE.back(clamp(held * 1.1))); flag.rotation = -0.34 + (reduced ? 0 : 0.34 * drag * held); cloth.skew.y = reduced ? 0 : 0.16 * Math.sin(clock * 11 - 1.6) }
     // 날아오는 것을 눈으로 좇고 두 팔을 벌려 받는다
     const reach = toss >= 0 && toss < 1 ? EASE.inOut(clamp(toss * 2.2)) : on && squashPip > 0 ? squashPip : 0
     if (reach > 0 && !reduced) { for (const [s, d] of [['l', 1], ['r', -1]] as const) { pip.front(`arm-upper-${s}`, true); pip.openHand(s, true); J(`arm-upper-${s}`).rotation = d * 1.05 * reach; J(`arm-lower-${s}`).rotation = d * 0.7 * reach } const u = clamp(toss); pip.eyes(true, -12 * (1 - u) * reach, (-14 * hump(u) - 4) * reach, 1.08); J('head').rotation -= 0.12 * (1 - u) * reach; pip.mouth('mouthOpen') }
-    pip.view.position.set(seat.x, seat.y + sink() - leapBy * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)))
+    pip.view.position.set(seat.x, seat.y + sink() - leapBy * [1, 0.7, 0.36][pip.stage() - 1] * hump(jump)); pip.view.scale.set((236 / BODY_RIG.height) * (1 - 0.05 * hump(jump * 2)), (236 / BODY_RIG.height) * (1 + 0.07 * hump(jump)) * (1 - 0.09 * hump(squashPip)))
   }
 
   // ── 카메라 ──

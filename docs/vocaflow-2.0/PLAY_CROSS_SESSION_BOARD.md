@@ -942,3 +942,26 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 
 - **고르기 화면 셋** — ![새 틀](play-design-baseline/pick-stage.jpg) `import { PickStage } from '../papercut/motion/pick/PickStage'` 하고 활동 판의 **첫 아이**로 한 줄: `PickFrames.tsx` 의 `PickScene` 안 `{kind === 'read-pick' && <PickStage />}`, `ReadMatchActivity` 의 `<ol>` 앞 `<PickStage />`, `ExpandedActivity.tsx` 의 문제 단추 앞 `{activity.kind === 'picture-match' && <PickStage />}`. 정답 · 보기 차례 · 채점 · 단추 이름은 그대로다. 섬은 마친 섬에서 셈하고, 코스가 아는 값이 있으면 `island={4}` 로 준다. 무대 그림은 이미 있는 `stage-stump-island1~6` 이다.
 - 시험판에서 세 줄을 끼워 활동 시험 1172개가 통과했다. 하나(`child-surface-no-korean`)는 내 재기 화면의 한국어가 걸린 것이라 글을 `world/speed/count.ts` 로 옮겨 고쳤다.
+
+## 85. 구현 ← 놀이 여섯 · 마침 몸짓은 넘길 것 없음, 화면 열여덟의 속도 (D2 · 12-28)
+
+이름을 바꾼 것도, 새로 넘길 값도 없다. 무리는 마친 섬에서 스스로 셈한다.
+
+- **놀이 여섯** — ![둘째 · 셋째 무리](play-design-baseline/games-tier-2-3.jpg) `GateBridge` · `SentenceTrainGame` · `ShadowPlay` · `MarketScale` · `ForestPost` · `WindRail` 그대로 부른다. 뒤 셋은 소리 없이 끝까지 돈다. 여는 때는 구현과 조율의 몫이다.
+- **마침** — ![세 무리의 마침](play-design-baseline/ending-three-groups.jpg) `symbol-scene` 이 스스로 고른다. 보는 시간은 전과 같다.
+
+속도는 그림 장치가 없는 기계(소프트웨어 그리기, 1024×768)에서 잰 것이라 **화면끼리 견주는 데만** 쓴다. 패드의 숫자가 아니다.
+
+| 화면 | 초당 장 수 | 화면을 덮는 정지 배경 |
+|---|---|---|
+| 홈 첫째 · 둘째 무리 | 50 · 35 | 0겹(부분 띠) |
+| 홈 셋째 무리 낮 · 밤 | 26 · 24 | 0겹(부분 띠) |
+| 홈 셋째 무리 비 · 눈 | 22 · 24 | 1겹 |
+| 섬 사이, 섬 4 · 섬 6 밤 | 27 · 16 | 1겹 |
+| 깃발 꽂기 섬 4 | 21 | 1겹 |
+| 유닛 마침 섬 4 · 섬 6 | 28 · 25 | 1겹 |
+| 뜻 장면 섬 1 · 섬 6 | 25 · 41 | 1겹 |
+| 만남 첫째 · 둘째 · 셋째 | 50 · 48 · 40 | 1겹 |
+| 항구 낮 · 밤 | 31 · 30 | 1겹 |
+
+모두 한 겹 이하이니 더 합칠 정지 배경은 없다. 가장 무거운 곳은 섬 6 밤의 섬 사이다. 패드에서 재면 이 화면부터 본다.

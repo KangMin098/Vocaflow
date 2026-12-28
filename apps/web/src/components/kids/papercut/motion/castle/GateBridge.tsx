@@ -8,6 +8,7 @@ import { playLength } from '../crane/recordings'
 import { PixiStage } from '../PixiStage'
 import { GateRound, SPEECH_END_MS, type Answer, type AskKind, type AskView, type Say, type Slot } from './gate-logic'
 import { buildGateScene, STAGE, type Fit, type GateAssets, type GateSceneHandle, type HitBox } from './gate-scene'
+import { PlayTier } from '../play/PlayTier'
 import './gate-bridge.css'
 
 export type GateBridgeProps = {
@@ -156,6 +157,7 @@ export function GateBridge({ assets, loadClip, seed, firstKind, reduced = false,
   return (
     <div className="gb-root" data-phase={phase}>
       <PixiStage name="gate-bridge" build={build} reduced={reduced} onReady={() => setStageReady(true)} onFallback={() => setPhase('error')} />
+      <PlayTier place="castle" />
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
         {hits.map((h, i) => view.current?.only !== undefined && view.current.only !== i ? null : (
           <button key={i} type="button" className="gb-hit" data-slot={i} aria-label={`Choice ${i + 1}`} disabled={phase !== 'choose'} style={{ left: h.x, top: h.y, width: h.w, height: h.h }} onClick={() => void pick(i as Slot)} />

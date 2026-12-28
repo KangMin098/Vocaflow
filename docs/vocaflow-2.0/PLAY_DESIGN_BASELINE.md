@@ -130,6 +130,11 @@
 - 홈 · 활동 · 책 · 마침에 멈춰 서는 핍은 지금의 「나」다(`cast/hero-pose.ts`). 새 자세를 만들면 열둘 모두 만든다(`grow/make_poses.py`).
 - 셋째 무리는 기뻐도 두 팔을 옆으로 뻗지 않는다(`stances.ts` 의 `glad`).
 
+### 놀이와 마침도 무리를 따라 자란다 (12-28) — ![놀이](play-design-baseline/games-tier-2-3.jpg) ![마침](play-design-baseline/ending-three-groups.jpg)
+- 놀이 무대: 첫 무리 낮 · 둘째 늦은 오후 · 셋째 해 질 녘(`play/PlayTier.tsx`). 글판과 단추의 밝기는 바뀌지 않는다.
+- 마침 몸짓: 첫 무리 폴짝 · 둘째 발견 · 셋째 이야기 한 줄(`grow/finale.ts`). 무리가 올라도 보는 시간은 같다.
+- 셋째 무리의 나이는 얼굴로 내린다: 눈은 크고 낮게, 볼은 크게, 눈썹은 짧고 높게, 속눈썹 꼬리 없음. 몸 비례는 그대로다.
+
 ### 움직이는 견본 (소리 없음, 12-28)
 만나는 장면 [둘째 무리](play-design-baseline/meet-group-2.mp4) · [셋째 무리](play-design-baseline/meet-group-3.mp4) / 말로 빚기 [첫](play-design-baseline/maker-group-1.mp4) · [둘째](play-design-baseline/maker-group-2.mp4) · [셋째](play-design-baseline/maker-group-3.mp4) / 같은 낱말 jump 를 [세 무리로 나란히](play-design-baseline/word-jump-three-groups.mp4)
 

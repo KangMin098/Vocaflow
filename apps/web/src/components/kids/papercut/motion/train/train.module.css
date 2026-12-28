@@ -5,6 +5,7 @@
 .stage button:focus-visible { outline: 4px solid #102c4a; outline-offset: 4px; }
 .train { position: absolute; left: 75.2%; top: 38.4%; width: 23.4%; aspect-ratio: 1; }
 .engine { position: absolute; inset: 0; background: url('/kids/papercut/rail/engine.webp') 0 0 / 300% 200%; }
+.driver { position: absolute; left: 15.6%; top: 47%; width: 20.6%; height: 21.5%; border-radius: 14% 14% 10% 10%; background: #cfeaf2; box-shadow: inset 0 0 .5cqw #0b2f3a99; }
 .steam { position: absolute; left: 82%; top: 8%; }
 .steam i { position: absolute; width: 4cqw; aspect-ratio: 1.4; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #e3eef2); opacity: 0; }
 .train[data-go], .car[data-go] { animation: leave 2.4s cubic-bezier(.6, 0, .9, .6) .35s forwards; }
