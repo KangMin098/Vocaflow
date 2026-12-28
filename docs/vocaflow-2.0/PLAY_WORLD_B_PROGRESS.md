@@ -282,3 +282,10 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 - 섬 3 레벨 14~15 이야기 쪽 그림(`art-src/game/story-isl3b`) 10편 75쪽(2쪽~끝쪽, 1쪽은 D1 기준) · 자동 75/75 · 다른 모델 판정 통과 70쪽 안팎 · 두 번 탈락 5쪽(l15-u1 4·5, l15-u4 4·7·8)은 PLAY_LATER.
 - 섬 1 옛 쪽 그림 다시(`story-isl1b`) 31편 208쪽 · 지금의 핍 · 자동 208/208 · 한 번 판정 147/208 → 두 번 겹친 24쪽 고침 19쪽 통과 · 두 번 탈락 5쪽 PLAY_LATER. webp+sha 커밋, 앱 연결·옛 파일 교체 안 함.
 - 4번(둘째 무리 조각 그림)은 D2 기준 시트 게시 전이라 시작하지 않았다.
+
+## D3 섬 6 쪽 그림 + 섬 1 2차 고침 — 2026-12-28 (06:15 조율)
+- 섬 6 이야기 쪽 그림 30편 269쪽(주인공 Ren) 완료 — `art-src/game/story-isl6/unit-fit6-<id>/p<n>.webp`(1536×1024) · manifest.json(png/webp sha256) · 커밋 3(열 편씩).
+- 방식: 모든 편의 1쪽에 같은 Ren 참조 다섯 장(cast·turn·poses·faces·parts) · 2쪽부터 1쪽+앞 쪽(+Ren 쪽은 참조 셋) · 단계 3 질감(천 무늬·옷 겹·빛 두 겹) · 사람 낱말은 얼굴 없는 펠트 인형 뒷모습.
+- 검사: 자동 269/269 통과 · 다른 모델 판정 첫 번 211/269 → 한 번 고친 뒤 탈락 19쪽(PLAY_LATER 기재) · 자동 색 차이 표시 8쪽은 판정 통과.
+- 섬 1 쪽 그림 208쪽: 교체 준비됨 — `art-src/game/story-isl1b/<story>/p<n>.webp` + manifest.json. 첫 판정 탈락 37쪽 한 번 더 고침(30쪽 통과·7쪽 PLAY_LATER). 앱 연결·게시판 한 줄은 구현 몫(게시판 파일은 다른 가지라 쓰지 않음).
+- 앱 연결 없음 · 발행 코스 활동·정답·순서 변경 없음.
