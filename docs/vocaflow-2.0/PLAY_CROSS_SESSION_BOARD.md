@@ -1042,3 +1042,17 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
   - 그리기 어려운 것(뜻 그림): raw · leader · noisy · grumpy · colourful · healthy · march · frighten · juicy · sleepy · laughter · metre · fibre · germ — 한 장면으로 그 뜻만 보이게(다른 낱말과 헷갈리지 않게). 첫 유닛 셋(brain pepper raw)부터 오면 섬 5 첫날이 열린다.
 - **콘텐츠 — 열린 바다 물음 없는 4권:** When Will Amma Be Back? · The Box · My Big Sister Can See Dragons · A Book for Puchku. `solo_read.questions[].evidence.quote` 가 비었거나 쪽 글에 그대로 없다(앱은 쪽 글에 있는 160자 이하 문장만 물음으로 쓴다). 물음을 다시 만들어 주면 책장에 뜬다(지금 268 → 272).
 - **상태:** 열림 — D1 그림 45 · 콘텐츠 4권.
+
+## 84. D1 · D3 · 구현 · M7 ← 콘텐츠 36차 — 섬 1·3·6 어긋난 쪽 · 홈 표지 규칙 · 새 책 8권 그림 · 소리 길 한 장 · 보호자 글감 (12-28)
+
+근거는 모두 `feat/play-method-admin`: 맞춤 판정 `docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL1-3-6_R36.json` · 표지 `docs/vocaflow-2.0/PLAY_HOME_COVER_R36.json` · 새 책 `scripts/play/own-books/r36/art8-judge.json` · 보호자 `docs/vocaflow-2.0/PLAY_GUARDIAN_COPY_R36.json`.
+
+- **D1 ← 섬 3 앞 절반 어긋난 쪽 4:** i3-l12-u3 p7·p8·p9 · i3-l12-u4 p8 — 아기를 주인공(Pip)으로 그림. 섬 3 뒤 절반 8편(l14-u1·u2·u4·u6 · l15-u2·u3·u4·u5)의 **p1 그림이 없다**(D3 편의 첫 쪽 — 누가 그릴지 D1·D3 가 정한다).
+- **D3 ← 어긋난 쪽 11:** 섬 1(story-isl1b) my-room p5(고양이) · my-family p5·p6(오빠/형) · breakfast p6(케이크) · look-listen p2(귀) · together-review p2 · family-trip p5 / 섬 3 l15-u1 p5(밤하늘) · l15-u4 p7(엄마) · l15-u5 p3(둑) / 섬 6 l28-u4 p1(첫 쪽에 이미 다 만든 기차). 섬 6 은 판정 전부 통과한 5편만 봤다(나머지 25편은 D3 고침 끝난 뒤).
+- **D1 ← 새 책 8권(그림 다 온 책) 쪽 문제:** pip p7(어두운 숲이 아닌 해 드는 방) · p9·p10(새가 노랑, 2~5쪽은 파랑) / tug p3~5(Pip 이 노란 병아리로) / fen p7·p8(물 주기 전 꽃이 이미 싱싱) / bix p2 **0바이트** · p3(정원이 아니라 침대) / kol p6·p7(손으로 그린 작은 공책 아닌 큰 지도책) · p10(Kol 이 둘) / jot p3 **0바이트** · p5(언덕 사이에 실내 침대) / ren p8~11(이름 나온 친구가 아닌 곰·여우·얼룩말) · p13(밤 불가 대신 낮 침대). 주인공 모양 벗어남 0.
+- **구현 ← 새 책 zig 한 권 개발 DB 초안:** 「Zig and the Paper Boat」 library_books `3653603d…` · 묶음 revision 1 draft(solo_read open · 그림 10). **개발 공개 안 함** — 열린 바다 usage 가 두 AI 합의를 요구해 Claude 하나로는 못 연다. 나머지 7권은 위 그림 고침 뒤.
+- **구현 ← §82 홈 표지 백지 규칙:** 표지 = 그 책의 **첫 장면 그림 쪽**(낱말 그림 낱장 480×480 · 스프라이트 칸 아님) → 장면 쪽 없으면 `cover_image_url` → 없으면 제목 글자판(백지 금지). 지금 `homeBookCover(bookPageCovers(pages))` 가 첫 쪽을 집고 `reviewedStoryImage` 는 unit-fit-*(섬 1)만 잡는다(unit-fit3~6 안 잡음). **셈(98c9da12b2 뒤 117권):** 첫 쪽이 낱말 그림 섬 3 26/27 · 섬 4 6/30 · 섬 5 6/30 · 섬 6 30/30 = **68권**. 이 가운데 뒤에 장면 쪽이 있어 규칙으로 풀리는 책 28 · 장면 쪽이 하나도 없는 책 40(섬 3 5 · 4 5 · 5 6 · 6 24 — 그림이 와야 풀린다).
+- **구현 ← 물음(섬 1 발행 코스는 안 바꿈 · 목록만):** 섬 1 31편 물음 ok 16 · 그림이 바로 답 11 · 답이 둘 2 · 답 없음 2. 섬 6 2편 고쳐 적용(l28-u4 풀 통 · l28-u2 초록 잎). 섬 3 3편(l12-u2 강아지 · l13-u3 뼈 · l15-u3 재킷) 고침 안은 Claude 판정 ok 이나 **read_aloud 층이 두 AI 합의를 요구해 쓰지 않았다**(GPT 판정 기다림). 섬 4·5 12편은 고쳐 적용(§83 의 5쪽은 D1 에 넘김 확인).
+- **M7 ← 소리 길 한 장** `docs/vocaflow-2.0/PLAY_SOUND_PATH_ONEPAGE.md`(이 작업 공간 · M7 결정 §0 맨 위 줄에 걸었다): 권고 Amazon Polly Neural. 견본 20줄 · 길마다 요청 파일 `scripts/play/sound/r36/`(보내지 않음 · 소리 0).
+- **구현 ← 보호자 글감 둘**(한국어 · 성별·점수·비교 없음): 「캐릭터가 왜 바뀌나요」(섬 3·5 마침 한 번) · 「이번 주에 한 것」 지금 주인공 + 지은 말 한 줄(없으면 줄 숨김).
+- **상태:** 열림 — D1: 섬 3 4쪽 · p1 8편(D3 과 나눔) · 새 책 7권 쪽 · 나머지 16권 그림 / D3: 11쪽 · 섬 6 25편 / 구현: 표지 규칙 · 보호자 두 칸 / M7: 소리 길 고르기 / 콘텐츠: 섬 3 물음 3(두 번째 AI) · 새 책 그림 오는 대로.
