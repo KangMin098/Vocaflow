@@ -4,21 +4,25 @@
 import json,os,subprocess,sys,shutil,glob,re,time
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); from stories import load
 cx=os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex')
-S=load(); fixes=json.load(open(f'{HERE}/fixes.json',encoding='utf8')) if os.path.exists(f'{HERE}/fixes.json') else {}
+FX=os.environ.get('FIXES','fixes.json'); SUF=os.environ.get('SUF','r1'); P1=os.environ.get('P1')=='1'  # P1=1: 1쪽을 그린다(D1 기준 그림 + 내 2쪽 참조)
+S=load(); fixes=json.load(open(f'{HERE}/{FX}',encoding='utf8')) if os.path.exists(f'{HERE}/{FX}') else {}
 pip=f'{HERE}/ref/ref-pip.png'
 for short in sys.argv[1].split(','):
     sid='unit-fit3-i3-'+short; st=S[sid]; out=f'{HERE}/{sid}'; os.makedirs(out,exist_ok=True)
     p1=f'{HERE}/ref/{short}.p1.png'
     for p in st['pages']:
         n=p['n']
-        if n<2: continue
+        if n<2 and not P1: continue
+        if n>1 and P1: continue
         dst=f'{out}/p{n}.png'; fx=fixes.get(sid,{}).get(str(n),'')
         if os.path.exists(dst):
-            if fx and not os.path.exists(f'{out}/p{n}.r1.png'): os.replace(dst,f'{out}/p{n}.r1.png')
+            if fx and not os.path.exists(f'{out}/p{n}.{SUF}.png'): os.replace(dst,f'{out}/p{n}.{SUF}.png')
             else: continue
         note=(p.get('picture') or {}).get('focus','')
         refs=[p1]+([f'{out}/p{n-1}.png'] if n>2 and os.path.exists(f'{out}/p{n-1}.png') else [])+[pip]
-        names='image 1 = page 1 of this same book; '+('image 2 = the previous page of this book; image 3' if len(refs)==3 else 'image 2')+' = PIP, the pink axolotl character reference (use Pip only if this page shows a character)'
+        if n==1:
+            refs=[p1]+([f'{out}/p2.png'] if os.path.exists(f'{out}/p2.png') else [])+[pip]
+        names=('image 1 = a rough stage reference picture for this book (keep its backdrop, colours, light and materials; add what the sentence says); '+('image 2 = page 2 of this same book (keep the character and style); image 3' if len(refs)==3 else 'image 2')+' = PIP, the pink axolotl character reference') if n==1 else 'image 1 = page 1 of this same book; '+('image 2 = the previous page of this book; image 3' if len(refs)==3 else 'image 2')+' = PIP, the pink axolotl character reference (use Pip only if this page shows a character)'
         prompt=(f'You MUST call the image_generation tool (do not just answer) exactly ONCE to paint page {n} of a children\'s picture book. Do not write code, do not run shell commands, do not create or edit files. After the image is generated reply with the single word DONE.\n\n'
         f'The attached references, in order: {names}.\n'
         f'PAGE SENTENCE: "{p["text"]}"\n'+(f'Intent note (Korean): {note}\n' if note else '')+
