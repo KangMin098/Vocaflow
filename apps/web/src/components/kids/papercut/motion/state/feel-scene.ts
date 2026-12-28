@@ -4,6 +4,7 @@ import type { Graphics, Texture } from 'pixi.js'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
+import { paced } from '../voice-window'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
@@ -76,7 +77,7 @@ export async function buildFeelScene(ctx: SceneContext, io: ShellIO, input: { as
       clock += dt; tw.advance(dt); player?.advance(dt); draw()
       for (let i = bits.length - 1; i >= 0; i--) { const p = bits[i]; p.life += dt; if (p.life > 0.9) { p.s.destroy(); bits.splice(i, 1); continue } p.vy += 620 * dt; p.s.x += p.vx * dt; p.s.y += p.vy * dt; p.s.alpha = 1 - (p.life / 0.9) ** 3 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = STATE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = STATE_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(paced(q, io.voice?.()), (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

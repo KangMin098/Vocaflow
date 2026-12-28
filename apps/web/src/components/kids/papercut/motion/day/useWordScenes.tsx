@@ -16,6 +16,7 @@ import type { SlotScene } from '../thing/ThingMoment'
 import type { BeastSpec, PuppetSpec, RideSpec, WearSpec } from '../thing/parts'
 import { useArrival } from './passage'
 import { benchUrl, groundUrl } from '../world/ground'
+import { measureVoice, voiceWindowNow } from '../voice-window'
 import { planScenes, type PlannedScene, type ScenePlan } from './word-scenes'
 
 const P = '/kids/papercut'
@@ -117,7 +118,7 @@ export const nextSceneAt = (plan: ScenePlan, from: number): number | null => { c
 /** 무슨 일이 있어도 이만큼이면 넘어간다 */
 export const SCENE_LIMIT_MS = 12_000
 const SAY_LIMIT_MS = 4000
-const REST_MS = 500
+const REST_MS = 500, VOICE_REST_MS = 120
 
 /** 데워진 뒤 이만큼 지나, 활동하는 동안 한가한 틈에 다음 장면을 세워 멈춰 둔다(앞 화면이 넘어가는 움직임과 겹치지 않게) */
 export const SCENE_BUILD_AFTER_MS = 900
@@ -152,6 +153,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     let live = true
     const { code, images } = sceneAssets(next, art)
     if (code === 'letters') { const desk = deskFor(course); if ('friend' in desk) images.push(desk.friend.atlas) }
+    void measureVoice(next.audio) // 말이 나는 때를 미리 잰다
     const heat = () => Promise.all([load[code](), import('pixi.js').then(PIXI => PIXI.Assets.load(images))]).then(() => { failed.current.delete(at); if (live) { warm.current = at; setHot(at) } }, () => { failed.current.add(at) })
     void heat()
     const again = setTimeout(() => void heat(), REWARM_MS)
@@ -205,7 +207,11 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     onReady: () => { built.current = now.index; if (!now.live) return; if (!shown.current) note(now.index, 'shown'); shown.current = true; setReady(true) },
     // 미리 세우다 못 그렸으면 조용히 걷는다. 차례가 오면 처음부터 다시 한다
     onEnd: () => { if (now.live) timers.current.push(setTimeout(settle, REST_MS)); else { built.current = -1; setNow(null) } },
-    line: { text: now.plan.word, play: () => new Promise<void>(r => { setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }) }) },
+    // 뒤에 붙은 빈 소리는 기다리지 않는다. 소리가 없는 낱말은 글자와 몸짓만으로 곧바로 간다
+    line: { text: now.plan.word, voice: () => voiceWindowNow(now.plan.audio), play: () => new Promise<void>(r => {
+      const v = voiceWindowNow(now.plan.audio); if (v?.missing) { r(); return }
+      setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }).then(() => { if (v) setTimeout(r, v.end * 1000 + VOICE_REST_MS) })
+    }) },
   } : null
   const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(art ?? {}) }), [art])
   const slot = useMemo(() => (s?.scene === 'slot' ? slotScene(s) : null), [s])

@@ -12,6 +12,9 @@ import { SymbolGrow } from '../../symbol/SymbolMoment'
 import { setAir, type Air } from '../air'
 import { HomeWorld } from '../HomeWorld'
 import { IslandPassage, UnitFlag } from '../IslandOpening'
+import { TurnTransition, type TurnRef } from '../../day/TurnTransition'
+import { ItemMachine } from '../../machine/MachineMoment'
+import { PlaceWalk, type PlaceWalkRef } from '../../place/PlaceWalk'
 import { cutsFor, tryCuts, type PadCuts } from '../../cuts'
 import { CUT_SAY, padCuts, readBack, SAY, summary, verdict, type Row } from './count'
 
@@ -25,6 +28,10 @@ const home = (done: number, time?: Air['time'], weather?: Air['weather']) => fun
 // 항구: 배 열 척이 다 떠 있게 주제마다 책 한 권씩. 표지는 앱에 있는 그림
 const DOCK = THEMES.map((t, i) => ({ id: t.id, label: t.label, picture: isl((i % 6) + 1), levels: [0, 1, 2, 3].map(l => [{ id: `${t.id}-${l}`, title: t.label, cover: isl(((i + l) % 6) + 1) }]) }))
 const meet = (group: 1 | 2 | 3, before: readonly ('pip' | 'bix')[]) => function MeetView(g: Go) { return <MeetMoment group={group} before={before} onPick={() => {}} {...g} /> }
+// 자리 찾기: 다리를 건너는 동안이 가장 많이 움직인다. 이음: 덮고 걷기를 이어서 되풀이한다
+function WalkView({ onReady }: Go) { const ref = useRef<PlaceWalkRef>(null); return <PlaceWalk ref={ref} start={1} onReady={() => { onReady(); void (async () => { for (let i = 0; i < 4; i++) await ref.current?.cross() })() }} /> }
+function TurnView({ onReady }: Go) { const ref = useRef<TurnRef>(null), on = useRef(true); useEffect(() => () => { on.current = false }, []); return <TurnTransition ref={ref} onReady={() => { onReady(); void (async () => { while (on.current && ref.current) { await ref.current.run(() => {}); await new Promise(r => setTimeout(r, 40)) } })() }} /> }
+const MACHINE = { atlas: `${P}/machine/machine-atlas.webp`, bg: `${P}/machine/machine-bg.webp`, pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp` }
 export const SCENES: readonly Scene[] = [
   { name: '홈 · 첫째 무리', done: 1, view: home(1) },
   { name: '홈 · 둘째 무리', done: 3, view: home(3) },
@@ -39,6 +46,10 @@ export const SCENES: readonly Scene[] = [
   { name: '유닛 마침 · 섬 6', done: 5, view: g => <SymbolGrow assets={sym(6)} island={6} n={18} {...g} /> },
   { name: '뜻 장면 · 섬 1', done: 0, view: g => <BodyWordScene word="foot" assets={{ atlas: SEA.pip, ...LAND, butterfly: `${P}/prop-butterfly.webp`, footprint: `${P}/prop-footprint.webp` }} {...g} /> },
   { name: '뜻 장면 · 섬 6', done: 5, view: g => <BodyWordScene word="foot" assets={{ atlas: SEA.pip, ...LAND, butterfly: `${P}/prop-butterfly.webp`, footprint: `${P}/prop-footprint.webp` }} {...g} /> },
+  { name: '뜻 장면 · 기계', done: 3, view: g => <ItemMachine assets={MACHINE} item={`${P}/prop-footprint.webp`} auto {...g} /> },
+  { name: '활동 사이 · 섬 1', done: 0, view: g => <TurnView {...g} /> },
+  { name: '활동 사이 · 섬 6', done: 5, view: g => <TurnView {...g} /> },
+  { name: '자리 찾기', done: 0, view: g => <WalkView {...g} /> },
   { name: '첫 만남', done: 0, view: meet(1, []) },
   { name: '둘째 무리 만나기', done: 3, view: meet(2, ['pip']) },
   { name: '셋째 무리 만나기', done: 5, view: meet(3, ['pip', 'bix']) },

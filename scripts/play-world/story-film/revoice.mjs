@@ -4,6 +4,7 @@
 //   토막은 앞뒤의 빈 소리를 다듬어 0.3초 사이로 잇고, 말하는 구간을 재어 입과 낱말 시각을 거기에 맞춘다.
 //   길이를 재서 편마다 가른다: 「소리만」 = 구운 화면에 그대로 얹는다 · 「다시 굽기」 = 말하는 때가 0.25초 넘게 어긋나거나 장면보다 길다.
 //   --map 콘텐츠의 연결 표(map-n4.json 처럼 entries 에 text · url · seconds · source.file_sha256)에서 글이 같은 토막을 받아 폴더에 놓는다. 표에 없는 글은 적고 그 편은 건너뛴다. 저장소에 쓰지 않는다.
+//   --lengths 를 --map 과 같이 주면 소리를 받지 않고 표의 seconds 만으로 새 길이를 어림해 적는다(앞뒤 빈 소리가 든 값이라 실제는 이보다 짧다).
 //   --bake 를 주면 그 자리에서 굽고 소리를 얹는다. 없으면 무엇을 해야 하는지와 걸리는 시간만 적는다.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -21,7 +22,7 @@ export const plainText = t => t.toLowerCase().replace(/[^a-z0-9 ]/g, '').replace
 export function fromMap(t, byText) { const p = pieces(t), out = []; for (let i = 0; i < p.length;) { let j = p.length; while (j > i && !byText.has(plainText(p.slice(i, j).join(' ')))) j--; if (j === i) return null; out.push(byText.get(plainText(p.slice(i, j).join(' ')))); i = j } return out }
 
 if (process.argv[1]?.endsWith('revoice.mjs')) {
-  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), args = process.argv.slice(2), take = k => { const at = args.indexOf(k); return at < 0 ? null : args.splice(at, 2)[1] }, cuts = take('--bake'), maps = take('--map'), [dir, planFile, voices, ...only] = args
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), args = process.argv.slice(2), take = k => { const at = args.indexOf(k); return at < 0 ? null : args.splice(at, 2)[1] }, cuts = take('--bake'), maps = take('--map'), ahead = args.includes('--lengths') && !!args.splice(args.indexOf('--lengths'), 1), [dir, planFile, voices, ...only] = args
   const plan = JSON.parse(fs.readFileSync(planFile, 'utf8')), listFile = path.join(dir, 'films.json'), films = JSON.parse(fs.readFileSync(listFile, 'utf8')), narr = path.join(dir, 'narr'), bake = [], names = [], tmp = fs.mkdtempSync(path.join(voices, '_join-')); let wait = 0
   const probe = x => +(+execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', x])).toFixed(3)
   const byText = new Map(); for (const m of maps?.split(',') ?? []) for (const e of JSON.parse(fs.readFileSync(m, 'utf8')).entries) if (!byText.has(plainText(e.text))) byText.set(plainText(e.text), e)
@@ -30,6 +31,7 @@ if (process.argv[1]?.endsWith('revoice.mjs')) {
       const p = plan[name], key = Object.keys(films).find(k => k.endsWith(name)), f = films[key], home = path.join(voices, name); if (!f) { console.log(`${name}\t영상 없음`); continue }
       if (maps) {
         const found = p.sentences.map(s => fromMap(s.t, byText)), gone = p.sentences.flatMap((s, i) => (found[i] ? [] : pieces(s.t).filter(q => !byText.has(plainText(q))))); if (gone.length) { console.log(`${name}\t표에 없는 글 ${gone.length}: ${gone.join(' / ')}`); continue }
+        if (ahead) { const sec = found.map(l => l.reduce((a, e) => a + e.seconds, 0)), now = f.sentences.map(x => (x.speechEndMs - x.speechStartMs) / 1000), long = f.durationMs / 1000 + sec.reduce((a, v, i) => a + v - now[i], 0); console.log(`${name}\t${verdict(f.sentences, sec)}\t${(f.durationMs / 1000).toFixed(1)}초 → 길어야 ${long.toFixed(1)}초\t${sec.map(v => v.toFixed(1)).join(' ')}`); continue }
         fs.mkdirSync(home, { recursive: true }); for (const [i, l] of found.entries()) for (const [j, e] of l.entries()) { const out = path.join(home, `${i + 1}-${j + 1}.wav`); if (fs.existsSync(out) && sha(fs.readFileSync(out)) === e.source.file_sha256) continue; const r = await fetch(e.url); if (!r.ok) throw new Error(`${name} ${i + 1}: 받지 못함 ${r.status}`); const b = Buffer.from(await r.arrayBuffer()); if (sha(b) !== e.source.file_sha256) throw new Error(`${name} ${i + 1}: 낭독 파일이 다르다`); fs.writeFileSync(out, b) }
       }
       const one = n => EXT.map(x => path.join(home, `${n}.${x}`)).find(x => fs.existsSync(x)), parts = i => { const l = []; for (let j = 1, x; (x = one(`${i}-${j}`)); j++) l.push(x); return l.length ? l : one(i) ? [one(i)] : [] }

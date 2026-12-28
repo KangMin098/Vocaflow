@@ -168,7 +168,7 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
       case 'machine.crane.lift': case 'machine.crane.lower': { const y0 = loadY, y1 = s.move === 'lift' ? CRANE.high : CRANE.low; over(instant, 1.1, k => { loadY = y0 + (y1 - y0) * k; layLoad() }, EASE.inOut); break }
     }
   }
-  let bouncing = false
+  let bouncing = false, told = 0
   const cheer = (instant: boolean) => { bouncing = true; pip.cheer(); if (!instant) void tw.run(0.5, k => { pip.view.y = feet.y - 42 * Math.sin(Math.PI * k) }, EASE.linear) }
   const relayout = (w: number, h: number) => {
     const fit = fitStage(w, h)
@@ -187,6 +187,8 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
     tick(dt, now) {
       tw.advance(dt); player?.advance(dt)
       if (crown) crown.rotation = Math.sin(now * 1.3) * 0.012 * ambientScale(io.listening(), reduced) + Math.sin(drive * 9) * 0.02
+      // 낱말이 들리는 동안 그 물건이 살랑거린다: 말과 물건이 한 짝으로 보이고, 긴 낱말에도 멈춰 서지 않는다
+      if (itemPic && !reduced) { told += ((io.voice?.() && io.listening() ? 1 : 0) - told) * Math.min(1, dt * 9); itemPic.rotation = 0.07 * told * Math.sin(now * 6.4) }
       pip.tick(dt, now); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },

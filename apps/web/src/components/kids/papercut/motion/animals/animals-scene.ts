@@ -5,6 +5,7 @@ import type { Container, Sprite, Texture } from 'pixi.js'
 import { fitStage } from '../castle/gate-scene'
 import { pipMaker } from '../castle/pip-actor'
 import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
+import { paced } from '../voice-window'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
@@ -150,7 +151,7 @@ export async function buildAnimalsScene(ctx: SceneContext, io: ShellIO, input: {
       tw.advance(dt); player?.advance(dt); pip.tick(dt, now); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = ANIMALS_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = ANIMALS_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } player = new SequencePlayer(paced(q, io.voice?.()), (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

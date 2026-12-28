@@ -68,6 +68,8 @@ export async function buildWalkScene(ctx: SceneContext, input: { start: number; 
     world.position.set(W0 / 2 - (cam + sway) * z, ground - DECK * z); far.x = (cam - X(1)) * 0.55
     const hy = world.y + 430 * z, s = Math.max(W0 / 1380, hy / 392, (H0 - hy) / 492); for (const b of seas) { b.scale.set(s); b.position.set(W0 / 2, hy) }
     const sea = seaOf((cam - X(1)) / GAP + 1); seas[1].alpha = clamp(sea); seas[2].alpha = clamp(sea - 1); const hue = [0xffffff, 0xe6eef5, 0xb9c4e6]; for (const w of wave) w.tint = hue[Math.round(sea)]; for (const d of deep) d.t.tint = d.c
+    // 화면 밖의 물결과 다 덮인 바다는 그리지 않는다(걷는 동안 이 물결 열넷이 가장 느렸다)
+    deep.forEach((d, i) => { d.t.visible = world.y + (870 + i * 104) * z < H0 }); seas[0].visible = seas[1].alpha < 1 && seas[2].alpha < 1; seas[1].visible = seas[1].alpha > 0 && seas[2].alpha < 1; seas[2].visible = seas[2].alpha > 0
   }
   const draw = (dt: number) => {
     spin *= Math.exp(-dt * 1.5); turn += dt * (reduced ? 0 : 0.5 + spin); wheels.forEach((w, i) => { w.rotation = turn * (i % 2 ? 1 : -1) + i })
