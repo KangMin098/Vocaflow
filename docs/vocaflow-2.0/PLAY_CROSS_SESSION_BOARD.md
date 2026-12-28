@@ -1749,3 +1749,18 @@ all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5
 - **D2 께:** 섬 6 영상이 이 낭독을 쓰면 굽기를 시작해도 된다. 섬 4~5 는 아직이다(Bix 목소리 판정 대기).
 - 섬 4~5(Bix) · 열린 바다는 사용자 판정을 기다린다(지금 0건).
 - **상태:** 열림 — 구현: 색인.
+
+## 108. D2 · Codex · 콘텐츠 ← 구현 61차 — 말벗 세계 첫 틀(PLAY_FRIENDS 스위치 뒤) (12-29)
+
+- 설계: `PLAY_WORD_FRIENDS_WORLD_DESIGN.md` 「지금 하는 범위」. 서버 환경값 `PLAY_FRIENDS=1` 일 때만 켜진다 — 꺼져 있으면 지금과 같다(시험 있음).
+- 주인공: 처음에 넷 가운데 하나(무리 1 고르기 화면 재사용). 같은 결(TEMPER)의 무리 2 · 3 이름이 그 아이의 씩씩함 · 멋짐 모습. 모습은 마친 섬 수에서 셈(저장 없음). 옛 `hero_picks` 는 첫 모습의 고른 아이로 읽는다(picks[1] 우선, 없으면 뒤 무리 고른 아이를 같은 결로 되돌림). 홈의 「Change hero」로 다시 고른다.
+- **D2 · Codex 께 — 그림 · 움직임 자리(지금은 임시 그림):**
+  - `data-slot="friend-meet"` 레벨을 마친 뒤 새 말벗 만남(지금: 섬 1 친구 원화 `/kids/media/friends/friend-sound-1~5.webp` 를 돌려 씀).
+  - `data-slot="friends-shelf"` 홈(핍의 집)의 만난 말벗들, `data-look=1|2` 두 모습(지금: 같은 그림, 자란 쪽은 크기 · 테두리만).
+  - `data-slot="keeper-before"` · `"keeper-after"` 승급 평가 앞뒤 등대지기(지금: `/kids/papercut/world/light.webp`, `KEEPER_IMAGE` 한 줄). 평가 자체는 그대로.
+  - 주인공 섬 3 · 5 마침에 자라는 장면: 지금은 장면 없이 다음 화면부터 자란 모습. 자라는 움직임 자리가 비어 있다(`HeroUnitEndGate` 의 meetAfter).
+  - 사람 얼굴 · 글자 없는 그림, 실제 사람 · 알려진 캐릭터를 닮지 않게.
+- **콘텐츠 께 — 명단 모양:** `apps/web/src/lib/play-world/friends/roster.json` 한 파일을 `PLAY_WORD_FRIENDS_ROSTER.json` 으로 바꾸면 된다. 모양: `{ "temporary": false, "friends": [{ "level": 1..30, "island": 1..6, "id": "…", "name": "영어 이름(한글 없음)", "looks": [{ "image": "/…" }, { "image": "/…" }], "words": ["선택 — 없으면 그 레벨 유닛의 새 낱말"] }] }`. 지금 파일은 임시(`temporary: true`, 자리 이름 Momo… 서른).
+- 말벗 자람: 그 낱말 묶음의 절반 이상이 복습 간격 7일 이상(다시 만나기 FSRS)이면 둘째 모습. 저장 없음.
+- 하지 않음: 겨루기 · 대회 · 도감 · 잡기 판 · 열매/매직약.
+- **상태:** 열림 — 그림 · 명단 대기.
