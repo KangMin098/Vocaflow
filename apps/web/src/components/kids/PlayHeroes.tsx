@@ -1,6 +1,7 @@
 // apps/web/src/components/kids/PlayHeroes.tsx
 // 레벨마다 다른 주인공(PLAY_CHARACTER_GROWTH_DESIGN §13 · 게시판 §78)의 앱 쪽 — 단계와 고른 주인공을 장면에 넘기고, 고르는 화면 셋을 띄우고, 홈의 짓기 칸을 놓는다.
-// 단계는 마친 유닛에서 매번 셈한다(저장 없음). 고른 아이 · 되돌린 「나」 · 지은 말은 이 기기에만(lib/play-device/hero-picks). 서버로 보내지 않는다.
+// 단계는 마친 유닛에서 매번 셈한다(저장 없음). 고른 아이 · 되돌린 「나」 · 지은 말은 이 기기(lib/play-device/hero-picks)와
+// 서버 칸(57차 · kids_child_profiles.hero_picks)에 둔다 — 둘이 다르면 늦게 고친 쪽. 횟수 · 점수는 어디에도 두지 않는다.
 // 아이 화면에는 글이 없다(단추 이름은 영어). 지닌 것 · 재주 · 지은 말은 주인공을 바꿔도 그대로다.
 'use client'
 import dynamic from 'next/dynamic'
@@ -8,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { KidsCourse } from './contracts'
 import { CURRICULUM_UNITS } from '@/lib/play-content/curriculum-plan'
 import {
-  ageBandOf, deviceMemory, doneWords, EMPTY_HEROES, growthAfterUnit, growthAtUnit, meetAfterIsland, meetBefore, meetOnOpen, meetOrder, metThrough, readHeroes, typingFor, writeHeroes,
+  ageBandOf, deviceMemory, doneWords, EMPTY_HEROES, growthAfterUnit, growthAtUnit, meetAfterIsland, meetBefore, meetOnOpen, meetOrder, metThrough, readHeroes, reconcileHeroes, storeHeroes, typingFor, writeHeroes,
   type AgeBand, type HeroStore,
 } from '@/lib/play-device/hero-picks'
 import { WORD_ART } from './papercut/game-art/word-art.generated'
@@ -67,18 +68,37 @@ export function heroesAtUnitEnd(child: string, unitId: string | null | undefined
 }
 
 /** 홈: 열 때 값을 넘기고, 처음 · 이미 지난 무리의 만남을 한 번 띄운다 */
-export function useHomeHeroes(child: string | null, done: readonly string[] | undefined, schoolGrade?: number | null, currentUnitId?: string | null) {
+/** 57차: 서버에 올리는 함수(hero-actions saveHeroPicks). 서버에 남은 값을 돌려준다. 실패 · 칸 없음은 null */
+export type HeroSync = (childId: string, value: HeroStore) => Promise<HeroStore | null>
+
+export function useHomeHeroes(child: string | null, done: readonly string[] | undefined, schoolGrade?: number | null, currentUnitId?: string | null, server?: unknown, sync?: HeroSync) {
   const band = ageBandOf(schoolGrade), key = `${done?.join(',')}|${currentUnitId ?? ''}`, [store, setStore] = useState<HeroStore>(EMPTY_HEROES), [growth, setLocal] = useState<Growth>(ZERO), [meet, setMeet] = useState<Group | null>(null)
   const now = useRef(store); now.current = store
+  const syncRef = useRef(sync); syncRef.current = sync
+  /** 서버로 올리고, 다른 기기에서 더 늦게 고친 값이 남아 있었으면 그 값을 이 기기에도 쓴다 */
+  const push = useCallback((id: string, value: HeroStore) => {
+    void syncRef.current?.(id, value).then(kept => {
+      if (!kept?.at || !now.current.at || Date.parse(kept.at) <= Date.parse(now.current.at)) return
+      storeHeroes(deviceMemory(), id, kept); now.current = kept; setStore(kept)
+      setGrowth({ islandsDone: growthNow().islandsDone, levelsDone: growthNow().levelsDone, picks: kept.picks, ...(kept.me ? { me: kept.me } : {}) })
+    }).catch(() => {})
+  }, [])
   useEffect(() => {
+    // 기기 값과 서버 값을 견줘 늦게 고친 쪽을 이 기기에 적은 뒤 연다. 기기가 늦으면 서버로 올린다
+    if (child && done) {
+      const r = reconcileHeroes(readHeroes(deviceMemory(), child), server ?? null, new Date().toISOString())
+      storeHeroes(deviceMemory(), child, r.use)
+      if (r.push) push(child, r.push)
+    }
     const opened = heroesAtOpen(child, done ?? null, band, currentUnitId); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? meetOnOpen(opened.growth.islandsDone, opened.store) : null)
-  }, [child, key, band]) // eslint-disable-line react-hooks/exhaustive-deps -- done 은 key 로 본다
+  }, [child, key, band]) // eslint-disable-line react-hooks/exhaustive-deps -- done 은 key 로 본다 · 서버 값은 열 때 한 번
   useEffect(() => watchGrowth(() => setLocal(growthNow())), [])
   const save = useCallback((change: Partial<HeroStore>) => {
     if (!child) return
-    const next = writeHeroes(deviceMemory(), child, now.current, change); now.current = next; setStore(next)
+    const next = writeHeroes(deviceMemory(), child, now.current, { ...change, at: new Date().toISOString() }); now.current = next; setStore(next)
     setGrowth({ islandsDone: growthNow().islandsDone, levelsDone: growthNow().levelsDone, picks: next.picks, ...(next.me ? { me: next.me } : {}) })
-  }, [child])
+    push(child, next)
+  }, [child, push])
   return {
     growth, store, band, meet, typing: typingFor(schoolGrade),
     /** 만남에서 고른 아이(한 번). 고르지 않고 닫히면 부르지 않는다 → 첫째 */

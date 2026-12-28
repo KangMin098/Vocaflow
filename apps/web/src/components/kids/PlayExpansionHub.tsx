@@ -47,6 +47,8 @@ export interface PlayExpansionBindings {
   currentUnitId: string | null
   /** 보호자가 넣은 학년(kids_child_profiles.school_grade · 0 = 취학 전). 주인공을 고르는 화면의 차례와 짓기 자판에만 쓴다. 없으면 null */
   schoolGrade?: number | null
+  /** 57차: 서버 칸의 고른 주인공 · 지은 말(kids_child_profiles.hero_picks). 없거나 못 읽으면 null */
+  heroServer?: unknown
   curriculumPreview?: PlayGuardianPreview[]
   learningSchedule?: PlayLearningScheduleState
   onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>

@@ -387,3 +387,29 @@
 - SQL(§15 표의 되돌림 행 그대로): `insert into public.play_level_assignments(id,child_id,guardian_id,level_id,source,start_ordinal) values (gen_random_uuid(),'eae65f0b-c39d-4b0b-81b7-27dbfbcf2381','4820844c-7887-4209-9d0f-e66be804a8c5','letter-level-1','guardian',155);` · sha256 `b5db10f73c394ec85916ff99cc929a2cc648c19d7224d3f57c5defb3122c0e03`
 - 복구: story-level-1 755 행을 같은 꼴로 하나 더 넣는다(§15 표). 행은 지우지 않는다.
 - 결과: 적용 1행 — letter-level-1 · 155 · 2026-12-27 21:40:16Z(가장 최근 배정). 끝.
+
+## 21. 섬 4·5 유닛 이야기 쪽 그림 → papercut 새 그림(주인공 Bix) (57차 · 2026-12-28 · 상시 승인 · 지우기 0)
+
+- 대상: 개발 DB `jajenrevcbmrpaliomxv` 만. 섬 4·5 자체 이야기 60편(미발행 · release 'dev' 혼자 읽기) 중 **48편 378쪽**(섬 4 24 · 섬 5 24). 섬 6 은 새 쪽 그림이 없어 손대지 않음. 섬 1~3 · 운영 0.
+- 그림: `art-src/game/story-isl45/<id>/pN.png`(최종 쪽만 · `.r1.png` 탈락 초안 제외 · fixes.json 74쪽 고침 반영) → webp quality 82 · 1536x1024(`deliver.py` 규칙) · 내용 주소.
+- 판정: 쪽마다 새 webp sha 를 결속한 AI 글·그림 대조(claude-opus-5-5 · actor `claude-pages57-review-1~4` · 그린 쪽 · 그림 판정자와 다른 세션). 60편 중 12편 보류(쪽 fail 3 · 질문 보기 두 정답 4 · 일관성 5) — 보류 편은 옛 그림 그대로.
+- 쓰기: ① Storage `book-reader-assets/own-stories/<id>/<webp sha256>.webp` 새 객체 378개(74,040,056 바이트 · `upsert:false` · 덮지 않음) ② `library_books.illustrations` 48행 — 쪽마다 url · sha256 새 것 + `art` 출처(alt · idx · words 그대로) ③ `play_book_bundles` 48행 `play_book_bundle_save` 새 revision(draft) — solo_read.text_picture_judges · usage_judges 에 새 쪽 sha 판정 1건씩 더함(옛 판정 남김) · release/dev_gates 빼고 저장 → `setDevRelease(release)` 로 관문 다시 돌려 연다.
+- 도구 · 기록: `scripts/play/open-books/reviews/r57-isl45-pages/`(swap-isl45.mts sha256 `57d92ecc611cdd26c73f663390573875d242c90c4debcf70d9ee860d28bb4434` · uploads.json `198724fec1b8072432a8e63d0b754af99c6f47bbc882d3a9a07f78887d5d9bd1` · swap-plan.json `d772e929fa2780b93aadad575f096c85bb58c11d0f0687a925ed110d2b49f87c` · answer-1~4.json) · **계획 sha `c299c1c4bc64f2f9ae4c53a5395336e6661693a40d775f338bf4887546ad97d6`** · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`(§19 와 같음).
+- 되돌리기: 백업 `scripts/play/open-books/reviews/r57-isl45-pages/backup-before.json`(48책 앞 illustrations 전체 · 꾸러미 앞 행 전체 elements). ① `update library_books set illustrations = <백업 값>` ② 백업 elements(release 뺀 것)로 `savePlayBundle` 새 revision → `setDevRelease(release)`. 옛 Storage 객체는 그대로 있어 앞 주소가 바로 산다. 새 객체는 남겨도 무해(지우기는 이 승인 밖).
+- 결과: (적용 뒤 아래에 적는다)
+- 결과(2026-12-27T23:51Z 적용): Storage 올림 378 · 건너뜀 0 · 실패 0 → 책 행 48 · 꾸러미 새 revision 48(r2→r3) · 개발 다시 열기 48 · 거절 0 · 계획 sha 같음. 백업 `backup-before.json`(393,074 바이트 · sha256 `16b9cff29a9f729307c7d3c1d22482cd633401b67c1915f8b59586a2f3f9838d`). DB 확인 — 섬 4·5 각 30/30 release 'dev' + dev_gates ['solo_read'] · 새 그림 각 24편. 표본(l16-u1 7쪽 · l22-u1 8쪽) 모든 쪽 HTTP 200 · 바이트 sha = 행 sha · devGateFor 걸림 0.
+
+## 22. 주인공 브라우저 걷기 — 개발 아이 레벨 옮기기 (57차 · 2026-12-28 · 상시 승인 · 행 넣기만)
+
+- 대상: 개발 DB `play_level_assignments` 행 넣기만. 아이 `eae65f0b…`(검사2차-다초2) · 보호자 `4820844c…`. SQL 은 §15 표의 행과 글자까지 같다(sha 도 같다).
+- 차례: word-level-1 455(섬 4 · sha `183489d4…c33506`) → story-level-1 755(섬 6 · sha `9eed8481…d94a`) → 끝에 letter-level-1 155(섬 2 · 처음 자리 · sha `b5db10f7…0e03`).
+- 영향: 그 아이의 다음 코스 자리만. 쌓인 진행 · 확인 기록 그대로. 주인공 값은 기기(브라우저)에만 — DB 에 안 쓴다. 운영 0.
+- 복구: 마지막 되돌림 행(letter-level-1 155). 행은 지우지 않는다.
+- 결과: word-level-1 455 1행 — 2026-12-28 00:13:26Z(섬 4 걷기 · 사용자 조율로 걷기 멈춤). 되돌림 행은 57차 끝에 넣는다.
+
+## 23. 주인공 · 지은 말 서버 칸 — kids_child_profiles.hero_picks + set_kids_child_hero_picks (57차 · 2026-12-28 · 상시 승인 · 사용자 조율 ①)
+
+- 대상: 개발 DB 만. `supabase/migrations/20261228120000_kids_child_hero_picks.sql`(56차 제안 76de682d… 를 조율대로 고침 — say · met · at · 함수 더함) · sha256 `67b89311ffc8a7fa041f965c48f81460ac0cb29450fef2547b2b3ed8c12e0d62`.
+- 내용: null 가능 jsonb 칸 하나(picks · me · say · met · at 만 · 1024 바이트 이하 · 횟수 · 점수 없음) + 보호자 본인 아이만 쓰는 함수(at 이 늦을 때만 바꿈 · 남은 값 돌려줌 · authenticated 만 실행). 기존 행 · 읽기 RLS 그대로.
+- 복구: 앱 동기화를 끄면 칸은 남고 쓰이지 않는다(지우지 않는 길). 칸 · 함수 지우기는 `_rollback_20261228120000_kids_child_hero_picks.sql` — DROP 이라 이 승인 밖, 따로 명시 승인.
+- 결과: 적용 2026-12-28 00:28Z(apply_migration kids_child_hero_picks) — 칸 1 · 채운 행 0 · 함수 실행 authenticated 예 · anon 아니오.

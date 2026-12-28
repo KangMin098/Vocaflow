@@ -54,6 +54,8 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     currentUnitId: curriculum?.unitId ?? null,
     // 주인공 고르는 화면의 차례 · 짓기 자판에만 — 보호자가 넣은 값만, 못 읽으면 null(정한 차례)
     schoolGrade: await (async () => { const { db, guardianId } = await guardianClient(); return loadSchoolGrade(db, guardianId, child) })().catch(() => null),
+    // 57차: 서버에 둔 고른 주인공 · 지은 말(hero_picks) — 기기 값과 견줘 늦게 고친 쪽을 쓴다(useHomeHeroes). 칸이 없거나 못 읽으면 null(기기 값만)
+    heroServer: await (async () => { const { db, guardianId } = await guardianClient(); const { data, error } = await db.from('kids_child_profiles').select('hero_picks').eq('id', child).eq('guardian_id', guardianId).maybeSingle(); return error ? null : ((data as { hero_picks?: unknown } | null)?.hero_picks ?? null) })().catch(() => null),
     // 열린 바다: 마지막 섬의 유닛을 모두 마치면 들머리를 연다. 운영 책 수는 어드민의 열린 바다 쓰임 판정(관리 계약)이 오기 전까지 0 — 빈 책장.
     // 56차: 개발에서만 혼자 읽기 'open' 책 수 — 들머리가 열린 아이와 개발 가지가 열린 아이(PLAY_DEV_GUIDE_CHILD_IDS)에게만 센다.
     openSeaOpen: openSeaEntrance(publicCatalog.islands, publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id)),
