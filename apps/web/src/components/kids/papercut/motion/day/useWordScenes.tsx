@@ -210,7 +210,7 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
     // 뒤에 붙은 빈 소리는 기다리지 않는다. 소리가 없는 낱말은 글자와 몸짓만으로 곧바로 간다
     line: { text: now.plan.word, voice: () => voiceWindowNow(now.plan.audio), play: () => new Promise<void>(r => {
       const v = voiceWindowNow(now.plan.audio); if (v?.missing) { r(); return }
-      setTimeout(r, SAY_LIMIT_MS); void play(now.plan.audio, { rate: 1, onEnd: () => r() }).then(() => { if (v) setTimeout(r, v.end * 1000 + VOICE_REST_MS) })
+      setTimeout(r, SAY_LIMIT_MS); void play(v?.clip ?? now.plan.audio, { rate: 1, onEnd: () => r() }).then(() => { if (v) setTimeout(r, v.end * 1000 + VOICE_REST_MS) })
     }) },
   } : null
   const s = now?.plan, a = art ?? {}, desk = useMemo(() => deskFor(course), [course]), family = useMemo(() => ({ pip: BODY.atlas, life: LIFE, room: COLOR.bg, kin: kinArt(art ?? {}) }), [art])

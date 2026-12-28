@@ -5,7 +5,7 @@ import { voiceSrc } from '@/lib/play-content/voice'
 import type { Sequence } from './castle/sequence'
 
 /** 초. missing = 소리가 없다(글자와 몸짓만으로 간다) */
-export type VoiceWindow = { start: number; end: number; missing?: true }
+export type VoiceWindow = { start: number; end: number; missing?: true; /** 앞뒤의 빈 소리를 잘라 둔 같은 녹음(이 창 안에서만 쓰는 주소). 곧바로 울린다 */ clip?: string }
 const FRAME_S = 0.01, FLOOR = 0.006, OF_PEAK = 0.05
 
 /** 0.01초씩 크기를 재어 처음과 마지막으로 들리는 때를 찾는다. 다 조용하면 null */
@@ -16,6 +16,16 @@ export function windowOf(data: Float32Array, rate: number): VoiceWindow | null {
   if (first < 0) return null
   let last = loud.length - 1; while (loud[last] <= limit) last--
   return { start: first * FRAME_S, end: (last + 1) * FRAME_S }
+}
+
+/** 앞뒤에 남기는 숨 */
+const LEAD_S = 0.06, TAIL_S = 0.14
+/** 녹음에서 말이 있는 토막만 wav 로. 소리는 바꾸지 않는다 */
+export function trimmed(data: Float32Array, rate: number, w: VoiceWindow): { bytes: Uint8Array<ArrayBuffer>; voice: VoiceWindow } {
+  const a = Math.max(0, Math.round((w.start - LEAD_S) * rate)), b = Math.min(data.length, Math.round((w.end + TAIL_S) * rate)), n = b - a, bytes = new Uint8Array(44 + n * 2), v = new DataView(bytes.buffer), text = (at: number, t: string) => { for (let i = 0; i < t.length; i++) v.setUint8(at + i, t.charCodeAt(i)) }
+  text(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); text(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); text(36, 'data'); v.setUint32(40, n * 2, true)
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.max(-1, Math.min(1, data[a + i])) * 32767), true)
+  return { bytes, voice: { start: w.start - a / rate, end: w.end - a / rate } }
 }
 
 const seen = new Map<string, Promise<VoiceWindow | null>>(), known = new Map<string, VoiceWindow>()
@@ -29,8 +39,10 @@ export function measureVoice(src: string): Promise<VoiceWindow | null> {
       if (!r || r.status === 404 || r.status === 410) { const w = { start: 0, end: 0, missing: true } as const; known.set(src, w); return w }
       const C = (globalThis as { OfflineAudioContext?: Ctor; webkitOfflineAudioContext?: Ctor }).OfflineAudioContext ?? (globalThis as { webkitOfflineAudioContext?: Ctor }).webkitOfflineAudioContext
       if (!r.ok || !C) return null
-      const b = await new C(1, 1, 44_100).decodeAudioData(await r.arrayBuffer()), w = windowOf(b.getChannelData(0), b.sampleRate)
-      if (w) known.set(src, w)
+      const b = await new C(1, 1, 44_100).decodeAudioData(await r.arrayBuffer()), raw = windowOf(b.getChannelData(0), b.sampleRate)
+      if (!raw) return null
+      const t = trimmed(b.getChannelData(0), b.sampleRate, raw), w: VoiceWindow = { ...t.voice, clip: URL.createObjectURL(new Blob([t.bytes], { type: 'audio/wav' })) }
+      known.set(src, w)
       return w
     } catch { return null }
   })()
@@ -40,8 +52,8 @@ export function measureVoice(src: string): Promise<VoiceWindow | null> {
 /** 이미 잰 것만 곧바로 준다 */
 export const voiceWindowNow = (src: string): VoiceWindow | null => known.get(src) ?? null
 
-/** 말이 끝나고 몸짓이 서기까지 */
-const BEAT_MS = 60
+/** 말이 끝나고 몸짓이 서기까지. 단추를 누른 뒤 소리가 나기까지 기기가 쓰는 0.1초 남짓을 더했다 */
+const BEAT_MS = 160
 /** 소리가 없을 때 글자를 읽을 틈 */
 const SILENT_MS = 420
 /** 남은 동작 사이를 이보다 더 좁히지 않는다(동작끼리 겹친다) */
