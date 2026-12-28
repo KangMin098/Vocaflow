@@ -272,3 +272,10 @@
 - 쓰기: `play_book_bundles` 12행 — 최신 revision elements 그대로 + `solo_read.questions` 와 `question_judges`(새 물음 sha 의 ai_review 하나)만 · `savePlayBundle`(앞 revision·sha 같을 때만 · revision+1 · draft) · release dev · dev_gates 그대로. 삭제 0.
 - 복구: 백업 `reviews/r36/solo-q-fix-backup.json` 의 앞 elements 를 같은 길(savePlayBundle)로 다시 저장.
 - **적용 결과(12-28 09:xx)**: 12행 저장(written 12 · 계획 sha 같음) · draft · release dev 그대로. DB 확인: 12권 모두 새 물음(actor claude-content-r36) · quote 가 정답 쪽 글 안 12/12. 백업 `reviews/r36/solo-q-fix-backup.json`. 삭제 0.
+
+### 12-28 36차 ② 섬 6 물음 2 고침 — D3 판정 통과 5편 맞춤 판정의 gives_away 1 · ambiguous 1(08:30 조율 2)
+- 까닭: `docs/vocaflow-2.0/PLAY_FIT_CHECK_ISL1-3-6_R36.json` — l28-u2 무지개(p8 전체) · l28-u4 완성된 기차(p5 에도 거의 다 된 기차). 쪽 글 그대로.
+- 물음 `reviews/r36/solo-q-fix-i6.json`(sha256 `b468ebe3c38a45b67d94b4300836ef1bba800dd1c07503dd1673be2dd2702a4d`) — l28-u4 → 풀 통(p4) · 따로 다시 판정 `reviews/r36/q5-rejudge.json` ok. l28-u2 → 나무 안이 다시 판정에서 gives_away 라 콘텐츠 세션이 8쪽 그림을 한 장으로 보고 「초록 잎」(p3 · 보기 p3·p7·p8 주인공 장면)으로 바꿈.
+- 계획 `solo-q-fix-r35.mts --gate-same --in reviews/r36/solo-q-fix-i6.json --out reviews/r36/solo-q-fix-i6-plan.json` · **계획 sha `e01740985b684a1ac27b732d3685e3ae4025de16c551ffb48b08762b2b5b4502`** · 2/2 통과.
+- 쓰기: play_book_bundles 2행(solo_read.questions·question_judges 만 · savePlayBundle · revision+1 · draft · release dev 그대로). read_aloud 층 물음은 그대로(두 AI 일치가 필요한 층). 삭제 0. 복구: 백업 `reviews/r36/solo-q-fix-i6-backup.json` 의 앞 elements 를 같은 길로.
+- 섬 3 물음 3(`reviews/r36/read-aloud-q-fix-i3.json` · 다시 판정 ok 3)은 읽어 주기 층이라 서로 다른 AI 둘의 판정(aiAgreed)이 있어야 해 **쓰지 않음** — GPT 쪽 판정을 받은 뒤 같은 길로.

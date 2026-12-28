@@ -1,0 +1,45 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-content-r36",
+ "at": "2026-12-28T00:00:16Z",
+ "items": [
+  {
+   "bookId": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "title": "unit-fit6-i6-l28-u2",
+   "question": {
+    "prompt_ko": "초록 잎은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     6,
+     7
+    ],
+    "answer": 0,
+    "evidence": {
+     "basis": "text",
+     "illustration": 2,
+     "quote": "Here is a green leaf."
+    }
+   },
+   "note": "무지개(p8 전체)→나무(p6 반 넘게)도 그림이 답을 줌(다시 판정 gives_away) → 초록 잎: 보기 p3·p7·p8 은 모두 주인공이 크게 선 같은 언덕 장면, 잎은 p3 오른쪽 위에 작게만 있고 p7(눈)·p8(무지개)에는 잎 없음 · 나무 잎이 있는 p6·새싹 p5 는 보기에서 뺌(콘텐츠 세션이 8쪽을 한 장으로 보고 고름)"
+  },
+  {
+   "bookId": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "title": "unit-fit6-i6-l28-u4",
+   "question": {
+    "prompt_ko": "풀 통은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "answer": 2,
+    "evidence": {
+     "basis": "text",
+     "illustration": 3,
+     "quote": "I stick the wheels on with glue."
+    }
+   },
+   "note": "5쪽에도 거의 완성된 기차가 있어 답이 둘이었음 → 4쪽 오른쪽 아래의 흰 풀 통으로 바꾸고 1쪽(그림 오류)은 뺐음. 2쪽(빈 상자)·3쪽(종이 말기)도 같은 방·깔개에서 만드는 장면이라 비교해야 하고, 풀 통은 없다."
+  }
+ ]
+}
