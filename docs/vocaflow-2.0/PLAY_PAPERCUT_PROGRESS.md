@@ -71,3 +71,11 @@
 - 먼저 D: 가 가득 차 0바이트로 남은 쪽(bix 2 · jot 3 · rok 전부 · ren 11 · vox 11 등)은 지우고 다시 그렸다.
 - 남은 점: wim 8쪽 글은 「친구들」이 공원에 오는데 그림 관객은 사슴·올빼미·여우(주인공 열둘이 아님) — 글 결정 몫.
 - 단계 4 책 12권은 D3, 섬 4·5 옛 그림 12권·홈 표지 섬 3·4 몫은 요청이 오면.
+
+## 2026-12-28 (조율 20:25 묶음 4) — 홈 표지 섬 3·4 10장 · 캐릭터 책 어긋난 쪽 · §84 · believe/money
+- 홈 표지: 섬 3·4 몫 10권(l11-u4 l12-u4 l14-u6 l15-u3 l15-u6 / l17-u3 l17-u4 l19-u1 l19-u4 l20-u3)을 `cover-home/gen-cover.py`(제목·첫 쪽 글·주인공 Pip/Bix)로 그려 Opus 한 번 판정 10/10 통과 → `papercut/cover/<이야기 id>.webp` 1536×1024(경로는 이쪽 제안). 섬 5·6 표지 29장은 D3 몫이라 전달하지 않음(`cover-home/*.png` 로컬만).
+- 캐릭터 책 어긋난 쪽 9(콘텐츠 37차): zig 7 · rok 10 · kol 6·10 · jot 10 · ren 8·9·13 · wim 7 — 판정 글대로 한 번씩 고쳐 Opus 8통과 · ren 13 탈락(박수 치는 친구에 낯선 동물 — 열한 친구 시트 8장 한도). 전달은 새 쪽 모두 webp(ren 13 은 옛 쪽보다 낫지 않다 → PLAY_LATER).
+- §84 아기 쪽 4(l12-u3 7·8·9 · l12-u4 8): 아기 = 하얀 보닛·기저귀의 작은 연분홍 아기(핍 아님)로 다시 그려 눈으로 확인 후 전달.
+- look-listen: 이미 1쪽부터 핍(0702cb294a, Opus 7/7). 섬 3 p1 없는 편은 앞 절반(11~13)에 없음 — 8편 모두 뒤 절반(l14 l15)이라 그릴 것 없음.
+- believe(두 수달이 손 잡고 다리 건너기) · money(동전 더미 + 지갑) 한 번씩 다시 그려 앱(papercut/phonics-island · reviewed-r34/money) 교체, Opus 통과. thunder 통과 · beam 탈락(통나무처럼 보임 → PLAY_LATER).
+- 자리: 커밋은 webp 만. 이쪽 untracked raw png 2,917장 ≈5.26GB — story/_wip 840장 2,097MB · cutout/_wip 738장 351MB · story-own/own-cast-* 합 ≈520MB · phonics-finish-r36/_wip 76MB · W2/_wip 45MB. 지우지 않음(⓪ 묶음 승인 몫).
