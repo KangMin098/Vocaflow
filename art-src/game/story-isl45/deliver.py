@@ -5,4 +5,4 @@ pub=f'{G}/../../apps/web/public/kids/papercut/story/{sid}'; os.makedirs(pub,exis
 for f in sorted(glob.glob(f'{H}/{sid}/p[0-9].png')+glob.glob(f'{H}/{sid}/p[0-9][0-9].png')):
     n=os.path.basename(f)[:-4]; im=cv2.imread(f)
     if im.shape[:2]!=(1024,1536): im=cv2.resize(im,(1536,1024),interpolation=cv2.INTER_AREA)
-    shutil.copyfile(f,f'{G}/story/{sid}/{n}.png'); cv2.imwrite(f'{pub}/{n}.webp',im,[cv2.IMWRITE_WEBP_QUALITY,82]); print('deliver',sid,n)
+    cv2.imwrite(f'{pub}/{n}.webp',im,[cv2.IMWRITE_WEBP_QUALITY,82]); print('deliver',sid,n)

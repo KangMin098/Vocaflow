@@ -59,3 +59,8 @@
 - 다른 모델(Opus) 판정: 43 통과 · 2 탈락(thunder=번개와 같아 보임 → 소리 고리+귀 막은 수달, beam=짧은 통나무 → 긴 들보+기둥 둘). 한 번 고쳐 눈으로 확인.
 - 다시 그린 넷(floor name smooth swallow): PLAY_LATER 의 안대로 한 번 더(R5) → 앱 reviewed-r58 · papercut/phonics-island · story-island/pics 에 바꿈. 시트 묶음(words-NN.webp)은 다시 만들지 않았다.
 - 시트에 안 들어간 것: 낱말판 `words-NN.webp` 7장은 앱이 `rebuild_sheets_multi.py` 로 만든다(§65).
+
+## 2026-12-28 (조율 12:45 묶음 2) — Bix 한결같게 · §83 어긋난 5쪽
+- 자리 아끼기: 새 그림은 webp 만 커밋(story-own `.gitignore`, story-isl45 `deliver.py` 가 png 를 더 이상 복사하지 않음). 이미 쌓인 raw — 이야기 원본 png 중 앱 webp 가 있는 것 604장 약 1.6GB · `art-src/game/story/*` png 1,140장 약 3.0GB(커밋됨) · `.r1` 되돌림용 114장 약 0.3GB · 시트 93장 약 0.2GB · words raw 43장 약 0.08GB. 지우지 않았다(삭제는 사용자 승인 몫). D: 여유 4GB 대(99%).
+- Bix: 옆모습 주둥이 20편을 편마다 한 번 보고(Opus 4) 길게 보인 29쪽만 다시 그렸다(l17-u1 2·5 / u3 6 / u5 5~8 / u6 3·4·6·7·8 / l18-u2 6쪽 / l22-u1 3 / l24-u5 3·6 / l25-u2 8쪽). 나머지 11편은 길이가 참조 범위 안이라 두었다. i5-l25-u4 1쪽은 Bix 가 앞에 서고 리본 아이가 뒤따르게 다시 그림.
+- §83 어긋난 5쪽 고침: l16-u4 3·4·6(흰 가운 생쥐 과학자), l19-u5 6(맥 엄마), l24-u1 8(껍질 땅콩). 판정(Opus) 31쪽 모두 통과(l19-u1·l20-u3·l20-u5 앞서 고친 쪽 포함). 답이 둘인 물음 6은 그림을 고치지 않고 콘텐츠가 보기를 바꾸는 쪽을 권한다.
