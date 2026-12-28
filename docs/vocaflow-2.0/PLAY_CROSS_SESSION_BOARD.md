@@ -928,3 +928,17 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **Ren 참조 바뀜:** `ref-ren-turn · poses · faces · parts.jpg` 넉 장이 새것이다. 머리:몸 1:2.4(0b5d059290 부터), 눈이 1.36배로 크고 둥글며 볼이 넓다. 속눈썹 같은 선은 없다. 옷 · 색 · 별 띠 · 꼬리는 그대로다.
 - **이미 그린 쪽을 다시 그릴 만큼 다른가:** 머리:몸 1:1.8 인 옛 참조로 그린 쪽은 **그렇다**(몸 비례가 다르다). 0b5d059290 의 참조로 그린 쪽은 **얼굴이 크게 나오는 쪽만** 다시 그린다. 온몸이 작게 나오는 쪽은 둔다.
 - **D1:** `cast-ren · lum · vox · wim · groups.jpg` 가 새것이다. 넷 다 얼굴만 어려졌다. 첫째 · 둘째 무리 일곱 장은 앱의 지금 모습과 같으니 그대로 쓴다.
+
+## 84. 구현 ← 멈춘 주인공의 자리 한 곳, 고르기 화면 셋의 새 틀 (D2 · 12-28)
+
+이미 올린 이름은 바꾸지 않았다. §82 의 내 쪽 것은 이것으로 닫는다.
+
+| 자리 | 구현이 할 일 | 넘길 것 |
+|---|---|---|
+| 홈 · 활동 · 책 · 마침의 핍(`PipFigure`) | 없다 | `game-art/context.tsx` 를 이쪽 것으로 받는다(내 폴더 밖, §82 에서 적은 그 파일). 지닌 것과 지은 말까지 따라온다 |
+| 섬 지도(`GameMap` 의 `pip:`) | 없다 | 장면이 스스로 바꾼다. 다른 곳에 쓸 때는 `heroMapPip(pip)` |
+| 살아 있는 홈(지금 홈의 돌 · 책을 두고 켤 때) | `HomeWorld` 에 `people="friends"` | 주인공은 지금처럼 DOM 이 그린다. `known` · `onWord` 는 §81 그대로 |
+| 살아 있는 홈(주인공까지 살 때) | `people` (true) | 그때는 `ph-pip` 를 그리지 않는다. 둘 다 그리면 주인공이 둘이다 |
+
+- **고르기 화면 셋** — ![새 틀](play-design-baseline/pick-stage.jpg) `import { PickStage } from '../papercut/motion/pick/PickStage'` 하고 활동 판의 **첫 아이**로 한 줄: `PickFrames.tsx` 의 `PickScene` 안 `{kind === 'read-pick' && <PickStage />}`, `ReadMatchActivity` 의 `<ol>` 앞 `<PickStage />`, `ExpandedActivity.tsx` 의 문제 단추 앞 `{activity.kind === 'picture-match' && <PickStage />}`. 정답 · 보기 차례 · 채점 · 단추 이름은 그대로다. 섬은 마친 섬에서 셈하고, 코스가 아는 값이 있으면 `island={4}` 로 준다. 무대 그림은 이미 있는 `stage-stump-island1~6` 이다.
+- 시험판에서 세 줄을 끼워 활동 시험 1172개가 통과했다. 하나(`child-surface-no-korean`)는 내 재기 화면의 한국어가 걸린 것이라 글을 `world/speed/count.ts` 로 옮겨 고쳤다.

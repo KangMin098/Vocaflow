@@ -9,19 +9,21 @@ import { pipRig } from '../rig/pip-rig'
 import { clamp, ease, hump, moveArm } from '../grow/stances'
 import { liveAct, lifeNow } from './home-life'
 import { firstKnown, landTargets, MARK_WORDS, partAt, PART_WORDS, pick, TOUCH_S, type Knows, type Part, type Target } from './home-touch'
-import { castSheet } from '../grow/cast'
+import { groupOf, castSheet } from '../grow/cast'
 import { companions, leadNow } from '../grow/growth'
 import { dimmed, HOME, LAMPS, LIGHTS, MARKS, scaleAt, WEATHER_LIGHT, type HomeTime, type HomeWeather } from './home-plan'
 
 /** touch: 화면의 한 점을 눌렀을 때. 아는 낱말로 답할 수 있으면 그것이 움직이고 낱말과 글이 뜰 자리(화면 좌표)를 돌려준다 */
 export type HomeHandle = SceneHandle & { touch: (sx: number, sy: number, knows: Knows) => { word: string | null; x: number; y: number } | null }
-export type HomeSceneInput = { /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다(홈의 핍 자리를 DOM 이 그리면 끈다) */ people?: boolean; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
+export type HomeSceneInput = { /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다. 'friends' = 곁 친구만, 멈춘 주인공 · 돌 · 책 · 이름표와 겹치지 않는 언덕에(홈의 주인공 자리를 DOM 이 그릴 때) */ people?: boolean | 'friends'; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
+/** 곁 친구만 설 때의 발 자리(화면의 가로 · 세로 비율)와 키(화면 높이의 비율). 홈의 DOM: 주인공 0.05~0.30 · 첫 돌 0.33 아래 0.68~ · 나무집 · 놀이터 0.36~0.62 위 ~0.56 · 책 0.78~ */
+export const FRIENDS_AT = [[0.36, 0.665], [0.43, 0.715]] as const, FRIENDS_TALL = 0.148
 const TAU = Math.PI * 2, wrap = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a))
 
 export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): Promise<HomeHandle> {
   const { PIXI, root, size, reduced } = ctx, { tier } = input, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, p = (n: string) => `${B}/${n}.webp`
   const base = tier === 1, time = tier === 3 ? input.time ?? 'day' : 'evening', weather = tier === 3 ? input.weather ?? 'clear' : 'clear', L = LIGHTS[time], WL = WEATHER_LIGHT[weather], marks = Math.min(MARKS.length, Math.max(0, base ? 0 : input.marks)), bare = base || !!input.clear
-  const people = input.people ? [leadNow(), ...companions()] : []
+  const aside = input.people === 'friends', people = input.people ? [...(aside ? [] : [leadNow()]), ...companions()] : []
   const U = { sky: base ? p('home1-far') : w(tier === 3 ? 'home3-paper' : 'home2-sky'), back: w(tier === 3 ? 'home3-back' : 'home2-back'), mid: base ? p('home1-mid') : w(tier === 3 ? 'home3-mid' : 'home2-mid'), front: base ? p('home1-front') : w('home2-front'), light: w('light'), boat: w('prop-boat'), pin: w('prop-pinwheel'), sails: w('mark-sails'), ca: p('map-cloud-a'), cb: p('map-cloud-b'), cc: p('map-cloud-c'), gull: p('prop-gull'), fly: p('prop-butterfly') }
   const extra = [1, 2, 3, 4].map(i => w(`prop-flag-${i}`)), mark = Array.from({ length: marks }, (_, i) => w(`mark-${i + 1}`)), lit = tier === 3 ? [w('home3-key'), w('home3-cool'), w('prop-lamp')] : [], bodies = people.length ? [p('body/body-atlas'), ...people.flatMap(x => (x === 'pip' ? [] : [castSheet(x)]))] : []
   const urls = [...Object.values(U), ...extra, ...mark, ...lit, ...bodies]; await PIXI.Assets.load(urls)
@@ -104,7 +106,8 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
 
   // ── 주인공과 곁 친구 ──
   const kit = people.length ? makeBodyKit(PIXI, tex(bodies[0])) : null
-  const walkers = people.map((who, i) => { const h = i ? 176 - i * 8 : 250, x = i ? 560 + (i - 1) * 104 : 330, y = i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y, h, k: h / BODY_RIG.height } })
+  const at0 = size(), z0 = Math.max(at0.w / HOME.w, at0.h / HOME.h), onScreen = (u: number, v: number) => [(u * at0.w - (at0.w - HOME.w * z0) / 2) / z0, HOME.h - (at0.h * (1 - v)) / z0]
+  const walkers = people.map((who, n) => { const i = aside ? n + 1 : n, [ax, ay] = aside ? onScreen(FRIENDS_AT[n % 2][0], FRIENDS_AT[n % 2][1]) : [0, 0], h = aside ? (FRIENDS_TALL * at0.h) / z0 / (groupOf(who) === 3 ? 1.17 : 1) : i ? 176 - i * 8 : 250, x = aside ? ax : i ? 560 + (i - 1) * 104 : 330, y = aside ? ay : i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y, h, k: h / BODY_RIG.height } })
 
   const front = slice(full(U.front), base ? 600 : 718, HOME.h); front.tint = tint(L.near); front.width = HOME.w * 1.03; const front0 = -HOME.w * 0.015; world.addChild(front)
   const fly = sp(U.fly); fly.scale.set(46 / fly.texture.width); fly.tint = tint(L.ground); const gulls = [0, 1].map(i => { const s = sp(U.gull); s.scale.set((i ? 42 : 60) / s.texture.width); s.tint = tint(L.back); s.visible = !base; sky.addChild(s); return s }); if (!bare && (!L.lamp || tier === 2) && (weather === 'clear' || weather === 'breeze')) world.addChild(fly)

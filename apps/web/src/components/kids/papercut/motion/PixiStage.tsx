@@ -37,8 +37,15 @@ export type SceneHandle = {
   probe?: () => { ambientScale: number; particles: number }
 }
 
+/** 화면의 가로 · 세로를 각각 9할 넘게 덮는 보이는 그림의 수 */
+function wideLayers(app: Application): number {
+  const { width, height } = app.screen; let n = 0
+  const walk = (c: Container) => { if (!c.visible || c.alpha <= 0) return; const kids = c.children as Container[]; if (kids?.length) kids.forEach(walk); else { const b = c.getBounds(); if (Math.min(b.maxX, width) - Math.max(b.minX, 0) >= width * 0.9 && Math.min(b.maxY, height) - Math.max(b.minY, 0) >= height * 0.9) n++ } }
+  try { walk(app.stage) } catch { return -1 }
+  return n
+}
 /** 측정용 — 검사 도구가 읽는다(값만, 비밀 없음) */
-export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[] }
+export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[]; /** 지금 화면을 거의 다 덮는 그림이 몇 겹인가(부를 때 센다). 정지 배경이 합쳐졌으면 한둘이다 */ wide?: () => number }
 declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
 
 const IDLE_30FPS_MS = 10_000
@@ -148,6 +155,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         })
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
         app.canvas.setAttribute('aria-hidden', 'true')
+        const stage = app; stats.wide = () => wideLayers(stage)
         app.canvas.dataset.pixiScene = name
         app.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'
         el.appendChild(app.canvas)

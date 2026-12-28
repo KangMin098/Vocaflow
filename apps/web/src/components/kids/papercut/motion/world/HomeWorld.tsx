@@ -14,8 +14,8 @@ export function HomeWorld({ growth, time, weather = 'clear', people = false, kno
   /** 없으면 기기의 지금 시각 */
   time?: HomeTime
   weather?: HomeWeather
-  /** 주인공과 곁 친구가 홈에서 스스로 산다. 단계 1 에서도 켜면 지금 홈의 그림 위에 산다(끄면 단계 1 은 아무것도 그리지 않는다) */
-  people?: boolean
+  /** 주인공과 곁 친구가 홈에서 스스로 산다. true 면 부모는 멈춘 주인공(ph-pip)을 그리지 않는다. 'friends' 면 곁 친구만 살고 멈춘 주인공과 겹치지 않는다(앞선 아이가 없는 무리 1 은 아무것도 달라지지 않는다). 단계 1 에서도 켜면 지금 홈의 그림 위에 산다(끄면 단계 1 은 아무것도 그리지 않는다) */
+  people?: boolean | 'friends'
   /** 아이가 배운 낱말(소문자). 주면 홈의 물건 · 몸을 눌러 그 낱말로 답하게 한다. 없으면 누를 것이 없다 */
   known?: ReadonlySet<string> | readonly string[]
   /** 그 낱말의 녹음을 들려준다. 녹음이 없는 낱말은 known 에서 뺀다. 세거나 저장하지 않는다 */
