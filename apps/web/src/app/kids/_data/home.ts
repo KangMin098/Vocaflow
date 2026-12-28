@@ -23,6 +23,7 @@ import { loadOpenSeaBooks } from './open-sea-server'
 import { devGuideBranchOpen } from './guide-server'
 import { island2CompletedCourses } from '@/lib/play-content/island2-speech-practice'
 import { openSeaEntrance } from '@/lib/play-content/scope'
+import { loadWordFriends, playFriendsEnabled } from './friends-server'
 
 export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
   const account = await loadKidsAccount()
@@ -62,6 +63,8 @@ export async function loadPlayHome(now: Date): Promise<PlayHomeData> {
     openSeaBooks: 0,
     curriculumPreview: previewCourses.length ? projectGuardianPreview({ ...publicCatalog, courses: previewCourses }) : [],
     learningSchedule: await loadPlayLearningSchedule(child), worksheets,
+    // 61차 말벗(PLAY_FRIENDS === '1' 일 때만): 만난 말벗과 그 모습. 꺼져 있으면 키가 없다 — 지금과 같다
+    ...(playFriendsEnabled() ? { friends: await loadWordFriends(child, publicCatalog.units.filter(unit => unit.courseIds.every(id => curriculum?.completedCourseIds.includes(id))).map(unit => unit.id), now) } : {}),
   } : undefined
   if (expansion && child && (expansion.openSeaOpen || devGuideBranchOpen(child))) expansion.openSeaBooks = (await loadOpenSeaBooks().catch(() => ({ shelf: [] }))).shelf.length
   const originals = child ? await loadPlayOriginalBooks() : []

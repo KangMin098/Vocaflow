@@ -28,6 +28,7 @@ import { PlayFriendsBook } from './PlayFriendsBook'
 import type { PlayStory } from '@/lib/play-content/stories'
 import { playTransition } from './play-view-transition'
 import { autoCueSrc } from '@/lib/play-content/guide-cue'
+import type { WordFriendsView } from '@/lib/play-world/friends/friends'
 import type { CompletedCourseKey } from '@/lib/play-content/island2-speech-practice'
 
 export interface PlayExpansionBindings {
@@ -50,6 +51,8 @@ export interface PlayExpansionBindings {
   schoolGrade?: number | null
   /** 57차: 서버 칸의 고른 주인공 · 지은 말(kids_child_profiles.hero_picks). 없거나 못 읽으면 null */
   heroServer?: unknown
+  /** 61차 말벗 — PLAY_FRIENDS === '1' 일 때만 온다. 없으면 주인공 · 말벗 · 등대지기 장면이 지금과 같다 */
+  friends?: WordFriendsView
   curriculumPreview?: PlayGuardianPreview[]
   learningSchedule?: PlayLearningScheduleState
   onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>

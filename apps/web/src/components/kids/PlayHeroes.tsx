@@ -22,6 +22,7 @@ import { growthOf } from './papercut/motion/grow/progress'
 import type { TrickWord } from './papercut/motion/grow/tricks'
 import { UnitEndGate, type UnitEndMeet } from './papercut/motion/day/UnitEndGate'
 import { endsUnit } from './papercut/motion/day/unit-end'
+import { grownPicks, pickOnOpen } from '@/lib/play-world/friends/hero-looks'
 
 const MeetMoment = dynamic(() => import('./papercut/motion/cast/MeetMoment').then(m => m.MeetMoment), { ssr: false })
 const PipTricks = dynamic(() => import('./papercut/motion/grow/PipTricks').then(m => m.PipTricks), { ssr: false })
@@ -33,10 +34,15 @@ export const heroPictureOf = (word: string): string | null => WORD_ART[word.toLo
 
 /** 마지막으로 값을 넘긴 아이 · 그 아이가 마친 유닛 · 나이대. 화면을 옮겨도(같은 탭) 남는다. 저장하지 않는다 */
 let session: { child: string; done: readonly string[]; band: AgeBand | null } | null = null
+/** 61차 PLAY_FRIENDS: 켜지면 한 아이가 세 모습으로 자란다(첫 모습의 고른 아이 → 같은 결의 무리 2 · 3). 꺼져 있으면 무리마다 고른 아이(지금 그대로) */
+let friendsMode = false
+export function setHeroFriends(on: boolean): void { friendsMode = on }
+/** 장면에 넘길 무리별 이름 */
+export const scenePicks = (store: HeroStore): HeroStore['picks'] => (friendsMode ? grownPicks(store.picks) : store.picks)
 
 /** 장면이 읽는 두 값(자란 만큼 · 지은 모습)을 넘긴다 */
 function hand(store: HeroStore, growth: Growth, done: readonly string[]): void {
-  setGrowth({ islandsDone: growth.islandsDone, levelsDone: growth.levelsDone, picks: store.picks, ...(store.me ? { me: store.me } : {}) })
+  setGrowth({ islandsDone: growth.islandsDone, levelsDone: growth.levelsDone, picks: scenePicks(store), ...(store.me ? { me: store.me } : {}) })
   setCraft(store.say ?? '', { words: doneWords(new Set(done), CURRICULUM_UNITS), friends: friendWords(growth.islandsDone), pictureOf: heroPictureOf })
 }
 /** 57차: 자란 만큼(무리)을 셀 유닛 — 마친 유닛 + 지금 유닛 앞의 유닛. 레벨을 골라 섬 4 에 바로 선 아이도 코스 화면(heroesAtCourse)과 같은 무리가 된다.
@@ -71,7 +77,8 @@ export function heroesAtUnitEnd(child: string, unitId: string | null | undefined
 /** 57차: 서버에 올리는 함수(hero-actions saveHeroPicks). 서버에 남은 값을 돌려준다. 실패 · 칸 없음은 null */
 export type HeroSync = (childId: string, value: HeroStore) => Promise<HeroStore | null>
 
-export function useHomeHeroes(child: string | null, done: readonly string[] | undefined, schoolGrade?: number | null, currentUnitId?: string | null, server?: unknown, sync?: HeroSync) {
+export function useHomeHeroes(child: string | null, done: readonly string[] | undefined, schoolGrade?: number | null, currentUnitId?: string | null, server?: unknown, sync?: HeroSync, friends = false) {
+  friendsMode = friends
   const band = ageBandOf(schoolGrade), key = `${done?.join(',')}|${currentUnitId ?? ''}`, [store, setStore] = useState<HeroStore>(EMPTY_HEROES), [growth, setLocal] = useState<Growth>(ZERO), [meet, setMeet] = useState<Group | null>(null)
   const now = useRef(store); now.current = store
   const syncRef = useRef(sync); syncRef.current = sync
@@ -80,7 +87,7 @@ export function useHomeHeroes(child: string | null, done: readonly string[] | un
     void syncRef.current?.(id, value).then(kept => {
       if (!kept?.at || !now.current.at || Date.parse(kept.at) <= Date.parse(now.current.at)) return
       storeHeroes(deviceMemory(), id, kept); now.current = kept; setStore(kept)
-      setGrowth({ islandsDone: growthNow().islandsDone, levelsDone: growthNow().levelsDone, picks: kept.picks, ...(kept.me ? { me: kept.me } : {}) })
+      setGrowth({ islandsDone: growthNow().islandsDone, levelsDone: growthNow().levelsDone, picks: scenePicks(kept), ...(kept.me ? { me: kept.me } : {}) })
     }).catch(() => {})
   }, [])
   useEffect(() => {
@@ -90,13 +97,13 @@ export function useHomeHeroes(child: string | null, done: readonly string[] | un
       storeHeroes(deviceMemory(), child, r.use)
       if (r.push) push(child, r.push)
     }
-    const opened = heroesAtOpen(child, done ?? null, band, currentUnitId); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? meetOnOpen(opened.growth.islandsDone, opened.store) : null)
-  }, [child, key, band]) // eslint-disable-line react-hooks/exhaustive-deps -- done 은 key 로 본다 · 서버 값은 열 때 한 번
+    const opened = heroesAtOpen(child, done ?? null, band, currentUnitId); setStore(opened.store); setLocal(growthNow()); setMeet(child && done ? (friends ? pickOnOpen(opened.store.picks, opened.store.met) : meetOnOpen(opened.growth.islandsDone, opened.store)) : null)
+  }, [child, key, band, friends]) // eslint-disable-line react-hooks/exhaustive-deps -- done 은 key 로 본다 · 서버 값은 열 때 한 번
   useEffect(() => watchGrowth(() => setLocal(growthNow())), [])
   const save = useCallback((change: Partial<HeroStore>) => {
     if (!child) return
     const next = writeHeroes(deviceMemory(), child, now.current, { ...change, at: new Date().toISOString() }); now.current = next; setStore(next)
-    setGrowth({ islandsDone: growthNow().islandsDone, levelsDone: growthNow().levelsDone, picks: next.picks, ...(next.me ? { me: next.me } : {}) })
+    setGrowth({ islandsDone: growthNow().islandsDone, levelsDone: growthNow().levelsDone, picks: scenePicks(next), ...(next.me ? { me: next.me } : {}) })
     push(child, next)
   }, [child, push])
   return {
@@ -108,6 +115,8 @@ export function useHomeHeroes(child: string | null, done: readonly string[] | un
     /** 홈에서 앞선 주인공을 「나」로 되돌림 */
     onMe: (who: Who) => save({ me: who }),
     onSay: (line: string) => save({ say: line }),
+    /** 61차 PLAY_FRIENDS: 홈에서 주인공을 바꾼다 — 넷 가운데 첫 모습을 다시 고른다(지금 모습은 섬 수에서 셈) */
+    onChangeHero: friends && child ? () => setMeet(1) : undefined,
   }
 }
 
@@ -132,8 +141,8 @@ export function PipCorner({ growth, store, words, audioOf, typing, paused, quiet
 }
 
 /** 코스 화면을 열 때 값을 넘긴다(홈을 거치지 않았을 때만) */
-export function useCourseHeroes(child: string, unitId: string | null | undefined): void {
-  useEffect(() => { heroesAtCourse(child, unitId) }, [child, unitId])
+export function useCourseHeroes(child: string, unitId: string | null | undefined, friends = false): void {
+  useEffect(() => { friendsMode = friends; heroesAtCourse(child, unitId) }, [child, unitId, friends])
 }
 
 /** 유닛을 마친 뒤 한 번 — 마침 화면이 서는 때 자란 만큼을 다시 넘긴다(그 전에 바꾸면 떠나는 장면에 새 주인공이 선다) */
@@ -146,6 +155,8 @@ export function HeroUnitEndGate({ child, course, enabled, short, verbAudio, chil
   const meetAfter = useCallback((island: number): UnitEndMeet | null => {
     const memory = deviceMemory(); let store = readHeroes(memory, child); const group = meetAfterIsland(island, store)
     if (!group) return null
+    // 61차 PLAY_FRIENDS: 섬 3 · 5 뒤에는 고르지 않는다 — 같은 아이가 자란다(다음 장면부터 자란 모습). 자라는 장면 그림은 D2 · Codex 자리(게시판)
+    if (friendsMode) { writeHeroes(memory, child, store, { met: metThrough(store, group) }); return null }
     return {
       group, before: meetBefore(group, store), order: meetOrder(group, session?.child === child ? session.band : null),
       onPick: who => { store = writeHeroes(memory, child, store, { picks: { [group]: who } }) },

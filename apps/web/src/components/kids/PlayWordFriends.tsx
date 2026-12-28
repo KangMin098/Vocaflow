@@ -1,0 +1,59 @@
+// apps/web/src/components/kids/PlayWordFriends.tsx
+// 61차 말벗(PLAY_WORD_FRIENDS_WORLD_DESIGN 「지금 하는 범위」) — PLAY_FRIENDS === '1' 일 때만 놓인다.
+//  - FriendMeet: 레벨을 마쳐 새로 만난 말벗 한 명(홈을 열 때 한 번) · FriendsShelf: 홈에 사는 만난 말벗들(두 모습)
+//  - KeeperScene: 승급 평가 앞 · 뒤의 등대지기 장면. 평가의 문항 · 채점 · 통과 기준 · 도움 규칙은 건드리지 않는다
+// 그림 · 움직임은 임시다(섬 1 친구 원화 · 등대 불빛 그림을 돌려 쓴다). D2 · Codex 가 data-slot 자리에 새 그림 · 움직임을 넣는다.
+// 아이 화면에는 한국어가 없다(단추 이름 · 읽어 주는 이름은 영어). 점수 · 횟수 · 읽은 양을 보이지 않는다.
+'use client'
+import { useEffect, useState, type ReactNode } from 'react'
+import { deviceMemory } from '@/lib/play-device/hero-picks'
+import { friendToMeet, markFriendSeen, seenFriends, type FriendView, type WordFriendsView } from '@/lib/play-world/friends/friends'
+
+/** 임시 등대지기 그림(사람 얼굴 · 글자 없음) — D2 의 keeper 그림이 오면 이 한 줄만 바꾼다 */
+export const KEEPER_IMAGE = '/kids/papercut/world/light.webp'
+
+const cover = { position: 'fixed', inset: 0, zIndex: 70, display: 'grid', placeItems: 'center', gap: 24, alignContent: 'center', background: '#a9d9f5', padding: 16 } as const
+const button = { minWidth: 120, minHeight: 56, fontSize: 22 } as const
+
+/** 홈을 열 때 아직 보지 않은 새 말벗을 하나 띄운다. 닫으면 지금까지 만난 말벗을 모두 본 것으로 둔다(이 기기) */
+export function useFriendMeet(childId: string | null, view: WordFriendsView | undefined) {
+  const [meet, setMeet] = useState<FriendView | null>(null)
+  useEffect(() => { setMeet(childId && view ? friendToMeet(view, seenFriends(deviceMemory(), childId)) : null) }, [childId, view])
+  return { meet, onEnd: () => { if (childId && view) for (const f of view.friends) markFriendSeen(deviceMemory(), childId, f.level); setMeet(null) } }
+}
+
+export function FriendMeet({ friend, onEnd }: { friend: FriendView; onEnd: () => void }) {
+  return <div role="dialog" aria-modal="true" aria-label={`New friend ${friend.name}`} data-friend-meet={friend.level} data-slot="friend-meet" style={cover}>
+    <img src={friend.image} alt={friend.name} data-look={friend.look} width={280} height={280} style={{ width: 'min(70vw, 280px)', height: 'auto' }} />
+    <button type="button" className="kids-button" style={button} onClick={onEnd}>Hello!</button>
+  </div>
+}
+
+/** 홈의 한 칸: 만난 말벗들. 자란 말벗(look 2)은 data-look 으로 구분한다(임시 그림은 두 모습이 같아 크기와 테두리로만 다르다) */
+export function FriendsShelf({ view, onChangeHero }: { view: WordFriendsView; onChangeHero?: () => void }) {
+  return <section aria-label="My friends" data-slot="friends-shelf" style={{ margin: '0 0 16px', display: 'grid', gap: 12 }}>
+    {view.friends.length > 0 && <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+      {view.friends.map(f => <li key={f.id} data-friend={f.level} data-look={f.look}>
+        <img src={f.image} alt={f.name} width={f.look === 2 ? 96 : 72} height={f.look === 2 ? 96 : 72} style={{ borderRadius: 16, outline: f.look === 2 ? '4px solid #e9b949' : 'none' }} />
+      </li>)}
+    </ul>}
+    {onChangeHero && <button type="button" className="kids-button" style={{ ...button, justifySelf: 'start' }} aria-label="Change hero" onClick={onChangeHero}>Change hero</button>}
+  </section>
+}
+
+/** 승급 평가를 등대지기 장면으로 감싼다: 앞 장면(시작 단추) → 평가(그대로) → 낸 뒤 장면(계속 단추). 평가에 넘기는 값은 하나도 바꾸지 않는다 */
+export function KeeperScene({ children, submitted }: { children: ReactNode; /** 평가를 낸 뒤 참 */ submitted: boolean }) {
+  const [started, setStarted] = useState(false), [after, setAfter] = useState(false)
+  useEffect(() => { if (submitted) setAfter(true) }, [submitted])
+  if (!started) return <div role="dialog" aria-modal="true" aria-label="Lighthouse keeper" data-keeper="before" data-slot="keeper-before" style={cover}>
+    <img src={KEEPER_IMAGE} alt="" width={280} height={280} style={{ width: 'min(70vw, 280px)', height: 'auto' }} />
+    <button type="button" className="kids-button" style={button} onClick={() => setStarted(true)}>Start</button>
+  </div>
+  return <>
+    {children}
+    {after && <div role="dialog" aria-modal="true" aria-label="Lighthouse keeper" data-keeper="after" data-slot="keeper-after" style={cover}>
+      <img src={KEEPER_IMAGE} alt="" width={280} height={280} style={{ width: 'min(70vw, 280px)', height: 'auto' }} />
+      <button type="button" className="kids-button" style={button} onClick={() => setAfter(false)}>OK</button>
+    </div>}
+  </>
+}

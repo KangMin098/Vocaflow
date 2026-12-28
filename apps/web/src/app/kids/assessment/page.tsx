@@ -8,6 +8,7 @@ import { loadPlayAssessment, loadPlayExpansion, submitPlayAssessmentSupport } fr
 import { loadPlayGraduation, submitPlayGraduation } from '../_data/graduation-actions'
 import { serverActionPort } from '../_data/port'
 import { playMotionEnabled } from '../_data/motion-server'
+import { playFriendsEnabled } from '../_data/friends-server'
 import { loadPlayStartFinder, stepPlayStartFinder, submitPlayStart } from '../_data/start-finder-actions'
 import { PlayStartFinderRoute } from '@/components/kids/PlayStartFinder'
 export default async function PlayAssessmentPage({searchParams}: {searchParams:{kind?:string;level?:string;preview?:string}}) {
@@ -29,5 +30,5 @@ export default async function PlayAssessmentPage({searchParams}: {searchParams:{
   }
   const assessment=await loadPlayAssessment(account.selectedId,kind,searchParams.level)
   if(!assessment)redirect(PLAY_APP_PATH)
-  return <PlayAssessmentRoute key={`${account.selectedId}:${assessment.id}`} childId={account.selectedId} assessment={assessment} onSubmit={serverActionPort.submitAssessment.bind(null,account.selectedId)}{...(assessment.support?{onSupport:submitPlayAssessmentSupport.bind(null,account.selectedId)}:{})}{...(playMotionEnabled()?{motion:true}:{})}/>
+  return <PlayAssessmentRoute key={`${account.selectedId}:${assessment.id}`} childId={account.selectedId} assessment={assessment} onSubmit={serverActionPort.submitAssessment.bind(null,account.selectedId)}{...(assessment.support?{onSupport:submitPlayAssessmentSupport.bind(null,account.selectedId)}:{})}{...(playMotionEnabled()?{motion:true}:{})}{...(playFriendsEnabled()?{friends:true}:{})}/>
 }

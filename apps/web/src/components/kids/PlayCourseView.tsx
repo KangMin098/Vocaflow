@@ -16,7 +16,7 @@ export function PlayCourseView({ data, port }: { data: Exclude<PlayCourseData, {
   // 이야기가 나오는 날(M5): 뜻 장면 0 · 유닛 마침 짧은 판. 움직임이 꺼졌거나 오늘의 책에 이야기가 없으면 false
   const storyDay = useStoryDay('childId' in data ? data.childId : '', 'motion' in data ? data.motion?.storyBookId : null)
   // 홈을 거치지 않고 연 코스에서도 지금 단계의 주인공이 선다(게시판 §78)
-  useCourseHeroes('childId' in data ? data.childId : '', 'course' in data ? data.course.unitId : null)
+  useCourseHeroes('childId' in data ? data.childId : '', 'course' in data ? data.course.unitId : null, 'friends' in data && !!data.friends)
   // 하루 미리 받기(60차 5): 그날 코스 · 오늘의 책 소리를 받아 둔다 — 도중에 망이 끊겨도 그날은 끝까지 소리가 난다.
   useDayPrefetch('childId' in data ? data.childId : null, data.view === 'player' || data.view === 'legacy-player' ? data.course : null)
   if (data.view === 'home') return <KidsHome availability={data.availability} curriculum={data.curriculum} />
