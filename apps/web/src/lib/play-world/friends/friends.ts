@@ -9,6 +9,9 @@ export type Stabilities = ReadonlyMap<string, number>
 /** 62차 명단(PLAY_WORD_FRIENDS_ROSTER.json grows_when): 묶음 낱말 안정도의 가운데값이 이만큼이면 자란다 */
 export const GROWN_MEDIAN_DAYS = 7
 
+export type FriendView = { level: number; id: string; name: string; image: string; look: 1 | 2; /** 자란 모습 그림(이 기기의 자란 표로 올릴 때) */ grownImage?: string }
+export type WordFriendsView = { friends: FriendView[] }
+
 /** 낱말 기억(wordMemory)에서 안정도를 뽑는다. 안정도가 없는 낱말은 넣지 않는다 */
 export function wordStabilities(memory: ReadonlyMap<string, { stability?: number }>): Map<string, number> {
   const out = new Map<string, number>()

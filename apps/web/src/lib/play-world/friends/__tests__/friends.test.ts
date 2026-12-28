@@ -5,7 +5,6 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { cleanRoster, ROSTER, ROSTER_SCHEMA } from '../roster'
 import app from '../roster.json'
-// @ts-expect-error -- 스크립트(.mjs)에는 타입이 없다
 import { slimRoster } from '../../../../../../../scripts/play-world/friends/make-roster.mjs'
 import { friendLook, friendOnLevelFinish, friendToMeet, GROWN_MEDIAN_DAYS, grownFriends, keepGrown, metFriends, wordFriendsView, wordStabilities } from '../friends'
 import { wordMemory } from '@/app/kids/_data/word-memory'

@@ -16,7 +16,7 @@ import type { WordFriendsView } from '@/lib/play-world/friends/friends'
 const HANGUL = /[ㄱ-ㆎ가-힣]/
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) } } }
 const withMedia = (media: FriendsScene['media']) => SCENES.map(s => (s.id === 'i1-l1' || s.id === 'i1-open' ? { ...s, media } : s))
-const view = (levels: number): WordFriendsView => ({ temporary: true, friends: Array.from({ length: levels }, (_, i) => ({ level: i + 1, id: `f${i + 1}`, name: `F${i + 1}`, image: '/x.webp', look: 1 as const })) })
+const view = (levels: number): WordFriendsView => ({ friends: Array.from({ length: levels }, (_, i) => ({ level: i + 1, id: `f${i + 1}`, name: `F${i + 1}`, image: '/x.webp', look: 1 as const })) })
 
 describe('scene data', () => {
   it('42 slots: 6 openings, 30 level meetings, 6 finishes — English only', () => {
