@@ -24,7 +24,7 @@ export function meetSpots(before: number, next: number): { before: number[]; nex
   const left = before > 1 ? 352 : 236, gap = Math.min(250, (1210 - left - 130) / Math.max(1, next)), mid = (left + 130 + 1210) / 2
   return { before: before > 1 ? [122, 292] : [166], next: Array.from({ length: next }, (_, i) => mid + (i - (next - 1) / 2) * gap) }
 }
-export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void }
+export type MeetHandle = SceneHandle & { hits: { who: Who; box: HitBox }[]; enter: (sound: (n: string) => void) => Promise<void>; choose: (w: Who, sound: (n: string) => void) => void; done: (sound: (n: string) => void) => Promise<void>; skip: () => void; /** 앞에 나온 아이가 말한다. now 는 말이 시작된 뒤의 초, talk 는 말하는 토막. null 을 주면 입을 다문다 */ tell: (t: { now: () => number; talk: readonly (readonly [number, number])[] } | null) => void }
 
 export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; /** 넷이 서는 차례(나이대). 그 무리의 넷이 아니면 정한 차례 */ order?: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
   const { PIXI, root, size, reduced } = ctx, given = castOf(input.group), next = input.order && input.order.length === given.length && given.every(w => input.order!.includes(w)) ? [...input.order] : given, sheets = [...next, ...input.before].flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))
@@ -43,13 +43,19 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   const old = input.before.map((w, i) => make(w, spots.before[i], -190 - 120 * (input.before.length - 1 - i), i === input.before.length - 1 ? 300 : 262, i)), four = next.map((w, i) => make(w, spots.next[i], -330 - 190 * (next.length - 1 - i), 346, i + 2)), all = [...old, ...four]
   /** 하나 걸러 한 발 뒤에 서서 뿔과 귀가 서로 가리지 않는다 */
   const ground = (a: Actor) => GROUND - (four.indexOf(a) % 2 === 1 ? 46 : 0)
-  let clock = 0, chosen: Who = next[0], ended = 0, entered = false
+  let clock = 0, chosen: Who = next[0], ended = 0, entered = false, telling: { who: Who; now: () => number; talk: readonly (readonly [number, number])[] } | null = null, said = 0
   const draw = () => {
     for (const a of all) {
       const pick = a.who === chosen && four.includes(a), going = a.walk > 0 && a.walk < 1, k = a.h / BODY_RIG.height
       const o = going ? { ...step(a.P, ((clock + a.t0) * 13) % 8), sx: 1 } : a.hi >= 0 && a.hi < 1 ? hello(a.P, a.hi, clock + a.t0) : { ...rest(a.P, clock + a.t0, reduced), sx: 1 }
       if (!going && a.hi < 0) { // 서 있는 아이들은 나와 있는 아이를 본다
         const c = four.find(f => f.who === chosen)!; if (!pick && entered) { const d = Math.sign(c.x - a.x); a.P.turn(0.7 * d); a.P.joint('head').rotation += 0.05 * d } else if (pick && ended === 0) a.P.face('smile')
+      }
+      // 첫 말: 말하는 토막에서만 입이 열리고, 한 손을 펴 아이를 부른다. 다른 아이를 누르면 곧바로 그친다
+      if (telling?.who === a.who && !going) {
+        const now = telling.now(), on = telling.talk.some(([x, y]) => now >= x && now < y); said += ((on ? 1 : 0) - said) * 0.18
+        a.P.mouth(on && Math.sin(now * 15) > -0.15 ? 'mouthOpen' : 'mouthSmile')
+        if (!reduced) { a.P.joint('head').rotation += 0.035 * said * Math.sin(now * 5.2); if (a.hi < 0) { a.P.openHand('r', true); a.P.joint('arm-upper-r').rotation = -(a.P.stage() === 1 ? 0.95 : 1.1) * said } }
       }
       if (ended > 0 && (pick || a === old[old.length - 1])) { const s = pick ? 'l' : 'r', d = pick ? 1 : -1; a.P.front(`arm-upper-${s}`, true); a.P.openHand(s, true); a.P.joint(`arm-upper-${s}`).rotation = d * (a.P.stage() === 1 ? 1.75 : 2) * Math.min(1, ended * 2); a.P.face('happy') } // 손을 맞잡는다
       const e = EASE.out(a.out), z = 1 + 0.12 * e, x = a.at; a.P.view.position.set(o.x * k, o.y * k); a.P.view.scale.set(k * o.sx, k); a.box.position.set(x, ground(a) + (FRONT - ground(a)) * e); a.box.scale.set(z); a.box.zIndex = a.box.y + (pick ? 1 : 0); const lift = Math.min(1, Math.max(0, -o.y / 400)); a.shade.scale.set(1 - 0.35 * lift); a.shade.alpha = 1 - 0.5 * lift
@@ -76,5 +82,6 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
       for (const f of four) if (f !== a) void greet(f, 0.9); await tw.run(0.9, k => { ended = Math.max(0.001, k) }, EASE.linear)
     },
     skip() { tw.finish() },
+    tell(t) { telling = t ? { who: chosen, ...t } : null; if (!t) said = 0 },
   }
 }
