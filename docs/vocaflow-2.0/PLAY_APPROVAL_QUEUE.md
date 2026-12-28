@@ -405,7 +405,7 @@
 - 차례: word-level-1 455(섬 4 · sha `183489d4…c33506`) → story-level-1 755(섬 6 · sha `9eed8481…d94a`) → 끝에 letter-level-1 155(섬 2 · 처음 자리 · sha `b5db10f7…0e03`).
 - 영향: 그 아이의 다음 코스 자리만. 쌓인 진행 · 확인 기록 그대로. 주인공 값은 기기(브라우저)에만 — DB 에 안 쓴다. 운영 0.
 - 복구: 마지막 되돌림 행(letter-level-1 155). 행은 지우지 않는다.
-- 결과: word-level-1 455 1행 — 2026-12-28 00:13:26Z(섬 4 걷기 · 사용자 조율로 걷기 멈춤). 되돌림 행은 57차 끝에 넣는다.
+- 결과: word-level-1 455 1행 — 2026-12-28 00:13:26Z(섬 4 걷기 · 사용자 조율로 걷기 멈춤). story-level-1 755 1행 — 01:21:00Z(섬 6 걷기). 되돌림 letter-level-1 155 1행 — 01:26:48Z(마지막 행 · 다음 코스 자리 원래대로). 걷기 중 개발 서버를 PLAY_DEV_BUNDLE_CHANNEL=dev 없이 띄운 첫 두 번은 섬 1 꾸러미로 보였다(앱 탓 아님 · 다시 띄워 걸음). 주인공 값은 §23 뒤로 서버 칸 hero_picks 에도 남는다(이 아이 picks pip·kol·vox · me kol · say 「I am blue.」 — 개발 아이라 그대로 둔다).
 
 ## 23. 주인공 · 지은 말 서버 칸 — kids_child_profiles.hero_picks + set_kids_child_hero_picks (57차 · 2026-12-28 · 상시 승인 · 사용자 조율 ①)
 
