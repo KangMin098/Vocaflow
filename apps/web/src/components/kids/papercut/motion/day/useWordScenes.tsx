@@ -72,7 +72,7 @@ const SLOT_ART: Readonly<Record<Slot['template'], string[]>> = {
 type Art = Readonly<Record<string, string>>
 const kinArt = (art: Art) => ({ mom: art.mom, dad: art.dad, baby: art.baby, brother: art.brother, sister: art.sister })
 /** 섬 2 의 글자 활동에는 그 섬의 친구(연필 고슴도치)가 곁에서 본다. 섬 1 에서는 아직 만나지 않았다 */
-export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => (course.unitId?.startsWith('i2-') ? { ...DESK, friend: { name: 'hedgehog' as const, atlas: `${P}/friends/hedgehog-atlas.webp` } } : DESK)
+export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => { const n = course.unitId?.startsWith('i2-') ? 'hedgehog' as const : course.unitId?.startsWith('i3-') ? 'frog' as const : null; return n ? { ...DESK, friend: { name: n, atlas: `${P}/friends/${n}-atlas.webp` } } : DESK }
 /** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
 export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const { code, images } = plainAssets(s, art)

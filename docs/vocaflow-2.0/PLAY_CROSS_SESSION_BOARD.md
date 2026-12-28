@@ -1368,3 +1368,42 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 | 0.6배 느리게 | 14 (뒤, 가장 크게 0.26초) |
 
 - 말이 끝나기 전에 시작하는 몸짓: 지금 빠르기 0.4%, 0.75배 3.7%, 0.6배 15.1%. 장면 길이는 늘리지 않으므로, **지금보다 0.75배 넘게 느려지지 않으면** 좋다.
+
+## 105. 구현 ← 비는 화면 다섯 · 이야기꾼 자리 · 화면 크기 맞추기: 끼울 곳 여덟 (D2 · 12-28 밤)
+
+아래 부품은 모두 `papercut/motion` 안에 있다. 끼우는 곳은 내 파일이 아니라 적기만 한다. 여덟 곳 모두 개발 판에 임시로 끼워 형 검사를 지났다.
+
+**비는 화면** (`motion/wait/WaitStage`. 글 · 재촉 · 남은 수 없음. 지금 「나」가 몸으로 보인다)
+
+| 상태 | 주인공이 하는 것 | 끼울 곳 |
+|---|---|---|
+| `late` 그림 · 화면이 늦음 | 빈 책 뒤에서 양쪽으로 내다본다 | ① `app/PlayApp.tsx` 의 `PlayAppSplash`: Moru 와 점 셋 대신 `<WaitStage state="late" />` ② `KidsApp.tsx` 의 `if (!loaded)`: 종이 모습이면 `<Moru />` 대신 같은 것 ③ `PlayOpenSea.tsx`: `!pick && !failed && !harbor` 일 때 |
+| `away` 망이 끊김 | 끊긴 다리 끝에 걸터앉는다. `trying` 이면 널을 놓아 본다 | ④ `PlayAppOffline`: Moru 와 영어 한 줄 대신 `<WaitStage state="away">다시 단추</WaitStage>` ⑤ `PlayOpenSea.tsx` 의 `failed`: 종이배 그림 대신 |
+| `quiet` 소리가 안 남 | 소라를 귀에 대고, 들여다보고, 흔들어 본다 | ⑥ `AudioRecovery.tsx` 의 귀 아이콘 대신 `<WaitStage state="quiet" small trying={pending} style={{ position: 'absolute', inset: '-46px -6px 6px', width: 'auto', height: 'auto' }} />`. 이때 `audio-recovery.test.tsx` 의 「svg 둘」이 하나로 바뀐다 |
+| `nobook` 책이 없음 | 빈 책받침을 닦고 나비가 앉는다 | 항구에 책이 하나도 없을 때는 이미 뜬다. 다른 빈 책장에도 쓸 수 있다 |
+| `done` 오늘 것을 다 함 | 등불 아래 앉아 손을 한 번 흔들고 존다 | 하루 시간을 다 쓴 뒤(`sayGoodbye` 자리)에 권한다. 더 하자고 하지 않는다 |
+
+- 「다시」를 눌러 `PlayAppOffline` 과 `PlayAppSplash` 가 오가도 다리 무대가 이어진다(`late` 가 1.5초 안에 뜨면 널을 놓는 모습으로 선다).
+- 끊긴 뒤에는 그림을 받을 수 없다. 홈이 떠 있을 때 다리와 소라 그림을 미리 받아 둔다(`warmWaits`). 하루 미리 받기에 `WAIT_ART.away` · `WAIT_ART.quiet` 를 넣어 주면 확실하다.
+
+**이야기꾼** (`motion/cast/BookHost`)
+- ⑦ `PaperBook.tsx` 의 `.pb-pip` 안 `<PipFigure …>` 대신, 게임 그림이 켜져 있으면 `<BookHost group={groupOfIslandId(usePaperIslandId())} telling={narrating} page={page} style={{ width: '100%', aspectRatio: '1.1' }} />`.
+- 걸어와 앉고, 읽는 동안 그 아이가 말한다. 섬 1~3 · 4~5 · 6 의 무리에서 아이가 고른 주인공이다.
+- 이야기꾼의 목소리가 아닌 책(열린 바다 · 선생님)은 `group={null}`: 「나」가 곁에서 듣기만 한다. 오늘의 책은 배역 칸을 보고 고른다.
+- 이야기 영상에는 이미 넣었다(자막 왼쪽).
+
+**화면 크기** (1180×820 · 1366×1024 · 2560×1600 · 844×390 에서 화면 스물셋을 찍었다)
+
+| 크기 | 본 것 |
+|---|---|
+| 1180×820 · 1366×1024 | 잘림 · 넘침 · 44px 아래의 누를 곳 없음 |
+| 2560×1600 (배율 1) | 잘림은 없지만 활동의 그림과 단추가 너무 작다 |
+| 844×390 | 책이 보이지 않는다. 따라 쓰기 · 글자 바꾸기 · 문장 만들기의 단추가 화면 밖으로 나간다 |
+
+- ⑧ `KidsApp.tsx` 에 `import './papercut/motion/day/screen-fit.css'` 한 줄. 위 두 크기에서만 움직이고 보통 패드는 그대로다. 활동 열 가지를 다시 찍어 잘림이 없는 것과, 따라 쓰기의 선이 손끝에 맞는 것을 봤다.
+- 남은 것: 844×390 의 섬 지도는 위의 「홈으로」와 아래 깃발 줄이 화면 밖이다(`paper-map.css`).
+- 항구에서 책을 고르면 작은 표지 한 장만 있는 빈 화면(Today's book)을 한 번 거친다. 바로 책을 펴면 좋겠다.
+
+**고친 버그:** 만나는 장면에서 앞에 나온 아이와 되는 아이가 달랐다. 나이대 차례로 서면 Tug 이 앞에 있는데 그대로 넘어가면 Pip 이 되었다. 이제 앞에 보이는 아이가 된다(`MeetMoment.tsx`).
+
+§101 은 고쳐진 것을 봤다.

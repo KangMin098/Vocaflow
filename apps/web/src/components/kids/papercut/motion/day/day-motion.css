@@ -9,6 +9,8 @@
   opacity: 0; transition: opacity var(--dur-fast, 180ms) ease;
 }
 .pw-caption[data-on] { opacity: 1; }
+/* 이야기꾼은 자막 왼쪽에 앉는다. 그림 가운데를 가리지 않게 작게 */
+.pw-host { left: max(1.6%, env(safe-area-inset-left)); bottom: 2.4%; width: min(15vw, 21vh); height: min(14vw, 19vh); pointer-events: none; }
 .pw-skip { position: absolute; top: 16px; left: 16px; opacity: 0.72; }
 .pw-skip:focus-within { opacity: 1; }
 

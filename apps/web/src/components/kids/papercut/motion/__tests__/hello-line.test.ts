@@ -1,6 +1,7 @@
 // 새 무리의 첫 말이 놓일 자리(cast/hello-line)와, 목소리가 달라져도 말하는 때를 같게 재는지(voice-window)
 import { describe, expect, it } from 'vitest'
 import { HELLO_TEXT, helloLine, helloPath } from '../cast/hello-line'
+import { frontOf } from '../cast/MeetMoment'
 import { windowOf } from '../voice-window'
 
 const RATE = 24_000
@@ -19,4 +20,10 @@ describe('배역이 달라도 같은 자로 잰다', () => {
   })
   it('말 사이의 쉼을 갈라, 그동안 입을 다물게 한다', () => { const w = windowOf(voice([[0.1, 0.6], [1, 1.5]], 2), RATE); expect(w?.talk).toHaveLength(2); expect(w?.talk?.[0][1]).toBeCloseTo(0.6, 1); expect(w?.talk?.[1][0]).toBeCloseTo(1, 1) })
   it('낱말 끝의 짧은 자음은 자르지 않는다', () => { const w = windowOf(voice([[0.1, 0.4], [0.5, 0.53]], 1), RATE); expect(w?.end).toBeCloseTo(0.53, 1) })
+})
+
+describe('만나는 장면에서 앞에 선 아이', () => {
+  it('보이는 아이가 되는 아이다: 나이대 차례로 서면 그 첫째, 차례가 맞지 않으면 정한 첫째', () => {
+    expect(frontOf(1, ['tug', 'fen', 'pip', 'zig'])).toBe('tug'); expect(frontOf(1)).toBe('pip'); expect(frontOf(2, ['tug', 'fen', 'pip', 'zig'])).toBe('bix')
+  })
 })

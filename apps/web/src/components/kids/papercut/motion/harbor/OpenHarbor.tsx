@@ -8,6 +8,7 @@ import { STAGE, type Fit } from '../castle/gate-scene'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import { buildHarborScene, type HarborHandle } from './harbor-scene'
 import { moored, type HarborTheme } from './plan'
+import { WaitStage } from '../wait/WaitStage'
 import '../castle/gate-bridge.css'
 import styles from './harbor.module.css'
 
@@ -23,6 +24,7 @@ export function OpenHarbor({ themes, at = null, reduced = false, paused, listeni
   const go = (id: string) => { if (open) return; sfx('swish'); setOpen(id); onTheme?.(id); void scene.current?.open(id).then(() => { if (alive.current) { setUp(true); back.current?.focus({ preventScroll: true }) } }) }
   const leave = () => { sfx('tap'); setUp(false); onTheme?.(null); void scene.current?.open(null).then(() => { if (alive.current) setOpen(null) }) }
   const theme = docked.find(t => t.id === open)
+  if (!docked.length) return <div className="gb-root" data-moment="harbor"><WaitStage state="nobook" reduced={reduced} onReady={onReady} /></div> // 아직 떠 있는 배가 없다: 빈 책받침 곁에서 기다린다
   return (
     <div className="gb-root" data-moment="harbor">
       <PixiStage name="open-harbor" build={build} reduced={reduced} paused={paused} onReady={() => { setReady(true); onReady?.(); if (at && docked.some(t => t.id === at)) go(at) }} onFallback={onFallback} />
@@ -30,7 +32,7 @@ export function OpenHarbor({ themes, at = null, reduced = false, paused, listeni
         {ready && !open && scene.current?.hits.map(h => <button key={h.id} type="button" className="gb-hit" aria-label={docked.find(t => t.id === h.id)?.label} style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }} onClick={() => go(h.id)} />)}
         {theme && <div className={styles.shelf} data-up={up || undefined} role="group" aria-label={theme.label}>
           {theme.levels.slice(0, 4).map((books, i) => <div key={i} className={styles.row} style={{ top: 38 + i * 160 }}>
-            {books.map(b => <button key={b.id} type="button" className={styles.book} aria-label={b.title} onClick={() => { sfx('tap'); onBook(b.id) }}><img src={b.cover} alt="" loading="lazy" draggable={false} /></button>)}
+            {books.map(b => <button key={b.id} type="button" className={styles.book} aria-label={b.title} onClick={() => { sfx('tap'); onBook(b.id) }}><img src={b.cover} alt="" loading="lazy" draggable={false} onError={e => { e.currentTarget.style.visibility = 'hidden' }} /></button>)}
           </div>)}
         </div>}
         {theme && <div className={styles.badge} data-up={up || undefined} aria-hidden="true"><img src={theme.picture} alt="" draggable={false} /></div>}
