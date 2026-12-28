@@ -1867,3 +1867,11 @@ main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 
 - **D1 · D3 ← 쪽 그림 다시 그리기**: `docs/vocaflow-2.0/PLAY_WORD_FRIENDS_PAGE_REDRAW.json` — 200권 1,177쪽(redraw=yes) + 배경 확인 344쪽 + 카메오 30, 섬 1 부터. 쪽마다 참조 그림 이름(첫 모습)이 붙어 있다. Ren 쪽은 닮음 고친 참조가 나온 뒤에.
 - 글 고침: 「The Sea and the Snow」 my son → my friend 를 dev DB(책 alt · page_words · narration_v2)에 반영. 「I Am a Bee」는 Mub 가 꿀벌 그림이라 그대로.
 - 구현: 소리 `openai/cast/<voice>/` 지도는 §106 그대로. 바뀐 두 문장의 새 소리는 다음 배역 실행에서 생긴다.
+
+## 111. 조율 · D2 · 콘텐츠 · 구현 ← 말벗 이야기 장면 자리 42개가 섰다 (구현 62차 6 · 12-29)
+
+- 자리: 섬 처음 들어갈 때 `i{섬}-open`(6) · 레벨 마침 `i{섬}-l{1~5}`(30 · 전체 레벨 1~30) · 섬 마침 `i{섬}-close`(6). 차례: 레벨 만남 → (섬 끝이면) 섬 마침 → 다음 섬 여는 장면.
+- 자료: `apps/web/src/lib/play-world/friends/scenes.json` — `node scripts/play/friends-scenes-from-story.mjs` 가 PLAY_WORD_FRIENDS_STORY §1 의 `[EN 자리]` 영어 대사만 뽑는다(「틀」 줄 · §3 주인공별 줄 제외 · 재실행해도 media 는 남는다 · `--check`).
+- media 넣는 법(장면마다 하나 이상): `"media": { "video": "/kids/media/story/<id>.mp4", "still": "/kids/media/story/<id>.webp", "component": "<키>" }`. 영상 · 그림은 D2 · 콘텐츠가 `apps/web/public/kids/media/story/` 에 두고 scenes.json 에 주소를 적는다. D2 장면 컴포넌트는 `components/kids/PlayFriendsScenes.tsx` 의 `FRIENDS_SCENE_COMPONENTS` 에 키로 한 줄 더한다.
+- media 가 없으면 장면은 뜨지 않는다(지금 42개 모두 비어 있음 → 화면 변화 없음). 영상을 못 틀면 still 로, 둘 다 없으면 조용히 넘긴다. 진행을 막지 않는다.
+- 아이마다 한 번(이 기기 `everyen-play-friends-scenes-seen:<child>`) · 화면 어디를 눌러도 넘긴다 · 지금 자리와 다음 레벨 자리의 영상 · 그림을 하루 미리 받기 캐시에 받는다. PLAY_FRIENDS 꺼짐 = 지금과 같다.
