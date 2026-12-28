@@ -75,7 +75,7 @@ export function editionVoiceClip(edition: PlayEdition | null, appPath: string): 
 }
 
 interface Addressed { id: string; revision: string }
-interface BundleLike { courses: readonly (Addressed & { unitId: string })[]; units: readonly { id: string; quizId: string; courseIds: readonly string[] }[]; quizzes: readonly Addressed[] }
+interface BundleLike { courses: readonly (Addressed & { unitId?: string })[]; units: readonly { id: string; quizId: string; courseIds: readonly string[] }[]; quizzes: readonly Addressed[] }
 export interface EditionIdMap { courses: Record<string, string>; units: Record<string, string>; quizzes: Record<string, string>; changed: string[] }
 
 /**

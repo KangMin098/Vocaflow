@@ -30,8 +30,8 @@ export function PlayStartGuardianChoice({ bundleIslands, busy, failed, onFresh, 
     <h2 id="play-start-guardian-title" className="break-keep">어디서 시작할까요?</h2>
     <p className="break-keep">처음 한 번만 고릅니다. 나중에 보호자 화면에서 시작 섬을 더 낮출 수 있어요.</p>
     <div className="play-start-guardian-choices">
-      <button type="button" disabled={busy || !!end} onClick={onFresh}><strong>처음부터</strong><span className="break-keep">섬 1 첫 묶음부터 시작해요.</span></button>
-      <button type="button" disabled={busy || !!end} onClick={onFinder}><strong>조금 아는 아이</strong><span className="break-keep">3분 안의 짧은 소리 찾기로 섬 1~4 가운데 시작 섬을 정해요. 아이 화면에는 점수가 나오지 않아요.</span></button>
+      <button type="button" disabled={busy} onClick={onFresh}><strong>처음부터</strong><span className="break-keep">섬 1 첫 묶음부터 시작해요.</span></button>
+      <button type="button" disabled={busy} onClick={onFinder}><strong>조금 아는 아이</strong><span className="break-keep">3분 안의 짧은 소리 찾기로 섬 1~4 가운데 시작 섬을 정해요. 아이 화면에는 점수가 나오지 않아요.</span></button>
     </div>
     {bundleIslands < 2 && <p className="break-keep">지금 꾸러미에는 섬 1만 있어 찾기 결과와 관계없이 섬 1에서 시작해요.</p>}
     <p className="break-keep">건너뛴 섬의 낱말은 「다시 만나기」에 조금씩 나와요. 배운 낱말로 세지 않아요.</p>
