@@ -9,6 +9,7 @@ import type { OfKind } from '../activities/types'
 import { CutButton, CutPaper } from './CutPaper'
 import { cutPath, seedOf } from './cut-shapes'
 import { fold, wobble } from './PapercutRoot'
+import { useHeroName } from './motion/cast/hero-name'
 import { Bush, CloudPuff, Flower, HornBird, Hill, PaperMoon, PaperStar, PaperSun, PipFigure, Stump, type PipState } from './art'
 import { PaperCutWord } from './PaperCutWord'
 import './paper-word-motion.css'
@@ -130,6 +131,7 @@ export interface PaperChoiceProps {
 }
 
 function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, instructionSpeaking = false, onInstruction, audioPosition, onChoose, stateOf, solved, hinting, mistakes, status, next }: PaperChoiceProps) {
+  const heroName = useHeroName()
   const artOn = useGameArtOn()
   const standees = useRef(new Map<string, HTMLButtonElement>())
   const replayRef = useRef(onReplay)
@@ -242,7 +244,7 @@ function PaperChoiceScene({ activity, answer, promptRef, speaking, onReplay, ins
       {/* 서는 움직임(.pc-stand)은 바깥 틀에, 환호 뜀은 단추에 — 자세가 바뀌어도 서는 움직임이 다시 돌지 않는다(사라짐 방지) */}
       <span className="pc-choice-pip-slot pc-stand" style={{ ['--pc-stand-i' as string]: 4 }}>
         <button type="button" className="pc-touch pc-sized pc-choice-pip" data-pip={pip} data-saying={saying || undefined} data-speaking={instructionSpeaking}
-          aria-label="핍 안내 다시 듣기" aria-pressed={instructionSpeaking} onClick={event => { wobble(event.currentTarget, 'paper-flap'); onInstruction?.() }}>
+          aria-label={`${heroName} 안내 다시 듣기`} aria-pressed={instructionSpeaking} onClick={event => { wobble(event.currentTarget, 'paper-flap'); onInstruction?.() }}>
           <PipFigure state={pip} pose={mouth} />
         </button>
       </span>

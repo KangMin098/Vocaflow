@@ -7,6 +7,8 @@ import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import type { Fit, HitBox } from './castle/gate-scene'
 import { STAGE } from './castle/gate-scene'
 import type { SpokenLine } from './castle/PaperMoment'
+import { INTRO_NAME } from './grow/cast'
+import { leadNow } from './grow/growth'
 import { placeHoldStill } from './hold-still'
 import { PixiStage, type SceneContext, type SceneHandle } from './PixiStage'
 import './castle/gate-bridge.css'
@@ -83,7 +85,7 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
   const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [])
   const hit = scene.current?.hit
   return (
-    <div className="gb-root" data-moment={name}>
+    <div className="gb-root" data-moment={name} role="group" aria-label={INTRO_NAME[leadNow()]}>
       <PixiStage name={`moment-${name}`} build={mount} reduced={reduced} paused={hold} onDrawn={() => { if (!holding.current) dropStill.current() }} onReady={() => { setReady(true); p.current.onReady?.() }} onFallback={() => { p.current.onReady?.(); p.current.onEnd() }} />
       {!waiting && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>

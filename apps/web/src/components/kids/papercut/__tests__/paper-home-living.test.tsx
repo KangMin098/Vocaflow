@@ -1,6 +1,6 @@
 // apps/web/src/components/kids/papercut/__tests__/paper-home-living.test.tsx
 // @vitest-environment happy-dom
-// 살아 있는 홈(게시판 §81 · §82): 자란 만큼이 있으면 HomeWorld 를 people · known · onWord 와 함께 켜고, 장면이 서면 멈춘 주인공을 뺀다.
+// 살아 있는 홈(게시판 §81 · §82): 자란 만큼이 있으면 HomeWorld 를 people · known · onWord 와 함께 켜고, 주인공은 지금 돌 위에 늘 선다(게시판 §86: 장면 안에 두면 돌이 얼굴을 가린다). 장면에는 곁 친구만 산다.
 // 그리지 못하면(onFallback) 지금 홈과 멈춘 주인공으로 돌아간다.
 import React, { useEffect } from 'react'
 import { act } from 'react'
@@ -10,7 +10,7 @@ import type { PaperHomeProps } from '../contracts'
 import type { KidsCourse } from '../../contracts'
 import { KIDS_COURSES } from '@/app/kids/_data/catalog'
 
-type WorldProps = { people?: boolean; known?: readonly string[]; onWord?: (word: string) => void; reduced?: boolean; onReady?: () => void; onFallback?: (reason: string) => void; growth?: unknown }
+type WorldProps = { people?: boolean | 'friends'; known?: readonly string[]; onWord?: (word: string) => void; reduced?: boolean; onReady?: () => void; onFallback?: (reason: string) => void; growth?: unknown }
 const mocks = vi.hoisted(() => ({ outcome: 'ready' as 'ready' | 'fail' | 'wait', last: null as null | WorldProps }))
 
 vi.mock('next/dynamic', () => ({
@@ -56,18 +56,18 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.useRealTimers() }
 const mount = (p: PaperHomeProps) => act(() => root.render(<PaperHome {...p} />))
 
 describe('PaperHome living home', () => {
-  it('turns the living home on with people, recorded words and a word player, and drops the still hero once it stands', () => {
+  it('turns the living home on with people, recorded words and a word player, and keeps the still hero on the current stone', () => {
     const p = props()
     mount(p)
     expect(host.querySelector('[data-living-home=ready] [data-world-stub]')).not.toBeNull()
-    expect(mocks.last?.people).toBe(true)
+    expect(mocks.last?.people).toBe('friends')
     expect([...(mocks.last?.known ?? [])].sort()).toEqual(['cat', 'dog'])
     act(() => mocks.last?.onWord?.('dog'))
     expect(p.play).toHaveBeenCalledWith('/kids/media/dog.wav')
     act(() => mocks.last?.onWord?.('cat'))
     expect(p.play).toHaveBeenCalledWith('/kids/media/voice-g1/word/cat.wav')
-    expect(host.querySelector('.ph-pip')).toBeNull()
-    expect(host.querySelector('.ph-pip-spot')).toBeNull()
+    expect(host.querySelectorAll('.ph-pip')).toHaveLength(1)
+    expect(host.querySelector('[aria-current=step] .ph-pip')).not.toBeNull()
     // 시작 단추는 그대로 — 지금 돌이 시작한다
     expect(host.querySelector('[aria-current=step] [data-destination=start]')).not.toBeNull()
   })
@@ -78,7 +78,7 @@ describe('PaperHome living home', () => {
     expect(world).not.toBeNull()
     expect(host.querySelector('.ph-scene > .ph-world')).toBeNull()
     expect(world!.compareDocumentPosition(host.querySelector('.ph-stones')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(host.querySelector('.ph-pip')).toBeNull()
+    expect(host.querySelectorAll('.ph-pip')).toHaveLength(1)
   })
 
   it('keeps the still hero until the scene stands', () => {

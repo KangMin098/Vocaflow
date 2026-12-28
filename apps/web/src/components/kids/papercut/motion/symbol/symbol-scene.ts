@@ -7,6 +7,7 @@ import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type PartSpec, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
+import { isCut } from '../cuts'
 import { makeMachineKit } from '../machine/parts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
@@ -15,9 +16,10 @@ import { pipRig } from '../rig/pip-rig'
 import { TRICK_ATLAS, trickActor } from '../grow/trick-actor'
 import { castSheet, groupOf } from '../grow/cast'
 import { companions, leadNow } from '../grow/growth'
+import { finale, finaleMates, type Ending } from '../grow/finale'
 import { glad, rest } from '../grow/stances'
 import type { TrickWord } from '../grow/tricks'
-import { SYMBOLS, viewOf, type SymbolIsland } from './plan'
+import { PIECES, SYMBOLS, viewOf, type SymbolIsland } from './plan'
 import sequences from './symbol-sequences.json'
 import { airNow, fallOf, gradeOf, isDark, worldTier } from '../world/air'
 import { grounded, groundMark, groundPair, oneSheet } from '../world/ground'
@@ -49,6 +51,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   const tier = worldTier(input.island), air = airNow(), W = (n: string) => `/kids/papercut/world/${n}.webp`, peak = groundMark(A.sky), extra = tier === 1 ? [] : input.island === 4 ? [W('prop-pinwheel')] : input.island === 6 ? [W('prop-lamp'), W('light')] : []
   // 앞선 주인공들은 떠나지 않는다: 유닛을 마칠 때마다 「나」의 곁에서 같이 기뻐한다
   const by = companions(); await PIXI.Assets.load([...urls, ...extra, ...(peak ? [peak] : []), ...by.flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
+  const flatLight = isCut('glow')
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
   const { sky, field, mark } = groundPair(PIXI, tex(A.sky), tex(A.field), peak ? tex(peak) : null)
   const world = new PIXI.Container(), back = new PIXI.Container(), site = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
@@ -91,7 +94,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
     if (tier === 1) return
     for (const [i, s] of spins.entries()) s.rotation = reduced ? 0 : clock * (0.9 + i * 0.4) + 5 * big
     arm.rotation = 1.25 * (1 - Math.min(1, big * 1.6)); for (const [i, b] of bulbs.entries()) b.s.alpha = Math.min(1, b.a * (reduced ? 1 : Math.min(1, Math.max(0, clock * 1.6 - i * 0.12))) * (0.94 + 0.06 * Math.sin(clock * 2.6 + i * 1.9)) + 0.2 * big)
-    if (tier === 3) { shine.visible = alive >= 0 && !reduced; if (shine.visible) band.position.set(lerp(FRAME.x - 160, FRAME.x + FRAME.w + 160, clamp(alive * 1.25)), GROUND - 260) }
+    if (tier === 3) { shine.visible = alive >= 0 && !reduced && !flatLight; if (shine.visible) band.position.set(lerp(FRAME.x - 160, FRAME.x + FRAME.w + 160, clamp(alive * 1.25)), GROUND - 260) }
   }
 
   // ── 갈고리 · 줄 · 낱말 그림표 ──
@@ -117,10 +120,11 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   const pal = A.friend ? friendRig(PIXI, A.friend.name, tex(A.friend.atlas), 270) : null, spot = { x: 1060, y: GROUND + 6 }
   if (pal) { back.addChild(new PIXI.Graphics().ellipse(spot.x, spot.y, 58, 9).fill({ color: 0x2c4a1c, alpha: 0.28 })); front.addChildAt(pal.view, 0); pal.view.position.set(spot.x, spot.y) }
   const mates = by.map((w, i) => { const h = 206, x = [100, groupOf(leadNow()) === 3 ? 418 : 356][i], y = GROUND - 12, R = pipRig(PIXI, BODY_RIG, body.sprite, h, w); back.addChild(new PIXI.Graphics().ellipse(x, y, 44, 7).fill({ color: 0x2c4a1c, alpha: 0.24 }), R.view); return { R, x, y, k: h / BODY_RIG.height } })
-  let joy = 0, clock = 0
+  let joy = 0, clock = 0, endAt = -1; const ending: Ending = n % 6 ? 'unit' : n === PIECES ? 'island' : 'level'
   const pose = () => {
-    for (const [i, m] of mates.entries()) { const o = rest(m.R, clock + 1.1 + i, reduced), hop = reduced ? 0 : Math.abs(Math.sin(clock * 6 + i * 1.4)) * 120 * joy; m.R.turn(held ? 0.7 : 0.4); if (joy > 0.05) { glad(m.R, joy, 0); m.R.face('happy') } m.R.view.position.set(m.x + o.x * m.k, m.y + (o.y - hop) * m.k) }
+    for (const [i, m] of mates.entries()) { const o = rest(m.R, clock + 1.1 + i, reduced), with_ = endAt < 0 ? { joy, gaze: 0 } : finaleMates(pip.stage(), ending, reduced ? 9 : clock - endAt - i * 0.12), hop = reduced ? 0 : Math.abs(Math.sin(clock * 6 + i * 1.4)) * 120 * with_.joy; m.R.turn(held ? 0.7 : 0.4 + 0.4 * with_.gaze * (1 - with_.joy)); if (with_.gaze > with_.joy) { m.R.joint('head').rotation -= 0.12 * with_.gaze; m.R.eyes(true, 8, -12 * with_.gaze) } if (with_.joy > 0.05) { glad(m.R, with_.joy, 0); m.R.face('happy') } m.R.view.position.set(m.x + o.x * m.k, m.y + (o.y - hop) * m.k) }
     if (pal) { pal.pose(clock, { joy, look: held ? -1 : -0.4, still: reduced }); pal.view.y = spot.y - (feet.y - pip.view.y) * 0.8 }
+    if (endAt >= 0) { const q = finale(pip, ending, clock - endAt, clock, reduced), u = 330 / BODY_RIG.height; pip.view.position.set(feet.x + q.x * u, feet.y + q.y * u); pip.view.scale.set(u * q.sx, u * q.sy); pip.view.rotation = q.r; return }
     pip.reset(); const b = reduced ? 0 : Math.sin(clock * 2.4), up = joy
     pip.joint('head').rotation = 0.018 * b + (held ? -0.05 + 0.07 * clamp((carry.x - SHOW.x) / 300) : 0); pip.joint('tail').rotation = 0.05 * b + 0.12 * up * Math.sin(clock * 9)
     if (held) { pip.front('arm-upper-r', true); pip.joint('arm-upper-r').rotation = -1.35; pip.joint('arm-lower-r').rotation = -0.2 + 0.08 * b } // 저기 — 조각을 가리킨다
@@ -182,7 +186,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
     switch (`${s.part}.${s.move}`) {
       case 'line.say': if (!instant) hooks.say(); break
       case 'pip.look': break
-      case 'pip.cheer': over(instant, 0.22, k => { joy = k }, EASE.out); if (!instant) void tw.run(0.5, k => { pip.view.y = feet.y - 46 * Math.sin(Math.PI * k) }, EASE.linear); break
+      case 'pip.cheer': if (!short_) { endAt = clock; joy = 1; break } over(instant, 0.22, k => { joy = k }, EASE.out); if (!instant) void tw.run(0.5, k => { pip.view.y = feet.y - 46 * Math.sin(Math.PI * k) }, EASE.linear); break
       case 'pip.trick': if (!star || !input.trick) break; swap(true); if (instant) star.still(null); else if (reduced) star.still(input.trick); else void star.play(input.trick, 2250); break
       case 'crane.bring': over(instant, 0.62, k => { carry = { x: SHOW.x, y: lerp(-260, SHOW.y, k), z: bigZoom } }, EASE.out); break
       case 'crane.place': { const y0 = SHOW.y; over(instant, 0.58, k => { const e = EASE.inOut(k); carry = { x: lerp(SHOW.x, home.x, e), y: lerp(y0, home.y, EASE.in(k)) - 70 * Math.sin(Math.PI * k), z: lerp(bigZoom, view.zoom, e) } }, EASE.linear); break }
@@ -194,6 +198,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
       case 'symbol.alive': if (reduced || instant) break; played.clear(); burst('confetti', SITE.x, GROUND - 260, 26, 420); void tw.run(1.55, k => { alive = k >= 1 ? -1 : k }, EASE.linear); break
     }
   }
+  let short_ = false
   const relayout = (w: number, h: number) => {
     const fit = fitStage(w, h)
     world.position.set(fit.x, fit.y); world.scale.set(fit.scale)
@@ -215,7 +220,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
       clock += dt; draw(); star?.tick(dt); tw.advance(dt); player?.advance(dt); shade.alpha = Math.max(0.3, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },
-    play(name, hooks) { return new Promise<void>(res => { const q = SYMBOL_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } if (name.endsWith('short')) carry = { x: SHOW.x, y: SHOW.y, z: bigZoom }; player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
+    play(name, hooks) { return new Promise<void>(res => { const q = SYMBOL_SEQUENCES[name as keyof typeof sequences]; if (!q) { res(); return } short_ = name.endsWith('short'); if (short_) carry = { x: SHOW.x, y: SHOW.y, z: bigZoom }; player = new SequencePlayer(q, (s, i) => perform(s, i, hooks), () => { player = null; res() }) }) },
     skip() { if (player) { tw.finish(); player.skip() } },
   }
 }

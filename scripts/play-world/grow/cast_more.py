@@ -1,7 +1,7 @@
 # cast_more.py — 둘째 · 셋째 무리의 나머지 여섯. cast_art 가 이름으로 불러 쓴다. 조각 이름과 관절 자리는 대표(Bix · Ren)와 같고 덧조각만 저마다 다르다.
 #   Rok 오소리(씩씩 · 산을 오른다)  Kol 카멜레온(차분 · 지켜보고 적는다)  Jot 하늘다람쥐(장난 · 연을 날린다)
 #   Lum 나방(호기심 · 등불을 든다)  Vox 용(씩씩 · 뿔피리를 분다)  Wim 산토끼(장난 · 해와 달 인형극)
-import math, numpy as np
+import math, cv2, numpy as np
 import stage_art as A
 from stage_art import Part, smooth
 PAL = {
@@ -23,6 +23,16 @@ def P(p, pts, *a, **k): p.lay(p.poly(smooth(pts)), *a, **k)
 def O(p, x, y, rx, ry, c, th=9, cast=.3, r=0., **k): p.lay(p.poly(ell(x, y, rx, ry, r)), c, th, cast, **k)
 def L(p, pts, w, c, th=3, cast=0., **k): p.lay(p.line(smooth(pts, 12, False), w), c, th, cast, **k)
 def flipped(p): q = Part(1932 - p.x0 - p.w, p.y0, 1932 - p.x0, p.y0 + p.h); q.o = p.o[:, ::-1].copy(); return q
+# 셋째 무리의 나이(12-28): 몸은 다 자란 비례 그대로 두고 얼굴로 나이를 내린다 — 큰 눈, 낮고 넓은 눈 자리, 넓은 볼, 짧고 높은 눈썹.
+YOUNG = {'ren': (1.36, 12, 8), 'lum': (1.14, 12, 4), 'vox': (1.34, 14, 8), 'wim': (1.26, 8, 6)} # (눈 크기, 바깥으로, 아래로)
+def young(E, who):
+    if who not in YOUNG: return E
+    k, out, dy = YOUNG[who]; Q = Part(E.x0 - 40, E.y0 - 40, E.x0 + E.w + 40, E.y0 + E.h + 40)
+    for x, d in ((878, -1), (1054, 1)):
+        h = E.o.copy(); cut = 966 - E.x0; h[:, cut:] = h[:, cut:] * (d > 0); h[:, :cut] = h[:, :cut] * (d < 0); a = h[..., 3:] / 255
+        M = np.float32([[k, 0, x + d * out - Q.x0 - k * (x - E.x0)], [0, k, 738 + dy - Q.y0 - k * (738 - E.y0)]]); w = cv2.warpAffine(np.dstack([h[..., :3] * a, h[..., 3]]), M, (Q.w, Q.h), flags=cv2.INTER_CUBIC); A_ = np.clip(w[..., 3:], 0, 255); rgb = np.clip(w[..., :3] / np.maximum(A_ / 255, 1e-3), 0, 255); m = A_ / 255
+        Q.o[..., :3] = Q.o[..., :3] * (1 - m) + rgb * m; Q.o[..., 3:] = np.maximum(Q.o[..., 3:], A_)
+    return Q
 class Set:
     def __init__(s, who): s.who, s.c, s.out, s.ex = who, PAL[who], {}, {}
     def put(s, k, p, j=(966, 1024)): s.out[k] = (p, j)
@@ -38,16 +48,19 @@ class Set:
                 if ring: O(E, x, 738, 74, 70, ring[0], 9, .28); O(E, x, 738, 58, 54, ring[1], 8, .1)
                 if kind == 'closed': E.lay(E.line(smooth([(x - 38, 730), (x, 754), (x + 38, 730)], 10, False), 13), INK, 3, 0); continue
                 if kind == 'happy': E.lay(E.line(smooth([(x - 38, 752), (x, 712), (x + 38, 752)], 10, False), 14), INK, 3, 0); continue
-                if almond: k = [(x - d * 46, 744), (x - d * 20, 704), (x + d * 16, 694), (x + d * 54, 718), (x + d * 34, 764), (x - d * 6, 780), (x - d * 34, 768)]
+                if almond: k = [(x - d * 43, 738), (x - d * 30, 700), (x + d * 2, 685), (x + d * 34, 698), (x + d * 48, 732), (x + d * 34, 768), (x, 786), (x - d * 30, 772)]
                 else: k = [(x + a * big, 738 + b * big) for a, b in ((-42, 0), (-30, -42), (0, -54), (30, -42), (42, 0), (28, 40), (0, 50), (-28, 40))]
                 lim = E.poly(smooth(k)); E.lay(lim, (252, 246, 236), 7, .3, (1, 4), 4); b_ = big * iz; X, Y = x + 3 + gx, 742 + gy; O(E, X, Y, 31 * b_, 38 * b_, iris, 7, 0, only=lim); O(E, X, Y + 12 * iz, 23 * b_, 22 * b_, iris2, 9, 0, only=lim); O(E, X, Y, 16 * b_, 25 * b_, (26, 22, 28), 3, 0, only=lim); O(E, X + 12 * b_, Y - 20 * iz, 11 * big, 12 * big, (255, 254, 250), 2, 0, only=lim); O(E, X - 12, Y + 18, 5, 5, (240, 248, 240), 2, 0, only=lim)
                 if low: P(E, [(x - 60 * big, 792), (x - 40 * big, 764), (x, 756 - low), (x + 40 * big, 764), (x + 60 * big, 792), (x, 806)], ring[1] if ring else s.c['SKIN'], 7, .22)
-                if almond: L(E, [(x - d * 50, 742), (x - d * 20, 702), (x + d * 18, 690), (x + d * 66, 708)], 11, INK, 4)
+                if almond: L(E, [(x - d * 40, 716), (x - d * 24, 693), (x + d * 3, 683), (x + d * 30, 693), (x + d * 45, 717)], 6, INK, 4)
                 if kind == 'half' or sleepy: y = 0 if kind == 'half' else -14; P(E, [(x - 54 * big, 734 + y), (x - 36 * big, 684 + y), (x, 668 + y), (x + 36 * big, 684 + y), (x + 54 * big, 734 + y), (x, 726 + y)], lid, 7, .3)
-            return E
+            return young(E, s.who)
         s.put('eyes-open', one('open')); s.put('eyes-closed', one('closed')); s.add('eyes-happy', one('happy'), 'head', (966, 1024), 1); s.add('eyes-half', one('half'), 'head', (966, 1024), 1)
         if GROUP[s.who] == 3: [s.add(f'eyes-{n_}', one('open', *v), 'head', (966, 1024), 1) for n_, v in GAZE.items()]
-    def brow(s, c, w=17, y=0): b = Part(790, 590, 960, 700); b.lay(b.line(smooth([(834, 662 + y), (872, 640 + y), (916, 650 + y)], 10, False), w), c, 6, .2, (1, 3), 3); s.both('brow', b, 'head', (876, 650), 3)
+    def brow(s, c, w=17, y=0):
+        if s.who in YOUNG: y -= 34; X = (830, 862, 896)
+        else: X = (834, 872, 916)
+        b = Part(780, 540, 960, 700); b.lay(b.line(smooth([(X[0], 662 + y), (X[1], 640 + y), (X[2], 650 + y)], 10, False), w), c, 6, .2, (1, 3), 3); s.both('brow', b, 'head', (876, 650), 3)
     def done(s): return s.out, s.ex
 def small(p, k, j, kx=None):
     """다 그린 조각을 매달린 자리 j 를 그대로 두고 줄인다. 셋째 무리의 옷자락 · 날개 · 막대는 몸을 가리지 않게 짧다(12-28)"""
@@ -166,7 +179,7 @@ def lum():
     s = Set('lum'); S, S2, W = s.c['SKIN'], s.c['SKIN2'], (252, 242, 222); H = head(S, ROUND)
     for i in range(80): a_ = A.rng.uniform(0, 2 * np.pi); r = A.rng.uniform(.5, .96); x, y = 966 + 345 * r * math.cos(a_), 742 + 225 * r * math.sin(a_); u = np.array([x - 966, (y - 742) * 1.4]); u = u / np.hypot(*u) * 24; H.lay(H.line([(x, y), (x + u[0], y + u[1])], 4), (240, 220, 180) if i % 2 else (196, 164, 120), 2, 0, only=H.poly(smooth(ROUND)))
     P(H, [(676, 806), (816, 792), (930, 806), (966, 790), (1002, 806), (1116, 792), (1256, 806), (1270, 880), (1150, 954), (966, 992), (782, 954), (662, 880)], W, 16, .14, (1, 5), 9)
-    for d in (-1, 1): O(H, 966 + d * 256, 838, 48, 38, (236, 142, 104), 9, 0); O(H, 966 + d * 116, 734, 92, 88, (150, 104, 92), 14, .1); O(H, 966 + d * 116, 734, 74, 70, (246, 224, 180), 12, 0)
+    for d in (-1, 1): O(H, 966 + d * 250, 842, 60, 48, (240, 140, 108), 9, 0); O(H, 966 + d * 116, 734, 92, 88, (150, 104, 92), 14, .1); O(H, 966 + d * 116, 734, 74, 70, (246, 224, 180), 12, 0)
     for x, y, r in ((966, 610, 17), (926, 584, 12), (1006, 584, 12)): H.lay(H.poly(star(x, y, r * 1.7)), (206, 110, 66), 5, .2)
     O(H, 966, 802, 16, 11, (150, 92, 72), 5, .15); s.put('head', H); s.eyes((74, 62, 124), (134, 118, 196), big=1.2); s.brow(S2, 14, -26)
     p = Part(240, -150, 780, 660); sp = smooth([(706, 560), (640, 380), (540, 200), (410, 60), (300, 30)], 14, False); n = len(sp) # 깃털 더듬이
@@ -205,7 +218,7 @@ def vox():
     for r in range(7): # 비늘
         for i in range(11): x, y = 966 + (i - 5) * 74 + (r % 2) * 37, 540 + r * 56; H.lay(H.line(smooth([(x - 26, y), (x, y + 20), (x + 26, y)], 8, False), 5), (84, 148, 156) if (i + r) % 3 else S2, 2, 0, only=lim)
     P(H, [(760, 880), (820, 806), (900, 772), (966, 764), (1032, 772), (1112, 806), (1172, 880), (1120, 962), (966, 1002), (812, 962)], B, 18, .3, (2, 7), 9); [L(H, [(858 - i * 6, 930 + i * 26), (966, 948 + i * 26), (1074 + i * 6, 930 + i * 26)], 5, (206, 174, 118), 2, 0, only=lim) for i in range(2)]
-    for d in (-1, 1): O(H, 966 + d * 40, 806, 15, 10, (150, 104, 72), 5, 0, d * .5); O(H, 966 + d * 252, 806, 44, 32, (222, 124, 88), 9, 0); P(H, [(966 + d * 46, 690), (966 + d * 100, 646), (966 + d * 190, 634), (966 + d * 230, 676), (966 + d * 150, 672), (966 + d * 84, 700)], S2, 10, .2)
+    for d in (-1, 1): O(H, 966 + d * 40, 806, 15, 10, (150, 104, 72), 5, 0, d * .5); O(H, 966 + d * 246, 826, 60, 48, (236, 128, 92), 9, 0); None
     s.put('head', H); s.eyes((222, 150, 44), (252, 206, 92), almond=True); s.brow(C_, 20, -6)
     p = Part(230, 0, 780, 680); q = smooth([(700, 580), (600, 520), (470, 430), (370, 300), (330, 150), (360, 60)], 14, False); n = len(q) # 뒤로 휜 큰 뿔
     for i in range(0, n - 1, 5): k = i / n; p.lay(p.tube(q[i], q[min(n - 1, i + 8)] + 1e-3, 124 * (1 - k) ** .8 + 16, 118 * (1 - k) ** .8 + 12), (240, 214, 160) if (i // 5) % 2 else (216, 180, 116), 12, .32)
@@ -241,7 +254,7 @@ def wim():
     s = Set('wim'); S, S2, W, K = s.c['SKIN'], s.c['SKIN2'], (254, 248, 236), (232, 150, 128)
     H = head(S, [(608, 730), (636, 580), (770, 500), (966, 486), (1162, 500), (1296, 580), (1324, 730), (1290, 870), (1130, 966), (966, 1006), (802, 966), (642, 870)])
     P(H, [(790, 846), (860, 790), (940, 776), (966, 786), (992, 776), (1072, 790), (1142, 846), (1106, 940), (966, 982), (826, 940)], W, 16, .24, (1, 6), 9); P(H, [(904, 500), (966, 488), (1028, 500), (1010, 620), (966, 700), (922, 620)], W, 14, .1); O(H, 966, 792, 28, 19, (214, 92, 84), 8, .3)
-    for d in (-1, 1): O(H, 966 + d * 254, 824, 50, 42, (240, 150, 116), 10, 0)
+    for d in (-1, 1): O(H, 966 + d * 250, 836, 62, 52, (244, 152, 124), 10, 0)
     P(H, [(1084, 640), (1150, 650), (1176, 740), (1150, 820), (1076, 836), (1000, 810), (980, 740), (1010, 662)], S2, 14, .1); s.put('head', H) # 한쪽 눈가의 얼룩
     s.eyes((74, 132, 74), (150, 196, 98), big=1.1); s.brow((150, 112, 84), 17, -10)
     def ear(fold):

@@ -50,8 +50,8 @@ const G = gear.pieces as unknown as Record<Piece, { c: number[]; h: number; join
 /** 물건 조각의 가운데(그 단계의 판)와 배율. 머리에 얹는 것은 단계 1 의 판 그대로 */
 export function fitGear(s: Stage, n: Piece): Fit {
   const p = G[n], [x, y] = p.c
-  // 둘째 · 셋째 무리는 이마의 물건(물안경 · 띠 · 보석)이 누구인지를 말한다. 모자는 작게, 정수리에 얹는다
-  if (n === 'cap' && s > 1) return { x: x + 26, y: y - 92, sx: 0.66, sy: 0.66 }
+  // 둘째 · 셋째 무리는 이마의 물건(물안경 · 띠 · 보석)이 누구인지를 말한다. 책 쪽 그림의 그 아이와도 같아야 하니 모자는 가방에 걸어 둔다
+  if (n === 'cap' && s > 1) { const b = fitGear(s, 'bag'); return { x: b.x + 34, y: b.y - 92, sx: 0.3, sy: 0.3 } }
   if (s === 1 || p.joint !== 'body') return { x, y, sx: 1, sy: 1 }
   const S = STAGES[s], tall = p.h / gear.scale, wide = 963 + (x - 963) * 0.94
   switch (n) {

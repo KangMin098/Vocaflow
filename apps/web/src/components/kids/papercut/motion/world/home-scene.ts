@@ -3,25 +3,28 @@
 // 누르는 것과 글은 부모(DOM)가 그린다. 여기의 움직임은 모두 배경의 결이라 아이가 기다릴 것이 없다. 그림은 scripts/play-world/grow/make_home.py 가 짓는다.
 import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { ambientScale, seeded, type Feature } from '../core'
+import { isCut } from '../cuts'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { pipRig } from '../rig/pip-rig'
 import { clamp, ease, hump, moveArm } from '../grow/stances'
 import { liveAct, lifeNow } from './home-life'
 import { firstKnown, landTargets, MARK_WORDS, partAt, PART_WORDS, pick, TOUCH_S, type Knows, type Part, type Target } from './home-touch'
-import { castSheet } from '../grow/cast'
+import { groupOf, castSheet } from '../grow/cast'
 import { companions, leadNow } from '../grow/growth'
 import { dimmed, HOME, LAMPS, LIGHTS, MARKS, scaleAt, WEATHER_LIGHT, type HomeTime, type HomeWeather } from './home-plan'
 
 /** touch: 화면의 한 점을 눌렀을 때. 아는 낱말로 답할 수 있으면 그것이 움직이고 낱말과 글이 뜰 자리(화면 좌표)를 돌려준다 */
 export type HomeHandle = SceneHandle & { touch: (sx: number, sy: number, knows: Knows) => { word: string | null; x: number; y: number } | null }
-export type HomeSceneInput = { /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다(홈의 핍 자리를 DOM 이 그리면 끈다) */ people?: boolean; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
+export type HomeSceneInput = { /** 1 은 지금 홈의 그림 세 장 위에 주인공만 산다 */ tier: 1 | 2 | 3; marks: number; time?: HomeTime; weather?: HomeWeather; /** 주인공과 곁 친구를 길에 세운다. 'friends' = 곁 친구만, 멈춘 주인공 · 돌 · 책 · 이름표와 겹치지 않는 언덕에(홈의 주인공 자리를 DOM 이 그릴 때) */ people?: boolean | 'friends'; /** 다른 장면의 뒤에 깔 때: 앞마당의 소품을 치운다 */ clear?: boolean; /** 소리를 듣는 동안이면 true — 배경 움직임이 줄어든다 */ listening?: () => boolean; base?: string }
+/** 곁 친구만 설 때의 발 자리(화면의 가로 · 세로 비율)와 키(화면 높이의 비율). 홈의 DOM: 주인공 0.05~0.30 · 첫 돌 0.33 아래 0.68~ · 나무집 · 놀이터 0.36~0.62 위 ~0.56 · 책 0.78~ */
+export const FRIENDS_AT = [[0.43, 0.715], [0.36, 0.665]] as const, FRIENDS_TALL = 0.148
 const TAU = Math.PI * 2, wrap = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a))
 
 export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): Promise<HomeHandle> {
   const { PIXI, root, size, reduced } = ctx, { tier } = input, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, p = (n: string) => `${B}/${n}.webp`
   const base = tier === 1, time = tier === 3 ? input.time ?? 'day' : 'evening', weather = tier === 3 ? input.weather ?? 'clear' : 'clear', L = LIGHTS[time], WL = WEATHER_LIGHT[weather], marks = Math.min(MARKS.length, Math.max(0, base ? 0 : input.marks)), bare = base || !!input.clear
-  const people = input.people ? [leadNow(), ...companions()] : []
+  const aside = input.people === 'friends', people = input.people ? [...(aside ? [] : [leadNow()]), ...companions()] : []
   const U = { sky: base ? p('home1-far') : w(tier === 3 ? 'home3-paper' : 'home2-sky'), back: w(tier === 3 ? 'home3-back' : 'home2-back'), mid: base ? p('home1-mid') : w(tier === 3 ? 'home3-mid' : 'home2-mid'), front: base ? p('home1-front') : w('home2-front'), light: w('light'), boat: w('prop-boat'), pin: w('prop-pinwheel'), sails: w('mark-sails'), ca: p('map-cloud-a'), cb: p('map-cloud-b'), cc: p('map-cloud-c'), gull: p('prop-gull'), fly: p('prop-butterfly') }
   const extra = [1, 2, 3, 4].map(i => w(`prop-flag-${i}`)), mark = Array.from({ length: marks }, (_, i) => w(`mark-${i + 1}`)), lit = tier === 3 ? [w('home3-key'), w('home3-cool'), w('prop-lamp')] : [], bodies = people.length ? [p('body/body-atlas'), ...people.flatMap(x => (x === 'pip' ? [] : [castSheet(x)]))] : []
   const urls = [...Object.values(U), ...extra, ...mark, ...lit, ...bodies]; await PIXI.Assets.load(urls)
@@ -33,6 +36,7 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
   const world = new PIXI.Container(); root.addChild(world)
   /** 움직이지 않는 겹들을 한 장으로 합친다(화면을 덮는 겹이 그리는 값의 거의 전부다) */
   const baked: Texture[] = [], bake = (...ls: Container[]) => { const box = new PIXI.Container(); box.addChild(...ls); const t = ctx.app.renderer.generateTexture({ target: box, frame: new PIXI.Rectangle(0, 0, HOME.w, HOME.h), resolution: 1 }); baked.push(t); box.destroy({ children: true }); return new PIXI.Sprite(t) }
+  const dimmer = isCut('glow') // 빛을 한 겹만
   const glow = (to: Container, x: number, y: number, r: number, c: number, a: number, ry = r) => { const s = sp(U.light); s.position.set(x, y); s.width = r * 2; s.height = ry * 2; s.tint = c; s.alpha = a; s.blendMode = 'add'; to.addChild(s); return s }
 
   // ── 하늘과 바다 ──
@@ -52,7 +56,7 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
     else disc.circle(4, 6, R + 1).fill({ color: 0x0a1030, alpha: 0.4 }).circle(0, 0, R).fill(0xfff3d2).circle(-16, -12, 11).fill({ color: 0xd9c9a6, alpha: 0.7 }).circle(14, 10, 15).fill({ color: 0xd9c9a6, alpha: 0.6 }).circle(-8, 24, 7).fill({ color: 0xd9c9a6, alpha: 0.6 })
     orb.addChild(disc); orb.alpha = 1 - Math.min(1, WL.veil * 1.9); orb.position.set(L.orb.x, L.orb.y); sky.addChild(orb)
     // 바다에 비친 빛 길
-    for (let i = 0; i < 9; i++) { const g = glow(sky, L.orb.x + (i % 2 ? 18 : -14), HOME.horizon + 12 + i * i * 2.6, 70 + i * 16, L.orb.kind === 'sun' ? 0xffe0a4 : 0xc8dcff, 0.5 * L.orb.glow * (1 - WL.veil), 5 + i * 0.8); g.label = 'shine' }
+    for (let i = 0; i < 9; i += dimmer ? 3 : 1) { const g = glow(sky, L.orb.x + (i % 2 ? 18 : -14), HOME.horizon + 12 + i * i * 2.6, 70 + i * 16, L.orb.kind === 'sun' ? 0xffe0a4 : 0xc8dcff, 0.5 * L.orb.glow * (1 - WL.veil), 5 + i * 0.8); g.label = 'shine' }
   }
   const shine = sky.children.filter(c => c.label === 'shine')
   const clouds = (base ? [] : [[U.ca, 250, 118, 0.62, 5], [U.cb, 760, 116, 0.44, 8], [U.cc, 1230, 186, 0.52, 6.5], ...(tier === 3 ? [[U.ca, 1480, 250, 0.34, 4], [U.cb, 520, 232, 0.32, 3.4]] : [])]).map(([u, x, y, k, v]) => {
@@ -99,23 +103,24 @@ export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): 
   const lampS: Sprite[] = [], pools: { s: Sprite; a: number; p: number }[] = []
   if (tier === 3) for (const [i, o] of LAMPS.entries()) {
     const k = scaleAt(o.y), s = sp(w('prop-lamp'), 0.5, 0.97); cast(o.x, o.y, 26 * k); s.scale.set(k * 0.72); s.position.set(o.x, o.y); s.tint = tint(L.lamp ? dimmed(L.ground, 1.25) : L.ground); things.addChild(s); lampS.push(s)
-    if (L.lamp) { const y = o.y - 270 * k * 0.72; for (const [x, yy, r, a, ry] of [[o.x, o.y + 6 * k, 250 * k, 0.5, 74 * k], [o.x, y, 120 * k, 0.75, 120 * k], [o.x, y, 34 * k, 1, 34 * k]]) pools.push({ s: glow(things, x, yy, r, 0xffb347, a * L.lamp, ry), a: a * L.lamp, p: i * 1.7 }) }
+    if (L.lamp) { const y = o.y - 270 * k * 0.72; for (const [x, yy, r, a, ry] of [[o.x, o.y + 6 * k, 250 * k, 0.5, 74 * k], [o.x, y, 120 * k, 0.75, 120 * k], [o.x, y, 34 * k, 1, 34 * k]].filter((_, j) => !dimmer || j === 1)) pools.push({ s: glow(things, x, yy, r, 0xffb347, a * L.lamp, ry), a: a * L.lamp, p: i * 1.7 }) }
   }
 
   // ── 주인공과 곁 친구 ──
   const kit = people.length ? makeBodyKit(PIXI, tex(bodies[0])) : null
-  const walkers = people.map((who, i) => { const h = i ? 176 - i * 8 : 250, x = i ? 560 + (i - 1) * 104 : 330, y = i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y, h, k: h / BODY_RIG.height } })
+  const at0 = size(), z0 = Math.max(at0.w / HOME.w, at0.h / HOME.h), onScreen = (u: number, v: number) => [(u * at0.w - (at0.w - HOME.w * z0) / 2) / z0, HOME.h - (at0.h * (1 - v)) / z0]
+  const walkers = people.map((who, n) => { const i = aside ? n + 1 : n, [ax, ay] = aside ? onScreen(FRIENDS_AT[n % 2][0], FRIENDS_AT[n % 2][1]) : [0, 0], h = aside ? (FRIENDS_TALL * at0.h) / z0 / (groupOf(who) === 3 ? 1.17 : 1) : i ? 176 - i * 8 : 250, x = aside ? ax : i ? 560 + (i - 1) * 104 : 330, y = aside ? ay : i ? 772 - (i - 1) * 6 : 846, r = pipRig(PIXI, BODY_RIG, kit!.sprite, h, who); cast(x - h * 0.1, y, h * 0.24, 0.34); r.view.position.set(x, y); if (tier === 3) { glow(things, x, y - h * 0.5, h * 0.62, 0xffdca0, 0.42, h * 0.66); r.view.tint = tint(dimmed(L.ground, 1.45)) } things.addChild(r.view); return { r, i, x, y, h, k: h / BODY_RIG.height } })
 
   const front = slice(full(U.front), base ? 600 : 718, HOME.h); front.tint = tint(L.near); front.width = HOME.w * 1.03; const front0 = -HOME.w * 0.015; world.addChild(front)
   const fly = sp(U.fly); fly.scale.set(46 / fly.texture.width); fly.tint = tint(L.ground); const gulls = [0, 1].map(i => { const s = sp(U.gull); s.scale.set((i ? 42 : 60) / s.texture.width); s.tint = tint(L.back); s.visible = !base; sky.addChild(s); return s }); if (!bare && (!L.lamp || tier === 2) && (weather === 'clear' || weather === 'breeze')) world.addChild(fly)
-  const flies = Array.from({ length: tier === 3 && L.lamp >= 1 && weather !== 'rain' && weather !== 'snow' ? 16 : 0 }, () => ({ s: glow(world, 0, 0, 15, 0xe8ff8a, 0.9), x: 160 + rnd() * 1200, y: 560 + rnd() * 380, p: rnd() * TAU, f: 0.3 + rnd() * 0.5 }))
+  const flies = Array.from({ length: tier === 3 && L.lamp >= 1 && weather !== 'rain' && weather !== 'snow' && !dimmer ? 16 : 0 }, () => ({ s: glow(world, 0, 0, 15, 0xe8ff8a, 0.9), x: 160 + rnd() * 1200, y: 560 + rnd() * 380, p: rnd() * TAU, f: 0.3 + rnd() * 0.5 }))
 
   // ── 날씨 ──
-  let fall = weather === 'rain' ? 90 : weather === 'snow' ? 70 : weather === 'breeze' ? 14 : 0
+  let fall = Math.round((weather === 'rain' ? 90 : weather === 'snow' ? 70 : weather === 'breeze' ? 14 : 0) * (isCut('weather') ? 0.25 : 1))
   const drop = new PIXI.Graphics(); if (weather === 'rain') drop.roundRect(-2, -24, 4, 48, 2).fill({ color: 0xf2f9ff, alpha: 0.95 }); else if (weather === 'snow') drop.circle(0, 0, 6).fill(0xffffff); else drop.ellipse(0, 0, 9, 4.4).fill(0xffb7c0)
   const dt_ = fall ? ctx.app.renderer.generateTexture({ target: drop, resolution: 2 }) : null
   const drops = Array.from({ length: fall }, () => { const s = new PIXI.Sprite(dt_!), z = 0.5 + rnd() * 0.9; s.anchor.set(0.5); s.scale.set(z); s.alpha = 0.45 + z * 0.35; world.addChild(s); return { s, z, x: rnd() * HOME.w, y: rnd() * HOME.h, p: rnd() * TAU } })
-  const rings = Array.from({ length: weather === 'rain' ? 10 : 0 }, (_, i) => { const g = new PIXI.Graphics().ellipse(0, 0, 24, 8).stroke({ width: 2.4, color: 0xe8f6ff }); things.addChild(g); const u = i / 10; g.position.set(260 + u * 860 + rnd() * 60, 890 - u * 190 + rnd() * 30); return { g, p: rnd() } })
+  const rings = Array.from({ length: weather === 'rain' && !isCut('weather') ? 10 : 0 }, (_, i) => { const g = new PIXI.Graphics().ellipse(0, 0, 24, 8).stroke({ width: 2.4, color: 0xe8f6ff }); things.addChild(g); const u = i / 10; g.position.set(260 + u * 860 + rnd() * 60, 890 - u * 190 + rnd() * 30); return { g, p: rnd() } })
   drop.destroy()
 
   const fit = (W: number, Hh: number) => { const k = Math.max(W / HOME.w, Hh / HOME.h); world.scale.set(k); world.position.set((W - HOME.w * k) / 2, Hh - HOME.h * k) }

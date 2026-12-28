@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { ArrowRight, RotateCcw, X } from 'lucide-react'
 import { PixiStage, type SceneContext } from '../PixiStage'
 import { createStall, onScale, trayX, type Point, type Stall } from './scene'
+import { PlayHero, PlayTier } from '../play/PlayTier'
 import { label, plural, target, MarketRound, type Attempt, type Mode } from './round'
 import styles from './market.module.css'
 
@@ -110,6 +111,8 @@ export function MarketScale({ sessionId, onAttempt, offer }: Props) {
     <div className={styles.stage}>
       {reduced !== undefined && <PixiStage name="market-scale" build={build} reduced={reduced}
         onReady={() => offer ? next(offer.mode) : setPhase('menu')} onFallback={() => setPhase('unavailable')} />}
+      <PlayTier place="orchard" />
+      <PlayHero at={[83, 69, 31]} answer={attempt && phase === 'result' ? (correct ? (attempt.hinted ? 'helped' : 'right') : 'again') : null} reduced={reduced} />
       <div className={styles.line} aria-live="polite">
         {phase === 'loading' ? '…' : phase === 'unavailable' ? 'Market unavailable' : r?.ask.say ?? 'Orchard market'}
       </div>

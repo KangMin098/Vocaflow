@@ -10,6 +10,7 @@ import type { KidsActivity } from '../contracts'
 import { KidsFigure as Figure } from '../KidsFigure'
 import { PaperWord } from '../PaperWord'
 import { Next } from './Next'
+import { PickStage } from '../papercut/motion/pick/PickStage'
 import type { KidsActivityProps as Props, OfKind } from './types'
 import { sentenceChoiceDisplay } from '@/lib/play-content/reviewed-phonics-pictures'
 import { replayCueSrc, startCueSrc } from '@/lib/play-content/guide-cue'
@@ -37,6 +38,7 @@ function PickScene({ id, kind, answer, promptAudio, prompt, options, instruction
   const material = useReviewedLetterMaterial(useMaterial)
   const state = (value: string) => solved ? (value === answer ? 'solved' : 'idle') : hinting && value === answer ? 'hint' : out.includes(value) ? 'out' : 'idle'
   return <div className={`kids-choice-scene kids-activity-board ${className}${material.ready ? ' pc-change-ready' : ''}`} onPointerDownCapture={useMaterial ? material.lockIfNotReady : undefined} onKeyDownCapture={useMaterial ? material.lockIfNotReady : undefined} data-state={solved ? 'solved' : out.length ? 'retry' : 'listening'}>
+    {kind === 'read-pick' && <PickStage />}
     <button ref={promptButton} className="kids-prompt" data-speaking={playingAudio === promptAudio} aria-label="다시 듣기" onClick={() => { if (listenIsHelp && first.current === null) heard.current = true; play(promptAudio) }}>{prompt}<Volume2 size={32} aria-hidden="true" /></button>{extra}
     <div className="kids-choices">{options.map(option => <button key={option.value} className={`kids-answer ${state(option.value) === 'hint' ? 'kids-hint' : ''}`} data-choice-state={state(option.value)} aria-label={option.label} disabled={solved || out.includes(option.value)} onClick={() => choose(option.value)}>{option.content}{solved && option.value === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button>)}</div>
     <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hinting ? '반짝이는 답을 눌러 봐요.' : out.length ? '고른 것을 접었어요. 다시 듣고 남은 것 중에서 골라 봐요.' : instruction}</p>
@@ -200,6 +202,7 @@ export function ReadMatchActivity({ activity, play, onComplete, onFeedback }: Pr
   }
   const hint = !done && out.length >= 2 ? current : -1
   return <div className="kids-choice-scene kids-activity-board kids-read-match" data-state={done ? 'solved' : out.length ? 'retry' : 'listening'}>
+    <PickStage />
     <ol className="kids-match-words" lang="en">{activity.words.map((word, index) => <li key={word.word} data-state={index < current ? 'done' : index === current ? 'now' : 'wait'}>{word.word}{index < current && <Check size={26} aria-hidden="true" />}</li>)}</ol>
     <div className="kids-choices">{activity.shown.map(word => <button key={word} className={`kids-answer ${hint === word ? 'kids-hint' : ''}`} data-choice-state={word < current ? 'solved' : out.includes(word) ? 'out' : hint === word ? 'hint' : 'idle'} aria-label={`${activity.words[word].ko} 그림`} disabled={done || word < current || out.includes(word)} onClick={() => pick(word)}><span className="kids-card-art" aria-hidden="true"><Figure word={activity.words[word]} size={110} /></span></button>)}</div>
     <p className="kids-sr" role="status">{done ? '모두 이었어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 그림을 눌러 봐요.' : out.length ? `접힌 그림 말고 다른 그림에서 ${activity.words[current].word} 를 찾아요.` : `${activity.words[current].word} 낱말의 그림을 골라요.`}</p>

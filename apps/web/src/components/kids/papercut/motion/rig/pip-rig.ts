@@ -7,6 +7,7 @@ import { wearCraft, type Crafted } from '../craft/craft-rig'
 import { wearGear, type Worn } from '../grow/gear'
 import { CAST, castSheet, faceFor, groupOf, type Face, type Who } from '../grow/cast'
 import { Spring } from '../core'
+import { isCut } from '../cuts'
 import { leadNow } from '../grow/growth'
 import { boardTo, onPart, PARTS_DRAWN, seatOf, stageScale, STAGES, type GrownStage, type Stage } from '../grow/stages'
 import { buildJoints, type RigData } from './joints'
@@ -155,8 +156,9 @@ export function pipRig(PIXI: SceneContext['PIXI'], data: RigData, sprite: (name:
     const amount = group === 3 ? 1 : group === 2 ? 0.45 : 0; if (!amount) return
     for (const d of drag) { const now_ = world(d.n), by = last.on ? Math.max(-0.35, Math.min(0.35, now_ - d.was)) : 0; d.was = now_; d.spring.target = 0; d.spring.velocity -= by * (d.n === 'head' ? 4.2 : d.n.includes('lower') ? 7 : 2.4) * amount; d.spring.step(1 / 60); const v = Math.max(-0.42, Math.min(0.42, d.spring.value)); joints[d.n].skew.set(-v, v) }
   }
+  const still = isCut('sway') // 머리 · 옷이 몸과 한 덩어리로 움직인다
   const lag = () => {
-    if (!extra.size) return
+    if (!extra.size || still) return
     follow()
     const b = joints.body.rotation + view.rotation, hd = b + joints.head.rotation, dx = last.on ? view.x - last.x : 0, dy = last.on ? view.y - last.y : 0, db = last.on ? b - last.b : 0, dh = last.on ? hd - last.h : 0; last.x = view.x; last.y = view.y; last.b = b; last.h = hd; last.on = true
     const unit = Math.max(0.05, Math.abs(view.scale.y))

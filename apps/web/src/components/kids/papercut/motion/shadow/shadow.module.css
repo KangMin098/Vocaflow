@@ -26,11 +26,20 @@
 .card[data-off] { opacity: 0; pointer-events: none; }
 /* 상영: 막 한가득, 등불에 비친 종이 그림처럼 */
 .card[data-lit] { left: 30%; top: 23.6%; width: 40%; height: 29%; background: none; box-shadow: none; filter: sepia(.35) contrast(1.12) drop-shadow(0 0 .5cqw #7a431d88); animation: flicker 2.6s ease-in-out infinite; }
-.crowd { position: absolute; left: 41%; bottom: 32%; width: 18%; height: 11%; background: url('/kids/papercut/castle/pip-sit.webp') center bottom / contain no-repeat; filter: brightness(0) opacity(.86); transform: translateY(130%); opacity: 0; transition: transform .6s, opacity .4s; z-index: 3; pointer-events: none; }
+.crowd { position: absolute; left: 30%; bottom: 31.6%; width: 40%; height: 12.5%; display: flex; align-items: flex-end; justify-content: center; gap: 2.4cqw; filter: brightness(0) opacity(.86); transform: translateY(130%); opacity: 0; transition: transform .7s cubic-bezier(.3, 1.2, .5, 1), opacity .4s; z-index: 3; pointer-events: none; }
+.crowd img { height: 88%; width: auto; animation: watch 2.8s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.crowd img[data-group='2'] { height: 104%; animation-delay: -.9s; }
+.crowd img[data-group='3'] { height: 122%; animation-delay: -1.7s; }
+/* 단계 2: 막 아래에 발밑 등 · 단계 3: 두 줄기 빛이 막을 비춘다 */
+.stage[data-tier='2'] .screen::after, .stage[data-tier='3'] .screen::after { content: ''; position: absolute; left: 3%; right: 3%; bottom: -13%; height: 11%; background: radial-gradient(ellipse 5% 100% at 50% 100%, #fff0b0, #ffc65a88 55%, #0000) 0 0 / 14.28% 100%; opacity: .75; }
+.beams { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s .2s; background: conic-gradient(from 112deg at 6% -10%, #0000 0, #ffe9a855 6deg, #ffe9a855 15deg, #0000 21deg), conic-gradient(from 227deg at 94% -10%, #0000 0, #ffe9a855 6deg, #ffe9a855 15deg, #0000 21deg); -webkit-mask-image: linear-gradient(#000 52%, #0000 68%); mask-image: linear-gradient(#000 52%, #0000 68%); }
+.stage[data-dark] .beams { opacity: 1; animation: search 6s ease-in-out infinite alternate; }
 .stage[data-dark] .crowd { transform: none; opacity: 1; }
 .bar { position: absolute; left: 50%; top: 84%; transform: translate(-50%, -50%); display: flex; gap: 2cqw; z-index: 4; }
 .stage .bar button { display: flex; align-items: center; gap: .35em; min-height: 56px; padding: .3em 1em; font: 800 clamp(24px, 3.2cqw, 46px)/1.2 'Baloo 2', sans-serif; color: #123f47; background: #ffedc1; border: 4px solid #fff8df; border-radius: 999px; box-shadow: 0 6px #b96a36, 0 10px 14px #51281659; }
 .bar svg { width: .9em; height: .9em; }
+@keyframes watch { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+@keyframes search { from { transform: translateX(-1.4%); } to { transform: translateX(1.4%); } }
 @keyframes pulse { to { transform: scale(1.18); } }
 @keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .93; } 60% { opacity: .98; } }
-@media (prefers-reduced-motion: reduce) { .card, .crowd, .stage::before { transition: none; } .card[data-lit], .listen[data-busy] svg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .card, .crowd, .stage::before { transition: none; } .card[data-lit], .listen[data-busy] svg, .crowd img, .stage[data-dark] .beams { animation: none; } }

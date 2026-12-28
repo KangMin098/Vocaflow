@@ -11,6 +11,7 @@ import { registerSnapshot } from '../game-art/hold'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Application, Container } from 'pixi.js'
 import { FrameGovernor, type Feature } from './core'
+import { enterStage, sharpest } from './cuts'
 
 type Pixi = typeof import('pixi.js')
 
@@ -37,8 +38,15 @@ export type SceneHandle = {
   probe?: () => { ambientScale: number; particles: number }
 }
 
+/** 화면의 가로 · 세로를 각각 9할 넘게 덮는 보이는 그림의 수 */
+function wideLayers(app: Application): number {
+  const { width, height } = app.screen; let n = 0
+  const walk = (c: Container) => { if (!c.visible || c.alpha <= 0) return; const kids = c.children as Container[]; if (kids?.length) kids.forEach(walk); else { const b = c.getBounds(); if (Math.min(b.maxX, width) - Math.max(b.minX, 0) >= width * 0.9 && Math.min(b.maxY, height) - Math.max(b.minY, 0) >= height * 0.9) n++ } }
+  try { walk(app.stage) } catch { return -1 }
+  return n
+}
 /** 측정용 — 검사 도구가 읽는다(값만, 비밀 없음) */
-export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[] }
+export type MotionStats = { renderer: string; frames: number; dts: number[]; shed: Feature[]; running: boolean; fpsCap: number; textures: number; initMs: number; ambient: string[]; ambientScale: number; particles: number; pressAt: number[]; /** 지금 화면을 거의 다 덮는 그림이 몇 겹인가(부를 때 센다). 정지 배경이 합쳐졌으면 한둘이다 */ wide?: () => number }
 declare global { interface Window { __pcMotion?: Record<string, MotionStats> } }
 
 const IDLE_30FPS_MS = 10_000
@@ -140,7 +148,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
           backgroundAlpha: 0,
           antialias: false, // 종이 그림은 가장자리 계단이 거의 안 보이고, 끄면 물 셰이더 단계가 가벼워진다
           autoDensity: true,
-          resolution: Math.min(window.devicePixelRatio || 1, 2),
+          resolution: Math.min(window.devicePixelRatio || 1, sharpest(name)),
           resizeTo: el,
           autoStart: false,
           // 장면 층은 누름을 받지 않는다(누름은 같은 자리 DOM 단추) — Pixi 이벤트 체계의 문서 전체 pointermove 히트 테스트를 끈다(측정 ×4: 누를 때 17ms)
@@ -148,6 +156,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         })
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
         app.canvas.setAttribute('aria-hidden', 'true')
+        const stage = app; stats.wide = () => wideLayers(stage)
         app.canvas.dataset.pixiScene = name
         app.canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none'
         el.appendChild(app.canvas)
@@ -168,6 +177,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         const size = () => ({ w: el.clientWidth, h: el.clientHeight })
         await gate(600)
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
+        enterStage(name)
         handle = await buildRef.current({ PIXI: watched(PIXI, hold), app, root: app.stage, size, reduced })
         if (cancelled) return
         hold(handle.urls)

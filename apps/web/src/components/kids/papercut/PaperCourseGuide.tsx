@@ -8,6 +8,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import type { PaperCourseGuideProps } from './contracts'
+import { useHeroName } from './motion/cast/hero-name'
 import { PipFigure, type PipState } from './art'
 import { wobble } from './PapercutRoot'
 import './paper-activity.css'
@@ -25,6 +26,7 @@ export function pipStateOf(feedback: PaperCourseGuideProps['feedback'], speaking
 }
 
 export function PaperCourseGuide({ feedback, speaking, disabled, onReplay, slow, pip = true }: PaperCourseGuideProps) {
+  const heroName = useHeroName()
   // 시작할 때 잠깐 가리키고, 그 뒤 같은 상태로 5초 넘게 조용하면 다시 가리킨다.
   const [prompting, setPrompting] = useState(true)
   useEffect(() => {
@@ -41,7 +43,7 @@ export function PaperCourseGuide({ feedback, speaking, disabled, onReplay, slow,
     <aside className="pc-guide" data-feedback={feedback} data-speaking={speaking} data-pip={state}>
       <span className="pc-guide-slow">{slow}</span>
       {pip && (
-        <button type="button" className="pc-touch pc-guide-pip pc-stand" style={{ ['--pc-stand-i' as string]: 6 }} disabled={disabled} aria-label="핍 안내 다시 듣기" aria-pressed={speaking}
+        <button type="button" className="pc-touch pc-guide-pip pc-stand" style={{ ['--pc-stand-i' as string]: 6 }} disabled={disabled} aria-label={`${heroName} 안내 다시 듣기`} aria-pressed={speaking}
           onClick={event => { wobble(event.currentTarget, 'paper-flap'); onReplay() }}>
           <PipFigure state={state} />
         </button>

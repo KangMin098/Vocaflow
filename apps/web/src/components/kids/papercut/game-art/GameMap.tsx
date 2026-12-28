@@ -15,6 +15,7 @@ import { DIVE_NORMAL_MS } from '../motion/device-tier'
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
 import { useTimelineSounds } from '../motion/cue-sounds'
+import { useHeroName } from '../motion/cast/hero-name'
 import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, type FlagPicture, type IslandNo } from '../art'
 import { reducedMotion, wobble } from '../PapercutRoot'
 import { gameAsset } from './context'
@@ -25,6 +26,9 @@ import { WordToys, type WordToySpec } from './WordToys'
 import { wordArt } from './word-art'
 import { ISLAND1_SPOTS, ISLAND1_SUMMIT } from './island1-spots'
 import { ISLAND1_PATH_DOCK, ISLAND1_PATH_GATES, ISLAND1_PATH_LINE, ISLAND1_PATH_SPOTS, ISLAND1_PATH_SUMMIT, ISLAND1_PATH_WIDTH_PCT } from './island1-path'
+import { ISLAND4_PATH_DOCK, ISLAND4_PATH_GATES, ISLAND4_PATH_LINE, ISLAND4_PATH_SPOTS, ISLAND4_PATH_SUMMIT } from './island4-path'
+import { ISLAND5_PATH_DOCK, ISLAND5_PATH_GATES, ISLAND5_PATH_LINE, ISLAND5_PATH_SPOTS, ISLAND5_PATH_SUMMIT } from './island5-path'
+import { ISLAND6_PATH_DOCK, ISLAND6_PATH_GATES, ISLAND6_PATH_LINE, ISLAND6_PATH_SPOTS, ISLAND6_PATH_SUMMIT } from './island6-path'
 import { ISLAND2_PATH_DOCK, ISLAND2_PATH_GATES, ISLAND2_PATH_LINE, ISLAND2_PATH_SPOTS, ISLAND2_PATH_SUMMIT } from './island2-path'
 import { ISLAND3_PATH_DOCK, ISLAND3_PATH_GATES, ISLAND3_PATH_LINE, ISLAND3_PATH_SPOTS, ISLAND3_PATH_SUMMIT } from './island3-path'
 import { PathFollower } from '../motion/core'
@@ -157,6 +161,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
   /** 영어 소리가 나는 중 — 배경 움직임 절반 */
   listening?: boolean
 }) {
+  const heroName = useHeroName()
   const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused)
   const listeningRef = useRef(listening)
   useEffect(() => {
@@ -272,7 +277,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
       </ol>
       <SeaLife />
       <SeaWords />
-      <button type="button" tabIndex={-1} ref={boatEl} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)}
+      <button type="button" tabIndex={-1} ref={boatEl} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label={`${heroName}의 배`} style={at(boat)}
         onPointerDown={e => wobble(e.currentTarget.querySelector('.gm-boat-ride'), 'paper-flap')} onClick={e => onBoat(e.currentTarget.querySelector('.pm-boat-ride') as HTMLElement)}>
         <span className="pm-boat-ride gm-boat-ride">
           <BoatSpray />
@@ -357,6 +362,14 @@ export const ISLAND1_LAYOUT: IslandLayout = { bg: 'island1-path-map', stage: 'is
 export const ISLAND2_LAYOUT: IslandLayout = { bg: 'island2-level-map', stage: 'island2', label: '글자 섬 길 그림', line: ISLAND2_PATH_LINE, spots: ISLAND2_PATH_SPOTS, gates: ISLAND2_PATH_GATES, summit: ISLAND2_PATH_SUMMIT, dock: ISLAND2_PATH_DOCK, nodePct: 5.6 }
 /** Accepted Phonics map: five groups of six, with separately measured touch and art sizes. */
 export const ISLAND3_LAYOUT: IslandLayout = { bg: 'island3-level-map', stage: 'island3', label: 'Phonics island path', line: ISLAND3_PATH_LINE, spots: ISLAND3_PATH_SPOTS, gates: ISLAND3_PATH_GATES, summit: ISLAND3_PATH_SUMMIT, dock: ISLAND3_PATH_DOCK, nodePct: 4.2 }
+/** 섬 4 · 5 · 6 — 그림과 자리를 한 번에 적는다(scripts/play-world/grow/make_island_maps.py). 구역 5 × 자리 6 */
+export const ISLAND4_LAYOUT: IslandLayout = { bg: 'island4-level-map', stage: 'island4', label: '낱말 섬 길 그림', line: ISLAND4_PATH_LINE, spots: ISLAND4_PATH_SPOTS, gates: ISLAND4_PATH_GATES, summit: ISLAND4_PATH_SUMMIT, dock: ISLAND4_PATH_DOCK, nodePct: 5.2 }
+export const ISLAND5_LAYOUT: IslandLayout = { bg: 'island5-level-map', stage: 'island5', label: '문장 섬 길 그림', line: ISLAND5_PATH_LINE, spots: ISLAND5_PATH_SPOTS, gates: ISLAND5_PATH_GATES, summit: ISLAND5_PATH_SUMMIT, dock: ISLAND5_PATH_DOCK, nodePct: 5.2 }
+export const ISLAND6_LAYOUT: IslandLayout = { bg: 'island6-level-map', stage: 'island6', label: '이야기 섬 길 그림', line: ISLAND6_PATH_LINE, spots: ISLAND6_PATH_SPOTS, gates: ISLAND6_PATH_GATES, summit: ISLAND6_PATH_SUMMIT, dock: ISLAND6_PATH_DOCK, nodePct: 5.2 }
+/** 섬 번호(0 부터) → 그 섬의 길 그림. 섬 1 은 GameIsland1 의 기본값 */
+export const ISLAND_LAYOUTS: readonly (IslandLayout | undefined)[] = [undefined, ISLAND2_LAYOUT, ISLAND3_LAYOUT, ISLAND4_LAYOUT, ISLAND5_LAYOUT, ISLAND6_LAYOUT]
+/** 본 깃발 · 지난 날을 섬마다 따로 기억하고, 작은 깃발을 쓰는 섬(3 ~ 6) */
+const ownStage = (lay: IslandLayout | null): string | null => (lay && /^island[3-6]$/.test(lay.stage) ? lay.stage : null)
 export function fitsIsland3Layout(levels: readonly { unitIds: readonly string[] }[]): boolean {
   return levels.length === 5 && levels.every(level => level.unitIds.length === 6) && new Set(levels.flatMap(level => level.unitIds)).size === 30
 }
@@ -438,8 +451,9 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
   const who = useLeadWho()
   // 끊김 없는 길 그림이면 그 그림에서 잰 중심선 위 자리(path-trace.cjs), 아니면 옛 디딤돌 그림의 자리
   const lay = layout ?? (bgName === 'island1-path-map' ? ISLAND1_LAYOUT : null)
-  const seenKey = lay?.stage === 'island3' ? `${SEEN_KEY}:island3` : SEEN_KEY
-  const daysKey = lay?.stage === 'island3' ? `${DAYS_KEY}:island3` : DAYS_KEY
+  const own = ownStage(lay)
+  const seenKey = own ? `${SEEN_KEY}:${own}` : SEEN_KEY
+  const daysKey = own ? `${DAYS_KEY}:${own}` : DAYS_KEY
   const bg = lay?.bg ?? bgName
   const spots = lay ? lay.spots : ISLAND1_SPOTS
   const summit = lay ? lay.summit : ISLAND1_SUMMIT
@@ -485,7 +499,7 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
     ? lay
       ? walkAlongPath(lay.line, nowAt > 0 ? spot(nodes[Math.max(0, nowAt - 2)]) : lay.dock, spot(now))
       : [...(nowAt > 0 ? nodes.slice(Math.max(0, nowAt - 2), nowAt).map(spot) : [[16, 86] as const]), spot(now)]
-    : lay?.stage === 'island3' && nodes.some(node => node.state === 'done')
+    : own && nodes.some(node => node.state === 'done')
       ? [spot(nodes.filter(node => node.state === 'done').at(-1)!)]
       : []
   // 같은 길이면 같은 배열 — 다시 그릴 때마다 새 배열이면 DOM 핍이 처음부터 다시 걸었다(r10: 장면 층 상태가 바뀔 때마다 걸음이 되감겨 겹침 끝에 튀었다)
@@ -547,8 +561,8 @@ export function GameIsland1({ nodes, onNode, onPoke, onBack, currentHref, bg: bg
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bg, late, who, nodes.map(n => `${n.id}:${n.state}`).join('|')])
   return (
-    <GameStage bg={bg} className={`gm-island1${lay?.stage === 'island3' ? ' gm-island3' : ''}`} label={lay?.label ?? '소리 섬 길 그림'} canvas={canvas}>
-      {stageOn && <PixiStage key={lay?.stage === 'island3' ? `${walkKey}:${nodes.map(n => n.state).join(',')}` : undefined} name={lay?.stage ?? 'island1'} build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
+    <GameStage bg={bg} className={`gm-island1${own ? ' gm-island3' : ''}`} label={lay?.label ?? '소리 섬 길 그림'} canvas={canvas}>
+      {stageOn && <PixiStage key={own ? `${walkKey}:${nodes.map(n => n.state).join(',')}` : undefined} name={lay?.stage ?? 'island1'} build={build} reduced={reducedMotion()} paused={paused} lazy={late} onReady={canvasReady} onFallback={canvasFallback} onDrawn={canvasDrawn} />}
       <div className="gm-cam" ref={camLayer}>
       <button type="button" tabIndex={-1} className="pm-poke gm-poke gm-summit pc-touch" style={at(summit)} aria-label="섬의 큰 것" data-reacts="wobble" onClick={e => onPoke(e.currentTarget)} />
       {/* 자리 그림 지름 = 길 폭 × 1.2 (누름 칸 .gm-node-spot 5.4% 는 그대로 — 64px 이상) */}

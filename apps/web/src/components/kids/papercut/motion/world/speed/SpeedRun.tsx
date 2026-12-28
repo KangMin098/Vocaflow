@@ -5,12 +5,15 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { MeetMoment } from '../../cast/MeetMoment'
 import { BodyWordScene } from '../../body/BodyMoment'
 import { growthNow, setGrowth } from '../../grow/growth'
+import { OpenHarbor } from '../../harbor/OpenHarbor'
+import { THEMES } from '../../harbor/plan'
 import { SYMBOLS } from '../../symbol/plan'
 import { SymbolGrow } from '../../symbol/SymbolMoment'
 import { setAir, type Air } from '../air'
 import { HomeWorld } from '../HomeWorld'
 import { IslandPassage, UnitFlag } from '../IslandOpening'
-import { summary, verdict, type Row } from './count'
+import { cutsFor, tryCuts, type PadCuts } from '../../cuts'
+import { CUT_SAY, padCuts, readBack, SAY, summary, verdict, type Row } from './count'
 
 const P = '/kids/papercut', isl = (i: number) => `${P}/map-island-${i}.webp`
 const SEA = { bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const, clouds: [`${P}/map-cloud-a.webp`, `${P}/map-cloud-b.webp`, `${P}/map-cloud-c.webp`] as const, boat: `${P}/map-boat.webp`, pip: `${P}/body/body-atlas.webp`, mound: `${P}/prop-bookmound.webp`, flag: `${P}/flag-a.webp`, pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp` }
@@ -19,7 +22,11 @@ const sym = (n: 4 | 6) => ({ atlas: `${P}/symbol/${SYMBOLS[n].name}-atlas.webp`,
 type Go = { onReady: () => void; onEnd: () => void }
 type Scene = { name: string; done: number; air?: Partial<Air>; view: (go: Go) => ReactNode }
 const home = (done: number, time?: Air['time'], weather?: Air['weather']) => function HomeView({ onReady }: Go) { return <HomeWorld growth={{ islandsDone: done, levelsDone: done * 5 }} time={time} weather={weather} people onReady={onReady} /> }
+// 항구: 배 열 척이 다 떠 있게 주제마다 책 한 권씩. 표지는 앱에 있는 그림
+const DOCK = THEMES.map((t, i) => ({ id: t.id, label: t.label, picture: isl((i % 6) + 1), levels: [0, 1, 2, 3].map(l => [{ id: `${t.id}-${l}`, title: t.label, cover: isl(((i + l) % 6) + 1) }]) }))
+const meet = (group: 1 | 2 | 3, before: readonly ('pip' | 'bix')[]) => function MeetView(g: Go) { return <MeetMoment group={group} before={before} onPick={() => {}} {...g} /> }
 export const SCENES: readonly Scene[] = [
+  { name: '홈 · 첫째 무리', done: 1, view: home(1) },
   { name: '홈 · 둘째 무리', done: 3, view: home(3) },
   { name: '홈 · 셋째 무리, 낮', done: 5, view: home(5, 'day') },
   { name: '홈 · 셋째 무리, 밤', done: 5, view: home(5, 'night') },
@@ -32,7 +39,11 @@ export const SCENES: readonly Scene[] = [
   { name: '유닛 마침 · 섬 6', done: 5, view: g => <SymbolGrow assets={sym(6)} island={6} n={18} {...g} /> },
   { name: '뜻 장면 · 섬 1', done: 0, view: g => <BodyWordScene word="foot" assets={{ atlas: SEA.pip, ...LAND, butterfly: `${P}/prop-butterfly.webp`, footprint: `${P}/prop-footprint.webp` }} {...g} /> },
   { name: '뜻 장면 · 섬 6', done: 5, view: g => <BodyWordScene word="foot" assets={{ atlas: SEA.pip, ...LAND, butterfly: `${P}/prop-butterfly.webp`, footprint: `${P}/prop-footprint.webp` }} {...g} /> },
-  { name: '새 무리 만나기', done: 5, view: g => <MeetMoment group={3} before={['pip', 'bix']} onPick={() => {}} {...g} /> },
+  { name: '첫 만남', done: 0, view: meet(1, []) },
+  { name: '둘째 무리 만나기', done: 3, view: meet(2, ['pip']) },
+  { name: '셋째 무리 만나기', done: 5, view: meet(3, ['pip', 'bix']) },
+  { name: '항구 · 낮', done: 6, view: ({ onReady }) => <OpenHarbor themes={DOCK} onBook={() => {}} onReady={onReady} /> },
+  { name: '항구 · 밤', done: 6, air: { time: 'night' }, view: ({ onReady }) => <OpenHarbor themes={DOCK} onBook={() => {}} onReady={onReady} /> },
 ]
 const SETTLE = 700, SPAN = 5000, GIVE_UP = 25000
 
@@ -40,7 +51,7 @@ function gpu(): string {
   try { const g = document.createElement('canvas').getContext('webgl'), x = g?.getExtension('WEBGL_debug_renderer_info'); const n = g && x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : '알 수 없음'; g?.getExtension('WEBGL_lose_context')?.loseContext(); return n } catch { return '알 수 없음' }
 }
 export function SpeedRun() {
-  const [at, setAt] = useState(-1), [rows, setRows] = useState<Row[]>([]), [about, setAbout] = useState(''), [copied, setCopied] = useState(false), ready = useRef<() => void>(() => {}), before = useRef(growthNow())
+  const [at, setAt] = useState(-1), [rows, setRows] = useState<Row[]>([]), [about, setAbout] = useState(''), [copied, setCopied] = useState(false), [given, setGiven] = useState(''), [trial, setTrial] = useState<PadCuts | null>(null), ready = useRef<() => void>(() => {}), before = useRef(growthNow())
   useEffect(() => { setAbout(`화면 ${window.innerWidth}×${window.innerHeight}, 배율 ${window.devicePixelRatio}, 그림 장치 ${gpu()}`) }, [])
   useEffect(() => {
     if (at < 0) return
@@ -50,7 +61,7 @@ export function SpeedRun() {
     const poke = () => window.dispatchEvent(new Event('pointerdown')), late = window.setTimeout(() => next({ fps: null, slow: null, ready: null, shed: '' }), GIVE_UP)
     ready.current = () => { ready.current = () => {}; poke(); window.clearTimeout(late); const took = performance.now() - t0; window.setTimeout(() => {
       const all = Object.values(window.__pcMotion ?? {}), from = all.map(x => x.frames), gaps: number[] = [], a = performance.now(); let last = a
-      const loop = (t: number) => { if (stop) return; if (t > last) { gaps.push(t - last); last = t } if (t - a < SPAN) raf = requestAnimationFrame(loop); else { gaps.sort((x, y) => x - y); const drawn = all.map((x, i) => x.frames - from[i]), top = drawn.indexOf(Math.max(...drawn)); next({ fps: drawn[top] ? (drawn[top] / (t - a)) * 1000 : null, slow: gaps[Math.floor(gaps.length * 0.95)] ?? null, ready: took, shed: (all[top]?.shed ?? []).join(', ') }) } }
+      const loop = (t: number) => { if (stop) return; if (t > last) { gaps.push(t - last); last = t } if (t - a < SPAN) raf = requestAnimationFrame(loop); else { gaps.sort((x, y) => x - y); const drawn = all.map((x, i) => x.frames - from[i]), top = drawn.indexOf(Math.max(...drawn)); next({ fps: drawn[top] ? (drawn[top] / (t - a)) * 1000 : null, slow: gaps[Math.floor(gaps.length * 0.95)] ?? null, ready: took, shed: (all[top]?.shed ?? []).join(', '), wide: all[top]?.wide?.() ?? null }) } }
       raf = requestAnimationFrame(loop)
     }, SETTLE) }
     return () => { stop = true; cancelAnimationFrame(raf); window.clearTimeout(late) }
@@ -58,7 +69,8 @@ export function SpeedRun() {
   // 앞 화면이 다 걷힌 뒤 다음 화면의 자람 · 때를 놓는다
   const s = at >= 0 && at < SCENES.length ? SCENES[at] : null, set = useRef(-1)
   if (s && set.current !== at) { set.current = at; window.__pcMotion = {}; setGrowth({ islandsDone: s.done, levelsDone: s.done * 5 }); setAir({ time: s.air?.time ?? 'day', weather: s.air?.weather ?? 'clear' }) }
-  const start = () => { before.current = growthNow(); set.current = -1; setRows([]); setCopied(false); setAt(0) }, text = summary(rows, about)
+  useEffect(() => () => tryCuts(null), [])
+  const start = (cuts: PadCuts | null = null) => { tryCuts(cuts); setTrial(cuts); before.current = growthNow(); set.current = -1; setRows([]); setCopied(false); setAt(0) }, text = summary(rows, about), pasted = given || (rows.length ? text : ''), read = readBack(pasted), plan = padCuts(pasted)
   if (s) return (
     <div style={{ position: 'fixed', inset: 0, background: '#cfe6ee', zIndex: 50 }}>
       <div key={at} style={{ position: 'absolute', inset: 0 }}>{s.view({ onReady: () => ready.current(), onEnd: () => {} })}</div>
@@ -68,16 +80,29 @@ export function SpeedRun() {
   return (
     <main style={{ minHeight: '100vh', background: '#f4f7f8', color: '#22303a', font: '16px/1.6 system-ui', padding: '24px 20px 48px', boxSizing: 'border-box' }}>
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
-        <h1 style={{ font: '700 26px/1.3 system-ui', margin: '0 0 8px' }}>Play 화면 속도 재기</h1>
-        <p style={{ margin: '0 0 16px' }}>{rows.length ? '다 쟀습니다. 아래 표가 이 기기의 숫자입니다.' : `화면 ${SCENES.length}개를 차례로 띄웁니다. 약 ${Math.ceil((SCENES.length * 7.5) / 60)}분 걸리고, 그동안 만지지 않고 두면 됩니다.`}</p>
-        <button type="button" onClick={start} style={{ minHeight: 52, padding: '0 24px', border: 0, borderRadius: 12, background: '#0f5f6b', color: '#fff', font: '700 18px system-ui', cursor: 'pointer' }}>{rows.length ? '다시 재기' : '재기 시작'}</button>
+        <h1 style={{ font: '700 26px/1.3 system-ui', margin: '0 0 8px' }}>{SAY.title}</h1>
+        <p style={{ margin: '0 0 16px' }}>{rows.length ? SAY.done : SAY.before(SCENES.length)}</p>
+        <button type="button" onClick={() => start()} style={{ minHeight: 52, padding: '0 24px', border: 0, borderRadius: 12, background: '#0f5f6b', color: '#fff', font: '700 18px system-ui', cursor: 'pointer' }}>{rows.length ? SAY.again : SAY.start}</button>
+        {trial ? <p style={{ margin: '12px 0 0', fontWeight: 700 }}>{SAY.trying}</p> : null}
         {rows.length ? <>
           <div style={{ overflowX: 'auto', margin: '20px 0 12px' }}><table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff', borderRadius: 12 }}>
-            <thead><tr>{['화면', '초당 장 수', '느린 장', '뜨는 시간', ''].map((h, i) => <th key={i} style={{ textAlign: i ? 'right' : 'left', padding: '10px 12px', borderBottom: '2px solid #d5dfe3', fontSize: 14, whiteSpace: 'nowrap' }}>{h}</th>)}</tr></thead>
-            <tbody>{rows.map(r => { const v = verdict(r.fps); return <tr key={r.name}>{[r.name, r.fps == null ? '뜨지 않음' : r.fps.toFixed(0), r.slow == null ? '' : `${r.slow.toFixed(0)}ms`, r.ready == null ? '' : `${(r.ready / 1000).toFixed(1)}초`, v.label].map((c, i) => <td key={i} style={{ textAlign: i ? 'right' : 'left', padding: '10px 12px', borderBottom: '1px solid #e6ecef', whiteSpace: i ? 'nowrap' : undefined, fontVariantNumeric: 'tabular-nums', ...(i === 4 ? { color: v.color, fontWeight: 700 } : {}) }}>{c}</td>)}</tr> })}</tbody>
+            <thead><tr>{SAY.heads.map((h, i) => <th key={i} style={{ textAlign: i ? 'right' : 'left', padding: '10px 12px', borderBottom: '2px solid #d5dfe3', fontSize: 14, whiteSpace: 'nowrap' }}>{h}</th>)}</tr></thead>
+            <tbody>{rows.map(r => { const v = verdict(r.fps); return <tr key={r.name}>{[r.name, r.fps == null ? SAY.none : r.fps.toFixed(0), r.slow == null ? '' : `${r.slow.toFixed(0)}ms`, r.ready == null ? '' : SAY.seconds(r.ready), r.wide == null || r.wide < 0 ? '' : SAY.layers(r.wide), v.label].map((c, i) => <td key={i} style={{ textAlign: i ? 'right' : 'left', padding: '10px 12px', borderBottom: '1px solid #e6ecef', whiteSpace: i ? 'nowrap' : undefined, fontVariantNumeric: 'tabular-nums', ...(i === 5 ? { color: v.color, fontWeight: 700 } : {}) }}>{c}</td>)}</tr> })}</tbody>
           </table></div>
-          <p style={{ margin: '0 0 12px', fontSize: 14 }}>50장 이상이면 부드럽고, 30장 아래면 끊겨 보입니다. 느린 장은 가장 늦은 5%가 걸린 시간입니다.</p>
-          <button type="button" onClick={() => { void navigator.clipboard?.writeText(text).then(() => setCopied(true)).catch(() => {}) }} style={{ minHeight: 48, padding: '0 20px', border: '2px solid #0f5f6b', borderRadius: 12, background: '#fff', color: '#0f5f6b', font: '700 16px system-ui', cursor: 'pointer' }}>{copied ? '복사했습니다' : '결과 복사'}</button>
+          <p style={{ margin: '0 0 12px', fontSize: 14 }}>{SAY.note}</p>
+          <button type="button" onClick={() => { void navigator.clipboard?.writeText(text).then(() => setCopied(true)).catch(() => {}) }} style={{ minHeight: 48, padding: '0 20px', border: '2px solid #0f5f6b', borderRadius: 12, background: '#fff', color: '#0f5f6b', font: '700 16px system-ui', cursor: 'pointer' }}>{copied ? SAY.copied : SAY.copy}</button>
+        </> : null}
+        <label style={{ display: 'block', margin: '28px 0 0', fontSize: 14 }}>{SAY.paste}
+          <textarea value={given || (rows.length ? text : '')} onChange={e => setGiven(e.target.value)} rows={6} style={{ display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, padding: 12, border: '1px solid #b9c7cd', borderRadius: 12, font: '14px/1.5 ui-monospace, monospace' }} />
+        </label>
+        {read.rows.length ? <>
+          <div style={{ overflowX: 'auto', margin: '12px 0' }}><table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff', borderRadius: 12 }}>
+            <thead><tr>{[SAY.heads[0], SAY.heads[1], SAY.cut].map((h, i) => <th key={h} style={{ textAlign: i === 1 ? 'right' : 'left', padding: '8px 12px', borderBottom: '2px solid #d5dfe3', fontSize: 14 }}>{h}</th>)}</tr></thead>
+            <tbody>{read.rows.map(r => <tr key={r.name}>{[r.name, String(Math.round(r.fps)), cutsFor(r.fps).map(c => CUT_SAY[c]).join(', ') || SAY.nothing].map((c, i) => <td key={i} style={{ textAlign: i === 1 ? 'right' : 'left', padding: '8px 12px', borderBottom: '1px solid #e6ecef', fontSize: 14, fontVariantNumeric: 'tabular-nums' }}>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+          <p style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 700 }}>{SAY.put}</p>
+          <pre style={{ margin: '0 0 12px', padding: 12, borderRadius: 12, background: '#22303a', color: '#e8f1f4', font: '13px/1.5 ui-monospace, monospace', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{JSON.stringify(plan)}</pre>
+          <button type="button" onClick={() => start(plan)} style={{ minHeight: 48, padding: '0 20px', border: '2px solid #0f5f6b', borderRadius: 12, background: '#fff', color: '#0f5f6b', font: '700 16px system-ui', cursor: 'pointer' }}>{SAY.retry}</button>
         </> : null}
         <p style={{ margin: '20px 0 0', fontSize: 14, color: '#4b5c66' }}>{about}</p>
       </div>

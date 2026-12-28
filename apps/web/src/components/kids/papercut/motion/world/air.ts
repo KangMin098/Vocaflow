@@ -3,6 +3,7 @@
 // 때와 날씨는 부모가 넘기거나(setAir) 기기의 시각에서 셈한다. 저장하지 않는다.
 import type { Container, Graphics, Sprite, Texture } from 'pixi.js'
 import { seeded } from '../core'
+import { isCut } from '../cuts'
 import type { SceneContext } from '../PixiStage'
 import { islandNow } from './ground'
 import { timeAt, type HomeTime, type HomeWeather } from './home-plan'
@@ -38,7 +39,7 @@ export function orbOf(PIXI: SceneContext['PIXI'], light: Texture, a: Air, at: { 
 
 /** 비 · 눈 · 바람의 꽃잎. 화면 크기(px)로 내린다 */
 export function fallOf(ctx: SceneContext, weather: HomeWeather, n = 1): { view: Container; tick: (t: number, w: number, h: number) => void; thin: () => void; count: () => number; destroy: () => void } {
-  const { PIXI } = ctx, view = new PIXI.Container(), rnd = seeded(37), many = Math.round((weather === 'rain' ? 70 : weather === 'snow' ? 54 : weather === 'breeze' ? 12 : 0) * n), g = new PIXI.Graphics()
+  const { PIXI } = ctx, view = new PIXI.Container(), rnd = seeded(37), many = Math.round((weather === 'rain' ? 70 : weather === 'snow' ? 54 : weather === 'breeze' ? 12 : 0) * n * (isCut('weather') ? 0.25 : 1)), g = new PIXI.Graphics()
   if (!many) { g.destroy(); return { view, tick: () => undefined, thin: () => undefined, count: () => 0, destroy: () => undefined } }
   if (weather === 'rain') g.roundRect(-1.6, -18, 3.2, 36, 1.6).fill({ color: 0xf2f9ff, alpha: 0.9 }); else if (weather === 'snow') g.circle(0, 0, 5).fill(0xffffff); else g.ellipse(0, 0, 8, 4).fill(0xffb7c0)
   const tex = ctx.app.renderer.generateTexture({ target: g, resolution: 2 }); g.destroy(); let every = 1

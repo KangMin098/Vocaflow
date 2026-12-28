@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'rea
 import { ArrowRight, Volume2 } from 'lucide-react'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { sfx } from '@/lib/play-content/sfx'
+import { HeroFace, PlayTier } from '../play/PlayTier'
 import { TrainRound, type TrainAttempt, type TrainLesson } from './round'
 import '../../fonts/play-fonts.css'
 import styles from './train.module.css'
@@ -46,8 +47,9 @@ export function SentenceTrainGame({ lesson, onExit, onAttempt }: Props) {
   const pc = (v: number, of: number) => `${(v / of) * 100}%`
   return <main className={styles.game} lang="en" aria-label="Sentence train">
     <div className={styles.stage} data-phase={phase}>
+      <PlayTier place="valley" />
       <div className={styles.train} data-go={phase === 'go' || undefined}>
-        <span className={styles.engine} aria-hidden="true" /><span className={styles.steam} aria-hidden="true"><i /><i /><i /></span>
+        <span className={styles.engine} aria-hidden="true" /><HeroFace className={styles.driver} pose={phase === 'go' || phase === 'done' ? 'mouth-a' : wrong !== null ? 'think' : phase === 'listen' ? 'listen' : 'idle'} /><span className={styles.steam} aria-hidden="true"><i /><i /><i /></span>
       </div>
       {phase !== 'start' && phase !== 'done' && line.pieces.map((word, i) => {
         const on = i < linked, spot = on ? slotOf(i, n) : slotOf(line.shown.indexOf(i), n, TRAY), d = drag?.i === i ? drag : null, hue = line.shown.indexOf(i) % 6
