@@ -1422,3 +1422,73 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **「나」 화면:** `PlayGrowthTree` 제목에 `pk-band`(종이 띠). 한국어 알림(`PlayHubSync`)을 보호자 화면으로 옮기는 일과 홈 위 두 띠 빼기는 `KidsApp.tsx` 가 다른 작업 중이라 이번에 못 했다.
 - **약한 화면 11~20:** 네 커밋이 합쳐져 `PickStage` 가 `stage-boards.css` 를 이미 읽는다. 더 끼울 것 없음.
 - **새 친구의 책:** 콘텐츠가 연 lum · vox 두 권의 고리만 `lib/play-content/friend-books.ts`(`friendBookOf`)로 두었다. 만남 끝 → 책장 열기 잇기는 다음 묶음.
+
+## 97. 콘텐츠 ← 구현 59차 — 안내 소리 자리를 영어 한마디로 (12-28)
+
+- **정함(사용자 12-28 19:15):** 아이 화면에 한국어 없음 · 한국어 소리를 만들지 않는다. 활동 안내 자리(`instructionAudio` · `guide-*.wav`)는 한국어 녹음을 **어디서도 틀지 않는다**(귀 단추 · 길 카드 · 홈 돌 포함). 그 자리는 글 없는 시범(D2 `PipDemoLayer`) + cedar 영어 한마디(6 낱말 이하).
+- **파일 문턱:** 운영(all-media) · 개발 관문 모두 안내 소리를 세지 않는다(`media-gate.ts` `courseGateAssets` · `quizGateAssets`). 섬 3~6 의 없는 14개(§94)가 더는 걷기를 막지 않는다. 클립이 오기 전에는 그 자리가 조용하다.
+- **섬 1·2 도 같은 규칙.** 발행된 섬 1 코스의 활동 · 답 · 차례 · 경로 문자열은 그대로다(시험 `guide-line-gate.test.ts` 가 sha256 스냅숏으로 지킨다).
+- **받는 자리:** 클립을 만들면 `apps/web/src/lib/play-content/voice-openai-guide.json` 의 `swap`(앱 경로 → cedar 클립 id) · `seconds` 에 넣는다. 들어오면 그 자리에 저절로 꽂힌다. 문장은 아래 표(`lines` 와 같다) — 바꿔도 된다(6 낱말 이하 · 한글 없음, 시험이 본다).
+
+| 경로 | 활동 | 영어 한마디(안) | 파일 |
+|---|---|---|---|
+| `/kids/media/sun-moon/listen.wav` | listen | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/trace.wav` | trace | Trace it. | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/initial.wav` | initial | First sound? | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/repeat.wav` | repeat | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/sun-moon/book.wav` | book | Let's read. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/listen.wav` | listen | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/trace.wav` | trace | Trace it. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/initial.wav` | initial | First sound? | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/repeat.wav` | repeat | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/curriculum/guide-book.wav` | book | Let's read. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-picture-card.wav` | picture-card | Tap and listen. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen.wav` | listen | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen-find.wav` | listen-find | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-repeat.wav` | repeat | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-chant.wav` | chant | Say it with me. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-book.wav` | book | Let's read. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-sound-compare.wav` | sound-compare | Same or different? | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen-move.wav` | listen-move | Listen and move it. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-listen-order.wav` | listen-order | Listen. Tap in order. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-picture-match.wav` | picture-match | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-word-find.wav` | word-find | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-word-bingo.wav` | word-bingo | Listen and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/expansion/guide-color-red.wav` | listen-color | Color it. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-case-match.wav` | case-match | Find the small letter. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-final.wav` | final | Last sound? | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-missing-letter.wav` | missing-letter | Make the word. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-letter-tiles.wav` | letter-tiles | Make the word. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-read-pick.wav` | read-pick | Read and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-rhyme-match.wav` | rhyme-match | Find the rhyme. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-read-match.wav` | read-match | Read and tap. | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-odd-one-out-initial.wav` | odd-one-out | Which one is different? | 한국어 있음(틀지 않음) |
+| `/kids/media/letter-island/guide-odd-one-out-rime.wav` | odd-one-out | Which one is different? | 한국어 있음(틀지 않음) |
+| `/kids/media/phonics-island/guide-word-change.wav` | word-change | Make the word. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-spell-pick.wav` | spell-pick | Make the word. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-sentence-picture.wav` | sentence-picture | Read and tap. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-word-sort.wav` | word-sort | Sort them. | 없음(§94 14) |
+| `/kids/media/phonics-island/guide-sentence-blank.wav` | sentence-blank | Read and tap. | 없음(§94 14) |
+| `/kids/media/word-island/guide-sight-pop.wav` | sight-pop | Pop the word. | 없음(§94 14) |
+| `/kids/media/word-island/guide-word-sort.wav` | word-sort | Sort them. | 없음(§94 14) |
+| `/kids/media/word-island/guide-sentence-build.wav` | sentence-build | Make the sentence. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-sentence-build.wav` | sentence-build | Make the sentence. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-word-sort.wav` | word-sort | Sort them. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-scene-order.wav` | scene-order | Put them in order. | 없음(§94 14) |
+| `/kids/media/sentence-island/guide-sight-pop.wav` | sight-pop | Pop the word. | 없음(§94 14) |
+| `/kids/media/story-island/guide-retell.wav` | say-frame | Your turn. Say it. | 없음(§94 14) |
+| `/kids/media/story-island/guide-rewrite.wav` | write-frame | Make the sentence. | 없음(§94 14) |
+
+- 한마디는 21가지 — 같은 글은 클립 하나를 여러 경로에 써도 된다.
+- **상태:** 열림 — 콘텐츠: cedar 클립 21개와 swap 표.
+
+## 98. 콘텐츠 ← 구현 59차 — 섬 3 책 · 새 책 소리 · 구간 안 맞는 4권 · 배역 칸 (12-28)
+
+- **섬 3 책(아직 안 옴):** admin r37 지도에 섬 3 맞춤 이야기 낭독이 없다(c3 의 narr 책 2권은 맞춤 이야기 아님 · n3 지도 없음 · r38 없음). DB 섬 3 맞춤 이야기 27권 중 개발 열림 **5권**(l11-u1·u2·u4·u5 · l12-u5) → 섬 3 책 있는 날 그대로(걷기 57차 7/155 이하). 열림 밖 22권 = clear 없음 9권(l11-u6 ~ l13-u4 · 문장은 있음) + 문장 0 12권 + l15-u2.
+- **지도가 오면 한 길:** ① `node scripts/play/sound/r37/build-override.mjs`(배역 검사 포함) ② 책마다 narration_v2 clear 적기(own-books-narration-r59.mts 꼴 · 승인 묶음 새 절) ③ `narration-audit.mts --books <22권>` ④ `read-aloud-release-r6.mts --only <22권>` 계획 → `--commit --confirm-sha`.
+- **My Sport at the Store(l15-u2):** 꾸러미 r2 에 clear 18 있음. 관문 사유는 이제 `narration.audit_stale`(r58 그림 바꿈으로 elements_sha 바뀜). 다시 듣기를 돌렸으나 Gemini **429 거듭**(호출 6) → 못 엶. 한도 풀리면 `narration-audit.mts --bundle f97400c6-5471-4d01-a30d-ee7a963f50f7 --force` 뒤 ④.
+- **u6 판정:** 설계 두 문서에 「확인의 날」 없음 → 일부러가 아님. 그런데 DB 에는 섬 2~6 모든 레벨 u6 이야기가 있다. 실제 빈 칸은 섬 3 **l11-u3 · l14-u3 · l14-u5** 셋(콘텐츠께).
+- **새 책 소리:** DB 캐릭터 책은 여전히 3권(lum·vox clear · zig §26 r2). 더 할 책 0.
+- **구간 안 맞는 4권(pip·tug·fen·bix):** 막는 건 앱 규칙이 아니라 두 판정의 쓰임 구간 불일치(admin `r37/art12-judge` · `devOpenForIsland` 는 같은 구간만 — 맞는 규칙). DB 행도 없다. 콘텐츠: 책마다 구간 하나(`solo_read.bands`)로 정해 주면 같은 길로 연다.
+- **배역 칸(D):** `voice-cast.mjs` — role(teacher · tier1~3 · open-sea-N) · 책 한 권 낭독자·목소리 하나 검사, `build-override.mjs` 가 어긋나면 멈추고 `narr_role` 을 싣는다. 지금 지도 role 0 → 색인·개발 그대로. 주의: 지금 admin map-g12 는 narr 줄 주소가 cedar 규칙 밖이라 build-override 가 멈춘다(배역과 무관 · 새 지도 때 같이).
+- **상태:** 열림 — 콘텐츠: 섬 3 22권 지도 · 빈 칸 셋 · 4권 구간 / 구현: l15-u2 다시 듣기.
