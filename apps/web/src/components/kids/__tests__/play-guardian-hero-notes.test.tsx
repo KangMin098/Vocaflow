@@ -1,0 +1,118 @@
+// apps/web/src/components/kids/__tests__/play-guardian-hero-notes.test.tsx
+// @vitest-environment happy-dom
+// 보호자 화면 주인공 두 칸(콘텐츠 36차 PLAY_GUARDIAN_COPY_R36) · AI 생성 표시.
+import React, { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { CURRICULUM_UNITS } from '@/lib/play-content/curriculum-plan'
+import { guardianIslandsDone, heroNoteDue, madeLineOf, PlayGuardianHeroNotes } from '../PlayGuardianHeroNotes'
+import { PlayAiMadeNote } from '../PlayAiMadeNote'
+
+const NOW = new Date('2026-12-28T03:00:00.000Z')
+const firstOfIsland = (n: number) => CURRICULUM_UNITS.find(u => u.island === n)!.id
+let host: HTMLDivElement, root: Root
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+beforeEach(() => { localStorage.clear(); host = document.createElement('div'); document.body.append(host); root = createRoot(host) })
+afterEach(async () => { await act(async () => root.unmount()); host.remove() })
+async function render(props: Partial<React.ComponentProps<typeof PlayGuardianHeroNotes>> = {}) {
+  await act(async () => root.render(<PlayGuardianHeroNotes childId="child-a" completedUnitIds={[]} currentUnitId={null} now={NOW} {...props} />))
+}
+const note = () => host.querySelector('.play-hero-note')
+const ok = () => [...host.querySelectorAll('button')].find(b => b.textContent === '알겠어요')!
+
+describe('「이번 주에 한 것」', () => {
+  it('보호자에게 지금 주인공과 이번 주에 지은 말 한 줄을 보인다', async () => {
+    localStorage.setItem('everyen-play-heroes:child-a', JSON.stringify({ picks: {}, met: [1], say: 'I want to paint a yellow bird.', at: '2026-12-27T10:00:00.000Z' }))
+    await render()
+    const week = host.querySelector('.play-hero-week')!
+    expect(week.textContent).toContain('이번 주에 한 것')
+    expect(week.textContent).toContain('지금 주인공')
+    expect(week.textContent).toContain('Pip')
+    expect(week.textContent).toContain('이번 주에 지은 말')
+    expect(week.textContent).toContain('“I want to paint a yellow bird.”')
+    expect(week.textContent).toContain('아이에게 이 말을 영어로 한 번 다시 들려 달라고 해 보세요.')
+    expect(week.textContent).not.toMatch(/권|점|개|%/)
+  })
+  it('지은 말(say)이 없으면 그 줄을 통째로 숨긴다(「0개」 · 「아직 없어요」 없음)', async () => {
+    localStorage.setItem('everyen-play-heroes:child-a', JSON.stringify({ picks: {}, met: [1], at: '2026-12-27T10:00:00.000Z' }))
+    await render()
+    expect(host.querySelector('[data-made-line]')).toBeNull()
+    expect(host.textContent).not.toContain('이번 주에 지은 말')
+    expect(host.textContent).not.toContain('아직 없어요')
+    expect(host.textContent).toContain('지금 주인공')
+  })
+  it('지은 말이 지난주보다 오래됐으면 숨기고, 120자를 넘으면 자른다', () => {
+    expect(madeLineOf({ picks: {}, met: [], say: 'Hi.', at: '2026-12-01T00:00:00.000Z' }, NOW)).toBeNull()
+    const long = madeLineOf({ picks: {}, met: [], say: 'a'.repeat(200), at: '2026-12-27T00:00:00.000Z' }, NOW)!
+    expect(long.endsWith('…')).toBe(true)
+    expect(long.length).toBe(121)
+  })
+  it('서버 칸(hero_picks)이 더 늦게 고친 값이면 그쪽 주인공을 보인다', async () => {
+    localStorage.setItem('everyen-play-heroes:child-a', JSON.stringify({ picks: {}, met: [1], at: '2026-12-20T00:00:00.000Z' }))
+    await render({ currentUnitId: firstOfIsland(4), heroServer: { picks: { 2: 'rok' }, met: [1, 2], say: 'I can run.', at: '2026-12-27T00:00:00.000Z' } })
+    expect(host.querySelector('.play-hero-week')!.textContent).toContain('Rok')
+    expect(host.textContent).toContain('“I can run.”')
+  })
+})
+
+describe('「캐릭터가 왜 바뀌나요?」 — 섬 3 · 섬 5 뒤 한 번', () => {
+  it('마친 섬 수와 본 표시로 띄울 무리를 정한다', () => {
+    expect(guardianIslandsDone([], firstOfIsland(4))).toBe(3)
+    expect(heroNoteDue(2, [])).toBeNull()
+    expect(heroNoteDue(3, [])).toBe(2)
+    expect(heroNoteDue(4, [2])).toBeNull()
+    expect(heroNoteDue(5, [2])).toBe(3)
+    expect(heroNoteDue(6, [2, 3])).toBeNull()
+  })
+  it('섬 2 까지는 안내를 띄우지 않고 도움말로만 읽힌다', async () => {
+    await render({ currentUnitId: firstOfIsland(3) })
+    expect(note()).toBeNull()
+    const help = host.querySelector('details.play-hero-help')!
+    expect(help.querySelector('summary')!.textContent).toBe('캐릭터가 왜 바뀌나요?')
+    expect(help.textContent).toContain('Bix')
+  })
+  it('섬 3 을 마치면 한 번 뜨고, 닫으면 다시 뜨지 않는다', async () => {
+    await render({ currentUnitId: firstOfIsland(4) })
+    expect(note()!.textContent).toContain('캐릭터가 왜 바뀌나요?')
+    expect(note()!.textContent).toContain('이야기를 이끄는 친구가 Bix(으)로 바뀝니다.')
+    expect(note()!.textContent).toContain('지금까지 읽은 이야기는 그대로 남아 있어')
+    await act(async () => ok().click())
+    expect(note()).toBeNull()
+    await act(async () => root.unmount()); root = createRoot(host)
+    await render({ currentUnitId: firstOfIsland(4) })
+    expect(note()).toBeNull()
+  })
+  it('섬 5 를 마치면 다음 친구(Ren)로 한 번 더 뜬다 — 섬 3 안내는 다시 안 뜬다', async () => {
+    localStorage.setItem('everyen-play-guardian-hero-note:child-a', JSON.stringify([2]))
+    await render({ currentUnitId: firstOfIsland(6) })
+    expect(note()!.textContent).toContain('Ren')
+    await act(async () => ok().click())
+    expect(JSON.parse(localStorage.getItem('everyen-play-guardian-hero-note:child-a')!)).toEqual([2, 3])
+    await act(async () => root.unmount()); root = createRoot(host)
+    await render({ currentUnitId: firstOfIsland(6) })
+    expect(note()).toBeNull()
+  })
+  it('알겠어요 단추는 보이는 이름의 진짜 단추다', async () => {
+    await render({ currentUnitId: firstOfIsland(4) })
+    expect(ok().getAttribute('type')).toBe('button')
+    expect(ok().className).toBe('play-hero-note-ok')
+  })
+})
+
+describe('AI 생성 표시', () => {
+  it('보호자 화면용 한 줄을 그린다', async () => {
+    await act(async () => root.render(<PlayAiMadeNote />))
+    const line = host.querySelector('[data-ai-made="app"]')!
+    expect(line.textContent).toContain('AI 생성')
+    expect(line.textContent).toContain('이 앱의 그림·소리 일부는 AI로 만들었어요.')
+    expect(line.className).toContain('break-keep')
+    expect(line.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true')
+  })
+  it('그림 곁에 둘 칸 · 영어 한 줄로도 쓸 수 있다', async () => {
+    await act(async () => root.render(<><PlayAiMadeNote kind="picture" /><PlayAiMadeNote kind="sound" lang="en" text="Made with AI." /></>))
+    expect(host.querySelector('[data-ai-made="picture"]')!.textContent).toContain('이 그림은 AI로 만들었어요.')
+    const en = host.querySelector('[data-ai-made="sound"]')!
+    expect(en.getAttribute('lang')).toBe('en')
+    expect(en.textContent).toBe('AI-made Made with AI.')
+  })
+})

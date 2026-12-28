@@ -19,6 +19,8 @@ import { PlayGuardianWorksheets } from './PlayGuardianWorksheets'
 import { PlayWeeklyReport } from './PlayWeeklyReport'
 import { GuideWeekReport, type GuideWeekData } from './guide/GuideWeekReport'
 import { loadGuardianGuideLines } from '@/app/kids/_data/guide-actions'
+import { PlayGuardianHeroNotes } from './PlayGuardianHeroNotes'
+import { PlayAiMadeNote } from './PlayAiMadeNote'
 
 const guideWeekLoaders = new Map<string, () => Promise<GuideWeekData>>()
 /** 자녀마다 한 벌(렌더마다 새로 만들면 다시 불러오기가 돈다) */
@@ -42,6 +44,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
     {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} growth={growth} childId={bindings.childId} />}
     <GuideWeekReport load={guideWeekLoader(bindings.childId)} />
+    <PlayGuardianHeroNotes childId={bindings.childId} completedUnitIds={bindings.completedUnitIds} currentUnitId={bindings.currentUnitId} heroServer={bindings.heroServer} />
     <PlayMonthlyCollection key={`month-${bindings.childId}`} childId={bindings.childId}/>
     <PlayAccessibilitySettings />
     <PlayListenOnlySetting />
@@ -63,6 +66,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
     <PlayLocalRecordingPanel/>
     <PlayPraiseRecorder childId={bindings.childId}/>
     <PlayInterestPicker childId={bindings.childId}/>
+    <PlayAiMadeNote />
     {message&&<p role="status">{message}</p>}
   </div>
 }

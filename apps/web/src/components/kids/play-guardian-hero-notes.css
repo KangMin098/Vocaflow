@@ -1,0 +1,18 @@
+/* apps/web/src/components/kids/play-guardian-hero-notes.css */
+.play-hero-note,.play-hero-week{overflow-wrap:anywhere;word-break:keep-all}
+.play-hero-note{margin:16px 0;padding:16px;border:1px solid #a7b7aa;border-left:4px solid #426e59;border-radius:12px;background:#fffdf4}
+.play-hero-note h3,.play-hero-week h3{margin:0 0 8px}
+.play-hero-note p{margin:0 0 8px;line-height:1.6}
+.play-hero-note-ok{min-height:44px;min-width:44px;padding:8px 16px;border:1px solid #426e59;border-radius:12px;background:#dcebcf;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.play-hero-week dl{margin:0;display:grid;gap:6px}
+.play-hero-week dl>div{display:flex;flex-wrap:wrap;gap:4px 10px}
+.play-hero-week dt{font-weight:700}
+.play-hero-week dd{margin:0}
+.play-hero-week-hint{margin:8px 0 0;color:#5b5a52}
+.play-hero-help{margin-top:12px}
+.play-hero-help summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700}
+.play-hero-help p{margin:0 0 8px;line-height:1.6}
+.play-hero-note-ok:focus-visible,.play-hero-help summary:focus-visible{outline:3px solid #426e9d;outline-offset:3px}
+.play-ai-made{display:flex;align-items:flex-start;gap:6px;margin:12px 0;font-size:.875rem;line-height:1.5;color:#5b5a52}
+.play-ai-made svg{flex:none;margin-top:3px}
+.play-ai-made-tag{font-weight:700}
