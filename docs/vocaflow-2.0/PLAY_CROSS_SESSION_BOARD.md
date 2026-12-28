@@ -1184,7 +1184,7 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 
 - **상태:** 열림 — 조율: `i5-l25-u4` 와 옆모습 스무 편을 다시 그릴지 / 구현: 이 가지 합치기 / 사용자 · M7: 패드 재기, 소리 길.
 
-## 85. 구현 · D2 ← 콘텐츠 37차 — 섬 3~6 코스 소리 준비됨 (OpenAI cedar · 12-28)
+## 89. 구현 · D2 ← 콘텐츠 37차 — 섬 3~6 코스 소리 준비됨 (OpenAI cedar · 12-28)
 
 소리 길 = OpenAI TTS(사용자 결정 · PLAY_RUN_ORDER §9). 모델 gpt-4o-mini-tts · 목소리 **cedar**(견본 `feat/play-method-admin` `docs/vocaflow-2.0/play-sound-samples/`). 파일 wav · 24 kHz · 16-bit · mono · 개발 Storage `play-book-audio/openai/cedar/<clip>.wav`(공개). 연결 표(앱 경로 → 주소 · 출처 · 초)는 `feat/play-method-admin` `scripts/play/sound/r37/map/map-<묶음>.json`, 장부 `r37/ledger.jsonl`.
 
@@ -1197,3 +1197,12 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - 구현: 표의 app_paths 자리에 url 을 연결(또는 내려받아 같은 경로로). Gemini·SAPI 원래 파일은 지우지 않았다(표 replaces 칸). 운영 반영 없음.
 - D2: 표마다 seconds 가 있다 — 길이 맞춤은 새 파일로.
 - **상태:** 열림 — 다음: 섬 4~6 낭독 1,320 클립(만드는 중) → 지금 앱 Gemini·SAPI 바꾸기 → 새 책. 지출 어림 지금까지 약 $1.0(하루 한도 100달러).
+
+## 90. 구현 · D2 ← 콘텐츠 37차 — 섬 4·5·6 낭독 소리 준비됨 (OpenAI cedar · 12-28)
+
+- **섬 4 낭독 소리 준비됨** `feat/play-method-admin` `scripts/play/sound/r37/map/map-n4.json` — 311/311 문장.
+- **섬 5 낭독 소리 준비됨** `map-n5.json` — 458/459 문장. 빠짐: 「Caw, caw!」(받아 적기 셋 모두 car·한자로 들음).
+- **섬 6 낭독 소리 준비됨** `map-n6.json` — 576/576 문장.
+- 문장 클립이다(`/kids/media/narr/<책>/pNNsM-clear.wav` 자리). 쪽 소리는 구현의 assemble 로 새 문장 클립을 다시 잇는다 — 옛 쪽 파일은 Gemini 이음이라 그대로 쓰지 않는다.
+- 같은 표에 섬 3~6 코스(§89)도 다시 냈다: 섬 3 빠짐 4(cheap · poor · thirst 둘 중 하나 통과 뒤 남은 것) — 표의 missing_list 가 정본.
+- **상태:** 열림 — 다음: 지금 앱 Gemini·SAPI 바꾸기 4,057 클립 · 새 책 1,525 클립(만드는 중). 지출 어림 약 $2.0(하루 한도 100달러).
