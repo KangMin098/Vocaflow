@@ -1,0 +1,426 @@
+{
+ "temporary": true,
+ "note": "TEMPORARY roster: placeholder English names, reused island-1 friend art. Replace this whole file with content PLAY_WORD_FRIENDS_ROSTER.json (same shape).",
+ "friends": [
+  {
+   "level": 1,
+   "island": 1,
+   "id": "word-friend-01",
+   "name": "Momo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    }
+   ]
+  },
+  {
+   "level": 2,
+   "island": 1,
+   "id": "word-friend-02",
+   "name": "Tiki",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    }
+   ]
+  },
+  {
+   "level": 3,
+   "island": 1,
+   "id": "word-friend-03",
+   "name": "Puff",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    }
+   ]
+  },
+  {
+   "level": 4,
+   "island": 1,
+   "id": "word-friend-04",
+   "name": "Nana",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    }
+   ]
+  },
+  {
+   "level": 5,
+   "island": 1,
+   "id": "word-friend-05",
+   "name": "Ollo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    }
+   ]
+  },
+  {
+   "level": 6,
+   "island": 2,
+   "id": "word-friend-06",
+   "name": "Bobo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    }
+   ]
+  },
+  {
+   "level": 7,
+   "island": 2,
+   "id": "word-friend-07",
+   "name": "Kiki",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    }
+   ]
+  },
+  {
+   "level": 8,
+   "island": 2,
+   "id": "word-friend-08",
+   "name": "Lulu",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    }
+   ]
+  },
+  {
+   "level": 9,
+   "island": 2,
+   "id": "word-friend-09",
+   "name": "Pepe",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    }
+   ]
+  },
+  {
+   "level": 10,
+   "island": 2,
+   "id": "word-friend-10",
+   "name": "Dodo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    }
+   ]
+  },
+  {
+   "level": 11,
+   "island": 3,
+   "id": "word-friend-11",
+   "name": "Rimi",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "island": 3,
+   "id": "word-friend-12",
+   "name": "Sasa",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    }
+   ]
+  },
+  {
+   "level": 13,
+   "island": 3,
+   "id": "word-friend-13",
+   "name": "Toto",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    }
+   ]
+  },
+  {
+   "level": 14,
+   "island": 3,
+   "id": "word-friend-14",
+   "name": "Yuyu",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    }
+   ]
+  },
+  {
+   "level": 15,
+   "island": 3,
+   "id": "word-friend-15",
+   "name": "Zuzu",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    }
+   ]
+  },
+  {
+   "level": 16,
+   "island": 4,
+   "id": "word-friend-16",
+   "name": "Mimo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    }
+   ]
+  },
+  {
+   "level": 17,
+   "island": 4,
+   "id": "word-friend-17",
+   "name": "Kopi",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    }
+   ]
+  },
+  {
+   "level": 18,
+   "island": 4,
+   "id": "word-friend-18",
+   "name": "Nori",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    }
+   ]
+  },
+  {
+   "level": 19,
+   "island": 4,
+   "id": "word-friend-19",
+   "name": "Piko",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    }
+   ]
+  },
+  {
+   "level": 20,
+   "island": 4,
+   "id": "word-friend-20",
+   "name": "Rolo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    }
+   ]
+  },
+  {
+   "level": 21,
+   "island": 5,
+   "id": "word-friend-21",
+   "name": "Suki",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    }
+   ]
+  },
+  {
+   "level": 22,
+   "island": 5,
+   "id": "word-friend-22",
+   "name": "Taro",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    }
+   ]
+  },
+  {
+   "level": 23,
+   "island": 5,
+   "id": "word-friend-23",
+   "name": "Umi",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    }
+   ]
+  },
+  {
+   "level": 24,
+   "island": 5,
+   "id": "word-friend-24",
+   "name": "Vivi",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    }
+   ]
+  },
+  {
+   "level": 25,
+   "island": 5,
+   "id": "word-friend-25",
+   "name": "Wobo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    }
+   ]
+  },
+  {
+   "level": 26,
+   "island": 6,
+   "id": "word-friend-26",
+   "name": "Yoyo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-1.webp"
+    }
+   ]
+  },
+  {
+   "level": 27,
+   "island": 6,
+   "id": "word-friend-27",
+   "name": "Zaza",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-2.webp"
+    }
+   ]
+  },
+  {
+   "level": 28,
+   "island": 6,
+   "id": "word-friend-28",
+   "name": "Fifi",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-3.webp"
+    }
+   ]
+  },
+  {
+   "level": 29,
+   "island": 6,
+   "id": "word-friend-29",
+   "name": "Gogo",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-4.webp"
+    }
+   ]
+  },
+  {
+   "level": 30,
+   "island": 6,
+   "id": "word-friend-30",
+   "name": "Hoho",
+   "looks": [
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    },
+    {
+     "image": "/kids/media/friends/friend-sound-5.webp"
+    }
+   ]
+  }
+ ]
+}
