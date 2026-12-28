@@ -279,3 +279,4 @@
 - 계획 `solo-q-fix-r35.mts --gate-same --in reviews/r36/solo-q-fix-i6.json --out reviews/r36/solo-q-fix-i6-plan.json` · **계획 sha `e01740985b684a1ac27b732d3685e3ae4025de16c551ffb48b08762b2b5b4502`** · 2/2 통과.
 - 쓰기: play_book_bundles 2행(solo_read.questions·question_judges 만 · savePlayBundle · revision+1 · draft · release dev 그대로). read_aloud 층 물음은 그대로(두 AI 일치가 필요한 층). 삭제 0. 복구: 백업 `reviews/r36/solo-q-fix-i6-backup.json` 의 앞 elements 를 같은 길로.
 - 섬 3 물음 3(`reviews/r36/read-aloud-q-fix-i3.json` · 다시 판정 ok 3)은 읽어 주기 층이라 서로 다른 AI 둘의 판정(aiAgreed)이 있어야 해 **쓰지 않음** — GPT 쪽 판정을 받은 뒤 같은 길로.
+- **적용 결과(12-28 09:xx)**: 2행 저장(written 2 · 계획 sha 같음 · revision 2→3 · draft · release dev). 백업 `reviews/r36/solo-q-fix-i6-backup.json`. 삭제 0.
