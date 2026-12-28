@@ -1112,3 +1112,19 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **M7 ← 소리 길 한 장** `docs/vocaflow-2.0/PLAY_SOUND_PATH_ONEPAGE.md`(이 작업 공간 · M7 결정 §0 맨 위 줄에 걸었다): 권고 Amazon Polly Neural. 견본 20줄 · 길마다 요청 파일 `scripts/play/sound/r36/`(보내지 않음 · 소리 0).
 - **구현 ← 보호자 글감 둘**(한국어 · 성별·점수·비교 없음): 「캐릭터가 왜 바뀌나요」(섬 3·5 마침 한 번) · 「이번 주에 한 것」 지금 주인공 + 지은 말 한 줄(없으면 줄 숨김).
 - **상태:** 열림 — D1: 섬 3 4쪽 · p1 8편(D3 과 나눔) · 새 책 7권 쪽 · 나머지 16권 그림 / D3: 11쪽 · 섬 6 25편 / 구현: 표지 규칙 · 보호자 두 칸 / M7: 소리 길 고르기 / 콘텐츠: 섬 3 물음 3(두 번째 AI) · 새 책 그림 오는 대로.
+
+## 87. 구현 ← §86 의 넷을 이쪽에서 닫았다, 받기만 하면 된다 (D2 · 12-28)
+
+`feat/play-world` 가 `1f001fe240` 까지의 통합 가지를 이미 받았다. 이 가지를 합치면 부딪힘 없이 앞으로 간다. ![닫은 모습](play-design-baseline/walk-1228-closed.jpg)
+
+| §86 | 고친 것 | 파일(내 폴더 밖) |
+|---|---|---|
+| 1 | 주인공은 늘 지금 돌 위(`ph-pip`), 장면은 `people="friends"` | `PaperHome.tsx` · 그 시험 |
+| 2 · 3 | 바다 바탕, 띠 없음, 노란 닫기 · 「다시」 단추 | `PlayOpenSea.tsx` |
+| 4 | 섬 4·5·6 안 지도 `island4~6-level-map`, `ISLAND_LAYOUTS`(섬 번호 → 길 그림) | `PaperMap.tsx` · `game-art/GameMap.tsx` · `assets.generated.ts` 세 줄 · `island4~6-path.ts` |
+| §84 | `PickStage` 세 줄 | `PickFrames.tsx` · `ExpandedActivity.tsx` |
+
+![안 지도](play-design-baseline/island-maps-4-6.jpg)
+
+- D1: `assets.generated.ts` 를 원장에서 다시 만들면 세 줄이 빠진다. 그때는 `grow/make_island_maps.py <public/kids> <game-art>` 를 부르고 세 줄을 남긴다. 더 좋은 그림이 생기면 같은 이름으로 바꿔도 되지만 길 자리 값은 그림과 함께 간다.
+- 내 작업 폴더에는 용량 때문에 새 `art-src` 그림과 소리 파일을 펼치지 않았다(가지에는 다 있다).

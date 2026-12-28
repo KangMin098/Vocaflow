@@ -5,7 +5,7 @@
 // 다시 말하기 틀 — 채점·녹음·기록 없음)를 한 번 보인다. 그 책의 읽은 뒤 자료가 없으면 바로 항구로 돌아온다. 항구 장면을 못 그리면 글 없는 표지 책장.
 // 기록은 쓰지 않는다(읽은 양은 보상에 들어가지 않는다). 답 확인은 서버가 책 열쇠로 한다(checkOpenSeaAnswer). 수·읽은 표시는 어디에도 없다.
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Waves, X } from 'lucide-react'
+import { ArrowLeft, RotateCcw, Waves, X } from 'lucide-react'
 import { PlayTodayBook } from './PlayTodayBook'
 import { PlayOpenSeaAfterRead } from './PlayOpenSeaAfterRead'
 import { OpenHarbor } from './papercut/motion/harbor/OpenHarbor'
@@ -14,9 +14,13 @@ import { checkOpenSeaAnswer, loadOpenSeaHarbor, openOpenSeaAfterRead, openOpenSe
 import type { OpenSeaAfterRead, OpenSeaHarborTheme } from '@/lib/play-content/open-sea-harbor'
 import type { TodayBookPick } from '@/lib/play-content/book-reads'
 
+/** 바다 위에 얹는 단추 — 항구의 돌아가기 단추와 같은 노란 동그라미 */
+const SEA_BUTTON = { display: 'grid', placeItems: 'center', width: 76, height: 76, padding: 0, border: 0, borderRadius: '50%', background: '#ffcf47', color: '#fff', boxShadow: 'inset 0 0 0 6px #fff1c2, 0 5px 0 #d99b2b, 0 10px 12px rgb(40 70 90 / .3)' } as const
+
 export function PlayOpenSea({ childId, onClose }: { childId: string; onClose: () => void }) {
   const [harbor, setHarbor] = useState<OpenSeaHarborTheme[] | null>(null)
   const [failed, setFailed] = useState(false)
+  const [tries, setTries] = useState(0)
   const [flat, setFlat] = useState(false)
   const [pick, setPick] = useState<TodayBookPick | null>(null)
   const [after, setAfter] = useState<OpenSeaAfterRead | null>(null)
@@ -31,7 +35,7 @@ export function PlayOpenSea({ childId, onClose }: { childId: string; onClose: ()
     let live = true
     loadOpenSeaHarbor(childId).then(themes => { if (live) setHarbor(themes) }, () => { if (live) setFailed(true) })
     return () => { live = false }
-  }, [childId])
+  }, [childId, tries])
   function open(id: string) {
     if (opening || pick) return
     setOpening(id)
@@ -46,17 +50,23 @@ export function PlayOpenSea({ childId, onClose }: { childId: string; onClose: ()
     if (after && pick?.book.id === bookId) setAfterOpen(true)
     else backToHarbor()
   }
+  // 항구를 기다리는 동안 · 못 받았을 때 · 항구가 섰을 때는 바다가 바탕이고 닫기만 장면 위에 얹힌다(게시판 §86). 책을 읽거나 표지 책장이면 종이 바탕
+  const atSea = !pick && !flat
   return <div className="kids-open-sea" role="dialog" aria-label="열린 바다 책장"
-    style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', flexDirection: 'column', background: 'var(--kids-bg, #f3efe6)', overflowY: pick || flat ? 'auto' : 'hidden' }}>
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, padding: 16 }}>
-      {pick ? <button type="button" className="kids-button pc-touch" aria-label="책장으로" onClick={backToHarbor}><ArrowLeft size={32} aria-hidden="true" /></button> : <Waves size={40} aria-hidden="true" />}
-      <button type="button" className="kids-button pc-touch" aria-label="열린 바다 닫기" onClick={onClose}><X size={32} aria-hidden="true" /></button>
+    style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', flexDirection: 'column', background: atSea ? '#8fcbe9 url(/kids/papercut/world/sea2-bg.webp) center bottom / cover no-repeat' : 'var(--kids-bg, #f3efe6)', overflowY: pick || flat ? 'auto' : 'hidden' }}>
+    <div style={{ display: 'flex', justifyContent: atSea ? 'flex-end' : 'space-between', alignItems: 'center', gap: 12, padding: 16, ...(atSea ? { position: 'absolute', top: 0, right: 0, zIndex: 2 } as const : {}) }}>
+      {pick ? <button type="button" className="kids-button pc-touch" aria-label="책장으로" onClick={backToHarbor}><ArrowLeft size={32} aria-hidden="true" /></button> : !atSea && <Waves size={40} aria-hidden="true" />}
+      <button type="button" className="kids-button pc-touch" aria-label="열린 바다 닫기" onClick={onClose} style={atSea ? SEA_BUTTON : undefined}><X size={atSea ? 40 : 32} strokeWidth={atSea ? 4 : 2} aria-hidden="true" /></button>
     </div>
     {pick && !afterOpen && <div data-slot="sea-book" style={{ display: 'flex', justifyContent: 'center', padding: 16 }}>
       <PlayTodayBook key={pick.book.id} childId={childId} pick={pick} onDone={bookDone} onCheck={(bookId, index, choice) => checkOpenSeaAnswer(childId, bookId, index, choice)} />
     </div>}
     {pick && afterOpen && after && <PlayOpenSeaAfterRead key={pick.book.id} item={after} onClose={backToHarbor} />}
-    {!pick && failed && <p role="status" aria-label="책장을 불러오지 못했어요" />}
+    {!pick && failed && <div role="status" aria-label="책장을 불러오지 못했어요" style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 28 }}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- 종이배 그림 */}
+      <img src="/kids/papercut/map-boat.webp" alt="" aria-hidden="true" style={{ width: 'min(46vmin, 360px)' }} />
+      <button type="button" className="kids-button pc-touch" aria-label="다시 불러오기" style={{ ...SEA_BUTTON, width: 96, height: 96 }} onClick={() => { setFailed(false); setTries(n => n + 1) }}><RotateCcw size={46} strokeWidth={4} aria-hidden="true" /></button>
+    </div>}
     {!pick && harbor && !flat && <div data-slot="sea-harbor" aria-busy={!!opening} style={{ flex: 1, minHeight: 0 }}>
       <OpenHarbor themes={harbor} at={at} reduced={reduced} onBook={open} onTheme={setAt} onFallback={() => setFlat(true)} />
     </div>}

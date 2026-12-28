@@ -388,8 +388,8 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
   const frontArt = useLayer(layers.front)
   const layerFailed = () => { if (layers.far === 'home2-far') setFailedIsland(islandId ?? null) }
   // 살아 있는 홈(§81): 자란 만큼이 있으면 늘 켠다(people · known · onWord). 무리 2 · 3 은 맨 뒤 세 장(먼 · 가운데 · 앞 그림과 종이 면) 대신
-  // 그 무리의 홈을 깔고, 무리 1 은 지금 홈 그림 위(앞 층 그림 바로 위)에 주인공만 산다. 단추 · 돌 · 책은 그대로 위에.
-  // 장면이 서면(onReady) 멈춘 주인공(ph-pip)을 뺀다 — 주인공은 하나. 세우지 못하면(onFallback) 지금 홈과 멈춘 주인공으로
+  // 그 무리의 홈을 깔고, 무리 1 은 지금 홈 그림 위(앞 층 그림 바로 위)에 놓인다. 단추 · 돌 · 책은 그대로 위에.
+  // 주인공(ph-pip)은 지금 돌을 따라 옮겨 다니므로 늘 돌 위에 선다 — 장면 안에 두면 돌이 얼굴을 가린다(게시판 §86). 장면에는 곁 친구만(people='friends')
   const [worldFailed, setWorldFailed] = useState(false)
   const [worldReady, setWorldReady] = useState(false)
   const living = !!heroGrowth && !worldFailed
@@ -492,8 +492,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
     go()
   }
 
-  // 살아 있는 홈이 서면 주인공은 장면 안에서 산다 — 멈춘 그림은 그리지 않는다(돌 · 책 단추는 그대로 시작한다)
-  const pip = heroLive ? null : <span className={`ph-art ph-pip${hop ? ' ph-hop' : ''}`} data-pip-pose={pipState} onAnimationEnd={() => setHop(false)} style={{ ['--h' as string]: '45vmin' }}><PipFigure state={pipState} base={currentStone < 0} /></span>
+  const pip = <span className={`ph-art ph-pip${hop ? ' ph-hop' : ''}`} data-pip-pose={pipState} onAnimationEnd={() => setHop(false)} style={{ ['--h' as string]: '45vmin' }}><PipFigure state={pipState} base={currentStone < 0} /></span>
   const startLabel = cursor > 0 ? '오늘 코스 이어하기' : '오늘 코스 시작'
   const blockedLabel = finished ? '오늘 코스를 마쳤어요. 그림책 다시 읽기' : course ? '보호자와 코스 준비' : '코스를 준비하고 있어요. 보호자 안내'
   const go = (children: ReactNode, className: string, label: string) => startHref
@@ -502,7 +501,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
 
   const livingHome = living && heroGrowth
     ? <div className="ph-world" data-living-home={heroLive ? 'ready' : 'loading'} aria-hidden="true" style={{ position: 'absolute', inset: 0, ...(world ? { zIndex: 0 } : {}), pointerEvents: 'none' }}>
-        <HomeWorld growth={heroGrowth} weather="clear" people known={known} onWord={sayWord} listening={hearing} reduced={reducedNow} paused={covered}
+        <HomeWorld growth={heroGrowth} weather="clear" people="friends" known={known} onWord={sayWord} listening={hearing} reduced={reducedNow} paused={covered}
           onReady={() => setWorldReady(true)} onFallback={() => { setWorldReady(false); setWorldFailed(true) }} />
       </div>
     : null

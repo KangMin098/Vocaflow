@@ -23,7 +23,7 @@ import { usePlayNav } from '@/lib/play-port/nav'
 import { playTransition } from '../play-view-transition'
 import { ArtOff, ArtScene, artSceneAttrs, gameAsset, useGameArtSwitch } from './game-art/context'
 import { sceneReady } from './game-art/scenes'
-import { GameIsland1, GameSea, ISLAND2_LAYOUT, ISLAND3_LAYOUT, fitsLayout, fitsIsland3Layout, type IslandNode } from './game-art/GameMap'
+import { GameIsland1, GameSea, ISLAND2_LAYOUT, ISLAND_LAYOUTS, fitsLayout, fitsIsland3Layout, type IslandNode } from './game-art/GameMap'
 import { diveMs } from './motion/device-tier'
 import { pauseStagesIn, redrawStagesIn } from './motion/PixiStage'
 import { holdLeaving, releaseHold } from './game-art/hold'
@@ -668,7 +668,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
         requestAnimationFrame(() => { if (el.classList.contains('gm-warm')) for (const a of el.getAnimations?.({ subtree: true }) ?? []) a.pause() })
       }} className={`pm-root pm-inside pm-game pm-tone-${index + 1}${mode === 'dive' ? ' gm-zoom-in' : ''}${live ? '' : ' gm-warm'}`} style={{ transformOrigin: `${SEA7_SLOTS[index]?.x ?? 50}% ${SEA7_SLOTS[index]?.y ?? 50}%` }} data-island-no={index + 1} data-game-art="on" {...attrs}>
         <GameIsland1
-          layout={index === 2 ? ISLAND3_LAYOUT : index === 1 ? ISLAND2_LAYOUT : undefined}
+          layout={ISLAND_LAYOUTS[index]}
           active={live}
           paused={mode !== 'live'}
           deferCanvas={mode === 'dive' || (mode === 'warm' && warmCold)}
@@ -702,6 +702,8 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
     if (no === 3 && island3Art && fitsIsland3Layout(island.levels)) {
       return <ArtScene name="island">{island1Game('live', 2)}</ArtScene>
     }
+    const late = no >= 4 ? ISLAND_LAYOUTS[inside] : undefined // 섬 4 · 5 · 6: 같은 화면, 제 길 그림(게시판 §86)
+    if (late && island1Art && gameAsset(late.bg) && fitsLayout(island.levels, late)) return <ArtScene name="island">{island1Game('live', inside)}</ArtScene>
     const bends = hillBends(island.levels.length)
     const n = Math.max(bends.length - 1, 1)
     const halfW = (i: number) => 3.8 - (i * 1.8) / n

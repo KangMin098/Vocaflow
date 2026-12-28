@@ -96,5 +96,8 @@ export const GAME_ASSETS = {
   'stage-cave-island2': { src: '/kids/papercut/stage-cave-island2.webp', w: 1536, h: 1024, bytes: 360486 },
   'stage-desk-island3': { src: '/kids/papercut/stage-desk-island3.webp', w: 1536, h: 1024, bytes: 173198 },
   'stage-cave-island3': { src: '/kids/papercut/stage-cave-island3.webp', w: 1536, h: 1024, bytes: 417460 },
+  'island4-level-map': { src: '/kids/papercut/island4-level-map.webp', w: 1536, h: 1024, bytes: 216040 },
+  'island5-level-map': { src: '/kids/papercut/island5-level-map.webp', w: 1536, h: 1024, bytes: 204656 },
+  'island6-level-map': { src: '/kids/papercut/island6-level-map.webp', w: 1536, h: 1024, bytes: 196134 },
 } as const
 export type GameAssetKey = keyof typeof GAME_ASSETS
