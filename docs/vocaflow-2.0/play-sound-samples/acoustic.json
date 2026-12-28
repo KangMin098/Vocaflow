@@ -1,0 +1,68 @@
+{
+ "realtime/cedar": {
+  "f0": 143,
+  "timbre_cos": {
+   "realtime/cedar": 1.0,
+   "realtime/marin": 0.983,
+   "speech/cedar": 0.99,
+   "speech/coral": 0.955,
+   "speech/marin": 0.974,
+   "speech/sage": 0.906
+  }
+ },
+ "realtime/marin": {
+  "f0": 200,
+  "timbre_cos": {
+   "realtime/cedar": 0.983,
+   "realtime/marin": 1.0,
+   "speech/cedar": 0.972,
+   "speech/coral": 0.958,
+   "speech/marin": 0.985,
+   "speech/sage": 0.913
+  }
+ },
+ "speech/cedar": {
+  "f0": 142,
+  "timbre_cos": {
+   "realtime/cedar": 0.99,
+   "realtime/marin": 0.972,
+   "speech/cedar": 1.0,
+   "speech/coral": 0.973,
+   "speech/marin": 0.978,
+   "speech/sage": 0.936
+  }
+ },
+ "speech/coral": {
+  "f0": 219,
+  "timbre_cos": {
+   "realtime/cedar": 0.955,
+   "realtime/marin": 0.958,
+   "speech/cedar": 0.973,
+   "speech/coral": 1.0,
+   "speech/marin": 0.989,
+   "speech/sage": 0.984
+  }
+ },
+ "speech/marin": {
+  "f0": 200,
+  "timbre_cos": {
+   "realtime/cedar": 0.974,
+   "realtime/marin": 0.985,
+   "speech/cedar": 0.978,
+   "speech/coral": 0.989,
+   "speech/marin": 1.0,
+   "speech/sage": 0.957
+  }
+ },
+ "speech/sage": {
+  "f0": 195,
+  "timbre_cos": {
+   "realtime/cedar": 0.906,
+   "realtime/marin": 0.913,
+   "speech/cedar": 0.936,
+   "speech/coral": 0.984,
+   "speech/marin": 0.957,
+   "speech/sage": 1.0
+  }
+ }
+}
