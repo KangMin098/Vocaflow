@@ -129,6 +129,10 @@ export function parseCell(src: string): { url: string; x: number; y: number; col
   return columns > 1 && rows > 1 && x < columns && y < rows ? { url: m[1], x, y, columns, rows } : null
 }
 
+/** 장면 쪽(낱말 그림 무대가 아닌 쪽)의 그림만 — 홈 표지는 이것을 낱말 그림보다 먼저 본다(게시판 §84 표지 규칙: 첫 장면 쪽 → 낱말 그림 → 덮인 책) */
+export function bookSceneCovers(pages: Parameters<typeof bookPageCovers>[0], flat: (src: string) => string): string[] {
+  return pages.flatMap((page, index) => !page.wordArt && page.image ? [flat(reviewedStoryImage(page.image, index, page.line?.text ?? ''))] : [])
+}
 /** 홈 「오늘의 책」 표지 하나 — 통째 그림을 먼저, 없으면 그림판 한 칸(섬 6 처럼 모든 쪽이 낱말 그림판이면 백지였다 · 게시판 §82). 없으면 null */
 export const homeBookCover = (covers: readonly string[]): string | null => covers.find(src => !parseCell(src)) ?? covers.find(src => !!parseCell(src)) ?? null
 /** 그림판 한 칸을 칸 크기 그대로 보이는 배경 자르기(표지 · 홈 책이 같이 쓴다) */

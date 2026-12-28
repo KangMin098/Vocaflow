@@ -58,7 +58,7 @@ import { homeIslandId } from './papercut/game-art/home-layers'
 import { CURRICULUM_ISLANDS } from '@/lib/play-content/curriculum-plan'
 import { PaperMap } from './papercut/PaperMap'
 import { PaperTrail } from './papercut/PaperTrail'
-import { bookPageCovers, homeBookCover, PaperComplete } from './papercut/PaperComplete'
+import { bookPageCovers, bookSceneCovers, homeBookCover, PaperComplete } from './papercut/PaperComplete'
 import { PaperCourseGuide } from './papercut/PaperCourseGuide'
 import { PaperCombo, PaperRunMoment } from './papercut/PaperCombo'
 import { PapercutRoot } from './papercut/PapercutRoot'
@@ -239,7 +239,7 @@ export function KidsHome({ availability, curriculum, profiles = [], selectedProf
     return <>
       <PapercutRoot screen="home" inert={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || !!heroes.meet || undefined}>
         <PaperHome islandId={homeIslandId(expansion?.islands ?? [], expansion?.currentUnitId)} heroGrowth={heroes.growth} homeWords={heroWords} wordAudio={heroAudio} covered={paperMap || paperHub || !!decodeSession || (!!growth && showGrowth) || !!heroes.meet} course={course} cursor={cursor} complete={complete} stars={stars} startHref={startHref} onBlocked={blocked}
-          todayBookCover={book ? homeBookCover(bookPageCovers(book.pages, flatArt)) : null}
+          todayBookCover={book ? homeBookCover([...bookSceneCovers(book.pages, flatArt), ...bookPageCovers(book.pages, flatArt)]) : null}
           onTodayBook={() => { const today = document.querySelector<HTMLButtonElement>('[data-destination="today-book"]'); if (today) today.click(); else openBook() }}
           onBooks={openBook}
           onPlay={expansion ? () => { stop(); setPaperHub(true) } : null}

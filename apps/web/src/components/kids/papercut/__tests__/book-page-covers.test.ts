@@ -6,6 +6,26 @@ import { bookPageCovers, homeBookCover, parseCell, spriteCell } from '../PaperCo
 import { buildStoryIsland } from '@/lib/play-content/story-island.draft'
 import { buildLetterIsland } from '@/lib/play-content/letter-island'
 import { WORD_ART } from '../game-art/word-art.generated'
+import { bookSceneCovers } from '../PaperComplete'
+
+// 게시판 §84 표지 규칙: 첫 장면 쪽이 낱말 그림(첫 쪽이 낱말 무대여도)보다 먼저
+describe('bookSceneCovers', () => {
+  const pages = [
+    { image: '/stage.webp', wordArt: true, words: [{ word: 'cat' }] },
+    { image: '/scene-2.webp', line: { text: 'A cat naps.' } },
+    { image: '/scene-3.webp', line: { text: 'The cat runs.' } },
+  ]
+  it('takes only scene pages, in order', () => {
+    expect(bookSceneCovers(pages, s => s)).toEqual(['/scene-2.webp', '/scene-3.webp'])
+  })
+  it('home cover is the first scene page, not the word picture of page 1', () => {
+    const cover = homeBookCover([...bookSceneCovers(pages, s => s), ...bookPageCovers(pages, s => s, { cat: '/word-cat.webp' })])
+    expect(cover).toBe('/scene-2.webp')
+  })
+  it('no scene page → falls back to word pictures as before', () => {
+    expect(homeBookCover([...bookSceneCovers(pages.slice(0, 1), s => s), ...bookPageCovers(pages.slice(0, 1), s => s, { cat: '/word-cat.webp' })])).toBe('/word-cat.webp')
+  })
+})
 import reviewed from '@/lib/play-content/reviewed-story-art.generated.json'
 
 const flat = (src: string) => `flat:${src}`
