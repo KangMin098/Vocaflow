@@ -3,7 +3,7 @@
 // 여섯 섬 걷기(코드 · 54차): 가상 아이 셋(다 맞힘 · 반쯤 · 거의 틀림)이 섬 1 첫날부터 섬 6 끝까지 개발 꾸러미(story-island-release · 905 코스)를 하루 한 코스씩 걷는다.
 // 진행은 실제 순수 함수(projectCurriculum · 승급 문턱 · receiptEvidence/reviewWords · stairOfCourse/currentStage · todayBookSlot/pickTodayBook)로 낸다.
 // 날마다 적는 것: 오늘의 책 유무와 까닭 · 유닛 확인/승급이 제때 열렸는가 · 복습 낱말 수 · 계단(섬 · 구간) 변화 · 빠진 소리/그림 수 · 막힘.
-// DB 에는 닿지 않는다(책장은 fixtures/shelf-snapshot.json — scripts/play/walk/snapshot-shelf.mjs 가 찍은 개발 DB 승인 책).
+// DB 에는 닿지 않는다(책장은 fixtures/shelf-snapshot.json — scripts/play/walk/snapshot-shelf.mts 가 찍은 개발 DB 승인 책 + 개발 열림 책(섬 3~6 맞춤 이야기 포함 · 열린 바다 전용 뺌)).
 // 사전 관문(kid_core · kid_safe)은 DB 라 여기서 재지 않는다 — 꾸러미 낱말은 섬마다 관문 SQL 끝에서 모두 통과를 단언했다(승인 묶음 §7·§9·§11·§13).
 // PLAY_WALK=1 로 돌린다. WALK_OUT=<파일> 을 주면 날마다의 기록을 그 파일에 쓴다.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
@@ -31,6 +31,7 @@ type Manifest = {
 }
 const root = resolve(process.cwd(), '../..')
 const manifest = JSON.parse(readFileSync(resolve(root, 'scripts/play/bundle/dev-channel/story-island-release.manifest.json'), 'utf8')) as Manifest
+// 책장 고정 자료 — 다시 찍기: apps/web 에서 tsx(--conditions=react-server)로 scripts/play/walk/snapshot-shelf.mts(개발 DB 읽기만).
 const shelfFixture = JSON.parse(readFileSync(resolve(process.cwd(), 'src/app/kids/_data/__tests__/fixtures/shelf-snapshot.json'), 'utf8')) as { bundles: ShelfBundleRow[]; books: ShelfBook[]; devOpen: string[]; devBundles: ShelfBundleRow[] }
 // 개발 환경 책장(today-book-server loadBookShelves 와 같은 순서): 승인 꾸러미 + 개발 열림 책(§27)의 release:'dev' 판.
 const devOpen = new Set(shelfFixture.devOpen)
@@ -236,6 +237,19 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
       expect(s.promotionPassed).toBe(29)
       // 도움은 셋째 시도부터만 — 첫 두 시도는 「도움 받음」이 아니다.
       for (const d of result.log) if (d.promotion) expect(d.promotion.assisted).toBe(d.promotion.attempt > PROMOTION_SUPPORT_AFTER)
+    }
+  })
+
+  // 57차 바닥(책장 2026-12-28 · 섬 3~6 맞춤 이야기 넣은 뒤 잰 값): 섬마다 책 있는 날이 이 밑으로 내려가면 책장·고르기가 조용히 줄어든 것이다.
+  // 잰 값(세 아이 같음): 섬 1 = 날 수 전부 · 섬 2 = 하루~넷 모자람 · 섬 3 = 7(맞춤 이야기 6 + 승인 1) · 섬 4 = 30(맞춤 이야기 30 전부) · 섬 5·6 = 0
+  // (섬 5·6 이야기는 코스 낱말을 다 알아도 뜻 낱말 비율 0.64~0.82 — 혼자 읽기 98% 에 못 미치고 또렷한 벌 소리가 없어 들으며 읽기도 아님). 늘면 바닥을 올린다.
+  it('섬마다 책 있는 날 바닥 — 섬 1·2 거의 매일 · 섬 3 ≥ 7 · 섬 4 ≥ 30(맞춤 이야기)', () => {
+    for (const { child, result } of results['assume-files']) {
+      const byIsland = new Map<number, { days: number; book: number }>()
+      for (const d of result.log) if (d.island) { const o = byIsland.get(d.island) ?? { days: 0, book: 0 }; o.days++; if (d.book) o.book++; byIsland.set(d.island, o) }
+      for (const island of [1, 2]) expect(byIsland.get(island)!.book, `${child.name} 섬 ${island}`).toBeGreaterThanOrEqual(byIsland.get(island)!.days - 5)
+      expect(byIsland.get(3)!.book, `${child.name} 섬 3`).toBeGreaterThanOrEqual(7)
+      expect(byIsland.get(4)!.book, `${child.name} 섬 4`).toBeGreaterThanOrEqual(30)
     }
   })
 
