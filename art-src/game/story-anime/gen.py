@@ -17,6 +17,9 @@ for x in rows:
     oldp=f'{old}/p{n}.webp'; use_old=os.path.exists(oldp)
     if use_old:
         import cv2; cv2.imwrite(f'{OUT}/_old{n}.png',cv2.imread(oldp)); refs.append(f'{OUT}/_old{n}.png')
+    fxt=fx.get(key,''); mm=re.match(r'REFPAGE=(\d+);',fxt)
+    if mm:
+        refs.append(f'{OUT}/p{mm.group(1)}.png'); fx[key]=fxt[mm.end():]+' The LAST reference image is another page of this same book: draw the same recurring non-hero character (same animal, colours and outfit) exactly as shown there.'
     who='; '.join(f"{f['name']} = reference image {i+1}: {f.get('looks','')}" for i,f in enumerate(x['friends']))
     prompt=('You MUST call the image_generation tool (do not just answer) exactly ONCE to paint one page of a children\'s picture book. Do not write code, do not run shell commands, do not create or edit files. After the image is generated reply with the single word DONE.\n\n'
     f'PAGE SENTENCE: "{x["text"]}"\n'
