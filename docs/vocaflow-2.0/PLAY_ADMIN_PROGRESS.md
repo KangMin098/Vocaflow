@@ -1412,3 +1412,15 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 - ⑦ 보호자 글감 둘 `PLAY_GUARDIAN_COPY_R36.json`(캐릭터가 왜 바뀌나요 · 이번 주 지은 말 칸).
 - DB 쓰기 = ① 12 · ② 2 · ⑥ 객체 10·책 1·묶음 1(모두 상시 승인 · APPROVAL_QUEUE) · 삭제 0 · 소리 만들기 0 · voice-g1.json 읽기만.
 - 커밋(admin) f2dffd491d~e2ffb8fab1 · (통합) c26beac7c4 · ac4f89eadf 게시판 §84. 남은 일: 섬 3 물음 3 두 번째 AI · 새 책 7+16권 그림 · 표지 규칙 구현 · 소리 길 고르기.
+
+## 37차 (2026-12-28) — 소리 길 OpenAI TTS (cedar)
+- ① 열쇠: `main/apps/web/.env.local` OPENAI_API_KEY(200). 옛 `.env.vuda.local` 열쇠는 401 — 값은 출력 안 함.
+- ② 견본 20줄 × 6길(Speech cedar·coral·marin·sage · Realtime marin·cedar) → **cedar** 고름(받아 적기 20/20 · Realtime 과 음높이 142/143Hz·음색 0.990 · 따뜻한 낭독). `play-sound-samples/` 6ebc0838a2.
+- ③ 목록 9,534줄·8,653클립(같은 글 한 번). 준비: 섬 3~6 코스 2,250/2,256 · 낭독 섬 4~6 1,346/1,346 · 섬 1·2 바꾸기 4,203/4,355 · 새 책 1,522/1,577.
+- ④ th→f/t 13낱말 다시: 또박또박·문장 속 자르기로 9 회복, than·you'll·we'll·caw 는 목록. 같은 소리 판정(철자·동음·띄어쓰기) 103클립은 사람 듣기 목록.
+- ⑤ 장부 `scripts/play/sound/r37/ledger.jsonl`(openai·모델·목소리·날짜·글 sha·파일 sha) · 지도 `r37/map/`. Gemini·SAPI 파일 지우지 않음.
+- ⑥ 지출 어림 **$7.40**(하루 한도 100달러 안). 낱소리·한국어·Readalong 0 · voice-g1.json 건드리지 않음.
+- ⑦ D: 가득 참 이후 소리는 Storage 에만. 이미 로컬에 있던 wav 가운데 올라간 4,653클립 = 504,547,932바이트(약 504.5MB, C: 임시 폴더 · 지우지 않음).
+- ⑧ AI 표시 한 장 `PLAY_AI_LABEL_R37.md` · 섬 1 물음 15 새 안 `r37/island1-q15-proposals.json` · 사람 확인 묶음 `PLAY_HUMAN_CHECK_R37.json`(탈락 199 · 같은 소리 103 · 다시 만든 9 · 기타 5).
+- ⑨ DB/Storage 쓰기 = 개발 Storage 소리 객체 올림만(상시 승인 · APPROVAL_QUEUE) · 삭제 0 · 운영 0. 게시판 §89·§90·§91·§92·§93.
+- ⑩ 남은 일: 탈락 199 사람 판정 · 지도대로 앱 경로 바꾸기(구현) · 1월 6일 뒤 보충은 Realtime cedar(§91).
