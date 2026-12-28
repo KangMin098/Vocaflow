@@ -5,7 +5,8 @@ import React, { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { CURRICULUM_UNITS } from '@/lib/play-content/curriculum-plan'
-import { guardianIslandsDone, heroNoteDue, madeLineOf, PlayGuardianHeroNotes } from '../PlayGuardianHeroNotes'
+import { guardianIslandsDone, heroGrowNote, heroNoteDue, madeLineOf, PlayGuardianHeroNotes } from '../PlayGuardianHeroNotes'
+import type { WordFriendsView } from '@/lib/play-world/friends/friends'
 import { PlayAiMadeNote } from '../PlayAiMadeNote'
 
 const NOW = new Date('2026-12-28T03:00:00.000Z')
@@ -96,6 +97,44 @@ describe('「캐릭터가 왜 바뀌나요?」 — 섬 3 · 섬 5 뒤 한 번', 
     await render({ currentUnitId: firstOfIsland(4) })
     expect(ok().getAttribute('type')).toBe('button')
     expect(ok().className).toBe('play-hero-note-ok')
+  })
+})
+
+describe('62차 PLAY_FRIENDS 켜짐 — 한 주인공 · 모습 · 다음 자람 · 만난 말벗', () => {
+  const two: WordFriendsView = { friends: [{ level: 1, id: 'word-friend-01', name: 'Pip', image: '/a.webp', look: 1 }, { level: 2, id: 'word-friend-02', name: 'Tug', image: '/b.webp', look: 2 }] }
+  it('고른 주인공을 이름(Kit · Jun · Ari · Mo)으로, 무리별 고르기는 보이지 않는다', async () => {
+    localStorage.setItem('everyen-play-heroes:child-a', JSON.stringify({ picks: { 1: 'zig', 2: 'rok' }, met: [1], at: '2026-12-27T10:00:00.000Z' }))
+    await render({ currentUnitId: firstOfIsland(4), friends: two })
+    const week = host.querySelector('.play-hero-week[data-friends]')!
+    expect(week.textContent).toContain('우리 아이의 주인공')
+    expect(week.textContent).toContain('Ari')
+    expect(week.textContent).not.toMatch(/Rok|Zig|Bix/)
+    expect(week.querySelector('[data-hero-look]')!.textContent).toContain('씩씩한 모습')
+    expect(week.querySelector('[data-hero-next]')!.textContent).toContain('섬 5를 마치면 멋진 모습으로 자라요')
+    expect(week.querySelector('[data-friends-met]')!.textContent).toContain('2명 · Pip, Tug')
+    expect(note()).toBeNull()
+    expect(host.querySelector('details.play-hero-help summary')!.textContent).toBe('주인공과 말벗은 어떻게 자라나요?')
+    expect(host.textContent).not.toContain('캐릭터가 왜 바뀌나요?')
+  })
+  it('아직 고르지 않고 말벗도 없으면 Kit · 귀여운 모습 · 첫 말벗 안내', async () => {
+    await render({ friends: { friends: [] } })
+    const week = host.querySelector('.play-hero-week[data-friends]')!
+    expect(week.textContent).toContain('Kit')
+    expect(week.textContent).toContain('귀여운 모습')
+    expect(week.textContent).toContain('섬 3을 마치면 씩씩한 모습으로 자라요')
+    expect(week.textContent).toContain('첫 레벨을 마치면 첫 말벗을 만나요')
+  })
+  it('모습과 다음 자람은 마친 섬 수에서 셈한다', () => {
+    expect(heroGrowNote(0)).toEqual({ look: '귀여운 모습', next: '섬 3을 마치면 씩씩한 모습으로 자라요' })
+    expect(heroGrowNote(3).look).toBe('씩씩한 모습')
+    expect(heroGrowNote(5)).toEqual({ look: '멋진 모습', next: '세 모습을 모두 지나 왔어요' })
+  })
+  it('꺼져 있으면(friends 없음) 지금 그대로 — 무리 주인공과 왜 바뀌나요 안내', async () => {
+    localStorage.setItem('everyen-play-heroes:child-a', JSON.stringify({ picks: { 1: 'zig', 2: 'rok' }, met: [1], at: '2026-12-27T10:00:00.000Z' }))
+    await render({ currentUnitId: firstOfIsland(4), friends: null })
+    expect(host.querySelector('[data-friends]')).toBeNull()
+    expect(host.querySelector('.play-hero-week')!.textContent).toContain('Rok')
+    expect(note()!.textContent).toContain('캐릭터가 왜 바뀌나요?')
   })
 })
 

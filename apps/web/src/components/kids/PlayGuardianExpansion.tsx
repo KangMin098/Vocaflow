@@ -45,7 +45,7 @@ export function PlayGuardianExpansion({bindings,rewards,childName,growth}: {bind
   return <div className="play-guardian-expansion" aria-label="보호자 추가 관리">
     {rewards?.available && <PlayWeeklyReport name={childName ?? '우리 아이'} report={rewards.report} reviews={bindings.reviewWeek} growth={growth} childId={bindings.childId} />}
     <GuideWeekReport load={guideWeekLoader(bindings.childId)} />
-    <PlayGuardianHeroNotes childId={bindings.childId} completedUnitIds={bindings.completedUnitIds} currentUnitId={bindings.currentUnitId} heroServer={bindings.heroServer} />
+    <PlayGuardianHeroNotes childId={bindings.childId} completedUnitIds={bindings.completedUnitIds} currentUnitId={bindings.currentUnitId} heroServer={bindings.heroServer} friends={bindings.friends} />
     <PlayMonthlyCollection key={`month-${bindings.childId}`} childId={bindings.childId}/>
     <PlayAccessibilitySettings />
     <PlayListenOnlySetting />
