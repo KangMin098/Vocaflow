@@ -18,14 +18,14 @@ export function MeetMoment({ group, before, reduced = false, onReady, onPick, on
   /** 고른 아이. 한 번만 부른다 */ onPick: (who: Who) => void
   onEnd: () => void
 }) {
-  const scene = useRef<MeetHandle | null>(null), [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 }), [open, setOpen] = useState(false), [who, setWho] = useState<Who>(firstOf(group)), closed = useRef(false), alive = useRef(true), p = useRef({ onPick, onEnd, onReady, before }); p.current = { onPick, onEnd, onReady, before }
+  const scene = useRef<MeetHandle | null>(null), [fit, setFit] = useState<Fit>({ scale: 1, x: 0, y: 0 }), [open, setOpen] = useState(false), /** 장면이 서기 전에는 바탕을 비워, 뒤에 남은 떠나는 장면의 마지막 모습이 그대로 보인다(빈 하늘색이 뜨지 않게) */ [stood, setStood] = useState(false), [who, setWho] = useState<Who>(firstOf(group)), closed = useRef(false), alive = useRef(true), p = useRef({ onPick, onEnd, onReady, before }); p.current = { onPick, onEnd, onReady, before }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   const sound = useRef((n: string) => { sfx(n as SfxName) }).current
   const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await buildMeetScene(ctx, { group, before: p.current.before, onFit: setFit }); return s }, [group])
   const finish = (w: Who) => { if (closed.current) return; closed.current = true; setOpen(false); p.current.onPick(w); void (scene.current?.done(sound) ?? Promise.resolve()).then(() => { if (alive.current) p.current.onEnd() }) }
   return (
-    <div className="gb-root" data-moment="meet">
-      <PixiStage name="moment-meet" build={mount} reduced={reduced} onReady={() => { p.current.onReady?.(); void scene.current?.enter(sound).then(() => { if (alive.current) setOpen(true) }) }} onFallback={() => { if (!closed.current) { closed.current = true; p.current.onPick(firstOf(group)) } p.current.onEnd() }} />
+    <div className="gb-root" data-moment="meet" style={stood ? undefined : { background: 'transparent' }}>
+      <PixiStage name="moment-meet" build={mount} reduced={reduced} onReady={() => { setStood(true); p.current.onReady?.(); void scene.current?.enter(sound).then(() => { if (alive.current) setOpen(true) }) }} onFallback={() => { if (!closed.current) { closed.current = true; p.current.onPick(firstOf(group)) } p.current.onEnd() }} />
       {!open && !closed.current && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
         {open && scene.current?.hits.map(h => <button key={h.who} type="button" className="gb-hit" aria-label={INTRO_NAME[h.who]} aria-pressed={who === h.who} style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }} onClick={() => { setWho(h.who); scene.current?.choose(h.who, sound) }} />)}
