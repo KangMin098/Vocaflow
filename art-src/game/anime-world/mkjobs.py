@@ -1,6 +1,19 @@
 # art-src/game/anime-world/mkjobs.py — 일본 애니풍 배경 16곳 × 3겹(뒤·가운데·앞) + 아이템 + 화면 부품의 작업표 jobs-*.json 을 만든다
 import json
 BG = 'D:/workspace/projects/vocaflow/play-codex-out/anime/background.jpg'
+COVE = 'D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgcove.jpg'
+STUDY = 'D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/bgstudy.jpg'
+# 12-29 06:50 결 기준: 모든 배경은 bgcove · bgstudy 를 참조로 받고 같은 그리는 결을 쓴다(주제 · 때는 섬마다 다르다)
+LOOK = ('RENDERING LOOK (identical in every place of this world; copy the way images 1 and 2 are painted, NOT their composition): '
+        'one thin soft plum-brown outline only on key objects, exactly three shading steps (light, base, shadow) plus a soft painterly glow, very saturated candy-bright color, '
+        'a pink-violet-gold sky bias even at other times of day, big sculpted fluffy cumulus clouds with glowing sunlit rims, several long soft god-ray beams from one light source, '
+        'glittering sparkle dots on water and glossy surfaces, lush flowers and leaves as framing. ')
+DET = {1: 'THREE depth planes, about 4 small props, ONE light layer (sun glow only)',
+       2: 'FOUR depth planes, about 8 small props, TWO light layers (sun glow, sparkles)',
+       3: 'FOUR depth planes, about 12 small props, TWO light layers plus drifting sparkles',
+       4: 'FIVE depth planes, about 18 small props, THREE light layers (sun glow, god rays, warm window or lamp light)',
+       5: 'FIVE depth planes, about 24 small props, THREE light layers plus glowing lamps and window light',
+       6: 'SIX depth planes, about 32 small props, FOUR light layers (sun or star glow, god rays, lamp light, magic particles)'}
 LINE = 'D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg'
 TIER = {
     1: 'very simple, a few big readable shapes, soft and gentle, little detail',
@@ -56,8 +69,8 @@ LHP = {1: 'soft dawn', 2: 'bright morning', 3: 'blue midday', 4: 'golden afterno
 
 def layers(key, tier, pal, back_x, mid_s, front_x):
     t = TIER[tier]
-    base = f'Parallax background layer set for the place "{key}". Palette and light: {pal}. Detail level: {t}. '
-    ref = {'refs': [BG], 'ref_note': 'image 1 = the target mood, brush texture and color richness'}
+    base = f'Parallax background layer set for the place "{key}". Time and light: {pal}. Detail level: {t}; amount of detail: {DET[tier]}. ' + LOOK
+    ref = {'refs': [COVE, STUDY], 'ref_note': 'images 1 and 2 = the target painting look (outline weight, shading steps, saturation, god rays, cloud shapes)'}
     return [
         {'id': f'bg-{key}-back', 'kind': 'bg', 'size': '16:10', **ref,
          'text': base + f'BACK layer, opaque, nothing else: the sky and the sea (or far land) only, with brilliant light rays through the sky; far away: {back_x}. No main landmark, no foreground objects, no characters. Keep the lower middle open and calm.'},
@@ -76,6 +89,9 @@ for n in range(1, 7):
                    f'{LH[n]}, standing on a rocky cliff island with grass, stone steps leading to the door, the beam of light visible',
                    'distant rocks and sea grass at the bottom corners only')
 json.dump(jobs, open('jobs-bg.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+REDO5 = [j for j in jobs if j['id'].split('-')[1] in ('isl2', 'isl3', 'isl6', 'lh5', 'lh6')]
+json.dump(REDO5, open('jobs-redo5.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+json.dump([j for j in jobs if j['id'].split('-')[1] not in ('isl2', 'isl3', 'isl6', 'lh5', 'lh6')], open('jobs-redo-rest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
 
 def IT(i, t):

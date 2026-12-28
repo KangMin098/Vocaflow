@@ -9,6 +9,7 @@ RAW = 'C:/Users/kille/art-archive-world-b/live/anime-world/raw'
 OUT_BG = f'{HERE}/bg'; OUT_IT = f'{HERE}/items'; OUT_UI = f'{HERE}/ui'; PREV = f'{HERE}/preview'
 for d in (OUT_BG, OUT_IT, OUT_UI, f'{OUT_UI}/slices', PREV):
     os.makedirs(d, exist_ok=True)
+METHOD = int(os.environ.get('WEBP_METHOD', '4'))  # 12-29: 6 → 4 (장당 10초+ → 수 초)
 only = sys.argv[1:]
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 man = json.load(open(f'{HERE}/manifest.json', encoding='utf8')) if os.path.exists(f'{HERE}/manifest.json') else {}
@@ -20,7 +21,7 @@ def ok(i):
 
 
 def save(im, path, key, **kw):
-    im.save(path, 'WEBP', quality=92, method=6, alpha_quality=100, **kw)
+    im.save(path, 'WEBP', quality=92, method=METHOD, alpha_quality=100, **kw)
     man[key] = {'webp': os.path.relpath(path, HERE).replace('\\', '/'), 'sha256': sha(path), 'w': im.size[0], 'h': im.size[1]}
 
 
@@ -54,6 +55,17 @@ for p in places:
             for k, im in LL.items(): save(im, f'{OUT_BG}/{name}-{k}.webp', f'bg/{name}-{k}')
         c = LL['back'].convert('RGBA'); c.alpha_composite(LL['mid']); c.alpha_composite(LL['front'])
         c.convert('RGB').resize((1024, 640), Image.LANCZOS).save(f'{PREV}/{name}.jpg', quality=85)
+# ---- 한 장짜리(게시판 §110) · 2048x1280 · 450KB 안(품질을 낮춰 가며 맞춘다) ----
+OUT_FL = f'{HERE}/flat'; os.makedirs(OUT_FL, exist_ok=True)
+for f in sorted(glob.glob(f'{RAW}/flat-*.png')):
+    i = os.path.basename(f)[:-4]
+    if only and not any(i.startswith(o) or o == 'flat' for o in only): continue
+    alpha = i == 'flat-sea-water'
+    im = Image.open(f).convert('RGBA' if alpha else 'RGB').resize((2048, 1280), Image.LANCZOS)
+    for q in (90, 86, 82, 78, 74, 70, 66, 62):
+        im.save(f'{OUT_FL}/{i}.webp', 'WEBP', quality=q, method=METHOD, alpha_quality=80)
+        if os.path.getsize(f'{OUT_FL}/{i}.webp') <= 450 * 1024: break
+    man[f'flat/{i}'] = {'webp': f'flat/{i}.webp', 'sha256': sha(f'{OUT_FL}/{i}.webp'), 'w': 2048, 'h': 1280, 'q': q, 'bytes': os.path.getsize(f'{OUT_FL}/{i}.webp')}
 # ---- 아이템 ----
 for f in sorted(glob.glob(f'{RAW}/item-*.png') + glob.glob(f'{RAW}/prop-*.png')):
     i = os.path.basename(f)[:-4]
@@ -78,7 +90,7 @@ for f in sorted(glob.glob(f'{RAW}/ui-*.png')):
     for r in range(3):
         for q in range(3):
             piece = im.crop((xs[q], ys[r], xs[q + 1], ys[r + 1]))
-            piece.save(f'{OUT_UI}/slices/{i}-{names[r]}{cols[q]}.webp', 'WEBP', quality=92, method=6, alpha_quality=100)
+            piece.save(f'{OUT_UI}/slices/{i}-{names[r]}{cols[q]}.webp', 'WEBP', quality=92, method=METHOD, alpha_quality=100)
     NS[i] = {'w': w, 'h': h, 'inset_px': c, 'css_border_image_slice': f'{c} {c} {c} {c} fill', 'slices': [f'slices/{i}-{names[r]}{cols[q]}.webp' for r in range(3) for q in range(3)]}
 json.dump(NS, open(f'{OUT_UI}/nine-slice.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 json.dump(man, open(f'{HERE}/manifest.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
