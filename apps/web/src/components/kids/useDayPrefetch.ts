@@ -15,8 +15,10 @@ export function useDayPrefetch(childId: string | null, course: KidsCourse | null
     if (!course) return
     let live = true
     void (async () => {
+      // 책 자리는 코스 받기를 기다리지 않고 바로 묻는다 — 완료 화면이 먼저 써서 지운 뒤 다시 묻지 않게.
+      const bookAhead = prefetchCourseFinish(childId, course.id) ?? Promise.resolve(null)
       await prefetchDay(dayManifest([course]))
-      const book = await (prefetchCourseFinish(childId, course.id) ?? Promise.resolve(null))
+      const book = await bookAhead
       if (live && book) await prefetchDay(dayManifest([book]))
     })().catch(() => {})
     return () => { live = false }
