@@ -10,7 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
-import { realtimeSpeak, transcribe, textMatch, wav, sha256 } from './openai-tts-lib.mjs'
+import { realtimeSpeak, transcribe, textMatch, wav, sha256, words } from './openai-tts-lib.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const req = createRequire(path.resolve(HERE, '../../../apps/web/package.json'))
@@ -42,19 +42,55 @@ if (dry) {
   console.log(JSON.stringify({ dry: true, model: MODEL, voice: VOICE, clips: todo.length, est_seconds: Math.round(secs), est_usd: Math.round(estUsd(secs) * 1000) / 1000, sample: todo.slice(0, 5).map((c) => ({ clip: c.clip, kind: c.kind, style: styleOf(c), text: c.text })) }, null, 1))
   process.exit(0)
 }
+// 앞뒤 0.3초 고요(24kHz 16비트 = 초당 48,000바이트)
+const pad = (pcm) => Buffer.concat([Buffer.alloc(14400), Buffer.from(pcm), Buffer.alloc(14400)])
+async function wordTimes(buf) {
+  for (let a = 0; ; a++) {
+    const fd = new FormData()
+    fd.append('file', new Blob([buf]), 'a.wav'); fd.append('model', 'whisper-1'); fd.append('language', 'en')
+    fd.append('response_format', 'verbose_json'); fd.append('timestamp_granularities[]', 'word')
+    try {
+      const r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}` }, body: fd })
+      if (r.ok) return (await r.json()).words ?? []
+      if (a > 4) throw new Error(`timestamps ${r.status}`)
+    } catch (e) { if (a > 4) throw e }
+    await new Promise((s) => setTimeout(s, 2000 * (a + 1)))
+  }
+}
 const db = upload ? req('@supabase/supabase-js').createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }) : null
 const out = []
 for (const c of todo) {
   let tries = 0, ok = null, buf = null, said = '', usd = 0, tried = []
+  // 37차 19:15 ⑤ 고침 — 견본 5 가운데 1 만 통과한 까닭: Realtime 은 글을 바르게 말했다(said = than · caw · key).
+  //   떨어진 것은 1초 안쪽 낱말 하나·둘을 받아 적기가 앞뒤 없이 못 가린 것(than→Anne · caw→car · key→tea · Speech 판도 똑같이 탈락).
+  //   그래서 ① 앞뒤 0.3초 고요를 붙여 받아 적기에 넘기고 ② 낱말 하나·둘은 「문장 속」 길로: 틀 문장을 말하게 해
+  //   문장 전체를 받아 적어 그 자리에 낱말이 있으면 통과, whisper-1 낱말 시각으로 그 낱말만 잘라 쓴다.
+  const short = words(c.text).length <= 2
   while (tries < 2 && !ok) {
     tries++
-    const r = await realtimeSpeak({ text: c.text, voice: VOICE, kind: styleOf(c), model: MODEL })
+    const input = short ? `The next word is: ${c.text.replace(/\.$/, '')}. That is the word.` : c.text
+    const r = await realtimeSpeak({ text: input, voice: VOICE, kind: short ? 'sentence' : styleOf(c), model: MODEL })
     said = r.said
-    buf = wav(r.pcm)
     const secs = r.pcm.length / 48000
     const outTok = r.usage?.output_token_details?.audio_tokens ?? secs * 50
     usd += (outTok * AUDIO_OUT_PER_M) / 1e6
     tried = []
+    if (short) {
+      const full = wav(r.pcm)
+      const ws = await wordTimes(full)
+      usd += (secs / 60) * TRANSCRIBE_PER_MIN
+      const heardFull = ws.map((w) => w.word).join(' ')
+      const i = ws.findIndex((w) => words(w.word)[0] === 'is'), j = ws.findIndex((w, k) => k > i && words(w.word)[0] === 'that')
+      const mid = i >= 0 && j > i + 1 ? ws.slice(i + 1, j).map((w) => w.word).join(' ') : ''
+      tried.push({ by: 'whisper-1:carrier', heard: heardFull })
+      if (mid && textMatch(c.text, mid).ok) {
+        const s0 = Math.floor((ws[i].end + 0.02) * 24000) * 2, s1 = Math.floor((ws[j].start - 0.03) * 24000) * 2
+        buf = wav(pad(r.pcm.subarray(s0, s1)))
+        ok = { by: 'carrier:whisper-1', heard: mid, cut: [ws[i].end, ws[j].start] }
+      } else buf = full
+      continue
+    }
+    buf = wav(pad(r.pcm))
     for (const m of CHECKERS) {
       const heard = await transcribe(buf, 'a.wav', m)
       usd += (secs / 60) * TRANSCRIBE_PER_MIN
