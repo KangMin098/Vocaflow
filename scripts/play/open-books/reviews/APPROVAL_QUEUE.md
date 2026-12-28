@@ -330,3 +330,4 @@
 - 계획 sha `698f26553345c0704c0d9b765f99b3a5eec8b601d27b9424bbd64cf750a321fa` · `scripts/play/sound/cast/cast-run.mjs` · 목록 `cast/scope-teacher-tier1.json`(줄 5,090 · 클립 4,242 · 어림 2.65달러).
 - 쓰기: Storage `play-book-audio/openai/cast/<voice>/<clip>.wav` 만(upsert false). cedar 클립은 그대로 둔다. DB 쓰기 없음.
 - 되돌리기: 지도가 이 클립을 가리키지 않게 하면 된다(앱은 지도로만 꽂는다).
+- **결과(21:20 ①②③):** Storage `openai/cast/marin|coral|ballad/` 에 클립 약 4,800 개(upsert false · 삭제 없음 · DB 쓰기 없음). 지도 map-teacher-tier1(5,075) · map-tier3(577). 약 4.3달러.

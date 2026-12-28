@@ -54,7 +54,7 @@ if (dry) process.exit(0)
 
 // 같은 소리 — 받아 적기가 같은 소리의 다른 철자로 적은 것(openai-accept-r37 의 묶음 + 이번에 본 것). 띄어쓰기 차이도 같게 본다.
 const SETS = [
-  ['colour', 'color'], ['colourful', 'colorful'], ['favourite', 'favorite'], ['neighbour', 'neighbor'], ['practise', 'practice'], ['realise', 'realize'], ['honour', 'honor'],
+  ['colour', 'color'], ['colourful', 'colorful'], ['favourite', 'favorite'], ['neighbour', 'neighbor'], ['practise', 'practice'], ['realise', 'realize'], ['honour', 'honor'], ['theater', 'theatre'],
   ['metre', 'meter'], ['fibre', 'fiber'], ['mum', 'mom'], ['mamma', 'mama', 'momma'], ['board', 'bored'], ['buy', 'by', 'bye'], ["you're", 'your', 'yore'], ['know', 'no'],
   ['high', 'hi'], ['be', 'b', 'bee'], ['for', 'four', '4'], ["they're", 'there', 'their'], ['too', 'two', 'to', '2'], ['won', 'one', '1'], ['sew', 'so', 'sow'],
   ['weigh', 'way'], ['write', 'right'], ['meet', 'meat'], ['see', 'c', 'sea'], ['wrap', 'rap'], ['eye', 'i', 'aye'], ['son', 'sun'], ['steal', 'steel'], ['seem', 'seam'],
