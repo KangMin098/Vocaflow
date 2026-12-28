@@ -89,3 +89,18 @@ M7 1 사용자 결정대로 두 번 못 넘으면 도움 화면 한 번, 그 뒤
 
 - 책 없는 유닛(다 맞힘 42 · 반쯤·거의 틀림 45): 섬 3 24유닛(이야기 없음) · 섬 4~6 레벨 끝 u6(맞춤 이야기 없음) · 섬 6 일곱 유닛(그 유닛 이야기를 앞 유닛 날에 먼저 읽음 — 고르기가 유닛 차례를 보지 않는다).
 - 남음: 섬 3 나머지 24편 개발 열기(콘텐츠) · 「그 유닛 이야기 먼저」 고르기는 결정 뒤.
+
+## 58차 소리 있는 조건 — 37차 OpenAI cedar 를 연결하고 (2026-12-28)
+
+섬 3~6 코스 소리와 섬 4~6 낭독을 `voice-openai-r37.json` 색인으로 연결했다(`feat/play-method-admin` `3f8c80c4ac` 의 표). 걷기의 「있음」은 이제 앱 `load-course` 와 같은 `mediaPresent`(디스크 또는 cedar 색인 · 일부러 조용한 자리 포함). 관문 all-media:
+
+| 섬 | 코스 날 | 다 맞힘 | 반쯤 | 거의 틀림 | 멈춘 자리 · 까닭 |
+|---|---|---|---|---|---|
+| 1 | 150 | 끝(159일) | 끝(210일) | 끝(299일) | — |
+| 2 | 155 | 끝(155일) | 끝(200일) | 끝(290일) | — |
+| 3 | 150 | 2/150 코스(4일) | 2/150(7일) | 2/150(7일) | `i3-l11-u1-day-3` — 활동 안내 소리 `phonics-island/guide-*.wav` 없음 |
+| 4~6 | 150 · 150 · 150 | 0 | 0 | 0 | 닿지 못함. 정적 셈으로는 150 코스 모두 안내 소리가 빠져 막힌다(섬 5 는 `word-island/words/enough.wav` 하나 더) |
+
+- 섬 3~6 의 낱말 · 짝 · 확인 · 문장 소리는 모두 cedar 로 풀린다. 남은 막힘은 표에 없는 **활동 안내 소리 14개**(`guide-word-change` · `guide-spell-pick` · `guide-sentence-picture` · `guide-word-sort` · `guide-sentence-blank` · `guide-sight-pop` · `guide-sentence-build` · `guide-scene-order` · `guide-retell` · `guide-rewrite`, 섬 폴더마다)와 `enough` 하나다. 이것이 오면 all-media 도 dev-silent-audio 와 같은 자리(섬 5 낱말 그림 45)까지 간다.
+- 조용한 자리 6개(표 missing_list): thank · thirst/marathon 짝 · than · you'll · we'll · caw. 소리 없이 지나가며 Gemini 파일을 틀지 않는다.
+- dev-silent-audio(개발): 앞 판과 같다 — 셋 모두 섬 5 `i5-l21-u1`(낱말 그림)에서 멈춘다.

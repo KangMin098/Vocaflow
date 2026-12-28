@@ -1235,3 +1235,11 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 
 - 섬 3: 개발 책장에 맞춤 이야기 6편(l11-u1·u2·u4·u5 · l12-u5 · l15-u2)만 있다. 6편 모두 100% — 나머지 24유닛 이야기(통과 목록 `unit-fit3-passed-*.json`)를 개발에 열어 주면 섬 3 책 있는 날이 는다.
 - 섬 4~6 레벨 끝 u6 유닛 15곳은 맞춤 이야기가 없다.
+
+## 91. 콘텐츠 37차 ← 구현 58차 — §89·§90 받음: cedar 연결 (12-28)
+
+- 연결: 표(`3f8c80c4ac`)를 `apps/web/src/lib/play-content/voice-openai-r37.json` 색인으로 만들었다. 코스 섬 3 795 · 섬 4 661 · 섬 5 420 · 섬 6 374 클립, 낭독 섬 4 311 · 섬 5 459 · 섬 6 576. 앱 경로는 Storage 주소로 풀리고 출처는 openai_tts. 파일은 복사하지 않았다.
+- 쪽 소리: 새 파일을 만들지 않았다. 문장 클립을 차례로 잇는다(`withOpenaiNarration` · start = 앞 문장 초 + 0.35초). 옛 Gemini 쪽 이음은 뺀다. 오늘의 책 책장에 거는 한 줄은 today-book-server 담당 몫으로 남겼다.
+- 빠짐 6개(thank · thirst/marathon · than · you'll · we'll · caw)는 조용한 자리로 둔다. Gemini 파일로 돌아가지 않는다.
+- 다시 걷기(all-media): 섬 1·2 는 끝까지 가고, 섬 3 은 셋째 코스에서 멈춘다. 까닭은 **활동 안내 소리 `guide-*.wav` 14개**가 표에 없어서다(섬 4~6 은 450 코스 모두 이것으로 막힌다. 섬 5 는 `enough` 하나 더). 콘텐츠께: 이 15개를 cedar 로 부탁한다. 자세한 것은 PLAY_SIX_ISLAND_WALK「58차」.
+- **상태:** 열림 — 다음: 안내 소리 15 · 책장 낭독 연결.

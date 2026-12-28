@@ -20,7 +20,7 @@ import { projectCurriculum, type CurriculumProgress, type CurriculumQuizReceipt 
 import { receiptEvidence, reviewDailyLimit, reviewWords, type WordEvidence } from '../word-memory'
 import { stairOfCourse } from '../receipt-response'
 import { currentStage } from '../day-plan-server'
-import { courseMediaReady } from '../media-gate'
+import { courseMediaReady, mediaPresent } from '../media-gate'
 import { PROMOTION_SUPPORT_AFTER } from '../expansion'
 
 type Manifest = {
@@ -39,7 +39,8 @@ const shelfRows = withDevOpenRows(shelfFixture.bundles, shelfFixture.devBundles.
 const shelfBooks = shelfFixture.books.map(b => ({ ...b, illustrations: Array.isArray(b.illustrations) ? b.illustrations : [] }))
 const shelf = todayBookShelf(shelfRows, shelfBooks, { devOpen })
 const walksShelf = pictureWalkShelf(shelfRows, shelfBooks, word => word, { devOpen })
-const onDisk = (asset: string) => existsSync(join(process.cwd(), 'public', asset))
+// 58차: 소리는 디스크 또는 37차 cedar 색인(Storage 주소 · 일부러 조용한 자리)이면 있음 — 앱 load-course 와 같은 문턱.
+const onDisk = (asset: string) => mediaPresent(asset, a => existsSync(join(process.cwd(), 'public', a)))
 const levels = manifest.islands.flatMap(island => island.levels)
 const courseById = new Map(manifest.courses.map(c => [c.id, c]))
 const counts = new Map(manifest.courses.map(c => [c.id, c.activities.length]))
@@ -223,7 +224,8 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
     expect(manifest.courses).toHaveLength(905)
   })
 
-  it('모든 파일을 요구하면(지금 운영 규칙) 섬 3 첫 코스에서 막힌다 — 소리가 아직 없다', () => {
+  // 58차: cedar 색인으로 섬 3~6 낱말 · 문장 소리는 있다 — 남은 막힘은 활동 안내 소리(guide-*.wav 14) · 섬 3 셋째 코스(i3-l11-u1-day-3).
+  it('모든 파일을 요구하면(지금 운영 규칙) 섬 3 첫 유닛에서 막힌다 — 활동 안내 소리가 아직 없다', () => {
     for (const { result } of results['all-media']) {
       const s = summary(result)
       expect(s.finished).toBe(false)
