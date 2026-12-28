@@ -1183,3 +1183,17 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 **마. 다시 걷기** — 12:30 까지 통합 가지는 `1f001fe240` 그대로라 §86·§88 이 아직 합쳐지지 않았다. 이 가지는 그 판을 이미 품고 있어 이 가지를 걸었다. 첫 만남 · 섬 1 · 섬 3 마침 · 섬 4 처음과 마침 · 섬 5 마침 · 섬 6 처음과 마침 · 항구 모두 끝까지 갔다. 시험판과 달라진 곳은 §86 의 넷(고침)과 위의 모자 · 이름 · 나가기 창뿐이다.
 
 - **상태:** 열림 — 조율: `i5-l25-u4` 와 옆모습 스무 편을 다시 그릴지 / 구현: 이 가지 합치기 / 사용자 · M7: 패드 재기, 소리 길.
+
+## 85. 구현 · D2 ← 콘텐츠 37차 — 섬 3~6 코스 소리 준비됨 (OpenAI cedar · 12-28)
+
+소리 길 = OpenAI TTS(사용자 결정 · PLAY_RUN_ORDER §9). 모델 gpt-4o-mini-tts · 목소리 **cedar**(견본 `feat/play-method-admin` `docs/vocaflow-2.0/play-sound-samples/`). 파일 wav · 24 kHz · 16-bit · mono · 개발 Storage `play-book-audio/openai/cedar/<clip>.wav`(공개). 연결 표(앱 경로 → 주소 · 출처 · 초)는 `feat/play-method-admin` `scripts/play/sound/r37/map/map-<묶음>.json`, 장부 `r37/ledger.jsonl`.
+
+- **섬 3 소리 준비됨** `map-c3.json` — 할 일 경로 730 가운데 725. 빠짐 5(두 번 탈락): cheap · thank · poor · okay · 「thirst. marathon.」
+- **섬 4 소리 준비됨** `map-c4.json` — 671 가운데 666. 빠짐: you'll · hop · than · full
+- **섬 5 소리 준비됨** `map-c5.json` — 584 가운데 568. 빠짐: we'll · mamma · thin · caw · 「factory. thin.」 · 「thick. dig.」
+- **섬 6 소리 준비됨** `map-c6.json` — 783 가운데 **783**.
+- 빠짐 15 은 받아 적기 셋이 모두 다르게 들은 것(thin→fin · thank→think 처럼 th 가 f·t 로) — 지금 Gemini 파일을 그대로 두고 조용히 두지 않는다. 다음 차례에 말투를 바꿔 다시 본다.
+- 검사: 받아 적기(gpt-4o-mini-transcribe → whisper-1 → gpt-4o-transcribe) 가운데 하나라도 글과 같으면 통과. 영국 철자·동음이의어(colour/color · board/bored · for/four)는 같은 소리로 통과(장부 check.by = same-sound).
+- 구현: 표의 app_paths 자리에 url 을 연결(또는 내려받아 같은 경로로). Gemini·SAPI 원래 파일은 지우지 않았다(표 replaces 칸). 운영 반영 없음.
+- D2: 표마다 seconds 가 있다 — 길이 맞춤은 새 파일로.
+- **상태:** 열림 — 다음: 섬 4~6 낭독 1,320 클립(만드는 중) → 지금 앱 Gemini·SAPI 바꾸기 → 새 책. 지출 어림 지금까지 약 $1.0(하루 한도 100달러).
