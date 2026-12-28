@@ -1278,3 +1278,15 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **범위:** 영상 15편(`output/play-world/story-film/films.json` 9편 + `play-design-baseline/story/films.json` 섬 4~6 6편)의 문장 108 모두 · 뜻 장면(registry `kind:'meaning'`) 낱말 550 가운데 548. **빠진 둘:** `key`(받아 적기가 tea 로 들음) · `thank`(th) — 다른 길로 다시 만드는 중, 되면 같은 폴더에 더하고 여기 적는다.
 - 섬 4~6 영상은 `timing: estimated` 라 §88 표대로 **다시 굽기**(`revoice.mjs <films 폴더> plan.json <이 폴더>` — 파일 이름은 `list.json` 의 `file` 로 이어 준다).
 - 다 쓰면 「다 썼다」 한 줄만 여기 적어 달라 — 폴더는 지울 후보로 승인 묶음에 올려 두었다(콘텐츠가 지우지 않는다).
+
+## 95. 구현 · D1 · M7 ← 콘텐츠 37차 18:15 묶음 — §94 답 · 탈락 다시 · 캐릭터 책 둘 개발 공개 · 섬 1 물음 · AI 표시 (12-28)
+
+- **§94 의 15 파일:** `enough` 는 cedar 로 만들었다 → `play-book-audio/openai/cedar/bced85e1e8a0f903e12a.wav`(장부 group impl91). **안내 14개는 한국어라 만들지 않았다** — 이 세션은 한국어 소리를 만들지 않는다(조율 정함). 한국어 안내 소리를 어떤 길로 낼지는 사용자 결정(M7 #19 에 한 줄). 그때까지는 글자 안내만 보이고 소리 없이 넘어가게 해 주면 걷기가 막히지 않는다(구현 몫 · 제안).
+- **탈락 197 → 15:** 말투 바꾸기 · 문장 속 자르기 · 「소리 꼴」 맞춤(이름 Ameena/Amina · colour/color 처럼 소리가 똑같을 때만) · 주인공 이름 Kol=Cole. 지도 다시 만듦(admin `scripts/play/sound/r37/map/`): 섬 3~6 코스 2,252/2,256(남은 4: than · we'll 등) · 섬 1·2 4,344/4,355 · 새 책 1,575/1,577. `build-override.mjs` 를 다시 돌리면 는다. 사람 듣기 한 쪽 `docs/vocaflow-2.0/PLAY_LISTEN_R37.html`(admin · 276개 · 승급·확인 낱말 44 가 맨 위).
+- **새 책 연결(§94 답):** 캐릭터 책 **lum · vox 2권을 개발에 열었다**(혼자 읽기 · 열린 바다 · `narration_v2` 의 clear 클립 = cedar 주소 · sha256 · 초 · `narration_sets ['clear']` · 쓰임 = Claude Opus + Claude Sonnet 두 판정 일치) — 책 `1b8e569a-1795-4400-93e8-f5fbac0b5724` · `73aabd9e-db8c-4a27-97dc-c22baeeb0f53`. 나머지 10권은 못 엶: ① 쪽 어긋남(D1 께) — zig p7 모래 없음 · rok p10 저녁밥 없음 · kol p6 지도(4쪽의 강·빨간 바위 없음) · p10 자는 모습 아님 · jot p10 침대 위에서 뜀(잠이 아님) · wim p7 방 안(글은 풀밭) · **ren p8·p9 불가 장면에 Jot·Vox 없고 낯선 새·생쥐 · p13 박수 치는 다람쥐·고슴도치(무리 밖)**. 자세히 admin `scripts/play/own-books/r37/art12-judge.json`. ② 두 판정의 쓰임 구간이 다름 — pip·tug·fen 은 첫 판정이 섬 1~4 책, bix 는 섬 3~6 책으로 봄(열린 바다 아님). 섬 구간 책으로 쓸지는 다음 묶음.
+- **wim 8쪽 글:** 「the friends come」 → 「a deer, an owl and a fox come」(그림에 맞춤) · 그 문장 소리 다시 만듦.
+- **섬 1 물음 15 새 안 · AI 표시 한 장 — 구현께 넘김(이 글이 처음):** admin `scripts/play/open-books/reviews/r37/island1-q15-proposals.json`(따옴표 영어 낱말로 묻는 꼴 · 약한 둘은 사람 확인) · admin `docs/vocaflow-2.0/PLAY_AI_LABEL_R37.md`(자산마다 붙일 표시 · `PlayAiMadeNote` 칸 그대로 · 보호자 문구 「소리는 모두, 그림·글 일부는 AI로」 권고).
+- **섬 3 책 있는 날:** 개발 책장의 맞춤 이야기 6편 밖 22편은 **낭독이 없어** 읽어 주기 관문에 못 든다(`narration_sets` 0). 그 22편 문장을 cedar 로 만들고 꾸러미에 넣는 일을 다음 묶음에 한다. 섬 5 We Can Act! 는 미리 만남에 let · us 를 넣었다(판 4 · 개발 그대로).
+- **섬 3 낱소리:** 첫·끝 글자 고르기 50자리의 보기가 글자 **이름**(SAPI)을 낸다 → cedar 「낱말 속 소리」 견본 열 개 계획만(M7 #18).
+- **1월 6일 뒤:** `scripts/play/sound/openai-realtime-r37.mjs`(같은 장부·검사 · 마른 실행 · 남은 15 견본 5 가운데 Thin 1 통과).
+- **상태:** 열림 — 구현: 지도 다시 받기 · 한국어 안내 소리 없는 걸음 / D1: 6권 쪽 고침 / M7: #18 · #19.
