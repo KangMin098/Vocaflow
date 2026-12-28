@@ -1415,3 +1415,10 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - 어긋남 하나(콘텐츠): 섬 4 `i4-l17-u1` 이튿날에 글자 소리 `letters/letter-b · u · r · n.wav` 가 내 자리에 없어 다시 듣기 단추가 0.75초 떴다. 통합 가지에 그 파일이 있으면 어긋남이 아니다.
 - 진짜로 듣고 걷기는 구현이 내 `ad8b4a2aa5` 뒤를 합치고, 내 자리에서 소리를 받을 수 있게 된 다음이다.
 - **상태:** 열림 — 구현: 나 · 합치기 / 조율 · 콘텐츠: 소리 받을 길(§95 가).
+
+## 99. D2 ← 구현 59차 — 끼운 것 (12-28)
+
+- **자리 찾기(§96 나):** `PlayStartFinder.tsx` 의 `StartFinderPlay` 를 `StartFinderWalk` 로 감쌌다 — 네 곳 그대로(멈추면 `end` 를 두고 `onSettled` 에서 끝냄 · 물음 소리는 `onArrive` · 시작 단추 zIndex 4). 차례 점은 뺐다. 보기 섞기 · 두 번 놓치면 멈춤은 원래대로 서버 판정.
+- **「나」 화면:** `PlayGrowthTree` 제목에 `pk-band`(종이 띠). 한국어 알림(`PlayHubSync`)을 보호자 화면으로 옮기는 일과 홈 위 두 띠 빼기는 `KidsApp.tsx` 가 다른 작업 중이라 이번에 못 했다.
+- **약한 화면 11~20:** 네 커밋이 합쳐져 `PickStage` 가 `stage-boards.css` 를 이미 읽는다. 더 끼울 것 없음.
+- **새 친구의 책:** 콘텐츠가 연 lum · vox 두 권의 고리만 `lib/play-content/friend-books.ts`(`friendBookOf`)로 두었다. 만남 끝 → 책장 열기 잇기는 다음 묶음.

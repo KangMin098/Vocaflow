@@ -48,6 +48,8 @@ describe('아이 시작 섬 찾기 화면', () => {
     await click(host.querySelector('button[aria-label="Start"]'))
     expect(play).toHaveBeenCalledWith('/kids/media/cat.wav')
     expect(host.querySelector('.play-start-word')).toBeNull()
+    expect(host.querySelector('[data-place-walk] .play-start-finder')).toBeTruthy()
+    expect(host.querySelector('.kids-progress')).toBeNull()
     await click(host.querySelectorAll('.kids-answer')[0])
     await click(host.querySelector('button[aria-label="Next"]'))
     expect(onStep).toHaveBeenLastCalledWith([{ questionId: items[0].id, choiceWord: 'dog' }])
