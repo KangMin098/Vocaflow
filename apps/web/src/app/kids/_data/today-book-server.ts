@@ -18,7 +18,8 @@ import { STAGE_INFO, bookPickIsland } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
-import { productionAudioReadable } from '@/lib/play-factory/audio-provenance'
+import { isProductionNodeEnv, productionAudioReadable } from '@/lib/play-factory/audio-provenance'
+import { withOpenaiNarration } from '@/lib/play-content/voice-openai'
 import { pictureWalkOffer, pictureWalkShelf, walksFirst, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { devGuideBranchOpen } from './guide-server'
@@ -140,6 +141,8 @@ export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowM
     const devIds = [...devOpen]
     if (devIds.length) rows = withDevOpenRows(rows, readableBundleRows(await devReleaseRows(db, devIds), env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
     if (!rows.length) return { today: [], walks: [] }
+    // 58차: 개발에서만 섬 4~6 책 낭독을 OpenAI cedar 문장 클립으로 다시 잇는다(옛 Gemini 쪽 파일은 쓰지 않는다). 운영 꾸러미는 그대로.
+    if (!isProductionNodeEnv(env)) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: withOpenaiNarration(row.elements as Record<string, unknown>, row.book_id) } : row))
     const shelfBooks = await shelfBooksOf(db, [...new Set(rows.map(row => row.book_id))])
     return { today: todayBookShelf(rows, shelfBooks, { devOpen }), walks: pictureWalkShelf(rows, shelfBooks, word => wordClipSrc(`word/${word}`), { devOpen }) }
   } catch {
