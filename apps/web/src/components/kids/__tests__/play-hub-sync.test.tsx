@@ -77,6 +77,11 @@ describe('first pull retries', () => {
     expect(gets()).toBe(1 + HUB_PULL_RETRY.attempts)
     expect(status()?.dataset.syncStatus).toBe('offline')
     expect(status()?.textContent).toContain('연결되면 다른 기기와 맞춰요')
+    // 57차: 아이 화면에 보이는 한국어 0 — 안내 글은 읽어 주기(kids-sr)에만 있고 보이는 것은 그림뿐
+    const shown = status()!.cloneNode(true) as HTMLElement
+    shown.querySelectorAll('.kids-sr').forEach(el => el.remove())
+    expect(shown.textContent).not.toMatch(/[가-힣]/)
+    expect(status()!.querySelector('svg')).not.toBeNull()
     serve([{ status: 200, body: { revision: 0, state: {} } }])
     await act(async () => { window.dispatchEvent(new Event('online')) })
     await wait(0)

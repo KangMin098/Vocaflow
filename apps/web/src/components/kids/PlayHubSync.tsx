@@ -10,6 +10,7 @@
 //   끊긴 PUT)은 다음에 받은 서버 상태에 그 nonce 가 있으면 착지한 것 — 그 사이 다른 기기가 올렸어도 그 올림을 기준으로 합쳐
 //   쓴 금화를 두 번 세지 않는다. 표지는 이 기기 저장소에 쓰지 않는다.
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { CloudAlert, CloudOff } from 'lucide-react'
 import { HUB_STATE_MAX_CHARS, HUB_SYNC_MARK, HUB_SYNC_META, hasMark, markState, mergeHubState, sameState, snapshot, storageKey, syncToken, withoutMark, type HubState } from '@/lib/play-content/hub-sync'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -315,6 +316,10 @@ export function PlayHubSync({ childId, onApplied, now = systemNow, idleMs = HUB_
   }, [childId])
 
   const note = NOTE[status]
-  // 보호자 안내: 문제가 있을 때만 섬 아래 모서리에 작게 보인다. 알림 영역은 늘 두어 바뀔 때 읽히게 한다.
-  return <p role="status" className={note ? 'play-hub-sync-note break-keep' : 'kids-sr'} style={note ? NOTE_STYLE : undefined} data-sync-status={status} data-largest-keys={status === 'too-large' ? largest : undefined}>{note ?? ''}</p>
+  // 보호자 안내: 문제가 있을 때만 섬 아래 모서리에 작은 구름 그림이 보인다. 아이 화면에 한국어를 보이지 않게(57차) 글은 읽어 주기에만 둔다.
+  // 알림 영역은 늘 두어 바뀔 때 읽히게 한다.
+  return <p role="status" className={note ? 'play-hub-sync-note' : 'kids-sr'} style={note ? NOTE_STYLE : undefined} data-sync-status={status} data-largest-keys={status === 'too-large' ? largest : undefined}>
+    {note && (status === 'offline' ? <CloudOff aria-hidden size={18} /> : <CloudAlert aria-hidden size={18} />)}
+    <span className="kids-sr">{note ?? ''}</span>
+  </p>
 }
