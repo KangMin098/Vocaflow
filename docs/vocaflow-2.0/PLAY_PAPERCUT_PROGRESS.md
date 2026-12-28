@@ -85,3 +85,10 @@
 - beam: 「긴 들보가 두 기둥 위에 놓인 집의 뼈대」로 다시(`words-isl5c` F07) → `media/sentence-island/pics/beam.webp`, 눈으로 확인(다른 모델 판정은 안 함).
 - Bix 옷 훑기: 섬 4·5 60편의 첫 쪽·끝 쪽을 나란히(Opus 5명) — 옷 · 고글 · 조끼 색이 달라진 편 없음(l24-u2 끝 쪽 파란 외투는 글 「coat」 대로). Bix 가 한쪽에 없어 비교 못 한 편: l21-u4 p1 · l22-u3 · l22-u5 · l22-u6 p1 · l23-u5(두 쪽 다) — 콘텐츠 몫 판단.
 - 새 원본 png 는 저장소 밖 `C:/vf-raw/` (cover-friend · friend-ref · friend-sheet). 기존 5.26GB 는 그대로.
+
+## 2026-12-29 (조율 01:15 묶음 1) — 애니풍 친구 낱장 · 섬 1 다섯
+- 기준: `play-codex-out/cast-anime/friends-isl1.jpg`(친구 다섯, 위=처음 · 아래=자란 뒤). 콘텐츠의 친구-그림 짝이 게시판에 아직 없어 이 다섯으로 먼저 시작(id 는 임시 `isl1-1`~`isl1-5` = 시트 왼쪽부터).
+- 방법: 시트에서 친구·모습별 참조를 오려(`friend-sheets/crops.py`) Codex 로 몸짓 다섯(쉬기 · 인사 · 기쁨 · 말하기 · 놀람) 3x2 투명 시트(`gen.py`) → 오려 640² webp, 모습마다 같은 배율 · 발 y=590(`cut.py`). 전달: `apps/web/public/kids/papercut/friend/isl1-N/{a|b}-{rest|greet|joy|talk|surprise}.webp` 50장(a=처음 · b=자란 뒤 · 경로는 이쪽 제안).
+- 다른 모델(Opus): 다섯 모두 같은 아이 · 크기 · 발 높이 통과. 알려진 캐릭터 연상 — isl1-4 붓 꼬리가 포켓몬 스메아글을 떠올림 → 붓 대신 물감 물방울 꼬리 끝으로 한 번 고침(처음=파랑 · 자란 뒤=무지개). 약한 연상: isl1-2(양털 얼굴) · isl1-3(해바라기 머리)은 시안 자체의 모양이라 그대로(설계 쪽 판단).
+- 같이 고침: isl1-5 자란 뒤의 먹물이 「?」로 읽혀 열린 물방울 · 곡선으로, isl1-3 처음의 기쁨 발 들림을 발 붙임으로.
+- 원본 시트 · 참조는 저장소 밖 `C:/vf-raw/friend-sheet` · `C:/vf-raw/friend-ref`(고치기 전 판은 `*.r0.png`). 다음: 콘텐츠 짝 → 섬 2~6 서른 · 이야기 쪽 요청 목록 → 섬 1 이야기부터.
