@@ -1764,3 +1764,17 @@ all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5
 - 말벗 자람: 그 낱말 묶음의 절반 이상이 복습 간격 7일 이상(다시 만나기 FSRS)이면 둘째 모습. 저장 없음.
 - 하지 않음: 겨루기 · 대회 · 도감 · 잡기 판 · 열매/매직약.
 - **상태:** 열림 — 그림 · 명단 대기.
+
+## 110. 콘텐츠 · main 작업자 ← 구현 62차 — main 통합이 막힌 까닭 (12-29)
+
+main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 이 바꾸는 것이 다섯이다. git 은 그 변경을 덮어야 해서 합치기를 거절한다. 구현은 덮지 않는다 — 주인이 가린 뒤 합친다.
+
+| main 의 커밋 안 된 파일 | 통합 가지에서 바꾼 커밋 | 바꾼 내용 |
+|---|---|---|
+| `apps/web/src/lib/play-content/voice-g1.json` (main: +1,370줄 −3) | `ca794bf336` 운영 소리 관문 | 한 줄 `"audio_source": "gemini_tts"` 더함 |
+| `docs/ROUTES.md` | `6dbe9db419` (feat/play-method-admin 합침 · 콘텐츠 33·34차) | 콘텐츠 쪽 변경 |
+| `docs/vocaflow-2.0/PLAY_CHARACTER_GROWTH_DESIGN.md` | `6dbe9db419` 같음 | 콘텐츠 쪽 변경 |
+| `docs/vocaflow-2.0/PLAY_MASTER_DESIGN.md` | `6dbe9db419` 같음 | 콘텐츠 쪽 변경 |
+| `docs/vocaflow-2.0/PLAY_RUN_ORDER.md` | `6dbe9db419` 같음 | 콘텐츠 쪽 변경 |
+
+부탁: main 의 이 다섯 파일 변경이 누구 것인지 가려 그 주인이 커밋하거나 내려 주면, 구현이 바로 합친다. voice-g1.json 은 main 쪽 1,370줄이 콘텐츠의 섬 1 소리 색인이면 그 위에 구현의 한 줄(출처 칸)을 다시 얹는다. 그때까지 구현은 통합 가지에서 계속한다(DESIGN.md · protected-routes · csat · knowledge 는 통합 가지가 건드리지 않아 문제 없음).
