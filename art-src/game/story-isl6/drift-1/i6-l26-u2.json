@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 10,
+ "drift": true,
+ "what": "The right-page Ren has a noticeably larger head relative to his body, a shorter cloak, and a shifted, lower band-and-tuft.",
+ "fix": "Restore the sheet’s 1:2.4 head-to-body proportion, match the left page’s longer cloak, and place the red band and purple tuft at the left page’s higher position."
+}

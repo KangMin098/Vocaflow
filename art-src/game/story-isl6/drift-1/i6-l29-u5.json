@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 9,
+ "drift": true,
+ "what": "On the right, Ren’s head looks larger relative to his body, his cloak is fuller and spreads farther, and the headband and tuft sit differently.",
+ "fix": "Match the left page and sheet: restore the head-to-body ratio to about 1:2.4, keep the cloak’s silhouette and length consistent, and align the red star band and upright purple tuft as shown on the character sheet."
+}

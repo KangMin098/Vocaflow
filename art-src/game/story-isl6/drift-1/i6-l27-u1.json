@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 2,
+ "last": 8,
+ "drift": true,
+ "what": "The right-page Ren has a noticeably larger head and shorter-looking body; his cloak is fuller, and the band and tuft are altered.",
+ "fix": "Restore Ren’s head-to-body proportion to about 1:2.4, match the left page’s cloak shape, and return the headband and tuft to the character sheet’s design."
+}

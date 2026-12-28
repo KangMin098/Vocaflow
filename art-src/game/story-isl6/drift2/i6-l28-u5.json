@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 7,
+ "drift": true,
+ "what": "The right Ren has a noticeably larger head and shorter body; his cloak is less visible, and the headband tuft looks taller and more separated.",
+ "fix": "Reduce the head and restore the sheet’s roughly 1:2.4 head-to-body proportion, show the full star-trimmed cloak, and match the left page’s compact tuft and band."
+}
