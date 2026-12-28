@@ -1,0 +1,733 @@
+{
+ "provider": "openai_tts",
+ "verdict_r35": "예(보호자 동의 · AI 음성 공개)",
+ "api": "POST https://api.openai.com/v1/audio/speech",
+ "sent": false,
+ "voices": [
+  "coral",
+  "marin",
+  "cedar"
+ ],
+ "requests": [
+  {
+   "id": "openai_tts/coral/w1",
+   "line": "w1",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "cup",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/w2",
+   "line": "w2",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "egg",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/w3",
+   "line": "w3",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "jacket",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/w4",
+   "line": "w4",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "skate",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/w5",
+   "line": "w5",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "rainbow",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/s1",
+   "line": "s1",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Here is my red cup.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/s2",
+   "line": "s2",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "It is my orange cat!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/s3",
+   "line": "s3",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "I need my blue jacket.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/s4",
+   "line": "s4",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "A puppy and a ball! I am glad.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/s5",
+   "line": "s5",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Here is a green leaf.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/n1",
+   "line": "n1",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/n2",
+   "line": "n2",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/n3",
+   "line": "n3",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/n4",
+   "line": "n4",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/n5",
+   "line": "n5",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/q1",
+   "line": "q1",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Where is a bird?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/q2",
+   "line": "q2",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Which birds are different?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/q3",
+   "line": "q3",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Which picture shows the dog finding the child?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/q4",
+   "line": "q4",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Who makes a pair of pants?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/coral/q5",
+   "line": "q5",
+   "voice": "coral",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "input": "Can the wind lift a tree?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/w1",
+   "line": "w1",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "cup",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/w2",
+   "line": "w2",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "egg",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/w3",
+   "line": "w3",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "jacket",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/w4",
+   "line": "w4",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "skate",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/w5",
+   "line": "w5",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "rainbow",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/s1",
+   "line": "s1",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Here is my red cup.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/s2",
+   "line": "s2",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "It is my orange cat!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/s3",
+   "line": "s3",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "I need my blue jacket.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/s4",
+   "line": "s4",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "A puppy and a ball! I am glad.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/s5",
+   "line": "s5",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Here is a green leaf.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/n1",
+   "line": "n1",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/n2",
+   "line": "n2",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/n3",
+   "line": "n3",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/n4",
+   "line": "n4",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/n5",
+   "line": "n5",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/q1",
+   "line": "q1",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Where is a bird?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/q2",
+   "line": "q2",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Which birds are different?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/q3",
+   "line": "q3",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Which picture shows the dog finding the child?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/q4",
+   "line": "q4",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Who makes a pair of pants?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/marin/q5",
+   "line": "q5",
+   "voice": "marin",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "marin",
+    "input": "Can the wind lift a tree?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/w1",
+   "line": "w1",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "cup",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/w2",
+   "line": "w2",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "egg",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/w3",
+   "line": "w3",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "jacket",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/w4",
+   "line": "w4",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "skate",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/w5",
+   "line": "w5",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "rainbow",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/s1",
+   "line": "s1",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Here is my red cup.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/s2",
+   "line": "s2",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "It is my orange cat!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/s3",
+   "line": "s3",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "I need my blue jacket.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/s4",
+   "line": "s4",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "A puppy and a ball! I am glad.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/s5",
+   "line": "s5",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Here is a green leaf.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/n1",
+   "line": "n1",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/n2",
+   "line": "n2",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/n3",
+   "line": "n3",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/n4",
+   "line": "n4",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/n5",
+   "line": "n5",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/q1",
+   "line": "q1",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Where is a bird?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/q2",
+   "line": "q2",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Which birds are different?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/q3",
+   "line": "q3",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Which picture shows the dog finding the child?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/q4",
+   "line": "q4",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Who makes a pair of pants?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  },
+  {
+   "id": "openai_tts/cedar/q5",
+   "line": "q5",
+   "voice": "cedar",
+   "body": {
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "input": "Can the wind lift a tree?",
+    "instructions": "Read slowly and clearly for a 6-year-old learning English. Warm, friendly, not sing-song. Pause briefly between sentences.",
+    "response_format": "mp3"
+   }
+  }
+ ]
+}
