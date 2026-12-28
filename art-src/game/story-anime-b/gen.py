@@ -9,6 +9,7 @@ R=json.load(open(REQ,encoding='utf8'))['rows']
 ISL=[int(x) for x in os.environ.get('ISL','4,5,6').split(',')]
 rows=[x for x in R if x['island'] in ISL and x['redraw']=='yes' and not any(f['name']=='Ren' for f in x['friends'])]
 rows.sort(key=lambda x:(x['island'],x['source_id'],x['page']))
+if os.environ.get('REV'): rows.reverse()  # 뒤에서부터(앞에서부터 도는 레인과 만나면 건너뜀)
 DETAIL={4:'rich: layered rooftops, patterned cloth, small props, flowers, hanging flags, two light layers',5:'very rich: intricate architecture, lamp and window glow, dense plants and ornaments, three light layers',6:'the most intricate: ornate arches, delicate filigree, glowing magical particles, layered terraces, four light layers'}
 cx=os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex')
 fx=json.load(open(f'{HERE}/fixes.json',encoding='utf8')) if os.path.exists(f'{HERE}/fixes.json') else {}
