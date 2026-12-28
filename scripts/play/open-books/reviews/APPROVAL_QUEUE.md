@@ -280,3 +280,11 @@
 - 쓰기: play_book_bundles 2행(solo_read.questions·question_judges 만 · savePlayBundle · revision+1 · draft · release dev 그대로). read_aloud 층 물음은 그대로(두 AI 일치가 필요한 층). 삭제 0. 복구: 백업 `reviews/r36/solo-q-fix-i6-backup.json` 의 앞 elements 를 같은 길로.
 - 섬 3 물음 3(`reviews/r36/read-aloud-q-fix-i3.json` · 다시 판정 ok 3)은 읽어 주기 층이라 서로 다른 AI 둘의 판정(aiAgreed)이 있어야 해 **쓰지 않음** — GPT 쪽 판정을 받은 뒤 같은 길로.
 - **적용 결과(12-28 09:xx)**: 2행 저장(written 2 · 계획 sha 같음 · revision 2→3 · draft · release dev). 백업 `reviews/r36/solo-q-fix-i6-backup.json`. 삭제 0.
+
+## 36차 ⑥ 새 책 1권 개발에 열기(그림 온 8권 중 쪽 문제 0) — 2026-12-28 · 콘텐츠 세션
+
+- 대상: own-cast-zig 「Zig and the Paper Boat」(10쪽) 한 권. 나머지 7권(pip·tug·fen·bix·kol·jot·ren)은 쪽 문제·빈 그림(bix p2 · jot p3 0바이트)으로 열지 않음 → D1 게시.
+- 쓰기(삭제 없음 · 덮지 않음): ① Storage `book-reader-assets/own-books/own-cast-zig/<sha>.webp` 10개 올림(upsert false) ② `library_books` 1행 넣기(source manual · source_id own-book-own-cast-zig · license Vocaflow original · age_band kids · status ready) ③ `play_book_bundles` 새 묶음(revision 0→1 · draft · solo_read bands open · 물음은 판정 고침 「바람이 종이배를 밀어 준 그림」[2,7,9]/1).
+- 개발 공개 안 함: 열린 바다 관문 usage 가 두 AI 합의를 요구 — Claude 하나로는 못 연다(실제 차단).
+- 스크립트 `scripts/play/own-books/own-books-open-r36.mts` · 계획 `scripts/play/own-books/r36/open-plan.json` · plan_sha `91a6dd0d3ad240d1f1956836b430fe6192cf9181c29e08ff661fe2c07d2eaba4` · 판정 `r36/art8-judge.json`(claude-own-art8-r36).
+- 복구: 행·객체는 그대로 두고(삭제는 승인 밖) 묶음을 개발 공개하지 않으면 아이 화면에 안 나온다. 잘못이면 묶음을 새 revision 으로 고치거나 library_books.status 를 archived 로 바꾼다.
