@@ -25,7 +25,7 @@ export function MeetMoment({ group, before, order, reduced = false, onReady, onP
   const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await buildMeetScene(ctx, { group, before: p.current.before, order: p.current.order, onFit: setFit }); return s }, [group])
   const finish = (w: Who) => { if (closed.current) return; closed.current = true; setOpen(false); p.current.onPick(w); void (scene.current?.done(sound) ?? Promise.resolve()).then(() => { if (alive.current) p.current.onEnd() }) }
   return (
-    <div className="gb-root" data-moment="meet" style={stood ? undefined : { background: 'transparent' }}>
+    <div className="gb-root" data-moment="meet" role="group" aria-label="New friends" style={stood ? undefined : { background: 'transparent' }}>
       <PixiStage name="moment-meet" build={mount} reduced={reduced} onReady={() => { setStood(true); p.current.onReady?.(); void scene.current?.enter(sound).then(() => { if (alive.current) setOpen(true) }) }} onFallback={() => { if (!closed.current) { closed.current = true; p.current.onPick(firstOf(group)) } p.current.onEnd() }} />
       {!open && !closed.current && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>

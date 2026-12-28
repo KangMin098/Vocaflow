@@ -7,6 +7,7 @@ import { pipMaker } from '../castle/pip-actor'
 import { SequencePlayer, type PartSpec, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
+import { isCut } from '../cuts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { airNow, gradeOf, isDark, ISLE6_LIGHTS, orbOf, soften, worldTier } from './air'
@@ -64,7 +65,7 @@ export async function buildIslandScene(ctx: SceneContext, io: ShellIO, input: { 
   if (companion) { companion.view.position.set(ISLE.x + 210, ISLE.y - 30); far.addChild(companion.view) }
   const mirror = new PIXI.Graphics().ellipse(ISLE.x, ISLE.y - 26, ISLE.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); far.addChildAt(mirror, 0)
 
-  if (F && tier === 3 && sea2.light && isDark(air.time) && input.island.endsWith('map-island-6.webp')) for (const [u, v, k] of ISLE6_LIGHTS) { const s = new PIXI.Sprite(tex(sea2.light)); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xffbf5c; s.alpha = 0.9; s.scale.set((180 * k) / s.texture.width); s.position.set(ISLE.x + (u - 0.5) * ISLE.w, ISLE.y + (v - 0.965) * isle.texture.height * unit); far.addChild(s) }
+  if (F && tier === 3 && sea2.light && isDark(air.time) && input.island.endsWith('map-island-6.webp')) for (const [u, v, k] of ISLE6_LIGHTS.filter((_, i) => !isCut('glow') || i % 3 === 0)) { const s = new PIXI.Sprite(tex(sea2.light)); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xffbf5c; s.alpha = 0.9; s.scale.set((180 * k) / s.texture.width); s.position.set(ISLE.x + (u - 0.5) * ISLE.w, ISLE.y + (v - 0.965) * isle.texture.height * unit); far.addChild(s) }
 
   // ── 깃발: 앞서 마친 유닛은 이미 서 있고, 이번 것이 날아와 꽂힌다 ──
   type Flag = { view: Container; cloth: Container; seed: number; no: number; art: Sprite }

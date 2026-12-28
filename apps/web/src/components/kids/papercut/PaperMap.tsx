@@ -15,6 +15,7 @@ import { CutPaper } from './CutPaper'
 import { seeded, seedOf } from './cut-shapes'
 import { reducedMotion, wobble } from './PapercutRoot'
 import { stoneThing } from './PaperHome'
+import { useHeroName } from './motion/cast/hero-name'
 import { Boat, Bush, CloudPuff, Conch, Crayon, Flag, Flower, HornBird, IslandLandmark, Megaphone, OpenBook, PaperMoon, PaperSun, PipFigure, PipHouse, Stepstone, Stump, type FlagPicture, type IslandNo } from './art'
 import { PLAY_WORDS, withArt } from '@/lib/play-content/words'
 import { flatArt } from '@/lib/play-content/flat-art'
@@ -416,6 +417,7 @@ const standI = (i: number, extra?: CSSProperties): CSSProperties => ({ ...extra,
 const atPt = (p: Pt, extra?: CSSProperties): CSSProperties => ({ ...extra, left: `${p.x}%`, top: `${p.y}%` })
 
 export function PaperMap({ islands, units, courses, currentUnitId, completedUnitIds, openSeaBooks, openSeaOpen = false, onOpenSea, play, startHref, onClose }: PaperMapProps) {
+  const heroName = useHeroName()
   const nav = usePlayNav()
   const [inside, setInside] = useState<number | null>(null)
   const [peek, setPeek] = useState<number | null>(null)
@@ -857,7 +859,7 @@ export function PaperMap({ islands, units, courses, currentUnitId, completedUnit
           )
         })}
       </ol>
-      <button type="button" tabIndex={-1} className="pm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={{ left: `${boatAt[0]}%`, top: `${boatAt[1]}%` }}
+      <button type="button" tabIndex={-1} className="pm-boat pc-touch" data-boat="here" aria-label={`${heroName}의 배`} style={{ left: `${boatAt[0]}%`, top: `${boatAt[1]}%` }}
         onClick={e => { wobble(e.currentTarget.querySelector('.pm-boat-ride'), 'paper-swish'); if (isReady(islands, here)) enter(here) }}>
         <span className="pm-boat-ride">
           <PipFigure state={peek !== null ? 'shake' : 'idle'} size={116} base={false} className="pm-boat-pip" />

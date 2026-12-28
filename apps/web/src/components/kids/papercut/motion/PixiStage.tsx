@@ -11,6 +11,7 @@ import { registerSnapshot } from '../game-art/hold'
 import { useEffect, useRef, type CSSProperties } from 'react'
 import type { Application, Container } from 'pixi.js'
 import { FrameGovernor, type Feature } from './core'
+import { enterStage, sharpest } from './cuts'
 
 type Pixi = typeof import('pixi.js')
 
@@ -147,7 +148,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
           backgroundAlpha: 0,
           antialias: false, // 종이 그림은 가장자리 계단이 거의 안 보이고, 끄면 물 셰이더 단계가 가벼워진다
           autoDensity: true,
-          resolution: Math.min(window.devicePixelRatio || 1, 2),
+          resolution: Math.min(window.devicePixelRatio || 1, sharpest(name)),
           resizeTo: el,
           autoStart: false,
           // 장면 층은 누름을 받지 않는다(누름은 같은 자리 DOM 단추) — Pixi 이벤트 체계의 문서 전체 pointermove 히트 테스트를 끈다(측정 ×4: 누를 때 17ms)
@@ -176,6 +177,7 @@ export function PixiStage({ name, build, reduced, onReady, onFallback, onDrawn, 
         const size = () => ({ w: el.clientWidth, h: el.clientHeight })
         await gate(600)
         if (cancelled) { app.destroy(true, { children: true }); app = null; return }
+        enterStage(name)
         handle = await buildRef.current({ PIXI: watched(PIXI, hold), app, root: app.stage, size, reduced })
         if (cancelled) return
         hold(handle.urls)

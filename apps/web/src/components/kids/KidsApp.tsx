@@ -50,6 +50,8 @@ import { useMotionCover } from './papercut/motion/day/useMotionCover'
 import { useWordScenes } from './papercut/motion/day/useWordScenes'
 import type { PlayMotionView } from '@/lib/play-content/motion-places'
 import { usePlayArt } from '@/lib/play-device/art-mode'
+import { PipFigure } from './papercut/art'
+import { useHeroName } from './papercut/motion/cast/hero-name'
 import { PaperHome } from './papercut/PaperHome'
 import { HeroMeet, PipCorner, useHomeHeroes } from './PlayHeroes'
 import { doneWords } from '@/lib/play-device/hero-picks'
@@ -92,10 +94,11 @@ function readSession(course: Pick<KidsCourse, 'id' | 'revision'>, activityCount:
 
 function saveSession(session: Session) { try { sessionStorage.setItem(RESUME_KEY, JSON.stringify(session)) } catch { /* Private browsing can deny session storage; the live course continues in memory. */ } }
 
-function ExitDialog({ onClose, onExit }: { onClose: () => void; onExit: () => void }) {
+function ExitDialog({ onClose, onExit, paper }: { onClose: () => void; onExit: () => void; /** 종이 화면이면 지금의 「나」가 배웅한다 */ paper?: boolean }) {
+  const heroName = useHeroName()
   const dialog = useRef<HTMLDialogElement>(null)
   useEffect(() => { const element = dialog.current; element?.showModal(); return () => element?.close() }, [])
-  return <dialog ref={dialog} onCancel={onClose} aria-label="코스를 잠시 멈출까요?" className="kids-exit-dialog"><Moru mood="wonder" /><div className="kids-tools"><button className="kids-button" aria-label="계속 놀기" onClick={onClose}><Play size={40} /></button><a className="kids-button" href={PLAY_APP_PATH} aria-label="홈으로 나가기" onClick={onExit}><Home size={40} /></a></div></dialog>
+  return <dialog ref={dialog} onCancel={onClose} aria-label="코스를 잠시 멈출까요?" className="kids-exit-dialog">{paper ? <span className="kids-character" role="img" aria-label={heroName} style={{ display: 'grid', placeItems: 'center', width: '100%' }}><PipFigure state="cheer" pose="wave" base={false} size={190} /></span> : <Moru mood="wonder" />}<div className="kids-tools"><button className="kids-button" aria-label="계속 놀기" onClick={onClose}><Play size={40} /></button><a className="kids-button" href={PLAY_APP_PATH} aria-label="홈으로 나가기" onClick={onExit}><Home size={40} /></a></div></dialog>
 }
 
 function AdultDialog({ profiles, onClose, onSelect, onCreate, reason, guardian }: { profiles: KidsProfile[]; onClose: () => void; onSelect?: (profile: KidsProfile) => void; onCreate?: (profile: Omit<KidsProfile, 'id'> & { guardianConsent: boolean }) => Promise<unknown>; reason: KidsAvailability['reason']; guardian?: React.ReactNode }) {
@@ -382,7 +385,7 @@ export function KidsCoursePlayer({ course, initialProgress, onProgress, onBookBe
     {paper ? <PaperCourseGuide pip={!(begun && activity.kind === 'listen')} feedback={feedback} speaking={playing && activeSrc === replayCueSrc(activity)} disabled={capturing} onReplay={() => void play(replayCueSrc(activity))} slow={<ListenSlowToggle />} /> : <aside className="kids-guide" data-speaking={playing && activeSrc === replayCueSrc(activity)} data-feedback={feedback}><Moru mood={feedback === 'correct' ? 'happy' : failed || feedback === 'retry' || feedback === 'help' ? 'wonder' : 'welcome'} /><button className="kids-button" disabled={capturing} aria-label="핍 안내 다시 듣기" aria-pressed={playing && activeSrc === replayCueSrc(activity)} onClick={() => void play(replayCueSrc(activity))}><Ear size={40} /></button><ListenSlowToggle /></aside>}
     {failed && !saveError && <AudioRecovery onRetry={retry} />}
     {saveError && <div className="kids-audio-error" role="alert"><button className="kids-button kids-save-retry" aria-label="이어할 위치 다시 저장" disabled={saving || opening} onClick={() => { if (retryAttempt.current) void advance(retryAttempt.current); else void startActivity() }}><RotateCcw size={40} /></button><span className="kids-sr">아직 저장하지 못했어요. 동그란 화살표로 다시 시도해 주세요.</span></div>}
-    {exit && <ExitDialog onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
+    {exit && <ExitDialog paper={paper} onClose={() => setExit(false)} onExit={() => track({ name: 'kids_action', props: { action: 'exit', activity: activity.kind } })} />}
     {wordScenes.layer}
     {activityCover.layer}
   </main>

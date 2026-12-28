@@ -7,6 +7,7 @@ import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type PartSpec, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
+import { isCut } from '../cuts'
 import { makeMachineKit } from '../machine/parts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
@@ -50,6 +51,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
   const tier = worldTier(input.island), air = airNow(), W = (n: string) => `/kids/papercut/world/${n}.webp`, peak = groundMark(A.sky), extra = tier === 1 ? [] : input.island === 4 ? [W('prop-pinwheel')] : input.island === 6 ? [W('prop-lamp'), W('light')] : []
   // 앞선 주인공들은 떠나지 않는다: 유닛을 마칠 때마다 「나」의 곁에서 같이 기뻐한다
   const by = companions(); await PIXI.Assets.load([...urls, ...extra, ...(peak ? [peak] : []), ...by.flatMap(w => (w === 'pip' ? [] : [castSheet(w)]))])
+  const flatLight = isCut('glow')
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(41), body = makeBodyKit(PIXI, tex(A.pip)), tools = makeMachineKit(PIXI, tex(A.machine)), sheet = tex(A.atlas)
   const { sky, field, mark } = groundPair(PIXI, tex(A.sky), tex(A.field), peak ? tex(peak) : null)
   const world = new PIXI.Container(), back = new PIXI.Container(), site = new PIXI.Container(), front = new PIXI.Container(), fx = new PIXI.Container()
@@ -92,7 +94,7 @@ export async function buildSymbolScene(ctx: SceneContext, io: ShellIO, input: { 
     if (tier === 1) return
     for (const [i, s] of spins.entries()) s.rotation = reduced ? 0 : clock * (0.9 + i * 0.4) + 5 * big
     arm.rotation = 1.25 * (1 - Math.min(1, big * 1.6)); for (const [i, b] of bulbs.entries()) b.s.alpha = Math.min(1, b.a * (reduced ? 1 : Math.min(1, Math.max(0, clock * 1.6 - i * 0.12))) * (0.94 + 0.06 * Math.sin(clock * 2.6 + i * 1.9)) + 0.2 * big)
-    if (tier === 3) { shine.visible = alive >= 0 && !reduced; if (shine.visible) band.position.set(lerp(FRAME.x - 160, FRAME.x + FRAME.w + 160, clamp(alive * 1.25)), GROUND - 260) }
+    if (tier === 3) { shine.visible = alive >= 0 && !reduced && !flatLight; if (shine.visible) band.position.set(lerp(FRAME.x - 160, FRAME.x + FRAME.w + 160, clamp(alive * 1.25)), GROUND - 260) }
   }
 
   // ── 갈고리 · 줄 · 낱말 그림표 ──

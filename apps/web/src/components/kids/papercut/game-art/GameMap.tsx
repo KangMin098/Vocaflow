@@ -15,6 +15,7 @@ import { DIVE_NORMAL_MS } from '../motion/device-tier'
 import { buildSeaScene } from '../motion/sea-scene'
 import { ISLAND_OPEN } from '../motion/timelines'
 import { useTimelineSounds } from '../motion/cue-sounds'
+import { useHeroName } from '../motion/cast/hero-name'
 import { Boat, CloudPuff, Flag, IslandLandmark, PipFigure, PipHouse, Stepstone, type FlagPicture, type IslandNo } from '../art'
 import { reducedMotion, wobble } from '../PapercutRoot'
 import { gameAsset } from './context'
@@ -160,6 +161,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
   /** 영어 소리가 나는 중 — 배경 움직임 절반 */
   listening?: boolean
 }) {
+  const heroName = useHeroName()
   const { canvas, onReady: canvasReady, onFallback: canvasFallback, onDrawn: canvasDrawn } = useCanvasShown(paused)
   const listeningRef = useRef(listening)
   useEffect(() => {
@@ -275,7 +277,7 @@ export function GameSea({ islands, openSea, pipState, onIsland, onSailStart, onB
       </ol>
       <SeaLife />
       <SeaWords />
-      <button type="button" tabIndex={-1} ref={boatEl} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label="핍의 배" style={at(boat)}
+      <button type="button" tabIndex={-1} ref={boatEl} className="pm-boat gm-boat pc-touch" data-boat="here" aria-label={`${heroName}의 배`} style={at(boat)}
         onPointerDown={e => wobble(e.currentTarget.querySelector('.gm-boat-ride'), 'paper-flap')} onClick={e => onBoat(e.currentTarget.querySelector('.pm-boat-ride') as HTMLElement)}>
         <span className="pm-boat-ride gm-boat-ride">
           <BoatSpray />

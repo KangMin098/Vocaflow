@@ -18,6 +18,7 @@ import { press } from './PaperChoice'
 import { PaperCutWord } from './PaperCutWord'
 import './paper-reward.css'
 import { useEffect, useRef, useState } from 'react'
+import { useHeroName } from './motion/cast/hero-name'
 import { Bush, ClosedBook, CloudPuff, Crayon, Flower, HornBird, Hill, Megaphone, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
 import type { ArtProps } from './art'
 import { courseGrowth, SKILLS, type Skill } from '@/lib/play-content/growth'
@@ -195,6 +196,7 @@ function useRewardSounds() {
 }
 
 function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFallbacks, metBefore, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
+  const heroName = useHeroName()
   const artOn = useGameArtOn()
   const labels = useFirstTimes('complete')
   const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
@@ -256,7 +258,7 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFall
 
       <nav className="pc-complete-actions" aria-label="다음에 할 것">
         <span className="pc-complete-action pc-complete-action-pip">
-          <button type="button" className="pc-touch pc-sized pc-complete-pip" aria-label="핍 인사 다시 듣기" onPointerDown={react('paper-flap')} onClick={() => onHello()}>
+          <button type="button" className="pc-touch pc-sized pc-complete-pip" aria-label={`${heroName} 인사 다시 듣기`} onPointerDown={react('paper-flap')} onClick={() => onHello()}>
             <PipFigure state="cheer" />
           </button>
         </span>
@@ -275,7 +277,7 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFall
           </span>
         )}
         <span className="pc-complete-action pc-complete-action-home">
-          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label="핍의 섬으로 돌아가기" onPointerDown={react('paper-swish')}>
+          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label={`${heroName}의 섬으로 돌아가기`} onPointerDown={react('paper-swish')}>
             <PipHouse />
           </Link>
           <Tag show={labels}>Home</Tag>
@@ -296,6 +298,7 @@ function finishReward(root: HTMLElement) {
 }
 
 export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
+  const heroName = useHeroName()
   const backdrop = useBackdrop()
   return (
     <main className="pc-complete pc-complete-empty" aria-label="오늘의 책이 기다려요">
@@ -323,7 +326,7 @@ export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
       </span>
       <nav className="pc-complete-actions" aria-label="다음에 할 것">
         <span className="pc-complete-action pc-complete-action-home">
-          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label="핍의 섬으로 돌아가기" onPointerDown={react('paper-swish')}>
+          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label={`${heroName}의 섬으로 돌아가기`} onPointerDown={react('paper-swish')}>
             <PipHouse />
           </Link>
         </span>

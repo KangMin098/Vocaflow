@@ -11,6 +11,7 @@ import { fitStage } from '../castle/gate-scene'
 import { SequencePlayer, type PartSpec, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, Spring, type Feature } from '../core'
+import { isCut } from '../cuts'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { GEAR_ATLAS, KEEPSAKE_SIZE, looseKeepsake } from '../grow/gear'
@@ -88,7 +89,7 @@ export async function buildPassageScene(ctx: SceneContext, io: ShellIO, input: {
   // ── 섬 ──
   const stand = (url: string, at: { x: number; y: number; w: number }) => { const s = new PIXI.Sprite(tex(url)); s.anchor.set(0.5, 0.965); const u = at.w / s.texture.width; s.scale.set(u); s.position.set(at.x, at.y); const shade = new PIXI.Graphics().ellipse(at.x, at.y - 26, at.w * 0.47, 34).fill({ color: 0x0f5f5f, alpha: 0.32 }); isles.addChild(shade, s); return { s, u, shade } }
   const old = kind === 'leave' && input.from ? stand(input.from, PLACE.from) : null, next = stand(input.to, PLACE.to)
-  const homes = tier === 3 && kind !== 'sea' && more.light && isDark(air.time) && input.to.endsWith('map-island-6.webp') ? ISLE6_LIGHTS.map(([u, v, k]) => { const s = new PIXI.Sprite(tex(more.light!)), W0 = next.s.texture.width * next.u, H0 = next.s.texture.height * next.u; s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xffbf5c; s.scale.set((150 * k) / s.texture.width); s.position.set(PLACE.to.x + (u - 0.5) * W0, PLACE.to.y + (v - 0.965) * H0); s.alpha = 0; isles.addChild(s); return s }) : []
+  const homes = tier === 3 && kind !== 'sea' && more.light && isDark(air.time) && input.to.endsWith('map-island-6.webp') ? ISLE6_LIGHTS.filter((_, i) => !isCut('glow') || i % 3 === 0).map(([u, v, k]) => { const s = new PIXI.Sprite(tex(more.light!)), W0 = next.s.texture.width * next.u, H0 = next.s.texture.height * next.u; s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xffbf5c; s.scale.set((150 * k) / s.texture.width); s.position.set(PLACE.to.x + (u - 0.5) * W0, PLACE.to.y + (v - 0.965) * H0); s.alpha = 0; isles.addChild(s); return s }) : []
   /** 솟음: 0 = 물에 반쯤 · 1 = 다 섬. 눌림은 스프링이 맡아 내려앉고 나서도 조금 출렁인다 */
   let up = 0
   const squash = new Spring(0, { stiffness: 170, damping: 11 })

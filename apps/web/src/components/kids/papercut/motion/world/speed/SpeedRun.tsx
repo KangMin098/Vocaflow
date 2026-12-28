@@ -12,7 +12,8 @@ import { SymbolGrow } from '../../symbol/SymbolMoment'
 import { setAir, type Air } from '../air'
 import { HomeWorld } from '../HomeWorld'
 import { IslandPassage, UnitFlag } from '../IslandOpening'
-import { SAY, summary, verdict, type Row } from './count'
+import { cutsFor, tryCuts, type PadCuts } from '../../cuts'
+import { CUT_SAY, padCuts, readBack, SAY, summary, verdict, type Row } from './count'
 
 const P = '/kids/papercut', isl = (i: number) => `${P}/map-island-${i}.webp`
 const SEA = { bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const, clouds: [`${P}/map-cloud-a.webp`, `${P}/map-cloud-b.webp`, `${P}/map-cloud-c.webp`] as const, boat: `${P}/map-boat.webp`, pip: `${P}/body/body-atlas.webp`, mound: `${P}/prop-bookmound.webp`, flag: `${P}/flag-a.webp`, pipSheet: `${P}/pip-sheet-walk.webp`, pipSit: `${P}/castle/pip-sit.webp`, pipCheer: `${P}/pip-pose-cheer.webp` }
@@ -50,7 +51,7 @@ function gpu(): string {
   try { const g = document.createElement('canvas').getContext('webgl'), x = g?.getExtension('WEBGL_debug_renderer_info'); const n = g && x ? String(g.getParameter(x.UNMASKED_RENDERER_WEBGL)) : '알 수 없음'; g?.getExtension('WEBGL_lose_context')?.loseContext(); return n } catch { return '알 수 없음' }
 }
 export function SpeedRun() {
-  const [at, setAt] = useState(-1), [rows, setRows] = useState<Row[]>([]), [about, setAbout] = useState(''), [copied, setCopied] = useState(false), ready = useRef<() => void>(() => {}), before = useRef(growthNow())
+  const [at, setAt] = useState(-1), [rows, setRows] = useState<Row[]>([]), [about, setAbout] = useState(''), [copied, setCopied] = useState(false), [given, setGiven] = useState(''), [trial, setTrial] = useState<PadCuts | null>(null), ready = useRef<() => void>(() => {}), before = useRef(growthNow())
   useEffect(() => { setAbout(`화면 ${window.innerWidth}×${window.innerHeight}, 배율 ${window.devicePixelRatio}, 그림 장치 ${gpu()}`) }, [])
   useEffect(() => {
     if (at < 0) return
@@ -68,7 +69,8 @@ export function SpeedRun() {
   // 앞 화면이 다 걷힌 뒤 다음 화면의 자람 · 때를 놓는다
   const s = at >= 0 && at < SCENES.length ? SCENES[at] : null, set = useRef(-1)
   if (s && set.current !== at) { set.current = at; window.__pcMotion = {}; setGrowth({ islandsDone: s.done, levelsDone: s.done * 5 }); setAir({ time: s.air?.time ?? 'day', weather: s.air?.weather ?? 'clear' }) }
-  const start = () => { before.current = growthNow(); set.current = -1; setRows([]); setCopied(false); setAt(0) }, text = summary(rows, about)
+  useEffect(() => () => tryCuts(null), [])
+  const start = (cuts: PadCuts | null = null) => { tryCuts(cuts); setTrial(cuts); before.current = growthNow(); set.current = -1; setRows([]); setCopied(false); setAt(0) }, text = summary(rows, about), pasted = given || (rows.length ? text : ''), read = readBack(pasted), plan = padCuts(pasted)
   if (s) return (
     <div style={{ position: 'fixed', inset: 0, background: '#cfe6ee', zIndex: 50 }}>
       <div key={at} style={{ position: 'absolute', inset: 0 }}>{s.view({ onReady: () => ready.current(), onEnd: () => {} })}</div>
@@ -80,7 +82,8 @@ export function SpeedRun() {
       <div style={{ maxWidth: 760, margin: '0 auto' }}>
         <h1 style={{ font: '700 26px/1.3 system-ui', margin: '0 0 8px' }}>{SAY.title}</h1>
         <p style={{ margin: '0 0 16px' }}>{rows.length ? SAY.done : SAY.before(SCENES.length)}</p>
-        <button type="button" onClick={start} style={{ minHeight: 52, padding: '0 24px', border: 0, borderRadius: 12, background: '#0f5f6b', color: '#fff', font: '700 18px system-ui', cursor: 'pointer' }}>{rows.length ? SAY.again : SAY.start}</button>
+        <button type="button" onClick={() => start()} style={{ minHeight: 52, padding: '0 24px', border: 0, borderRadius: 12, background: '#0f5f6b', color: '#fff', font: '700 18px system-ui', cursor: 'pointer' }}>{rows.length ? SAY.again : SAY.start}</button>
+        {trial ? <p style={{ margin: '12px 0 0', fontWeight: 700 }}>{SAY.trying}</p> : null}
         {rows.length ? <>
           <div style={{ overflowX: 'auto', margin: '20px 0 12px' }}><table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff', borderRadius: 12 }}>
             <thead><tr>{SAY.heads.map((h, i) => <th key={i} style={{ textAlign: i ? 'right' : 'left', padding: '10px 12px', borderBottom: '2px solid #d5dfe3', fontSize: 14, whiteSpace: 'nowrap' }}>{h}</th>)}</tr></thead>
@@ -88,6 +91,18 @@ export function SpeedRun() {
           </table></div>
           <p style={{ margin: '0 0 12px', fontSize: 14 }}>{SAY.note}</p>
           <button type="button" onClick={() => { void navigator.clipboard?.writeText(text).then(() => setCopied(true)).catch(() => {}) }} style={{ minHeight: 48, padding: '0 20px', border: '2px solid #0f5f6b', borderRadius: 12, background: '#fff', color: '#0f5f6b', font: '700 16px system-ui', cursor: 'pointer' }}>{copied ? SAY.copied : SAY.copy}</button>
+        </> : null}
+        <label style={{ display: 'block', margin: '28px 0 0', fontSize: 14 }}>{SAY.paste}
+          <textarea value={given || (rows.length ? text : '')} onChange={e => setGiven(e.target.value)} rows={6} style={{ display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 8, padding: 12, border: '1px solid #b9c7cd', borderRadius: 12, font: '14px/1.5 ui-monospace, monospace' }} />
+        </label>
+        {read.rows.length ? <>
+          <div style={{ overflowX: 'auto', margin: '12px 0' }}><table style={{ width: '100%', borderCollapse: 'collapse', background: '#fff', borderRadius: 12 }}>
+            <thead><tr>{[SAY.heads[0], SAY.heads[1], SAY.cut].map((h, i) => <th key={h} style={{ textAlign: i === 1 ? 'right' : 'left', padding: '8px 12px', borderBottom: '2px solid #d5dfe3', fontSize: 14 }}>{h}</th>)}</tr></thead>
+            <tbody>{read.rows.map(r => <tr key={r.name}>{[r.name, String(Math.round(r.fps)), cutsFor(r.fps).map(c => CUT_SAY[c]).join(', ') || SAY.nothing].map((c, i) => <td key={i} style={{ textAlign: i === 1 ? 'right' : 'left', padding: '8px 12px', borderBottom: '1px solid #e6ecef', fontSize: 14, fontVariantNumeric: 'tabular-nums' }}>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+          <p style={{ margin: '0 0 6px', fontSize: 14, fontWeight: 700 }}>{SAY.put}</p>
+          <pre style={{ margin: '0 0 12px', padding: 12, borderRadius: 12, background: '#22303a', color: '#e8f1f4', font: '13px/1.5 ui-monospace, monospace', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{JSON.stringify(plan)}</pre>
+          <button type="button" onClick={() => start(plan)} style={{ minHeight: 48, padding: '0 20px', border: '2px solid #0f5f6b', borderRadius: 12, background: '#fff', color: '#0f5f6b', font: '700 16px system-ui', cursor: 'pointer' }}>{SAY.retry}</button>
         </> : null}
         <p style={{ margin: '20px 0 0', fontSize: 14, color: '#4b5c66' }}>{about}</p>
       </div>

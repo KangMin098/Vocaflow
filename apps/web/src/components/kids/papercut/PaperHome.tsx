@@ -3,13 +3,14 @@
 // 판·카드·타일 없이 먼 층(하늘·해·구름·바다)·가운데 층(겹친 풀밭 띠·건물·배)·앞 층(풀·길·핍)만 있다.
 // 오늘 줄 = 왼쪽 아래에서 오른쪽 위로 굽은 길(디딤돌 + 언덕 위 책 한 권). 핍이나 빛나는 돌을 누르면 시작한다.
 'use client'
+import { useHeroName } from './motion/cast/hero-name'
 import './paper-home.css'
 import './home-island-layers.css'
 import Image from 'next/image'
 import { cellStyle, parseCell } from './PaperComplete'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode, useSyncExternalStore } from 'react'
 import type { KidsActivity } from '../contracts'
 import type { PaperHomeProps } from './contracts'
 import { CutPaper } from './CutPaper'
@@ -373,11 +374,13 @@ function homeToysOf(artOn: boolean): WordToySpec[] | null {
   ]
 }
 
+const noWatch = () => () => undefined
 function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = false, course, cursor, complete, stars, startHref, onBlocked, todayBookCover, onTodayBook, onBooks, onPlay, onMe, onMap, onAdult, shopOpen, onShop, play, playingAudio, onNewWords }: PaperHomeProps) {
+  const heroName = useHeroName()
   const artOn = useGameArtOn()
   // 세계 이벤트(날씨·깜짝 손님) — 오늘 날짜는 여기서 한 번 읽어 넘긴다(이벤트 계산은 날짜를 받는다)
   const [today] = useState(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` })
-  const [reducedNow] = useState(() => reducedMotion())
+  const reducedNow = useSyncExternalStore(noWatch, reducedMotion, () => false) // 서버가 그린 첫 화면과 같게 시작한다(움직임 줄이기에서 화면이 통째로 다시 그려지던 것)
   const guestWord = (course?.activities ?? []).slice(0, Math.max(1, cursor)).flatMap(activity => activityWords(activity)).find(word => !!word.audio) ?? null
   const labels = useFirstTimes('home-places')
   // 게임 그림 층(켜져 있고 그림이 있을 때만) — 없으면 아래 2차 종이 면 그대로
@@ -583,7 +586,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
               </span>
             : <span className="ph-at ph-place" data-react="pond" style={at(57, 47, '12vmin')}><span className="ph-btn ph-still"><span className="ph-art"><PondPlayground /><PondRipples /></span><Tag text="Play" show={labels} /></span></span>}
           <span className="ph-at ph-place" style={at(70, 52, '20vmin')}>
-            <button type="button" className="ph-btn pc-touch" aria-label="핍의 집" data-destination="me" onClick={event => place(event, onMe, 'house')}>
+            <button type="button" className="ph-btn pc-touch" aria-label={`${heroName}의 집`} data-destination="me" onClick={event => place(event, onMe, 'house')}>
               <span className="ph-art"><PipHouse /><HouseDoor /></span>
               <Tag text="Me" show={labels} />
             </button>
