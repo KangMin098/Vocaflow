@@ -291,3 +291,11 @@
 - 결과 1차(09:3x): Storage 10개 올림 · library_books 1행 넣음(3653603d-26e9-404b-bb5e-12c5097d5fcf) · 묶음은 꾸러미 검사 거절(일곱 요소 빠짐) → 저장 안 됨.
 - 2차 계획: 일곱 요소(여는 낱말 morning · 낱말 6 · 둘째 물음 「sand」 · 틀 문장 해 보기·우리 집에서·대화 카드)를 넣고 계획 단계에서 검사 통과 확인. 새 plan_sha `2ae4de0f662056e9c145db81340128dbd5f90cf3dccd4d3fb408091634f58ca8`(올림·행은 있으면 건너뜀).
 - 결과 2차: 묶음 revision 1 · draft · solo_read bands open · 그림 10 · 개발 공개 없음(DB 확인). 올림 0(이미 있음).
+
+## 37차 ③④ OpenAI 소리 — 개발 Storage 올리기 · 2026-12-28 · 콘텐츠 세션 (사용자 결정 10:47 · PLAY_RUN_ORDER §9)
+
+- 쓰기(삭제 없음 · 덮지 않음): 개발 Storage `play-book-audio/openai/cedar/<clip>.wav` 객체 올림(upsert false). 표(DB 행)는 쓰지 않는다 — 출처는 장부 파일 `scripts/play/sound/r37/ledger.jsonl`(클립마다 openai · gpt-4o-mini-tts · cedar · 만든 날 · 글 sha · 파일 sha).
+- 대상 목록 `scripts/play/sound/r37/inventory.json` sha256 `8a595cfacf76f4b9af22dfd15af8378e29ad9482e6151352a9955e474fd3e78c` — 클립 8,653(글 207,014자) · 묶음 차례 c3 → c4 → c5 → c6 → n4 → n5 → n6 → g12 → nb. 받아 적기 통과 클립만 올린다.
+- 스크립트 `scripts/play/sound/openai-run-r37.mjs`(+ openai-tts-lib.mjs) · 어림 한도 15달러(넘기 전에 멈춤).
+- Gemini·SAPI 음원·앱 경로는 그대로(지우지 않음 · 바꾸지 않음). 연결은 구현 몫. voice-g1.json 은 건드리지 않음. 운영 반영 없음.
+- 복구: 객체는 앱이 가리키기 전에는 쓰이지 않는다. 잘못 만든 클립은 같은 이름을 덮지 않고 새 목소리·새 이름으로 다시 만든다(삭제는 승인 밖).
