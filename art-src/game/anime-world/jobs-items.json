@@ -1,0 +1,134 @@
+[
+ {
+  "id": "item-conch",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "Island One symbol: a magical spiral conch shell, ivory with golden rim, coral and turquoise inside, a faint glowing sound-wave swirl. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "item-blocktower",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "Island Two symbol: a charming tower of stacked plain colorful wooden toy blocks (round, arch and square shapes, glossy, blank faces with NO letters or numbers), slightly leaning, tiny star sparkle on top. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "item-xylophone",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "Island Three symbol: a short xylophone bridge arch of graded rainbow-colored wooden bars hung on golden ropes, with a small mallet and music-note sparkles (no written notation). Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "item-windmill",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "Island Four symbol: a small ivory windmill with terracotta roof and four golden timber blades, round blue window, wooden door, on a tiny grass mound. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "item-station",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "Island Five symbol: a small railway station with a clock tower, platform canopy, a tiny steam train, a lit lamp; the clock has no numerals (just tick dots). Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "item-papercastle",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "Island Six symbol: a small fairy-tale castle whose towers and roofs look like folded paper and open storybooks, glowing windows, banners without writing, magical twinkles. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "prop-book",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A magical open storybook with golden corner guards and pages that glow softly, completely blank pages (no writing). Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "prop-bag",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A rugged brown leather adventurer shoulder bag with a golden shell-shaped clasp and a stitched flap, slightly open, a leaf peeking out. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "prop-map",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A rolled and partly opened sea treasure map with simple colored island shapes and a dotted route, a compass rose drawn only as shapes, no text or letters. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "prop-net",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "The magic dragonfly net: a long wooden handle with a golden shell ornament and a round net hoop with a glowing silvery fine mesh, soft sparkles around it. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "prop-lantern",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A small brass storm lantern with a glowing warm flame, a glass shell and tiny star charms. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ },
+ {
+  "id": "prop-compass",
+  "kind": "item",
+  "size": "1:1",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (match the anime line weight and color richness; do not copy the characters)",
+  "text": "A brass pocket compass with a turquoise gem on the lid, open, face with simple tick marks and a needle, no letters. Centered, fully visible with clear margin, one object only, soft golden rim light, tiny sparkles allowed."
+ }
+]
