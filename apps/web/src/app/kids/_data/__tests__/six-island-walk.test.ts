@@ -243,17 +243,18 @@ const GATES = (process.env.PLAY_WALK_GATES?.split(',') ?? ['all-media', 'dev-sil
 
 // 60차: 섬 하나씩(PLAY_WALK_ISLAND) — 그 섬만 아이 셋 × 고른 관문으로 걷고 기록을 낸다. 파일이 다 왔다고 보면 셋 다 그 섬을 끝낸다.
 describe.runIf(process.env.PLAY_WALK === '1' && !!ONLY)(`섬 하나 걷기 — 섬 ${ONLY}`, () => {
-  const results = (ONLY ? Object.fromEntries(GATES.map(gate => [gate, CHILDREN.map(child => ({ child, result: walk(child, gate, 4000, ONLY) }))])) : {}) as Record<Gate, { child: Child; result: ReturnType<typeof walk> }[]>
-  if (ONLY && process.env.WALK_OUT) {
-    writeFileSync(process.env.WALK_OUT, JSON.stringify({ island: ONLY, edition: edition?.id ?? 'base', gates: Object.fromEntries(Object.entries(results).map(([gate, rows]) => [gate, rows.map(({ child, result }) => ({ child: child.name, summary: { ...summary(result), coursesInIsland: result.log.filter(d => d.did === 'course' && d.courseId && !d.blocked && d.island === ONLY).length, lastDay: result.log.at(-1) } }))])) }, null, 1) + '\n')
-  }
+  // 걷기는 it 안에서(수집 단계에서 돌면 vitest 가 결과를 내지 않고 멈춰 있었다 — 60차) · 시간 한도 45분.
   it('섬 하나의 코스 수만큼 걷는다(파일이 다 왔다고 볼 때 아이 셋 모두 끝)', () => {
+    const results = (ONLY ? Object.fromEntries(GATES.map(gate => [gate, CHILDREN.map(child => ({ child, result: walk(child, gate, 4000, ONLY) }))])) : {}) as Record<Gate, { child: Child; result: ReturnType<typeof walk> }[]>
+    if (ONLY && process.env.WALK_OUT) {
+      writeFileSync(process.env.WALK_OUT, JSON.stringify({ island: ONLY, edition: edition?.id ?? 'base', gates: Object.fromEntries(Object.entries(results).map(([gate, rows]) => [gate, rows.map(({ child, result }) => ({ child: child.name, summary: { ...summary(result), coursesInIsland: result.log.filter(d => d.did === 'course' && d.courseId && !d.blocked && d.island === ONLY).length, lastDay: result.log.at(-1) } }))])) }, null, 1) + '\n')
+    }
     const want = manifest.units.filter(u => unitsOfIsland(ONLY!).has(u.id)).reduce((n, u) => n + u.courseIds.length, 0)
     for (const { child, result } of results['assume-files'] ?? []) {
       expect(result.finished, child.name).toBe(true)
       expect(result.log.filter(d => d.did === 'course' && d.courseId && !d.blocked).length, child.name).toBe(want)
     }
-  })
+  }, 45 * 60_000)
 })
 
 // 한 번에 약 21분(아이 셋 × 관문 셋) — 평소 test:play 에서는 돌지 않고 PLAY_WALK=1 일 때만 돈다(돌지 않은 것은 통과가 아니다).
