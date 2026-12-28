@@ -5,6 +5,29 @@
 > sha 는 이 파일을 쓴 시점(integration 46cc85ac1 위)에 다시 쟀다. 파일이 바뀌면 sha 가 달라지므로 승인 전에 `sha256sum` 으로 다시 대 본다.
 > 꼴은 어드민의 `scripts/play/open-books/reviews/APPROVAL_QUEUE.md` 와 같고, 항목마다 「먼저 필요한 것」을 더했다.
 
+## ⓪ 디스크 — 지워도 되는 것의 후보 (58차 · 2026-12-28 · **사용자 승인 전에는 아무것도 지우지 않는다**)
+
+D: 293G 가운데 남은 자리 **0.7G**(12:40 4.9G → 13:20 0.7G — 다른 작업 공간의 쓰기로 줄고 있다). 읽기만 해서 잰 값(`du -sm`). 저장소 · 커밋된 파일은 넣지 않았다. node_modules 는 pnpm 저장소 링크가 아니라 실제 복사본(파일마다 링크 1)이라 지우면 그만큼 비고, `pnpm install --frozen-lockfile` 로 되살린다. 승인은 줄 번호(예: 「A1 · A2 · C 지워」)로 받는다.
+
+| # | 무엇 | 자리 | 크기 | 되살리기 | 위험 |
+|---|---|---|---|---|---|
+| A1 | 빌드 캐시 `.next` | `worktrees/Vocaflow-play-integration/apps/web/.next` | 4.5G | 다음 `next build`/`next dev` 가 다시 만든다 | 없음(이 세션 · 개발 서버 꺼 둠) |
+| A2 | 빌드 캐시 `.next` | `worktrees/Vocaflow-csat-bundle-samples/apps/web/.next` | 2.8G | 같음 | 없음(마지막 커밋 12-13) |
+| A3 | 빌드 캐시 `.next` | `main/apps/web/.next` | 1.7G | 같음 | main 에서 개발 서버를 띄운 세션이 있으면 그 서버가 멈춘다 |
+| C1 | 쓰지 않는 작업 폴더 node_modules | `Vocaflow-csat-design-20261125`(11-25 · 미커밋 28) | 1.5G | pnpm install | 그 폴더에서 다시 일하려면 설치 2~4분 |
+| C2 | 〃 | `Vocaflow-lecture-a`(11-29 · 미커밋 4) | 1.5G | 〃 | 〃 |
+| C3 | 〃 | `Vocaflow-brand-portfolio-20261205`(12-06 · 미커밋 0) | 1.5G | 〃 | 〃 |
+| C4 | 〃 | `Vocaflow-lcp15-pg`(12-06 · 미커밋 10) | 1.5G | 〃 | 〃 |
+| C5 | 〃 | `Vocaflow-csat-bundle-samples`(12-13 · 미커밋 19) | 1.6G | 〃 | 〃 |
+| D1 | 걷기 캡처 · 시험 스크립트(커밋 안 함) | `worktrees/Vocaflow-play-integration/output/play-walk` | 0.55G | 없음(필요한 캡처는 docs/…/walk-57 에 webp 로 커밋됨) | 지난 걷기 원본 png 를 다시 볼 수 없다 |
+| D2 | 시험 결과 | `Vocaflow-csat-bundle-samples/apps/web/playwright-report` · `Vocaflow-claude-b-vcp-acp-20261109/apps/web/test-results` | 0.1G | 시험을 다시 돌리면 생긴다 | 없음 |
+
+- **결과(14:40)**: 사용자 승인 A1~A3 · C1~C5. 지우기 명령(`rm -rf`)은 이 세션의 도구 권한에서 거절되어 **지우지 못했다**(그 사이 다른 곳에서 비어 남은 자리 35G). 남은 줄: D1 0.55G · D2 0.1G(승인 안 됨).
+- **권고: A1 · A2 · C1~C5 · D1 · D2 (약 15.6G)** — 모두 다시 만들 수 있다. A3 는 main 을 쓰는 세션이 없을 때만.
+- 넣지 않은 것: 지금 일하는 작업 폴더(play-* · main · 12-20 뒤 커밋)의 node_modules 20.4G — 다른 세션이 쓰고 있다. world-b 는 node_modules 가 3.2G 로 다른 곳의 두 배다(같은 잠금 파일인지 그 세션이 보면 좋다). world-b PNG 2G 는 이미 C: `art-archive-world-b` 로 옮겨졌다.
+- 아직 재는 중: 남은 작업 폴더 스물몇 곳의 node_modules · 그림 raw 원본 · 옛 꾸러미 조각(무시되는 파일) — 끝나면 이 표에 줄을 더한다.
+- 새 큰 파일 멈춤: 승인 전까지 이 세션은 캡처를 jpg, 그림을 webp 로만 만들고 next build · 개발 서버를 돌리지 않는다.
+
 | # | 무엇 | 계획 파일 | sha256(앞 16) | 종류 | 상태 |
 |---|---|---|---|---|---|
 | 1 | 보는 이야기 mp4 버킷 + 올리기 6편 | `docs/vocaflow-2.0/play-approval/r28/play-story-anim-bucket.sql` · `play-story-anim-upload.json` | b42e69f026676dac · 46fd6fbde6634b1d | Storage 버킷 만들기 + 객체 쓰기 | **적용됨(53차 · 상시 승인 · v2 6편)** |
@@ -420,4 +443,14 @@
 - 그 뒤 브라우저로 처음 열기 → 시작 정하기(placement) 다섯 문항 → `play_expansion_write('assessment')` 가 `play_assessment_receipts` 1행 · `play_level_assignments` 1행을 넣는다(함수 규칙 그대로).
 - SQL 고정문 없음(앱 함수 호출만) — 호출 목록 sha256 은 아래 결과에 적는다. 영향: 새 아이 하나에 묶인 행만. 다른 아이 · 운영 0.
 - 복구: 지우지 않는다(삭제는 승인 밖). 걷기 뒤 학년을 null 로 되돌리지 않고 이름에 「검사57」을 남겨 검사 아이로 구분한다.
+- 결과: (적용 뒤 아래에 적는다)
+
+## 25. 섬 6 유닛 이야기(주인공 Ren) · 섬 3 뒤 절반(핍) 쪽 그림 → 새 그림 (58차 · 2026-12-28 · 상시 승인 · 지우기 0)
+
+- 대상: 개발 DB `jajenrevcbmrpaliomxv` 만. 섬 6 자체 이야기 30편(release 'dev' 혼자 읽기) 중 **24편 183쪽** · 섬 3 레벨 14~15 10편(읽어 줄 책 · 대부분 미발행 · l15-u2 만 dev) 중 **9편 55쪽**. 섬 1·2 · 섬 3 앞 절반 · 섬 4·5 · 운영 0. 섬 1 고친 쪽(story-isl1b)은 연결 안 함(새 판 길 대기).
+- 그림: 섬 6 `art-src/game/story-isl6/<id>/pN.webp`(1536x1024 · manifest.json webp sha 대조) · 섬 3 `art-src/game/story-isl3b/<id>/pN.png` → webp quality 82 · 1536x1024(r57 규칙 · png 는 커밋 안 함) · 내용 주소.
+- **쪽 단위**(r57 과 다른 점): 그림 판정(만들지 않은 Codex 모델 gpt-6-luna · 그 편 마지막 시도) 통과 + 이 회차 검수(claude-opus-5-5 · actor `claude-pages58-review-1~4` · 쪽마다 webp sha 결속) 통과 쪽만 바꾼다. 떨어진·없는 쪽 55쪽은 옛 그림(목록 `swap-plan.json` kept_pages). 질문 보기 두 정답 · 일관성 · 낱말 뜻 탈락 편은 전부 옛 그림(섬 6 6편 · 섬 3 1편). 섬 3 새 1쪽 8장은 판정 접촉 시트가 ref/ 의 D1 1쪽을 봤기 때문에 「판정 없음」 → 옛 1쪽.
+- 쓰기: ① Storage `book-reader-assets/own-stories/<id>/<webp sha256>.webp` 새 객체 238개(94,530,626 바이트 · `upsert:false` · 덮지 않음) ② `library_books.illustrations` 33행 — 바뀐 쪽만 url · sha256 새 것 + `art` 출처(alt · idx · words · 다른 쪽 그대로) ③ `play_book_bundles` 33행 `play_book_bundle_save` 새 revision(draft) — 섬 6: solo_read.text_picture_judges · usage_judges 에 새 쪽 sha claude 판정 1건씩 · 섬 3: read_aloud.text_picture_judges 에 claude + gpt-6-luna 그림 판정 2건(aiAgreed) · 옛 판정 남김 · release/dev_gates 빼고 저장 → 개발에 열려 있던 25권만 `setDevRelease(release)`. 계획은 관문 이유가 하나라도 새로 늘면 그 편을 뺀다(늘어난 편 0).
+- 도구 · 기록: `scripts/play/open-books/reviews/r58-isl36-pages/`(swap-isl36.mts sha256 `b4d614c5942de66c69d37d9e673f592a9553583edad07dbe5fefa096f5dc40af` · uploads.json `d78ef5b20003223c87d291ccc2557202f323369b695c6a0b3c0eca2ca5a25a3c` · swap-plan.json `8f505479d029d3093c03d15de31cd8c3c367266777a9cd445469611a6e27f2f0` · pages.json `c8434ce2dfa0edaae7bae13011ef8f59b18d220b4ae145c20ad232474671550f` · answer-1~4.json) · **계획 sha `0163daaf358b0d4892e816a4d9284d8ac507a94f12b5f42b5fed09b09eec8f49`** · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`(§19 · §21 과 같음).
+- 되돌리기: 백업 `scripts/play/open-books/reviews/r58-isl36-pages/backup-before.json`(33책 앞 illustrations 전체 · 꾸러미 앞 행 전체 elements · 앞 revision 섬 6 r2/r3 · 섬 3 r1). ① `update library_books set illustrations = <백업 값>` ② 백업 elements(release 뺀 것)로 `savePlayBundle` 새 revision → 앞에 열려 있던 책만 `setDevRelease(release)`. 옛 Storage 객체는 그대로라 앞 주소가 바로 산다. 새 객체는 남겨도 무해(지우기는 이 승인 밖).
 - 결과: (적용 뒤 아래에 적는다)
