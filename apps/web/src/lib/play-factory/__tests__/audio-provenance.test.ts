@@ -96,11 +96,31 @@ describe('checkProductionAudio — 운영 소리 관문', () => {
     expect(r.offenders.map((o) => o.source)).toEqual(['unknown'])
     expect(r.reasons[0]).toMatch(/^prod\.audio\.unknown_source/)
   })
-  it('운영 꾸러미의 허용 출처(human · licensed)는 통과 · sapi 는 통과하되 경고', () => {
+  it('운영 꾸러미(publish)는 openai_tts · human · licensed 만 받는다 — sapi 도 막힌다(58차 소리 길 결정)', () => {
     expect(checkProductionAudio(narratedBundle('prod', { url: 'https://cdn.example.com/a.wav', sha256: H, seconds: 1, audio_source: 'human' }))).toMatchObject({ ok: true, offenders: [], warnings: [] })
+    expect(checkProductionAudio({ items: [{ url: 'https://cdn.example.com/b.wav', audio_source: 'licensed' }] }).ok).toBe(true)
+    expect(checkProductionAudio({ items: ['https://x.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/p01.wav'] }).ok).toBe(true)
     const sapi = checkProductionAudio({ items: ['/kids/media/curriculum/apple.wav'] })
+    expect(sapi.ok).toBe(false)
+    expect(sapi.reasons[0]).toMatch(/^prod\.audio\.sapi/)
+  })
+  it('운영 읽기 길(read)은 이미 발행된 섬 1 원래 녹음(sapi)을 막지 않고 경고만 — Gemini · 모름은 막는다', () => {
+    const sapi = checkProductionAudio({ items: ['/kids/media/curriculum/apple.wav'] }, 'prod', 'read')
     expect(sapi.ok).toBe(true)
     expect(sapi.warnings.map((w) => w.source)).toEqual(['sapi'])
+    expect(checkProductionAudio(narratedBundle(), 'prod', 'read').ok).toBe(false)
+    expect(productionAudioReadable({ items: ['/kids/media/curriculum/apple.wav'] }, 'production')).toBe(true)
+  })
+  it('openai_tts 알아보기 — 버킷 openai/ 자리 · provider · model, 음성 이름만으로는 아니다 · Gemini 는 여전히 이긴다', () => {
+    expect(audioSourceOf('https://x.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/p01.wav')).toBe('openai_tts')
+    expect(audioSourceOf('https://x.supabase.co/storage/v1/object/public/play-book-audio/b1/p01.wav')).toBe('gemini_tts')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', provider: 'openai', voice: 'cedar' })).toBe('openai_tts')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', model: 'gpt-4o-mini-tts' })).toBe('openai_tts')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', model: 'tts-1-hd' })).toBe('openai_tts')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', voice: 'cedar' })).toBe('unknown')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', provider: 'openai', bucket: 'play-book-audio' })).toBe('openai_tts')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', provider: 'openai', model: 'gemini-3.8-flash-tts' })).toBe('gemini_tts')
+    expect(audioSourceOf({ url: 'https://cdn.example.com/a.wav', audio_source: 'openai_tts' })).toBe('openai_tts')
   })
   it('release 인자가 elements.release 보다 앞선다(채널 manifest 용)', () => {
     expect(checkProductionAudio(narratedBundle('dev'), 'prod').ok).toBe(false)
@@ -136,7 +156,7 @@ describe('scripts/play/rights/production-audio-check.mts', () => {
     try {
       const bad = join(dir, 'bad.json'), good = join(dir, 'good.json')
       writeFileSync(bad, JSON.stringify(narratedBundle()))
-      writeFileSync(good, JSON.stringify({ courses: [{ audio: '/kids/media/curriculum/apple.wav' }] }))
+      writeFileSync(good, JSON.stringify({ courses: [{ audio: 'https://x.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/apple.wav' }] }))
       const lines: string[] = []
       expect(checkMain([bad], (s) => lines.push(s))).toBe(1)
       expect(lines[0]).toMatch(/^막힘 .*gemini_tts/)

@@ -10,6 +10,11 @@
  * 개발(release 'dev' · NODE_ENV development)은 그대로 쓴다 — 이 관문은 운영 길에만 걸린다.
  * 모르는 출처는 운영에서 막는다(fail closed). sapi 는 막지 않지만 R34 판정이 「모름」이라 경고로 올린다.
  *
+ * 58차(2026-12-28 10:47 사용자 결정 · PLAY_RUN_ORDER §9): 소리 길 = OpenAI TTS. 운영 꾸러미는 openai_tts · human · licensed 만 받는다.
+ *   - 'publish'(기본 · 운영 승인 · 운영 꾸러미 검사 CLI): 받는 출처 목록(PRODUCTION_ALLOWED_SOURCES) 밖은 모두 막는다 — sapi 도 막힌다.
+ *   - 'read'(운영 읽기 길 · 소리 색인): 이미 발행된 섬 1 꾸러미가 원래 녹음(sapi)으로 서 있으므로 Gemini · 모름만 막는다.
+ *     섬 1 의 OpenAI 소리가 들어오면 읽기도 'publish' 로 올린다(M7 소리 길 결정 줄).
+ *
  * 출처를 정하는 순서(어느 한 신호라도 Gemini 면 Gemini — 명시 칸으로 Gemini 소리를 풀 수 없다):
  *   ① 자산 객체 · 조상 객체의 명시 칸 audio_source(또는 값이 출처 이름인 source)
  *   ② 같은 객체 · 조상의 model / provider / voice / bucket(예: model 'gemini-3.8-flash-tts', voice 'Sulafat', voice 'Microsoft Zira Desktop')
@@ -18,10 +23,12 @@
  */
 import { bundleRelease, type PlayRelease } from './release-marker'
 
-export const AUDIO_SOURCES = ['gemini_tts', 'sapi', 'human', 'licensed', 'unknown'] as const
+export const AUDIO_SOURCES = ['openai_tts', 'gemini_tts', 'sapi', 'human', 'licensed', 'unknown'] as const
 export type AudioSource = (typeof AUDIO_SOURCES)[number]
 
-/** 운영에서 막는 출처 — Gemini(R34 아니오)와 모르는 출처(fail closed). */
+/** 운영 꾸러미가 받는 출처(58차 소리 길 결정) — 이 밖은 운영 승인 · 운영 꾸러미 검사에서 막힌다. */
+export const PRODUCTION_ALLOWED_SOURCES: readonly AudioSource[] = ['openai_tts', 'human', 'licensed']
+/** 운영 읽기 길에서도 막는 출처 — Gemini(R34 아니오)와 모르는 출처(fail closed). */
 export const PRODUCTION_BLOCKED_SOURCES: readonly AudioSource[] = ['gemini_tts', 'unknown']
 /** 운영에서 막지는 않지만 경고로 올리는 출처 — R34 sapi 운영 그대로 「모름」(Microsoft 서면 확인 전). */
 export const PRODUCTION_WARN_SOURCES: readonly AudioSource[] = ['sapi']
@@ -33,6 +40,7 @@ export interface AudioSourceRule { test: RegExp; source: AudioSource; why: strin
  * 새 소리 자리를 만들면 여기 한 줄을 더한다(더하지 않으면 운영에서 unknown 으로 막힌다).
  */
 export const AUDIO_SOURCE_RULES: readonly AudioSourceRule[] = [
+  { test: /\/play-book-audio\/openai\//, source: 'openai_tts', why: 'Storage play-book-audio/openai/<voice>/ (scripts/play/sound/openai-run-r37.mjs · OpenAI gpt-4o-mini-tts)' },
   { test: /\/kids\/media\/voice-g1\//, source: 'gemini_tts', why: 'voice-g1 원어 음성(scripts/kids/voice · Gemini TTS)' },
   { test: /\/kids\/media\/narr\//, source: 'gemini_tts', why: '책 낭독 두 벌(scripts/kids/voice/queue · Gemini TTS)' },
   { test: /\/play-book-audio\//, source: 'gemini_tts', why: 'Storage 낭독 버킷 play-book-audio(voice/queue/publish.mjs · Gemini TTS)' },
@@ -60,7 +68,11 @@ const GEMINI_BUCKETS = new Set(['play-book-audio', 'play-story-anim'])
 
 function hintOf(model: unknown, provider: unknown, voice: unknown, bucket?: unknown): AudioSource | undefined {
   const m = `${typeof model === 'string' ? model : ''} ${typeof provider === 'string' ? provider : ''}`.toLowerCase()
-  if (/gemini/.test(m) || (typeof bucket === 'string' && GEMINI_BUCKETS.has(bucket))) return 'gemini_tts'
+  if (/gemini/.test(m)) return 'gemini_tts'
+  // OpenAI 음성 이름(alloy · cedar …)은 흔한 낱말이라 이름만으로는 정하지 않는다 — provider · model 로만.
+  // play-book-audio 버킷은 openai/ 아래에 OpenAI 소리도 담으므로(58차) provider · model 이 OpenAI 면 버킷보다 먼저다.
+  if (/\bopenai\b|\btts-1(?:-hd)?\b|gpt-4o(?:-mini)?-tts|gpt-realtime/.test(m)) return 'openai_tts'
+  if (typeof bucket === 'string' && GEMINI_BUCKETS.has(bucket)) return 'gemini_tts'
   const v = typeof voice === 'string' ? voice.trim().toLowerCase() : ''
   if (v && GEMINI_VOICES.has(v)) return 'gemini_tts'
   if (/microsoft|zira|heami|sapi/.test(`${m} ${v}`)) return 'sapi'
@@ -127,9 +139,9 @@ export function collectAudioAssets(value: unknown): AudioAsset[] {
 
 export interface ProductionAudioResult {
   ok: boolean
-  /** 운영에서 막힌 자산(gemini_tts · unknown) */
+  /** 운영에서 막힌 자산 — publish: 받는 출처 밖 전부 · read: gemini_tts · unknown */
   offenders: AudioAsset[]
-  /** 막지 않지만 운영 전 확인할 자산(sapi — R34 모름) */
+  /** 막지 않지만 운영 전 확인할 자산(read 의 sapi — R34 모름) */
   warnings: AudioAsset[]
   /** 사람이 읽는 까닭(출처별 수 · 첫 자산) — 관문 오류 문구에 그대로 쓴다 */
   reasons: string[]
@@ -142,19 +154,25 @@ export interface ProductionAudioResult {
  * release 를 주지 않으면 elements.release 로 읽는다(bundleRelease — 없거나 모르는 값은 'prod'). 'dev' 는 보지 않고 통과(개발은 그대로 쓴다).
  * 영상 intake 처럼 release 칸이 객체 안쪽에만 있는 manifest 는 부르는 쪽이 release 를 넘긴다.
  */
-export function checkProductionAudio(bundleOrAssets: unknown, release: PlayRelease = bundleRelease(bundleOrAssets)): ProductionAudioResult {
+export type ProductionAudioMode = 'publish' | 'read'
+
+export function checkProductionAudio(bundleOrAssets: unknown, release: PlayRelease = bundleRelease(bundleOrAssets), mode: ProductionAudioMode = 'publish'): ProductionAudioResult {
   if (release === 'dev') return { ok: true, offenders: [], warnings: [], reasons: [], skipped: 'dev' }
   const assets = collectAudioAssets(bundleOrAssets)
-  const offenders = assets.filter((a) => PRODUCTION_BLOCKED_SOURCES.includes(a.source))
-  const warnings = assets.filter((a) => PRODUCTION_WARN_SOURCES.includes(a.source))
+  const blocked = (s: AudioSource) => (mode === 'publish' ? !PRODUCTION_ALLOWED_SOURCES.includes(s) : PRODUCTION_BLOCKED_SOURCES.includes(s))
+  const offenders = assets.filter((a) => blocked(a.source))
+  const warnings = mode === 'read' ? assets.filter((a) => PRODUCTION_WARN_SOURCES.includes(a.source)) : []
   const reasons: string[] = []
-  for (const source of PRODUCTION_BLOCKED_SOURCES) {
+  for (const source of AUDIO_SOURCES) {
+    if (!blocked(source)) continue
     const hit = offenders.filter((a) => a.source === source)
     if (!hit.length) continue
     reasons.push(
       source === 'gemini_tts'
         ? `prod.audio.gemini_tts: Gemini 로 만든 소리 ${hit.length}개 — 권리 미확인(R34 Gemini 약관 18세 미만 조항) · 운영에 올릴 수 없다(첫 자산 ${hit[0].url})`
-        : `prod.audio.unknown_source: 출처를 모르는 소리 ${hit.length}개 — 운영은 출처가 확인된 소리만(첫 자산 ${hit[0].url} · audio-provenance.ts 규칙표에 자리를 더하거나 audio_source 칸을 적는다)`,
+        : source === 'sapi'
+          ? `prod.audio.sapi: Windows SAPI 소리 ${hit.length}개 — 운영 꾸러미는 openai_tts · human · licensed 만 받는다(58차 소리 길 결정 · 첫 자산 ${hit[0].url})`
+          : `prod.audio.unknown_source: 출처를 모르는 소리 ${hit.length}개 — 운영은 출처가 확인된 소리만(첫 자산 ${hit[0].url} · audio-provenance.ts 규칙표에 자리를 더하거나 audio_source 칸을 적는다)`,
     )
   }
   return { ok: offenders.length === 0, offenders, warnings, reasons }
@@ -167,7 +185,7 @@ export function isProductionNodeEnv(nodeEnv: string | undefined): boolean {
 
 /** 운영 읽기 길 — 운영 환경이면 운영 소리 관문을 통과한 꾸러미만. 개발 · 시험 환경은 그대로. */
 export function productionAudioReadable(elements: unknown, nodeEnv: string | undefined): boolean {
-  return !isProductionNodeEnv(nodeEnv) || checkProductionAudio(elements, 'prod').ok
+  return !isProductionNodeEnv(nodeEnv) || checkProductionAudio(elements, 'prod', 'read').ok
 }
 
 /** 운영 승인(reviewPlayBundle 'approved') 거절 문구 — 통과면 null. 'dev' 꾸러미는 보지 않는다. */

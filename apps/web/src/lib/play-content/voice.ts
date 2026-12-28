@@ -25,7 +25,7 @@ export function withWordIndex(base: VoiceIndex & { revision?: string }, words: W
  * 개발 · 시험 환경은 그대로 쓴다.
  */
 export function voiceForEnv<T extends VoiceIndex & { revision?: string }>(voice: T, nodeEnv: string | undefined): VoiceIndex & { revision?: string } {
-  if (!isProductionNodeEnv(nodeEnv) || checkProductionAudio(voice, 'prod').ok) return voice
+  if (!isProductionNodeEnv(nodeEnv) || checkProductionAudio(voice, 'prod', 'read').ok) return voice
   return { revision: voice.revision, swap: {}, cheers: {} }
 }
 const VOICE = voiceForEnv(withWordIndex(index as unknown as VoiceIndex & { revision?: string }, wordIndex as WordIndex), process.env.NODE_ENV)

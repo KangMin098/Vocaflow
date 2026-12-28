@@ -6,6 +6,8 @@
 
 ## 0. 소리 길 결정 (가장 먼저)
 
+- **정함(2026-12-28 10:47 사용자)**: OpenAI TTS(gpt-4o-mini-tts · cedar). 비용은 하루 50달러 안쪽, 그 밖의 한도는 두지 않는다(12:50). 58차 앱: 출처 칸에 `openai_tts`. **운영 승인 · 운영 꾸러미 검사는 openai_tts · human · licensed 만 받는다**(sapi 도 막힘). 운영 읽기 길은 발행된 섬 1(원래 녹음 = sapi)이 서 있게 Gemini · 모름만 막는다 — **권고: 섬 1 OpenAI 소리가 들어와 새 판이 서면 읽기 길도 같은 목록으로 올린다**(정하지 않으면 운영 섬 1 은 SAPI 소리로 남는다).
+
 - **먼저 읽을 한 장(2분)**: [PLAY_SOUND_PATH_ONEPAGE](./PLAY_SOUND_PATH_ONEPAGE.md) — 길마다 어린이 앱에 미리 만든 음원을 싣는가(예·아니오·모름 · 근거 문장 · 약관 주소) · 4,677줄 값 · 다시 만들 것 · 걸리는 날 · 권고(Amazon Polly Neural) · 구글에 물을 영어 문장(36차 콘텐츠).
 
 - **막힌 것**: Gemini 로 만든 소리 · 책 낭독 · 보는 이야기 영상의 낭독은 운영에 못 올린다 — 까닭: Gemini API 약관의 18세 미만 조항(아동 대상 앱의 일부로 쓰지 않는다)으로 권리 미확인([R34](./PLAY_RIGHTS_CHECK_R34.json) gemini_tts · story_videos 「아니오」). 출처를 모르는 소리도 막는다. 코드: `apps/web/src/lib/play-factory/audio-provenance.ts`(운영 승인 · 운영 읽기 · 운영 voice 색인) · `scripts/play/rights/production-audio-check.mts`(운영 채널 manifest).
