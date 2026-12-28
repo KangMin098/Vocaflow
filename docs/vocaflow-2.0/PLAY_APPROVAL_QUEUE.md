@@ -378,7 +378,7 @@
 - 무엇: `play_book_bundles` 책마다 새 revision(draft) 1행 넣기(solo_read 층 · bands = 그 섬 구간 · usage_judges AI 한 번) → `setDevRelease(release)` 로 그 행의 elements 에 release 'dev' · dev_gates ['solo_read'] 고치기. 대상 = `docs/vocaflow-2.0/PLAY_UNIT_STORY_BOOKS_ISL4-6.json` 90권만. 지우기 0 · 운영 0.
 - 도구: `scripts/play/open-books/solo-unit-stories-r56.mts`(sha256 `823b17485b53422402e0f0b5fd4f83945299ad70af67c63936e708bc73aadd73`) · 계획 sha `3c62f80202b0dcd0757867b938d95c3e96c62e2229bf0820849d003fed4f3dba`(마른 실행: 90 통과 · 섬 4 30 · 5 30 · 6 30) · actor `cc8cf2ed-6f27-49c9-903a-8da8e05d2db8`(앞선 혼자 읽기 층과 같은 관리자).
 - 되돌리기: 책마다 `setDevRelease(<새 행 id>, <sha>, 'unrelease')` — 개발 책장에서 빠진다. 앞 revision 은 그대로 남는다(새 행을 지우는 것은 이 승인 밖). 백업 `scripts/play/open-books/reviews/r56/solo-unit-backup.json`(책 id · 앞 revision · 앞 sha).
-- 결과: (적용 뒤 아래에 적는다)
+- 결과: 2026-12-28 00:4x~00:51Z — 아이 `a66dbdbf-4a8a-4c5a-a32f-9b457cc1de4d` 앱 화면으로 만듦(학년 칸 없음) · 학년 칸은 보상 꺼짐이라 보호자 화면에 숨어 있어 SQL 로 grade=3(한 행 · 한 칸) · 시작 정하기 1/5(짐작) → receipt placement:sound-level-1:1:1 · assignment sound-level-1 · placement · 0. 판정: 초3 도 섬 1 첫 칸에서 시작(M7 가 17번).
 - 결과(2026-12-28 적용): saved 90 · released 90 · 거절 0 · 계획 sha 같음. DB 확인 — 섬 4 30/30 · 5 30/30 · 6 30/30 이 release 'dev' + dev_gates ['solo_read'] · bands 3-4 / 5-6 · 다른 발행 표시 0. 백업 파일 `reviews/r56/solo-unit-backup.json`.
 
 ## 20. 개발 아이 자리 되돌림(56차 · 12-28 · 상시 승인 · 행 넣기만)
@@ -413,3 +413,11 @@
 - 내용: null 가능 jsonb 칸 하나(picks · me · say · met · at 만 · 1024 바이트 이하 · 횟수 · 점수 없음) + 보호자 본인 아이만 쓰는 함수(at 이 늦을 때만 바꿈 · 남은 값 돌려줌 · authenticated 만 실행). 기존 행 · 읽기 RLS 그대로.
 - 복구: 앱 동기화를 끄면 칸은 남고 쓰이지 않는다(지우지 않는 길). 칸 · 함수 지우기는 `_rollback_20261228120000_kids_child_hero_picks.sql` — DROP 이라 이 승인 밖, 따로 명시 승인.
 - 결과: 적용 2026-12-28 00:28Z(apply_migration kids_child_hero_picks) — 칸 1 · 채운 행 0 · 함수 실행 authenticated 예 · anon 아니오.
+
+## 24. 중간에서 시작하는 아이 걷기 — 새 검사 아이 「검사57-초3」 하나 (57차 · 2026-12-28 · 상시 승인 · 넣기 · 고치기만 · 사용자 조율 ④)
+
+- 대상: 개발 DB. 보호자 `4820844c…`(검사 보호자 계정) 아래 아이 하나를 **앱 화면으로** 만든다 — `create_kids_child_profile`(이름 「검사57-초3」 · 얼굴 seed · 동의 참) → 학년 3 은 보호자 화면 또는 `set_kids_child_grade(p_child, 3)`(본인 아이만 · update 한 칸).
+- 그 뒤 브라우저로 처음 열기 → 시작 정하기(placement) 다섯 문항 → `play_expansion_write('assessment')` 가 `play_assessment_receipts` 1행 · `play_level_assignments` 1행을 넣는다(함수 규칙 그대로).
+- SQL 고정문 없음(앱 함수 호출만) — 호출 목록 sha256 은 아래 결과에 적는다. 영향: 새 아이 하나에 묶인 행만. 다른 아이 · 운영 0.
+- 복구: 지우지 않는다(삭제는 승인 밖). 걷기 뒤 학년을 null 로 되돌리지 않고 이름에 「검사57」을 남겨 검사 아이로 구분한다.
+- 결과: (적용 뒤 아래에 적는다)
