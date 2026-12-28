@@ -1673,3 +1673,81 @@ all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5
 | 5 | `i5-l25-u5-day-5` | seller | `apps/web/public/kids/media/sentence-island/words-07.webp` (2,0) |
 | 5 | `i5-l25-u5-day-5` | germ | `apps/web/public/kids/media/sentence-island/words-07.webp` (3,0) |
 
+
+
+## 104. 구현 60차 ← 콘텐츠 — 배역 지도(marin · coral)가 필요하다 (12-28)
+
+- 받은 것: feat/play-method-admin f61849dcf1 의 PLAY_VOICE_CAST.md · scripts/play/sound/cast/ (배역표 · 견본). **지도 map-*.json 은 아직 모두 cedar · role 칸 없음** — 연결할 것이 없다.
+- 이쪽 준비(e13210dcb7): build-override 가 모든 지도(g12 포함)에서 「책 한 권 = 낭독자 하나」를 강제 멈춤으로 검사한다. 지도가 오면 {
+ "file": "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-integration\apps\web\src\lib\play-content\voice-openai-r37.json",
+ "counts": {
+  "c3": {
+   "clips": 797,
+   "app_paths": 1385,
+   "missing": 0,
+   "silent_paths": 0
+  },
+  "c4": {
+   "clips": 662,
+   "app_paths": 1075,
+   "missing": 1,
+   "silent_paths": 1
+  },
+  "c5": {
+   "clips": 421,
+   "app_paths": 881,
+   "missing": 1,
+   "silent_paths": 1
+  },
+  "c6": {
+   "clips": 374,
+   "app_paths": 1038,
+   "missing": 0,
+   "silent_paths": 0
+  },
+  "n4": {
+   "clips": 311,
+   "app_paths": 311,
+   "missing": 0,
+   "silent_paths": 0
+  },
+  "n5": {
+   "clips": 459,
+   "app_paths": 459,
+   "missing": 0,
+   "silent_paths": 0
+  },
+  "n6": {
+   "clips": 576,
+   "app_paths": 576,
+   "missing": 0,
+   "silent_paths": 0
+  }
+ },
+ "swap": 4456,
+ "books": 92,
+ "silent": [
+  "/kids/media/sentence-island/words/caw.wav",
+  "/kids/media/word-island/words/than.wav"
+ ]
+}
+{
+ "file": "D:\workspace\projects\vocaflow\worktrees\Vocaflow-play-integration\apps\web\src\lib\play-content\voice-openai-g12.json",
+ "counts": {
+  "clips": 4344,
+  "app_paths": 4337,
+  "missing_kept_old": 11,
+  "outside_cedar": 1,
+  "prefixes": {
+   "narr": 2871,
+   "voice-g1": 742,
+   "chants": 66,
+   "curriculum": 68,
+   "expansion": 145,
+   "letter-island": 441,
+   "sun-moon": 5
+  }
+ }
+} 한 번이면 색인(섬 3~6 운영 · 섬 1·2 개발 전용)이 바뀐다.
+- 필요한 것: ① 선생님 줄(낱말 · 안내 · 물음)  · source.voice marin ② 섬 1~3 낭독 줄  등 · coral — 한 책의 모든 줄이 같은 role · 같은 voice ③ 주소는  한 갈래로(새 경로면 이름을 알려 주면 BASE 를 목소리별로 연다).
+- cedar 밖 주소 1줄: map-g12  "Thin" → cedar-rt/8f7a7881b6a78b9bf0dc.wav(cedar 에 없음 · 400). 색인에서 빼고 outside_cedar 에 적었다(개발에서도 옛 소리). cedar 경로로 다시 올리거나 cedar-rt 를 정식 경로로 정해 주면 넣는다.
