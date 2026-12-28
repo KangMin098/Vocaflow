@@ -13,6 +13,7 @@ import { ACTIVITY_TITLES as activityTitles } from './activities/titles'
 import { usePaperScreen } from './papercut/screen-context'
 import { PipHouse } from './papercut/art'
 import { sfx } from '@/lib/play-content/sfx'
+import { guideLineSrc } from '@/lib/play-content/guide-line'
 
 const STOPS = [[15, 49], [31, 38], [49, 34], [65, 40], [82, 49]] as const
 
@@ -72,7 +73,7 @@ export function KidsCourseCards({ course, cursor, known, play, playingAudio }: {
       const { Icon } = ACTIVITY_REGISTRY[activity.kind]
       const state = known && index < cursor ? 'done' : known && index === cursor ? 'current' : 'upcoming'
       return <li key={activity.id} className="kids-course-card" data-state={state} data-kind={activity.kind}>
-        <button type="button" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={stopLabel(activity.kind, state)} onClick={() => play(activity.instructionAudio)}>
+        <button type="button" data-speaking={!!guideLineSrc(activity.instructionAudio) && playingAudio === guideLineSrc(activity.instructionAudio)} aria-current={state === 'current' ? 'step' : undefined} aria-label={stopLabel(activity.kind, state)} onClick={() => { const line = guideLineSrc(activity.instructionAudio); if (line) play(line) }}>
           <span className="kids-card-thumb" aria-hidden="true"><ActivityThumb activity={activity} avoid={thumbs[index]} /></span>
           <span className="kids-card-label" aria-hidden="true"><Icon size={20} /><span lang="en">{activityTitles[activity.kind]}</span></span>
           <span className="kids-card-order" aria-hidden="true">{index + 1}</span>
@@ -91,7 +92,7 @@ export function KidsJourney({ course, cursor, known, play, playingAudio }: { cou
       const ratio = index / Math.max(1, course.activities.length - 1)
       const [x, y] = course.activities.length === 5 ? STOPS[index] : [15 + 70 * ratio, 49 - 15 * Math.sin(Math.PI * ratio)]
       return <li key={activity.id} className="kids-journey-stop" data-state={state} style={{ '--node-x': `${x}%`, '--node-y': `${y}%` } as CSSProperties}>
-        <button type="button" className="kids-journey-node" data-speaking={playingAudio === activity.instructionAudio} aria-current={state === 'current' ? 'step' : undefined} aria-label={stopLabel(activity.kind, state)} onClick={() => play(activity.instructionAudio)}>
+        <button type="button" className="kids-journey-node" data-speaking={!!guideLineSrc(activity.instructionAudio) && playingAudio === guideLineSrc(activity.instructionAudio)} aria-current={state === 'current' ? 'step' : undefined} aria-label={stopLabel(activity.kind, state)} onClick={() => { const line = guideLineSrc(activity.instructionAudio); if (line) play(line) }}>
           <Icon size={38} aria-hidden="true" />{state === 'done' && <Check className="kids-journey-check" size={22} aria-hidden="true" />}
           <span className="kids-journey-sound" aria-hidden="true"><i /><i /><i /></span>
         </button>

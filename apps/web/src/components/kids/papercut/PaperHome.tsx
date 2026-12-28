@@ -32,6 +32,7 @@ import { wordArt } from './game-art/word-art'
 import { NewWordsSign } from './PaperDecodeCheck'
 import { groupAt } from './motion/grow/growth'
 import { wordClipSrc } from '@/lib/play-content/voice'
+import { guideLineSrc } from '@/lib/play-content/guide-line'
 
 /** 살아 있는 홈(게시판 §78 5) · §81). 무리 2 · 3 은 그 무리의 홈, 무리 1 은 people 을 켜면 지금 홈 그림 위에 주인공만 */
 const HomeWorld = dynamic(() => import('./motion/world/HomeWorld').then(m => m.HomeWorld), { ssr: false })
@@ -626,7 +627,8 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
               const done = entry.index < cursor || finished
               const current = entry.index === currentIndex
               const { thing, variant } = things[i]
-              const singing = playingAudio === entry.activity.instructionAudio
+              const line = guideLineSrc(entry.activity.instructionAudio)
+              const singing = !!line && playingAudio === line
               const body = <>
                 {current && <NowRing />}
                 <span className="ph-art ph-stone-base" style={{ ['--h' as string]: `${(9.5 * p.scale).toFixed(1)}vmin` }}><Stepstone /></span>
@@ -646,7 +648,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
                 <li key={entry.activity.id} className="ph-at ph-stone pc-stand" style={at(p.x, p.y, '13vmin', { ['--pc-stand-i' as string]: 3 + i, zIndex: current ? 5 : 2 })} data-kind={entry.activity.kind} data-done={done || undefined} data-current={current || undefined} aria-current={current ? 'step' : undefined}>
                   {current
                     ? go(<><span className="ph-stone-glow pc-glint">{body}</span>{pip}</>, 'ph-start', startLabel)
-                    : <span className="ph-stone-tap" data-react="stone" data-audio={entry.activity.instructionAudio}>{body}</span>}
+                    : <span className="ph-stone-tap" data-react="stone" data-audio={line ?? undefined}>{body}</span>}
                 </li>
               )
             })}

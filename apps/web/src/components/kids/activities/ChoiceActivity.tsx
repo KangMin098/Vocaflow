@@ -11,6 +11,7 @@ import type { KidsActivityProps as Props, OfKind } from './types'
 import { usePaperScreen } from '../papercut/screen-context'
 import { PaperChoice } from '../papercut/PaperChoice'
 import { Footprint } from '../papercut/art'
+import { guideLineSrc } from '@/lib/play-content/guide-line'
 
 export function ChoiceActivity({ activity, play, onComplete, onFeedback, playingAudio, audioPosition }: Props & { activity: OfKind<'listen'> | OfKind<'initial'> | OfKind<'final'> | OfKind<'case-match'> | OfKind<'missing-letter'> }) {
   const [mistakes, setMistakes] = useState(0)
@@ -60,7 +61,7 @@ export function ChoiceActivity({ activity, play, onComplete, onFeedback, playing
   const finish = () => onComplete({ independent: true, activityId: activity.id, kind: activity.kind, firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current! })
   if (paperScreen === 'activity' && activity.kind === 'listen') {
     return <PaperChoice activity={activity} answer={answer} promptRef={prompt} speaking={playingAudio === promptAudio} onReplay={() => play(promptAudio)}
-      instructionSpeaking={playingAudio === activity.instructionAudio} onInstruction={() => play(activity.instructionAudio)} audioPosition={audioPosition} onChoose={choose} stateOf={choiceState} solved={solved} hinting={hinting} mistakes={mistakes} lastChoice={lastChoice} status={status}
+      instructionSpeaking={!!guideLineSrc(activity.instructionAudio) && playingAudio === guideLineSrc(activity.instructionAudio)} onInstruction={() => { const line = guideLineSrc(activity.instructionAudio); if (line) play(line) }} audioPosition={audioPosition} onChoose={choose} stateOf={choiceState} solved={solved} hinting={hinting} mistakes={mistakes} lastChoice={lastChoice} status={status}
       next={solved && <Next onClick={finish} icon={<Footprint size={60} />} />} />
   }
   return <div className="kids-choice-scene kids-activity-board" data-state={solved ? 'solved' : mistakes ? 'retry' : 'listening'}>

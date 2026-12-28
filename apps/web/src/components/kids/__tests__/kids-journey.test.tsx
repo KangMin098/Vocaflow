@@ -166,24 +166,23 @@ describe('Kids island journey', () => {
     expect(host.querySelector('.kids-adult-dialog')).toBeNull()
   })
 
-  it('shows playback only for the exact instruction source and clears it on end or other audio', async () => {
+  // 59차: 한국어 안내 녹음(instructionAudio)은 틀지 않는다 — 그 소리가 나도 「말하는 중」이라 하지 않는다(영어 한마디 클립이 올 때만).
+  it('never claims playback for the Korean instruction recording and clears on end or other audio', async () => {
     const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
     await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-repeat.wav" />)
     const nodes = () => [...host.querySelectorAll<HTMLButtonElement>('.kids-journey-node')]
-    expect(nodes().map(node => node.dataset.speaking)).toEqual(['false', 'false', 'false', 'true', 'false'])
+    expect(nodes().map(node => node.dataset.speaking)).toEqual(['false', 'false', 'false', 'false', 'false'])
     expect(nodes()[1].getAttribute('aria-current')).toBe('step')
-    await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio="/instruction-listen.wav" />)
-    expect(nodes().map(node => node.dataset.speaking)).toEqual(['true', 'false', 'false', 'false', 'false'])
     for (const playingAudio of [null, '/welcome.wav', undefined]) {
       await render(<KidsJourney course={distinct} cursor={1} known play={mocks.play} playingAudio={playingAudio} />)
       expect(host.querySelector('[data-speaking="true"]')).toBeNull()
     }
   })
-  it('plays an upcoming instruction without claiming playback, moving the cursor or awarding completion', async () => {
+  it('taps an upcoming stop without playing Korean audio, moving the cursor or awarding completion', async () => {
     const distinct = { ...course, activities: course.activities.map(activity => ({ ...activity, instructionAudio: `/instruction-${activity.id}.wav` })) }
     await render(<KidsJourney course={distinct} cursor={2} known play={mocks.play} />)
     await click('Read, hear how to play')
-    expect(mocks.play).toHaveBeenCalledWith('/instruction-book.wav')
+    expect(mocks.play).not.toHaveBeenCalledWith('/instruction-book.wav')
     expect(host.querySelector('[data-speaking="true"]')).toBeNull()
     expect([...host.querySelectorAll('.kids-journey-stop')].map(stop => stop.getAttribute('data-state'))).toEqual(['done', 'done', 'current', 'upcoming', 'upcoming'])
     expect(host.querySelector('[aria-current="step"]')?.getAttribute('aria-label')).toBe('First sound, up next, hear how to play')

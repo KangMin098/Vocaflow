@@ -3,12 +3,12 @@ import 'server-only'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createClient } from '@/lib/supabase/server'
-import { activityWords, courseAssets, isCourseReady, isKidsAsset, isQuizReady, quizAssets, type KidsAvailability, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
+import { activityWords, isCourseReady, isKidsAsset, isQuizReady, type KidsAvailability, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
 import { publicKidsQuiz, publicQuizQuestion } from './quiz-catalog'
 import { loadPlayCatalog } from './bundle-server'
 import { catalogCourse, catalogQuiz } from './bundles'
 import { withReadAlong } from './read-along-overlay'
-import { courseMediaReady, mediaGateOf, mediaPresent, type MediaGate } from './media-gate'
+import { courseGateAssets, courseMediaReady, mediaGateOf, mediaPresent, quizGateAssets, type MediaGate } from './media-gate'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 /** 따라 읽기 표(service role 전용)는 표시 보강만 — 실패하면 원래 코스 그대로. */
@@ -59,7 +59,7 @@ export async function loadKidsCourses(courseIds: readonly string[], revisions: R
   const requested = new Set(courseIds)
   try {
     const catalog = await loadPlayCatalog(childId)
-    const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>mediaReady(courseAssets(course),mediaGateOf(catalog.channel)))
+    const candidates = catalog.courses.filter(course=>requested.has(course.id)).map(course=>catalogCourse(catalog,course.id,revisions.get(course.id))).filter((course):course is KidsCourse=>!!course).filter(course=>mediaReady(courseGateAssets(course),mediaGateOf(catalog.channel)))
     if (!candidates.length) return []
     return await withReadAlong((await selectSafeCourses(await createClient() as unknown as KidsDictionarySource, candidates)).courses, readAlongSource)
   }
@@ -71,7 +71,7 @@ export async function loadKidsCourse(courseId?: string, revision?: string, child
   try {
     const catalog = await loadPlayCatalog(childId)
     const candidates = courseId ? [catalogCourse(catalog, courseId, revision)].filter((course): course is KidsCourse => !!course) : catalog.courses
-    const withMedia = candidates.filter(course => mediaReady(courseAssets(course), mediaGateOf(catalog.channel)))
+    const withMedia = candidates.filter(course => mediaReady(courseGateAssets(course), mediaGateOf(catalog.channel)))
     if (withMedia.length === 0) return { course: null, reason: 'content_pending' }
     const result = await selectSafeCourse(await createClient() as unknown as KidsDictionarySource, withMedia)
     return result.course ? { ...result, course: (await withReadAlong([result.course], readAlongSource))[0] } : result
@@ -103,7 +103,7 @@ export async function loadKidsUnitQuiz(unitId: string, revision?: string, childI
   const authored = catalogQuiz(catalog, unitId, revision)
   if (!authored) return { quiz: null, reason: 'content_pending' }
   const quiz = publicKidsQuiz(authored)
-  if (!mediaReady(quizAssets(quiz), mediaGateOf(catalog.channel))) return { quiz: null, reason: 'content_pending' }
+  if (!mediaReady(quizGateAssets(quiz), mediaGateOf(catalog.channel))) return { quiz: null, reason: 'content_pending' }
   return await selectSafeQuiz(await createClient() as unknown as KidsDictionarySource, quiz)
   } catch { return { quiz: null, reason: 'source_unavailable' } }
 }

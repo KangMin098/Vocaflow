@@ -104,3 +104,19 @@ M7 1 사용자 결정대로 두 번 못 넘으면 도움 화면 한 번, 그 뒤
 - 섬 3~6 의 낱말 · 짝 · 확인 · 문장 소리는 모두 cedar 로 풀린다. 남은 막힘은 표에 없는 **활동 안내 소리 14개**(`guide-word-change` · `guide-spell-pick` · `guide-sentence-picture` · `guide-word-sort` · `guide-sentence-blank` · `guide-sight-pop` · `guide-sentence-build` · `guide-scene-order` · `guide-retell` · `guide-rewrite`, 섬 폴더마다)와 `enough` 하나다. 이것이 오면 all-media 도 dev-silent-audio 와 같은 자리(섬 5 낱말 그림 45)까지 간다.
 - 조용한 자리 6개(표 missing_list): thank · thirst/marathon 짝 · than · you'll · we'll · caw. 소리 없이 지나가며 Gemini 파일을 틀지 않는다.
 - dev-silent-audio(개발): 앞 판과 같다 — 셋 모두 섬 5 `i5-l21-u1`(낱말 그림)에서 멈춘다.
+
+## 59차 소리 있는 조건 — 한국어 안내 소리를 문턱에서 빼고 (2026-12-28)
+
+활동 안내 소리(`guide-*.wav` · `instructionAudio`, 한국어)는 파일 문턱이 세지 않는다(`media-gate.ts` `courseGateAssets` · `quizGateAssets`). 안내 자리는 글 없는 시범 + cedar 영어 한마디(`voice-openai-guide.json`, 게시판 §97) — 클립이 오기 전에는 조용하다. 관문 all-media(`PLAY_WALK=1`):
+
+| 섬 | 코스 | 다 맞힘 | 반쯤 | 거의 틀림 | 멈춘 자리 · 까닭 |
+|---|---|---|---|---|---|
+| 1 | 155 | 끝(159일) | 끝(210일) | 끝(299일) | — |
+| 2 | 150 | 끝(155일) | 끝(200일) | 끝(290일) | — |
+| 3 | 150 | 끝(155일) | 끝(205일) | 끝(298일) | — (58차: 4~7일에 안내 소리로 멈춤) |
+| 4 | 150 | 끝(155일) | 끝(204일) | 끝(298일) | — |
+| 5 | 150 | 0/150(2일) | 0/150(2일) | 0/150(8일) | `i5-l21-u1-day-1` — 낱말 그림 1장 없음(소리는 0) |
+| 6 | 150 | 닿지 못함 | 닿지 못함 | 닿지 못함 | 섬 5 에서 멈춤 |
+
+- 합계: 셋 모두 605/905 코스(626 · 821 · 1,193일). dev-silent-audio 와 똑같다 — 소리로 막히는 곳이 더는 없다. 남은 막힘은 그림뿐이다.
+- assume-files: 셋 모두 905 코스 끝(934 · 1,221 · 1,770일).

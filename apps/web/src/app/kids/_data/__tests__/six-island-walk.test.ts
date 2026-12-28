@@ -10,7 +10,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { describe, expect, it, vi } from 'vitest'
 vi.mock('server-only', () => ({}))
-import { activityReadWords, courseAssets, quizAssets, type KidsActivity, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
+import { activityReadWords, type KidsActivity, type KidsCourse, type KidsUnitQuiz } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, bookCoverage } from '@/lib/play-content/book-reads'
 import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { pictureWalkOffer, pictureWalkShelf } from '@/lib/play-content/picture-walk'
@@ -20,7 +20,7 @@ import { projectCurriculum, type CurriculumProgress, type CurriculumQuizReceipt 
 import { receiptEvidence, reviewDailyLimit, reviewWords, type WordEvidence } from '../word-memory'
 import { stairOfCourse } from '../receipt-response'
 import { currentStage } from '../day-plan-server'
-import { courseMediaReady, mediaPresent } from '../media-gate'
+import { courseGateAssets, courseMediaReady, mediaPresent, quizGateAssets } from '../media-gate'
 import { PROMOTION_SUPPORT_AFTER } from '../expansion'
 
 type Manifest = {
@@ -119,7 +119,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
     } else if (state.status === 'quiz' || state.status === 'support') {
       const unit = manifest.units.find(u => u.id === state.unitId)!
       const quiz = manifest.quizzes.find(q => q.unitId === unit.id)!
-      const missing = quizAssets(quiz).filter(a => !onDisk(a))
+      const missing = quizGateAssets(quiz).filter(a => !onDisk(a))
       if (!ready(missing, gate)) { entry.did = 'blocked'; entry.blocked = `확인 ${unit.id} 파일 없음(${missing.length})`; log.push(entry); return { log, days: day + 1, finished: false } }
       const prior = quizzes.filter(r => r.unit_id === unit.id)
       const attempt = prior.length + 1
@@ -131,7 +131,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
       entry.did = 'quiz'; entry.quiz = { attempt, score, passed: score >= 4 }
     } else if (state.status === 'course' && state.courseId) {
       const course = courseById.get(state.courseId)!
-      const missing = courseAssets(course).filter(a => !onDisk(a))
+      const missing = courseGateAssets(course).filter(a => !onDisk(a))
       entry.missing = { audio: missing.filter(a => /\.(wav|mp3|m4a)$/.test(a)).length, picture: missing.filter(a => !/\.(wav|mp3|m4a)$/.test(a)).length }
       if (!ready(missing, gate)) { entry.did = 'blocked'; entry.blocked = `코스 ${course.id} 파일 없음(소리 ${entry.missing.audio} · 그림 ${entry.missing.picture})` }
       else {
@@ -143,7 +143,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
         if (state.status === 'quiz') {
           const unit = manifest.units.find(u => u.id === state.unitId)!
           const quiz = manifest.quizzes.find(q => q.unitId === unit.id)!
-          const qMissing = quizAssets(quiz).filter(a => !onDisk(a))
+          const qMissing = quizGateAssets(quiz).filter(a => !onDisk(a))
           if (!ready(qMissing, gate)) { entry.did = 'blocked'; entry.blocked = `확인 ${unit.id} 파일 없음(${qMissing.length})` }
           else {
             const answers = quiz.questions.map(q => ({ questionId: q.id, choiceWord: random() < child.accuracy ? q.answer : (q.choices.find(c => c.word !== q.answer)?.word ?? q.answer) }))
@@ -158,7 +158,7 @@ function walk(child: Child, gate: Gate, maxDays = 4000): { log: DayLog[]; days: 
     }
     // 오늘의 책(홈 · 코스 뒤): 같은 날 코스를 끝냈으면 홈에 책 자리. 아이는 고른 책을 읽는다.
     if (island) {
-      const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => ready(courseAssets(c).filter(a => !onDisk(a)), gate))
+      const done = progress.filter(r => r.completed_at).map(r => courseById.get(r.course_id)!).filter(c => ready(courseGateAssets(c).filter(a => !onDisk(a)), gate))
       // 58차: 서버 learnedWordsOf 와 같이 사이트 낱말(sight-pop 정답)도 배운 낱말(activityReadWords).
       const learned = [...new Set(done.flatMap(c => c.activities.flatMap(activityReadWords)))]
       const slot = todayBookSlot({ order: stage ? STAGE_INFO[stage].order : 'course-first', deferLastActivity: false, atLastActivity: false, courseOpen: false, bookReadAt: [], now }, 'home')
@@ -224,13 +224,13 @@ describe.runIf(process.env.PLAY_WALK === '1')('여섯 섬 걷기 — 가상 아�
     expect(manifest.courses).toHaveLength(905)
   })
 
-  // 58차: cedar 색인으로 섬 3~6 낱말 · 문장 소리는 있다 — 남은 막힘은 활동 안내 소리(guide-*.wav 14) · 섬 3 셋째 코스(i3-l11-u1-day-3).
-  it('모든 파일을 요구하면(지금 운영 규칙) 섬 3 첫 유닛에서 막힌다 — 활동 안내 소리가 아직 없다', () => {
+  // 59차: 활동 안내 소리(한국어 guide-*.wav)는 문턱이 세지 않는다 — all-media 도 개발 채널과 같은 자리(섬 5 첫 유닛 낱말 그림)까지 간다.
+  it('모든 파일을 요구하면(지금 운영 규칙) 섬 5 첫 유닛의 그림에서 막힌다 — 안내 소리는 더 막지 않는다', () => {
     for (const { result } of results['all-media']) {
       const s = summary(result)
       expect(s.finished).toBe(false)
       // M7 1 도움 뒤에는 거의 틀리는 아이도 섬 3 에 닿는다 — 셋 모두 같은 자리(소리)에서 멈춘다.
-      expect(s.blocked[0]).toMatch(/i3-l11-u1/)
+      expect(s.blocked[0]).toMatch(/i5-l21-u1.*소리 0 · 그림 [1-9]/)
     }
   })
 

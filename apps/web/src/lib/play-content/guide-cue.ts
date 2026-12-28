@@ -2,10 +2,11 @@
 // 핍의 안내 말(PLAY_METHOD_ALIGNMENT_DESIGN §3.7): 활동을 열 때 한국어 설명을 자동으로 틀지 않는다.
 // 영어 한마디 녹음이 생기면 그것을, 아직 없으면 「그 활동이 들려줄 영어 소리 자체」(목표 낱말·글자)를 먼저 들려준다.
 // 영어 소리가 정답을 알려 주는 활동(읽기·쓰기·혼자 읽기)과 한 번만 들어야 하는 이야기는 조용히 연다.
-// 기존 한국어 안내 녹음은 아이가 귀 단추를 눌렀을 때만 도움으로 남는다(새 한국어 소리는 만들지 않는다).
+// 59차(12-28): 기존 한국어 안내 녹음은 귀 단추에서도 틀지 않는다 — 안내 자리는 시범 + 영어 한마디(guide-line).
 
 import type { KidsActivity } from '@/components/kids/contracts'
 import { guideClipSrc } from './voice'
+import { guideLineSrc } from './guide-line'
 
 type Kind = KidsActivity['kind']
 
@@ -87,8 +88,7 @@ export function startCueSrc(activity: KidsActivity, lookup: CueClipLookup = defa
 }
 
 /**
- * 귀 단추(아이가 직접 누른 다시 듣기). 영어 한마디 녹음이 있으면 그것, 없으면 기존 한국어 안내 녹음을 도움으로 들려준다.
- * 자동 재생이 아니라 아이가 고른 도움이므로 기존 녹음을 지운 채 무음으로 두지 않는다.
+ * 귀 단추(아이가 직접 누른 다시 듣기)는 아래 replayCueSrc — 59차부터 한국어 안내 녹음을 틀지 않는다.
  */
 /**
  * 활동이 아닌 자리(평가 시작·끝, 공간 열기)의 자동 재생. 영어 한마디 녹음이 있을 때만 그것, 없으면 null(조용히).
@@ -98,6 +98,7 @@ export function autoCueSrc(id: GuideCueId, lookup: CueClipLookup = defaultLookup
   return lookup(`cue/${id}`)
 }
 
-export function replayCueSrc(activity: KidsActivity, lookup: CueClipLookup = defaultLookup): string {
-  return lookup(`cue/${CUE_OF_KIND[activity.kind]}`) ?? activity.instructionAudio
+/** 59차: 한국어 안내 녹음으로 돌아가지 않는다 — 영어 한마디(종류 cue → 그 안내 자리의 cedar 한마디), 없으면 null(조용히 · 시범이 대신한다). */
+export function replayCueSrc(activity: KidsActivity, lookup: CueClipLookup = defaultLookup): string | null {
+  return lookup(`cue/${CUE_OF_KIND[activity.kind]}`) ?? guideLineSrc(activity.instructionAudio)
 }

@@ -114,11 +114,11 @@ describe('PaperChoice — listen-and-choose as a papercut scene', () => {
       renderPaper(listen(), play, vi.fn(), vi.fn(), audio)
       expect(pip().getAttribute('data-pip')).toBe('listen')
       expect(host.querySelector('.pc-choice-replay [data-papercut-art="HornBird"]')?.getAttribute('data-singing')).toBe('true')
+      // 59차: 한국어 안내 녹음은 틀지 않는다 — 그 소리가 나도 핍은 듣는 척하지 않고, 귀 단추도 그것을 틀지 않는다(영어 한마디 클립이 올 때만).
       renderPaper(listen(), play, vi.fn(), vi.fn(), '/kids/media/test/listen.wav')
-      expect(pip().getAttribute('data-pip')).toBe('listen')
-      expect(pip().querySelector('[data-pip-state="listen"]')).not.toBeNull()
+      expect(pip().getAttribute('data-pip')).not.toBe('listen')
       click(button('핍 안내 다시 듣기'))
-      expect(play).toHaveBeenLastCalledWith('/kids/media/test/listen.wav')
+      expect(play).not.toHaveBeenCalledWith('/kids/media/test/listen.wav')
     } finally { vi.useRealTimers() }
   })
 
