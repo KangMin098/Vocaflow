@@ -290,3 +290,4 @@
 - 복구: 행·객체는 그대로 두고(삭제는 승인 밖) 묶음을 개발 공개하지 않으면 아이 화면에 안 나온다. 잘못이면 묶음을 새 revision 으로 고치거나 library_books.status 를 archived 로 바꾼다.
 - 결과 1차(09:3x): Storage 10개 올림 · library_books 1행 넣음(3653603d-26e9-404b-bb5e-12c5097d5fcf) · 묶음은 꾸러미 검사 거절(일곱 요소 빠짐) → 저장 안 됨.
 - 2차 계획: 일곱 요소(여는 낱말 morning · 낱말 6 · 둘째 물음 「sand」 · 틀 문장 해 보기·우리 집에서·대화 카드)를 넣고 계획 단계에서 검사 통과 확인. 새 plan_sha `2ae4de0f662056e9c145db81340128dbd5f90cf3dccd4d3fb408091634f58ca8`(올림·행은 있으면 건너뜀).
+- 결과 2차: 묶음 revision 1 · draft · solo_read bands open · 그림 10 · 개발 공개 없음(DB 확인). 올림 0(이미 있음).
