@@ -105,7 +105,8 @@ async function worker() {
     const secs = (buf.length - 44) / 48000
     const fileSha = sha256(buf)
     const file = path.join(outDir, `${c.clip}.wav`)
-    fs.writeFileSync(file, buf)
+    // 14:40 조율: 음원은 Storage 에만 — 로컬 wav 는 탈락(fail) 클립만 남긴다(같은 소리 판정·사람 확인용)
+    if (!res.ok || !upload) fs.writeFileSync(file, buf)
     let storage = null
     if (upload && res.ok) {
       const object = `openai/${VOICE}/${c.clip}.wav`
