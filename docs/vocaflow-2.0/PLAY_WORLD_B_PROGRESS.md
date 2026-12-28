@@ -1,5 +1,12 @@
 # 움직임 공장 B 진행 기록
 
+> **구현께 (2026-12-28 D3, 10:40 조율 묶음)** — 게시판은 다른 가지라 여기에 적는다.
+> - 섬 1 쪽 그림 208쪽 교체 준비됨: `art-src/game/story-isl1b/<story>/p<n>.webp` + `manifest.json`(맞춤 보기 7쪽까지 고쳐 반영) — 앱 연결·발행 코스는 구현 몫.
+> - 섬 3 뒤 절반 1쪽 8편 + 어긋난 3쪽: `art-src/game/story-isl3b/unit-fit3-i3-<id>/p<n>.png`.
+> - 섬 6 269쪽(20쪽 새 Ren 참조로 다시): `art-src/game/story-isl6/unit-fit6-<id>/p<n>.webp` + `manifest.json`.
+> - 새 책 단계 4 열두 권: `art-src/game/story-own-s4/<own4-id>/p<n>.webp` + `manifest.json`(진행은 아래 묶음).
+> - **D: 드라이브 가득 참(오전 한때 4KB)**: 내 PNG 약 2GB 는 C:/Users/kille/art-archive-world-b/ 로 옮김(삭제 아님) · 저장소에는 webp+sha 만.
+
 ## 2026-12-27 · 놀이 10, 11 읽기 전용 개발판
 
 - feat/play-world-b, 기준 922441f6103d21e7f525372c951828a9192663c2. A 게시판 §22~23.1과 마지막 협업 공지 대조. B에 배정된 새 요청 번호 없음. A의 성문 다리(1·3), 크레인(2), 도장(4), 소리 잇기(5), 기계 켜기(6), 배달(7), 방(8), 저울(9)은 기존 결과 유지. A의 미커밋 폴더와 앱 접점은 건드리지 않았다. 37차 그림이나 새 원화는 쓰지 않았다.
