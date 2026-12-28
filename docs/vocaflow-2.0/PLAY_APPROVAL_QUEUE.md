@@ -21,6 +21,8 @@ D: 293G 가운데 남은 자리 **0.7G**(12:40 4.9G → 13:20 0.7G — 다른 �
 | C5 | 〃 | `Vocaflow-csat-bundle-samples`(12-13 · 미커밋 19) | 1.6G | 〃 | 〃 |
 | D1 | 걷기 캡처 · 시험 스크립트(커밋 안 함) | `worktrees/Vocaflow-play-integration/output/play-walk` | 0.55G | 없음(필요한 캡처는 docs/…/walk-57 에 webp 로 커밋됨) | 지난 걷기 원본 png 를 다시 볼 수 없다 |
 | D2 | 시험 결과 | `Vocaflow-csat-bundle-samples/apps/web/playwright-report` · `Vocaflow-claude-b-vcp-acp-20261109/apps/web/test-results` | 0.1G | 시험을 다시 돌리면 생긴다 | 없음 |
+| D3 | D1(그림) 세션의 커밋 안 된 원본 png 2,917장(60차 추가) | D1 작업 공간 — 위치는 D1 께 확인(구현 쪽 실측 안 함) | 5.26G(조율 수치) | webp+sha 가 커밋돼 있으면 없음 — D1 확인 뒤 | 원본 png 로 다시 뽑을 수 없다 |
+| D4 | world-b 가 D: 가득 참 때 C: 로 옮긴 원본 png(60차 추가) | `C:/Users/kille/art-archive-world-b`(live/ 포함) | 2.6G · png 942(60차 실측) | 저장소에 webp q92+manifest 만 있음 | 원본 png 로 다시 뽑을 수 없다 · C: 자리 |
 
 - **결과(14:40)**: 사용자 승인 A1~A3 · C1~C5. 지우기 명령(`rm -rf`)은 이 세션의 도구 권한에서 거절되어 **지우지 못했다**(그 사이 다른 곳에서 비어 남은 자리 35G). 남은 줄: D1 0.55G · D2 0.1G(승인 안 됨).
 - **권고: A1 · A2 · C1~C5 · D1 · D2 (약 15.6G)** — 모두 다시 만들 수 있다. A3 는 main 을 쓰는 세션이 없을 때만.
