@@ -15,6 +15,7 @@ import { clamp, glad, moveReach, rest } from '../grow/stances'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import sequences from './letters-sequences.json'
+import { pictureTexture, type PictureRef } from '../picture'
 import { friendRig, type FriendInput } from '../rig/friend-rig'
 import { pipRig } from '../rig/pip-rig'
 import { layoutX, makeLettersKit, moveOf, swapAt } from './parts'
@@ -26,9 +27,10 @@ export type Pose = { x: number; y: number; sx: number; sy: number; r: number; on
 export type LettersInput = {
   assets: LettersAssets
   units: readonly string[]
-  picture: string
+  /** 그림 한 장의 주소, 또는 앱 낱말 그림의 한 칸 */
+  picture: string | PictureRef
   /** 바꾸기 전 낱말. 글자 조각 하나만 다르다 */
-  from?: { units: readonly string[]; picture: string }
+  from?: { units: readonly string[]; picture: string | PictureRef }
   /** 조각마다의 너비(장면 단위). from 이 있으면 끝에 나갈 조각의 너비가 하나 더 */
   measure: () => Promise<number[]>
   place: (i: number, pose: Pose) => void
@@ -46,9 +48,11 @@ export const SWEEP_S = 0.34
 export const sweepAt = (at: number, voice?: { start: number; end: number; missing?: true } | null): number => { const [a, b] = voice && !voice.missing ? [voice.start, Math.max(voice.start + 0.2, voice.end)] : [0, SWEEP_S]; return clamp((at - a) / (b - a)) }
 export const CARD = { x: MID, y: 200, w: 340 } as const
 
+const srcOf = (p: string | PictureRef) => (typeof p === 'string' ? p : p.src)
+
 export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: LettersInput): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, BODY_SHEET, ...(leadNow() === 'pip' ? [] : [castSheet(leadNow() as Exclude<ReturnType<typeof leadNow>, 'pip'>)]), input.picture, ...(input.from ? [input.from.picture] : []), ...(A.friend ? [A.friend.atlas] : [])]
+  const A = input.assets, urls = [A.atlas, A.bg, BODY_SHEET, ...(leadNow() === 'pip' ? [] : [castSheet(leadNow() as Exclude<ReturnType<typeof leadNow>, 'pip'>)]), srcOf(input.picture), ...(input.from ? [srcOf(input.from.picture)] : []), ...(A.friend ? [A.friend.atlas] : [])]
   await PIXI.Assets.load(urls)
   const widths = await input.measure()
   const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), rnd = seeded(29), kit = makeLettersKit(PIXI, tex(A.atlas))
@@ -60,7 +64,7 @@ export async function buildLettersScene(ctx: SceneContext, io: ShellIO, input: L
   // ── 빨랫줄에 걸린 카드 ──
   back.addChild(new PIXI.Graphics().moveTo(-1500, -40).quadraticCurveTo(MID, 78, 2800, -40).stroke({ width: 5, color: 0xb9773a }))
   const card = put(back, new PIXI.Container(), CARD.x, 26), face = new PIXI.Container(), blank = kit.sprite('cardBack', 0.5, 0)
-  const picture = (url: string) => { const t = tex(url), s = new PIXI.Sprite(t); s.anchor.set(0.5); s.scale.set(244 / Math.max(t.width, t.height)); s.y = 160; return s }
+  const picture = (p: string | PictureRef) => { const t = typeof p === 'string' ? tex(p) : pictureTexture(PIXI, tex(p.src), p), s = new PIXI.Sprite(t); s.anchor.set(0.5); s.scale.set(244 / Math.max(t.width, t.height)); s.y = 160; return s }
   const now1 = picture(input.picture), was = input.from ? picture(input.from.picture) : null
   face.addChild(kit.sprite('cardFront', 0.5, 0), now1); if (was) { face.addChild(was); now1.visible = false }
   face.visible = !!was; blank.visible = !was

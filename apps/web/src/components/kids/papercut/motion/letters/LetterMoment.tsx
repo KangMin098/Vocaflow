@@ -5,12 +5,13 @@ import { useCallback, useRef } from 'react'
 import { MomentShell, type MomentCommon, type ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
 import { buildLettersScene, type LettersAssets, type LettersInput, type Pose } from './letters-scene'
+import type { PictureRef } from '../picture'
 import { shiftPath } from '../../art/paper'
 import { cutPath, tiltOf } from '../../cut-shapes'
 import { swapAt, swapTiles, TILE_ASPECT, TILE_GAP, tileHeight, tileWidth, wordTiles, type Tile } from './parts'
 import './letters.css'
 
-export type SpelledWord = { units: readonly string[]; picture: string }
+export type SpelledWord = { units: readonly string[]; picture: string | PictureRef }
 type Common = MomentCommon & { assets: LettersAssets }
 
 /** 글자 한 장: 앱의 오린 글자(PaperCutWord)와 같은 조약돌 종이 · 같은 색 · 같은 먹색 글자다. 겹쳐 놓은 진짜 글자라 그림에 새긴 글이 없다 */

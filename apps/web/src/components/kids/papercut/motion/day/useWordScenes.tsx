@@ -103,7 +103,7 @@ function plainAssets(s: PlannedScene, art: Art): { code: keyof typeof load; imag
   if (s.scene === 'wear') return { code: 'thing', images: Object.values(WEAR) }
   if (s.scene === 'door') return { code: 'thing', images: Object.values(DOOR) }
   if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
-  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
+  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...(s.picture ? [s.picture.src] : pic(s.word)), ...(s.scene === 'swap' ? (s.from.picture ? [s.from.picture.src] : pic(s.from.word)) : [])] }
   return { code: 'market', images: [MARKET.atlas, s.scene === 'oven' ? MARKET.kitchen : MARKET.market, ...pip, ...(s.scene === 'oven' ? pic(s.word) : s.scene === 'count' ? pic('cup') : s.scene === 'give' ? pic('bread', 'cat') : pic('bread'))] }
 }
 
@@ -246,8 +246,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'more' && <MoreScale key={now.key} assets={MARKET} item={a.bread} {...p} />}
       {s.scene === 'give' && <GiveWord key={now.key} assets={MARKET} item={a.bread} guest={a.cat} {...p} />}
       {s.scene === 'in' && <InBasket key={now.key} assets={MARKET} item={a.bread} {...p} />}
-      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={a[s.word]} {...p} />}
-      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: a[s.from.word] }} to={{ units: s.units, picture: a[s.word] }} {...p} />}
+      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={s.picture ?? a[s.word]} {...p} />}
+      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: s.from.picture ?? a[s.from.word] }} to={{ units: s.units, picture: s.picture ?? a[s.word] }} {...p} />}
       </div>
     </div>
   ) : null
