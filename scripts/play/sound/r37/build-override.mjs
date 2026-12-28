@@ -1,0 +1,60 @@
+// scripts/play/sound/r37/build-override.mjs
+// 37차 OpenAI cedar 연결 표(feat/play-method-admin scripts/play/sound/r37/map/map-*.json) → 앱 덮어쓰기 색인
+// apps/web/src/lib/play-content/voice-openai-r37.json (주소 · 초 · 해시만, 소리 파일은 복사하지 않는다).
+// - swap: 앱 경로 → 클립 id(주소 = base + id + .wav) · 코스(c3~c6)와 낭독(n4~n6) 모두.
+// - narr: 책 → 문장 id → [클립, 초, file_sha256, 글] — 쪽 소리는 이 문장 클립을 차례로 잇는다(새 파일 없음).
+// - silent: missing_list 의 앱 경로 — 조용한 자리(Gemini 로 돌아가지 않는다).
+// 재실행 안전: 같은 표면 같은 결과. 실행: node scripts/play/sound/r37/build-override.mjs [--ref feat/play-method-admin]
+import { execFileSync } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+
+const ref = process.argv.includes('--ref') ? process.argv[process.argv.indexOf('--ref') + 1] : 'feat/play-method-admin'
+const GROUPS = ['c3', 'c4', 'c5', 'c6', 'n4', 'n5', 'n6']
+const BASE = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/'
+const read = g => JSON.parse(execFileSync('git', ['show', `${ref}:scripts/play/sound/r37/map/map-${g}.json`], { maxBuffer: 1 << 30 }).toString())
+
+/** missing_list 의 키 → 앱 경로(표의 다른 줄과 같은 규칙). */
+export function missingPaths(key) {
+  const narr = /^narr\/([^/]+)\/(p\d{2}s\d+-clear)$/.exec(key)
+  if (narr) return [`/kids/media/narr/${narr[1]}/${narr[2]}.wav`]
+  const word = /^word\/(.+)$/.exec(key)
+  if (word) return [`/kids/media/voice-g1/word/${word[1]}.wav`]
+  const isl = /^(phonics-island|word-island|sentence-island|story-island)-(words-)?(.+)$/.exec(key)
+  if (isl) return [`/kids/media/${isl[1]}/${isl[2] ? 'words/' : ''}${isl[3]}.wav`]
+  throw new Error(`앱 경로를 모르는 빠짐 키: ${key}`)
+}
+
+const swap = {}, seconds = {}, narr = {}, silent = new Set(), counts = {}
+let model = null, voice = null
+for (const g of GROUPS) {
+  const map = read(g)
+  let paths = 0
+  for (const e of map.entries) {
+    if (!e.url || !e.url.startsWith(BASE) || e.url !== `${BASE}${e.clip}.wav`) throw new Error(`${g} ${e.key}: 주소가 cedar 경로가 아니다`)
+    if (e.source?.provider !== 'openai') throw new Error(`${g} ${e.key}: 출처가 openai 가 아니다`)
+    model ??= e.source.model; voice ??= e.source.voice
+    seconds[e.clip] = e.seconds
+    for (const p of e.app_paths) { swap[p] = e.clip; paths++ }
+    const n = /^narr\/([^/]+)\/(p\d{2}s\d+)-clear$/.exec(e.key)
+    if (n) (narr[n[1]] ??= {})[n[2]] = [e.clip, e.seconds, e.source.file_sha256, e.text]
+  }
+  const miss = []
+  for (const m of map.missing_list ?? []) {
+    // 낱말 하나인 빠짐은 그 섬의 words/<낱말>.wav 자리도 조용히(코스 낱말 단추가 같은 소리를 쓴다)
+    const island = { c3: 'phonics-island', c4: 'word-island', c5: 'sentence-island', c6: 'story-island' }[g]
+    const extra = island && /^[a-z']+$/i.test(m.text) ? [`/kids/media/${island}/words/${m.text.toLowerCase().replace(/'/g, '_')}.wav`] : []
+    for (const p of [...missingPaths(m.key), ...extra]) if (!swap[p] && !miss.includes(p)) { silent.add(p); miss.push(p) }
+    const n = /^narr\/([^/]+)\/(p\d{2}s\d+)-clear$/.exec(m.key)
+    if (n) (narr[n[1]] ??= {})[n[2]] = [null, 0, null, m.text]
+  }
+  counts[g] = { clips: map.entries.length, app_paths: paths, missing: (map.missing_list ?? []).length, silent_paths: miss.length }
+}
+for (const p of silent) if (swap[p]) silent.delete(p)
+const out = {
+  revision: 'r37', audio_source: 'openai_tts', provider: 'openai', model, voice, from: `${ref} scripts/play/sound/r37/map`,
+  base: BASE, counts, swap, seconds, narr, silent: [...silent].sort(),
+}
+const file = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-r37.json')
+writeFileSync(file, JSON.stringify(out) + '\n')
+console.log(JSON.stringify({ file, counts, swap: Object.keys(swap).length, books: Object.keys(narr).length, silent: out.silent }, null, 1))

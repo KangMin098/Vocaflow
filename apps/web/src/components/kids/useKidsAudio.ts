@@ -2,6 +2,7 @@
 'use client'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { voiceSrc } from '@/lib/play-content/voice'
+import { isOpenaiClipUrl } from '@/lib/play-content/voice-openai'
 import { isListenSlow, listenRate } from '@/lib/play-device/listen-speed'
 
 // 재생이 실제로 진행되는 동안은 길이와 무관하게 기다린다. 시간 초과는 완료가 아니다.
@@ -65,6 +66,8 @@ export function useKidsAudio(stallTimeoutMs?: number) {
     let audio: HTMLAudioElement
     // 원어 음성(voice-g1)이 있으면 그 파일을, 없으면 원래 녹음을 튼다. 화면 비교용 activeSrc 는 원래 경로 그대로.
     const voiced = voiceSrc(src)
+    // 37차 조용한 자리(받아 적기를 못 넘은 소리): 틀 것이 없을 뿐 — 옛 Gemini 녹음으로 돌아가지 않는다.
+    if (!voiced) { options?.onEnd?.(true); return }
     try { audio = new Audio(voiced) }
     catch { failedSrc.current = src; setFailed(true); options?.onEnd?.(false); return }
     current.current = audio
@@ -76,7 +79,8 @@ export function useKidsAudio(stallTimeoutMs?: number) {
     const fail = () => { if (current.current === audio) { stop(); failedSrc.current = src; setFailed(true); options?.onEnd?.(false) } }
     if (stallTimeoutMs) watch.current = watchProgress(audio, stallTimeoutMs, fail)
     // 새 음성 파일이 없거나 깨졌으면 한 번만 원래 녹음으로 돌아간다.
-    audio.onerror = () => { if (voiced !== src && current.current === audio && audio.src.endsWith(voiced)) { audio.src = src; void audio.play().catch(fail) } else fail() }
+    // cedar 클립(isOpenaiClipUrl)이 실패하면 그냥 실패 — 옛 Gemini 녹음으로 돌아가지 않는다.
+    audio.onerror = () => { if (voiced !== src && !isOpenaiClipUrl(voiced) && current.current === audio && audio.src.endsWith(voiced)) { audio.src = src; void audio.play().catch(fail) } else fail() }
     // Call native play before any await: Safari needs the original tap activation.
     try { await audio.play(); if (current.current === audio) setPlaying(true) }
     catch { fail() }

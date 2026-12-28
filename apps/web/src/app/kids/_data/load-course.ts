@@ -8,7 +8,7 @@ import { publicKidsQuiz, publicQuizQuestion } from './quiz-catalog'
 import { loadPlayCatalog } from './bundle-server'
 import { catalogCourse, catalogQuiz } from './bundles'
 import { withReadAlong } from './read-along-overlay'
-import { courseMediaReady, mediaGateOf, type MediaGate } from './media-gate'
+import { courseMediaReady, mediaGateOf, mediaPresent, type MediaGate } from './media-gate'
 import { createAdminClient } from '@/lib/supabase/admin'
 
 /** 따라 읽기 표(service role 전용)는 표시 보강만 — 실패하면 원래 코스 그대로. */
@@ -28,7 +28,7 @@ export interface KidsDictionarySource {
 /** 파일 관문: 기본은 모든 소리·그림이 있어야 연다. 개발 채널은 소리 없는 자리를 조용히 두고 연다(그림·형식은 그대로 요구). */
 function mediaReady(assets: readonly string[], gate: MediaGate): boolean {
   if (!assets.every(isKidsAsset)) return false
-  return courseMediaReady(assets.filter(asset => !existsSync(join(process.cwd(), 'public', asset))), gate)
+  return courseMediaReady(assets.filter(asset => !mediaPresent(asset, a => existsSync(join(process.cwd(), 'public', a)))), gate)
 }
 
 /** Both query-side restriction and result-side assertion are intentional. NULL is not approved. */

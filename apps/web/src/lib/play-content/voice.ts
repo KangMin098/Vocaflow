@@ -3,6 +3,7 @@ import index from './voice-g1.json'
 import wordIndex from './voice-g1-words.json'
 import { sfxEnabled } from './sfx'
 import { checkProductionAudio, isProductionNodeEnv } from '@/lib/play-factory/audio-provenance'
+import { OPENAI_VOICE, openaiOverride, type OpenaiVoiceIndex } from './voice-openai'
 
 /**
  * everyEn Play 원어 음성 voice-g1(Gemini TTS · scripts/kids/voice/cast.json).
@@ -30,7 +31,14 @@ export function voiceForEnv<T extends VoiceIndex & { revision?: string }>(voice:
 }
 const VOICE = voiceForEnv(withWordIndex(index as unknown as VoiceIndex & { revision?: string }, wordIndex as WordIndex), process.env.NODE_ENV)
 
-export function voiceSrc(src: string, voice: VoiceIndex = VOICE): string {
+/**
+ * 틀 주소: 37차 OpenAI cedar 색인(voice-openai.ts)이 먼저 — 그 클립 주소, 일부러 조용한 자리는 ''(틀 것 없음 · Gemini 로 돌아가지 않는다).
+ * 색인 밖이면 voice-g1 swap, 그것도 없으면 원래 경로.
+ */
+export function voiceSrc(src: string, voice: VoiceIndex = VOICE, openai: OpenaiVoiceIndex = OPENAI_VOICE): string {
+  const o = openaiOverride(src, openai)
+  if (o === 'silent') return ''
+  if (o) return o.url
   return voice.swap[src] ?? src
 }
 
@@ -43,8 +51,10 @@ export function guideClipSrc(id: string | undefined, voice: VoiceIndex = VOICE):
 }
 
 /** 낱말 클립(계약 판 3 §7: word/<w> · word/<w>@<bookId>). 색인 word 에 없으면 null — 글자만. */
-export function wordClipSrc(id: string | undefined, voice: VoiceIndex = VOICE): string | null {
-  return (id && voice.word?.[id]) || null
+export function wordClipSrc(id: string | undefined, voice: VoiceIndex = VOICE, openai: OpenaiVoiceIndex = OPENAI_VOICE): string | null {
+  const src = (id && voice.word?.[id]) || null
+  // 37차에서 받아 적기를 못 넘은 낱말(조용한 자리)은 단추 소리도 없다 — 옛 Gemini 클립을 틀지 않는다.
+  return src && openaiOverride(src, openai) === 'silent' ? null : src
 }
 
 /**
