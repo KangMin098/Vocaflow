@@ -12,7 +12,7 @@ export type WordEvidence = { word: string; correct: boolean; at: Date }
  * EVER_KNOWN_SPACING_FROM 이후 증거: 바로 앞 기록과 EVER_KNOWN_GAP_MS(8시간) 넘게 떨어진 다른 회기에서 다시 맞혔을 때만(간격 둔 재인출).
  * 그 전 증거: 옛 기준(두 번 넘게 만나 맞힌 그 순간) — 이미 쌓인 기억을 빼앗지 않는다.
  */
-export type WordMemory = { word: string; retrievability: number; due: Date; reviews: number; lapses: number; everKnown: boolean }
+export type WordMemory = { word: string; retrievability: number; due: Date; reviews: number; lapses: number; everKnown: boolean; /** FSRS 안정도(일) — 62차 말벗 자람(명단 grows_when) */ stability?: number }
 
 /** 첫 응답이 그 낱말을 아는지 직접 보여 주는 활동만. 소리 비교·대소문자는 낱말 기억이 아니다. */
 export function scoredWords(activity: KidsActivity): string[] {
@@ -71,7 +71,7 @@ export function wordMemory(evidence: readonly WordEvidence[], now: Date): Map<st
   const result = new Map<string, WordMemory>()
   for (const [word, card] of cards) {
     const retrievability = scheduler.get_retrievability(card, now, false)
-    result.set(word, { word, retrievability, due: card.due, reviews: card.reps, lapses: card.lapses, everKnown: ever.has(word) })
+    result.set(word, { word, retrievability, due: card.due, reviews: card.reps, lapses: card.lapses, everKnown: ever.has(word), stability: card.stability })
   }
   return result
 }

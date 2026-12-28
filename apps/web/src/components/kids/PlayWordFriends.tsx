@@ -12,7 +12,7 @@ import { reducedMotion } from './papercut/PapercutRoot'
 import type { Who } from './papercut/motion/grow/cast'
 import { leadNow } from './papercut/motion/grow/growth'
 import type { BuddyArt } from './papercut/motion/rig/buddy-rig'
-import { friendToMeet, markFriendSeen, seenFriends, type FriendView, type WordFriendsView } from '@/lib/play-world/friends/friends'
+import { friendToMeet, keepGrown, markFriendSeen, seenFriends, type FriendView, type WordFriendsView } from '@/lib/play-world/friends/friends'
 
 /** 임시 등대지기 그림(사람 얼굴 · 글자 없음) — D2 의 keeper 그림이 오면 이 한 줄만 바꾼다 */
 export const KEEPER_IMAGE = '/kids/papercut/world/light.webp'
@@ -21,9 +21,12 @@ const cover = { position: 'fixed', inset: 0, zIndex: 70, display: 'grid', placeI
 const button = { minWidth: 120, minHeight: 56, fontSize: 22 } as const
 
 /** 홈을 열 때 아직 보지 않은 새 말벗을 하나 띄운다. 닫으면 지금까지 만난 말벗을 모두 본 것으로 둔다(이 기기) */
+/** 62차: 홈의 아이(FriendsShelf 가 이 기기의 자란 표를 읽을 때 쓴다) */
+let shelfChild: string | null = null
 export function useFriendMeet(childId: string | null, view: WordFriendsView | undefined) {
+  shelfChild = childId
   const [meet, setMeet] = useState<FriendView | null>(null)
-  useEffect(() => { setMeet(childId && view ? friendToMeet(view, seenFriends(deviceMemory(), childId)) : null) }, [childId, view])
+  useEffect(() => { setMeet(childId && view ? friendToMeet(keepGrown(view, deviceMemory(), childId), seenFriends(deviceMemory(), childId)) : null) }, [childId, view])
   return { meet, onEnd: () => { if (childId && view) for (const f of view.friends) markFriendSeen(deviceMemory(), childId, f.level); setMeet(null) } }
 }
 
@@ -45,7 +48,10 @@ export function FriendMeet({ friend, hero, onEnd }: { friend: FriendView; /** �
 }
 
 /** 홈의 한 칸: 만난 말벗들. 자란 말벗(look 2)은 data-look 으로 구분한다(임시 그림은 두 모습이 같아 크기와 테두리로만 다르다) */
-export function FriendsShelf({ view, onChangeHero }: { view: WordFriendsView; onChangeHero?: () => void }) {
+export function FriendsShelf({ view: given, onChangeHero, childId }: { view: WordFriendsView; onChangeHero?: () => void; /** 없으면 홈의 아이(useFriendMeet) */ childId?: string | null }) {
+  // 62차: 한번 자란 말벗은 자란 모습 그대로(이 기기의 자란 표 · 명단 never_back)
+  const [view, setView] = useState(given), who = childId ?? shelfChild
+  useEffect(() => { setView(who ? keepGrown(given, deviceMemory(), who) : given) }, [given, who])
   return <section aria-label="My friends" data-slot="friends-shelf" style={{ margin: '0 0 16px', display: 'grid', gap: 12 }}>
     {view.friends.length > 0 && <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
       {view.friends.map(f => <li key={f.id} data-friend={f.level} data-look={f.look}>
