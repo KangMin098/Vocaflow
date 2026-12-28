@@ -1484,3 +1484,15 @@ A1~A5 PASS · B1 PASS(무작위 10권 모든 문장 또렷한 벌, 저장소 파
 8. 지출 이번 약 0.03달러 · 20:00 뒤 누계 약 4.6달러.
 9. 목소리 정해질 때까지 안 만든 줄: 친구 한마디 150 · 등대지기 영어 대사 11(Wen 1 · Lok 2 · Zin 3 · Pem 5).
 10. 듣기 쪽 판정 아직 0건 → 섬 4~5 · 열린 바다는 계속 기다림. 커밋 1a6a2a1f24 · 93486760d7 · 게시판 27e6421e5b.
+
+### 40차 · 2026-12-29 06:50 조율 — 콘티 · 친구 목소리 · 맞춤 검사 · 닮음 한 장 · 보호자 글
+1. 콘티 `PLAY_WORD_FRIENDS_STORYBOARD.json` — 42장면(여는 6 · 마침 6 · 만남 30) 173컷 · 1,090초 · 컷마다 초 · 배경 · 주인공 자세(hero1-motion 키 15) · 친구 몸짓 · 대사.
+2. 섬 1 여는 장면과 Pip 만남은 arrive.mp4(9.6초) 자세 흐름(idle → curious → prepare → air → land → front → walk → greet → wave → joy)을 따름.
+3. 콘티 검사: 키 밖 자세 0 · 장면 길이(S5) 위반 0 · 대사 수 초과 0(i6-close 60초는 넷 허용).
+4. 친구 한마디 · 등대지기 대사 섬 1~3 76줄(친구 75 · Wen 1)을 coral 임시로 만듦 — 76/76 · 탈락 0 · 약 0.05달러 · map-friends-tier1.
+5. 섬 4~6 85줄(친구 75 · Lok 2 · Zin 3 · Pem 5)은 듣기 판정 뒤. 판정 아직 0건.
+6. 맞춤 검사 `word-friends-redraw-fit-r40.mjs` — 다시 그릴 1,521쪽의 지금 그림 sha 를 바탕으로 적음. 새로 그려진 쪽 0 → 볼 것 0.
+7. 다음부터 이 스크립트를 돌리면 바뀐 쪽만 섬 1 부터 queue.json 에 올라오고, 눈으로 본 판정은 state.json looked 에 남김.
+8. 닮음 한 장 `PLAY_WORD_FRIENDS_RESEMBLANCE_SHEET.md` + 그림 모음 r40-resemblance/sheet.jpg(38칸) · 사람 확인 묶음 R37 other 에 한 항목.
+9. 정할 것 5칸: Rok · Ren(중간 · 고친 그림으로 갈지) · 붓꼬리 영원(강함) · 붓 다람쥐 · 팝업북 거북(중간 · 계속 안 쓸지).
+10. 보호자 글 `PLAY_GUARDIAN_COPY_R40.json` — 줄거리 · 「주인공이 왜 자라나요」 · 「친구는 어떻게 만나나요」 · R36 why_hero_changes(Pip → Bix → Ren) 대체.
