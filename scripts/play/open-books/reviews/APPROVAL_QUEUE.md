@@ -308,3 +308,8 @@
 - 새 Storage 올림: 섬 4~6 영상 문장 48클립(상시 승인 범위 · 장부 group d2film). 같은 소리 판정 6 더 통과(eye · eye. moon. · 영국 철자 4).
 - **지울 후보:** D2 가 영상에 얹고 「다 썼다」를 게시판에 적으면 이 폴더 통째(되돌리기 = 같은 스크립트 `openai-handoff-d2-r37.mjs` 를 다시 돌리면 Storage 에서 다시 받는다). 지우기는 사용자 승인 뒤에만.
 - 37차 18:15 ② — 다시 만든 173클립 `openai/cedar/` 올림 · 남은 탈락 24클립의 처음 소리를 듣기용 `openai/cedar-review/` 에 올림(앱이 쓰는 자리 아님 · 상시 승인 범위 · 지우기 없음). 장부 `retry2_r37`.
+
+## 37차 18:15 ④ — 섬 5 「We Can Act!」 꾸러미 미리 만남 낱말 채움(상시 승인 · 삭제 없음)
+- 대상: play_book_bundles book_id 732d9172-6e5c-432e-a075-9c859bb464f3(i5-l23-u4) 판 3 → 4. `premeet.words` 에 let(1쪽) · us(1쪽) 더함 — 이야기 파일 premeet 와 같게. 다른 칸 그대로.
+- 까닭: 구현 58차 게시판 §92 — 96편 가운데 글 쪽으로 막는 낱말은 이 책의 let 하나.
+- 스크립트 `scripts/play/own-stories/premeet-fill-r37.mts`(계획 → --commit). 되돌리기 = 판 3 elements 로 다시 저장.
