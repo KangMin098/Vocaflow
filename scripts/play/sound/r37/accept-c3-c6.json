@@ -1,0 +1,153 @@
+{
+ "accepted": 2,
+ "still_fail": 13,
+ "accepted_texts": [
+  "write",
+  "Red is my favourite colour."
+ ],
+ "still": [
+  {
+   "clip": "2471f07eb18bf4128b5c",
+   "group": "c4",
+   "kind": "word",
+   "text": "full",
+   "heard": [
+    "4",
+    "for",
+    "Four."
+   ]
+  },
+  {
+   "clip": "173f7423cc6214fb30db",
+   "group": "c4",
+   "kind": "word",
+   "text": "than",
+   "heard": [
+    "但",
+    "van",
+    "Ben."
+   ]
+  },
+  {
+   "clip": "25de5fcce9715d7144a4",
+   "group": "c4",
+   "kind": "word",
+   "text": "you'll",
+   "heard": [
+    "유울",
+    "ewel",
+    "Juhl"
+   ]
+  },
+  {
+   "clip": "b5d76c09f5a6cc86dbfd",
+   "group": "c4",
+   "kind": "word",
+   "text": "hop",
+   "heard": [
+    "합",
+    "Hob.",
+    "Hab."
+   ]
+  },
+  {
+   "clip": "2f01fa6cc4ac30382523",
+   "group": "c5",
+   "kind": "word",
+   "text": "thin",
+   "heard": [
+    "Finn",
+    "fin.",
+    "Finn."
+   ]
+  },
+  {
+   "clip": "092715e371c7a3ccdc8d",
+   "group": "c5",
+   "kind": "word",
+   "text": "caw",
+   "heard": [
+    "卡",
+    "car.",
+    "Ca."
+   ]
+  },
+  {
+   "clip": "534d72df43f971f5d25f",
+   "group": "c5",
+   "kind": "word",
+   "text": "mamma",
+   "heard": [
+    "",
+    "you",
+    "Assez."
+   ]
+  },
+  {
+   "clip": "6c2bc99645419f5d2f51",
+   "group": "c5",
+   "kind": "word",
+   "text": "we'll",
+   "heard": [
+    "Will",
+    "will",
+    "Wil"
+   ]
+  },
+  {
+   "clip": "6a971794fae632ed0b87",
+   "group": "c5",
+   "kind": "pair",
+   "text": "factory. thin.",
+   "heard": [
+    "Factory, fin",
+    "factory, fin",
+    "Factory fin"
+   ]
+  },
+  {
+   "clip": "eaedfd1c95744d835795",
+   "group": "c5",
+   "kind": "pair",
+   "text": "thick. dig.",
+   "heard": [
+    "Fig, dig",
+    "thicc, dig.",
+    "Fic, dig."
+   ]
+  },
+  {
+   "clip": "d68f8e234f041d5e3ff6",
+   "group": "c3",
+   "kind": "word",
+   "text": "cheap",
+   "heard": [
+    "",
+    "You",
+    "火は消えた。"
+   ]
+  },
+  {
+   "clip": "44211fe331cdd84c1c41",
+   "group": "c3",
+   "kind": "word",
+   "text": "poor",
+   "heard": [
+    "4",
+    "core",
+    "Pour."
+   ]
+  },
+  {
+   "clip": "a41a51b87e9a9ae23f32",
+   "group": "c3",
+   "kind": "word",
+   "text": "okay",
+   "heard": [
+    "OK.",
+    "OK.",
+    "Ok."
+   ]
+  }
+ ]
+}

@@ -43,7 +43,9 @@ export async function transcribe(buf, filename = 'a.mp3', model = 'gpt-4o-mini-t
     fd.append('file', new Blob([buf]), filename)
     fd.append('model', model)
     fd.append('language', 'en')
-    const r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${key()}` }, body: fd })
+    let r
+    try { r = await fetch('https://api.openai.com/v1/audio/transcriptions', { method: 'POST', headers: { Authorization: `Bearer ${key()}` }, body: fd }) }
+    catch (e) { if (attempt < 8) { await wait(2000 * (attempt + 1)); continue } throw e }
     if (r.ok) return (await r.json()).text ?? ''
     const body = await r.text()
     if ((r.status === 429 || r.status >= 500) && attempt < 6) { await wait(2000 * (attempt + 1)); continue }

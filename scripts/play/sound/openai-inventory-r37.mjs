@@ -75,6 +75,11 @@ for (const r of ledger) {
 // 4) 새 책(r34)
 for (let n = 1; n <= 8; n++) for (const j of readJsonl(path.join(ROOT, `scripts/play/own-books/r34/jsonl-ready/own-0${n}.jsonl`))) rows.push({ key: j.key, text: textOf(j), kind: 'narration', group: 'nb', from: `r34/own-0${n}` })
 
+// 지금 앱 음원(g12) 가운데 섬 3~6 코스 할 일과 같은 글은 그 섬 코스 묶음으로(이미 Gemini 로 통과해 JSONL 에서 빠졌던 줄 — 섬마다 「다 됨」을 말하려면 함께 만든다)
+const todoEn = new Map(todo.items.filter((i) => i.lang === 'en').map((i) => [i.text, ISLAND[i.first?.island]]))
+let moved = 0
+for (const r of rows) if (r.group === 'g12' && todoEn.get(r.text)) { r.group = `c${todoEn.get(r.text)}`; r.moved_from = 'g12'; moved++ }
+skipped.moved_g12_to_course = moved
 // 같은 글은 한 클립 — 먼저 나온(더 급한) 묶음이 만든다
 const ORDER = ['c3', 'c4', 'c5', 'c6', 'n4', 'n5', 'n6', 'g12', 'nb']
 rows.sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group))

@@ -4,7 +4,7 @@
 //         안 맞으면 한 번 다시 만들고, 두 번 탈락은 장부에 fail 로 남긴다(목록).
 //   올림: 개발 Storage play-book-audio/openai/<voice>/<clip>.wav (upsert false — 덮지 않음 · 지우지 않음). --upload 일 때만.
 //   장부: <ledger.jsonl> 에 클립마다 한 줄(출처 openai · 모델 · 목소리 · 만든 날 · 글 sha · 파일 sha · 초 · 검사). 이미 ok 인 클립은 건너뜀(재실행 안전).
-//   지출: 어림값(초 × 단가)을 쌓아 --budget(기본 15달러)에 닿기 전에 새 클립을 멈춘다.
+//   지출: 어림값(초 × 단가)을 쌓아 --budget(하루 기본 100달러 · 오늘 만든 클립만 셈)에 닿기 전에 새 클립을 멈춘다.
 //   낱소리·한국어는 목록에서 이미 뺐다. 열쇠는 환경 변수만(출력 안 함).
 // 실행(apps/web 에서): node --env-file=<env> ../../scripts/play/sound/openai-run-r37.mjs --inventory <inv.json> --groups c3 --ledger <ledger.jsonl> --out <wav 폴더> [--upload] [--conc 8] [--budget 15] [--limit N]
 import fs from 'node:fs'
@@ -26,25 +26,32 @@ const CHECKERS = ['gpt-4o-mini-transcribe', 'whisper-1', 'gpt-4o-transcribe']
 const inv = JSON.parse(fs.readFileSync(opt('inventory'), 'utf8'))
 const groups = opt('groups').split(',')
 const ledgerFile = opt('ledger'), outDir = opt('out')
-const conc = Number(opt('conc', 8)), budget = Number(opt('budget', 15)), limit = Number(opt('limit', 1e9))
+const conc = Number(opt('conc', 8)), budget = Number(opt('budget', 100)), limit = Number(opt('limit', 1e9))
 const upload = args.includes('--upload')
 fs.mkdirSync(outDir, { recursive: true })
 const db = upload ? req('@supabase/supabase-js').createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } }) : null
 
 const prior = fs.existsSync(ledgerFile) ? fs.readFileSync(ledgerFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : []
 const done = new Set(prior.filter((r) => r.status === 'ok' && r.voice === VOICE && (!upload || r.storage)).map((r) => r.clip))
-let spent = prior.reduce((a, r) => a + (r.est_usd ?? 0), 0)
-const todo = inv.clips.filter((c) => groups.includes(c.group) && !done.has(c.clip)).slice(0, limit)
+// 지출 한도 = 하루 100달러(2026-12-28 사용자 고침 · 앞의 「합계 15달러」를 바꿈) — 오늘(UTC 날짜) 만든 클립의 어림값만 센다
+const TODAY = new Date().toISOString().slice(0, 10)
+let spent = prior.filter((r) => r.made === TODAY).reduce((a, r) => a + (r.est_usd ?? 0), 0)
+// 두 번 탈락(fail)한 클립은 다시 만들지 않는다(목록으로) — 네트워크 오류(error)만 다시
+const failed = new Set(prior.filter((r) => r.status === 'fail' && r.voice === VOICE).map((r) => r.clip))
+const todo = inv.clips.filter((c) => groups.includes(c.group) && !done.has(c.clip) && !failed.has(c.clip)).slice(0, limit)
 const styleOf = (c) => (/\?\s*$/.test(c.text) && ['guide', 'sentence'].includes(c.kind) ? 'question' : c.kind)
 STYLE.pair ??= 'Say these two English words for a young child learning English, slowly and clearly, with a short pause between them. Say each once. Do not add anything.'
 const wait = (ms) => new Promise((s) => setTimeout(s, ms))
 
 async function speakPcm(text, kind) {
   for (let attempt = 0; ; attempt++) {
-    const r = await fetch('https://api.openai.com/v1/audio/speech', {
-      method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, instructions: STYLE[kind] ?? STYLE.sentence, response_format: 'pcm' }),
-    })
+    let r
+    try {
+      r = await fetch('https://api.openai.com/v1/audio/speech', {
+        method: 'POST', headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, instructions: STYLE[kind] ?? STYLE.sentence, response_format: 'pcm' }),
+      })
+    } catch (e) { if (attempt < 8) { await wait(2000 * (attempt + 1)); continue } throw e }
     if (r.ok) return Buffer.from(await r.arrayBuffer())
     const body = await r.text()
     if (/insufficient_quota|billing/.test(body)) throw Object.assign(new Error(`speech ${r.status} 잔액·청구`), { fatal: true })
@@ -102,7 +109,12 @@ async function worker() {
     let storage = null
     if (upload && res.ok) {
       const object = `openai/${VOICE}/${c.clip}.wav`
-      const { error } = await db.storage.from(BUCKET).upload(object, buf, { contentType: 'audio/wav', upsert: false })
+      let error = null
+      for (let a = 0; a < 5; a++) {
+        ;({ error } = await db.storage.from(BUCKET).upload(object, buf, { contentType: 'audio/wav', upsert: false }))
+        if (!error || /exists|Duplicate/i.test(error.message)) break
+        await wait(2000 * (a + 1))
+      }
       if (error && !/exists|Duplicate/i.test(error.message)) throw new Error(`올리기 실패 ${object}: ${error.message}`)
       storage = `${BUCKET}/${object}`
       if (!error) stats.uploaded++
