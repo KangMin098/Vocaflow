@@ -13,7 +13,7 @@ export const GROWN_SHARE = 0.5
 const DAY = 86400000
 
 export type FriendView = { level: number; id: string; name: string; image: string; look: 1 | 2 }
-export type WordFriendsView = { friends: FriendView[]; temporary: boolean }
+export type WordFriendsView = { friends: FriendView[] }
 
 /** 낱말 기억(wordMemory 의 due)과 증거 시각에서 간격을 셈한다. 한 번도 만나지 않은 낱말은 없다 */
 export function reviewIntervals(evidence: readonly { word: string; at: Date }[], memory: ReadonlyMap<string, { due: Date }>, now: Date): Map<string, number> {
@@ -42,7 +42,6 @@ export const friendOnLevelFinish = (levelsBefore: number, levelsAfter: number, r
 /** 홈에 넘기는 모양. levelWords: 레벨 → 그 레벨 유닛의 새 낱말(명단에 words 가 없을 때) */
 export function wordFriendsView(levelsDone: number, roster: Roster, levelWords: (level: number) => readonly string[], intervals: Intervals): WordFriendsView {
   return {
-    temporary: roster.temporary,
     friends: metFriends(levelsDone, roster).map(f => {
       const look = friendLook(f.words ?? levelWords(f.level), intervals)
       return { level: f.level, id: f.id, name: f.name, image: f.looks[look - 1].image, look }

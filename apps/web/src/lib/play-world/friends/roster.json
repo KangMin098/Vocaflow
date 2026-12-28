@@ -1,425 +1,651 @@
 {
- "temporary": true,
- "note": "TEMPORARY roster: placeholder English names, reused island-1 friend art. Replace this whole file with content PLAY_WORD_FRIENDS_ROSTER.json (same shape).",
+ "schema": "vocaflow/play-word-friends-roster@1",
+ "made": "2026-12-29",
+ "source": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_ROSTER.json",
  "friends": [
   {
+   "no": 1,
+   "name": "Pip",
+   "island": 1,
    "level": 1,
-   "island": 1,
-   "id": "word-friend-01",
-   "name": "Momo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    }
+   "level_id": "l01",
+   "existing_cast": true,
+   "words": [
+    "sun",
+    "moon",
+    "rain",
+    "star",
+    "red",
+    "blue",
+    "pink",
+    "yellow",
+    "green",
+    "white",
+    "cup",
+    "hat"
    ]
   },
   {
+   "no": 2,
+   "name": "Tug",
+   "island": 1,
    "level": 2,
-   "island": 1,
-   "id": "word-friend-02",
-   "name": "Tiki",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    }
+   "level_id": "l02",
+   "existing_cast": true,
+   "words": [
+    "run",
+    "sit",
+    "eat",
+    "sleep",
+    "up",
+    "down",
+    "big",
+    "small",
+    "hand",
+    "foot",
+    "head",
+    "tree"
    ]
   },
   {
+   "no": 3,
+   "name": "Mip",
+   "island": 1,
    "level": 3,
-   "island": 1,
-   "id": "word-friend-03",
-   "name": "Puff",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    }
+   "level_id": "l03",
+   "existing_cast": false,
+   "words": [
+    "shoe",
+    "hair",
+    "hot",
+    "cold",
+    "happy",
+    "sad"
    ]
   },
   {
+   "no": 4,
+   "name": "Tav",
+   "island": 1,
    "level": 4,
-   "island": 1,
-   "id": "word-friend-04",
-   "name": "Nana",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    }
+   "level_id": "l04",
+   "existing_cast": false,
+   "words": [
+    "arm",
+    "leg",
+    "hand",
+    "foot",
+    "eye",
+    "ear"
    ]
   },
   {
+   "no": 5,
+   "name": "Dov",
+   "island": 1,
    "level": 5,
-   "island": 1,
-   "id": "word-friend-05",
-   "name": "Ollo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    }
+   "level_id": "l05",
+   "existing_cast": false,
+   "words": [
+    "cat",
+    "dog",
+    "cow",
+    "bird",
+    "fish",
+    "bear",
+    "one",
+    "two",
+    "three",
+    "four",
+    "five"
    ]
   },
   {
-   "level": 6,
+   "no": 6,
+   "name": "Fen",
    "island": 2,
-   "id": "word-friend-06",
-   "name": "Bobo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    }
+   "level": 1,
+   "level_id": "l06",
+   "existing_cast": true,
+   "words": [
+    "sand",
+    "sea",
+    "sky",
+    "snow",
+    "apple",
+    "tent",
+    "train",
+    "table",
+    "pencil",
+    "nose"
    ]
   },
   {
-   "level": 7,
+   "no": 7,
+   "name": "Gub",
    "island": 2,
-   "id": "word-friend-07",
-   "name": "Kiki",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    }
+   "level": 2,
+   "level_id": "l07",
+   "existing_cast": false,
+   "words": [
+    "key",
+    "king",
+    "candy",
+    "house",
+    "heart",
+    "hill",
+    "rabbit",
+    "monkey",
+    "drum",
+    "dance",
+    "desk",
+    "room"
    ]
   },
   {
-   "level": 8,
+   "no": 8,
+   "name": "Mub",
    "island": 2,
-   "id": "word-friend-08",
-   "name": "Lulu",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    }
+   "level": 3,
+   "level_id": "l08",
+   "existing_cast": false,
+   "words": [
+    "gold",
+    "grape",
+    "garden",
+    "grass",
+    "clock",
+    "truck",
+    "puppy",
+    "lion",
+    "lake",
+    "boat",
+    "ball",
+    "bee"
    ]
   },
   {
-   "level": 9,
+   "no": 9,
+   "name": "Rup",
    "island": 2,
-   "id": "word-friend-09",
-   "name": "Pepe",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    }
+   "level": 4,
+   "level_id": "l09",
+   "existing_cast": false,
+   "words": [
+    "jam",
+    "juice",
+    "jump",
+    "zoo",
+    "wind",
+    "window",
+    "violin",
+    "fox",
+    "queen",
+    "quiet",
+    "robot",
+    "tiger"
    ]
   },
   {
-   "level": 10,
+   "no": 10,
+   "name": "Nok",
    "island": 2,
-   "id": "word-friend-10",
-   "name": "Dodo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    }
+   "level": 5,
+   "level_id": "l10",
+   "existing_cast": false,
+   "words": [
+    "map",
+    "cap",
+    "bat",
+    "fan",
+    "pig",
+    "win",
+    "rock",
+    "sock",
+    "bus",
+    "duck",
+    "fun",
+    "bell"
    ]
   },
   {
-   "level": 11,
+   "no": 11,
+   "name": "Zig",
    "island": 3,
-   "id": "word-friend-11",
-   "name": "Rimi",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    }
+   "level": 1,
+   "level_id": "l11",
+   "existing_cast": true,
+   "words": [
+    "ship",
+    "shop",
+    "wash",
+    "wish",
+    "chair",
+    "lunch",
+    "think",
+    "thing",
+    "sing",
+    "bath",
+    "kick",
+    "chicken"
    ]
   },
   {
-   "level": 12,
+   "no": 12,
+   "name": "Fub",
    "island": 3,
-   "id": "word-friend-12",
-   "name": "Sasa",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    }
+   "level": 2,
+   "level_id": "l12",
+   "existing_cast": false,
+   "words": [
+    "drink",
+    "song",
+    "thank",
+    "spring",
+    "fly",
+    "play",
+    "clean",
+    "draw",
+    "swim",
+    "smile",
+    "friend",
+    "stop"
    ]
   },
   {
-   "level": 13,
+   "no": 13,
+   "name": "Bim",
    "island": 3,
-   "id": "word-friend-13",
-   "name": "Toto",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    }
+   "level": 3,
+   "level_id": "l13",
+   "existing_cast": false,
+   "words": [
+    "bake",
+    "make",
+    "wake",
+    "name",
+    "ice",
+    "nice",
+    "time",
+    "home",
+    "phone",
+    "game",
+    "skate",
+    "note"
    ]
   },
   {
-   "level": 14,
+   "no": 14,
+   "name": "Teb",
    "island": 3,
-   "id": "word-friend-14",
-   "name": "Yuyu",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    }
+   "level": 4,
+   "level_id": "l14",
+   "existing_cast": false,
+   "words": [
+    "day",
+    "paint",
+    "wait",
+    "cheese",
+    "see",
+    "meet",
+    "open",
+    "cook",
+    "look",
+    "good",
+    "school",
+    "new"
    ]
   },
   {
-   "level": 15,
+   "no": 15,
+   "name": "Vun",
    "island": 3,
-   "id": "word-friend-15",
-   "name": "Zuzu",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    }
+   "level": 5,
+   "level_id": "l15",
+   "existing_cast": false,
+   "words": [
+    "dark",
+    "far",
+    "forest",
+    "market",
+    "warm",
+    "turn",
+    "first",
+    "shirt",
+    "voice",
+    "party",
+    "ready",
+    "city"
    ]
   },
   {
-   "level": 16,
+   "no": 16,
+   "name": "Bix",
    "island": 4,
-   "id": "word-friend-16",
-   "name": "Mimo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    }
+   "level": 1,
+   "level_id": "l16",
+   "existing_cast": true,
+   "words": [
+    "help",
+    "keep",
+    "film",
+    "crayon",
+    "news",
+    "video",
+    "idea",
+    "umbrella",
+    "art",
+    "trip",
+    "listen",
+    "give"
    ]
   },
   {
-   "level": 17,
+   "no": 17,
+   "name": "Rok",
    "island": 4,
-   "id": "word-friend-17",
-   "name": "Kopi",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    }
+   "level": 2,
+   "level_id": "l17",
+   "existing_cast": true,
+   "words": [
+    "rainbow",
+    "castle",
+    "island",
+    "frog",
+    "snake",
+    "whale",
+    "nest",
+    "leaf",
+    "seed",
+    "picnic",
+    "pocket",
+    "glove"
    ]
   },
   {
-   "level": 18,
+   "no": 18,
+   "name": "Hev",
    "island": 4,
-   "id": "word-friend-18",
-   "name": "Nori",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    }
+   "level": 3,
+   "level_id": "l18",
+   "existing_cast": false,
+   "words": [
+    "weekend",
+    "scarf",
+    "sweater",
+    "jeans",
+    "night",
+    "light",
+    "shower",
+    "towel",
+    "bridge",
+    "mirror",
+    "blanket",
+    "lamp"
    ]
   },
   {
-   "level": 19,
+   "no": 19,
+   "name": "Lod",
    "island": 4,
-   "id": "word-friend-19",
-   "name": "Piko",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    }
+   "level": 4,
+   "level_id": "l19",
+   "existing_cast": false,
+   "words": [
+    "summer",
+    "winter",
+    "dish",
+    "pot",
+    "oven",
+    "rocket",
+    "planet",
+    "dream",
+    "coin",
+    "gift",
+    "puzzle",
+    "mask"
    ]
   },
   {
-   "level": 20,
+   "no": 20,
+   "name": "Mox",
    "island": 4,
-   "id": "word-friend-20",
-   "name": "Rolo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    }
+   "level": 5,
+   "level_id": "l20",
+   "existing_cast": false,
+   "words": [
+    "crown",
+    "tower",
+    "palace",
+    "giant",
+    "music",
+    "bubble",
+    "festival",
+    "basket",
+    "biscuit",
+    "hundred",
+    "tennis",
+    "lesson"
    ]
   },
   {
-   "level": 21,
+   "no": 21,
+   "name": "Kol",
    "island": 5,
-   "id": "word-friend-21",
-   "name": "Suki",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    }
+   "level": 1,
+   "level_id": "l21",
+   "existing_cast": true,
+   "words": [
+    "hello",
+    "goodbye",
+    "wing",
+    "fur",
+    "mushroom",
+    "museum",
+    "calendar",
+    "village",
+    "cottage",
+    "minute",
+    "half",
+    "language"
    ]
   },
   {
-   "level": 22,
+   "no": 22,
+   "name": "Jot",
    "island": 5,
-   "id": "word-friend-22",
-   "name": "Taro",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    }
+   "level": 2,
+   "level_id": "l22",
+   "existing_cast": true,
+   "words": [
+    "throw",
+    "ride",
+    "plane",
+    "pop",
+    "blow",
+    "sweet",
+    "smart",
+    "cute",
+    "purple",
+    "spell",
+    "answer",
+    "message"
    ]
   },
   {
-   "level": 23,
+   "no": 23,
+   "name": "Zun",
    "island": 5,
-   "id": "word-friend-23",
-   "name": "Umi",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    }
+   "level": 3,
+   "level_id": "l23",
+   "existing_cast": false,
+   "words": [
+    "soon",
+    "then",
+    "year",
+    "young",
+    "follow",
+    "lead",
+    "level",
+    "quiz",
+    "record",
+    "round",
+    "choice",
+    "wonder"
    ]
   },
   {
-   "level": 24,
+   "no": 24,
+   "name": "Tob",
    "island": 5,
-   "id": "word-friend-24",
-   "name": "Vivi",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    }
+   "level": 4,
+   "level_id": "l24",
+   "existing_cast": false,
+   "words": [
+    "plant",
+    "pull",
+    "promise",
+    "search",
+    "shape",
+    "count",
+    "mix",
+    "wave",
+    "roll",
+    "secret",
+    "path",
+    "schedule"
    ]
   },
   {
-   "level": 25,
+   "no": 25,
+   "name": "Wem",
    "island": 5,
-   "id": "word-friend-25",
-   "name": "Wobo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    }
+   "level": 5,
+   "level_id": "l25",
+   "existing_cast": false,
+   "words": [
+    "square",
+    "root",
+    "wild",
+    "lock",
+    "journey",
+    "shout",
+    "coast",
+    "knock",
+    "storm",
+    "silver",
+    "cheer",
+    "invite"
    ]
   },
   {
-   "level": 26,
+   "no": 26,
+   "name": "Ren",
    "island": 6,
-   "id": "word-friend-26",
-   "name": "Yoyo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-1.webp"
-    }
+   "level": 1,
+   "level_id": "l26",
+   "existing_cast": true,
+   "words": [
+    "shadow",
+    "desert",
+    "valley",
+    "float",
+    "joy",
+    "mystery",
+    "invent",
+    "shine",
+    "adventure",
+    "shore",
+    "captain",
+    "clue"
    ]
   },
   {
-   "level": 27,
+   "no": 27,
+   "name": "Lum",
    "island": 6,
-   "id": "word-friend-27",
-   "name": "Zaza",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-2.webp"
-    }
+   "level": 2,
+   "level_id": "l27",
+   "existing_cast": true,
+   "words": [
+    "bloom",
+    "fog",
+    "alive",
+    "asleep",
+    "beyond",
+    "gather",
+    "magic",
+    "remind",
+    "silly",
+    "smooth",
+    "whole",
+    "explain"
    ]
   },
   {
-   "level": 28,
+   "no": 28,
+   "name": "Vox",
    "island": 6,
-   "id": "word-friend-28",
-   "name": "Fifi",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-3.webp"
-    }
+   "level": 3,
+   "level_id": "l28",
+   "existing_cast": true,
+   "words": [
+    "protect",
+    "balance",
+    "guide",
+    "edge",
+    "connect",
+    "breath",
+    "stretch",
+    "engine",
+    "struggle",
+    "beat",
+    "proud",
+    "calm"
    ]
   },
   {
-   "level": 29,
+   "no": 29,
+   "name": "Wim",
    "island": 6,
-   "id": "word-friend-29",
-   "name": "Gogo",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-4.webp"
-    }
+   "level": 4,
+   "level_id": "l29",
+   "existing_cast": true,
+   "words": [
+    "stream",
+    "loud",
+    "twin",
+    "charm",
+    "flash",
+    "burst",
+    "delight",
+    "poet",
+    "curious",
+    "tale",
+    "chase",
+    "leap"
    ]
   },
   {
-   "level": 30,
+   "no": 30,
+   "name": "Gav",
    "island": 6,
-   "id": "word-friend-30",
-   "name": "Hoho",
-   "looks": [
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    },
-    {
-     "image": "/kids/media/friends/friend-sound-5.webp"
-    }
+   "level": 5,
+   "level_id": "l30",
+   "existing_cast": false,
+   "words": [
+    "whisper",
+    "cliff",
+    "tide",
+    "bounce",
+    "whistle",
+    "aloud",
+    "announce",
+    "forgive",
+    "tiny",
+    "swing",
+    "master",
+    "ease"
    ]
   }
  ]
