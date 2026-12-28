@@ -10,16 +10,17 @@ def load():
 S=load()
 R=f'{HERE}/ref/ren'; cast=f'{R}/cast-ren.jpg'; ren5=[cast,f'{R}/ref-ren-turn.jpg',f'{R}/ref-ren-poses.jpg',f'{R}/ref-ren-faces.jpg',f'{R}/ref-ren-parts.jpg']
 LOOK=('REN: a calm, cool snow-leopard storyteller (NOT human): white-grey felt fur with rosette spots, teal almond eyes, a navy-purple hair-tuft with a red brow band that carries a small gold star, a teal quill feather at the head, '
- 'a red star-patterned tunic with gold trim, a starry navy cloak, a teal sash with a long tail end, dark trousers, brown buttoned boots, a three-part ringed tail, and a small red storybook pouch with a star on the hip. Head to body about 1:1.8. Exactly the designs of the character sheet reference images (same face, same colors, same outfit in every picture).')
+ 'a red star-patterned tunic with gold trim, a starry navy cloak, a teal sash with a long tail end, dark trousers, brown buttoned boots, a three-part ringed tail, and a small red storybook pouch with a star on the hip. Head to body about 1:2.4 (a slightly taller, less chibi figure than before). Exactly the designs of the character sheet reference images (same face, same colors, same outfit in every picture).')
 CRAFT=('Level-3 craft, one clear step richer than a simple felt scene: visible felt fibres and cut-paper layers, woven and quilted textures, printed or stitched patterns on cloth, layered clothing with folds, '
  'TWO light layers (warm key light from the upper left plus a soft cool rim/bounce light from the right), contact shadows and a soft layered ground shadow, small believable props. Still a calm, uncluttered composition.')
-fixes=json.load(open(f'{HERE}/fixes.json',encoding='utf8')) if os.path.exists(f'{HERE}/fixes.json') else {}
+FX=os.environ.get('FIXES','fixes.json'); SUF=os.environ.get('SUF','r1')  # 2차 고침은 FIXES=fixes-r2.json SUF=r2
+fixes=json.load(open(f'{HERE}/{FX}',encoding='utf8')) if os.path.exists(f'{HERE}/{FX}') else {}
 for uid in sys.argv[1].split(','):
     st=S[uid]; sid=st['story_id']; out=f'{HERE}/{sid}'; os.makedirs(out,exist_ok=True)
     for p in st['page_list']:
         n=p['page']; dst=f'{out}/p{n}.png'; fx=fixes.get(sid,{}).get(str(n),'')
         if os.path.exists(dst):
-            if fx and not os.path.exists(f'{out}/p{n}.r1.png'): os.replace(dst,f'{out}/p{n}.r1.png')
+            if fx and not os.path.exists(f'{out}/p{n}.{SUF}.png'): os.replace(dst,f'{out}/p{n}.{SUF}.png')
             else: continue
         hero=bool(p.get('hero_in_picture'))
         if n==1:
