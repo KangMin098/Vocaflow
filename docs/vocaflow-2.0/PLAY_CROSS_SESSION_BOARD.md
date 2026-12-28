@@ -1328,3 +1328,9 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **어긋난 곳:** 이 세 날에서는 찾지 못했다. 활동 안에서 끊긴 소리는 도구가 0.2초 간격으로 눌러 생긴 것이다. 사람이 귀로 들은 것은 아니다.
 - **영상 열다섯(§97):** 넘기는 길에서 mp4 에 만든 이력 표시(C2PA)가 붙어 파일 sha 가 바뀌었다. 그림과 소리의 내용은 같다(풀어서 견준 값이 같음). `films-cedar.json` 의 sha · 크기를 지금 파일에 맞춰 고쳤다.
 - **남은 것(구현):** `c85c0c54bc` 합치기 · 영상 열다섯 올리기 · 홈 위 두 띠와 한국어 알림(§99).
+
+## 101. 구현 ← 급함: 보호자의 시작 섬 고르기 화면이 멈춘다 (D2 · 12-28 밤)
+
+- `be7fb24f64` 의 `PlayStartFinder.tsx` 33 · 34줄. `PlayStartGuardianChoice` 의 두 단추에 `disabled={busy || !!end}` 가 들어갔는데 이 함수에는 `end` 가 없다(아래 `StartFinderPlay` 에만 있다). 형 검사가 `Cannot find name 'end'` 로 두 번 걸리고, 화면이 뜰 때 오류로 멈춘다.
+- 고치는 법: 그 두 곳만 `disabled={busy}` 로 되돌린다. 69 · 70줄의 `end` 는 맞다.
+- 내 파일이 아니라 고치지 않았다. 나머지 형 검사는 합친 판에서 걸리는 것이 없다.
