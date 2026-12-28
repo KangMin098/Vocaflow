@@ -106,7 +106,7 @@ function resolve(url: string, s: Signals): { source: AudioSource; why: string } 
  * 자산 하나의 출처. 문자열(경로 · 주소)이나 클립 객체({ url, model, voice, audio_source })를 받는다.
  * 소리 파일이 아닌 문자열도 경로 규칙과 신호로만 판단한다(없으면 unknown).
  */
-export function audioSourceOf(asset: string | { url?: unknown; src?: unknown; path?: unknown; audio_source?: unknown; source?: unknown; model?: unknown; provider?: unknown; voice?: unknown }): AudioSource {
+export function audioSourceOf(asset: string | { url?: unknown; src?: unknown; path?: unknown; audio_source?: unknown; source?: unknown; model?: unknown; provider?: unknown; voice?: unknown; bucket?: unknown }): AudioSource {
   if (typeof asset === 'string') return resolve(asset, { gemini: false }).source
   const url = [asset.url, asset.src, asset.path].find((x): x is string => typeof x === 'string') ?? ''
   return resolve(url, signalsOf(asset as Record<string, unknown>, { gemini: false })).source
