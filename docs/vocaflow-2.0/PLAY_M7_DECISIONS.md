@@ -6,6 +6,8 @@
 
 ## 0. 소리 길 결정 (가장 먼저)
 
+- **먼저 읽을 한 장(2분)**: [PLAY_SOUND_PATH_ONEPAGE](./PLAY_SOUND_PATH_ONEPAGE.md) — 길마다 어린이 앱에 미리 만든 음원을 싣는가(예·아니오·모름 · 근거 문장 · 약관 주소) · 4,677줄 값 · 다시 만들 것 · 걸리는 날 · 권고(Amazon Polly Neural) · 구글에 물을 영어 문장(36차 콘텐츠).
+
 - **막힌 것**: Gemini 로 만든 소리 · 책 낭독 · 보는 이야기 영상의 낭독은 운영에 못 올린다 — 까닭: Gemini API 약관의 18세 미만 조항(아동 대상 앱의 일부로 쓰지 않는다)으로 권리 미확인([R34](./PLAY_RIGHTS_CHECK_R34.json) gemini_tts · story_videos 「아니오」). 출처를 모르는 소리도 막는다. 코드: `apps/web/src/lib/play-factory/audio-provenance.ts`(운영 승인 · 운영 읽기 · 운영 voice 색인) · `scripts/play/rights/production-audio-check.mts`(운영 채널 manifest).
 - **고를 길**: ① 운영 전 아동 사용이 허용된 음성(계약에 출력 이용이 명시된 유료 TTS · 사람 녹음)으로 다시 만든다 ② Google 서면 확인(사전 생성 · 정적 재생이 조항 밖인지)을 받는다. **권고 ①** — 서면 답을 기다리지 않고 운영 일정을 지킬 수 있다(SAPI 도 R34 「모름」이라 같은 확인이 필요).
 - **개발은 그대로** 쓴다(release 'dev' · 개발 환경은 관문이 보지 않는다). 정하지 않으면 운영에는 낭독 없는 책 · 원래 녹음만 나간다.
