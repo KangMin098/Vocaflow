@@ -12,6 +12,8 @@ import { artSheet, BODY_SHEET, castOf, type Group, type Who } from '../grow/cast
 import { hello, rest, step } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
+import { animeNow, homePlace } from '../world/anime'
+import { buildPlace } from '../world/place'
 import { groundPair } from '../world/ground'
 
 const P = '/kids/papercut', SKY = `${P}/weather/sky-bg.webp`, FIELD = `${P}/weather/field.webp`
@@ -32,16 +34,17 @@ export const standing = (group: Group, order?: readonly Who[]): Who[] => { const
 export async function buildMeetScene(ctx: SceneContext, input: { group: Group; before: readonly Who[]; /** 넷이 서는 차례(나이대). 그 무리의 넷이 아니면 정한 차례 */ order?: readonly Who[]; onFit: (f: Fit) => void }): Promise<MeetHandle> {
   const { PIXI, root, size, reduced } = ctx, next = standing(input.group, input.order), sheets = [...next, ...input.before].flatMap(w => artSheet(w) ?? [])
   // 만나는 곳도 그 무리의 홈이다: 둘째는 겹과 또렷한 그림자, 셋째는 돌길과 빛 두 겹. 첫 무리는 지금 홈의 그림 세 장. 홈을 세우지 못하면 들판에서 만난다
-  const hill = new PIXI.Container(), place = await buildHomeScene({ ...ctx, root: hill }, { tier: input.group, marks: 0, time: 'day', clear: true }).catch(() => null)
+  const hill = new PIXI.Container(), fresh = [...next, ...input.before].every(w => animeNow(w)), deck = fresh ? await buildPlace({ ...ctx, root: hill }, homePlace(input.group), true) : null
+  const place = deck ? { urls: deck.urls, shed: deck.shed, destroy: deck.destroy, resize(w: number, h: number) { const f = fitStage(w, h); deck.resize(w, h, { x: f.x + 640 * f.scale, y: f.y + 700 * f.scale, px: 1010, py: 1040 }) } } : await buildHomeScene({ ...ctx, root: hill }, { tier: input.group, marks: 0, time: 'day', clear: true }).catch(() => null)
   await PIXI.Assets.load([SKY, FIELD, BODY_SHEET, ...sheets]); const tex = (u: string) => PIXI.Assets.get<Texture>(u), tw = new Tweens(reduced), kit = makeBodyKit(PIXI, tex(BODY_SHEET)), spots = meetSpots(input.before.length, next.length)
   const { sky, field } = groundPair(PIXI, tex(SKY), tex(FIELD)), world = new PIXI.Container(); world.sortableChildren = true; root.addChild(sky, field, hill, world); sky.visible = field.visible = !place
   // 고르는 것은 앞의 넷이다: 뒤는 옅은 종이 한 장 너머로 물린다
-  const haze = new PIXI.Graphics().rect(0, 0, 10, 10).fill(0xf6fbff); haze.alpha = 0.34; if (place) hill.addChild(haze)
+  const haze = new PIXI.Graphics().rect(0, 0, 10, 10).fill(0xf6fbff); haze.alpha = 0.34; if (place && !deck) hill.addChild(haze)
   // 이 순간의 움직임은 여섯 아이의 것이다. 뒤는 한 장으로 찍어 두고 다시 그리지 않는다
   let shot: { s: Sprite; t: Texture } | null = null
-  const print = (w: number, h: number) => { if (!place) return; shot?.s.destroy(); shot?.t.destroy(true); hill.visible = true; const t = ctx.app.renderer.generateTexture({ target: hill, frame: new PIXI.Rectangle(0, 0, w, h), resolution: ctx.app.renderer.resolution }); hill.visible = false; shot = { t, s: new PIXI.Sprite(t) }; root.addChildAt(shot.s, 0) }
+  const print = (w: number, h: number) => { if (!place || deck) return; shot?.s.destroy(); shot?.t.destroy(true); hill.visible = true; const t = ctx.app.renderer.generateTexture({ target: hill, frame: new PIXI.Rectangle(0, 0, w, h), resolution: ctx.app.renderer.resolution }); hill.visible = false; shot = { t, s: new PIXI.Sprite(t) }; root.addChildAt(shot.s, 0) }
   type Actor = { who: Who; P: PipRig; box: Container; shade: Graphics; x: number; from: number; h: number; walk: number; at: number; out: number; hi: number; t0: number; face: 1 | -1 }
-  const make = (who: Who, x: number, from: number, h: number, i: number): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.035).fill({ color: 0x2c4a1c, alpha: 0.28 }); box.addChild(shade, R.view); world.addChild(box); return { who, P: R, box, shade, x, from, h, walk: 0, at: 0, out: 0, hi: -1, t0: i * 0.83, face: 1 } }
+  const make = (who: Who, x: number, from: number, h: number, i: number): Actor => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, h, who), box = new PIXI.Container(), shade = new PIXI.Graphics().ellipse(0, 0, h * 0.24, h * 0.035).fill({ color: fresh ? 0x5a2c2a : 0x2c4a1c, alpha: 0.28 }); box.addChild(shade, R.view); world.addChild(box); return { who, P: R, box, shade, x, from, h, walk: 0, at: 0, out: 0, hi: -1, t0: i * 0.83, face: 1 } }
   // 거쳐 온 아이는 왼쪽에서, 다음 무리는 그 뒤를 따라 같은 쪽에서 걸어 들어와 지나쳐 선다
   const old = input.before.map((w, i) => make(w, spots.before[i], -190 - 120 * (input.before.length - 1 - i), i === input.before.length - 1 ? 300 : 262, i)), four = next.map((w, i) => make(w, spots.next[i], -330 - 190 * (next.length - 1 - i), 346, i + 2)), all = [...old, ...four]
   /** 하나 걸러 한 발 뒤에 서서 뿔과 귀가 서로 가리지 않는다 */
@@ -72,7 +75,7 @@ export async function buildMeetScene(ctx: SceneContext, input: { group: Group; b
   return {
     urls: [SKY, FIELD, ...(place?.urls ?? [])], ambient: reduced ? [] : ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: 0 }), resize: relayout, shed: f => place?.shed?.(f), destroy() { tw.clear(); shot?.t.destroy(true); place?.destroy?.() },
     hits: four.map(a => ({ who: a.who, box: { x: a.x - 105, y: GROUND - 370, w: 210, h: 430 } })),
-    tick(dt) { clock += dt; tw.advance(dt); draw() },
+    tick(dt) { clock += dt; tw.advance(dt); deck?.look(0.5 * Math.sin(clock * 0.2)); deck?.tick(clock); draw() },
     async enter(sound) {
       sound('swish')
       const lead = old.map((a, i) => walk(a, a.x, 0.62, 0.08 * (old.length - 1 - i)).then(() => greet(a, 0.8)))

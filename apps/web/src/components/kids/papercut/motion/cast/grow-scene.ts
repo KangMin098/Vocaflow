@@ -10,6 +10,7 @@ import { ambientScale, seeded } from '../core'
 import { artSheet, BODY_SHEET, groupOf, type Who } from '../grow/cast'
 import { ease, hello, moveReach, rest } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
+import { animeNow, lightPlace } from '../world/anime'
 import { arrive, keepVolume } from '../principles'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import { FLOOR, momentStage, speaking, type Backdrop, type Talk } from './moment-stage'
@@ -28,7 +29,7 @@ export type GrowHandle = SceneHandle & { hit: HitBox; enter: (sound: (n: string)
 
 export async function buildGrowScene(ctx: SceneContext, input: { from: Who; to: Who; backdrop?: Backdrop; onFit: (f: Fit) => void }): Promise<GrowHandle> {
   const { PIXI, reduced } = ctx, tw = new Tweens(reduced), urls = [BODY_SHEET, ...[input.from, input.to].flatMap(w => artSheet(w) ?? [])]; await PIXI.Assets.load(urls)
-  const S = await momentStage(ctx, groupOf(input.to), input.onFit, input.backdrop), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
+  const S = await momentStage(ctx, groupOf(input.to), input.onFit, input.backdrop, animeNow(input.from) && animeNow(input.to) ? lightPlace(groupOf(input.to) === 2 ? 3 : 5) : undefined), kit = makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)), k = HIGH / BODY_RIG.height, box = new PIXI.Container(); box.position.set(X, FLOOR); S.world.addChild(box)
   const rig = (w: Who) => { const R = pipRig(PIXI, BODY_RIG, kit.sprite, HIGH, w), hold = new PIXI.Container(), cut = new PIXI.Graphics(); hold.addChild(R.view); box.addChild(hold, cut); return { R, hold, cut } }
   const shade = S.shade(HIGH); box.addChild(shade); const behind = new PIXI.Graphics(); box.addChild(behind); const old = rig(input.from), now = rig(input.to), front = new PIXI.Graphics(); box.addChild(front)
   const COLORS = [0xffd45e, 0xff8fa3, 0x7fd3e6, 0xa7dd6a], r = seeded(31), motes = Array.from({ length: 26 }, (_, i) => ({ a: r() * 6.28, d: 150 + 170 * r(), h: r(), c: COLORS[i % 4], s: 4 + 7 * r(), v: 0.6 + r() }))

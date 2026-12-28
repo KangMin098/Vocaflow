@@ -7,6 +7,7 @@ import { BODY_RIG, makeBodyKit } from '../body/parts'
 import { artSheet, BODY_SHEET, type Who } from '../grow/cast'
 import { leadNow } from '../grow/growth'
 import { sitting, stance, step } from '../grow/stances'
+import { layeredOf } from '../rig/layered-art'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import type { PoseName } from '../grow/still-gear'
 
@@ -23,7 +24,7 @@ export type PipActor = {
 
 /** 핍을 만드는 함수를 돌려준다(h = 키, 장면 단위) */
 export function pipMaker(PIXI: SceneContext['PIXI'], art: { sheet: Texture; sit: Texture; cheer: Texture }, reduced: boolean, who: Who = leadNow()): (h: number) => PipActor {
-  if (who !== 'pip') return h => jointed(PIXI, who, h, reduced)
+  if (who !== 'pip' || layeredOf(who)) return h => jointed(PIXI, who, h, reduced)
   const cw = art.sheet.width / 4, ch = art.sheet.height / 4
   const cells = Array.from({ length: 16 }, (_, i) => new PIXI.Texture({ source: art.sheet.source, frame: new PIXI.Rectangle((i % 4) * cw, Math.floor(i / 4) * ch, cw, ch) }))
   return h => {
@@ -58,9 +59,9 @@ function jointed(PIXI: SceneContext['PIXI'], who: Who, h: number, reduced: boole
   const base = h / BODY_RIG.height
   const draw = () => {
     if (!P) return
-    const o = held.sit ? sitting(P) : held.cheer ? stance(P, 'cheer') : step(P, held.cell ?? 15, mode === 'run'), b = Math.sin(clock * 2.6)
+    const o = held.sit ? sitting(P) : held.cheer ? stance(P, 'cheer') : step(P, held.cell ?? 15, mode === 'run'), b = Math.sin(clock * 2.6), joy = P.act(held.cheer ? 'joy' : null) // 새 그림은 뛰어오른 채 멈추지 않고 두 손을 든다
     if (mode === 'stand' && !reduced) { P.joint('head').rotation += 0.015 * b; P.joint('tail').rotation += 0.06 * Math.sin(clock * 1.8); if (clock % 3.9 > 3.76) P.eyes(false) }
-    P.view.position.set(o.x * base, (o.y - (held.cheer ? -70 : 0)) * base); P.view.scale.set(base, base * (mode === 'stand' && !reduced ? 1 + 0.008 * b : 1)); P.view.rotation = o.r + (mode === 'run' ? 0.1 : 0)
+    P.view.position.set(o.x * base, (o.y - (held.cheer ? -70 : 0) + (joy ? 70 : 0)) * base); P.view.scale.set(base, base * (mode === 'stand' && !reduced ? 1 + 0.008 * b : 1)); P.view.rotation = o.r + (mode === 'run' ? 0.1 : 0)
   }
   const make = (sheet: Texture) => { if (view.destroyed) return; P = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, sheet).sprite, h, who); P.view.tint = tint; hold.addChild(P.view); draw() }
   const urls = [BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]; if (urls.every(u => PIXI.Assets.get<Texture>(u))) make(PIXI.Assets.get<Texture>(BODY_SHEET)); else void PIXI.Assets.load<Texture>(urls).then(() => make(PIXI.Assets.get<Texture>(BODY_SHEET)), () => undefined)

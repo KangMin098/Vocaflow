@@ -51,7 +51,7 @@ export const growthNow = (): Growth => now
 export function setGrowth(next: Growth): void {
   const g = { islandsDone: whole(next.islandsDone, 6), levelsDone: whole(next.levelsDone, 30), ...(next.picks ? { picks: { ...next.picks } } : {}), ...(isWho(next.me) ? { me: next.me } : {}) }
   if (JSON.stringify(g) === JSON.stringify(now)) return
-  now = g; if (typeof Image !== 'undefined') for (const u of journey(g).flatMap(w => { const u = artSheet(w); return u ? [BODY_SHEET, u] : [] })) { const i = new Image(); i.src = u } // 거쳐 온 주인공의 조각을 미리 받는다
+  now = g; if (typeof Image !== 'undefined') for (const u of (growsAsOne(g) ? journey(g).slice(-1) : journey(g)).flatMap(w => { const u = artSheet(w); return u ? [BODY_SHEET, u] : [] })) { const i = new Image(); i.src = u } // 거쳐 온 주인공의 조각을 미리 받는다. 한 아이가 자라는 때는 지금 모습 하나만(한 벌이 펼치면 17MB 다)
   for (const f of [...listeners]) f()
 }
 export const watchGrowth = (f: () => void): (() => void) => { listeners.add(f); return () => { listeners.delete(f) } }

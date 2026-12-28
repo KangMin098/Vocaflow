@@ -11,6 +11,8 @@ import { clamp, ease, hump, moveArm } from '../grow/stances'
 import { liveAct, lifeNow } from './home-life'
 import { firstKnown, landTargets, MARK_WORDS, partAt, PART_WORDS, pick, TOUCH_S, type Knows, type Part, type Target } from './home-touch'
 import { artSheet, groupOf } from '../grow/cast'
+import { animeNow } from './anime'
+import { buildAnimeHome } from './anime-home'
 import { companions, leadNow } from '../grow/growth'
 import { dimmed, HOME, LAMPS, LIGHTS, MARKS, scaleAt, WEATHER_LIGHT, type HomeTime, type HomeWeather } from './home-plan'
 
@@ -22,6 +24,7 @@ export const FRIENDS_AT = [[0.43, 0.715], [0.36, 0.665]] as const, FRIENDS_TALL 
 const TAU = Math.PI * 2, wrap = (v: number, a: number, b: number) => a + ((((v - a) % (b - a)) + (b - a)) % (b - a))
 
 export async function buildHomeScene(ctx: SceneContext, input: HomeSceneInput): Promise<HomeHandle> {
+  if (animeNow()) return buildAnimeHome(ctx, input) // 새 주인공은 새 배 위에 산다
   const { PIXI, root, size, reduced } = ctx, { tier } = input, B = input.base ?? '/kids/papercut', w = (n: string) => `${B}/world/${n}.webp`, p = (n: string) => `${B}/${n}.webp`
   const base = tier === 1, time = tier === 3 ? input.time ?? 'day' : 'evening', weather = tier === 3 ? input.weather ?? 'clear' : 'clear', L = LIGHTS[time], WL = WEATHER_LIGHT[weather], marks = Math.min(MARKS.length, Math.max(0, base ? 0 : input.marks)), bare = base || !!input.clear
   const aside = input.people === 'friends', people = input.people ? [...(aside ? [] : [leadNow()]), ...companions()] : []

@@ -8,11 +8,12 @@ import { useSyncExternalStore, type CSSProperties } from 'react'
 import atlas from './gear-atlas.json'
 import { GEAR_ATLAS } from './gear'
 import { growthNow, leadNow, watchGrowth, wornKeepsakes, type Keepsake } from './growth'
+import { layeredOf } from '../rig/layered-art'
 import { hasPose, layGear, POSES } from './still-gear'
 
 /** pose = 핍 그림 이름에서 'pip-pose-' 를 뺀 것(idle · point · wave · cheer · nope · think · listen · walk-a · walk-b · sleepy · read) 또는 'pip-sit'. 입 모양만 다른 그림(mouth-a …)은 idle */
 export function PipGear({ pose, layer, worn, className, style }: { pose: string; layer: 'back' | 'front'; /** 없으면 지금 진도 */ worn?: readonly Keepsake[]; className?: string; style?: CSSProperties }) {
-  const done = useSyncExternalStore(watchGrowth, () => growthNow().islandsDone, () => 0), pip = useSyncExternalStore(watchGrowth, () => leadNow() === 'pip', () => true), list = worn ?? wornKeepsakes(done), name = hasPose(pose) ? pose : hasPose(`pip-pose-${pose}`) ? (`pip-pose-${pose}` as const) : 'pip-pose-idle'
+  const done = useSyncExternalStore(watchGrowth, () => growthNow().islandsDone, () => 0), pip = useSyncExternalStore(watchGrowth, () => leadNow() === 'pip' && !layeredOf('pip'), () => true), list = worn ?? wornKeepsakes(done), name = hasPose(pose) ? pose : hasPose(`pip-pose-${pose}`) ? (`pip-pose-${pose}` as const) : 'pip-pose-idle'
   if (!list.length || !pip) return null
   const [w, h] = POSES[name as keyof typeof POSES].size, laid = layGear(name as keyof typeof POSES, list).filter(p => p.back === (layer === 'back'))
   return <svg className={className} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true" data-pip-gear={layer} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none', ...style }}>

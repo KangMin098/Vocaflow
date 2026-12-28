@@ -6,7 +6,7 @@ import data from './heroes.json'
 
 type Raw = { pins: Record<string, Pin>; top: number; gap: number; poses: Record<string, number[]>; patches: Record<string, number[]> }
 /** Codex 가 붙인 벌 이름 → 그 아이가 앉는 결(grow/cast.ts 의 TEMPER). 세 모습은 selfAt 이 잇는다 */
-export const HERO_KITS = { kit: 'pip', jun: 'tug', mo: 'fen' } as const satisfies Record<string, string>
+export const HERO_KITS = { kit: 'pip', jun: 'tug', mo: 'fen', ari: 'zig' } as const satisfies Record<string, string>
 export const HERO_URL = (kit: string, stage: number): string => `/kids/papercut/anime/hero/${kit}-${stage}.webp`
 const two = (v: readonly number[], i: number): Pin => [v[i], v[i + 1]]
 export function openKit(kit: string, stage: number): PoseArt | null {
