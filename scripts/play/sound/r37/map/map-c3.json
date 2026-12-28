@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T04:00:17.974Z",
+ "made": "2026-12-28T04:22:54.528Z",
  "group": "c3",
  "name": "섬 3 코스",
  "rows": 797,
- "ready": 792,
- "missing": 5,
+ "ready": 793,
+ "missing": 4,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -15805,6 +15805,31 @@
    }
   },
   {
+   "key": "phonics-island-words-okay",
+   "app_paths": [
+    "/kids/media/phonics-island/words/okay.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a41a51b87e9a9ae23f32.wav",
+   "clip": "a41a51b87e9a9ae23f32",
+   "seconds": 0.9,
+   "text": "okay",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "6a581ee901185606598bbd5369794c46dcf21ebf95955a46fb4a6244bb89e79f",
+    "file_sha256": "620c2263e8053b3dce21221e9d81cd997c198b9b6b1baba43b1f221762c0a416"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/phonics-island/words/okay.wav",
+    "sha256": "53d39d8eabcf6532f285931557781caec46f293653dad7e020542418e70fa2c1"
+   }
+  },
+  {
    "key": "phonics-island-words-pants",
    "app_paths": [
     "/kids/media/phonics-island/words/pants.wav"
@@ -19155,11 +19180,6 @@
    "key": "phonics-island-words-cheap",
    "text": "cheap",
    "clip": "d68f8e234f041d5e3ff6"
-  },
-  {
-   "key": "phonics-island-words-okay",
-   "text": "okay",
-   "clip": "a41a51b87e9a9ae23f32"
   },
   {
    "key": "phonics-island-words-poor",

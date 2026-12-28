@@ -19,11 +19,12 @@ const SETS = [
   ['metre', 'meter'], ['fibre', 'fiber'], ['disc', 'disk'], ['mum', 'mom'], ['mamma', 'mama'], ['learnt', 'learned'],
   ['board', 'bored'], ['buy', 'by', 'bye'], ["you're", 'your', 'yore'], ['know', 'no'], ['wear', 'where'], ['high', 'hi'], ['knee', 'nee', 'ni'],
   ['be', 'b', 'bee'], ['for', 'four', '4'], ['pea', 'p', 'pee'], ["they're", 'there', 'their'], ['too', 'two', 'to', '2'], ['won', 'one', '1'],
-  ['sew', 'so', 'sow'], ['weigh', 'way'], ['write', 'right'], ['meet', 'meat'], ['see', 'c', 'sea'], ['read', 'reed'], ['wrap', 'rap'],
+  ['sew', 'so', 'sow'], ['ok', 'okay'], ['weigh', 'way'], ['write', 'right'], ['meet', 'meat'], ['see', 'c', 'sea'], ['read', 'reed'], ['wrap', 'rap'],
 ]
 const canon = new Map()
 for (const s of SETS) for (const w of s) canon.set(w, s[0])
-const norm = (s) => words(s).map((w) => canon.get(w) ?? w).join(' ')
+// 띄어쓰기만 다른 것(night light/nightlight · can not/cannot · rain water/rainwater)은 같은 소리 — 사이 칸을 빼고 견준다
+const norm = (s) => words(s).map((w) => canon.get(w) ?? w).join('')
 const rows = fs.readFileSync(ledgerFile, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l))
 const last = new Map()
 for (const r of rows) last.set(r.clip, r)
