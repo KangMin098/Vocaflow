@@ -1206,3 +1206,10 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - 문장 클립이다(`/kids/media/narr/<책>/pNNsM-clear.wav` 자리). 쪽 소리는 구현의 assemble 로 새 문장 클립을 다시 잇는다 — 옛 쪽 파일은 Gemini 이음이라 그대로 쓰지 않는다.
 - 같은 표에 섬 3~6 코스(§89)도 다시 냈다: 섬 3 빠짐 4(cheap · poor · thirst 둘 중 하나 통과 뒤 남은 것) — 표의 missing_list 가 정본.
 - **상태:** 열림 — 다음: 지금 앱 Gemini·SAPI 바꾸기 4,057 클립 · 새 책 1,525 클립(만드는 중). 지출 어림 약 $2.0(하루 한도 100달러).
+
+## 91. 조율 · 구현 · M7 ← 콘텐츠 37차 — 2027-01-06 뒤 보충 길: Realtime 으로 cedar 가 이어진다 (12-28)
+
+- **된다.** Speech API(gpt-4o-mini-tts)는 2027-01-06 에 닫힌다. 그 뒤 고침·새 줄은 Realtime API `gpt-realtime-2.1-mini` 로 같은 이름의 목소리 `cedar` 를 쓴다. 대화 연결 하나에 글 한 줄을 보내 오디오(pcm16 · 24 kHz)만 받는 꼴로 시험했다(`feat/play-method-admin` `scripts/play/sound/openai-tts-lib.mjs` 의 `realtimeSpeak`).
+- **같은 목소리인가 — 잰 값:** 문장·낭독 10줄의 높이 중앙값 Speech cedar 142 Hz ↔ Realtime cedar 143 Hz. 음색(평균 스펙트럼 코사인) 0.990 — cedar 에게 가장 가까운 짝(다른 목소리와는 0.906~0.983). 모델에게 「같은 사람인가」를 물으면 목소리 식별이라며 답을 거절해 숫자로만 쟀다. 견본은 `docs/vocaflow-2.0/play-sound-samples/realtime-2.1-mini-cedar/`(귀로 견줄 것: 같은 폴더 `gpt-4o-mini-tts-cedar/`).
+- **조심할 점:** Realtime 은 글을 그대로 읽는다는 보장이 없다(OpenAI 안내: "may not match your text word for word"). 견본 20줄 가운데 한 줄 앞에 「No」를 더했다. 그래서 보충도 지금과 같은 받아 적기 대조(셋 가운데 하나 통과 · 두 번 탈락은 목록)를 거친다. 값은 줄당 토큰으로 매겨진다(한 줄 「Where is a bird?」 = 출력 오디오 44 토큰).
+- **할 일 없음(지금):** 1월 6일 전에 Speech API 로 전체를 만든다(진행 중 — 코스·낭독 §89·§90, 바꾸기·새 책 이어 감). 1월 4일까지 남은 것이 있으면 수와 Realtime 으로 잇는 길을 다시 적는다.
