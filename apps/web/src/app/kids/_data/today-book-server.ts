@@ -28,6 +28,8 @@ import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-sho
 import { DECODE_PASS_COOKIE, decodePassedIn } from '@/lib/play-content/decode-check'
 import type { BookMeeting } from '@/lib/play-content/book-reads'
 import { playMotionEnabled, playStoryVideoBase } from './motion-server'
+import { loadDevPlayEdition } from './edition-server'
+import { editionElements, editionIllustrations } from '@/lib/play-content/play-edition'
 
 /**
  * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
@@ -118,7 +120,9 @@ export async function devReleaseRows(db: SupabaseClient, devIds: readonly string
 export async function shelfBooksOf(db: SupabaseClient, ids: readonly string[]): Promise<ShelfBook[]> {
   const parts = await Promise.all(chunks(ids).map(part => db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', part)))
   if (parts.some(part => part.error || !Array.isArray(part.data))) throw new Error('books unavailable')
-  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] }))
+  // 섬 1·2 새 판(isl12-e2 · 개발 채널 전용): 판의 쪽 그림을 입힌다 — 순번 · 쪽 글이 맞는 쪽만. 운영 · 판 없음이면 그대로.
+  const edition = await loadDevPlayEdition(db)
+  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: editionIllustrations(book.id, Array.isArray(book.illustrations) ? book.illustrations : [], edition).illustrations }))
 }
 
 export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {
@@ -143,6 +147,9 @@ export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowM
     if (!rows.length) return { today: [], walks: [] }
     // 58차: 개발에서만 섬 4~6 책 낭독을 OpenAI cedar 문장 클립으로 다시 잇는다(옛 Gemini 쪽 파일은 쓰지 않는다). 운영 꾸러미는 그대로.
     if (!isProductionNodeEnv(env)) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: withOpenaiNarration(row.elements as Record<string, unknown>, row.book_id) } : row))
+    // 섬 1·2 새 판: 섬 1 물음 15 새 안(읽어 주기 첫 물음). 판이 본 옛 물음과 같을 때만 바꾼다.
+    const edition = await loadDevPlayEdition(db)
+    if (edition) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: editionElements(row.book_id, row.elements as Record<string, unknown>, edition) } : row))
     const shelfBooks = await shelfBooksOf(db, [...new Set(rows.map(row => row.book_id))])
     return { today: todayBookShelf(rows, shelfBooks, { devOpen }), walks: pictureWalkShelf(rows, shelfBooks, word => wordClipSrc(`word/${word}`), { devOpen }) }
   } catch {

@@ -1,0 +1,1064 @@
+[
+ {
+  "local": "art-src/game/story-isl1b/animal-homes/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-homes/386f5a55ebe5aa4cd2fb362121668a76b89ee6c24952bcbcc1ec79a185dafc52.webp",
+  "sha256": "386f5a55ebe5aa4cd2fb362121668a76b89ee6c24952bcbcc1ec79a185dafc52",
+  "bytes": 359896
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-homes/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-homes/ad4f7be676698d2e38ca48c0ced9c79d524938950514d54eb5f6f40ea58c22f2.webp",
+  "sha256": "ad4f7be676698d2e38ca48c0ced9c79d524938950514d54eb5f6f40ea58c22f2",
+  "bytes": 325418
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-homes/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-homes/660b3ac8d8158b173ffc0d8a575debdce07446fd506fdd1ac636a8de0618d7d8.webp",
+  "sha256": "660b3ac8d8158b173ffc0d8a575debdce07446fd506fdd1ac636a8de0618d7d8",
+  "bytes": 322190
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-homes/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-homes/e704134afb256d7fe5e849862626375cdad0760f9941d2f30ce65cca7431627f.webp",
+  "sha256": "e704134afb256d7fe5e849862626375cdad0760f9941d2f30ce65cca7431627f",
+  "bytes": 332376
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-homes/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-homes/3cb8f45780192f0b0d3dbe62539f215bc963ab34cffa5f8baa91bb09ed09456b.webp",
+  "sha256": "3cb8f45780192f0b0d3dbe62539f215bc963ab34cffa5f8baa91bb09ed09456b",
+  "bytes": 356840
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-sounds/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-sounds/0b0f78462a1738d5087a6340b8c50ae1e9f61935731bc3483f8002c88a539460.webp",
+  "sha256": "0b0f78462a1738d5087a6340b8c50ae1e9f61935731bc3483f8002c88a539460",
+  "bytes": 356142
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-sounds/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-sounds/e8a4de2852ce816a701e10824d42b3a4cb12bb097bb8f949218175eae8207eee.webp",
+  "sha256": "e8a4de2852ce816a701e10824d42b3a4cb12bb097bb8f949218175eae8207eee",
+  "bytes": 397310
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-sounds/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-sounds/e2046f27d85a12a2dd7c8a30ab18a746e1d385e00d56963d45248472f53f7b96.webp",
+  "sha256": "e2046f27d85a12a2dd7c8a30ab18a746e1d385e00d56963d45248472f53f7b96",
+  "bytes": 366100
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-sounds/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-sounds/106292a94b54e214512c0a69c535e123867f043609ce5e85de9b9df14b2c1fe2.webp",
+  "sha256": "106292a94b54e214512c0a69c535e123867f043609ce5e85de9b9df14b2c1fe2",
+  "bytes": 362684
+ },
+ {
+  "local": "art-src/game/story-isl1b/animal-sounds/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-animal-sounds/886aac0dcdef85345dd61b757e5208f69811290201d83010bb7d07fcb6729cc6.webp",
+  "sha256": "886aac0dcdef85345dd61b757e5208f69811290201d83010bb7d07fcb6729cc6",
+  "bytes": 292654
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/2bfce9c57dd939aeb6fa6238371232d2f445ad62ce63a62ab987e488e997a561.webp",
+  "sha256": "2bfce9c57dd939aeb6fa6238371232d2f445ad62ce63a62ab987e488e997a561",
+  "bytes": 406638
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/d7476a10cc4ea463e54b56248eaa37301cad6d5d3c1ff47f0ee0b8500bb9702d.webp",
+  "sha256": "d7476a10cc4ea463e54b56248eaa37301cad6d5d3c1ff47f0ee0b8500bb9702d",
+  "bytes": 385806
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/66a60bcd40fc73cda19f7a00b99acb5fd4a4d3f6747e41c16703a6733b677e25.webp",
+  "sha256": "66a60bcd40fc73cda19f7a00b99acb5fd4a4d3f6747e41c16703a6733b677e25",
+  "bytes": 297206
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/68e44ccacf1ea3f972691cc787f2db51d47dd0813aa327625076ed90c3b5a06b.webp",
+  "sha256": "68e44ccacf1ea3f972691cc787f2db51d47dd0813aa327625076ed90c3b5a06b",
+  "bytes": 356860
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/c5b9f07e778ab29aa0c17474b088c3517c10b69b1d648bae7521115a761059f2.webp",
+  "sha256": "c5b9f07e778ab29aa0c17474b088c3517c10b69b1d648bae7521115a761059f2",
+  "bytes": 392850
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/5d1dfa9793ba3b476a8c3048948f8d0a67011d4e9cf242f3ea187f03e1ee8165.webp",
+  "sha256": "5d1dfa9793ba3b476a8c3048948f8d0a67011d4e9cf242f3ea187f03e1ee8165",
+  "bytes": 267538
+ },
+ {
+  "local": "art-src/game/story-isl1b/animals/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-animals/b535a05c62f036f4581bb30c3fc793a17158f071e6e6db2dd36bb8622367fc4e.webp",
+  "sha256": "b535a05c62f036f4581bb30c3fc793a17158f071e6e6db2dd36bb8622367fc4e",
+  "bytes": 398842
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/9320df47bbf39331cc081098b652e9d30937ef2cbb9ed48648b7b586a05f27cf.webp",
+  "sha256": "9320df47bbf39331cc081098b652e9d30937ef2cbb9ed48648b7b586a05f27cf",
+  "bytes": 339040
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/966f530ea3365d7b1cdda1144ed768232a206d107a283d7cf714a5ada543de58.webp",
+  "sha256": "966f530ea3365d7b1cdda1144ed768232a206d107a283d7cf714a5ada543de58",
+  "bytes": 369214
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/205350ac6189d4ad8a81b3c965acaacabd978e7beb63e9e4e9d6e1dc2afe9fd0.webp",
+  "sha256": "205350ac6189d4ad8a81b3c965acaacabd978e7beb63e9e4e9d6e1dc2afe9fd0",
+  "bytes": 157376
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/2022056f51a356ab36980e7b4c4effbecbc629be95c62f3e19b809bafd119cec.webp",
+  "sha256": "2022056f51a356ab36980e7b4c4effbecbc629be95c62f3e19b809bafd119cec",
+  "bytes": 304526
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/50adcdb17283e1b2c47a5406d182265dae5beb0d4ebe7da3cbb57ed315d9ab52.webp",
+  "sha256": "50adcdb17283e1b2c47a5406d182265dae5beb0d4ebe7da3cbb57ed315d9ab52",
+  "bytes": 405108
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/1192cbdaf0e48f00a736aaf7429f3ff51f7c8c79e77db56c76b4b4ec4ae602e6.webp",
+  "sha256": "1192cbdaf0e48f00a736aaf7429f3ff51f7c8c79e77db56c76b4b4ec4ae602e6",
+  "bytes": 117976
+ },
+ {
+  "local": "art-src/game/story-isl1b/big-small/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-big-small/e99a55edfa53e69e955af6a5eba8bf3c0da587bcb5a5ec7c4229d459b513283c.webp",
+  "sha256": "e99a55edfa53e69e955af6a5eba8bf3c0da587bcb5a5ec7c4229d459b513283c",
+  "bytes": 333058
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/d275dc1af141d4de054b43f8f36b3015911cbf69085456a03348868a3192f2e6.webp",
+  "sha256": "d275dc1af141d4de054b43f8f36b3015911cbf69085456a03348868a3192f2e6",
+  "bytes": 327022
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/005b03f82479ebe7f5571de533a7d2404399167c4282c9c0f7fb7cf2f95e0d3a.webp",
+  "sha256": "005b03f82479ebe7f5571de533a7d2404399167c4282c9c0f7fb7cf2f95e0d3a",
+  "bytes": 265158
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/5bd3c6f042057ff9792e11817b252b74b425bb5a0b7ed4baf86d1cb3af2ff344.webp",
+  "sha256": "5bd3c6f042057ff9792e11817b252b74b425bb5a0b7ed4baf86d1cb3af2ff344",
+  "bytes": 220596
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/c714da717e0abfa0f56dc23f1d8795a84c11c3e3fd1c0d0eac504513c1961869.webp",
+  "sha256": "c714da717e0abfa0f56dc23f1d8795a84c11c3e3fd1c0d0eac504513c1961869",
+  "bytes": 197562
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/9b85036e966a45a73c71983625e220b7153253b49b1f3ffbfd24f4094dc54085.webp",
+  "sha256": "9b85036e966a45a73c71983625e220b7153253b49b1f3ffbfd24f4094dc54085",
+  "bytes": 308678
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/b7383205f68869494d239526b74b7f1922f99f739d70561e06145a39a0ca27bf.webp",
+  "sha256": "b7383205f68869494d239526b74b7f1922f99f739d70561e06145a39a0ca27bf",
+  "bytes": 364238
+ },
+ {
+  "local": "art-src/game/story-isl1b/breakfast/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-breakfast/f3116240ac6174e81e2d45db7029bc0d3aad11b460036b33f5c38ebe1ca0b917.webp",
+  "sha256": "f3116240ac6174e81e2d45db7029bc0d3aad11b460036b33f5c38ebe1ca0b917",
+  "bytes": 349512
+ },
+ {
+  "local": "art-src/game/story-isl1b/color-room/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-color-room/c0efa14318f5a02243ac563527b31236cd8809a6d705f0a68944e3785069e03c.webp",
+  "sha256": "c0efa14318f5a02243ac563527b31236cd8809a6d705f0a68944e3785069e03c",
+  "bytes": 462206
+ },
+ {
+  "local": "art-src/game/story-isl1b/color-room/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-color-room/007f1cc2c5090ac91f77f2657ed46f8de5e92f026464a1ed4a6cd26eaf7732a8.webp",
+  "sha256": "007f1cc2c5090ac91f77f2657ed46f8de5e92f026464a1ed4a6cd26eaf7732a8",
+  "bytes": 383636
+ },
+ {
+  "local": "art-src/game/story-isl1b/color-room/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-color-room/cd81f0ff3f9f658643a7da13333b5ae743ed762518c79786cdfe1bc3699e76bd.webp",
+  "sha256": "cd81f0ff3f9f658643a7da13333b5ae743ed762518c79786cdfe1bc3699e76bd",
+  "bytes": 442962
+ },
+ {
+  "local": "art-src/game/story-isl1b/color-room/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-color-room/d889937dc4ed6b70df71eecf2dd497b464c532bfbe7f6a6a6b143e792dea8355.webp",
+  "sha256": "d889937dc4ed6b70df71eecf2dd497b464c532bfbe7f6a6a6b143e792dea8355",
+  "bytes": 349154
+ },
+ {
+  "local": "art-src/game/story-isl1b/color-room/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-color-room/7bcedc83fc2f94578571c56af85c5f6800517d286498aacf229a34504ee91f5d.webp",
+  "sha256": "7bcedc83fc2f94578571c56af85c5f6800517d286498aacf229a34504ee91f5d",
+  "bytes": 308014
+ },
+ {
+  "local": "art-src/game/story-isl1b/color-room/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-color-room/4e2aa20e8df2b850f0c52ad2cd75cb851c056baeb5b46454698a638cfc36c607.webp",
+  "sha256": "4e2aa20e8df2b850f0c52ad2cd75cb851c056baeb5b46454698a638cfc36c607",
+  "bytes": 318014
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/25553b952db09103015d2019915f6816a8416f137a3b540d1fd2e2ffec0e9deb.webp",
+  "sha256": "25553b952db09103015d2019915f6816a8416f137a3b540d1fd2e2ffec0e9deb",
+  "bytes": 335220
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/d16fae8c504e6d6154ea50c905f4fa7111a16834f57758df237d5ecc5485268c.webp",
+  "sha256": "d16fae8c504e6d6154ea50c905f4fa7111a16834f57758df237d5ecc5485268c",
+  "bytes": 330072
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/83fb0bce3e878bb36ad23e1a9566cb59bf38b9c07d71eb6a035d0f6411c559d2.webp",
+  "sha256": "83fb0bce3e878bb36ad23e1a9566cb59bf38b9c07d71eb6a035d0f6411c559d2",
+  "bytes": 261780
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/659026c8c06e5585dd243182b6d6a488644d66552e45df90366ac13efaec9085.webp",
+  "sha256": "659026c8c06e5585dd243182b6d6a488644d66552e45df90366ac13efaec9085",
+  "bytes": 192478
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/dc2a09bd4eac123d706fcc8f0d912c3cd14aff03846f865f4db808ee06c16e71.webp",
+  "sha256": "dc2a09bd4eac123d706fcc8f0d912c3cd14aff03846f865f4db808ee06c16e71",
+  "bytes": 384244
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/7f99d95803029d3cce7a1ab3b98b566f087d1036b6df31cd68894770ee29fb26.webp",
+  "sha256": "7f99d95803029d3cce7a1ab3b98b566f087d1036b6df31cd68894770ee29fb26",
+  "bytes": 159134
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-colors/dff48a284b49b426be521325052aa264f0caa70e7743036a6068b37f827ac3ed.webp",
+  "sha256": "dff48a284b49b426be521325052aa264f0caa70e7743036a6068b37f827ac3ed",
+  "bytes": 245260
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/20c15ec03a5e2119c6ebb384a7d5b02550e403f06e6384d89c571e7860666c87.webp",
+  "sha256": "20c15ec03a5e2119c6ebb384a7d5b02550e403f06e6384d89c571e7860666c87",
+  "bytes": 401274
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/2f0d626cc3675ef8796d4b341db20c395b0bc3b16fe82a92885f594b06d80440.webp",
+  "sha256": "2f0d626cc3675ef8796d4b341db20c395b0bc3b16fe82a92885f594b06d80440",
+  "bytes": 402636
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/c1d544e0b26a600d1123b5a337c505ec2c32bea7a07f9e40d3faa7b7da64af18.webp",
+  "sha256": "c1d544e0b26a600d1123b5a337c505ec2c32bea7a07f9e40d3faa7b7da64af18",
+  "bytes": 349476
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/50f50cb27c6b449d3eaecb28b9b38dbdb71af1dd8db44e2e77836178f6e89289.webp",
+  "sha256": "50f50cb27c6b449d3eaecb28b9b38dbdb71af1dd8db44e2e77836178f6e89289",
+  "bytes": 348144
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/01aa12022d42178b02b43d8d86d07c42b1ea523bdde257879af563f9c2ae23fc.webp",
+  "sha256": "01aa12022d42178b02b43d8d86d07c42b1ea523bdde257879af563f9c2ae23fc",
+  "bytes": 341924
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/9288cb16ecdd1109753866cd357f5287110cedaec0b5eb0513b70fe2e50a1284.webp",
+  "sha256": "9288cb16ecdd1109753866cd357f5287110cedaec0b5eb0513b70fe2e50a1284",
+  "bytes": 322574
+ },
+ {
+  "local": "art-src/game/story-isl1b/colors-race-01/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-colors-race-01/816910d1edc54453de584b26aabd86d1e61760442ee5505a57a21d100dec4975.webp",
+  "sha256": "816910d1edc54453de584b26aabd86d1e61760442ee5505a57a21d100dec4975",
+  "bytes": 318668
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/442211a8556b1a6c13c2cda83a9f0b717dc646f7f705fe26583020507ce1deb9.webp",
+  "sha256": "442211a8556b1a6c13c2cda83a9f0b717dc646f7f705fe26583020507ce1deb9",
+  "bytes": 250714
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/c247c56bf737c62be978c6abc7b881e58c419d20e49181b70651bab6210232ca.webp",
+  "sha256": "c247c56bf737c62be978c6abc7b881e58c419d20e49181b70651bab6210232ca",
+  "bytes": 314466
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/cc7f0ac273bd35731c12f362f8f1d41bdeb29f9a6fb1ff0bfde1c0536211ec9b.webp",
+  "sha256": "cc7f0ac273bd35731c12f362f8f1d41bdeb29f9a6fb1ff0bfde1c0536211ec9b",
+  "bytes": 291302
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/7af638e1249b3e6871f1bb38f77d36db34daefcbb6dd3140017a72bcd4e7e1a7.webp",
+  "sha256": "7af638e1249b3e6871f1bb38f77d36db34daefcbb6dd3140017a72bcd4e7e1a7",
+  "bytes": 313734
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/95871166709171053fc487a08c6678be36877077ea2abd5d012fbd362e224f14.webp",
+  "sha256": "95871166709171053fc487a08c6678be36877077ea2abd5d012fbd362e224f14",
+  "bytes": 251722
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/705c7811a710c29b3547c4800b50f3d883817b1e9c3ab3d87e1e7fc02be4e00d.webp",
+  "sha256": "705c7811a710c29b3547c4800b50f3d883817b1e9c3ab3d87e1e7fc02be4e00d",
+  "bytes": 249092
+ },
+ {
+  "local": "art-src/game/story-isl1b/count-picnic/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-count-picnic/2b530fa65ed46d0f1ec69bdce41ac5750b2ccbeb695e98df79da6b4c1f95ccc7.webp",
+  "sha256": "2b530fa65ed46d0f1ec69bdce41ac5750b2ccbeb695e98df79da6b4c1f95ccc7",
+  "bytes": 224266
+ },
+ {
+  "local": "art-src/game/story-isl1b/dress-up/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-dress-up/153215287991a44035251062eaa6f0542b4180b86adf50fe3bbd3e9a8dbaa2b3.webp",
+  "sha256": "153215287991a44035251062eaa6f0542b4180b86adf50fe3bbd3e9a8dbaa2b3",
+  "bytes": 376660
+ },
+ {
+  "local": "art-src/game/story-isl1b/dress-up/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-dress-up/0b0962b503a95b1299f60e367d26141e1cc5592aaabe68eb6ee665aefc2ba977.webp",
+  "sha256": "0b0962b503a95b1299f60e367d26141e1cc5592aaabe68eb6ee665aefc2ba977",
+  "bytes": 342798
+ },
+ {
+  "local": "art-src/game/story-isl1b/dress-up/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-dress-up/4c2059b85b0c5c107abdcc3c43ebb2bf4a6f474a86eb8fc4926c44175ba65d58.webp",
+  "sha256": "4c2059b85b0c5c107abdcc3c43ebb2bf4a6f474a86eb8fc4926c44175ba65d58",
+  "bytes": 307928
+ },
+ {
+  "local": "art-src/game/story-isl1b/dress-up/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-dress-up/4793d292ffbb2568439e9d0715444f3d85de6517409b0e59811d80a66eb3dc5f.webp",
+  "sha256": "4793d292ffbb2568439e9d0715444f3d85de6517409b0e59811d80a66eb3dc5f",
+  "bytes": 330106
+ },
+ {
+  "local": "art-src/game/story-isl1b/dress-up/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-dress-up/78927ba1ed7cf32704cb5a29579f50ba9944ae1696b67eb20048a5aedad8e754.webp",
+  "sha256": "78927ba1ed7cf32704cb5a29579f50ba9944ae1696b67eb20048a5aedad8e754",
+  "bytes": 293814
+ },
+ {
+  "local": "art-src/game/story-isl1b/dress-up/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-dress-up/8e5c3762bdfeef641d1f89beb287bb84e3317030b5d03dfb4ad7ad100a023f92.webp",
+  "sha256": "8e5c3762bdfeef641d1f89beb287bb84e3317030b5d03dfb4ad7ad100a023f92",
+  "bytes": 305440
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/322b82d89fe3bc811010b423d44f3ba178256816ae096fc3a056ef289e37ad68.webp",
+  "sha256": "322b82d89fe3bc811010b423d44f3ba178256816ae096fc3a056ef289e37ad68",
+  "bytes": 456194
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/2499601867a2c8c4fb0ad5b04ba78437d260f9c71966b32831c1e39cf41798db.webp",
+  "sha256": "2499601867a2c8c4fb0ad5b04ba78437d260f9c71966b32831c1e39cf41798db",
+  "bytes": 369488
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/dcb987e16d243c9eca109c18133f5037eb9087f7fc9fad4107f13aaa1c7e587a.webp",
+  "sha256": "dcb987e16d243c9eca109c18133f5037eb9087f7fc9fad4107f13aaa1c7e587a",
+  "bytes": 477494
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/8d0da40cd28cc84085c981fe06e08535b603d68bf519bbf7783176c645b988bb.webp",
+  "sha256": "8d0da40cd28cc84085c981fe06e08535b603d68bf519bbf7783176c645b988bb",
+  "bytes": 374984
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/5e1e6fe8a9795c8365d494fa0ce541ffce229d37d767c1a524e3cd1dfa23f01f.webp",
+  "sha256": "5e1e6fe8a9795c8365d494fa0ce541ffce229d37d767c1a524e3cd1dfa23f01f",
+  "bytes": 390024
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/bfe4d0e4d6427e52cd8ec97db28ee800baa05bfc06d0355fda34ff8d09678ab2.webp",
+  "sha256": "bfe4d0e4d6427e52cd8ec97db28ee800baa05bfc06d0355fda34ff8d09678ab2",
+  "bytes": 375572
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/943731d3ae1d14ad2fd008c20fd240a220317f1705cefc0839b10f617f0e3b4f.webp",
+  "sha256": "943731d3ae1d14ad2fd008c20fd240a220317f1705cefc0839b10f617f0e3b4f",
+  "bytes": 364704
+ },
+ {
+  "local": "art-src/game/story-isl1b/everyday-review/p8.webp",
+  "object": "editions/isl12-e2/unit-fit-everyday-review/87ae5fa395f715d98bae63af276d4a7c63168de6dfa66251430dd685286db8b4.webp",
+  "sha256": "87ae5fa395f715d98bae63af276d4a7c63168de6dfa66251430dd685286db8b4",
+  "bytes": 404436
+ },
+ {
+  "local": "art-src/game/story-isl1b/family-trip/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-family-trip/eb040be7016501af9ccfe9f434c1c2a0ce82d29f6ca8c97565e05c07fcb236dc.webp",
+  "sha256": "eb040be7016501af9ccfe9f434c1c2a0ce82d29f6ca8c97565e05c07fcb236dc",
+  "bytes": 303486
+ },
+ {
+  "local": "art-src/game/story-isl1b/family-trip/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-family-trip/17968d1af32123f09d66ae98f3deae61a251c24377063d0aba4409838adc2026.webp",
+  "sha256": "17968d1af32123f09d66ae98f3deae61a251c24377063d0aba4409838adc2026",
+  "bytes": 242076
+ },
+ {
+  "local": "art-src/game/story-isl1b/family-trip/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-family-trip/3f4243c5ce4b93c4a4fe11fbe015f38b7d7664ceb85bfcd6eb686be518de5f5c.webp",
+  "sha256": "3f4243c5ce4b93c4a4fe11fbe015f38b7d7664ceb85bfcd6eb686be518de5f5c",
+  "bytes": 248294
+ },
+ {
+  "local": "art-src/game/story-isl1b/family-trip/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-family-trip/c44141f2129852295c2f339a5b3db69e54bb9f7c0f60dbd39e758ab4f66f4eac.webp",
+  "sha256": "c44141f2129852295c2f339a5b3db69e54bb9f7c0f60dbd39e758ab4f66f4eac",
+  "bytes": 300392
+ },
+ {
+  "local": "art-src/game/story-isl1b/family-trip/p8.webp",
+  "object": "editions/isl12-e2/unit-fit-family-trip/68cf41de880c0212a406b87810f539a254a7f69076b33e9f2a0ca606a8e53b45.webp",
+  "sha256": "68cf41de880c0212a406b87810f539a254a7f69076b33e9f2a0ca606a8e53b45",
+  "bytes": 329342
+ },
+ {
+  "local": "art-src/game/story-isl1b/feelings/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-feelings/a13ab84cebbef97f47cff3fb8d710f5a6dd8040389e97e5466cbf7bc7d23a47f.webp",
+  "sha256": "a13ab84cebbef97f47cff3fb8d710f5a6dd8040389e97e5466cbf7bc7d23a47f",
+  "bytes": 291512
+ },
+ {
+  "local": "art-src/game/story-isl1b/feelings/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-feelings/1cbe3e6bb3ac736b6a9e739313a975067e23d467b3f5583a5b43ece618892d74.webp",
+  "sha256": "1cbe3e6bb3ac736b6a9e739313a975067e23d467b3f5583a5b43ece618892d74",
+  "bytes": 270942
+ },
+ {
+  "local": "art-src/game/story-isl1b/feelings/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-feelings/20832e59b8e7b51a1ff446f11ef70970e1bdc3346f075d628118b69335744874.webp",
+  "sha256": "20832e59b8e7b51a1ff446f11ef70970e1bdc3346f075d628118b69335744874",
+  "bytes": 220528
+ },
+ {
+  "local": "art-src/game/story-isl1b/feelings/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-feelings/9f71a809c622748e78b718317a81621a054f68c3234ee7b72f139dffe02cc479.webp",
+  "sha256": "9f71a809c622748e78b718317a81621a054f68c3234ee7b72f139dffe02cc479",
+  "bytes": 363824
+ },
+ {
+  "local": "art-src/game/story-isl1b/feet-go/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-feet-go/60395e27ffc8c8e6eb8602e88266c8858e773c6d7483d6741330265b49c4834a.webp",
+  "sha256": "60395e27ffc8c8e6eb8602e88266c8858e773c6d7483d6741330265b49c4834a",
+  "bytes": 302360
+ },
+ {
+  "local": "art-src/game/story-isl1b/feet-go/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-feet-go/4fc3b5ec8ff3288fae4863015503351dbf7c3906181f71df737b863722015378.webp",
+  "sha256": "4fc3b5ec8ff3288fae4863015503351dbf7c3906181f71df737b863722015378",
+  "bytes": 302476
+ },
+ {
+  "local": "art-src/game/story-isl1b/feet-go/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-feet-go/07ed6fdb37bc39ec760bb53ee59b08f877995537e5cba18d4036038a9e81c5bf.webp",
+  "sha256": "07ed6fdb37bc39ec760bb53ee59b08f877995537e5cba18d4036038a9e81c5bf",
+  "bytes": 365368
+ },
+ {
+  "local": "art-src/game/story-isl1b/feet-go/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-feet-go/2c9bb079a23ee7f1882ec0b7d2fcaacde9329efd989435da3425bb0199aa9635.webp",
+  "sha256": "2c9bb079a23ee7f1882ec0b7d2fcaacde9329efd989435da3425bb0199aa9635",
+  "bytes": 249710
+ },
+ {
+  "local": "art-src/game/story-isl1b/feet-go/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-feet-go/0e72caa80d55abae9bdda92a231624b59da29fe9d77f57533d0da895197e73f6.webp",
+  "sha256": "0e72caa80d55abae9bdda92a231624b59da29fe9d77f57533d0da895197e73f6",
+  "bytes": 350918
+ },
+ {
+  "local": "art-src/game/story-isl1b/feet-go/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-feet-go/ba2f3e14ed56f6040f2ad1cbe4bd4d1392a6fff62348f1eda7c398daf59c59ad.webp",
+  "sha256": "ba2f3e14ed56f6040f2ad1cbe4bd4d1392a6fff62348f1eda7c398daf59c59ad",
+  "bytes": 336324
+ },
+ {
+  "local": "art-src/game/story-isl1b/first-picnic/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-first-picnic/673f47cd32c8255cb64d13364f5d48186988f39954997292ea7dcc5622b12fa5.webp",
+  "sha256": "673f47cd32c8255cb64d13364f5d48186988f39954997292ea7dcc5622b12fa5",
+  "bytes": 440636
+ },
+ {
+  "local": "art-src/game/story-isl1b/first-picnic/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-first-picnic/9b6101e0360c9294d9a56983db3b80a4f9fce0c7d8a9840fcdb1cf7465a83cb9.webp",
+  "sha256": "9b6101e0360c9294d9a56983db3b80a4f9fce0c7d8a9840fcdb1cf7465a83cb9",
+  "bytes": 447924
+ },
+ {
+  "local": "art-src/game/story-isl1b/first-picnic/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-first-picnic/23aeed67caeb40007dc927e65e20ad755035ca91ee60567dca193d2bba530664.webp",
+  "sha256": "23aeed67caeb40007dc927e65e20ad755035ca91ee60567dca193d2bba530664",
+  "bytes": 407674
+ },
+ {
+  "local": "art-src/game/story-isl1b/first-picnic/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-first-picnic/5603a3b6e754350c9fe7673c5d39b44f7e1016356fb8d44cf396fa0cd51e0280.webp",
+  "sha256": "5603a3b6e754350c9fe7673c5d39b44f7e1016356fb8d44cf396fa0cd51e0280",
+  "bytes": 530968
+ },
+ {
+  "local": "art-src/game/story-isl1b/first-picnic/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-first-picnic/ee7f3e419b14a1259999363e34899676124d2846633192ee21083f0fa780e033.webp",
+  "sha256": "ee7f3e419b14a1259999363e34899676124d2846633192ee21083f0fa780e033",
+  "bytes": 388080
+ },
+ {
+  "local": "art-src/game/story-isl1b/garden-trip/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-garden-trip/51bb11af18beb98ca301a22d33dcf2dd5f5dc05cb94de4d079f1681802f4bbc8.webp",
+  "sha256": "51bb11af18beb98ca301a22d33dcf2dd5f5dc05cb94de4d079f1681802f4bbc8",
+  "bytes": 394254
+ },
+ {
+  "local": "art-src/game/story-isl1b/garden-trip/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-garden-trip/a582f7f4648f60f1836e5bd5157d196da4d76864cda3ffd5984594c11a5e4909.webp",
+  "sha256": "a582f7f4648f60f1836e5bd5157d196da4d76864cda3ffd5984594c11a5e4909",
+  "bytes": 355706
+ },
+ {
+  "local": "art-src/game/story-isl1b/garden-trip/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-garden-trip/6a5c8d401a6f1c515ccb1b794cb84d8dcc69d8e4d2b73a08b0bc7df4e799b72b.webp",
+  "sha256": "6a5c8d401a6f1c515ccb1b794cb84d8dcc69d8e4d2b73a08b0bc7df4e799b72b",
+  "bytes": 219278
+ },
+ {
+  "local": "art-src/game/story-isl1b/garden-trip/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-garden-trip/aabb42295e2368ed4e5aba80dad8c77a4392c1255ed3d0c4e12edbc313cd1588.webp",
+  "sha256": "aabb42295e2368ed4e5aba80dad8c77a4392c1255ed3d0c4e12edbc313cd1588",
+  "bytes": 225412
+ },
+ {
+  "local": "art-src/game/story-isl1b/hands-help/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-hands-help/e018e8ce48d13d39f13caec7c7b45a88870f63f0e47b802251d4ddf9d18f8824.webp",
+  "sha256": "e018e8ce48d13d39f13caec7c7b45a88870f63f0e47b802251d4ddf9d18f8824",
+  "bytes": 283048
+ },
+ {
+  "local": "art-src/game/story-isl1b/hands-help/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-hands-help/0706cb0fea56c969b6351065f9ac99e573ea6ac030f445e2281e733efd2de76a.webp",
+  "sha256": "0706cb0fea56c969b6351065f9ac99e573ea6ac030f445e2281e733efd2de76a",
+  "bytes": 258988
+ },
+ {
+  "local": "art-src/game/story-isl1b/hands-help/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-hands-help/fb12b6efa3798571227d440f4af21f0c1c3c29adb379b7538f48ec23814ab90c.webp",
+  "sha256": "fb12b6efa3798571227d440f4af21f0c1c3c29adb379b7538f48ec23814ab90c",
+  "bytes": 252070
+ },
+ {
+  "local": "art-src/game/story-isl1b/hands-help/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-hands-help/9e959af229cdbc77f38f9d2a67fc3e006bc9bb6c78b7174a353ff478be662427.webp",
+  "sha256": "9e959af229cdbc77f38f9d2a67fc3e006bc9bb6c78b7174a353ff478be662427",
+  "bytes": 274744
+ },
+ {
+  "local": "art-src/game/story-isl1b/hands-help/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-hands-help/ee0f29485cebe3f74e45b0002dc0489e1d09363534f5c3231db4429c29d2d6fc.webp",
+  "sha256": "ee0f29485cebe3f74e45b0002dc0489e1d09363534f5c3231db4429c29d2d6fc",
+  "bytes": 308004
+ },
+ {
+  "local": "art-src/game/story-isl1b/hands-help/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-hands-help/34367178e099dd6007767a0985e9e8bed4aa660680b9fd295cecbd58422899cb.webp",
+  "sha256": "34367178e099dd6007767a0985e9e8bed4aa660680b9fd295cecbd58422899cb",
+  "bytes": 258802
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/c8a082575a5a4374b32bc1db0a3ff35de2d6b51cfe0df2fb6e09245569a489ae.webp",
+  "sha256": "c8a082575a5a4374b32bc1db0a3ff35de2d6b51cfe0df2fb6e09245569a489ae",
+  "bytes": 343526
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/8b433b5367e71f21e68740297385a3efc865fc13b75a86cc45f3c90bbe6c30e2.webp",
+  "sha256": "8b433b5367e71f21e68740297385a3efc865fc13b75a86cc45f3c90bbe6c30e2",
+  "bytes": 506782
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/d4a9106b697bd5ea00373f4602d5919c77600723de5f0776ad2d4be789d21a8e.webp",
+  "sha256": "d4a9106b697bd5ea00373f4602d5919c77600723de5f0776ad2d4be789d21a8e",
+  "bytes": 354792
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/34947f58a6ee5029df6bcb5c0e03c0376fd3a7badb9989d77a63c4127c60954b.webp",
+  "sha256": "34947f58a6ee5029df6bcb5c0e03c0376fd3a7badb9989d77a63c4127c60954b",
+  "bytes": 276862
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/871e6c90f8956bc62ae7a8c4938f03c21f0951aecfdbf8928f7fd8ef2e3809b0.webp",
+  "sha256": "871e6c90f8956bc62ae7a8c4938f03c21f0951aecfdbf8928f7fd8ef2e3809b0",
+  "bytes": 246772
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/5bc0c28f7966c9429bec2ad662b0fac9c742c73568a48eb6a4268ca9ac35d848.webp",
+  "sha256": "5bc0c28f7966c9429bec2ad662b0fac9c742c73568a48eb6a4268ca9ac35d848",
+  "bytes": 295656
+ },
+ {
+  "local": "art-src/game/story-isl1b/island-review/p8.webp",
+  "object": "editions/isl12-e2/unit-fit-island-review/78ca73619c90b716b9483c84a3267b001506bb73f1f81f9e0daa0a680068f241.webp",
+  "sha256": "78ca73619c90b716b9483c84a3267b001506bb73f1f81f9e0daa0a680068f241",
+  "bytes": 285840
+ },
+ {
+  "local": "art-src/game/story-isl1b/look-listen/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-look-listen/7db007449ef4f8e5dd87ce24357ace63abbdfcfcd40576fccb6e6ac51b00153d.webp",
+  "sha256": "7db007449ef4f8e5dd87ce24357ace63abbdfcfcd40576fccb6e6ac51b00153d",
+  "bytes": 511072
+ },
+ {
+  "local": "art-src/game/story-isl1b/look-listen/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-look-listen/f3a20c1e7f670fcdbc19555b4d0c10c0c24a266cadc14151e4d58b84b8637d60.webp",
+  "sha256": "f3a20c1e7f670fcdbc19555b4d0c10c0c24a266cadc14151e4d58b84b8637d60",
+  "bytes": 284430
+ },
+ {
+  "local": "art-src/game/story-isl1b/move-together/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-move-together/c8367073b20001153eef36d442bcdb3a220de42506edf5e6a5ceb0cc11e3a7a7.webp",
+  "sha256": "c8367073b20001153eef36d442bcdb3a220de42506edf5e6a5ceb0cc11e3a7a7",
+  "bytes": 221994
+ },
+ {
+  "local": "art-src/game/story-isl1b/move-together/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-move-together/7ab4b4347e1936cde9c0faa7223e60cf56b2ac81844166816bbed19b25e5c261.webp",
+  "sha256": "7ab4b4347e1936cde9c0faa7223e60cf56b2ac81844166816bbed19b25e5c261",
+  "bytes": 322020
+ },
+ {
+  "local": "art-src/game/story-isl1b/move-together/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-move-together/4871bb6063f9b09e291de60caade54dc3f1d39d7c31a64b389975054cebff0a7.webp",
+  "sha256": "4871bb6063f9b09e291de60caade54dc3f1d39d7c31a64b389975054cebff0a7",
+  "bytes": 354578
+ },
+ {
+  "local": "art-src/game/story-isl1b/move-together/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-move-together/3a1ab2631713131b22d80afe2217d761cb7ce0aaa414efbb9e2d4893ce5310bb.webp",
+  "sha256": "3a1ab2631713131b22d80afe2217d761cb7ce0aaa414efbb9e2d4893ce5310bb",
+  "bytes": 324738
+ },
+ {
+  "local": "art-src/game/story-isl1b/move-together/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-move-together/175abed3378186c9f3b63a1d07994126813d2638fb497ba7cea58bd2bf7cd94e.webp",
+  "sha256": "175abed3378186c9f3b63a1d07994126813d2638fb497ba7cea58bd2bf7cd94e",
+  "bytes": 251078
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-family/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-my-family/41b5dcc50f0e7b0d810d749b5fb29017f78ce824888edc5724bf72e1184d8cc5.webp",
+  "sha256": "41b5dcc50f0e7b0d810d749b5fb29017f78ce824888edc5724bf72e1184d8cc5",
+  "bytes": 431634
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-family/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-my-family/e002d22e49257a13daa9c6f891b0aac0d597c1a12cec571b17323a6319d839f9.webp",
+  "sha256": "e002d22e49257a13daa9c6f891b0aac0d597c1a12cec571b17323a6319d839f9",
+  "bytes": 399520
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-family/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-my-family/2682a1651bed0402ad266f4adc12c512b66d2bd168e30cde9e22a2081913d49d.webp",
+  "sha256": "2682a1651bed0402ad266f4adc12c512b66d2bd168e30cde9e22a2081913d49d",
+  "bytes": 356210
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-family/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-my-family/93d9c82e414950bd3f98556ec4934ba8afa4ed8448a9ebbf1b3087f322f0021f.webp",
+  "sha256": "93d9c82e414950bd3f98556ec4934ba8afa4ed8448a9ebbf1b3087f322f0021f",
+  "bytes": 372630
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-family/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-my-family/23dda9750f09052d25c837ba4655d430dacfbdaf23b7756ea78ded28feaf6666.webp",
+  "sha256": "23dda9750f09052d25c837ba4655d430dacfbdaf23b7756ea78ded28feaf6666",
+  "bytes": 455660
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-family/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-my-family/75eb8a63f12f8ccc80b93e867a8a552a2fc310c82ce1718867fd2611594b619e.webp",
+  "sha256": "75eb8a63f12f8ccc80b93e867a8a552a2fc310c82ce1718867fd2611594b619e",
+  "bytes": 408116
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-room/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-my-room/48ef27b7c5b10db13aa0e67f2ee13d66d2959686cdcef985541182a08bec468e.webp",
+  "sha256": "48ef27b7c5b10db13aa0e67f2ee13d66d2959686cdcef985541182a08bec468e",
+  "bytes": 382320
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-room/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-my-room/f5eda891fc3a1caeafb5f650f23a477ef52dc5fed996c19e8e69a748dcc616f7.webp",
+  "sha256": "f5eda891fc3a1caeafb5f650f23a477ef52dc5fed996c19e8e69a748dcc616f7",
+  "bytes": 381748
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-room/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-my-room/b85bc4483d2625f4cd01ac02241a929c6f5a85f95a10c991c934c7ba4bc36a54.webp",
+  "sha256": "b85bc4483d2625f4cd01ac02241a929c6f5a85f95a10c991c934c7ba4bc36a54",
+  "bytes": 383576
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-room/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-my-room/65f5e253249286a2ffd28889f4f5556fe8f59c8519105b0c9848cbab42a84c57.webp",
+  "sha256": "65f5e253249286a2ffd28889f4f5556fe8f59c8519105b0c9848cbab42a84c57",
+  "bytes": 473614
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-room/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-my-room/bf907d4d6399d6e8132e78a60d37adf333bbacdd6d94f72d1f01ef23305080ec.webp",
+  "sha256": "bf907d4d6399d6e8132e78a60d37adf333bbacdd6d94f72d1f01ef23305080ec",
+  "bytes": 366812
+ },
+ {
+  "local": "art-src/game/story-isl1b/my-room/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-my-room/20980171be999c2e2902952c21876e16c99ff4e3271f3939611c1b4134e9733b.webp",
+  "sha256": "20980171be999c2e2902952c21876e16c99ff4e3271f3939611c1b4134e9733b",
+  "bytes": 414362
+ },
+ {
+  "local": "art-src/game/story-isl1b/night-day/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-night-day/76b4074815088c1b52927f74c9e5ac925a6f3be74875ea813ae07930ac73fde1.webp",
+  "sha256": "76b4074815088c1b52927f74c9e5ac925a6f3be74875ea813ae07930ac73fde1",
+  "bytes": 338208
+ },
+ {
+  "local": "art-src/game/story-isl1b/night-day/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-night-day/1bf9b8769029897f8fa1078f9567e410d17500d84d6195717a402fcf0a526502.webp",
+  "sha256": "1bf9b8769029897f8fa1078f9567e410d17500d84d6195717a402fcf0a526502",
+  "bytes": 427602
+ },
+ {
+  "local": "art-src/game/story-isl1b/night-day/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-night-day/f5aa344b9d92ddf38f92d69a1c60c579d409058d55f2c2fb05cfe164b79f7a1b.webp",
+  "sha256": "f5aa344b9d92ddf38f92d69a1c60c579d409058d55f2c2fb05cfe164b79f7a1b",
+  "bytes": 347212
+ },
+ {
+  "local": "art-src/game/story-isl1b/night-day/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-night-day/04f7df0b951d4edbb141910036147469101c224180a85e5a07ffeb3e9d88ef95.webp",
+  "sha256": "04f7df0b951d4edbb141910036147469101c224180a85e5a07ffeb3e9d88ef95",
+  "bytes": 283034
+ },
+ {
+  "local": "art-src/game/story-isl1b/night-day/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-night-day/e7e58568450274103cdaf4a3044363bf6a5422bca6704c5ec4597853d4a90d9a.webp",
+  "sha256": "e7e58568450274103cdaf4a3044363bf6a5422bca6704c5ec4597853d4a90d9a",
+  "bytes": 321142
+ },
+ {
+  "local": "art-src/game/story-isl1b/night-day/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-night-day/651790fb8745421581f19807f4fc3505b16b55659230776aba3eb729964f36f6.webp",
+  "sha256": "651790fb8745421581f19807f4fc3505b16b55659230776aba3eb729964f36f6",
+  "bytes": 327372
+ },
+ {
+  "local": "art-src/game/story-isl1b/numbers/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-numbers/2d47ceabbf335ade2e63e8b4c06310322eb3555f02df4f7b33fbe853856d9e07.webp",
+  "sha256": "2d47ceabbf335ade2e63e8b4c06310322eb3555f02df4f7b33fbe853856d9e07",
+  "bytes": 389076
+ },
+ {
+  "local": "art-src/game/story-isl1b/numbers/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-numbers/3a26b4570dd5c082dd597b6528c3f539dfee256deb8f86ecfa7ca7d8c6554384.webp",
+  "sha256": "3a26b4570dd5c082dd597b6528c3f539dfee256deb8f86ecfa7ca7d8c6554384",
+  "bytes": 313782
+ },
+ {
+  "local": "art-src/game/story-isl1b/numbers/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-numbers/44bce42725d017ce69ed3af0e2440568d96664ea8fa6eca015e4aab7f8db1edf.webp",
+  "sha256": "44bce42725d017ce69ed3af0e2440568d96664ea8fa6eca015e4aab7f8db1edf",
+  "bytes": 356546
+ },
+ {
+  "local": "art-src/game/story-isl1b/numbers/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-numbers/25a4644056980daec306b705fcb8b67fee4d34baa142966fb870113998919b5d.webp",
+  "sha256": "25a4644056980daec306b705fcb8b67fee4d34baa142966fb870113998919b5d",
+  "bytes": 361986
+ },
+ {
+  "local": "art-src/game/story-isl1b/numbers/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-numbers/79eb9d475e719fdcc7086743527674b63ab3225808ebb0bdd75de8ce4a0b999c.webp",
+  "sha256": "79eb9d475e719fdcc7086743527674b63ab3225808ebb0bdd75de8ce4a0b999c",
+  "bytes": 317050
+ },
+ {
+  "local": "art-src/game/story-isl1b/numbers/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-numbers/ce2c1a5223f8ccfd89e62ea8be4d945cb87fb4d84d24966b469bc951b2a024cc.webp",
+  "sha256": "ce2c1a5223f8ccfd89e62ea8be4d945cb87fb4d84d24966b469bc951b2a024cc",
+  "bytes": 290240
+ },
+ {
+  "local": "art-src/game/story-isl1b/opposite-play/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-opposite-play/8cbd0dc96c7b0e727e141e26110ef0e3c72777ea12a43ca5c892fe4775928ca8.webp",
+  "sha256": "8cbd0dc96c7b0e727e141e26110ef0e3c72777ea12a43ca5c892fe4775928ca8",
+  "bytes": 333492
+ },
+ {
+  "local": "art-src/game/story-isl1b/opposite-play/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-opposite-play/3dd34ddb3970c2eaaf5387ab12582e9c6853957f3454b53ff15d23b46255f9ed.webp",
+  "sha256": "3dd34ddb3970c2eaaf5387ab12582e9c6853957f3454b53ff15d23b46255f9ed",
+  "bytes": 102298
+ },
+ {
+  "local": "art-src/game/story-isl1b/opposite-play/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-opposite-play/10fd6b90aeee5e5517fbfc1d2b5013ceed9a575000530183554eb18c81f4b8c0.webp",
+  "sha256": "10fd6b90aeee5e5517fbfc1d2b5013ceed9a575000530183554eb18c81f4b8c0",
+  "bytes": 212668
+ },
+ {
+  "local": "art-src/game/story-isl1b/opposite-play/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-opposite-play/fede201f8b5a1f08d21ffdb2948e8a4f1fdd864edf36de525797838ef4ef2184.webp",
+  "sha256": "fede201f8b5a1f08d21ffdb2948e8a4f1fdd864edf36de525797838ef4ef2184",
+  "bytes": 121120
+ },
+ {
+  "local": "art-src/game/story-isl1b/opposite-play/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-opposite-play/317209eea5c8a157f696ee8280da454e9a9546fe95b1d8ef0842e637168d6056.webp",
+  "sha256": "317209eea5c8a157f696ee8280da454e9a9546fe95b1d8ef0842e637168d6056",
+  "bytes": 116432
+ },
+ {
+  "local": "art-src/game/story-isl1b/opposite-play/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-opposite-play/4f44e2a06e2b5742d8159ba7d3760830e5ae86e288702805f4a17d0b943a0c67.webp",
+  "sha256": "4f44e2a06e2b5742d8159ba7d3760830e5ae86e288702805f4a17d0b943a0c67",
+  "bytes": 106210
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/bd7171fe685c9ece8233703b6d5d78d3427164008e1306e1957754f84c165f8b.webp",
+  "sha256": "bd7171fe685c9ece8233703b6d5d78d3427164008e1306e1957754f84c165f8b",
+  "bytes": 234794
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/201936410e957b028f1d1ebdd59ff00f07bdb67a12a5d889885593de70b486c5.webp",
+  "sha256": "201936410e957b028f1d1ebdd59ff00f07bdb67a12a5d889885593de70b486c5",
+  "bytes": 270902
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/256df38382dd9d1e41d0852553fc2f255dc8d8ff0f94bf5e11c788521ec54576.webp",
+  "sha256": "256df38382dd9d1e41d0852553fc2f255dc8d8ff0f94bf5e11c788521ec54576",
+  "bytes": 343076
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/04e3c7c42a8fca0367f446cef67969120dd57e3c7ed33b788d3449ec73c00716.webp",
+  "sha256": "04e3c7c42a8fca0367f446cef67969120dd57e3c7ed33b788d3449ec73c00716",
+  "bytes": 349972
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/782f5593113ff20690998267cc8a4d32f1263e9406efd6a84d56ffc8cddb161f.webp",
+  "sha256": "782f5593113ff20690998267cc8a4d32f1263e9406efd6a84d56ffc8cddb161f",
+  "bytes": 403932
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/c802a56140b4c2ab5b71b96369a0deaa64770e8e743cfcae32b7499da8e4750b.webp",
+  "sha256": "c802a56140b4c2ab5b71b96369a0deaa64770e8e743cfcae32b7499da8e4750b",
+  "bytes": 314666
+ },
+ {
+  "local": "art-src/game/story-isl1b/outside-review/p8.webp",
+  "object": "editions/isl12-e2/unit-fit-outside-review/d822c1c0e8d31e9bc7bfc8808019419df3807562b2a692a0d32529d04695ce8d.webp",
+  "sha256": "d822c1c0e8d31e9bc7bfc8808019419df3807562b2a692a0d32529d04695ce8d",
+  "bytes": 246626
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/ae0eac9f9c7708456786284019b84de5ba144d1cfc579ff6082c2fe2afac297c.webp",
+  "sha256": "ae0eac9f9c7708456786284019b84de5ba144d1cfc579ff6082c2fe2afac297c",
+  "bytes": 413862
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/2ad866254823c6d6c057fcb0c086e13f2017577382cb5761cda94934ec6773bd.webp",
+  "sha256": "2ad866254823c6d6c057fcb0c086e13f2017577382cb5761cda94934ec6773bd",
+  "bytes": 332206
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/40b9f4092ebfa7b7a844ccec16dddcb1079edb1471956875d3ed7fbfeea886eb.webp",
+  "sha256": "40b9f4092ebfa7b7a844ccec16dddcb1079edb1471956875d3ed7fbfeea886eb",
+  "bytes": 320770
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/2b44ea971784aa5b4eda59cca50b84bb1e96a408cef8841a7d99b62be8b3ffc3.webp",
+  "sha256": "2b44ea971784aa5b4eda59cca50b84bb1e96a408cef8841a7d99b62be8b3ffc3",
+  "bytes": 359814
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/bfece35c38775a56f8091158cc1934758581bc8fa07b82f8b64dbae136ea3012.webp",
+  "sha256": "bfece35c38775a56f8091158cc1934758581bc8fa07b82f8b64dbae136ea3012",
+  "bytes": 382156
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/ad52fd720ed90625980819eb38ad11037d7c847bbd80e397c9dac9115abda6b4.webp",
+  "sha256": "ad52fd720ed90625980819eb38ad11037d7c847bbd80e397c9dac9115abda6b4",
+  "bytes": 351396
+ },
+ {
+  "local": "art-src/game/story-isl1b/sky-things/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-sky-things/ffb12cc85507acb8d77cf3f850bc27a8990ccd4b0f0ac92af646819a29bfdb08.webp",
+  "sha256": "ffb12cc85507acb8d77cf3f850bc27a8990ccd4b0f0ac92af646819a29bfdb08",
+  "bytes": 329304
+ },
+ {
+  "local": "art-src/game/story-isl1b/snack-party/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-snack-party/47129d35257bedb341450d4f9284599943033df16ba3e1b49f6c04165927b12a.webp",
+  "sha256": "47129d35257bedb341450d4f9284599943033df16ba3e1b49f6c04165927b12a",
+  "bytes": 365296
+ },
+ {
+  "local": "art-src/game/story-isl1b/snack-party/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-snack-party/ee97c328d49bcc4d5f84efbe04c6afb418bdfe7a4b68b80a09e5ab4e40932001.webp",
+  "sha256": "ee97c328d49bcc4d5f84efbe04c6afb418bdfe7a4b68b80a09e5ab4e40932001",
+  "bytes": 304764
+ },
+ {
+  "local": "art-src/game/story-isl1b/snack-party/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-snack-party/f7c44d02d04ef5bb2d88e9f96586ef61174e6351e2e911823c01cd6030eeafc5.webp",
+  "sha256": "f7c44d02d04ef5bb2d88e9f96586ef61174e6351e2e911823c01cd6030eeafc5",
+  "bytes": 468078
+ },
+ {
+  "local": "art-src/game/story-isl1b/snack-party/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-snack-party/e4b061ef12271cb42dfb0e60a7a71815fa277c17aa7c678ff8f0c45cbce59ae3.webp",
+  "sha256": "e4b061ef12271cb42dfb0e60a7a71815fa277c17aa7c678ff8f0c45cbce59ae3",
+  "bytes": 415824
+ },
+ {
+  "local": "art-src/game/story-isl1b/snack-party/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-snack-party/7c91664d4641c79034aaa76e4c6a5ecd5bd1b49abab401ebdb96b0b15c5ef1dd.webp",
+  "sha256": "7c91664d4641c79034aaa76e4c6a5ecd5bd1b49abab401ebdb96b0b15c5ef1dd",
+  "bytes": 296642
+ },
+ {
+  "local": "art-src/game/story-isl1b/snack-party/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-snack-party/33b782a3c341df3c6f0ddfd136ad9575f7ed534153ac231dda7d07613200aab4.webp",
+  "sha256": "33b782a3c341df3c6f0ddfd136ad9575f7ed534153ac231dda7d07613200aab4",
+  "bytes": 326090
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/a68fe225815038a9fac1851209d022288d25844fd8b9ffd231e80fcbba7847ec.webp",
+  "sha256": "a68fe225815038a9fac1851209d022288d25844fd8b9ffd231e80fcbba7847ec",
+  "bytes": 423650
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p2.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/c1a3c38ee7ed75a6396285010c5f30eca97397662bf99fc99cce8009e97d8f6b.webp",
+  "sha256": "c1a3c38ee7ed75a6396285010c5f30eca97397662bf99fc99cce8009e97d8f6b",
+  "bytes": 418440
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/b020b609032d4a2f76be21facd41a2faab7761f0ba37853a13b2a326e25744f7.webp",
+  "sha256": "b020b609032d4a2f76be21facd41a2faab7761f0ba37853a13b2a326e25744f7",
+  "bytes": 232878
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/830750bef50c2dd21fd69a0aef3ba4edabe8ecfdad9eac1a5bc21664ef2a935d.webp",
+  "sha256": "830750bef50c2dd21fd69a0aef3ba4edabe8ecfdad9eac1a5bc21664ef2a935d",
+  "bytes": 311864
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/0c13c9a176eb26530baa22adf23d987d8d39a1ddc74f7cc85a15bc336712036f.webp",
+  "sha256": "0c13c9a176eb26530baa22adf23d987d8d39a1ddc74f7cc85a15bc336712036f",
+  "bytes": 306164
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p6.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/24d5469385539ee92a41650097808c56808eaa9160cd72736d5ca522b6ea6adb.webp",
+  "sha256": "24d5469385539ee92a41650097808c56808eaa9160cd72736d5ca522b6ea6adb",
+  "bytes": 284884
+ },
+ {
+  "local": "art-src/game/story-isl1b/together-review/p7.webp",
+  "object": "editions/isl12-e2/unit-fit-together-review/9b70faaa9d7e317c3b23e18df0d1e20057d0eed4b50c67ebd14f3ac8163dabfc.webp",
+  "sha256": "9b70faaa9d7e317c3b23e18df0d1e20057d0eed4b50c67ebd14f3ac8163dabfc",
+  "bytes": 448886
+ },
+ {
+  "local": "art-src/game/story-isl1b/warm-cold/p1.webp",
+  "object": "editions/isl12-e2/unit-fit-warm-cold/e1f43b30512551d29f01961156fd7b6a7c4a32d9a1cb1dced9380c934c00144e.webp",
+  "sha256": "e1f43b30512551d29f01961156fd7b6a7c4a32d9a1cb1dced9380c934c00144e",
+  "bytes": 212476
+ },
+ {
+  "local": "art-src/game/story-isl1b/warm-cold/p3.webp",
+  "object": "editions/isl12-e2/unit-fit-warm-cold/f385cfa0748ed9d126bc849bce59019acdcbd58958971c7ca92f5f1cf7b95d3e.webp",
+  "sha256": "f385cfa0748ed9d126bc849bce59019acdcbd58958971c7ca92f5f1cf7b95d3e",
+  "bytes": 261076
+ },
+ {
+  "local": "art-src/game/story-isl1b/warm-cold/p4.webp",
+  "object": "editions/isl12-e2/unit-fit-warm-cold/88abb631fb325511ace3190590e32078b45c3e05a9f2ff3591692fd9d352b110.webp",
+  "sha256": "88abb631fb325511ace3190590e32078b45c3e05a9f2ff3591692fd9d352b110",
+  "bytes": 209502
+ },
+ {
+  "local": "art-src/game/story-isl1b/warm-cold/p5.webp",
+  "object": "editions/isl12-e2/unit-fit-warm-cold/67e2719c12425d6ab192fb62649af0804201602d4b8048778a582903401d9b20.webp",
+  "sha256": "67e2719c12425d6ab192fb62649af0804201602d4b8048778a582903401d9b20",
+  "bytes": 213470
+ }
+]
