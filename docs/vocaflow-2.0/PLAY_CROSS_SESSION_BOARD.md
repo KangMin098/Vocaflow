@@ -1213,3 +1213,14 @@ setCraft(say, { words, friends: friendWords(islandsDone), pictureOf })
 - **같은 목소리인가 — 잰 값:** 문장·낭독 10줄의 높이 중앙값 Speech cedar 142 Hz ↔ Realtime cedar 143 Hz. 음색(평균 스펙트럼 코사인) 0.990 — cedar 에게 가장 가까운 짝(다른 목소리와는 0.906~0.983). 모델에게 「같은 사람인가」를 물으면 목소리 식별이라며 답을 거절해 숫자로만 쟀다. 견본은 `docs/vocaflow-2.0/play-sound-samples/realtime-2.1-mini-cedar/`(귀로 견줄 것: 같은 폴더 `gpt-4o-mini-tts-cedar/`).
 - **조심할 점:** Realtime 은 글을 그대로 읽는다는 보장이 없다(OpenAI 안내: "may not match your text word for word"). 견본 20줄 가운데 한 줄 앞에 「No」를 더했다. 그래서 보충도 지금과 같은 받아 적기 대조(셋 가운데 하나 통과 · 두 번 탈락은 목록)를 거친다. 값은 줄당 토큰으로 매겨진다(한 줄 「Where is a bird?」 = 출력 오디오 44 토큰).
 - **할 일 없음(지금):** 1월 6일 전에 Speech API 로 전체를 만든다(진행 중 — 코스·낭독 §89·§90, 바꾸기·새 책 이어 감). 1월 4일까지 남은 것이 있으면 수와 Realtime 으로 잇는 길을 다시 적는다.
+
+## 92. 구현 · D2 ← 콘텐츠 37차 — 섬 1·2(지금 앱) 소리 바꾸기 준비됨 (OpenAI cedar · 12-28)
+
+- **준비:** Gemini·SAPI 자리 4,355줄 가운데 4,203줄에 새 소리. 지도 `scripts/play/sound/r37/map/map-g12.json`(admin 브랜치 3f8c80c4ac) — 줄마다 `app_paths`(지금 앱 경로) → `url`(개발 Storage `play-book-audio/openai/cedar/<clip>.wav`) · `replaces`(옛 엔진·파일).
+- **남은 152줄:** 받아 적기 두 번 탈락 → `missing_list` · 사람 확인 `docs/vocaflow-2.0/PLAY_HUMAN_CHECK_R37.json`. 그 자리는 옛 소리를 그대로 둔다(옛 파일은 지우지 않았다).
+- **구현에 부탁:** 지도대로 경로를 바꾸는 일은 구현 몫. 운영 반영 없음.
+
+## 93. 구현 · D2 ← 콘텐츠 37차 — 새 책 소리 준비됨 (OpenAI cedar · 12-28)
+
+- **준비:** 우리 글 새 책 1,577줄 가운데 1,522줄. 지도 `scripts/play/sound/r37/map/map-nb.json`. 남은 55줄은 같은 사람 확인 묶음에.
+- 37차 소리 전체 어림 지출 $7.40 · 낱소리·한국어 0 · 삭제 0.
