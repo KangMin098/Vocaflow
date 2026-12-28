@@ -3,7 +3,8 @@
 import { describe, expect, it } from 'vitest'
 import { castOf, TEMPER } from '@/components/kids/papercut/motion/grow/cast'
 import { cleanHeroes } from '@/lib/play-device/hero-picks'
-import { firstLookOf, grownAs, grownPicks, heroNow, lookAt, pickOnOpen } from '../hero-looks'
+import { heroName } from '@/components/kids/papercut/motion/cast/hero-name'
+import { firstLookOf, grownAs, grownPicks, heroNameOf, heroNow, leadName, lookAt, pickOnOpen, setHeroNames } from '../hero-looks'
 
 describe('look from island', () => {
   it('islands 1–3 cute · 4–5 brave · 6 and open sea cool', () => {
@@ -31,5 +32,22 @@ describe('saved picks read as first look (no migration)', () => {
     expect(pickOnOpen({}, [1])).toBeNull()
     expect(pickOnOpen({ 2: 'kol' }, [])).toBeNull()
     expect(grownPicks({})[1]).toBe(castOf(1)[0])
+  })
+})
+
+describe('62차 hero names (Kit · Jun · Ari · Mo)', () => {
+  it('four first-look choices get four different names; grown looks keep the name', () => {
+    expect(castOf(1).map(heroNameOf).sort()).toEqual(['Ari', 'Jun', 'Kit', 'Mo'])
+    expect(heroNameOf('pip')).toBe('Kit')
+    for (const w of castOf(1)) for (const l of [2, 3] as const) expect(heroNameOf(grownAs(w, l))).toBe(heroNameOf(w))
+  })
+  it('leadName follows the switch: off keeps today’s names, on uses the hero names', () => {
+    setHeroNames(false)
+    expect(leadName('tug')).toBe('Tug')
+    setHeroNames(true)
+    expect(leadName('tug')).toBe('Jun')
+    expect(heroName('pip')).toBe('Kit')
+    setHeroNames(false)
+    expect(heroName('pip')).toBe('핍')
   })
 })

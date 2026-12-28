@@ -2,11 +2,12 @@
 // 다음 무리를 만나 한 아이를 고른다. 뽑기가 아니다: 넷이 모두 보이고, 아이가 누른 아이가 된다. 값을 치르거나 잃는 것이 없다.
 // 저장하지 않는다. 고른 이름을 onPick 으로 돌려준다. 고르지 않고 닫히면 부모는 첫째(firstOf)로 둔다.
 'use client'
+import { leadName } from '@/lib/play-world/friends/hero-looks'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import type { Fit } from '../castle/gate-scene'
 import { STAGE } from '../castle/gate-scene'
-import { firstOf, INTRO_NAME, type Group, type Who } from '../grow/cast'
+import { firstOf, type Group, type Who } from '../grow/cast'
 import { useKidsAudio } from '@/components/kids/useKidsAudio'
 import { measureVoice, voiceWindowNow } from '../voice-window'
 import { helloLine } from './hello-line'
@@ -45,7 +46,7 @@ export function MeetMoment({ group, before, order, reduced = false, onReady, onP
       <PixiStage name="moment-meet" build={mount} reduced={reduced} onReady={() => { setStood(true); p.current.onReady?.(); void scene.current?.enter(sound).then(() => { if (alive.current) { setOpen(true); greet() } }) }} onFallback={() => { if (!closed.current) { closed.current = true; p.current.onPick(firstOf(group)) } p.current.onEnd() }} />
       {!open && !closed.current && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>
-        {open && scene.current?.hits.map(h => <button key={h.who} type="button" className="gb-hit" aria-label={INTRO_NAME[h.who]} aria-pressed={who === h.who} style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }} onClick={() => { hush(); setWho(h.who); scene.current?.choose(h.who, sound) }} />)}
+        {open && scene.current?.hits.map(h => <button key={h.who} type="button" className="gb-hit" aria-label={leadName(h.who)} aria-pressed={who === h.who} style={{ left: h.box.x, top: h.box.y, width: h.box.w, height: h.box.h }} onClick={() => { hush(); setWho(h.who); scene.current?.choose(h.who, sound) }} />)}
         {open && <button type="button" className="gb-start gb-yes" aria-label="Go" onClick={() => finish(who)}><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 52l16 17 30-36" /></svg></button>}
         <div className="gb-word" lang="en" aria-live="polite" data-on={words ? '' : undefined} style={{ whiteSpace: 'nowrap', fontSize: 56 }}>{words}</div>
       </div>
