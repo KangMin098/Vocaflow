@@ -1,8 +1,8 @@
-# art-src/game/story-anime-b/deliver.py [source_id ...] — C:/vf-raw/story-anime/<id>/pN.png → art-src/game/story-anime-b/out/<id>/pN.webp (1536x1024 q82 method 4).
+# art-src/game/story-anime-b/deliver.py [source_id ...] — C:/vf-raw/story-anime/<id>/pN.png → art-src/game/story-anime-b/pages/<id>/pN.webp (1536x1024 q82 method 4).
 # 인자가 없으면 섬 4·5·6 의 own-unitfit* 전부. 이미 webp 가 있고 PNG 보다 새로우면 건너뜀(재실행 안전). 옛 쪽은 건드리지 않는다.
 import sys,os,glob
 from PIL import Image
-H=os.path.dirname(os.path.abspath(__file__)); O=f'{H}/out'; n=0
+H=os.path.dirname(os.path.abspath(__file__)); O=f'{H}/pages'; n=0
 ids=sys.argv[1:] or sorted(os.path.basename(d) for d in glob.glob('C:/vf-raw/story-anime/own-unitfit[456]-*'))
 for sid in ids:
     for f in sorted(glob.glob(f'C:/vf-raw/story-anime/{sid}/p[0-9]*.png')):
