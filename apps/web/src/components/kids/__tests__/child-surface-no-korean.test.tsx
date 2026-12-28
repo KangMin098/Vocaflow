@@ -37,6 +37,8 @@ const GUARDIAN = new Set([
   'app/ParentalGate.tsx', 'guide/AdultBand.tsx', 'guide/GuardianExploreCard.tsx', 'guide/GuardianGuideToday.tsx', 'guide/GuideWeekReport.tsx',
   'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayOffline.tsx#PlayOfflinePreparationPanel', 'PlayOffline.tsx#OfflineUnlock', 'PlayOffline.tsx#OfflineGuardianTools', 'PlayLocalRecordings.tsx#PlayLocalRecordingPanel', 'PlayLocalRecordings.tsx#PlayHeardButton', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',
   'app/PlayApp.tsx#PlayAppLogin', 'app/PlayApp.tsx#GuardianCorner', 'app/PlayApp.tsx#WeeklyNudgeToggle',
+  // 57차: 개발 전용 속도 재기(/dev/play-speed · 어른이 기기에서 재는 화면 · 운영 404)
+  'papercut/motion/world/speed/SpeedRun.tsx',
 ])
 /** 아직 한국어가 보이는 아이 화면(R9 다음 차례) — 고치면 여기서 뺀다. 새 파일은 여기에 넣지 않는다 */
 const CHILD_PENDING = new Set([
