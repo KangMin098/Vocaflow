@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import type { Sequence } from '../castle/sequence'
 import THING from '../thing/thing-sequences.json'
 import WEATHER from '../weather/weather-sequences.json'
-import { paced, windowOf } from '../voice-window'
+import { paced, trimmed, windowOf } from '../voice-window'
 
 const all = [...Object.values(THING), ...Object.values(WEATHER)].filter(q => typeof q === 'object' && 'steps' in q) as Sequence[]
 describe('voice-window', () => {
@@ -20,5 +20,10 @@ describe('voice-window', () => {
     }
   })
   it('소리가 없는 낱말은 빈 기다림을 줄인다', () => { for (const q of all) { const p = paced(q, { start: 0, end: 0, missing: true }); expect(p.ms).toBeLessThan(q.ms); expect(Math.min(...p.steps.filter(s => s.at).map(s => s.at))).toBeGreaterThan(300) } })
+  it('빈 앞뒤를 잘라도 말은 그대로 남는다', () => {
+    const rate = 1000, d = new Float32Array(3000); for (let i = 1980; i < 2620; i++) d[i] = 0.5
+    const t = trimmed(d, rate, { start: 1.98, end: 2.62 }), v = new DataView(t.bytes.buffer); expect(t.voice.start).toBeCloseTo(0.06); expect(t.voice.end - t.voice.start).toBeCloseTo(0.64)
+    expect(v.getUint32(40, true)).toBe(840 * 2); expect(v.getInt16(44 + 30 * 2, true)).toBe(0); expect(v.getInt16(44 + 100 * 2, true)).toBeGreaterThan(16000)
+  })
   it('재지 못했으면 정해 둔 시간표 그대로다', () => { expect(paced(all[0], null)).toBe(all[0]) })
 })
