@@ -337,3 +337,8 @@
 - 스크립트 scripts/play/own-stories/word-friends-text-fix-r39.mjs (sha256 앞 16자 b871b426f2484372) · 마른 실행 10곳 확인.
 - 되돌리기: r39-text-fix/backup.json 의 앞 값(책 한 줄 · 묶음 elements)을 그대로 다시 쓴다.
 - 결과: 적용 10곳(책 2 · 묶음 8) · 다시 마른 실행 0곳 — 남은 my son 없음.
+
+## 40차 ② 친구 한마디 · 등대지기 대사 소리(섬 1~3 · 임시 coral) — 2026-12-29
+- 계획: scope-friends.json 76줄(친구 75 · Wen 1) → cast-run --roles tier1 --map friends-tier1. Storage play-book-audio/openai/cast/coral/ 에 새 클립 upsert false(덮어쓰기·삭제 없음). 어림 0.04달러.
+- 되돌리기: 지도 map-friends-tier1.json 을 쓰지 않으면 앱에 닿지 않는다. 클립은 남겨 둔다(삭제 없음).
+- 결과: 76/76 만듦 · 탈락 0 · 약 0.05달러 · 지도 map-friends-tier1.json ready 76. 섬 4~6 85줄(친구 75 · Lok 2 · Zin 3 · Pem 5)은 판정 뒤.
