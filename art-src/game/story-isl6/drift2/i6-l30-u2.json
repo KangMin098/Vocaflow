@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 10,
+ "drift": true,
+ "what": "Ren on the right has a noticeably larger head and shorter body; his cloak and headband with tuft also look broader and bulkier.",
+ "fix": "Reduce Ren’s head to match the left page’s head-to-body proportion of about 1:2.4, and restore the sheet’s slimmer cloak and narrow band with its distinct tuft."
+}

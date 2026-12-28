@@ -1,0 +1,8 @@
+{
+ "kind": "ai_review",
+ "first": 1,
+ "last": 10,
+ "drift": true,
+ "what": "On the right, Ren’s head looks smaller relative to his body, and his cloak and head band/tuft are obscured or altered by the hug.",
+ "fix": "Keep Ren’s head-to-body proportion near 1:2.4, restore the sheet-matched navy star-trimmed cloak and red brow band with central star and upright tuft, and pose the hug without obscuring those features."
+}
