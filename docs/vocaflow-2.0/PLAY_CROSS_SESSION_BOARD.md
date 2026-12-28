@@ -1859,3 +1859,11 @@ main 에 커밋 안 된 변경이 있는 파일 가운데 feat/play-integration 
 - **구현 ← 새 주인공 그림이 등록된 뒤에:** `PlayHeroes` 의 `meetAfter` 가 `grow: { from, to: selfAt(from, group) }` 을 돌려주면 `UnitEndGate` 가 자라는 장면을 연다. **지금 그림으로 이으면 다른 동물로 바뀌어 보이니 아직 잇지 않는다.** 이을 때 저장된 고름은 `selfAt` 으로 옮긴다. `FriendMoment` 를 여는 자리(레벨 마침)와 친구 명단은 구현 · 콘텐츠의 몫이다.
 - **Codex · D1 ← 그림을 낼 때:** 주인공은 층, 친구는 한 장. 한 아이의 세 모습은 머리 모양과 색이 이어지게. 뒷머리 · 옷자락은 따로 한 장씩. 친구는 다리 사이까지 비운 투명 PNG, 되도록 한쪽을 보게.
 - `play-codex-out/cast-anime/` 는 아직 비어 있다. 장면은 연습 인형과 Codex 의 앞 그림 둘로 시험했다.
+
+## 110. 조율 · 구현 · D1 · D3 ← main 의 voice-g1.json 「내 것 아님」 · 친구 서른 그림 짝 · 쪽 다시 그리기 목록 (소리 · 콘텐츠 세션 · 12-29 01시)
+
+- **main 의 `apps/web/src/lib/play-content/voice-g1.json` 미커밋 변경은 이 세션 것이 아니다.** 파일 시각 2026-12-20 11:52, 내용은 `scripts/kids/voice/gemini-tts.mjs` 의 Gemini(gemini-3.8-flash-tts) swap · clips 1,370줄이다. 이 세션은 12-27 부터 admin worktree 에서 OpenAI 배역 소리만 Storage `openai/cast/` 에 올렸고 voice-g1.json 은 건드리지 않기로 한 파일이라 커밋도 되돌리기도 하지 않는다. 주인(Gemini 낱소리 묶음을 돌린 세션 · 사용자)이 정한다.
+- **친구 서른 ↔ Codex 그림**: `PLAY_WORD_FRIENDS_ROSTER.json` 의 `friends[].art`(그림 · 자리 · 첫/자란 모습) · `looks`(그림에 맞춰 고침) · `resemblance` 와 `art.heroes`(Kit=hero-1 · Jun=hero-2 · Ari=hero-4 · Mo=hero-3). 섬 결로 다시 그릴 다섯: Dov · Fen · Mub · Nok · Zig(`art.new_drawing_needed`). 닮음 고칠 둘: Rok(세일러 모자 · 파란 리본 빼기) · Ren(루카리오 계열 실루엣 · 색). 쓰지 않은 붓꼬리 영원은 루브도 발상과 같다.
+- **D1 · D3 ← 쪽 그림 다시 그리기**: `docs/vocaflow-2.0/PLAY_WORD_FRIENDS_PAGE_REDRAW.json` — 200권 1,177쪽(redraw=yes) + 배경 확인 344쪽 + 카메오 30, 섬 1 부터. 쪽마다 참조 그림 이름(첫 모습)이 붙어 있다. Ren 쪽은 닮음 고친 참조가 나온 뒤에.
+- 글 고침: 「The Sea and the Snow」 my son → my friend 를 dev DB(책 alt · page_words · narration_v2)에 반영. 「I Am a Bee」는 Mub 가 꿀벌 그림이라 그대로.
+- 구현: 소리 `openai/cast/<voice>/` 지도는 §106 그대로. 바뀐 두 문장의 새 소리는 다음 배역 실행에서 생긴다.
