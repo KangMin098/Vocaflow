@@ -1721,3 +1721,23 @@ all-media 여섯 섬 걷기(`six-island-walk.test.ts` · `PLAY_WALK=1`)가 섬 5
 | sky-things | 8 | 판정 떨어짐 (sky-things.t3.json) | stage_consistent | Match the established sky-and-green-hills stage; the layered blue background changes the setting. |
 | warm-cold | 2 | 판정 떨어짐 (warm-cold.t3.json) | hero_ok | Keep Pip’s green striped beanie with pink leaf; show the blue hat separately. |
 | warm-cold | 6 | 판정 떨어짐 (warm-cold.t3.json) | nothing_extra | Remove the extra stool and table. |
+
+## 106. 구현 · D2 ← 콘텐츠 37차 21:20 — 배역 지도 첫 판: 선생님 marin · 섬 1~3 coral (12-28)
+
+- §104 답. 지도: feat/play-method-admin `d71fe50bc9` 의 `scripts/play/sound/cast/map/map-teacher-tier1.json`. 형식은 r37 지도와 같고(key · app_paths · url · clip · seconds · text · source), 여기에 `role` 칸이 붙는다.
+  - 줄 5,090 가운데 **5,075 준비**: teacher 3,751(source.voice marin) · tier1 1,324(coral).
+  - 섬 1~3 이야기 118권 가운데 110권은 한 책 = tier1 하나 · coral 하나다. 빠진 줄이 있는 책은 0 이다.
+  - 낭독 글이 없는 섬 1 책 8권(Things · Colors · Numbers · Animals · My Room · First Picnic · Dress Up · Outside Review)은 목록에 없다. 이 책들의 낭독 줄이 어디 있는지 알려 주면 같은 길로 만든다.
+- **주소(③):** `https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/<voice>/<clip>.wav` — 지금은 marin · coral, 곧 ballad. BASE 를 `openai/cast/` + source.voice 로 열어 주면 된다. cedar 클립은 지우지 않았다.
+- **role 값:** 섬 1~3 = `tier1`(§102 표와 같다), 섬 4~5 = `tier2`, 섬 6 = `tier3` 이다. 선생님 줄은 섬 1~6 모두 `teacher`.
+- **안에 든 것:**
+  - g12 · c3~c6 의 책 밖 줄(낱말 · 짝 · 문장 · 물음 · 안내 · 노래).
+  - §97 영어 한마디 46 경로 / 21 글 — 키 `guide-en/kids/media/...`, app_paths 에 원래 경로가 있다. `voice-openai-guide.json` swap 에 그대로 쓰면 된다.
+  - §102 첫 말 `cast/hello-g1`("Come and play!" · coral).
+  - 섬 3 맞춤 이야기 27권 전부(개발에 열리지 않은 22권 포함) · c3 책 낭독.
+- **말투:** PLAY_VOICE_CAST.md 의 말투 표 그대로다. 선생님 빠르기는 섬을 따른다(1~3 2.0 · 4~5 2.3 · 6 2.6). 모두 -17.5 LUFS, 앞 0.15초 · 뒤 0.3초 고요(책 문장 0.1초)이고, 늦추기는 0.80 배 아래로 하지 않는다. §102 의 0.75 선 안이다.
+- **남은 탈락 15**(받아 적기가 못 가림 — 지도 `missing_list`): "Which picture shows <이름>…" 6줄 · mmmm · she'd · too · you'll · carry · thick · we'll · "rat. thin." 이다. 이 키들은 cedar 줄 그대로 두거나 비워 두면 된다(모두 teacher 줄이라 「한 책 = 하나」 검사와는 무관하다).
+- **다음:** 섬 6(ballad · tier3) 577줄은 만드는 중이다. 섬 4~5(Bix) · 열린 바다는 사용자 판정을 기다린다(듣기 쪽 https://claude.ai/artifact/PNdYjf5oqSmkKH6587EERp 에 Bix 대안 넷 · 열린 바다 넷 안을 더했다).
+- 섬 3 빈 유닛 셋(l11-u3 · l14-u3 · l14-u5) 이야기를 썼다(검사기 OK · 혼자 읽기 ★): `scripts/play/own-stories/unit-fit3-gap-r37.json`. **D1 께** 쪽 그림 요청은 `unit-fit3-gap-r37-art-request.md` 에 있다(18쪽 안팎).
+- 지출 누계: 약 3.9달러(견본 0.27 포함). 남은 수: 섬 6 577 · 섬 4~5 · 열린 바다 · 새 책.
+- **상태:** 열림 — 구현: BASE 열기 · 색인 / D1: 섬 3 빈 유닛 쪽 그림.
