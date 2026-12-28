@@ -12,7 +12,7 @@ export function readBack(text: string): { about: string; rows: { name: string; f
   return { about, rows }
 }
 /** 재기 화면의 이름 → 장면 층 이름의 앞부분. 뜻 장면은 틀이 많아 앞부분 하나로 묶는다 */
-export const STAGE_OF: readonly [head: string, stage: string][] = [['홈', 'home-world'], ['섬 사이', 'moment-passage'], ['깃발 꽂기', 'moment-unit-flag'], ['자리 찾기', 'place-walk'], ['활동 사이', 'day-turn'], ['유닛 마침', 'moment-symbol'], ['뜻 장면', 'moment-'], ['첫 만남', 'moment-meet'], ['둘째 무리 만나기', 'moment-meet'], ['셋째 무리 만나기', 'moment-meet'], ['항구', 'open-harbor']]
+export const STAGE_OF: readonly [head: string, stage: string][] = [['홈', 'home-world'], ['섬 사이', 'moment-passage'], ['깃발 꽂기', 'moment-unit-flag'], ['자리 찾기', 'place-walk'], ['활동 사이', 'day-turn'], ['유닛 마침', 'moment-symbol'], ['뜻 장면', 'moment-'], ['첫 만남', 'moment-meet'], ['주인공이 자란다', 'moment-grow'], ['항구', 'open-harbor']]
 /** 잰 값 → pad-cuts.json 에 넣을 값. 같은 장면 층은 가장 느린 화면을 따른다 */
 export function padCuts(text: string): PadCuts & { stages: Record<string, readonly Cut[]> } {
   const { about, rows } = readBack(text), low = new Map<string, number>()

@@ -3,6 +3,11 @@ import type { Texture } from 'pixi.js'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { coursePictures } from '../day/course-pictures'
 import { EASE, Tweens } from '../castle/tweens'
+import { BODY_RIG, makeBodyKit } from '../body/parts'
+import { BODY_SHEET, castSheet, groupOf } from '../grow/cast'
+import { leadNow } from '../grow/growth'
+import { glad, moveReach, rest } from '../grow/stances'
+import { pipRig } from '../rig/pip-rig'
 import { axle, board, centers, insertion, inSocket, rotations, scale, slots } from './mechanism'
 import { millPaper } from './paper'
 import type { Piece } from './round'
@@ -18,7 +23,8 @@ export async function buildMill({ PIXI, root, reduced, size }: SceneContext, art
   progress: () => number | null): Promise<Mill> {
   const urls = ['/kids/papercut/blend/mill.webp', '/kids/papercut/blend/parts.webp',
     '/kids/papercut/prop-hornbird.webp', ...art]
-  await PIXI.Assets.load(urls)
+  const who = leadNow(), body = [BODY_SHEET, ...(who === 'pip' ? [] : [castSheet(who)])]
+  await PIXI.Assets.load([...urls, ...body])
   await document.fonts?.load('700 104px Andika', 'map')
   const [scene, pieces, hornbird] = urls.map(url => PIXI.Assets.get<Texture>(url))
   const time = new Tweens(reduced)
@@ -48,6 +54,24 @@ export async function buildMill({ PIXI, root, reduced, size }: SceneContext, art
   const tools = slots.map(() => paper.wheel())
   world.addChild(picture, bird, ...waves, socket, ...lilies.map(l => l.body),
     ...row.map(g => g.body), ...tools.map(g => g.body))
+  // 주인공: 톱니를 함께 듣고, 낱말이 되면 기뻐한다. 그림이 뜰 때 나팔에서 같은 소리 물결이 나온다
+  const TALL = 318, me = pipRig(PIXI, BODY_RIG, makeBodyKit(PIXI, PIXI.Assets.get<Texture>(BODY_SHEET)).sprite, TALL), mk = TALL / BODY_RIG.height, foot = { x: 1232, y: 918 }
+  const shade = new PIXI.Graphics().ellipse(foot.x, foot.y, TALL * .24, TALL * .034).fill({ color: 0x1d4a24, alpha: .32 })
+  const horn = [0, 1, 2].map(j => new PIXI.Graphics().arc(1390, 262, 176 + j * 34, 2.72, 3.5).stroke({ width: 11, color: 0xffe9a8, cap: 'round' }))
+  world.addChildAt(shade, world.getChildIndex(row[0].body)); world.addChild(...horn, me.view)
+  let clock = 0, joy = 0, right = false
+  function hero(dt: number) {
+    clock += dt
+    const p = progress(), o = rest(me, clock, reduced), saying = active === 'word' && p !== null, hearing = active === 'bird' && p !== null
+    joy += ((right && active === 'word' ? 1 : 0) - joy) * Math.min(1, dt * 7)
+    me.turn(-.7); me.eyes((clock + .4) % 3.9 < 3.76, -8, -3)
+    if (hearing) { me.front('arm-upper-l', true); me.reach('l', groupOf(who) === 3 ? 566 : 602, 806, groupOf(who) === 3 ? 1 : -1); me.openHand('l', true); me.joint('head').rotation -= .1; me.face('oh') }
+    else if (joy > .02) { me.face('happy'); glad(me, joy, reduced ? 0 : Math.sin(clock * 9)) }
+    else if (active === 'engage' && !reduced) { me.front('arm-upper-l', true); moveReach(me, 'l', 590, 1180, .9, 1) }
+    if (saying) me.mouth(reduced || Math.sin(clock * 16) > -.2 ? 'mouthOpen' : 'mouthSmile')
+    me.view.position.set(foot.x + o.x * mk, foot.y + (o.y - (reduced ? 0 : 46 * joy * Math.abs(Math.sin(clock * 5)) * (saying ? 1 : 0))) * mk); me.view.scale.set(mk)
+    horn.forEach((w, i) => { w.visible = saying; w.alpha = reduced ? .8 : .2 + .8 * Math.sin((p ?? 0) * 6 - i * .7) ** 2 })
+  }
   let current: Piece[] = []
   let active: 'bird' | 'engage' | 'word' = 'bird'
   function listen(visible: boolean) {
@@ -94,6 +118,7 @@ export async function buildMill({ PIXI, root, reduced, size }: SceneContext, art
       time.clear()
       current = pair
       active = 'bird'
+      right = false
       picture.visible = false
       listen(true)
       speak()
@@ -118,6 +143,7 @@ export async function buildMill({ PIXI, root, reduced, size }: SceneContext, art
       const pair = current
       const selected = pair[i]
       active = 'engage'
+      right = correct
       listen(false)
       if (!reduced) {
         const { body } = tools[i]
@@ -159,7 +185,7 @@ export async function buildMill({ PIXI, root, reduced, size }: SceneContext, art
         gear.body.alpha = picture.alpha = 1 - k
       })
     },
-    tick(dt) { time.advance(dt); speak() },
+    tick(dt) { time.advance(dt); speak(); hero(dt) },
     destroy() {
       time.clear()
       cells.destroy()

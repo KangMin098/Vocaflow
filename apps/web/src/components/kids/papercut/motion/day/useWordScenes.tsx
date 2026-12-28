@@ -72,7 +72,7 @@ const SLOT_ART: Readonly<Record<Slot['template'], string[]>> = {
 type Art = Readonly<Record<string, string>>
 const kinArt = (art: Art) => ({ mom: art.mom, dad: art.dad, baby: art.baby, brother: art.brother, sister: art.sister })
 /** 섬 2 의 글자 활동에는 그 섬의 친구(연필 고슴도치)가 곁에서 본다. 섬 1 에서는 아직 만나지 않았다 */
-export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => (course.unitId?.startsWith('i2-') ? { ...DESK, friend: { name: 'hedgehog' as const, atlas: `${P}/friends/hedgehog-atlas.webp` } } : DESK)
+export const deskFor = (course: Pick<KidsCourse, 'unitId'>) => { const n = course.unitId?.startsWith('i2-') ? 'hedgehog' as const : course.unitId?.startsWith('i3-') ? 'frog' as const : null; return n ? { ...DESK, friend: { name: n, atlas: `${P}/friends/${n}-atlas.webp` } } : DESK }
 /** 그 장면이 쓰는 코드 묶음과 그림(미리 받기) */
 export function sceneAssets(s: PlannedScene, art: Art): { code: keyof typeof load; images: string[] } {
   const { code, images } = plainAssets(s, art)
@@ -103,7 +103,7 @@ function plainAssets(s: PlannedScene, art: Art): { code: keyof typeof load; imag
   if (s.scene === 'wear') return { code: 'thing', images: Object.values(WEAR) }
   if (s.scene === 'door') return { code: 'thing', images: Object.values(DOOR) }
   if (s.scene === 'crane' || s.scene === 'item') return { code: 'machine', images: [MACHINE.atlas, MACHINE.bg, ...pip, ...(s.scene === 'item' ? pic(s.word) : [])] }
-  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...pic(s.word), ...(s.scene === 'swap' ? pic(s.from.word) : [])] }
+  if (s.scene === 'build' || s.scene === 'swap') return { code: 'letters', images: [DESK.atlas, DESK.bg, ...pip, ...(s.picture ? [s.picture.src] : pic(s.word)), ...(s.scene === 'swap' ? (s.from.picture ? [s.from.picture.src] : pic(s.from.word)) : [])] }
   return { code: 'market', images: [MARKET.atlas, s.scene === 'oven' ? MARKET.kitchen : MARKET.market, ...pip, ...(s.scene === 'oven' ? pic(s.word) : s.scene === 'count' ? pic('cup') : s.scene === 'give' ? pic('bread', 'cat') : pic('bread'))] }
 }
 
@@ -246,8 +246,8 @@ export function useWordScenes(course: KidsCourse, enabled: boolean, activityInde
       {s.scene === 'more' && <MoreScale key={now.key} assets={MARKET} item={a.bread} {...p} />}
       {s.scene === 'give' && <GiveWord key={now.key} assets={MARKET} item={a.bread} guest={a.cat} {...p} />}
       {s.scene === 'in' && <InBasket key={now.key} assets={MARKET} item={a.bread} {...p} />}
-      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={a[s.word]} {...p} />}
-      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: a[s.from.word] }} to={{ units: s.units, picture: a[s.word] }} {...p} />}
+      {s.scene === 'build' && <WordBuild key={now.key} assets={desk} units={s.units} picture={s.picture ?? a[s.word]} {...p} />}
+      {s.scene === 'swap' && <WordSwap key={now.key} assets={desk} from={{ units: s.from.units, picture: s.from.picture ?? a[s.from.word] }} to={{ units: s.units, picture: s.picture ?? a[s.word] }} {...p} />}
       </div>
     </div>
   ) : null

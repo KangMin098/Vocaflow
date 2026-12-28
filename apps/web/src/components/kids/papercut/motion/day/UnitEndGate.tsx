@@ -26,9 +26,10 @@ const loadPlan = () => Promise.all([import('@/lib/play-content/curriculum-plan')
 const UnitFlag = dynamic(loadFlag, { ssr: false })
 const loadSymbol = () => import('../symbol/SymbolMoment').then(m => m.SymbolGrow)
 const SymbolGrow = dynamic(loadSymbol, { ssr: false })
+const GrowMoment = dynamic(() => import('../cast/OneMoment').then(m => m.GrowMoment), { ssr: false })
 const MeetMoment = dynamic(() => import('../cast/MeetMoment').then(m => m.MeetMoment), { ssr: false })
 /** 섬 3 · 5 를 떠난 바로 뒤에 다음 무리를 만난다(게시판 §78). 부르는 쪽이 고른 아이를 기기에 둔다 */
-export type UnitEndMeet = { group: Group; before: readonly Who[]; order?: readonly Who[]; onPick: (who: Who) => void; onEnd: () => void }
+export type UnitEndMeet = { group: Group; before: readonly Who[]; order?: readonly Who[]; /** 있으면 고르지 않고 같은 아이가 자란다(섬 3 · 5 마침). to 는 selfAt(from, group). onPick 은 부르지 않는다 */ grow?: { from: Who; to: Who }; onPick: (who: Who) => void; onEnd: () => void }
 const symbolAssets = (island: SymbolIsland) => { const friend = friendOf(island); return { atlas: `${P}/symbol/${SYMBOLS[island].name}-atlas.webp`, pip: `${P}/body/body-atlas.webp`, machine: `${P}/machine/machine-atlas.webp`, sky: `${P}/weather/sky-bg.webp`, field: `${P}/weather/field.webp`, ...(friend ? { friend: { name: friend, atlas: friendArt(friend) } } : {}) } }
 const SEA = {
   bg: `${P}/world/sea-bg.webp`, waves: [`${P}/world/sea-wave-1.webp`, `${P}/world/sea-wave-2.webp`] as const,
@@ -123,7 +124,7 @@ export function UnitEndGate({ course, enabled, short = false, verbAudio, meetAft
     <div ref={frame} data-unit-end="" style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#9fd6f2' }}>
       {/* 섬을 다 마친 날: 다 지은 상징물이 옅어지며 바다가 드러난다. 떠나는 장면은 그 뒤에 미리 서 있다 */}
       {passage && behind && <PassageRun steps={passagesAfter(state.flag.islandNo)} go={sailing} length={short ? 'short' : 'full'} reduced={state.reduced} onReady={() => { afloat.current = true }} onEnd={left} />}
-      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}><MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} /></div>}
+      {meeting && state !== 'ask' && <div data-meet={meeting.group} style={{ position: 'absolute', inset: 0, zIndex: 20 }}>{meeting.grow ? <GrowMoment from={meeting.grow.from} to={meeting.grow.to} reduced={state.reduced} onEnd={() => { meeting.onEnd(); finish() }} /> : <MeetMoment group={meeting.group} before={meeting.before} order={meeting.order} reduced={state.reduced} onPick={meeting.onPick} onEnd={() => { meeting.onEnd(); finish() }} />}</div>}
       <div aria-hidden={sailing || undefined} style={{ position: 'absolute', inset: 0, zIndex: 9, opacity: sailing ? 0 : 1, transition: state !== 'ask' && state.reduced ? 'none' : `opacity ${MELT_MS}ms ease`, pointerEvents: sailing ? 'none' : 'auto' }}>
       {state !== 'ask' && !sunk && (state.symbol
         ? <SymbolGrow assets={symbolAssets(state.symbol.island)} island={state.symbol.island} n={state.symbol.n} picture={state.flag.picture} trick={state.trick ?? undefined} length={state.length} reduced={state.reduced} {...show} />

@@ -1,0 +1,15 @@
+/* apps/web/src/components/kids/papercut/motion/wait/wait.module.css — 비는 화면의 무대 */
+.root { position: fixed; inset: 0; z-index: 1; overflow: hidden; animation: come .3s ease-out both; }
+.root[data-small] { position: relative; inset: auto; width: 100%; height: 100%; overflow: visible; }
+.hills { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }
+.root[data-up] .scene { opacity: 1; }
+.dock { position: absolute; left: 0; right: 0; bottom: max(3.5vmin, env(safe-area-inset-bottom)); z-index: 2; display: flex; justify-content: center; gap: 24px; pointer-events: none; }
+/* 다리 밖에서는 주인공이 가운데라 단추를 오른쪽 아래로 비킨다 */
+.root:not([data-wait="away"]) .dock { justify-content: flex-end; padding-right: max(3.5vmin, env(safe-area-inset-right)); }
+.dock > * { pointer-events: auto; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes come { from { opacity: 0; } }
+/* 앱의 「여는 중」 점은 이 무대가 서면 감춘다 */
+:global(.kids-loading):has(.root)::after { content: none; }
+@media (prefers-reduced-motion: reduce) { .root { animation-duration: 1ms; } .scene { transition: none; } }
