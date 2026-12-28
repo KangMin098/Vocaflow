@@ -11,6 +11,7 @@
 - **책 꾸러미**: `play_book_bundles` 는 책마다 판 없는 행 하나(`UNIQUE NULLS NOT DISTINCT (book_id, edition_id)`)이고 `play_book_bundle_save` 가 **같은 행을 revision+1 로 고쳐 쓴다** — 옛 revision 은 행으로 남지 않는다(앞 elements 는 백업 파일로만 남는다).
 - **관문 결속**: 쪽 해시 `bookPagesSha`(쪽 글 + 그림 주소, `play-factory/open-book-sha.ts`)에 글·그림 대조 판정이 묶인다. 주소가 바뀌면 옛 판정이 낡아 관문(`text_picture` · 혼자 읽기 `usage`)이 닫힌다.
 - **코스 판**: 섬 1·2 코스 JSON·`revision` 은 고치지 않는다(PLAY_M7_DECISIONS 「마」). 보호자 확인은 `course_id + revision + activity_id` 로 묶인다(`output-confirmations.ts` · 마이그레이션 `20261214124023`).
+- **소리(58차 · §92)**: 섬 1·2 지금 앱 소리의 OpenAI cedar 바꾸기(`voice-openai-g12.json`)는 개발 · 시험 환경(NODE_ENV development · test)에서만 읽힌다(`openaiForEnv`) — 운영의 발행 섬 1 코스는 새 판을 세울 때까지 지금 소리 그대로다.
 
 ## 2. 새 판으로 올리는 차례
 

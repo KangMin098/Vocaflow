@@ -58,3 +58,28 @@ const out = {
 const file = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-r37.json')
 writeFileSync(file, JSON.stringify(out) + '\n')
 console.log(JSON.stringify({ file, counts, swap: Object.keys(swap).length, books: Object.keys(narr).length, silent: out.silent }, null, 1))
+
+// ── 섬 1·2 지금 앱 소리 바꾸기(게시판 §92 · map-g12) → voice-openai-g12.json(개발 · 시험 환경 전용).
+// 운영(isProductionNodeEnv)은 이 색인을 읽지 않는다 — 발행된 섬 1 코스는 새 판 전까지 지금 소리 그대로.
+// missing_list(받아 적기 못 넘은 줄)는 색인에 넣지 않는다 — 개발에서도 옛 소리를 그대로 튼다(섬 3~6 의 조용한 자리와 다르다).
+{
+  const map = read('g12')
+  const dev = {}, devSeconds = {}, prefixes = {}
+  for (const e of map.entries) {
+    if (!e.url || e.url !== `${BASE}${e.clip}.wav`) throw new Error(`g12 ${e.key}: 주소가 cedar 경로가 아니다`)
+    if (e.source?.provider !== 'openai') throw new Error(`g12 ${e.key}: 출처가 openai 가 아니다`)
+    for (const p of e.app_paths) {
+      if (!p.startsWith('/kids/media/') || swap[p]) continue // 앱 경로만 · 섬 3~6 색인이 먼저
+      dev[p] = e.clip; devSeconds[e.clip] = e.seconds
+      const k = p.split('/')[3]; prefixes[k] = (prefixes[k] ?? 0) + 1
+    }
+  }
+  const g12 = {
+    revision: 'r37-g12', audio_source: 'openai_tts', scope: 'dev', from: `${ref} scripts/play/sound/r37/map/map-g12.json`, base: BASE,
+    counts: { clips: map.entries.length, app_paths: Object.keys(dev).length, missing_kept_old: (map.missing_list ?? []).length, prefixes },
+    swap: dev, seconds: devSeconds,
+  }
+  const f = resolve(process.cwd(), 'apps/web/src/lib/play-content/voice-openai-g12.json')
+  writeFileSync(f, JSON.stringify(g12) + '\n')
+  console.log(JSON.stringify({ file: f, counts: g12.counts }, null, 1))
+}

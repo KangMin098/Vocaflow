@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-content/__tests__/voice-openai.test.ts
 // 37차 OpenAI cedar 덮어쓰기(게시판 §89 · §90): 색인이 앱 경로를 cedar 주소로 바꾸는가 · 빠진 자리는 조용한가(Gemini 아님) · 출처가 openai_tts 인가.
 import { describe, expect, it } from 'vitest'
-import { OPENAI_VOICE, isOpenaiClipUrl, openaiCovers, openaiNarrationV2, openaiOverride, withOpenaiNarration } from '../voice-openai'
+import { OPENAI_VOICE, OPENAI_VOICE_BASE, OPENAI_VOICE_G12, openaiForEnv, isOpenaiClipUrl, openaiCovers, openaiNarrationV2, openaiOverride, withOpenaiNarration } from '../voice-openai'
 import { voiceSrc, wordClipSrc } from '../voice'
 import { listenVoiceSet, narrationStateOf, readNarrationV2 } from '../narration'
 import { audioSourceOf, checkProductionAudio, collectAudioAssets } from '@/lib/play-factory/audio-provenance'
@@ -94,5 +94,44 @@ describe('37차 낭독 — 쪽 소리는 문장 클립 잇기', () => {
   it('색인에 없는 책은 그대로', () => {
     const e = { level: 1 }
     expect(withOpenaiNarration(e, 'no-such-book')).toBe(e)
+  })
+})
+
+describe('섬 1·2 지금 앱 소리(§92 · map-g12) — 개발 · 시험 전용', () => {
+  const exp = '/kids/media/expansion/arm.wav'
+  const letter = '/kids/media/letter-island/check-i2-l06-u1-1.wav'
+  const missing = '/kids/media/narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p03s2-clear.wav'
+  const old = { swap: { [missing]: '/kids/media/voice-g1/old-p03s2.wav' }, cheers: {} }
+  const devVoice = openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, 'development')
+  const prodVoice = openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, 'production')
+
+  it('색인: 앱 경로 4,197 · 빠진 152줄은 색인에 없다 · 주소는 클립 id 만', () => {
+    const c = (OPENAI_VOICE_G12 as unknown as { counts: { app_paths: number; missing_kept_old: number } }).counts
+    expect(c.app_paths).toBe(Object.keys(OPENAI_VOICE_G12.swap).length)
+    expect(c.missing_kept_old).toBe(152)
+    for (const clip of Object.values(OPENAI_VOICE_G12.swap)) expect(clip).toMatch(/^[0-9a-f]{20}$/)
+  })
+
+  it('개발 · 시험은 섬 1·2 경로를 cedar 로 풀고 출처는 openai_tts', () => {
+    expect(voiceSrc(exp, { swap: {}, cheers: {} }, devVoice)).toBe(BASE + 'f3c08c8584c661494743.wav')
+    expect(voiceSrc(letter, { swap: {}, cheers: {} }, openaiForEnv(OPENAI_VOICE_BASE, OPENAI_VOICE_G12, 'test'))).toBe(BASE + 'ce6b07cf547d6d377885.wav')
+    expect(openaiOverride(exp, devVoice)).toMatchObject({ audio_source: 'openai_tts' })
+    expect(audioSourceOf(voiceSrc(exp, { swap: {}, cheers: {} }, devVoice))).toBe('openai_tts')
+    // 시험 환경의 기본 색인도 같다
+    expect(voiceSrc(exp, { swap: {}, cheers: {} })).toBe(BASE + 'f3c08c8584c661494743.wav')
+  })
+
+  it('운영은 섬 1·2 소리를 바꾸지 않는다(새 판 전까지) · 섬 3~6 색인은 그대로', () => {
+    expect(openaiOverride(exp, prodVoice)).toBeNull()
+    expect(voiceSrc(exp, { swap: {}, cheers: {} }, prodVoice)).toBe(exp)
+    expect(voiceSrc(letter, { swap: {}, cheers: {} }, prodVoice)).toBe(letter)
+    expect(prodVoice.swap).toBe(OPENAI_VOICE_BASE.swap)
+    expect(voiceSrc('/kids/media/phonics-island/words/wash.wav', { swap: {}, cheers: {} }, prodVoice)).toBe(BASE + '50911755fda19c88ad23.wav')
+  })
+
+  it('빠진 줄은 개발에서도 옛 소리 그대로(조용하지 않다)', () => {
+    expect(openaiOverride(missing, devVoice)).toBeNull()
+    expect(voiceSrc(missing, old, devVoice)).toBe('/kids/media/voice-g1/old-p03s2.wav')
+    expect(voiceSrc(missing, { swap: {}, cheers: {} }, devVoice)).toBe(missing)
   })
 })
