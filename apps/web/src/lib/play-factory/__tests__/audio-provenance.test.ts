@@ -7,7 +7,9 @@ import { audioSourceOf, checkProductionAudio, collectAudioAssets, isProductionNo
 import { voiceForEnv } from '@/lib/play-content/voice'
 import voiceWords from '@/lib/play-content/voice-g1-words.json'
 // eslint-disable-next-line no-restricted-imports -- 운영 소리 검사 스크립트(scripts/play/rights) 자체를 시험한다 · 앱 코드는 부르지 않는다
-import { main as checkMain } from '../../../../../../scripts/play/rights/production-audio-check.mts'
+// 스크립트는 .mts — 타입 검사(tsconfig)가 .mts 경로를 받지 않아 문자열로 불러온다(vitest 는 그대로 읽는다)
+const CHECK_SCRIPT: string = '../../../../../../scripts/play/rights/production-audio-check.mts'
+const { main: checkMain } = (await import(/* @vite-ignore */ CHECK_SCRIPT)) as { main: (argv: string[], log?: (s: string) => void) => number }
 
 const H = 'a'.repeat(64)
 const STORAGE = 'https://x.supabase.co/storage/v1/object/public/play-book-audio/B/clear/' + H + '.wav'
