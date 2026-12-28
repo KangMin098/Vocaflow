@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T04:22:54.631Z",
+ "made": "2026-12-28T08:27:30.648Z",
  "group": "c5",
  "name": "섬 5 코스",
  "rows": 422,
- "ready": 415,
- "missing": 7,
+ "ready": 420,
+ "missing": 2,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -662,6 +662,38 @@
     "made": "2026-12-28",
     "text_sha256": "50d22da6c0d4799bb16322e6aa0cbcfe44c9e0755b302a1777c1d0227bbdb65d",
     "file_sha256": "e5a9c966cc17f1a1cac519602cccda5563d88b7858b2beeaea8d563a4167fd0d"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-03"
+   }
+  },
+  {
+   "key": "sentence-island-check-i5-l22-u3-2",
+   "app_paths": [
+    "/kids/media/sentence-island/check-i5-l22-u3-2.wav",
+    "/kids/media/sentence-island/check-i5-l22-u4-4.wav",
+    "/kids/media/sentence-island/check-i5-l22-u5-4.wav",
+    "/kids/media/sentence-island/check-i5-l23-u1-2.wav",
+    "/kids/media/sentence-island/check-i5-l23-u2-3.wav",
+    "/kids/media/sentence-island/check-i5-l23-u3-4.wav",
+    "/kids/media/sentence-island/check-i5-l23-u4-1.wav",
+    "/kids/media/sentence-island/check-i5-l23-u4-5.wav",
+    "/kids/media/sentence-island/check-i5-l23-u5-2.wav",
+    "/kids/media/sentence-island/check-i5-l23-u6-3.wav",
+    "/kids/media/sentence-island/words/thin.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2f01fa6cc4ac30382523.wav",
+   "clip": "2f01fa6cc4ac30382523",
+   "seconds": 0.95,
+   "text": "thin",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1a0dc227b5aa78f8400838aec14099a5e23b9da69ff5ee37dffd8b6b40003a95",
+    "file_sha256": "79c038cbdcab670c76542046527e8a465f7cde2a658549182753f369e0f70c6e"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -2776,6 +2808,28 @@
     "made": "2026-12-28",
     "text_sha256": "0c030586945fe504b604ecc2e875c38ede400cd5cd73da9730302162e6b02c6f",
     "file_sha256": "f1bb3e9c9eab61cc46401554ed199bb674c52e3e25ed00049ba3ad6746d361cc"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-04"
+   }
+  },
+  {
+   "key": "sentence-island-words-mamma",
+   "app_paths": [
+    "/kids/media/sentence-island/words/mamma.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/534d72df43f971f5d25f.wav",
+   "clip": "534d72df43f971f5d25f",
+   "seconds": 0.95,
+   "text": "mamma",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "b1ee270834b71464926fb978ffc2561d28d7b0cecda325a30eda81978d2c4c39",
+    "file_sha256": "13e33adc0d555f2d0f26c681cdfcd8a941abf6199a2b73dc816dd986d95468eb"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -6481,6 +6535,28 @@
    }
   },
   {
+   "key": "sentence-island-pair-factory-thin",
+   "app_paths": [
+    "/kids/media/sentence-island/pair-factory-thin.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6a971794fae632ed0b87.wav",
+   "clip": "6a971794fae632ed0b87",
+   "seconds": 2.89,
+   "text": "factory. thin.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "d209be22a6322619008de5b99276cf87ff49f0f0c4f05da845428a2beaf353f5",
+    "file_sha256": "9fdfa30c22be631dcab8503ec047f067390c14ca36be5065a3d5b93b1ba8042f"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-08"
+   }
+  },
+  {
    "key": "sentence-island-pair-feed-hide",
    "app_paths": [
     "/kids/media/sentence-island/pair-feed-hide.wav"
@@ -7244,6 +7320,28 @@
     "made": "2026-12-28",
     "text_sha256": "8a9b9f8f8ecf9efbae17105d9f7098ccc506a7afd968029233210ad3ba9cc832",
     "file_sha256": "72150054180111169635c78560bc965ac74a097993db645a749fd04a45bc0451"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-08"
+   }
+  },
+  {
+   "key": "sentence-island-pair-thick-dig",
+   "app_paths": [
+    "/kids/media/sentence-island/pair-thick-dig.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/eaedfd1c95744d835795.wav",
+   "clip": "eaedfd1c95744d835795",
+   "seconds": 2.45,
+   "text": "thick. dig.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "70bb0fb87e8c91ac356a28bda0f7ca93d135b8d1dc60bbd3435f571bc6e7f7ca",
+    "file_sha256": "d286d46b672c4128165ba370ea009486263c91242d7e6cd705f5172f1fe94325"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -9244,6 +9342,42 @@
    }
   },
   {
+   "key": "word/thin",
+   "app_paths": [
+    "/kids/media/voice-g1/word/thin.wav",
+    "/kids/media/sentence-island/check-i5-l22-u3-2.wav",
+    "/kids/media/sentence-island/check-i5-l22-u4-4.wav",
+    "/kids/media/sentence-island/check-i5-l22-u5-4.wav",
+    "/kids/media/sentence-island/check-i5-l23-u1-2.wav",
+    "/kids/media/sentence-island/check-i5-l23-u2-3.wav",
+    "/kids/media/sentence-island/check-i5-l23-u3-4.wav",
+    "/kids/media/sentence-island/check-i5-l23-u4-1.wav",
+    "/kids/media/sentence-island/check-i5-l23-u4-5.wav",
+    "/kids/media/sentence-island/check-i5-l23-u5-2.wav",
+    "/kids/media/sentence-island/check-i5-l23-u6-3.wav",
+    "/kids/media/sentence-island/words/thin.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2f01fa6cc4ac30382523.wav",
+   "clip": "2f01fa6cc4ac30382523",
+   "seconds": 0.95,
+   "text": "thin",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "1a0dc227b5aa78f8400838aec14099a5e23b9da69ff5ee37dffd8b6b40003a95",
+    "file_sha256": "79c038cbdcab670c76542046527e8a465f7cde2a658549182753f369e0f70c6e"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/thin.wav",
+    "sha256": "d05d2ebd75e0fcd9860efe0f74a896b917af45c80c1389bf16c565c01aef1f33"
+   }
+  },
+  {
    "key": "word/dig",
    "app_paths": [
     "/kids/media/voice-g1/word/dig.wav",
@@ -9682,39 +9816,14 @@
  ],
  "missing_list": [
   {
-   "key": "sentence-island-check-i5-l22-u3-2",
-   "text": "thin",
-   "clip": "2f01fa6cc4ac30382523"
-  },
-  {
    "key": "sentence-island-words-caw",
    "text": "caw",
    "clip": "092715e371c7a3ccdc8d"
   },
   {
-   "key": "sentence-island-words-mamma",
-   "text": "mamma",
-   "clip": "534d72df43f971f5d25f"
-  },
-  {
    "key": "sentence-island-words-we_ll",
    "text": "we'll",
    "clip": "6c2bc99645419f5d2f51"
-  },
-  {
-   "key": "sentence-island-pair-factory-thin",
-   "text": "factory. thin.",
-   "clip": "6a971794fae632ed0b87"
-  },
-  {
-   "key": "sentence-island-pair-thick-dig",
-   "text": "thick. dig.",
-   "clip": "eaedfd1c95744d835795"
-  },
-  {
-   "key": "word/thin",
-   "text": "thin",
-   "clip": "2f01fa6cc4ac30382523"
   }
  ]
 }

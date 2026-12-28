@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T04:22:54.528Z",
+ "made": "2026-12-28T08:27:30.625Z",
  "group": "c3",
  "name": "섬 3 코스",
  "rows": 797,
- "ready": 793,
- "missing": 4,
+ "ready": 795,
+ "missing": 2,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -15122,6 +15122,31 @@
    }
   },
   {
+   "key": "phonics-island-words-cheap",
+   "app_paths": [
+    "/kids/media/phonics-island/words/cheap.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d68f8e234f041d5e3ff6.wav",
+   "clip": "d68f8e234f041d5e3ff6",
+   "seconds": 0.93,
+   "text": "cheap",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "c6f556046e0c00469fe2824aa5fb9fd02c66d154aafc80fdc0f365841c271e12",
+    "file_sha256": "056cc5aa183b2218331ecf586533a5e5b468cde4437651d6af2b656dfa94382f"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/phonics-island/words/cheap.wav",
+    "sha256": "466522db0156a31c765ef4ecc185b83dcf142728c2c8e0c6280069bf2d3896dc"
+   }
+  },
+  {
    "key": "phonics-island-words-cheese",
    "app_paths": [
     "/kids/media/phonics-island/words/cheese.wav",
@@ -15904,6 +15929,31 @@
     "voice": "Sulafat",
     "out": "/kids/media/phonics-island/words/play.wav",
     "sha256": "8fef8417b617ed3aae9461c957f95a6a99c36638a49ffd7898440d2b8c05e345"
+   }
+  },
+  {
+   "key": "phonics-island-words-poor",
+   "app_paths": [
+    "/kids/media/phonics-island/words/poor.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/44211fe331cdd84c1c41.wav",
+   "clip": "44211fe331cdd84c1c41",
+   "seconds": 1.25,
+   "text": "poor",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "4e3795d05d9d3ed261ea49f6f8a047f90cc05a4436d187bb0bd28848561a571c",
+    "file_sha256": "e98c94929ae4ac9a530c285325c1004235b0290668517ba5ce43689c66bba612"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/phonics-island/words/poor.wav",
+    "sha256": "541b4e07f96ad3526c191855683d0f9627f718046a35f08782a8992d32c76f64"
    }
   },
   {
@@ -19175,16 +19225,6 @@
    "key": "phonics-island-pair-thirst-marathon",
    "text": "thirst. marathon.",
    "clip": "4afbf6923c58a3edc992"
-  },
-  {
-   "key": "phonics-island-words-cheap",
-   "text": "cheap",
-   "clip": "d68f8e234f041d5e3ff6"
-  },
-  {
-   "key": "phonics-island-words-poor",
-   "text": "poor",
-   "clip": "44211fe331cdd84c1c41"
   }
  ]
 }

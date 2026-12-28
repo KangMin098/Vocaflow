@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T04:22:54.620Z",
+ "made": "2026-12-28T08:27:30.642Z",
  "group": "c4",
  "name": "섬 4 코스",
  "rows": 663,
- "ready": 658,
- "missing": 5,
+ "ready": 661,
+ "missing": 2,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -1620,6 +1620,29 @@
     "made": "2026-12-28",
     "text_sha256": "0dcfafab5f8035e779d7bea495f8177b9b7c5b892b81d7a687df96410a0ba304",
     "file_sha256": "63e9d9710b57e12f8b1a577baeb16f3d5264d5bc44aea0ae5d999389a7209074"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-02"
+   }
+  },
+  {
+   "key": "word-island-check-i4-l20-u1-2",
+   "app_paths": [
+    "/kids/media/word-island/check-i4-l20-u1-2.wav",
+    "/kids/media/word-island/words/full.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2471f07eb18bf4128b5c.wav",
+   "clip": "2471f07eb18bf4128b5c",
+   "seconds": 1.05,
+   "text": "full",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "a18b869b2e81c0c529552a3c4fa5c92ed08b98a4e146aed778d71d27517f83ac",
+    "file_sha256": "87f55197a28cdb3fe4b94d17fccb1f943c3884709744100f4b8d78a02e1db3a1"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -7980,6 +8003,29 @@
     "made": "2026-12-28",
     "text_sha256": "fcec91509759ad995c2cd14bcb26b2720993faf61c29d379b270d442d92290eb",
     "file_sha256": "dd2380ac0c6a3d58eb695588677daaa83d21214b9a530f0d2a7cde471ac559ac"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r29/part-05"
+   }
+  },
+  {
+   "key": "word/hop",
+   "app_paths": [
+    "/kids/media/voice-g1/word/hop.wav",
+    "/kids/media/word-island/words/hop.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b5d76c09f5a6cc86dbfd.wav",
+   "clip": "b5d76c09f5a6cc86dbfd",
+   "seconds": 0.97,
+   "text": "hop",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "87a0acaec00fa34a3166f0b62b7352868c16752bf796a6af3baf0362c62361ed",
+    "file_sha256": "a03f0a29532d8bfaf9e9f0ece8e15101e84a0898dd39bd9a5c1a341c314650a6"
    },
    "replaces": {
     "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
@@ -14912,6 +14958,32 @@
    }
   },
   {
+   "key": "word/hop",
+   "app_paths": [
+    "/kids/media/voice-g1/word/hop.wav",
+    "/kids/media/word-island/words/hop.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b5d76c09f5a6cc86dbfd.wav",
+   "clip": "b5d76c09f5a6cc86dbfd",
+   "seconds": 0.97,
+   "text": "hop",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "87a0acaec00fa34a3166f0b62b7352868c16752bf796a6af3baf0362c62361ed",
+    "file_sha256": "a03f0a29532d8bfaf9e9f0ece8e15101e84a0898dd39bd9a5c1a341c314650a6"
+   },
+   "replaces": {
+    "engine": "gemini",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sulafat",
+    "out": "/kids/media/voice-g1/word/hop.wav",
+    "sha256": "ab835317fcad07b095465a12ef07dc5ed5b8c1f07ddd9b26f0d246db42144d3c"
+   }
+  },
+  {
    "key": "word/back",
    "app_paths": [
     "/kids/media/voice-g1/word/back.wav",
@@ -15098,11 +15170,6 @@
  ],
  "missing_list": [
   {
-   "key": "word-island-check-i4-l20-u1-2",
-   "text": "full",
-   "clip": "2471f07eb18bf4128b5c"
-  },
-  {
    "key": "word-island-words-than",
    "text": "than",
    "clip": "173f7423cc6214fb30db"
@@ -15111,16 +15178,6 @@
    "key": "word-island-words-you_ll",
    "text": "you'll",
    "clip": "25de5fcce9715d7144a4"
-  },
-  {
-   "key": "word/hop",
-   "text": "hop",
-   "clip": "b5d76c09f5a6cc86dbfd"
-  },
-  {
-   "key": "word/hop",
-   "text": "hop",
-   "clip": "b5d76c09f5a6cc86dbfd"
   }
  ]
 }

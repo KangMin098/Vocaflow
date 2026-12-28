@@ -1,10 +1,10 @@
 {
- "made": "2026-12-28T04:22:54.791Z",
+ "made": "2026-12-28T08:27:30.662Z",
  "group": "n5",
  "name": "섬 5 낭독",
  "rows": 459,
- "ready": 458,
- "missing": 1,
+ "ready": 459,
+ "missing": 0,
  "no_app_path": 0,
  "format": "wav · 24 kHz · 16-bit · mono",
  "entries": [
@@ -7137,6 +7137,28 @@
    }
   },
   {
+   "key": "narr/6f33e38e-8549-4e19-873f-431e334e7955/p08s1-clear",
+   "app_paths": [
+    "/kids/media/narr/6f33e38e-8549-4e19-873f-431e334e7955/p08s1-clear.wav"
+   ],
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ff23a59f25b21aea97dc.wav",
+   "clip": "ff23a59f25b21aea97dc",
+   "seconds": 1.15,
+   "text": "Caw, caw!",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "cedar",
+    "made": "2026-12-28",
+    "text_sha256": "e3fb159e7b65fddfb3a595fdec553d59d628dd18c06833c14118b87a09848499",
+    "file_sha256": "2802b8175a430c3a37a0207fa8311fd3610d2c2cc1e84a1f7930f591058f6119"
+   },
+   "replaces": {
+    "engine": "gemini(보내지 않은 JSONL 줄 — 이전 음원 없음)",
+    "jsonl": "r32/narr-04"
+   }
+  },
+  {
    "key": "narr/6f33e38e-8549-4e19-873f-431e334e7955/p08s2-clear",
    "app_paths": [
     "/kids/media/narr/6f33e38e-8549-4e19-873f-431e334e7955/p08s2-clear.wav"
@@ -10085,11 +10107,5 @@
    }
   }
  ],
- "missing_list": [
-  {
-   "key": "narr/6f33e38e-8549-4e19-873f-431e334e7955/p08s1-clear",
-   "text": "Caw, caw!",
-   "clip": "ff23a59f25b21aea97dc"
-  }
- ]
+ "missing_list": []
 }
