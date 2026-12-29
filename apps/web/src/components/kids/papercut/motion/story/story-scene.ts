@@ -16,18 +16,19 @@ import { pipRig } from '../rig/pip-rig'
 import { moveUrls, sheetArt, sheetBuddy } from '../rig/sheet-buddy'
 import { BUSH_ART, islandPlace, lightPlace, PLACE_H, tokenUrl } from '../world/anime'
 import { buildPlace, type Place } from '../world/place'
+import { mouthOpen, storyVoice, type Playback, type Voice } from './speech'
 import { lineAt } from './encounters'
 import { bloomX, castOf, colourOf, cuesOf, FILM_END, livelyPose, poseAt, secondsOf, type BoardScene, type Cue } from './cues'
 import { grayFilter, type Gray } from './gray'
 
 const DIR = '/kids/papercut/anime/', LIGHT = '/kids/papercut/world/light.webp', TALL = 0.34, LAMP = `${DIR}item/prop-lantern.webp`, /** 콘티의 말 → 그려 둔 자세. 바위처럼 잠든 Tam 은 눈을 감고 웅크린다 */ KEEP: Readonly<Record<string, KeeperPose>> = { rock: 'closed', rest: 'rest', talk: 'talk', point: 'point', greet: 'greet', joy: 'joy' }
-export type StoryLine = { who: string; text: string }
+export type StoryLine = { who: string; text: string; voice?: Voice }
 export type StoryHandle = SceneHandle & { /** 다음 컷으로 */ next: () => void; skip: () => void; at: () => { cut: number; s: number } }
 /** 처음 나타나는 것만(곁에 있던 친구가 옮겨 오는 것은 아니다) */ const COMES: ReadonlySet<string> = new Set(['peek', 'rise', 'roll', 'pop', 'door'])
 type Pal = { n: string; R: BuddyRig; view: Container; shade: Container; h: number; x: number; y: number; on: { a: Exclude<BuddyAct, 'rest'>; k: number } | null }
 const c01 = (s: number, a: number, d: number): number => clamp((s - a) / d), mix = (a: number, b: number, u: number): number => a + (b - a) * u
 
-export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; /** 첫 컷(섬 마침 영상 뒤에는 afterFilm(scene)) */ from?: number; who?: Who; listening?: () => boolean; onLine?: (l: StoryLine | null) => void; onSound?: (n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => void; onEnd?: () => void }): Promise<StoryHandle> {
+export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; playback?: () => Playback | undefined; /** 첫 컷(섬 마침 영상 뒤에는 afterFilm(scene)) */ from?: number; who?: Who; listening?: () => boolean; onLine?: (l: StoryLine | null) => void; onSound?: (n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => void; onEnd?: () => void }): Promise<StoryHandle> {
   const { PIXI, root, size, reduced } = ctx, { scene } = input, who = input.who ?? leadNow(), cues = cuesOf(scene), any = (f: (c: Cue) => unknown) => cues.some(f), names = castOf(scene), arts = names.flatMap(n => sheetArt(n) ?? []), keepers = [...new Set(cues.flatMap(c => c.keeper?.n ?? []))].filter(isKeeper), isle = scene.island, story = (n: string) => `${DIR}story/${n}.webp`
   const urls = [BODY_SHEET, LIGHT, LAMP, ...(artSheet(who) ? [artSheet(who)!] : []), ...arts.map(a => a.sheet), ...(reduced ? [] : moveUrls(arts)), ...keepers.map(keeperUrl), ...(reduced ? [] : keepers.flatMap(keeperMoves)), ...(any(c => c.boat) ? [story('boat')] : []), ...(any(c => c.stones) || any(c => c.friend?.in === 'roll' || c.encounter === 'drop') ? [story('pebble')] : []), ...(any(c => c.prints !== undefined) ? [story('print')] : []), ...(any(c => c.drop !== undefined) ? [story('drop')] : []), ...(any(c => c.shell !== undefined) ? [tokenUrl(1)] : []), ...(any(c => c.hum) ? [keeperUrl('hum-asleep'), ...(scene.id === 'i6-close' ? [keeperUrl('hum'), ...(reduced ? [] : keeperMoves('hum'))] : [])] : []), ...(any(c => c.friend?.in === 'rise' || c.friend?.in === 'pop') ? [BUSH_ART] : [])]
   await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u), view = new PIXI.Container(); root.addChild(view)
@@ -76,7 +77,7 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
       let i = 0; while (i < keys.length - 1 && s >= keys[i + 1][0]) i++; const A = keys[i], N = keys[i + 1] ?? A, v = N === A ? 0 : clamp((s - A[0]) / (N[0] - A[0])), air = pose.name === 'air' || (pose.name === 'land' && pose.since < 0.05), moving = N !== A && (pose.name === 'walk' || air) && Math.hypot(N[1] - A[1], N[2] - A[2]) > 4, x = reduced ? keys[keys.length - 1][1] : mix(A[1], N[1], v), y = reduced ? keys[keys.length - 1][2] : mix(A[2], N[2], air ? v * v : v) - (air ? 90 * Math.sin(Math.PI * v) : 0)
       let q: { x: number; y: number; sx?: number; sy?: number }; P.reset(); P.act(null)
       if (moving && !air) { const dist = Math.hypot(N[1] - A[1], N[2] - A[2]), rate = Math.min(12, Math.max(7, (dist / (N[0] - A[0])) * 0.075 / size_)); q = step(P, Math.floor(s * rate) % 8); if (N[1] < A[1]) { q.sx = -(q.sx ?? 1) } }
-      else { q = rest(P, t, reduced); P.turn(0.75); const n = pose.name === 'walk' ? null : pose.name; if (n && n !== 'idle' && !(n === 'joy' && pose.since > 2.6) /* 두 팔은 잠깐만 든다 */) P.act(reduced ? n : livelyPose(n, pose.since, C.friend && COMES.has(C.friend.in) ? s - C.friend.t : null)); const ev = C.friend && s > C.friend.t && s < C.friend.t + 1.3; if (n === 'talk' || (said && said === 'hero')) P.mouth(Math.sin(t * 17) > -0.2 ? 'mouthOpen' : 'mouthSmile'); else P.face(ev || (C.keeper?.poses[0][1] === 'rock' && s > 3.2 && s < 5) ? 'oh' : 'happy')
+      else { q = rest(P, t, reduced); P.turn(0.75); const n = pose.name === 'walk' ? null : pose.name === 'talk' ? 'listen' : pose.name; if (n && n !== 'idle' && !(n === 'joy' && pose.since > 2.6) /* 두 팔은 잠깐만 든다 */) P.act(reduced ? n : livelyPose(n, pose.since, C.friend && COMES.has(C.friend.in) ? s - C.friend.t : null)); const ev = C.friend && s > C.friend.t && s < C.friend.t + 1.3; if (said === 'hero') P.mouth('mouthOpen'); else P.face(ev || (C.keeper?.poses[0][1] === 'rock' && s > 3.2 && s < 5) ? 'oh' : 'happy')
         if (n === 'joy') { const hop = Math.abs(Math.sin(pose.since * 4.4)) * 26 * Math.max(0, 1 - pose.since / 2.2); q.y -= hop } if (n === 'land') { const e = clamp(pose.since / 0.3), v2 = keepVolume(1 - 0.12 * Math.sin(Math.PI * e)); q.sx = v2.sx; q.sy = v2.sy } }
       if (!reduced && !air && pose.name !== 'walk') {
         const target = C.friend?.at ?? C.keeper?.at ?? C.hum ?? C.pals?.[0]?.at
@@ -165,16 +166,16 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
       else { const n = Math.max(1, Math.round(Math.hypot(F.at[0] - from[0], F.at[1] - from[1]) / 190)), w = e * n, h1 = e >= 1 ? 0 : Math.abs(Math.sin(Math.PI * w)); seat(fp, mix(from[0], F.at[0], e), mix(from[1], F.at[1], e) + (scene.id === 'i1-l5' ? 92 * Math.sin(Math.PI * e) : 0), { lift: 70 * h1, z: scene.id === 'i1-l5' ? 3000 : undefined }) }
       const open = F.t + (F.in === 'here' ? 0.3 : 1.7), again = (s - open) % 3.6; if (s > open && again < 0.05 && len - s > 1.2 && !(F.orbit && s < F.orbit[1])) play(fp, B.lines?.some(l => l[0] === fp.n) && Math.floor((s - open) / 3.6) === 0 ? 'say' : Math.floor((s - open) / 3.6) % 2 ? 'hello' : B.act ?? 'joy'); fp.R.toward(C.encounter === 'return' && e < .5 || fp.x < heroX ? 1 : -1)
     }
-    for (const p of pals.values()) { if (p.on) { p.on.k += dt / BUDDY_S[p.on.a]; if (p.on.k >= 1) p.on = null } const talk = said === p.n; if (p.on) p.R.act(p.on.a, Math.max(0.0001, p.on.k)); else p.R.act(talk ? 'say' : 'rest', talk ? 0.5 : 0); if (p.view.visible) p.R.tick(dt, talk) }
+    for (const p of pals.values()) { if (p.on) { p.on.k += dt / BUDDY_S[p.on.a]; if (p.on.k >= 1) p.on = null } const talk = said === p.n; if (talk) p.R.act('say', .5); else if (p.on && p.on.a !== 'say') p.R.act(p.on.a, Math.max(.0001,p.on.k)); else p.R.act('rest',0); if (p.view.visible) p.R.tick(dt, talk) }
     // 섬지기
     for (const k of keep.values()) k.view.visible = k.sh.visible = false; const K = C.keeper; if (K) {
       let now: string = K.poses[0][1], since = s; for (const [w, n] of K.poses) if (s >= w) { now = n; since = s - w } const e = K.from && !reduced ? c01(s, 0, Math.min(1.5,len * 0.9)) : 1, x = mix(K.from?.[0] ?? K.at[0], K.at[0], e), y = mix(K.from?.[1] ?? K.at[1], K.at[1], e), high = K.h ?? 290
       const k = keep.get(K.n); if (k) {
         // 말할 때는 말하는 그림과 쉬는 그림을 오가고, 쉴 때는 눈을 깜박인다. 자세가 바뀌는 순간에만 살짝 눌렸다 편다
-        const rock = now === 'rock', want = KEEP[now] ?? 'rest', talks = said === K.n, br = 1 + (rock ? 0.02 : 0.012) * Math.sin(t * (rock ? 1 : 1.5)), pop = since < 0.4 && cut + s > 0.4 ? keepVolume(1 + 0.05 * Math.sin(Math.PI * (since / 0.4))) : { sx: 1, sy: 1 }, zz = high * k.unit, step_ = e < 1 ? Math.abs(Math.sin(s * 4)) : 0
+        const rock = now === 'rock', want = now === 'talk' ? 'rest' : KEEP[now] ?? 'rest', talks = said === K.n, br = 1 + (rock ? 0.02 : 0.012) * Math.sin(t * (rock ? 1 : 1.5)), pop = since < 0.4 && cut + s > 0.4 ? keepVolume(1 + 0.05 * Math.sin(Math.PI * (since / 0.4))) : { sx: 1, sy: 1 }, zz = high * k.unit, step_ = e < 1 ? Math.abs(Math.sin(s * 4)) : 0
         const entry = !reduced && e < 1
         const listens = !reduced && now === 'rest' && said === 'hero'
-        k.pose(entry ? Math.floor(s * 5) % 2 ? 'walk-a' : 'walk-b' : listens ? 'think' : !reduced && B.grow && s > 2 && s < 3 ? 'surprise' : talks && !reduced ? (Math.sin(t * 13) > -0.2 ? 'talk' : 'rest') : want === 'rest' && !reduced && keeperBlinks(t) ? 'closed' : want); k.view.visible = k.sh.visible = true; k.view.position.set(x, y - 6 * step_); k.view.rotation = 0.012 * Math.sin(t * 0.9) + 0.02 * (step_ - 0.5) * (e < 1 ? 1 : 0); k.view.zIndex = y - 2; k.view.scale.set(zz * pop.sx * (rock ? 1.04 : 1) * (x > heroX ? -1 : 1), zz * br * pop.sy * (rock ? 0.9 : 1)); k.sh.position.set(x, y); k.sh.scale.set((high * 1.1) / 300)
+        k.pose(entry ? Math.floor(s * 5) % 2 ? 'walk-a' : 'walk-b' : listens ? 'think' : !reduced && B.grow && s > 2 && s < 3 ? 'surprise' : talks && !reduced ? 'talk' : want === 'rest' && !reduced && keeperBlinks(t) ? 'closed' : want); k.view.visible = k.sh.visible = true; k.view.position.set(x, y - 6 * step_); k.view.rotation = 0.012 * Math.sin(t * 0.9) + 0.02 * (step_ - 0.5) * (e < 1 ? 1 : 0); k.view.zIndex = y - 2; k.view.scale.set(zz * pop.sx * (rock ? 1.04 : 1) * (x > heroX ? -1 : 1), zz * br * pop.sy * (rock ? 0.9 : 1)); k.sh.position.set(x, y); k.sh.scale.set((high * 1.1) / 300)
       }
     }
     // 등불
@@ -191,7 +192,7 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
     if (drop && dropGlow) { const on = C.drop === undefined ? 0 : c01(s, C.drop, 0.6); drop.visible = dropGlow.visible = on > 0; drop.position.set(566, 1100); drop.scale.set((84 / drop.texture.height) * arrive(on)); drop.zIndex = 1100; dropGlow.position.set(566, 1060); dropGlow.width = dropGlow.height = 260 * on * (1 + 0.12 * Math.sin(t * 4)); dropGlow.alpha = 0.7; dropGlow.zIndex = 1101 }
     if (shell) { const on = C.shell === undefined ? 0 : ease(c01(s, C.shell, 1.1)); shell.visible = on > 0; shell.position.set(mix(520, 648, on), 1106 - 40 * Math.sin(Math.PI * on)); shell.zIndex = 1112 }
     hums.forEach((h, i) => { h.view.visible = !!C.hum && i === (hums.length > 1 && woke >= 0 && cut >= woke ? 1 : 0); if (!h.view.visible || !C.hum) return; const e = cut ? 1 : ease(c01(s, 0.6, 1.4)), br = keepVolume(1 + 0.02 * Math.sin(t * 1.4)), zz = (hums.length > 1 ? 252 : 190) * h.unit, talks = said === 'hum'; const waking = !reduced && i === 1 && cut === woke && s < 1.6
-      h.pose(waking ? s < .28 ? 'sleep' : s < .65 ? 'stir' : s < 1 ? 'open' : 'rise' : talks && !reduced ? (Math.sin(t * 12) > -0.2 ? 'talk' : 'rest') : B.act === 'hello' || (i === 1 && cut === woke && s < 1.4) ? 'greet' : i === 1 && !reduced && keeperBlinks(t) ? 'closed' : 'rest'); h.view.position.set(C.hum[0], C.hum[1]); h.view.alpha = e; h.view.scale.set(zz * br.sx, zz * br.sy); h.view.zIndex = C.hum[1] })
+      h.pose(waking ? s < .28 ? 'sleep' : s < .65 ? 'stir' : s < 1 ? 'open' : 'rise' : talks && !reduced ? 'talk' : B.act === 'hello' || (i === 1 && cut === woke && s < 1.4) ? 'greet' : i === 1 && !reduced && keeperBlinks(t) ? 'closed' : 'rest'); h.view.position.set(C.hum[0], C.hum[1]); h.view.alpha = e; h.view.scale.set(zz * br.sx, zz * br.sy); h.view.zIndex = C.hum[1] })
     stones.forEach((q, i) => { const on = C.stones === 'glow' ? (cut ? 1 : c01(s, 0.7 + i * 0.75, 0.4)) : C.stones ? 1 : 0, X = 700 + i * 150, Y = 1112 - (i % 2) * 16, last = i === 4 && !!F; q.s.visible = !!C.stones && !last; q.g.visible = q.s.visible && on > 0; let x = X, y = Y, zz = 1; if (C.stones === 'tower' && i < 4) { const e = cut > 2 ? 1 : ease(c01(s, 0.5 + i * 0.8, 0.6)); x = mix(X, 800 + (i % 2) * 6, e); y = mix(Y, 1104 - i * 46, e) - 120 * Math.sin(Math.PI * e) * (e < 1 ? 1 : 0); zz = mix(1, 1.15 - i * 0.12, e) } q.s.position.set(x, y); q.s.scale.set((66 / q.s.texture.height) * zz * (1 + 0.16 * Math.sin(Math.PI * clamp(on)) * (on < 1 ? 1 : 0))); q.s.zIndex = 1100 + i; q.s.tint = on > 0 || col > 0.5 ? [0xffffff, 0xffe3d6, 0xe0f6e6, 0xe3e2ff, 0xffffff][i] : 0xd5d5da; q.g.position.set(x, y - 30); q.g.width = q.g.height = 170 * on; q.g.alpha = C.stones === 'tower' ? 0.2 : 0.55; q.g.zIndex = 1090 })
     if (C.grow !== undefined) { const e = c01(s, C.grow, 2.4); if (e > 0 && e < 1) { bell(5, 'chime'); bigGlow.visible = true; bigGlow.position.set(heroX, hero.y - 210); bigGlow.width = bigGlow.height = 1100 * Math.sin(Math.PI * e); bigGlow.alpha = 0.9; bigGlow.zIndex = 4900 } }
     dip = Math.max(0, dip - dt / 0.5); /* 자리가 바뀌는 컷은 끝나기 0.35초 전부터 크림빛으로 잠겼다가 다음 자리에서 풀린다 */ const leave = cues[cut + 1] && (cues[cut + 1].place !== C.place || cues[cut + 1].away) ? c01(s, len - 0.35, 0.35) : 0; root.alpha = reduced ? 1 : Math.min(1 - dip, 1 - leave, opening && !cut ? 1 : c01(cut ? 1 : s, 0, 0.4) || 0.001); S.look(reduced ? 0 : 0.12 * Math.sin(t * 0.17)); S.tick(t, calm)
@@ -201,8 +202,12 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
   const draw = (dt: number) => {
     const B = scene.cuts[cut], len = B.s
     const active = lineAt(scene, cues[cut], cut, s), key = active ? String(cut) : ''
-    if (lineKey !== key) { lineKey = key; input.onLine?.(active) }
-    said = active?.who ?? ''
+    const voice = active && storyVoice(active.text)
+    if (lineKey !== key) {
+      lineKey = key
+      input.onLine?.(active ? { who:active.who, text:active.text, voice:voice ?? undefined } : null)
+    }
+    said = active && mouthOpen(voice ?? undefined, input.playback?.()) ? active.who : ''
     if (!reduced) paint(dt, s, t)
     else if (painted !== cut) {
       paint(0, len * .84, 0)

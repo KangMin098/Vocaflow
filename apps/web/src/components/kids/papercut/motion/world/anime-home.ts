@@ -11,7 +11,7 @@ import type { SceneContext } from '../PixiStage'
 import { pipRig, type PipRig } from '../rig/pip-rig'
 import type { BuddyAct } from '../rig/buddy-rig'
 import { extras } from '../rig/moves/extras'
-import { deckAct, habits, habitBeat } from './habits'
+import { deckAct, habits, habitBeat, knownHabit, habitLabelAt } from './habits'
 import { fx, fxUrl } from '../rig/fx'
 import { moveUrls, BUDDY_ORDER, sheetArt, sheetBuddy, type SheetArt } from '../rig/sheet-buddy'
 import { homePlace, PLACE_H, PLACE_W } from './anime'
@@ -58,7 +58,7 @@ export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): 
     label.visible = false
     label.zIndex = 9000
     S.on.addChild(accent.view, label)
-    return { R, page, x, y, h, i, name: a.friend, accent, label, started: -10, act: 'rest' as BuddyAct, k: 0, len: 1 } })
+    return { R, page, x, y, h, i, name: a.friend, accent, label, knows: (() => false) as (word: string) => boolean, started: -10, act: 'rest' as BuddyAct, k: 0, len: 1 } })
   const burst = new PIXI.Graphics(); burst.zIndex = 8000; S.on.addChild(burst); let clock = 0, hit: { x: number; y: number; at: number; person: number; part: 'head' | 'hand' | 'foot' } | null = null, x = DECK.a as number; const ends = () => !hit || clock - hit.at > TOUCH_S, targets = [...DECKS[tier], ...GROUNDS(tier)]
   const live = (t: number, calm: number, dt: number) => {
     const touched = ends() ? null : hit, u = touched ? (clock - touched.at) / TOUCH_S : 1, w = reduced ? { u: 0, go: 0 as const } : stroll(t); x = DECK.a + (DECK.b - DECK.a) * (w.go ? w.u : w.u)
@@ -96,7 +96,9 @@ export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): 
       b.R.view.position.set(b.x, b.y - (acting ? beat.lift * b.h : 0))
       b.R.view.rotation = acting ? beat.tilt : 0
       b.accent.show(acting ? beat.frame : -1)
-      b.label.visible = elapsed >= (reduced ? 0 : 2.45) && elapsed < (reduced ? 1.6 : 4.05)
+      const word = habitLabelAt(elapsed,reduced) && knownHabit(b.name,b.knows)
+      if (word && !b.label.visible) input.onHabit?.(word)
+      b.label.visible = !!word
       b.R.look(P ? (x < b.x ? -6 : 6) : 0, 0); b.R.act(acting ? beat.act : b.act, acting ? beat.k : b.k); b.R.tick(dt)
     }
     S.look(P ? ((x - DECK.a) / (DECK.b - DECK.a) - 0.5) * 0.9 : 0.4 * Math.sin(t * 0.12))
@@ -105,7 +107,7 @@ export async function buildAnimeHome(ctx: SceneContext, input: HomeSceneInput): 
   const touch: HomeHandle['touch'] = (sx, sy, knows) => {
     if (!ends()) return null; const p = S.toPlace(sx, sy), out = (word: string | null, X: number, Y: number) => { const o = S.toScreen(X, Y); return { word, x: o.x, y: o.y } }
     if (P) { const rel = (DECK.y - p.y) / H; if (rel > -0.05 && rel < 1.1 && Math.abs(p.x - x) < H * 0.34) { const part = partAt(rel, P.stage()), word = firstKnown(PART_WORDS[part], knows); hit = { x, y: p.y, at: clock, person: 0, part: word ? part : 'hand' }; return out(word, x, DECK.y - H * 1.12) } }
-    for (const b of pals) if (Math.abs(p.x - b.x) < b.h * 0.6 && p.y < b.y + 30 && p.y > b.y - b.h * 1.2) { for (const other of pals) other.started = -10; b.started = clock; b.act = 'rest'; b.k = 0; return out(null, b.x, b.y - b.h) }
+    for (const b of pals) if (Math.abs(p.x - b.x) < b.h * 0.6 && p.y < b.y + 30 && p.y > b.y - b.h * 1.2) { for (const other of pals) other.started = -10; b.knows = knows; b.label.visible = false; b.started = clock; b.act = 'rest'; b.k = 0; return out(null, b.x, b.y - b.h) }
     const got = pick(targets, p.x, p.y, knows); if (!got) return null; hit = { x: p.x, y: p.y, at: clock, person: -1, part: 'hand' }; const s = S.toScreen(p.x, p.y); return { word: got.word, x: s.x, y: s.y - 34 < 90 ? s.y + 100 : s.y - 34 }
   }
   const tick = (dt: number, now: number) => { clock += dt; const calm = ambientScale(input.listening?.() ?? false, reduced); S.tick(now, calm); live(reduced ? 0 : now, calm, dt) }; tick(0, 0)
