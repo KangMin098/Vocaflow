@@ -64,12 +64,12 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     const submit = card('main')!.querySelector<HTMLButtonElement>('.play-market-btn-main')!
     expect(submit.disabled).toBe(true)
     const need = document.getElementById(submit.getAttribute('aria-describedby') ?? '')
-    expect(need?.textContent).toContain('고르면 납품할 수 있어요')
+    expect(need?.textContent).toContain('Pick a')
     const other = SEEDS.find(item => item.id !== seed)!
     await click(pickButton('main', other.flower))
     await click(countButton('main', order.count))
     await click(card('main')?.querySelector('.play-market-btn-main'))
-    expect(card('main')?.querySelector('.play-market-order-try')?.textContent).toContain('다시 들어 봐요')
+    expect(card('main')?.querySelector('.play-market-order-try')?.textContent).toContain('Listen again')
     expect(wallet()).toBe(before)
     await click(pickButton('main', SEEDS.find(item => item.id === seed)!.flower))
     await click(card('main')?.querySelector('.play-market-btn-main'))
@@ -96,7 +96,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
 
   it('가진 것이 없으면 쉬운 주문 대신 무엇을 하면 오는지 알려 준다', async () => {
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
-    expect(card('easy')?.textContent).toContain('하나 생기면')
+    expect(card('easy')?.textContent).toContain('easy order comes')
     expect(card('easy')?.querySelector('.play-market-order-en')).toBeNull()
   })
 
@@ -109,7 +109,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     await click(buy)
     expect(JSON.parse(localStorage.getItem(`everyen-play-bought:${KID}`) ?? '[]')).toHaveLength(1)
     expect(wallet()).toBe(before - price)
-    expect(host.querySelector('.play-market-got')?.textContent).toContain('샀어요')
+    expect(host.querySelector('.play-market-got')?.textContent).toContain('is yours')
   })
 
   it('상점 바로가기는 성장 허브에 탭을 바꿔 달라고 알린다(원화 아이콘 포함)', async () => {
@@ -143,7 +143,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     expect(names(small).filter(name => names(big).includes(name))).toEqual([])
     expect(small.textContent).not.toContain('보석 보관함')
     // 큰 목표 풀기 → 저장값이 새 모양(goals)으로 바뀐다
-    await click([...big.querySelectorAll('button')].find(b => b.textContent === '목표 풀기'))
+    await click([...big.querySelectorAll('button')].find(b => b.textContent === 'Unpin'))
     expect(saved().goals).toEqual({ small: 'flower-pot', big: null })
   })
 
@@ -167,10 +167,10 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     expect(wallet()).toBe(464)
     for (const slot of host.querySelectorAll('.play-market-goal')) {
       expect(slot.querySelector('.play-market-suggest')).not.toBeNull()
-      expect([...slot.querySelectorAll('button')].some(button => button.textContent === '이걸로 정하기')).toBe(true)
+      expect([...slot.querySelectorAll('button')].some(button => button.textContent === 'Pick this')).toBe(true)
     }
     // 배움 가게 다음 상품은 목표로 정할 수 있다(값에 맞는 칸으로)
-    await click([...host.querySelectorAll('.play-market-learn-card[data-kind="lesson"] button')].find(button => button.textContent === '목표로'))
+    await click([...host.querySelectorAll('.play-market-learn-card[data-kind="lesson"] button')].find(button => button.textContent === 'Pin'))
     expect(saved().goals).toEqual({ small: 'lesson-1', big: null })
   })
 
@@ -178,7 +178,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
     const shop = host.querySelector('.play-market-learn')!
     const page = shop.querySelector('.play-market-learn-card[data-kind="page"]')!
-    expect(page.textContent).toContain('다음: 그림책 1쪽')
+    expect(page.textContent).toContain('Next: 그림책 1쪽')
     // 열기 전에는 영어 문장이 보이지 않는다(산 것만 읽는다)
     expect(page.querySelector('.play-market-good-en')).toBeNull()
     const before = wallet()
@@ -188,9 +188,9 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     const line = host.querySelector('.play-market-learn-card[data-kind="page"] .play-market-good-line')!
     expect(line.querySelector('.play-market-good-en')?.textContent).toBe('Owl opens a little market.')
     expect(line.querySelector('[lang="en"]')).not.toBeNull()
-    expect(host.querySelector('.play-market-learn-card[data-kind="page"]')?.textContent).toContain('다음: 그림책 2쪽')
+    expect(host.querySelector('.play-market-learn-card[data-kind="page"]')?.textContent).toContain('Next: 그림책 2쪽')
     expect(host.querySelector('.play-market-got')?.textContent).toContain('그림책 1쪽')
-    const toggle = [...line.querySelectorAll('button')].find(b => b.textContent === '뜻 보기')!
+    const toggle = [...line.querySelectorAll('button')].find(b => b.textContent === 'Meaning')!
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     await click(toggle)
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
@@ -198,7 +198,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     const nums = [...host.querySelectorAll('.play-market-sum b')].map(b => Number(b.textContent))
     expect(nums[0] - nums[1]).toBe(nums[2])
     expect(nums[2]).toBe(wallet())
-    expect(host.textContent).toContain('배움 가게')
+    expect(host.textContent).toContain('Learning shop')
   })
 
   it('배움 가게: 금화가 모자라면 열지 않고 몇 개 더인지 보여 준다', async () => {
@@ -213,18 +213,18 @@ describe('부엉이 장터 — 한 곳 상점', () => {
   it('정원·탐험 가기 단추는 화면에 한 번씩만 나온다(가진 것이 없을 때)', async () => {
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
     const labels = [...host.querySelectorAll('button')].map(b => b.textContent)
-    expect(labels.filter(text => text === '정원 가기')).toHaveLength(1)
-    expect(labels.filter(text => text === '탐험 가기')).toHaveLength(1)
+    expect(labels.filter(text => text === 'Garden')).toHaveLength(1)
+    expect(labels.filter(text => text === 'Trip')).toHaveLength(1)
   })
 
   it('장부 맨 위: 이번 주 가장 많이 번 곳과 학습 행동으로 번 몫을 장부 값으로 보여 준다', async () => {
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
     const head = host.querySelector('.play-market-ledger .play-market-headline')
     // 이번 주 놀이 20 · 논 날 2일(×2 = 4) → 놀이
-    expect(head?.querySelector('.play-market-headline-top')?.textContent).toContain('이번 주 가장 많이 번 곳: 놀이')
+    expect(head?.querySelector('.play-market-headline-top')?.textContent).toContain('Top this week: 놀이')
     expect(head?.querySelector('.play-market-headline-top')?.textContent).toContain('+20')
     // 학습 행동 = 놀이 300 + 논 날 20×2 + 낱말 40
-    expect(head?.querySelector('.play-market-learnbar')?.getAttribute('aria-label')).toContain('380개는 영어 놀이')
+    expect(head?.querySelector('.play-market-learnbar')?.getAttribute('aria-label')).toContain('380 of')
     expect(host.querySelector('.play-market-ledger')?.firstElementChild?.nextElementSibling).toBe(head)
   })
 
@@ -236,7 +236,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     expect(nums[0] - nums[1]).toBe(nums[2])
     expect(nums[2]).toBe(wallet())
     const amounts = [...host.querySelectorAll('.play-market-ledger-row .play-market-price')].map(el => el.textContent ?? '')
-    expect(amounts.some(text => /[-+]0금화$/.test(text))).toBe(false)
+    expect(amounts.some(text => /[-+]0 coins$/.test(text))).toBe(false)
     expect(host.textContent).toContain('지난주까지 돌봄')
   })
 
@@ -312,17 +312,17 @@ describe('Round 9 (2) — 기념품 주문은 가진 기념품을 영어 이름�
     await click(pickButton('main', decoy.name))
     await click(countButton('main', 1))
     await click(card('main')?.querySelector('.play-market-btn-main'))
-    expect(card('main')?.querySelector('.play-market-order-try')?.textContent).toContain('다시 들어 봐요')
+    expect(card('main')?.querySelector('.play-market-order-try')?.textContent).toContain('Listen again')
     expect(card('main')?.querySelector('[data-missed]')?.textContent).toContain(decoy.name)
     expect(saved()?.orders ?? []).toEqual([])
     expect(wallet()).toBe(before)
     await click(pickButton('main', wrong.name))
     await click(countButton('main', 1))
     await click(card('main')?.querySelector('.play-market-btn-main'))
-    expect(card('main')?.querySelector('.play-market-order-try')?.textContent).toContain('다시 들어 봐요')
+    expect(card('main')?.querySelector('.play-market-order-try')?.textContent).toContain('Listen again')
     expect(card('main')?.querySelector('[data-missed]')?.textContent).toContain(wrong.name)
     const replay = card('main')?.querySelector('.play-market-order-replay')
-    expect(replay?.textContent).toContain('주문 다시 듣기')
+    expect(replay?.textContent).toContain('Listen again')
     await click(replay)
     expect(card('main')?.hasAttribute('data-done')).toBe(false)
     expect(wallet()).toBe(before)
@@ -356,13 +356,13 @@ describe('E9 — 팔기·선물 줄은 그림 + 이름 카드, 팔면 그림이 
       expect(entry.querySelector('.play-market-card-name')?.textContent).toBeTruthy()
       expect([...entry.querySelectorAll('button')].every(button => button.classList.contains('play-market-btn'))).toBe(true)
     }
-    expect(sellCard('장미')?.querySelector('.play-market-card-count')?.textContent).toBe('2송이')
-    expect(sellCard('장미')?.textContent).toContain('선물')
-    expect(sellCard('소리 조개껍데기')?.querySelector('.play-market-card-count')?.textContent).toBe('2개')
-    expect(sellCard('작은 열쇠')?.querySelector('.play-market-card-count')?.textContent).toBe('1개')
+    expect(sellCard('장미')?.querySelector('.play-market-card-count')?.textContent).toBe('x2')
+    expect(sellCard('장미')?.textContent).toContain('Give')
+    expect(sellCard('소리 조개껍데기')?.querySelector('.play-market-card-count')?.textContent).toBe('x2')
+    expect(sellCard('작은 열쇠')?.querySelector('.play-market-card-count')?.textContent).toBe('x1')
     // 선물하면 꽃 그림이 톡 튀고(금화는 그대로)
     const before = wallet()
-    await click([...sellCard('장미')!.querySelectorAll('button')].find(button => button.textContent?.includes('선물')))
+    await click([...sellCard('장미')!.querySelectorAll('button')].find(button => button.textContent?.includes('Give')))
     expect(sellCard('장미')?.querySelector('[data-cheer]')).not.toBeNull()
     expect(wallet()).toBe(before)
   })
@@ -383,16 +383,16 @@ describe('E9 — 팔기·선물 줄은 그림 + 이름 카드, 팔면 그림이 
     // 같은 종류 둘 중 하나를 팔면 카드는 남고 수가 준다 · 연출이 새로 시작한다
     await click(sellCard('소리 조개껍데기')?.querySelector('button'))
     expect(wallet()).toBe(before + 2 * SOUVENIR_PRICE)
-    expect(sellCard('소리 조개껍데기')?.querySelector('.play-market-card-count')?.textContent).toBe('1개')
+    expect(sellCard('소리 조개껍데기')?.querySelector('.play-market-card-count')?.textContent).toBe('x1')
     expect(host.querySelectorAll('.play-market-fly')).toHaveLength(1)
-    expect(host.querySelector('.play-market-greet')?.textContent).toContain(`금화 ${SOUVENIR_PRICE}개`)
+    expect(host.querySelector('.play-market-greet')?.textContent).toContain(`${SOUVENIR_PRICE} coins`)
   })
 
   it('꽃을 팔면 그 꽃 값만큼 지갑이 늘고 같은 수를 보인다', async () => {
     localStorage.setItem(`everyen-play-garden:${KID}`, JSON.stringify({ ...EMPTY_GARDEN, vase: ['tulip'] }))
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
     const before = wallet()
-    await click([...sellCard('튤립')!.querySelectorAll('button')].find(button => button.textContent?.includes('팔기')))
+    await click([...sellCard('튤립')!.querySelectorAll('button')].find(button => button.textContent?.includes('Sell')))
     expect(wallet()).toBe(before + flowerSellPrice('tulip'))
     expect(host.querySelector('.play-market-fly')?.textContent).toBe(`+${flowerSellPrice('tulip')}`)
   })
@@ -411,7 +411,7 @@ describe('성장 허브 안의 장터 — 머리 지갑(HubWallet) 하나만 잔
       await act(async () => root.render(<HubWalletProvider shown><PlayMarket growth={growth} childId={KID} /></HubWalletProvider>))
       expect(host.querySelector('.play-market-wallet')).toBeNull()
       expect(host.querySelector('.play-market-price')).not.toBeNull()
-      await click([...sellCard('튤립')!.querySelectorAll('button')].find(button => button.textContent?.includes('팔기')))
+      await click([...sellCard('튤립')!.querySelectorAll('button')].find(button => button.textContent?.includes('Sell')))
       // 장터 안에는 날아가는 그림이 없고, 문서 맨 위 층에서 허브 지갑 가운데(550, 30)를 향한다
       expect(host.querySelector('.play-market-fly')).toBeNull()
       const fly = [...document.body.children].find(node => node.classList.contains('play-market-fly')) as HTMLElement
@@ -421,7 +421,7 @@ describe('성장 허브 안의 장터 — 머리 지갑(HubWallet) 하나만 잔
       expect(fly.style.getPropertyValue('--fly-x')).toBe(`${550 - parseFloat(fly.style.left)}px`)
       expect(fly.style.getPropertyValue('--fly-y')).toBe(`${30 - parseFloat(fly.style.top)}px`)
       expect(host.querySelector('.play-market-arc')?.textContent).toBe(`+${flowerSellPrice('tulip')}`)
-      expect(host.querySelector('.play-market-greet')?.textContent).toContain(`금화 ${flowerSellPrice('tulip')}개`)
+      expect(host.querySelector('.play-market-greet')?.textContent).toContain(`${flowerSellPrice('tulip')} coins`)
     } finally { hub.remove() }
   })
 
@@ -429,7 +429,7 @@ describe('성장 허브 안의 장터 — 머리 지갑(HubWallet) 하나만 잔
     localStorage.setItem(`everyen-play-garden:${KID}`, JSON.stringify({ ...EMPTY_GARDEN, vase: ['tulip'] }))
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
     expect(host.querySelector('.play-market-wallet')).not.toBeNull()
-    await click([...sellCard('튤립')!.querySelectorAll('button')].find(button => button.textContent?.includes('팔기')))
+    await click([...sellCard('튤립')!.querySelectorAll('button')].find(button => button.textContent?.includes('Sell')))
     expect(host.querySelector('.play-market-fly')?.getAttribute('data-dest')).toBe('local')
   })
 })
