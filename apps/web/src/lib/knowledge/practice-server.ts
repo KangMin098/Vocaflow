@@ -435,17 +435,27 @@ export async function submitPractice(
   return { outcome, feedback }
 }
 
-/** 내 복습 — 본인 Practice 세션 중 복습 예약이 있는 것(학습자 RLS 클라이언트 · 본인 SELECT 만) */
+/** 교재 뷰어의 기록 — activity 가 같은 'practice' 라 task_key 로 가른다(textbook-viewer/registry 의 taskKeyOf 와 같은 접두사) */
+const TEXTBOOK_TASK_PREFIX = 'textbook:'
+
+/**
+ * 내 복습 — 본인 Practice 세션 중 복습 예약이 있는 것(학습자 RLS 클라이언트 · 본인 SELECT 만).
+ * 교재의 복습은 교재 화면이 다룬다. 500행 상한을 교재 행이 채우지 않게 DB 에서 먼저 빼고, 받은 행도 한 번 더 거른다.
+ * task_key 가 NULL 인 옛 세션은 그대로 둔다(NOT LIKE 는 NULL 을 떨어뜨리므로 따로 적는다)
+ */
 export async function loadMyReviewSessions(learnerDb: SupabaseClient, userId: string): Promise<ReviewSession[]> {
   const { data, error } = await learnerDb
     .from('learning_sessions')
-    .select('item_ref, review_at, deleted_at')
+    .select('item_ref, review_at, deleted_at, task_key')
     .eq('user_id', userId)
     .eq('activity', 'practice')
+    .or(`task_key.is.null,task_key.not.like.${TEXTBOOK_TASK_PREFIX}%`)
     .not('review_at', 'is', null)
     .limit(500)
   if (error) throw new Error(`내 복습 읽기 실패: ${error.message}`)
-  return (data ?? []) as ReviewSession[]
+  return ((data ?? []) as (ReviewSession & { task_key: string | null })[])
+    .filter((r) => !r.task_key?.startsWith(TEXTBOOK_TASK_PREFIX))
+    .map((r) => ({ item_ref: r.item_ref, review_at: r.review_at, deleted_at: r.deleted_at }))
 }
 
 /** 예약 해소 근거 — 같은 문항의 판단 기록(Practice · 문항 확인 과제 모두). 학습자 RLS(본인 SELECT) */

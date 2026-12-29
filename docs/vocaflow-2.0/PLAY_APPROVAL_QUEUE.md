@@ -610,3 +610,14 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 결과(같은 날): `scripts/db/apply-approved-sql.mjs`(sha 대조 · 관리 API)로 적용. 뒤 이 아이 코스 완료 154행 · 단원 확인 30행 · 승급 통과 4행(레벨 1~4). 지우기 0. 섬 1 첫 코스(ordinal 0)는 그 전에 브라우저로 열었으나 개발 서버가 코스 화면을 6분 넘게 띄우지 못해 걷지 못했다.
 - 덧붙임(같은 날 · 같은 아이 · 고치기만): 브라우저로 마지막 코스(ordinal 154)를 마친 뒤 하루 한 번 제약으로 단원 확인 · 레벨 5 승급을 이어 걷지 못해, 오늘 마친 행의 날짜만 옮긴다 — `play-approval/r64-walk/shift-today.sql` sha256 `0c6014442914a00703145829cb2f2444c87fd4abf2c324efa10997061a77f868`(위 파일의 ① 과 같은 한 문장). 되돌리기: 그 행의 completed_at 을 오늘로 되돌리면 된다(지우기 없음).
 - 결과(같은 날): shift-today 적용 · 1행 날짜 옮김 · 지우기 0.
+
+## 말벗 움직임 그림 — 2026-12-29 · 했다
+
+사용자 대화 「DB,스토리지, PUSH ,, main 통합」과 후속 「잠금해제」 범위. 그림 660개를 `book-reader-assets/play-motion/friends-motion/20261229-v1/`, 검수 MP4 60개를 `play-story-anim/play-motion/friends-motion/20261229-v1/`에 새로 올렸다. 총 720개·185,104,894바이트, 공개 GET SHA-256 720/720 일치. 기존 객체 덮어쓰기·삭제·버킷 정책 변경 없음. 별도 DB 표/행 변경 불필요: 코드 자산 목록으로 연결하며 Storage 객체 메타데이터만 Storage API가 기록했다. 상세 `PLAY_FRIENDS_MOTION_ASSETS.md`, 파일별 경로/해시/좌표/잔여 차이는 `apps/web/src/lib/play-world/motion/friends-motion-bundle.json`. 그림 품질 미승인 상태를 보존하고 기존 운영 그림·스위치는 바꾸지 않았다.
+
+## 섬 마침·항해 영상과 대표 그림을 개발 Storage에 올림 (2026-12-29)
+
+- 새 파일만 올렸다. 공개 버킷 play-story-anim의 island-close/v1/isl{1…6}.mp4 6편과 island-sail/v1/sail{1…5}.mp4 5편은 74,204,017바이트다.
+- book-reader-assets의 play-motion/v1/island-close/isl{1…6}.jpg와 play-motion/v1/island-sail/sail{1…5}.jpg는 첫 정지 그림 11장, 4,373,945바이트다.
+- 공개 주소에서 22개를 읽어 원본과 SHA-256 및 형식을 대조했다. 작업 폴더 _sail29/islands.json 목록 SHA-256은 087237c49789e4d02f9877f515dcaecd8aae203c47bac64ffa1eab28e874164e다.
+- 앱은 말벗 장면에서만 읽는다. 복구할 때는 장면 연결을 되돌린다. SQL 쓰기, 버킷 변경, 덮어쓰기, 삭제는 없었다.

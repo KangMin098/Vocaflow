@@ -30,6 +30,8 @@ describe('requiresAuth — 보호되어야 하는 개인 화면', () => {
     // 플레이는 보호 — FSRS·scores 를 쓴다. 카탈로그(`/arcade`)와 갈린다(아래 공개 목록).
     '/play/connections',
     '/play/cascade',
+    '/study',
+    '/study/h-syntax-1/u01',
     '/text',
     '/text/new',
     '/text/89970bfa/echo',
@@ -79,6 +81,7 @@ describe('requiresAuth — 공개로 남아야 하는 화면', () => {
 describe('접두사 경계 — 부분 일치로 엉뚱한 경로를 삼키지 않는다', () => {
   it.each([
     ['/textbook', '/text'],
+    ['/study-guide', '/study'],
     ['/planner-public', '/plan'],
     ['/myths', '/my'],
     ['/playground-docs', '/play'],
