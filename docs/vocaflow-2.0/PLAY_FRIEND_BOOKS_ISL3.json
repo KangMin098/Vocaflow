@@ -753,14 +753,5 @@
     "ok": true
    }
   }
- ],
- "judge": {
-  "by": "Claude 한 번 · 2026-12-29 41차",
-  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100%) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
-  "notes": [
-   "섬 3 에 from · not 이 없어 「어디서 왔나」는 자리(My shop is on a ship · My home is in a tree)로, 무서움은 afraid(L4 부터) 또는 몸짓으로 보였다.",
-   "-ing 를 가르치기 전이라 제목도 Singing → Chicken Shoe 로 바꿨다.",
-   "Teb 10쪽은 주인공 코에 물감 — 얼굴을 그리지 않고 옆에서 코끝만."
-  ]
- }
+ ]
 }

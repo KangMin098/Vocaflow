@@ -349,7 +349,7 @@
      "options": [
       "cold",
       "hot",
-      "happy"
+      "cup"
      ]
     },
     {
@@ -358,8 +358,8 @@
      "answer": "shoe",
      "options": [
       "shoe",
-      "hair",
-      "cup"
+      "cup",
+      "hat"
      ]
     },
     {
@@ -369,7 +369,7 @@
      "options": [
       "sad",
       "happy",
-      "hot"
+      "hat"
      ]
     },
     {
@@ -378,8 +378,8 @@
      "answer": "hair",
      "options": [
       "hair",
-      "shoe",
-      "hat"
+      "cup",
+      "sun"
      ]
     },
     {
@@ -684,15 +684,5 @@
     "ok": true
    }
   }
- ],
- "judge": {
-  "by": "Claude 한 번 · 2026-12-29 41차",
-  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100%) · 다섯 마디 · 우스운 일 · 뜻밖의 끝이 권마다 있음 · 무서운 장면 없음",
-  "notes": [
-   "섬 1 아는 낱말에 like · afraid · sky 가 없어, 좋아함/무서움은 happy · sad · 색 · 그림으로 보였다(Mip 은 L3 부터 happy/sad 를 쓴다 · Pip · Tug 는 그림이 말한다).",
-   "Dov 1쪽 「My bed is pink. It is on me.」는 소라 집을 bed 로 부른 것 — 그림이 분명히 보여 주어야 뜻이 산다.",
-   "Tug 5쪽은 소리가 없는 장면이라 글만으로는 약하다 — 발소리 없는 그림(정지한 친구들)이 받쳐야 한다.",
-   "-ing 를 섬 1 에서 가르치지 않으므로 쓰지 않았다(Tug 8쪽 sleeping → Sleep, mouse, sleep)."
-  ]
- }
+ ]
 }

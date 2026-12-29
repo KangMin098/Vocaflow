@@ -43,7 +43,7 @@ const BOOKS = [
     P(6, 'meet', 'I see you. You see me. Happy?', 'The hero (back view) crouches at the water\'s edge and holds out a hand. Mip peeks shyly.'),
     P(7, 'meet', 'You are happy. I am happy! Red, yellow, green, blue!', 'Mip\'s belly rainbow bursts back in bright colors as it smiles at the hero.'),
     P(8, 'twist', 'And my shoe? Here it is... in my hair!', 'Surprise: Mip shakes its cloud fur and a small lost shoe tumbles out. Mip looks embarrassed and giggles.'),
-  ], quiz: [Q('pick', 'cold', 'cold', ['cold', 'hot', 'happy']), Q('pick', 'shoe', 'shoe', ['shoe', 'hair', 'cup']), Q('pick', 'sad', 'sad', ['sad', 'happy', 'hot']), Q('pick', 'hair', 'hair', ['hair', 'shoe', 'hat']), Q('say', 'happy'), Q('say', 'hot')] },
+  ], quiz: [Q('pick', 'cold', 'cold', ['cold', 'hot', 'cup']), Q('pick', 'shoe', 'shoe', ['shoe', 'cup', 'hat']), Q('pick', 'sad', 'sad', ['sad', 'happy', 'hat']), Q('pick', 'hair', 'hair', ['hair', 'cup', 'sun']), Q('say', 'happy'), Q('say', 'hot')] },
   { friend: 'Tav', title: 'Tav and Six Arms', funny: '팔 · 다리 · 손 · 발 이름을 뒤섞는다(4쪽)', twist: '큰 귀 같은 지느러미가 끝에 모자가 된다', pages: [
     P(1, 'from', 'I am Tav. I am in the water. I see a fish.', 'A purple ink octopus with big ear-like fins waves at a small fish among sea rocks.'),
     P(2, 'likes', 'Six arms. Six cakes. I eat and eat!', 'Tav holds a little cake in each of six arms and happily takes bites, cheeks full.'),

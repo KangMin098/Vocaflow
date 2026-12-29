@@ -156,8 +156,8 @@
     {
      "n": 1,
      "part": "from",
-     "text": "I am Gub. I am in a house on a hill.",
-     "scene": "A red beaver stacks letter blocks beside a little house on a green hill."
+     "text": "I am Gub. My house is on a hill.",
+     "scene": "A red beaver stacks letter blocks beside its little house on a green hill."
     },
     {
      "n": 2,
@@ -209,7 +209,7 @@
      "answer": "k",
      "options": [
       "k",
-      "c",
+      "m",
       "h"
      ]
     },
@@ -316,7 +316,7 @@
     {
      "n": 5,
      "part": "gone",
-     "text": "The boat? The truck? The lake is white.",
+     "text": "The boat? The truck? It is white.",
      "scene": "The day the quiet passed: the names on the boat and the toy truck fade; the lake sign is blank."
     },
     {
@@ -691,14 +691,5 @@
     "ok": true
    }
   }
- ],
- "judge": {
-  "by": "Claude 한 번 · 2026-12-29 41차",
-  "verdict": "pass — 다섯 권 모두 낱말 검사 통과(모르는 낱말 0 · 묶음 다시 만남 100%) · 다섯 마디 · 우스운 일 · 뜻밖의 끝 · 무서운 장면 없음",
-  "notes": [
-   "Fen 1쪽 「I sit in the snow. I see the sea.」 — 섬 2 에 from · home 이 없어 사는 곳을 자리로 보였다.",
-   "Gub · Rup 의 끝(왕관 토끼 · 잼 묻은 로봇)은 「무서운 것이 알고 보니 우스운 것」으로 같은 결 — 섬 1 Dov 와도 같다. 권마다 다르게 하려면 다음 판에서 하나를 바꾼다.",
-   "글자 짝짓기 보기는 소리가 헷갈리는 짝(k/c · b/p · v/w · j/g)으로 골랐다."
-  ]
- }
+ ]
 }
