@@ -58,7 +58,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     localStorage.setItem(`everyen-play-garden:${KID}`, JSON.stringify({ ...EMPTY_GARDEN, vase: Array(3).fill(seed) }))
     await act(async () => root.render(<PlayMarket growth={growth} childId={KID} />))
     expect(card('main')?.querySelector('.play-market-order-en')?.textContent).toBe(order.english)
-    expect(card('main')?.querySelector('.play-market-order-days')?.textContent).toBe('3일 남음')
+    expect(card('main')?.querySelector('.play-market-order-days')).toBeNull() // 남은 날은 보이지 않는다(검수 06)
     const before = wallet()
     // 아직 고르지 않으면 납품하기는 눌리지 않고, 무엇을 고르면 되는지 글로 알려 준다
     const submit = card('main')!.querySelector<HTMLButtonElement>('.play-market-btn-main')!
@@ -74,8 +74,8 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     await click(pickButton('main', SEEDS.find(item => item.id === seed)!.flower))
     await click(card('main')?.querySelector('.play-market-btn-main'))
     expect(card('main')?.hasAttribute('data-done')).toBe(true)
-    expect(card('main')?.querySelector('.play-market-order-done')?.textContent).toContain(order.korean)
-    expect(card('main')?.querySelector('.play-market-order-done')?.textContent).toContain('3일 뒤 새 주문서')
+    expect(card('main')?.querySelector('.play-market-order-done')?.textContent).toContain(order.english)
+    expect(card('main')?.querySelector('.play-market-order-done')?.textContent).toContain('A new order will come.') // 남은 날은 세지 않는다(검수 06)
     expect(wallet()).toBe(before + order.reward)
     expect(saved().orders).toEqual([{ day: order.day, slot: 'main', seed, count: order.count }])
   })
@@ -89,7 +89,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     await click(countButton('easy', 1))
     await click(card('easy')?.querySelector('.play-market-btn-main'))
     expect(card('easy')?.hasAttribute('data-done')).toBe(true)
-    expect(card('easy')?.querySelector('.play-market-order-done')?.textContent).toContain('장미 1송이')
+    expect(card('easy')?.querySelector('.play-market-order-done')?.textContent).toContain('Delivered!')
     expect(wallet()).toBe(before + flowerSellPrice('rose') + EASY_ORDER_BONUS)
     expect(card('main')?.hasAttribute('data-done')).toBe(false)
   })
@@ -137,7 +137,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     // 칸마다 진척 막대 + 약 N일
     for (const slot of [small, big]) {
       expect(slot.querySelector('[role="progressbar"]')).not.toBeNull()
-      expect(slot.querySelector('.play-market-goal-info .play-market-note')?.textContent).toMatch(/약 \d+일|다 모았어요/)
+      expect(slot.querySelector('.play-market-goal-info .play-market-note')?.textContent).toMatch(/^(Ready!|Play to get coins)$/) // 모자란 금화 · 걸릴 날은 말하지 않는다(검수 07)
     }
     const names = (el: Element) => [...el.querySelectorAll('.play-market-chips .play-market-btn .break-keep')].map(span => span.textContent)
     expect(names(small).filter(name => names(big).includes(name))).toEqual([])
@@ -153,7 +153,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     const slots = [...host.querySelectorAll('.play-market-goal')]
     expect(slots).toHaveLength(2)
     for (const slot of slots) {
-      expect(slot.querySelector('.play-market-suggest')?.textContent).toContain('지금 바로 살 수 있어요')
+      expect(slot.querySelector('.play-market-suggest')?.textContent).toContain('Ready now!')
       expect(slot.querySelector('.play-market-goal-info b')?.textContent).toBeTruthy()
       expect(slot.textContent).not.toContain('추천은 없어요')
       expect(slot.textContent).not.toContain('모두 모았어요')
@@ -206,7 +206,7 @@ describe('부엉이 장터 — 한 곳 상점', () => {
     await act(async () => root.render(<PlayMarket growth={poor} childId={KID} />))
     const buy = host.querySelector<HTMLButtonElement>('.play-market-learn-card[data-kind="page"] .play-market-btn-main')!
     expect(buy.disabled).toBe(true)
-    expect(buy.textContent).toContain('35개 더')
+    expect(buy.textContent).not.toMatch(/\d+개 더|more/) // 모자란 수는 보이지 않는다(검수 07)
     expect(localStorage.getItem(`everyen-play-market:${KID}`)).toBeNull()
   })
 

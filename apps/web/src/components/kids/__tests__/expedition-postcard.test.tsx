@@ -128,7 +128,7 @@ describe('PlayExpedition photo postcards', () => {
   it('waits a night: 5 plays on the departure day show "tomorrow", the next day opens the postcard', () => {
     localStorage.setItem(KEY, JSON.stringify({ trip: { place: 'word-forest', companionId: 'momo', stage: 3, startDays: 0, startPlays: 0, startDay: TODAY, startSkills: { listen: 0, speak: 0, read: 0, write: 0 } }, album: [] }))
     render(<PlayExpedition growth={growth(5)} childId="kid-1" companion={buddy} today={TODAY} />)
-    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('내일 돌아와요')
+    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('Sleeping over. Back soon!')
     expect([...host.querySelectorAll('button')].some(button => button.textContent?.includes('엽서 받기'))).toBe(false)
     expect(host.querySelector('.play-trip-hint-card')?.textContent).toContain('듣기')
     act(() => { root.unmount() }); host.remove()
@@ -152,16 +152,19 @@ describe('PlayExpedition photo postcards', () => {
     expect(localStorage.getItem(KEY)).toBeNull()
     act(() => { [...host.querySelectorAll('button')].find(button => button.textContent?.includes('출발!'))!.click() })
     expect(JSON.parse(localStorage.getItem(KEY)!).trip).toMatchObject({ place: 'word-forest', startDay: TODAY, startSkills: { listen: 0, speak: 0, read: 0, write: 0 } })
-    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('놀이 5번 더 하고, 내일 돌아와요')
+    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('On the way!')
   })
 
   it('shows one return note whose count matches the map bubble (no second, conflicting line)', () => {
     localStorage.setItem(KEY, JSON.stringify({ trip: { place: 'word-forest', companionId: 'momo', stage: 3, startDays: 0, startPlays: 0, startDay: TODAY - 1, startSkills: { listen: 0, speak: 0, read: 0, write: 0 } }, album: [] }))
     render(<PlayExpedition growth={growth(2)} childId="kid-1" companion={buddy} today={TODAY} />)
-    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('놀이 3번 더 하면 돌아와요')
-    expect([...host.querySelectorAll('.play-trip-map text')].map(t => t.textContent).join(' ')).toContain('남은 3걸음')
+    expect(host.querySelector('.play-trip-eta')?.textContent).toContain('On the way!')
+    // 지도 말풍선은 걸은 걸음만 — 남은 걸음 · 놀이 수는 세지 않는다(리뷰 07)
+    const bubble = [...host.querySelectorAll('.play-trip-map text')].map(t => t.textContent).join(' ')
+    expect(bubble).toContain('Step 2')
+    expect(bubble).not.toMatch(/남은|left|more/)
     const text = host.textContent ?? ''
-    expect(text.match(/돌아와요/g)).toHaveLength(1)
+    expect(text.match(/On the way!/g)).toHaveLength(1)
     expect(text).not.toContain('놀이 5번을 하면')
     expect(host.querySelector('.play-trip-hint')).toBeNull()
   })
@@ -277,7 +280,7 @@ describe('PlayExpedition photo postcards', () => {
     const full = { place: 'star-sky', companionId: 'momo', souvenir: '별 조각', souvenirId: 'star-piece', en: 'I see a star.', ko: '별이 보여.', n: 3, stage: 2 }
     localStorage.setItem(KEY, JSON.stringify({ trip: null, album: [full], folded: ['1|0.2|20001|tree,leaf', '2|1.0||'] }))
     render(<PlayExpedition growth={growth(0)} childId="kid-1" companion={buddy} today={TODAY} />)
-    expect(host.querySelector('#play-trip-title')?.textContent).toContain('엽서 3장')
+    expect(host.querySelector('#play-trip-title')?.textContent).toContain('3 postcards')
     expect(host.querySelectorAll('.play-trip-album .play-postcard')).toHaveLength(1)
     const rows = [...host.querySelectorAll('.play-trip-folded li')]
     expect(rows).toHaveLength(2)

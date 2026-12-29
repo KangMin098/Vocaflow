@@ -134,3 +134,63 @@ export function visibleKoreanIn(file: string, repoRoot: string): KoreanHit[] {
   visit(source)
   return hits
 }
+
+const A11Y_ATTRS = new Set(['aria-label', 'aria-description', 'aria-valuetext', 'alt'])
+
+/** 이 마디가 들어가는 JSX 속성 이름(조건식·템플릿 안까지 올라가 본다) — 화살표 함수·호출 안이면 null */
+function attrOwner(node: ts.Node): string | null {
+  for (let at: ts.Node = node; at.parent; at = at.parent) {
+    const parent = at.parent
+    if (ts.isJsxAttribute(parent)) return parent.name.getText()
+    if (ts.isJsxExpression(parent)) { const holder = parent.parent; return ts.isJsxAttribute(holder) ? holder.name.getText() : null }
+    if (!(ts.isConditionalExpression(parent) || ts.isBinaryExpression(parent) || ts.isParenthesizedExpression(parent) || ts.isTemplateSpan(parent) || ts.isTemplateExpression(parent) || ts.isAsExpression(parent))) return null
+  }
+  return null
+}
+
+/**
+ * 화면 읽기로만 들리는 한국어 — aria-label · aria-description · aria-valuetext · alt 값과 화면 읽기 전용 칸(kids-sr · sr-only · pc-sr) 안의 글.
+ * 보이는 글 검사(visibleKoreanIn)는 숨김 칸을 빼므로, 「영어는 aria-hidden · 한국어는 kids-sr」로 바꿔 끼운 이름은 이 검사가 잡는다.
+ */
+export function a11yKoreanIn(file: string, repoRoot: string): KoreanHit[] {
+  const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
+  const rel = path.relative(repoRoot, file).split(path.sep).join('/')
+  const hits: KoreanHit[] = []
+  const add = (node: ts.Node, text: string, where: string) => {
+    if (HANGUL.test(text)) hits.push({ file: rel, owner: ownerOf(node), line: source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1, text: `${where}: ${text.trim().slice(0, 80)}` })
+  }
+  const visit = (node: ts.Node) => {
+    let text: string | null = null
+    if (ts.isJsxText(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) text = node.text
+    if (text !== null && HANGUL.test(text)) {
+      const holder = ts.isTemplateHead(node) ? node.parent : ts.isTemplateMiddle(node) || ts.isTemplateTail(node) ? node.parent.parent : node
+      const attr = attrOwner(holder)
+      if (attr && A11Y_ATTRS.has(attr)) add(node, text, attr)
+      else if (insideHidden(node) && (ts.isJsxText(node) || jsxChildPlace(holder))) add(node, text, 'sr-only')
+    }
+    node.forEachChild(visit)
+  }
+  visit(source)
+  return hits
+}
+
+/** 남은 날 · 마감 · 다음 보상까지 남은 수를 아이에게 말하는 문구(문자열·템플릿·JSX 글 — 주석 제외) */
+export const GAP_PATTERNS: readonly RegExp[] = [
+  /\d*\s*일\s*남(았|음|은)/, /오늘까지/, /마지막 날이에요/, /일 더 놀/, /번 더 (놀면|하면|하고)/, /개 더 모으/, /더 모으면/, /종 더 모으/, /남은 \S*\s*(걸음|카드|장)/, /\d*개 남음/, /\d+\s*개 더$/, /개 더 (기억|채우|놓)/, /\d+\s*번 더 놀/,
+  /days? left/i, /\bleft to go\b/i, /\bmore to (go|unlock|open)\b/i,
+]
+
+/** 파일 안 글(주석 제외)에서 GAP_PATTERNS 에 걸리는 것 — 템플릿은 조각을 이어 ${} 자리를 숫자 0 으로 본다 */
+export function gapTextIn(file: string): { line: number; text: string }[] {
+  const source = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, file.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS)
+  const out: { line: number; text: string }[] = []
+  const visit = (node: ts.Node) => {
+    let text: string | null = null
+    if (ts.isJsxText(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) text = node.text
+    else if (ts.isTemplateExpression(node)) text = node.head.text + node.templateSpans.map(span => `0${span.literal.text}`).join('')
+    if (text !== null && GAP_PATTERNS.some(pattern => pattern.test(text!))) out.push({ line: source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1, text: text.trim().slice(0, 80) })
+    node.forEachChild(visit)
+  }
+  visit(source)
+  return out
+}

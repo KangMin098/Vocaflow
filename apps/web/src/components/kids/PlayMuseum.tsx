@@ -322,17 +322,18 @@ function DonationCeremony({ words, placed, canSpeak, counted, say, onPlace, onDo
     if (held) place(held, index)
     else setNudge(true)
   }
-  const status = allPlaced
-    ? `모두 진열했어요!${more > 0 ? ` 외 ${more}개 낱말도 관장 부엉이가 받침대에 놓았어요.` : ''}`
-    : held ? `${held} 카드를 들었어요. 빈 받침대에 놓아요.`
-      : landed ? `${landed} 진열 완료! 유리 덮개가 내려왔어요. 남은 카드 ${waiting.length}장`
-        : nudge ? '먼저 기증 카드를 눌러 집어요.' : '카드를 집어 빈 받침대로 끌어 놓아요. 카드를 누르고 받침대를 눌러도 돼요.'
-  return <div className="play-museum-ritual" role="region" aria-label="새 낱말 기증" data-count={shown.length} data-done={allPlaced || undefined} data-dragging={drag ? '' : undefined}>
+  // 아이 화면 안내는 짧은 영어 · 남은 카드 수는 세지 않는다(리뷰 07 · 08)
+  void more
+  const status = allPlaced ? 'All on show!'
+    : held ? `You have ${held}. Put it on a stand.`
+      : landed ? `${landed} is on show!`
+        : nudge ? 'Tap a card first.' : 'Drag a card to a stand.'
+  return <div className="play-museum-ritual" role="region" aria-label="New word cards" data-count={shown.length} data-done={allPlaced || undefined} data-dragging={drag ? '' : undefined}>
     <span className="play-museum-ritual-spot" aria-hidden="true" />
-    <p className="play-museum-ritual-title break-keep">{counted ? '새 받침대에 불이 켜졌어요' : '새 진열품 기증'} <small>낱말 {words.length}개</small></p>
+    <p className="play-museum-ritual-title break-keep"><span lang="en">{counted ? 'New stands are lit!' : 'New cards'}</span></p>
     <div className="play-museum-ritual-curator">
       <MuseumOwl size={72} talking />
-      <p className="play-museum-ritual-bubble"><b className="break-keep">관장 부엉이</b><strong lang="en">{speech.en}</strong><small className="break-keep">{speech.ko}</small></p>
+      <p className="play-museum-ritual-bubble"><b className="break-keep" lang="en">Owl</b><strong lang="en">{speech.en}</strong></p>
     </div>
     {waiting.length > 0 && <ul className="play-museum-ritual-gifts" aria-label="기증 카드">
       {waiting.map((word, index) => {
@@ -445,18 +446,17 @@ function CuratorDesk({ hall, counted, claimed, awaiting, canSpeak, tourReady, on
   // 수 방식: 어떤 낱말인지 모르므로 완성을 주장하지 않고, 켜진 받침대 수만 알린다
   if (counted) return <div className="play-museum-curator" data-state="counted">
     <MuseumOwl size={64} />
-    <p className="break-keep"><b>관장 부엉이</b> 켜진 받침대 {hall.filled}/{hall.slots.length}</p>
+    <p className="break-keep" lang="en"><b>Owl</b> {hall.filled} stands lit</p>
   </div>
   if (hall.complete && !claimed) return <div className="play-museum-curator" data-state="awaiting">
     <MuseumOwl size={64} />
-    <p className="break-keep"><b>관장 부엉이</b> {awaiting > 0 ? `기증 카드 ${awaiting}장을` : '기증 카드를'} 받침대에 놓으면 이 전시실이 완성돼요. 그때 영어로 소개하고 관람 투어를 열어 줄게요.</p>
+    <p className="break-keep" lang="en"><b>Owl</b> Put your cards on the stands, and I will show you around.</p>
     {awaiting > 0 && onAwait && <div className="play-museum-curator-actions"><button type="button" className="break-keep" data-primary onClick={onAwait}><Sparkles size={20} aria-hidden="true" /> 기증 카드 놓기</button></div>}
   </div>
   if (!hall.complete) {
-    const left = hall.slots.length - hall.filled
     return <div className="play-museum-curator" data-state="waiting">
       <MuseumOwl size={64} />
-      <p className="break-keep"><b>관장 부엉이</b> 받침대 {left}개를 더 채우면 이 전시실을 영어로 소개하고 관람 투어를 열어 줄게요.</p>
+      <p className="break-keep" lang="en"><b>Owl</b> Fill the stands, and I will show you around.</p>
     </div>
   }
   return <div className="play-museum-curator" data-state="ready">
@@ -799,7 +799,7 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
         })}
       </ul>
       {pal && <MuseumBuddy companion={pal} act={buddyAct} />}
-      {hidden > 0 && <p className="play-museum-hint break-keep">이 전시실에는 빈 받침대가 {hidden}개 더 있어요. 새 낱말을 기억할 때마다 하나씩 채워져요.</p>}
+      {hidden > 0 && <p className="play-museum-hint break-keep" lang="en">New words fill new stands.</p>}
       {fadedHere > 0 && <p className="play-museum-hint play-museum-hint-dim break-keep">빛이 바랜 전시물 {fadedHere}개 — 오랜만이라 흐려졌을 뿐, 전시물은 그대로 내 것이에요. 눌러서 듣고 찾으면 오늘 다시 반짝여요.</p>}
       {picked && reviving === picked.id
         ? <ReviveDetail hall={current} word={picked.word} say={sayWord} recall={recall} onRevived={revive} onRecorded={recorded} onOpen={() => setReviving(null)} onClose={() => { setPick(null); setReviving(null) }} />
@@ -820,7 +820,7 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
     {/* 가까운 목표는 맨 위(play-museum-goal) — 아래에는 다음에 열릴 전시실 문만(위 목표와 같으면 되풀이하지 않는다) */}
     {preview?.kind === 'locked' && goal?.kind !== 'locked' && <div className="play-museum-next" data-hall={preview.hall.id} data-kind={preview.kind}>
       <span className="play-museum-next-door" aria-hidden="true"><Lock size={22} /></span>
-      <p className="break-keep"><strong>다음 전시실: {preview.hall.name}</strong> 아직 닫혀 있어요. 낱말을 {preview.need}개 더 기억하면 문이 열려요.</p>
+      <p className="break-keep" lang="en"><strong>Next room</strong> New words open new doors.</p>
     </div>}
   </section>
 }

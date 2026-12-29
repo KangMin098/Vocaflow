@@ -132,15 +132,15 @@ describe('동료의 집 화면', () => {
   it('벽지·바닥재: 금화로 사서 이 방에 바르고 영어 이름을 들려준다', async () => {
     localStorage.setItem('everyen-play-home:kid', JSON.stringify({ layout: 2, owned: [], placed: {} }))
     await act(async () => root.render(<PlayHome growth={rich} childId="kid" companion={null} />))
-    await act(async () => button('파랑 줄무늬 벽지(blue striped wallpaper) 금화 30개로 사서 바르기').click())
+    await act(async () => button('Buy blue striped wallpaper for 30 coins').click())
     expect(host.querySelector('.play-home-room')?.getAttribute('data-wallpaper')).toBe('blue-stripe')
     expect(spoken).toEqual(['en-US:blue striped wallpaper'])
     expect(stored().papers).toEqual(['blue-stripe'])
-    await act(async () => button('나무 마루(wooden floor) 금화 30개로 사서 깔기').click())
+    await act(async () => button('Buy wooden floor for 30 coins').click())
     expect(host.querySelector('.play-home-room')?.getAttribute('data-floor')).toBe('wood')
     expect(spoken.at(-1)).toBe('en-US:wooden floor')
     // 산 벽지는 값 없이 다시 고르고, 기본으로 되돌린다
-    expect(button('파랑 줄무늬 벽지(blue striped wallpaper) 내 방에 바르기').getAttribute('aria-pressed')).toBe('true')
+    expect(button('Use blue striped wallpaper').getAttribute('aria-pressed')).toBe('true')
     await act(async () => button('내 방 벽지를 기본으로 되돌리기').click())
     expect(host.querySelector('.play-home-room')?.hasAttribute('data-wallpaper')).toBe(false)
     expect(stored().style).toEqual({ room: { floor: 'wood' } })
@@ -537,7 +537,7 @@ describe('성장 허브 안의 집', () => {
     await act(async () => root.render(<HubWalletProvider shown><PlayHome growth={rich} childId="kid" companion={null} /></HubWalletProvider>))
     const shop = () => host.querySelector('.play-home-shop')!
     expect(shop().querySelector('[data-wallet-chip]')).toBeNull()
-    expect(shop().querySelector('b')?.textContent).toBe('가구 상점')
+    expect(shop().querySelector('b')?.textContent).toBe('Shop')
     expect(shop().querySelector('li .play-shop-price')).not.toBeNull()
     await act(async () => root.render(<PlayHome growth={rich} childId="kid" companion={null} />))
     expect(shop().querySelector('b > .play-shop-price[data-wallet-chip]')?.textContent).toMatch(/^\d+$/)

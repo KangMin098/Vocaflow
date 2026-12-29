@@ -104,7 +104,7 @@ describe('paper home — parent door is pressable over the game-art backdrop (17
     expect(far).not.toBeNull()
     expect(mid).not.toBeNull()
     expect(far.hasAttribute('data-react')).toBe(false)
-    const door = control('보호자 문')
+    const door = control('Grown-ups')
     // 같은 장 안에서 문이 바탕 그림보다 뒤에 그려진다(위에 놓인다)
     expect(far.compareDocumentPosition(door) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     await act(async () => door.click())
@@ -120,7 +120,7 @@ describe('paper home — parent door → gate → report (17차 #8)', () => {
     }
     await render(<KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'leaf-child', name: '나무', avatar: 'leaf' }]} selectedProfileId="leaf-child" initialProgress={0} rewards={rewards} />)
     expect(host.querySelector('.pc-root[data-papercut-screen="home"]')).not.toBeNull()
-    await click('보호자 문')
+    await click('Grown-ups')
     const instruction = host.querySelector('[data-testid="kids-gate-instruction"]')?.textContent ?? ''
     expect(instruction).not.toBe('')
     for (const word of instruction.replace(' 순서로 눌러 주세요.', '').split(', ')) await click(`숫자 ${NUMBER_WORDS.indexOf(word)}`)

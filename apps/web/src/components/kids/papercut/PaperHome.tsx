@@ -553,7 +553,7 @@ function PaperHomeScene({ islandId, heroGrowth, homeWords, wordAudio, covered = 
           {!farArt && !world && <span className="ph-at ph-art" data-react="hill" style={at(41, 58.5, '9vmin')}><FarHill /></span>}
           {!farArt && !world && <span className="ph-at ph-art ph-next-island" data-react="island" style={at(90, 58.5, '9vmin')}><NextIsland /></span>}
           <span className="ph-at ph-door" style={at(11, 82, '11vmin')}>
-            <button type="button" className="ph-btn pc-touch" aria-label="보호자 문" data-destination="adult" onClick={event => place(event, onAdult)}>
+            <button type="button" className="ph-btn pc-touch" aria-label="Grown-ups" data-destination="adult" onClick={event => place(event, onAdult)}>
               <span className="ph-art" style={{ ['--h' as string]: '11vmin' }}><CloudDoor /></span>
             </button>
           </span>

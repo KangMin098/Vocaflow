@@ -86,7 +86,7 @@ it('「듣기」를 누르면 영어로 들려주고 들은 것으로 남지만,
 
 it('고를 카드 네 장은 금화 없이 「이거예요!」로 고른다', () => {
   act(() => { root.render(<Harness />) })
-  expect(host.textContent).toContain('금화는 쓰지 않아요')
+  expect(host.textContent).toContain('no coins')
   listenOnce()
   const cards = [...host.querySelectorAll('.play-wish-choices button')]
   expect(cards).toHaveLength(4)
@@ -94,7 +94,7 @@ it('고를 카드 네 장은 금화 없이 「이거예요!」로 고른다', ()
     expect(card.textContent).toContain('This one!')
     expect((card as HTMLButtonElement).disabled).toBe(false)
   }
-  expect(host.textContent).toContain('금화는 쓰지 않아요')
+  expect(host.textContent).toContain('no coins')
   expect(wishChoices(DAY, PET).every(id => choice(id))).toBe(true)
 })
 
@@ -108,7 +108,7 @@ it('틀리게 고르면 잃는 것 없이 영어 글자와 「다시 들어 봐�
   expect(stored()).not.toContain(wishToken(DAY, PET, 'done'))
   expect(bubble()).toContain(wish.en)
   expect(bubble()).not.toContain(wish.ko)
-  const again = [...host.querySelectorAll('button')].find(entry => entry.textContent?.includes('다시 들어 봐요'))!
+  const again = [...host.querySelectorAll('button')].find(entry => entry.textContent?.includes('Listen again'))!
   expect(again).toBeTruthy()
   act(() => { again.click() })
   expect(spoken.at(-1)).toEqual({ text: wish.en, rate: 0.7 })
@@ -128,7 +128,7 @@ it('맞게 고르면 고마움 한 마디·하트·기쁨 모션이 나오고, �
   expect(bubble()).toContain(wish.thanks.en)
   expect(stored()).toContain(wishToken(DAY, PET, 'done'))
   expect(host.querySelector('.play-wish-choices')).toBeNull()
-  expect(host.textContent).toContain('오늘 부탁을 들어줬어요')
+  expect(host.textContent).toContain('Wish done!')
   act(() => { vi.advanceTimersByTime(WISH_JOY_MS) })
   expect(host.querySelector('.play-wish-pet')!.hasAttribute('data-joy')).toBe(false)
   // 들어준 뒤에는 영어 글자와 뜻을 함께 본다

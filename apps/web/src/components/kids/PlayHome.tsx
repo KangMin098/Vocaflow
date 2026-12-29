@@ -497,7 +497,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
 
   return <section className="play-home" aria-labelledby="play-home-title">
     <PlayAmbience kind={open ? (light.night ? 'hearth' : 'meadow') : null} />
-    <h3 id="play-home-title" className="break-keep">{companion ? `${companion.companion.name}의 집` : '동료의 집'}</h3>
+    <h3 id="play-home-title" className="break-keep" lang="en">Buddy home</h3>
     <div className="play-home-stage">
       <div className="play-home-tabs" role="tablist" aria-label="방 고르기">
         {ROOMS.map(item => {
@@ -753,9 +753,9 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
         </ul>
       </div>}
       {forSale.length > 0 && <div className="play-home-shop">
-        <b className="break-keep">가구 상점{!hubWallet && <> <span className="play-shop-price" data-wallet-chip=""><CoinMark size={16} />{balance}</span></>}</b>
+        <b className="break-keep"><span lang="en">Shop</span>{!hubWallet && <> <span className="play-shop-price" data-wallet-chip=""><CoinMark size={16} />{balance}</span></>}</b>
         <ul>{forSale.map(item => <li key={item.id} data-tier={item.tier}>
-          <button type="button" disabled={balance < item.price} onClick={() => buy(item.id)} aria-label={`${item.name}(${item.en}, ${SURFACE_LABEL[item.surface]}) ${balance >= item.price ? `금화 ${item.price}개로 사기` : `— 금화 ${item.price - balance}개 더 모으면 살 수 있어요`}`}>
+          <button type="button" disabled={balance < item.price} onClick={() => buy(item.id)} aria-label={balance >= item.price ? `Buy ${item.en} for ${item.price} coins` : `${item.en}, ${item.price} coins`}>
             <span className="play-home-shop-art"><FurnitureArt id={item.id} /></span>
             <small className="break-keep">{item.name}</small>
             <SurfaceTag surface={item.surface} flat={item.flat} />
@@ -767,7 +767,6 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
       <div className="play-home-papers" role="group" aria-label={`${current.name} 벽지·바닥 고르기`}>
         {(['wall', 'floor'] as const).map(kind => {
           const using = style[kind] ?? null
-          const verb = kind === 'wall' ? '바르기' : '깔기'
           return <div key={kind} className="play-home-paper-row">
             <b className="break-keep">{kind === 'wall' ? '벽지' : '바닥재'}</b>
             <ul>
@@ -778,7 +777,7 @@ export function PlayHome({ growth, childId, companion, day }: { growth: PlayGrow
                 const have = !!home.papers?.includes(paper.id)
                 const short = !have && balance < paper.price
                 return <li key={paper.id}><button type="button" disabled={!open || short} aria-pressed={using === paper.id} onClick={() => choosePaper(kind, paper)}
-                  aria-label={`${paper.name}(${paper.en}) ${have ? `${current.name}에 ${verb}` : short ? `— 금화 ${paper.price - balance}개 더 모으면 살 수 있어요` : `금화 ${paper.price}개로 사서 ${verb}`}`}>
+                  aria-label={have ? `Use ${paper.en}` : short ? `${paper.en}, ${paper.price} coins` : `Buy ${paper.en} for ${paper.price} coins`}>
                   <span className="play-home-paper" data-kind={kind} data-paper={paper.id} aria-hidden="true" />
                   <small className="break-keep">{paper.name}</small>
                   <span className="play-home-paper-en" lang="en">{paper.en}</span>

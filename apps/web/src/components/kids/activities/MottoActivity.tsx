@@ -50,7 +50,7 @@ export function PicturePick({ choices, answer, promptAudio, play, onFeedback, on
     <button type="button" className="kids-prompt" aria-label="질문 듣기" onClick={() => play(promptAudio)}><Ear size={40} aria-hidden="true" /><Volume2 size={30} aria-hidden="true" /></button>
     <div className="kids-choices">{choices.map((choice, index) => { const state = solved ? (choice.image === answer ? 'solved' : 'idle') : hint && choice.image === answer ? 'hint' : out.includes(choice.image) ? 'out' : 'idle'
       return <button key={choice.image} type="button" className={`kids-answer ${state === 'hint' ? 'kids-hint' : ''}`} data-choice-state={state} aria-label={`${index + 1}번 그림: ${choice.imageAlt}`} disabled={solved || out.includes(choice.image)} onClick={() => choose(choice.image)}><Scene picture={choice} />{solved && choice.image === answer && <Check className="kids-correct" size={38} aria-hidden="true" />}</button> })}</div>
-    <p className="kids-sr" role="status">{solved ? '찾았어요! 다음 화살표를 눌러요.' : hint ? '반짝이는 그림을 눌러 봐요.' : out.length ? '고른 그림을 접었어요. 남은 그림에서 골라 봐요.' : '질문을 듣고 그림을 골라요.'}</p>
+    <p className="kids-sr" role="status">{solved ? 'You found it! Tap the arrow.' : hint ? 'Tap the shiny picture.' : out.length ? 'Try another picture.' : 'Listen and pick a picture.'}</p>
     <div className="kids-response-dock">{solved && first.current && <Next onClick={() => onDone({ ...first.current!, assisted: out.length >= 2 })} />}</div>
   </>
 }
@@ -67,7 +67,7 @@ function ListenStory({ activity, play, onComplete, onFeedback }: Props & { activ
       <div className="kids-response-dock">{plays > 0 && <button type="button" className="kids-button kids-next" aria-label="질문으로 가기" onClick={() => setAsking(true)}><ChevronRight size={44} aria-hidden="true" /></button>}</div>
     </>}
     {asking && <PicturePick choices={activity.choices} answer={activity.answer} promptAudio={activity.promptAudio} play={play} onFeedback={onFeedback} onDone={first => onComplete({ activityId: activity.id, kind: 'listen-story', firstCorrect: first.correct, assisted: first.assisted || replayed, firstResponse: first.response, independent: !replayed })} />}
-    {!asking && <p className="kids-sr" role="status">{plays ? replayed ? '다시 들었어요. 이번은 연습으로 세요.' : '다 들었으면 화살표를 눌러 질문으로 가요.' : activity.instruction}</p>}
+    {!asking && <p className="kids-sr" role="status">{plays ? replayed ? 'You listened again.' : 'Tap the arrow for the question.' : activity.instruction}</p>}
   </div>
 }
 
@@ -88,7 +88,7 @@ function ReadAlone({ activity, play, stopAudio, onComplete, onFeedback }: Props 
         <button type="button" className="kids-button kids-read-aloud" aria-pressed={aloud} onClick={toggle}><Volume2 size={32} aria-hidden="true" /><span className="break-keep" lang="en" aria-hidden="true">Read to me</span><span className="kids-sr">읽어 주기</span></button>
         <button type="button" className="kids-button kids-next" aria-label={page + 1 < activity.pages.length ? `다음 쪽 (${page + 1}/${activity.pages.length})` : '질문으로 가기'} onClick={turn}><ChevronRight size={44} aria-hidden="true" /></button>
       </div>
-      <p className="kids-sr" role="status">{used ? '읽어 주기를 썼어요. 이번은 연습으로 세요.' : activity.instruction}</p>
+      <p className="kids-sr" role="status">{used ? 'You heard it read.' : activity.instruction}</p>
     </>}
     {asking && <PicturePick choices={activity.choices} answer={activity.answer} promptAudio={activity.promptAudio} play={play} onFeedback={onFeedback} onDone={first => onComplete({ activityId: activity.id, kind: 'read-alone', firstCorrect: first.correct, assisted: first.assisted || used, firstResponse: first.response, independent: !used })} />}
   </div>
@@ -119,7 +119,7 @@ function SayPicture({ activity, play, onComplete, onCaptureChange }: Props & { a
       {spoken.spoke && !capturing && <Next onClick={done} />}
       <KeepVoice activityId={activity.id} word={activity.target.word} onCaptureChange={setCapturing} />
     </div>
-    <p className="kids-sr" role="status">{spoken.spoke ? '이제 모루 소리를 들어 봐요. 목소리는 이 기기에만 있어요.' : activity.instruction}</p>
+    <p className="kids-sr" role="status">{spoken.spoke ? 'Now listen to Moru.' : activity.instruction}</p>
   </div>
 }
 
@@ -139,7 +139,7 @@ function SayFrame({ activity, play, onComplete }: Props & { activity: OfKind<'sa
       <KeepVoice key={chosen.word} activityId={activity.id} word={chosen.word} />
       {spoken.spoke && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'say-frame', firstCorrect: spoken.heard !== 'none' ? true : null, assisted: spoken.heard === 'later', independent: spoken.heard === 'first' })} />}
     </div>}
-    <p className="kids-sr" role="status">{chosen ? '고른 낱말을 넣어 문장으로 말해요.' : activity.instruction}</p>
+    <p className="kids-sr" role="status">{chosen ? 'Say the sentence.' : activity.instruction}</p>
   </div>
 }
 
@@ -199,7 +199,7 @@ export function SayRetell({ activity, play, onComplete, frameAudio, onSkip }: Pr
       {spoke && <Next label={index + 1 < scenes.length ? '다음 장면' : '다음 활동'} onClick={advance} />}
       {onSkip && <button type="button" className="kids-button kids-retell-skip" aria-label="Skip" onClick={onSkip}><span lang="en" aria-hidden="true">Skip</span></button>}
     </div>
-    <p className="kids-sr" role="status">{`${scenes.length}장 중 ${index + 1}번째 장면을 보고 한 문장으로 말해요.`}</p>
+    <p className="kids-sr" role="status">{`Picture ${index + 1}. Say one sentence.`}</p>
   </div>
 }
 
@@ -233,7 +233,7 @@ function WriteFrame({ activity, onComplete, onFeedback }: Props & { activity: Of
     <p className="kids-build-line" lang="en" aria-label="만든 문장">{placed.length ? placed.map(index => <span key={index}>{activity.pieces[index]}</span>) : <span aria-hidden="true" className="kids-build-empty">…</span>}</p>
     <div className="kids-choices kids-build-pieces">{activity.shown.map(index => <button key={index} type="button" lang="en" className={`kids-answer kids-build-piece ${hint === index ? 'kids-hint' : ''}`} data-choice-state={placed.includes(index) ? 'out' : hint === index ? 'hint' : 'idle'} aria-label={`조각 ${activity.pieces[index]}`} disabled={solved || placed.includes(index)} onClick={() => place(index)}>{activity.pieces[index]}</button>)}</div>
     {!solved && placed.length > 0 && <button type="button" className="kids-button" aria-label="처음부터 다시 놓기" onClick={() => setPlaced([])}><RotateCcw size={30} aria-hidden="true" /></button>}
-    <p className="kids-sr" role="status">{solved ? '문장을 만들었어요! 다음 화살표를 눌러요.' : hint >= 0 ? '반짝이는 조각을 눌러 봐요.' : mistakes ? '다시 놓아 봐요.' : activity.instruction}</p>
+    <p className="kids-sr" role="status">{solved ? 'You made it! Tap the arrow.' : hint >= 0 ? 'Tap the shiny piece.' : mistakes ? 'Try again.' : activity.instruction}</p>
     <div className="kids-response-dock">{solved && <Next onClick={() => onComplete({ activityId: activity.id, kind: 'write-frame', firstCorrect: first.current, assisted: mistakes >= 2, firstResponse: firstResponse.current!, independent: true })} />}</div>
   </div>
 }

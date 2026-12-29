@@ -25,7 +25,7 @@ import { chantLyric } from '@/lib/play-content/chant-lines'
 import { DECORATIONS, decorationStates, type DecorationId, type DecorPlace } from '@/lib/play-content/decorations'
 import type { PlayGrowth } from '@/lib/play-content/growth'
 import {
-  activeEvents, cleanSeasonStarts, cleanShopLog, cleanStageLog, cleanStickerLog, cleanWeekLog, eventDaysLeft, foldEventStore, foldShopLog, foldStageLog, foldStickerLog, nextSeasonStarts, nextTierGap, nextWeekLog,
+  activeEvents, cleanSeasonStarts, cleanShopLog, cleanStageLog, cleanStickerLog, cleanWeekLog, foldEventStore, foldShopLog, foldStageLog, foldStickerLog, nextSeasonStarts, nextTierGap, nextWeekLog,
   practiceChoices, rewardLabel, SEASON_STICKERS, seasonView, STAGE_NAMES,
   seasonWordRecord, seasonWordsForWeek, STAMP_NAME, STAMP_VALUE, stampShop, stampValue, stickerTotal, tierPhases,
   type SeasonChant, type SeasonEvent, type SeasonEventId, type SeasonStage, type SeasonStarts, type SeasonSticker, type SeasonWeekView, type StageTierState, type SeasonWordHarvest, type ShopOffer, type StampShop, type StickerAlbum, type StickerIcon, type TrackReward,
@@ -386,7 +386,7 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
     sfx('gift')
   }
   return <section className="play-season play-st" aria-labelledby="play-season-title">
-    <h3 id="play-season-title" className="break-keep">이벤트 모험</h3>
+    <h3 id="play-season-title" className="break-keep" lang="en">Event</h3>
     <ul className="play-st-events">
       {events.map(({ event }) => {
         const view = seasonView(event, growth, track, owned, log, today, stickerLog, { starts, stageLog })
@@ -396,7 +396,6 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
         const shop = stampShop(event, calendar.year, stamps, shopLog, unlocked, decorName)
         const selected = weeks.find(week => week.week === (picked[event.id] ?? calendar.week)) ?? weeks[calendar.week - 1]
         const pastWaiting = weeks.filter(week => !week.current && week.open && week.waiting > 0)
-        const left = eventDaysLeft(event, today)
         const pick = (week: number) => setPicked(current => ({ ...current, [event.id]: week }))
         return <li key={event.id} className="play-st-event" data-event={event.id} data-frame={shop.frame || undefined}>
           <SeasonSky count={10} />
@@ -409,7 +408,6 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
               {shop.title && <span className="play-st-title-ribbon break-keep"><MotifDots count={2} /><Motif size={16} strokeWidth={2.4} aria-hidden="true" /> {shop.title}</span>}
               <small className="break-keep">{calendar.week}주째 · 모두 {calendar.weeks}주 · 주마다 새 보상이 열려요</small>
               <span className="play-st-badges">
-                {left > 0 && <span className="play-st-badge break-keep" data-tone="time">{left === 1 ? '오늘이 마지막 날이에요' : `${left}일 남았어요`}</span>}
                 {!hubWallet && <span className="play-st-badge break-keep" data-tone="coin" {...vaultAttrs('wallet', event.id, flight, bump)}><CoinMark size={14} /> 금화 {shownCount(wallet, 'wallet', event.id, flight)}<VaultPlus vault="wallet" eventId={event.id} bump={bump} /></span>}
                 <span className="play-st-badge break-keep" data-tone="wardrobe" {...vaultAttrs('wardrobe', event.id, flight, bump)}><Shirt size={14} aria-hidden="true" /> 옷장 {shownCount(owned.length, 'wardrobe', event.id, flight)}<VaultPlus vault="wardrobe" eventId={event.id} bump={bump} /></span>
                 <span className="play-st-badge break-keep" data-tone="stamp" {...vaultAttrs('stamp', event.id, flight, bump)}><Stamp size={14} aria-hidden="true" /> 모은 {STAMP_NAME[event.id]} 도장 {shownCount(stamps, 'stamp', event.id, flight)}개<VaultPlus vault="stamp" eventId={event.id} bump={bump} /></span>
@@ -435,7 +433,7 @@ export function SeasonQuest({ growth, childId, now }: { growth: PlayGrowth; chil
           <SeasonStagePanel event={event} stage={stage} justGot={justGot} onTake={tier => takeStage(event, tier)} />
           {words && <SeasonWordHarvestPanel event={event} harvest={words} justGot={justGot} onTake={(key, index) => take(event, key, { kind: 'sticker', index })} />}
           {album.size > 0 && <StickerAlbumPanel event={event} album={album} justGot={justGot} total={stickerTotal(stickerLog)} />}
-          {calendar.week === calendar.weeks && <SeasonRecap event={event} album={album} stamps={stamps} stage={stage} daysLeft={left} />}
+          {calendar.week === calendar.weeks && <SeasonRecap event={event} album={album} stamps={stamps} stage={stage} />}
           <SeasonChantCard key={`chant:${event.id}`} event={event} chant={chant} week={calendar.week} />
           <SeasonWords key={`${event.id}:${calendar.week}`} event={event} week={calendar.week} learnedWords={growth.learnedWords} knownWords={growth.knownWords} />
           {flight && flight.eventId === event.id && <RewardFlight key={flight.id} flight={flight} event={event} onLand={land} onAim={aim} />}
@@ -466,14 +464,12 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
   const reached = week.tiers.filter(tier => tier.reached).length
   const dayTiers = week.tiers.filter(tier => tier.unit === 'days')
   const dayGoal = dayTiers.length > 0 ? dayTiers[dayTiers.length - 1].at : 0
-  const gap = nextTierGap(week.tiers, counts)
-  const gapText = !gap ? '끝 단까지 다 닿았어요!'
-    : gap.unit === 'days' ? `${gap.left === 1 ? '하루' : `${gap.left}일`} 더 놀러 오면 ${gap.tier}단` : `${gap.left}번 더 놀면 ${gap.tier}단`
+  // 다음 단까지 남은 수는 보이지 않는다(검수 07) — 논 날 · 놀이 수와 끝 단 도착만
+  const gapText = nextTierGap(week.tiers, counts) ? '' : ' · 끝 단까지 다 닿았어요!'
   const title = week.current ? '이번 주 보상 길' : week.open ? `${week.week}주 보상 길` : `${week.week}주 보상 길 미리 보기`
   const status = !week.open ? '다음 주 월요일에 열려요. 그 주에 논 날과 놀이 횟수로 단이 열려요'
     : week.plays === null ? '이 주의 놀이 기록이 이 기기에 없어요'
-      : week.current ? `이번 주 ${counts.days}일 · ${counts.plays}번 놀았어요 · ${gapText}` : `그 주에 ${counts.days}일 · ${counts.plays}번 놀았어요 · 닿은 단은 지금 받을 수 있어요`
-  const missionsLeft = week.missions.filter(mission => !mission.complete).length
+      : week.current ? `이번 주 ${counts.days}일 · ${counts.plays}번 놀았어요${gapText}` : `그 주에 ${counts.days}일 · ${counts.plays}번 놀았어요 · 닿은 단은 지금 받을 수 있어요`
   return <div className="play-st-week" data-open={week.open || undefined} data-finale={week.finale || undefined}>
     <p className="play-st-week-title break-keep"><b>{title}</b><span>{status}</span></p>
     {(week.personal || week.finale) && <p className="play-st-week-tags">
@@ -494,7 +490,6 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
         const phase = week.open ? phases[index] : 'locked'
         const label = rewardLabel(event, tier.reward, decorName)
         const ready = week.open && tier.reached && !tier.claimed
-        const left = tier.at - (tier.unit === 'days' ? counts.days : counts.plays)
         return <li key={tier.tier} data-phase={phase} data-kind={tier.reward.kind} data-unit={tier.unit} data-reward-key={tier.key}>
           <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={tier.reward} /></span>
           <span className="play-st-tier-text">
@@ -506,7 +501,7 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
             : ready
               ? <button type="button" className="play-st-take" onClick={() => onTake(tier.key, tier.reward)} aria-label={`${week.current ? '이번 주' : `${week.week}주`} ${tier.tier}단 ${label} 받기`}>받기</button>
               : <span className="play-st-wait break-keep" data-next={phase === 'next' && week.current ? true : undefined}>
-                {phase === 'next' && week.current ? `${unitWord(tier.unit, left)} 더` : past ? '지나간 단' : <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>}
+                {phase === 'next' && week.current ? <Lock size={14} aria-hidden="true" /> : past ? '지나간 단' : <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>}
               </span>}
         </li>
       })}
@@ -515,7 +510,7 @@ function WeekPanel({ event, week, justGot, onTake }: { event: SeasonEvent; week:
       <span className="play-st-node" aria-hidden="true"><RewardArt event={event} reward={week.bonus.reward} /></span>
       <span className="play-st-bonus-text break-keep">
         <b>보너스 단 · {rewardLabel(event, week.bonus.reward, decorName)}</b>
-        <small>{!week.open ? '그 주 미션 셋을 다 하면 열려요' : week.bonus.reached ? '미션 셋을 다 했어요' : week.current ? `미션 셋을 다 하면 열려요 · ${missionsLeft}개 남음` : '그 주 미션 셋을 다 하지 못했어요'}</small>
+        <small>{!week.open ? '그 주 미션 셋을 다 하면 열려요' : week.bonus.reached ? '미션 셋을 다 했어요' : week.current ? '미션 셋을 다 하면 열려요' : '그 주 미션 셋을 다 하지 못했어요'}</small>
       </span>
       {week.bonus.claimed
         ? <span className="play-st-got" data-pop={justGot === week.bonus.key || undefined}><Check size={16} aria-hidden="true" /> 받음</span>
@@ -580,7 +575,7 @@ function StampShopPanel({ event, shop, onExchange }: { event: SeasonEvent; shop:
                       <button type="button" className="play-st-cancel" onClick={() => setConfirm(null)}>그만</button>
                     </>
                     : <button type="button" className="play-st-swap break-keep" onClick={() => setConfirm(offer.key)} aria-label={`${offer.name} 도장 ${offer.price}개로 바꾸기`}>도장 {offer.price}개로 바꾸기</button>
-                  : <span className="play-st-wait break-keep">{offer.need}개 더 모으면</span>}
+                  : <span className="play-st-wait break-keep"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></span>}
           </span>
           {confirm === offer.key && !offer.owned && <small className="play-st-confirm break-keep" role="status">도장 {offer.price}개를 써요. 바꾼 것은 사라지지 않아요</small>}
         </li>
@@ -601,7 +596,7 @@ function StampShopPanel({ event, shop, onExchange }: { event: SeasonEvent; shop:
           ? <span className="play-st-got"><Check size={16} aria-hidden="true" /> 받음</span>
           : grand.ready
             ? <button type="button" className="play-st-take" onClick={() => onExchange(grand)} aria-label={`시즌 끝 큰 선물 ${grand.name} 받기`}>받기</button>
-            : <span className="play-st-wait break-keep">{grand.need}개 더</span>}
+            : <span className="play-st-wait break-keep"><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></span>}
       </span>
     </div>
   </section>
@@ -719,7 +714,7 @@ function SeasonStagePanel({ event, stage, justGot, onTake }: { event: SeasonEven
             : ready
               ? <button type="button" className="play-st-take" onClick={() => onTake(tier)} aria-label={`공연 ${tier.grade}등급 ${tier.name} ${label} 받기`}>받기</button>
               : <span className="play-st-wait break-keep" data-next={tier === next && stage.newWords !== null ? true : undefined}>
-                {tier === next && stage.newWords !== null ? `${tier.at - count}개 더 기억하면` : <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>}
+                <><Lock size={14} aria-hidden="true" /><span className="play-st-sr">잠김</span></>
               </span>}
         </li>
       })}
@@ -731,14 +726,14 @@ function SeasonStagePanel({ event, stage, justGot, onTake }: { event: SeasonEven
  * 시즌 회고(축제 주간 = 시즌 마지막 주): 이번 시즌에 붙인 스티커를 눌러 다시 듣고, 모은 도장 · 공연 등급 · 새로 기억한 낱말 수를 돌아본다.
  * 새로 기억한 낱말이 0이거나 기록이 없으면 수를 말하지 않고 다음 시즌을 부드럽게 권한다.
  */
-function SeasonRecap({ event, album, stamps, stage, daysLeft }: { event: SeasonEvent; album: StickerAlbum; stamps: number; stage: SeasonStage; daysLeft: number }) {
+function SeasonRecap({ event, album, stamps, stage }: { event: SeasonEvent; album: StickerAlbum; stamps: number; stage: SeasonStage }) {
   const titleId = `play-st-recap-${event.id}`
   const stickers = album.collected.map(index => ({ index, sticker: SEASON_STICKERS[event.id][index] })).filter((entry): entry is { index: number; sticker: SeasonSticker } => Boolean(entry.sticker))
   const grown = stage.newWords !== null && stage.newWords > 0
   return <section className="play-st-recap" aria-labelledby={titleId}>
     <p className="play-st-recap-head break-keep" id={titleId}>
       <Sparkles size={20} aria-hidden="true" /><b>{event.name} 돌아보기</b>
-      <small>{daysLeft <= 1 ? '오늘이 시즌 마지막 날이에요' : `시즌이 ${daysLeft}일 남았어요`} · 붙인 스티커를 누르면 영어로 들려줘요</small>
+      <small>붙인 스티커를 누르면 영어로 들려줘요</small>
     </p>
     <p className="play-st-recap-words break-keep" data-grown={grown || undefined}>
       {grown ? <><BookOpen size={20} aria-hidden="true" /> 이번 시즌 새로 기억한 낱말 <strong>{stage.newWords}개</strong></> : <><Sprout size={20} aria-hidden="true" /> 새 낱말은 다음 시즌에 함께 키워요</>}

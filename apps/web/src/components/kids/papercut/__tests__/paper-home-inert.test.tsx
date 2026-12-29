@@ -59,7 +59,7 @@ describe('종이 홈 — 겹 화면이 떠 있으면 아래 홈은 inert', () =>
     expect(homeRoot().contains(sheet)).toBe(false)
     expect(sheet!.closest('[inert]')).toBeNull()
     // 보호자 문도 홈 안에 있어 함께 빠진다
-    const door = [...homeRoot().querySelectorAll('button')].find(b => b.getAttribute('aria-label') === '보호자 문')
+    const door = [...homeRoot().querySelectorAll('button')].find(b => b.getAttribute('aria-label') === 'Grown-ups')
     expect(door?.closest('[inert]')).toBe(homeRoot())
   })
 })

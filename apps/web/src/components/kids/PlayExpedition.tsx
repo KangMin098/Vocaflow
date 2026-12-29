@@ -337,7 +337,7 @@ function TripMap({ color, progress, art, name, choices, remain, walk, camping, g
       </g>
       {remain > 0 && <g transform="translate(0 -38)">
         <rect x="-36" y="-12" width="72" height="22" rx="11" fill="#3a2e1c" />
-        <text y="4" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{`남은 ${remain}걸음`}</text>
+        <text y="4" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff" lang="en">{`Step ${progress}`}</text>
       </g>}
     </g>
   </svg>
@@ -588,7 +588,7 @@ function BadgeBoard({ places, world, grand, earned }: { places: readonly PlaceBa
     <ul className="play-trip-badge-list">{places.map(badge => {
       const place = placeOf(badge.place)
       return <li key={badge.place} data-earned={badge.earned || undefined} style={{ ['--trip-color' as string]: place.color }}
-        aria-label={badge.earned ? `${badge.name} 배지 받음(${place.name} 기념품 다섯 종)` : `${badge.name} 배지 — ${place.name} 기념품 ${badge.total - badge.found}종 더 모으면 받아요`}>
+        aria-label={badge.earned ? 'Place badge: got it' : `Place badge: ${badge.found} found`} lang="en">
         <span className="play-trip-badge-pic" aria-hidden="true"><BadgeArt kind={badge.place} color={place.color} earned={badge.earned} /></span>
         <span className="play-trip-badge-name break-keep" aria-hidden="true">{badge.name}</span>
         <span className="play-trip-badge-left break-keep" aria-hidden="true">{badge.earned ? '받음' : `${badge.found}/${badge.total}종`}</span>
@@ -976,7 +976,7 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
   }
   const answered = (n: number, result: boolean | null) => { if (result !== null) setWordRecord({ n, result }) }
   const pick = (step: number, choice: 0 | 1) => { save(chooseFork(state, step, choice)); sfx('flip') }
-  /** 안내 띠·지도 말풍선이 같은 계산을 쓴다 — 「놀이 N번 더」와 「남은 N걸음」이 서로 어긋나지 않게 */
+  /** 안내 띠·지도 말풍선이 같은 계산을 쓴다 — 남은 수는 보이지 않고 걸은 걸음만(리뷰 07) */
   const note = trip ? tripReturnNote(trip, growth, today) : null
   const fork = trip ? pendingFork(trip, progress) : null
   const name = companion?.companion.name ?? '동료'
@@ -994,7 +994,7 @@ export function PlayExpedition({ growth, childId, companion, today: injectedToda
     : arrived ? `${iga(name)} ${placeName}에 도착했어요! 하룻밤 자고 돌아와요` : `${iga(name)} ${placeName}에 가는 중이에요`
 
   return <section className="play-trip" aria-labelledby="play-trip-title">
-    <h3 id="play-trip-title" className="break-keep">탐험 <em>엽서 {state.album.length}장</em></h3>
+    <h3 id="play-trip-title" className="break-keep" lang="en">Trip <em>{state.album.length} postcards</em></h3>
     {fresh && (solved === null
       ? <ArrivalQuizView key={fresh.n} card={fresh} canSpeak={canSpeak} onSolved={solve} />
       : wordCheck && !wordDone ? <PostcardWordCheckView key={`w${fresh.n}`} card={fresh} onAnswered={answered} onDone={finishWords} />

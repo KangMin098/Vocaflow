@@ -118,20 +118,20 @@ describe('expedition return time (5 plays and the next day, whichever is later)'
 
   it('tells when the companion comes back', () => {
     const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0).trip!
-    expect(tripReturnLabel(trip, growth(2, 1), DAY0)).toBe('놀이 3번 더 하고, 내일 돌아와요')
-    expect(tripReturnLabel(trip, growth(5, 1), DAY0)).toBe('내일 돌아와요')
-    expect(tripReturnLabel(trip, growth(2, 2), DAY1)).toBe('놀이 3번 더 하면 돌아와요')
-    expect(tripReturnLabel(trip, growth(5, 2), DAY1)).toBe('돌아왔어요')
+    expect(tripReturnLabel(trip, growth(2, 1), DAY0)).toBe('On the way!')
+    expect(tripReturnLabel(trip, growth(5, 1), DAY0)).toBe('Sleeping over. Back soon!')
+    expect(tripReturnLabel(trip, growth(2, 2), DAY1)).toBe('On the way!')
+    expect(tripReturnLabel(trip, growth(5, 2), DAY1)).toBe('Back home!')
     expect(tripRemaining(trip, growth(5, 1), DAY0).wait).toBe(1)
   })
 
   it('computes the return note once so the banner and the map bubble agree', () => {
     const trip = startTrip(EMPTY_TRIP, 'word-forest', 'momo', 1, growth(0, 0), DAY0).trip!
     const note = tripReturnNote(trip, growth(2, 2), DAY1)
-    expect(note).toEqual({ steps: 3, walked: 2, wait: 0, label: '놀이 3번 더 하면 돌아와요' })
+    expect(note).toEqual({ steps: 3, walked: 2, wait: 0, label: 'On the way!' })
     expect(note.steps + note.walked).toBe(TRIP_LENGTH)
     expect(note.steps).toBe(TRIP_LENGTH - tripProgress(trip, growth(2, 2)))
-    expect(tripReturnNote(trip, growth(5, 1), DAY0)).toMatchObject({ steps: 0, walked: TRIP_LENGTH, wait: 1, label: '내일 돌아와요' })
+    expect(tripReturnNote(trip, growth(5, 1), DAY0)).toMatchObject({ steps: 0, walked: TRIP_LENGTH, wait: 1, label: 'Sleeping over. Back soon!' })
     for (const g of [growth(0, 0), growth(1, 1), growth(4, 3), growth(9, 9)]) {
       for (const day of [DAY0, DAY1, null]) {
         const n = tripReturnNote(trip, g, day)

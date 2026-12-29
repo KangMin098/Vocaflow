@@ -249,7 +249,7 @@ describe('낱말 박물관 · 표본 · 관장 · 투어 · 띠', () => {
     expect(host.querySelector('.play-museum-letter')).toBeNull()
     // 큰 표본실(50칸)은 채운 칸 + 다음 줄까지만, 남은 받침대 수를 알린다
     expect(host.querySelectorAll('.play-museum-case')).toHaveLength(12)
-    expect(host.querySelector('.play-museum-curator[data-state=waiting]')?.textContent).toContain(`받침대 ${TOPIC_WINGS[0].words.length - 1}개`)
+    expect(host.querySelector('.play-museum-curator[data-state=waiting]')?.textContent).not.toMatch(/받침대 \d+개|\d+ more/) // 남은 받침대 수는 보이지 않는다(검수 07)
   })
   it('완성한 전시실: 관장 부엉이가 영어 한 문장으로 해설하고 관람 투어 3문제를 연다(기록은 남기지 않는다)', async () => {
     stubSpeech()
@@ -297,7 +297,7 @@ describe('낱말 박물관 · 표본 · 관장 · 투어 · 띠', () => {
   it('미완성 전시실은 투어 대신 남은 받침대를 알려 주고, 앞·뒤 전시실 문으로 이동한다', async () => {
     seenAll(['animal:2', 'food:5'])
     await act(async () => root.render(<PlayMuseum growth={growth(2)} childId="c9" knownWords={['cat', 'egg']} />))
-    expect(host.querySelector('.play-museum-curator[data-state=waiting]')?.textContent).toContain('받침대 7개')
+    expect(host.querySelector('.play-museum-curator[data-state=waiting]')?.textContent).toContain('Fill the stands')
     expect(host.querySelector('.play-museum-curator button')).toBeNull()
     const next = host.querySelector<HTMLButtonElement>('.play-museum-route button[data-dir=next]')!
     expect(next.textContent).toContain('음식관')
@@ -442,7 +442,7 @@ describe('낱말 박물관 · 다시 떠올리기 기록 · 문장 속 낱말 �
     expect(host.querySelector('.play-museum-plaque')).toBeNull()
     expect(host.querySelector('.play-museum-tabs [data-done]')).toBeNull()
     expect(host.querySelector('.play-museum-curator')?.getAttribute('data-state')).toBe('counted')
-    expect(host.querySelector('.play-museum-curator')?.textContent).toContain('켜진 받침대 8/8')
+    expect(host.querySelector('.play-museum-curator')?.textContent).toContain('8 stands lit')
     expect(host.textContent).not.toContain('완성')
     expect(host.querySelector('.play-museum-tour')).toBeNull()
     expect(spoken).toEqual([])
@@ -494,7 +494,7 @@ describe('낱말 박물관 · 직접 기증(M7) · 가까운 목표(M8) · 걷�
     expect(stand.querySelector('.play-museum-glass')).not.toBeNull()
     expect(stand.querySelector('.play-museum-ritual-beam')).not.toBeNull()
     expect(stand.querySelector('.play-museum-ritual-word strong')?.textContent).toBe('cat')
-    expect(host.querySelector('.play-museum-ritual-guide')?.textContent).toContain('모두 진열했어요')
+    expect(host.querySelector('.play-museum-ritual-guide')?.textContent).toContain('All on show!')
     expect(JSON.parse(window.localStorage.getItem('everyen-play-museum-donated:m7a')!)).toEqual(['cat'])
     expect(host.querySelector('.play-museum-case[data-pending]')).toBeNull()
     expect(host.querySelector('.play-museum-case[data-filled] .play-museum-label span')?.textContent).toBe('cat')
@@ -505,7 +505,7 @@ describe('낱말 박물관 · 직접 기증(M7) · 가까운 목표(M8) · 걷�
     await act(async () => root.render(<PlayMuseum growth={growth(2)} childId="m7b" knownWords={['cat', 'dog']} />))
     // 카드 없이 받침대를 누르면 먼저 카드를 집으라고 알린다
     await act(async () => host.querySelector<HTMLButtonElement>('.play-museum-ritual-slot')!.click())
-    expect(host.querySelector('.play-museum-ritual-guide')?.textContent).toContain('먼저 기증 카드')
+    expect(host.querySelector('.play-museum-ritual-guide')?.textContent).toContain('Tap a card first')
     expect(host.querySelector('.play-museum-ritual-stand[data-filled]')).toBeNull()
     const later = () => [...host.querySelectorAll<HTMLButtonElement>('.play-museum-ritual-actions button')].find(b => b.textContent?.includes('나중에 놓기'))!
     await act(async () => later().click())
@@ -669,7 +669,7 @@ describe('낱말 박물관 · 기다리는 기증 카드와 전시실 완성 · 
     expect(animalTab().textContent).not.toContain('완성')
     expect(host.querySelector('.play-museum-counter')?.textContent).toMatch(/완성 0\//)
     expect(host.querySelector('.play-museum-curator')?.getAttribute('data-state')).toBe('awaiting')
-    expect(host.querySelector('.play-museum-curator')?.textContent).toContain('기증 카드 2장을 받침대에 놓으면')
+    expect(host.querySelector('.play-museum-curator')?.textContent).toContain('Put your cards on the stands')
     expect(button('.play-museum-curator', '관람 투어')).toBeUndefined()
     expect(seenOf('w1').some(id => id.startsWith('hall:'))).toBe(false)
     expect(host.querySelectorAll('.play-museum-case[data-pending]')).toHaveLength(2)
@@ -686,7 +686,7 @@ describe('낱말 박물관 · 기다리는 기증 카드와 전시실 완성 · 
     await act(async () => later().click())
     expect(host.querySelector('.play-museum-ceremony')).toBeNull()
     expect(host.querySelector('.play-museum-goal strong')?.textContent).toBe('기증 카드 1장을 놓으면 동물관 완성!')
-    expect(host.querySelector('.play-museum-curator')?.textContent).toContain('기증 카드 1장을')
+    expect(host.querySelector('.play-museum-curator')?.textContent).toContain('Put your cards on the stands')
     expect(seenOf('w1').some(id => id.startsWith('hall:'))).toBe(false)
     // 관장 자리의 「기증 카드 놓기」로 마지막 카드를 놓는다 → 완성 기록은 그때 한 번
     await act(async () => button('.play-museum-curator', '기증 카드 놓기')!.click())

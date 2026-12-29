@@ -155,8 +155,8 @@ it('도장 교환소: 두 번 눌러 바꾸고, 꾸미기는 이벤트 보관함
   expect(host.textContent).toContain('쓸 수 있는 도장 19개')
   // 꾸미기(24개)는 잔액이 모자라 아직 못 바꾼다 · 큰 선물(30개 모으기)은 3개 더
   expect(byLabel('달 종 도장 24개로 바꾸기')).toBeUndefined()
-  expect(host.textContent).toContain('5개 더 모으면')
-  expect(host.textContent).toContain('3개 더')
+  expect(host.textContent).not.toContain('더 모으면') // 모자란 도장 수는 보이지 않는다(검수 07)
+  expect(host.textContent).not.toContain('개 더')
 })
 
 it('도장 교환소: 꾸미기를 바꾸면 기존 꾸미기 보관함에 들어가 보상 길 기록은 그대로 남는다', () => {
@@ -245,7 +245,7 @@ it('공연 무대: 시즌 시작 스냅샷 대비 새로 기억한 낱말로만 
   const stage = host.querySelector('.play-st-stage')!
   expect(stage.textContent).toContain('새로 기억한 낱말 4개')
   expect(stage.textContent).toContain('이번 시즌에 새로 기억한 낱말로만 올라가요')
-  expect(stage.textContent).toContain('2개 더 기억하면')
+  expect(stage.textContent).not.toContain('더 기억하면') // 다음 등급까지 남은 수는 보이지 않는다(검수 07)
   expect(host.textContent).toContain('쓸 수 있는 도장 0개')
   act(() => { byLabel('공연 1등급 첫 무대 눈꽃 도장 받기')!.click() })
   expect(JSON.parse(localStorage.getItem('everyen-play-season-stage:kid-1') ?? '[]')).toEqual(['stage:winter:2026:1'])
