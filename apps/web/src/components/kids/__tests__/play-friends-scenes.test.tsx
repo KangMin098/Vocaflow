@@ -15,15 +15,19 @@ import type { WordFriendsView } from '@/lib/play-world/friends/friends'
 
 const HANGUL = /[ㄱ-ㆎ가-힣]/
 const mem = () => { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v) } } }
-const withMedia = (media: FriendsScene['media']) => SCENES.map(s => (s.id === 'i1-l1' || s.id === 'i1-open' ? { ...s, media } : s))
+// 64차: 섬 여는 영상(i<n>-arrive · 6)이 콘티 장면 42 앞에 붙는다 — 콘티 장면 시험은 STORY 로, 섬 여는 영상은 play-goods-art 시험이 본다
+const STORY = SCENES.filter(s => !s.id.endsWith('-arrive'))
+const withMedia = (media: FriendsScene['media']) => STORY.map(s => (s.id === 'i1-l1' || s.id === 'i1-open' ? { ...s, media } : s))
 const view = (levels: number): WordFriendsView => ({ friends: Array.from({ length: levels }, (_, i) => ({ level: i + 1, id: `f${i + 1}`, name: `F${i + 1}`, image: '/x.webp', look: 1 as const })) })
 
 describe('scene data', () => {
   it('42 slots: 6 openings, 30 level meetings, 6 finishes — English only', () => {
-    expect(SCENES).toHaveLength(42)
-    expect(SCENES.filter(s => s.kind === 'island-open')).toHaveLength(6)
-    expect(SCENES.filter(s => s.kind === 'level-finish').map(s => s.level)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1))
-    expect(SCENES.filter(s => s.kind === 'island-finish')).toHaveLength(6)
+    expect(SCENES).toHaveLength(48)
+    expect(SCENES.filter(s => s.id.endsWith('-arrive'))).toHaveLength(6)
+    expect(STORY).toHaveLength(42)
+    expect(STORY.filter(s => s.kind === 'island-open')).toHaveLength(6)
+    expect(STORY.filter(s => s.kind === 'level-finish').map(s => s.level)).toEqual(Array.from({ length: 30 }, (_, i) => i + 1))
+    expect(STORY.filter(s => s.kind === 'island-finish')).toHaveLength(6)
     expect(HANGUL.test(JSON.stringify(SCENES.map(s => s.lines)))).toBe(false)
     expect(cleanScenes({ scenes: [{ id: 'x', kind: 'island-open', island: 1, lines: [{ speaker: 'A', text: '안녕' }] }] })[0].lines).toEqual([])
   })
@@ -32,16 +36,16 @@ describe('scene data', () => {
     expect(JSON.parse(json).scenes).toHaveLength(42)
   })
   it('frontier: level finish → island finish → next island opening', () => {
-    expect(frontierScenes(0).map(s => s.id)).toEqual(['i1-open'])
-    expect(frontierScenes(3).map(s => s.id)).toEqual(['i1-l3', 'i1-open'])
-    expect(frontierScenes(5).map(s => s.id)).toEqual(['i1-l5', 'i1-close', 'i2-open'])
-    expect(frontierScenes(30).map(s => s.id)).toEqual(['i6-l5', 'i6-close'])
+    expect(frontierScenes(0, STORY).map(s => s.id)).toEqual(['i1-open'])
+    expect(frontierScenes(3, STORY).map(s => s.id)).toEqual(['i1-l3', 'i1-open'])
+    expect(frontierScenes(5, STORY).map(s => s.id)).toEqual(['i1-l5', 'i1-close', 'i2-open'])
+    expect(frontierScenes(30, STORY).map(s => s.id)).toEqual(['i6-l5', 'i6-close'])
   })
 })
 
 describe('once only · missing media', () => {
   it('no media → nothing to show (published data today)', () => {
-    expect(scenesToShow(1, [])).toEqual([])
+    expect(scenesToShow(1, [], STORY)).toEqual([])
   })
   it('shows once, then never again', () => {
     const scenes = withMedia({ video: '/kids/media/story/i1-l1.mp4' }), m = mem()
@@ -88,8 +92,11 @@ describe('scene view', () => {
     expect(onEnd).toHaveBeenCalledTimes(1)
   })
   it('home slot renders nothing without media and child screen has no Korean', () => {
+    // 섬 1 여는 영상은 media 가 있어 뜬다(64차) — 콘티 장면은 media 없음 · 한국어 없음
     const { container } = render(<FriendsScenes childId="c" view={view(3)} />)
-    expect(container.innerHTML).toBe('')
+    expect(container.querySelectorAll('[role=dialog]').length).toBeLessThanOrEqual(1)
+    expect(HANGUL.test(container.textContent ?? '')).toBe(false)
+    act(() => root.unmount()); root = createRoot(host)
     const shown = render(<FriendsSceneView scene={{ ...SCENES.find(s => s.id === 'i6-close')!, media: { still: '/s.webp' } }} onEnd={() => {}} />)
     expect(HANGUL.test(shown.container.textContent ?? '')).toBe(false)
   })

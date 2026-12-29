@@ -136,7 +136,7 @@ describe('expedition return time (5 plays and the next day, whichever is later)'
       for (const day of [DAY0, DAY1, null]) {
         const n = tripReturnNote(trip, g, day)
         expect(n.label).toBe(tripReturnLabel(trip, g, day))
-        if (n.steps > 0) expect(n.label).toContain(`놀이 ${n.steps}번 더`)
+        if (n.steps > 0) expect(n.label).toBe('On the way!') // 64차: 남은 횟수는 보이지 않는다
         else expect(n.label).not.toContain('놀이')
       }
     }
