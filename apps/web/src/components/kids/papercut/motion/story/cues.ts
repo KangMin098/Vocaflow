@@ -35,7 +35,10 @@ export type Cue = {
 /** 섬 여는 영상(play-codex-out/island-open-2/isl1~6.mp4)의 끝 장. 배경의 판(2048×1280)으로 잰 값이고 여섯 편이 같다: 보이는 네모 578~2002 × 243~1133 · 배 · 첫 친구의 발밑과 크기 · 색이 번진 곳과 반지름 */
 export const FILM_END = { cam: [1290, 688, 1.344], boat: { x: 778, y: 1080, h: 232 }, friend: { at: [1479, 966], sc: 0.8 }, colour: { x: 1400, y: 850, r: 480 } } as const
 /** 영상을 이어받는 첫 컷: 같은 그림에서 시작해 주인공이 물가를 훌쩍 뛰어 들어오고, 놀란 첫 친구는 수줍게 가 버린다(레벨에서 다시 만난다) */
-export const takeOver = (island: number, others: readonly string[]): Cue => ({ place: 'isl', cam: [FILM_END.cam, [1250, 770, 1.3]], boat: 'moor', hero: [[0, 330, 1200], [0.25, 330, 1200], [1.05, 1130, 1066]], pals: [{ n: BUDDY_ORDER[(island - 1) * 5], at: FILM_END.friend.at, sc: FILM_END.friend.sc, act: [1.35, 'hello'], gone: [2.9, 2160, 900] }, ...others.slice(0, 2).map((n, i) => ({ n, at: [i ? 1300 : 940, i ? 1094 : 1102] as At, sc: 0.84, from: [330 + i * 40, 1230] as At, act: [2.4 + i * 0.3, 'hello'] as const }))] })
+// 여는 영상의 마지막 장에서 각 친구와 색이 번지는 중심을 읽은 위치(판 좌표).
+const matchX = [1479, 1407, 1464, 1490, 1401, 1479]
+export const bloomX = (island: number) => [1360, 1265, 1290, 1310, 1250, 1300][island - 1] ?? FILM_END.colour.x
+export const takeOver = (island: number, others: readonly string[]): Cue => ({ place: 'isl', cam: [FILM_END.cam, [1250, 770, 1.3]], boat: 'moor', hero: [[0, 330, 1200], [0.25, 330, 1200], [1.05, 1130, 1066]], pals: [{ n: BUDDY_ORDER[(island - 1) * 5], at: [matchX[island - 1] ?? FILM_END.friend.at[0], FILM_END.friend.at[1]], sc: FILM_END.friend.sc, act: [1.35, 'hello'], gone: [2.9, 2160, 900] }, ...others.slice(0, 2).map((n, i) => ({ n, at: [i ? 1300 : 940, i ? 1094 : 1102] as At, sc: 0.84, from: [330 + i * 40, 1230] as At, act: [2.4 + i * 0.3, 'hello'] as const }))] })
 const SHORE: Cue['hero'] = [[0, 1180, 1062]]
 const SAND: Cue['hero'] = [[0, 860, 1062]], BUSH_CAM = [[860, 800, 1.32]] as const
 /** 섬 1: 컷마다 */
@@ -84,16 +87,23 @@ const ONE: Readonly<Record<string, readonly Cue[]>> = {
     { place: 'isl', away: true, cam: [[1010, 800, 1.04], [980, 790, 1.08]], hero: [[0, 690, 1064]], keeper: { n: 'tam', at: [400, 1050], h: 240, poses: [[0, 'rest'], [1.2, 'point'], [6, 'rest']] }, pals: [{ n: 'pip', at: [860, 1080], act: [6.6, 'hello'] }, { n: 'tug', at: [1030, 1050], act: [7, 'hello'] }, { n: 'mip', at: [1235, 1082], act: [7.3, 'joy'] }, { n: 'tav', at: [1440, 1046], act: [7.6, 'hello'] }, { n: 'dov', at: [1630, 1080], act: [7.9, 'joy'] }], lamp: { a: 1, b: 1 }, boat: 'leave' },
   ],
 }
-const SPOT: Readonly<Record<string, readonly [x: number, y: number, z: number]>> = { shore: [860, 820, 1.16], beach: [940, 830, 1.2], sky: [980, 700, 1.16], bush: [980, 850, 1.3], stones: [940, 880, 1.32], door: [1160, 820, 1.32], hill: [1120, 780, 1.18], town: [1080, 770, 1.12] }
+const SPOT: Readonly<Record<string, readonly [x: number, y: number, z: number]>> = { shore: [860, 820, 1.16], beach: [940, 830, 1.2], sky: [980, 700, 1.16], bush: [980, 850, 1.3], stones: [940, 880, 1.32], door: [986, 820, 1.19], hill: [1120, 780, 1.18], town: [1080, 770, 1.12] }
 /** 나머지 섬: 배경과 등장하는 이로 고른다 */
 export function generic(s: BoardScene, i: number): Cue {
-  if (s.kind === 'open' && i === 0) return takeOver(s.island, BUDDY_ORDER.slice(Math.max(0, (s.island - 1) * 5 - 2), (s.island - 1) * 5))
-  const c = s.cuts[i], high = c.bg === 'top' || c.bg === 'stairs', first = s.cuts.findIndex(q => q.friend === s.friend && !!s.friend), here = !!s.friend && first >= 0 && i >= first, [x, y, z] = high ? [980, 800, 1.12] : SPOT[c.bg] ?? SPOT.beach, walk = c.pose === 'walk', walked = s.cuts.slice(0, i).filter(q => q.pose === 'walk').length
-  const hx = 691 + 92 * Math.min(2, walked), at = Math.max(0, BUDDY_ORDER.indexOf((s.friend ?? '') as never)), names = s.kind === 'close' ? buddiesOf(s.island) : s.kind === 'open' ? BUDDY_ORDER.slice(Math.max(0, (s.island - 1) * 5 - 2), (s.island - 1) * 5) : [BUDDY_ORDER[Math.max(0, at - 1)]].filter(n => n !== s.friend)
-  const side: readonly At[] = [[466, 1072], [281, 1030], [1230, 1092], [1520, 1040], [1000, 1085]], ways: readonly Enter[] = ['peek', 'rise', 'pop', 'roll', 'door'], talker = c.lines?.find(l => names.includes(l[0] as never))?.[0]
-  return { place: high ? 'lh' : 'isl', cam: i % 2 ? [[x + 40, y, z + 0.08], [x, y + 10, z]] : [[x, y, z], [x + 30, y + 14, z + 0.08]], hero: walk ? [[0, hx, 1062], [1.8, hx + 92, 1062]] : [[0, hx, 1062]],
-    pals: names.map((n, k) => ({ n, at: side[k], sc: names.length >= 4 ? 0.68 : 0.82, ...(talker === n ? { act: [0.4, 'say'] as const } : c.act === 'joy' ? { act: [1 + k * 0.3, 'joy'] as const } : {}) })), ...(here ? { friend: { at: [1080, 1060], from: i === first ? [1240, c.bg === 'sky' ? 620 : 860] : [1080, 1060], t: i === first ? 0.8 : 0, in: i === first ? ways[at % 5] : 'here' } } : {}),
-    ...(c.keep ? { keeper: { n: c.keep[0], at: [names.length >= 4 ? 1390 : 1330, 1018], ...(!i || !s.cuts[i - 1].keep ? { from: [1530, 1005] as const } : {}), h: 290, poses: [[0, 'rest'], [1, c.do ?? 'rest'], [Math.max(3, c.s - 3), 'rest']] } } : {}), ...(c.hum ? { hum: [here ? (c.keep ? 1560 : 1330) : 1090, 1056] as const } : {}), ...(c.lamp ? { lamp: { a: 0.7, b: 1, t: 1.4 } } : { lamp: { a: 0.7, b: 0.7 } }), ...(high && c.lamp ? { beam: 2.4 } : {}), ...(s.kind === 'open' && i === 0 ? { boat: 'shore' as const } : {}), ...(c.grow ? { grow: 2 } : {}) }
+  // 다른 섬에서 따라온 화자도 대사와 같은 컷에 선다.
+  const visitor = BUDDY_ORDER.find(n => n !== s.friend && s.cuts.some(c => c.lines?.some(([speaker]) => speaker === n)))
+  const fromBoat = BUDDY_ORDER.slice(Math.max(0, (s.island - 1) * 5 - 2), (s.island - 1) * 5)
+  if (visitor && !fromBoat.includes(visitor)) fromBoat[0] = visitor
+  if (s.kind === 'open' && i === 0) return takeOver(s.island, fromBoat)
+  const c = s.cuts[i], high = c.bg === 'top' || c.bg === 'stairs', first = s.cuts.findIndex(q => q.friend === s.friend && !!s.friend), here = !!s.friend && first >= 0 && i >= first, [x, y, z] = s.id === 'i6-l4' ? [893, 790, 1.12] : high ? [980, 800, 1.12] : SPOT[c.bg] ?? SPOT.beach, walk = c.pose === 'walk', walked = s.cuts.slice(0, i).filter(q => q.pose === 'walk').length
+  const group = s.kind === 'close', stride = group ? 64 : 92
+  const hx = (group ? 690 : s.island === 6 ? 755 : 691) + stride * Math.min(2, walked), at = Math.max(0, BUDDY_ORDER.indexOf((s.friend ?? '') as never))
+  const names = group ? [...buddiesOf(s.island)] : s.kind === 'open' ? fromBoat : [visitor ?? BUDDY_ORDER[Math.max(0, at - 1)]].filter(n => n !== s.friend)
+  if (group && visitor && !names.includes(visitor) && c.lines?.some(([n]) => n === visitor)) names.push(visitor)
+  const side: readonly At[] = group ? [[444, 1072], [256, 1030], [1050, 1092], [1228, 1044], [1406, 1080], [1692, 1054]] : [[s.island === 6 ? 510 : 466, 1072], [281, 1030], [1230, 1092], [1520, 1040], [1000, 1085]], ways: readonly Enter[] = ['peek', 'rise', 'pop', 'roll', 'door'], talker = c.lines?.find(l => names.includes(l[0] as never))?.[0]
+  return { place: high ? 'lh' : 'isl', cam: group ? [[1024, 760, 1.025], [1024, 778, 1.065]] : i % 2 ? [[x + 40, y, z + 0.08], [x, y + 10, z]] : [[x, y, z], [x + 30, y + 14, z + 0.08]], hero: walk ? [[0, hx, 1062], [1.8, hx + stride, 1062]] : [[0, hx, 1062]],
+    pals: names.map((n, k) => ({ n, at: side[k], sc: group ? 0.62 : s.kind === 'open' ? 0.69 : 0.82, ...(!i && group ? { from: [side[k][0] + (k > 1 ? 95 : -95), side[k][1] - 30] as At } : {}), ...(talker === n ? { act: [0.4, 'say'] as const } : c.act === 'joy' ? { act: [1 + k * 0.3, 'joy'] as const } : {}) })), ...(here ? { friend: { at: [1080, 1060], from: i === first ? [1240, c.bg === 'sky' ? 620 : 860] : [1080, 1060], t: i === first ? 0.8 : 0, in: i === first ? ways[at % 5] : 'here' } } : {}),
+    ...(c.keep ? { keeper: { n: c.keep[0], at: [s.id === 'i6-close' ? 1820 : group ? 1752 : 1330, 1018], ...(!i || !s.cuts[i - 1].keep ? { from: [group ? 1840 : 1530, 1005] as const } : {}), h: 290, poses: [[0, 'rest'], [1, c.do ?? 'rest'], [Math.max(3, c.s - 3), 'rest']] } } : {}), ...(c.hum ? { hum: [s.id === 'i6-close' ? 1608 : group ? 1578 : here ? (c.keep ? 1560 : 1330) : 1090, 1056] as const } : {}), ...(c.lamp ? { lamp: { a: 0.7, b: 1, t: 1.4 } } : { lamp: { a: 0.7, b: 0.7 } }), ...(high && c.lamp ? { beam: 2.4 } : {}), ...(s.kind === 'open' && i === 0 ? { boat: 'shore' as const } : {}), ...(c.grow ? { grow: 2 } : {}) }
 }
 export const cuesOf = (s: BoardScene): readonly Cue[] => ONE[s.id] ?? s.cuts.map((_, i) => generic(s, i))
 /** 섬 마침 영상(친구 다섯이 모이고 등대가 켜진다) 뒤에 이어 돌 때 첫 컷: 등불을 켜는 컷까지는 영상이 이미 보여 주었다. 말이 있는 컷은 건너뛰지 않는다 */

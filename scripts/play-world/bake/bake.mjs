@@ -8,7 +8,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../..'), WEB = path.join(ROOT, 'apps/web'), E = process.env
-const OUT = path.resolve(E.OUT ?? path.join(ROOT, 'docs/vocaflow-2.0/play-design-baseline')), FFMPEG = E.FFMPEG ?? 'ffmpeg', [W, H] = (E.SIZE ?? '1280x800').split('x').map(Number), TINT = 7
+const OUT = path.resolve(E.OUT ?? path.join(ROOT, 'docs/vocaflow-2.0/play-design-baseline')), FFMPEG = E.FFMPEG ?? 'ffmpeg', [outputWidth, outputHeight] = (E.SIZE ?? '1280x800').split('x').map(Number), TINT = 7
 const args = process.argv.slice(2), films = JSON.parse(fs.readFileSync(path.join(HERE, 'films.json'), 'utf8'))
 const X264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22'], TAIL = ['-movflags', '+faststart']
 const die = m => { console.error(m); process.exit(1) }
@@ -42,7 +42,9 @@ async function bundle(demo) {
       return { contents: 'export default ' + JSON.stringify({ src }) }
     })
   } }
-  const r = await esbuild.build({ stdin: { contents: fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty, assets], logLevel: 'error' })
+  // 이 시연 안에서만 새 그림을 켠다. 서비스의 서버·브라우저 스위치는 바꾸지 않는다.
+  const enable = "import { setNewHeroes } from './components/kids/papercut/motion/rig/layered-art'; import { setFriendBlink } from './components/kids/papercut/motion/rig/sheet-buddy'; setNewHeroes(true); setFriendBlink(true);\n"
+  const r = await esbuild.build({ stdin: { contents: enable + fs.readFileSync(path.join(HERE, 'demos', `${demo}.tsx`), 'utf8'), resolveDir: path.join(WEB, 'src'), sourcefile: `${demo}.tsx`, loader: 'tsx' }, bundle: true, write: false, outfile: '/demo.js', format: 'esm', jsx: 'automatic', alias: { '@': path.join(WEB, 'src') }, define: { 'process.env.NODE_ENV': '"development"', 'process.env': '{}' }, external: ['/kids/*'], loader: { '.woff2': 'dataurl' }, plugins: [empty, assets], logLevel: 'error' })
   built = { js: '', css: '' }; for (const f of r.outputFiles) built[f.path.endsWith('.css') ? 'css' : 'js'] = f.text
   last = demo
 }
@@ -72,7 +74,9 @@ function steps(plan) {
 /** 보기와 보기 사이는 0.25초 크림빛으로 잇는다 */
 const cream = (i, n, first, end) => Math.max(first ? 0 : 1 - i / TINT, end ? 0 : 1 - (n - 1 - i) / TINT, 0)
 
-for (const [name, { demo, cuts, head, tail }] of Object.entries(jobs)) {
+for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs)) {
+  // 탭과 드래그를 기록한 장면은 입력을 녹화한 화면 좌표를 지킨다.
+  const [W, H] = viewport ?? [outputWidth, outputHeight]
   await bundle(demo); fs.mkdirSync(path.dirname(path.join(OUT, name)), { recursive: true })
   console.log('start', name); const to = path.join(OUT, `${name}.mp4`), tmp = path.join(OUT, `${name}.tmp.mp4`), enc = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', ...X264, ...TAIL, tmp], { stdio: ['pipe', 'inherit', 'inherit'] })
   const ended = new Promise(r => enc.on('close', r)), write = b => new Promise(r => (enc.stdin.write(b) ? r() : enc.stdin.once('drain', r)))

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { sheetArt } from '../../rig/sheet-buddy'
+import { BUDDY_ORDER, sheetArt } from '../../rig/sheet-buddy'
 import { HERO_POSES } from '../../cast/hero-pose'
 import { BOOK_S, doneBeats, leafAt, openBeats, PAGED } from '../book-scene'
 import { afterFilm, BOARD, castOf, colourOf, cuesOf, poseAt, sceneOf, secondsOf } from '../cues'
@@ -21,4 +21,18 @@ describe('친구 책의 여닫기', () => {
   it('쪽 그림이 온 친구는 넷을 이은 그림이 있다', () => { for (const n of PAGED) expect(existsSync(join(process.cwd(), `public/kids/papercut/anime/book/pages-${n}.webp`)), n).toBe(true) })
   it('둘 다 5초를 넘지 않고, 책이 펼쳐진 뒤에 그림이 번지고 둘이 일어선다', () => { for (const v of Object.values(BOOK_S)) expect(v).toBeLessThanOrEqual(5); expect(openBeats(1.9).spread).toBe(0); expect(openBeats(1.9).cover).toBe(1); expect(openBeats(2.4).rise[0]).toBe(0); expect(openBeats(BOOK_S.open).rise).toEqual([1, 1]); expect(doneBeats(1.8).shut).toBe(0); expect(doneBeats(1.8).out).toBe(1) })
   it('넘어가는 쪽은 오른쪽에서 왼쪽으로 뒤집힌다', () => { expect(leafAt(0).sx).toBe(1); expect(leafAt(1).sx).toBe(-1); expect(leafAt(0.5).skew).toBeLessThan(0) })
+})
+
+it('다른 섬에서 따라온 친구도 자기 대사를 하는 컷에 보인다', () => {
+  for (const scene of BOARD) {
+    const cues = cuesOf(scene)
+    scene.cuts.forEach((cut, i) => {
+      for (const [speaker] of cut.lines ?? []) {
+        if (!BUDDY_ORDER.some(name => speaker === name)) continue
+        const cue = cues[i]
+        const present = cue.pals?.some(p => p.n === speaker) || (cue.friend && scene.friend === speaker)
+        expect(present, scene.id + ' ' + i + ' ' + speaker).toBeTruthy()
+      }
+    })
+  }
 })
