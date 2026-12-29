@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { mapLeadArt } from '../GameMap'
 import { WHOS } from '../../motion/grow/cast'
+import { newPoseUrl } from '../../motion/cast/hero-pose'
 
 const pub = (u: string) => join(__dirname, '../../../../../../public', u)
 
@@ -17,8 +18,8 @@ describe('mapLeadArt', () => {
   it('uses the chosen hero poses and drops Pip-only blink/sheet', () => {
     for (const who of WHOS.filter(w => w !== 'pip')) {
       const a = mapLeadArt(who)
-      expect(a.idle).toBe(`/kids/papercut/hero/${who}-idle.webp`)
-      expect(a.walkA).toBe(`/kids/papercut/hero/${who}-walk-a.webp`)
+      expect(a.idle).toBe(newPoseUrl(who, 'idle') ?? `/kids/papercut/hero/${who}-idle.webp`)
+      expect(a.walkA).toBe(newPoseUrl(who, 'walk-a') ?? `/kids/papercut/hero/${who}-walk-a.webp`)
       expect(a.blink).toBeUndefined()
       expect(a.sheet).toBeUndefined()
       for (const u of [a.idle, a.point!, a.walkA, a.walkB]) expect(existsSync(pub(u)), u).toBe(true)

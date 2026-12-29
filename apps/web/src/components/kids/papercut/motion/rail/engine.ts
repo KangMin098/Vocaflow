@@ -1,4 +1,5 @@
 // apps/web/src/components/kids/papercut/motion/rail/engine.ts
+import { playBack } from '../world/anime'
 import type { Texture } from 'pixi.js'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { EASE, Tweens } from '../castle/tweens'
@@ -16,7 +17,7 @@ export const controlY = 842
 export const buttonX = (slot: number, v: Verb) => slots[slot] - (v === 'push' ? 74 : 0)
 
 export async function buildEngine({ PIXI, root, size, reduced }: SceneContext): Promise<Engine> {
-  const urls = ['/kids/papercut/rail/valley.webp', '/kids/papercut/rail/engine.webp']
+  const urls = [playBack('valley', '/kids/papercut/rail/valley.webp'), '/kids/papercut/rail/engine.webp']
   await PIXI.Assets.load(urls)
   const [valley, parts] = urls.map(url => PIXI.Assets.get<Texture>(url))
   const scene = new PIXI.Container()
