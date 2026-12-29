@@ -48,6 +48,6 @@ describe('62차 hero names (Kit · Jun · Ari · Mo)', () => {
     expect(leadName('tug')).toBe('Jun')
     expect(heroName('pip')).toBe('Kit')
     setHeroNames(false)
-    expect(heroName('pip')).toBe('핍')
+    expect(heroName('pip')).toBe('Pip') // 64차: 꺼져도 아이 화면 이름은 영어(994cb5d337)
   })
 })
