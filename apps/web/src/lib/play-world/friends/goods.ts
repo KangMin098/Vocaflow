@@ -1,6 +1,6 @@
 // apps/web/src/lib/play-world/friends/goods.ts
 // 63차 빛조각과 굿즈(PLAY_FRIEND_BOOKS_AND_GOODS_DESIGN §3~§5) — 뼈대. PLAY_FRIENDS === '1' 아래의 덧층이다.
-//  - 빛조각은 해낸 것에만: 유닛 마침 3 · 복습에서 기억해 냄(하루 한 번) 2 · 친구 책 마침 10 · 승급 통과 15.
+//  - 빛조각은 해낸 것에만: 유닛 마침 2 · 복습에서 기억해 냄(하루 한 번) 1 · 친구 책 마침 5 · 승급 통과 10(64차 다시 맞춤: 날마다 복습하면 섬 6 끝에 열린 굿즈의 60~70%, 복습이 없으면 ~30%).
 //    읽은 양 · 머문 시간 · 들어온 날에는 주지 않는다(이 파일의 셈에 그런 입력이 없다). 쌓인 것은 줄지 않는다(쓴 것만 뺀다).
 //  - 굿즈: 돈 · 뽑기 · 기간 한정 · 겹침 · 잃음 없음. 친구 굿즈는 그 친구가 함께한 뒤에만 가게에 놓인다.
 //  - 가게는 한 번에 여섯, 가진 것은 빠진다. 가방에 셋까지. 선실은 선반(섬이 늘면 는다)과 벽.
@@ -9,7 +9,7 @@
 import type { Roster } from './roster'
 import { LEVELS_PER_ISLAND } from './roster'
 
-export const SHARDS = { unit: 3, reviewDay: 2, book: 10, promotion: 15 } as const
+export const SHARDS = { unit: 2, reviewDay: 1, book: 5, promotion: 10 } as const
 /** 해낸 것의 셈(이 밖의 입력은 받지 않는다) */
 export type Achievements = { unitsDone: number; reviewDays: number; booksDone: number; promotionsPassed: number }
 export function earnedShards(a: Achievements): number {
@@ -20,8 +20,8 @@ export function earnedShards(a: Achievements): number {
 export type GoodKind = 'sticker' | 'badge' | 'keyring' | 'stand' | 'plush' | 'poster' | 'figure' | 'big-figure' | 'prop'
 /** §4.1 값 · 쓰임. 옷 한 벌(40)은 뒤 차례(§7) */
 export const GOOD_KINDS: Record<GoodKind, { price: number; use: 'display' | 'bag' | 'wall' | 'wear' }> = {
-  sticker: { price: 3, use: 'display' }, badge: { price: 5, use: 'bag' }, keyring: { price: 5, use: 'bag' }, stand: { price: 8, use: 'display' },
-  plush: { price: 12, use: 'display' }, poster: { price: 12, use: 'wall' }, figure: { price: 20, use: 'display' }, 'big-figure': { price: 35, use: 'display' }, prop: { price: 8, use: 'bag' },
+  sticker: { price: 3, use: 'display' }, badge: { price: 6, use: 'bag' }, keyring: { price: 6, use: 'bag' }, stand: { price: 9, use: 'display' },
+  plush: { price: 14, use: 'display' }, poster: { price: 14, use: 'wall' }, figure: { price: 23, use: 'display' }, 'big-figure': { price: 40, use: 'display' }, prop: { price: 9, use: 'bag' },
 }
 const FRIEND_KINDS: readonly GoodKind[] = ['sticker', 'badge', 'keyring', 'stand', 'plush', 'figure']
 const HERO_KINDS: readonly GoodKind[] = ['stand', 'poster', 'figure']
@@ -122,7 +122,7 @@ export function place(storage: Memory, childId: string, slot: string, good: Good
 // ── 걷기 셈(§9 「섬 6까지 가면 무엇을 얼마나 갖는가」) ──
 export type WalkPlan = { unitsPerLevel: number; daysPerUnit: number; /** 복습에서 기억해 낸 날의 몫(0~1). 날마다 복습을 해낸다면 1 */ reviewShare: number }
 export const DEFAULT_WALK: WalkPlan = { unitsPerLevel: 6, daysPerUnit: 5, reviewShare: 1 }
-export type WalkResult = { levelsDone: number; earned: number; spent: number; held: number; owned: number; onSaleNotOwned: number; byKind: Partial<Record<GoodKind, number>> }
+export type WalkResult = { levelsDone: number; earned: number; spent: number; held: number; owned: number; onSaleNotOwned: number; /** 그때까지 가게에 열린(놓일 수 있는) 굿즈의 수 */ unlocked: number; /** owned ÷ unlocked */ ownedShare: number; byKind: Partial<Record<GoodKind, number>> }
 /** 레벨 1부터 levelsDone 까지 차례로 마친다(레벨마다 유닛 · 복습 · 책 · 승급). 날이 끝날 때마다 가게 앞 여섯에서 살 수 있는 만큼 산다 */
 export function walkTo(levelsDone: number, roster: Roster, plan: WalkPlan = DEFAULT_WALK): WalkResult {
   const catalog = goodsCatalog(roster), owned: string[] = [], joined: number[] = []
@@ -146,5 +146,6 @@ export function walkTo(levelsDone: number, roster: Roster, plan: WalkPlan = DEFA
   }
   const e = earned(), s = spentShards(catalog, owned), byKind: Partial<Record<GoodKind, number>> = {}
   for (const g of catalog) if (owned.includes(g.id)) byKind[g.kind] = (byKind[g.kind] ?? 0) + 1
-  return { levelsDone, earned: e, spent: s, held: e - s, owned: owned.length, onSaleNotOwned: shopShelf(catalog, joined, levelsDone, owned).length, byKind }
+  const unlocked = catalog.filter(g => onSale(g, joined, levelsDone)).length
+  return { levelsDone, earned: e, spent: s, held: e - s, owned: owned.length, unlocked, ownedShare: unlocked ? owned.length / unlocked : 0, onSaleNotOwned: shopShelf(catalog, joined, levelsDone, owned).length, byKind }
 }
