@@ -41,3 +41,11 @@ Windows PowerShell 에서는 앞에 `$env:OUT="D:/…"; $env:SHEET="2";` 처럼 
 - 새 무대는 `demos/<이름>.tsx` 로 만든다. `window.app`(PIXI 앱) · `window.go(초)`(그만큼 굴리고 그림) · `window.ready = 1`(준비됨)만 지키면 된다.
 - `hero1-two-ways` 는 옛 영상과 새 영상을 `--pair` 로 이은 것이다.
 - 화면 카드의 `stage` 는 화면을 통째로 찍어 느리다(1초에 두세 장).
+
+## 섬 이야기와 홈·선실 검수
+
+- 이야기 이름은 `story/isl1-open`, `story/isl1-open-ari3`, `story/isl1-l1`부터 `story/isl1-l5`, `story/isl1-close`까지다. 섬 번호를 1~6으로 바꾼다. 이번 검수본은 SIZE=768x480으로 구웠다.
+- `head.file`과 `tail`은 CODEX_OUT(기본은 저장소 두 단계 위의 play-codex-out) 아래의 상대 경로다. 도입은 끝 2초를 2.5초로 늘리고, 마침과 다음 섬 항해를 순서대로 잇는다. 음성은 넣지 않는다.
+- `home-life-isl1`, `goods-moves`, `book-open-done`은 films.json의 viewport를 우선한다. 터치와 끌기 좌표 기준은 1280×800이다.
+- 검수 페이지 안에서만 새 주인공과 친구 눈 깜박임을 켠다. 가게 미리보기는 `cabin`의 `shop=1`에서 `h.collect()`와 `h.select(번호)`를 부른다. 실제 잔액이나 구매 상태는 바꾸지 않는다.
+- 친구 자세는 `python scripts/play-world/bake/pack-moves.py`로 묶는다. 첫 모습은 friends-motion, 성장 모습은 아홉 장이 다 있는 friends-motion-b2에서 읽는다.
