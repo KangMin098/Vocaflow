@@ -1,0 +1,79 @@
+[
+ {
+  "id": "ui-button-primary",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A game button base plate (wide rounded rectangle): glossy warm gold-orange enamel with a thin cream inner highlight line, darker amber rim, small sparkle on the top-left corner, soft drop shadow beneath it. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ },
+ {
+  "id": "ui-button-secondary",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A game button base plate (wide rounded rectangle): glossy sea-teal enamel with a thin pale-aqua inner highlight line, deep teal rim, small sparkle on the top-left corner, soft drop shadow. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ },
+ {
+  "id": "ui-button-pressed",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A pressed-in game button base plate (wide rounded rectangle): warm gold-orange enamel sunk slightly, darker flatter look, inner shadow along the top edge, shorter drop shadow. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ },
+ {
+  "id": "ui-panel-parchment",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A dialogue and menu panel: cream parchment inner area (plain flat tone) framed by a golden rim with small shell-and-star ornaments at the four corners. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ },
+ {
+  "id": "ui-panel-night",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A dark panel: deep navy-violet inner area (plain flat tone) framed by a thin silver-gold rim with tiny star ornaments at the four corners. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ },
+ {
+  "id": "ui-ribbon",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A wide horizontal ribbon band: sea-blue silk with a gold edge line and little swallow-tail ends on both sides, plain flat center area. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ },
+ {
+  "id": "ui-bubble",
+  "kind": "ui",
+  "size": "3:2",
+  "transparent": true,
+  "refs": [
+   "D:/workspace/projects/vocaflow/play-codex-out/cast-anime/lineup.jpg"
+  ],
+  "ref_note": "image 1 = style of the characters (anime line, rich cel color)",
+  "text": "A speech bubble base: a rounded rectangle in warm white with a thin warm-gray rim and a soft shadow, with a small pointed tail at the bottom-left; plain flat inner area. Perfectly symmetric left-right and top-bottom, centered, filling about 80% of the width, no text, no icons inside. Straight, uniform edges: the four sides are plain constant-width rims with ornament ONLY in the four corners, and the whole inner area is one plain flat tone (no gradient, no pattern), so the piece can be cut into nine stretchable slices."
+ }
+]
