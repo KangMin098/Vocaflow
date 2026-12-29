@@ -23,6 +23,12 @@ for b in J['books']:
         if n>1 and os.path.exists(f'{OUT}/p1.png'):
             refs.append(f'{OUT}/p1.png'); i+=1
             txt+=f"Reference image {i} is page 1 of the same book: keep the same world, place, light and art style; the character stays the same.\n"
+        if fx.get(key) and os.environ.get('OLDREF')=='1':
+            from PIL import Image
+            op=f'D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-papercut/apps/web/public/kids/papercut/friend-book/i{isl}/{nm}/p{n}.webp'
+            if os.path.exists(op):
+                Image.open(op).convert('RGB').save(f'{OUT}/_old{n}.png'); refs.append(f'{OUT}/_old{n}.png'); i+=1
+                txt+=f"Reference image {i} is the OLD version of this very page: keep its composition, characters, colours and light, and change ONLY what FIX THIS TIME says.\n"
         prompt=('You MUST call the image_generation tool (do not just answer) exactly ONCE to paint one page of a children\'s picture book. Do not write code, do not run shell commands, do not create or edit files. After the image is generated reply with the single word DONE.\n\n'
         f'SCENE (paint exactly this, nothing else): {p["scene"]}\n'+txt+
         'STYLE: bright Japanese-anime picture-book illustration, clean confident outlines, stepped cel shading with soft highlights, vivid warm colours, simple clear background with a few lovely details, level-1 simplicity. Cosy and gentle, nothing scary: anything dark or frightening is drawn soft and snug. '

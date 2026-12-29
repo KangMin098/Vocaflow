@@ -174,3 +174,10 @@
 ## 2026-12-30 (조율 23:20 묶음 3) — 둘째 책 「자란 뒤 이야기」 섬 1 · 주인공 항해 일기 24장
 - 둘째 책 섬 1 다섯 권(Pip · Tug · Mip · Tav · Dov, 네 쪽씩 20쪽) → `papercut/friend-book2/i1/<이름>/p<n>.webp`. 친구는 자란 모습(b 낱장) 참조, 주인공은 뒷모습·손만. `friend-books/gen2.py` · `deliver2.py`. Opus 한 번: Pip p2~4 가 분홍이 아니라 크림(첫 쪽 분홍과 다름) · Mip p3 가 비 없는 엉뚱한 장면 → 한 번 고쳐 눈 확인 통과. 섬 2~4 는 콘텐츠 파일이 오면.
 - 주인공 항해 일기: 섬 6 × 주인공 넷(kit · jun · ari · mo) = 24장 → `papercut/hero-diary/i<섬>/<주인공>.webp` + `hero-diary/index.json`. 섬 1~3 첫 모습 · 4~5 둘째 · 6 셋째(play-codex-out/heroes 참조), 이 그림에서만 주인공 얼굴이 나옴. `friend-books/gen-diary.py` · `deliver-diary.py`. Opus 한 번: i3 ari · mo(친구 구성이 다름) · i4 kit(우산 색 · 담요) → 한 번 고쳐 눈 확인 통과. 가벼운 차이(i3 jun 의 갈매기 빛깔)는 그대로.
+
+## 2026-12-30 (조율 06:30 묶음 1) — 섬 3·4 친구 책 고침 · 앱의 얼굴 · 이야기 남은 쪽 · 등대지기 엽서
+- 친구 책 섬 3·4 그림 쪽 22쪽(Zig 3·5 · Bim 8~10 · Teb 1 · Fub 10 · Hev 2·5·8·11 · Mox 4·5·10·12 · Lod 3·6·12 · Bix 1·8·9·12) 옛 쪽을 구도 참조로 다시 그림. Opus 한 번: Bim p9 · Lod p6 탈락 → 한 번 고침, 통과. Tav p2 는 팔 여섯 줄 세우는 구도로 다시 그려 Opus 가 팔 6 · 케이크 6 확인 → PLAY_LATER 의 Tav 줄 지움.
+- 앱의 얼굴 17장 → `papercut/app-face/`: home-cover · first-screen(배 + 섬 여섯, 주인공 없음) · map-island-1~6(흰 바탕 지워 투명 720²) · guardian-story/grow/home · empty-cabin(아직 친구 없는 선실) · empty-book(아직 열리지 않은 책) · icon-ship/lighthouse/book/lightshard(1024²). 글자 · 주인공 얼굴 없음. Opus 한 번 통과.
+- 이야기 쪽(섬 1~3, 다시 그리지 않은 245쪽 · 77권): 그림은 159장(같은 그림을 여러 쪽이 씀). 옛 찰흙·종이 결이 눈에 띄는 88장을 다시 그림(152쪽) → `papercut/story-anime/<책>/p<n>.webp` + index.json(845쪽 · 119권). 나머지 71장은 이미 매끈한 그림이라 그대로. Opus 대조 통과.
+- 등대지기 엽서 6장(Tam · Gus · Wen · Lok · Zin · Pem, 주인공 뒷모습) → `papercut/keeper-card/<이름>.webp`. Opus: Zin(여우 아님) · Wen(종이 손에 있음) 탈락 → 한 번씩 고쳐 통과.
+- 원본 png 는 `play-raw/d1/`(app-face · keeper-card · story-rest · friend-books).

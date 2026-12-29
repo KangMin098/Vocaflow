@@ -2,7 +2,7 @@
 import sys,os,json
 from PIL import Image,ImageDraw
 HERE=os.path.dirname(os.path.abspath(__file__)); RAW='D:/workspace/projects/vocaflow/play-raw/d1/friend-books'; APP=os.path.abspath(f'{HERE}/../../../apps/web/public/kids/papercut/friend-book')
-fx=json.load(open(f'{HERE}/{sys.argv[1]}',encoding='utf8')); ISL={'pip':1,'tug':1,'mip':1,'tav':1,'dov':1,'fen':2,'gub':2,'mub':2,'rup':2,'nok':2}
+fx=json.load(open(f'{HERE}/{sys.argv[1]}',encoding='utf8')); ISL={'pip':1,'tug':1,'mip':1,'tav':1,'dov':1,'fen':2,'gub':2,'mub':2,'rup':2,'nok':2,'zig':3,'bim':3,'teb':3,'fub':3,'hev':4,'mox':4,'lod':4,'bix':4,'vun':3,'rok':4}
 by={}
 for k in fx: nm,n=k.split('/'); by.setdefault(nm,[]).append(int(n))
 os.makedirs(f'{RAW}/sheets',exist_ok=True); os.makedirs(f'{RAW}/old',exist_ok=True)
