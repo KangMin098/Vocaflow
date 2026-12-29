@@ -811,3 +811,12 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 검증: 이미지 크기·alpha·파일 해시 및 검수판 직접 확인. 문서만 main에 기록하므로 앱 시험·tsc는 실행하지 않았다. 원격 push·PR·Actions는 최신 LOCAL_FAST 지시에 따라 하지 않았다.
 
 묶음 끝 · 2026-12-29 20:20
+
+## 움직임 M7 · 개발 Storage
+
+4개를 올리고 다시 받아 SHA-256 일치를 확인했다.
+
+- video/play-motion/codex-motion/51a48b79a0276c80/anime-first-pick.mp4
+- video/play-motion/codex-motion/52ce5cbc05ab8270/friend-two-ways.mp4
+- video/play-motion/codex-motion/be373188f4e98731/hero-moves.mp4
+- video/play-motion/codex-motion/f5eb5e1ca75fa3cb/hero-twelve.mp4

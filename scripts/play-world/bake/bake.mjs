@@ -101,7 +101,7 @@ for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs))
       const list = steps(plan), n = list.filter(s => s === null).length; let i = 0
       for (const s of list) {
         if (s !== null) { await page.evaluate(s); continue }
-        const url = await page.evaluate(async k => { await window.go(1 / 30); const v = window.app.canvas; if (!k) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, cream(i++, n, first, end))
+        const url = await page.evaluate(async k => { await window.go(1 / 30); const v = window.app.canvas; if (!k) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, n === 1 ? 0 : cream(i++, n, first, end))
         await write(Buffer.from(url.split(',')[1], 'base64'))
       }
     }

@@ -85,7 +85,12 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
         if (target && (delay < 0 || delay >= .3)) {
           const side = Math.sign(target[0] - x)
           P.turn(.68 * side)
-          P.eyes(true, 5 * side, C.friend ? 3 : -1)
+          const above = target[1] < y - 260
+          P.eyes(true, 5 * side, above ? -5 : C.friend ? 3 : -1)
+          if (above) {
+            P.joint('head').rotation -= 0.16 * side
+            if (pose.name === 'greet') P.act('wave')
+          }
         }
       }
       heroX = x; hero.position.set(x, y); hero.zIndex = air ? 5000 : y; hero.scale.set(size_); P.view.position.set(q.x * k0, q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); hs.position.set(x, air ? N[2] : y); hs.scale.set(size_)
