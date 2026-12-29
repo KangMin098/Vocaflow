@@ -1,5 +1,5 @@
 # art-src/game/story-anime-b/gen.py <lane> <lanes> — 애니풍 쪽 그림 다시(섬 4 · 5 · 6 의 redraw=yes 쪽, Ren 쪽은 닮음 고친 참조가 나온 뒤라 건너뜀).
-# D1 의 story-anime/gen.py 와 같은 방식: 친구 첫 모습 참조(C:/vf-raw/friend-ref/<이름>-a.png) + 옛 쪽(구도만, papercut 가지의 story/unit-fit4-… 쪽) → 원본 PNG 는 C:/vf-raw/story-anime/<source_id>/pN.png(저장소 밖).
+# D1 의 story-anime/gen.py 와 같은 방식: 친구 첫 모습 참조(D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/<이름>-a.png) + 옛 쪽(구도만, papercut 가지의 story/unit-fit4-… 쪽) → 원본 PNG 는 D:/workspace/projects/vocaflow/play-raw/d3/story-anime/<source_id>/pN.png(저장소 밖).
 # 재실행 안전(있으면 건너뜀). fixes.json({"<source_id>/<쪽>": "고칠 문장"})이 있으면 그 쪽만 다시 그린다. deliver.py 가 webp 로.
 import json,os,subprocess,sys,shutil,glob,re
 HERE=os.path.dirname(os.path.abspath(__file__)); lane=int(sys.argv[1]); lanes=int(sys.argv[2])
@@ -17,10 +17,10 @@ os.makedirs(f'{HERE}/logs',exist_ok=True)
 for k,x in enumerate(rows):
     if k%lanes!=lane: continue
     sid=x['source_id']; n=x['page']; key=f'{sid}/{n}'
-    OUT=f'C:/vf-raw/story-anime/{sid}'; os.makedirs(OUT,exist_ok=True); dst=f'{OUT}/p{n}.png'
+    OUT=f'D:/workspace/projects/vocaflow/play-raw/d3/story-anime/{sid}'; os.makedirs(OUT,exist_ok=True); dst=f'{OUT}/p{n}.png'
     if os.path.exists(dst) and os.path.getsize(dst)>0 and not fx.get(key): continue
     names=[f['name'].lower() for f in x['friends']]
-    refs=[f'C:/vf-raw/friend-ref/{m}-a.png' for m in names if os.path.exists(f'C:/vf-raw/friend-ref/{m}-a.png')]
+    refs=[f'D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/{m}-a.png' for m in names if os.path.exists(f'D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/{m}-a.png')]
     oldp=f'{OLD}/unit-fit{sid[len("own-unitfit"):]}/p{n}.webp'; use_old=os.path.exists(oldp)
     if use_old:
         from PIL import Image

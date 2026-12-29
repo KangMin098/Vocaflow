@@ -2,7 +2,7 @@
 # jobs.json = [{id, kind, size('16:10'|'3:2'|'1:1'), transparent(bool), refs[...], text(프롬프트 본문)}]
 import json,os,subprocess,sys,shutil,glob,re,time
 HERE=os.path.dirname(os.path.abspath(__file__)); cx=os.environ.get('CODEX_HOME') or os.path.expanduser('~/.codex')
-RAW='C:/Users/kille/art-archive-world-b/live/anime-world/raw'; os.makedirs(RAW,exist_ok=True); os.makedirs(f'{HERE}/logs',exist_ok=True)
+RAW='D:/workspace/projects/vocaflow/play-raw/d3/anime-world'; os.makedirs(RAW,exist_ok=True); os.makedirs(f'{HERE}/logs',exist_ok=True)
 STYLE=('Japanese hand-painted cel anime game art, studio quality: luminous warm cinematic color, delicate dark-plum-tinted linework only where an object needs it, crisp two-step cel shading with soft painterly gradients, '
  'atmospheric depth, rim light, sparkling highlights. ')
 TAIL=' Strictly NO text, letters, numbers, logos, signatures or watermark anywhere. No people, no characters, no animals unless the brief names them. Do not copy any existing franchise, character or brand.'

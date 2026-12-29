@@ -1,5 +1,6 @@
 # 움직임 공장 B 진행 기록
 
+> **구현께 · D2께 (2026-12-30 23:20 묶음)** — ① 섬 5·6 낱말 판 7장: `apps/web/public/kids/media/sentence-island/words-01..07.webp`(2048×2048, 4×4, 칸마다 512 · 순서는 integration 가지 sentence-island 번들의 x·y 그대로 · 낱말 100 · words-07 은 4칸). 낱말별 낱장은 `art-src/game/anime-world/items/word-NN-CC-<낱말>.webp`. 판정: 판 7장 모두 통과(칸 낱말 · 글자 · 얼굴 문제 0). ② 낱말 장면 낱장 56(탈것 7 · 옷 9 · 먹을 것 17 · 악기 7 · 동물 11 · 외양간 · 개집 · 굴 · 그루터기 · 덤불): `items/thing-<종류>-<이름>.webp`(종류 = ride · wear · meal · snack · tune · beast · home, 이름은 motion/thing/*-atlas.json 의 칸 이름 그대로, 크기는 make-inked 가 맞춤 — 정사각 1024 이내 투명). ③ 단계 4 c·d 여섯 권 110쪽: `story-anime/own4-{c,d}-<n>/p<n>.webp` + `story-anime/index.json` 1287행으로 늘림. 한 번 고친 뒤 7쪽 남음(글자 금지와 겹치는 쓴 글 4 · 수 세기 등 3). ④ 친구 책 섬 5·6: 네 쪽 + Codex 검수(REPORT-isl5·6)의 그림 항목 33쪽 고침(연 색 · Bix 일관 · 모자 · 자물쇠 · 새싹 수 · Pem · Hum 등) → 다시 판정 11쪽만 가벼운 지적(글자 · 얼굴 0). 글 · 문항 쪽 검수 항목(한 문장 쓰기 · 정답 유일성)은 콘텐츠 몫. ⑤ 둘째 책 「자란 뒤 이야기」: 책 파일(friend-book2)이 아직 없어 못 함. ⑥ C:/vf-raw 삭제: 누가 왜인지 모름 — 12-29 20:07 경 `C:/vf-raw` 와 `~/.codex/generated_images` 가 함께 비워진 것만 확인. 앞으로 원본은 `D:/workspace/projects/vocaflow/play-raw/d3/`.
 > **구현께 · D2께 (2026-12-29 17:50 묶음)** — ① 친구 책 섬 5·6 열 권 150쪽: `apps/web/public/kids/papercut/friend-book/i<섬>/<이름>/p<n>.webp`(1536×1024 q82). 권마다 판정 → 탈락 15쪽 한 번 고침 → 4쪽 남음(i5 jot p14 글자, i6 vox p2·4·16 주인공 얼굴 의심)은 PLAY_LATER. ② 남은 세 쪽(섬 6 l26-u3 p5 · l30-u1 p10 · l30-u6 p5) 고쳐 다시 판정 → 595쪽 모두 통과. ③ isl2 다시 그린 뒤 3차 판정: 한 세계 예 · 정교해짐 예 · 이탈 없음. ④ 다시 그린 595쪽 표: `apps/web/public/kids/papercut/story-anime/index.json`(source_id · 쪽 · 파일 · sha256 · 바이트). DB 는 쓰지 않음. ⑤ 모음 책 쪽 바탕 30 `art-src/game/anime-world/flat/flat-fpage-<친구>.webp` + 가게 진열대 여섯 칸 `flat/flat-shop-shelf.webp`. ⑥ 알림: 20시경 누군가 `C:/vf-raw` 와 `~/.codex/generated_images` 를 통째로 지움(친구 참조 · 원본 PNG 소실) — 참조는 crops.py 로 다시 만들었고 Ren 참조는 refix 로 다시(예전 것과 약간 다를 수 있음). 그림은 앱의 public webp 로 가므로 Storage 올리기는 하지 않음.
 > **구현께 (2026-12-28 D3, 10:40 조율 묶음)** — 게시판은 다른 가지라 여기에 적는다.
 > - 섬 1 쪽 그림 208쪽 교체 준비됨: `art-src/game/story-isl1b/<story>/p<n>.webp` + `manifest.json`(맞춤 보기 7쪽까지 고쳐 반영) — 앱 연결·발행 코스는 구현 몫.
@@ -363,3 +364,13 @@ node scripts/design/ai-slop-scan.mjs scripts/play-world-b/blend/display.css scri
 8. 권마다 그린 즉시 webp 로 내도록 run.sh 로 바꿈.
 9. 원본 PNG 는 저장소 밖.
 10. push 는 자기 가지, main 통합은 아래 기록.
+
+## 2026-12-30 23:20 묶음 D3
+1. 섬 5·6 낱말 판 words-01..07(낱말 100) — 낱장 100을 칸마다 앉힌 2048 판, 판정 통과.
+2. 낱말 장면 낱장 56(탈것 · 옷 · 먹을 것 · 악기 · 동물 · 집 소품).
+3. 단계 4 c·d 여섯 권 110쪽 애니 결로, 판정 후 8쪽 고침 → 7쪽 남음. index.json 1287행.
+4. 친구 책 섬 5·6: 남은 네 쪽 + 검수 그림 항목 33쪽 고침, 다시 판정 11쪽 가벼운 지적.
+5. 둘째 책 섬 5·6은 책 파일 대기.
+6. 원본은 play-raw/d3/ 로 옮김, C:/vf-raw 삭제 원인 불명.
+7. Codex 가 한동안 즉시 실패(빈 로그) — 다시 돌려 채움.
+8. 푸시 · main 통합은 아래 기록.

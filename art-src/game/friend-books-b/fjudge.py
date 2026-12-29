@@ -3,7 +3,7 @@ import json,os,subprocess,sys,re
 from PIL import Image,ImageDraw
 HERE=os.path.dirname(os.path.abspath(__file__)); lane=int(sys.argv[1]); lanes=int(sys.argv[2]); tag=sys.argv[3] if len(sys.argv)>3 else ''
 D='D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/docs/vocaflow-2.0/'
-PG=os.path.abspath(f'{HERE}/../../../apps/web/public/kids/papercut/friend-book'); os.makedirs(f'{HERE}/judge',exist_ok=True); os.makedirs('C:/vf-raw/judge-sheets',exist_ok=True)
+PG=os.path.abspath(f'{HERE}/../../../apps/web/public/kids/papercut/friend-book'); os.makedirs(f'{HERE}/judge',exist_ok=True); os.makedirs('D:/workspace/projects/vocaflow/play-raw/d3/judge-sheets',exist_ok=True)
 bs=[(n,b) for n in (5,6) for b in json.load(open(f'{D}PLAY_FRIEND_BOOKS_ISL{n}.json',encoding='utf8'))['books']]
 for k,(isl,b) in enumerate(bs):
     if k%lanes!=lane: continue
@@ -14,8 +14,8 @@ for k,(isl,b) in enumerate(bs):
         ch=pages[s:s+8]; im=Image.new('RGB',(T[0]*4,T[1]*((len(ch)+3)//4)),'white'); d=ImageDraw.Draw(im)
         for i,p in enumerate(ch):
             px=(i%4)*T[0]; py=(i//4)*T[1]; im.paste(Image.open(f'{PG}/i{isl}/{nm}/p{p["n"]}.webp').convert('RGB').resize(T),(px,py)); d.rectangle([px,py,px+60,py+34],fill='black'); d.text((px+8,py+8),f'P{p["n"]}',fill='white')
-        f=f'C:/vf-raw/judge-sheets/i{isl}-{nm}-{s//8}.jpg'; im.save(f,quality=88); sheets.append(f)
-    ref=f'C:/vf-raw/friend-ref/{nm}-a.png'
+        f=f'D:/workspace/projects/vocaflow/play-raw/d3/judge-sheets/i{isl}-{nm}-{s//8}.jpg'; im.save(f,quality=88); sheets.append(f)
+    ref=f'D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/{nm}-a.png'
     texts='\n'.join(f'P{p["n"]}: scene="{p["scene"]}"' for p in pages)
     prompt=(f'You are a strict picture-book QA reviewer. Images: the page contact sheet(s) (tiles labelled P<number>), then the reference portrait of the recurring character {b["friend"]}.\nPage scenes:\n{texts}\n\n'
     'For EVERY page answer: sentence_match (does the picture show the scene: yes/no), same_character (is the character drawn like the reference and consistent across pages: yes/no), letters (readable text/number/logo drawn: yes/no), lookalike (strongly resembles a famous existing game/anime/film/brand character: yes/no), human_face (a visible face of a human/hero: yes/no), note (<=15 words if any answer is bad).\n'

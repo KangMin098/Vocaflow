@@ -1,7 +1,7 @@
 # art-src/game/story-anime-b/mkindex.py — 다시 그린 쪽의 표 apps/web/public/kids/papercut/story-anime/index.json (source_id · 쪽 · 파일 · sha256 · 바이트). DB 는 쓰지 않는다.
 import os,json,hashlib,re,glob
 O=os.path.abspath(os.path.dirname(os.path.abspath(__file__))+'/../../../apps/web/public/kids/papercut/story-anime'); rows=[]
-for f in sorted(glob.glob(O+'/own-*/p*.webp')):
+for f in sorted(glob.glob(O+'/*/p*.webp')):
     sid=os.path.basename(os.path.dirname(f)); n=int(re.findall(r'\d+',os.path.basename(f))[0])
     rows.append({'source_id':sid,'page':n,'file':f'{sid}/p{n}.webp','sha256':hashlib.sha256(open(f,'rb').read()).hexdigest(),'bytes':os.path.getsize(f)})
 rows.sort(key=lambda r:(r['source_id'],r['page']))

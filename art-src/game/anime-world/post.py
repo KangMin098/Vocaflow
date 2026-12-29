@@ -5,7 +5,7 @@
 import glob, json, os, sys, hashlib
 from PIL import Image, ImageEnhance, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
-RAW = 'C:/Users/kille/art-archive-world-b/live/anime-world/raw'
+RAW = 'D:/workspace/projects/vocaflow/play-raw/d3/anime-world'
 OUT_BG = f'{HERE}/bg'; OUT_IT = f'{HERE}/items'; OUT_UI = f'{HERE}/ui'; PREV = f'{HERE}/preview'
 for d in (OUT_BG, OUT_IT, OUT_UI, f'{OUT_UI}/slices', PREV):
     os.makedirs(d, exist_ok=True)
@@ -67,7 +67,7 @@ for f in sorted(glob.glob(f'{RAW}/flat-*.png')):
         if os.path.getsize(f'{OUT_FL}/{i}.webp') <= 450 * 1024: break
     man[f'flat/{i}'] = {'webp': f'flat/{i}.webp', 'sha256': sha(f'{OUT_FL}/{i}.webp'), 'w': 2048, 'h': 1280, 'q': q, 'bytes': os.path.getsize(f'{OUT_FL}/{i}.webp')}
 # ---- 아이템 ----
-for f in sorted(glob.glob(f'{RAW}/item-*.png') + glob.glob(f'{RAW}/prop-*.png') + glob.glob(f'{RAW}/deco-*.png') + glob.glob(f'{RAW}/shopdeco-*.png') + glob.glob(f'{RAW}/carry-*.png')):
+for f in sorted(glob.glob(f'{RAW}/item-*.png') + glob.glob(f'{RAW}/prop-*.png') + glob.glob(f'{RAW}/deco-*.png') + glob.glob(f'{RAW}/shopdeco-*.png') + glob.glob(f'{RAW}/carry-*.png') + glob.glob(f'{RAW}/word-*.png') + glob.glob(f'{RAW}/thing-*.png')):
     i = os.path.basename(f)[:-4]
     if only and not any(i.startswith(o) for o in only): continue
     im = Image.open(f).convert('RGBA'); bb = im.getchannel('A').getbbox()

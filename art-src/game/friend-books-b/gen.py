@@ -1,4 +1,4 @@
-# art-src/game/friend-books-b/gen.py <섬> <친구>... — D1 의 friend-books/gen.py 와 같은 방식(섬 5 · 6 열 권). 원본 PNG 는 C:/vf-raw/friend-books/i<섬>/<이름>/pN.png.
+# art-src/game/friend-books-b/gen.py <섬> <친구>... — D1 의 friend-books/gen.py 와 같은 방식(섬 5 · 6 열 권). 원본 PNG 는 D:/workspace/projects/vocaflow/play-raw/d3/friend-books/i<섬>/<이름>/pN.png.
 import json,os,subprocess,sys,shutil,glob,re
 HERE=os.path.dirname(os.path.abspath(__file__)); isl=sys.argv[1]; names=[x.lower() for x in sys.argv[2:]]
 J=json.load(open(f'D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-method-admin/docs/vocaflow-2.0/PLAY_FRIEND_BOOKS_ISL{isl}.json',encoding='utf8'))
@@ -8,11 +8,16 @@ fx=json.load(open(f'{HERE}/fixes.json',encoding='utf8')) if os.path.exists(f'{HE
 for b in J['books']:
     nm=b['friend'].lower()
     if nm not in names: continue
-    OUT=f'C:/vf-raw/friend-books/i{isl}/{nm}'; os.makedirs(OUT,exist_ok=True)
+    OUT=f'D:/workspace/projects/vocaflow/play-raw/d3/friend-books/i{isl}/{nm}'; os.makedirs(OUT,exist_ok=True)
     for p in b['pages']:
         n=p['n']; dst=f'{OUT}/p{n}.png'; key=f'{nm}/{n}'
+        if os.environ.get('ONLY') and key not in os.environ['ONLY'].split(','): continue
+        if not os.path.exists(f'{OUT}/p1.png'):
+            _w=f'D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-world-b/apps/web/public/kids/papercut/friend-book/i{isl}/{nm}/p1.webp'
+            if os.path.exists(_w):
+                from PIL import Image; Image.open(_w).convert('RGB').save(f'{OUT}/p1.png')
         if os.path.exists(dst) and os.path.getsize(dst)>0 and not fx.get(key): continue
-        refs=[f'C:/vf-raw/friend-ref/{nm}-a.png']; hero=bool(re.search(r'\bhero\b',p['scene'],re.I)); i=1
+        refs=[f'D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/{nm}-a.png']; hero=bool(re.search(r'\bhero\b',p['scene'],re.I)); i=1
         txt=f"CHARACTER: {b['friend']} = reference image 1 (draw it exactly like the reference: same face, colours, props and proportions; a bright anime-style fantasy creature, NOT human).\n"
         if nm=='rok': txt+='Rok wears NO cap and NO ribbon on its head (ignore any cap or ribbon in the reference).'+chr(92)+'n'
         if hero:

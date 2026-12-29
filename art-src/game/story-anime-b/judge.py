@@ -9,7 +9,7 @@ R=json.load(open(REQ,encoding='utf8'))['rows']
 by={}
 for x in R:
     if x['island'] in (4,5,6) and x['redraw']=='yes': by.setdefault(x['source_id'],[]).append(x)
-os.makedirs(f'{HERE}/judge',exist_ok=True); os.makedirs('C:/vf-raw/judge-sheets',exist_ok=True)
+os.makedirs(f'{HERE}/judge',exist_ok=True); os.makedirs('D:/workspace/projects/vocaflow/play-raw/d3/judge-sheets',exist_ok=True)
 for k,sid in enumerate(sorted(by)):
     if k%lanes!=lane: continue
     out=f'{HERE}/judge/{sid}.json'
@@ -22,12 +22,12 @@ for k,sid in enumerate(sorted(by)):
         for i,x in enumerate(ch):
             t=Image.open(f'{PG}/{sid}/p{x["page"]}.webp').convert('RGB').resize(T); px=(i%3)*T[0]; py=(i//3)*T[1]; im.paste(t,(px,py))
             d.rectangle([px,py,px+60,py+34],fill='black'); d.text((px+8,py+8),f'P{x["page"]}',fill='white')
-        f=f'C:/vf-raw/judge-sheets/{sid}-{s//6}.jpg'; im.save(f,quality=88); sheets.append(f)
+        f=f'D:/workspace/projects/vocaflow/play-raw/d3/judge-sheets/{sid}-{s//6}.jpg'; im.save(f,quality=88); sheets.append(f)
     names=[]
     for x in rows:
         for fr in x['friends']:
             if fr['name'] not in names: names.append(fr['name'])
-    refs=[f'C:/vf-raw/friend-ref/{n.lower()}-a.png' for n in names if os.path.exists(f'C:/vf-raw/friend-ref/{n.lower()}-a.png')][:3]
+    refs=[f'D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/{n.lower()}-a.png' for n in names if os.path.exists(f'D:/workspace/projects/vocaflow/play-raw/d3/friend-ref/{n.lower()}-a.png')][:3]
     looks='; '.join(f"{fr['name']}: {fr.get('looks','')}" for x in rows[:1] for fr in x['friends'])
     texts='\n'.join(f'P{x["page"]}: "{x["text"]}"  (characters: {", ".join(f["name"] for f in x["friends"])})' for x in rows)
     prompt=('You are a strict picture-book QA reviewer. Images: first the page contact sheet(s) (each tile labelled P<number>), then reference portraits of the recurring characters ('+', '.join(names[:3])+').\n'
