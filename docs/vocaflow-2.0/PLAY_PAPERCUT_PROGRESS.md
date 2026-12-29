@@ -164,3 +164,8 @@
 - 다른 모델(Opus) 한 번: 탈락 tav p1 · p2(촉수가 일곱으로 보임) → 한 번 고침. p1 통과, p2 는 다시 탈락(아래 촉수 겹침) → 더 고치지 않고 PLAY_LATER. 눈으로 확인: gub p4 책상 다리 넷 · dov p7 1·2·3·4·5 낱말 수 맞음. 나머지 통과.
 - 원본은 이제 `D:/workspace/projects/vocaflow/play-raw/d1/`. 보고서의 나머지 약한 항목 중 글을 고쳐야 하는 것(Tav p8 귀 하나 · Gub ① key 문항 등)은 콘텐츠 몫.
 - C:/vf-raw 가 20:22 쯤 지워진 일: 누가 왜 지웠는지는 이쪽에서 알 수 없음(다른 세션의 정리로 보이나 확인 못 함). 저장소 webp 는 그대로.
+
+## 2026-12-30 (조율 23:20 묶음 2) — 단계 4 책 a·b 여섯 권 111쪽 애니 결로 다시 그림
+- own4-a-1·a-2·a-3(19쪽씩) · own4-b-1·b-2·b-3(18쪽씩) → `papercut/story-anime/<책>/p<n>.webp`(옛 종이 결 쪽은 구도만 참조, 글 · 숫자 없음, 사람은 책마다 정해진 동물). `story-anime/gen-own4.py` · `deliver-own4.py` · `deliver-own4-fix.py`. `story-anime/index.json` 에 더함(source_id · page · file · sha256).
+- 다른 모델(Opus) 한 번: 27쪽 탈락(옷 바뀜 · 안개 없음 · 리본 글자 · 숫자 · 시간대) → 한 번씩 고침. 다시 본 결과 a-2 p14 만 탈락(등불 열 개를 든 사람이 줄지어 섬 · 글이 사람이 든다고 하므로 사람 모양은 맞고, 수가 열인지 불분명) → PLAY_LATER. b-1 p15 는 눈으로 그릇 · 컵 · 숟가락 여섯씩 확인.
+- c · d 묶음(6권)은 D3. 원본 png 는 `play-raw/d1/story-anime/`.
