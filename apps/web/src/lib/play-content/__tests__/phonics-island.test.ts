@@ -226,7 +226,7 @@ describe('파닉스 섬 5일째 — 자주 쓰는 낱말 300 중 섬 3 몫', () 
     const teach = new Set(phonicsIslandUnits().filter(u => u.kind === 'teach').map(u => u.id))
     const courses = manifest.courses.filter(c => teach.has(c.unitId ?? '') && (c.dayInUnit ?? 0) <= 4)
     expect(courses).toHaveLength(100)
-    expect(createHash('sha256').update(JSON.stringify(courses)).digest('hex')).toBe('1c3e902a8fc759857860a48f2d0b1bf629654373498e63275543b4940a7a1f96')
+    expect(createHash('sha256').update(JSON.stringify(courses)).digest('hex')).toBe('db0661afbbee2f962605fc3ec16d7f3c3688de2af785128ec7b1c629a2e46912') // 56차: r31 뜻 고침 8(track·smile·case·fine·use·game·first·number) — 그 앞 0a930709… · 46차: 섬 2 뜻 고침(top:팽이) 1곳만 달라짐 — 되돌리면 옛 해시 1c3e902a…
   })
 
   it('꺼내 말하기: 모든 유닛에 말하기 활동이 있고, 계획의 말하기 칸은 가르치는 유닛 5일째 5번째 칸(22차) 말고는 그날 그 자리에 남는다', () => {

@@ -1,0 +1,2840 @@
+{
+ "made": "2026-12-28 37차 · 콘텐츠 세션",
+ "note": "사람이 듣거나 정할 것만. 소리 파일은 개발 Storage 만(로컬 내려받기 없음).",
+ "sound": {
+  "still_failing": {
+   "n": 199,
+   "by_group": {
+    "c3": 2,
+    "c4": 2,
+    "c5": 2,
+    "g12": 143,
+    "nb": 50
+   },
+   "items": [
+    {
+     "clip": "fc8ad0c362c644271ade",
+     "group": "c3",
+     "text": "thank",
+     "heard": []
+    },
+    {
+     "clip": "4afbf6923c58a3edc992",
+     "group": "c3",
+     "text": "thirst. marathon.",
+     "heard": []
+    },
+    {
+     "clip": "173f7423cc6214fb30db",
+     "group": "c4",
+     "text": "than",
+     "heard": [
+      [
+       "Ven",
+       "Then.",
+       "Ben."
+      ],
+      [
+       "但",
+       "fan.",
+       "Dan."
+      ]
+     ]
+    },
+    {
+     "clip": "25de5fcce9715d7144a4",
+     "group": "c4",
+     "text": "you'll",
+     "heard": [
+      [
+       "幽我",
+       "yule",
+       "Júel"
+      ],
+      [
+       "유올",
+       "Yule.",
+       "Jewel."
+      ]
+     ]
+    },
+    {
+     "clip": "092715e371c7a3ccdc8d",
+     "group": "c5",
+     "text": "caw",
+     "heard": [
+      [
+       "卡",
+       "car.",
+       "Ka."
+      ],
+      [
+       "他",
+       "Car.",
+       "Ta."
+      ]
+     ]
+    },
+    {
+     "clip": "6c2bc99645419f5d2f51",
+     "group": "c5",
+     "text": "we'll",
+     "heard": [
+      [
+       "will",
+       "Will.",
+       "Will"
+      ],
+      [
+       "wheel",
+       "wheel",
+       "Wheel"
+      ]
+     ]
+    },
+    {
+     "clip": "41fed049c89cb3048ec3",
+     "group": "g12",
+     "text": "Gappu lifts her right hand.",
+     "heard": [
+      "Datu lifts her right hand.",
+      "Dapu lifts her right hand.",
+      "Dato lifts her right hand."
+     ]
+    },
+    {
+     "clip": "0999c74d0af7cadc77fa",
+     "group": "g12",
+     "text": "Gappu can’t dance!",
+     "heard": [
+      "Gabbo can't dance.",
+      "Gapu can't dance.",
+      "Gapu can't dance."
+     ]
+    },
+    {
+     "clip": "90108ddb29ffa22144f7",
+     "group": "g12",
+     "text": "Gappu is too slow .",
+     "heard": [
+      "Gaku is too slow.",
+      "Gaku is too slow.",
+      "Gaku is too slow."
+     ]
+    },
+    {
+     "clip": "6ea34c646b7b88c436e5",
+     "group": "g12",
+     "text": "Ammachi!",
+     "heard": [
+      "amici",
+      "AH MA CHI",
+      "A machi."
+     ]
+    },
+    {
+     "clip": "bb23e56fd68414787a32",
+     "group": "g12",
+     "text": "\"Ammachi!",
+     "heard": [
+      "Amachi",
+      "Amachi!",
+      "Amachi"
+     ]
+    },
+    {
+     "clip": "8299a0cd479a9d9fe535",
+     "group": "g12",
+     "text": "Ammachi giggled.",
+     "heard": [
+      "Amachi giggled.",
+      "Amachi giggled.",
+      "Amachi giggled."
+     ]
+    },
+    {
+     "clip": "7568c23f1f0c649ff0a9",
+     "group": "g12",
+     "text": "Gappu CAN dance.",
+     "heard": [
+      "Gabu can dance.",
+      "Gapu can dance.",
+      "Gabu can dance."
+     ]
+    },
+    {
+     "clip": "ee4de44b9968f77b5042",
+     "group": "g12",
+     "text": "said Akku, and took a bite.",
+     "heard": [
+      "said Aku, and took a bite.",
+      "Said Aku and took a bite",
+      "said Aku, and took a bite."
+     ]
+    },
+    {
+     "clip": "f7e4cceb67036f059f33",
+     "group": "g12",
+     "text": "Did you know, when you eat fruits you are eating colours?",
+     "heard": [
+      "Did you know, when you eat fruits, you are eating colors?",
+      "Did you know When you eat fruits, you are eating colors",
+      "Did you know, when you eat fruits, you are eating colors?"
+     ]
+    },
+    {
+     "clip": "447ded318b84d05953fa",
+     "group": "g12",
+     "text": "You eat colours, when you eat fruits.",
+     "heard": [
+      "You eat colors when you eat fruits.",
+      "You eat colors when you eat fruits.",
+      "You eat colors when you eat fruits."
+     ]
+    },
+    {
+     "clip": "a2395e1012204c49627d",
+     "group": "g12",
+     "text": "What colours are these peppers?",
+     "heard": [
+      "What colors are these peppers?",
+      "What colors are these peppers?",
+      "What colors are these peppers?"
+     ]
+    },
+    {
+     "clip": "f73bbd024a650238f6f2",
+     "group": "g12",
+     "text": "Uncle Socheat is an astronaut.",
+     "heard": [
+      "Uncle Sokiat is an astronaut.",
+      "Uncle Sokiet is an astronaut.",
+      "Uncle Sokiet is an astronaut."
+     ]
+    },
+    {
+     "clip": "c5e750575255c62c85eb",
+     "group": "g12",
+     "text": "7 colours in a rainbow.",
+     "heard": [
+      "Seven colors in a rainbow.",
+      "Seven colors in a rainbow.",
+      "Seven colors in a rainbow."
+     ]
+    },
+    {
+     "clip": "6705592a7f1996eb0ed2",
+     "group": "g12",
+     "text": "Aunt Sopha is a first grade teacher.",
+     "heard": [
+      "Aunt Sofa is a first-grade teacher.",
+      "Aunt Sofa is a first-grade teacher.",
+      "Aunt Sofa is a first-grade teacher."
+     ]
+    },
+    {
+     "clip": "6b3229edc4ef13716fac",
+     "group": "g12",
+     "text": "For example, ‘An ant is small; an elephant is big’.",
+     "heard": [
+      "For example, an ant is small, an elephant is big.",
+      "For example, an ant is small, an elephant is big.",
+      "For example, an ant is small, an elephant is big."
+     ]
+    },
+    {
+     "clip": "6239f59100393034803c",
+     "group": "g12",
+     "text": "Uncle Saroeun is a chef.",
+     "heard": [
+      "Uncle Sarowin is a chef.",
+      "Uncle Saroan is a chef.",
+      "Onkel Cerowin is a Chef."
+     ]
+    },
+    {
+     "clip": "565f02a739094c705d15",
+     "group": "g12",
+     "text": "Sister Rany is a pediatrician.",
+     "heard": [
+      "Sister Rainey is a pediatrician.",
+      "Sister Rainey is a pediatrician.",
+      "Sister Rainey is a pediatrician."
+     ]
+    },
+    {
+     "clip": "94da83bce4f8a86bc325",
+     "group": "g12",
+     "text": "Sister Tepy is a Tae Kwon Do athlete.",
+     "heard": [
+      "Sister Teppei is a Taekwondo athlete.",
+      "Sister Tepe is a taekwondo athlete.",
+      "Sister Teppi is a taekwondo athlete."
+     ]
+    },
+    {
+     "clip": "b43ade1c585a47e80727",
+     "group": "g12",
+     "text": "Cheena is my best friend.",
+     "heard": [
+      "Chena is my best friend.",
+      "Sheena is my best friend.",
+      "Chena is my best friend."
+     ]
+    },
+    {
+     "clip": "4f7fe35052f9e7532d66",
+     "group": "g12",
+     "text": "Brother Khiev is an engineer.",
+     "heard": [
+      "Brother Steve is an engineer.",
+      "Brother Keeve is an engineer.",
+      "Brother Teev is an engineer."
+     ]
+    },
+    {
+     "clip": "5bf13f94ef7fa68a7d0e",
+     "group": "g12",
+     "text": "I’ll keep you cosy like a mother hen.",
+     "heard": [
+      "I'll keep you cozy, like a mother hen.",
+      "I'll keep you cozy like a mother hen.",
+      "I'll keep you cozy like a mother hen."
+     ]
+    },
+    {
+     "clip": "40a99041965aeb5719fb",
+     "group": "g12",
+     "text": "Ma, Pa and Cheena also live here.",
+     "heard": [
+      "Ma, Pa, and Chhina also live here.",
+      "Ma, Pa, and Xina also live here.",
+      "Ma, Pa, and Sheena also live here."
+     ]
+    },
+    {
+     "clip": "f55f7a9d4b5d6d83f939",
+     "group": "g12",
+     "text": "Rabbit told Chicken, “Something fell and I heard, ‘Run Rabbit run!'",
+     "heard": [
+      "Rabbit told Chicken, Something fell, and I heard, Run, Rabbit, run!",
+      "Rabbit told Chicken, Something fell and I heard, Run Rabbit run.",
+      "Rabbit told Chicken, \"Something fell and I heard 'Run, Rabbit, run!'\""
+     ]
+    },
+    {
+     "clip": "47b17afb43f47b32b35a",
+     "group": "g12",
+     "text": "How many dogs does Selemeng have?",
+     "heard": [
+      "How many dogs does Selimang have?",
+      "How many dogs does Salamang have?",
+      "How many dogs does Selamang have?"
+     ]
+    },
+    {
+     "clip": "6879d75553990167aec1",
+     "group": "g12",
+     "text": "I declare war on the annoying Amos Quito!",
+     "heard": [
+      "I declare war on the annoying Amos Quido.",
+      "I declare war on the annoying Amos Quido.",
+      "I declare war on the annoying Amos Queto."
+     ]
+    },
+    {
+     "clip": "8c31283de5312fa43721",
+     "group": "g12",
+     "text": "Selemeng has one fat cat.",
+     "heard": [
+      "Selemang has one fat cat.",
+      "Celeming has one fat cat.",
+      "Salamang has one fat cat."
+     ]
+    },
+    {
+     "clip": "3979233ef80e157d2764",
+     "group": "g12",
+     "text": "Selemeng has one black cat.",
+     "heard": [
+      "Selenang has one black cat.",
+      "Selanang has one black cat.",
+      "Salaneng has one black cat."
+     ]
+    },
+    {
+     "clip": "a514cdb6fe4bca1c1c97",
+     "group": "g12",
+     "text": "hourofcode.",
+     "heard": [
+      "Power of Code",
+      "Power of code.",
+      "Power of code."
+     ]
+    },
+    {
+     "clip": "11b80d8739209e0a79a6",
+     "group": "g12",
+     "text": "Selemeng has one dog.",
+     "heard": [
+      "Selimeng has one dog.",
+      "Celeming has one dog.",
+      "Selamang has one dog."
+     ]
+    },
+    {
+     "clip": "038f8c9949c28039005a",
+     "group": "g12",
+     "text": "Lirafi runs away.",
+     "heard": [
+      "Larafi runs away.",
+      "Larafi runs away.",
+      "Laraffe runs away."
+     ]
+    },
+    {
+     "clip": "08e8723fe34a23960e8b",
+     "group": "g12",
+     "text": "Selemeng's cats do not like Lirafi.",
+     "heard": [
+      "Selemang's cats do not like lerafi.",
+      "Celeming's cats do not like Lirafi.",
+      "Selamangs cats do not like lirafi."
+     ]
+    },
+    {
+     "clip": "cbe172115e20a0a159c6",
+     "group": "g12",
+     "text": "Selemeng finds Lirafi and brings him home.",
+     "heard": [
+      "Salamang finds Larafi and brings him home.",
+      "Salamang finds Larafi and brings him home.",
+      "Selamang finds Larafi and brings him home."
+     ]
+    },
+    {
+     "clip": "a4484815155487a0e453",
+     "group": "g12",
+     "text": "How many cats does Selemeng have?",
+     "heard": [
+      "How many cats does Selimang have?",
+      "How many cats does Celeming have?",
+      "How many cats does Selamang have?"
+     ]
+    },
+    {
+     "clip": "b7382a8927398e97e280",
+     "group": "g12",
+     "text": "Sokha eats pounded rice.",
+     "heard": [
+      "Soka eats pounded rice.",
+      "Sokka eats pounded rice.",
+      "Soka eats pounded rice."
+     ]
+    },
+    {
+     "clip": "3dd381888dee6d58579f",
+     "group": "g12",
+     "text": "Thongdy saw a person riding a motorbike with their helmet on.",
+     "heard": [
+      "Fangdi saw a person riding a motorbike with their helmet on.",
+      "Fang Di saw a person riding a motorbike with their helmet on.",
+      "Fongdi saw a person riding a motorbike with their helmet on."
+     ]
+    },
+    {
+     "clip": "f548e543e5fb5b07190c",
+     "group": "g12",
+     "text": "When he arrived to school, Thongdy saw Saeng taking off her seatbelt.",
+     "heard": [
+      "When she arrived to school, Songdi saw Seng taking off her seatbelt.",
+      "When he arrived to school, Thongdi saw Saeng taking off her seat belt.",
+      "When she arrived to school, Thongdy saw Seng taking off her seatbelt."
+     ]
+    },
+    {
+     "clip": "f3e66b1455408618a0d7",
+     "group": "g12",
+     "text": "Thongdy asks his friends to go and play volleyball at the school playground.",
+     "heard": [
+      "Sandy asks his friends to go and play volleyball at the school playground.",
+      "Fang Di asks his friends to go and play volleyball at the school playground.",
+      "Fangdi asks his friends to go and play volleyball at the school playground."
+     ]
+    },
+    {
+     "clip": "fe11c7c5c480ae2d52b5",
+     "group": "g12",
+     "text": "Saeng walked towards Thongdy and her friends.",
+     "heard": [
+      "Seng walked towards Tongdi and her friends.",
+      "Sang walked towards Tongdi and her friends.",
+      "Sang walked towards Thongdi and her friends."
+     ]
+    },
+    {
+     "clip": "4ad572a2e99564d29b4f",
+     "group": "g12",
+     "text": "Saeng got out of the car.",
+     "heard": [
+      "Sang got out of the car.",
+      "Sang got out of the car.",
+      "Sang got out of the car."
+     ]
+    },
+    {
+     "clip": "ebbeeae8ca6f8fa47dbe",
+     "group": "g12",
+     "text": "Which picture shows Saeng taking off her seatbelt?",
+     "heard": [
+      "Which picture shows Sang taking off her seatbelt?",
+      "Which picture shows Sang taking off her seatbelt?",
+      "Which picture shows Sang taking off her seatbelt?"
+     ]
+    },
+    {
+     "clip": "8f7a7881b6a78b9bf0dc",
+     "group": "g12",
+     "text": "Thin",
+     "heard": [
+      "fin",
+      "Fin.",
+      "Ffyn."
+     ]
+    },
+    {
+     "clip": "36f8ca980e9e44379f7e",
+     "group": "g12",
+     "text": "I love all the colours of the rainbow.",
+     "heard": [
+      "I love all the colors of the rainbow.",
+      "I love all the colors of the rainbow.",
+      "I love all the colors of the rainbow."
+     ]
+    },
+    {
+     "clip": "14335e338e8119c5fd16",
+     "group": "g12",
+     "text": "'S' for Sugar.",
+     "heard": [
+      "S for sugar.",
+      "S for sugar.",
+      "S for sugar."
+     ]
+    },
+    {
+     "clip": "676cb4301ad642915d61",
+     "group": "g12",
+     "text": "'S' for Salt.",
+     "heard": [
+      "S for salt.",
+      "S for salt.",
+      "S for salt."
+     ]
+    },
+    {
+     "clip": "32d3bbd13f11113414cf",
+     "group": "g12",
+     "text": "Keo's older sister prepares to take him to school.",
+     "heard": [
+      "Tio's older sister prepares to take him to school.",
+      "Kiyo's older sister prepares to take him to school.",
+      "Chiyo's older sister prepares to take him to school."
+     ]
+    },
+    {
+     "clip": "76783a0d57681e223393",
+     "group": "g12",
+     "text": "It is kheer!",
+     "heard": [
+      "It is here.",
+      "It is cure.",
+      "It is clear."
+     ]
+    },
+    {
+     "clip": "1b9438023b7944929ff2",
+     "group": "g12",
+     "text": "Which picture shows a cymbal?",
+     "heard": [
+      "Which picture shows a symbol?",
+      "Which picture shows a symbol?",
+      "Which picture shows a symbol?"
+     ]
+    },
+    {
+     "clip": "4f7fbbb1e085ebdae011",
+     "group": "g12",
+     "text": "Slurp, slurp, mm mm mm ...",
+     "heard": [
+      "Slurp, slurp, mm-hmm.",
+      "Slurp, slurp, mm-hmm.",
+      "Slurp slurp mmm"
+     ]
+    },
+    {
+     "clip": "b3a6d653bed8d914f68a",
+     "group": "g12",
+     "text": "When you see a rattle, like THIS, say “Tikky!”",
+     "heard": [
+      "When you see a rattle, like this, say, Ticky.",
+      "When you see a rattle, like this, say, tiki.",
+      "When you see a rattle, like this, say \"ticky\"."
+     ]
+    },
+    {
+     "clip": "b7a179ec91eacf674b94",
+     "group": "g12",
+     "text": "Maggy enjoys watching Doris resting with mother cat.",
+     "heard": [
+      "Maggie enjoys watching Doris resting with Mother Cat.",
+      "Maggie enjoys watching Doris resting with Mother Cat.",
+      "Maggie enjoys watching Doris resting with Mother Cat."
+     ]
+    },
+    {
+     "clip": "e640dcab55f00539bb6c",
+     "group": "g12",
+     "text": "Maggy's friend and her family came to visit Doris the cat.",
+     "heard": [
+      "Maggie's friend and her family came to visit Doris the cat.",
+      "Maggie's friend and her family came to visit Doris the cat.",
+      "Maggie's friend and her family came to visit Doris the cat."
+     ]
+    },
+    {
+     "clip": "dc6470e8e49c76de776b",
+     "group": "g12",
+     "text": "Which picture shows Maggy hugging a cat?",
+     "heard": [
+      "Which picture shows Maggie hugging a cat?",
+      "Which picture shows Maggie hugging a cat?",
+      "Which picture shows Maggie hugging a cat?"
+     ]
+    },
+    {
+     "clip": "c12e12774f18ec1cc929",
+     "group": "g12",
+     "text": "Maggy is so happy about this.",
+     "heard": [
+      "Maggie is so happy about this.",
+      "Maggie is so happy about this.",
+      "Maggie is so happy about this."
+     ]
+    },
+    {
+     "clip": "48762d62925d8ada260b",
+     "group": "g12",
+     "text": "Shoes for when the sun shines go 'flip-flop'.",
+     "heard": [
+      "Shoes for when the sun shines? Go flip-flop.",
+      "Shoes for when the sun shines, go flip-flop.",
+      "Shoes for when the sun shines? Go flip flop."
+     ]
+    },
+    {
+     "clip": "412501042267bce619b3",
+     "group": "g12",
+     "text": "Shoes for daddies at work go 'shift-shaft'.",
+     "heard": [
+      "Shoes for daddies at work go Shiffshaft.",
+      "Shoes for daddies at work, go shiff-shaft.",
+      "Shoes for daddies at work, go shiftshaft."
+     ]
+    },
+    {
+     "clip": "f604723894af8cd5d91c",
+     "group": "g12",
+     "text": "Shoes for ladies at a party go 'clip-clop'.",
+     "heard": [
+      "Shoes for ladies at a party go clip-clop.",
+      "Shoes for ladies at a party, go clip-clop.",
+      "Shoes for ladies at a party go clip-clop."
+     ]
+    },
+    {
+     "clip": "2711000050d590ac52ab",
+     "group": "g12",
+     "text": "She loves books about travelling,",
+     "heard": [
+      "She loves books about traveling.",
+      "She loves books about traveling.",
+      "She loves books about traveling."
+     ]
+    },
+    {
+     "clip": "07556deed026690b46c8",
+     "group": "g12",
+     "text": "Which picture shows Julia travelling?",
+     "heard": [
+      "Which picture shows Julia traveling?",
+      "Which picture shows Julia traveling?",
+      "Which picture shows Julia traveling?"
+     ]
+    },
+    {
+     "clip": "f9754db6085817e5fee8",
+     "group": "g12",
+     "text": "Which picture shows Mama tying up pyjamas?",
+     "heard": [
+      "Which picture shows Mama tying up pajamas?",
+      "Which picture shows mama tying up pajamas?",
+      "Which picture shows mama tying up pajamas?"
+     ]
+    },
+    {
+     "clip": "edc58e15d4ad73259637",
+     "group": "g12",
+     "text": "Which picture shows Nana and Nani kissing the boys?",
+     "heard": [
+      "Which picture shows Nana and Nanny kissing the boys?",
+      "Which picture shows Nana and Nanny kissing the boys?",
+      "Which picture shows Manna and Nanny kissing the boys?"
+     ]
+    },
+    {
+     "clip": "3a8588235a68f54bfd83",
+     "group": "g12",
+     "text": "''Is that as far as you can throw?\"",
+     "heard": [
+      "Is that as far as you can throw?",
+      "Is that as far as you can throw?",
+      "Is that as far as you can throw?"
+     ]
+    },
+    {
+     "clip": "c1cc6c1bc320dad21761",
+     "group": "g12",
+     "text": "Aliko lives in a small village called Mempasem.",
+     "heard": [
+      "Aliko lives in a small village called Mempesem.",
+      "Aliko lives in a small village called Memphisem.",
+      "Aleko lives in a small village called Mempissem."
+     ]
+    },
+    {
+     "clip": "cc25e9b742eee57e474a",
+     "group": "g12",
+     "text": "Which picture shows Aliko resting under a tree?",
+     "heard": [
+      "Which picture shows Alaco resting under a tree?",
+      "Which picture shows Alico resting under a tree?",
+      "Which picture shows Aleko resting under a tree?"
+     ]
+    },
+    {
+     "clip": "16831ce3d9005d551fda",
+     "group": "g12",
+     "text": "He loves Tatomkhulu.",
+     "heard": [
+      "He loves tatomkulo.",
+      "He loves Totonkulu.",
+      "Hy loves tatonkulu."
+     ]
+    },
+    {
+     "clip": "e0e65427f84a397b44e2",
+     "group": "g12",
+     "text": "Urmu and Urgen are playing outside.",
+     "heard": [
+      "Ermu and Ergen are playing outside.",
+      "Ermu and Ergen are playing outside.",
+      "Ermu and Ergin are playing outside."
+     ]
+    },
+    {
+     "clip": "8e3fdb2a461c43d3fcf7",
+     "group": "g12",
+     "text": "\"Oh no, I can see Aapa Aama.\"",
+     "heard": [
+      "Oh no, I can see Appa, Ama.",
+      "Oh no, I can see Appa Amma.",
+      "Oh no, I can see, apa ama."
+     ]
+    },
+    {
+     "clip": "fea82caab80ae3eaca68",
+     "group": "g12",
+     "text": "One by one, Urmu and Urgen start throwing marcha into the pond.",
+     "heard": [
+      "One by one, Ermu and Ergen start throwing Marcha into the pond.",
+      "One by one, Ermu and Ergen start throwing Marcha into the pond.",
+      "One by one, Urmu and Ergen start throwing marcha into the pond."
+     ]
+    },
+    {
+     "clip": "bb0e33d2b4143e3022c7",
+     "group": "g12",
+     "text": "Which picture shows Urmu and Urgen playing outside?",
+     "heard": [
+      "Which picture shows Irmu and Ergun playing outside?",
+      "Which picture shows Ermu and Ergen playing outside?",
+      "Which picture shows Ürmu and Ürgen playing outside?"
+     ]
+    },
+    {
+     "clip": "f4b0af3a57b73e75f3ec",
+     "group": "g12",
+     "text": "Which picture shows them making new marcha with Aama?",
+     "heard": [
+      "Which picture shows them making new matcha with Ama?",
+      "Which picture shows them making new matcha with Amma?",
+      "Which picture shows them making new marcha with ama?"
+     ]
+    },
+    {
+     "clip": "c8aac5158d1e301d9792",
+     "group": "g12",
+     "text": "That night, Mouse had warm and cosy dreams.",
+     "heard": [
+      "That night, Mouse had warm and cozy dreams.",
+      "That night, Mouse had warm and cozy dreams.",
+      "That night, Mouse had warm and cozy dreams."
+     ]
+    },
+    {
+     "clip": "e9498cff4de35282e8b7",
+     "group": "g12",
+     "text": "My name is Abdou.",
+     "heard": [
+      "My name is Abdu.",
+      "My name is Abdu.",
+      "My name is Abdu."
+     ]
+    },
+    {
+     "clip": "727249984a37db90ca32",
+     "group": "g12",
+     "text": "My friend Oussou caught a fish with mud.",
+     "heard": [
+      "My friend Usu caught a fish with mud.",
+      "My friend Usu caught a fish with mud.",
+      "My friend Usu caught a fish with mud."
+     ]
+    },
+    {
+     "clip": "ed4a785fa3d7b8c8f5ec",
+     "group": "g12",
+     "text": "From then on, the children looked out for Noumbo alive.",
+     "heard": [
+      "From then on, the children looked out for Numbo alive.",
+      "From then on, the children looked out for Noombo Alive!",
+      "From then on, the children looked out for Noombo alive."
+     ]
+    },
+    {
+     "clip": "79f9474ddaa087eea883",
+     "group": "g12",
+     "text": "\"You must not touch Noumbo when it's alive,\" Grandma reminded us.",
+     "heard": [
+      "You must not touch Numbo when it's alive, Grandma reminded us.",
+      "You must not touch Numbo when it's alive,\" Grandma reminded us.",
+      "You must not touch numbo when it's alive, Grandma reminded us."
+     ]
+    },
+    {
+     "clip": "a0963dad7dc49bae46ae",
+     "group": "g12",
+     "text": "But Grandma explained, \"This Fish is called Noumbo.\"",
+     "heard": [
+      "But Grandma explained, This fish is called numbo.",
+      "But grandma explained, this fish is called numbo.",
+      "But Grandma explained, \"This fish is called numbo.\""
+     ]
+    },
+    {
+     "clip": "ad28af54dfb44ab11dc2",
+     "group": "g12",
+     "text": "But, Beam's break from brushing was not brief.",
+     "heard": [
+      "But Bean's break from brushing was not brief.",
+      "But, Bean's break from brushing was not brief.",
+      "But Bean's break from brushing was not brief."
+     ]
+    },
+    {
+     "clip": "8bd06d144e15570ca3f2",
+     "group": "g12",
+     "text": "A white cat and a grey cat are sleeping.",
+     "heard": [
+      "A white cat and a gray cat are sleeping.",
+      "A white cat and a gray cat are sleeping.",
+      "A white cat and a gray cat are sleeping."
+     ]
+    },
+    {
+     "clip": "f59f63d3342c6bd6d20d",
+     "group": "g12",
+     "text": "His name is Olly.",
+     "heard": [
+      "His name is Ollie.",
+      "His name is Ollie.",
+      "His name is Ali."
+     ]
+    },
+    {
+     "clip": "213eb0e2fd9950e3713d",
+     "group": "g12",
+     "text": "We are wearing our pyjamas.",
+     "heard": [
+      "We are wearing our pajamas.",
+      "We are wearing our pajamas.",
+      "We are wearing our pajamas."
+     ]
+    },
+    {
+     "clip": "1a90524d9253cbca22c8",
+     "group": "g12",
+     "text": "Yes, I've found Olly.",
+     "heard": [
+      "Yes, I found Ollie.",
+      "Yes, I've found Ollie.",
+      "Yes, I found Ollie."
+     ]
+    },
+    {
+     "clip": "4c9b886f3c4dee6eaa63",
+     "group": "g12",
+     "text": "And Akku even forgot about being ANGRY.",
+     "heard": [
+      "And Aku even forgot about being angry.",
+      "and Aku even forgot about being angry.",
+      "And Aku even forgot about being angry."
+     ]
+    },
+    {
+     "clip": "21c3513d6e2895dc2e59",
+     "group": "g12",
+     "text": "Gappu sits down .",
+     "heard": [
+      "Gapu sits down and looks up at his friend, ready for a new adventure.",
+      "Gapu sits down and looks up at his friend, ready for a new adventure.",
+      "Gapu sits down and looks up at his friend, ready for a new adventure."
+     ]
+    },
+    {
+     "clip": "d9fa7d0c3cc9c3130342",
+     "group": "g12",
+     "text": "She tells the class, “Follow Gappu!”",
+     "heard": [
+      "She tells the class, Follow Gapo.",
+      "She tells the class, follow Gapu.",
+      "She tells the class, \"Follow Gapoo.\""
+     ]
+    },
+    {
+     "clip": "9886f6d289d01d8d6272",
+     "group": "g12",
+     "text": "What are the 7 colours of a rainbow?",
+     "heard": [
+      "What are the seven colors of a rainbow?",
+      "What are the seven colors of a rainbow?",
+      "What are the seven colors of a rainbow?"
+     ]
+    },
+    {
+     "clip": "a9bf6f8c3d493e24ec56",
+     "group": "g12",
+     "text": "We hold a baci ceremony for her.",
+     "heard": [
+      "we hold a bachi ceremony for her.",
+      "We hold a bachi ceremony for her.",
+      "We hold a bocce ceremony for her."
+     ]
+    },
+    {
+     "clip": "a90b26c396e0306592f3",
+     "group": "g12",
+     "text": "Older sister prepares the baci tree for Grandma.",
+     "heard": [
+      "Older sister prepares the bocce tree for Grandma.",
+      "Older sister prepares the bachi tree for grandma.",
+      "Older sister prepares the bocce tree for grandma."
+     ]
+    },
+    {
+     "clip": "c882b45e434ce0204d3e",
+     "group": "g12",
+     "text": "4 + 5 = 9 butterflies",
+     "heard": [
+      "4 plus 5 equals 9 butterflies.",
+      "4 plus 5 equals 9 butterflies.",
+      "Four plus five equals nine butterflies."
+     ]
+    },
+    {
+     "clip": "11e9de0ecc689e443e5b",
+     "group": "g12",
+     "text": "3 + 4 = 7 pigs",
+     "heard": [
+      "3 plus 4 equals 7 pigs.",
+      "3 plus 4 equals 7 pigs.",
+      "Three plus four equals seven pigs."
+     ]
+    },
+    {
+     "clip": "49d61ee6844dea8058d6",
+     "group": "g12",
+     "text": "2 + 3 = 5 fish",
+     "heard": [
+      "2 plus 3 equals 5 fish.",
+      "2 plus 3 equals 5 fish.",
+      "Two plus three equals five fish."
+     ]
+    },
+    {
+     "clip": "a192ebaa9003aa918611",
+     "group": "g12",
+     "text": "5 + 5 = 10 worms",
+     "heard": [
+      "5 plus 5 equals 10 worms.",
+      "5 plus 5 equals 10 worms.",
+      "Five plus five equals ten worms."
+     ]
+    },
+    {
+     "clip": "5e38189d8faf0256a3f4",
+     "group": "g12",
+     "text": "1 +1 +1 +1 +1 +1 =6",
+     "heard": [
+      "1 plus 1 plus 1 plus 1 plus 1 plus 1 equals 6.",
+      "1, plus 1, plus 1, plus 1, plus 1, plus 1, equals 6.",
+      "One plus one plus one plus one plus one plus one equals six."
+     ]
+    },
+    {
+     "clip": "10447bdfdde1cae6dade",
+     "group": "g12",
+     "text": "Ameena smiles.",
+     "heard": [
+      "Amina smiles.",
+      "Amina smiles.",
+      "Amina smiles."
+     ]
+    },
+    {
+     "clip": "fd7f4e70dcd11c7762d3",
+     "group": "g12",
+     "text": "\"Ameena must be up to something,\" says Daadi.",
+     "heard": [
+      "Amina must be up to something, says Dadi.",
+      "Amina must be up to something,\" says Dadi.",
+      "Amina must be up to something, says Dadi."
+     ]
+    },
+    {
+     "clip": "1c5501b81b8b1dccfada",
+     "group": "g12",
+     "text": "So that is what Ameena was up to!\"",
+     "heard": [
+      "So that is what Amina was up to!",
+      "So that is what Amina was up to.",
+      "So that is what Amina was up to!"
+     ]
+    },
+    {
+     "clip": "9fb520e2a7dd1cb65dd2",
+     "group": "g12",
+     "text": "Aapa wants to paint the sky.",
+     "heard": [
+      "Apa wants to paint the sky.",
+      "Appa wants to paint the sky.",
+      "Papa wants to paint the sky."
+     ]
+    },
+    {
+     "clip": "d88252ac68377cc3a3b8",
+     "group": "g12",
+     "text": "says Aapa.",
+     "heard": [
+      "Says Appa.",
+      "Says Appa.",
+      "Says Apa,"
+     ]
+    },
+    {
+     "clip": "e6baf2bf7d070577fcac",
+     "group": "g12",
+     "text": "Ammi is going to solve the crossword puzzle.",
+     "heard": [
+      "Ami is going to solve the crossword puzzle.",
+      "Ami is going to solve the crossword puzzle.",
+      "Ami is going to solve the crossword puzzle."
+     ]
+    },
+    {
+     "clip": "ee89a06f10d36daea5bd",
+     "group": "g12",
+     "text": "\"Where is Ameena?",
+     "heard": [
+      "Where is Amina?",
+      "Where is Amina?",
+      "Where is Amina?"
+     ]
+    },
+    {
+     "clip": "e5ce6d571a2b52340795",
+     "group": "g12",
+     "text": "\"Ameena must be up to something.\"",
+     "heard": [
+      "Aamina must be up to something.",
+      "Amina must be up to something.",
+      "Amina must be up to something."
+     ]
+    },
+    {
+     "clip": "c89fe654ead5125f4385",
+     "group": "g12",
+     "text": "Daadi’s needle moves like magic through the clothes.",
+     "heard": [
+      "Dottie's needle moves like magic through the clothes.",
+      "Dottie's needle moves like magic through the clothes.",
+      "Dottie's needle moves like magic through the clothes."
+     ]
+    },
+    {
+     "clip": "ed27d55009a37191c94e",
+     "group": "g12",
+     "text": "Khotso rides a donkey.",
+     "heard": [
+      "Kato rides a donkey.",
+      "Katsu rides a donkey.",
+      "Katsu rides a donkey."
+     ]
+    },
+    {
+     "clip": "65e54231672f3801cfc7",
+     "group": "g12",
+     "text": "Have you seen Ameena?\"",
+     "heard": [
+      "Have you seen Amina?",
+      "Have you seen Amina?",
+      "Have you seen Amina?"
+     ]
+    },
+    {
+     "clip": "1f5828abeb9f0c414bd0",
+     "group": "g12",
+     "text": "Thabang's dog poops in the car!",
+     "heard": [
+      "The bond's dog poops in the car.",
+      "The Bond's dog poops in the car.",
+      "Boban's dog poops in the car."
+     ]
+    },
+    {
+     "clip": "e9e980ff87fc32d1a277",
+     "group": "g12",
+     "text": "Khotso and his donkey eat together.",
+     "heard": [
+      "Hoatso and his donkey eat together.",
+      "Hotso and his donkey eat together.",
+      "Hotso and his donkey eat together."
+     ]
+    },
+    {
+     "clip": "1625f3f47594d0babd94",
+     "group": "g12",
+     "text": "The horse pulls the plough all by itself.",
+     "heard": [
+      "The horse pulls the plow all by itself.",
+      "The horse pulls the plow all by itself.",
+      "The horse pulls the plow all by itself."
+     ]
+    },
+    {
+     "clip": "5d64ae867d19275ea992",
+     "group": "g12",
+     "text": "Oh, Muzi, laughs Gogo.",
+     "heard": [
+      "Oh, moozy, laughs Gogo.",
+      "Oh, Moozy. Laughs Go-Go.",
+      "Oh, Moozie!\" laughs Go-Go."
+     ]
+    },
+    {
+     "clip": "10956c591733109fb888",
+     "group": "g12",
+     "text": "While uGogo bakes for the hungry travellers… Muzi builds.",
+     "heard": [
+      "While YouGoGo bakes for the hungry travelers, Muzi builds.",
+      "While Yugo-Go bakes for the hungry travelers, Muzi builds.",
+      "While Yugogo bakes for the hungry travelers, Muzi builds."
+     ]
+    },
+    {
+     "clip": "6fc8e5ed183cb053847a",
+     "group": "g12",
+     "text": "Odongo and Apiyo played with butterflies and birds.",
+     "heard": [
+      "Odango and Apio played with butterflies and birds.",
+      "odongo, and apio, played with butterflies and birds.",
+      "Odongo and Apio played with butterflies and birds."
+     ]
+    },
+    {
+     "clip": "3dcb1a8eeb7bd26e64b2",
+     "group": "g12",
+     "text": "Odongo and Apiyo waited for the school holidays to come.",
+     "heard": [
+      "Odondo and Apio waited for the school holidays to come.",
+      "Odondo and Apio waited for the school holidays to come.",
+      "Odondo and Apiyo waited for the school holidays to come."
+     ]
+    },
+    {
+     "clip": "3ca7150618a0dceae09a",
+     "group": "g12",
+     "text": "They ate a neighbour's crops.",
+     "heard": [
+      "They ate a neighbor's crops.",
+      "They ate a neighbor's crops.",
+      "They ate a neighbor's crops."
+     ]
+    },
+    {
+     "clip": "85d74e84f30d4a304df3",
+     "group": "g12",
+     "text": "Amara lived with her mother, Margy.",
+     "heard": [
+      "Amara lived with her mother, Margie.",
+      "Amara lived with her mother, Margie.",
+      "Amara lived with her mother, Margie."
+     ]
+    },
+    {
+     "clip": "fa1069249e6d983bb27f",
+     "group": "g12",
+     "text": "And Adun ran away.",
+     "heard": [
+      "And a dune ran away.",
+      "And a dune ran away.",
+      "And Adune ran away."
+     ]
+    },
+    {
+     "clip": "05b449fdbe64b85be264",
+     "group": "g12",
+     "text": "Mary Sangma and Josana Marak are next-door neighbours and best friends.",
+     "heard": [
+      "Mary Sanma and Josana Marak are next-door neighbors and best friends.",
+      "Mary Sangma and Jossana Marak are next-door neighbors and best friends.",
+      "Mary Sanma and Josana Marak are next-door neighbors and best friends."
+     ]
+    },
+    {
+     "clip": "cec62fdde2aff47babcf",
+     "group": "g12",
+     "text": "When Mary reached the other side, Josana was still frowning.",
+     "heard": [
+      "When Mary reached the other side, Josanna was still frowning.",
+      "When Mary reached the other side, Josanna was still frowning.",
+      "When Mary reached the other side, Josanna was still frowning."
+     ]
+    },
+    {
+     "clip": "d200a9e2d0a709d76576",
+     "group": "g12",
+     "text": "\"To Josana’s,\" Mary replied.",
+     "heard": [
+      "To Jossanas, Mary replied.",
+      "\"'To Josanas,' Mary replied.\"",
+      "To Jocana's, Mary replied."
+     ]
+    },
+    {
+     "clip": "089d96dbea5bc256e093",
+     "group": "g12",
+     "text": "Which picture shows Bopha drinking milk?",
+     "heard": [
+      "Which picture shows Bofa drinking milk?",
+      "Which picture shows Bofa drinking milk?",
+      "Which picture shows Bofa drinking milk?"
+     ]
+    },
+    {
+     "clip": "3411a38166a45dace500",
+     "group": "g12",
+     "text": "mmmm",
+     "heard": [
+      "うん。",
+      "Hmm.",
+      "嗯"
+     ]
+    },
+    {
+     "clip": "1e679c519fe2f506ecf1",
+     "group": "g12",
+     "text": "hmmm",
+     "heard": [
+      "Hmm.",
+      "Hmm...",
+      "うーん"
+     ]
+    },
+    {
+     "clip": "493b12e66f3512372ba9",
+     "group": "g12",
+     "text": "guide",
+     "heard": [
+      "died",
+      "Died.",
+      "Died."
+     ]
+    },
+    {
+     "clip": "13c43ff1166fed789834",
+     "group": "g12",
+     "text": "she'd",
+     "heard": [
+      "Séd",
+      "Sheed",
+      "Sheed."
+     ]
+    },
+    {
+     "clip": "a633d62b2e1940651f37",
+     "group": "g12",
+     "text": "travellers",
+     "heard": [
+      "Travelers",
+      "Travelers.",
+      "Travelers"
+     ]
+    },
+    {
+     "clip": "298aa2a837c80c1ed0ba",
+     "group": "g12",
+     "text": "hm",
+     "heard": [
+      "Hmm.",
+      "Hmm.",
+      "Hmm"
+     ]
+    },
+    {
+     "clip": "3498b25f2c0bd712d346",
+     "group": "g12",
+     "text": "dufff",
+     "heard": [
+      "Duff",
+      "Duff.",
+      "Duff."
+     ]
+    },
+    {
+     "clip": "6fa32c1b3bd000ab5997",
+     "group": "g12",
+     "text": "honour",
+     "heard": [
+      "Honor",
+      "Honor",
+      "Honor"
+     ]
+    },
+    {
+     "clip": "b453b6dfd225d4d197db",
+     "group": "g12",
+     "text": "1 + 2 = 3 snails",
+     "heard": [
+      "One plus two equals three snails.",
+      "1 plus 2 equals 3 snails.",
+      "One plus two equals three snails."
+     ]
+    },
+    {
+     "clip": "c99b811996d5ec96ebbf",
+     "group": "g12",
+     "text": "\"Toss it into the pan with all the other ingredients…\" \"It smells SO good , Ammachi!\"",
+     "heard": [
+      "Toss it into the pan with all the other ingredients. It smells so good, Amachi.",
+      "Toss it into the pan with all the other ingredients. It smells so good, Amachi!",
+      "Toss it into the pan with all the other ingredients. It smells so good, Ah Ma Chi."
+     ]
+    },
+    {
+     "clip": "e9536fb008063163b06e",
+     "group": "g12",
+     "text": "Screw Can you identify the simple machines that Sooraj and Ammachi used in the process of making coconut barfi?",
+     "heard": [
+      "Screw. Can you identify the simple machines that Suraj and Amachi used in the process of making coconut barfi?",
+      "Screw, can you identify the simple machines that Suraj and Amachi used in the process of making coconut barfi?",
+      "Screw. Can you identify the simple machines that Suraj and Amaachi used in the process of making coconut barfi?"
+     ]
+    },
+    {
+     "clip": "ef3a590d9f0bae20ef82",
+     "group": "g12",
+     "text": "said Akku, and started drawing some more.",
+     "heard": [
+      "said Aku, and started drawing some more.",
+      "said, Aku, and started drawing some more.",
+      "said Aku, and started drawing some more."
+     ]
+    },
+    {
+     "clip": "48fdb2fd31b1558a354b",
+     "group": "g12",
+     "text": "said Ammachi.",
+     "heard": [
+      "said Amachi.",
+      "said Amachi.",
+      "Sed Amachi."
+     ]
+    },
+    {
+     "clip": "bb4b6c6a7953df785f2f",
+     "group": "g12",
+     "text": "\"Who is 'me'?\"",
+     "heard": [
+      "Who is me?",
+      "Who is me?",
+      "Who is me?"
+     ]
+    },
+    {
+     "clip": "fed0faafd423d0ced0f1",
+     "group": "g12",
+     "text": "\"I don't know anyone called, 'o-n-l-y m-e',\" I reply.",
+     "heard": [
+      "I don't know anyone called O-N-L-Y-M-E, I reply.",
+      "I don't know anyone called O-N-L-Y-M-E, I reply.",
+      "“I don't know anyone called ONLIME,” I reply."
+     ]
+    },
+    {
+     "clip": "f5b5ac6b0f420ee75756",
+     "group": "g12",
+     "text": "bear.",
+     "heard": [
+      "they are",
+      "Dare.",
+      "Der"
+     ]
+    },
+    {
+     "clip": "1cb127f48b72990ad2f9",
+     "group": "g12",
+     "text": "M.",
+     "heard": [
+      "마",
+      "YYYYYYYM YYYYYYYYYYM",
+      "Ma."
+     ]
+    },
+    {
+     "clip": "645c9e5202c5362e0d6f",
+     "group": "g12",
+     "text": "Y.",
+     "heard": [
+      "Ja.",
+      "YAH.",
+      "Ja."
+     ]
+    },
+    {
+     "clip": "21f558a324fb24cb3dd9",
+     "group": "g12",
+     "text": "eye",
+     "heard": [
+      "I",
+      "I.",
+      "I"
+     ]
+    },
+    {
+     "clip": "f4a0f9b69030e4a07262",
+     "group": "g12",
+     "text": "eye. moon.",
+     "heard": [
+      "I, moon",
+      "I, Moon",
+      "I moan."
+     ]
+    },
+    {
+     "clip": "542d3f132dec75264e88",
+     "group": "g12",
+     "text": "album. aunt.",
+     "heard": [
+      "Album ant.",
+      "ALBUM ONT.",
+      "Album Ant."
+     ]
+    },
+    {
+     "clip": "5990a6111c068feac340",
+     "group": "g12",
+     "text": "bad. mad.",
+     "heard": [
+      "Dad mad.",
+      "Dad Mad.",
+      "Dad mad."
+     ]
+    },
+    {
+     "clip": "622a1ecda4eb2fd386c4",
+     "group": "g12",
+     "text": "end. exercise.",
+     "heard": [
+      "and Exercise",
+      "And, exercise.",
+      "And exercise"
+     ]
+    },
+    {
+     "clip": "deadbab06921bafbb8c4",
+     "group": "g12",
+     "text": "medal. monkey.",
+     "heard": [
+      "Metal, monkey",
+      "Metal. Monkey.",
+      "Metal monkey"
+     ]
+    },
+    {
+     "clip": "77b81f1ad5121784e271",
+     "group": "g12",
+     "text": "map. cap.",
+     "heard": [
+      "map, tap",
+      "map, tap.",
+      "map chap"
+     ]
+    },
+    {
+     "clip": "0552ea7a114a1878eb52",
+     "group": "g12",
+     "text": "son. spoon.",
+     "heard": [
+      "sun, spoon",
+      "sun, spoon",
+      "Sun spoon."
+     ]
+    },
+    {
+     "clip": "362607f64e0c741c21da",
+     "group": "g12",
+     "text": "key",
+     "heard": [
+      "T",
+      "tea.",
+      "Ti."
+     ]
+    },
+    {
+     "clip": "8a7ccffd182fa2ac9f9d",
+     "group": "nb",
+     "text": "Bix asks, \"Is there a fish down there?\"",
+     "heard": [
+      "Dix asks, Is there a fish down there?",
+      "Vicks asks, is there a fish down there?",
+      "Dix asks, is there a fish down there?"
+     ]
+    },
+    {
+     "clip": "6128e86bec8e77c610aa",
+     "group": "nb",
+     "text": "Bix and Pip smile.",
+     "heard": [
+      "Dix and Pip smile.",
+      "Dix and Pip smile.",
+      "Dix and Pip smile."
+     ]
+    },
+    {
+     "clip": "1e4acc7ead138f9c263b",
+     "group": "nb",
+     "text": "Rok wakes up in the morning.",
+     "heard": [
+      "Rock wakes up in the morning.",
+      "Rock wakes up in the morning.",
+      "Rock wakes up in the morning."
+     ]
+    },
+    {
+     "clip": "0e284430a6b5a16a7e04",
+     "group": "nb",
+     "text": "Tug and Kol come with Rok.",
+     "heard": [
+      "Tug and Cole come with rock.",
+      "Tug and cull come with rock.",
+      "Tug and Cole come with Rock."
+     ]
+    },
+    {
+     "clip": "4a294e3b4bebef395342",
+     "group": "nb",
+     "text": "Rok and his friends go on a hike.",
+     "heard": [
+      "Rock and his friends go on a hike.",
+      "Rock and his friends go on a hike.",
+      "Rock and his friends go on a hike."
+     ]
+    },
+    {
+     "clip": "4fa16895892b77e847a9",
+     "group": "nb",
+     "text": "Rok walks first and sings a song.",
+     "heard": [
+      "Rock walks first and sings a song.",
+      "Rock walks first and sings a song.",
+      "Rock walks first and sings a song."
+     ]
+    },
+    {
+     "clip": "d795e54fd3c7d71588dc",
+     "group": "nb",
+     "text": "Rok is brave.",
+     "heard": [
+      "Rock is brave.",
+      "Rock is brave.",
+      "Rock is brave."
+     ]
+    },
+    {
+     "clip": "c3944c6c17cd36514f6f",
+     "group": "nb",
+     "text": "Rok calls his friends.",
+     "heard": [
+      "Rock calls his friends.",
+      "Rock calls his friends.",
+      "Rock calls his friends."
+     ]
+    },
+    {
+     "clip": "b6789eb4348cf7ef56e3",
+     "group": "nb",
+     "text": "Rok holds the rope with his strong arms.",
+     "heard": [
+      "Rock holds the rope with his strong arms.",
+      "Rock holds the rope with his strong arms.",
+      "Rock holds the rope with his strong arms."
+     ]
+    },
+    {
+     "clip": "7e9bb8ee764400a12764",
+     "group": "nb",
+     "text": "Kol climbs slow and quiet.",
+     "heard": [
+      "Coal climbs slow and quiet.",
+      "Cole climbs slow and quiet.",
+      "Cole climbs slow and quiet."
+     ]
+    },
+    {
+     "clip": "f7ffa309cc51c9b3b033",
+     "group": "nb",
+     "text": "Rok turns on his lamp.",
+     "heard": [
+      "Rock turns on his lamp.",
+      "Rock turns on his lamp.",
+      "Rock turns on his lamp."
+     ]
+    },
+    {
+     "clip": "3dd1263a1ef5b2be7fb2",
+     "group": "nb",
+     "text": "Rok eats a warm dinner.",
+     "heard": [
+      "Rock eats a warm dinner.",
+      "Rock eats a warm dinner.",
+      "Rock eats a warm dinner."
+     ]
+    },
+    {
+     "clip": "ec6ee85e491b45a598ed",
+     "group": "nb",
+     "text": "Rok and his friends walk home.",
+     "heard": [
+      "Rock and his friends walk home.",
+      "Rock and his friends walk home.",
+      "Rock and his friends walk home."
+     ]
+    },
+    {
+     "clip": "118512bb080f0645cd86",
+     "group": "nb",
+     "text": "Kol wakes up in the morning.",
+     "heard": [
+      "Cole wakes up in the morning.",
+      "Cole wakes up in the morning.",
+      "Cole wakes up in the morning."
+     ]
+    },
+    {
+     "clip": "ac05c263b5fe9ba49615",
+     "group": "nb",
+     "text": "His helmet is on the chair, and Rok sleeps.",
+     "heard": [
+      "His helmet is on the chair, and Rock sleeps.",
+      "His helmet is on the chair, and Rock sleeps.",
+      "His helmet is on the chair, and Rock sleeps."
+     ]
+    },
+    {
+     "clip": "c62160229cb55c3a316c",
+     "group": "nb",
+     "text": "Kol is quiet.",
+     "heard": [
+      "Cole is quiet.",
+      "Cole is quiet.",
+      "Cole is quiet."
+     ]
+    },
+    {
+     "clip": "f850179795b6b9299ca9",
+     "group": "nb",
+     "text": "Kol's notebook and pen are on his belt.",
+     "heard": [
+      "Cole's notebook and pen are on his belt.",
+      "Cole's notebook and pen are on his belt.",
+      "Cole's notebook and pen are on his belt."
+     ]
+    },
+    {
+     "clip": "8e10cdd3dc92d810a7a0",
+     "group": "nb",
+     "text": "Kol walks to the forest with Bix.",
+     "heard": [
+      "Cole walks to the forest with Bix.",
+      "Cole walks to the forest with Bix.",
+      "Cole walks to the forest with Bix."
+     ]
+    },
+    {
+     "clip": "b88e31b81a3038ca50c5",
+     "group": "nb",
+     "text": "Kol sees a tree, a river, and a red rock.",
+     "heard": [
+      "Cole sees a tree, a river, and a red rock.",
+      "Cole sees a tree, a river, and a red rock.",
+      "Cole sees a tree, a river, and a red rock."
+     ]
+    },
+    {
+     "clip": "949e96b3fb62a98d2749",
+     "group": "nb",
+     "text": "Kol stops and looks.",
+     "heard": [
+      "Cole stops and looks.",
+      "Cole stops and looks.",
+      "Cole stops and looks."
+     ]
+    },
+    {
+     "clip": "afe84470a6e2df7ff434",
+     "group": "nb",
+     "text": "Kol stops.",
+     "heard": [
+      "Cole stops.",
+      "Cole stops.",
+      "Cole stops."
+     ]
+    },
+    {
+     "clip": "cff11a0b742eae9ee908",
+     "group": "nb",
+     "text": "Kol sleeps.",
+     "heard": [
+      "Cole sleeps.",
+      "Cole sleeps.",
+      "Cole sleeps."
+     ]
+    },
+    {
+     "clip": "dc3b6df511a8a02d66b1",
+     "group": "nb",
+     "text": "Kol smiles a small smile.",
+     "heard": [
+      "Cole smiles a small smile.",
+      "Cole smiles a small smile.",
+      "Cole smiles a small smile."
+     ]
+    },
+    {
+     "clip": "29f013c250cd4b0e3b12",
+     "group": "nb",
+     "text": "In the evening, Kol writes in his notebook.",
+     "heard": [
+      "In the evening, Cole writes in his notebook.",
+      "In the evening, Cole writes in his notebook.",
+      "In the evening, Cole writes in his notebook."
+     ]
+    },
+    {
+     "clip": "62af6d77aa56ecdeba35",
+     "group": "nb",
+     "text": "Bix smiles at Kol.",
+     "heard": [
+      "Dix smiles at Cole.",
+      "Dix smiles at Cole.",
+      "Dix smiles at Cole."
+     ]
+    },
+    {
+     "clip": "f3135777bb0228042301",
+     "group": "nb",
+     "text": "\"Here are the river and the red rock,\" Kol says.",
+     "heard": [
+      "Here are the river and the red rock, Cole says.",
+      "Here are the river and the red rock,\" Cole says.",
+      "Here are the river and the red rock, Cole says."
+     ]
+    },
+    {
+     "clip": "88ec20d1b9f103144221",
+     "group": "nb",
+     "text": "Bix, Rok, Kol and Jot are there.",
+     "heard": [
+      "Bicks, Rock, Coal and Jot are there.",
+      "Bix, Rock, Cole, and Jot are there.",
+      "Bix, Rock, Kol and Jot are there."
+     ]
+    },
+    {
+     "clip": "8e6903bbb4623547ddf1",
+     "group": "nb",
+     "text": "Lum is busy too, in a cave on the hill.",
+     "heard": [
+      "Lam is busy too, in a cave on the hill.",
+      "Lam is busy too, in a cave on the hill.",
+      "Lam is busy too, in a cave on the hill."
+     ]
+    },
+    {
+     "clip": "2dd7b410b0f98bc16ec1",
+     "group": "nb",
+     "text": "Now Wim is the sun.",
+     "heard": [
+      "Now when is the sun?",
+      "Now whim is the sun.",
+      "Now, when is the sun?"
+     ]
+    },
+    {
+     "clip": "0eaad685fb1aebb464d5",
+     "group": "nb",
+     "text": "Hana rings the ferry bell, and people come to the boat.",
+     "heard": [
+      "Tana rings the fairy bell, and people come to the boat.",
+      "Hana rings the fairy bell, and people come to the boat.",
+      "Hana rings the fairy bell, and people come to the boat."
+     ]
+    },
+    {
+     "clip": "c9d1605e8e43f97ce67d",
+     "group": "nb",
+     "text": "Hana rings her ferry bell back.",
+     "heard": [
+      "Hana rings her fairy bell back.",
+      "Hana rings her fairy bell back.",
+      "Hana rings her fairy bell back."
+     ]
+    },
+    {
+     "clip": "26d13cb66eb5885e665c",
+     "group": "nb",
+     "text": "Get your bag, Ari.\"",
+     "heard": [
+      "Get your bag, Harry.",
+      "Get your bag, Aerie.",
+      "Get your bag, Harry."
+     ]
+    },
+    {
+     "clip": "a543e53622f3b0795df0",
+     "group": "nb",
+     "text": "They watch the ducks swim in a line, one, two, three.",
+     "heard": [
+      "They watched the ducks swim in a line, one, two, three.",
+      "They watched the ducks swim in a line. One, two, three.",
+      "They watched the ducks swim in a line: one, two, three."
+     ]
+    },
+    {
+     "clip": "46c38841fe95273c5e65",
+     "group": "nb",
+     "text": "Day twenty.",
+     "heard": [
+      "Day 20",
+      "Day 20.",
+      "Day 20"
+     ]
+    },
+    {
+     "clip": "3d3593b81198fb9663f5",
+     "group": "nb",
+     "text": "Kapi calls, \"Hello, friend!",
+     "heard": [
+      "Copy calls, Hello, friend.",
+      "Copy calls, hello friend.",
+      "Copy calls, \"Hello, friend.\""
+     ]
+    },
+    {
+     "clip": "4e10fae21b85dd77ef05",
+     "group": "nb",
+     "text": "Every morning, Kapi eats the sweet pink fruit for breakfast.",
+     "heard": [
+      "Every morning, Copy eats the sweet pink fruit for breakfast.",
+      "Every morning, Coppy eats the sweet pink fruit for breakfast.",
+      "Every morning, Copy eats the sweet pink fruit for breakfast."
+     ]
+    },
+    {
+     "clip": "7207c4138a654deed2fb",
+     "group": "nb",
+     "text": "Kapi looks down from a high branch.",
+     "heard": [
+      "Copy looks down from a high branch.",
+      "copy looks down from a high branch.",
+      "Hoppy looks down from a high branch."
+     ]
+    },
+    {
+     "clip": "e35b4843303667a3956e",
+     "group": "nb",
+     "text": "Kapi laughs and throws down another three.",
+     "heard": [
+      "copy laps and throws down another three.",
+      "Copy laughs and throws down another three.",
+      "Koppe laughs and throws down another three."
+     ]
+    },
+    {
+     "clip": "9a1984358e70b07a7f71",
+     "group": "nb",
+     "text": "\"Kapi, my wife wants to meet you,\" he says.",
+     "heard": [
+      "Copy, my wife wants to meet you, he says.",
+      "Copy. My wife wants to meet you, he says.",
+      "Copy. My wife wants to meet you, he says."
+     ]
+    },
+    {
+     "clip": "1be29334e4c5711729b2",
+     "group": "nb",
+     "text": "Kapi shouts, \"Look, Gaha, a rainbow!\"",
+     "heard": [
+      "Cappy shouts, Look, Gaha, a rainbow!",
+      "Cappy shouts, look, gaha, a rainbow.",
+      "Cappy shouts, \"Look, gaha, a rainbow!\""
+     ]
+    },
+    {
+     "clip": "e779d2831e629a00c493",
+     "group": "nb",
+     "text": "\"Kapi, there is no feast,\" he says.",
+     "heard": [
+      "Copy, there is no feast, he says.",
+      "Copy. There is no feast, he says.",
+      "'There is no feast,' he says."
+     ]
+    },
+    {
+     "clip": "e2e364735ff6da2f98ed",
+     "group": "nb",
+     "text": "But Kapi is clever, and he stays calm.",
+     "heard": [
+      "But Copy is clever, and he stays calm.",
+      "But Coppy is clever and he stays calm.",
+      "But Kopi is clever, and he stays calm."
+     ]
+    },
+    {
+     "clip": "b0bd1d24a40f21bd3685",
+     "group": "nb",
+     "text": "says Kapi.",
+     "heard": [
+      "Says Tappy.",
+      "Says Cappy.",
+      "Says Tappy."
+     ]
+    },
+    {
+     "clip": "73f499b4c127aa1d9b4e",
+     "group": "nb",
+     "text": "\"You are right, Kapi,\" he says in a low voice.",
+     "heard": [
+      "You are right, copy, he says, in a low voice.",
+      "You are right, copy, he says in a low voice.",
+      "\"You are right, Coppy,\" he says in a low voice."
+     ]
+    },
+    {
+     "clip": "ecf8898bca3269d855ca",
+     "group": "nb",
+     "text": "She looks up at Kapi with a shy smile.",
+     "heard": [
+      "She looks up at Copy with a shy smile.",
+      "She looks up at Coppy with a shy smile.",
+      "She looks up at Copy with a shy smile."
+     ]
+    },
+    {
+     "clip": "db577c269e01e59bd309",
+     "group": "nb",
+     "text": "So Kapi drops a big pile of rose apples onto the bank.",
+     "heard": [
+      "So Copy drops a big pile of rose apples onto the bank.",
+      "So copy drops a big pile of rose apples onto the bank.",
+      "So Copy drops a big pile of Rose Apples onto the bank."
+     ]
+    },
+    {
+     "clip": "697a715d9dbc575d1f62",
+     "group": "nb",
+     "text": "Heungbu walks home with empty hands.",
+     "heard": [
+      "Tongbu walks home with empty hands.",
+      "Hung Bu walks home with empty hands.",
+      "Hungbu walks home with empty hands."
+     ]
+    },
+    {
+     "clip": "9025c0c66c98eda257d0",
+     "group": "nb",
+     "text": "Pop!",
+     "heard": [
+      "PUB",
+      "Hub.",
+      "Hub."
+     ]
+    },
+    {
+     "clip": "c2b99d4c4abb1be265f0",
+     "group": "nb",
+     "text": "Heungbu shares his rice with every family in the village.",
+     "heard": [
+      "Poonbu shares his rice with every family in the village.",
+      "Hunbu shares his rice with every family in the village.",
+      "Hunbu shares his rice with every family in the village."
+     ]
+    },
+    {
+     "clip": "5ca01f7c4f3cfb2055d6",
+     "group": "nb",
+     "text": "Neighbours come to help, and soon a fine new house stands by the road.",
+     "heard": [
+      "Neighbors come to help, and soon a fine new house stands by the road.",
+      "Neighbors come to help, and soon a fine new house stands by the road.",
+      "Neighbors come to help, and soon a fine new house stands by the road."
+     ]
+    }
+   ]
+  },
+  "same_sound_accepted_listen": {
+   "n": 103,
+   "items": [
+    {
+     "clip": "5c34a6167e1d578305e7",
+     "group": "c3",
+     "text": "board",
+     "heard": "Bored",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5c34a6167e1d578305e7.wav"
+    },
+    {
+     "clip": "58aae40972a34e3dcb27",
+     "group": "c3",
+     "text": "buy",
+     "heard": "Bye",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/58aae40972a34e3dcb27.wav"
+    },
+    {
+     "clip": "24ec531e5a4b11b2b60e",
+     "group": "c3",
+     "text": "you're",
+     "heard": "your",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/24ec531e5a4b11b2b60e.wav"
+    },
+    {
+     "clip": "f1dbb51795fa5585d09f",
+     "group": "c3",
+     "text": "colour",
+     "heard": "color",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f1dbb51795fa5585d09f.wav"
+    },
+    {
+     "clip": "6c6e1a4503e39ec40807",
+     "group": "c3",
+     "text": "favourite",
+     "heard": "favorite",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6c6e1a4503e39ec40807.wav"
+    },
+    {
+     "clip": "3cef8d542f1e232cb549",
+     "group": "c3",
+     "text": "know",
+     "heard": "No.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3cef8d542f1e232cb549.wav"
+    },
+    {
+     "clip": "b06392adb6bc5166ad09",
+     "group": "c3",
+     "text": "cheese. see.",
+     "heard": "cheese, C",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b06392adb6bc5166ad09.wav"
+    },
+    {
+     "clip": "9ba4e34913faf471f912",
+     "group": "c3",
+     "text": "cream. meet.",
+     "heard": "Cream meat.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9ba4e34913faf471f912.wav"
+    },
+    {
+     "clip": "72259420b14c0375558b",
+     "group": "c3",
+     "text": "history. buy.",
+     "heard": "History by",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/72259420b14c0375558b.wav"
+    },
+    {
+     "clip": "34e66616e3455b0301f0",
+     "group": "c3",
+     "text": "know. borrow.",
+     "heard": "No, borrow.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/34e66616e3455b0301f0.wav"
+    },
+    {
+     "clip": "0d26e7b78e2d68805582",
+     "group": "c3",
+     "text": "write. knife.",
+     "heard": "Right knife.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0d26e7b78e2d68805582.wav"
+    },
+    {
+     "clip": "1782e38ba8f87ee10b40",
+     "group": "c4",
+     "text": "wear",
+     "heard": "Where?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1782e38ba8f87ee10b40.wav"
+    },
+    {
+     "clip": "2a0913e3d30d82d57624",
+     "group": "c4",
+     "text": "high",
+     "heard": "Hi.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2a0913e3d30d82d57624.wav"
+    },
+    {
+     "clip": "22aaecffc874a0fbb165",
+     "group": "c4",
+     "text": "knee",
+     "heard": "Ni",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/22aaecffc874a0fbb165.wav"
+    },
+    {
+     "clip": "b98d421d41311bfac861",
+     "group": "c4",
+     "text": "be",
+     "heard": "B",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b98d421d41311bfac861.wav"
+    },
+    {
+     "clip": "dcc2502bf0c1c3a3b74d",
+     "group": "c4",
+     "text": "by",
+     "heard": "Bye.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/dcc2502bf0c1c3a3b74d.wav"
+    },
+    {
+     "clip": "9b9684b03ef00a5b88d2",
+     "group": "c4",
+     "text": "for",
+     "heard": "4",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9b9684b03ef00a5b88d2.wav"
+    },
+    {
+     "clip": "25d3118615c7ff98b10b",
+     "group": "c4",
+     "text": "pea",
+     "heard": "P",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/25d3118615c7ff98b10b.wav"
+    },
+    {
+     "clip": "a86088a6d7b2e6727928",
+     "group": "c4",
+     "text": "they're",
+     "heard": "There.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a86088a6d7b2e6727928.wav"
+    },
+    {
+     "clip": "81b94c06cf4786510094",
+     "group": "c4",
+     "text": "too",
+     "heard": "2",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/81b94c06cf4786510094.wav"
+    },
+    {
+     "clip": "61546f1bf5bf464eacf1",
+     "group": "c4",
+     "text": "Mum, I am home!",
+     "heard": "Mom, I am home.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/61546f1bf5bf464eacf1.wav"
+    },
+    {
+     "clip": "027cbb8586f22d540604",
+     "group": "c4",
+     "text": "basket. read.",
+     "heard": "basket, reed",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/027cbb8586f22d540604.wav"
+    },
+    {
+     "clip": "54fbda05626eeb059540",
+     "group": "c5",
+     "text": "colourful",
+     "heard": "Colorful",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/54fbda05626eeb059540.wav"
+    },
+    {
+     "clip": "b3f326cf42cc55ca9785",
+     "group": "c5",
+     "text": "fibre",
+     "heard": "Fiber.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b3f326cf42cc55ca9785.wav"
+    },
+    {
+     "clip": "e2716a444a3ff5d2be68",
+     "group": "c5",
+     "text": "learnt",
+     "heard": "Learned",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e2716a444a3ff5d2be68.wav"
+    },
+    {
+     "clip": "c5133c9d65cd828ffd83",
+     "group": "c5",
+     "text": "metre",
+     "heard": "Meter",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c5133c9d65cd828ffd83.wav"
+    },
+    {
+     "clip": "48c87eb60ee004900ef8",
+     "group": "c5",
+     "text": "neighbour",
+     "heard": "Neighbor",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/48c87eb60ee004900ef8.wav"
+    },
+    {
+     "clip": "530401d9f949ece3b6a9",
+     "group": "c5",
+     "text": "practise",
+     "heard": "practice",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/530401d9f949ece3b6a9.wav"
+    },
+    {
+     "clip": "3ee67499ff37a90e9a9c",
+     "group": "c5",
+     "text": "realise",
+     "heard": "realize",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3ee67499ff37a90e9a9c.wav"
+    },
+    {
+     "clip": "381f0b899905f97bbd59",
+     "group": "c5",
+     "text": "won",
+     "heard": "1.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/381f0b899905f97bbd59.wav"
+    },
+    {
+     "clip": "a4bffc74cfd2f82f2292",
+     "group": "c5",
+     "text": "Mamma, I love you!",
+     "heard": "Mama, I love you.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a4bffc74cfd2f82f2292.wav"
+    },
+    {
+     "clip": "0d68ec22ca22e45d0f6f",
+     "group": "c5",
+     "text": "I practise every day.",
+     "heard": "I practice every day.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0d68ec22ca22e45d0f6f.wav"
+    },
+    {
+     "clip": "3c39696939c4b4f14584",
+     "group": "c5",
+     "text": "Now I realise it.",
+     "heard": "Now I realize it.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/3c39696939c4b4f14584.wav"
+    },
+    {
+     "clip": "d73a4f5bead0a4e26cf5",
+     "group": "c6",
+     "text": "sew",
+     "heard": "So...",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d73a4f5bead0a4e26cf5.wav"
+    },
+    {
+     "clip": "0518b9e9e53457e53812",
+     "group": "c6",
+     "text": "golf. weigh.",
+     "heard": "Golf, Way",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0518b9e9e53457e53812.wav"
+    },
+    {
+     "clip": "db7d86b9dc58eaddd22f",
+     "group": "c6",
+     "text": "port. disc.",
+     "heard": "port, disk",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/db7d86b9dc58eaddd22f.wav"
+    },
+    {
+     "clip": "272664a6698b658058a8",
+     "group": "c6",
+     "text": "sew. oak.",
+     "heard": "sow, oak",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/272664a6698b658058a8.wav"
+    },
+    {
+     "clip": "9dc8b21ef882c5b39d0a",
+     "group": "c6",
+     "text": "I can wrap.",
+     "heard": "I can rap.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9dc8b21ef882c5b39d0a.wav"
+    },
+    {
+     "clip": "4f3ec40ef5263202e111",
+     "group": "c3",
+     "text": "write",
+     "heard": "Right.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4f3ec40ef5263202e111.wav"
+    },
+    {
+     "clip": "a41a51b87e9a9ae23f32",
+     "group": "c3",
+     "text": "okay",
+     "heard": "OK.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a41a51b87e9a9ae23f32.wav"
+    },
+    {
+     "clip": "6c30dc4672392d57fc8f",
+     "group": "c3",
+     "text": "Red is my favourite colour.",
+     "heard": "Red is my favorite color.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6c30dc4672392d57fc8f.wav"
+    },
+    {
+     "clip": "0e2a76501a9c44275c77",
+     "group": "n4",
+     "text": "I want a night light.",
+     "heard": "I want a nightlight.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0e2a76501a9c44275c77.wav"
+    },
+    {
+     "clip": "badc1aad309d346126a8",
+     "group": "n5",
+     "text": "Bee, what do you do?",
+     "heard": "B. What do you do?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/badc1aad309d346126a8.wav"
+    },
+    {
+     "clip": "e0fed9d97eb5b23835b2",
+     "group": "n5",
+     "text": "I realise my basket is empty!",
+     "heard": "I realize my basket is empty.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e0fed9d97eb5b23835b2.wav"
+    },
+    {
+     "clip": "002780a7de7a593bd433",
+     "group": "n5",
+     "text": "I practise every day.",
+     "heard": "I practice every day.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/002780a7de7a593bd433.wav"
+    },
+    {
+     "clip": "e3c5d69222ed256e8d6d",
+     "group": "n5",
+     "text": "I want to see my neighbour, too.",
+     "heard": "I want to see my neighbor, too.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e3c5d69222ed256e8d6d.wav"
+    },
+    {
+     "clip": "a8c2d1df769262a297a2",
+     "group": "n5",
+     "text": "Mamma, look at the park!",
+     "heard": "Mama, look at the park!",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a8c2d1df769262a297a2.wav"
+    },
+    {
+     "clip": "51f05ef4d98b35cfde98",
+     "group": "n5",
+     "text": "I realise I do not want to go home!",
+     "heard": "I realize I do not want to go home.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/51f05ef4d98b35cfde98.wav"
+    },
+    {
+     "clip": "42738a6da2f5ed425a17",
+     "group": "n5",
+     "text": "It is so colourful!",
+     "heard": "It is so colorful.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/42738a6da2f5ed425a17.wav"
+    },
+    {
+     "clip": "f9b9fbecfb37cb7c6f09",
+     "group": "n5",
+     "text": "I think it is a metre long!",
+     "heard": "I think it is a meter long.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f9b9fbecfb37cb7c6f09.wav"
+    },
+    {
+     "clip": "8113d9c9260a2ebb6cc6",
+     "group": "n5",
+     "text": "I know apples have fibre.",
+     "heard": "I know, apples have fiber.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8113d9c9260a2ebb6cc6.wav"
+    },
+    {
+     "clip": "059473cbfd20566c518d",
+     "group": "n5",
+     "text": "It is OK now, Mamma!",
+     "heard": "It is OK now, Mama.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/059473cbfd20566c518d.wav"
+    },
+    {
+     "clip": "1e23e8156fa491acba95",
+     "group": "n6",
+     "text": "It is smaller than the big foot.",
+     "heard": "It is smaller than the Bigfoot.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1e23e8156fa491acba95.wav"
+    },
+    {
+     "clip": "1df9f7240820bacbd620",
+     "group": "n6",
+     "text": "I think a cup of rain water is fun!",
+     "heard": "I think a cup of rainwater is fun.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1df9f7240820bacbd620.wav"
+    },
+    {
+     "clip": "1971f0a499e7345152c3",
+     "group": "n6",
+     "text": "But it can not go by itself.",
+     "heard": "But it cannot go by itself.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1971f0a499e7345152c3.wav"
+    },
+    {
+     "clip": "ab53e09dd3560e67cd6d",
+     "group": "g12",
+     "text": "I change colour in my dreams.",
+     "heard": "I change color in my dreams.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ab53e09dd3560e67cd6d.wav"
+    },
+    {
+     "clip": "388a4f0e76a45ff62518",
+     "group": "g12",
+     "text": "\"It fell out of my lunch box when I tripped over the STUPID BRICK!\"",
+     "heard": "It fell out of my lunchbox when I tripped over the stupid brick.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/388a4f0e76a45ff62518.wav"
+    },
+    {
+     "clip": "e42c17a7db28b7da084a",
+     "group": "g12",
+     "text": "Goodnight!",
+     "heard": "Good night.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e42c17a7db28b7da084a.wav"
+    },
+    {
+     "clip": "c9467dc6caac2ebdbdb5",
+     "group": "g12",
+     "text": "What colour is an apple?",
+     "heard": "What color is an apple?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/c9467dc6caac2ebdbdb5.wav"
+    },
+    {
+     "clip": "06950e9aa21bdb8a0781",
+     "group": "g12",
+     "text": "What colour is a coconut?",
+     "heard": "What color is a coconut?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/06950e9aa21bdb8a0781.wav"
+    },
+    {
+     "clip": "1920c59d7e93163bb986",
+     "group": "g12",
+     "text": "What fruits are the colour orange?",
+     "heard": "What fruits are the color orange?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/1920c59d7e93163bb986.wav"
+    },
+    {
+     "clip": "239b03f035b469cbf14a",
+     "group": "g12",
+     "text": "When is an orange the colour green?",
+     "heard": "When is an orange the color green?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/239b03f035b469cbf14a.wav"
+    },
+    {
+     "clip": "241b9545257ae5d80a62",
+     "group": "g12",
+     "text": "What colour are you eating when you eat an avocado?",
+     "heard": "What color are you eating when you eat an avocado?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/241b9545257ae5d80a62.wav"
+    },
+    {
+     "clip": "7c239603eb0f39a7227a",
+     "group": "g12",
+     "text": "One day, drones will criss-cross the skies.",
+     "heard": "One day, drones will crisscross the skies.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/7c239603eb0f39a7227a.wav"
+    },
+    {
+     "clip": "a06e5ca3e52ba2e8360b",
+     "group": "g12",
+     "text": "Which colour comes after yellow in the rainbow?",
+     "heard": "which color comes after yellow in the rainbow?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a06e5ca3e52ba2e8360b.wav"
+    },
+    {
+     "clip": "6987ee07098a782ce69d",
+     "group": "g12",
+     "text": "Which colour comes between red and yellow?",
+     "heard": "Which color comes between red and yellow?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6987ee07098a782ce69d.wav"
+    },
+    {
+     "clip": "a9ffda080da0891ef3e6",
+     "group": "g12",
+     "text": "Which colour comes after indigo?",
+     "heard": "Which color comes after indigo?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a9ffda080da0891ef3e6.wav"
+    },
+    {
+     "clip": "dc7ffc5290e6c8d01910",
+     "group": "g12",
+     "text": "Pink is my favourite fruit!",
+     "heard": "Pink is my favorite fruit.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/dc7ffc5290e6c8d01910.wav"
+    },
+    {
+     "clip": "8d5c5dbf81527a531d4c",
+     "group": "g12",
+     "text": "\"As busy as an ant\" is a nice way to describe someone who is very hard working.",
+     "heard": "As busy as an ant is a nice way to describe someone who is very hardworking.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8d5c5dbf81527a531d4c.wav"
+    },
+    {
+     "clip": "9f351892d4d1bf0e64dc",
+     "group": "g12",
+     "text": "I know all the short cuts here.",
+     "heard": "I know all the shortcuts here.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/9f351892d4d1bf0e64dc.wav"
+    },
+    {
+     "clip": "292d5fe8d1c58fc5374c",
+     "group": "g12",
+     "text": "Turtle Dove can fly.",
+     "heard": "Turtledove can fly.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/292d5fe8d1c58fc5374c.wav"
+    },
+    {
+     "clip": "d8074fb60c653cf0407a",
+     "group": "g12",
+     "text": "You fill the sky with the colour blue.",
+     "heard": "You fill the sky with the color blue.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d8074fb60c653cf0407a.wav"
+    },
+    {
+     "clip": "24ff7a1588fa70ec7c92",
+     "group": "g12",
+     "text": "But the wrong colour!",
+     "heard": "but the wrong color.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/24ff7a1588fa70ec7c92.wav"
+    },
+    {
+     "clip": "5a95b90e0b3908c23906",
+     "group": "g12",
+     "text": "Shokoyagi eats a spoonful.",
+     "heard": "Shoko Yagi eats a spoonful.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/5a95b90e0b3908c23906.wav"
+    },
+    {
+     "clip": "f3680ff8b3d4bb63f321",
+     "group": "g12",
+     "text": "My favourite shoes are prettier than my sister's smelly running shoes.",
+     "heard": "My favorite shoes are prettier than my sister's smelly running shoes.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f3680ff8b3d4bb63f321.wav"
+    },
+    {
+     "clip": "ab446dc43717c3e8e522",
+     "group": "g12",
+     "text": "My favourite shoes are quiet and clean.",
+     "heard": "My favorite shoes are quiet and clean.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ab446dc43717c3e8e522.wav"
+    },
+    {
+     "clip": "e3ec89a669e7628b43ec",
+     "group": "g12",
+     "text": "My favourite shoes are for when I am relaxing.",
+     "heard": "My favorite shoes are for when I am relaxing.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/e3ec89a669e7628b43ec.wav"
+    },
+    {
+     "clip": "d61dfd6aa9eee73b827a",
+     "group": "g12",
+     "text": "But the bottle necks were too narrow.",
+     "heard": "But the bottlenecks were too narrow.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d61dfd6aa9eee73b827a.wav"
+    },
+    {
+     "clip": "4cfbc6d1848b7ff1440c",
+     "group": "g12",
+     "text": "Netball goal post.",
+     "heard": "netball, goalpost",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4cfbc6d1848b7ff1440c.wav"
+    },
+    {
+     "clip": "4afd379177f5e79b40cb",
+     "group": "g12",
+     "text": "It is time to sleep, goodnight.",
+     "heard": "It is time to sleep. Good night.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4afd379177f5e79b40cb.wav"
+    },
+    {
+     "clip": "50e5d3caa7dc249a3bc6",
+     "group": "g12",
+     "text": "What colour do you like?",
+     "heard": "What color do you like?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/50e5d3caa7dc249a3bc6.wav"
+    },
+    {
+     "clip": "ee250862ae0bc963bd20",
+     "group": "g12",
+     "text": "Violet is the best colour!",
+     "heard": "Violet is the best color.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ee250862ae0bc963bd20.wav"
+    },
+    {
+     "clip": "278f25bef62060af5071",
+     "group": "g12",
+     "text": "Rabbit did not realise that Chameleon was on his tail.",
+     "heard": "Rabbit did not realize that Chameleon was on his tail.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/278f25bef62060af5071.wav"
+    },
+    {
+     "clip": "786e88c7add7239d543e",
+     "group": "g12",
+     "text": "But I am not sleepy any more.",
+     "heard": "But I am not sleepy anymore.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/786e88c7add7239d543e.wav"
+    },
+    {
+     "clip": "fceeb1f54d2ddff3ee9f",
+     "group": "g12",
+     "text": "What colour is a giraffe?",
+     "heard": "What color is a giraffe?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fceeb1f54d2ddff3ee9f.wav"
+    },
+    {
+     "clip": "fa7b4ecbfd3d5aba9431",
+     "group": "g12",
+     "text": "What colour is the antelope?",
+     "heard": "What color is the antelope?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fa7b4ecbfd3d5aba9431.wav"
+    },
+    {
+     "clip": "bda580d2a2b6c569dd5b",
+     "group": "g12",
+     "text": "What colour is the crocodile?",
+     "heard": "What color is the crocodile?",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/bda580d2a2b6c569dd5b.wav"
+    },
+    {
+     "clip": "cedfea12b4c78d4e44da",
+     "group": "g12",
+     "text": "I was the goal keeper.",
+     "heard": "I was the goalkeeper.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/cedfea12b4c78d4e44da.wav"
+    },
+    {
+     "clip": "2d84ac27a7bcecd2e66a",
+     "group": "g12",
+     "text": "The goal posts were made of two big stones.",
+     "heard": "The goalposts were made of two big stones.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2d84ac27a7bcecd2e66a.wav"
+    },
+    {
+     "clip": "0a85391ddd35549f90a7",
+     "group": "g12",
+     "text": "Mary looked at all the things she had built with Josana in the yard: the flute, the bird house, and the train track.",
+     "heard": "Mary looked at all the things she had built with Josana in the yard: the flute, the birdhouse, and the train track.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/0a85391ddd35549f90a7.wav"
+    },
+    {
+     "clip": "036b7d949935176f7940",
+     "group": "g12",
+     "text": "selroti",
+     "heard": "Sel roti",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/036b7d949935176f7940.wav"
+    },
+    {
+     "clip": "db2f84a41a45ac5cec10",
+     "group": "g12",
+     "text": "goodnight",
+     "heard": "Good night.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/db2f84a41a45ac5cec10.wav"
+    },
+    {
+     "clip": "f54f11b9db4f9139c4d4",
+     "group": "g12",
+     "text": "sea",
+     "heard": "c",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/f54f11b9db4f9139c4d4.wav"
+    },
+    {
+     "clip": "6fdef9c73e8691ce60b1",
+     "group": "g12",
+     "text": "mail. meat.",
+     "heard": "Mail, meet",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6fdef9c73e8691ce60b1.wav"
+    },
+    {
+     "clip": "30fb3e4f67b11743ba9e",
+     "group": "nb",
+     "text": "Inside the bag is a little story book.",
+     "heard": "Inside the bag is a little storybook.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/30fb3e4f67b11743ba9e.wav"
+    },
+    {
+     "clip": "59a1547101c392218cda",
+     "group": "nb",
+     "text": "It is Granny Lee from the green house on the corner.",
+     "heard": "It is Granny Lee from the greenhouse on the corner.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/59a1547101c392218cda.wav"
+    },
+    {
+     "clip": "51a465bbd8c1c42b7736",
+     "group": "nb",
+     "text": "It is the twins, Dan and Dot, in blue rain coats.",
+     "heard": "It is the twins, Dan and Dot, in blue raincoats.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/51a465bbd8c1c42b7736.wav"
+    },
+    {
+     "clip": "4eca5c2e64a940b464a6",
+     "group": "nb",
+     "text": "\"Come on, sleepy head,\" says Granny.",
+     "heard": "Come on, sleepyhead, says Granny.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4eca5c2e64a940b464a6.wav"
+    },
+    {
+     "clip": "a8fec3b093fa6433ca24",
+     "group": "nb",
+     "text": "In the book, there is a baker and a mail woman.",
+     "heard": "In the book, there is a baker and a mailwoman.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/a8fec3b093fa6433ca24.wav"
+    },
+    {
+     "clip": "fdda8f5ce851f3cfc6ef",
+     "group": "nb",
+     "text": "She waves at the mail woman down the street.",
+     "heard": "She waves at the mailwoman down the street.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/fdda8f5ce851f3cfc6ef.wav"
+    },
+    {
+     "clip": "36ae318c75b19ee26ebc",
+     "group": "nb",
+     "text": "At lunch time, the sun is high in the south.",
+     "heard": "At lunchtime, the sun is high in the south.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/36ae318c75b19ee26ebc.wav"
+    },
+    {
+     "clip": "8c59d6cf576142f635bf",
+     "group": "nb",
+     "text": "At lunch time, Juno runs out to the garden.",
+     "heard": "At lunchtime, Juno runs out to the garden.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/8c59d6cf576142f635bf.wav"
+    },
+    {
+     "clip": "4a1b11b6437245bc0c49",
+     "group": "nb",
+     "text": "“My shadow clock says it is lunch time!”",
+     "heard": "My shadow clock says it is lunchtime.",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/4a1b11b6437245bc0c49.wav"
+    }
+   ]
+  },
+  "retry_ways_listen": {
+   "n": 9,
+   "items": [
+    {
+     "clip": "2471f07eb18bf4128b5c",
+     "text": "full",
+     "way": "slow",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2471f07eb18bf4128b5c.wav"
+    },
+    {
+     "clip": "b5d76c09f5a6cc86dbfd",
+     "text": "hop",
+     "way": "carrier-cut",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/b5d76c09f5a6cc86dbfd.wav"
+    },
+    {
+     "clip": "2f01fa6cc4ac30382523",
+     "text": "thin",
+     "way": "slow",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/2f01fa6cc4ac30382523.wav"
+    },
+    {
+     "clip": "534d72df43f971f5d25f",
+     "text": "mamma",
+     "way": "slow",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/534d72df43f971f5d25f.wav"
+    },
+    {
+     "clip": "6a971794fae632ed0b87",
+     "text": "factory. thin.",
+     "way": "carrier-cut",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/6a971794fae632ed0b87.wav"
+    },
+    {
+     "clip": "eaedfd1c95744d835795",
+     "text": "thick. dig.",
+     "way": "carrier-cut",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/eaedfd1c95744d835795.wav"
+    },
+    {
+     "clip": "d68f8e234f041d5e3ff6",
+     "text": "cheap",
+     "way": "carrier-cut",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/d68f8e234f041d5e3ff6.wav"
+    },
+    {
+     "clip": "44211fe331cdd84c1c41",
+     "text": "poor",
+     "way": "slow",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/44211fe331cdd84c1c41.wav"
+    },
+    {
+     "clip": "ff23a59f25b21aea97dc",
+     "text": "Caw, caw!",
+     "way": "carrier-cut",
+     "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cedar/ff23a59f25b21aea97dc.wav"
+    }
+   ]
+  }
+ },
+ "other": [
+  {
+   "what": "섬 3 물음 3개 — 두 번째 AI 판정 대기",
+   "where": "36차 기록 · PLAY_ADMIN_PROGRESS.md"
+  },
+  {
+   "what": "새 책 zig 개발 공개 — usage 두 AI 합의 대기(묶음 draft r1)",
+   "where": "36차 ⑥"
+  },
+  {
+   "what": "섬 1 물음 15개 새 안 — 5~8세에 영어 낱말을 따옴표로 묻는 꼴이 맞는지 · 약한 두 문항",
+   "where": "scripts/play/open-books/reviews/r37/island1-q15-proposals.json"
+  },
+  {
+   "what": "쪽 그림의 AI 여부 — 그린 세션(D1·D3) 답 받은 뒤 표시 확정",
+   "where": "docs/vocaflow-2.0/PLAY_AI_LABEL_R37.md"
+  },
+  {
+   "what": "보호자 화면 AI 문구를 「소리는 모두, 그림·글 일부는 AI로」로 바꿀지",
+   "where": "PLAY_AI_LABEL_R37.md 정할 것 1"
+  },
+  {
+   "what": "친구 서른 · 주인공 넷 닮음 검사 한 장 — 중간 이상 5칸(쓰는 친구 2 · 쓰지 않은 그림 3) 정하기",
+   "where": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_RESEMBLANCE_SHEET.md",
+   "added": "2026-12-29 40차"
+  }
+ ]
+}

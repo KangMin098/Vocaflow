@@ -1,0 +1,29 @@
+{
+  "prompt": "One square seamless material texture sheet of FOUR full width horizontal bands EXACTLY 25% height each, edge to edge with NO gaps, no labels or borders. A gorgeous handcrafted miniature 3D fairy tale diorama seen perfectly straight-on, softly rounded layered tactile felt and pressed paper, golden highlights upper left and deep soft relief shadows. Bright clear medium scale shapes to be read at small size. Each band independently fills full width left to right and is horizontally tileable. FIRST quarter: warm creamy sandstone castle masonry, exactly FOUR courses of softly bevelled rectangular stones with staggered seams, pearl ivory limestone alternating honey cream, tiny pores. No openings. SECOND quarter: side cut of a grassy bank floating platform, top 16 percent of this band is lush level green cushion turf with a few tiny daisy flowers draping over edge, below this thick golden ochre earthen cliff, rounded stones embedded and layers of cut earth clay. No sky. THIRD quarter: shimmering deep turquoise river, textured small overlapping smooth blue-green ripples of layered cut paper, fine gold and white horizontal glints, no land. FOURTH quarter: entire band filled with vertical carved honey oak planks with softly bevelled seams, visible wood grain, fine shadows, no knobs. Every surface matte and handcrafted. Absolutely no people, faces, characters, signs or text.",
+  "source": {
+    "path": "art-src/game/quality-r56/materials.png",
+    "sha256": "cae163380057e73c4b42e4a8b3de8ab1746bbf5736f3a19a2066c62b6adc0b13"
+  },
+  "atlas": {
+    "path": "apps/web/public/kids/papercut/castle/castle-atlas.webp",
+    "sha256": "604b1b2dde8788a36c698f8aa0aee322a6769136977986c8bae674fe4c94c236"
+  },
+  "outputs": [
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/masonry.webp",
+      "sha256": "3daae6b30ab94636507965d97713d1d53655d3501d7de3e7334866e637e70324"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-1.webp",
+      "sha256": "b85796dff4e251da7247eaa969bb4f06bdde1f28341538a46e483b4e75bf44db"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-2.webp",
+      "sha256": "e45c9c5696a06573acef6ea8f6276e4099974fd2c3abd5bb67274c56047ed702"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-3.webp",
+      "sha256": "9d6e426befd88fcb615a2b12f38902745203f43ddef7b3c0f25a954f58363884"
+    }
+  ]
+}

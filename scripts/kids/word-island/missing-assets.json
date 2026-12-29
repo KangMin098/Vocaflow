@@ -1,0 +1,4726 @@
+{
+  "manifest_sha256": "2c4e5d27363acb161dffc7b1a924aabba420d8433e945b9185c4a7958a461305",
+  "audio": [
+    {
+      "id": "word-island-check-i4-l16-u1-1",
+      "path": "/kids/media/word-island/check-i4-l16-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "break"
+    },
+    {
+      "id": "word-island-check-i4-l16-u1-2",
+      "path": "/kids/media/word-island/check-i4-l16-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "badminton"
+    },
+    {
+      "id": "word-island-check-i4-l16-u1-3",
+      "path": "/kids/media/word-island/check-i4-l16-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crayon"
+    },
+    {
+      "id": "word-island-check-i4-l16-u1-4",
+      "path": "/kids/media/word-island/check-i4-l16-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "help"
+    },
+    {
+      "id": "word-island-check-i4-l16-u1-5",
+      "path": "/kids/media/word-island/check-i4-l16-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lie"
+    },
+    {
+      "id": "word-island-check-i4-l16-u2-1",
+      "path": "/kids/media/word-island/check-i4-l16-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "delicious"
+    },
+    {
+      "id": "word-island-check-i4-l16-u2-2",
+      "path": "/kids/media/word-island/check-i4-l16-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "church"
+    },
+    {
+      "id": "word-island-check-i4-l16-u2-3",
+      "path": "/kids/media/word-island/check-i4-l16-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "badminton"
+    },
+    {
+      "id": "word-island-check-i4-l16-u2-4",
+      "path": "/kids/media/word-island/check-i4-l16-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "help"
+    },
+    {
+      "id": "word-island-check-i4-l16-u2-5",
+      "path": "/kids/media/word-island/check-i4-l16-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "delicious"
+    },
+    {
+      "id": "word-island-check-i4-l16-u3-1",
+      "path": "/kids/media/word-island/check-i4-l16-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "television"
+    },
+    {
+      "id": "word-island-check-i4-l16-u3-2",
+      "path": "/kids/media/word-island/check-i4-l16-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "basketball"
+    },
+    {
+      "id": "word-island-check-i4-l16-u3-3",
+      "path": "/kids/media/word-island/check-i4-l16-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "umbrella"
+    },
+    {
+      "id": "word-island-check-i4-l16-u3-4",
+      "path": "/kids/media/word-island/check-i4-l16-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "delicious"
+    },
+    {
+      "id": "word-island-check-i4-l16-u3-5",
+      "path": "/kids/media/word-island/check-i4-l16-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "television"
+    },
+    {
+      "id": "word-island-check-i4-l16-u4-1",
+      "path": "/kids/media/word-island/check-i4-l16-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "basketball"
+    },
+    {
+      "id": "word-island-check-i4-l16-u4-2",
+      "path": "/kids/media/word-island/check-i4-l16-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "television"
+    },
+    {
+      "id": "word-island-check-i4-l16-u4-3",
+      "path": "/kids/media/word-island/check-i4-l16-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "build"
+    },
+    {
+      "id": "word-island-check-i4-l16-u4-4",
+      "path": "/kids/media/word-island/check-i4-l16-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drop"
+    },
+    {
+      "id": "word-island-check-i4-l16-u4-5",
+      "path": "/kids/media/word-island/check-i4-l16-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "basketball"
+    },
+    {
+      "id": "word-island-check-i4-l16-u5-1",
+      "path": "/kids/media/word-island/check-i4-l16-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "burn"
+    },
+    {
+      "id": "word-island-check-i4-l16-u5-2",
+      "path": "/kids/media/word-island/check-i4-l16-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "drop"
+    },
+    {
+      "id": "word-island-check-i4-l16-u5-3",
+      "path": "/kids/media/word-island/check-i4-l16-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "build"
+    },
+    {
+      "id": "word-island-check-i4-l16-u5-4",
+      "path": "/kids/media/word-island/check-i4-l16-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "listen"
+    },
+    {
+      "id": "word-island-check-i4-l16-u5-5",
+      "path": "/kids/media/word-island/check-i4-l16-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "burn"
+    },
+    {
+      "id": "word-island-check-i4-l16-u6-1",
+      "path": "/kids/media/word-island/check-i4-l16-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "basketball"
+    },
+    {
+      "id": "word-island-check-i4-l16-u6-2",
+      "path": "/kids/media/word-island/check-i4-l16-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "burn"
+    },
+    {
+      "id": "word-island-check-i4-l16-u6-3",
+      "path": "/kids/media/word-island/check-i4-l16-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crayon"
+    },
+    {
+      "id": "word-island-check-i4-l16-u6-4",
+      "path": "/kids/media/word-island/check-i4-l16-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "umbrella"
+    },
+    {
+      "id": "word-island-check-i4-l16-u6-5",
+      "path": "/kids/media/word-island/check-i4-l16-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "build"
+    },
+    {
+      "id": "word-island-check-i4-l17-u1-1",
+      "path": "/kids/media/word-island/check-i4-l17-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "listen"
+    },
+    {
+      "id": "word-island-check-i4-l17-u1-2",
+      "path": "/kids/media/word-island/check-i4-l17-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ribbon"
+    },
+    {
+      "id": "word-island-check-i4-l17-u1-3",
+      "path": "/kids/media/word-island/check-i4-l17-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wear"
+    },
+    {
+      "id": "word-island-check-i4-l17-u1-4",
+      "path": "/kids/media/word-island/check-i4-l17-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "burn"
+    },
+    {
+      "id": "word-island-check-i4-l17-u1-5",
+      "path": "/kids/media/word-island/check-i4-l17-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "listen"
+    },
+    {
+      "id": "word-island-check-i4-l17-u2-1",
+      "path": "/kids/media/word-island/check-i4-l17-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pet"
+    },
+    {
+      "id": "word-island-check-i4-l17-u2-2",
+      "path": "/kids/media/word-island/check-i4-l17-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "balloon"
+    },
+    {
+      "id": "word-island-check-i4-l17-u2-3",
+      "path": "/kids/media/word-island/check-i4-l17-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pet"
+    },
+    {
+      "id": "word-island-check-i4-l17-u2-4",
+      "path": "/kids/media/word-island/check-i4-l17-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "balloon"
+    },
+    {
+      "id": "word-island-check-i4-l17-u2-5",
+      "path": "/kids/media/word-island/check-i4-l17-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pet"
+    },
+    {
+      "id": "word-island-check-i4-l17-u3-1",
+      "path": "/kids/media/word-island/check-i4-l17-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "castle"
+    },
+    {
+      "id": "word-island-check-i4-l17-u3-2",
+      "path": "/kids/media/word-island/check-i4-l17-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "zebra"
+    },
+    {
+      "id": "word-island-check-i4-l17-u3-3",
+      "path": "/kids/media/word-island/check-i4-l17-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ant"
+    },
+    {
+      "id": "word-island-check-i4-l17-u3-4",
+      "path": "/kids/media/word-island/check-i4-l17-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "island"
+    },
+    {
+      "id": "word-island-check-i4-l17-u3-5",
+      "path": "/kids/media/word-island/check-i4-l17-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dolphin"
+    },
+    {
+      "id": "word-island-check-i4-l17-u4-1",
+      "path": "/kids/media/word-island/check-i4-l17-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "nest"
+    },
+    {
+      "id": "word-island-check-i4-l17-u4-2",
+      "path": "/kids/media/word-island/check-i4-l17-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bean"
+    },
+    {
+      "id": "word-island-check-i4-l17-u4-3",
+      "path": "/kids/media/word-island/check-i4-l17-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pear"
+    },
+    {
+      "id": "word-island-check-i4-l17-u4-4",
+      "path": "/kids/media/word-island/check-i4-l17-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "nest"
+    },
+    {
+      "id": "word-island-check-i4-l17-u4-5",
+      "path": "/kids/media/word-island/check-i4-l17-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bean"
+    },
+    {
+      "id": "word-island-check-i4-l17-u5-1",
+      "path": "/kids/media/word-island/check-i4-l17-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pie"
+    },
+    {
+      "id": "word-island-check-i4-l17-u5-2",
+      "path": "/kids/media/word-island/check-i4-l17-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "snack"
+    },
+    {
+      "id": "word-island-check-i4-l17-u5-3",
+      "path": "/kids/media/word-island/check-i4-l17-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "glove"
+    },
+    {
+      "id": "word-island-check-i4-l17-u5-4",
+      "path": "/kids/media/word-island/check-i4-l17-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pie"
+    },
+    {
+      "id": "word-island-check-i4-l17-u5-5",
+      "path": "/kids/media/word-island/check-i4-l17-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "snack"
+    },
+    {
+      "id": "word-island-check-i4-l17-u6-1",
+      "path": "/kids/media/word-island/check-i4-l17-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ribbon"
+    },
+    {
+      "id": "word-island-check-i4-l17-u6-2",
+      "path": "/kids/media/word-island/check-i4-l17-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "castle"
+    },
+    {
+      "id": "word-island-check-i4-l17-u6-3",
+      "path": "/kids/media/word-island/check-i4-l17-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "leaf"
+    },
+    {
+      "id": "word-island-check-i4-l17-u6-4",
+      "path": "/kids/media/word-island/check-i4-l17-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wear"
+    },
+    {
+      "id": "word-island-check-i4-l17-u6-5",
+      "path": "/kids/media/word-island/check-i4-l17-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pet"
+    },
+    {
+      "id": "word-island-check-i4-l18-u1-1",
+      "path": "/kids/media/word-island/check-i4-l18-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "subway"
+    },
+    {
+      "id": "word-island-check-i4-l18-u1-2",
+      "path": "/kids/media/word-island/check-i4-l18-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "jeans"
+    },
+    {
+      "id": "word-island-check-i4-l18-u1-3",
+      "path": "/kids/media/word-island/check-i4-l18-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sweater"
+    },
+    {
+      "id": "word-island-check-i4-l18-u1-4",
+      "path": "/kids/media/word-island/check-i4-l18-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scarf"
+    },
+    {
+      "id": "word-island-check-i4-l18-u1-5",
+      "path": "/kids/media/word-island/check-i4-l18-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "subway"
+    },
+    {
+      "id": "word-island-check-i4-l18-u2-1",
+      "path": "/kids/media/word-island/check-i4-l18-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "jeans"
+    },
+    {
+      "id": "word-island-check-i4-l18-u2-2",
+      "path": "/kids/media/word-island/check-i4-l18-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "present"
+    },
+    {
+      "id": "word-island-check-i4-l18-u2-3",
+      "path": "/kids/media/word-island/check-i4-l18-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "scarf"
+    },
+    {
+      "id": "word-island-check-i4-l18-u2-4",
+      "path": "/kids/media/word-island/check-i4-l18-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sweater"
+    },
+    {
+      "id": "word-island-check-i4-l18-u2-5",
+      "path": "/kids/media/word-island/check-i4-l18-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "jeans"
+    },
+    {
+      "id": "word-island-check-i4-l18-u3-1",
+      "path": "/kids/media/word-island/check-i4-l18-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shower"
+    },
+    {
+      "id": "word-island-check-i4-l18-u3-2",
+      "path": "/kids/media/word-island/check-i4-l18-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "uniform"
+    },
+    {
+      "id": "word-island-check-i4-l18-u3-3",
+      "path": "/kids/media/word-island/check-i4-l18-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "night"
+    },
+    {
+      "id": "word-island-check-i4-l18-u3-4",
+      "path": "/kids/media/word-island/check-i4-l18-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "towel"
+    },
+    {
+      "id": "word-island-check-i4-l18-u3-5",
+      "path": "/kids/media/word-island/check-i4-l18-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "light"
+    },
+    {
+      "id": "word-island-check-i4-l18-u4-1",
+      "path": "/kids/media/word-island/check-i4-l18-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "circle"
+    },
+    {
+      "id": "word-island-check-i4-l18-u4-2",
+      "path": "/kids/media/word-island/check-i4-l18-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bridge"
+    },
+    {
+      "id": "word-island-check-i4-l18-u4-3",
+      "path": "/kids/media/word-island/check-i4-l18-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "circle"
+    },
+    {
+      "id": "word-island-check-i4-l18-u4-4",
+      "path": "/kids/media/word-island/check-i4-l18-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bridge"
+    },
+    {
+      "id": "word-island-check-i4-l18-u4-5",
+      "path": "/kids/media/word-island/check-i4-l18-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "circle"
+    },
+    {
+      "id": "word-island-check-i4-l18-u5-1",
+      "path": "/kids/media/word-island/check-i4-l18-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "curtain"
+    },
+    {
+      "id": "word-island-check-i4-l18-u5-2",
+      "path": "/kids/media/word-island/check-i4-l18-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "lamp"
+    },
+    {
+      "id": "word-island-check-i4-l18-u5-3",
+      "path": "/kids/media/word-island/check-i4-l18-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "blanket"
+    },
+    {
+      "id": "word-island-check-i4-l18-u5-4",
+      "path": "/kids/media/word-island/check-i4-l18-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fence"
+    },
+    {
+      "id": "word-island-check-i4-l18-u5-5",
+      "path": "/kids/media/word-island/check-i4-l18-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "mirror"
+    },
+    {
+      "id": "word-island-check-i4-l18-u6-1",
+      "path": "/kids/media/word-island/check-i4-l18-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fence"
+    },
+    {
+      "id": "word-island-check-i4-l18-u6-2",
+      "path": "/kids/media/word-island/check-i4-l18-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "present"
+    },
+    {
+      "id": "word-island-check-i4-l18-u6-3",
+      "path": "/kids/media/word-island/check-i4-l18-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "bridge"
+    },
+    {
+      "id": "word-island-check-i4-l18-u6-4",
+      "path": "/kids/media/word-island/check-i4-l18-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "fence"
+    },
+    {
+      "id": "word-island-check-i4-l18-u6-5",
+      "path": "/kids/media/word-island/check-i4-l18-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "present"
+    },
+    {
+      "id": "word-island-check-i4-l19-u1-1",
+      "path": "/kids/media/word-island/check-i4-l19-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pan"
+    },
+    {
+      "id": "word-island-check-i4-l19-u1-2",
+      "path": "/kids/media/word-island/check-i4-l19-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "summer"
+    },
+    {
+      "id": "word-island-check-i4-l19-u1-3",
+      "path": "/kids/media/word-island/check-i4-l19-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "plate"
+    },
+    {
+      "id": "word-island-check-i4-l19-u1-4",
+      "path": "/kids/media/word-island/check-i4-l19-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "oven"
+    },
+    {
+      "id": "word-island-check-i4-l19-u1-5",
+      "path": "/kids/media/word-island/check-i4-l19-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "dish"
+    },
+    {
+      "id": "word-island-check-i4-l19-u2-1",
+      "path": "/kids/media/word-island/check-i4-l19-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "oven"
+    },
+    {
+      "id": "word-island-check-i4-l19-u2-2",
+      "path": "/kids/media/word-island/check-i4-l19-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wheel"
+    },
+    {
+      "id": "word-island-check-i4-l19-u2-3",
+      "path": "/kids/media/word-island/check-i4-l19-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "heavy"
+    },
+    {
+      "id": "word-island-check-i4-l19-u2-4",
+      "path": "/kids/media/word-island/check-i4-l19-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "court"
+    },
+    {
+      "id": "word-island-check-i4-l19-u2-5",
+      "path": "/kids/media/word-island/check-i4-l19-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "oven"
+    },
+    {
+      "id": "word-island-check-i4-l19-u3-1",
+      "path": "/kids/media/word-island/check-i4-l19-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "police"
+    },
+    {
+      "id": "word-island-check-i4-l19-u3-2",
+      "path": "/kids/media/word-island/check-i4-l19-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "heavy"
+    },
+    {
+      "id": "word-island-check-i4-l19-u3-3",
+      "path": "/kids/media/word-island/check-i4-l19-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "wheel"
+    },
+    {
+      "id": "word-island-check-i4-l19-u3-4",
+      "path": "/kids/media/word-island/check-i4-l19-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rocket"
+    },
+    {
+      "id": "word-island-check-i4-l19-u3-5",
+      "path": "/kids/media/word-island/check-i4-l19-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "police"
+    },
+    {
+      "id": "word-island-check-i4-l19-u4-1",
+      "path": "/kids/media/word-island/check-i4-l19-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "coin"
+    },
+    {
+      "id": "word-island-check-i4-l19-u4-2",
+      "path": "/kids/media/word-island/check-i4-l19-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "restaurant"
+    },
+    {
+      "id": "word-island-check-i4-l19-u4-3",
+      "path": "/kids/media/word-island/check-i4-l19-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "gift"
+    },
+    {
+      "id": "word-island-check-i4-l19-u4-4",
+      "path": "/kids/media/word-island/check-i4-l19-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "planet"
+    },
+    {
+      "id": "word-island-check-i4-l19-u4-5",
+      "path": "/kids/media/word-island/check-i4-l19-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "stamp"
+    },
+    {
+      "id": "word-island-check-i4-l19-u5-1",
+      "path": "/kids/media/word-island/check-i4-l19-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "diary"
+    },
+    {
+      "id": "word-island-check-i4-l19-u5-2",
+      "path": "/kids/media/word-island/check-i4-l19-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "photo"
+    },
+    {
+      "id": "word-island-check-i4-l19-u5-3",
+      "path": "/kids/media/word-island/check-i4-l19-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "envelope"
+    },
+    {
+      "id": "word-island-check-i4-l19-u5-4",
+      "path": "/kids/media/word-island/check-i4-l19-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "magazine"
+    },
+    {
+      "id": "word-island-check-i4-l19-u5-5",
+      "path": "/kids/media/word-island/check-i4-l19-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "mask"
+    },
+    {
+      "id": "word-island-check-i4-l19-u6-1",
+      "path": "/kids/media/word-island/check-i4-l19-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "heavy"
+    },
+    {
+      "id": "word-island-check-i4-l19-u6-2",
+      "path": "/kids/media/word-island/check-i4-l19-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "planet"
+    },
+    {
+      "id": "word-island-check-i4-l19-u6-3",
+      "path": "/kids/media/word-island/check-i4-l19-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "diary"
+    },
+    {
+      "id": "word-island-check-i4-l19-u6-4",
+      "path": "/kids/media/word-island/check-i4-l19-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "court"
+    },
+    {
+      "id": "word-island-check-i4-l19-u6-5",
+      "path": "/kids/media/word-island/check-i4-l19-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "rocket"
+    },
+    {
+      "id": "word-island-check-i4-l20-u1-1",
+      "path": "/kids/media/word-island/check-i4-l20-u1-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crown"
+    },
+    {
+      "id": "word-island-check-i4-l20-u1-2",
+      "path": "/kids/media/word-island/check-i4-l20-u1-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "full"
+    },
+    {
+      "id": "word-island-check-i4-l20-u1-3",
+      "path": "/kids/media/word-island/check-i4-l20-u1-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "giant"
+    },
+    {
+      "id": "word-island-check-i4-l20-u1-4",
+      "path": "/kids/media/word-island/check-i4-l20-u1-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ghost"
+    },
+    {
+      "id": "word-island-check-i4-l20-u1-5",
+      "path": "/kids/media/word-island/check-i4-l20-u1-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "crown"
+    },
+    {
+      "id": "word-island-check-i4-l20-u2-1",
+      "path": "/kids/media/word-island/check-i4-l20-u2-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "picture"
+    },
+    {
+      "id": "word-island-check-i4-l20-u2-2",
+      "path": "/kids/media/word-island/check-i4-l20-u2-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "office"
+    },
+    {
+      "id": "word-island-check-i4-l20-u2-3",
+      "path": "/kids/media/word-island/check-i4-l20-u2-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tower"
+    },
+    {
+      "id": "word-island-check-i4-l20-u2-4",
+      "path": "/kids/media/word-island/check-i4-l20-u2-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "high"
+    },
+    {
+      "id": "word-island-check-i4-l20-u2-5",
+      "path": "/kids/media/word-island/check-i4-l20-u2-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "palace"
+    },
+    {
+      "id": "word-island-check-i4-l20-u3-1",
+      "path": "/kids/media/word-island/check-i4-l20-u3-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "smell"
+    },
+    {
+      "id": "word-island-check-i4-l20-u3-2",
+      "path": "/kids/media/word-island/check-i4-l20-u3-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "coffee"
+    },
+    {
+      "id": "word-island-check-i4-l20-u3-3",
+      "path": "/kids/media/word-island/check-i4-l20-u3-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "steak"
+    },
+    {
+      "id": "word-island-check-i4-l20-u3-4",
+      "path": "/kids/media/word-island/check-i4-l20-u3-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "sugar"
+    },
+    {
+      "id": "word-island-check-i4-l20-u3-5",
+      "path": "/kids/media/word-island/check-i4-l20-u3-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "pool"
+    },
+    {
+      "id": "word-island-check-i4-l20-u4-1",
+      "path": "/kids/media/word-island/check-i4-l20-u4-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "field"
+    },
+    {
+      "id": "word-island-check-i4-l20-u4-2",
+      "path": "/kids/media/word-island/check-i4-l20-u4-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tennis"
+    },
+    {
+      "id": "word-island-check-i4-l20-u4-3",
+      "path": "/kids/media/word-island/check-i4-l20-u4-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "field"
+    },
+    {
+      "id": "word-island-check-i4-l20-u4-4",
+      "path": "/kids/media/word-island/check-i4-l20-u4-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tennis"
+    },
+    {
+      "id": "word-island-check-i4-l20-u4-5",
+      "path": "/kids/media/word-island/check-i4-l20-u4-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "field"
+    },
+    {
+      "id": "word-island-check-i4-l20-u5-1",
+      "path": "/kids/media/word-island/check-i4-l20-u5-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "shoulder"
+    },
+    {
+      "id": "word-island-check-i4-l20-u5-2",
+      "path": "/kids/media/word-island/check-i4-l20-u5-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "toe"
+    },
+    {
+      "id": "word-island-check-i4-l20-u5-3",
+      "path": "/kids/media/word-island/check-i4-l20-u5-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "tongue"
+    },
+    {
+      "id": "word-island-check-i4-l20-u5-4",
+      "path": "/kids/media/word-island/check-i4-l20-u5-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "cheek"
+    },
+    {
+      "id": "word-island-check-i4-l20-u5-5",
+      "path": "/kids/media/word-island/check-i4-l20-u5-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "knee"
+    },
+    {
+      "id": "word-island-check-i4-l20-u6-1",
+      "path": "/kids/media/word-island/check-i4-l20-u6-1.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "toe"
+    },
+    {
+      "id": "word-island-check-i4-l20-u6-2",
+      "path": "/kids/media/word-island/check-i4-l20-u6-2.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "picture"
+    },
+    {
+      "id": "word-island-check-i4-l20-u6-3",
+      "path": "/kids/media/word-island/check-i4-l20-u6-3.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "breakfast"
+    },
+    {
+      "id": "word-island-check-i4-l20-u6-4",
+      "path": "/kids/media/word-island/check-i4-l20-u6-4.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "knee"
+    },
+    {
+      "id": "word-island-check-i4-l20-u6-5",
+      "path": "/kids/media/word-island/check-i4-l20-u6-5.wav",
+      "lang": "en",
+      "role": "quiz",
+      "text": "ghost"
+    },
+    {
+      "id": "word-island-csent-above",
+      "path": "/kids/media/word-island/csent-above.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The bird is above the tree."
+    },
+    {
+      "id": "word-island-csent-across",
+      "path": "/kids/media/word-island/csent-across.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The duck swims across the pond."
+    },
+    {
+      "id": "word-island-csent-along",
+      "path": "/kids/media/word-island/csent-along.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The ant walks along the stick."
+    },
+    {
+      "id": "word-island-csent-around",
+      "path": "/kids/media/word-island/csent-around.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog runs around the tree."
+    },
+    {
+      "id": "word-island-csent-away",
+      "path": "/kids/media/word-island/csent-away.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog runs away."
+    },
+    {
+      "id": "word-island-csent-back",
+      "path": "/kids/media/word-island/csent-back.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The dog runs back."
+    },
+    {
+      "id": "word-island-csent-below",
+      "path": "/kids/media/word-island/csent-below.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The fish is below the boat."
+    },
+    {
+      "id": "word-island-csent-front",
+      "path": "/kids/media/word-island/csent-front.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat is at the front of the bus."
+    },
+    {
+      "id": "word-island-csent-give",
+      "path": "/kids/media/word-island/csent-give.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Pip gives Kit a ball."
+    },
+    {
+      "id": "word-island-csent-in",
+      "path": "/kids/media/word-island/csent-in.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The ball is in the box."
+    },
+    {
+      "id": "word-island-csent-into",
+      "path": "/kids/media/word-island/csent-into.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The frog jumps into the box."
+    },
+    {
+      "id": "word-island-csent-near",
+      "path": "/kids/media/word-island/csent-near.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat sits near the lamp."
+    },
+    {
+      "id": "word-island-csent-off",
+      "path": "/kids/media/word-island/csent-off.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat jumps off the box."
+    },
+    {
+      "id": "word-island-csent-on",
+      "path": "/kids/media/word-island/csent-on.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The ball is on the box."
+    },
+    {
+      "id": "word-island-csent-out",
+      "path": "/kids/media/word-island/csent-out.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The cat comes out."
+    },
+    {
+      "id": "word-island-csent-over",
+      "path": "/kids/media/word-island/csent-over.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The ball goes over the box."
+    },
+    {
+      "id": "word-island-csent-put",
+      "path": "/kids/media/word-island/csent-put.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Pip puts the cup on the shelf."
+    },
+    {
+      "id": "word-island-csent-under",
+      "path": "/kids/media/word-island/csent-under.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The ball is under the box."
+    },
+    {
+      "id": "word-island-fsent-agreed",
+      "path": "/kids/media/word-island/fsent-agreed.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We all agreed."
+    },
+    {
+      "id": "word-island-fsent-anyone",
+      "path": "/kids/media/word-island/fsent-anyone.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Is anyone here?"
+    },
+    {
+      "id": "word-island-fsent-aunty",
+      "path": "/kids/media/word-island/fsent-aunty.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Aunty, come and play!"
+    },
+    {
+      "id": "word-island-fsent-baba",
+      "path": "/kids/media/word-island/fsent-baba.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Baba, look at me!"
+    },
+    {
+      "id": "word-island-fsent-being",
+      "path": "/kids/media/word-island/fsent-being.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Thank you for being kind."
+    },
+    {
+      "id": "word-island-fsent-biggest",
+      "path": "/kids/media/word-island/fsent-biggest.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This is the biggest cake."
+    },
+    {
+      "id": "word-island-fsent-bye",
+      "path": "/kids/media/word-island/fsent-bye.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Bye, see you later!"
+    },
+    {
+      "id": "word-island-fsent-celebrate",
+      "path": "/kids/media/word-island/fsent-celebrate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We celebrate my birthday."
+    },
+    {
+      "id": "word-island-fsent-clap",
+      "path": "/kids/media/word-island/fsent-clap.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Clap your hands."
+    },
+    {
+      "id": "word-island-fsent-closer",
+      "path": "/kids/media/word-island/fsent-closer.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Come closer to me."
+    },
+    {
+      "id": "word-island-fsent-cluck",
+      "path": "/kids/media/word-island/fsent-cluck.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The hen says cluck."
+    },
+    {
+      "id": "word-island-fsent-crawl",
+      "path": "/kids/media/word-island/fsent-crawl.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Babies crawl on the floor."
+    },
+    {
+      "id": "word-island-fsent-crop",
+      "path": "/kids/media/word-island/fsent-crop.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The farmer cuts the crop."
+    },
+    {
+      "id": "word-island-fsent-disappear",
+      "path": "/kids/media/word-island/fsent-disappear.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The bubbles disappear."
+    },
+    {
+      "id": "word-island-fsent-dr",
+      "path": "/kids/media/word-island/fsent-dr.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Dr. Pip is here."
+    },
+    {
+      "id": "word-island-fsent-easy",
+      "path": "/kids/media/word-island/fsent-easy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This game is easy."
+    },
+    {
+      "id": "word-island-fsent-everybody",
+      "path": "/kids/media/word-island/fsent-everybody.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Everybody, sit down."
+    },
+    {
+      "id": "word-island-fsent-exclaimed",
+      "path": "/kids/media/word-island/fsent-exclaimed.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Wow! she exclaimed."
+    },
+    {
+      "id": "word-island-fsent-fetch",
+      "path": "/kids/media/word-island/fsent-fetch.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Dogs can fetch a ball."
+    },
+    {
+      "id": "word-island-fsent-hey",
+      "path": "/kids/media/word-island/fsent-hey.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Hey, look at this!"
+    },
+    {
+      "id": "word-island-fsent-hop",
+      "path": "/kids/media/word-island/fsent-hop.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can hop on one leg."
+    },
+    {
+      "id": "word-island-fsent-important",
+      "path": "/kids/media/word-island/fsent-important.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This is important."
+    },
+    {
+      "id": "word-island-fsent-isn_t",
+      "path": "/kids/media/word-island/fsent-isn_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It isn't my cat."
+    },
+    {
+      "id": "word-island-fsent-less",
+      "path": "/kids/media/word-island/fsent-less.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I want less rice."
+    },
+    {
+      "id": "word-island-fsent-longer",
+      "path": "/kids/media/word-island/fsent-longer.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This rope is longer."
+    },
+    {
+      "id": "word-island-fsent-lovely",
+      "path": "/kids/media/word-island/fsent-lovely.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "What a lovely day!"
+    },
+    {
+      "id": "word-island-fsent-mine",
+      "path": "/kids/media/word-island/fsent-mine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "This ball is mine."
+    },
+    {
+      "id": "word-island-fsent-mum",
+      "path": "/kids/media/word-island/fsent-mum.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Mum, I am home!"
+    },
+    {
+      "id": "word-island-fsent-mummy",
+      "path": "/kids/media/word-island/fsent-mummy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Mummy, look at me!"
+    },
+    {
+      "id": "word-island-fsent-myself",
+      "path": "/kids/media/word-island/fsent-myself.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I did it myself."
+    },
+    {
+      "id": "word-island-fsent-nearby",
+      "path": "/kids/media/word-island/fsent-nearby.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The park is nearby."
+    },
+    {
+      "id": "word-island-fsent-nobody",
+      "path": "/kids/media/word-island/fsent-nobody.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Nobody is at home."
+    },
+    {
+      "id": "word-island-fsent-o_clock",
+      "path": "/kids/media/word-island/fsent-o_clock.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is three o'clock."
+    },
+    {
+      "id": "word-island-fsent-older",
+      "path": "/kids/media/word-island/fsent-older.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "My sister is older."
+    },
+    {
+      "id": "word-island-fsent-onto",
+      "path": "/kids/media/word-island/fsent-onto.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The frog jumps onto the box."
+    },
+    {
+      "id": "word-island-fsent-puff",
+      "path": "/kids/media/word-island/fsent-puff.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Puff! The wind blows."
+    },
+    {
+      "id": "word-island-fsent-sibling",
+      "path": "/kids/media/word-island/fsent-sibling.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "My sibling is little."
+    },
+    {
+      "id": "word-island-fsent-sigh",
+      "path": "/kids/media/word-island/fsent-sigh.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I sigh and sit down."
+    },
+    {
+      "id": "word-island-fsent-sir",
+      "path": "/kids/media/word-island/fsent-sir.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Thank you, sir."
+    },
+    {
+      "id": "word-island-fsent-slowly",
+      "path": "/kids/media/word-island/fsent-slowly.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "The snail goes slowly."
+    },
+    {
+      "id": "word-island-fsent-sneeze",
+      "path": "/kids/media/word-island/fsent-sneeze.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I sneeze in the spring."
+    },
+    {
+      "id": "word-island-fsent-somewhere",
+      "path": "/kids/media/word-island/fsent-somewhere.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "My cat is somewhere."
+    },
+    {
+      "id": "word-island-fsent-spin",
+      "path": "/kids/media/word-island/fsent-spin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can spin around."
+    },
+    {
+      "id": "word-island-fsent-taller",
+      "path": "/kids/media/word-island/fsent-taller.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Dad is taller than me."
+    },
+    {
+      "id": "word-island-fsent-they_re",
+      "path": "/kids/media/word-island/fsent-they_re.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "They're my friends."
+    },
+    {
+      "id": "word-island-fsent-wasn_t",
+      "path": "/kids/media/word-island/fsent-wasn_t.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It wasn't me."
+    },
+    {
+      "id": "word-island-fsent-we_re",
+      "path": "/kids/media/word-island/fsent-we_re.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "We're at the park."
+    },
+    {
+      "id": "word-island-fsent-whip",
+      "path": "/kids/media/word-island/fsent-whip.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Whip the cream fast."
+    },
+    {
+      "id": "word-island-fsent-whose",
+      "path": "/kids/media/word-island/fsent-whose.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Whose hat is this?"
+    },
+    {
+      "id": "word-island-fsent-wow",
+      "path": "/kids/media/word-island/fsent-wow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Wow, a big cake!"
+    },
+    {
+      "id": "word-island-fsent-you_ll",
+      "path": "/kids/media/word-island/fsent-you_ll.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "You'll like this book."
+    },
+    {
+      "id": "word-island-guide-sentence-build",
+      "path": "/kids/media/word-island/guide-sentence-build.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "문장을 듣고 낱말 조각을 차례로 놓아요."
+    },
+    {
+      "id": "word-island-guide-sight-pop",
+      "path": "/kids/media/word-island/guide-sight-pop.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "소리를 듣고 그 낱말 풍선을 터뜨려요."
+    },
+    {
+      "id": "word-island-guide-word-sort",
+      "path": "/kids/media/word-island/guide-word-sort.wav",
+      "lang": "ko",
+      "role": "guide",
+      "text": "낱말을 읽고 물건 바구니와 동작 바구니에 나눠 넣어요."
+    },
+    {
+      "id": "word-island-pair-ant-bug",
+      "path": "/kids/media/word-island/pair-ant-bug.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "ant. bug."
+    },
+    {
+      "id": "word-island-pair-balloon-rainbow",
+      "path": "/kids/media/word-island/pair-balloon-rainbow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "balloon. rainbow."
+    },
+    {
+      "id": "word-island-pair-basket-read",
+      "path": "/kids/media/word-island/pair-basket-read.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "basket. read."
+    },
+    {
+      "id": "word-island-pair-biscuit-coffee",
+      "path": "/kids/media/word-island/pair-biscuit-coffee.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "biscuit. coffee."
+    },
+    {
+      "id": "word-island-pair-blanket-bowl",
+      "path": "/kids/media/word-island/pair-blanket-bowl.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "blanket. bowl."
+    },
+    {
+      "id": "word-island-pair-break-crayon",
+      "path": "/kids/media/word-island/pair-break-crayon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "break. crayon."
+    },
+    {
+      "id": "word-island-pair-brick-field",
+      "path": "/kids/media/word-island/pair-brick-field.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "brick. field."
+    },
+    {
+      "id": "word-island-pair-bridge-race",
+      "path": "/kids/media/word-island/pair-bridge-race.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "bridge. race."
+    },
+    {
+      "id": "word-island-pair-build-drop",
+      "path": "/kids/media/word-island/pair-build-drop.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "build. drop."
+    },
+    {
+      "id": "word-island-pair-burn-listen",
+      "path": "/kids/media/word-island/pair-burn-listen.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "burn. listen."
+    },
+    {
+      "id": "word-island-pair-carry-scissors",
+      "path": "/kids/media/word-island/pair-carry-scissors.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "carry. scissors."
+    },
+    {
+      "id": "word-island-pair-castle-island",
+      "path": "/kids/media/word-island/pair-castle-island.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "castle. island."
+    },
+    {
+      "id": "word-island-pair-cheek-shoulder",
+      "path": "/kids/media/word-island/pair-cheek-shoulder.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "cheek. shoulder."
+    },
+    {
+      "id": "word-island-pair-church-delicious",
+      "path": "/kids/media/word-island/pair-church-delicious.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "church. delicious."
+    },
+    {
+      "id": "word-island-pair-court-heavy",
+      "path": "/kids/media/word-island/pair-court-heavy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "court. heavy."
+    },
+    {
+      "id": "word-island-pair-crown-ghost",
+      "path": "/kids/media/word-island/pair-crown-ghost.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "crown. ghost."
+    },
+    {
+      "id": "word-island-pair-curtain-fence",
+      "path": "/kids/media/word-island/pair-curtain-fence.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "curtain. fence."
+    },
+    {
+      "id": "word-island-pair-dictionary-magazine",
+      "path": "/kids/media/word-island/pair-dictionary-magazine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "dictionary. magazine."
+    },
+    {
+      "id": "word-island-pair-dish-plate",
+      "path": "/kids/media/word-island/pair-dish-plate.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "dish. plate."
+    },
+    {
+      "id": "word-island-pair-dolphin-whale",
+      "path": "/kids/media/word-island/pair-dolphin-whale.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "dolphin. whale."
+    },
+    {
+      "id": "word-island-pair-drop-build",
+      "path": "/kids/media/word-island/pair-drop-build.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "drop. build."
+    },
+    {
+      "id": "word-island-pair-envelope-diary",
+      "path": "/kids/media/word-island/pair-envelope-diary.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "envelope. diary."
+    },
+    {
+      "id": "word-island-pair-fence-bowl",
+      "path": "/kids/media/word-island/pair-fence-bowl.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "fence. bowl."
+    },
+    {
+      "id": "word-island-pair-frog-pet",
+      "path": "/kids/media/word-island/pair-frog-pet.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "frog. pet."
+    },
+    {
+      "id": "word-island-pair-garage-lamp",
+      "path": "/kids/media/word-island/pair-garage-lamp.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "garage. lamp."
+    },
+    {
+      "id": "word-island-pair-giant-full",
+      "path": "/kids/media/word-island/pair-giant-full.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "giant. full."
+    },
+    {
+      "id": "word-island-pair-gift-stamp",
+      "path": "/kids/media/word-island/pair-gift-stamp.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "gift. stamp."
+    },
+    {
+      "id": "word-island-pair-giraffe-zebra",
+      "path": "/kids/media/word-island/pair-giraffe-zebra.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "giraffe. zebra."
+    },
+    {
+      "id": "word-island-pair-help-badminton",
+      "path": "/kids/media/word-island/pair-help-badminton.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "help. badminton."
+    },
+    {
+      "id": "word-island-pair-help-push",
+      "path": "/kids/media/word-island/pair-help-push.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "help. push."
+    },
+    {
+      "id": "word-island-pair-high-full",
+      "path": "/kids/media/word-island/pair-high-full.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "high. full."
+    },
+    {
+      "id": "word-island-pair-honey-pie",
+      "path": "/kids/media/word-island/pair-honey-pie.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "honey. pie."
+    },
+    {
+      "id": "word-island-pair-knee-toe",
+      "path": "/kids/media/word-island/pair-knee-toe.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "knee. toe."
+    },
+    {
+      "id": "word-island-pair-lemon-melon",
+      "path": "/kids/media/word-island/pair-lemon-melon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lemon. melon."
+    },
+    {
+      "id": "word-island-pair-lie-badminton",
+      "path": "/kids/media/word-island/pair-lie-badminton.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "lie. badminton."
+    },
+    {
+      "id": "word-island-pair-light-bridge",
+      "path": "/kids/media/word-island/pair-light-bridge.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "light. bridge."
+    },
+    {
+      "id": "word-island-pair-listen-burn",
+      "path": "/kids/media/word-island/pair-listen-burn.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "listen. burn."
+    },
+    {
+      "id": "word-island-pair-mask-restaurant",
+      "path": "/kids/media/word-island/pair-mask-restaurant.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "mask. restaurant."
+    },
+    {
+      "id": "word-island-pair-mirror-shelf",
+      "path": "/kids/media/word-island/pair-mirror-shelf.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "mirror. shelf."
+    },
+    {
+      "id": "word-island-pair-nest-leaf",
+      "path": "/kids/media/word-island/pair-nest-leaf.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "nest. leaf."
+    },
+    {
+      "id": "word-island-pair-night-light",
+      "path": "/kids/media/word-island/pair-night-light.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "night. light."
+    },
+    {
+      "id": "word-island-pair-oven-bowl",
+      "path": "/kids/media/word-island/pair-oven-bowl.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "oven. bowl."
+    },
+    {
+      "id": "word-island-pair-palace-office",
+      "path": "/kids/media/word-island/pair-palace-office.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "palace. office."
+    },
+    {
+      "id": "word-island-pair-pan-pot",
+      "path": "/kids/media/word-island/pair-pan-pot.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pan. pot."
+    },
+    {
+      "id": "word-island-pair-pear-strawberry",
+      "path": "/kids/media/word-island/pair-pear-strawberry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pear. strawberry."
+    },
+    {
+      "id": "word-island-pair-photo-puzzle",
+      "path": "/kids/media/word-island/pair-photo-puzzle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "photo. puzzle."
+    },
+    {
+      "id": "word-island-pair-picture-tower",
+      "path": "/kids/media/word-island/pair-picture-tower.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "picture. tower."
+    },
+    {
+      "id": "word-island-pair-planet-coin",
+      "path": "/kids/media/word-island/pair-planet-coin.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "planet. coin."
+    },
+    {
+      "id": "word-island-pair-pocket-glove",
+      "path": "/kids/media/word-island/pair-pocket-glove.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pocket. glove."
+    },
+    {
+      "id": "word-island-pair-police-rocket",
+      "path": "/kids/media/word-island/pair-police-rocket.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "police. rocket."
+    },
+    {
+      "id": "word-island-pair-pool-little",
+      "path": "/kids/media/word-island/pair-pool-little.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "pool. little."
+    },
+    {
+      "id": "word-island-pair-present-jeans",
+      "path": "/kids/media/word-island/pair-present-jeans.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "present. jeans."
+    },
+    {
+      "id": "word-island-pair-present-night",
+      "path": "/kids/media/word-island/pair-present-night.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "present. night."
+    },
+    {
+      "id": "word-island-pair-prince-circle",
+      "path": "/kids/media/word-island/pair-prince-circle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "prince. circle."
+    },
+    {
+      "id": "word-island-pair-race-curtain",
+      "path": "/kids/media/word-island/pair-race-curtain.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "race. curtain."
+    },
+    {
+      "id": "word-island-pair-restaurant-rocket",
+      "path": "/kids/media/word-island/pair-restaurant-rocket.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "restaurant. rocket."
+    },
+    {
+      "id": "word-island-pair-scissors-bug",
+      "path": "/kids/media/word-island/pair-scissors-bug.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "scissors. bug."
+    },
+    {
+      "id": "word-island-pair-seed-bean",
+      "path": "/kids/media/word-island/pair-seed-bean.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "seed. bean."
+    },
+    {
+      "id": "word-island-pair-sheep-snake",
+      "path": "/kids/media/word-island/pair-sheep-snake.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sheep. snake."
+    },
+    {
+      "id": "word-island-pair-shower-present",
+      "path": "/kids/media/word-island/pair-shower-present.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "shower. present."
+    },
+    {
+      "id": "word-island-pair-smell-sugar",
+      "path": "/kids/media/word-island/pair-smell-sugar.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "smell. sugar."
+    },
+    {
+      "id": "word-island-pair-snack-picnic",
+      "path": "/kids/media/word-island/pair-snack-picnic.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "snack. picnic."
+    },
+    {
+      "id": "word-island-pair-stairs-roof",
+      "path": "/kids/media/word-island/pair-stairs-roof.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "stairs. roof."
+    },
+    {
+      "id": "word-island-pair-steak-breakfast",
+      "path": "/kids/media/word-island/pair-steak-breakfast.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "steak. breakfast."
+    },
+    {
+      "id": "word-island-pair-subway-scarf",
+      "path": "/kids/media/word-island/pair-subway-scarf.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "subway. scarf."
+    },
+    {
+      "id": "word-island-pair-summer-winter",
+      "path": "/kids/media/word-island/pair-summer-winter.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "summer. winter."
+    },
+    {
+      "id": "word-island-pair-sweater-jeans",
+      "path": "/kids/media/word-island/pair-sweater-jeans.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sweater. jeans."
+    },
+    {
+      "id": "word-island-pair-sweater-scarf",
+      "path": "/kids/media/word-island/pair-sweater-scarf.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "sweater. scarf."
+    },
+    {
+      "id": "word-island-pair-television-basketball",
+      "path": "/kids/media/word-island/pair-television-basketball.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "television. basketball."
+    },
+    {
+      "id": "word-island-pair-television-delicious",
+      "path": "/kids/media/word-island/pair-television-delicious.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "television. delicious."
+    },
+    {
+      "id": "word-island-pair-tennis-bubble",
+      "path": "/kids/media/word-island/pair-tennis-bubble.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "tennis. bubble."
+    },
+    {
+      "id": "word-island-pair-toast-tea",
+      "path": "/kids/media/word-island/pair-toast-tea.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "toast. tea."
+    },
+    {
+      "id": "word-island-pair-tongue-read",
+      "path": "/kids/media/word-island/pair-tongue-read.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "tongue. read."
+    },
+    {
+      "id": "word-island-pair-umbrella-basketball",
+      "path": "/kids/media/word-island/pair-umbrella-basketball.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "umbrella. basketball."
+    },
+    {
+      "id": "word-island-pair-uniform-towel",
+      "path": "/kids/media/word-island/pair-uniform-towel.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "uniform. towel."
+    },
+    {
+      "id": "word-island-pair-wear-ribbon",
+      "path": "/kids/media/word-island/pair-wear-ribbon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wear. ribbon."
+    },
+    {
+      "id": "word-island-pair-wheel-heavy",
+      "path": "/kids/media/word-island/pair-wheel-heavy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wheel. heavy."
+    },
+    {
+      "id": "word-island-pair-wheel-oven",
+      "path": "/kids/media/word-island/pair-wheel-oven.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "wheel. oven."
+    },
+    {
+      "id": "word-island-sent-ant",
+      "path": "/kids/media/word-island/sent-ant.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ant."
+    },
+    {
+      "id": "word-island-sent-badminton",
+      "path": "/kids/media/word-island/sent-badminton.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the badminton."
+    },
+    {
+      "id": "word-island-sent-balloon",
+      "path": "/kids/media/word-island/sent-balloon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the balloon."
+    },
+    {
+      "id": "word-island-sent-basketball",
+      "path": "/kids/media/word-island/sent-basketball.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the basketball."
+    },
+    {
+      "id": "word-island-sent-blanket",
+      "path": "/kids/media/word-island/sent-blanket.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the blanket."
+    },
+    {
+      "id": "word-island-sent-break",
+      "path": "/kids/media/word-island/sent-break.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can break."
+    },
+    {
+      "id": "word-island-sent-bridge",
+      "path": "/kids/media/word-island/sent-bridge.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bridge."
+    },
+    {
+      "id": "word-island-sent-bubble",
+      "path": "/kids/media/word-island/sent-bubble.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the bubble."
+    },
+    {
+      "id": "word-island-sent-build",
+      "path": "/kids/media/word-island/sent-build.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can build."
+    },
+    {
+      "id": "word-island-sent-burn",
+      "path": "/kids/media/word-island/sent-burn.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can burn."
+    },
+    {
+      "id": "word-island-sent-carry",
+      "path": "/kids/media/word-island/sent-carry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can carry."
+    },
+    {
+      "id": "word-island-sent-castle",
+      "path": "/kids/media/word-island/sent-castle.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the castle."
+    },
+    {
+      "id": "word-island-sent-crayon",
+      "path": "/kids/media/word-island/sent-crayon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crayon."
+    },
+    {
+      "id": "word-island-sent-crown",
+      "path": "/kids/media/word-island/sent-crown.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the crown."
+    },
+    {
+      "id": "word-island-sent-curtain",
+      "path": "/kids/media/word-island/sent-curtain.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the curtain."
+    },
+    {
+      "id": "word-island-sent-delicious",
+      "path": "/kids/media/word-island/sent-delicious.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is delicious."
+    },
+    {
+      "id": "word-island-sent-dictionary",
+      "path": "/kids/media/word-island/sent-dictionary.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the dictionary."
+    },
+    {
+      "id": "word-island-sent-drop",
+      "path": "/kids/media/word-island/sent-drop.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can drop."
+    },
+    {
+      "id": "word-island-sent-frog",
+      "path": "/kids/media/word-island/sent-frog.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the frog."
+    },
+    {
+      "id": "word-island-sent-giant",
+      "path": "/kids/media/word-island/sent-giant.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the giant."
+    },
+    {
+      "id": "word-island-sent-gift",
+      "path": "/kids/media/word-island/sent-gift.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the gift."
+    },
+    {
+      "id": "word-island-sent-glove",
+      "path": "/kids/media/word-island/sent-glove.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the glove."
+    },
+    {
+      "id": "word-island-sent-heavy",
+      "path": "/kids/media/word-island/sent-heavy.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "It is heavy."
+    },
+    {
+      "id": "word-island-sent-jeans",
+      "path": "/kids/media/word-island/sent-jeans.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the jeans."
+    },
+    {
+      "id": "word-island-sent-knee",
+      "path": "/kids/media/word-island/sent-knee.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the knee."
+    },
+    {
+      "id": "word-island-sent-lemon",
+      "path": "/kids/media/word-island/sent-lemon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the lemon."
+    },
+    {
+      "id": "word-island-sent-lie",
+      "path": "/kids/media/word-island/sent-lie.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can lie."
+    },
+    {
+      "id": "word-island-sent-light",
+      "path": "/kids/media/word-island/sent-light.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the light."
+    },
+    {
+      "id": "word-island-sent-listen",
+      "path": "/kids/media/word-island/sent-listen.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can listen."
+    },
+    {
+      "id": "word-island-sent-magazine",
+      "path": "/kids/media/word-island/sent-magazine.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the magazine."
+    },
+    {
+      "id": "word-island-sent-night",
+      "path": "/kids/media/word-island/sent-night.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the night."
+    },
+    {
+      "id": "word-island-sent-oven",
+      "path": "/kids/media/word-island/sent-oven.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the oven."
+    },
+    {
+      "id": "word-island-sent-palace",
+      "path": "/kids/media/word-island/sent-palace.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the palace."
+    },
+    {
+      "id": "word-island-sent-pear",
+      "path": "/kids/media/word-island/sent-pear.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pear."
+    },
+    {
+      "id": "word-island-sent-picnic",
+      "path": "/kids/media/word-island/sent-picnic.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the picnic."
+    },
+    {
+      "id": "word-island-sent-police",
+      "path": "/kids/media/word-island/sent-police.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the police."
+    },
+    {
+      "id": "word-island-sent-pot",
+      "path": "/kids/media/word-island/sent-pot.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the pot."
+    },
+    {
+      "id": "word-island-sent-present",
+      "path": "/kids/media/word-island/sent-present.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the present."
+    },
+    {
+      "id": "word-island-sent-race",
+      "path": "/kids/media/word-island/sent-race.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the race."
+    },
+    {
+      "id": "word-island-sent-rainbow",
+      "path": "/kids/media/word-island/sent-rainbow.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the rainbow."
+    },
+    {
+      "id": "word-island-sent-ribbon",
+      "path": "/kids/media/word-island/sent-ribbon.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the ribbon."
+    },
+    {
+      "id": "word-island-sent-scarf",
+      "path": "/kids/media/word-island/sent-scarf.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the scarf."
+    },
+    {
+      "id": "word-island-sent-shower",
+      "path": "/kids/media/word-island/sent-shower.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the shower."
+    },
+    {
+      "id": "word-island-sent-smell",
+      "path": "/kids/media/word-island/sent-smell.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can smell."
+    },
+    {
+      "id": "word-island-sent-stamp",
+      "path": "/kids/media/word-island/sent-stamp.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the stamp."
+    },
+    {
+      "id": "word-island-sent-steak",
+      "path": "/kids/media/word-island/sent-steak.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the steak."
+    },
+    {
+      "id": "word-island-sent-strawberry",
+      "path": "/kids/media/word-island/sent-strawberry.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the strawberry."
+    },
+    {
+      "id": "word-island-sent-subway",
+      "path": "/kids/media/word-island/sent-subway.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the subway."
+    },
+    {
+      "id": "word-island-sent-sweater",
+      "path": "/kids/media/word-island/sent-sweater.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the sweater."
+    },
+    {
+      "id": "word-island-sent-television",
+      "path": "/kids/media/word-island/sent-television.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the television."
+    },
+    {
+      "id": "word-island-sent-tongue",
+      "path": "/kids/media/word-island/sent-tongue.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tongue."
+    },
+    {
+      "id": "word-island-sent-tower",
+      "path": "/kids/media/word-island/sent-tower.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the tower."
+    },
+    {
+      "id": "word-island-sent-umbrella",
+      "path": "/kids/media/word-island/sent-umbrella.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the umbrella."
+    },
+    {
+      "id": "word-island-sent-wear",
+      "path": "/kids/media/word-island/sent-wear.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "I can wear."
+    },
+    {
+      "id": "word-island-sent-wheel",
+      "path": "/kids/media/word-island/sent-wheel.wav",
+      "lang": "en",
+      "role": "book",
+      "text": "Look at the wheel."
+    },
+    {
+      "id": "word-island-words-a",
+      "path": "/kids/media/word-island/words/a.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "a"
+    },
+    {
+      "id": "word-island-words-about",
+      "path": "/kids/media/word-island/words/about.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "about"
+    },
+    {
+      "id": "word-island-words-above",
+      "path": "/kids/media/word-island/words/above.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "above"
+    },
+    {
+      "id": "word-island-words-across",
+      "path": "/kids/media/word-island/words/across.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "across"
+    },
+    {
+      "id": "word-island-words-aeroplane",
+      "path": "/kids/media/word-island/words/aeroplane.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "aeroplane"
+    },
+    {
+      "id": "word-island-words-after",
+      "path": "/kids/media/word-island/words/after.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "after"
+    },
+    {
+      "id": "word-island-words-again",
+      "path": "/kids/media/word-island/words/again.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "again"
+    },
+    {
+      "id": "word-island-words-against",
+      "path": "/kids/media/word-island/words/against.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "against"
+    },
+    {
+      "id": "word-island-words-ago",
+      "path": "/kids/media/word-island/words/ago.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ago"
+    },
+    {
+      "id": "word-island-words-agreed",
+      "path": "/kids/media/word-island/words/agreed.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "agreed"
+    },
+    {
+      "id": "word-island-words-ahead",
+      "path": "/kids/media/word-island/words/ahead.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ahead"
+    },
+    {
+      "id": "word-island-words-alien",
+      "path": "/kids/media/word-island/words/alien.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "alien"
+    },
+    {
+      "id": "word-island-words-all",
+      "path": "/kids/media/word-island/words/all.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "all"
+    },
+    {
+      "id": "word-island-words-almost",
+      "path": "/kids/media/word-island/words/almost.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "almost"
+    },
+    {
+      "id": "word-island-words-along",
+      "path": "/kids/media/word-island/words/along.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "along"
+    },
+    {
+      "id": "word-island-words-already",
+      "path": "/kids/media/word-island/words/already.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "already"
+    },
+    {
+      "id": "word-island-words-also",
+      "path": "/kids/media/word-island/words/also.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "also"
+    },
+    {
+      "id": "word-island-words-always",
+      "path": "/kids/media/word-island/words/always.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "always"
+    },
+    {
+      "id": "word-island-words-and",
+      "path": "/kids/media/word-island/words/and.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "and"
+    },
+    {
+      "id": "word-island-words-another",
+      "path": "/kids/media/word-island/words/another.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "another"
+    },
+    {
+      "id": "word-island-words-ant",
+      "path": "/kids/media/word-island/words/ant.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ant"
+    },
+    {
+      "id": "word-island-words-any",
+      "path": "/kids/media/word-island/words/any.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "any"
+    },
+    {
+      "id": "word-island-words-anyone",
+      "path": "/kids/media/word-island/words/anyone.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "anyone"
+    },
+    {
+      "id": "word-island-words-ape",
+      "path": "/kids/media/word-island/words/ape.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ape"
+    },
+    {
+      "id": "word-island-words-around",
+      "path": "/kids/media/word-island/words/around.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "around"
+    },
+    {
+      "id": "word-island-words-as",
+      "path": "/kids/media/word-island/words/as.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "as"
+    },
+    {
+      "id": "word-island-words-at",
+      "path": "/kids/media/word-island/words/at.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "at"
+    },
+    {
+      "id": "word-island-words-aunty",
+      "path": "/kids/media/word-island/words/aunty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "aunty"
+    },
+    {
+      "id": "word-island-words-away",
+      "path": "/kids/media/word-island/words/away.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "away"
+    },
+    {
+      "id": "word-island-words-baba",
+      "path": "/kids/media/word-island/words/baba.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "baba"
+    },
+    {
+      "id": "word-island-words-baboon",
+      "path": "/kids/media/word-island/words/baboon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "baboon"
+    },
+    {
+      "id": "word-island-words-back",
+      "path": "/kids/media/word-island/words/back.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "back"
+    },
+    {
+      "id": "word-island-words-badminton",
+      "path": "/kids/media/word-island/words/badminton.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "badminton"
+    },
+    {
+      "id": "word-island-words-balloon",
+      "path": "/kids/media/word-island/words/balloon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "balloon"
+    },
+    {
+      "id": "word-island-words-basket",
+      "path": "/kids/media/word-island/words/basket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "basket"
+    },
+    {
+      "id": "word-island-words-basketball",
+      "path": "/kids/media/word-island/words/basketball.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "basketball"
+    },
+    {
+      "id": "word-island-words-be",
+      "path": "/kids/media/word-island/words/be.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "be"
+    },
+    {
+      "id": "word-island-words-beak",
+      "path": "/kids/media/word-island/words/beak.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beak"
+    },
+    {
+      "id": "word-island-words-bean",
+      "path": "/kids/media/word-island/words/bean.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bean"
+    },
+    {
+      "id": "word-island-words-because",
+      "path": "/kids/media/word-island/words/because.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "because"
+    },
+    {
+      "id": "word-island-words-before",
+      "path": "/kids/media/word-island/words/before.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "before"
+    },
+    {
+      "id": "word-island-words-behind",
+      "path": "/kids/media/word-island/words/behind.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "behind"
+    },
+    {
+      "id": "word-island-words-being",
+      "path": "/kids/media/word-island/words/being.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "being"
+    },
+    {
+      "id": "word-island-words-below",
+      "path": "/kids/media/word-island/words/below.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "below"
+    },
+    {
+      "id": "word-island-words-beside",
+      "path": "/kids/media/word-island/words/beside.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "beside"
+    },
+    {
+      "id": "word-island-words-between",
+      "path": "/kids/media/word-island/words/between.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "between"
+    },
+    {
+      "id": "word-island-words-biggest",
+      "path": "/kids/media/word-island/words/biggest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "biggest"
+    },
+    {
+      "id": "word-island-words-biscuit",
+      "path": "/kids/media/word-island/words/biscuit.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "biscuit"
+    },
+    {
+      "id": "word-island-words-blanket",
+      "path": "/kids/media/word-island/words/blanket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "blanket"
+    },
+    {
+      "id": "word-island-words-both",
+      "path": "/kids/media/word-island/words/both.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "both"
+    },
+    {
+      "id": "word-island-words-bowl",
+      "path": "/kids/media/word-island/words/bowl.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bowl"
+    },
+    {
+      "id": "word-island-words-break",
+      "path": "/kids/media/word-island/words/break.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "break"
+    },
+    {
+      "id": "word-island-words-breakfast",
+      "path": "/kids/media/word-island/words/breakfast.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "breakfast"
+    },
+    {
+      "id": "word-island-words-brick",
+      "path": "/kids/media/word-island/words/brick.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "brick"
+    },
+    {
+      "id": "word-island-words-bridge",
+      "path": "/kids/media/word-island/words/bridge.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bridge"
+    },
+    {
+      "id": "word-island-words-bubble",
+      "path": "/kids/media/word-island/words/bubble.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bubble"
+    },
+    {
+      "id": "word-island-words-buffalo",
+      "path": "/kids/media/word-island/words/buffalo.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "buffalo"
+    },
+    {
+      "id": "word-island-words-bug",
+      "path": "/kids/media/word-island/words/bug.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bug"
+    },
+    {
+      "id": "word-island-words-build",
+      "path": "/kids/media/word-island/words/build.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "build"
+    },
+    {
+      "id": "word-island-words-building",
+      "path": "/kids/media/word-island/words/building.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "building"
+    },
+    {
+      "id": "word-island-words-burn",
+      "path": "/kids/media/word-island/words/burn.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "burn"
+    },
+    {
+      "id": "word-island-words-by",
+      "path": "/kids/media/word-island/words/by.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "by"
+    },
+    {
+      "id": "word-island-words-bye",
+      "path": "/kids/media/word-island/words/bye.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "bye"
+    },
+    {
+      "id": "word-island-words-camel",
+      "path": "/kids/media/word-island/words/camel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "camel"
+    },
+    {
+      "id": "word-island-words-can",
+      "path": "/kids/media/word-island/words/can.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "can"
+    },
+    {
+      "id": "word-island-words-carry",
+      "path": "/kids/media/word-island/words/carry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "carry"
+    },
+    {
+      "id": "word-island-words-castle",
+      "path": "/kids/media/word-island/words/castle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "castle"
+    },
+    {
+      "id": "word-island-words-celebrate",
+      "path": "/kids/media/word-island/words/celebrate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "celebrate"
+    },
+    {
+      "id": "word-island-words-cheek",
+      "path": "/kids/media/word-island/words/cheek.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cheek"
+    },
+    {
+      "id": "word-island-words-church",
+      "path": "/kids/media/word-island/words/church.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "church"
+    },
+    {
+      "id": "word-island-words-circle",
+      "path": "/kids/media/word-island/words/circle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "circle"
+    },
+    {
+      "id": "word-island-words-clap",
+      "path": "/kids/media/word-island/words/clap.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "clap"
+    },
+    {
+      "id": "word-island-words-claw",
+      "path": "/kids/media/word-island/words/claw.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "claw"
+    },
+    {
+      "id": "word-island-words-closer",
+      "path": "/kids/media/word-island/words/closer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "closer"
+    },
+    {
+      "id": "word-island-words-cloth",
+      "path": "/kids/media/word-island/words/cloth.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cloth"
+    },
+    {
+      "id": "word-island-words-cluck",
+      "path": "/kids/media/word-island/words/cluck.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cluck"
+    },
+    {
+      "id": "word-island-words-coffee",
+      "path": "/kids/media/word-island/words/coffee.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "coffee"
+    },
+    {
+      "id": "word-island-words-coin",
+      "path": "/kids/media/word-island/words/coin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "coin"
+    },
+    {
+      "id": "word-island-words-computer",
+      "path": "/kids/media/word-island/words/computer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "computer"
+    },
+    {
+      "id": "word-island-words-could",
+      "path": "/kids/media/word-island/words/could.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "could"
+    },
+    {
+      "id": "word-island-words-court",
+      "path": "/kids/media/word-island/words/court.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "court"
+    },
+    {
+      "id": "word-island-words-crawl",
+      "path": "/kids/media/word-island/words/crawl.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crawl"
+    },
+    {
+      "id": "word-island-words-crayon",
+      "path": "/kids/media/word-island/words/crayon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crayon"
+    },
+    {
+      "id": "word-island-words-cricket",
+      "path": "/kids/media/word-island/words/cricket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "cricket"
+    },
+    {
+      "id": "word-island-words-crop",
+      "path": "/kids/media/word-island/words/crop.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crop"
+    },
+    {
+      "id": "word-island-words-crown",
+      "path": "/kids/media/word-island/words/crown.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "crown"
+    },
+    {
+      "id": "word-island-words-curtain",
+      "path": "/kids/media/word-island/words/curtain.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "curtain"
+    },
+    {
+      "id": "word-island-words-deer",
+      "path": "/kids/media/word-island/words/deer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "deer"
+    },
+    {
+      "id": "word-island-words-delicious",
+      "path": "/kids/media/word-island/words/delicious.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "delicious"
+    },
+    {
+      "id": "word-island-words-diary",
+      "path": "/kids/media/word-island/words/diary.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "diary"
+    },
+    {
+      "id": "word-island-words-dictionary",
+      "path": "/kids/media/word-island/words/dictionary.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dictionary"
+    },
+    {
+      "id": "word-island-words-dirty",
+      "path": "/kids/media/word-island/words/dirty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dirty"
+    },
+    {
+      "id": "word-island-words-disappear",
+      "path": "/kids/media/word-island/words/disappear.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "disappear"
+    },
+    {
+      "id": "word-island-words-dish",
+      "path": "/kids/media/word-island/words/dish.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dish"
+    },
+    {
+      "id": "word-island-words-do",
+      "path": "/kids/media/word-island/words/do.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "do"
+    },
+    {
+      "id": "word-island-words-dolphin",
+      "path": "/kids/media/word-island/words/dolphin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dolphin"
+    },
+    {
+      "id": "word-island-words-dove",
+      "path": "/kids/media/word-island/words/dove.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dove"
+    },
+    {
+      "id": "word-island-words-dr",
+      "path": "/kids/media/word-island/words/dr.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dr"
+    },
+    {
+      "id": "word-island-words-dragon",
+      "path": "/kids/media/word-island/words/dragon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "dragon"
+    },
+    {
+      "id": "word-island-words-drop",
+      "path": "/kids/media/word-island/words/drop.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "drop"
+    },
+    {
+      "id": "word-island-words-during",
+      "path": "/kids/media/word-island/words/during.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "during"
+    },
+    {
+      "id": "word-island-words-easy",
+      "path": "/kids/media/word-island/words/easy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "easy"
+    },
+    {
+      "id": "word-island-words-electricity",
+      "path": "/kids/media/word-island/words/electricity.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "electricity"
+    },
+    {
+      "id": "word-island-words-envelope",
+      "path": "/kids/media/word-island/words/envelope.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "envelope"
+    },
+    {
+      "id": "word-island-words-every",
+      "path": "/kids/media/word-island/words/every.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "every"
+    },
+    {
+      "id": "word-island-words-everybody",
+      "path": "/kids/media/word-island/words/everybody.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "everybody"
+    },
+    {
+      "id": "word-island-words-exclaimed",
+      "path": "/kids/media/word-island/words/exclaimed.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "exclaimed"
+    },
+    {
+      "id": "word-island-words-fat",
+      "path": "/kids/media/word-island/words/fat.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fat"
+    },
+    {
+      "id": "word-island-words-fence",
+      "path": "/kids/media/word-island/words/fence.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fence"
+    },
+    {
+      "id": "word-island-words-fetch",
+      "path": "/kids/media/word-island/words/fetch.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "fetch"
+    },
+    {
+      "id": "word-island-words-field",
+      "path": "/kids/media/word-island/words/field.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "field"
+    },
+    {
+      "id": "word-island-words-for",
+      "path": "/kids/media/word-island/words/for.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "for"
+    },
+    {
+      "id": "word-island-words-frog",
+      "path": "/kids/media/word-island/words/frog.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "frog"
+    },
+    {
+      "id": "word-island-words-from",
+      "path": "/kids/media/word-island/words/from.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "from"
+    },
+    {
+      "id": "word-island-words-front",
+      "path": "/kids/media/word-island/words/front.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "front"
+    },
+    {
+      "id": "word-island-words-full",
+      "path": "/kids/media/word-island/words/full.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "full"
+    },
+    {
+      "id": "word-island-words-funny",
+      "path": "/kids/media/word-island/words/funny.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "funny"
+    },
+    {
+      "id": "word-island-words-garage",
+      "path": "/kids/media/word-island/words/garage.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "garage"
+    },
+    {
+      "id": "word-island-words-ghost",
+      "path": "/kids/media/word-island/words/ghost.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ghost"
+    },
+    {
+      "id": "word-island-words-giant",
+      "path": "/kids/media/word-island/words/giant.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "giant"
+    },
+    {
+      "id": "word-island-words-gift",
+      "path": "/kids/media/word-island/words/gift.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "gift"
+    },
+    {
+      "id": "word-island-words-giraffe",
+      "path": "/kids/media/word-island/words/giraffe.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "giraffe"
+    },
+    {
+      "id": "word-island-words-glove",
+      "path": "/kids/media/word-island/words/glove.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "glove"
+    },
+    {
+      "id": "word-island-words-grey",
+      "path": "/kids/media/word-island/words/grey.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "grey"
+    },
+    {
+      "id": "word-island-words-have",
+      "path": "/kids/media/word-island/words/have.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "have"
+    },
+    {
+      "id": "word-island-words-he",
+      "path": "/kids/media/word-island/words/he.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "he"
+    },
+    {
+      "id": "word-island-words-heavy",
+      "path": "/kids/media/word-island/words/heavy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "heavy"
+    },
+    {
+      "id": "word-island-words-help",
+      "path": "/kids/media/word-island/words/help.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "help"
+    },
+    {
+      "id": "word-island-words-here",
+      "path": "/kids/media/word-island/words/here.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "here"
+    },
+    {
+      "id": "word-island-words-hey",
+      "path": "/kids/media/word-island/words/hey.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hey"
+    },
+    {
+      "id": "word-island-words-high",
+      "path": "/kids/media/word-island/words/high.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "high"
+    },
+    {
+      "id": "word-island-words-hippo",
+      "path": "/kids/media/word-island/words/hippo.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hippo"
+    },
+    {
+      "id": "word-island-words-honey",
+      "path": "/kids/media/word-island/words/honey.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "honey"
+    },
+    {
+      "id": "word-island-words-hop",
+      "path": "/kids/media/word-island/words/hop.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "hop"
+    },
+    {
+      "id": "word-island-words-how",
+      "path": "/kids/media/word-island/words/how.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "how"
+    },
+    {
+      "id": "word-island-words-however",
+      "path": "/kids/media/word-island/words/however.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "however"
+    },
+    {
+      "id": "word-island-words-i",
+      "path": "/kids/media/word-island/words/i.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "i"
+    },
+    {
+      "id": "word-island-words-if",
+      "path": "/kids/media/word-island/words/if.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "if"
+    },
+    {
+      "id": "word-island-words-important",
+      "path": "/kids/media/word-island/words/important.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "important"
+    },
+    {
+      "id": "word-island-words-in",
+      "path": "/kids/media/word-island/words/in.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "in"
+    },
+    {
+      "id": "word-island-words-insect",
+      "path": "/kids/media/word-island/words/insect.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "insect"
+    },
+    {
+      "id": "word-island-words-into",
+      "path": "/kids/media/word-island/words/into.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "into"
+    },
+    {
+      "id": "word-island-words-island",
+      "path": "/kids/media/word-island/words/island.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "island"
+    },
+    {
+      "id": "word-island-words-isn_t",
+      "path": "/kids/media/word-island/words/isn_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "isn't"
+    },
+    {
+      "id": "word-island-words-it",
+      "path": "/kids/media/word-island/words/it.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "it"
+    },
+    {
+      "id": "word-island-words-jar",
+      "path": "/kids/media/word-island/words/jar.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "jar"
+    },
+    {
+      "id": "word-island-words-jeans",
+      "path": "/kids/media/word-island/words/jeans.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "jeans"
+    },
+    {
+      "id": "word-island-words-jungle",
+      "path": "/kids/media/word-island/words/jungle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "jungle"
+    },
+    {
+      "id": "word-island-words-just",
+      "path": "/kids/media/word-island/words/just.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "just"
+    },
+    {
+      "id": "word-island-words-knee",
+      "path": "/kids/media/word-island/words/knee.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "knee"
+    },
+    {
+      "id": "word-island-words-lamp",
+      "path": "/kids/media/word-island/words/lamp.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lamp"
+    },
+    {
+      "id": "word-island-words-leaf",
+      "path": "/kids/media/word-island/words/leaf.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "leaf"
+    },
+    {
+      "id": "word-island-words-lemon",
+      "path": "/kids/media/word-island/words/lemon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lemon"
+    },
+    {
+      "id": "word-island-words-less",
+      "path": "/kids/media/word-island/words/less.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "less"
+    },
+    {
+      "id": "word-island-words-lie",
+      "path": "/kids/media/word-island/words/lie.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lie"
+    },
+    {
+      "id": "word-island-words-light",
+      "path": "/kids/media/word-island/words/light.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "light"
+    },
+    {
+      "id": "word-island-words-listen",
+      "path": "/kids/media/word-island/words/listen.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "listen"
+    },
+    {
+      "id": "word-island-words-little",
+      "path": "/kids/media/word-island/words/little.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "little"
+    },
+    {
+      "id": "word-island-words-longer",
+      "path": "/kids/media/word-island/words/longer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "longer"
+    },
+    {
+      "id": "word-island-words-lovely",
+      "path": "/kids/media/word-island/words/lovely.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lovely"
+    },
+    {
+      "id": "word-island-words-lucky",
+      "path": "/kids/media/word-island/words/lucky.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "lucky"
+    },
+    {
+      "id": "word-island-words-magazine",
+      "path": "/kids/media/word-island/words/magazine.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "magazine"
+    },
+    {
+      "id": "word-island-words-many",
+      "path": "/kids/media/word-island/words/many.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "many"
+    },
+    {
+      "id": "word-island-words-mask",
+      "path": "/kids/media/word-island/words/mask.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mask"
+    },
+    {
+      "id": "word-island-words-mat",
+      "path": "/kids/media/word-island/words/mat.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mat"
+    },
+    {
+      "id": "word-island-words-meeting",
+      "path": "/kids/media/word-island/words/meeting.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "meeting"
+    },
+    {
+      "id": "word-island-words-melon",
+      "path": "/kids/media/word-island/words/melon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "melon"
+    },
+    {
+      "id": "word-island-words-might",
+      "path": "/kids/media/word-island/words/might.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "might"
+    },
+    {
+      "id": "word-island-words-mine",
+      "path": "/kids/media/word-island/words/mine.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mine"
+    },
+    {
+      "id": "word-island-words-mirror",
+      "path": "/kids/media/word-island/words/mirror.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mirror"
+    },
+    {
+      "id": "word-island-words-much",
+      "path": "/kids/media/word-island/words/much.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "much"
+    },
+    {
+      "id": "word-island-words-mum",
+      "path": "/kids/media/word-island/words/mum.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mum"
+    },
+    {
+      "id": "word-island-words-mummy",
+      "path": "/kids/media/word-island/words/mummy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "mummy"
+    },
+    {
+      "id": "word-island-words-must",
+      "path": "/kids/media/word-island/words/must.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "must"
+    },
+    {
+      "id": "word-island-words-myself",
+      "path": "/kids/media/word-island/words/myself.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "myself"
+    },
+    {
+      "id": "word-island-words-naughty",
+      "path": "/kids/media/word-island/words/naughty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "naughty"
+    },
+    {
+      "id": "word-island-words-nearby",
+      "path": "/kids/media/word-island/words/nearby.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nearby"
+    },
+    {
+      "id": "word-island-words-needle",
+      "path": "/kids/media/word-island/words/needle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "needle"
+    },
+    {
+      "id": "word-island-words-nest",
+      "path": "/kids/media/word-island/words/nest.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nest"
+    },
+    {
+      "id": "word-island-words-never",
+      "path": "/kids/media/word-island/words/never.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "never"
+    },
+    {
+      "id": "word-island-words-night",
+      "path": "/kids/media/word-island/words/night.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "night"
+    },
+    {
+      "id": "word-island-words-no",
+      "path": "/kids/media/word-island/words/no.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "no"
+    },
+    {
+      "id": "word-island-words-nobody",
+      "path": "/kids/media/word-island/words/nobody.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nobody"
+    },
+    {
+      "id": "word-island-words-not",
+      "path": "/kids/media/word-island/words/not.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "not"
+    },
+    {
+      "id": "word-island-words-nothing",
+      "path": "/kids/media/word-island/words/nothing.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "nothing"
+    },
+    {
+      "id": "word-island-words-now",
+      "path": "/kids/media/word-island/words/now.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "now"
+    },
+    {
+      "id": "word-island-words-o_clock",
+      "path": "/kids/media/word-island/words/o_clock.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "o'clock"
+    },
+    {
+      "id": "word-island-words-of",
+      "path": "/kids/media/word-island/words/of.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "of"
+    },
+    {
+      "id": "word-island-words-off",
+      "path": "/kids/media/word-island/words/off.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "off"
+    },
+    {
+      "id": "word-island-words-office",
+      "path": "/kids/media/word-island/words/office.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "office"
+    },
+    {
+      "id": "word-island-words-often",
+      "path": "/kids/media/word-island/words/often.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "often"
+    },
+    {
+      "id": "word-island-words-older",
+      "path": "/kids/media/word-island/words/older.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "older"
+    },
+    {
+      "id": "word-island-words-on",
+      "path": "/kids/media/word-island/words/on.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "on"
+    },
+    {
+      "id": "word-island-words-only",
+      "path": "/kids/media/word-island/words/only.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "only"
+    },
+    {
+      "id": "word-island-words-onto",
+      "path": "/kids/media/word-island/words/onto.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "onto"
+    },
+    {
+      "id": "word-island-words-or",
+      "path": "/kids/media/word-island/words/or.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "or"
+    },
+    {
+      "id": "word-island-words-out",
+      "path": "/kids/media/word-island/words/out.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "out"
+    },
+    {
+      "id": "word-island-words-oven",
+      "path": "/kids/media/word-island/words/oven.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "oven"
+    },
+    {
+      "id": "word-island-words-owl",
+      "path": "/kids/media/word-island/words/owl.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "owl"
+    },
+    {
+      "id": "word-island-words-palace",
+      "path": "/kids/media/word-island/words/palace.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "palace"
+    },
+    {
+      "id": "word-island-words-palm",
+      "path": "/kids/media/word-island/words/palm.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "palm"
+    },
+    {
+      "id": "word-island-words-pan",
+      "path": "/kids/media/word-island/words/pan.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pan"
+    },
+    {
+      "id": "word-island-words-papaya",
+      "path": "/kids/media/word-island/words/papaya.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "papaya"
+    },
+    {
+      "id": "word-island-words-pea",
+      "path": "/kids/media/word-island/words/pea.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pea"
+    },
+    {
+      "id": "word-island-words-pear",
+      "path": "/kids/media/word-island/words/pear.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pear"
+    },
+    {
+      "id": "word-island-words-pet",
+      "path": "/kids/media/word-island/words/pet.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pet"
+    },
+    {
+      "id": "word-island-words-photo",
+      "path": "/kids/media/word-island/words/photo.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "photo"
+    },
+    {
+      "id": "word-island-words-picnic",
+      "path": "/kids/media/word-island/words/picnic.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "picnic"
+    },
+    {
+      "id": "word-island-words-picture",
+      "path": "/kids/media/word-island/words/picture.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "picture"
+    },
+    {
+      "id": "word-island-words-pie",
+      "path": "/kids/media/word-island/words/pie.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pie"
+    },
+    {
+      "id": "word-island-words-planet",
+      "path": "/kids/media/word-island/words/planet.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "planet"
+    },
+    {
+      "id": "word-island-words-plate",
+      "path": "/kids/media/word-island/words/plate.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "plate"
+    },
+    {
+      "id": "word-island-words-please",
+      "path": "/kids/media/word-island/words/please.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "please"
+    },
+    {
+      "id": "word-island-words-pocket",
+      "path": "/kids/media/word-island/words/pocket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pocket"
+    },
+    {
+      "id": "word-island-words-police",
+      "path": "/kids/media/word-island/words/police.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "police"
+    },
+    {
+      "id": "word-island-words-pool",
+      "path": "/kids/media/word-island/words/pool.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pool"
+    },
+    {
+      "id": "word-island-words-pot",
+      "path": "/kids/media/word-island/words/pot.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "pot"
+    },
+    {
+      "id": "word-island-words-present",
+      "path": "/kids/media/word-island/words/present.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "present"
+    },
+    {
+      "id": "word-island-words-prince",
+      "path": "/kids/media/word-island/words/prince.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "prince"
+    },
+    {
+      "id": "word-island-words-princess",
+      "path": "/kids/media/word-island/words/princess.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "princess"
+    },
+    {
+      "id": "word-island-words-puff",
+      "path": "/kids/media/word-island/words/puff.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "puff"
+    },
+    {
+      "id": "word-island-words-put",
+      "path": "/kids/media/word-island/words/put.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "put"
+    },
+    {
+      "id": "word-island-words-puzzle",
+      "path": "/kids/media/word-island/words/puzzle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "puzzle"
+    },
+    {
+      "id": "word-island-words-race",
+      "path": "/kids/media/word-island/words/race.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "race"
+    },
+    {
+      "id": "word-island-words-rainbow",
+      "path": "/kids/media/word-island/words/rainbow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rainbow"
+    },
+    {
+      "id": "word-island-words-read",
+      "path": "/kids/media/word-island/words/read.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "read"
+    },
+    {
+      "id": "word-island-words-rectangle",
+      "path": "/kids/media/word-island/words/rectangle.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rectangle"
+    },
+    {
+      "id": "word-island-words-restaurant",
+      "path": "/kids/media/word-island/words/restaurant.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "restaurant"
+    },
+    {
+      "id": "word-island-words-rhino",
+      "path": "/kids/media/word-island/words/rhino.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rhino"
+    },
+    {
+      "id": "word-island-words-ribbon",
+      "path": "/kids/media/word-island/words/ribbon.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ribbon"
+    },
+    {
+      "id": "word-island-words-ripe",
+      "path": "/kids/media/word-island/words/ripe.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "ripe"
+    },
+    {
+      "id": "word-island-words-rocket",
+      "path": "/kids/media/word-island/words/rocket.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rocket"
+    },
+    {
+      "id": "word-island-words-roof",
+      "path": "/kids/media/word-island/words/roof.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "roof"
+    },
+    {
+      "id": "word-island-words-rooster",
+      "path": "/kids/media/word-island/words/rooster.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "rooster"
+    },
+    {
+      "id": "word-island-words-scarf",
+      "path": "/kids/media/word-island/words/scarf.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "scarf"
+    },
+    {
+      "id": "word-island-words-scientist",
+      "path": "/kids/media/word-island/words/scientist.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "scientist"
+    },
+    {
+      "id": "word-island-words-scissors",
+      "path": "/kids/media/word-island/words/scissors.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "scissors"
+    },
+    {
+      "id": "word-island-words-seed",
+      "path": "/kids/media/word-island/words/seed.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "seed"
+    },
+    {
+      "id": "word-island-words-she",
+      "path": "/kids/media/word-island/words/she.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "she"
+    },
+    {
+      "id": "word-island-words-sheep",
+      "path": "/kids/media/word-island/words/sheep.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sheep"
+    },
+    {
+      "id": "word-island-words-shelf",
+      "path": "/kids/media/word-island/words/shelf.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shelf"
+    },
+    {
+      "id": "word-island-words-shiny",
+      "path": "/kids/media/word-island/words/shiny.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shiny"
+    },
+    {
+      "id": "word-island-words-should",
+      "path": "/kids/media/word-island/words/should.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "should"
+    },
+    {
+      "id": "word-island-words-shoulder",
+      "path": "/kids/media/word-island/words/shoulder.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shoulder"
+    },
+    {
+      "id": "word-island-words-shower",
+      "path": "/kids/media/word-island/words/shower.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "shower"
+    },
+    {
+      "id": "word-island-words-sibling",
+      "path": "/kids/media/word-island/words/sibling.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sibling"
+    },
+    {
+      "id": "word-island-words-sigh",
+      "path": "/kids/media/word-island/words/sigh.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sigh"
+    },
+    {
+      "id": "word-island-words-sir",
+      "path": "/kids/media/word-island/words/sir.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sir"
+    },
+    {
+      "id": "word-island-words-slowly",
+      "path": "/kids/media/word-island/words/slowly.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "slowly"
+    },
+    {
+      "id": "word-island-words-smell",
+      "path": "/kids/media/word-island/words/smell.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "smell"
+    },
+    {
+      "id": "word-island-words-snack",
+      "path": "/kids/media/word-island/words/snack.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "snack"
+    },
+    {
+      "id": "word-island-words-snake",
+      "path": "/kids/media/word-island/words/snake.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "snake"
+    },
+    {
+      "id": "word-island-words-sneeze",
+      "path": "/kids/media/word-island/words/sneeze.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sneeze"
+    },
+    {
+      "id": "word-island-words-so",
+      "path": "/kids/media/word-island/words/so.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "so"
+    },
+    {
+      "id": "word-island-words-somewhere",
+      "path": "/kids/media/word-island/words/somewhere.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "somewhere"
+    },
+    {
+      "id": "word-island-words-spider",
+      "path": "/kids/media/word-island/words/spider.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "spider"
+    },
+    {
+      "id": "word-island-words-spin",
+      "path": "/kids/media/word-island/words/spin.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "spin"
+    },
+    {
+      "id": "word-island-words-squirrel",
+      "path": "/kids/media/word-island/words/squirrel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "squirrel"
+    },
+    {
+      "id": "word-island-words-stairs",
+      "path": "/kids/media/word-island/words/stairs.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stairs"
+    },
+    {
+      "id": "word-island-words-stamp",
+      "path": "/kids/media/word-island/words/stamp.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "stamp"
+    },
+    {
+      "id": "word-island-words-steak",
+      "path": "/kids/media/word-island/words/steak.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "steak"
+    },
+    {
+      "id": "word-island-words-strawberry",
+      "path": "/kids/media/word-island/words/strawberry.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "strawberry"
+    },
+    {
+      "id": "word-island-words-subway",
+      "path": "/kids/media/word-island/words/subway.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "subway"
+    },
+    {
+      "id": "word-island-words-sugar",
+      "path": "/kids/media/word-island/words/sugar.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sugar"
+    },
+    {
+      "id": "word-island-words-summer",
+      "path": "/kids/media/word-island/words/summer.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "summer"
+    },
+    {
+      "id": "word-island-words-sweater",
+      "path": "/kids/media/word-island/words/sweater.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "sweater"
+    },
+    {
+      "id": "word-island-words-taller",
+      "path": "/kids/media/word-island/words/taller.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "taller"
+    },
+    {
+      "id": "word-island-words-tasty",
+      "path": "/kids/media/word-island/words/tasty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tasty"
+    },
+    {
+      "id": "word-island-words-tea",
+      "path": "/kids/media/word-island/words/tea.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tea"
+    },
+    {
+      "id": "word-island-words-television",
+      "path": "/kids/media/word-island/words/television.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "television"
+    },
+    {
+      "id": "word-island-words-tennis",
+      "path": "/kids/media/word-island/words/tennis.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tennis"
+    },
+    {
+      "id": "word-island-words-than",
+      "path": "/kids/media/word-island/words/than.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "than"
+    },
+    {
+      "id": "word-island-words-that",
+      "path": "/kids/media/word-island/words/that.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "that"
+    },
+    {
+      "id": "word-island-words-the",
+      "path": "/kids/media/word-island/words/the.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "the"
+    },
+    {
+      "id": "word-island-words-there",
+      "path": "/kids/media/word-island/words/there.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "there"
+    },
+    {
+      "id": "word-island-words-they_re",
+      "path": "/kids/media/word-island/words/they_re.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "they're"
+    },
+    {
+      "id": "word-island-words-they",
+      "path": "/kids/media/word-island/words/they.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "they"
+    },
+    {
+      "id": "word-island-words-thirsty",
+      "path": "/kids/media/word-island/words/thirsty.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "thirsty"
+    },
+    {
+      "id": "word-island-words-this",
+      "path": "/kids/media/word-island/words/this.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "this"
+    },
+    {
+      "id": "word-island-words-to",
+      "path": "/kids/media/word-island/words/to.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "to"
+    },
+    {
+      "id": "word-island-words-toast",
+      "path": "/kids/media/word-island/words/toast.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "toast"
+    },
+    {
+      "id": "word-island-words-today",
+      "path": "/kids/media/word-island/words/today.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "today"
+    },
+    {
+      "id": "word-island-words-toe",
+      "path": "/kids/media/word-island/words/toe.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "toe"
+    },
+    {
+      "id": "word-island-words-together",
+      "path": "/kids/media/word-island/words/together.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "together"
+    },
+    {
+      "id": "word-island-words-tomorrow",
+      "path": "/kids/media/word-island/words/tomorrow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tomorrow"
+    },
+    {
+      "id": "word-island-words-tongue",
+      "path": "/kids/media/word-island/words/tongue.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tongue"
+    },
+    {
+      "id": "word-island-words-too",
+      "path": "/kids/media/word-island/words/too.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "too"
+    },
+    {
+      "id": "word-island-words-towel",
+      "path": "/kids/media/word-island/words/towel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "towel"
+    },
+    {
+      "id": "word-island-words-tower",
+      "path": "/kids/media/word-island/words/tower.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tower"
+    },
+    {
+      "id": "word-island-words-treasure",
+      "path": "/kids/media/word-island/words/treasure.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "treasure"
+    },
+    {
+      "id": "word-island-words-tummy",
+      "path": "/kids/media/word-island/words/tummy.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "tummy"
+    },
+    {
+      "id": "word-island-words-umbrella",
+      "path": "/kids/media/word-island/words/umbrella.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "umbrella"
+    },
+    {
+      "id": "word-island-words-under",
+      "path": "/kids/media/word-island/words/under.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "under"
+    },
+    {
+      "id": "word-island-words-uniform",
+      "path": "/kids/media/word-island/words/uniform.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "uniform"
+    },
+    {
+      "id": "word-island-words-very",
+      "path": "/kids/media/word-island/words/very.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "very"
+    },
+    {
+      "id": "word-island-words-villager",
+      "path": "/kids/media/word-island/words/villager.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "villager"
+    },
+    {
+      "id": "word-island-words-vulture",
+      "path": "/kids/media/word-island/words/vulture.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "vulture"
+    },
+    {
+      "id": "word-island-words-wasn_t",
+      "path": "/kids/media/word-island/words/wasn_t.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wasn't"
+    },
+    {
+      "id": "word-island-words-we_re",
+      "path": "/kids/media/word-island/words/we_re.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "we're"
+    },
+    {
+      "id": "word-island-words-we",
+      "path": "/kids/media/word-island/words/we.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "we"
+    },
+    {
+      "id": "word-island-words-wear",
+      "path": "/kids/media/word-island/words/wear.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wear"
+    },
+    {
+      "id": "word-island-words-well",
+      "path": "/kids/media/word-island/words/well.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "well"
+    },
+    {
+      "id": "word-island-words-whale",
+      "path": "/kids/media/word-island/words/whale.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "whale"
+    },
+    {
+      "id": "word-island-words-what",
+      "path": "/kids/media/word-island/words/what.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "what"
+    },
+    {
+      "id": "word-island-words-wheel",
+      "path": "/kids/media/word-island/words/wheel.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wheel"
+    },
+    {
+      "id": "word-island-words-where",
+      "path": "/kids/media/word-island/words/where.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "where"
+    },
+    {
+      "id": "word-island-words-whip",
+      "path": "/kids/media/word-island/words/whip.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "whip"
+    },
+    {
+      "id": "word-island-words-who",
+      "path": "/kids/media/word-island/words/who.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "who"
+    },
+    {
+      "id": "word-island-words-whose",
+      "path": "/kids/media/word-island/words/whose.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "whose"
+    },
+    {
+      "id": "word-island-words-why",
+      "path": "/kids/media/word-island/words/why.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "why"
+    },
+    {
+      "id": "word-island-words-will",
+      "path": "/kids/media/word-island/words/will.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "will"
+    },
+    {
+      "id": "word-island-words-winter",
+      "path": "/kids/media/word-island/words/winter.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "winter"
+    },
+    {
+      "id": "word-island-words-with",
+      "path": "/kids/media/word-island/words/with.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "with"
+    },
+    {
+      "id": "word-island-words-wow",
+      "path": "/kids/media/word-island/words/wow.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "wow"
+    },
+    {
+      "id": "word-island-words-yam",
+      "path": "/kids/media/word-island/words/yam.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "yam"
+    },
+    {
+      "id": "word-island-words-yes",
+      "path": "/kids/media/word-island/words/yes.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "yes"
+    },
+    {
+      "id": "word-island-words-you_ll",
+      "path": "/kids/media/word-island/words/you_ll.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "you'll"
+    },
+    {
+      "id": "word-island-words-you",
+      "path": "/kids/media/word-island/words/you.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "you"
+    },
+    {
+      "id": "word-island-words-zebra",
+      "path": "/kids/media/word-island/words/zebra.wav",
+      "lang": "en",
+      "role": "word",
+      "text": "zebra"
+    }
+  ],
+  "borrowedAudio": [],
+  "picture": [],
+  "other": []
+}

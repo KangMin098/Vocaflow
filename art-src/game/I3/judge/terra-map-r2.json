@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "model": "unconfirmed",
+    "review_type": "ai_review",
+    "independent": true,
+    "model_identity_verified": false,
+    "image_sha256": "05cc480b1e015e07b234a42650d8174c43248a7da4b55d1e1299322ba0b8f4ca",
+    "dimensions": [
+      1536,
+      1024
+    ]
+  },
+  "verdict": "pass",
+  "checks": {
+    "island3_identity": "pass",
+    "material": "pass",
+    "daylight": "pass",
+    "continuous_route": "pass",
+    "stream_crossing": "pass",
+    "new_branch_or_gap": "pass",
+    "five_zone_space": "pass",
+    "unobstructed_path": "pass",
+    "no_text_logo_human": "pass",
+    "no_baked_markers_characters": "pass",
+    "thirty_marker_coordinates": "defer"
+  },
+  "note": "선착장 (약 240,875)에서 하단 곡선, 개울의 아래 다리 (800,650), 중앙 S자 길, 위 다리 (830,270), 실로폰 다리 (1100,260)와 오른쪽 끝까지 밝은 길이 이어진다. 중간의 새 분기나 단절은 보이지 않는다. 다섯 구역으로 나눌 수 있는 길과 주변 공간이 있으나 실제 마커 30개의 좌표 및 간격은 앱에서 별도 검증해야 한다. 폭포와 실로폰 다리, 한낮의 종이 공예 섬 정체성도 유지된다.",
+  "model_binding": "그리지 않은 독립 시각 검토이나 런타임에서 모델명 및 다른 검토 모델과의 상이성은 확인하지 못함."
+}

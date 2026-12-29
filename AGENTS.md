@@ -14,18 +14,16 @@
 
 ## 플랫폼 목표 정본 · 작업 범위 (Claude · Codex · ChatGPT 공통)
 
-- **코드 종료 기준(2026-11-09 후속 사용자 결정)**: 중앙 `development_policy.code_completion`과 [FINAL_LEDGER](./docs/final/FINAL_LEDGER.md#code-completion-20261109)를 적용한다. 일반 코드는 구현·변경 소스 리뷰·관련 자동 테스트·필요한 범위 타입/lint·공식 수용/main 통합으로 종료한다. 브라우저/E2E·실제 로그인/DB·전체 회귀·반복 화면·배포·학습자 실증·다른 TASK는 기본 종료 조건이 아니다. CODE_DONE/INTEGRATED와 LIVE_UNVERIFIED/LIVE_VERIFIED·EXTERNAL_PENDING/BLOCKED를 분리하며 VFC 상태는 추가하지 않는다. HIGH·고유 계약·독립 수용·DB/권리/Git 보호는 공식 개정 전 유지한다.
+- **코드 종료 기준(2026-11-09 후속 사용자 결정)**: 저장소 `development_policy.code_completion`과 [FINAL_LEDGER](./docs/final/FINAL_LEDGER.md#code-completion-20261109)를 적용한다. 일반 코드는 구현·변경 소스 리뷰·관련 자동 테스트·필요한 범위 타입/lint·공식 수용/main 통합으로 종료한다. 브라우저/E2E·실제 로그인/DB·전체 회귀·반복 화면·배포·학습자 실증·다른 TASK는 기본 종료 조건이 아니다. CODE_DONE/INTEGRATED와 LIVE_UNVERIFIED/LIVE_VERIFIED·EXTERNAL_PENDING/BLOCKED를 분리하며 VFC 상태는 추가하지 않는다. HIGH·고유 계약·독립 수용·DB/권리/Git 보호는 공식 개정 전 유지한다.
 - **유한 범위**: [필수 J01~J09·B01~B05](./docs/final/FINAL_LEDGER.md#finite-completion-20261109)는 실환경·출시 수용에 유지하고 일반 코드 종료를 반복 차단하지 않는다. 필수 경로 불능·중요 데이터/채점·보안·권리·진행 불능 결함만 새 구현 대상으로 삼는다. 완료 구현·증거·승인 소비는 보존하고 미세 UX/게임 확장은 후속이다. 동일 원인 QA는 원칙적으로 두 보정 사이클 후 해결/차단하며 T-0005 추가 QA는 보류한다.
-- 개발 절차의 최신 공용 정책은 `D:/workspace/Vocaflow-AI-Control/config/dev-mode.json`의 `development_policy`(`dev-minimal-20261020`)다. 오래된 작업 절차보다 우선하며 제품 정본·DB 승인·권한 보호는 그대로다. 요청→목표 확인→기획·설계→구현→영향 범위 테스트→제품 검증→커밋→로컬 통합을 한 작업으로 이어 가며, 완료 기준은 요청한 제품 기능의 실제 달성이다.
-- **VF-DEV-FIRST(2026-11-03)**: 중앙 정책의 `operating_mode`를 적용한다. 기존 owner가 한 기능의 구현·테스트·수정을 로컬 통합까지 연속 처리한다. Root는 목표·중요 설계·차단 의존성·고위험 수용에 집중하고 경미한 수정의 재승인·새 TASK·반복 ACK·동일 SHA 검사를 요구하지 않는다. LOW=L1, MEDIUM=L2, HIGH=L3/L4이며 기존 공식 계약은 임의 생략하지 않는다. 제품의 직접 차단이 아닌 ECC·운영/계측/Agent 구조 확장은 보류한다. DB/SQL SHA·권리·공식 권한·Git 잠금·미커밋 보호는 유지한다.
-- **CONTINUOUS-PARALLEL-DELIVERY(2026-11-05 상시)**: 중앙 `development_policy.parallel_execution`을 따른다. 기본 목표는 실제 실행 중인 독립 제품 구현 6건 이상이며, 적격 작업이 있고 공식 실행 자원이 허용되는 동안 유지한다. 독립 실행 가능 작업은 병행하고, 한 슬롯이 비면 전체 배치를 기다리지 않고 다음 적격 제품을 즉시 인수한다. 리뷰·승인·QA 대기는 해당 작업만 보류하며 main 통합은 단일 writer로 직렬화한다. 기존 owner·Lead·세션·작업 공간을 재사용하고, 무거운 build/Playwright는 자원에 맞춰 직렬화한다. 실제 작업·owner·파일 충돌·의존성·필수 승인/검증·동시 슬롯·모델/CPU/RAM 제약은 기존 VFC 기록에 남긴다. 가능한 작업이나 공식 슬롯·모델·권한이 6건보다 적으면 실행 가능한 최대 규모를 유지하고 실제 실행 수와 정확한 제약을 보고한다. 작업 수를 채우려고 TASK·실행자·중복 owner를 만들거나 미착수를 RUNNING으로 표시하지 않고, 승인·권한·모델 한도를 우회하지 않는다. 기존 안전·권리·승인·Git 보호는 유지한다.
-- **고속 제품 개발 필수 지침(2026-11-05)**: 중앙 `operating_mode.continuous_delivery`를 준수한다. 일반 LOW는 L1 자동 검사·기존 owner 검증, MEDIUM은 L2 영향 검증으로 연속 완료하며 명시적 계약 밖의 Root 재승인·owner 재결속·중복 ACK·반복 제출을 추가하지 않는다. HIGH의 필수 독립 검토와 기존 VFC 강제 게이트는 유지하고, 변경은 공식 개정·검증 후 적용한다. 재개 시 VFC·Git·실행자·잠금·승인만 최소 확인하고 기존 체크포인트와 유효 증거를 재사용한다. 통합 가능한 결과는 단일 writer가 즉시 공식 로컬 통합한다. T-0195 등 기존 승인 범위·단계 순서는 확대하지 않으며 PID 조작·도구 거부 우회·허위 완료는 금지한다. 새 운영 TASK·ECC·Skill·Harness·Coordinator·계측 프로젝트를 만들지 않고 제품 구현을 계속한다.
+- **2026-12-26 사용자 결정 — 중앙 제어 폐기**: 개발 정책은 `agents/config/dev-mode.json`의 `development_policy`다. AI-Control·자동 실행·TASK 큐·일일 동기화를 폐기했다. 기존 목표·권리·DB 승인·비밀정보·Git 안전·다른 작업자는 보존한다. 구현→영향 검증→자기 파일 커밋→로컬 main 통합으로 진행한다.
+- 기존 owner가 구현·테스트·수정을 연속 처리한다. LOW=L1, MEDIUM=L2, HIGH=L3/L4다. 새 운영 TASK·Coordinator·교대 절차를 만들지 않는다. 실제 독립 작업만 충돌 없이 병행한다.
 
-- **최상위 목표 = 승인 정본 v1.1.0**(2026-10-09): `D:/workspace/Vocaflow-AI-Control/goals/PROJECT_GOAL.md`(VG-L0~L4) · `GOAL_ACCEPTANCE_CRITERIA.json` — 원격은 브랜치 `ai-control`. 사본을 만들지 않는다(봉인 `CANON_MANIFEST.json`). 이 파일의 제품 서술(「9 모듈」·「모바일 Phase 2」 등)과 다르면 정본이 우선한다.
+- **최상위 목표 = 승인 정본 v1.1.0**: `D:/workspace/projects/_workspace-archive/retired-vocaflow-20261226/goals/PROJECT_GOAL.md` · `GOAL_ACCEPTANCE_CRITERIA.json`. 복구용 정본과 `CANON_MANIFEST.json`을 원문·해시 그대로 보존했다. 제어 기능 폐기는 제품 목표·기존 승인·권리 계약을 바꾸지 않는다.
 - 확정 전략 SD-R0-01~04(중등 일반 독해 · 비로그인 체험→가입 · PC 웹 우선 · 교실/결제 후순위)는 다시 묻지 않는다. 바꿀 필요는 제안으로만.
-- **작업 범위는 작업 단위마다 따로다**: 일반 개발은 현재 요청의 목표·수용 기준을 따른다. 등록 작업만 `vfc task show <id>`의 goal_id · allowed/forbidden_paths · db_scope · approval과 `.agent-goal.md`를 따른다. 한 작업의 「하지 않을 것」을 다른 작업이나 전역 규칙으로 적용하지 않는다.
+- **작업 범위는 작업마다 별도다**: 현재 요청의 목표·수용 기준을 따른다. 과거 등록 작업의 고유 승인·권리·독립 수용 계약은 보존 기록을 확인하며, 중앙 CLI 실행이나 TASK 갱신을 요구하지 않는다.
 - **도서 퀴즈는 작업 대상 아님(2026-11-13 사용자 결정)**: 도서·챕터 퀴즈(ScriptQuiz 의 `?book=` 경로·`library_chapter_quiz`)는 개선·검증·저장 신뢰성 작업 대상에서 제외한다. 다른 작업의 영향으로 깨진 것만 되돌린다.
-- 여러 세션이 나누는 등록 작업만 owner_id와 `vfc task start`로 추적한다. 단일 세션의 일반 개발에는 큐·worker·handoff 등록을 요구하지 않는다. VFC가 잠금을 잡았으면 수동으로 중복 획득하지 않는다. skip과 미실행은 통과가 아니다.
+- 여러 세션은 기존 소유권과 저장소 잠금으로 충돌을 막는다. 폐기된 VFC 큐나 worker를 재가동하지 않는다. skip과 미실행은 통과가 아니다.
 
 ## 명령
 
@@ -38,7 +36,7 @@
 | DB 통계 블록 | `pnpm docs:db-stats` (확인만 `pnpm docs:db-stats:check`) |
 | 에이전트 설정 | `node agents/scripts/sync.mjs` (생성) · `node agents/scripts/check.mjs` (검사) · `node --test agents/scripts/__tests__/*.test.mjs` (스크립트 회귀) |
 | 잠금 · 인수인계 | `node agents/scripts/lock.mjs acquire\|release\|status <agent>` · `node agents/scripts/handoff.mjs <from> <to>` |
-| 통합 | LOCAL_FAST: TASK 없는 작업은 [WORKTREE §2](./docs/WORKTREE.md)의 잠금·검증 SHA 병합 · 등록 작업만 중앙 `bin/local-integrate.mjs --task <ID>` · 원격만 `safe-merge.mjs` |
+| 통합 | [WORKTREE §2](./docs/WORKTREE.md)의 `agents/scripts/local-merge.mjs` · main 직접 변경은 자기 파일 커밋으로 통합 · 원격은 명시적 요청 때만 기존 보호 절차 |
 | worktree | `pnpm wt list` · `pnpm wt new <suffix>` · `pnpm wt remove <suffix>` |
 
 ## 문서 navigation — 작업 영역에 맞는 것만 읽는다
@@ -167,7 +165,7 @@ L1 → 소스 리뷰·직접 정적 검사(사소한 문구/스타일의 별도 
 - Conventional commits(`feat:` `fix:` `chore:` `docs:` `refactor:` `perf:`) · 첫 줄 ≤72자(한국어 가능) · 본문에 핵심 변경 3–5개 · 마이그레이션/라우트/RPC 명시 · 끝에 작성 에이전트의 `Co-Authored-By` 줄.
 - **main 직접 push 금지**(PR) · force push 금지 · `--no-verify` 금지(훅 실패는 원인을 고친다) · 원격 main 병합만 `safe-merge.mjs` 정책 게이트를 사용한다(정본 §4). 로컬 main 통합은 WORKTREE §2를 따른다.
 - **브랜치 연속성(2026-10-21)** — 같은 목적·관련 수정·기획→설계→구현→테스트→개선·AI 교대는 현재 브랜치 유지. 다른 목적도 기존 기능 공간부터 재사용하고, 독립 신규 개발/동시 쓰기 충돌에만 분리한다. 미커밋 공간은 임의 전환하지 않는다. 통합 완료 후 새 독립 작업은 확인된 최신 main 기준. 읽기 전용은 새 브랜치 불필요. 2주 이상은 통합 누락 점검 기준이며 자동 전환·폐기 사유가 아니다. 상세 [WORKTREE](./docs/WORKTREE.md).
-- **main 일일 동기화(2026-10-21)** — 로컬 main(`Vocaflow-main-serving`, 3000)이 정본. 중앙 `bin/main-sync.mjs`를 `VocaflowMainSync` 예약 작업이 매일 22시 실행한다. 미반영 커밋이 있을 때 하루 PR 하나로 원격 필수 CI·safe-merge를 거친다. 실패는 로컬 개발을 막지 않는다. 백업 정책은 유지한다. 정본 `dev-mode.json` `main_sync`.
+- **중앙 자동화 폐기(2026-12-26)**: 일일 동기화·Coordinator·플랫폼 자동 정리는 종료했다. 작업별 push·PR·원격 CI는 수행하지 않으며, 명시적 원격 요청에는 기존 Git 보호를 적용한다.
 - 하지 않는다(안전 중단): `.env*` 커밋 · 새 키/secret 포함 · 빌드/테스트 실패 상태 push. 데이터 손실(DROP/TRUNCATE)은 승인 대상. PR 은 그 작업 범위만 담는다(무관한 커밋을 섞지 않는다) · 파일 ≥30 PR 은 본문에 `## 검증` 한 단락(safe-merge 가 확인 — CI 결과를 옮기면 된다).
 
 **④ 분기 플랫폼 진단** — 1·4·7·10월 첫 주(다음 **2026-10**), 즉시 트리거는 PLATFORM_AUDIT 참조. 실패 모드는 "공급망 비대 / 수요 검증 0". **문서의 수치를 근거로 쓰지 않는다**(DB 질의 + 저장소 실계수 + 1차 공개자료). 측정 → 기록 → 결정 → 수정 순서(같은 턴에 고치면 측정이 오염 — 단 공개 라우트의 허위 수치는 즉시 제거). 산출물: 리포트 + PLATFORM_AUDIT §7 한 행 + CHANGELOG 한 줄. 기준선·산술은 [PLATFORM_AUDIT](./docs/PLATFORM_AUDIT.md).

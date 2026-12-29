@@ -1,0 +1,18 @@
+{
+  "input": "art-src/game/I3/_wip/island3-level-map.r3.png",
+  "input_sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "controller explicit spawn_agent selector",
+  "response_model": null,
+  "checks": {
+    "island_identity": {"verdict": "PASS", "finding": "한낮의 밝은 섬에 폭포와 개울, 무지개 실로폰 다리가 함께 보여 기존 Phonics 섬으로 읽힌다."},
+    "materials": {"verdict": "PASS", "finding": "색종이와 펠트 같은 잔디, 오린 종이 물결과 골판지 절벽이 두 기준 그림과 조화를 이룬다."},
+    "five_open_zones": {"verdict": "PASS", "finding": "갈대가 있는 왼쪽 아래, 꽃이 늘어선 오른쪽 아래, 돌과 양치식물의 왼쪽 가운데, 흰 꽃과 진한 풀밭의 왼쪽 위, 실로폰과 개울의 오른쪽 위가 각각 열린 공간과 다른 풍경으로 읽힌다. 각 구간은 이후 여섯 마커를 배치할 여지를 보이나 정확한 좌표와 터치 영역은 앱에서 검증해야 한다."},
+    "continuous_path": {"verdict": "PASS", "finding": "선착장에서 아래쪽 굽이, 중앙 아래 작은 다리, 왼쪽 두 굽이, 폭포 아래 작은 다리를 거쳐 오른쪽 실로폰으로 추적되는 단일 길이다. 눈에 띄는 분기, 자체 교차 또는 강에 의한 단절은 없다."},
+    "bridge_access": {"verdict": "PASS", "finding": "중앙 아래와 폭포 아래의 작은 다리는 양쪽 길과 연결되어 보인다. 실로폰 다리 왼쪽에 접근 길이 닿고 오른쪽에는 짧은 둥근 종착부가 이어진다."},
+    "unobstructed_path": {"verdict": "PASS", "finding": "식물과 돌은 길 주변에 있으며 주 경로를 막는 장식은 보이지 않는다."},
+    "prohibited_content": {"verdict": "PASS", "finding": "사람이나 동물의 얼굴·캐릭터, 글자·숫자·로고, 진행 상태 또는 마커는 보이지 않는다."}
+  },
+  "verdict": "PASS",
+  "finding": "배경 원화의 경로와 다섯 풍경 구역을 시각적으로 확인했다. 30개의 실제 마커 위치와 클릭 영역은 이후 앱 검증 범위다."
+}

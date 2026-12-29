@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-27T14:53:42.800Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "mcgaiver the galactic taxi driver|",
+      "title": "McGaiver the Galactic Taxi Driver",
+      "source": "gdl",
+      "source_id": "mcgaiver-the-galactic-taxi-driver",
+      "book_id": "b06175d6-8839-4b37-95de-a2d9cf0adeec",
+      "state": "신규"
+    },
+    {
+      "key": "helping bird|",
+      "title": "Helping Bird",
+      "source": "gdl",
+      "source_id": "helping-bird",
+      "book_id": "5e243995-6578-46fa-87fd-29fe51543552",
+      "state": "신규"
+    },
+    {
+      "key": "half for you half for me|",
+      "title": "Half for You, Half for Me",
+      "source": "gdl",
+      "source_id": "half-for-you-half-for-me",
+      "book_id": "947f845c-0742-4978-942d-e8e8e16f64a8",
+      "state": "신규"
+    },
+    {
+      "key": "tractor gets help|",
+      "title": "Tractor Gets Help",
+      "source": "gdl",
+      "source_id": "tractor-gets-help",
+      "book_id": "70c07231-3bde-4232-8956-5b1ce3a07f16",
+      "state": "신규"
+    },
+    {
+      "key": "little pig shows off|",
+      "title": "Little Pig Shows Off",
+      "source": "gdl",
+      "source_id": "little-pig-shows-off",
+      "book_id": "36a33000-b117-48f2-9b10-bd33bcb9ad2a",
+      "state": "신규"
+    },
+    {
+      "key": "donkey and ox|",
+      "title": "Donkey And Ox",
+      "source": "gdl",
+      "source_id": "donkey-and-ox",
+      "book_id": "b53acc34-3d53-4644-93b4-88b547f7138e",
+      "state": "신규"
+    },
+    {
+      "key": "tata and titi|",
+      "title": "Tata and Titi",
+      "source": "gdl",
+      "source_id": "tata-and-titi",
+      "book_id": "8657d9ac-13ba-4351-b33c-a776fbabd041",
+      "state": "신규"
+    },
+    {
+      "key": "cat dog and the rain|",
+      "title": "Cat & Dog and the Rain",
+      "source": "gdl",
+      "source_id": "cat-dog-and-the-rain",
+      "book_id": "8b068281-150f-47cf-bf38-88eb5ebe896c",
+      "state": "신규"
+    },
+    {
+      "key": "superhero day|",
+      "title": "Superhero Day",
+      "source": "gdl",
+      "source_id": "superhero-day",
+      "book_id": "dd443338-2c76-4518-be64-376abf8f112c",
+      "state": "신규"
+    },
+    {
+      "key": "where are the fruits|",
+      "title": "Where are the Fruits?",
+      "source": "gdl",
+      "source_id": "where-are-the-fruits",
+      "book_id": "9e57b26e-b8cb-479f-973c-4c80daf1bede",
+      "state": "신규"
+    },
+    {
+      "key": "i can climb|",
+      "title": "I Can Climb!",
+      "source": "gdl",
+      "source_id": "i-can-climb",
+      "book_id": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+      "state": "신규"
+    },
+    {
+      "key": "my garden|",
+      "title": "My Garden",
+      "source": "gdl",
+      "source_id": "my-garden",
+      "book_id": "3cb81ded-01a6-4810-9783-e3cd89f98602",
+      "state": "신규"
+    },
+    {
+      "key": "why don t they sprout|",
+      "title": "Why Don't They Sprout?",
+      "source": "gdl",
+      "source_id": "why-dont-they-sprout",
+      "book_id": "6846dea0-2e2f-4829-8637-c0487fb788c8",
+      "state": "신규"
+    },
+    {
+      "key": "visitors|",
+      "title": "The Visitors",
+      "source": "gdl",
+      "source_id": "the-visitors",
+      "book_id": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+      "state": "신규"
+    },
+    {
+      "key": "crab and fish are friends|",
+      "title": "Crab and Fish Are Friends",
+      "source": "gdl",
+      "source_id": "crab-and-fish-are-friends",
+      "book_id": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+      "state": "신규"
+    },
+    {
+      "key": "who can fly without wings|",
+      "title": "Who Can Fly without Wings?",
+      "source": "gdl",
+      "source_id": "who-can-fly-without-wings",
+      "book_id": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+      "state": "신규"
+    },
+    {
+      "key": "putu and gutu|",
+      "title": "Putu and Gutu",
+      "source": "gdl",
+      "source_id": "putu-and-gutu",
+      "book_id": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+      "state": "신규"
+    },
+    {
+      "key": "sweet apple|",
+      "title": "A Sweet Apple",
+      "source": "gdl",
+      "source_id": "a-sweet-apple",
+      "book_id": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+      "state": "신규"
+    },
+    {
+      "key": "who can help me|",
+      "title": "Who can help me?",
+      "source": "gdl",
+      "source_id": "who-can-help-me",
+      "book_id": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+      "state": "신규"
+    },
+    {
+      "key": "too big too small|",
+      "title": "Too Big, Too Small",
+      "source": "gdl",
+      "source_id": "too-big-too-small",
+      "book_id": "5ace883c-d7d9-4d67-8b0f-aeb5d0053460",
+      "state": "신규"
+    }
+  ]
+}

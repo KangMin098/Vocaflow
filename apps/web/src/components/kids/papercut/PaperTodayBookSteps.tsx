@@ -17,6 +17,7 @@ import { fold, wobble } from './PapercutRoot'
 import { ClosedBook, CloudPuff, Flower, Footprint, Hill, HornBird, OpenBook, PaperMoon, PaperStar, PipFigure, Stamp, Stump, type PipState } from './art'
 import './paper-today.css'
 import './paper-today-retell.css'
+import { reviewedBookImage } from '@/lib/play-content/reviewed-story-art'
 
 /** 다 읽음 보상 장면 길이(ms) — 보상은 2.5초 안에 끝난다(모션 정본 §6). 도장이 닿는 때에 종이 소리 한 번. */
 export const TODAY_REWARD_MS = 2200
@@ -81,6 +82,7 @@ function Leaves({ index, total }: { index: number; total: number }) {
 }
 
 export interface PaperTodayAskProps {
+  displayImage?: (image: string) => string
   question: BookQuestion
   index: number
   total: number
@@ -102,7 +104,7 @@ export function todayPipState({ picked, shown, speaking }: { picked: string | nu
   return 'point'
 }
 
-export function PaperTodayAsk({ question, index, total, picked, shown, speaking, onReplay, onChoose }: PaperTodayAskProps) {
+export function PaperTodayAsk({ question, index, total, picked, shown, speaking, onReplay, onChoose, displayImage }: PaperTodayAskProps) {
   const cards = useRef(new Map<string, HTMLButtonElement>())
   const result = picked && shown ? (picked === shown ? 'right' : 'wrong') : picked ? 'waiting' : 'choosing'
   // 틀린 그림만 고개를 숙이듯 접힌다 — 정답을 알게 된 그 순간 한 번(맞은 그림은 절대 접지 않는다).
@@ -149,7 +151,7 @@ export function PaperTodayAsk({ question, index, total, picked, shown, speaking,
                 className="pt-card" aria-label={choice.imageAlt} disabled={!!picked}
                 data-picked={isPicked} data-correct={correct}
                 onClick={event => { wobble(event.currentTarget, 'paper-tick'); onChoose(choice.image) }}>
-                <span className="pt-card-art" aria-hidden="true"><span className="pt-card-art-scale"><TodayChoiceArt image={choice.image} /></span></span>
+                <span className="pt-card-art" aria-hidden="true"><span className="pt-card-art-scale"><TodayChoiceArt image={displayImage?.(choice.image) ?? choice.image} /></span></span>
                 {correct && <CheckMark />}
               </CutButton>
             </span>
@@ -283,10 +285,10 @@ export function PaperTodayRetell({ book, steps, play, stopAudio, paper = false, 
   let body: ReactNode
   if (step === 'order') {
     body = <SceneOrderActivity key={`order-${book.id}`} play={playSafe} onComplete={complete}
-      activity={{ id: `retell-order-${book.id}`, kind: 'scene-order', instruction: 'Put the pictures in story order.', instructionAudio: '', scenes: scenes.map(scene => ({ image: scene.image, imageAlt: scene.imageAlt, audio: pageAudio(scene.image) })), shown: [2, 0, 1] }} />
+      activity={{ id: `retell-order-${book.id}`, kind: 'scene-order', instruction: 'Put the pictures in story order.', instructionAudio: '', scenes: scenes.map(scene => ({ image: reviewedBookImage(book.pages, scene.image), imageAlt: scene.imageAlt, audio: pageAudio(scene.image) })), shown: [2, 0, 1] }} />
   } else if (step === 'say') {
     body = <SayRetell key={`say-${book.id}`} play={playSafe} stopAudio={stopAudio} onComplete={complete} frameAudio={frameAudio} onSkip={skip}
-      activity={{ id: `retell-say-${book.id}`, kind: 'say-frame', instruction: 'Tell the story.', instructionAudio: '', frame: '___', choices: [], retell: scenes.map(scene => ({ image: scene.image, imageAlt: scene.imageAlt, keywords: [...scene.keywords] })) }} />
+      activity={{ id: `retell-say-${book.id}`, kind: 'say-frame', instruction: 'Tell the story.', instructionAudio: '', frame: '___', choices: [], retell: scenes.map(scene => ({ image: reviewedBookImage(book.pages, scene.image), imageAlt: scene.imageAlt, keywords: [...scene.keywords] })) }} />
   } else if (step === 'write' && write) {
     const activity: MottoActivity = { id: `retell-write-${book.id}`, kind: 'write-frame', instruction: 'Make a sentence.', instructionAudio: '', frame: write.frame, pieces: write.pieces, shown: write.shown, allowed: write.allowed }
     body = <MottoActivityView key={`write-${book.id}`} activity={activity} play={playSafe} stopAudio={stopAudio} onComplete={complete} />
@@ -296,7 +298,7 @@ export function PaperTodayRetell({ book, steps, play, stopAudio, paper = false, 
       {paper && <Backdrop />}
       {at === null ? (
         <div className="pt-retell-entry">
-          <span className="pt-retell-pictures" aria-hidden="true">{scenes.map(scene => <img key={scene.image} src={scene.image} alt="" draggable={false} />)}</span>
+          <span className="pt-retell-pictures" aria-hidden="true">{scenes.map(scene => <img key={scene.image} src={reviewedBookImage(book.pages, scene.image)} alt="" draggable={false} />)}</span>
           <button type="button" className="pc-touch pt-retell-go" aria-label="Tell the story" onClick={() => open(0)}>
             <span lang="en" aria-hidden="true">Tell the story</span>
           </button>

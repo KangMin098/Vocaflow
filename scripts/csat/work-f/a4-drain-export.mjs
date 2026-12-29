@@ -19,7 +19,7 @@
 //
 // 실행(저장소 루트):
 //   node scripts/csat/work-f/a4-drain-export.mjs --now 2026-11-17T09:00:00Z \
-//     --items H1906G1#31,... --redo H1806G2#28,... [--supersedes <id>=<옛 out 파일>,...] [--root D:/workspace/work-f-data/research/a4/drafts]
+//     --items H1906G1#31,... --redo H1806G2#28,... [--supersedes <id>=<옛 out 파일>,...] [--root D:/workspace/projects/_workspace-materials/work-f-data/research/a4/drafts]
 // 쓰기 = root 아래 파일만. DB 쓰기 없음. 재실행하면 같은 이름의 입력 청크를 덮는다(.out.json 은 건드리지 않는다).
 
 import fs from 'node:fs'
@@ -35,7 +35,7 @@ const arg = (n, d = null) => {
 const list = (s) => String(s ?? '').split(',').map((x) => x.trim()).filter(Boolean)
 const NOW = arg('now')
 if (!NOW || Number.isNaN(Date.parse(NOW))) throw new Error('--now <ISO 시각> 이 필요하다(시각은 주입한다)')
-const ROOT = path.resolve(arg('root', 'D:/workspace/work-f-data/research/a4/drafts'))
+const ROOT = path.resolve(arg('root', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a4/drafts'))
 const REDO = new Set(list(arg('redo')))
 const IDS = [...new Set([...list(arg('items')), ...REDO])]
 if (!IDS.length) throw new Error('--items 또는 --redo 가 필요하다')

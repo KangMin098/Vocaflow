@@ -1,0 +1,70 @@
+{
+ "model": "Claude Sonnet 5.5",
+ "reviewed_at": "2026-12-27T00:00:00Z",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l19-u1",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 3,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u2",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "카드와 맞음(자전거·버스 바퀴 둘 보임). 자전거 물음·근거 맞음"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u3",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u4",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "카드 낱말 맞고 새 낱말은 think/want/need/hope. 상자 물음·근거 맞음"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u5",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 3,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l19-u6",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  }
+ ]
+}

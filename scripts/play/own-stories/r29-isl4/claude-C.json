@@ -1,0 +1,68 @@
+{
+ "model": "Claude Sonnet 5.5",
+ "reviewed_at": "2026-12-27T07:11:31.032Z",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l18-u1",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "p7 'the computer is on the subway' is odd but only a hope.",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u2",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "곰·상자·사과·케이크·컵·고양이·가방 사실 맞음, 새 낱말은 want/hope/think. 정답 케이크(p4)·인용 일치."
+  },
+  {
+   "id": "unit-fit4-i4-l18-u3",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u4",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 3,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l18-u5",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "문·창문(파란 커튼)·침대(파란 담요) 그림 맞음, 나머지 want/hope/know. 정답 침대(p4)·인용 일치."
+  },
+  {
+   "id": "unit-fit4-i4-l18-u6",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": false,
+   "verdict": "fail",
+   "why": "물음 evidence.quote 'I point at the box.'가 p2 글('I see the box. I think it is mine!')에 없음. 그림 쪽 문장은 맞음."
+  }
+ ]
+}

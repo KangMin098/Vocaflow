@@ -1,0 +1,56 @@
+{
+  "release": {
+    "id": "word-island-release",
+    "revision": "1",
+    "manifest_sha256": "2c4e5d27363acb161dffc7b1a924aabba420d8433e945b9185c4a7958a461305",
+    "state": "draft — 없는 파일이 있어 발행 후보가 아니다(빈 자리로 세운다)"
+  },
+  "base": {
+    "file": "scripts/play/bundle/dev-channel/phonics-island-release.manifest.json",
+    "id": "phonics-island-release",
+    "revision": "1",
+    "manifest_sha256": "e1ff9f495ed8fc6a65c84e3e8c73c41fb046c35f5abfdd02360cf04687f4d2da"
+  },
+  "added": {
+    "units": 30,
+    "courses": 150,
+    "quizzes": 30
+  },
+  "totals": {
+    "units": 121,
+    "courses": 605,
+    "quizzes": 121,
+    "island4Words": 283
+  },
+  "frequent": {
+    "words": 100,
+    "carried": []
+  },
+  "contrast": {
+    "measured": 18,
+    "unmeasured": [
+      "at",
+      "by",
+      "ahead",
+      "behind",
+      "beside",
+      "between",
+      "onto"
+    ]
+  },
+  "assets": {
+    "island4": 744,
+    "missing": 674,
+    "byKind": {
+      "audio": 674
+    },
+    "audioClips": {
+      "total": 674,
+      "missing": 674
+    },
+    "borrowedAudioMissing": 0
+  },
+  "notChecked": [
+    "V0 사전 승인(dictionary_kid_core · kid_safe) — DB 를 읽어야 한다(play-island4-words 가 맞춘다)"
+  ]
+}

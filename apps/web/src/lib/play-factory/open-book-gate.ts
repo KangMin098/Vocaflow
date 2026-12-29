@@ -11,14 +11,19 @@
  *
  * 두 AI 일치 = 현재 내용 해시(sha)에 묶인 ai_review 판정 중 agree 가 서로 다른 행위자·서로 다른 모델 계열 둘 이상,
  * 같은 해시의 reject 가 없음. 사람 판정으로 올리지 않는다. 해시 계산은 open-book-sha.ts(node:crypto) — 여기서는 받기만 한다.
+ *
+ * 혼자 읽기(계약 판 19 §46 · 30차 — 2026-12-27 20:35 조율): 소리를 미루는 동안 열린 바다 책은 낭독 없이 「혼자 읽기」로만 개발에 연다.
+ *   ① 아이용·권리 ② 쪽 글·쪽 그림 ④ 쓰임 = 열린 바다(층 bands 에 'open') ⑤ 내용 질문 ⑥ 미리 만나기 낱말 모두 「가리키기만」 ⑦ 글·그림 대조.
+ *   판정은 자동 검사 + AI 한 번(ai_review agree 하나 이상 · 같은 해시 reject 없음) — 두 AI 일치를 요구하지 않는다(사용자 결정).
+ *   낭독·들으며 읽기·읽어 주기는 소리가 온 뒤 읽어 줄 책 관문으로 따로 연다. 아는 낱말 98% 기준은 앱 쪽 그대로.
  */
 import { modelFamily } from './model-family'
 import type { NarrationState } from './band-stock'
 
-export type OpenBookKind = 'read_aloud' | 'picture_walk'
+export type OpenBookKind = 'read_aloud' | 'picture_walk' | 'solo_read'
 /** 개발 발행 때 elements.dev_gates 에 남기는 통과 관문. 칸이 없는 옛 개발 발행 = ['guide'](옛 관문은 이끎 관문뿐). */
 export type DevGate = OpenBookKind | 'guide'
-export const DEV_GATES: readonly DevGate[] = ['read_aloud', 'picture_walk', 'guide']
+export const DEV_GATES: readonly DevGate[] = ['read_aloud', 'picture_walk', 'solo_read', 'guide']
 
 export interface AiJudge {
   kind: 'ai_review'
@@ -69,6 +74,24 @@ export interface WalkLayer {
   no_point?: number[]
 }
 
+/**
+ * 계약 판 19 §46 — 혼자 읽기 층(elements.solo_read). 판정은 AI 한 번 — question_judges(sha = readAloudQuestionsSha) ·
+ * text_picture_judges · usage_judges(둘 다 sha = bookPagesSha).
+ */
+export interface SoloReadLayer {
+  version: 1
+  /** 쓰임 구간 — 'open'(열린 바다)이 있어야 연다 */
+  bands: string[]
+  questions: ReadAloudQuestion[]
+  question_judges: AiJudge[]
+  text_picture_judges: AiJudge[]
+  usage_judges: AiJudge[]
+  /** 미리 만나기 낱말 — 혼자 읽기는 낱말 클립 없이 가리키기만 */
+  point_only: string[]
+  /** 소리 표시 — 'waiting'(소리 대기) · 'ready'(소리 옴 · 읽어 줄 책 관문으로 다시 본다) */
+  sound: 'waiting' | 'ready'
+}
+
 export interface GatePage { text: string; image: boolean }
 
 export interface OpenBookCommon {
@@ -94,6 +117,13 @@ export interface ReadAloudGateInput extends OpenBookCommon {
   premeetWithClip: readonly string[]
 }
 
+export interface SoloReadGateInput extends Omit<OpenBookCommon, 'usageDevOk'> {
+  layer: SoloReadLayer | null
+  questionsSha: string | null
+  pagesSha: string
+  premeetWords: readonly string[]
+}
+
 export interface WalkGateInput extends OpenBookCommon {
   layer: WalkLayer | null
   walkSha: string | null
@@ -110,6 +140,13 @@ export function aiAgreed(judges: readonly AiJudge[] | undefined, sha: string | n
   const actors = new Set(agree.map((j) => j.actor))
   const families = new Set(agree.map((j) => modelFamily(j.model)).filter(Boolean))
   return actors.size >= 2 && families.size >= 2
+}
+
+/** AI 한 번 — 현재 sha 의 agree 가 하나 이상이고 같은 sha 의 reject 가 없다(혼자 읽기 · 계약 판 19 §46). */
+export function aiOnce(judges: readonly AiJudge[] | undefined, sha: string | null): boolean {
+  if (!sha || !Array.isArray(judges)) return false
+  const cur = judges.filter((j) => j && j.kind === 'ai_review' && j.sha === sha && typeof j.model === 'string' && j.model && typeof j.actor === 'string' && j.actor && j.at)
+  return !cur.some((j) => j.verdict === 'reject') && cur.some((j) => j.verdict === 'agree')
 }
 
 /** 질문 모양 — 선택지 2~3 서로 다름·쪽 안·그림 있음, 정답 위치 안, 근거 = 정답 그림, 글 근거면 그 쪽에 글. */
@@ -166,6 +203,33 @@ export function readAloudGate(input: ReadAloudGateInput): OpenGateResult {
   return { ok: reasons.length === 0, reasons }
 }
 
+/** 혼자 읽기 층의 쓰임 구간 — 열린 바다 · 섬 구간(섬 4~6 자체 유닛 이야기 · 56차 §69 답: 소리가 오기 전 개발에서만 읽는 길). */
+export const SOLO_READ_BANDS = ['open', '1-2', '3-4', '5-6'] as const
+/** 혼자 읽기 관문(계약 판 19 §46) — 낭독 없이. 쓰임 구간은 층의 bands(열린 바다 또는 섬 구간)이고 운영은 이 관문으로 열리지 않는다(낭독 조건 그대로). */
+export function soloReadGate(input: SoloReadGateInput): OpenGateResult {
+  const reasons: string[] = []
+  const l = input.layer
+  const bands = l?.bands ?? []
+  if (!input.kidsRightsOk) reasons.push('kids_rights')
+  if (!bands.length || bands.some((b) => !(SOLO_READ_BANDS as readonly string[]).includes(b)) || !aiOnce(l?.usage_judges, input.pagesSha)) reasons.push('usage')
+  const skip = new Set(input.excluded ?? [])
+  if (!input.pages.length) reasons.push('pages.none')
+  else {
+    if (input.pages.some((p) => !p.image)) reasons.push('pages.image_missing')
+    if (!input.pages.some((p, i) => !skip.has(i) && p.text.trim())) reasons.push('pages.text_missing')
+  }
+  const qs = l?.questions ?? []
+  if (!qs.length) reasons.push('question.none')
+  else {
+    if (qs.some((q) => questionIssues(q, input.pages).length)) reasons.push('question.shape')
+    if (!aiOnce(l?.question_judges, input.questionsSha)) reasons.push('question.ai_once')
+  }
+  const point = new Set((l?.point_only ?? []).map((w) => w.toLowerCase()))
+  if (input.premeetWords.some((w) => !point.has(w.toLowerCase()))) reasons.push('premeet.point_only')
+  if (!aiOnce(l?.text_picture_judges, input.pagesSha)) reasons.push('text_picture')
+  return { ok: reasons.length === 0, reasons }
+}
+
 /** 그림 산책 관문 — ①·④ + 쪽마다(판권·제목 쪽 빼고) 가리킬 것 하나, 두 AI 일치. */
 export function walkGate(input: WalkGateInput): OpenGateResult {
   const reasons: string[] = []
@@ -191,6 +255,19 @@ export function readReadAloudLayer(e: unknown): ReadAloudLayer | null {
   const l = (e as { read_aloud?: Partial<ReadAloudLayer> } | null)?.read_aloud
   if (!l || l.version !== 1 || !Array.isArray(l.questions)) return null
   return { version: 1, questions: l.questions, question_judges: Array.isArray(l.question_judges) ? l.question_judges : [], text_picture_judges: Array.isArray(l.text_picture_judges) ? l.text_picture_judges : [], ...(Array.isArray(l.point_only) ? { point_only: l.point_only.filter((w): w is string => typeof w === 'string') } : {}) }
+}
+
+/** elements.solo_read 를 너그럽게 읽는다 — 모양이 아니면 null. */
+export function readSoloReadLayer(e: unknown): SoloReadLayer | null {
+  const l = (e as { solo_read?: Partial<SoloReadLayer> } | null)?.solo_read
+  if (!l || l.version !== 1 || !Array.isArray(l.questions)) return null
+  const arr = (v: unknown): unknown[] => (Array.isArray(v) ? v : [])
+  const strs = (v: unknown) => arr(v).filter((x): x is string => typeof x === 'string')
+  return {
+    version: 1, bands: strs(l.bands), questions: l.questions,
+    question_judges: arr(l.question_judges) as AiJudge[], text_picture_judges: arr(l.text_picture_judges) as AiJudge[], usage_judges: arr(l.usage_judges) as AiJudge[],
+    point_only: strs(l.point_only), sound: l.sound === 'ready' ? 'ready' : 'waiting',
+  }
 }
 
 /** elements.walk 를 너그럽게 읽는다. */

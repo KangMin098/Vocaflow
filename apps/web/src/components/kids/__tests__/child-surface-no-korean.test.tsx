@@ -32,11 +32,15 @@ const rel = (file: string) => path.relative(KIDS, file).split(path.sep).join('/'
 /** 보호자 화면(한국어 허용): 파일 전체 또는 파일#최상위 함수 */
 const GUARDIAN = new Set([
   'KidsGuardian.tsx', 'PlayAccessibilitySettings.tsx', 'PlayCurriculumPreview.tsx', 'PlayDeviceSetup.tsx',
-  'PlayGuardianAccount.tsx', 'PlayGuardianDecodeCheck.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianNotifications.tsx',
+  'PlayAiMadeNote.tsx', 'PlayGuardianAccount.tsx', 'PlayGuardianDecodeCheck.tsx', 'PlayGuardianExpansion.tsx', 'PlayGuardianExport.tsx', 'PlayGuardianHeroNotes.tsx', 'PlayGuardianNotifications.tsx',
   'PlayGuardianScope.tsx', 'PlayGuardianWorksheets.tsx', 'PlayLearningPlan.tsx', 'PlayListenOnlySetting.tsx', 'PlayWeeklyReport.tsx',
   'app/ParentalGate.tsx', 'guide/AdultBand.tsx', 'guide/GuardianExploreCard.tsx', 'guide/GuardianGuideToday.tsx', 'guide/GuideWeekReport.tsx',
   'KidsApp.tsx#AdultDialog', 'KidsJourney.tsx#KidsParentGate', 'PlayOffline.tsx#PlayOfflinePreparationPanel', 'PlayOffline.tsx#OfflineUnlock', 'PlayOffline.tsx#OfflineGuardianTools', 'PlayLocalRecordings.tsx#PlayLocalRecordingPanel', 'PlayLocalRecordings.tsx#PlayHeardButton', 'PlayPraiseVoice.tsx#PlayPraiseRecorder',
   'app/PlayApp.tsx#PlayAppLogin', 'app/PlayApp.tsx#GuardianCorner', 'app/PlayApp.tsx#WeeklyNudgeToggle',
+  // 57차: 개발 전용 속도 재기(/dev/play-speed · 어른이 기기에서 재는 화면 · 운영 404)
+  'papercut/motion/world/speed/SpeedRun.tsx',
+  // M7 17: 처음 시작 정하기의 보호자 고르기 · 보호자 화면의 시작 섬 낮추기(아이 찾기 화면 StartFinderPlay 는 허용하지 않는다)
+  'PlayStartFinder.tsx#PlayStartGuardianChoice', 'PlayGuardianStartLower.tsx',
 ])
 /** 아직 한국어가 보이는 아이 화면(R9 다음 차례) — 고치면 여기서 뺀다. 새 파일은 여기에 넣지 않는다 */
 const CHILD_PENDING = new Set([

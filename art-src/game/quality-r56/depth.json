@@ -1,0 +1,154 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/papercut/motion/castle/gate-scene.ts",
+      "sha256": "a2554b5a692def6c3ee118299b8728b7ff67b3de3ae39aacbfa1af71ff5b366d"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-island-one-r50.check.mts",
+      "sha256": "cddee6808513a8f7a9a6b8b5b40af265797a9f2a0da16f035e61f362186bcc2f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-games.css",
+      "sha256": "618ef446483433278105c3653ffd7fab4a9ec251b228150984fb31cf0afeb58d"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/body.webp",
+      "sha256": "b95c866bc3caf753c931393afdd37ee4fa75286dfc367706e8185d658989d7fa"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/lid.webp",
+      "sha256": "8aeb3e3ff6fd593fcb653e24c5d067bfcfd0cf2682ae7d137ee2b66fa31d3b29"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/masonry.webp",
+      "sha256": "3daae6b30ab94636507965d97713d1d53655d3501d7de3e7334866e637e70324"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-1.webp",
+      "sha256": "b85796dff4e251da7247eaa969bb4f06bdde1f28341538a46e483b4e75bf44db"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-2.webp",
+      "sha256": "e45c9c5696a06573acef6ea8f6276e4099974fd2c3abd5bb67274c56047ed702"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/river-3.webp",
+      "sha256": "9d6e426befd88fcb615a2b12f38902745203f43ddef7b3c0f25a954f58363884"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/valley.webp",
+      "sha256": "ee6af901ee32dae964c25fbc349e6c4d4e7ce5b7978fa08a77307f147254a091"
+    },
+    {
+      "path": "art-src/game/quality-r53/response.json",
+      "sha256": "3f8958a1b33109a33db52385e45dbe1972f4751cf9b6c8fe6f744c4daf4c136b"
+    },
+    {
+      "path": "art-src/game/quality-r56/materials.png",
+      "sha256": "cae163380057e73c4b42e4a8b3de8ab1746bbf5736f3a19a2066c62b6adc0b13"
+    },
+    {
+      "path": "art-src/game/quality-r56/layers.json",
+      "sha256": "1323ac45895b4211147e243574c355834fd315907834465458f356366fb269d5"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/results.json",
+      "sha256": "ef28e7c02c955b31cd42c9e36af7e3b00e2860880bbbf0c55735b12d7aeb0eef"
+    }
+  ],
+  "images": [
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-choose-press.jpg",
+      "sha256": "5f920e50ae94cde2f70b2f464ffc4bced4005781e7b8885d1aaf5efe4a0783a9"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-choose-reaction.jpg",
+      "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-choose.jpg",
+      "sha256": "bc707d32aaa5ed0e4cbc3a7275b1a58c3506c3c7eb6d73e14ebc5a7eae011f6b"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-hint-press.jpg",
+      "sha256": "65fd1dfd7a2a7f7de7423f5d18a74277d8e187cf12987cdb7458cd5b5a04473d"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-hint-reaction.jpg",
+      "sha256": "e346910825cab4e3d06f39c5fd818bdc12ab7ac673c3b55433a894c9c069a20d"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-hint.jpg",
+      "sha256": "a5aa15b920efbc5c10e5d09a28f01d19962497bcd35dc25ffce07c1913a6891b"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-next.jpg",
+      "sha256": "9569b48adc589b5032b8e7cc16fbb03b0e70179a60cc159d11fc6cedf94c1ddd"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-retry-press.jpg",
+      "sha256": "699446fc5d2c5c9b4cd64ecf34eee477b15da1531cbbf231f1c5ff96856c1d5d"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-retry-reaction.jpg",
+      "sha256": "cdb89fd5f68dac9a03df4af3ac4d54f93a0c19fa2cdd5d6be2d49b23faad8210"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-retry.jpg",
+      "sha256": "9a80fcc3c332b146aef6c2ffe51c075759f12e41c5ea1fc64975a22aa1512360"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1024-gate-start.jpg",
+      "sha256": "1801fde3439645ff214aca5ace46ac2872bb89d4e3dfc5125e91686863243efd"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-choose-press.jpg",
+      "sha256": "96465e46bf7afb34d78d57d97ee192c8235b45f13d684fa1f6217fba8ad3a2e1"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-choose-reaction.jpg",
+      "sha256": "77b578786f39e3e25e5d42630eb24af0373d500ec7e6c5d22aaec94c7c705221"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-choose.jpg",
+      "sha256": "3edc69fef869ada245717107f93bb6dff0076ad9fc9624ea2e04438a3c95c3d0"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-hint-press.jpg",
+      "sha256": "7634e781cc13b8209cc596a49fd60d31e8faf257b29e4d35b5644cb98c3e6bff"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-hint-reaction.jpg",
+      "sha256": "7df0480559747d0fe6bfa7059950003d9b7e2451bfcdd336d7187e95a762097e"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-hint.jpg",
+      "sha256": "ce606f974fc81a9ff0b7114ff13aba038fea591c8e53dd465ad7e40ead9dfa09"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-next.jpg",
+      "sha256": "7654424e9419469c414858d9bd0a20a18118935710adabfe9fd3b1302d89ec7f"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-retry-press.jpg",
+      "sha256": "6727f201e04424bee14d341064c775890b46b057e8331765227bee9601d4d2bb"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-retry-reaction.jpg",
+      "sha256": "4099d474baba944a8176d36387e47b9ba1fa36949c92f4a6abec8e5794f17273"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-retry.jpg",
+      "sha256": "d7b317d5ef5f0b1a806fe44f33e431dfde7325bfc66a02782abab21073568d19"
+    },
+    {
+      "path": "output/island-one-r50/r56-depth/1180-gate-start.jpg",
+      "sha256": "0725aa2178b659abfec3379543929969ec4dff928cb127bd3f3b0169eb8bfaac"
+    }
+  ]
+}

@@ -47,8 +47,8 @@ describe('영상 주소 — 둘 곳이 정해지기 전에는 없다', () => {
     expect(watchStoryUrl(null, 'https://cdn.example')).toBeNull()
   })
   it('https 또는 같은 사이트 길이면 파일 이름을 붙인다', () => {
-    expect(watchStoryUrl(horse, 'https://cdn.example/play-story/v1/')).toBe('https://cdn.example/play-story/v1/a-horse-and-a-mouse-2d-v1.mp4')
-    expect(watchStoryUrl(horse, '/media/story')).toBe('/media/story/a-horse-and-a-mouse-2d-v1.mp4')
+    expect(watchStoryUrl(horse, 'https://cdn.example/play-story/v1/')).toBe('https://cdn.example/play-story/v1/a-horse-and-a-mouse-2d-v2.mp4')
+    expect(watchStoryUrl(horse, '/media/story')).toBe('/media/story/a-horse-and-a-mouse-2d-v2.mp4')
   })
   it('이야기가 없는 책은 null', () => { expect(watchStoryFor('no-such-book')).toBeNull(); expect(watchStoryFor(null)).toBeNull() })
 })

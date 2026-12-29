@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ingestFromLetsRead, letsReadLicense, letsReadRawBook, type LetsReadDetail } from './lets-read'
+import { bookUrl, ingestFromLetsRead, letsReadLicense, letsReadRawBook, type LetsReadDetail } from './lets-read'
 
 const NOW = new Date('2026-12-13T00:00:00Z')
 const fix = JSON.parse(readFileSync(join(__dirname, '__fixtures__', 'lets-read-books.json'), 'utf8')) as {
@@ -163,6 +163,26 @@ describe("Let's Read", () => {
     expect(letsReadLicense('CC0')).toBe('CC0 1.0')
     expect(letsReadLicense('Copyright')).toBeNull()
     expect(letsReadLicense('')).toBeNull()
+  })
+
+  it('원 출판 주소가 사이트 첫 화면 자리표시(「https://africanstorybook.org/#」)면 그 구절과 (original) 출처를 뺀다(I Like 실측)', () => {
+    const base = letsReadRawBook(book(MY_FISH), NOW).publication_attribution!
+    const withoutOriginal = base.credit.replace(', originally published at https://storyweaver.org.in/stories/49-my-fish-no-my-fish.', '')
+    for (const placeholder of ['https://africanstorybook.org/#', 'https://africanstorybook.org/', 'https://africanstorybook.org', 'https://africanstorybook.org/#/']) {
+      const b = book(MY_FISH)
+      b.originalUrl = placeholder
+      if (b.masterBookMetaData) b.masterBookMetaData.originalUrl = placeholder
+      const pa = letsReadRawBook(b, NOW).publication_attribution!
+      expect(pa.credit).toBe(withoutOriginal)
+      expect(pa.credit).not.toMatch(/originally published|africanstorybook/)
+      expect(pa.sources).toHaveLength(1)
+      expect(pa.sources.some((s) => /\(original\)/.test(s.title))).toBe(false)
+    }
+    expect(bookUrl('https://africanstorybook.org/#')).toBeNull()
+    expect(bookUrl('https://africanstorybook.org/?id=12')).toBe('https://africanstorybook.org/?id=12')
+    expect(bookUrl('https://africanstorybook.org/#/reader/12')).toBe('https://africanstorybook.org/#/reader/12')
+    expect(bookUrl('https://storyweaver.org.in/stories/49-my-fish-no-my-fish')).toBe('https://storyweaver.org.in/stories/49-my-fish-no-my-fish')
+    expect(bookUrl('ftp://x.org/a')).toBeNull()
   })
 
   it('작가·출판사가 없으면 표기를 만들 수 없어 멈춘다 · 영어판이 아니면 멈춘다', () => {

@@ -9,7 +9,7 @@ export function fakeDb(rows: Record<string, unknown[]>) {
     const data = rows[table] ?? []
     const result = { data, error: null, count: data.length }
     const b: Record<string, unknown> = {}
-    for (const m of ['select', 'eq', 'not', 'in', 'limit', 'order', 'gte', 'lte']) b[m] = () => b
+    for (const m of ['select', 'eq', 'not', 'or', 'in', 'limit', 'order', 'gte', 'lte']) b[m] = () => b
     b.then = (ok: (v: typeof result) => unknown) => Promise.resolve(result).then(ok)
     return b
   }

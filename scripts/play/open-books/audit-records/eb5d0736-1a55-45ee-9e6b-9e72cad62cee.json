@@ -1,0 +1,34 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "eb5d0736-1a55-45ee-9e6b-9e72cad62cee",
+ "book_id": "eadb7923-4ddd-4cf6-b811-fa6395df8bcd",
+ "model": "onnx-community/whisper-small.en",
+ "served_models": [
+  "claude-opus-5-5",
+  "onnx-community/whisper-small.en (@huggingface/transformers 3.7.5 (Whisper ONNX))"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "c675e9af26c0cca5171802e5869c025213145065e28446e538ede2337f9cff92",
+ "clips_sha": "f8c58d0c9066ed31d61eb4ea94feed6c1f4ea9fdf87432737cf67989a868fdd2",
+ "sets": [
+  "clear"
+ ],
+ "clips": 1,
+ "heard": 1,
+ "meaning_changes": [],
+ "name_only": [],
+ "minor": [
+  {
+   "id": "p12s1",
+   "set": "clear",
+   "text": "I declare war on the annoying Amos Quito!",
+   "heard": "I declare war on the annoying Amos Keto.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · Quito vs Keto is a recognizer spelling of the invented name Amos Quito; other words identical."
+  }
+ ],
+ "at": "2026-12-27T10:08:46.022Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

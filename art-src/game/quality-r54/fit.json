@@ -1,0 +1,71 @@
+{
+  "scope": "tomato sentence, 1024 and 1180 retry and solved",
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-phonics-stage.css",
+      "sha256": "a2fcc9874953851eef10ca634269e9cc7a27b397812a9f4eaacdd2035a93d4ae"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r54.generated.json",
+      "sha256": "bce8a440cdbed1d7ce293f0de0a6c7ce440ad2a5c2d65f13dbc5b980cf7a2cdb"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r54/tomato.webp",
+      "sha256": "d94417dd3504cdbeafef51bd9d4e187d9642a3daa030ea1b18789afe26f7980a"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/sentence-picture-sources.json",
+      "sha256": "fc10635b868aeb08fd79794fe50116c90f3733acc9d5ef3caebe1edf2ee13cdb"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "4beda03bb4d62b8d3f19142e342d6f7062b8e41591d7abeaf5d2b0407d0c96a2"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "312c1833b4511125e3eecb886e35062672677d0d4d2768b6b505287c1adb35cb"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-fit/results.json",
+      "sha256": "fef9b62a21419db19124a8f3bd4e338f2dbe744b0d8d6fcf39765320febf6307"
+    }
+  ],
+  "screens": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/tomato-fit/fit-0.jpg",
+        "sha256": "344d6d853dd4dd6b61429ef72f5fe287907f2bf6d3cc2d3ca5543020300eb8c9"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/tomato-fit/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "9603683f270a910a8e93f115786240a077f8caa7f1bbf8b5128a4a0e551b77c5"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-fit/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "aab1c2f089b94c1a4e158e216551166858b718115c872d69e8859c923567f891"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-fit/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "b01e4bbdcb2ac99b200a888e1bf2954e97814f79e66f8e862b7bd3a14aac1569"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-fit/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "530d682377dcb3e51ada6bc3abe1cef7fbf67ad568e87e79607d2f43ec1df866"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-fit/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+          "sha256": "79984f075f43aa3ee65166d9e9b23936cd3f67c3ad9ccae770cda84beb3ae5a4"
+        },
+        {
+          "path": "output/course-r43/r2/tomato-fit/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+          "sha256": "f2b39a390e0c41df82d585d5166c94bbc3600f9961f2d5c612e487b6c9dd7f40"
+        }
+      ]
+    }
+  ]
+}

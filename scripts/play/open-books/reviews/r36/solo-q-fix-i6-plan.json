@@ -1,0 +1,403 @@
+{
+ "plan_sha": "e01740985b684a1ac27b732d3685e3ae4025de16c551ffb48b08762b2b5b4502",
+ "rows": [
+  {
+   "bookId": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+   "title": "unit-fit6-i6-l28-u2",
+   "revision": 2,
+   "before_gate": "solo_read:false:usage",
+   "after_gate": "solo_read:false",
+   "pass": true,
+   "why": []
+  },
+  {
+   "bookId": "0146d265-3a5a-4931-9fde-d0b057429da6",
+   "title": "unit-fit6-i6-l28-u4",
+   "revision": 2,
+   "before_gate": "solo_read:false:usage",
+   "after_gate": "solo_read:false",
+   "pass": true,
+   "why": []
+  }
+ ],
+ "plan": {
+  "bundles": [
+   {
+    "bookId": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+    "title": "unit-fit6-i6-l28-u2",
+    "expectedRevision": 2,
+    "before_sha": "be55d69e6b418751105983fce252cf04d1d2dd5f83e3ea8703572d5561305a5b",
+    "after_sha": "4ffad03b1b03ef9a23687fbe7d99af2e6c989a5ae90991dacedef97058374abb",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+     },
+     "level": 6,
+     "sound": {
+      "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+      "since": "2026-12-27T12:00:00.000Z",
+      "status": "waiting"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sun",
+      "wind",
+      "leaf",
+      "rain",
+      "seed",
+      "tree"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "series": {
+      "id": "theme:island-6-units",
+      "kind": "theme",
+      "name": "Story Island unit stories",
+      "order": 14,
+      "judged": []
+     },
+     "opening": {
+      "word": "sun",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [],
+      "names": [],
+      "words": []
+     },
+     "release": "dev",
+     "own_unit": {
+      "unit": "i6-l28-u2",
+      "island": 6,
+      "unit_no": 14,
+      "story_id": "unit-fit6-i6-l28-u2"
+     },
+     "dev_gates": [
+      "solo_read"
+     ],
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        3,
+        5,
+        7
+       ],
+       "prompt_ko": "무지개는 어느 그림에 있었나요?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        0,
+        1,
+        7
+       ],
+       "prompt_ko": "「sun」 그림이 있는 쪽은 어디인가요?"
+      }
+     ],
+     "solo_read": {
+      "bands": [
+       "5-6"
+      ],
+      "sound": "waiting",
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "초록 잎은 어느 그림에 있었나요?",
+        "choices": [
+         2,
+         6,
+         7
+        ],
+        "answer": 0,
+        "evidence": {
+         "basis": "text",
+         "illustration": 2,
+         "quote": "Here is a green leaf."
+        }
+       }
+      ],
+      "point_only": [],
+      "usage_judges": [
+       {
+        "at": "2026-12-27",
+        "sha": "b072bb94b5e8bd6c1ede56c20f60956b284b4fae38b8c513b130a786fbc1a00c",
+        "kind": "ai_review",
+        "note": "섬 6 유닛 i6-l28-u2 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+        "actor": "claude-play-integration-r56",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-content-r36",
+        "at": "2026-12-28T00:00:16Z",
+        "verdict": "agree",
+        "sha": "eacbb763bd5bec631ae37ee826821abe23a4038030af71dfe6fc75795c316d2b",
+        "note": "무지개(p8 전체)→나무(p6 반 넘게)도 그림이 답을 줌(다시 판정 gives_away) → 초록 잎: 보기 p3·p7·p8 은 모두 주인공이 크게 선 같은 언덕 장면, 잎은 p3 오른쪽 위에 작게만 있고 p7(눈)·p8(무지개)에는 잎 없음 · 나무 잎이 있는 p6·새싹 p5 는 보기에서 뺌(콘텐츠 세션이 8쪽을 한 장으로 보고 고름)"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-27T10:00:00.000Z",
+        "sha": "b072bb94b5e8bd6c1ede56c20f60956b284b4fae38b8c513b130a786fbc1a00c",
+        "kind": "ai_review",
+        "actor": "claude-unit-fit-reviewer-r29",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "talk_card": {
+      "answer_en": "I see a sun.",
+      "question_ko": "이야기에서 무엇을 보았나요?"
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "answer": 2,
+        "choices": [
+         3,
+         5,
+         7
+        ],
+        "evidence": {
+         "basis": "text",
+         "quote": "here is a rainbow",
+         "illustration": 7
+        },
+        "prompt_ko": "무지개는 어느 그림에 있었나요?"
+       }
+      ],
+      "question_judges": [
+       {
+        "at": "2026-12-27T10:00:00.000Z",
+        "sha": "192e428fe2e7847e178ccdba25fe3722270610cddfbdf6fef0f3bc15d29b9606",
+        "kind": "ai_review",
+        "actor": "claude-unit-fit-reviewer-r29",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-27T10:00:00.000Z",
+        "sha": "b072bb94b5e8bd6c1ede56c20f60956b284b4fae38b8c513b130a786fbc1a00c",
+        "kind": "ai_review",
+        "actor": "claude-unit-fit-reviewer-r29",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "word_count": 104,
+     "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+     "word_count_basis": {
+      "pages": 8,
+      "counts": [
+       104,
+       104
+      ],
+      "method": "pages@1",
+      "excluded": [],
+      "counted_at": "2026-12-27T12:00:00.000Z"
+     }
+    }
+   },
+   {
+    "bookId": "0146d265-3a5a-4931-9fde-d0b057429da6",
+    "title": "unit-fit6-i6-l28-u4",
+    "expectedRevision": 2,
+    "before_sha": "19ccce43712063f33f9a9ae68a95042c40cd6465258c82a9fa90638377ca1978",
+    "after_sha": "c8e16dc357561a330876729f396a2fcf6ed93dcaf2d51c46ccaf3cd861ac7d8c",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "마음에 드는 쪽의 문장을 하나 골라 소리 내어 읽어 봐요."
+     },
+     "level": 6,
+     "sound": {
+      "note": "낭독·낱말 클립 없음(소리 추후 · 20:35 조율) — 소리가 오면 narration_v2 를 더하고 ready",
+      "since": "2026-12-27T12:00:00.000Z",
+      "status": "waiting"
+     },
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "brother",
+      "box",
+      "paper",
+      "cut",
+      "tape",
+      "paint"
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "series": {
+      "id": "theme:island-6-units",
+      "kind": "theme",
+      "name": "Story Island unit stories",
+      "order": 16,
+      "judged": []
+     },
+     "opening": {
+      "word": "brother",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [],
+      "names": [],
+      "words": []
+     },
+     "release": "dev",
+     "own_unit": {
+      "unit": "i6-l28-u4",
+      "island": 6,
+      "unit_no": 16,
+      "story_id": "unit-fit6-i6-l28-u4"
+     },
+     "dev_gates": [
+      "solo_read"
+     ],
+     "questions": [
+      {
+       "answer": 2,
+       "choices": [
+        1,
+        4,
+        6
+       ],
+       "prompt_ko": "완성된 기차는 어느 그림에 있었나요?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        3,
+        7
+       ],
+       "prompt_ko": "「cut」 그림이 있는 쪽은 어디인가요?"
+      }
+     ],
+     "solo_read": {
+      "bands": [
+       "5-6"
+      ],
+      "sound": "waiting",
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "풀 통은 어느 그림에 있었나요?",
+        "choices": [
+         1,
+         2,
+         3
+        ],
+        "answer": 2,
+        "evidence": {
+         "basis": "text",
+         "illustration": 3,
+         "quote": "I stick the wheels on with glue."
+        }
+       }
+      ],
+      "point_only": [],
+      "usage_judges": [
+       {
+        "at": "2026-12-27",
+        "sha": "1f6c005f56a2b72e9227b351fa5dab9d2ae3d561904d7b19b61d7b6300a32896",
+        "kind": "ai_review",
+        "note": "섬 6 유닛 i6-l28-u4 에 맞춰 쓴 자체 이야기 — 쓰임 = 그 섬 구간 5-6(decide-unit-fit · 게시판 §70 됨됨이 다시 봄). 소리 전 개발 혼자 읽기만.",
+        "actor": "claude-play-integration-r56",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-content-r36",
+        "at": "2026-12-28T00:00:16Z",
+        "verdict": "agree",
+        "sha": "7a39cc53df401673457e27026d12667fab26b8865383a15529dc072f8d5e8a05",
+        "note": "5쪽에도 거의 완성된 기차가 있어 답이 둘이었음 → 4쪽 오른쪽 아래의 흰 풀 통으로 바꾸고 1쪽(그림 오류)은 뺐음. 2쪽(빈 상자)·3쪽(종이 말기)도 같은 방·깔개에서 만드는 장면이라 비교해야 하고, 풀 통은 없다."
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-27T10:00:00.000Z",
+        "sha": "1f6c005f56a2b72e9227b351fa5dab9d2ae3d561904d7b19b61d7b6300a32896",
+        "kind": "ai_review",
+        "actor": "claude-unit-fit-reviewer-r29",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "talk_card": {
+      "answer_en": "I see a brother.",
+      "question_ko": "이야기에서 무엇을 보았나요?"
+     },
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "answer": 2,
+        "choices": [
+         1,
+         4,
+         6
+        ],
+        "evidence": {
+         "basis": "text",
+         "quote": "Here is my train!",
+         "illustration": 6
+        },
+        "prompt_ko": "완성된 기차는 어느 그림에 있었나요?"
+       }
+      ],
+      "question_judges": [
+       {
+        "at": "2026-12-27T10:00:00.000Z",
+        "sha": "d2ead3373c0f3690b670454f773ae83e268de3a532aa6882ff72b928e4daf3eb",
+        "kind": "ai_review",
+        "actor": "claude-unit-fit-reviewer-r29",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-27T10:00:00.000Z",
+        "sha": "1f6c005f56a2b72e9227b351fa5dab9d2ae3d561904d7b19b61d7b6300a32896",
+        "kind": "ai_review",
+        "actor": "claude-unit-fit-reviewer-r29",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "word_count": 149,
+     "home_mission_ko": "집에서 이야기에 나온 물건을 하나 찾아 영어로 말해 봐요.",
+     "word_count_basis": {
+      "pages": 8,
+      "counts": [
+       149,
+       149
+      ],
+      "method": "pages@1",
+      "excluded": [],
+      "counted_at": "2026-12-27T12:00:00.000Z"
+     }
+    }
+   }
+  ]
+ }
+}

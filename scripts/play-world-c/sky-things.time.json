@@ -1,0 +1,104 @@
+{
+  "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+  "bundle_id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+  "revision": 3,
+  "elements_sha256": "be5e4c77db5ff0d6e499e389c43afa57071c2a05dcb2f8359b1710966fc51895",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "I see the sun.",
+      "sceneStart": 0,
+      "start": 0.9666666666666667,
+      "end": 2.9919583333333333,
+      "sceneEnd": 3.8333333333333335,
+      "sha256": "c969eec97f09117fff199eac11c759fa68f22b26625862cee30208ccb5d0e2f3",
+      "art": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
+      "accent": 2.296666666666667
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "I see the moon.",
+      "sceneStart": 3.8333333333333335,
+      "start": 4.8,
+      "end": 6.8215,
+      "sceneEnd": 7.666666666666667,
+      "sha256": "3b57f8001595c289be827d79df2efde52f14ac2c4e697f069cceca8354d93a99",
+      "art": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
+      "accent": 6.15
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "I see a star.",
+      "sceneStart": 7.666666666666667,
+      "start": 8.633333333333333,
+      "end": 10.706625,
+      "sceneEnd": 11.533333333333333,
+      "sha256": "305aa101f28537900abdd38c2f5b568487a7e15c3fccb40ab6805f0051103756",
+      "art": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
+      "accent": 9.983333333333333
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "I see blue rain.",
+      "sceneStart": 11.533333333333333,
+      "start": 12.5,
+      "end": 14.705708333333334,
+      "sceneEnd": 15.533333333333333,
+      "sha256": "004d9136a7abac213d8df58ed2ac53428a5076b4e7456dfe1561602d0f9e7e9e",
+      "art": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
+      "accent": 13.92
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "Here is my red cup.",
+      "sceneStart": 15.533333333333333,
+      "start": 16.5,
+      "end": 18.7945,
+      "sceneEnd": 19.633333333333333,
+      "sha256": "e92142d6a6b18daa633be775684aaacaea4eea16339b23ac3e8bb57f9f131402",
+      "art": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
+      "accent": 18.14
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "Here is my book.",
+      "sceneStart": 19.633333333333333,
+      "start": 20.6,
+      "end": 22.255666666666666,
+      "sceneEnd": 23.1,
+      "sha256": "ab1ebdbf76c41a1021c6b035851ad6d388b9222afeb863c5b73f406d41f730af",
+      "art": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
+      "accent": 21.67
+    },
+    {
+      "page": 7,
+      "id": "p07s1",
+      "text": "Is it the moon?",
+      "sceneStart": 23.1,
+      "start": 24.066666666666666,
+      "end": 25.592833333333335,
+      "sceneEnd": 26.433333333333334,
+      "sha256": "726f18d5f6605f9b72d01388c03f65b0e5f45c287983b552041813de2742a925",
+      "art": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
+      "accent": 25.046666666666667
+    },
+    {
+      "page": 8,
+      "id": "p08s1",
+      "text": "It is my egg!",
+      "sceneStart": 26.433333333333334,
+      "start": 27.4,
+      "end": 29.23,
+      "sceneEnd": 30,
+      "sha256": "cca3f6bc5a719c6936a51a968e537d558cff47baa7c569e0783b562f47c434f6",
+      "art": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
+      "accent": 28.61
+    }
+  ]
+}

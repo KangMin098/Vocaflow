@@ -1,0 +1,54 @@
+{
+  "story-unit-fit-night-day-p4": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": null,
+    "count": "달 1, 별 1",
+    "note": "짙은 파랑 밤하늘에 초승달 하나와 오각별 하나만 있다. 달의 모양 및 별의 접힌 종이 면이 기준 원화와 동일하다.",
+    "fix": null,
+    "seen": [
+      "p4.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "moon.png",
+      "star.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:38:54.119865+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-night-day/p4.r1.png",
+    "image_sha256": "014af7789ea18e28efccd8188b044d6d40a7489d45e63c52f4c55998085f20e2",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-night-day/p4.r1.png": "014af7789ea18e28efccd8188b044d6d40a7489d45e63c52f4c55998085f20e2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/moon.png": "48f21aa90707f1173ce8600ed9fe6b81066901908cd7b0a162aae80eed6fea12",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/star.png": "7620dc97757c7a5d6b2f0a750f59586214bcef7d46911c6caf81f82c15b8453d"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

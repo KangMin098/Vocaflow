@@ -1,0 +1,49 @@
+{
+  "input": "art-src/game/I3/home/_wip/home3-mid.r2.webp",
+  "input_sha256": "9e56e45184503193143038eb1622b65a04b2f5c7ef05f68d6e97ec1af6991013",
+  "source_png": "art-src/game/I3/home/_wip/home3-mid.r2.png",
+  "source_png_sha256": "3a20ae47741dd62787acb53b5f94d09288c4f6a33799cf6be3258fb66f28a1e9",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "independent_of_producer": true,
+  "scope": "섬 3 홈 가운데 층 2안의 원화와 WebP 인코딩만 독립 검토했다. 앱 표시 재검증은 별도다.",
+  "method": "제작 기록과 보정 요청을 읽고 2안 PNG와 WebP를 직접 열어 1안과 대조했다. 기존 먼 층과 앞층을 메모리에서 합성해 외곽과 길을 살폈다.",
+  "checks": {
+    "raised_terrace": {
+      "verdict": "PASS",
+      "findings": "폭포 위쪽 물줄기의 시작이 원본 y420 부근에서 y315 부근으로 약 105px 올라갔다. 골판지 받침은 뒤 언덕에 붙어 있고 청록색 물줄기의 낙차가 길어졌다."
+    },
+    "water_continuity": {
+      "verdict": "PASS",
+      "findings": "두 색의 종이 물줄기가 한 곳으로 떨어져 흰 물거품과 작은 물웅덩이로 이어진다. 개울이 왼쪽으로 흘러 뒤 잔디 능선에 가려진다."
+    },
+    "path_and_space": {
+      "verdict": "PASS",
+      "findings": "왼쪽 아래와 오른쪽 언덕을 잇는 크림색 길의 양 끝과 넓이, 굽이, 중앙 사용 공간이 유지됐다. 물길이 길을 건너거나 가리는 곳이 없고 다리나 갈림길도 없다."
+    },
+    "terrain_and_material": {
+      "verdict": "PASS",
+      "findings": "오른쪽 바다와 층진 절벽, 앞쪽 꽃과 풀의 배치가 1안과 맞는다. 종이 결과 꽃잎의 세부 형태에 미세한 차이가 있다. 골판지 단면과 무광 접지 그림자는 뚜렷하다."
+    },
+    "exclusions": {
+      "verdict": "PASS",
+      "findings": "하늘·해·건물·사람·얼굴·동물·유사 캐릭터, 색연필·실로폰·글자·숫자·로고·서명·워터마크·UI·깃발이 보이지 않는다."
+    },
+    "edges": {
+      "verdict": "PASS",
+      "findings": "실제 알파를 적용해 합성하면 언덕과 폭포 윗부분, 풀잎에 변색된 테두리나 줄무늬가 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "두 후보 모두 1536×1024, 알파 범위 0~254이며 완전 투명 픽셀은 각각 609,650개다. 알파 채널의 SHA-256이 일치하며 WebP에서도 물줄기와 종이 가장자리가 선명하다."
+    }
+  },
+  "app_visibility_risk": "흰 물거품은 원본에서 대략 y422~462에 있어 요청 범위인 y410을 넘어간다. Play 영역이 y425에서 시작하면 거품은 상당 부분 가려질 수 있다. 낙차는 대부분 그 위에 위치한다. 2안의 실제 앱 표시는 미검증이다.",
+  "verdict": "PASS"
+}

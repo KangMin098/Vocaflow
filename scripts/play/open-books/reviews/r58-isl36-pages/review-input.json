@@ -1,0 +1,3400 @@
+[
+ {
+  "id": "unit-fit6-i6-l26-u1",
+  "island": 6,
+  "title": "Who Is in My Story?",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a camel.",
+     "illustration": 3
+    },
+    "prompt_ko": "낙타는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Who is in my story? Here is a girl. She wants to go to the desert.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p1.webp",
+    "sha256": "96cd97f1f082c9b370b626d6ae4216aad8adf3c4d00c7b867657edb9f95b1830"
+   },
+   {
+    "page": 2,
+    "text": "Here is a clock. Tap, tap! Can this clock ring an alarm?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p2.webp",
+    "sha256": "3b8efbbfd7a69d83362cd9a7477ceaf75132e1c6b65217381b0526756f95bac5"
+   },
+   {
+    "page": 3,
+    "text": "The girl and the clock are in my story. I hope the alarm can wake her up.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p3.webp",
+    "sha256": "bf24d31c8cabec4ff8c0d8fc4e103990a05d5afc4d91dac798248986ece6d72d"
+   },
+   {
+    "page": 4,
+    "text": "Who is in my story now? Here is a camel. I think it can walk in the desert.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p4.webp",
+    "sha256": "26aa080dc9305ae81e8bbd5983ccd907ea2f24e187844400813140704fafb798"
+   },
+   {
+    "page": 5,
+    "text": "Look at the sun. I think the desert is very hot.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p5.webp",
+    "sha256": "a7e1419701c5abe5168ac6aef35cf877b06dca4d25f20213d3c8ebb75327e121"
+   },
+   {
+    "page": 6,
+    "text": "I hope the camel can bend down. The girl wants to sit in its shadow.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u1/ec8d4f3288055f537b930e2b81040187531b1e18a2f4d57610e7812bcb7d347f.webp",
+    "why": "그림 판정 탈락(i6-l26-u1.t2.json): Show the camel bending down with the girl seated in its shadow; she is currently standing nearby."
+   },
+   {
+    "page": 7,
+    "text": "Here is a table. Do we need furniture in the desert? No!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p7.webp",
+    "sha256": "319972256ea58b84e73b3fd56f130665845bdad8a8df48c2bac9251f392a7ad3"
+   },
+   {
+    "page": 8,
+    "text": "Who is this? It is a cat. Can the cat come too?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p8.webp",
+    "sha256": "a60b420bd9d4bb7a5d585eb06f1ac3325dd8275cc6fdd2d32fa410ffa033b578"
+   },
+   {
+    "page": 9,
+    "text": "Who is in my story now? I see a girl and a cat.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p9.webp",
+    "sha256": "26288f6825d4b08c753aefa6765e55ceb9dbbabcad10a297ed85c65ab1a7ef39"
+   },
+   {
+    "page": 10,
+    "text": "Tap, tap! Who is at the door? I think it is a dog!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u1/p10.webp",
+    "sha256": "f68e7352a4dae8656f3beea5d325a6e02e8c207de3df49d15e0f21cb23d5825a"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l26-u2",
+  "island": 6,
+  "title": "Where Is the Chest?",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     8
+    ],
+    "evidence": {
+     "basis": "picture",
+     "quote": "I see a pile of sand.",
+     "illustration": 5
+    },
+    "prompt_ko": "모래 더미는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Where is my story? I think it is in a valley. Here is a mountain.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u2/p1.webp",
+    "sha256": "937356782d378ffc8fdd9a6feb551bb089c4726043eec18b95f55cc111db35ee"
+   },
+   {
+    "page": 2,
+    "text": "What time is it? I think it is morning. Look at the sun!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u2/p2.webp",
+    "sha256": "1e872bf2b2dc43e6764985b18ae43273a5db602311527e6fe58c121117eca4ae"
+   },
+   {
+    "page": 3,
+    "text": "Here is a river. I want to float in the river.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u2/p3.webp",
+    "sha256": "e9d8894492867d3c5a65a2c119a6f5bdd208cfad67c7cf4adce5f77753d7e83b"
+   },
+   {
+    "page": 4,
+    "text": "Look at the boat! A boat can float.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u2/p4.webp",
+    "sha256": "a48110873fced3885d62ceebdd026f8d003250804f010ee2ff4374efcccab36b"
+   },
+   {
+    "page": 5,
+    "text": "I hope we find a chest in the valley. Here is a box. It is not a chest!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u2/1b46338f4e81ae88a88cdcf4b7a6b831da324bab3530f01118bd3d678ef0c80a.webp",
+    "why": "그림 판정 탈락(i6-l26-u2.t2.json): The scene shows Ren and an open box but no valley chest; the sentence's explicit contrast that the box is not a chest is unclear."
+   },
+   {
+    "page": 6,
+    "text": "I see a pile of sand. Is the chest in the pile?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u2/p6.webp",
+    "sha256": "5a63b5ea9c46d91fc390d691751cb2736f00bfbb5deae8ab9506fcdbbf79fbc9"
+   },
+   {
+    "page": 7,
+    "text": "Here is a rock. Can we weigh it? I think it is heavy.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u2/6e04694554074e220213cc4b3bf32dd76a88469ed740ad8b1f63e79a432ee54b.webp",
+    "why": "그림 판정 탈락(i6-l26-u2.t2.json): Ren is handling a large rock, but there is no visible weighing action or scale to show that it can be weighed."
+   },
+   {
+    "page": 8,
+    "text": "Here is a red ball. I want to play golf in the valley!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u2/4922ea838cd62ebfca059b1a4618a1b92d2f33233c93425428e70848abac7a61.webp",
+    "why": "그림 판정 탈락(i6-l26-u2.t2.json): Ren and a red ball are present, but no golf club or clear golf-playing action is shown."
+   },
+   {
+    "page": 9,
+    "text": "What time is it now? It is night. I see the moon.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u2/e76f5dd3fdbd2dd8d1769f9524d319d0db82adb268fbeba18ee055ed358aa62d.webp",
+    "why": "그림 판정 탈락(i6-l26-u2.t2.json): Keep the night sky and moon, but match page 1's brighter two-layer lighting and stage palette more closely."
+   },
+   {
+    "page": 10,
+    "text": "Where is the chest? I think it is under the dust. We can look again in the morning!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u2/p10.webp",
+    "sha256": "88728c6b895d9039da121e022ed8777ae7f560ac1eb5548947d3022d286180cf"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l26-u3",
+  "island": 6,
+  "title": "First the Beach",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is an umbrella.",
+     "illustration": 2
+    },
+    "prompt_ko": "우산은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "First, we go to the beach. I like the shore!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p1.webp",
+    "sha256": "13198a89d3123905034c8808f7871a4c84397dea13bd2a335bd35d7be5243780"
+   },
+   {
+    "page": 2,
+    "text": "Look at the sun. It can shine and shine.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p2.webp",
+    "sha256": "9174248d50ec5fc44401cea9ae90d6b0dbc58370f2ffdb90305dae21ed21fc75"
+   },
+   {
+    "page": 3,
+    "text": "After that, I want shade. Here is an umbrella.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p3.webp",
+    "sha256": "379675710043bc12a689813a7416b0ef78b6cba06da3b6fe19a3cadb046cae7b"
+   },
+   {
+    "page": 4,
+    "text": "After that, I see my friends. I like to chat with my friends.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p4.webp",
+    "sha256": "37cf681fff2a01e01bf582274f2f1e087d7332205c42971929a84f66a7cdbc90"
+   },
+   {
+    "page": 5,
+    "text": "After that, my stomach is not happy. Here is an apple. I want a big bite.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p5.webp",
+    "sha256": "8ded4d95b61d5a527fa8d579827aa96dcde3a5370c89c0abf639ce841b8c2fa9"
+   },
+   {
+    "page": 6,
+    "text": "After that, we play in the sand. I see a pile of sand.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p6.webp",
+    "sha256": "5bed3894fc0349ae7b04f47f7c4ae9bdd48efea9853b3d22cead0dca1618397a"
+   },
+   {
+    "page": 7,
+    "text": "Here is a yellow bird. I think it wants a bite of my apple!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u3/p7.webp",
+    "sha256": "a722643608d283325943648d9a0a563b0c9f47a255cd0acce89d03a74b3141d5"
+   },
+   {
+    "page": 8,
+    "text": "First the shore, after that shade, a chat and a bite. What a fun day!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u3/d141d53356a620d9b9760bb37b1f0fbc1d525189bd98176e0cd96c3bcec81d1c.webp",
+    "why": "그림 판정 탈락(i6-l26-u3.t4.json): Show the shore, umbrella shade, friends chatting, and Ren taking a bite of the apple."
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l26-u4",
+  "island": 6,
+  "title": "Our Captain Was Not a Fan",
+  "questions": [
+   {
+    "answer": 2,
+    "choices": [
+     3,
+     6,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "After lunch, I could have gum.",
+     "illustration": 7
+    },
+    "prompt_ko": "풍선껌은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Today was a big day for my family. It was our day at the sea!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u4/2aab536cf217597b1bae3a81cba21544b883684387dd59fbfd08b90d2f673503.webp",
+    "why": "그림 판정 탈락(i6-l26-u4.t4.json): Remove the extra yellow, teal, and purple figures; show only Ren, Mom, and Dad."
+   },
+   {
+    "page": 2,
+    "text": "Our little red car was ready to go. \"I am your captain today!\" Dad exclaimed.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p2.webp",
+    "sha256": "7053388a171f6cab08a5cb1e46c7adcd6b8fbdadaf036e1698ed7b90b92fee85"
+   },
+   {
+    "page": 3,
+    "text": "Dad was not a fan of the highway. The road was little and quiet. He was always in his lane.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p3.webp",
+    "sha256": "ee75f15bc762ea3e12bc453d68715f3ca7c89f1368825e67fbdd61fef3bea2ae"
+   },
+   {
+    "page": 4,
+    "text": "Dad put on the radio, but it was very quiet. \"The battery is low!\" Mom exclaimed.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p4.webp",
+    "sha256": "cb51941b23536514e64f5c9dadd5b743fd5088567d83c6e08b9624349bad256d"
+   },
+   {
+    "page": 5,
+    "text": "So I was the radio! I could sing all the way to the sea.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p5.webp",
+    "sha256": "c4445c4d6dd439bc8bc7047f65f62a8a0f29c8e13e7a248df1131d0d2ba8c3e6"
+   },
+   {
+    "page": 6,
+    "text": "After two hours, I could see the sea. It was so blue!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p6.webp",
+    "sha256": "1a38b87579eb8b95512e6307492cd9110cba9212a76973a1b81dddce420866dd"
+   },
+   {
+    "page": 7,
+    "text": "For lunch, Dad was ready to boil eggs. The pot was very hot!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u4/0fd9e3d78b0dba5448c46a1827752ec082df1a95146ab0b71bf1eee8415e0eed.webp",
+    "why": "그림 판정 탈락(i6-l26-u4.t4.json): Show eggs in the pot."
+   },
+   {
+    "page": 8,
+    "text": "After lunch, I could have gum. Mom exclaimed, \"Do not swallow it!\" I nodded, and my bubble was big and pink.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p8.webp",
+    "sha256": "9178e8499cad991646ee07bd7cac036561a53060e8c1245bd2849c881295d686"
+   },
+   {
+    "page": 9,
+    "text": "It was late that night. I exclaimed, \"The highway is fast, Captain!\" Dad agreed.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u4/p9.webp",
+    "sha256": "af5b8decc9f91979469d6580a8b45a6d514a852b8f1f3322fabd610e1e52aac1"
+   },
+   {
+    "page": 10,
+    "text": "At home, I was very sleepy. It was a good day!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l26-u4/54fabf1f1c6c579368ce003610611fb0dcebc904e17801e428d18e45e04415f9.webp",
+    "why": "그림 판정 탈락(i6-l26-u4.t4.json): Extend the bedroom illustration to fill the page edge to edge."
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l26-u5",
+  "island": 6,
+  "title": "Tell It Again",
+  "questions": [
+   {
+    "answer": 0,
+    "choices": [
+     2,
+     4,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a needle.",
+     "illustration": 2
+    },
+    "prompt_ko": "바늘은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is my story again. First, here is a sheep.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p1.webp",
+    "sha256": "825adf76a4dd528c086a762f146c585d91e3fe7a6df28b01b9f6d0f3c88792ff"
+   },
+   {
+    "page": 2,
+    "text": "I like the sheep. I want a wool hat!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p2.webp",
+    "sha256": "6842839bc99ebe9d00ba41525837fe6aca9799fde2fd55d362c6a7506bed7ff3"
+   },
+   {
+    "page": 3,
+    "text": "Here is a needle. Mom can sew a hat for me.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p3.webp",
+    "sha256": "562d719da113130a215225ca5d9134e38fd180606e63349111b7f6999dfc742a"
+   },
+   {
+    "page": 4,
+    "text": "Here is Mom. She is happy. I hug Mom.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p4.webp",
+    "sha256": "b8c026973cb3498d0613b486221f7cabff774ccdbafadf76c59175cbbf5ef636"
+   },
+   {
+    "page": 5,
+    "text": "After that, it is time for supper. Here is a pan.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p5.webp",
+    "sha256": "e113d0efa2dd592ecf975d89a0ca33e9155adb2963905cc54a4ccc06dcbf756e"
+   },
+   {
+    "page": 6,
+    "text": "I see an egg and a pan. I want Dad to fry the egg.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p6.webp",
+    "sha256": "8e44c71c88daa92db8adc94636a0c3515dcdb0131892a0c6ce9ea90a51159f65"
+   },
+   {
+    "page": 7,
+    "text": "Here is a tomato. I want tomato sauce on my egg!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p7.webp",
+    "sha256": "31edc34b817b31145d936331020c122ef615631ef3e8ab429a4af03f0c90ff00"
+   },
+   {
+    "page": 8,
+    "text": "After supper, we go out. Is this a bush? No, it is a tree!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p8.webp",
+    "sha256": "f46e85ca68e215d9e08e2394f63cb905dea38ffb41b2ead21dcd0dd86b7a644c"
+   },
+   {
+    "page": 9,
+    "text": "Look at the tree. I hope we find an oak too.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p9.webp",
+    "sha256": "1ea6bf9b82745b08afe672bf6fdf1b2e263effe64789286d42c05efbe9582027"
+   },
+   {
+    "page": 10,
+    "text": "Can I tell it again? Wool, sew, supper, fry, sauce and a hug!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u5/p10.webp",
+    "sha256": "c3fb6da69367d78b1b191d8bc8f0aea06622708aba3f1642385ae7808c0453dd"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l26-u6",
+  "island": 6,
+  "title": "My Story Map",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     6,
+     8
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a radio.",
+     "illustration": 6
+    },
+    "prompt_ko": "라디오는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is my story map. First, a camel! I think it can walk in the desert.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p1.webp",
+    "sha256": "025542f9fd7650e7b87a276fbabd5caa2bc4585da2885c343b3fe7594f0c2eaf"
+   },
+   {
+    "page": 2,
+    "text": "Here is a clock. Tap, tap! I hope the alarm can wake me up.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p2.webp",
+    "sha256": "2d7c44a0689d1c09beed62333785e1a902f90bba4930f096f1fb28075280d146"
+   },
+   {
+    "page": 3,
+    "text": "Here is a boat. I want it to float down the river in the valley.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p3.webp",
+    "sha256": "ca98d8a18b496d81f2b3cdeb30f9ae1cfd3450dfa6897c9540bf2b4a523ea554"
+   },
+   {
+    "page": 4,
+    "text": "Here is a box. I hope we find a chest too.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p4.webp",
+    "sha256": "5c5027d90b097ff384f33331835f41e7742d779fda84d89f06978ee53f0cb38d"
+   },
+   {
+    "page": 5,
+    "text": "After that, the beach! I like the shore. I want the sun to shine.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p5.webp",
+    "sha256": "363203e0f284296d227aac479a6808e8145e2b08f03a1c37fa915e2905917437"
+   },
+   {
+    "page": 6,
+    "text": "Here is a ship. I want to be the captain.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p6.webp",
+    "sha256": "3e6fc22f2f082c7894fd00407b94ea58757b87270bbad88f124b3aaf210ef79d"
+   },
+   {
+    "page": 7,
+    "text": "Here is a radio. I think it needs a new battery.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p7.webp",
+    "sha256": "8a0ee469a100b7b932b9ea088b09bc089df48ca86cd1147c348f74ec7839520c"
+   },
+   {
+    "page": 8,
+    "text": "Here is a needle. I want to sew a wool hat.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p8.webp",
+    "sha256": "0cd312ee71d42e065591c1f883f551d0041c9174be6a82b8602fc5689b502120"
+   },
+   {
+    "page": 9,
+    "text": "Here is a pot. It is hot. Can we boil eggs for supper?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p9.webp",
+    "sha256": "a9d9255ceac79ce1a7d7f2813b95dbfaa9db71ac280ebfc014d4e6f50f63bfdd"
+   },
+   {
+    "page": 10,
+    "text": "At supper, I hug Mom. That is my story map!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l26-u6/p10.webp",
+    "sha256": "331bf67e35e1e2ec021d20f8884b655203867b58d0d2c41280e83f9e8eae65d0"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l27-u1",
+  "island": 6,
+  "title": "The Boy and the Fog",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is an apple.",
+     "illustration": 3
+    },
+    "prompt_ko": "사과는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is a boy. He is happy. He wants to see the roses bloom.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p1.webp",
+    "sha256": "d24196f92e1f79914216c2b1f3b3e1a30b15233a6d524651cfbb6df446b2e63a"
+   },
+   {
+    "page": 2,
+    "text": "Now the boy is sad. I think there is fog out there.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p2.webp",
+    "sha256": "daacd9cdc8269f76c04cc02a09dedcaea3e90d74b3be250a3f99bdb50883562b"
+   },
+   {
+    "page": 3,
+    "text": "Look at the rose! Can a rose bloom in the fog?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p3.webp",
+    "sha256": "c73ae27d70f4b87f355a2fe81e38b449131f3b8fc18a5ed97583d4ff21931cf1"
+   },
+   {
+    "page": 4,
+    "text": "Here is an apple. I think it is crisp. The boy likes crisp apples.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p4.webp",
+    "sha256": "51ee0957b21c7b10cb4862c27b0b7995c41a9f80ffced88b4af9bc2451e1fe5b"
+   },
+   {
+    "page": 5,
+    "text": "The boy is happy again. The fog can not take his apple!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p5.webp",
+    "sha256": "3ef8b36d58e79c5043a72268e925656852ca5964e1ef949b88cee4ac900eda69"
+   },
+   {
+    "page": 6,
+    "text": "Here are two friends. I think a crowd wants to see the rose too.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u1/0cce33d91ca97ac480adffcc37f6d3cf87b70aa87ca041da7960161ef5b3d5db.webp",
+    "why": "그림 판정 탈락(i6-l27-u1.t2.json): Show a crowd gathered to see the rose."
+   },
+   {
+    "page": 7,
+    "text": "The boy is sad. He does not like a big crowd.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p7.webp",
+    "sha256": "46d76193ee6cf16b83feefea681477df7fd1705e6f7e1ead6f59e16ba2521ad7"
+   },
+   {
+    "page": 8,
+    "text": "Look, the rose is red! I hope it can bloom for the boy.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p8.webp",
+    "sha256": "510f7cedc076b5cd140215e767c65d756132827f6273cf8784d06d10f8678d24"
+   },
+   {
+    "page": 9,
+    "text": "At night, the boy is asleep. He can sleep with a smile.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u1/p9.webp",
+    "sha256": "7417e14bd7b241891f956d9a20020c53af2e6ad8e301fbd447122090292ca5b9"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l27-u2",
+  "island": 6,
+  "title": "A Card Without Glue",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     8
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Wait, here is the tape!",
+     "illustration": 5
+    },
+    "prompt_ko": "노란 테이프는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Today I want to make a card for Mom. Why? Because she helps me every day.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/9705458928dc0e86d665444f8aab010f48ef58f2114e2cb276c45fd384701e47.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure and spare colored papers."
+   },
+   {
+    "page": 2,
+    "text": "First, I cut the paper. A card must not be too big!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/3c70b1494bedddfa00d775ee4494517715d6e6de377c6d3c933849519e2ebe12.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure and extra colored papers."
+   },
+   {
+    "page": 3,
+    "text": "After that, I make a big red heart. I want it on the front, because Mom likes red.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/9afaa95acfb83be2340e2362b2ef78538c45cca9ce8b9fbf8847410c36f41063.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure."
+   },
+   {
+    "page": 4,
+    "text": "Now I need glue for the heart. I look in my glue box. It is empty!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/1b46338f4e81ae88a88cdcf4b7a6b831da324bab3530f01118bd3d678ef0c80a.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure."
+   },
+   {
+    "page": 5,
+    "text": "I am sad, because there is no glue. My card can not be ready for Mom.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/f0b729ea504ebc5943fde42c5a22b6add0a8ee336eb67253ea23d0aae497bbe4.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure."
+   },
+   {
+    "page": 6,
+    "text": "Wait, here is the tape! I do not need glue, because tape can hold things too.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/90cc25092e00583c8f33797bbb18bc40e456a63d5c74dfc1aa57c8dde7d48b7f.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure."
+   },
+   {
+    "page": 7,
+    "text": "I put the heart on with tape. Here is my card for Mom!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/d67e722ef2ad4e9144c88e5e3e75fcaef26498b6fe63f1cec6e0140978bd970d.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Remove the unmentioned adult figure."
+   },
+   {
+    "page": 8,
+    "text": "Mom smiles, because she likes my card. She does not know about the glue.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/fdeefdc10b1a0d11eb0cb9522c6479c25571d974c9ecf7868e8b2bcfdd839b9c.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Show Mom smiling while looking at the card; her face may remain turned away."
+   },
+   {
+    "page": 9,
+    "text": "Dad helps me every day too. So I want to make a card for Dad. But first, we buy new glue!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u2/179c0d74399c93ddffdf07ed289cfdb08ebaa805617b834832d6630062e56520.webp",
+    "why": "그림 판정 탈락(i6-l27-u2.t4.json): Show Ren and Dad buying glue together, with a card for Dad; match the earlier camera framing and stage."
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l27-u3",
+  "island": 6,
+  "title": "Rain at the Window",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     6,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is an umbrella.",
+     "illustration": 6
+    },
+    "prompt_ko": "우산은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is rain. It is wet out there!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p1.webp",
+    "sha256": "175837c1c0014710e004d394d522c45aeba13e7551bb59ad96ebbd0744134e62"
+   },
+   {
+    "page": 2,
+    "text": "Look at the window. It is open! The rain can come in.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p2.webp",
+    "sha256": "343b846555b5b1bc8513fe3f1ed33286a438165862b2964dd877783b7a76b0c4"
+   },
+   {
+    "page": 3,
+    "text": "What can we do? We can shut the window.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p3.webp",
+    "sha256": "121cc16cf6a912f02142a69f24b8a3e3f0ad4c59729c403e1a52c649e975e980"
+   },
+   {
+    "page": 4,
+    "text": "Here is a door. Is it open too? No, the door is shut.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p4.webp",
+    "sha256": "ac7f5b062bdcace895898565bd01b84ddccd8f0d9048701d56dbb61c199eb9cf"
+   },
+   {
+    "page": 5,
+    "text": "Where is the cat? I think the cat is out in the rain!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p5.webp",
+    "sha256": "d3d5e124f1c8b274799a2b62db523eeb645b7957be89c90d4fa405bde1dcc442"
+   },
+   {
+    "page": 6,
+    "text": "Look at the door. It is shut, but the cat wants to come in.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p6.webp",
+    "sha256": "23ac14e3010d264da86ef2c31a8557dd6b6fb106dd1b38911e1f3f691c8d2dc3"
+   },
+   {
+    "page": 7,
+    "text": "Here is an umbrella. I can go out and find the cat.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p7.webp",
+    "sha256": "0ee7e94e94bed37202036d79d78c428eb6b04f052631907389b14b1c7850e819"
+   },
+   {
+    "page": 8,
+    "text": "Here is the cat! It comes in, and I shut the door.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u3/81c9835cb524225dc094c984ad261fef336d1a395d64088d66c5403dbf6d510d.webp",
+    "why": "그림 판정 탈락(i6-l27-u3.t2.json): Show the door shut after the cat comes in."
+   },
+   {
+    "page": 9,
+    "text": "Now I can sleep.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u3/p9.webp",
+    "sha256": "c7c24078378447fdc62d554ccb664bab5eef6711d0b9a29fef4e3056eadadbda"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l27-u4",
+  "island": 6,
+  "title": "Is It Smooth?",
+  "questions": [
+   {
+    "answer": 2,
+    "choices": [
+     2,
+     4,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "\"Here is a bridge!\"",
+     "illustration": 5
+    },
+    "prompt_ko": "다리는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "\"Look at the road!\" I exclaimed. \"It is not wide, but I like it.\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p1.webp",
+    "sha256": "ef09e96c1f6458446d48efd0f7b92873236db547cc1a2e4ce30c173468a49493"
+   },
+   {
+    "page": 2,
+    "text": "Dad nodded. \"I want a wide road, but this one is fun.\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p2.webp",
+    "sha256": "c63647893a04b288c7bf90a2fd565e167fa63415403b63a25dbb4294c4844469"
+   },
+   {
+    "page": 3,
+    "text": "\"Here is a stone!\" I exclaimed. \"Is it smooth?\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p3.webp",
+    "sha256": "964a97ce2afc37db7b261b8d0f378e7d48fd816321ae6f8963461d2a474e16e9"
+   },
+   {
+    "page": 4,
+    "text": "Mom nodded. \"I think it is smooth.\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p4.webp",
+    "sha256": "7b3702fb263844139243457d1350af3db5566668009a963847db6070f156eb4a"
+   },
+   {
+    "page": 5,
+    "text": "\"Look at the river!\" Dad exclaimed. \"I think it is wide.\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p5.webp",
+    "sha256": "0c11ecfa37f269e4ec613cbc47ad5387de7e2d89ca2da5504a51c5dd28182c8e"
+   },
+   {
+    "page": 6,
+    "text": "\"Here is a bridge!\" Mom exclaimed. \"Can we go on it?\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p6.webp",
+    "sha256": "f3b0532cfb7398006b755b05d887c77c80bada64d1229e9b9040b09e80fa7a48"
+   },
+   {
+    "page": 7,
+    "text": "Dad nodded. \"Yes, we can!\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p7.webp",
+    "sha256": "1b0b29cc68cd4041ad40ec194227dc1b5155b2cc23cb669bab60182320ebe386"
+   },
+   {
+    "page": 8,
+    "text": "That night, my stone was with me. \"It is my smooth stone!\" I exclaimed.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u4/p8.webp",
+    "sha256": "1a50fb66169a70aa11a42385855f17a767cd84f3f3f36458dd9f67d0872a2350"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l27-u5",
+  "island": 6,
+  "title": "My Diary Day",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see a zebra.",
+     "illustration": 5
+    },
+    "prompt_ko": "얼룩말은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is my diary. Today I want to write about my day!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p1.webp",
+    "sha256": "65ed847bbcfe40ced249faf19e3dde71a1638edc6cea76e9ed9404b860e1b356"
+   },
+   {
+    "page": 2,
+    "text": "In the morning, I see sugar in a bowl. I need to measure it for a cake.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p2.webp",
+    "sha256": "f354498f0fc3d66d9a3f0eb11df9fe246a880a4e3a6a8e1f9b6d8dbb5dfd9dcd"
+   },
+   {
+    "page": 3,
+    "text": "Here is the cake! I like the pattern on top.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p3.webp",
+    "sha256": "1d601ebac591778d527024271c72f9fa6bd0e4b5d7655110f2191a807846e01c"
+   },
+   {
+    "page": 4,
+    "text": "After lunch, I see a red scarf. I like the pattern of lines on it.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p4.webp",
+    "sha256": "e0ff50b2810a9ddee99c6c66543c28b85851cfdbcfd938ee9ba40b95e9385d96"
+   },
+   {
+    "page": 5,
+    "text": "Here is a pink button. I want to press it. But it is not a bell!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p5.webp",
+    "sha256": "acfcec3d114901799a6cdaa164a9244027f18429ceddfc3047284cd8e338b6e3"
+   },
+   {
+    "page": 6,
+    "text": "At the zoo, I see a zebra. I like its black and white pattern.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u5/f86cc4d6b61cbd0154a97a4cc09fc3ede4f6022ba07fcca91a7965124de7bf32.webp",
+    "why": "그림 판정 탈락(i6-l27-u5.t4.json): Bring the zoo scene closer to page 1’s camera distance and stage framing."
+   },
+   {
+    "page": 7,
+    "text": "Here is an elephant. I know elephants are huge. I want to measure one!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u5/de155588b360f8d66b642516167f1b85709f8d5595d3c9acbf35dca167709f96.webp",
+    "why": "그림 판정 탈락(i6-l27-u5.t4.json): Keep the elephant measurement scene at the established camera distance and framing."
+   },
+   {
+    "page": 8,
+    "text": "Look at my map. I want to measure the road home.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p8.webp",
+    "sha256": "e4f98ca5811bb8c26fc891febec19d9f7cb39cc7e4cb50536ca1710df6ab7892"
+   },
+   {
+    "page": 9,
+    "text": "Now I close my diary. I press the little lock, and it is shut!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u5/p9.webp",
+    "sha256": "5065ffe99af100156e30f5dea42afe2fc48a1320e7919f8fdaa3911d06539cf3"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l27-u6",
+  "island": 6,
+  "title": "Why Am I Glad?",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a red rose.",
+     "illustration": 2
+    },
+    "prompt_ko": "장미는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Look! He is asleep. I am quiet because he needs to sleep.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p1.webp",
+    "sha256": "30b03909a26196cdf0c4939f76d3f4eccf400b68f4877cf1c3770a9ac2da2972"
+   },
+   {
+    "page": 2,
+    "text": "The window is wide open. I want to shut it because I feel cold.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p2.webp",
+    "sha256": "b3fb53448e523e782772ca02f060f6a4f10d179c7ecab3fb96cf665e21ac4c75"
+   },
+   {
+    "page": 3,
+    "text": "Here is a red rose. I am glad because it is in bloom.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p3.webp",
+    "sha256": "d93109216fe97c200b1eca416643266731c41035b53483eb4feb003702bd6078"
+   },
+   {
+    "page": 4,
+    "text": "Here is a red apple. I want it because I think it is crisp.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p4.webp",
+    "sha256": "2adc808ce2348ac1b952b4eb94838287743f3460f20c514612c85c955df22825"
+   },
+   {
+    "page": 5,
+    "text": "Look at this stone. I like it because I think it is smooth.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p5.webp",
+    "sha256": "5067264d1ec4f4fa658060516d26a12a2f13b45ed97b422d2c53e216e0ced9be"
+   },
+   {
+    "page": 6,
+    "text": "I see paper and scissors. I need glue, because I want a card with a pattern.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p6.webp",
+    "sha256": "91c2160160c619092959f8a411ab6d572a5e55138844a7f7684384838d314a64"
+   },
+   {
+    "page": 7,
+    "text": "Here is the park. I am happy because there is no huge crowd!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l27-u6/82af5036f8fe142b8d02a17ffa411d4203a033c678300fe31cda9d4d82c32f9b.webp",
+    "why": "그림 판정 탈락(i6-l27-u6.t4.json): Bring Ren closer to the page 1 camera scale while keeping the empty park visible."
+   },
+   {
+    "page": 8,
+    "text": "Now I see my bed. I am sleepy because it was a huge day.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l27-u6/p8.webp",
+    "sha256": "136c1a8347a1bc67ecc337f69623e6698d3bb3de0d0ea0cb91ac1ffb680c72bf"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l28-u1",
+  "island": 6,
+  "title": "Who Can Balance?",
+  "questions": [
+   {
+    "answer": 0,
+    "choices": [
+     0,
+     2,
+     4
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "This is an owl.",
+     "illustration": 0
+    },
+    "prompt_ko": "올빼미는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "This is an owl. It can balance on a stick.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u1/b4d8a35ae596e4a0010fd0b4e90303079c120566e7d7cd6843a22c63b9eae2ff.webp",
+    "why": "그림 판정 탈락(i6-l28-u1.t2.json): Remove the extra chick; keep the owl balancing on the stick."
+   },
+   {
+    "page": 2,
+    "text": "This is a little yellow bird. It can balance on two legs.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u1/p2.webp",
+    "sha256": "21cfee3461872c3a2a73ccb3548e04110f644d54cea48d208179a65600003144"
+   },
+   {
+    "page": 3,
+    "text": "This is a giraffe. Look at its long neck. I think it can see far!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u1/4c9f326cd4f0802000bfaa390fe528641ad5537ded5fb7c8c1fd208acf33a8d4.webp",
+    "why": "그림 판정 탈락(i6-l28-u1.t2.json): Remove Ren; the sentence does not mention Ren."
+   },
+   {
+    "page": 4,
+    "text": "This is a monkey. Look at its long tail. I think the tail helps it balance.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u1/p4.webp",
+    "sha256": "93f4b8836ae68929ffdf410fb6bc9343e77982337932a33a75c67fc896587d2e"
+   },
+   {
+    "page": 5,
+    "text": "This is an ape. It is big and strong. I know an ape can use a stick to get food.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u1/12fcc9cbd5278884b4bd01826853137cfe23bdd07fc25e89ef535ac5196cf663.webp",
+    "why": "그림 판정 탈락(i6-l28-u1.t2.json): Replace the gorilla with the ape described by the sentence; Ren is absent."
+   },
+   {
+    "page": 6,
+    "text": "This is a squirrel. Look at its big tail. I think the tail helps it balance too.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u1/p6.webp",
+    "sha256": "88b9a3cc3f886f92f1990134c15ff33a2b7cc4291ddc44e55c7f20b36813005c"
+   },
+   {
+    "page": 7,
+    "text": "This is a cat. I know a cat can balance on a wall.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u1/p7.webp",
+    "sha256": "d7bc5210a2e6b0e4f345407a5bb6f245d0d29eb1bb56cde8394a043105a1022d"
+   },
+   {
+    "page": 8,
+    "text": "This is my puppy. It can't balance on a stick. But it can fetch one!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u1/p8.webp",
+    "sha256": "b3b9e50a7549ed2a17f2ce138537b98d104af187bb0a46aeb06d2a92d610c7bf"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l28-u2",
+  "island": 6,
+  "title": "What Can the Wind Lift?",
+  "questions": [
+   {
+    "answer": 0,
+    "choices": [
+     2,
+     6,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a green leaf.",
+     "illustration": 2
+    },
+    "prompt_ko": "초록 잎은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is the sun. It is yellow and bright.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p1.webp",
+    "sha256": "f2248e64bbdbf87f9dfd8849d512818fed406da7d07f2754096df820f39622c1"
+   },
+   {
+    "page": 2,
+    "text": "This is the wind. Look! It can lift a leaf up high.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p2.webp",
+    "sha256": "638f81afca4a2eb15bc5895050bbc6fb59e4d77132c66a2349e9a4ea04d0cbb3"
+   },
+   {
+    "page": 3,
+    "text": "Here is a green leaf. I think the wind can lift it too.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p3.webp",
+    "sha256": "f1714017e89297efd49769587138706ecb772aafb4cd0ab66579c897f0143c65"
+   },
+   {
+    "page": 4,
+    "text": "Here is the rain. It comes from a cloud.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p4.webp",
+    "sha256": "5abfa4d6791588e5717032e04d94ddb55adeb107729a1ac98719c9b3d0ddb137"
+   },
+   {
+    "page": 5,
+    "text": "Look at the seeds. One seed can grow and lift up a little green plant!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p5.webp",
+    "sha256": "84f120f39b37d95a11a508122d655457e27eab6e6608db8f00fb551425297e12"
+   },
+   {
+    "page": 6,
+    "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p6.webp",
+    "sha256": "44f5f0076ba94ef12695b4ff54923233dc7a68d81467c18f6625b8eb7ca1381b"
+   },
+   {
+    "page": 7,
+    "text": "In winter, there is snow. I want to lift the snow and make a ball.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p7.webp",
+    "sha256": "ee0cd1f9fe2140dbbab22c9c1d0d31e17368bfa56b7bac487656448f6a953939"
+   },
+   {
+    "page": 8,
+    "text": "After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u2/p8.webp",
+    "sha256": "b218ba135f6520f1010fd744e325032fe3d4a6a375ec3b604372060378a6e074"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l28-u3",
+  "island": 6,
+  "title": "The Switch Is Too High",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here are two bananas.",
+     "illustration": 2
+    },
+    "prompt_ko": "바나나 두 개는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "It is night, and I want the light on. But the switch is too high for me!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p1.webp",
+    "sha256": "67a3643de00c086dfdfcb0f6d912fb124bf85a0d22e9f5ab31db259e55d322e8"
+   },
+   {
+    "page": 2,
+    "text": "Look at the three plants. The one at the end is taller than the small one. Plants can grow, so I can grow too!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p2.webp",
+    "sha256": "bc9b52ff139cf79dec39a62e27a6489d4bce49bc14dd1432d17bcd69b3868262"
+   },
+   {
+    "page": 3,
+    "text": "Here are two bananas. The yellow banana is longer than the green banana. I want to eat it, because it is ripe.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p3.webp",
+    "sha256": "96ab3e4a04962d12b15190ff19f89bbf96164161c0572d2c55741ac1ac69ece0"
+   },
+   {
+    "page": 4,
+    "text": "Here are two glasses. The glass of juice is taller than the empty glass. I want to drink it all!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p4.webp",
+    "sha256": "4e5254d9264da054111cf2178dc2ef6f8aeb2600f990e950533bebe86ae2fc2e"
+   },
+   {
+    "page": 5,
+    "text": "The big box is taller than the small box. Can I stand on it to press the switch? No, it is not safe.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p5.webp",
+    "sha256": "72488c11be9bd21fea0edcfca1aa20f99b30598df26566640eb5c4f1d47be333"
+   },
+   {
+    "page": 6,
+    "text": "Look at the little bird. It is smaller than the big foot. I feel like that little bird!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p6.webp",
+    "sha256": "b558c1478f1372df027d10bc61a5f4f66c9ba2e66e37a9df113652d3cf607f79"
+   },
+   {
+    "page": 7,
+    "text": "Here is Dad. He can lift me up, so I am higher than Dad. Now the switch is not too high!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p7.webp",
+    "sha256": "0c4d7c2d32ecdab235182080e06acfa7f3ac96947b75d5a6f84a295590c11846"
+   },
+   {
+    "page": 8,
+    "text": "I press the switch. The light is on, and it is so bright!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p8.webp",
+    "sha256": "c581d9750db3f900529f17e253ea0b5e43c69975d37b16331f693966a10724e6"
+   },
+   {
+    "page": 9,
+    "text": "I am happy. Tomorrow I can press the switch with Dad again!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u3/p9.webp",
+    "sha256": "cd25728e429cca3f9671cf9cecc9357ff7c73065503432a08a8518cdb42c6782"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l28-u4",
+  "island": 6,
+  "title": "How I Make a Toy Train",
+  "questions": [
+   {
+    "answer": 2,
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I stick the wheels on with glue.",
+     "illustration": 3
+    },
+    "prompt_ko": "풀 통은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "My little brother wants a train. Here is how I make one for my brother.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u4/p1.webp",
+    "sha256": "8022b8d633833442654ba5ce0b7934b7ba93de691ed6e6a2b7a3fc1b865e351f"
+   },
+   {
+    "page": 2,
+    "text": "First, I find a box. It can be the back of the train.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u4/p2.webp",
+    "sha256": "580f9ec2aace9b63c3e30e2376c33d04f39a769705c0e30e279ebf85e8202ad7"
+   },
+   {
+    "page": 3,
+    "text": "After that, I roll up a big sheet of paper. It can be the engine. I roll a small sheet too, long and narrow, for the top.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u4/p3.webp",
+    "sha256": "bfc20b5c63ce26dab3ea837db2bdde1b0ec12ae17f0b3f93fb06d2664b92f8f3"
+   },
+   {
+    "page": 4,
+    "text": "After that, I cut four circles from a sheet of paper. They are the wheels, and I stick the wheels on with glue.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u4/3c70b1494bedddfa00d775ee4494517715d6e6de377c6d3c933849519e2ebe12.webp",
+    "why": "그림 판정 탈락(i6-l28-u4.t4.json): Add the stated glue to the wheels; the train is also fully assembled before the page 5 tape step."
+   },
+   {
+    "page": 5,
+    "text": "After that, I stretch tape across the engine and the box. I press it down, so the engine can not slip off.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u4/90cc25092e00583c8f33797bbb18bc40e456a63d5c74dfc1aa57c8dde7d48b7f.webp",
+    "why": "그림 판정 탈락(i6-l28-u4.t4.json): Show tape bridging the engine and box; the train is already assembled before this step."
+   },
+   {
+    "page": 6,
+    "text": "After that, I paint the engine blue. I paint the top yellow and the box red.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u4/3d70bb5cbe4ad5413875c96e8d89dceeb21ad64ae6ebb9605d6262271fb7915e.webp",
+    "why": "그림 판정 탈락(i6-l28-u4.t4.json): Keep the train assembled as in the prior steps; paint the existing engine blue, top yellow, and box red."
+   },
+   {
+    "page": 7,
+    "text": "Here is my train! Look at the blue engine and the yellow top. But it can not go by itself.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u4/p7.webp",
+    "sha256": "96df759f5994c5da18328a7b839e2292b26ebb6bc8c808e5b1357110fbd960cb"
+   },
+   {
+    "page": 8,
+    "text": "So my brother can push it. \"I am the engine now!\" he laughs.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u4/p8.webp",
+    "sha256": "e847b9d88ae36b59e9025082f627a3505baec8e676cfe5e7864c283afcdfc604"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l28-u5",
+  "island": 6,
+  "title": "Come to My Disc Party!",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     2,
+     4
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look at the clock.",
+     "illustration": 2
+    },
+    "prompt_ko": "시계는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is a card for you. Please come to my party!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l28-u5/d67e722ef2ad4e9144c88e5e3e75fcaef26498b6fe63f1cec6e0140978bd970d.webp",
+    "why": "그림 판정 탈락(i6-l28-u5.t2.json): Remove the cake illustration from the invitation card."
+   },
+   {
+    "page": 2,
+    "text": "The party is at the park. We can throw a disc on the grass.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p2.webp",
+    "sha256": "f9408a8724ca1525761d507bba8d23830f355f566bf27df148f43c9f69c3dae4"
+   },
+   {
+    "page": 3,
+    "text": "Look at the clock. Please come after lunch.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p3.webp",
+    "sha256": "659b14683a9652f45f0c69193ec64dfd32735aa0bea5982fb30618c5d881c8b7"
+   },
+   {
+    "page": 4,
+    "text": "Here is our party table. I see a cake and three balloons.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p4.webp",
+    "sha256": "57cd3cc0351b3d8a93a586dc6841564f4672e69e01a03897f0e9081556b74ff0"
+   },
+   {
+    "page": 5,
+    "text": "My dog will come too. I hope it can catch a disc!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p5.webp",
+    "sha256": "f6f5333e869415dae309047e78f3e4b1699cbca331517c28e305655cd75fd154"
+   },
+   {
+    "page": 6,
+    "text": "Wear good shoes, because we will run fast.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p6.webp",
+    "sha256": "a3db01827558b200b5a23216a8e859f9be2f12b9304d471b1b2168f80d39dfc1"
+   },
+   {
+    "page": 7,
+    "text": "First, we will stretch our legs. After that, we will throw the disc.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p7.webp",
+    "sha256": "14b40ea997d8644aaa1c807f614ed6042d962d55a891b9680864300890d96b40"
+   },
+   {
+    "page": 8,
+    "text": "You do not need a gift. Do you have a disc? Just bring it!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u5/p8.webp",
+    "sha256": "2f41d46a2d36fb03cf5ab8b35940365e80776a8b11b749cb16c352cf275ca42f"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l28-u6",
+  "island": 6,
+  "title": "How Things Help Us",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     0,
+     2,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "This is a bike.",
+     "illustration": 2
+    },
+    "prompt_ko": "자전거는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "This is a red car. I know a car needs an engine.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p1.webp",
+    "sha256": "36f68b0f09936cbe74c968c6377de04939f39ff2a6008ae75cbefae9115a58eb"
+   },
+   {
+    "page": 2,
+    "text": "This is a truck. I think it can lift many boxes.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p2.webp",
+    "sha256": "c7350641b8ff526ad8db893538efd6dc14f558728a00abc3e639d0daac49914e"
+   },
+   {
+    "page": 3,
+    "text": "This is a bike. You need balance to ride a bike or catch a disc.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p3.webp",
+    "sha256": "a660129e4b4d89cb12eeae498aadc5d50a39fd5bef4d57de6f439bb5121d51a4"
+   },
+   {
+    "page": 4,
+    "text": "Here is a road. A road can be wide, or it can be narrow.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p4.webp",
+    "sha256": "20d201352c43ebff96d0588a91b162b5f0621fb704031fc948ffc444598c9862"
+   },
+   {
+    "page": 5,
+    "text": "This is a lamp. Press the switch, and you get light!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p5.webp",
+    "sha256": "1b531927676fc9662679e441fea97cb2d7102fad267bb969a62dcf4f7c54139a"
+   },
+   {
+    "page": 6,
+    "text": "This is a shoe. A good shoe helps you not slip.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p6.webp",
+    "sha256": "f2d79384d594555d77232a25fe5fa874b6937a44f883b7eeb0dea1755cd6143b"
+   },
+   {
+    "page": 7,
+    "text": "Here are three sheets of paper. You can write on a sheet.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p7.webp",
+    "sha256": "0ae23932bbf7c86e2ba95c418cb803718f6e6cc3152741bad529c95eb4d34572"
+   },
+   {
+    "page": 8,
+    "text": "Here is a leg. Before you run or throw a disc, stretch your legs.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p8.webp",
+    "sha256": "8316714fa5a3d566a9d91c9c98236f64554e70b8186bc83b7ed9cb5e849c0857"
+   },
+   {
+    "page": 9,
+    "text": "This is a puppy. Can it catch a disc or a stick? I think so!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l28-u6/p9.webp",
+    "sha256": "ee75d8409db574fc4900afc070d41ab84e8db08cac532d00189f68b4a374cdf6"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l29-u1",
+  "island": 6,
+  "title": "A Letter for Dad",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is your radio.",
+     "illustration": 5
+    },
+    "prompt_ko": "라디오는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is a letter for Dad. I write it at home.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u1/p1.webp",
+    "sha256": "7baec2229700b0ead37852f823bf51cc9c253c1ed98ba826ba4b827e3f391ab9"
+   },
+   {
+    "page": 2,
+    "text": "Dad, how are you? I hope your ship is safe at the port.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u1/p2.webp",
+    "sha256": "522198e6fbdd85a75660aaa1dff4b920d299e038f3d050f5c7c2e6d2d7d981c8"
+   },
+   {
+    "page": 3,
+    "text": "I see a ship on the water. I think about your ship every day.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l29-u1/e2ffb83d479dd641435415c13053e9bb1fd5ea28ac60f0a3d3ff5c58eae2c2b4.webp",
+    "why": "그림 판정 탈락(i6-l29-u1.t4.json): Remove the pencil, which the sentence does not mention."
+   },
+   {
+    "page": 4,
+    "text": "Look at our seeds in the soil. One seed can grow now!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u1/p4.webp",
+    "sha256": "05a0c8ffa7dac8d14cacc4e1cd7d00c9dacef246d59067cdff13e85caedfe112"
+   },
+   {
+    "page": 5,
+    "text": "Here is our garden. The flowers are pretty. I hope the soil helps the flowers grow.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u1/p5.webp",
+    "sha256": "93380c1dc586c262d96548c1e148b8eece15b747efadad9133faea4de90dcb8a"
+   },
+   {
+    "page": 6,
+    "text": "Here is your radio. I think a wire is bad. Can you fix the wire?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u1/p6.webp",
+    "sha256": "216d2030d669d84cd6b727f815ea00b82fabc42fc52622d90d31b6f4604b5234"
+   },
+   {
+    "page": 7,
+    "text": "Here is a stamp with a flower. It is for this letter.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u1/p7.webp",
+    "sha256": "09354549b2b843f80cf02758f07c5fa6cb5ceb871ec774ec3c79b84f0549b164"
+   },
+   {
+    "page": 8,
+    "text": "From your son. I will wait for you at the port!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l29-u1/1b67ceb838e80dbfd51d579ebfef495f38e53c760761efd90b62851e4900d6f2.webp",
+    "why": "그림 판정 탈락(i6-l29-u1.t4.json): Show Ren waiting at the port and include the letter/signoff idea; the current scene is indoors and does not show the port."
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l29-u2",
+  "island": 6,
+  "title": "Hop, Frog, Hop!",
+  "questions": [
+   {
+    "answer": 2,
+    "choices": [
+     3,
+     5,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a fish.",
+     "illustration": 7
+    },
+    "prompt_ko": "물고기는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is a frog. Hop, frog, hop! Can you hop onto a log?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p1.webp",
+    "sha256": "212cb936960babd83edcd1a97563833df04b2943df5a5a1abc2ce07080ac4c1d"
+   },
+   {
+    "page": 2,
+    "text": "Here is a dog, not a frog. It can not hop onto a log!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p2.webp",
+    "sha256": "fb686910ff324c72213826db22d5610978c92e32b5da33b7e647ac4debad923b"
+   },
+   {
+    "page": 3,
+    "text": "Here is a river. I hope to see a stream. I want to sit and eat ice cream!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p3.webp",
+    "sha256": "137da35ed70eb9aa7b8836c4305c89d32665c7fa033b941bc8d378337ebba53a"
+   },
+   {
+    "page": 4,
+    "text": "Here is my bag. It is so heavy, I drag, drag, drag!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p4.webp",
+    "sha256": "8fb2e475f44f1e1c182db8e8c7e5e6a90f661ec55e7f66593228b79051e11ea6"
+   },
+   {
+    "page": 5,
+    "text": "Here is my hand. Can I grab the sand? Grab, grab, grab!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p5.webp",
+    "sha256": "075324e499db134bb297c09ff636649eefe9154ed9547ba3fe4e61174a031481"
+   },
+   {
+    "page": 6,
+    "text": "Here is my shoe. But where is my boot? I hope it is not in the fruit!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p6.webp",
+    "sha256": "2ddbdaf7b6a3175eb714f087fed77af05288bedc722c4946bc731fbda09d60cf"
+   },
+   {
+    "page": 7,
+    "text": "Here is my shirt. Where is the iron? I want to look as good as a lion!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p7.webp",
+    "sha256": "87432d359d5aef811ed945559c109c6f588fd7b7959d2894cb62d2ed4a66448b"
+   },
+   {
+    "page": 8,
+    "text": "Here is a fish. I hope it is in a nice tank. A fish can not swim in a bank!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l29-u2/c22fafceeebea06f00b27f6bb73fdc662d7f794c69bb87f6394441df98aade5c.webp",
+    "why": "그림 판정 탈락(i6-l29-u2.t4.json): Add a visual cue for the bank in the final sentence, such as a small riverbank beside the tank."
+   },
+   {
+    "page": 9,
+    "text": "Good night, frog. Good night, dog. I hope you sleep on a soft log!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u2/p9.webp",
+    "sha256": "df8ac47cfa66b5f3497e7630a24cb7dc1b8f0f0ac87d5bfdd18a4977dbb7ab32"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l29-u3",
+  "island": 6,
+  "title": "The King Wants a Laboratory",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look at the red and green gift.",
+     "illustration": 5
+    },
+    "prompt_ko": "선물 상자는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Long ago, there was a king. Look at his gold crown!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p1.webp",
+    "sha256": "f58e8956b7996f6ae353b8857a64eb5a5ea49b28e3ec73a15194dd88a0223754"
+   },
+   {
+    "page": 2,
+    "text": "Here is his castle. \"I want a laboratory in my castle,\" says the king.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p2.webp",
+    "sha256": "a493091e2097aeb62c7cf36a4d2c415e8a581532188a201323151ef782b88808"
+   },
+   {
+    "page": 3,
+    "text": "Here is a scientist. \"I can make a laboratory for you,\" says the scientist.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p3.webp",
+    "sha256": "95f34b39da46a48039e75d8cf382b7f0058cba0085039be705cc791d4f52085f"
+   },
+   {
+    "page": 4,
+    "text": "Look at this tire. \"First, I need a pump,\" says the scientist.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p4.webp",
+    "sha256": "9d855bd4485feeb1a6026b692a7f63fa6c76a255bad839eef3020685007b1076"
+   },
+   {
+    "page": 5,
+    "text": "Here is the prince. \"My twin and I can help!\" he says.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p5.webp",
+    "sha256": "7b99c76668c9b238afc3fb13b4dbdf0a6a6cc28dbf205274db699df13b51f9f4"
+   },
+   {
+    "page": 6,
+    "text": "Look at the red and green gift. \"We wrap the pump for the king,\" says the prince.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p6.webp",
+    "sha256": "1c12c904bf23486d32246bc01a0b4126b5a28b844f56423f8776e8363b41d240"
+   },
+   {
+    "page": 7,
+    "text": "The king asks, \"What is in it?\" The twins say, \"A pump!\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p7.webp",
+    "sha256": "6367534828d37c20ecbbb1f8ea6746b63dd69f5fce07349a43159fe6fc05a593"
+   },
+   {
+    "page": 8,
+    "text": "\"I want a laboratory, not a pump!\" says the king. \"First, a pump,\" says the scientist.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p8.webp",
+    "sha256": "a8b38a7d6500477641e87c78230f285430a099067b037132f67abc381c489c9a"
+   },
+   {
+    "page": 9,
+    "text": "The king smiles. \"After that, a laboratory! I can wait,\" he says.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u3/p9.webp",
+    "sha256": "4415427af5da70918541214af62fed7295550dc9297ba9c9db046bf7d8cd2cc2"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l29-u4",
+  "island": 6,
+  "title": "What I See, What I Think",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     4,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a red dragon.",
+     "illustration": 4
+    },
+    "prompt_ko": "용은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Look at the paper. It is blue and white. That is what I see.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p1.webp",
+    "sha256": "fcd1e7ba2887c436924e7e9374714c17cc75dc6927b71690473a3c78eed30765"
+   },
+   {
+    "page": 2,
+    "text": "I think I can fold it into a bird. That is what I think!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p2.webp",
+    "sha256": "2e45417d98d5b791cfb042bd409c9a02786933c65a72cef2b5392b95f1bd0789"
+   },
+   {
+    "page": 3,
+    "text": "Here is a robot. Its face is happy. That is what I see.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p3.webp",
+    "sha256": "d089b57640ee44fc51c1497a1e7b0fbe888545fda6f43f5821516619b512e55f"
+   },
+   {
+    "page": 4,
+    "text": "I think the robot can twist and fold. I think it can fix a pipe too!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p4.webp",
+    "sha256": "22fcffd2d540ca6c889aff90ce4ab7d1eb3d2b9ea9aa5e55457aa09696b9f89c"
+   },
+   {
+    "page": 5,
+    "text": "Here is a red dragon. I see fire! That is what I see.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p5.webp",
+    "sha256": "fe61fdf4d8a8d10a871c902dcc2fb67708ec5e855006f95c32c1878a5eb1dde4"
+   },
+   {
+    "page": 6,
+    "text": "I think the dragon can make a pipe hot. I hope it is a kind dragon.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p6.webp",
+    "sha256": "995132311a82385f21623d459935d4a122578ae3e42772d2525546cf7d13f0aa"
+   },
+   {
+    "page": 7,
+    "text": "Look at the blue towel. I can fold a towel. That is what I know.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p7.webp",
+    "sha256": "9deec9da51afbf06a4a77adfc5e567bc66fc30281eec4176d6c644f04cecfc99"
+   },
+   {
+    "page": 8,
+    "text": "\"No, robot! Do not put my paper in the bin. I want to fold it!\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p8.webp",
+    "sha256": "54220e0f8dcfa53784992b54ba18951b750d1ef2759e83978868ffb12105d69f"
+   },
+   {
+    "page": 9,
+    "text": "I want to fold and twist the paper. Can it be a bird? I think so!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u4/p9.webp",
+    "sha256": "99369139ce15aa0515fbeda220809657af5551a0bc73f47e40036e00a9be07d2"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l29-u5",
+  "island": 6,
+  "title": "A New End for the Cat",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     5,
+     7,
+     8
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a bunch of grapes for you,",
+     "illustration": 7
+    },
+    "prompt_ko": "포도 한 송이는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is a cat. \"I want to chase a mouse!\" says the cat.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p1.webp",
+    "sha256": "d5302bbf3c61a8a798e87142e38ed86a5b09550f55f7a873b152057ce4fe2973"
+   },
+   {
+    "page": 2,
+    "text": "Here is a little grey mouse. \"Where is the exit?\" asks the mouse.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p2.webp",
+    "sha256": "8af2ff694a90637cd37beb77909b425e67bda297575f547abdeece8a7cc051ce"
+   },
+   {
+    "page": 3,
+    "text": "\"I can leap on the carpet,\" says the cat. \"Here I come!\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p3.webp",
+    "sha256": "140b5a1f33f327724ba6d87fd5e639406d30589ed5a6a7ac2d3caa0050fc77cd"
+   },
+   {
+    "page": 4,
+    "text": "Look at the red pot with steam. \"Cough, cough!\" says the cat.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p4.webp",
+    "sha256": "8cc3128f47b44c3a3da194046a19d271db937fa2306791c1f86e27cde06183ee"
+   },
+   {
+    "page": 5,
+    "text": "\"Now I can go to the ocean!\" says the mouse. That is one end.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p5.webp",
+    "sha256": "97ba8fd356521cfd9081fdb733a1277081d21a549c69ed8d452d7a317a8b958c"
+   },
+   {
+    "page": 6,
+    "text": "Here is a new end. Look at the hot soup!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l29-u5/964be08529446679a5b5b71cd03deac05aff16249b6c34ce776bf6fbb6d0b2bc.webp",
+    "why": "그림 판정 탈락(i6-l29-u5.t2.json): Bring the sea backdrop into the same continuous felt room and lighting as the surrounding pages while keeping the soup as the new end."
+   },
+   {
+    "page": 7,
+    "text": "\"I can stir the soup,\" says the cat. \"No chase today!\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p7.webp",
+    "sha256": "e0da61f84b0e2ee7cc23b224c431373f418bc76b42942a867db3664df0e1198b"
+   },
+   {
+    "page": 8,
+    "text": "\"Here is a bunch of grapes for you,\" says the mouse.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p8.webp",
+    "sha256": "418760647ca722aaec8726cc09e6080ea1fc12c248ff82dc46f1e538d8f3115d"
+   },
+   {
+    "page": 9,
+    "text": "I see a cat and a mouse. I like the new end!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u5/p9.webp",
+    "sha256": "2af318961040b8bf7e4c6d7537934b968e6dc56c9ecdd5bc0d3cc1c045fbb461"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l29-u6",
+  "island": 6,
+  "title": "A Day in the Laboratory",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     4,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look at the water.",
+     "illustration": 4
+    },
+    "prompt_ko": "물 한 컵은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Today I go to a laboratory. Here is a scientist!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p1.webp",
+    "sha256": "c334428d7567ab5b8b207bb5486f445991f40ce769b32d4ec4aacffada4c7fc3"
+   },
+   {
+    "page": 2,
+    "text": "Look at the red pot. I see steam. \"Stir it, please,\" says the scientist.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p2.webp",
+    "sha256": "a8c0d6aa1322816c00a92fc0836df330217ccd57f8ddb0016186ca9fba45f76b"
+   },
+   {
+    "page": 3,
+    "text": "\"I need a pump, a pipe, and a wire,\" says the scientist.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l29-u6/a46455bd5127c8f524211b0e3e64f533e91a6d0901a88648b2cf6e5ff9e88923.webp",
+    "why": "그림 판정 탈락(i6-l29-u6.t4.json): Make the wire clearly visible beside the pump and pipe."
+   },
+   {
+    "page": 4,
+    "text": "Here is a tire. I ask, \"Can I use the pump?\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p4.webp",
+    "sha256": "18f5a395c67a5d51e514b6a0bebf814e49c227e518b77847b413b3ac1610f46c"
+   },
+   {
+    "page": 5,
+    "text": "Look at the water. I think it is from a stream. I hope it is not from the ocean!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p5.webp",
+    "sha256": "7d9925e84e87346b77fabcc160b1de64aaf8fd44f7ce1cb25057ccd254f478e8"
+   },
+   {
+    "page": 6,
+    "text": "Here is a red gift. \"Can you wrap one for my twin?\" asks the scientist.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p6.webp",
+    "sha256": "26f0d112b307efe43ac4c7a90fd0bec235f0011e9820bdb38b55328bc4412fec"
+   },
+   {
+    "page": 7,
+    "text": "Here is a bunch of grapes. Put it in the bin? No, I want to eat the grapes!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p7.webp",
+    "sha256": "78454e776b2ca88ecc2ad59c9ee24fed7ac53bafb989d4c1e671b40d55d3b236"
+   },
+   {
+    "page": 8,
+    "text": "Look, a little mouse! I think it wants to leap to the exit.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p8.webp",
+    "sha256": "4943e19c1d04d3bc0de181fe9cacb17b4c804b890749413aff5a815aefbd346f"
+   },
+   {
+    "page": 9,
+    "text": "\"Do not chase it,\" says the scientist. \"It is our friend.\" What a day!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l29-u6/p9.webp",
+    "sha256": "a977f511e517fc12548647c74094d2818a1d32a4ffdc40a2c5fa55f259af7d8c"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l30-u1",
+  "island": 6,
+  "title": "Who Can Do This Job?",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     4,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look at the needle.",
+     "illustration": 4
+    },
+    "prompt_ko": "바늘은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is a doctor. \"I help kids every day,\" says the doctor.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p1.webp",
+    "sha256": "bdf8071fe8ac3fed736f571d08389dfcd315d648d6db96d43113a326212b86ce"
+   },
+   {
+    "page": 2,
+    "text": "Here is a nurse. \"I need a pin and a clip for my job,\" she says.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u1/3a545fad94f8661f2c6de814f46bff413c3805300d04900a0381060acd52d448.webp",
+    "why": "그림 판정 탈락(i6-l30-u1.t4.json): Show a nurse as the speaker; Ren currently occupies the nurse role."
+   },
+   {
+    "page": 3,
+    "text": "Here is a pilot. \"I can fly a plane up high!\" says the pilot.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p3.webp",
+    "sha256": "fde43dbff4d95e5bea559ed17c0d0291124662bec00b53ce6bda2aeae2e7e4c2"
+   },
+   {
+    "page": 4,
+    "text": "Look at this animal swim! \"I can dive too,\" it says.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u1/49ad03627d39fdc0b93b34bbaa8705a8ba2890fc624699bb1659234eb2868939.webp",
+    "why": "그림 판정 탈락(i6-l30-u1.t4.json): Bring the swimming scene closer to the reference room’s stage and lighting."
+   },
+   {
+    "page": 5,
+    "text": "Look at the needle. I want to make a dress with cotton.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p5.webp",
+    "sha256": "c294f0118406c40957d05c1b3eeb1f8a3e04ac10c56af88f6e57753a103f613d"
+   },
+   {
+    "page": 6,
+    "text": "Here is a scientist. \"I can melt ice in my laboratory,\" says the scientist.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p6.webp",
+    "sha256": "f20e7a05918cc5c1184805edfecffd3886d0b4c18e498dca4a6e6c85fcc7c3c3"
+   },
+   {
+    "page": 7,
+    "text": "Look at the green bow on the red gift. I can make a bow like that!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p7.webp",
+    "sha256": "e270c41af0043b2d6fd7324194ea82067466ea51737652b3dab69f09591dc845"
+   },
+   {
+    "page": 8,
+    "text": "Here is a house. I know a job: nail wood and build a house!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p8.webp",
+    "sha256": "f8b1c9ad2a295d03a6fb2ab56717aea2ee7578e7063576c534f215d38e92cbce"
+   },
+   {
+    "page": 9,
+    "text": "Here is a boy. \"What job do I want?\" he asks.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u1/p9.webp",
+    "sha256": "25bb1ab2bead3588ec604d8f337cd3848ede5e2decc28675bfe437579fa6b142"
+   },
+   {
+    "page": 10,
+    "text": "\"I want a job with pins, clips, and nails!\" he says. \"Or I can dive!\"",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u1/2b41fe81d8d740c0172f9826933edb92e570fb61ddc074ad54b9ffd0856ad919.webp",
+    "why": "그림 판정 탈락(i6-l30-u1.t4.json): Include a nail with the pins and clips."
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l30-u2",
+  "island": 6,
+  "title": "Come and See Our Town",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is the hospital.",
+     "illustration": 5
+    },
+    "prompt_ko": "병원은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Hello! Here is our town. Look at the park first.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u2/p1.webp",
+    "sha256": "4fbde858a8582c9d364c194dbd0816f687debdaff1e0eb627b44ce9a9301142a"
+   },
+   {
+    "page": 2,
+    "text": "Here is a red ball. You can bounce a ball in the park.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u2/p2.webp",
+    "sha256": "ddc3a286500fa03cbad90b864e528ad113be25478d7ede9df435df95af3b3872"
+   },
+   {
+    "page": 3,
+    "text": "Here is a dog. Dogs can bark and scratch. Please be kind to dogs!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u2/f6b01d2b38a6f4824115ab9100f0375ae3a7da7e034085a9003a826085f6de10.webp",
+    "why": "그림 판정 탈락(i6-l30-u2.t4.json): Show the dog barking or scratching to illustrate the actions."
+   },
+   {
+    "page": 4,
+    "text": "Look at the green hill. It is not a cliff, so it is safe.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u2/p4.webp",
+    "sha256": "bcd2148f255e29a7ea2323c3bf5a76daae12607682c479d428297846b3d4f9c7"
+   },
+   {
+    "page": 5,
+    "text": "Look at the rain. After rain, you can find mud on the hill. Bring your boots!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u2/p5.webp",
+    "sha256": "87a4933e88a10c7a10ab2ce85e8d00378e3caf17e9f523d2374625d9d6595913"
+   },
+   {
+    "page": 6,
+    "text": "Here is the hospital. Please whisper here.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u2/3dc94c43df58a18f81ed445797e22dc3732ad3c90cd54620478602be7502742e.webp",
+    "why": "그림 판정 탈락(i6-l30-u2.t4.json): Add a clear visual cue for whispering, such as Ren quietly gesturing near the hospital."
+   },
+   {
+    "page": 7,
+    "text": "Here is a yellow bus. Wait at the pole for the bus.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u2/b18601450d9273c794ee0f930aefd643049fd075d9493430e533b94b02c90e1d.webp",
+    "why": "그림 판정 탈락(i6-l30-u2.t4.json): Show Ren waiting beside the bus stop pole."
+   },
+   {
+    "page": 8,
+    "text": "Here is the store. You can get milk powder in a tin.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u2/p8.webp",
+    "sha256": "663f9f2619e5d53b923a90db8876ab73dc653be153c21253c7477ce34f1790b6"
+   },
+   {
+    "page": 9,
+    "text": "Look at the police car. Do you need help? Blow a whistle!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u2/fe1d9fdc1c0c908332d5f4b5d4d6542b4c277a923acd308fe927f63d5ea4924c.webp",
+    "why": "그림 판정 탈락(i6-l30-u2.t4.json): Show Ren blowing the whistle beside the police car."
+   },
+   {
+    "page": 10,
+    "text": "Here is a map. Have fun in our town!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u2/p10.webp",
+    "sha256": "937777e17f0101db15e1fa14f6020327fe1b46ca2b10ee0b23798b6b9687a2d6"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l30-u3",
+  "island": 6,
+  "title": "Away We Go!",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look, the sea!",
+     "illustration": 5
+    },
+    "prompt_ko": "바다는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is my family. Today we go far away!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p1.webp",
+    "sha256": "ee424516fc3e6a58f1152004f76fe96aa61e2f122901ee910fe3d462eb2ebda0"
+   },
+   {
+    "page": 2,
+    "text": "First, we eat breakfast. I see an egg, toast, and milk.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p2.webp",
+    "sha256": "215e4c28f9a8181668fc6d7d1207184bace46c64c2ae8cf09da8e1315d89a48c"
+   },
+   {
+    "page": 3,
+    "text": "\"Is there bacon?\" I ask. \"No bacon today,\" says Mom.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p3.webp",
+    "sha256": "edb4a728c10d5bbe81615a0b7942bcc5d07722ca30d405e64134c6d7778bfe9e"
+   },
+   {
+    "page": 4,
+    "text": "After that, we get in the red car. Off we go!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p4.webp",
+    "sha256": "bd34bae2a1b2e4833b7b3a09c55b55e0957c5d49363c5f5905667c785263600c"
+   },
+   {
+    "page": 5,
+    "text": "We see a hospital. I hope we see an ambulance!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p5.webp",
+    "sha256": "7cd93d1ec1bd91b67567ca8a31c502e7c35989acb46bdbbde2e819beb599e187"
+   },
+   {
+    "page": 6,
+    "text": "Look, the sea! It is so blue.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p6.webp",
+    "sha256": "7d10ef406c711f9eb8517b9b81d9518753cb96fdbf6d71dc18024420e81665f5"
+   },
+   {
+    "page": 7,
+    "text": "Here is a restaurant. Dad wants pork for lunch.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p7.webp",
+    "sha256": "a533bd1b899a054e5c3c0329113fad211be7599ac4590d1cffb5f448e9b3dae7"
+   },
+   {
+    "page": 8,
+    "text": "I ask, \"Can I have bacon?\" Dad says, \"Bacon is pork too!\"",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u3/b227541bbca5736697af7d44a3c17afe28c3b9e09e67dcde7eae7475bb298586.webp",
+    "why": "그림 판정 탈락(i6-l30-u3.t4.json): Show Dad offering bacon or pork and Ren asking for it; the scene currently shows a pie and a second adult."
+   },
+   {
+    "page": 9,
+    "text": "Now we are home. No ambulance today, but it is a good day.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u3/p9.webp",
+    "sha256": "c285b7e5877098bfc2867d4adbc49da294c830d27be703abdc9f064b86e8fb00"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l30-u4",
+  "island": 6,
+  "title": "Where Does Rain Go?",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     4,
+     5,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Here is a rainbow.",
+     "illustration": 5
+    },
+    "prompt_ko": "무지개는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Look at the rain. Rain is water from a cloud.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p1.webp",
+    "sha256": "986b7225c1aac031a6823474d835895c791880e694c4d3991396551f1708a258"
+   },
+   {
+    "page": 2,
+    "text": "Here is the sun. I know the sun can make water warm.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p2.webp",
+    "sha256": "86b715bfd366faef641e572135db399e0a5672818964fa34353f12cbbdbc8a31"
+   },
+   {
+    "page": 3,
+    "text": "Look at the water. I know warm water can go up into the sky.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p3.webp",
+    "sha256": "c40646a902852ba2f163162efba68f39e763dc6faee9e304d983fd781285a937"
+   },
+   {
+    "page": 4,
+    "text": "Up in the sky, it can be a cloud. After that, it comes down as rain!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p4.webp",
+    "sha256": "c1caf4632620d20b5403f5792f8e62e521bf4e48df60d8ad9528106d6cf7d769"
+   },
+   {
+    "page": 5,
+    "text": "Look at the snow! If it is cold, water can be snow.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p5.webp",
+    "sha256": "ec35fcecb80123648f60e557da644c406811e4ab9ccfc6bc580bfadde7e42f2c"
+   },
+   {
+    "page": 6,
+    "text": "Here is a rainbow. I see red, orange, yellow, green, and blue.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p6.webp",
+    "sha256": "7c98cf74fdfd6f2f012cc1c157a686938a616b794c9435cdba24628e657c8918"
+   },
+   {
+    "page": 7,
+    "text": "Here is a scientist. I want to show what I know at the theater!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u4/a46455bd5127c8f524211b0e3e64f533e91a6d0901a88648b2cf6e5ff9e88923.webp",
+    "why": "그림 판정 탈락(i6-l30-u4.t4.json): Remove the unmentioned flask and beaker."
+   },
+   {
+    "page": 8,
+    "text": "Look at this gold medal. I hope I win a prize at the theater.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p8.webp",
+    "sha256": "80d2a9a73e5a70c7c15868ab651c9a6e60c68cf7d77313dd666b57e033f82817"
+   },
+   {
+    "page": 9,
+    "text": "What prize do I want? I think a cup of rain water is fun!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u4/p9.webp",
+    "sha256": "dc4ff8f81d4310f2e6e2d49667dfcee96aa983c8001bedff4bb4f2096593fe3f"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l30-u5",
+  "island": 6,
+  "title": "This Is Me",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look at this ant!",
+     "illustration": 3
+    },
+    "prompt_ko": "개미는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Hello! I am ten. Here is a girl, and we are friends.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit6-i6-l30-u5/7294eb6fb7a30fb16d646729ab778f311c8818bcb5cdf63f3552f828f4267b19.webp",
+    "why": "그림 판정 탈락(i6-l30-u5.t4.json): Show that Ren is ten, such as with ten small objects."
+   },
+   {
+    "page": 2,
+    "text": "Here is my family. We are a family of four.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p2.webp",
+    "sha256": "8c2b2bb51719333eb17f87ff4686a7448c9de95e89dec17062197615858f940d"
+   },
+   {
+    "page": 3,
+    "text": "I like the park. I like to swing there!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p3.webp",
+    "sha256": "daca40ffc9225b0c1436e5ff57d66fc2b79d387a8ff76cfd115ad1456a3f8b1f"
+   },
+   {
+    "page": 4,
+    "text": "Look at this ant! I like tiny bugs.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p4.webp",
+    "sha256": "ba4d7a939720b3387fc0dc12c628ad919eac2d6c5756ba04873ff238db029cd1"
+   },
+   {
+    "page": 5,
+    "text": "Here is an egg. I can crack an egg for breakfast.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p5.webp",
+    "sha256": "554834cc9a893addff1db5ae0951faedb674f603035a61d93ad102c06516e912"
+   },
+   {
+    "page": 6,
+    "text": "Look at the cookie. I see chips on it! I like chip cookies.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p6.webp",
+    "sha256": "a58b7e16a2fcb4ae21b5b94bb08f3621b7a82c3b2a6e8b48f76e4f202fd596ad"
+   },
+   {
+    "page": 7,
+    "text": "Here is my blue notebook. I want to put a label on it.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p7.webp",
+    "sha256": "37128cf1d88f4bc1a2930f64e6c823d0e4cfdaab602ad8191f133231d82741fa"
+   },
+   {
+    "page": 8,
+    "text": "My name can go on the label. What is my name? Ask me!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p8.webp",
+    "sha256": "d02257c23c3a8a95d32d34f034efbfb085692c544cf78876b714b087e3595302"
+   },
+   {
+    "page": 9,
+    "text": "I hope we can be friends. Do you like to swing too?",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u5/p9.webp",
+    "sha256": "99caf314cd541975b4b69afe6551301bda55c022358a8ef593bd02e5041863af"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit6-i6-l30-u6",
+  "island": 6,
+  "title": "My Diary Day",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look at this gold medal.",
+     "illustration": 5
+    },
+    "prompt_ko": "금메달은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Here is my pink diary. Today I write about my day.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p1.webp",
+    "sha256": "ad1315c1510b05806a7eae7b0fa7d53a951bdc42f8789ff8b3bcf626019ba713"
+   },
+   {
+    "page": 2,
+    "text": "First, breakfast. I want bacon, but I see an egg and toast.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p2.webp",
+    "sha256": "65ccc1408186fe90f67ceba6b2c60ff6b14b61bd22ae5747dbfa106175572aa4"
+   },
+   {
+    "page": 3,
+    "text": "Here is my dog. It can bark and scratch!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p3.webp",
+    "sha256": "81040efc10958e75a8a8baa633d5bf27c739d2aec50744612e60ae41a9bd90a0"
+   },
+   {
+    "page": 4,
+    "text": "After that, we go to the park. I like to swing there.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p4.webp",
+    "sha256": "00076b1489ac7c98d7d1906de3742edb340beb0e56bdc601f81f0e0cb3b226f8"
+   },
+   {
+    "page": 5,
+    "text": "Here is a hospital. I see no ambulance, so I whisper, \"Good!\"",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p5.webp",
+    "sha256": "20e33f68ac44ba4880b112dcd206740477ba30064bcd5228667acbef140fa1d1"
+   },
+   {
+    "page": 6,
+    "text": "Look at this gold medal. I hope I win a prize at the theater!",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p6.webp",
+    "sha256": "0b2165856711ce9ae0736d11e8127574111c4174f3e755c08fb6c65368d02b07"
+   },
+   {
+    "page": 7,
+    "text": "Look at the green bow on the gift. I want to wrap it for my tiny sister.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p7.webp",
+    "sha256": "831c4213de41e859db95a10c6e498859a16ce330ec38b2ba8a34539a775f73c8"
+   },
+   {
+    "page": 8,
+    "text": "Here is a blue notebook. I can put a label on it for my sister.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p8.webp",
+    "sha256": "566d36509124ab19cd8506c252cf7e65b9132806ac8c658312806b852cba9d7c"
+   },
+   {
+    "page": 9,
+    "text": "Pork for dinner? Yes! That is the end of my day.",
+    "new": true,
+    "file": "D:/workspace/projects/vocaflow/worktrees/Vocaflow-play-integration/art-src/game/story-isl6/unit-fit6-i6-l30-u6/p9.webp",
+    "sha256": "ad5d33f167be3b4c4804a7bf53abca6e1fd9c76e81cff37015df6ec767ee7f61"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l14-u1",
+  "island": 3,
+  "title": "A Gray Day",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     2,
+     3,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Paper and a pencil!",
+     "illustration": 3
+    },
+    "prompt_ko": "연필은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Rain! I want to play.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u1/5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae.webp",
+    "why": "그림 판정 탈락(l14-u1.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "The road is gray. I want the sun!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/ed4d491c728c2e63abf2dd4be90134da21192c59abdc7058c215dc555a2a77e9.webp",
+    "sha256": "ed4d491c728c2e63abf2dd4be90134da21192c59abdc7058c215dc555a2a77e9"
+   },
+   {
+    "page": 3,
+    "text": "Paper! I want to paint.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/b6e806e8e4fe2e348ac046cb725099845bcee15f3ef7db562459ed95cecec620.webp",
+    "sha256": "b6e806e8e4fe2e348ac046cb725099845bcee15f3ef7db562459ed95cecec620"
+   },
+   {
+    "page": 4,
+    "text": "Paper and a pencil! Can I paint?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/dce90ddb4e46bdda0464a124899a0567773bff101a7fe392a1e5df2452602acd.webp",
+    "sha256": "dce90ddb4e46bdda0464a124899a0567773bff101a7fe392a1e5df2452602acd"
+   },
+   {
+    "page": 5,
+    "text": "I want to paint the sun. It is yellow!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/81eac2e48a7cfc4d65e1bd4af556a601c81afa2537abcc7d7c6beab0817dbd3e.webp",
+    "sha256": "81eac2e48a7cfc4d65e1bd4af556a601c81afa2537abcc7d7c6beab0817dbd3e"
+   },
+   {
+    "page": 6,
+    "text": "I want to paint a yellow bird.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/2cf74e17b97bbef8ff26d7019b8a89f795e9ad489177f9950392579c89728c36.webp",
+    "sha256": "2cf74e17b97bbef8ff26d7019b8a89f795e9ad489177f9950392579c89728c36"
+   },
+   {
+    "page": 7,
+    "text": "Wait, cat! Can you paint?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/67139e00a1629e50478f1b40be2ad8d9df9febec49c361bc3546406ae2f5a6b4.webp",
+    "sha256": "67139e00a1629e50478f1b40be2ad8d9df9febec49c361bc3546406ae2f5a6b4"
+   },
+   {
+    "page": 8,
+    "text": "A blue sky and a yellow sun! Is it a fine day?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u1/fae906d81e320da17fb50a9a413c3d558694d0629b9cd5c43158d5620ea0ed7e.webp",
+    "why": "그림 판정 탈락(l14-u1.t3.json): Restore the grassy foreground to match the surrounding stage."
+   },
+   {
+    "page": 9,
+    "text": "The sun and the cat! I like this day!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u1/5976525e998b36b84f3598df8b77e7e6472cfed97f7baf7ac6c9246d4bbdcf2d.webp",
+    "sha256": "5976525e998b36b84f3598df8b77e7e6472cfed97f7baf7ac6c9246d4bbdcf2d"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l14-u2",
+  "island": 3,
+  "title": "Lunch at the Beach",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     4,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see meat.",
+     "illustration": 4
+    },
+    "prompt_ko": "고기는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "I see the sea. Is it deep?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u2/8ad5823fc40083f1929c7cd2aaabd71aded43b1f1755ea659a2d6c5d501c5786.webp",
+    "why": "그림 판정 탈락(l14-u2.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "Sand, sand, sand! I like the beach.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/1ffacb8ebdb7f6626096dd8fdf2581f7bec20f5ab276543224e02c7933163dc1.webp",
+    "sha256": "1ffacb8ebdb7f6626096dd8fdf2581f7bec20f5ab276543224e02c7933163dc1"
+   },
+   {
+    "page": 3,
+    "text": "A green bag! I need a bag.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/84ad20061e37c2e00aabe8091b2627df2b787d84bba644b678b6d4f335777966.webp",
+    "sha256": "84ad20061e37c2e00aabe8091b2627df2b787d84bba644b678b6d4f335777966"
+   },
+   {
+    "page": 4,
+    "text": "I see bread. I need bread!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/a24d164c348277fb68c1c8ee1d2a2ec64527e9521904e382868f6a67b20292bd.webp",
+    "sha256": "a24d164c348277fb68c1c8ee1d2a2ec64527e9521904e382868f6a67b20292bd"
+   },
+   {
+    "page": 5,
+    "text": "I see meat. I think it is beef.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/a302cbae56040f33bf1b2411a88dca0a3ba7d6bb5d71a41e714256f8cb615ea9.webp",
+    "sha256": "a302cbae56040f33bf1b2411a88dca0a3ba7d6bb5d71a41e714256f8cb615ea9"
+   },
+   {
+    "page": 6,
+    "text": "I see a cake. I see white cream!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/d014ffc48338a09aa880380fa9e1c93ba6df0883ac78e9524f4af6b502842d75.webp",
+    "sha256": "d014ffc48338a09aa880380fa9e1c93ba6df0883ac78e9524f4af6b502842d75"
+   },
+   {
+    "page": 7,
+    "text": "I see a bee. Can we meet?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/9c5eacfa5ebb86c21cfb6bd355801b93fd308b9b63a6322c273e50b33f073d63.webp",
+    "sha256": "9c5eacfa5ebb86c21cfb6bd355801b93fd308b9b63a6322c273e50b33f073d63"
+   },
+   {
+    "page": 8,
+    "text": "Do you want cream, bee?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u2/86acb2edcbae3188e31aa2e0d956f188f55e35e77e433524cd027484c845e14e.webp",
+    "why": "그림 판정 탈락(l14-u2.t3.json): Add the bee receiving the cream."
+   },
+   {
+    "page": 9,
+    "text": "A bee and a cake! Eat, bee, eat!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u2/3c853f36feb39cb9fd0e0cb19f70c37c8e7e9303cb30087517cb17f18bf1a952.webp",
+    "sha256": "3c853f36feb39cb9fd0e0cb19f70c37c8e7e9303cb30087517cb17f18bf1a952"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l14-u4",
+  "island": 3,
+  "title": "I Want Good Soup",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     2,
+     3
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look, a carrot!",
+     "illustration": 2
+    },
+    "prompt_ko": "당근은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Look, a kitchen! I want to cook this afternoon.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u4/adbacfac139915f125b481ef342236c60ddb2d246651e8f8d54074927177369d.webp",
+    "why": "그림 판정 탈락(l14-u4.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "I want to cook good soup. I need a potato.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u4/d3307c7efa3c6871392471c81b746422e102f49b4341a7cd56870a3b7a71f90a.webp",
+    "sha256": "d3307c7efa3c6871392471c81b746422e102f49b4341a7cd56870a3b7a71f90a"
+   },
+   {
+    "page": 3,
+    "text": "Look, a carrot! I need the carrot.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u4/ff9311e1f485b8b321e237f7be73a5910712805490613c2dfe9a2d78c5eb3f3c.webp",
+    "sha256": "ff9311e1f485b8b321e237f7be73a5910712805490613c2dfe9a2d78c5eb3f3c"
+   },
+   {
+    "page": 4,
+    "text": "Look, a spoon! I need a spoon to cook.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u4/16156d5bf0750970a4251fa88d3be813b862d99bc551b5d7820b499f605bf501.webp",
+    "sha256": "16156d5bf0750970a4251fa88d3be813b862d99bc551b5d7820b499f605bf501"
+   },
+   {
+    "page": 5,
+    "text": "Look, a clock! Is it time to cook?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u4/88c8acb30c954273fea8b037e47fa2eb8757b742d40b7023c6fba515e44c7859.webp",
+    "sha256": "88c8acb30c954273fea8b037e47fa2eb8757b742d40b7023c6fba515e44c7859"
+   },
+   {
+    "page": 6,
+    "text": "Look, soup! It is hot.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u4/b6582bd9e5c0d4aac95fe32d19e287c20019f76acdaaa30aa1c84301c9222573.webp",
+    "sha256": "b6582bd9e5c0d4aac95fe32d19e287c20019f76acdaaa30aa1c84301c9222573"
+   },
+   {
+    "page": 7,
+    "text": "Look, the moon! Is it time to eat?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u4/e76f5dd3fdbd2dd8d1769f9524d319d0db82adb268fbeba18ee055ed358aa62d.webp",
+    "why": "그림 판정 탈락(l14-u4.t3.json): Remove the steaming soup pot; the sentence mentions the moon."
+   },
+   {
+    "page": 8,
+    "text": "The moon and the soup! I like good soup.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u4/b2994a9f88bf4c1f480d8f66de79020bb42eb86f5bdcdc8a64ce5798187f6f6d.webp",
+    "sha256": "b2994a9f88bf4c1f480d8f66de79020bb42eb86f5bdcdc8a64ce5798187f6f6d"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l14-u6",
+  "island": 3,
+  "title": "My Good Day",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     4,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "Look, orange juice!",
+     "illustration": 5
+    },
+    "prompt_ko": "주스는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Look, a door! Can I open it?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u6/90847011b0a822f6b6fc1aa5be3434426b5f8ea942d46ab29703bac52a0c953e.webp",
+    "why": "그림 판정 탈락(l14-u6.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "Look, a gray road! Can we go?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u6/bc9c3f6fffaa4b8fc3a42d4f7b33a54d72828b284e8bd4eabc52b307a840385b.webp",
+    "sha256": "bc9c3f6fffaa4b8fc3a42d4f7b33a54d72828b284e8bd4eabc52b307a840385b"
+   },
+   {
+    "page": 3,
+    "text": "I see a park. I feel good!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u6/8ac3ad311a36b7eef869b07ce507f998a009f0eca17b4133648e561edb767198.webp",
+    "sha256": "8ac3ad311a36b7eef869b07ce507f998a009f0eca17b4133648e561edb767198"
+   },
+   {
+    "page": 4,
+    "text": "Look, I see flowers! They are pink and yellow.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l14-u6/97787cf9c640a7ce997613ec07644528ae6a290d70d9871a2c63bd7b25b8e0db.webp",
+    "sha256": "97787cf9c640a7ce997613ec07644528ae6a290d70d9871a2c63bd7b25b8e0db"
+   },
+   {
+    "page": 5,
+    "text": "I see a happy boy. Can we play?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u6/2b41fe81d8d740c0172f9826933edb92e570fb61ddc074ad54b9ffd0856ad919.webp",
+    "why": "그림 판정 탈락(l14-u6.t3.json): Replace the bear with a happy boy; keep Pip as the speaker."
+   },
+   {
+    "page": 6,
+    "text": "Look, orange juice! I need a drink.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u6/eb8e3abbc6719a1841f6fbe223bc5faab77b7f563187332acb232aaa45303499.webp",
+    "why": "그림 판정 탈락(l14-u6.t3.json): Match the wider camera distance used on nearby pages."
+   },
+   {
+    "page": 7,
+    "text": "I like the green tree.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u6/dc688b748774a439068f0e5cb43053c31d29c924e3f2e2420533e8240ef18e11.webp",
+    "why": "그림 판정 탈락(l14-u6.t3.json): Match the wider camera distance used on nearby pages."
+   },
+   {
+    "page": 8,
+    "text": "A bed! I need sleep.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l14-u6/057050319d0b4580e2e3ccf36eae6abd05e230212500d9baac433646873c347e.webp",
+    "why": "그림 판정 탈락(l14-u6.t3.json): Match the wider camera distance used on nearby pages."
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l15-u1",
+  "island": 3,
+  "title": "Is the Market Far?",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     4,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see the moon in the dark.",
+     "illustration": 4
+    },
+    "prompt_ko": "달은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "I see a red car. Can we go to the market?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u1/9ee52975488302fc4d0e47d66647851b3a9dfcc6a5ca10b69067c57b1fb0efa6.webp",
+    "why": "새 그림 없음"
+   },
+   {
+    "page": 2,
+    "text": "I see a gray road. Is the market far?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/933e64461982e62978d995c5f135e43e9c72ba6bde1d2915f12b39abcf814adf.webp",
+    "sha256": "933e64461982e62978d995c5f135e43e9c72ba6bde1d2915f12b39abcf814adf"
+   },
+   {
+    "page": 3,
+    "text": "I see a green hill. Is it hard to go up?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/aee489357e0a7e00c618090a58e6a55831990ac200d77b6ca5b2ac8bea10de79.webp",
+    "sha256": "aee489357e0a7e00c618090a58e6a55831990ac200d77b6ca5b2ac8bea10de79"
+   },
+   {
+    "page": 4,
+    "text": "I see a green tree. Is it part of a forest?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/b1bac61cbf7a9e3b30f2379360e0e35820774e27a0eac74251052784abf665a0.webp",
+    "sha256": "b1bac61cbf7a9e3b30f2379360e0e35820774e27a0eac74251052784abf665a0"
+   },
+   {
+    "page": 5,
+    "text": "I see the moon in the dark. Is the market far?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/7e055a1799bd151bb707debfd7078af72eee09ce1d9309b05d5163f3666cdb20.webp",
+    "sha256": "7e055a1799bd151bb707debfd7078af72eee09ce1d9309b05d5163f3666cdb20"
+   },
+   {
+    "page": 6,
+    "text": "I see a bag. Can we go to the market?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/f0ba314080fd3ca31fb4d2b73da3d25e23b605048f463875112a5e077164b5d6.webp",
+    "sha256": "f0ba314080fd3ca31fb4d2b73da3d25e23b605048f463875112a5e077164b5d6"
+   },
+   {
+    "page": 7,
+    "text": "I see a red apple. I want it!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/200ac7286ff9411c46f2d715e080f2f21c28ac20735f6b76bb9a27a3c8224830.webp",
+    "sha256": "200ac7286ff9411c46f2d715e080f2f21c28ac20735f6b76bb9a27a3c8224830"
+   },
+   {
+    "page": 8,
+    "text": "I see a yellow banana. I want a banana!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/f945d9e45aa71377a14767848b586d524aac51a1398673270b9d5a4ff3e9f133.webp",
+    "sha256": "f945d9e45aa71377a14767848b586d524aac51a1398673270b9d5a4ff3e9f133"
+   },
+   {
+    "page": 9,
+    "text": "An apple and a banana! Can we make a market at home?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u1/11bf91c37384ed84a0db17fd29783d50c06e1182c4693e4ac136a9f862bf7fd6.webp",
+    "sha256": "11bf91c37384ed84a0db17fd29783d50c06e1182c4693e4ac136a9f862bf7fd6"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l15-u2",
+  "island": 3,
+  "title": "My Sport at the Store",
+  "questions": [
+   {
+    "answer": 0,
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see a soccer ball.",
+     "illustration": 1
+    },
+    "prompt_ko": "축구공은 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Can we go to the sports store? I want to play!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u2/90847011b0a822f6b6fc1aa5be3434426b5f8ea942d46ab29703bac52a0c953e.webp",
+    "why": "그림 판정 탈락(l15-u2.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "I see a soccer ball. Is soccer my sport?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/c4d36033a635c3623ba82e40d9c26b8e693a60eda2c1318517a042fa4989a3d6.webp",
+    "sha256": "c4d36033a635c3623ba82e40d9c26b8e693a60eda2c1318517a042fa4989a3d6"
+   },
+   {
+    "page": 3,
+    "text": "I see a red ball. Can I kick it far?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/a1437ba87f85e7723860c8ea5ffc9f5715d23b80326a83b6f641e1a681713d27.webp",
+    "sha256": "a1437ba87f85e7723860c8ea5ffc9f5715d23b80326a83b6f641e1a681713d27"
+   },
+   {
+    "page": 4,
+    "text": "I see red skis. Can I ski?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/98333ea06b928f96b20291f45d7176f3ec6c0c77a707486a196e3390b7ed8328.webp",
+    "sha256": "98333ea06b928f96b20291f45d7176f3ec6c0c77a707486a196e3390b7ed8328"
+   },
+   {
+    "page": 5,
+    "text": "I see a blue coat. I need a warm coat to ski.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/71e4d525db6815f4839e9d0f05934fcd74a7642940e84c26a8a8d02acb2585a0.webp",
+    "sha256": "71e4d525db6815f4839e9d0f05934fcd74a7642940e84c26a8a8d02acb2585a0"
+   },
+   {
+    "page": 6,
+    "text": "I see a box. Is a board inside?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/d1684799594e63968ca996324e33703263674430a118c8ba727be51466d15777.webp",
+    "sha256": "d1684799594e63968ca996324e33703263674430a118c8ba727be51466d15777"
+   },
+   {
+    "page": 7,
+    "text": "I see a yellow shoe. Can I skate?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u2/b0c2ed286659e1aa5709182d80d003743456c4293408b63adffd48baeba61f17.webp",
+    "why": "그림 판정 탈락(l15-u2.t3.json): Show a skate or Pip skating; the yellow shoe alone does not depict skating."
+   },
+   {
+    "page": 8,
+    "text": "I see a blue helmet. I need it, of course!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/78a8938a66935a7f8735ccc1e9ff4b64fd4e31de0f910b3139f61ddfd66e0aef.webp",
+    "sha256": "78a8938a66935a7f8735ccc1e9ff4b64fd4e31de0f910b3139f61ddfd66e0aef"
+   },
+   {
+    "page": 9,
+    "text": "A box and a helmet! I want to skate on a board!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u2/274a257ed40e14d7e2c79de4acc4c811188d3c52964c140cee07074bd5219d39.webp",
+    "sha256": "274a257ed40e14d7e2c79de4acc4c811188d3c52964c140cee07074bd5219d39"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l15-u3",
+  "island": 3,
+  "title": "Hurry, Hurry!",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     4,
+     7
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I need my green hat.",
+     "illustration": 4
+    },
+    "prompt_ko": "모자는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "Look at the clock! I need to hurry.",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u3/c2ba0e208ab38be73fa423f713c14f4ae57243d3d1285656678f7a7f9b13ee96.webp",
+    "why": "그림 판정 탈락(l15-u3.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "First, I need my blue sock. Hurry, hurry!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/00807d12689a78cd8c5e355a00160e0533e42cf78095dce91d0826b7895dc72b.webp",
+    "sha256": "00807d12689a78cd8c5e355a00160e0533e42cf78095dce91d0826b7895dc72b"
+   },
+   {
+    "page": 3,
+    "text": "I need my yellow shoe. Hurry, hurry!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/6cbe38df0ed7dc0c90351ec030632ff4226d5f0270db6e3ce9e5fd14279fbfea.webp",
+    "sha256": "6cbe38df0ed7dc0c90351ec030632ff4226d5f0270db6e3ce9e5fd14279fbfea"
+   },
+   {
+    "page": 4,
+    "text": "I need my blue jacket. Hurry, hurry!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/100cd2ff1d2dcc43b3bb7875a4d1f363cf1edc02313289f0f3a6b5f19fadfc97.webp",
+    "sha256": "100cd2ff1d2dcc43b3bb7875a4d1f363cf1edc02313289f0f3a6b5f19fadfc97"
+   },
+   {
+    "page": 5,
+    "text": "I need my green hat. Hurry, hurry!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/024c154720459987ec3bc16e61958e6e64395655096f46503df711194ce14335.webp",
+    "sha256": "024c154720459987ec3bc16e61958e6e64395655096f46503df711194ce14335"
+   },
+   {
+    "page": 6,
+    "text": "I need my green bag. I remember the book!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/5a8404230da73dac4e319f524f4580aafab8342d5a5e5326d2102187319be13f.webp",
+    "sha256": "5a8404230da73dac4e319f524f4580aafab8342d5a5e5326d2102187319be13f"
+   },
+   {
+    "page": 7,
+    "text": "I need to return the book. Look at the green cover!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/2e285b8a0349af17f3627535e3e22327a431f7f3dd1deff7112850fd9afcbd43.webp",
+    "sha256": "2e285b8a0349af17f3627535e3e22327a431f7f3dd1deff7112850fd9afcbd43"
+   },
+   {
+    "page": 8,
+    "text": "I see a yellow bus. Hurry, hurry!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/0c339c849dfa6e74392376261e9df3689f0ba48352c0af96b04f5750fc4e7b51.webp",
+    "sha256": "0c339c849dfa6e74392376261e9df3689f0ba48352c0af96b04f5750fc4e7b51"
+   },
+   {
+    "page": 9,
+    "text": "Wait! I need my shirt first!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u3/f707f13165040c77161828de6042b97cc4170d6288af5233aa418777875f1e2a.webp",
+    "sha256": "f707f13165040c77161828de6042b97cc4170d6288af5233aa418777875f1e2a"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l15-u4",
+  "island": 3,
+  "title": "I Want to Draw Autumn",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see a yellow bird.",
+     "illustration": 3
+    },
+    "prompt_ko": "새는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "I see paper. I want to draw autumn!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u4/9705458928dc0e86d665444f8aab010f48ef58f2114e2cb276c45fd384701e47.webp",
+    "why": "그림 판정 탈락(l15-u4.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "I see a yellow pencil. Look at the point!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/66863ace8a1a3dd16c2947f1601b0e22ac63a1a2804e2a9e4b1c8550870f3d6f.webp",
+    "sha256": "66863ace8a1a3dd16c2947f1601b0e22ac63a1a2804e2a9e4b1c8550870f3d6f"
+   },
+   {
+    "page": 3,
+    "text": "I see a green tree. I want to draw a tall tree.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/5b6dbdb2389ae04f48f26b7b16da76119c07c64e4f3415e1c45b3ccb5d453011.webp",
+    "sha256": "5b6dbdb2389ae04f48f26b7b16da76119c07c64e4f3415e1c45b3ccb5d453011"
+   },
+   {
+    "page": 4,
+    "text": "I see a yellow bird. I want to draw the bird.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/e777152bcc3746fa39fb65b6ddbc1b6711e9991401dd97a66ecf90a195698f94.webp",
+    "sha256": "e777152bcc3746fa39fb65b6ddbc1b6711e9991401dd97a66ecf90a195698f94"
+   },
+   {
+    "page": 5,
+    "text": "I see a yellow sun. I want to draw the sun.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/9a91f0ae20363a89a50f2241f42b611ae5e3f1de778e699334425adbade732db.webp",
+    "sha256": "9a91f0ae20363a89a50f2241f42b611ae5e3f1de778e699334425adbade732db"
+   },
+   {
+    "page": 6,
+    "text": "I see a soccer ball. I want to draw a football game.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/911a4c6c30989a6f1104c252679406684214730b56b474a8f3221a424aea7d7f.webp",
+    "sha256": "911a4c6c30989a6f1104c252679406684214730b56b474a8f3221a424aea7d7f"
+   },
+   {
+    "page": 7,
+    "text": "Mom, can I call autumn fall?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/8c5eabd975afe3307704e8c9f3264c65171b24d083d813b256e4b6c10623b62d.webp",
+    "sha256": "8c5eabd975afe3307704e8c9f3264c65171b24d083d813b256e4b6c10623b62d"
+   },
+   {
+    "page": 8,
+    "text": "Paper and a pencil! I want to draw a fall day.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u4/58f95322cf5e92fe34893a93b091ea8b606d9dde8bf9605926da70a3ad472903.webp",
+    "sha256": "58f95322cf5e92fe34893a93b091ea8b606d9dde8bf9605926da70a3ad472903"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l15-u5",
+  "island": 3,
+  "title": "Party Day",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     1,
+     3,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see a cake.",
+     "illustration": 3
+    },
+    "prompt_ko": "케이크는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "I want a party! Are we ready?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u5/adbacfac139915f125b481ef342236c60ddb2d246651e8f8d54074927177369d.webp",
+    "why": "그림 판정 탈락(l15-u5.t3.json): 판정 접촉 시트의 1쪽은 ref/ 의 D1 기준 쪽 — 이 새 1쪽은 판정 안 됨"
+   },
+   {
+    "page": 2,
+    "text": "Mom, are you busy? I want a party!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u5/070e1e4561d9285a7e73786a3aca2e4f4912aaab139ce9bb583592a117b828ec.webp",
+    "sha256": "070e1e4561d9285a7e73786a3aca2e4f4912aaab139ce9bb583592a117b828ec"
+   },
+   {
+    "page": 3,
+    "text": "I see a bank. We need money!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u5/5760fc188076895f03802ba923713671bc196b48130f8f5fe81df7cce21ae245.webp",
+    "why": "그림 판정 탈락(l15-u5.t3.json): Use the kitchen stage from page 1 instead of a separate bank exterior."
+   },
+   {
+    "page": 4,
+    "text": "I see a cake. Can we buy the cake?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u5/ca1380d26456f9e5b24400308053430c92b71b935dbe2b5f6f56cde04d06773c.webp",
+    "why": "그림 판정 탈락(l15-u5.t3.json): Remove Mom, who is not mentioned on this page."
+   },
+   {
+    "page": 5,
+    "text": "I see pink and yellow candy. Can we buy it?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u5/141afda7aa552452f244f554bc399b07f8d44b7e38cf79d6ce61d9109f233ddc.webp",
+    "why": "그림 판정 탈락(l15-u5.t3.json): Remove Mom, who is not mentioned on this page."
+   },
+   {
+    "page": 6,
+    "text": "I see orange juice. Can we buy it?",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u5/eb8e3abbc6719a1841f6fbe223bc5faab77b7f563187332acb232aaa45303499.webp",
+    "why": "그림 판정 탈락(l15-u5.t3.json): Remove Mom, who is not mentioned on this page."
+   },
+   {
+    "page": 7,
+    "text": "I see a brown dog. Is the dog lazy?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u5/da491002a220e2d409ee0e03bbb3dc80cbc885f086d540646355e46a805bd581.webp",
+    "sha256": "da491002a220e2d409ee0e03bbb3dc80cbc885f086d540646355e46a805bd581"
+   },
+   {
+    "page": 8,
+    "text": "A dog and a cake! I think we are ready.",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u5/b5b36565a4e82fc8b714837fa4e3c628b3feb8ac8b6399047498afa4f91d2e96.webp",
+    "sha256": "b5b36565a4e82fc8b714837fa4e3c628b3feb8ac8b6399047498afa4f91d2e96"
+   }
+  ]
+ },
+ {
+  "id": "unit-fit3-i3-l15-u6",
+  "island": 3,
+  "title": "An Autumn Party",
+  "questions": [
+   {
+    "answer": 1,
+    "choices": [
+     3,
+     5,
+     6
+    ],
+    "evidence": {
+     "basis": "text",
+     "quote": "I see a white rabbit.",
+     "illustration": 5
+    },
+    "prompt_ko": "토끼는 어느 그림에 있었나요?"
+   }
+  ],
+  "pages": [
+   {
+    "page": 1,
+    "text": "I see a yellow sun. I want an autumn party!",
+    "new": false,
+    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/own-stories/unit-fit3-i3-l15-u6/415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7.webp",
+    "why": "새 그림 없음"
+   },
+   {
+    "page": 2,
+    "text": "First, I need a bag. Can we go to the market?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/d218de7be02f219cff09640c8c2f41899a8ade60554f522b76ab4da041e10c06.webp",
+    "sha256": "d218de7be02f219cff09640c8c2f41899a8ade60554f522b76ab4da041e10c06"
+   },
+   {
+    "page": 3,
+    "text": "I want orange juice and a watermelon!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/c1f285ee93917bc9ba805e1889c2b04b59dae49bedd6da3d55122522becede11.webp",
+    "sha256": "c1f285ee93917bc9ba805e1889c2b04b59dae49bedd6da3d55122522becede11"
+   },
+   {
+    "page": 4,
+    "text": "I want pizza. I remember the pizza store!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/00e5481a642f00076d0e15a2c369601aab2065d13d4d4e158c38871ad15f2956.webp",
+    "sha256": "00e5481a642f00076d0e15a2c369601aab2065d13d4d4e158c38871ad15f2956"
+   },
+   {
+    "page": 5,
+    "text": "I see a guitar. Can we play it at the party?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/2dd46e6f831975835368d249b837b165261d186f2486b7585702e225b0dbb899.webp",
+    "sha256": "2dd46e6f831975835368d249b837b165261d186f2486b7585702e225b0dbb899"
+   },
+   {
+    "page": 6,
+    "text": "I see a white rabbit. Is it ready?",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/ba22055fd5742303fb59453512ad5ba94ee39e9a01274d63d45e03c2ccce355b.webp",
+    "sha256": "ba22055fd5742303fb59453512ad5ba94ee39e9a01274d63d45e03c2ccce355b"
+   },
+   {
+    "page": 7,
+    "text": "I see rain. Hurry, hurry!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/03281c6beceaa2c5fecfd20ffbb23e77aec99554b29dc5fb45d9f541261a980e.webp",
+    "sha256": "03281c6beceaa2c5fecfd20ffbb23e77aec99554b29dc5fb45d9f541261a980e"
+   },
+   {
+    "page": 8,
+    "text": "I see a house. Our party can start inside!",
+    "new": true,
+    "file": "C:/Users/kille/AppData/Local/Temp/claude/ab709ecb0589c9ae/f33c866c-8407-472d-a5b9-bb3a681da026/scratchpad/r58/webp/unit-fit3-i3-l15-u6/4161de7ae483c6a176d0819522260d5aa3681ee7707a49bd300140de44828a3f.webp",
+    "sha256": "4161de7ae483c6a176d0819522260d5aa3681ee7707a49bd300140de44828a3f"
+   }
+  ]
+ }
+]

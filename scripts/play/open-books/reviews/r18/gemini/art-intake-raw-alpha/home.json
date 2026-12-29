@@ -1,0 +1,32 @@
+{
+ "id": "home",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/home.webp",
+ "sha256": "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f",
+ "must_show": [
+  "one small house with a red roof, one door and two lit windows"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": false,
+  "no_extra": true,
+  "people_ok": true,
+  "no_text": true,
+  "style": true
+ },
+ "verdict": "fail",
+ "seen": [
+  "빨간 지붕의 집",
+  "노란 불이 켜진 창문 두 개",
+  "빨간 문과 길",
+  "풀밭과 수풀"
+ ],
+ "note": "단순한 주택 외관만 묘사되어 'home'보다는 건물 자체인 'house'로 먼저 읽힙니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:29:39.540Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

@@ -27,7 +27,7 @@ import {
 } from '../../../apps/web/src/lib/csat/authored/j07-c-bundle.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..')
-const DEV_ACCOUNTS = 'D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'
+const DEV_ACCOUNTS = 'D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local'
 const APP_ENV = path.join(ROOT, 'apps/web/.env.local')
 const TAG = '[j07-c-bundle]'
 

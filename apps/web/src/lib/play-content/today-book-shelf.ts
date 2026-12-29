@@ -9,7 +9,7 @@ import { bundleMaterials, checkWordlessLayer, readSeries, readWordCount, type Pl
 import spreads from './biryani-spreads.json'
 import { listenVoiceSet, readNarrationV2 } from './narration'
 import { materialReadiness, type BookQuestion } from './motto'
-import { readReadAloudLayer } from '@/lib/play-factory/open-book-gate'
+import { readDevGates, readReadAloudLayer, readSoloReadLayer, type SoloReadLayer } from '@/lib/play-factory/open-book-gate'
 import { readPremeetSplit } from '@/lib/play-factory/premeet-split'
 import { validRetellScenes, type ReaderClip, type TodayBook } from './book-reads'
 import { wordClipSrc } from './voice'
@@ -34,7 +34,9 @@ export interface ShelfBook {
  * 개발에서 열리는 책(계약 판 9 §27 loadDevOpenBooks — 승인 또는 release:'dev' 꾸러미) id. 개발 환경의 서버만 채운다(운영·시험은 비어 있다).
  * 이 책들은 승인 전 꾸러미(release:'dev')여도 오늘의 책 후보가 된다 — 다른 재료 조건은 그대로.
  */
-export interface ShelfOptions { devOpen?: ReadonlySet<string> }
+/** sea: 열린 바다 책장(56차) — 혼자 읽기 소리 없는 책을 쓰임 구간 'open' 으로 고른다. 없으면 섬 오늘의 책(그 섬 구간이 든 책만). */
+export interface ShelfOptions { devOpen?: ReadonlySet<string>; sea?: boolean }
+const SOLO_BAND_OF_LEVEL: Record<number, string> = { 1: '1-2', 2: '1-2', 3: '3-4', 4: '3-4', 5: '5-6', 6: '5-6' }
 
 /** 꾸러미 하나 → 오늘의 책. 조건을 못 채우면 null. */
 export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefined, options: ShelfOptions = {}): TodayBook | null {
@@ -49,6 +51,12 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const layerQuestions = !e.motto_questions && options.devOpen?.has(row.book_id) ? readAloudLayerQuestions(e, sorted, v2?.sentences ?? []) : []
   const materials = bundleMaterials(e)
   const readiness = materialReadiness(materials)
+  // 56차 §69: 혼자 읽기 관문으로 개발 발행된 책(낭독 없음)은 소리 없는 쪽으로 — 개발 열림 책만, 운영은 이 길이 없다.
+  // 낭독이 덜 찬 옛 narration 칸이 남은 책도 있어(열린 바다 21권) 「낭독 빠짐」이 아니라 개발 발행 관문(solo_read 만 · read_aloud 없음)으로 가른다.
+  const gates = readDevGates(e)
+  const soloGate = gates.includes('solo_read') && !gates.includes('read_aloud')
+  const solo = !e.motto_questions && options.devOpen?.has(row.book_id) && (soloGate || readiness.missing.includes('narration')) ? readSoloReadLayer(e) : null
+  if (solo) return solo.bands.includes(options.sea ? 'open' : SOLO_BAND_OF_LEVEL[level!]) ? silentTodayBook(row, book, e, sorted, solo, level!) : null
   const ready = layerQuestions.length ? !readiness.missing.includes('narration') && !readiness.missing.includes('page_words') : readiness.today
   if (!ready) return null
   let ills = v2 ? sorted.filter(ill => ill.alt?.trim()) : sorted
@@ -88,9 +96,7 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
   const series = readSeries(e)
   const premeetSplit = readPremeetSplit(e)
   const premeet = premeetSplit.words.map(word => word.word).filter(Boolean).slice(0, 20)
-  // 계약 판 14 §34: 이름 = premeet.names(칸 없거나 비면 이름 없음) · 앞뒤 공백 뺌 · 같은 이름 한 번 · 원래 글꼴은 미리 만나기에, 셈은 소문자로.
-  const seenNames = new Set<string>()
-  const names = premeetSplit.names.map(name => name.trim()).filter(name => name && name.length <= 40 && !seenNames.has(name.toLowerCase()) && seenNames.add(name.toLowerCase())).slice(0, 12)
+  const names = shelfNames(premeetSplit.names)
   // §35 hasClear: 모든 쪽에 문장 낭독이 있고 모든 문장의 또렷한 벌(clear)이 쓸 수 있는 클립이다.
   const clearComplete = pages.every(page => page!.voice?.length && page!.voice.every(sentence => sentence.clear !== null))
   // 미리 만나기 재료(10차): 장면 쪽 = 그 쪽 글 번호(page_words.page)의 pages 위치. 판 11 §29 point_only 낱말은 소리 없이 그림만.
@@ -124,6 +130,63 @@ export function bundleToTodayBook(row: ShelfBundleRow, book: ShelfBook | undefin
     ...(meetWords.length ? { meetWords } : {}),
     ...retellMaterials(e),
   }
+}
+
+/**
+ * 56차 §69 — 혼자 읽기 층(elements.solo_read)으로 개발 발행된 책을 소리 없이 오늘의 책으로.
+ * 쪽 = 글 있는 삽화(word_count_basis.excluded 뺌) · 소리 '' · 질문 = 층 질문, 물음 글 = 근거 문장(영어 · 쪽 글에 그대로 있을 때만) ·
+ * 정답 판정 자리(layer)는 읽어 주기 층 질문과 같은 모양. 글 없는 쪽·그림 없는 쪽이 하나라도 있으면 null(판정과 다른 책을 보이지 않는다).
+ */
+function silentTodayBook(row: ShelfBundleRow, book: ShelfBook, e: ShelfBundleRow['elements'], sorted: readonly { url?: string; alt?: string }[], layer: SoloReadLayer, level: number): TodayBook | null {
+  const basis = (e as { word_count_basis?: { excluded?: unknown } }).word_count_basis
+  const excluded = new Set(Array.isArray(basis?.excluded) ? basis.excluded.filter((n): n is number => Number.isInteger(n)) : [])
+  const http = (url?: string) => typeof url === 'string' && /^https?:\/\//.test(url)
+  if (sorted.some(ill => !http(ill.url))) return null
+  const kept = sorted.map((ill, index) => ({ ill, index })).filter(({ ill, index }) => !excluded.has(index) && ill.alt?.trim())
+  if (!kept.length) return null
+  const pages = kept.map(({ ill }, i) => ({ image: ill.url!, imageAlt: `${book.title} ${i + 1}`, text: normalizeQuotes(ill.alt!.trim()), audio: '' }))
+  const clean = (text: string) => normalizeQuotes(text).trim().replace(/\s+/g, ' ')
+  const bookText = clean(pages.map(page => page.text).join(' ')).toLowerCase()
+  const questions: BookQuestion[] = []
+  for (const [index, q] of layer.questions.entries()) {
+    if (!q || !Array.isArray(q.choices) || !Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) continue
+    const prompt = typeof q.evidence?.quote === 'string' ? clean(q.evidence.quote) : ''
+    if (!prompt || prompt.length > 160 || !bookText.includes(prompt.toLowerCase())) continue
+    const choices = q.choices.map(i => sorted[i]).map((ill, i) => ill?.url && http(ill.url) ? { image: ill.url, imageAlt: `picture ${i + 1}` } : null)
+    if (choices.length < 2 || choices.length > 4 || choices.some(choice => !choice)) continue
+    const ok = choices as { image: string; imageAlt: string }[]
+    questions.push({ promptAudio: '', prompt, choices: ok, answer: ok[q.answer].image, layer: { index, choices: [...q.choices] } })
+  }
+  if (!questions.length) return null
+  const premeetSplit = readPremeetSplit(e)
+  const premeet = premeetSplit.words.map(word => word.word).filter(Boolean).slice(0, 20)
+  // 58차: 소리 없는 책도 이름(premeet.names)을 싣는다 — 빠지면 이름이 모르는 낱말로 세어졌다(§33 · 소리 있는 책과 같은 셈).
+  const names = shelfNames(premeetSplit.names)
+  const wordCount = readWordCount(e)
+  const series = readSeries(e)
+  return {
+    id: row.book_id,
+    revision: row.revision ?? 1,
+    title: book.title,
+    level,
+    cover: book.cover_image_url || pages[0].image,
+    pages,
+    questions,
+    layerQuestions: true,
+    pictureLed: true,
+    silent: true,
+    ...(wordCount !== null && wordCount <= 100000 ? { wordCount } : {}),
+    ...(series && series.id.length <= 120 ? { series: { id: series.id, order: series.order } } : {}),
+    ...(typeof book.author === 'string' && book.author.trim() ? { author: book.author.trim() } : {}),
+    ...(premeet.length ? { premeet } : {}),
+    ...(names.length ? { names } : {}),
+  }
+}
+
+/** 계약 판 14 §34: 이름 = premeet.names(칸 없거나 비면 이름 없음) · 앞뒤 공백 뺌 · 같은 이름 한 번 · 원래 글꼴은 미리 만나기에, 셈은 소문자로. */
+function shelfNames(raw: readonly string[]): string[] {
+  const seen = new Set<string>()
+  return raw.map(name => name.trim()).filter(name => name && name.length <= 40 && !seen.has(name.toLowerCase()) && seen.add(name.toLowerCase())).slice(0, 12)
 }
 
 /**

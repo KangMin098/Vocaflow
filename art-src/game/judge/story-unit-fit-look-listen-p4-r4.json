@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-look-listen-p4": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": null,
+    "fix": null,
+    "note": "모모 원화와 같은 얼굴·귀·말린 머리털·연두 티셔츠이고, 한쪽 팔을 옆으로 곧게 뻗어 팔이 크게 분명히 보인다. 글자·다른 대상 없음, 상반신 구도로 아래 잘림은 의도된 틀이다.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r4",
+    "date": "2026-12-25"
+  }
+}

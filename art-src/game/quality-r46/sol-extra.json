@@ -1,0 +1,177 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "1b85d37da91a180df33c9cca3f24c58575e525a971e73c5c0c0cacc8056c4103",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "lazy",
+      "png_sha256": "99eaa5777a38aeb828729f02e6f7874e9c1764ea9f2ce7fda4ec04d626999fd1",
+      "webp_sha256": "fc78228fea929d0eca5a8937249712c21ec24fcedd66a7222ed40ec8df7c2310",
+      "verdict": "PASS",
+      "reason": "쓸어 모은 낙엽 더미와 길에 남은 잎, 움직이는 빗자루와 왼쪽에 세워 둔 또 한 자루가 한꺼번에 보인다. 친구가 인상을 쓰며 남은 길을 쓰는 동안 수달은 두 손을 뒤로 하고 웃으며 해먹에 누웠다. 한 장면의 이미 치운 곳과 남은 일, 한쪽만 일하는 대비가 있어 쉬는 자세 자체를 단서로 쓰지 않아도 된다. It is lazy.에서 나들이 준비와 파티 보기와 구별된다. 쌓인 잎 그림자와 두 빗자루의 위치도 110px에서 남는다.",
+      "art_only": true
+    },
+    {
+      "word": "game",
+      "png_sha256": "3e57d1c441db2e33a239730bece11ba618d7db8725cac464ca6f2f531f345b02",
+      "webp_sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d",
+      "verdict": "PASS",
+      "reason": "두 동물이 판 양쪽에 앉아 같은 길 위의 네 색 말을 바라본다. 공을 던지는 놀이와 달리 칸이 이어진 길과 말이 규칙 있는 게임을 특정한다. 곡선 칸을 따라 떨어진 둥근 말의 밑받침과 나무 탁자의 겹이 축소에서도 보인다.",
+      "art_only": true
+    },
+    {
+      "word": "nice",
+      "png_sha256": "e1c03b47ced6b5072ff30248d27fd398e1be5c156073b78dcd81c8ebc276891e",
+      "webp_sha256": "56cb64d6c2294b6d6a080ab2680b0c4df38788c0a1fff33eef14a2110170b547",
+      "verdict": "PASS",
+      "reason": "수달이 밝게 웃으며 비어 있는 그늘 벤치를 가리킨다. 머리 위에 햇빛이 있고 그 아래에는 덩굴 덮개가 그늘을 만든다. 푹신한 방석과 깨끗한 호숫가가 왜 좋은 곳인지 보인다. 물건 선호만 보이는 like, 회복을 뜻하는 fine과 구별된다. 잎의 겹과 쿠션 모서리, 좌판 그늘에 깊이가 있다.",
+      "art_only": true
+    },
+    {
+      "word": "holiday",
+      "png_sha256": "bf1342fd473549df709dca81dd681181e00d30dc60386353a8941e4a685ae5fc",
+      "webp_sha256": "10955f85b0c2dd8b6f8177b09decd46311cb3c90e872fa488550759aa2261458",
+      "verdict": "PASS",
+      "reason": "달력의 학교 모양 다섯 칸 뒤에 해가 든 칸 하나가 표시되고 아래 같은 학교 문의 양손잡이가 닫혀 있다. 모자와 소풍 바구니를 든 수달이 나선 덕분에 단순히 맑은 day와 구별된다. 체크무늬 천과 바구니의 짜임, 학교 지붕의 두께와 날짜 도상이 작은 보기에서 분리된다.",
+      "art_only": true
+    },
+    {
+      "word": "thing",
+      "png_sha256": "167c16ac4e372de9cc074186d14b43ff6bc60287ea9040c99f8b9d004209a630",
+      "webp_sha256": "4497f2bc668836753f7c555426a57a871d8c4a7d70c990ef447dd7f457653e1b",
+      "verdict": "PASS",
+      "reason": "공·장난감 차·빗·장화·컵을 한 장의 원형 매트 위에 각각 분리해 놓았다. 놀이 도구와 생활용품이 섞여 특정 물건 이름보다 여러 물건의 공통 범주가 드러난다. 빗살과 손잡이 안쪽, 차 바퀴와 장화 바닥이 축소되어도 구분된다.",
+      "art_only": true
+    },
+    {
+      "word": "meet",
+      "png_sha256": "be31662fc64b910e6e27a22a246950d850c037819c9b167fc7467a13dece5c62",
+      "webp_sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8",
+      "verdict": "PASS",
+      "reason": "파란 수달과 갈색 곰이 길 양끝에서 가운데로 발을 내딛고 상대에게 손을 들었다. 발끝과 두 얼굴이 마주하고 있어 혼자 도착하거나 같은 쪽을 향해 손을 흔드는 자세와 구별된다. 발밑 접촉 그림자와 두 손 사이가 또렷하다.",
+      "art_only": true
+    },
+    {
+      "word": "sleep",
+      "png_sha256": "b9456d3c49533021eb2a95538f42dab45890c08ac39961a9b7ceed666d3d4ede",
+      "webp_sha256": "68dbe9d1e3bc7a9f703323668a9c8eec073b488b421b2a6928dc096ec78587ca",
+      "verdict": "PASS",
+      "reason": "해가 진 밤 초승달 아래 수달이 베개를 베고 두 눈을 감은 채 이불을 덮었다. 작은 보기에서도 얼굴과 베개, 격자 이불이 이어진다. 흐르는 구름과 낱장처럼 겹친 이불, 침대 나뭇결이 서로 다른 질감으로 남는다. fruit·new와의 대조도 명확하다.",
+      "art_only": true
+    },
+    {
+      "word": "dance",
+      "png_sha256": "620e629bce1513f4ff55da6266611edf7da2aa00dbf2cf6cfb676c4bffb61812",
+      "webp_sha256": "9536a0f04683879fbefb571ee5940a33a45866ebf6b8ef80da6ab700149e10b0",
+      "verdict": "PASS",
+      "reason": "수달이 한 발로 서서 반대 무릎을 들고 두 팔을 뻗어 몸을 기울인다. 목도리와 회전선이 허리 주위를 돌아가고 입은 닫혀 있다. 음표보다 전신의 회전이 먼저 보이므로 노래와 구별된다. catch·change와 동작이 겹치지 않는다. 발 아래 그림자와 목도리의 두 겹이 작게도 남는다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r46/set0.json",
+      "sha256": "ec1cc901e442742696228a597cb9aa5db0cdb98fdf171ba447bde5c3f22aa6bb"
+    },
+    {
+      "path": "art-src/game/quality-r46/set1.json",
+      "sha256": "d1d22283371c366f58062c74dced686d2b0619c3eac1a810d820aea88c3769a6"
+    },
+    {
+      "path": "art-src/game/quality-r46/set0.png",
+      "sha256": "e519f1d62b3e513ee19a1ba37ffede49b264b35828e9fc5fb46f14b13683af9e"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r46/set1.png",
+      "sha256": "2dfb444423c5379c111029228d2f1e72d77d39fea9775550933688357e05478c"
+    },
+    {
+      "path": "art-src/game/quality-r46/lazy.png",
+      "sha256": "99eaa5777a38aeb828729f02e6f7874e9c1764ea9f2ce7fda4ec04d626999fd1"
+    },
+    {
+      "path": "art-src/game/quality-r46/lazy.webp",
+      "sha256": "fc78228fea929d0eca5a8937249712c21ec24fcedd66a7222ed40ec8df7c2310"
+    },
+    {
+      "path": "art-src/game/quality-r46/game.png",
+      "sha256": "3e57d1c441db2e33a239730bece11ba618d7db8725cac464ca6f2f531f345b02"
+    },
+    {
+      "path": "art-src/game/quality-r46/game.webp",
+      "sha256": "b71056201ca08cd9ab9a39f437e351a68ec826c42d6e066ee69deadfc6eb7a5d"
+    },
+    {
+      "path": "art-src/game/quality-r46/nice.png",
+      "sha256": "e1c03b47ced6b5072ff30248d27fd398e1be5c156073b78dcd81c8ebc276891e"
+    },
+    {
+      "path": "art-src/game/quality-r46/nice.webp",
+      "sha256": "56cb64d6c2294b6d6a080ab2680b0c4df38788c0a1fff33eef14a2110170b547"
+    },
+    {
+      "path": "art-src/game/quality-r46/holiday.png",
+      "sha256": "bf1342fd473549df709dca81dd681181e00d30dc60386353a8941e4a685ae5fc"
+    },
+    {
+      "path": "art-src/game/quality-r46/holiday.webp",
+      "sha256": "10955f85b0c2dd8b6f8177b09decd46311cb3c90e872fa488550759aa2261458"
+    },
+    {
+      "path": "art-src/game/quality-r46/thing.png",
+      "sha256": "167c16ac4e372de9cc074186d14b43ff6bc60287ea9040c99f8b9d004209a630"
+    },
+    {
+      "path": "art-src/game/quality-r46/thing.webp",
+      "sha256": "4497f2bc668836753f7c555426a57a871d8c4a7d70c990ef447dd7f457653e1b"
+    },
+    {
+      "path": "art-src/game/quality-r46/meet.png",
+      "sha256": "be31662fc64b910e6e27a22a246950d850c037819c9b167fc7467a13dece5c62"
+    },
+    {
+      "path": "art-src/game/quality-r46/meet.webp",
+      "sha256": "5f17e9fa19497c95c5eef8b6972c4f804de4d3d74cbad245c01fe40227bd45d8"
+    },
+    {
+      "path": "art-src/game/quality-r46/sleep.png",
+      "sha256": "b9456d3c49533021eb2a95538f42dab45890c08ac39961a9b7ceed666d3d4ede"
+    },
+    {
+      "path": "art-src/game/quality-r46/sleep.webp",
+      "sha256": "68dbe9d1e3bc7a9f703323668a9c8eec073b488b421b2a6928dc096ec78587ca"
+    },
+    {
+      "path": "art-src/game/quality-r46/dance.png",
+      "sha256": "620e629bce1513f4ff55da6266611edf7da2aa00dbf2cf6cfb676c4bffb61812"
+    },
+    {
+      "path": "art-src/game/quality-r46/dance.webp",
+      "sha256": "9536a0f04683879fbefb571ee5940a33a45866ebf6b8ef80da6ab700149e10b0"
+    },
+    {
+      "path": "output/course-r43/current-factory.json",
+      "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+    }
+  ],
+  "scope": "R46 extra 8건의 단독 뜻과 사용 맥락, R41 원화 및 변환 파일에 한정한다. lazy의 장면은 한 시점이며 치운 것과 남아 있는 것이 같이 보인다. sleep·dance의 실제 낱말 대조를 수업 자료에서 확인했다.",
+  "visual_checks": "여덟 PNG와 대응 WebP 여덟 장을 각각 열어 밝은 바탕과 어두운 바탕에서 110·145px로 다시 보았다. WebP 512px의 알파 128 이상 본체는 네 변에서 적어도 6px 떨어지고 외곽 2px 영역의 최대 알파는 2다. 눈에 띄는 잔여물·잘림·숫자·활자·브랜드·사람 얼굴이 보이지 않는다. dance에 쓰인 두 음표는 춤의 리듬 표시로 보인다. 두 원본 시트는 메타데이터와 SHA로만 연결했다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

@@ -1,0 +1,53 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+ "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+ "model": "onnx-community/whisper-small.en",
+ "served_models": [
+  "claude-opus-5-5",
+  "onnx-community/whisper-small.en (@huggingface/transformers 3.7.5 (Whisper ONNX))"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "b45d3e4150aada9bcd0a3ec7233f7753fd900b7b9a4a7bc184b7abc900510cae",
+ "clips_sha": "3efab871918e3311ff1d8a348d5459902fac905e3683254c6b39c0d471c72c2a",
+ "sets": [
+  "clear",
+  "story"
+ ],
+ "clips": 37,
+ "heard": 37,
+ "meaning_changes": [],
+ "name_only": [],
+ "minor": [
+  {
+   "id": "p11s1",
+   "set": "clear",
+   "text": "And Akku drew a crow… \"This is the VERY BAD CROW that flew off with my idli,\" said Akku.",
+   "heard": "and Aku drew a crow. This is the very bad crow that flew off with my idly, said Aku.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · Akku/Aku and idli/idly are spelling artifacts of the same name and food word; all content words present."
+  },
+  {
+   "id": "p14s3",
+   "set": "clear",
+   "text": "And about the IDLI-STEALING CROW.",
+   "heard": "and about the idly stealing crow.",
+   "kinds": [],
+   "judge": "same · idly vs idli spelling and hyphen/casing only."
+  },
+  {
+   "id": "p14s4",
+   "set": "clear",
+   "text": "And Akku even forgot about being ANGRY.",
+   "heard": "and a coup even forgot about being angry.",
+   "kinds": [
+    "name"
+   ],
+   "judge": "same · 'a coup' is a mishearing of the name Akku; rest identical."
+  }
+ ],
+ "at": "2026-12-27T10:08:29.230Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

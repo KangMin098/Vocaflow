@@ -33,17 +33,17 @@ const TABLE = `push:밀다:v wash:씻다:v finish:끝내다:x wish:소원을_빌
 chocolate:초콜릿:n catch:잡다:v watch:보다:v teach:가르치다:v touch:만지다:v choose:고르다:v change:바꾸다:x rich:부자인:a cheap:값싼:a chance:기회:x chair:의자:n lunch:점심:n
 grandfather:할아버지:n think:생각하다:v thing:물건:x month:달(한_달):x weather:날씨:x south:남쪽:x north:북쪽:x earth:지구:n birth:태어남:x mathematics:수학:x thirst:목마름:x marathon:마라톤:n
 sing:노래하다:v sandwich:샌드위치:n bring:가져오다:x hang:걸다:x long:긴:a bath:목욕:n strong:힘센:a child:아이:n wrong:틀린:x morning:아침:x clothes:옷:x
-track:경주로:n kick:차다:v pick:고르다:x sick:아픈:a check:확인하다:x ticket:표:n chicken:닭:n collect:모으다:x call:부르다:x congratulate:축하하다:x come:오다:x college:대학:x
+track:달리기_길:n kick:차다:v pick:고르다:x sick:아픈:a check:확인하다:x ticket:표:n chicken:닭:n collect:모으다:x call:부르다:x congratulate:축하하다:x come:오다:x college:대학:x
 drink:마시다:v evening:저녁:x song:노래:x spring:봄:x wedding:결혼식:x thank:고마워하다:x
 fly:날다:v climb:오르다:v close:닫다:x play:놀다:v slow:느린:a clean:깨끗한:a glad:기쁜:a clever:영리한:a place:장소:x plan:계획:x class:수업:x clear:맑은:a
 draw:그리다:v cry:울다:v drive:운전하다:v print:인쇄하다:x grow:자라다:v try:해_보다:x cross:건너다:x travel:여행하다:x pretty:예쁜:a dry:마른:a bright:밝은:a brave:용감한:a
-spaghetti:스파게티:n swim:헤엄치다:v stand:서다:v smile:웃다:v speak:말하다:x study:공부하다:x start:시작하다:x stop:멈추다:x stay:머무르다:x story:이야기:x staff:직원:x score:점수:x
+spaghetti:스파게티:n swim:헤엄치다:v stand:서다:v smile:방긋_웃다:v speak:말하다:x study:공부하다:x start:시작하다:x stop:멈추다:x stay:머무르다:x story:이야기:x staff:직원:x score:점수:x
 pants:바지:x walk:걷다:v talk:이야기하다:x hunt:사냥하다:x send:보내다:x find:찾다:x want:원하다:x friend:친구:x fast:빠른:a soft:부드러운:a kind:친절한:a honest:정직한:x
-bake:굽다:v take:가져가다:x wake:깨다:x save:구하다:x make:만들다:x hate:싫어하다:x safe:안전한:a late:늦은:a same:같은:x case:상자:x name:이름:x age:나이:x
-write:쓰다:v knife:칼:n like:좋아하다:x ice:얼음:n arrive:도착하다:x decide:정하다:x hike:산을_걷다:v nice:좋은:a fine:괜찮은:a time:시간:x life:삶:x
+bake:굽다:v take:가져가다:x wake:깨다:x save:구하다:x make:만들다:x hate:싫어하다:x safe:안전한:a late:늦은:a same:같은:x case:케이스:x name:이름:x age:나이:x
+write:쓰다:v knife:칼:n like:좋아하다:x ice:얼음:n arrive:도착하다:x decide:정하다:x hike:산을_걷다:v nice:좋은:a fine:괜찮은:x time:시간:x life:삶:x
 telephone:전화기:n hope:바라다:x alone:혼자인:a home:집:x note:쪽지:n phone:전화기:n
-use:쓰다:x believe:믿다:x future:미래:x introduce:소개하다:x compute:계산하다:x
-line:줄:x side:옆:x base:바탕:x game:놀이:x sale:팔기:x date:날짜:x space:우주:x skate:스케이트를_타다:v
+use:사용하다:x believe:믿다:x future:미래:x introduce:소개하다:x compute:계산하다:x
+line:줄:x side:옆:x base:바탕:x game:게임:x sale:팔기:x date:날짜:x space:우주:x skate:스케이트를_타다:v
 say:말하다:x wait:기다리다:v pay:돈을_내다:x gray:회색:a afraid:무서워하는:a way:길:x day:날:x airplane:비행기:n paint:칠하다:v fail:실패하다:x holiday:휴일:x
 cheese:치즈:n see:보다:x cream:크림:n meet:만나다:x feel:느끼다:x need:필요하다:x street:거리:n beef:소고기:n free:자유로운:x beach:바닷가:n deep:깊은:a
 know:알다:x borrow:빌리다:x low:낮은:a goal:골대:n old:오래된:a go:가다:x tomato:토마토:n open:열다:x hold:잡다:x
@@ -51,7 +51,7 @@ textbook:교과서:n cook:요리하다:v look:보다:x good:좋은:a cool:시원
 cloud:구름:n hour:시간(한_시간):x power:힘:x town:마을:n sound:소리:x flower:꽃:n
 hard:단단한:a dark:어두운:a large:큰:a far:멀리:x apartment:아파트:n part:부분:x market:시장:n
 forest:숲:n form:모양:x floor:바닥:n store:가게:n sport:운동:x board:판자:n corner:모퉁이:n course:경주_길:x warm:따뜻한:a
-watermelon:수박:n hurry:서두르다:v turn:돌다:v remember:기억하다:x skirt:치마:n first:첫째인:a number:수:x center:가운데:x return:돌아오다:x shirt:셔츠:n cover:덮개:n customer:손님:x
+watermelon:수박:n hurry:서두르다:v turn:돌다:v remember:기억하다:x skirt:치마:n first:첫_번째의:a number:숫자:x center:가운데:x return:돌아오다:x shirt:셔츠:n cover:덮개:n customer:손님:x
 oil:기름:n point:가리키다:v autumn:가을:x fall:떨어지다:v tall:키가_큰:a football:축구공:n baseball:야구공:n voice:목소리:x
 library:도서관:n busy:바쁜:a lazy:게으른:a ready:준비된:a party:파티:n money:돈:n city:도시:n company:회사:x thirty:서른:x twenty:스물:x history:역사:x buy:사다:v`
 type Entry = { ko: string; pos: 'n' | 'v' | 'a' | 'x' }

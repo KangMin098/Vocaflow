@@ -1,0 +1,285 @@
+/* apps/web/src/components/kids/papercut/motion/story-theatre/theatre.css */
+.c-theatre {
+  --ink: #342312;
+  --card: #fff2cf;
+  --paper: url('/kids/papercut/paper-grain.webp');
+  box-sizing: border-box;
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: min(94dvh, 780px);
+  padding: 24px 36px 32px;
+  color: var(--ink);
+  background: #f2d3aa url('/kids/papercut/stage-book-island1.webp') center / cover;
+
+  border: 12px solid #874925;
+  border-radius: 64px 64px 22px 22px;
+  box-shadow:
+    inset 0 0 0 5px #dda860,
+    inset 0 12px 28px #30190a9c,
+    0 8px 0 #52331b;
+  font:
+    600 21px/1.25 Lora,
+    serif;
+  word-break: keep-all;
+}
+.c-theatre header,
+.ct-row,
+.ct-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.c-theatre header {
+  width: 100%;
+  justify-content: space-between;
+}
+.c-theatre h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  margin: 0;
+  max-width: 78%;
+}
+.c-theatre button,
+.c-theatre input,
+.c-theatre output {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 10px 17px;
+  border: 2px solid #aa7346;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow:
+    inset 0 3px #fff9e5,
+    0 5px #87522d,
+    0 9px 14px #18110850;
+  font: inherit;
+}
+.c-theatre button {
+  cursor: pointer;
+}
+.c-theatre button:disabled {
+  opacity: 1;
+  color: #635647;
+  background: #e2d3b7;
+  border-color: #9b805c;
+  cursor: default;
+  box-shadow: none;
+}
+.c-theatre button[aria-pressed='true'] {
+  border: 4px double var(--ink);
+  text-decoration: underline;
+  background: #ffd17f;
+}
+.c-theatre :focus-visible {
+  outline: 4px solid #193754;
+  outline-offset: 3px;
+}
+.ct-strip {
+  list-style: none;
+  padding: 10px 22px;
+  margin: 0;
+  border-radius: 15px;
+  color: var(--card);
+  background: var(--paper), linear-gradient(#143c3b, #295956);
+  background-blend-mode: multiply;
+  border: 4px solid #975432;
+  box-shadow:
+    0 5px #673a20,
+    0 11px 15px #46210855,
+    inset 0 0 0 2px #e4b877,
+    inset 0 5px 12px #08151380;
+}
+.ct-strip li {
+  width: clamp(136px, 17vw, 212px);
+  aspect-ratio: 3/2;
+  display: grid;
+  place-items: center;
+  background: #102f2d66;
+  box-shadow:
+    inset 0 4px 8px #081c2080,
+    0 1px #ffdd9955;
+  border: 2px dashed #f1d59c;
+  border-radius: 12px;
+}
+.c-theatre img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 9px;
+  min-height: 0;
+}
+.c-theatre .ct-card {
+  padding: 6px;
+  width: clamp(164px, 21vw, 258px);
+  aspect-ratio: 3/2;
+}
+.c-theatre .ct-card:disabled img {
+  opacity: 0.38;
+}
+.c-theatre button:enabled:active {
+  box-shadow:
+    inset 0 3px 5px #74461b52,
+    0 2px #87522d;
+}
+.ct-light {
+  position: relative;
+  margin: 0;
+  padding: 12px 40px 25px;
+  width: min(64vw, 650px);
+  display: grid;
+  justify-items: center;
+  background: var(--paper), radial-gradient(ellipse, #fffce3, #efd192 74%, #bd8747);
+  background-blend-mode: multiply, normal;
+  border: 10px solid #774026;
+  border-radius: 90px 90px 18px 18px;
+  box-shadow:
+    0 8px #512913,
+    0 19px 15px #54330b57,
+    inset 0 0 0 4px #e7a456,
+    inset 0 6px 24px #763a1f59;
+  overflow: hidden;
+}
+.ct-slide {
+  position: relative;
+  width: 100%;
+  height: clamp(185px, 31vh, 295px);
+  filter: drop-shadow(10px 7px 5px #47280a88);
+  animation: ct-lift var(--dur-slow, 360ms) ease-out;
+}
+.ct-slide::before {
+  content: '';
+  position: absolute;
+  top: 90%;
+  left: 49%;
+  width: 16px;
+  height: 100px;
+  background: #76451d;
+  border-left: 4px solid #bb7831;
+  z-index: -1;
+}
+.ct-light figcaption {
+  position: relative;
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--card);
+  padding: 10px 20px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.c-theatre input {
+  margin-left: 16px;
+  width: 46vw;
+}
+.c-theatre output {
+  box-sizing: border-box;
+  min-width: 52%;
+  text-align: center;
+  max-width: 90%;
+  overflow-wrap: anywhere;
+}
+@keyframes ct-lift {
+  from {
+    opacity: 0.25;
+    transform: translateY(26px) rotate(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ct-fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.c-theatre[data-reduced='true'] .ct-slide {
+  animation-name: ct-fade;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-slide {
+    animation-name: ct-fade;
+  }
+}
+.ct-slide[data-side='1'] {
+  transform: translateX(13%) rotate(4deg);
+  filter: drop-shadow(22px 9px 7px #47280a99);
+}
+.ct-slide[data-side='-1'] {
+  transform: translateX(-13%) rotate(-4deg);
+  filter: drop-shadow(4px 5px 3px #47280a99);
+}
+.ct-slide {
+  transition:
+    transform var(--dur-slow, 360ms) ease-out,
+    filter var(--dur-slow, 360ms);
+}
+.ct-light[data-performed='true'] .ct-slide {
+  animation-duration: var(--dur-slow, 510ms);
+}
+.c-theatre[data-reduced='true'] .ct-slide {
+  transition: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-slide[data-side] {
+    transition: none;
+    transform: none;
+  }
+}
+.c-theatre input,
+.c-theatre output,
+.ct-strip li {
+  box-sizing: border-box;
+}
+.c-theatre h2,
+.c-theatre label {
+  background: #ffefce;
+  padding: 10px 22px;
+  border-radius: 12px;
+  box-shadow: 0 4px #b4703b;
+}
+
+/* Folded paper wings flank the lit screen without covering the book plate. */
+.ct-light::before,
+.ct-light::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background:
+    var(--paper), linear-gradient(174deg, #fff0c525, transparent 48%, #30140d50),
+    repeating-linear-gradient(100deg, #671f20, #aa3e2f 11%, #d46546 17%, #983127 24%, #531d20 30%);
+  background-blend-mode: multiply, normal, normal;
+  clip-path: polygon(0 0, 100% 0, 87% 22%, 63% 46%, 42% 61%, 70% 100%, 0 100%);
+  box-shadow: inset 0 10px 18px #361008a8;
+}
+.ct-light::after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.ct-light .ct-slide img {
+  width: auto;
+  max-width: 96%;
+  margin: auto;
+  box-sizing: border-box;
+  border: 4px solid #fff0c8;
+  box-shadow:
+    0 3px #ba8648,
+    0 5px #86532a;
+}
+.ct-light figcaption {
+  max-width: 77%;
+  z-index: 1;
+  border-radius: 8px;
+}

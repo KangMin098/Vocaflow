@@ -7,15 +7,15 @@
 //   below_g9 : 잣대 2.1 판정 below · below_est 중3 인 공개 글(기출 아님 — 기출 · 학평은 모두 고1 이상이라 2.1 below 판정 기출 0편) 가운데 수치 모형 점수가 가장 높은(고1 에 가까운) 쪽 — 유형마다 하나.
 // 읽기만(G 출력 · candidateSpans import) · DB 없음 · 원문 외부 전송 없음.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/band-anchors-s01.mjs [--n 4]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/band-anchors-s01.mjs [--n 4]
 
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const G = (process.env.G_CENSUS_DIR ?? 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census').replace(/\\/g, '/')
+const G = (process.env.G_CENSUS_DIR ?? 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census').replace(/\\/g, '/')
 const EB = `${G}/out/exam-band`
 const { candidateSpans } = await import(`file:///${G}/tools/census-band-place.mjs`)
 const HERE = path.dirname(fileURLToPath(import.meta.url))

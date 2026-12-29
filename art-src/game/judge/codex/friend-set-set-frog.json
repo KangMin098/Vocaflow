@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "judge": "codex-cli (ai_review · 새 세션 · 그리기 기록 안 봄 · 다른 판정 안 봄)",
+    "model": "codex-default",
+    "at": "2026-12-25T09:47:07.038Z",
+    "questions": [
+      "same_as_canon",
+      "pieces_complete",
+      "joints_overlap",
+      "no_shadow_bg",
+      "face_overlays",
+      "original",
+      "no_text_human",
+      "kid_ok"
+    ],
+    "files": {
+      "cutout/friends/frog/arm-lower-l.png": "8baa01f45dbae7066568ff672b43481ef3e18c27a9bcaa0dc7431e79e348990a",
+      "cutout/friends/frog/arm-lower-r.png": "976e6a84017787c266dfb7004ca4392c52da091bdcf51a42d7c79a7fa6fc2b86",
+      "cutout/friends/frog/arm-upper-l.png": "e73a648e545dc8e71d55f57ea6a5b458e3d8d119b72f03a9caf4b0b25bef667c",
+      "cutout/friends/frog/arm-upper-r.png": "8c61412e984649ada3661ddaf28f9c73a58368adfe6ff9519706a9ffcf6954d7",
+      "cutout/friends/frog/body.png": "95d231b0eb184922729f4926f674637a501b4272c05413205e54e67f4816d117",
+      "cutout/friends/frog/earmuffs.png": "8101da154d4f4703b37c817567d8278ee64f7652e82d8d42a11102a1ef07c191",
+      "cutout/friends/frog/eyes-closed.png": "949cef58a277a25b7e9863f787c2d06e3365b415fe89ed951d243635017d7278",
+      "cutout/friends/frog/eyes-open.png": "3f5850e441d2047c008bcf407855c18ffb57b6c393e62a59cd3697cc2bc26753",
+      "cutout/friends/frog/head.png": "8fee60eb25e47cb434f8f4f665693cb2aaab962ca06ca5d20543af0b082acbc2",
+      "cutout/friends/frog/leg-lower-l.png": "c6ea61e3ad9b74091df44eccfcc49c90cb66eefea24a0bec14729ac75ef91466",
+      "cutout/friends/frog/leg-lower-r.png": "4a6807bf156a6af93323eb30f1e6a9691ea21f4872f72f12eb1fb9e0db3e2de9",
+      "cutout/friends/frog/leg-upper-l.png": "dc1c9d4ae42595e9474944457644e5b9e38d9e6cf569f12b0fd0a726466a2bb0",
+      "cutout/friends/frog/leg-upper-r.png": "28ca8d30a24309e1b7445c3f56d1d9baedcd986256bb120f84ed4f368acf277e",
+      "cutout/friends/frog/mouth-closed.png": "96caac37861b7a7e662b3300e5433fd9f068003e1b1d8eb5ee373f328e960bc6",
+      "cutout/friends/frog/mouth-open.png": "ebceec8e0c0774ed4525f43059083fa8b3421e7482214e019782149feeff3a5e",
+      "cutout/friends/frog/rig.json": "7b09a9844da1d97ecd1a0a575f72a55af8669d9af25e7c81fe8f92d3142b29c7",
+      "cutout/friends/frog/_assembled-closed-open.png": "8f200235e749254fa162134acfea9f9d55bd7a9307c997806c6da152c44c8201",
+      "cutout/friends/frog/_assembled.png": "90d58a277a25cff05db32b546fc260e02709633c614b474e611d1fa7cd419cb4",
+      "cutout/friends/frog/_pieces.png": "982c13dfbfe721169d782b22a4ac43006a0c1d2f595626c7a1d986544792cb05"
+    },
+    "seconds": 16
+  },
+  "verdict": "fail",
+  "checks": {
+    "same_as_canon": true,
+    "pieces_complete": true,
+    "joints_overlap": false,
+    "no_shadow_bg": true,
+    "face_overlays": true,
+    "original": true,
+    "no_text_human": true,
+    "kid_ok": true
+  },
+  "fix": "Align both forearm caps with the rounded ends of the upper arms. Increase elbow overlap to eliminate the visible gaps and make each arm form a continuous silhouette.",
+  "note": "정본의 색감과 종이 질감, 소품이 잘 유지되고 표정 교체도 자연스럽지만, 양쪽 팔꿈치의 연결 위치가 어긋나 있어 탈락입니다.",
+  "seen": [
+    "초록색 개구리와 주황색 헤드폰, 머리 위 나뭇잎, 노란 배와 짙은 초록색 반점",
+    "양쪽 위팔 끝이 아래팔의 둥근 관절보다 바깥쪽에 위치하며 이음매에 흰 틈이 보임",
+    "눈 뜬 얼굴과 눈 감은 얼굴 모두 눈과 입이 정상 위치에 배치됨",
+    "조각 모음에 눈이 그려지지 않은 머리, 몸통, 좌우 팔다리, 헤드폰과 교체용 눈·입이 분리되어 있음",
+    "바닥 그림자, 받침, 글자, 사람, 상표가 보이지 않음"
+  ]
+}

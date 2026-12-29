@@ -1,0 +1,9 @@
+시험 넣음 3 · 이미 있음 0 · 막힘 0 · 승인 30409c9fc633bbea,a92f4c1c86ab4c11,fb11b4d5eca8c5f5
+--- run 2026-12-25T20:04:08+09:00
+한도 날 2026-12-25 · 보낼 차례 4 · 받아 적기 gemini-3.8-flash · 차례 책 끝내기(finish-books-r10+isl2-r11+isl2isl3-r13+isl3-r13b+narration80-r17 · 99a69c22fb2e) · 생산·고침 몫 한 줄 · 같은 날 다시 2회까지
+2026-12-25 · 요청 96(생산 70·고침 20·시험 6) · 받아 적기 269 · 만든 994초 · 통과 조각 204 · 실패 조각 43 · 남은 요청 501 · 예상 끝 2027-01-13
+하루 낭독 완성(두 벌·모든 문장) 책 수: 아직 0 · 누적 0 · 미완 22
+--- after run: 시험 몫 6/10(앞선 2 + check7 -t6 1 + probe 3) · 하루 합 96/100 · 생산·고침 0 남음
+probe 30409c9fc633bbea(R2) done cut=aligned(조각 밀림 — 통째 파일에서 다시 자름) · a92f4c1c86ab4c11(R3) done cut=aligned(밀림) · fb11b4d5eca8c5f5(R1) done cut=exact
+check7 -t6 fix → -t7 queued(기존 check7 길, probe 와 무관)
+judge: gemini-3.5-flash 요청 · 응답 modelVersion gemini-3.6-flash · 파일 phoneme-test-judge.json · phoneme-test-recut-judge.json · phoneme-test-blind-judge.json

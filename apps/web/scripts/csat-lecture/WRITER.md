@@ -117,7 +117,7 @@
 ## 끝내기 전에 반드시
 
 ```bash
-cd D:/workspace/Vocaflow/apps/web
+cd D:/workspace/projects/vocaflow/main/apps/web
 npx tsx scripts/csat-lecture/drain-import.mts --chunk <이름>
 ```
 

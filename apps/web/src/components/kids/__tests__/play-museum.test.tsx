@@ -9,6 +9,8 @@ import type { PlayGrowth } from '@/lib/play-content/growth'
 import { buildMuseum, MUSEUM_HALLS, museumTour, TOPIC_WINGS } from '@/lib/play-content/museum'
 import { PLAY_WORDS } from '@/lib/play-content/words'
 import { COMPANIONS, type CompanionState } from '@/lib/play-content/companions'
+// 섬 1·2 cedar 색인(개발 · 시험 전용 · §92)을 빼고 섬 3~6 색인만 — 이 시험은 로컬 녹음 경로를 본다.
+vi.mock('@/lib/play-content/voice-openai', async (orig) => { const m = await orig<typeof import('@/lib/play-content/voice-openai')>(); return { ...m, OPENAI_VOICE: m.OPENAI_VOICE_BASE } })
 
 let host: HTMLDivElement, root: Root
 const spoken: string[] = []

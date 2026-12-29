@@ -1,0 +1,40 @@
+{
+ "about": "판정 고침이 검사기 한도를 넘어 편집자(이 세션 · claude-opus-5-5)가 같은 뜻으로 줄인 글 — 고친 책은 다시 판정한다",
+ "items": [
+  {
+   "id": "own-cast-tug",
+   "n": 9,
+   "field": "text",
+   "to": "Tug holds the feather and says, \"Come, Pip!\"",
+   "why": "판정 안 9낱말 > 단계 1 한도 8 → Come up → Come"
+  },
+  {
+   "id": "own-cast-vox",
+   "n": 9,
+   "field": "text",
+   "to": "Vox blows the story horn, and the sound is big and happy. “Come, friends! Jump where I jump!” says Vox.",
+   "why": "판정 안 5문장 > 단계 3 한도 4 → The stones are safe 뺌"
+  },
+  {
+   "id": "own4-c-2",
+   "n": 7,
+   "field": "text",
+   "to": "The shadow is not at the stone now! It is short now, and it lies in a new place. “The sun is higher in the sky,” says Grandma. “As the sun climbs, the shadow is not so long.”",
+   "why": "판정 안 shorter 는 아는 낱말 목록 밖(-er 비교급 셈 안 함) → short · not so long"
+  },
+  {
+   "id": "own4-c-2",
+   "n": 9,
+   "field": "text",
+   "to": "We turn toward the sun in the morning, and away in the evening.",
+   "why": "판정 안 15낱말 > 단계 4 한도 14"
+  },
+  {
+   "id": "own4-a-2",
+   "n": 16,
+   "field": "text",
+   "to": "\"Then I used the school bell,\" she says. \"My neighbors helped with their lamps.\" The two sisters hug on the beach. \"Thank you, all of you,\" says Hana. The woman opens her big pot. \"The soup is still warm,\" she says.",
+   "why": "판정 안 첫 문장 15낱말 > 14 → 두 문장으로 나눔(낱말 같음)"
+  }
+ ]
+}

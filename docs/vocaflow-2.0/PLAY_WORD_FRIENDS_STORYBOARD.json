@@ -1,0 +1,4277 @@
+{
+ "schema": "vocaflow/play-word-friends-storyboard@1",
+ "made": "2026-12-29 40차",
+ "from": "docs/vocaflow-2.0/PLAY_WORD_FRIENDS_STORY.md",
+ "for": "영상 제작(Codex · D1) — 장면마다 컷",
+ "rules": [
+  "주인공 자세는 Codex hero1-motion 키 열다섯 가운데 하나(walk 는 walk-a/b 를 번갈아). 입 모양 talk 는 견본처럼 open/round/smile 을 돌린다.",
+  "{hero} 는 아이가 고른 주인공(hero-1~4). 성별 말 없음.",
+  "친구 참조 그림은 ROSTER art(첫 모습 윗줄). Ren · Rok 은 닮음 고친 그림이 나온 뒤.",
+  "섬 1~2 는 글 없음 — lines 가 비어 있다. 무섭지 않게(S4).",
+  "대사 소리: 섬 1~3 친구·등대지기는 map-friends-tier1(임시 coral)."
+ ],
+ "counts": {
+  "scenes": 42,
+  "open": 6,
+  "close": 6,
+  "meet": 30,
+  "cuts": 173,
+  "lines": 49,
+  "seconds": 1090,
+  "poses": {
+   "idle": 12,
+   "walk": 6,
+   "prepare": 0,
+   "air": 0,
+   "land": 0,
+   "wave": 1,
+   "point": 10,
+   "listen": 34,
+   "read": 2,
+   "talk": 10,
+   "joy": 3,
+   "curious": 89,
+   "sit": 1,
+   "front": 4,
+   "greet": 1
+  },
+  "notes": []
+ },
+ "scenes": [
+  {
+   "id": "i1-open",
+   "island": 1,
+   "kind": "open",
+   "title": "섬 1 여는 장면 — 잿빛 섬 (색과 첫 낱말 · 글 없음)",
+   "seconds": 40,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 6,
+     "seconds": 6,
+     "what": "잔잔한 바다. 작은 배 한 척이 잿빛 섬 모래에 닿는다. 섬은 하늘 · 나무 · 모래가 모두 회색이다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "idle",
+      "note": "배 위에 서 있다(견본 첫 자세)"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "파도 소리만. 음악 없음",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 6,
+     "to": 13,
+     "seconds": 7,
+     "what": "{hero}(귀여움 단계)가 배에서 내려 두리번거린다. 회색 꽃을 만져 보고 고개를 갸웃한다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "idle",
+      "sequence": [
+       [
+        "idle",
+        0
+       ],
+       [
+        "curious",
+        0.8
+       ],
+       [
+        "prepare",
+        1.8
+       ],
+       [
+        "air",
+        2.2
+       ],
+       [
+        "land",
+        3
+       ],
+       [
+        "idle",
+        3.4
+       ],
+       [
+        "front",
+        4
+       ],
+       [
+        "curious",
+        4.6
+       ],
+       [
+        "walk",
+        5.7
+       ]
+      ],
+      "note": "배 위 → 모래로 뛰어내림(착지에 모래 튐) → 정면 → 회색 꽃 앞에서 갸웃(견본 0–5.9초)"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "작은 발소리",
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 13,
+     "to": 22,
+     "seconds": 9,
+     "what": "바위인 줄 알았던 것이 천천히 고개를 든다 — 등에 꺼진 등불을 진 바다거북 Tam. 반달 눈으로 웃으며 고개를 꾸벅",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": "낮고 둥근 피리 음 하나",
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 22,
+     "to": 32,
+     "seconds": 10,
+     "what": "Tam 이 등에서 작은 등불을 떼어 {hero} 손에 쥐여 준다. 등불은 아직 희미하다. Tam 이 멀리 꺼진 등대를 가리키고, 등불을 가리키고, 두 손을 활짝 편다(「이걸 밝히면 저기도 켜진다」)",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "pose": "joy"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": "등불이 깜빡이는 작은 방울 소리",
+     "lines": []
+    },
+    {
+     "cut": 5,
+     "from": 32,
+     "to": 40,
+     "seconds": 8,
+     "what": "{hero} 가 고개를 끄덕인다. 발밑 회색 모래에 아주 작은 발자국이 바다 쪽으로 나 있다(단서 1의 첫 모습 · 화면 구석에 잠깐)",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "pose": "front"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "음악이 부드럽게 시작",
+     "lines": []
+    }
+   ],
+   "follows": {
+    "sample": "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/arrive.mp4",
+    "flow": "idle → curious → prepare → air → land → idle → front → curious → walk-a/b → greet → wave → greet → joy",
+    "note": "견본은 9.6초. 여는 장면 40초에 맞춰 같은 순서로 늘린다(자세 바뀜 앞뒤 0.125초 휨 · 착지 반동 · 숨 · 깜박임은 견본 film.cjs 그대로)"
+   }
+  },
+  {
+   "id": "i1-l1",
+   "island": 1,
+   "kind": "meet",
+   "title": "i1-l1 · Pip 만남",
+   "seconds": 18,
+   "friend": "Pip",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 4,
+     "seconds": 4,
+     "what": "하늘이 다시 파랗게 번진다",
+     "background": "하늘 · 구름",
+     "hero": {
+      "on": true,
+      "pose": "curious"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 4,
+     "to": 9,
+     "seconds": 5,
+     "what": "해 모양 구름 뒤에서 Pip 이 빼꼼 얼굴을 내민다",
+     "background": "하늘 · 구름",
+     "hero": {
+      "on": true,
+      "pose": "greet",
+      "sequence": [
+       [
+        "walk",
+        0
+       ],
+       [
+        "greet",
+        3
+       ]
+      ]
+     },
+     "friend": {
+      "name": "Pip",
+      "gesture": "고개를 갸웃하고 들은 소리를 따라 입을 오물거림 · 새싹 귀가 톡 튐",
+      "ref": "friends-isl1.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 9,
+     "to": 14,
+     "seconds": 5,
+     "what": "Pip 이 {hero} 의 등불 둘레를 한 바퀴 날고, 등불이 한 칸 밝아진다",
+     "background": "하늘 · 구름",
+     "hero": {
+      "on": true,
+      "pose": "wave"
+     },
+     "friend": {
+      "name": "Pip",
+      "gesture": "Pip 이 {hero} 의 등불 둘레를 한 바퀴 날고, 등불이 한 칸 밝아진다",
+      "ref": "friends-isl1.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 14,
+     "to": 18,
+     "seconds": 4,
+     "what": "둘이 마주 보고 웃는다. Pip 이 어깨에 앉는다",
+     "background": "하늘 · 구름",
+     "hero": {
+      "on": true,
+      "pose": "joy",
+      "sequence": [
+       [
+        "greet",
+        0
+       ],
+       [
+        "joy",
+        2
+       ]
+      ]
+     },
+     "friend": {
+      "name": "Pip",
+      "gesture": "둘이 마주 보고 웃는다. Pip 이 어깨에 앉는다",
+      "ref": "friends-isl1.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ],
+   "follows": {
+    "sample": "D:/workspace/projects/vocaflow/play-codex-out/hero1-motion/arrive.mp4",
+    "flow": "walk → greet → wave(색이 번짐) → greet → joy",
+    "note": "견본 5.9–9.6초 — Pip 에게 다가가 인사하는 순간 색이 퍼진다"
+   }
+  },
+  {
+   "id": "i1-l2",
+   "island": 1,
+   "kind": "meet",
+   "title": "i1-l2 · Tug 만남",
+   "seconds": 19,
+   "friend": "Tug",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "회색 꽃밭에 빨강 · 노랑이 차례로 번진다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "꽃잎 사이에서 말벗이 기지개를 켜며 나온다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Tug",
+      "gesture": "앞발로 땅을 쿵 구르고 뿔의 물감이 튐",
+      "ref": "friends-isl1.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "Pip 과 코를 맞대고 인사",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "등불이 한 칸 밝아진다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i1-l3",
+   "island": 1,
+   "kind": "meet",
+   "title": "i1-l3 · Mip 만남",
+   "seconds": 18,
+   "friend": "Mip",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "바닷가 조약돌이 하나씩 빛난다(셀 수 있게 차례로)",
+     "background": "바닷가 조약돌",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "마지막 조약돌이 몸을 굴려 말벗이 된다",
+     "background": "바닷가 조약돌",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Mip",
+      "gesture": "배 아래로 무지개가 흐르며 수줍게 몸을 굴림",
+      "ref": "friends-isl1-extra.jpg 윗줄 3째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "말벗이 조약돌로 탑을 쌓아 보이고 {hero} 가 박수",
+     "background": "바닷가 조약돌",
+     "hero": {
+      "on": true,
+      "pose": "joy"
+     },
+     "friend": {
+      "name": "Mip",
+      "gesture": "말벗이 조약돌로 탑을 쌓아 보이고 {hero} 가 박수",
+      "ref": "friends-isl1-extra.jpg 윗줄 3째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 18,
+     "seconds": 2,
+     "what": "등불이 밝아진다",
+     "background": "바닷가 조약돌",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i1-l4",
+   "island": 1,
+   "kind": "meet",
+   "title": "i1-l4 · Tav 만남",
+   "seconds": 19,
+   "friend": "Tav",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "회색 덤불이 초록으로 돌아온다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "덤불 속에서 동물 울음 흉내를 내는 말벗이 튀어나온다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Tav",
+      "gesture": "여러 팔로 동시에 거들며 먹물 방울을 퐁 냄",
+      "ref": "friends-isl1.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 따라서 흉내 내자 말벗이 데굴데굴 웃는다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "pose": "walk"
+     },
+     "friend": {
+      "name": "Tav",
+      "gesture": "{hero} 가 따라서 흉내 내자 말벗이 데굴데굴 웃는다",
+      "ref": "friends-isl1.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "등불이 밝아진다. 덤불 옆에 작은 발자국",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i1-l5",
+   "island": 1,
+   "kind": "meet",
+   "title": "i1-l5 · Dov 만남",
+   "seconds": 20,
+   "friend": "Dov",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "Tam 의 집 문이 색을 되찾는다",
+     "background": "Tam 의 집 문",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "문 안 상자에서 말벗이 졸린 얼굴로 나온다",
+     "background": "Tam 의 집 문",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Dov",
+      "gesture": "소라 나팔을 불어 소리를 똑같이 흉내 냄",
+      "ref": "friends-isl3.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "말벗이 {hero} 의 손을 잡고 등대 쪽으로 끈다",
+     "background": "Tam 의 집 문",
+     "hero": {
+      "on": true,
+      "pose": "walk"
+     },
+     "friend": {
+      "name": "Dov",
+      "gesture": "말벗이 {hero} 의 손을 잡고 등대 쪽으로 끈다",
+      "ref": "friends-isl3.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "등불이 가득 밝아진다",
+     "background": "Tam 의 집 문",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i1-close",
+   "island": 1,
+   "kind": "close",
+   "title": "섬 1 마침 장면",
+   "seconds": 40,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 8,
+     "seconds": 8,
+     "what": "{hero} 와 다섯 말벗이 Tam 을 따라 등대 계단을 오른다. 계단 벽이 지나가며 색을 되찾는다",
+     "background": "계단",
+     "hero": {
+      "on": true,
+      "pose": "walk"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": "발소리에 맞춘 작은 실로폰",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 8,
+     "to": 18,
+     "seconds": 10,
+     "what": "꼭대기. Tam 이 큰 등을 가리킨다. {hero} 가 작은 등불을 큰 등에 갖다 댄다 → 큰 등이 켜지고 빛이 섬 전체를 훑는다. 섬이 완전히 색을 찾는다",
+     "background": "등대 꼭대기",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": "음악이 활짝 열린다",
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 18,
+     "to": 30,
+     "seconds": 12,
+     "what": "빛줄기가 바닷가를 비추자 작은 발자국 줄이 드러난다. 발자국 끝, 물가에 동그란 물방울 하나가 반짝인다. Tam 이 물방울 옆에 조개 하나를 놓아 둔다(화난 얼굴이 아니라 걱정하는 얼굴)",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": "음악이 잠깐 작아진다",
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 30,
+     "to": 40,
+     "seconds": 10,
+     "what": "Tam 이 바다 너머 희미한 섬을 가리킨다. 그 섬의 표지판들이 하얗게 비어 있다. Pip 이 {hero} 의 소매를 당긴다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Tam",
+       "who": "바다거북 등대지기"
+      }
+     ],
+     "sound": "배 출발 음",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-open",
+   "island": 2,
+   "kind": "open",
+   "title": "섬 2 여는 장면 — 빈 표지판 섬 (글자 · 글 없음)",
+   "seconds": 35,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 7,
+     "seconds": 7,
+     "what": "배가 닿는다. 섬은 색이 있지만 표지판 · 가게 간판 · 우체통이 모두 비어 있다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "바람 소리",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 7,
+     "to": 15,
+     "seconds": 8,
+     "what": "말벗들이 표지판 앞에서 길을 몰라 빙글빙글 돈다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "엉킨 발소리",
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 15,
+     "to": 25,
+     "seconds": 10,
+     "what": "둥근 부엉이 Gus 가 내려앉는다. 날개를 펴 보이자 깃털이 글자 모양인데 군데군데 비어 있다. Gus 가 빈자리를 가리키고 어깨를 으쓱",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Gus",
+       "who": "글자 깃털 부엉이 등대지기"
+      }
+     ],
+     "sound": "깃털 스치는 소리",
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 25,
+     "to": 35,
+     "seconds": 10,
+     "what": "Gus 가 깃털 하나(글자 하나)를 뽑아 {hero} 에게 주고, 빈 표지판을 가리킨다. {hero} 가 표지판에 꽂자 그 칸이 채워진다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Gus",
+       "who": "글자 깃털 부엉이 등대지기"
+      }
+     ],
+     "sound": "딸깍 소리와 함께 음악 시작",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-l1",
+   "island": 2,
+   "kind": "meet",
+   "title": "i2-l1 · Fen 만남",
+   "seconds": 18,
+   "friend": "Fen",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "모래사장 위 「s」 모양 물결이 반짝인다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "물결에서 말벗이 미끄러지듯 나온다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Fen",
+      "gesture": "가만히 서서 귀만 쫑긋, 뿔의 등불이 깜빡",
+      "ref": "friends-isl5.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "말벗이 몸으로 글자 모양을 만들어 보인다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Fen",
+      "gesture": "말벗이 몸으로 글자 모양을 만들어 보인다",
+      "ref": "friends-isl5.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 18,
+     "seconds": 2,
+     "what": "표지판 한 칸이 채워진다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-l2",
+   "island": 2,
+   "kind": "meet",
+   "title": "i2-l2 · Gub 만남",
+   "seconds": 19,
+   "friend": "Gub",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "빈 가게 간판에 글자들이 날아와 붙는다",
+     "background": "가게 간판 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "간판 뒤에서 말벗이 열쇠를 들고 나온다",
+     "background": "가게 간판 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Gub",
+      "gesture": "글자 블록을 하나씩 또박또박 쌓음",
+      "ref": "friends-isl2.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "가게 문을 열어 주고 꾸벅",
+     "background": "가게 간판 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Gus 의 깃털 하나가 돌아온다",
+     "background": "가게 간판 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Gus",
+       "who": "글자 깃털 부엉이 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-l3",
+   "island": 2,
+   "kind": "meet",
+   "title": "i2-l3 · Mub 만남",
+   "seconds": 20,
+   "friend": "Mub",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "텃밭 팻말이 채워진다",
+     "background": "텃밭",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "팻말 사이 흙에서 말벗이 쏙 나온다",
+     "background": "텃밭",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Mub",
+      "gesture": "꽃가루를 동그랗게 모아 굴림",
+      "ref": "friends-isl5-extra.jpg 윗줄 3째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "바위 밑을 가리킨다 — 잎에 곱게 싸인 글자 하나(단서 2)",
+     "background": "텃밭",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "{hero} 가 잎을 조심스레 펼친다. 글자가 상하지 않았다",
+     "background": "텃밭",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-l4",
+   "island": 2,
+   "kind": "meet",
+   "title": "i2-l4 · Rup 만남",
+   "seconds": 18,
+   "friend": "Rup",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "우체통에 글자가 돌아온다",
+     "background": "우체통 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "우체통 입구에서 말벗이 편지를 물고 나온다",
+     "background": "우체통 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Rup",
+      "gesture": "연필 부리를 높이 들고 행진",
+      "ref": "friends-isl2.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "편지를 {hero} 에게 건넨다(그림 편지)",
+     "background": "우체통 앞",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 18,
+     "seconds": 2,
+     "what": "깃털이 돌아온다",
+     "background": "우체통 앞",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-l5",
+   "island": 2,
+   "kind": "meet",
+   "title": "i2-l5 · Nok 만남",
+   "seconds": 19,
+   "friend": "Nok",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "가장 높은 표지판의 마지막 칸이 빈다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "{hero} 가 세 글자를 이어 꽂자 낱말 하나가 완성된다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": {
+      "name": "Nok",
+      "gesture": "마디마디를 이어 글자 줄을 만듦",
+      "ref": "friends-isl5-extra.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "그 낱말의 그림에서 말벗이 뛰어나온다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Nok",
+      "gesture": "그 낱말의 그림에서 말벗이 뛰어나온다",
+      "ref": "friends-isl5-extra.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Gus 의 날개가 모두 채워진다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Gus",
+       "who": "글자 깃털 부엉이 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i2-close",
+   "island": 2,
+   "kind": "close",
+   "title": "섬 2 마침 장면",
+   "seconds": 40,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 10,
+     "seconds": 10,
+     "what": "섬의 모든 표지판이 차례로 채워지며 말벗들이 제 길을 찾아 흩어진다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "딸깍 소리가 이어져 음악이 된다",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 10,
+     "to": 20,
+     "seconds": 10,
+     "what": "Gus 와 등대에 오른다. {hero} 의 등불을 큰 등에 대자 불이 켜진다",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "pose": "walk"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Gus",
+       "who": "글자 깃털 부엉이 등대지기"
+      }
+     ],
+     "sound": "음악 활짝",
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 20,
+     "to": 32,
+     "seconds": 12,
+     "what": "Gus 가 잎에 싸였던 글자를 날개 밑에 고이 넣는다. 그리고 {hero} 를 보며 잎을 접는 몸짓을 천천히 따라 해 보인다(「누가 이걸 아껴서 싸 두었어」)",
+     "background": "빈 표지판 섬 마을",
+     "hero": {
+      "on": true,
+      "pose": "walk"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Gus",
+       "who": "글자 깃털 부엉이 등대지기"
+      }
+     ],
+     "sound": "음악 작아짐",
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 32,
+     "to": 40,
+     "seconds": 8,
+     "what": "바다 건너 섬. 표지판이 있는데 이번에는 말벗들이 입을 벙긋거려도 소리가 안 난다. 화살표 하나만 그 섬을 가리킨다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "point",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "배 출발 음",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i3-open",
+   "island": 3,
+   "kind": "open",
+   "title": "섬 3 여는 장면 — 소리 없는 섬 (소리와 글자 · 영어 대사 시작)",
+   "seconds": 40,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 8,
+     "seconds": 8,
+     "what": "배가 닿는다. 파도가 치는데 소리가 없다. {hero} 가 귀를 만져 본다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "listen"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "무음",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 8,
+     "to": 16,
+     "seconds": 8,
+     "what": "말벗들이 반가워 입을 크게 벌리지만 소리가 나지 않는다. Pip 도 마찬가지",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "무음",
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 16,
+     "to": 26,
+     "seconds": 10,
+     "what": "조개빛 해마 Wen 이 물에서 떠오른다. 꼬리의 종을 흔들지만 울리지 않는다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Wen",
+       "who": "조개빛 해마 등대지기"
+      }
+     ],
+     "sound": "무음",
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 26,
+     "to": 34,
+     "seconds": 8,
+     "what": "{hero} 가 Wen 의 종을 가리키며 처음으로 말한다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Wen",
+       "who": "조개빛 해마 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-open",
+       "who": "{hero}",
+       "en": "A bell."
+      }
+     ]
+    },
+    {
+     "cut": 5,
+     "from": 34,
+     "to": 40,
+     "seconds": 6,
+     "what": "그 한마디에 종이 아주 작게 울린다. Wen 의 눈이 동그래진다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Wen",
+       "who": "조개빛 해마 등대지기"
+      }
+     ],
+     "sound": "종소리 하나",
+     "lines": [
+      {
+       "at": "i3-open",
+       "who": "{hero}",
+       "en": "My bell is red. See?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i3-l1",
+   "island": 3,
+   "kind": "meet",
+   "title": "i3-l1 · Zig 만남",
+   "seconds": 19,
+   "friend": "Zig",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "바닷가 배 위에서 말벗이 입만 벙긋한다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Zig",
+      "gesture": "바닷가 배 위에서 말벗이 입만 벙긋한다",
+      "ref": "friends-isl4-extra.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 10,
+     "seconds": 5,
+     "what": "{hero} 가 「쉬」 소리를 내 보이자 말벗이 따라 한다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "pose": "walk"
+     },
+     "friend": {
+      "name": "Zig",
+      "gesture": "빙글 돌고 구두를 들어 올리며 장난스럽게 꾸벅",
+      "ref": "friends-isl4-extra.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 10,
+     "to": 16,
+     "seconds": 6,
+     "what": "말벗의 첫 소리 Zig 「Ship! A ship!」",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Zig",
+      "gesture": "말벗의 첫 소리 Zig 「Ship! A ship!」",
+      "ref": "friends-isl4-extra.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-l1",
+       "who": "Zig",
+       "en": "Ship! A ship!"
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Wen 의 종이 한 번 울린다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Wen",
+       "who": "조개빛 해마 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l2",
+   "island": 3,
+   "kind": "meet",
+   "title": "i3-l2 · Fub 만남",
+   "seconds": 19,
+   "friend": "Fub",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "봄꽃 덤불이 소리 없이 흔들린다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "말벗이 날개를 펴고 날아오르며 첫 노래 Fub 「I can sing! I can fly!」",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Fub",
+      "gesture": "귀의 금방울을 흔들며 손을 먼저 내밂",
+      "ref": "friends-isl3.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-l2",
+       "who": "Fub",
+       "en": "I can sing! I can fly!"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "Pip 이 박수, Pip 「Friend! Thank you.」",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-l2",
+       "who": "Pip",
+       "en": "Friend! Thank you."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "종이 울린다",
+     "background": "꽃밭 · 덤불",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l3",
+   "island": 3,
+   "kind": "meet",
+   "title": "i3-l3 · Bim 만남",
+   "seconds": 20,
+   "friend": "Bim",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "언덕 위에서 처음으로 고요의 그림자가 보인다 — 작고 몸을 웅크렸다",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Wen 이 종을 울리자 그림자가 고개를 들고 입을 벌려 따라 하려다 멈춘다. 제 입을 만지고 숨는다(단서 3)",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Bim",
+      "gesture": "조용히 있다가 등껍질이 무지개로 반짝",
+      "ref": "friends-isl1-extra.jpg 윗줄 1째"
+     },
+     "keeper": [
+      {
+       "name": "Wen",
+       "who": "조개빛 해마 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "그 자리에서 말벗이 깨어난다 Bim 「My name is…」 그리고 웃으며 제 이름을 말한다",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Bim",
+      "gesture": "그 자리에서 말벗이 깨어난다 Bim 「My name is…」 그리고 웃으며 제 이름을 말한다",
+      "ref": "friends-isl1-extra.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-l3",
+       "who": "Bim",
+       "en": "My name is…"
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "{hero} 가 그림자가 숨은 쪽을 오래 본다",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "pose": "curious"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l4",
+   "island": 3,
+   "kind": "meet",
+   "title": "i3-l4 · Teb 만남",
+   "seconds": 18,
+   "friend": "Teb",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "바닷가에 비가 그치고 꽃이 핀다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "꽃 속에서 말벗이 하품 Teb 「Good day! See the cloud?」",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Teb",
+      "gesture": "두 손 심벌즈를 마주쳐 짝 소리",
+      "ref": "friends-isl3-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-l4",
+       "who": "Teb",
+       "en": "Good day! See the cloud?"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "구름 사이로 해가 나온다",
+     "background": "하늘 · 구름",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 18,
+     "seconds": 2,
+     "what": "종이 울린다",
+     "background": "하늘 · 구름",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i3-l5",
+   "island": 3,
+   "kind": "meet",
+   "title": "i3-l5 · Vun 만남",
+   "seconds": 19,
+   "friend": "Vun",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "어두운 숲 길(무섭지 않게 별빛)",
+     "background": "숲 길(별빛)",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "나무 뒤에서 말벗이 손전등처럼 꼬리를 밝힌다 Vun 「Far? Come, I know the way.」",
+     "background": "숲 길(별빛)",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Vun",
+      "gesture": "배의 북을 둥둥 쳐서 모두를 부름",
+      "ref": "friends-isl3.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-l5",
+       "who": "Vun",
+       "en": "Far? Come, I know the way."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "숲 끝에 등대가 보인다",
+     "background": "숲 길(별빛)",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "종이 울린다",
+     "background": "숲 길(별빛)",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i3-close",
+   "island": 3,
+   "kind": "close",
+   "title": "섬 3 마침 장면",
+   "seconds": 45,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 10,
+     "seconds": 10,
+     "what": "등대 꼭대기. {hero} 가 등불을 대자 불이 켜지고, 섬 전체에 파도 소리 · 새소리가 돌아온다",
+     "background": "등대 꼭대기",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "소리가 한꺼번에 돌아온다",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 10,
+     "to": 20,
+     "seconds": 10,
+     "what": "Pip 이 {hero} 앞에 서서 처음으로 또렷하게",
+     "background": "등대 꼭대기",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-close",
+       "who": "Pip",
+       "en": "I am Pip. You are my friend."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 20,
+     "to": 30,
+     "seconds": 10,
+     "what": "빛이 {hero} 를 감싸고, 귀여움에서 **씩씩함**으로 자란다(키 · 눈빛 · 옷의 작은 변화. 성별 표시 없이)",
+     "background": "등대 꼭대기",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-close",
+       "who": "{hero}",
+       "en": "Come, Pip. We can go far."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 30,
+     "to": 45,
+     "seconds": 15,
+     "what": "Wen 이 바다 쪽을 본다. 물가에 고요의 그림자가 서 있다가 종소리를 듣고 고개를 기울인다. 그리고 다음 섬 쪽으로 사라진다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Wen",
+       "who": "조개빛 해마 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i3-close",
+       "who": "Wen",
+       "en": "It is sad. It is alone."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i4-open",
+   "island": 4,
+   "kind": "open",
+   "title": "섬 4 여는 장면 — 이름을 잊은 섬 (낱말)",
+   "seconds": 40,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 8,
+     "seconds": 8,
+     "what": "배가 닿는다. 말벗들이 서로를 보고 손을 흔들다가 멈칫한다 — 이름이 떠오르지 않는다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "갸웃하는 효과음",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 8,
+     "to": 18,
+     "seconds": 10,
+     "what": "Pip 이 다른 말벗을 부르려다 입을 다문다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-open",
+       "who": "Pip",
+       "en": "You are… you are…?"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 18,
+     "to": 30,
+     "seconds": 12,
+     "what": "이끼 덮인 바위 거인 Lok 이 몸을 일으킨다. 등에 이름들이 새겨져 있는데 흐릿하다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-open",
+       "who": "Lok",
+       "en": "Names. Find the names."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 30,
+     "to": 40,
+     "seconds": 10,
+     "what": "Lok 이 {hero} 의 등불을 가리킨다. 등불 빛에 이름 하나가 또렷해진다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": "음악 시작",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i4-l1",
+   "island": 4,
+   "kind": "meet",
+   "title": "i4-l1 · Bix 만남",
+   "seconds": 19,
+   "friend": "Bix",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "바위 틈에서 상자 같은 몸의 Bix 가 두리번거린다",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Bix",
+      "gesture": "바위 틈에서 상자 같은 몸의 Bix 가 두리번거린다",
+      "ref": "friends-isl4.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "{hero} 가 Lok 의 등에서 이름을 읽고 부른다 {hero} 「Bix! This is you!」",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": {
+      "name": "Bix",
+      "gesture": "킁킁 냄새 맡고 몸을 기울여 들여다본 뒤 손가락으로 가리킴",
+      "ref": "friends-isl4.jpg 윗줄 1째"
+     },
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-l1",
+       "who": "{hero}",
+       "en": "Bix! This is you!"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "Bix 가 펄쩍 뛰며 Bix 「Bix! I am Bix!」",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Bix",
+      "gesture": "Bix 가 펄쩍 뛰며 Bix 「Bix! I am Bix!」",
+      "ref": "friends-isl4.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-l1",
+       "who": "Bix",
+       "en": "Bix! I am Bix!"
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Lok 이 그 이름을 다시 새긴다",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i4-l2",
+   "island": 4,
+   "kind": "meet",
+   "title": "i4-l2 · Rok 만남",
+   "seconds": 19,
+   "friend": "Rok",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "둥지 둘레를 맴도는 말벗",
+     "background": "둥지 둘레",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Rok",
+      "gesture": "둥지 둘레를 맴도는 말벗",
+      "ref": "friends-isl4.jpg 윗줄 3째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Rok 「Who am I? What is my name?」",
+     "background": "둥지 둘레",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Rok",
+      "gesture": "바위 위에 먼저 올라 손을 크게 흔듦",
+      "ref": "friends-isl4.jpg 윗줄 3째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-l2",
+       "who": "Rok",
+       "en": "Who am I? What is my name?"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 둥지 밑에 새겨진 이름을 찾아 불러 준다. 말벗이 빙글 돌며 웃는다",
+     "background": "둥지 둘레",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": {
+      "name": "Rok",
+      "gesture": "{hero} 가 둥지 밑에 새겨진 이름을 찾아 불러 준다. 말벗이 빙글 돌며 웃는다",
+      "ref": "friends-isl4.jpg 윗줄 3째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Lok 이 새긴다",
+     "background": "둥지 둘레",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i4-l3",
+   "island": 4,
+   "kind": "meet",
+   "title": "i4-l3 · Hev 만남",
+   "seconds": 20,
+   "friend": "Hev",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "비 갠 언덕, 말벗이 혼자 앉아 있다",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Hev",
+      "gesture": "비 갠 언덕, 말벗이 혼자 앉아 있다",
+      "ref": "friends-isl4-extra.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Bix 가 다가가 Bix 「Are you sad? We can help.」",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Hev",
+      "gesture": "우산을 펴서 두 친구를 함께 씌움",
+      "ref": "friends-isl4-extra.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-l3",
+       "who": "Bix",
+       "en": "Are you sad? We can help."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 이름을 부르자 말벗 둘레에 작은 불빛이 켜진다",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": {
+      "name": "Hev",
+      "gesture": "{hero} 가 이름을 부르자 말벗 둘레에 작은 불빛이 켜진다",
+      "ref": "friends-isl4-extra.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "셋이 함께 언덕을 내려온다",
+     "background": "언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i4-l4",
+   "island": 4,
+   "kind": "meet",
+   "title": "i4-l4 · Lod 만남",
+   "seconds": 20,
+   "friend": "Lod",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "밤, 바닷가. 고요의 그림자가 지나간 자리에서 말벗 하나가 흐려지기 시작한다(아프지 않고 안개처럼)",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Lod",
+      "gesture": "밤, 바닷가. 고요의 그림자가 지나간 자리에서 말벗 하나가 흐려지기 시작한다(아프지 않고 안개처럼)",
+      "ref": "friends-isl4-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 12,
+     "seconds": 7,
+     "what": "{hero} 가 이름을 크게 불러 준다. 말벗이 다시 또렷해진다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": {
+      "name": "Lod",
+      "gesture": "주전자 김을 폴폴 내며 물건을 가지런히 놓음",
+      "ref": "friends-isl4-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 12,
+     "to": 17,
+     "seconds": 5,
+     "what": "Lod 「You called my name. Thank you.」",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Lod",
+      "gesture": "Lod 「You called my name. Thank you.」",
+      "ref": "friends-isl4-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-l4",
+       "who": "Lod",
+       "en": "You called my name. Thank you."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 17,
+     "to": 20,
+     "seconds": 3,
+     "what": "멀리서 그림자가 그 장면을 돌아본다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "point",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i4-l5",
+   "island": 4,
+   "kind": "meet",
+   "title": "i4-l5 · Mox 만남",
+   "seconds": 19,
+   "friend": "Mox",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "마을 축제 준비(겨루기 아님 · 모두 함께 등 달기)",
+     "background": "마을 축제 등 달기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "말벗이 등을 들고 와 Mox 「I can help, too. I can do it.」",
+     "background": "마을 축제 등 달기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Mox",
+      "gesture": "방울을 후 불어 하나씩 띄움",
+      "ref": "friends-isl1-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-l5",
+       "who": "Mox",
+       "en": "I can help, too. I can do it."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "말벗들이 서로 이름을 부르며 등을 건다",
+     "background": "마을 축제 등 달기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Mox",
+      "gesture": "말벗들이 서로 이름을 부르며 등을 건다",
+      "ref": "friends-isl1-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Lok 의 등이 모두 또렷해진다",
+     "background": "마을 축제 등 달기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i4-close",
+   "island": 4,
+   "kind": "close",
+   "title": "섬 4 마침 장면",
+   "seconds": 45,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 10,
+     "seconds": 10,
+     "what": "등대에 불이 켜진다. 섬 말벗들이 서로의 이름을 부르며 손을 흔든다",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "이름을 부르는 목소리들이 겹친다",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 10,
+     "to": 25,
+     "seconds": 15,
+     "what": "Lok 이 등을 돌려 보인다. 첫 말벗들의 이름 가운데 하나만 닳아 비었고, 둘레에 작은 발자국이 가득하다(단서 4)",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-close",
+       "who": "Lok",
+       "en": "One name is not here. It was the first."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 25,
+     "to": 35,
+     "seconds": 10,
+     "what": "{hero} 가 빈자리를 손가락으로 따라 그려 본다",
+     "background": "이름을 잊은 섬 바위 언덕",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-close",
+       "who": "{hero}",
+       "en": "Who was it? Where is that friend now?"
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 35,
+     "to": 45,
+     "seconds": 10,
+     "what": "바다 너머, 다음 섬에서 짧은 낱말을 외치는 소리가 메아리친다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i4-close",
+       "who": "Bix",
+       "en": "Listen! Over there. We can go."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i5-open",
+   "island": 5,
+   "kind": "open",
+   "title": "섬 5 여는 장면 — 외치는 섬 (문장)",
+   "seconds": 40,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 10,
+     "seconds": 10,
+     "what": "배가 닿는다. 말벗들이 저마다 낱말 하나만 외친다. 다리 놓기 · 그물 걷기를 하려는데 손발이 안 맞아 자꾸 엎어진다(웃기게)",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "「Rope!」「Pull!」 같은 외침이 겹친다(효과음으로만 · 대사 검사 밖)",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 10,
+     "to": 22,
+     "seconds": 12,
+     "what": "두 갈래 꼬리의 여우 Zin 이 빛실을 잣는다. 실이 자꾸 끊어진다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Zin",
+       "who": "두 갈래 꼬리 여우 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-open",
+       "who": "Zin",
+       "en": "One word is not enough."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 22,
+     "to": 32,
+     "seconds": 10,
+     "what": "Zin 이 {hero} 의 등불을 실 끝에 묶는다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Zin",
+       "who": "두 갈래 꼬리 여우 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-open",
+       "who": "Zin",
+       "en": "Say it all, and they can work together."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 32,
+     "to": 40,
+     "seconds": 8,
+     "what": "{hero} 가 고개를 끄덕인다. 실이 은은하게 빛난다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "front"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "음악 시작",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i5-l1",
+   "island": 5,
+   "kind": "meet",
+   "title": "i5-l1 · Kol 만남",
+   "seconds": 19,
+   "friend": "Kol",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "큰 열매 나무 아래, 말벗 둘이 서로 다른 열매를 외친다",
+     "background": "큰 열매 나무 아래",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Kol",
+      "gesture": "큰 열매 나무 아래, 말벗 둘이 서로 다른 열매를 외친다",
+      "ref": "friends-isl4.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "{hero} 가 문장으로 말한다 {hero} 「I like this one. I can help you.」",
+     "background": "큰 열매 나무 아래",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": {
+      "name": "Kol",
+      "gesture": "돋보기로 들여다보고 공책에 적음",
+      "ref": "friends-isl4.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l1",
+       "who": "{hero}",
+       "en": "I like this one. I can help you."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "Zin 의 실이 두 말벗의 손을 잇고, 둘이 함께 열매를 딴다. 새 말벗이 나뭇가지에서 내려온다",
+     "background": "큰 열매 나무 아래",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Kol",
+      "gesture": "Zin 의 실이 두 말벗의 손을 잇고, 둘이 함께 열매를 딴다. 새 말벗이 나뭇가지에서 내려온다",
+      "ref": "friends-isl4.jpg 윗줄 4째"
+     },
+     "keeper": [
+      {
+       "name": "Zin",
+       "who": "두 갈래 꼬리 여우 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "Kol 「Hello! I like you.」",
+     "background": "큰 열매 나무 아래",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Kol",
+      "gesture": "Kol 「Hello! I like you.」",
+      "ref": "friends-isl4.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l1",
+       "who": "Kol",
+       "en": "Hello! I like you."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i5-l2",
+   "island": 5,
+   "kind": "meet",
+   "title": "i5-l2 · Jot 만남",
+   "seconds": 19,
+   "friend": "Jot",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "시냇가, 돌다리가 하나 모자란다",
+     "background": "시냇가 돌다리",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Jot 「Can you help me? I want to go there.」",
+     "background": "시냇가 돌다리",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Jot",
+      "gesture": "연을 들고 달리다 우습게 엉덩방아",
+      "ref": "friends-isl4-extra.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l2",
+       "who": "Jot",
+       "en": "Can you help me? I want to go there."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 와 Bix 가 문장을 주고받으며 돌을 함께 놓는다",
+     "background": "시냇가 돌다리",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "말벗이 건너와 꾸벅",
+     "background": "시냇가 돌다리",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Jot",
+      "gesture": "말벗이 건너와 꾸벅",
+      "ref": "friends-isl4-extra.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i5-l3",
+   "island": 5,
+   "kind": "meet",
+   "title": "i5-l3 · Zun 만남",
+   "seconds": 20,
+   "friend": "Zun",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "말벗들이 무언가를 찾아 헤맨다",
+     "background": "외치는 섬 숲과 시냇가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Zun",
+      "gesture": "말벗들이 무언가를 찾아 헤맨다",
+      "ref": "friends-isl5.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Zun 「Where is my hat? I am sad.」",
+     "background": "외치는 섬 숲과 시냇가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Zun",
+      "gesture": "밧줄을 내밀며 같이 하자고 손짓",
+      "ref": "friends-isl5.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l3",
+       "who": "Zun",
+       "en": "Where is my hat? I am sad."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 나뭇가지 위를 가리키고, 둘이 힘을 합쳐 모자를 내린다",
+     "background": "외치는 섬 숲과 시냇가",
+     "hero": {
+      "on": true,
+      "pose": "point"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "Zun 「I am happy now. Let's play!」",
+     "background": "외치는 섬 숲과 시냇가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Zun",
+      "gesture": "Zun 「I am happy now. Let's play!」",
+      "ref": "friends-isl5.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l3",
+       "who": "Zun",
+       "en": "I am happy now. Let's play!"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i5-l4",
+   "island": 5,
+   "kind": "meet",
+   "title": "i5-l4 · Tob 만남",
+   "seconds": 19,
+   "friend": "Tob",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "비 오는 날, 말벗들이 큰 잎 아래 모인다",
+     "background": "비 오는 날 큰 잎 아래",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Tob",
+      "gesture": "비 오는 날, 말벗들이 큰 잎 아래 모인다",
+      "ref": "friends-isl5.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Tob 「How is the weather? It is raining.」",
+     "background": "비 오는 날 큰 잎 아래",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Tob",
+      "gesture": "톱니를 돌려 약속하듯 꾸벅",
+      "ref": "friends-isl5.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l4",
+       "who": "Tob",
+       "en": "How is the weather? It is raining."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 웃으며 {hero} 「I'm making a boat. Come!」",
+     "background": "비 오는 날 큰 잎 아래",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l4",
+       "who": "{hero}",
+       "en": "I'm making a boat. Come!"
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "함께 잎 배를 띄운다",
+     "background": "비 오는 날 큰 잎 아래",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i5-l5",
+   "island": 5,
+   "kind": "meet",
+   "title": "i5-l5 · Wem 만남",
+   "seconds": 20,
+   "friend": "Wem",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "Zin 이 동굴 하나를 가리킨다",
+     "background": "동굴 안",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Zin",
+       "who": "두 갈래 꼬리 여우 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 12,
+     "seconds": 7,
+     "what": "동굴 안: 가져간 색 · 글자 · 소리 · 이름이 선물처럼 가지런히 놓여 있고, 벽에 말풍선이 빈 고요의 제 그림(단서 5)",
+     "background": "동굴 안",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Wem",
+      "gesture": "열쇠 꾸러미로 문을 열고 두 팔 벌려 맞음",
+      "ref": "friends-isl4.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 12,
+     "to": 16,
+     "seconds": 4,
+     "what": "그 자리를 지키던 말벗이 다가온다 Wem 「No one talks to it. No one.」",
+     "background": "동굴 안",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Wem",
+      "gesture": "그 자리를 지키던 말벗이 다가온다 Wem 「No one talks to it. No one.」",
+      "ref": "friends-isl4.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l5",
+       "who": "Wem",
+       "en": "No one talks to it. No one."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "{hero} 「I will talk to it.」",
+     "background": "동굴 안",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-l5",
+       "who": "{hero}",
+       "en": "I will talk to it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i5-close",
+   "island": 5,
+   "kind": "close",
+   "title": "섬 5 마침 장면",
+   "seconds": 45,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 10,
+     "seconds": 10,
+     "what": "등대 꼭대기. 섬 말벗들이 둘씩 손을 잡고 문장을 주고받는다. 등불을 대자 등대가 켜진다",
+     "background": "등대 꼭대기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "문장들이 화음처럼 겹친다",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 10,
+     "to": 22,
+     "seconds": 12,
+     "what": "빛이 {hero} 와 Pip 을 감싼다. {hero} 가 **멋짐** 단계로 자란다. Pip 도 한 단계 자란 모습",
+     "background": "등대 꼭대기",
+     "hero": {
+      "on": true,
+      "pose": "front"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-close",
+       "who": "Pip",
+       "en": "Look at you! You are so cool."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 22,
+     "to": 34,
+     "seconds": 12,
+     "what": "Zin 이 빛실을 바다 위로 길게 던진다. 실 끝에 구름 위의 성이 떠오른다 — 성의 책장들이 하얗게 비었다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Zin",
+       "who": "두 갈래 꼬리 여우 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-close",
+       "who": "Zin",
+       "en": "It is there. In the castle of stories."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 34,
+     "to": 45,
+     "seconds": 11,
+     "what": "{hero} 가 등불을 높이 든다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i5-close",
+       "who": "{hero}",
+       "en": "We will find it. We will talk to it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i6-open",
+   "island": 6,
+   "kind": "open",
+   "title": "섬 6 여는 장면 — 이야기의 성 (이야기 · 다시 말하기 · 다시 쓰기)",
+   "seconds": 45,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 10,
+     "seconds": 10,
+     "what": "구름 위의 성. 책장으로 된 벽 · 계단 · 탑이 모두 하얗게 비었다",
+     "background": "계단",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "넘어가는 빈 책장 소리",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 10,
+     "to": 22,
+     "seconds": 12,
+     "what": "지느러미가 책장처럼 펼쳐지는 하늘고래 Pem 이 성 둘레를 천천히 돈다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-open",
+       "who": "Pem",
+       "en": "The stories are not here. No one tells stories now."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 22,
+     "to": 34,
+     "seconds": 12,
+     "what": "Pem 이 {hero} 앞에 내려앉는다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "pose": "sit"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-open",
+       "who": "Pem",
+       "en": "You can tell the stories."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 34,
+     "to": 45,
+     "seconds": 11,
+     "what": "성 깊은 곳, 빈 책장 사이로 고요의 그림자가 웅크려 있다. 그림자가 {hero} 를 보고 숨지 않는다. 처음으로",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "음악 시작",
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i6-l1",
+   "island": 6,
+   "kind": "meet",
+   "title": "i6-l1 · Ren 만남",
+   "seconds": 20,
+   "friend": "Ren",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "빈 책 한 권에서 깃펜 꼬리의 Ren 이 몸을 일으킨다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Ren",
+      "gesture": "빈 책 한 권에서 깃펜 꼬리의 Ren 이 몸을 일으킨다",
+      "ref": "friends-isl6.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Ren 「Who is in this story? Where are we?」",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Ren",
+      "gesture": "망토를 펼치며 책을 들고 온몸으로 말함",
+      "ref": "friends-isl6.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l1",
+       "who": "Ren",
+       "en": "Who is in this story? Where are we?"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 지난 섬들을 떠올리며 인물과 곳을 말하자 책장에 그림이 돌아온다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "pose": "curious"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "Ren 「Tell me what happened first.」",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Ren",
+      "gesture": "Ren 「Tell me what happened first.」",
+      "ref": "friends-isl6.jpg 윗줄 1째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l1",
+       "who": "Ren",
+       "en": "Tell me what happened first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "i6-l2",
+   "island": 6,
+   "kind": "meet",
+   "title": "i6-l2 · Lum 만남",
+   "seconds": 19,
+   "friend": "Lum",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "비어 있는 큰 그림책",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "{hero} 가 섬 4 의 일을 떠올린다 — 흐려지던 말벗의 이름을 불러 준 일",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "pose": "curious"
+     },
+     "friend": {
+      "name": "Lum",
+      "gesture": "불빛을 들고 안을 들여다봄",
+      "ref": "friends-isl6.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "말벗이 책장에서 나오며 Lum 「You called my name, so I am here.」",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Lum",
+      "gesture": "말벗이 책장에서 나오며 Lum 「You called my name, so I am here.」",
+      "ref": "friends-isl6.jpg 윗줄 4째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l2",
+       "who": "Lum",
+       "en": "You called my name, so I am here."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "책장에 색이 돈다",
+     "background": "빈 그림책 · 책장",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i6-l3",
+   "island": 6,
+   "kind": "meet",
+   "title": "i6-l3 · Vox 만남",
+   "seconds": 20,
+   "friend": "Vox",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "Pem 이 성의 가장 오래된 방으로 이끈다",
+     "background": "가장 오래된 방 벽화",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 12,
+     "seconds": 7,
+     "what": "벽화: 첫 이야기에서 태어난 작은 말벗 하나와, 둘레에서 이야기를 들려주는 많은 이들. 시간이 흘러 이들이 떠나고, 작은 말벗만 남는다(그림으로)",
+     "background": "가장 오래된 방 벽화",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Vox",
+      "gesture": "곧게 서서 고개 들고 크게 부름",
+      "ref": "friends-isl6-extra.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 3,
+     "from": 12,
+     "to": 17,
+     "seconds": 5,
+     "what": "Pem 「That is Hum. Hum was the first friend.」",
+     "background": "가장 오래된 방 벽화",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l3",
+       "who": "Pem",
+       "en": "That is Hum. Hum was the first friend."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 17,
+     "to": 20,
+     "seconds": 3,
+     "what": "새 말벗이 벽화 옆에서 조용히 나타나 {hero} 곁에 선다",
+     "background": "가장 오래된 방 벽화",
+     "hero": {
+      "on": true,
+      "pose": "idle"
+     },
+     "friend": {
+      "name": "Vox",
+      "gesture": "새 말벗이 벽화 옆에서 조용히 나타나 {hero} 곁에 선다",
+      "ref": "friends-isl6-extra.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i6-l4",
+   "island": 6,
+   "kind": "meet",
+   "title": "i6-l4 · Wim 만남",
+   "seconds": 20,
+   "friend": "Wim",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "Pem 이 이어 말한다",
+     "background": "구름 위 이야기의 성",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "Pem 「No one talked to Hum. Hum could not remember its words.」",
+     "background": "구름 위 이야기의 성",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": {
+      "name": "Wim",
+      "gesture": "그림자극 무대에서 여러 역을 바꿔 연기",
+      "ref": "friends-isl6-extra.jpg 윗줄 2째"
+     },
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l4",
+       "who": "Pem",
+       "en": "No one talked to Hum. Hum could not remember its words."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "Pem 「Hum wanted other words. But words do not stay in a box.」",
+     "background": "구름 위 이야기의 성",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Pem",
+       "who": "책장 지느러미 하늘고래 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l4",
+       "who": "Pem",
+       "en": "Hum wanted other words. But words do not stay in a box."
+      }
+     ]
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 20,
+     "seconds": 4,
+     "what": "편지를 든 말벗이 다가와 {hero} 손에 빈 편지지를 쥐여 준다",
+     "background": "구름 위 이야기의 성",
+     "hero": {
+      "on": true,
+      "pose": "read"
+     },
+     "friend": {
+      "name": "Wim",
+      "gesture": "편지를 든 말벗이 다가와 {hero} 손에 빈 편지지를 쥐여 준다",
+      "ref": "friends-isl6-extra.jpg 윗줄 2째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i6-l5",
+   "island": 6,
+   "kind": "meet",
+   "title": "i6-l5 · Gav 만남",
+   "seconds": 19,
+   "friend": "Gav",
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 5,
+     "seconds": 5,
+     "what": "탑 꼭대기로 가는 마지막 계단",
+     "background": "계단",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 5,
+     "to": 11,
+     "seconds": 6,
+     "what": "말벗이 {hero} 와 함께 섬마다의 일을 짧은 글로 정리한다 Gav 「Write it. Your story can wake the sea.」",
+     "background": "계단",
+     "hero": {
+      "on": true,
+      "pose": "read"
+     },
+     "friend": {
+      "name": "Gav",
+      "gesture": "등의 등대 섬이 깜빡이며 작게 속삭이듯 몸을 기울임",
+      "ref": "friends-isl6.jpg 윗줄 5째"
+     },
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-l5",
+       "who": "Gav",
+       "en": "Write it. Your story can wake the sea."
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 11,
+     "to": 16,
+     "seconds": 5,
+     "what": "{hero} 가 고개를 끄덕이고 문을 연다",
+     "background": "계단",
+     "hero": {
+      "on": true,
+      "pose": "front"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 16,
+     "to": 19,
+     "seconds": 3,
+     "what": "탑 안, 고요가 기다리고 있다",
+     "background": "탑 꼭대기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": []
+    }
+   ]
+  },
+  {
+   "id": "i6-close",
+   "island": 6,
+   "kind": "close",
+   "title": "섬 6 마침 장면",
+   "seconds": 60,
+   "friend": null,
+   "cuts": [
+    {
+     "cut": 1,
+     "from": 0,
+     "to": 8,
+     "seconds": 8,
+     "what": "탑 꼭대기. 작은 고요가 빈 말풍선 그림을 안고 앉아 있다. 둘레에 모아 둔 색 · 글자 · 소리 · 이름이 가지런하다",
+     "background": "탑 꼭대기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "바람 소리만",
+     "lines": []
+    },
+    {
+     "cut": 2,
+     "from": 8,
+     "to": 14,
+     "seconds": 6,
+     "what": "{hero} 가 고요 앞에 앉는다. 싸우지 않는다. 말을 건다",
+     "background": "탑 꼭대기",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-close",
+       "who": "{hero}",
+       "en": "Hello. May I tell you a story?"
+      }
+     ]
+    },
+    {
+     "cut": 3,
+     "from": 14,
+     "to": 34,
+     "seconds": 20,
+     "what": "**아이가 섬 6 의 다시 말하기 · 다시 쓰기 활동에서 만든 이야기**가 등불 빛 글자로 탑 벽에 한 줄씩 떠오르고, 아이 목소리 녹음(있으면) 또는 읽어 주기 목소리로 들린다. 줄이 떠오를 때마다 고요의 둘레에 모아 둔 것이 하나씩 바다로 날아가 제자리로 돌아간다(색 → 글자 → 소리 → 이름). 아이가 고친 결말이 있으면 마지막 줄로 쓴다",
+     "background": "탑 꼭대기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "아이의 이야기(검사 대상 아님 · 아이가 쓴 글)",
+     "lines": []
+    },
+    {
+     "cut": 4,
+     "from": 34,
+     "to": 42,
+     "seconds": 8,
+     "what": "고요가 빈 말풍선을 내려다본다. 말풍선이 처음으로 채워진다",
+     "background": "탑 꼭대기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-close",
+       "who": "Hum",
+       "en": "Hum. My name is Hum."
+      }
+     ]
+    },
+    {
+     "cut": 5,
+     "from": 42,
+     "to": 50,
+     "seconds": 8,
+     "what": "Lok 의 등에서 닳았던 이름 자리가 멀리서 빛난다(섬 4 장면을 짧게 되비춤). 고요 — Hum 이 작은 말벗의 모습으로 또렷해진다",
+     "background": "탑 꼭대기",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "listen",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [
+      {
+       "name": "Lok",
+       "who": "이끼 바위 거인 등대지기"
+      }
+     ],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-close",
+       "who": "Hum",
+       "en": "Thank you for the story. Will you be my friend?"
+      }
+     ]
+    },
+    {
+     "cut": 6,
+     "from": 50,
+     "to": 56,
+     "seconds": 6,
+     "what": "여섯 섬의 등대가 차례로 켜지고, 바다가 깨어난다 — 파도에 노래가 실리고, 물결마다 글자가 반짝인다",
+     "background": "바닷가",
+     "hero": {
+      "on": true,
+      "in_text": false,
+      "pose": "curious",
+      "note": "본문에 없는 컷 — 곁에서 지켜보는 자세"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": "음악 가장 크게",
+     "lines": []
+    },
+    {
+     "cut": 7,
+     "from": 56,
+     "to": 60,
+     "seconds": 4,
+     "what": "{hero} · Pip · Bix · Ren · Hum 이 배에 오른다. 앞은 지도에 없는 열린 바다",
+     "background": "배 · 물가",
+     "hero": {
+      "on": true,
+      "pose": "talk"
+     },
+     "friend": null,
+     "keeper": [],
+     "sound": null,
+     "lines": [
+      {
+       "at": "i6-close",
+       "who": "{hero}",
+       "en": "Yes. Let's go. The sea is open."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

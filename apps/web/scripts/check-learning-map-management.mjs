@@ -15,7 +15,7 @@ try {
   const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message))
   await page.goto(`${base}/admin/csat/diagnosis`,{waitUntil:'domcontentloaded',timeout:150000})
   if(new URL(page.url()).pathname!=='/admin/csat/diagnosis') {
-    const accountPath=process.env.MAP_DEV_ACCOUNT_FILE??'D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'
+    const accountPath=process.env.MAP_DEV_ACCOUNT_FILE??'D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local'
     if(!fs.existsSync(accountPath))throw Error('Authenticated admin state unavailable; login was not treated as a valid screen.')
     const account=parse(fs.readFileSync(accountPath))
     const email=account.VFC_STORY_DEV_REVIEWER_EMAIL,password=account.VFC_STORY_DEV_REVIEWER_PASSWORD

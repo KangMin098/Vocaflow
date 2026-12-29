@@ -1,0 +1,89 @@
+{
+  "input": {
+    "path": "art-src/game/phonics-finish-r36/legacy-reuse-01.input.json",
+    "sha256": "812d7c1db94ff314efe1877078818b1bc87a23287805aca1bb794b28f5e8aef6"
+  },
+  "reviews": [
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/sol-legacy-reuse-01.json",
+      "sha256": "488e981e020985febd1e811063d8b3b6b7a34e43b7012552e31cc51f7a11cada",
+      "git_sha256": "488e981e020985febd1e811063d8b3b6b7a34e43b7012552e31cc51f7a11cada",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/terra-legacy-reuse-01.json",
+      "sha256": "6f46cbb1d10cb1625c3ee60064c2c8ba397055ae891423a6ea555515a390ace3",
+      "git_sha256": "fb0ea7695880d4b25a2e75dfe13ea7b590bedfd9f9e06ebb7869646152ae2c0c",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "generated": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-restriction-reuse.generated.json",
+    "sha256": "4202d54ec0e00efbed346fa43199aede21b2ff28e64f62c5c34d889d7b3a56b7"
+  },
+  "files": [],
+  "accepted": [
+    {
+      "word": "choose",
+      "meanings": [
+        "고르다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-02.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/decide.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    },
+    {
+      "word": "pick",
+      "meanings": [
+        "고르다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/decide.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+    }
+  ],
+  "blocked": [
+    {
+      "word": "face",
+      "votes": [
+        {
+          "meaning": "PASS",
+          "finish": "PASS",
+          "reason": "같은 쪽의 plan·class와 달리 눈·코·입이 모인 곰 얼굴 하나를 지목한다. 학습 위치의 한국어 뜻은 얼굴이다. 어른 곰의 큰 얼굴만 화면을 차지하고 다른 곰과 옷 전체가 들어오지 않아 신체 부위가 명확하다."
+        },
+        {
+          "meaning": "PASS",
+          "finish": "HOLD",
+          "reason": "기존 성체 곰 원본에서 얼굴을 추출하여 눈·코·입이 읽히나, 얼굴 아래 초록 옷깃의 양쪽 조각이 수평으로 잘려 남는다. 밝은·어두운 145px에서도 잘린 옷 조각이 보여 만듦새 품질은 보류한다."
+        }
+      ]
+    }
+  ],
+  "scope": "Existing asset reuse only; app and whole-book acceptance separate"
+}

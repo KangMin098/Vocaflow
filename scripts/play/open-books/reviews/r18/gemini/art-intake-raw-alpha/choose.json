@@ -1,0 +1,32 @@
+{
+ "id": "choose",
+ "image": "apps/web/public/kids/papercut/phonics-island/pics/choose.webp",
+ "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+ "must_show": [
+  "a girl pointing her finger at one red apple, choosing it; one apple and one banana lie in front of her"
+ ],
+ "items": {
+  "shows": true,
+  "word_from_picture": true,
+  "no_extra": false,
+  "people_ok": true,
+  "no_text": true,
+  "style": false
+ },
+ "verdict": "fail",
+ "seen": [
+  "사과를 가리키는 소녀",
+  "사과",
+  "바나나",
+  "오른쪽 배경의 붉은 사각형 그래픽 오류"
+ ],
+ "note": "사과와 바나나 중 하나를 고르는 모습이 잘 나타나 있으나 우측 배경에 불필요한 붉은색 직사각형과 깨짐 현상이 있어 수정이 필요합니다.",
+ "_meta": {
+  "judge": "gemini (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+  "model": "gemini-3.8-flash",
+  "modelVersion": "gemini-3.8-flash",
+  "at": "2026-12-24T20:28:47.483Z",
+  "table": "art-intake-r16",
+  "consistent": true
+ }
+}

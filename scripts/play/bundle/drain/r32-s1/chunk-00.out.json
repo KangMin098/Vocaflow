@@ -1,0 +1,338 @@
+{
+ "items": [
+  {
+   "bookId": "01be88d1-1fb5-4524-975c-a5368d37d7a3",
+   "opening": {
+    "illustration": 0,
+    "word": "shoe"
+   },
+   "words": [
+    "shoe",
+    "new",
+    "mother",
+    "shop",
+    "happy",
+    "bed"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "엄마가 신발 가게에서 신발을 사 주는 장면은?",
+     "choices": [
+      5,
+      9,
+      3
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "아카이가 방에서 춤추는 장면은?",
+     "choices": [
+      1,
+      9,
+      4
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "엄마가 침대에서는 신발을 신지 말라고 하는 장면은?",
+     "choices": [
+      10,
+      6
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "일찍 일어나기, 시장 가기, 신발 사기, 새 신발 신기를 차례대로 말해 봐요."
+   },
+   "home_mission_ko": "처음 새 물건을 받았던 날 기분을 함께 이야기하기",
+   "talk_card": {
+    "question_ko": "새 신발을 신은 아카이는 기분이 어땠나요?",
+    "answer_en": "She is happy."
+   },
+   "taught": [
+    "shoes",
+    "market",
+    "mother",
+    "new",
+    "happy",
+    "shop",
+    "wear",
+    "night"
+   ],
+   "names": [
+    "Akai"
+   ]
+  },
+  {
+   "bookId": "0465b125-a4db-450e-863b-92e51834a4e4",
+   "opening": {
+    "illustration": 0,
+    "word": "children"
+   },
+   "words": [
+    "play",
+    "water",
+    "girl",
+    "boy",
+    "running",
+    "game"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "남자아이들이 축구를 하는 장면은?",
+     "choices": [
+      3,
+      7,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "여자아이들이 물놀이를 하는 장면은?",
+     "choices": [
+      5,
+      7,
+      1
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "인형을 가지고 노는 장면은?",
+     "choices": [
+      10,
+      8
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"I like ...\" 하고 따라 말하며 책에 나온 놀이(줄넘기, 개구리 뛰기)를 흉내 내 봐요."
+   },
+   "home_mission_ko": "아이가 좋아하는 놀이 하나를 함께 해 보기",
+   "talk_card": {
+    "question_ko": "어떤 놀이를 좋아하나요?",
+    "answer_en": "I like to play."
+   },
+   "taught": [
+    "play",
+    "games",
+    "football",
+    "jump",
+    "dolls",
+    "water",
+    "hide",
+    "seek"
+   ],
+   "names": [
+    "Connie",
+    "Sam",
+    "Elsie",
+    "Nelly",
+    "Keisha",
+    "Dona"
+   ]
+  },
+  {
+   "bookId": "0577ded8-8838-44d3-a652-fea86a0cd7af",
+   "opening": {
+    "illustration": 0,
+    "word": "sun"
+   },
+   "words": [
+    "sun",
+    "river",
+    "tree",
+    "dog",
+    "friend",
+    "home"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "니콜라스가 나무까지 달리기하자고 하는 장면은?",
+     "choices": [
+      4,
+      7,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "엄마가 와서 먹으라고 부르는 장면은?",
+     "choices": [
+      8,
+      9,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "집에 갈 시간이라고 하는 장면은?",
+     "choices": [
+      10,
+      2
+     ],
+     "answer": 0
+    }
+   ],
+   "try": {
+    "kind": "hidden_picture",
+    "note_ko": "그림에서 소풍에 따라온 새, 당나귀, 개를 찾아 손가락으로 짚어 봐요."
+   },
+   "home_mission_ko": "가까운 공원에서 나무나 강을 보며 짧은 산책하기",
+   "talk_card": {
+    "question_ko": "소풍에 누가 함께 오고 싶어 했나요?",
+    "answer_en": "The dog can come."
+   },
+   "taught": [
+    "picnic",
+    "river",
+    "race",
+    "friend",
+    "tree",
+    "donkey",
+    "birds",
+    "home"
+   ],
+   "names": [
+    "Nicholas",
+    "Jacob"
+   ]
+  },
+  {
+   "bookId": "0d664487-90c8-4b56-83f9-fc0b13255547",
+   "opening": {
+    "illustration": 3,
+    "word": "help"
+   },
+   "words": [
+    "help",
+    "money",
+    "river",
+    "home",
+    "water",
+    "shop"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "왜가리 엄마가 철조망에 다치는 장면은?",
+     "choices": [
+      0,
+      5,
+      10
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "룽길레가 강에서 친구들과 노는 장면은?",
+     "choices": [
+      3,
+      5,
+      11
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "왜가리가 물속에서 반짝이는 동전을 보는 장면은?",
+     "choices": [
+      9,
+      10,
+      4
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "repeat",
+    "note_ko": "\"I will help you.\" 를 서로 번갈아 따라 말해 봐요."
+   },
+   "home_mission_ko": "오늘 가족 한 사람을 도와주고 고맙다는 말 나누기",
+   "talk_card": {
+    "question_ko": "왜가리는 물속에서 무엇을 보았나요?",
+    "answer_en": "I see the money in the water."
+   },
+   "taught": [
+    "help",
+    "money",
+    "river",
+    "bread",
+    "coins",
+    "home",
+    "thank",
+    "eyes"
+   ],
+   "names": [
+    "Lungile",
+    "Gogo",
+    "Mama Heron"
+   ]
+  },
+  {
+   "bookId": "2032edab-a395-4e2c-8742-c27beff2d7ff",
+   "opening": {
+    "illustration": 2,
+    "word": "fish"
+   },
+   "words": [
+    "fish",
+    "green",
+    "orange",
+    "small",
+    "lunch",
+    "market"
+   ],
+   "questions": [
+    {
+     "prompt_ko": "카디가 싱싱한 생선을 사는 장면은?",
+     "choices": [
+      2,
+      6,
+      9
+     ],
+     "answer": 0
+    },
+    {
+     "prompt_ko": "주황색 당근 한 묶음이 나오는 장면은?",
+     "choices": [
+      3,
+      6,
+      10
+     ],
+     "answer": 1
+    },
+    {
+     "prompt_ko": "눈물 나는 양파가 나오는 장면은?",
+     "choices": [
+      8,
+      10
+     ],
+     "answer": 1
+    }
+   ],
+   "try": {
+    "kind": "order",
+    "note_ko": "카디가 산 재료를 생선부터 양파까지 차례대로 말해 봐요."
+   },
+   "home_mission_ko": "장 보러 가서 책에 나온 채소를 함께 찾아보기",
+   "talk_card": {
+    "question_ko": "카디가 시장에서 처음 산 것은 무엇인가요?",
+    "answer_en": "I see a fish."
+   },
+   "taught": [
+    "market",
+    "tomatoes",
+    "carrots",
+    "cabbage",
+    "potatoes",
+    "lunch",
+    "buy",
+    "fresh"
+   ],
+   "names": [
+    "Khady"
+   ]
+  }
+ ]
+}

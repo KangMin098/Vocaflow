@@ -1,0 +1,193 @@
+{
+  "input_sha256": "98fd9459f2392b63993ae9451729a7ce61c98b7d794fae394f674350c8d81c41",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "review_type": "ai_review",
+  "scope": "valley behind moving castle, tintable separate body/lid, low 낮은, goal 골대, note 쪽지",
+  "verdict": "PASS",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "items": [
+    {
+      "id": "body",
+      "word": "body",
+      "meaning": "상자 몸체",
+      "source_png": "art-src/game/quality-r56/objects.png",
+      "png_sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b",
+      "webp": "apps/web/public/kids/papercut/quality-r56/body.webp",
+      "webp_sha256": "b95c866bc3caf753c931393afdd37ee4fa75286dfc367706e8185d658989d7fa",
+      "dimensions": [
+        231,
+        176
+      ],
+      "meaning_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "verdict": "PASS",
+      "reason": "가운데 고정 띠가 몸체보다 한 겹 앞으로 오고 뚜껑이 닿는 윗면에는 짙은 그늘이 있다. 아랫모서리에 둥근 두께와 접지 음영이 유지된다. 윗변은 결합용 직선이다."
+    },
+    {
+      "id": "lid",
+      "word": "lid",
+      "meaning": "상자 뚜껑",
+      "source_png": "art-src/game/quality-r56/objects.png",
+      "png_sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b",
+      "webp": "apps/web/public/kids/papercut/quality-r56/lid.webp",
+      "webp_sha256": "8aeb3e3ff6fd593fcb653e24c5d067bfcfd0cf2682ae7d137ee2b66fa31d3b29",
+      "dimensions": [
+        251,
+        85
+      ],
+      "meaning_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "verdict": "PASS",
+      "reason": "중앙 띠가 상단 모서리에서 앞쪽으로 접혀 내려오고 양옆의 밝은 모서리와 짙은 밑면이 분리된다. 몸체보다 좌우로 넓게 닫히며 맞춘 띠 사이로 배경이 새지 않는다. 하단 직선은 결합 경계다."
+    },
+    {
+      "id": "valley",
+      "word": "valley",
+      "meaning": "성 뒤의 계곡",
+      "source_png": "art-src/game/quality-r56/valley.png",
+      "png_sha256": "fd75f7cac3c4d622363baba84fec1c3534246ad6cf79cc303b827bdb22bce1cb",
+      "webp": "apps/web/public/kids/papercut/quality-r56/valley.webp",
+      "webp_sha256": "ee6af901ee32dae964c25fbc349e6c4d4e7ce5b7978fa08a77307f147254a091",
+      "dimensions": [
+        1500,
+        900
+      ],
+      "meaning_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "verdict": "PASS",
+      "reason": "왼쪽 위 잎 뒤에서 번지는 빛과 앞 풀밭 그림자의 방향이 맞는다. 겹겹의 산과 수면, 가까운 꽃·잎의 크기와 선명도 차이로 계곡이 읽힌다. 위 중앙과 풀밭을 비워 이동 장면을 받을 수 있다. 가장자리 수관과 꽃은 화면 밖으로 자연스럽게 이어진다."
+    },
+    {
+      "id": "goal",
+      "word": "goal",
+      "meaning": "골대",
+      "source_png": "art-src/game/quality-r56/objects.png",
+      "png_sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r56/goal.webp",
+      "webp_sha256": "fde3e1b04c371b268ea20762c73ff8ef730686eee4564afa6d8bb00de49220cd",
+      "dimensions": [
+        480,
+        480
+      ],
+      "meaning_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "verdict": "PASS",
+      "reason": "굵은 두 기둥, 위 가로대와 뒤로 물러나는 격자 그물로 축구 골대가 읽힌다. 앞쪽의 하얀 모서리와 파란 뒤 받침의 음영이 구분된다. 작은 표본에서도 양옆 발과 그물 외곽이 남는다."
+    },
+    {
+      "id": "low",
+      "word": "low",
+      "meaning": "낮은",
+      "source_png": "art-src/game/quality-r56/objects.png",
+      "png_sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r56/low.webp",
+      "webp_sha256": "8841584fa0a618c939f936a6dfa8bea99f7f74e266594206f41382b015a8aecb",
+      "dimensions": [
+        480,
+        480
+      ],
+      "meaning_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "verdict": "PASS",
+      "reason": "두 상자가 같은 바닥선에 있고 오른쪽 뚜껑이 왼쪽보다 아래에 있다. 왼쪽의 파란 동물이 높은 상자에 손을 댄 모습은 대비의 기준이며, 노란 세 강조선은 낮은 오른쪽 상자 위에만 모인다. 두 상자의 같은 띠와 뚜껑, 그 아래 음영이 높이 비교를 돕는다. 110·145px에서도 강조선이 분리되고 48px에서 낮은 쪽의 표시와 높이 차이가 유지된다. 등장하는 얼굴은 동물 하나다."
+    },
+    {
+      "id": "note",
+      "word": "note",
+      "meaning": "쪽지",
+      "source_png": "art-src/game/quality-r56/objects.png",
+      "png_sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b",
+      "webp": "apps/web/public/kids/media/phonics-island/reviewed-r56/note.webp",
+      "webp_sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2",
+      "dimensions": [
+        480,
+        480
+      ],
+      "meaning_verdict": "PASS",
+      "material_verdict": "PASS",
+      "edge_verdict": "PASS",
+      "restrictions_verdict": "PASS",
+      "r41_verdict": "PASS",
+      "verdict": "PASS",
+      "reason": "연청색 판에 고정한 노란 쪽지의 말린 모서리, 둥근 초록 압정과 아래 음영이 보인다. 파란 물결 세 줄과 작은 하트가 짧은 메모를 표현하고 실제 문자나 숫자는 보이지 않는다."
+    }
+  ],
+  "sources": [
+    {
+      "path": "art-src/game/quality-r56/valley.png",
+      "sha256": "fd75f7cac3c4d622363baba84fec1c3534246ad6cf79cc303b827bdb22bce1cb"
+    },
+    {
+      "path": "art-src/game/quality-r56/objects.png",
+      "sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+      "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/goal.webp",
+      "sha256": "410c39c9ab6e7bc2916baa6d96aaef68055e2da78441eb26e615df88389ec3af"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/note.webp",
+      "sha256": "e084341c13ee950affd27ddb5410f41c7201bbebcdb711cd33c07f88975bfad6"
+    }
+  ],
+  "assets": [
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/body.webp",
+      "sha256": "b95c866bc3caf753c931393afdd37ee4fa75286dfc367706e8185d658989d7fa"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/lid.webp",
+      "sha256": "8aeb3e3ff6fd593fcb653e24c5d067bfcfd0cf2682ae7d137ee2b66fa31d3b29"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/valley.webp",
+      "sha256": "ee6af901ee32dae964c25fbc349e6c4d4e7ce5b7978fa08a77307f147254a091"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/goal.webp",
+      "sha256": "fde3e1b04c371b268ea20762c73ff8ef730686eee4564afa6d8bb00de49220cd"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/low.webp",
+      "sha256": "8841584fa0a618c939f936a6dfa8bea99f7f74e266594206f41382b015a8aecb"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/note.webp",
+      "sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2"
+    }
+  ],
+  "checks": {
+    "source_pngs": 2,
+    "delivered_webps": 6,
+    "old_word_references": 3,
+    "joined_box_verdict": "PASS",
+    "joined_box_evidence": "투명 패딩을 유지하고 251폭 뚜껑을 (0,0), 231폭 몸체를 (10,51)에 둔 임시 합성에서 띠의 중심과 뚜껑 아래 그늘이 연결된다. 실제 색칠과 카메라 배치는 앱 검토 범위다.",
+    "background_checks": "밝은 크림과 어두운 청록 위에서 낱말 145·110·48px, 결합 상자 폭 251·145·110·58px를 직접 대조했다. 실루엣 잘림·흰 막·떠 있는 잔여물이 보이지 않는다.",
+    "alpha_check": "몸체와 뚜껑의 파일 가장자리는 알파 0이다. 세 480px 그림의 바깥 한 줄은 최대 1/255로 표시 크기에서 잔상이 보이지 않는다. 계곡은 불투명하다.",
+    "restriction_check": "사람 얼굴과 실제 글자·숫자·상표가 보이지 않는다. low의 수염이 있는 동물 표정과 note의 물결·하트는 허용되는 시각 단서다."
+  },
+  "limitations": [
+    "원화와 WebP의 독립 시각 검토. 앱 속 가림과 상자 착색·이동, 실제 터치와 수업 수용은 별도다."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "story-unit-fit-opposite-play-p6": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "정면, 자체 몸 부분을 보여주는 구도(외부 대상 응시 요구 없음)",
+    "count": null,
+    "note": "기준 핍이 왼쪽 팔을 옆으로 펴고 오른쪽 다리를 앞으로 뻗어 두 몸 부분 모두 뚜렷하다. 시선은 정면이지만 장면의 요구인 몸 낱말 직접 제시·자세가 충족된다.",
+    "fix": null,
+    "seen": [
+      "p6.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:42:45.983452+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-opposite-play/p6.r1.png",
+    "image_sha256": "25678c276bb9183dae3eb804fc50de531f79658d30a58d0406e3d91e6a26c7a2",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-opposite-play/p6.r1.png": "25678c276bb9183dae3eb804fc50de531f79658d30a58d0406e3d91e6a26c7a2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

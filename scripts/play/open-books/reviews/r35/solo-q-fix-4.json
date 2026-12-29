@@ -1,0 +1,84 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-content-r35-solo-q",
+ "at": "2026-12-28T08:30:00.000Z",
+ "kind": "ai_review",
+ "items": [
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "question": {
+    "prompt_ko": "과일과 채소가 든 상자 그림은 어느 것인가요?",
+    "choices": [
+     2,
+     0,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "basis": "text",
+     "illustration": 2,
+     "quote": "It’s only fruit and vegetables."
+    }
+   },
+   "note": "정답 쪽 글 그대로 · 2쪽만 상자 안 과일·채소(바나나·잎채소) · 0쪽 지루한 두 아이(상자 없음) · 6쪽 상자 로켓(과일 없음) — 세 그림 열어 봄"
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "title": "When Will Amma Be Back?",
+   "question": {
+    "prompt_ko": "밤 9시, 돌아온 엄마가 로자를 꼭 안아 주는 그림은 어느 것인가요?",
+    "choices": [
+     12,
+     0,
+     5
+    ],
+    "answer": 0,
+    "evidence": {
+     "basis": "text",
+     "illustration": 12,
+     "quote": "It is 9 o’clock at night!"
+    }
+   },
+   "note": "12쪽 글 「9 o’clock at night」 · 그림은 엄마와 로자가 안음 · 0쪽 엄마가 집을 나섬(혼자) · 5쪽 스쿨버스의 언니와 손뼉 — 세 그림 열어 봄"
+  },
+  {
+   "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+   "title": "A Book for Puchku",
+   "question": {
+    "prompt_ko": "키 큰 사서 선생님이 푸치쿠를 안아 올려 책을 고르게 해 준 그림은 어느 것인가요?",
+    "choices": [
+     17,
+     13,
+     8
+    ],
+    "answer": 0,
+    "evidence": {
+     "basis": "text",
+     "illustration": 17,
+     "quote": "\"I will take this, and this, and this one too!\" says Puchku happily."
+    }
+   },
+   "note": "물음은 앞 판 그대로(앞 판정 둘 agree) · 빈 quote 만 17쪽 글로 채움 · 17쪽 그림 사서가 푸치쿠를 안아 올림 확인"
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "question": {
+    "prompt_ko": "보라색 엄마 용과 여러 용이 함께 있는 그림은 어느 것인가요?",
+    "choices": [
+     10,
+     2,
+     16
+    ],
+    "answer": 0,
+    "evidence": {
+     "basis": "text",
+     "illustration": 10,
+     "quote": "My sister pointed out the purple mommy dragon who had little babies hanging onto her."
+    }
+   },
+   "note": "10쪽 글 그대로 · 그림에 보라 큰 용과 여러 용 · 2쪽 개 그리기 · 16쪽 수영(용 없음) — 세 그림 열어 봄 · 앞 물음의 「파티」는 9쪽 글이라 10쪽 글에 맞춰 바꿈"
+  }
+ ]
+}

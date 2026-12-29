@@ -1,7 +1,7 @@
 // apps/web/src/lib/play-factory/__tests__/premeet-split.test.ts
 import { describe, expect, it } from 'vitest'
 
-import { bridgeLimitPct, capitalizedNameWords, checkPremeetSplit, countedMetWords, dailyTaughtCount, isFragmentOrSound, metNeedsBridge, premeetBridge, readPremeetSplit, splitPremeet, MET_BRIDGE_PCT, PICTURABLE_MET, PREMEET_TAUGHT_MAX } from '../premeet-split'
+import { bridgeLimitPct, capitalizedNameWords, checkPremeetSplit, countedMetWords, dailyTaughtCount, isFragmentOrSound, metNeedsBridge, nameInPages, premeetBridge, readPremeetSplit, splitPremeet, MET_BRIDGE_PCT, PICTURABLE_MET, PREMEET_TAUGHT_MAX } from '../premeet-split'
 import picturableAi from '../bridge-picturable-ai-20261216.json'
 
 const cand = (word: string, page = 1) => ({ word, page })
@@ -83,6 +83,14 @@ describe('countedMetWords — 세지 않는 만나는 낱말', () => {
     const inDict = (w: string) => ['look', 'cube', 'one', 'the', 'ran'].includes(w)
     expect([...capitalizedNameWords(pages, inDict)].sort()).toEqual(['ammachi', 'dhimi', 'sooraj'])
   })
+  it('① 이름 보충은 계약 §33 첫머리 규칙 — … 뒤는 첫머리 · 대시·닫는 따옴표 뒤는 가운데 · 모두 대문자는 증거 아님', () => {
+    const inDict = (w: string) => ['then', 'it', 'was', 'big', 'he', 'said', 'run', 'look'].includes(w)
+    // … 뒤 Lulu 는 첫머리 → 사전 없이는 이름 근거 아님 · 대시 뒤 Sooraj · 닫는 따옴표 뒤 Arjun 은 가운데
+    expect([...capitalizedNameWords(['Then… Lulu ran.', 'It was big — Sooraj saw.', '“Run,” Arjun said.'])].sort()).toEqual(['arjun', 'sooraj'])
+    // 모두 대문자 LOOK 은 대문자 증거도 소문자 증거도 아님
+    expect([...capitalizedNameWords(['Then ZOG came. LOOK at Zog.'])]).toEqual(['zog'])
+    expect([...capitalizedNameWords(['Then LULU came.'], inDict)]).toEqual([])
+  })
   it('premeetBridge 는 세는 낱말·비율·넘친 수를 적는다', () => {
     const b = premeetBridge(['the', 'giraffe', 'idea', 'think', 'brrr'], 10, 1)
     expect(b).toEqual({ needed: true, words: ['idea', 'think'], tokens: 10, stage: 1, limit_pct: 10, pct: 20, over: 1, basis: 'bridge-proposal-20261216' })
@@ -103,6 +111,16 @@ describe('readPremeetSplit · checkPremeetSplit', () => {
     expect(checkPremeetSplit({ premeet: { words: twelve.map((c) => ({ word: c.word })) } })).toHaveLength(1)
     expect(checkPremeetSplit({ premeet: { words: [{ word: 'ant' }], met: ['Ant'] } })).toEqual(['만나는 낱말: 가르치는 낱말과 겹친다'])
     expect(checkPremeetSplit({ premeet: { words: [{ word: 'ant' }], met: ['bee'] } })).toEqual([])
+  })
+  it('쪽 글을 주면 premeet.names 의 각 이름이 그 꼴로 쪽 글에 있는지 본다 · 안 주면 보지 않는다', () => {
+    const e = { premeet: { words: [{ word: 'ant' }], names: ['Anansi', 'Kweku', 'anansi', 'Ana'] } }
+    const pages = ['Anansi’s pot was big.', 'Then Kweku ran.']
+    expect(checkPremeetSplit(e)).toEqual([])
+    expect(checkPremeetSplit(e, pages)).toEqual(['이름: 쪽 글에 그 꼴로 없다 — anansi', '이름: 쪽 글에 그 꼴로 없다 — Ana'])
+    expect(checkPremeetSplit({ premeet: { words: [], names: ["Anansi's"] } }, pages)).toEqual([])
+    expect(checkPremeetSplit({ premeet: { words: [] } }, pages)).toEqual([])
+    expect(nameInPages('Mr. Rao', ['Then Mr. Rao came.'])).toBe(true)
+    expect(nameInPages('Rao', ['Raoul came.'])).toBe(false)
   })
 })
 

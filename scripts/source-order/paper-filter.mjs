@@ -18,7 +18,7 @@ import { MAX_CITES, PAPER_FILTER_REV, paperCandidates, summarize, WINDOW } from 
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : process.argv[i + 1] }
-const CENSUS = path.resolve(arg('census', 'D:/workspace/vocaflow-csat-redesign-20261114/_g/census'))
+const CENSUS = path.resolve(arg('census', 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_g/census'))
 const { sections, paragraphs } = await import(pathToFileURL(path.join(CENSUS, 'tools', 'census-data.mjs')).href)
 const { readOnlyQuery } = await import(pathToFileURL(path.join(CENSUS, 'tools', 'census-db-token.mjs')).href)
 

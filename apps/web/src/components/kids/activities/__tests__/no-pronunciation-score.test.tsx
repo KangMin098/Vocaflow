@@ -98,6 +98,27 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     expect(sentOnce(onComplete)).toEqual({ activityId: sayPicture.id, kind: 'say-picture', ...expected })
   })
 
+  it('모범 소리를 들은 뒤 첫 인식 성공은 도움 받은 성공이다', async () => {
+    configureSpeech({ available: async () => true, listen: async () => ['car'], stop: async () => {} })
+    const onComplete = render(sayPicture)
+    await act(async () => {})
+    await act(async () => button('소리 내어 말했어요')!.click())
+    await act(async () => button('모루 소리 듣기')!.click())
+    await act(async () => button('모루에게 말하기')!.click())
+    await act(async () => button('다음 활동')!.click())
+    expect(sentOnce(onComplete)).toMatchObject({ firstCorrect: true, assisted: true, independent: false })
+  })
+
+  it('첫 독립 성공 뒤 모범을 다시 들어도 이미 한 독립 성공은 유지한다', async () => {
+    configureSpeech({ available: async () => true, listen: async () => ['car'], stop: async () => {} })
+    const onComplete = render(sayPicture)
+    await act(async () => {})
+    await act(async () => button('모루에게 말하기')!.click())
+    await act(async () => button('모루 소리 듣기')!.click())
+    await act(async () => button('다음 활동')!.click())
+    expect(sentOnce(onComplete)).toMatchObject({ firstCorrect: true, assisted: false, independent: true })
+  })
+
   it('인식기가 없는 기기: 「소리 내어 말했어요」 — 결과 none, 점수 없음', async () => {
     const onComplete = render(sayPicture)
     await act(async () => button('소리 내어 말했어요')!.click())

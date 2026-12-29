@@ -1,0 +1,258 @@
+{
+  "chunk": "07",
+  "model": "claude-opus-5-5",
+  "actor": "claude-r17-c07",
+  "at": "2026-12-24T13:00:00.000Z",
+  "items": [
+    {
+      "bookId": "b9ef7bdf-6fb9-4262-a104-174222254081",
+      "pagesSha": "54bea81aef1a1a0ce48cca9bff2bfa992ebd9abee923e8d6b52d17024c17926c",
+      "pages_seen": 15,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "대장간·궁전·쇠 사람 상상·잠 못 드는 밤·산 위의 라풀레·눈물 양동이와 머리카락 항아리·머리를 민 마을 사람들까지 각 장면이 글과 맞는다. 3쪽은 글은 '기뻤다'인데 표정이 굳어 있는 정도의 작은 차이만 있다." },
+      "question": {
+        "prompt_ko": "추장이 대장장이에게 만들라고 한 쇠 사람이 나오는 그림은 어느 것인가요?",
+        "choices": [5, 9, 12],
+        "answer": 0,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "I want you to build a man who can walk, cry real tears and bleed real human blood." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "지혜로 어려운 명령을 풀어내는 민담으로 폭력·공포 요소가 없다. 쪽당 문장이 길고 어휘(headman, displeased 등)가 어려워 함께 듣기가 맞다. 밴드는 규칙(섬6→5-6, ra_sea→open) 그대로다." },
+      "premeet": [
+        { "word": "shop", "point_illustration": 0 },
+        { "word": "sleep", "point_illustration": 6 },
+        { "word": "night", "point_illustration": null },
+        { "word": "hair", "point_illustration": 10 },
+        { "word": "water", "point_illustration": null },
+        { "word": "village", "point_illustration": 2 },
+        { "word": "tears", "point_illustration": 5 },
+        { "word": "palace", "point_illustration": 2 }
+      ],
+      "names": { "final": ["Ratshipi", "Kgosi Mogale", "Rapule"], "note": "'African'은 형용사라 뺐고, 'Kgosi'와 'Mogale'은 본문에서 늘 함께 쓰여 'Kgosi Mogale' 하나로 묶었다." }
+    },
+    {
+      "bookId": "8291e988-6ab7-4620-ae8e-7e7434652b76",
+      "pagesSha": "05f9d8cfa9215a38774827488d0668f13d86b52a644b7779decc63bf68e031fc",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "울타리 위 생쥐, 케이블 물기, 컴퓨터 마우스, 치즈 케이크, 화면 속 케이크·통나무, 연필 갉기, 춤, 고양이 습격, 화면 속 개, 포옹까지 모든 쪽이 글과 맞는다." },
+      "question": {
+        "prompt_ko": "컴퓨터 마우스가 화면에 개를 띄워 고양이를 쫓아낸 그림은 어느 것인가요?",
+        "choices": [10, 7, 6],
+        "answer": 0,
+        "evidence": { "illustration": 10, "basis": "text", "quote": "Click, a video of a barking dog appeared on the computer screen." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "고양이가 덤비는 장면이 잠깐 있지만 곧 안전해지는 유쾌한 이야기다. 문장이 길고 terrified, impressed 같은 어휘가 있어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "naughty", "point_illustration": null },
+        { "word": "cake", "point_illustration": 5 },
+        { "word": "click", "point_illustration": null },
+        { "word": "desk", "point_illustration": 1 },
+        { "word": "pencil", "point_illustration": 3 },
+        { "word": "picture", "point_illustration": 5 },
+        { "word": "table", "point_illustration": 1 },
+        { "word": "tail", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Zwane"], "note": "번들 이름 목록은 비어 있었으나 0쪽 'the Zwane family'의 가족 이름 Zwane는 사전에 없는 고유 이름이라 더했다." }
+    },
+    {
+      "bookId": "06886f0b-787c-42bc-a09a-58b5b04cc72f",
+      "pagesSha": "5e7df29f371233817fe39b1285ea1ad795e57509efd51078ce3d20f88fab8318",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "음식 나누기, 바닥에 몸 던지기, 고기 바꾸기, 아이스크림 장수 자전거, 아이스크림 바꾸기, 엄마가 맛보기까지 글과 맞는다. 10쪽은 글에서 뱉었다고 하지만 그림은 입을 벌린 모습 정도라 모순은 아니다." },
+      "question": {
+        "prompt_ko": "엄마가 아쿠의 아이스크림을 먹어 보고 상했다고 말한 그림은 어느 것인가요?",
+        "choices": [11, 5, 0],
+        "answer": 0,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "Mother took Aku's ice cream and bit into it." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "욕심을 부리면 손해라는 생활 이야기로 부적절 요소가 없다. 비교급·최상급이 반복되지만 쪽당 글이 길어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "bigger", "point_illustration": null },
+        { "word": "biggest", "point_illustration": null },
+        { "word": "greedy", "point_illustration": null },
+        { "word": "cream", "point_illustration": 6 },
+        { "word": "bicycle", "point_illustration": 5 },
+        { "word": "horn", "point_illustration": null },
+        { "word": "soup", "point_illustration": null },
+        { "word": "stool", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Abena", "Ajua", "Akwasi", "Aku"], "note": "'Ajiish'는 쓴맛에 외치는 감탄사라 이름에서 뺐다." }
+    },
+    {
+      "bookId": "c9b8751f-33a7-4f3d-b0eb-2c9c4cbbd77e",
+      "pagesSha": "331fb117c33318d694d76de1821fec73ff7dc42de01c16788513fc93322d4e2d",
+      "pages_seen": 29,
+      "title_pages": [27],
+      "text_picture": { "verdict": "pass", "note": "더운 숲, 목마른 개미, 다람쥐와 지도, 강물에 휩쓸림, 비둘기의 나뭇가지 구조, 새총 든 두 소년, 발 깨물기, 날아가는 비둘기까지 글과 맞는다. 글 없는 7·19·22쪽도 줄거리 그림이고, 27쪽은 후원 기관 크레디트라 제외했다." },
+      "question": {
+        "prompt_ko": "작은 개미가 소년의 발을 깨문 그림은 어느 것인가요?",
+        "choices": [24, 14, 10],
+        "answer": 0,
+        "evidence": { "illustration": 24, "basis": "text", "quote": "He jumped onto one boy’s foot. Little Ant bit that boy as hard as he could." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "소년들이 비둘기를 잡으려는 장면이 있지만 개미가 막아 무사히 끝나는 은혜 갚기 우화다. 문장은 짧으나 29쪽으로 길고 반복 구조가 아니어서 함께 듣기로 둔다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "drink", "point_illustration": 10 },
+        { "word": "river", "point_illustration": 4 },
+        { "word": "water", "point_illustration": 2 },
+        { "word": "summer", "point_illustration": null },
+        { "word": "tree", "point_illustration": 0 },
+        { "word": "boy", "point_illustration": 17 },
+        { "word": "foot", "point_illustration": 24 },
+        { "word": "hot", "point_illustration": null }
+      ],
+      "names": { "final": [], "note": "번들의 'Little Ant', 'White Dove', 'Wise Squirrel'은 대문자로 쓰였지만 모두 사전 낱말(ant, dove, squirrel 등)의 조합이라 §33 기준(사전 낱말이 아닌 고유 이름)에 따라 뺐다." }
+    },
+    {
+      "bookId": "099fec28-3982-455e-a66c-1dc3daa8e0b6",
+      "pagesSha": "ff312df6d62092b10f95731b96eaf08968575b8b0c82eca788b316cb63643773",
+      "pages_seen": 15,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "인사하는 보홀레, 가족, 할머니의 밤 인사, 지도 꿈, 강과 나뭇잎, 뗏목, 기린과 나무, 동굴의 눈, 반딧불이, 산꼭대기 음료, 아침 기상까지 글과 맞는다. 2쪽(형제가 산과 강에 간다)은 식탁 장면이고 4쪽은 병 속 쪽지 대신 지도만 보이지만 모순은 아니다." },
+      "question": {
+        "prompt_ko": "보홀레가 무서운 눈이 사실은 반딧불이였다는 것을 알게 된 그림은 어느 것인가요?",
+        "choices": [11, 7, 9],
+        "answer": 0,
+        "evidence": { "illustration": 11, "basis": "text", "quote": "those scary eyes are only fireflies" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "용기를 스스로 깨닫는 꿈 모험 이야기로 셈하기 질문이 섞여 있다. 동굴의 눈이 잠시 무섭지만 반딧불이로 풀린다. 쪽당 글이 길어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "mountain", "point_illustration": 12 },
+        { "word": "river", "point_illustration": 5 },
+        { "word": "tree", "point_illustration": 5 },
+        { "word": "drink", "point_illustration": 12 },
+        { "word": "cave", "point_illustration": 10 },
+        { "word": "map", "point_illustration": 4 },
+        { "word": "brave", "point_illustration": null },
+        { "word": "climb", "point_illustration": 9 }
+      ],
+      "names": { "final": ["Bohlale", "Gogo"], "note": "'Gogo'는 할머니를 부르는 말이지만 영어 사전 낱말이 아니고 본문에서 이름처럼 대문자로 쓰여 남겼다." }
+    },
+    {
+      "bookId": "88c8a947-9dbe-4cf8-a671-c2146b15b538",
+      "pagesSha": "86ee9f316bc0a5c2fbed44a44e1dfa9198657ca71e60b53ff42b033e863f3e69",
+      "pages_seen": 18,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "버스 도착, 할머니의 마중, 수탉 쫓기, 넘어짐, 막대, 망고나무 위 수탉, 스카프 줄, 붙잡기, 가족과의 대화까지 글과 맞는다. 5·16·17쪽은 웃는 얼굴이나 작은 장면만 있는 여백형 그림이지만 글과 어긋나지 않는다." },
+      "question": {
+        "prompt_ko": "음보자가 나무 위 수탉에게 스카프 줄을 던진 그림은 어느 것인가요?",
+        "choices": [12, 4, 14],
+        "answer": 0,
+        "evidence": { "illustration": 12, "basis": "text", "quote": "Mboza threw the scarf-rope towards the rooster." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "할머니가 수탉을 잡아먹자고 한 마디 하지만 음보자가 거절하고 다시 쫓기로 하는 밝은 결말이다. 의성어가 많고 글이 길어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "rooster", "point_illustration": 2 },
+        { "word": "mango", "point_illustration": 8 },
+        { "word": "chase", "point_illustration": 2 },
+        { "word": "climb", "point_illustration": 11 },
+        { "word": "stick", "point_illustration": 7 },
+        { "word": "branch", "point_illustration": 8 },
+        { "word": "rope", "point_illustration": 12 },
+        { "word": "bush", "point_illustration": 6 }
+      ],
+      "names": { "final": ["Mboza"], "note": "'Kho', 'Shiih', 'Tiing'은 소리 흉내말이라 뺐고, 번들의 'Grandma'는 사전 낱말이라 뺐다." }
+    },
+    {
+      "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+      "pagesSha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+      "pages_seen": 20,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "어디서나 책 읽는 푸치쿠, 볼투와 도들라, 책 더미 위 울음, 높은 책장, 오르기 계획 그림, 기린과 원숭이 상상, 쌓아 오르다 넘어짐, 사서의 도움까지 글과 맞는다. 글 없는 3쪽도 풀밭에서 책 읽는 줄거리 그림이다." },
+      "question": {
+        "prompt_ko": "키 큰 사서 선생님이 푸치쿠를 안아 올려 책을 고르게 해 준 그림은 어느 것인가요?",
+        "choices": [17, 13, 8],
+        "answer": 0,
+        "evidence": { "illustration": 17, "basis": "picture", "quote": "" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "책을 좋아하는 아이와 도서관 사서의 따뜻한 이야기다. 6쪽처럼 긴 쪽이 있어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "book", "point_illustration": 0 },
+        { "word": "read", "point_illustration": 0 },
+        { "word": "library", "point_illustration": 7 },
+        { "word": "school", "point_illustration": null },
+        { "word": "bed", "point_illustration": 4 },
+        { "word": "bus", "point_illustration": null },
+        { "word": "food", "point_illustration": 0 },
+        { "word": "help", "point_illustration": null }
+      ],
+      "names": { "final": ["Puchku", "Boltu", "Dodla"], "note": "후보와 번들이 같아 그대로 두었다. 'Ma'와 'Very Tall Librarian'은 사전 낱말·호칭이라 넣지 않았다." }
+    },
+    {
+      "bookId": "25a1a127-719c-4834-a446-3c5617489b72",
+      "pagesSha": "b98d22b3a86fc790c39dff65d7ac77407e6f969eec0b2e3f9b789d87140acc18",
+      "pages_seen": 11,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "달밤 농장, 못 자는 강아지 팅쿠, 웃는 달, 반딧불이, 거꾸로 매달린 박쥐, 덤불 속 여우, 올빼미, 귀뚜라미, 함께 노는 친구들, 엄마 품에서 잠드는 장면까지 글과 맞는다." },
+      "question": {
+        "prompt_ko": "팅쿠가 나무에 거꾸로 매달린 박쥐를 만난 그림은 어느 것인가요?",
+        "choices": [4, 6, 3],
+        "answer": 0,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "Something flew by and hung upside down on a tree." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together_to_alone", "bands": ["5-6", "open"], "note": "'Will you be my friend?' 'Yes, I will!'이 동물마다 되풀이되는 11쪽 이야기라 함께 듣다 혼자 읽기로 넘어가기 좋다. 1·9쪽 벽에 인도 전통 길상 무늬(卍)가 작게 보이나 종교 전도 내용은 아니다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "night", "point_illustration": 0 },
+        { "word": "moon", "point_illustration": 0 },
+        { "word": "friend", "point_illustration": null },
+        { "word": "dark", "point_illustration": null },
+        { "word": "sleep", "point_illustration": 0 },
+        { "word": "owl", "point_illustration": 6 },
+        { "word": "fox", "point_illustration": 5 },
+        { "word": "firefly", "point_illustration": 3 }
+      ],
+      "names": { "final": ["Tinku", "Mangu"], "note": "'Snuggling'은 문장 첫 낱말이라 뺐다." }
+    },
+    {
+      "bookId": "ada1c8d2-c025-497c-b1d7-3d069f2ba23d",
+      "pagesSha": "6747e09d7e386185183b1454f4d6f01433e55c2601959f50fee517c385195628",
+      "pages_seen": 14,
+      "title_pages": [13],
+      "text_picture": { "verdict": "pass", "note": "산자락 마을과 엄마, 씨앗 뿌리기, 해질녘, 오빠와 학교 가기, 책과 지도, 식물 공부, 나무 그루터기만 남은 땅, 여자들과 묘목 심기, 숲으로 자란 나무, 초상까지 글과 맞는다. 상징적 실루엣 그림이라 4·5·7쪽은 인물이 직접 보이지 않지만 모순은 없고, 13쪽은 Book Dash 크레디트라 제외했다." },
+      "question": {
+        "prompt_ko": "왕가리가 여자들에게 씨앗으로 나무 심는 법을 가르친 그림은 어느 것인가요?",
+        "choices": [8, 4, 2],
+        "answer": 0,
+        "evidence": { "illustration": 8, "basis": "text", "quote": "She taught the women how to plant trees from seeds." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "왕가리 마타이의 나무 심기 일대기다. 11쪽에 2011년에 세상을 떠났다는 한 줄이 있으나 담담한 전기 사실이고 죽음이 주제는 아니다. 글이 길어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "village", "point_illustration": null },
+        { "word": "girl", "point_illustration": 0 },
+        { "word": "garden", "point_illustration": 1 },
+        { "word": "school", "point_illustration": null },
+        { "word": "trees", "point_illustration": 0 },
+        { "word": "seeds", "point_illustration": 1 },
+        { "word": "family", "point_illustration": null },
+        { "word": "mother", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Wangari", "Mount Kenya", "East Africa", "Kenya", "Africa", "United States of America"], "note": "§33의 '고유 이름이 붙은 장소'에 따라 본문의 지명(Mount Kenya, East Africa, Kenya, Africa, United States of America)을 더했다. 형용사 American·Kenyan·African, 상 이름 Nobel, 크레디트 쪽의 Dunlop은 뺐다." }
+    },
+    {
+      "bookId": "40a33d8e-85bd-4f5c-9867-a3b1afcfd890",
+      "pagesSha": "30ee2c579ba698f1ac6e967e68b9d1d1bad06ed6cf2d442c8cdd256b857e196d",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "거미 아난시와 토끼의 밭, 빼앗긴 밭, 시장, 바구니를 이고 가는 길, 비와 나무 밑, 구멍 속 아난시, 바구니를 덮은 독수리, 추장과 원로들의 판결, 웃는 토끼까지 글과 맞는다. 10쪽은 글에서 울음을 터뜨리지만 그림은 놀란 표정이라 모순은 아니다." },
+      "question": {
+        "prompt_ko": "대머리독수리가 비 오는 날 날개를 펴고 바구니를 지키고 있는 그림은 어느 것인가요?",
+        "choices": [6, 4, 2],
+        "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "So he covered the basket with his wings and waited for the rain to stop." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "남의 것을 빼앗으면 자기도 잃는다는 아난시 우화로 폭력 장면이 없다. 어휘(drizzle, downpour, judgement 등)와 글이 길어 함께 듣기가 맞다. 밴드는 규칙대로다." },
+      "premeet": [
+        { "word": "basket", "point_illustration": 2 },
+        { "word": "money", "point_illustration": null },
+        { "word": "thief", "point_illustration": null },
+        { "word": "hole", "point_illustration": 5 },
+        { "word": "farm", "point_illustration": 0 },
+        { "word": "market", "point_illustration": 2 },
+        { "word": "clever", "point_illustration": null },
+        { "word": "vegetables", "point_illustration": 0 }
+      ],
+      "names": { "final": ["Anansi"], "note": "번들의 'Rabbit'과 'Vulture'는 대문자로 쓰였지만 사전 낱말이라 §33 기준에 따라 뺐다." }
+    }
+  ]
+}

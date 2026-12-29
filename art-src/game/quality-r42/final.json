@@ -1,0 +1,1298 @@
+{
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/papercut/PapercutRoot.tsx",
+      "sha256": "9f70f07d2f1bff263facefcd8a8e54946706683bf8b981fd2d126c5e1c039f6f"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-course-material.css",
+      "sha256": "860b922233c3c219dc7724941261b671a675af1e47946c045d443d312c6cc473"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/use-course-material.ts",
+      "sha256": "91573f63c0f4b480de51f48468c0b8e021f6ebbce0fc02dd80747f98ed762be0"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/game-art/reviewed-letter-material-r41.generated.json",
+      "sha256": "d7f0a3cf19ad72bea28c75d2ef4df9d91d3fb5b771ccc62c4a58c61a4ed55ee3"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "6abbfad16d860559bb5da110c917815fa2103f14e86eadb640f0e47f11ccd7c4"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperTrail.tsx",
+      "sha256": "bc7a69bb09dc8d56418e434054fbce0d0afce13a3382043536fae4f7f6862163"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/../activities/BookActivity.tsx",
+      "sha256": "2be6b5c4adb830803677a7aa7918229bdfe37fa33516d2d267c1ab7824e09d67"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-material.check.mts",
+      "sha256": "8f294216831aca6f2ecfacbf591d62fdb1363916a0ea86aead9fa03d695b6f41"
+    },
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r41/tile.webp",
+      "sha256": "048e5c95bbb54503eb06c8b5d46e92fe792dc2abfd24cd89437c4b96fffdf053"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r41/rail.webp",
+      "sha256": "76054232df10663f0036396e2f4c3eb43811d5c5deab45f5190b83ab5045aa3c"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-story-art.generated.json",
+      "sha256": "0556cd8cac88f08d86a5a938efb5c9f3938ab924c515e9d9e34a5d2b040c0989"
+    },
+    {
+      "path": "art-src/game/quality-r42/baby.png",
+      "sha256": "1b37cecd2a4fc1b81bcf8a3b5615f257dfa37e5f9cc5edb38b6efff180dccea3"
+    },
+    {
+      "path": "art-src/game/quality-r42/family-trip.png",
+      "sha256": "f2f64395cc40892866d782f754b5184e4038c9cdca4a1582dee8b251e67dc06d"
+    },
+    {
+      "path": "art-src/game/quality-r42/together-review.png",
+      "sha256": "35977e2149938209a75b37e7576d085bdd4284345f119e43a6ce1557a7fb339b"
+    }
+  ],
+  "books": [
+    {
+      "id": "unit-fit-sky-things",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p1.webp",
+          "text": "I see the sun.",
+          "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p2.webp",
+          "text": "I see the moon.",
+          "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p3.webp",
+          "text": "I see a star.",
+          "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p4.webp",
+          "text": "I see blue rain.",
+          "sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p5.webp",
+          "text": "Here is my red cup.",
+          "sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p6.webp",
+          "text": "Here is my book.",
+          "sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p7.webp",
+          "text": "Is it the moon?",
+          "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-sky-things/p8.webp",
+          "text": "It is my egg!",
+          "sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-colors",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p1.webp",
+          "text": "I see red, blue, and yellow.",
+          "sha256": "443a29ab3b96c08257fbaddecee2155a7581308c976a21b8d9f6c85a5b086697"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p2.webp",
+          "text": "I see green, orange, and pink.",
+          "sha256": "4ed494b1509abdeae6716e40eeb43b95f783eb99f3b34d416a67c07bf4b01c2d"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p3.webp",
+          "text": "I see brown, black, and white.",
+          "sha256": "c3fff5e197cfdaaa08da676e521e5427f9a5721445c88001465c86977defaeca"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p4.webp",
+          "text": "The sun is yellow.",
+          "sha256": "7e4a6e40baabf6036b8a68b29069d2639eabbfb01c3a69f7d8f6a92159d745c1"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p5.webp",
+          "text": "My hat is green.",
+          "sha256": "943097ad6e21113aaa3b5f0cdd0ea73393c025a8179c3be36d00a78caccf3947"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p6.webp",
+          "text": "My egg is white.",
+          "sha256": "865a45d5513e4b69c1c05e0be81c086bc88541037b2abe5d31575a04ffac6055"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors/p7.webp",
+          "text": "And Pip is pink!",
+          "sha256": "a738428ff1fa558d46d7dea60336e6ff0514d890bd3a3091ad0bb55a173fa215"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-numbers",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-numbers/p1.webp",
+          "text": "I see one sun.",
+          "sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-numbers/p2.webp",
+          "text": "I see two stars.",
+          "sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-numbers/p3.webp",
+          "text": "I see three cups.",
+          "sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-numbers/p4.webp",
+          "text": "Here are two green hats.",
+          "sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-numbers/p5.webp",
+          "text": "Here is one egg.",
+          "sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-numbers/p6.webp",
+          "text": "Here are two eggs!",
+          "sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-animals",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p1.webp",
+          "text": "I see an orange cat.",
+          "sha256": "b5568e2efa0d13e6aeafa6718485cae04e60ef2e7f6f1828c273306faf0ff5dd"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p2.webp",
+          "text": "I see a brown dog.",
+          "sha256": "15125b01f45891b766af24d97f215c495e64f2cfbc2d994025820f56b3477e54"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p3.webp",
+          "text": "I see a yellow bird.",
+          "sha256": "07118163380d02189ad29ec037884698d89b1e67fd4b3e1ae787b9fed06114ff"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p4.webp",
+          "text": "I see a black and white cow.",
+          "sha256": "ccaadf18c706a7cbb79e35f2b7418ec0ed8ace07257fa5181c35e8181ad6a154"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p5.webp",
+          "text": "Is it a bird?",
+          "sha256": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p6.webp",
+          "text": "It is a fish!",
+          "sha256": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animals/p7.webp",
+          "text": "And here is my brown bear!",
+          "sha256": "4d759e9710566c1e1ae700595383d2608a2f2850fd45d15ae0924934c2a3b12d"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-my-room",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-my-room/p1.webp",
+          "text": "Here is my door.",
+          "sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-room/p2.webp",
+          "text": "Here is my bed.",
+          "sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-room/p3.webp",
+          "text": "Here is my green bag.",
+          "sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-room/p4.webp",
+          "text": "Here is my box.",
+          "sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-room/p5.webp",
+          "text": "I see my box and a cat!",
+          "sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-room/p6.webp",
+          "text": "It is my orange cat!",
+          "sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-body-friends",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p1.webp",
+          "text": "This is my head.",
+          "sha256": "a9f5bd2d57df431b0335092c3cc7707e9631d36e19fa7ec48a7f6c692c1509a7"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p2.webp",
+          "text": "Here are my two eyes.",
+          "sha256": "70c5a8070b610b68dd5f3a8dabcac1a8861b1d9843c61e1cf8192575c9b5133e"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p3.webp",
+          "text": "This is my ear.",
+          "sha256": "491412b01d865803b25b2e3c793d2786a6091a0dcc8948cb3eecb682f838783f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p4.webp",
+          "text": "This is my mouth.",
+          "sha256": "673beb232d4ebb01673c6b66faddafb49ac33483ca8a2d7ef071296307a2ef40"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p5.webp",
+          "text": "This is my hand.",
+          "sha256": "25d28d141445dec759e3716d89dda8e0bc9a8dfe251db7a50c8b41d13647e72d"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p6.webp",
+          "text": "This is my foot.",
+          "sha256": "7ca79d3fc9ccfd0e8da872223109789e00c665fbaa89b69f728ee3c7eaf170b0"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-body-friends/p7.webp",
+          "text": "I see my hand and my foot!",
+          "sha256": "be84cece7d8e696fc3b0afb594486ec2d6b3976558df698cd2afb2e3974b9fe7"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-my-family",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-my-family/p1.webp",
+          "text": "This is my mom.",
+          "sha256": "c1c3e778af44a4edb4d68e5144685dfb965db606ae16c1fb3d23a89f071e0337"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-family/p2.webp",
+          "text": "This is my dad.",
+          "sha256": "6e5a71f89ebc4b2a0f20c33388b919d2def9f0e2c462784d55e568db9ab2af25"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-family/p3.webp",
+          "text": "My brother is in blue.",
+          "sha256": "da943943edd43e65a2c205791f187814000171c5112ef3c0e49ac79b8b841162"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-family/p4.webp",
+          "text": "My sister is in yellow.",
+          "sha256": "a41b401634749bb2e3b1ca2bfa1466972b750812e4f7fd90fe270fb3a2801506"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-family/p5.webp",
+          "text": "One, two, three, four in my family.",
+          "sha256": "56afdca76b5926642223f8503a8e09db48a24ae08bd9644db7af1be5d681d863"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-my-family/p6.webp",
+          "text": "We are five with the baby!",
+          "sha256": "f47de7cdca13284423071724a64bdb95f63a9044c1ef295ebaf4fbb0d5787976"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-breakfast",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p1.webp",
+          "text": "Here is my bread.",
+          "sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p2.webp",
+          "text": "Here is my rice.",
+          "sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p3.webp",
+          "text": "Here is my milk.",
+          "sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p4.webp",
+          "text": "Here is my egg.",
+          "sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p5.webp",
+          "text": "Here is my water.",
+          "sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p6.webp",
+          "text": "Is it my cake?",
+          "sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-breakfast/p7.webp",
+          "text": "It is our cake!",
+          "sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-move-together",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-move-together/p1.webp",
+          "text": "Up, up, up!",
+          "sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-move-together/p2.webp",
+          "text": "I run and run!",
+          "sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-move-together/p3.webp",
+          "text": "Down, down, down!",
+          "sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-move-together/p4.webp",
+          "text": "I sit down.",
+          "sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-move-together/p5.webp",
+          "text": "I eat my bread.",
+          "sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-move-together/p6.webp",
+          "text": "Here is Mom, and I sleep.",
+          "sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-big-small",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p1.webp",
+          "text": "I see a big horse.",
+          "sha256": "6962159c7f446da8e2360dbe6ddc663a51f5d947cc6c78427938260e5eff4052"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p2.webp",
+          "text": "I see a big tree.",
+          "sha256": "88bf8a1d1bda3cd7c288dedf34450544eeac131533fe7b05fb6f2ec3114a38d2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p3.webp",
+          "text": "I see a small mouse.",
+          "sha256": "897a60acdef7998444f76886c1849a38e0156cb44e74b9e61e161a6e794354c6"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p4.webp",
+          "text": "I see a red car.",
+          "sha256": "1cd0fafdae375d925d8624e8d385505465a5c786f3ce1bda1ec3db649d17c7a3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p5.webp",
+          "text": "Here is a big box.",
+          "sha256": "82a86a651165f196756cc7c06c09fcdd70db548cdaf5160b9f9cdb57d7479024"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p6.webp",
+          "text": "Here is a small box.",
+          "sha256": "b3b985d8900c703de45cdde1a2e2a009f1ad91feb295e6e522a1c11512537c7a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-big-small/p7.webp",
+          "text": "I see a horse and a mouse!",
+          "sha256": "741f8d390d543a465284db4d856b0db8d7e80a14bd629461d6ac3d950c73018a"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-dress-up",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-dress-up/p1.webp",
+          "text": "This is my brown hair.",
+          "sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-dress-up/p2.webp",
+          "text": "This is my green hat.",
+          "sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-dress-up/p3.webp",
+          "text": "This is my yellow shoe.",
+          "sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-dress-up/p4.webp",
+          "text": "I see two yellow shoes.",
+          "sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-dress-up/p5.webp",
+          "text": "This is my green bag.",
+          "sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-dress-up/p6.webp",
+          "text": "Here are my hat and my shoe!",
+          "sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-warm-cold",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-warm-cold/p1.webp",
+          "text": "My red cup is hot.",
+          "sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-warm-cold/p2.webp",
+          "text": "I am cold in my blue hat.",
+          "sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-warm-cold/p3.webp",
+          "text": "I see the sun and a hot cup.",
+          "sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-warm-cold/p4.webp",
+          "text": "I see the moon, and I am cold.",
+          "sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-warm-cold/p5.webp",
+          "text": "I see two hot cups.",
+          "sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-warm-cold/p6.webp",
+          "text": "I see Mom and a hot cup!",
+          "sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-feelings",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-feelings/p1.webp",
+          "text": "I am happy.",
+          "sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feelings/p2.webp",
+          "text": "I see the sun, and I am happy.",
+          "sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feelings/p3.webp",
+          "text": "I see rain, and I am sad.",
+          "sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feelings/p4.webp",
+          "text": "Mom, I am sad.",
+          "sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feelings/p5.webp",
+          "text": "I see Mom and a cake!",
+          "sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feelings/p6.webp",
+          "text": "Here is a cake, and I am happy!",
+          "sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-hands-help",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-hands-help/p1.webp",
+          "text": "This is my arm.",
+          "sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-hands-help/p2.webp",
+          "text": "I see my arm and my hand.",
+          "sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-hands-help/p3.webp",
+          "text": "Up, up, my arm is up!",
+          "sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-hands-help/p4.webp",
+          "text": "I see my arm and a cup.",
+          "sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-hands-help/p5.webp",
+          "text": "I see my arm and a cake.",
+          "sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-hands-help/p6.webp",
+          "text": "Here is my arm, and I am happy!",
+          "sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-feet-go",
+      "source": "stock",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-feet-go/p1.webp",
+          "text": "This is my leg.",
+          "sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feet-go/p2.webp",
+          "text": "I see my leg and my foot.",
+          "sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feet-go/p3.webp",
+          "text": "My shoe is blue.",
+          "sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feet-go/p4.webp",
+          "text": "Here is my leg, and I can run!",
+          "sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feet-go/p5.webp",
+          "text": "Here is a horse with four legs.",
+          "sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-feet-go/p6.webp",
+          "text": "I sit down.",
+          "sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-first-picnic",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-first-picnic/p1.webp",
+          "text": "I see the sun.",
+          "sha256": "a58d75dd5c6e924594afcab907fde7ff49fd13561e767db03bd006e8faf09caa"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-first-picnic/p2.webp",
+          "text": "Here is Pip with a yellow bag.",
+          "sha256": "9597504abf5010444526a5afdf38377c044847a1790de660d5050aaf83c602f8"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-first-picnic/p3.webp",
+          "text": "I see three cups.",
+          "sha256": "d3e83c3efc93856c33f4f9434d38abdabba0a87c95e1d77777bd51c9da12db43"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-first-picnic/p4.webp",
+          "text": "Pip can see the rain.",
+          "sha256": "4ece106d82414d2e4f573c6cfcc9008360037f437dc2519688d4659bfe1dd3d5"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-first-picnic/p5.webp",
+          "text": "Pip is at the door.",
+          "sha256": "5a7dd7ac38dc969f6f4aea2eb62d2f6c213192f14c2235e8e14896c5dda609ef"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-first-picnic/p6.webp",
+          "text": "One, two, three, four, and one yellow bag!",
+          "sha256": "78786e9bc6f2159776e359689acb210be074706680be0fd9c016fd82e64f7cbf"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-everyday-review",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p1.webp",
+          "text": "Here is the sun!",
+          "sha256": "290a9093953e41f8aa61545778782cfc2a14ab63d1d6809b3e687dbb8088ecdd"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p2.webp",
+          "text": "I run and run!",
+          "sha256": "b078f83f816cf32e202ca6eeb16c25ed3031f890239109b46d3a2face6fe31c8"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p3.webp",
+          "text": "I see a big tree.",
+          "sha256": "95445d9a656bf8fe85d2a6cb5e58a1672522fdaea374cbcbbaa53bde12f7d9e6"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p4.webp",
+          "text": "I see a big horse.",
+          "sha256": "7062679dff68a73ae3e1a9fba29255308ebc5bce9d3bf084e9471eba3eee66d2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p5.webp",
+          "text": "I see a red car.",
+          "sha256": "847f6c438f3624e0b32580dfde9be9b0e9a1e791f4d18ca7e18147bb9d8df657"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p6.webp",
+          "text": "I see a small mouse.",
+          "sha256": "6af9a0a9509428e1904033169ee58577873d936291c24e4d66a2c44d3abac224"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p7.webp",
+          "text": "I eat my bread.",
+          "sha256": "7a00552ee9770fafd6db45903e80ef12d5b38ac7b2e980fd612a28d1e9f127fe"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-everyday-review/p8.webp",
+          "text": "Here is the moon, and I sleep.",
+          "sha256": "00f7938dfa40402bd14e1a39191de1e8b941d8bcf48ac232e71de14b9fce72e3"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-animal-homes",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-homes/p1.webp",
+          "text": "I see a bird and a tree.",
+          "sha256": "c4c4ba62ea48b5d85f8258f630c1a265aa1129a57ba9733212d571150b68d61a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-homes/p2.webp",
+          "text": "I see a fish and water.",
+          "sha256": "a879d91b0298108391cbce22bda48160ac3764258f780341206fbc1932c2abbe"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-homes/p3.webp",
+          "text": "I see a dog and a box.",
+          "sha256": "66f4f6e38361078f6d432317b609d9f309b301d56b34147eb4542f28c8ee113d"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-homes/p4.webp",
+          "text": "I see a cat and a bed.",
+          "sha256": "c8c458f4eaa30f916787be97ff36632935868bbf10dd440430a32545358c9f08"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-homes/p5.webp",
+          "text": "Here are my two yellow shoes.",
+          "sha256": "523c42e8533fb2d64ba70e90ce2ebf263d5f9284b8a40f9ae7bf0c42e1ec8e14"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-homes/p6.webp",
+          "text": "I see a mouse and my shoe!",
+          "sha256": "71558d1bef2c58b2ef73e6815b06a26d41ef4e97dff23a304b1d1f4ea316f979"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-garden-trip",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-garden-trip/p1.webp",
+          "text": "I see a tree, and I am happy.",
+          "sha256": "3a996a7de36d60635e06171d96941dfb9282af59427ef54fb43ae0db5518a53b"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-garden-trip/p2.webp",
+          "text": "I see a tree and a bird.",
+          "sha256": "6801235c77a9c5c1d7d51490315e9a05a15614465fafd9614ed59c3bc749e651"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-garden-trip/p3.webp",
+          "text": "The bird is yellow.",
+          "sha256": "95196877bf28e03c02a39bfdedf6784733f6de9aee86915d4a8b38c906c3a564"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-garden-trip/p4.webp",
+          "text": "The sun is yellow.",
+          "sha256": "06d710d25274bdabfe5a401bf0e972417c840b634c58bfbacb3e921810bd547c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-garden-trip/p5.webp",
+          "text": "My shoe is yellow!",
+          "sha256": "57e8cf98c1b4b79cc3d89ae86d2d34005bdfa48496881bfc6a56e49ecc2841e0"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-garden-trip/p6.webp",
+          "text": "Here is my shoe, and I am happy!",
+          "sha256": "c0c5077a494af599aef759609b21d31323f01805d4a6b8808e55b432b953b24d"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-outside-review",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p1.webp",
+          "text": "I see the sun and a hot cup.",
+          "sha256": "08625a925e4fbd5984e47cc75184a0a63b7ea35c56b860fdb902ec55838e1a2c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p2.webp",
+          "text": "Here is my green hat.",
+          "sha256": "88e24f68256b7b587a345d7219f986a208f20bca262b3c455806d37d14d39e7e"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p3.webp",
+          "text": "Here is my yellow shoe.",
+          "sha256": "fe507b8cffd2881e569202e8074908aebd1514abd5afb6983790902e6dbe6005"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p4.webp",
+          "text": "I see rain.",
+          "sha256": "20c1d929efd6e39e57fb6aaabd18470f9678cc624fa5b289fa808a6e7a685c72"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p5.webp",
+          "text": "Here is the rain, and I am sad.",
+          "sha256": "37d22df116c94d61225512beb4209bd77101aa6d5859d088bab1ffbd041855cb"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p6.webp",
+          "text": "I am cold.",
+          "sha256": "da6bbef7043dd23ed1b0575a96c378756ed03e8571d143b90c9098c44d43a897"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p7.webp",
+          "text": "I can run!",
+          "sha256": "3b91cdd157d3304dd108171ce8ccfae89b36f8ca7583b1fb8bbfa12bca593d29"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-outside-review/p8.webp",
+          "text": "I am happy!",
+          "sha256": "f7fb5c00693766fde23f72920c205168b2e472dddfb0d2758b6b4a6cbe7b49fa"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-look-listen",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p1.webp",
+          "text": "This is my eye.",
+          "sha256": "d3dc5644a8ca85f9712484aff06636e0006ee2012d9530a5af65d8571c5b26d3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p2.webp",
+          "text": "This is my ear.",
+          "sha256": "d4f25e5ee78c80c2342aac13638a366f925ebb98f7e85d066512d0ab967f3269"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p3.webp",
+          "text": "This is my leg.",
+          "sha256": "a39319d421a4ece34bdb920700a713a478ea2666416cf48d67520880a780554f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p4.webp",
+          "text": "This is my arm.",
+          "sha256": "e8c17d5315b5930ff7e3a095a59888d7389ef76bca3267a4911e5cde5581d074"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p5.webp",
+          "text": "Is this my leg?",
+          "sha256": "fca6b657cb69d600ba4702495dd2c3a8da154c069f7b190a53709a7ffceaf57b"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p6.webp",
+          "text": "It is my foot!",
+          "sha256": "6a4cf323cfe58829793e76a53b75bd9a2da50fbb3f7680c52de45764c2859bb0"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-look-listen/p7.webp",
+          "text": "Here are my leg and my foot!",
+          "sha256": "0caa7302b5c60ef3d153f1b5ba159d342afd5c1697650efde2a873d729a386a9"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-night-day",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-night-day/p1.webp",
+          "text": "I see the sun and the moon.",
+          "sha256": "60b3937b2cce8e9e3037f42ede0153dd53826840a0f096089bf1c08c82105b56"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-night-day/p2.webp",
+          "text": "Here is the sun, and I can run.",
+          "sha256": "e6482ab1a196c527cafd4f6841a67d45d2b82aca13ea111934921c339ef752b7"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-night-day/p3.webp",
+          "text": "I see the sun and my leg.",
+          "sha256": "72176b2527e78cea5c32779faefb53f40240c22105508f7f5965bc88c3aab440"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-night-day/p4.webp",
+          "text": "I see the moon and a star.",
+          "sha256": "f6fce466b865a50a38108e31ac506fa5581c40c61cde07cce431127dace66fc6"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-night-day/p5.webp",
+          "text": "Here is my bed.",
+          "sha256": "c377b363cdea33f20580bebe19f8d7114c3254fec244a0a300cd77829dfca4b3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-night-day/p6.webp",
+          "text": "Here is the moon, and I sleep.",
+          "sha256": "bec738cb4acdeba7ce674a66175661a2bf76656598e3c38b48ab99e5a684a077"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-snack-party",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-snack-party/p1.webp",
+          "text": "Here is the bread.",
+          "sha256": "44db2f106a3bdf9c596ad772c5f56f7678ef41ea6638a6bb37fee16e44306e01"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-snack-party/p2.webp",
+          "text": "Milk is in the cup.",
+          "sha256": "31027275793965bd3ac78664adc7cc61170986aa71160f0a70c51af5a0c8a30c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-snack-party/p3.webp",
+          "text": "They eat bread with their hands.",
+          "sha256": "f2cc9d3503da2bcdeaf12c0fe8259370e8c0670c6672d223ccf69d2d0f90f082"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-snack-party/p4.webp",
+          "text": "They are happy!",
+          "sha256": "52e7670c8c179e78b08d62c56d09fec24422d4051310eabdb181e6eb76a72a29"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-snack-party/p5.webp",
+          "text": "I eat bread!",
+          "sha256": "99f3657a7a1372a0ce734eebe1baa315cfd21f9a780694f7db3ff6a1b75068d3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-snack-party/p6.webp",
+          "text": "I see milk, and I am happy!",
+          "sha256": "69858bae5a4a3f9aaac29eb9e58695d386189edbb4be2386666eb144db92e8d0"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-together-review",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p1.webp",
+          "text": "Here are Mom and Dad.",
+          "sha256": "1d1c6e7664f4f917e9746a067848e212051ee232d2b1ad0e576661e7ffa91007"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p2.webp",
+          "text": "Here are my brother and my sister.",
+          "sha256": "4677237213d442fbc4f6dbb9384025e959bb60f5fff3ecd8e6c3715264d1164e"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p3.webp",
+          "text": "Here is the baby.",
+          "sha256": "21d3e89a319c9f1cbc6781e283d5ebe6b575ef0db3aa6a7511668dbbc1ffa53c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p4.webp",
+          "text": "I can run!",
+          "sha256": "acd6104d662790eb5bf49a274522a70263316bc1908f7a63b88a74795519db50"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p5.webp",
+          "text": "Here is my leg.",
+          "sha256": "63148f1443d88e54a8130ae13d8411b06c05b5d4fa0e7c88d95cdc7be8720f98"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p6.webp",
+          "text": "I can sit.",
+          "sha256": "0014b12e035a92cd565064f475a838626d04fb1dfa551a64da242b3ea80fdda6"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-together-review/p7-r42.webp",
+          "text": "We are a happy family!",
+          "sha256": "79aa2e7b946b2080bac5cdfb26d68e25c6b45977b037239595dd90529df2c934"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-color-room",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p1.webp",
+          "text": "This is my brown door.",
+          "sha256": "58aa621a31829da478d9e45c8328c5bfa3679ee4bd15009dbbfecc0188c6ef55"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p2.webp",
+          "text": "Here is my bed.",
+          "sha256": "67e070e3006489f2cfe45b00ad84619a4cb75b8941a691290cba2cbec0306424"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p3.webp",
+          "text": "Here is my green bag.",
+          "sha256": "12d99d98a83de539a83dba98d30c816335b267ca363070bb69733603ba7abb24"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p4.webp",
+          "text": "Here is my green hat.",
+          "sha256": "2542a060cf38450e7e118298581bb5ef31fccdd166e16bdc875cdfff9616d1d2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p5.webp",
+          "text": "Here is my yellow shoe.",
+          "sha256": "cf23c004cee2afb0918a97ea403a176d2011b0629c8e5a46ae5eb1b4a784c574"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p6.webp",
+          "text": "Here is my red cup.",
+          "sha256": "2463b67aa28650045805cf6490ea0fab1993f72615686a88c0646a91ad33646f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-color-room/p7.webp",
+          "text": "I see my leg and a blue shoe!",
+          "sha256": "6dcdf4a07a92fe08b5644114ba6ad15b878b08fff8c2dd45afff64178da80781"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-count-picnic",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p1.webp",
+          "text": "I see one white egg.",
+          "sha256": "73e30856984d55df94cdb0ec5ead9409f029010f8968b92d731371494d7e8373"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p2.webp",
+          "text": "I see two cakes.",
+          "sha256": "83d25ad74aff92bd1475844a48c741f59a702eef61e4349692ace81658f93ad1"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p3.webp",
+          "text": "I see three cups.",
+          "sha256": "177cfdb32389c3a96053f88659533ea6edb04d464cab345bee8dd5246c2d8b05"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p4.webp",
+          "text": "I see two fish.",
+          "sha256": "4213c2b58abff0590d2a7ba4f2647d4dfc85d51c1dbcbff48b55b557c0081c87"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p5.webp",
+          "text": "I see two arms.",
+          "sha256": "88bb641c9397191a323fab53010694bd8460c695e6dfc0ed9c4a977afc2e2f7a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p6.webp",
+          "text": "I see two legs.",
+          "sha256": "915148e0857c28195832429bcf0aede56fc70cd6d4107427ef51882cd0b5aff8"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-count-picnic/p7.webp",
+          "text": "I eat my bread!",
+          "sha256": "afe34f370c660cd200cde0df997ffa92a371ce79ba23d90f85fa4b7b80532c06"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-family-trip",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p1.webp",
+          "text": "This is my family.",
+          "sha256": "dbc4692a92e13b5ed1bdeb83bcb9108e3ef350b663cda7f6999b083e6fbe9d96"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p2.webp",
+          "text": "Here is our red car.",
+          "sha256": "8d1094c2bd6fa8c4bb76e3a9456de66e9b53ae7e26ca116bb304895efd2d90ba"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p3.webp",
+          "text": "I see Dad and the red car.",
+          "sha256": "3e711cf8d0f52502ec09302c386ca927e57c80769de3b26a9c6ad53f9478d579"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p4.webp",
+          "text": "I see Mom and the baby.",
+          "sha256": "776901865aaea2932f88c740b1a2e99ab74c6ce0ef4a6e922496888aa288ec24"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p5.webp",
+          "text": "I see my brother and my sister.",
+          "sha256": "d22e03ff816fdead6943d8ed515e6ee520e7090200d1449e2f483158bc0678ec"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p6.webp",
+          "text": "Here is my leg.",
+          "sha256": "ab76013fe7d7949e516d1020af842f783e471801d99cd8806fa7153e0d2604b7"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p7.webp",
+          "text": "I can run!",
+          "sha256": "71ec3e4300c082c3695bcf9ca33b7329518a044b0f4115d6ef9e218f01a6b710"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-family-trip/p8-r42.webp",
+          "text": "I see my family and our car!",
+          "sha256": "ba75d67e1ea2ff6946b60c1f882e6dcd0139a444136a7e69b69e87c90a05c201"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-animal-sounds",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p1.webp",
+          "text": "This is my ear.",
+          "sha256": "56f7de1dc9f2f344b816d01a51e83c6ccc9bb60e670650bcc8713a1e807f22c9"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p2.webp",
+          "text": "I see a dog with brown ears.",
+          "sha256": "87d816e72c77220886c8edb59a818d9bbf30815fdb8085e0d94ce8cdde589540"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p3.webp",
+          "text": "I see an orange cat.",
+          "sha256": "8001eb1b7b18bcdeeef321b0818c278dcb9b399113ba2e62a73467500aa1a569"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p4.webp",
+          "text": "I see a mouse with big ears.",
+          "sha256": "6084a2f838601d23c7dc285063101993b0cef6670df052bfc954216a3151afbf"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p5.webp",
+          "text": "I see a brown horse.",
+          "sha256": "b9dde5ec0867432cc0aca3a29730b55b27a1b9217e77ed253bf2c92bb07a3eeb"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p6.webp",
+          "text": "I see a yellow bird.",
+          "sha256": "a0324e8b7d0c217a5d4b00704fc9c21a2cf8f5604dfd94a60888cf4e55c55bd2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-animal-sounds/p7.webp",
+          "text": "Here are my ear and my leg!",
+          "sha256": "20033c91bc9fe3ea5c3d0f7c0a9875f123c7e14b2066a5bd2ac853b4664c307b"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-opposite-play",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p1.webp",
+          "text": "I see a big box.",
+          "sha256": "65bffc0d093bda9819237cdfbcbe14dae0dd3e54f443cdb86f3fb9670c4d18ff"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p2.webp",
+          "text": "I see a small box.",
+          "sha256": "cf7b2afedf78a57f40ae5b14f8e0f9b710427c70274fe6fb1d2480ade22f872a"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p3.webp",
+          "text": "I am cold.",
+          "sha256": "8fdef8c29aeff3e2e7e337927d1bbf2c1cc6485a0864b97edd92bab7a538e33c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p4.webp",
+          "text": "My red cup is hot.",
+          "sha256": "7b249304fb7fa75bd0508e18a3ee2c918a0d52555c09c7b6a5768f34ac054b13"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p5.webp",
+          "text": "I am sad.",
+          "sha256": "b7f698a53d478b1f8cf80ed86ac1097ca5162e145d98aee383f00ebda1cbcc95"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p6.webp",
+          "text": "I see my arm and my leg.",
+          "sha256": "a33e8a437567ad25ad2d19e432a3ce6f5bb8509de365d02bb4696b3c3596a311"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-opposite-play/p7.webp",
+          "text": "I am happy!",
+          "sha256": "e6147c292f00863c0678b66a2931dbaa9100adae7e31486b387ac650b5a57c85"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-island-review",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p1.webp",
+          "text": "I see the yellow sun.",
+          "sha256": "899a4ff71e6a8bf84c0b36b0a97bd727b14d8abc8610b59fa595d377ea86bb7b"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p2.webp",
+          "text": "I see a tree and a cow.",
+          "sha256": "f201986b9e3d2db61518666b30a1928e51c9b3f272b6afc81cf28d90ddcd679f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p3.webp",
+          "text": "Here is a brown horse.",
+          "sha256": "cbedc4fbae2b690f882b73ad89720764e9f98c438983771bf366eb3b402e5fda"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p4.webp",
+          "text": "I see blue rain.",
+          "sha256": "4ce0bb6ebe8c813ef15cf6935a2d5bb260d1784ea58d6cdb426f8959f1d895e2"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p5.webp",
+          "text": "I see my arm and my hand.",
+          "sha256": "fe6cd964a32d4944f89803f276c959d32c6d2fca55c9051c1180a4357b05be7c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p6.webp",
+          "text": "I see my leg.",
+          "sha256": "23a9f50bd146938e6f5615072ab82270982195b14e0220c8dfb02a9c8b12b00f"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p7.webp",
+          "text": "I see the moon and a star.",
+          "sha256": "0604c48aca9d66480c93d95aa706355476745604960764b282d7ce19036c3dd3"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-island-review/p8.webp",
+          "text": "I sleep in my bed.",
+          "sha256": "67b137982ae7b62309c57d1bb94624837f022df2a2d1b94de41d14bd7e31c473"
+        }
+      ]
+    },
+    {
+      "id": "unit-fit-colors-race-01",
+      "source": "runtime",
+      "pages": [
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p1.webp",
+          "text": "I can run!",
+          "sha256": "5c7e0d2a54f9a860d23f6575e35395eca90aa94e944b5c55baa09072974ab309"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p2.webp",
+          "text": "I see a red car.",
+          "sha256": "0ad84ed4364af7fa723dccb3b7aaf1aedd6908b90e1e27c6f5bb8fa691b9a7df"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p3.webp",
+          "text": "I see a brown horse.",
+          "sha256": "3fd4f3f4f16790aa4c063197aa62b070e0d2e26ddc1bcb41031766abf57a91f1"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p4.webp",
+          "text": "I see a yellow bird.",
+          "sha256": "5a0e4fcc891821c0c47a5bc4bc7c9a1a6a86f35f44c6f291caa1f77ba24e618b"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p5.webp",
+          "text": "I see my leg and a blue shoe.",
+          "sha256": "09fb00e6a5fd75221502c57ae8d6531e152b5744bf820cd7645dd4db78cb8919"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p6.webp",
+          "text": "I see two yellow shoes.",
+          "sha256": "7153f2ec380faa412210a2a234a0dbcce43f3a730fd9609ee5d3a36681931a4c"
+        },
+        {
+          "src": "/kids/papercut/story/unit-fit-colors-race-01/p7.webp",
+          "text": "I can run, and I see a star!",
+          "sha256": "89e54ba1a3ccfa234c4fe13b2996bbca5c2ea1a8472fc4e76f9a44921ab4f647"
+        }
+      ]
+    }
+  ],
+  "prompt": "Extract this exact seated pink baby axolotl as a standalone clean transparent paper-cut asset. Preserve the face, proportions, six coral paper gills, small cream collared romper, curled tail, forward feet, fiber texture and lighting precisely. Remove only sky, hills, grass and ground shadow. Isolated whole body, no crop, modest transparent padding. No letters, human faces or symbols. Square.",
+  "method": "image_gen transparent extraction from together-review p3, resized and composited over original PNGs with contact shadows. Model variant unknown."
+}

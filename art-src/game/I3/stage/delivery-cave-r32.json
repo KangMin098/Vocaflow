@@ -1,0 +1,48 @@
+{
+  "type": "ai_review_art_delivery",
+  "asset": "stage-cave-island3",
+  "reviews": [
+    {
+      "path": "art-src/game/stage/judge/sol-stage-cave-island3-r32.json",
+      "sha256": "e8f06d41896c88331b99d57e68c9b9d9a51ad46074f9aeab7629526c28650ead",
+      "git_sha256": "e8f06d41896c88331b99d57e68c9b9d9a51ad46074f9aeab7629526c28650ead",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/stage/judge/terra-stage-cave-island3-r32.json",
+      "sha256": "6487450f145422397d9566dc8f92dab823b9516c5c8af00c287e039ebfddf10a",
+      "git_sha256": "de595bb9b07d5a69df7620c6567cf1d6aed6ac29ea55073030d6b84a828f8a33",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "files": [
+    {
+      "path": "art-src/game/I3/stage/stage-cave-island3.png",
+      "sha256": "13edfb7813c1d96f7b65d63536b5fb6c0211306b91e4a4b18b27c998edb6acf2",
+      "bytes": 2853666,
+      "size": [
+        1536,
+        1024
+      ],
+      "source_candidate": "art-src/game/stage/_wip/r32/stage-cave-island3.png"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-cave-island3.webp",
+      "sha256": "c37bba0b359beb65e59a086717bce046a9d5fdbba9654c5ca5fde58497cd3b05",
+      "bytes": 417460,
+      "size": [
+        1536,
+        1024
+      ],
+      "source_candidate": "art-src/game/stage/_wip/r32/stage-cave-island3.webp"
+    }
+  ],
+  "logical_artworks": 1,
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "scope": "Artwork acceptance; app display independently reviewed separately."
+}

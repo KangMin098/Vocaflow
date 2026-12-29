@@ -29,7 +29,7 @@ async function ok(query) {
 async function denied(query, name, code = 'P0001') { const result = await query; assert.ok(result.error, name); assert.equal(result.error.code, code, `${name}: expected intentional rejection, not a transport failure`); pass(name) }
 async function main() {
   assert.ok(process.argv.includes('--run-dev-write'), 'Explicit --run-dev-write is required; synthetic records are retained')
-  const config = { ...envFile(resolve(root, 'apps/web/.env.local')), ...envFile(resolve(root, '../Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local')) }
+  const config = { ...envFile(resolve(root, 'apps/web/.env.local')), ...envFile(resolve(root, '.env.lcp-story-dev-e2e.local')) }
   const url = config.NEXT_PUBLIC_SUPABASE_URL, anon = config.NEXT_PUBLIC_SUPABASE_ANON_KEY, key = config.SUPABASE_SERVICE_ROLE_KEY
   assert.equal(new URL(url).hostname, 'jajenrevcbmrpaliomxv.supabase.co', 'Development project only')
   assert.ok(anon && key)

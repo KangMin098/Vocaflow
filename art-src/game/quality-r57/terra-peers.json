@@ -1,0 +1,25 @@
+{
+  "input_sha256": "962efe46b1cea9bd66ca419c9cedb989ab59a7da0c530ebcc5eee0f328b96e63",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "compute",
+      "webp_sha256": "2c37f8aaeb7e0eed6d15e29a586bf852612bc0f65efdc389a49dea4a78d93ec1",
+      "verdict": "PASS",
+      "reason": "위쪽 빨강 3개·노랑 2개가 아래 접시에도 동일 수량으로 합쳐져 계산 과정이 보인다. 펠트 입체 질감이 보이고 사람 얼굴·글자·로고는 보이지 않는다."
+    },
+    {
+      "word": "like",
+      "webp_sha256": "e307e3e8fcc5a0e5e6eed1b6fad63e02c72898a4957e8ede026c12ff5558a9be",
+      "verdict": "PASS",
+      "reason": "같은 동물이 초콜릿과 하트를 즐기는 전후 장면으로 좋아함이 읽힌다. 펠트 입체 질감이 보이고 사람 얼굴·글자·로고는 보이지 않는다."
+    },
+    {
+      "word": "see",
+      "webp_sha256": "7e71c5c2f1d5fa6b7c9ba3dbc6e80ca962bdac0562fc2ee48d3ca79659595a1a",
+      "verdict": "PASS",
+      "reason": "감은 눈에서 눈을 뜬 뒤 사과가 나타나는 전후가 기존 의미를 보존한다. 펠트 입체 질감이 보이고 사람 얼굴·글자·로고는 보이지 않는다."
+    }
+  ]
+}

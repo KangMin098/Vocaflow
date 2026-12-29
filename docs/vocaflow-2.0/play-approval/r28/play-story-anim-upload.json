@@ -8,55 +8,55 @@
     "Cache-Control": "public, max-age=31536000, immutable"
   },
   "upsert": false,
-  "total_bytes": 35066969,
+  "total_bytes": 34990236,
   "files": [
     {
       "storyId": "unit-fit-move-together",
-      "source": "art-src/game/story-anim/i-run-and-i-sit-2d-v2.mp4",
-      "object": "v1/i-run-and-i-sit-2d-v2.mp4",
-      "sha256": "e7325c8f7d1f8d80a7fe1d984fa4686dd2d9618672a702602f5799fc39be56f2",
-      "bytes": 7035816,
-      "seconds": 32.0
+      "source": "art-src/game/story-anim/i-run-and-i-sit-2d-v3.mp4",
+      "object": "v1/i-run-and-i-sit-2d-v3.mp4",
+      "sha256": "3e33befe9d7dd5c11c86b389e6fffd4dc90135a8fadc76870ee2715e109d04ed",
+      "bytes": 5244177,
+      "seconds": 20.7
     },
     {
       "storyId": "unit-fit-big-small",
-      "source": "art-src/game/story-anim/a-horse-and-a-mouse-2d-v1.mp4",
-      "object": "v1/a-horse-and-a-mouse-2d-v1.mp4",
-      "sha256": "42bf1eddf4aaf258a2ac00dffc094aaecab659272880f5f66ba6c82a9a08a10d",
-      "bytes": 6431571,
-      "seconds": 34.1
+      "source": "art-src/game/story-anim/a-horse-and-a-mouse-2d-v2.mp4",
+      "object": "v1/a-horse-and-a-mouse-2d-v2.mp4",
+      "sha256": "089b554c572daf486c5aaa8dcc0b48d77a27c313bcd4017f5e4b693132e01738",
+      "bytes": 7392485,
+      "seconds": 27.9
     },
     {
       "storyId": "unit-fit-my-family",
-      "source": "art-src/game/story-anim/we-are-a-family-2d-v1.mp4",
-      "object": "v1/we-are-a-family-2d-v1.mp4",
-      "sha256": "a8af43475577548bc86249277096abf2adfafb233de5953007199233c1bf3dda",
-      "bytes": 6429867,
-      "seconds": 29.8
+      "source": "art-src/game/story-anim/we-are-a-family-2d-v2.mp4",
+      "object": "v1/we-are-a-family-2d-v2.mp4",
+      "sha256": "a5181e47e7518dd3e421f616c89cd99e25aa71fda6dd8f49b8298897c6e98364",
+      "bytes": 6528233,
+      "seconds": 25.3
     },
     {
       "storyId": "unit-fit-dress-up",
-      "source": "art-src/game/story-anim/my-hat-and-my-shoe-2d-v1.mp4",
-      "object": "v1/my-hat-and-my-shoe-2d-v1.mp4",
-      "sha256": "137f0d00b53fed79ce61bc19ef929b17872b88e321864e2d260fa7bd29ebb43f",
-      "bytes": 5016820,
-      "seconds": 29.6
+      "source": "art-src/game/story-anim/my-hat-and-my-shoe-2d-v2.mp4",
+      "object": "v1/my-hat-and-my-shoe-2d-v2.mp4",
+      "sha256": "d417a2517916c93bc1d40a35ff06066e3e7770b8ee20dce087be9216f6e46b62",
+      "bytes": 5533371,
+      "seconds": 25.7
     },
     {
       "storyId": "unit-fit-warm-cold",
-      "source": "art-src/game/story-anim/a-hot-cup-2d-v1.mp4",
-      "object": "v1/a-hot-cup-2d-v1.mp4",
-      "sha256": "52b89ff4ce7a1e2a3f0011c4f49886b62606a410a1da2ddbb2ddfef4a747a8ea",
-      "bytes": 4257629,
-      "seconds": 30.0
+      "source": "art-src/game/story-anim/a-hot-cup-2d-v2.mp4",
+      "object": "v1/a-hot-cup-2d-v2.mp4",
+      "sha256": "a87d1abc409edf77813ff2dc5a6795d72a493036752bffb8569ec0bdaf2df03f",
+      "bytes": 4151437,
+      "seconds": 26.1
     },
     {
       "storyId": "unit-fit-feelings",
-      "source": "art-src/game/story-anim/rain-or-sun-2d-v1.mp4",
-      "object": "v1/rain-or-sun-2d-v1.mp4",
-      "sha256": "679fbfaa5c4132c38c4991842b2212a4a1f05dda29f2cc143aa5654b98517217",
-      "bytes": 5895266,
-      "seconds": 31.4
+      "source": "art-src/game/story-anim/rain-or-sun-2d-v2.mp4",
+      "object": "v1/rain-or-sun-2d-v2.mp4",
+      "sha256": "969b5ab768b33c8f33229ee145a7ad5fe50d6ad6edd6ca4ac408ef59f731aa92",
+      "bytes": 6140533,
+      "seconds": 26.9
     }
   ],
   "after_upload": "공개 주소로 다시 받아 sha256 대조 → 개발 서버 env PLAY_STORY_VIDEO_BASE 설정 → 오늘의 책 앞 재생 확인"

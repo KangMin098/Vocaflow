@@ -1,5 +1,5 @@
 // apps/web/src/components/kids/papercut/motion/day/useMotionCover.tsx
-// 하루 흐름의 전환 손잡이 — 자리마다 하나로 고정(활동 사이 톱니문 · 레벨 사이 문짝 · 책 책장 넘김, lib/play-content/motion-places).
+// 하루 흐름의 전환 손잡이 — 자리마다 하나로 고정(활동 사이 무리마다의 이음 · 레벨 사이 문짝 · 책 책장 넘김, lib/play-content/motion-places).
 // 꺼져 있으면(enabled=false) 층을 그리지 않고 cover(swap) 는 swap 을 그대로 부른다.
 // 화면이 다 덮이면(onCovered) swap 으로 화면을 바꾼다. 열린 뒤 초점이 갈 곳을 잃었으면 새 화면의 첫 조작으로 옮긴다.
 'use client'
@@ -7,12 +7,11 @@ import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObjec
 import { MOTION_PLACES, type MotionPlace } from '@/lib/play-content/motion-places'
 import { reducedMotion } from '../../PapercutRoot'
 import { PaperTransition, type PaperTransitionHandle } from '../castle/PaperMoment'
-import { GearTransition, type GearTransitionRef } from '../machine/MachineMoment'
 import { WorldTransition, type WorldTransitionRef } from '../stage/StageMoments'
+import { TurnTransition, type TurnRef } from './TurnTransition'
 
 const P = '/kids/papercut'
 export const MOTION_ART = {
-  gears: `${P}/machine/machine-atlas.webp`,
   doors: `${P}/castle/castle-atlas.webp`,
   page: { atlas: `${P}/stage/stage-atlas.webp`, paper: `${P}/stage/paper.webp` },
 } as const
@@ -39,7 +38,7 @@ export type MotionCoverHandle = {
 }
 
 export function useMotionCover(place: MotionPlace, enabled: boolean, focusRoot?: RefObject<HTMLElement | null>): MotionCoverHandle {
-  const gears = useRef<GearTransitionRef>(null), doors = useRef<PaperTransitionHandle>(null), page = useRef<WorldTransitionRef>(null)
+  const turn = useRef<TurnRef>(null), doors = useRef<PaperTransitionHandle>(null), page = useRef<WorldTransitionRef>(null)
   const [reduced, setReduced] = useState(false)
   useEffect(() => { if (enabled) setReduced(reducedMotion()) }, [enabled])
   const kind = MOTION_PLACES[place]
@@ -48,7 +47,7 @@ export function useMotionCover(place: MotionPlace, enabled: boolean, focusRoot?:
     let swapped = false
     const once = async () => { if (swapped) return; swapped = true; await swap() }
     try {
-      if (kind === 'gears' && gears.current) await gears.current.run(once)
+      if (kind === 'turn' && turn.current) await turn.current.run(once)
       else if (kind === 'doors' && doors.current) await doors.current.run('doors', once)
       else if (kind === 'page' && page.current) await page.current.run('page', once)
     } catch (error) {
@@ -59,7 +58,7 @@ export function useMotionCover(place: MotionPlace, enabled: boolean, focusRoot?:
     focusFirstControl(focusRoot?.current)
   }, [enabled, kind, focusRoot])
   const layer = enabled ? <div data-play-motion={place} data-cover={kind} style={{ position: 'fixed', inset: 0, zIndex: 60, pointerEvents: 'none' }}>
-    {kind === 'gears' && <GearTransition ref={gears} atlas={MOTION_ART.gears} reduced={reduced} />}
+    {kind === 'turn' && <TurnTransition ref={turn} reduced={reduced} />}
     {kind === 'doors' && <PaperTransition ref={doors} atlas={MOTION_ART.doors} reduced={reduced} />}
     {kind === 'page' && <WorldTransition ref={page} art={MOTION_ART.page} reduced={reduced} />}
   </div> : null

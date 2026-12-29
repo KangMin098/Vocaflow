@@ -1,0 +1,576 @@
+{
+  "source": {
+    "path": "apps/web/src/lib/play-content/phonics-island.ts",
+    "sha256": "f3c234fa1afc28403e9d44bcdfc0b55c9430b90ddeeec4fde9068e94a538c316"
+  },
+  "integration": "922441f6103d21e7f525372c951828a9192663c2",
+  "integrationSource": {
+    "path": "../Vocaflow-play-integration/apps/web/src/lib/play-content/phonics-island.ts",
+    "sha256": "f3c234fa1afc28403e9d44bcdfc0b55c9430b90ddeeec4fde9068e94a538c316"
+  },
+  "sameSix": true,
+  "evidence": [
+    {
+      "word": "know",
+      "activities": [
+        "i3-l14-u1-day-5-activity-3",
+        "i3-l14-u3-day-1-activity-1",
+        "i3-l14-u3-day-1-activity-6",
+        "i3-l14-u3-day-2-activity-1",
+        "i3-l14-u3-day-2-activity-6",
+        "i3-l14-u3-day-3-activity-2",
+        "i3-l14-u3-day-3-activity-4",
+        "i3-l14-u3-day-3-activity-6",
+        "i3-l14-u3-day-4-activity-6",
+        "i3-l14-u3-day-5-activity-1",
+        "i3-l14-u3-day-5-activity-3",
+        "i3-l14-u3-day-5-activity-7",
+        "i3-l14-u5-day-5-activity-6",
+        "i3-l14-u6-day-1-activity-6",
+        "i3-l14-u6-day-2-activity-3",
+        "i3-l14-u6-day-2-activity-6",
+        "i3-l14-u6-day-3-activity-6",
+        "i3-l14-u6-day-4-activity-5",
+        "i3-l14-u6-day-4-activity-6",
+        "i3-l14-u6-day-5-activity-1",
+        "i3-l15-u1-day-4-activity-4"
+      ],
+      "types": [
+        "word-sort",
+        "picture-card",
+        "book",
+        "sound-compare",
+        "letter-tiles",
+        "word-bingo",
+        "sentence-blank",
+        "picture-match",
+        "read-match",
+        "repeat",
+        "listen-order"
+      ],
+      "quiz": [
+        {
+          "id": "i3-l14-u3-check-3",
+          "answer": "hold",
+          "choices": [
+            "know",
+            "hold",
+            "borrow"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        },
+        {
+          "id": "i3-l14-u5-check-4",
+          "answer": "hour",
+          "choices": [
+            "flower",
+            "hour",
+            "know"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        },
+        {
+          "id": "i3-l14-u6-check-3",
+          "answer": "hour",
+          "choices": [
+            "see",
+            "hour",
+            "know"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        },
+        {
+          "id": "i3-l15-u1-check-5",
+          "answer": "dark",
+          "choices": [
+            "know",
+            "dark",
+            "deep"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "text": [
+        "know. borrow.",
+        "know"
+      ],
+      "hold": "§30 재개 조건인 추가 학습 근거 미확인",
+      "required": "이미 학습한 사실을 묻는 상대와 망설임 없이 정확한 대상을 알려 주는 동물의 관계를 보인다. 전구 아이디어만으로 대신하지 않는다."
+    },
+    {
+      "word": "rich",
+      "activities": [
+        "i3-l11-u2-day-1-activity-6",
+        "i3-l11-u2-day-2-activity-4",
+        "i3-l11-u2-day-2-activity-6",
+        "i3-l11-u2-day-3-activity-6",
+        "i3-l11-u2-day-4-activity-1",
+        "i3-l11-u2-day-4-activity-6",
+        "i3-l11-u2-day-5-activity-1",
+        "i3-l11-u2-day-5-activity-2"
+      ],
+      "types": [
+        "book",
+        "missing-letter",
+        "read-match",
+        "read-pick"
+      ],
+      "quiz": [
+        {
+          "id": "i3-l11-u2-check-3",
+          "answer": "rich",
+          "choices": [
+            "rich",
+            "choose",
+            "change"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-02.webp",
+            "x": 2,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        },
+        {
+          "id": "i3-l11-u2-check-4",
+          "answer": "chair",
+          "choices": [
+            "rich",
+            "chair",
+            "cheap"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-02.webp",
+            "x": 2,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "text": [
+        "rich",
+        "change. rich.",
+        "rich"
+      ],
+      "hold": "§30 재개 조건인 추가 학습 근거 미확인",
+      "required": "같은 필수품 가격을 기준으로 충분한 보유 자원이 지속되는 상황을 보여준다. 낮은 가격 cheap나 도덕적 가치/행복과 연결하지 않는다."
+    },
+    {
+      "word": "believe",
+      "activities": [
+        "i3-l13-u4-day-1-activity-1",
+        "i3-l13-u4-day-1-activity-2",
+        "i3-l13-u4-day-1-activity-5",
+        "i3-l13-u4-day-1-activity-6",
+        "i3-l13-u4-day-2-activity-3",
+        "i3-l13-u4-day-2-activity-6",
+        "i3-l13-u4-day-3-activity-5",
+        "i3-l13-u4-day-3-activity-6",
+        "i3-l13-u4-day-4-activity-4",
+        "i3-l13-u4-day-4-activity-6",
+        "i3-l13-u4-day-5-activity-1",
+        "i3-l13-u4-day-5-activity-3",
+        "i3-l13-u4-day-5-activity-5",
+        "i3-l13-u6-day-1-activity-6",
+        "i3-l13-u6-day-2-activity-5",
+        "i3-l13-u6-day-2-activity-6",
+        "i3-l13-u6-day-3-activity-6",
+        "i3-l13-u6-day-4-activity-6",
+        "i3-l13-u6-day-5-activity-1",
+        "i3-l13-u6-day-5-activity-5",
+        "i3-l13-u6-day-5-activity-6"
+      ],
+      "types": [
+        "picture-card",
+        "listen",
+        "chant",
+        "book",
+        "odd-one-out",
+        "repeat",
+        "listen-order",
+        "word-sort",
+        "picture-match"
+      ],
+      "quiz": [
+        {
+          "id": "i3-l13-u4-check-3",
+          "answer": "believe",
+          "choices": [
+            "hike",
+            "nice",
+            "believe"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-09.webp",
+            "x": 2,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          }
+        },
+        {
+          "id": "i3-l13-u6-check-1",
+          "answer": "believe",
+          "choices": [
+            "hope",
+            "use",
+            "believe"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-09.webp",
+            "x": 2,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "text": [
+        "believe",
+        "believe",
+        "use. believe.",
+        "believe"
+      ],
+      "hold": "§30 재개 조건인 추가 학습 근거 미확인",
+      "required": "동물 A가 물건을 돌려주겠다고 약속하고 동물 B가 그 말을 사실로 받아들여 물건을 맡기는 인과 두 장면. 기다리는 소망이나 이미 아는 정답은 제외한다."
+    },
+    {
+      "word": "fool",
+      "activities": [
+        "i3-l14-u4-day-1-activity-6",
+        "i3-l14-u4-day-2-activity-3",
+        "i3-l14-u4-day-2-activity-4",
+        "i3-l14-u4-day-2-activity-6",
+        "i3-l14-u4-day-3-activity-3",
+        "i3-l14-u4-day-3-activity-6",
+        "i3-l14-u4-day-4-activity-6",
+        "i3-l14-u4-day-5-activity-1",
+        "i3-l15-u3-day-2-activity-3",
+        "i3-l15-u3-day-4-activity-4"
+      ],
+      "types": [
+        "book",
+        "odd-one-out",
+        "missing-letter",
+        "read-pick",
+        "listen-order"
+      ],
+      "quiz": [
+        {
+          "id": "i3-l15-u3-check-5",
+          "answer": "turn",
+          "choices": [
+            "turn",
+            "customer",
+            "fool"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-13.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "text": [
+        "afternoon. fool.",
+        "fool"
+      ],
+      "hold": "§30 재개 조건인 추가 학습 근거 미확인",
+      "required": "행위자의 본질을 낙인찍는 그림을 만들지 않는다. 명백히 부적절한 수단을 고집하는 구체 상황을 음성으로 설명하고 그 판단 착오만 짚는 전후 장면이 선행해야 한다. 얼굴·외모·장애·가난으로 대체 불가."
+    },
+    {
+      "word": "poor",
+      "activities": [
+        "i3-l14-u4-day-1-activity-2",
+        "i3-l14-u4-day-1-activity-5",
+        "i3-l14-u4-day-1-activity-6",
+        "i3-l14-u4-day-2-activity-6",
+        "i3-l14-u4-day-3-activity-6",
+        "i3-l14-u4-day-4-activity-6",
+        "i3-l14-u4-day-5-activity-1",
+        "i3-l14-u4-day-5-activity-2",
+        "i3-l14-u4-day-5-activity-6"
+      ],
+      "types": [
+        "listen",
+        "chant",
+        "book",
+        "read-pick",
+        "picture-match"
+      ],
+      "quiz": [
+        {
+          "id": "i3-l14-u4-check-5",
+          "answer": "school",
+          "choices": [
+            "poor",
+            "school",
+            "afternoon"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 2,
+            "y": 3,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "text": [
+        "cool. poor.",
+        "poor"
+      ],
+      "hold": "일시적 부족과 지속적 자원 차이의 근거가 없음",
+      "required": "일정 기간 필수품을 마련할 자원이 부족한 조건을 중립적인 반복 상황으로 보인다. 일시적 결제 부족·게으름·외모·불결함으로 가난을 단정하지 않는다."
+    },
+    {
+      "word": "name",
+      "activities": [
+        "i3-l13-u1-day-1-activity-6",
+        "i3-l13-u1-day-2-activity-6",
+        "i3-l13-u1-day-3-activity-1",
+        "i3-l13-u1-day-3-activity-3",
+        "i3-l13-u1-day-3-activity-6",
+        "i3-l13-u1-day-4-activity-6",
+        "i3-l13-u1-day-5-activity-1"
+      ],
+      "types": [
+        "book",
+        "word-change",
+        "read-pick"
+      ],
+      "quiz": [
+        {
+          "id": "i3-l13-u1-check-5",
+          "answer": "bake",
+          "choices": [
+            "case",
+            "bake",
+            "name"
+          ],
+          "cell": {
+            "src": "/kids/media/phonics-island/words-08.webp",
+            "x": 2,
+            "y": 2,
+            "columns": 4,
+            "rows": 4
+          }
+        }
+      ],
+      "text": [
+        "name. age.",
+        "name"
+      ],
+      "hold": "동일한 이름 호출과 지시 관계가 없음",
+      "required": "UI와 기성 음성으로 동일한 고유 이름을 부를 때마다 같은 동물이 반응하는 지시 관계를 반복한다. 그림에는 이름 글자를 넣지 않고 임의 표식만으로 이름을 가르치지 않는다."
+    }
+  ],
+  "assessment": [
+    {
+      "unit": "i3-l13-u1",
+      "frames": 10,
+      "errors": [],
+      "writes": [],
+      "missing": [
+        "/kids/media/phonics-island/check-i3-l13-u1-1.wav",
+        "/kids/media/phonics-island/check-i3-l13-u1-2.wav",
+        "/kids/media/phonics-island/check-i3-l13-u1-3.wav",
+        "/kids/media/phonics-island/check-i3-l13-u1-4.wav",
+        "/kids/media/phonics-island/check-i3-l13-u1-5.wav"
+      ],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/words-08.webp",
+          "picture": {
+            "src": "/kids/media/phonics-island/words-08.webp",
+            "x": 2,
+            "y": 2,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "questions": [
+        [
+          "take",
+          "wake",
+          "bake"
+        ],
+        [
+          "save",
+          "make",
+          "wake"
+        ],
+        [
+          "hate",
+          "safe",
+          "make"
+        ],
+        [
+          "safe",
+          "late",
+          "case"
+        ],
+        [
+          "bake",
+          "name",
+          "case"
+        ]
+      ]
+    },
+    {
+      "unit": "i3-l14-u3",
+      "frames": 10,
+      "errors": [],
+      "writes": [],
+      "missing": [
+        "/kids/media/phonics-island/check-i3-l14-u3-1.wav",
+        "/kids/media/phonics-island/check-i3-l14-u3-2.wav",
+        "/kids/media/phonics-island/check-i3-l14-u3-3.wav",
+        "/kids/media/phonics-island/check-i3-l14-u3-4.wav",
+        "/kids/media/phonics-island/check-i3-l14-u3-5.wav"
+      ],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/words-12.webp",
+          "picture": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "questions": [
+        [
+          "deep",
+          "low",
+          "beach"
+        ],
+        [
+          "skate",
+          "space",
+          "go"
+        ],
+        [
+          "hold",
+          "borrow",
+          "know"
+        ],
+        [
+          "old",
+          "low",
+          "goal"
+        ],
+        [
+          "old",
+          "tomato",
+          "go"
+        ]
+      ]
+    },
+    {
+      "unit": "i3-l14-u5",
+      "frames": 10,
+      "errors": [],
+      "writes": [],
+      "missing": [
+        "/kids/media/phonics-island/check-i3-l14-u5-1.wav",
+        "/kids/media/phonics-island/check-i3-l14-u5-2.wav",
+        "/kids/media/phonics-island/check-i3-l14-u5-3.wav",
+        "/kids/media/phonics-island/check-i3-l14-u5-4.wav",
+        "/kids/media/phonics-island/check-i3-l14-u5-5.wav"
+      ],
+      "failures": [
+        "Empty lesson binding"
+      ],
+      "empty": [
+        {
+          "file": "apps/web/public/kids/media/phonics-island/words-12.webp",
+          "picture": {
+            "src": "/kids/media/phonics-island/words-12.webp",
+            "x": 0,
+            "y": 0,
+            "columns": 4,
+            "rows": 4
+          },
+          "visible_pixels": 0,
+          "width": 200,
+          "height": 200
+        }
+      ],
+      "questions": [
+        [
+          "sound",
+          "tomato",
+          "go"
+        ],
+        [
+          "power",
+          "hour",
+          "cloud"
+        ],
+        [
+          "power",
+          "town",
+          "sound"
+        ],
+        [
+          "hour",
+          "know",
+          "flower"
+        ],
+        [
+          "low",
+          "sound",
+          "borrow"
+        ]
+      ]
+    }
+  ],
+  "initialLowRejected": {
+    "path": "art-src/game/quality-r56/low-rejected.webp",
+    "sha256": "8841584fa0a618c939f936a6dfa8bea99f7f74e266594206f41382b015a8aecb"
+  }
+}

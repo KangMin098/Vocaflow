@@ -5,8 +5,8 @@
 // 비어 있는 판정 값은 'unjudged', 연도 없음은 'unknown'. 읽기만 한다(DB 쓰기 없음 · 기출 문장 안 읽음).
 // 출력: --out <dir>(기본 scripts/source-genre/work/origins-summary) 에 origins-summary.json · origins-summary.md.
 //
-// 실행(cwd = D:/workspace/Vocaflow-main-serving):
-//   pnpm dlx tsx D:/workspace/Vocaflow-source-admin/scripts/source-genre/origins-summary.mjs [--out <dir>]
+// 실행(cwd = D:/workspace/projects/vocaflow/main):
+//   pnpm dlx tsx D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/origins-summary.mjs [--out <dir>]
 
 import fs from 'node:fs'
 import path from 'node:path'

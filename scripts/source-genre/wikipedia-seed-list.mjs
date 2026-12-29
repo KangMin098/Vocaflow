@@ -7,7 +7,7 @@
 // 전기 · 운동 · 연예 · 교통 주제는 뺀다(개념 · 제도 · 현상 글 위주 — 시험 지문의 설명 · 논증 꼴에 가까운 것).
 // 같은 결과를 내도록 검색 순서는 API 의 relevance 순 그대로 · 주제마다 앞에서 PER_TOPIC 편(겹치면 건너뜀).
 //
-// 실행: node D:/workspace/Vocaflow-source-admin/scripts/source-genre/wikipedia-seed-list.mjs [--out <json>] [--total 100]
+// 실행: node D:/workspace/projects/vocaflow/worktrees/Vocaflow-source-admin/scripts/source-genre/wikipedia-seed-list.mjs [--out <json>] [--total 100]
 
 import fs from 'node:fs'
 import path from 'node:path'

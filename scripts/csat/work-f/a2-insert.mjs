@@ -14,7 +14,7 @@
 //     「검수 소견이 틀로 찍혔다」 규칙만은 예외로 센다 — 이 새 판의 reviews 는 기계 재검사 기록이고, 발행 전 독립 검수가 따로 붙는다
 //   · 이미 같은 analyst_run 으로 들어간 문항은 건너뛴다(재실행 안전)
 //
-// 실행(저장소 루트): node scripts/csat/work-f/a2-insert.mjs [--root D:/workspace/work-f-data/research/a2/new-version] [--source a2-fix-20261117] [--commit]
+// 실행(저장소 루트): node scripts/csat/work-f/a2-insert.mjs [--root D:/workspace/projects/_workspace-materials/work-f-data/research/a2/new-version] [--source a2-fix-20261117] [--commit]
 // 출력: <root>/insert-report.json(미리보기 · 실제 넣은 행 id)
 
 import { execFileSync } from 'node:child_process'
@@ -26,7 +26,7 @@ import { loadCurrentUnits } from '../lib-units-db.mjs'
 
 const argv = process.argv.slice(2)
 const ri = argv.indexOf('--root')
-const ROOT = path.resolve(ri >= 0 ? argv[ri + 1] : 'D:/workspace/work-f-data/research/a2/new-version')
+const ROOT = path.resolve(ri >= 0 ? argv[ri + 1] : 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2/new-version')
 const COMMIT = argv.includes('--commit')
 const si = argv.indexOf('--source')
 // 묶음 표지 — 1차 a2-fix-20261117 · 2차(독립 검수 revise 반영) a2-fix2-20261117

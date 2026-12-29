@@ -1,0 +1,116 @@
+{
+  "rounds": [
+    39,
+    40
+  ],
+  "scope": "Next21 accepted bindings across two publication batches. Eight actual activity controllers and two galleries at two landscape configurations; exact static audit of all417 visual paths. Not all activities/pages or whole-book acceptance.",
+  "accepted_words": [
+    "borrow",
+    "climb",
+    "collect",
+    "come",
+    "compute",
+    "fail",
+    "hope",
+    "like",
+    "plan",
+    "print",
+    "sale",
+    "fine",
+    "history",
+    "old",
+    "hold",
+    "see",
+    "free",
+    "look",
+    "hard",
+    "hurry",
+    "power"
+  ],
+  "counts_this_delivery": {
+    "exact_reuse_completed": 1,
+    "existing_art_correction_completed": 10,
+    "new_original_completed": 10,
+    "independently_accepted": 21,
+    "app_connected": 21,
+    "delivered": 21
+  },
+  "cumulative_display_overrides": 152,
+  "physical_original_empty_bindings": 195,
+  "cumulative_original_empty_bindings_resolved": 150,
+  "remaining_original_empty_bindings": 45,
+  "remaining_legacy_human_face_bindings": 21,
+  "app_input": {
+    "path": "art-src/game/phonics-finish-r36/scenes-app-r40.input.json",
+    "sha256": "d6c0d893d450c19ff3d83697537d67dd0341c2ba77abdbd8b8daecc5151f95b1"
+  },
+  "app_reviews": [
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-app-r40.json",
+      "sha256": "0fa82c30e57384403826faaa4291e28f50e40fa3367ac29d38a4bf798f96c9ca",
+      "git_sha256": "0fa82c30e57384403826faaa4291e28f50e40fa3367ac29d38a4bf798f96c9ca",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-app-r40.json",
+      "sha256": "89fbe168e1584ad43e5f37ca12435d69b069263cd9b91621e9cecf583a34f265",
+      "git_sha256": "182e5dd936f0bb7b3794b217de08d3961fd1c43b8e7f56fda50cb75247d58b4c",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "actual_activity_words": [
+    "climb",
+    "plan",
+    "come",
+    "fine",
+    "collect"
+  ],
+  "gallery_only_words": [
+    "borrow",
+    "compute",
+    "fail",
+    "hope",
+    "like",
+    "print",
+    "sale",
+    "history",
+    "old",
+    "hold",
+    "see",
+    "free",
+    "look",
+    "hard",
+    "hurry",
+    "power"
+  ],
+  "actual_visual_refs": 417,
+  "learning_refs": 372,
+  "assessment_refs": 45,
+  "verification": {
+    "component_tests": 4,
+    "unchanged_gate_tests": "4 PASS reused from R38",
+    "scoped_types": "PASS",
+    "scoped_lint_errors": 0,
+    "landscape_configurations": 20,
+    "live_learning_verified": false,
+    "full_web_types": "NOT_PASSED: earlier memory exhaustion; scoped types passed"
+  },
+  "external_pending": {
+    "physical_pad_touch": false,
+    "live_auth_and_microphone": false,
+    "audio_playback_verified": false,
+    "whole_book_content_accepted": false
+  },
+  "book_scope": "One exact authored resumed page, not a whole-book acceptance",
+  "quality_floor": {
+    "policy": {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    "status": "NEW_FLOOR_PENDING",
+    "prior_policy_acceptance": "PASS",
+    "new_floor_delivery_claimed": false
+  }
+}

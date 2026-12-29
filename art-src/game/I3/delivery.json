@@ -1,0 +1,52 @@
+{
+  "type": "ai_review_art_delivery",
+  "asset": "island3-level-map",
+  "logical_artworks": 1,
+  "files": [
+    {
+      "path": "art-src/game/I3/island3-level-map.png",
+      "sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a",
+      "kind": "reviewed original PNG"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/island3-level-map.webp",
+      "sha256": "2839ea8416d7528ac4913e000f4cad1251e431b0f067510a59a492319ea1d2e5",
+      "kind": "reviewed final WebP quality 90",
+      "bytes": 381424,
+      "size": [
+        1536,
+        1024
+      ]
+    }
+  ],
+  "reviews": [
+    {
+      "path": "art-src/game/I3/judge/terra-map-final.json",
+      "configured_model": "gpt-6.1-terra",
+      "model_binding": "explicit collaboration.spawn_agent model selector, fork_turns=none",
+      "response_model": null,
+      "sha256": "0cd1354127393eee204605a71987f6fd785e4aff2d2f23a7cb950e0088fdb77e",
+      "verdict": "PASS",
+      "git_sha256": "0cd1354127393eee204605a71987f6fd785e4aff2d2f23a7cb950e0088fdb77e"
+    },
+    {
+      "path": "art-src/game/I3/judge/sol-map-final.json",
+      "configured_model": "gpt-6.2-sol",
+      "model_binding": "explicit collaboration.spawn_agent model selector, fork_turns=none",
+      "response_model": null,
+      "sha256": "129eb47cd02ad647b519de6c1f73c134cd9a66266c5c1c329098650d513f5195",
+      "verdict": "PASS",
+      "git_sha256": "129eb47cd02ad647b519de6c1f73c134cd9a66266c5c1c329098650d513f5195"
+    }
+  ],
+  "model_provenance": "Two separately tool-selected model IDs, not inferred from session names. Unexposed response-body model identifiers remain null.",
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "page_or_book_review": "not applicable: map background",
+  "app_connected": false,
+  "pending": [
+    "30 unit coordinates and hit areas",
+    "map path traversal coordinates",
+    "application connection and landscape pad verification"
+  ]
+}

@@ -201,5 +201,145 @@
 "y": 0,
 "columns": 4,
 "rows": 4
+},
+"drum": {
+"src": "/kids/media/letter-island/words-04.webp",
+"x": 2,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"bell": {
+"src": "/kids/media/letter-island/words-11.webp",
+"x": 1,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"radio": {
+"src": "/kids/media/letter-island/words-09.webp",
+"x": 3,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"piano": {
+"src": "/kids/media/letter-island/words-02.webp",
+"x": 1,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"guitar": {
+"src": "/kids/media/letter-island/words-05.webp",
+"x": 0,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"violin": {
+"src": "/kids/media/letter-island/words-08.webp",
+"x": 3,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"jacket": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 3,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"dress": {
+"src": "/kids/media/letter-island/words-05.webp",
+"x": 3,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"cap": {
+"src": "/kids/media/letter-island/words-10.webp",
+"x": 0,
+"y": 0,
+"columns": 4,
+"rows": 4
+},
+"coat": {
+"src": "/kids/media/letter-island/words-03.webp",
+"x": 3,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"belt": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 2,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"helmet": {
+"src": "/kids/media/letter-island/words-03.webp",
+"x": 3,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"medal": {
+"src": "/kids/media/letter-island/words-04.webp",
+"x": 3,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"sock": {
+"src": "/kids/media/letter-island/words-10.webp",
+"x": 3,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"juice": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 0,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"jam": {
+"src": "/kids/media/letter-island/words-07.webp",
+"x": 1,
+"y": 3,
+"columns": 4,
+"rows": 4
+},
+"soup": {
+"src": "/kids/media/letter-island/words-09.webp",
+"x": 3,
+"y": 2,
+"columns": 4,
+"rows": 4
+},
+"salad": {
+"src": "/kids/media/letter-island/words-01.webp",
+"x": 1,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"glass": {
+"src": "/kids/media/letter-island/words-05.webp",
+"x": 3,
+"y": 1,
+"columns": 4,
+"rows": 4
+},
+"bottle": {
+"src": "/kids/media/letter-island/words-05.webp",
+"x": 1,
+"y": 3,
+"columns": 4,
+"rows": 4
 }
 }

@@ -1,0 +1,246 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "items": [
+    {
+      "word": "nice",
+      "meanings": [
+        "좋은"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/quality-r46/nice.png",
+        "sha256": "e1c03b47ced6b5072ff30248d27fd398e1be5c156073b78dcd81c8ebc276891e"
+      },
+      "prompt": "Preserve this specific pleasant garden scene, blue otter pointing out the advantages of a clean bench with a soft cushion under a leafy canopy next to a sparkling sunny lake. Repair straight cut off edges at top left and around perimeter: fit the ENTIRE scene including sunshine halo into a rounded organic island vignette with a full 6 percent empty transparent margin on every side. No sharp alpha cut at edges. Maintain richly textured tactile paper style and bright, clear shapes. Isolated transparent square image, all shapes fully inside canvas including soft shadows. Premium dimensional layered paper, fine tactile textures with beautifully sculpted edges, warm side light and contact shadows. Composition legible at 145px. No text, letters, digits, logos or human faces.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r46/nice-r2.png",
+        "sha256": "6fb51645a684cdc2370ac0f1b278c0c38c8a7261bd3cbdb0b5eaf43c026f6b01"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r46/nice-r2.webp",
+        "sha256": "f19899cf878871341b98ca4ea6f0170e92f2858276a17815117426f36d88e3c0"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l13-u2-day-1",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u2-day-2",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u2-day-2",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-2-activity-4",
+          "kind": "missing-letter",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u2-day-2",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u2-day-3",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u2-day-4",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u2-day-5",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[5].words[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u3-day-5",
+          "unit_id": "i3-l13-u3",
+          "activity_id": "i3-l13-u3-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u4-day-1",
+          "unit_id": "i3-l13-u4",
+          "activity_id": "i3-l13-u4-day-1-activity-2",
+          "kind": "listen",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u4-day-2",
+          "unit_id": "i3-l13-u4",
+          "activity_id": "i3-l13-u4-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u4-day-4",
+          "unit_id": "i3-l13-u4",
+          "activity_id": "i3-l13-u4-day-4-activity-1",
+          "kind": "read-match",
+          "role": "learning",
+          "field": "$.words[2]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u4-day-5",
+          "unit_id": "i3-l13-u4",
+          "activity_id": "i3-l13-u4-day-5-activity-2",
+          "kind": "read-pick",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u4-day-5",
+          "unit_id": "i3-l13-u4",
+          "activity_id": "i3-l13-u4-day-5-activity-4",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "course_id": "i3-l13-u5-day-4",
+          "unit_id": "i3-l13-u5",
+          "activity_id": "i3-l13-u5-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "quiz_id": "i3-l13-u3-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[4].choices[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "quiz_id": "i3-l13-u4-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[2].choices[1]",
+          "visual": true,
+          "word": "nice"
+        },
+        {
+          "quiz_id": "i3-l13-u5-quiz",
+          "kind": "unit-quiz",
+          "role": "assessment",
+          "field": "$.questions[3].choices[0]",
+          "visual": true,
+          "word": "nice"
+        }
+      ]
+    },
+    {
+      "word": "dad",
+      "meanings": [
+        "아빠"
+      ],
+      "original": {
+        "src": "/kids/media/expansion/words-2.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/W/words/dad.png",
+        "sha256": "808ddf7337e9e08b3118c38d87eb155029dfd3e5f85d1195c071cdb69d14b436"
+      },
+      "prompt": "Preserve this exact original adult green axolotl character with dark round glasses, blue bowtie, vest and brown pants. Show him as a loving father. He kneels to put an arm gently around a much smaller baby green axolotl child, with matching fronds and a yellow backpack, who stands beside him looking up, holding his hand. One small red arrow right above the ADULT points down at the adult ONLY. Full bodies and feet visible, shared small oval grass base, warm gesture. Maintain unique design and rich tactile handmade layered paper. Isolated transparent square image, all shapes fully inside canvas including soft shadows. Premium dimensional layered paper, fine tactile textures with beautifully sculpted edges, warm side light and contact shadows. Composition legible at 145px. No text, letters, digits, logos or human faces.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r46/dad-r2.png",
+        "sha256": "8bd8e969817fa424a8d2ff6f5b7c17c5f40f14087306b885c10dd91ceefdb7ed"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r46/dad-r2.webp",
+        "sha256": "024467ca5d28dd1089e5b44092fa785e3488f83367c2c6cf1bb3d947adf313c1"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l12-u2-day-2",
+          "unit_id": "i3-l12-u2",
+          "activity_id": "i3-l12-u2-day-2-activity-2",
+          "kind": "rhyme-match",
+          "role": "learning",
+          "field": "$.choices[2]",
+          "visual": true,
+          "word": "dad"
+        }
+      ]
+    }
+  ]
+}

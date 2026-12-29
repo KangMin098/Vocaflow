@@ -16,7 +16,7 @@ async function main() {
   assert.ok(['--expect-rendered', '--expect-published'].includes(mode), 'Choose an explicit expected publication state')
   const target = new URL(base)
   assert.ok(['http:', 'https:'].includes(target.protocol) && ['localhost', '127.0.0.1', '[::1]'].includes(target.hostname), 'Local development app required')
-  const config = dotenv.parse(fs.readFileSync('D:/workspace/Vocaflow-AI-Control/.env.lcp-story-dev-e2e.local'))
+  const config = dotenv.parse(fs.readFileSync('D:/workspace/projects/vocaflow/main/.env.lcp-story-dev-e2e.local'))
   const env = dotenv.parse(fs.readFileSync(path.join(root, 'apps/web/.env.local')))
   const url = env.NEXT_PUBLIC_SUPABASE_URL
   assert.equal(new URL(url).hostname.split('.')[0], 'jajenrevcbmrpaliomxv', 'Development project required')

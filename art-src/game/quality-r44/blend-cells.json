@@ -1,0 +1,60 @@
+{
+  "frames": [
+    {
+      "word": "sing",
+      "ko": "노래하다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-03.webp",
+        "x": 3,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "file": "apps/web/public/kids/media/phonics-island/reviewed-r43/sing.webp",
+      "sheetSha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "frame": {
+        "src": "/kids/media/phonics-island/reviewed-r43/sing.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "cellSha256": "5e2b5722236c2926029e214a425d33d2b7249b0ff55733e03ce5c30d9912facd"
+    },
+    {
+      "word": "hike",
+      "ko": "산을 걷다",
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "file": "apps/web/public/kids/media/phonics-island/reviewed-r43/hike.webp",
+      "sheetSha256": "9237da51e9c8178bb7a6ea755894c975c3a208965ad05f5c7720c453c41640fd",
+      "frame": {
+        "src": "/kids/media/phonics-island/reviewed-r43/hike.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "cellSha256": "3808b6e6fc554d49a41494afda10ed781a3a29ebd86e07df9f942de15a5f2e18"
+    }
+  ],
+  "source": {
+    "path": "art-src/game/quality-r43/priority.json",
+    "sha256": "c8a98fefda3fb3a819c43802071db0f2af5b2283ab2a9d458833832dd8aaaba5"
+  },
+  "votes": [
+    {
+      "path": "art-src/game/quality-r43/sol-art.json",
+      "sha256": "82a3666fd464e9bda5c8c7927eb238e329d2fdb7669e7faef510bdec2195419c"
+    },
+    {
+      "path": "art-src/game/quality-r43/terra-art.json",
+      "sha256": "40ac85bf539419220cb6e2d1c2211a9b53bbe57f892740c818a520753765ec27"
+    }
+  ]
+}

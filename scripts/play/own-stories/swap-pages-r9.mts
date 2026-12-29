@@ -7,6 +7,7 @@
 //             ③ 꾸러미 새 revision(draft · 제출 안 함) — read_aloud.text_picture_judges 를 새 쪽 sha 의 두 AI 판정으로. 다른 요소 그대로.
 //   쪽 sha(bookPagesSha = 글 + url)가 바뀌므로 ③ 없이 ② 만 하면 관문 text_picture 가 걸린다 — 둘을 한 계획으로 묶는다.
 // 11차부터: --stories 로 대상만 · --round/--tag 로 회차 표시 · 개발에 열린 책은 표시 없이 새 revision 저장 → setDevRelease 로 다시 연다.
+// 23차부터: 판정 쪽의 sha256 이 manifest 쪽 webp_sha256 과 다르면 그 쪽은 판정 없음(다른 그림을 본 판정) · --require-sha 면 sha 없는 쪽도 판정 없음(page-art-review.mjs).
 // 기본은 계획만(쓰기 0). 쓰기: --commit --confirm-sha <sha> --actor <개발 제작자 uid> --backup <앞 모습 파일> (Storage 는 먼저 upload-pages.mjs 로).
 // 실행(apps/web):
 //   node --env-file=<.env.local> --tls-max-v1.2 <tsx> --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/own-stories/swap-pages-r9.mts \
@@ -24,6 +25,7 @@ import { openBookRightsOk } from '../../../apps/web/src/lib/play-factory/play-li
 import { bookPagesSha } from '../../../apps/web/src/lib/play-factory/open-book-sha'
 import type { AiJudge } from '../../../apps/web/src/lib/play-factory/open-book-gate'
 import { setDevRelease } from '../../../apps/web/src/lib/play-factory/dev-release-server'
+import { storyReviewProblems } from './page-art-review.mjs'
 
 const { createClient } = createRequire(path.resolve('package.json'))('@supabase/supabase-js')
 const args = process.argv.slice(2)
@@ -37,12 +39,13 @@ const STORAGE = 'https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/publ
 const ROUND = val('round') ?? '열리는 책 9차'
 const TAG = val('tag') ?? 'r9'
 const ONLY = val('stories')?.split(',').filter(Boolean)
+const REQUIRE_SHA = args.includes('--require-sha') // 23차~: 쪽 sha 없는 판정은 판정 없음
 const sha = (b: Buffer | string) => createHash('sha256').update(b).digest('hex')
 const stable = (v: unknown): string => Array.isArray(v) ? `[${v.map(stable).join(',')}]` : v && typeof v === 'object'
   ? `{${Object.keys(v as object).sort().map((k) => `${JSON.stringify(k)}:${stable((v as Record<string, unknown>)[k])}`).join(',')}}` : JSON.stringify(v)
 
 type Art = { story_id: string; unitNo: number; page: number; text: string; verdict: string; webp: string; webp_sha256: string; png_sha256: string }
-type PageV = { page: number; match: boolean; extra: boolean; kid_ok: boolean; verdict: string; why?: string }
+type PageV = { page: number; match: boolean; extra: boolean; kid_ok: boolean; verdict: string; why?: string; sha256?: string }
 type Review = { model: string; reviewed_at: string; stories: { id: string; question_ok: boolean; consistent: boolean; why?: string; pages: PageV[] }[] }
 type Ill = { idx: number; url: string; alt: string; sha256?: string; focus?: string; words?: string[]; art?: unknown }
 
@@ -86,17 +89,9 @@ for (const story of stories) {
     const buf = fs.readFileSync(path.join(artRoot, a.webp))
     if (sha(buf) !== a.webp_sha256) why.push(`p${a.page} webp 해시 다름`)
   })
-  for (const r of reviews) {
-    const s = r.stories.find((x) => x.id === story)
-    if (!s) { why.push(`${r.who} 판정 없음`); continue }
-    if (!s.question_ok) why.push(`${r.who} question_ok 아님: ${s.why ?? ''}`)
-    if (s.consistent === false) why.push(`${r.who} consistent 아님: ${s.why ?? ''}`) // 11차: 권 전체 통과 = 쪽·질문·같은 사물 일관 모두
-    for (const a of art) {
-      const p = s.pages.find((x) => x.page === a.page)
-      if (!p || p.verdict !== 'pass' || !p.match || p.extra || !p.kid_ok) why.push(`${r.who} p${a.page} ${p ? 'fail' : '없음'}: ${p?.why ?? ''}`)
-    }
-  }
-  if (why.length) { kept.push({ story, why }); continue }
+  // 11차: 권 전체 통과 = 쪽·질문·같은 사물 일관 모두 · 23차: 쪽 sha 결속
+  for (const r of reviews) why.push(...storyReviewProblems(r.who, r.stories.find((x) => x.id === story), art, { requireSha: REQUIRE_SHA }))
+  if (why.length) { kept.push({ story, why }); console.log(`건너뜀 ${story}:\n  - ${why.join('\n  - ')}`); continue }
 
   const next: Ill[] = ills.map((il, i) => {
     const a = art[i]
@@ -130,7 +125,7 @@ for (const story of stories) {
   rollbackSql.push(`update library_books set illustrations = '${JSON.stringify(book.illustrations).replace(/'/g, "''")}'::jsonb where id = '${book.id}'::uuid;`)
 }
 
-const plan = { round: ROUND, manifest_sha256: sha(manifestRaw), reviews: reviews.map((r) => ({ model: r.model, at: r.at, file_sha256: sha(fs.readFileSync(reviewFiles[reviews.indexOf(r)])) })), uploads: uploads.map((u) => [u.object, u.sha256]), swaps, kept }
+const plan = { round: ROUND, manifest_sha256: sha(manifestRaw), ...(REQUIRE_SHA ? { require_sha: true } : {}), reviews: reviews.map((r) => ({ model: r.model, at: r.at, file_sha256: sha(fs.readFileSync(reviewFiles[reviews.indexOf(r)])) })), uploads: uploads.map((u) => [u.object, u.sha256]), swaps, kept }
 const planSha = sha(stable(plan))
 const rollback = [
   `-- ${ROUND} 쪽 그림 바꾸기 되돌리기 (계획 sha ${planSha}) — 따로 승인`,

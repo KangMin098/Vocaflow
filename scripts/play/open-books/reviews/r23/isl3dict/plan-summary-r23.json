@@ -1,0 +1,65 @@
+{
+ "supersedes": {
+  "file": "../../r21/isl3dict/20261225150000_play_phonics_island_words.sql",
+  "sha256": "38c8b2e1e78214474f8f50f791474da5c8bb97db39316eca84274591e4e331a3",
+  "applied": false
+ },
+ "course": {
+  "file": "20261225150000_play_phonics_island_words.sql",
+  "sha256": "188ff54b21e9069058243e46b89b04a6f1bc824f176779af57750e70bbbf72ba",
+  "rollback": "_rollback_20261225150000_play_phonics_island_words.sql",
+  "rollback_sha256": "d18256795ad0d03e914a442ef216994a50e0567cc5bf68360ca53cea08fd811f",
+  "rollback_contains_delete": true,
+  "words": 235,
+  "level_2_to_0": 193,
+  "insert_kid_core": 42,
+  "kid_safe_null_to_true": 101,
+  "already_kid_safe_true": 134,
+  "added_r23": {
+   "words": 50,
+   "level_2_to_0": 39,
+   "insert_kid_core": 11,
+   "kid_safe_null_to_true": 17,
+   "insert_words": [
+    "gray",
+    "hate",
+    "hike",
+    "history",
+    "honest",
+    "introduce",
+    "knife",
+    "marathon",
+    "mathematics",
+    "north",
+    "oil"
+   ],
+   "kid_safe_null_words": [
+    "gray",
+    "grow",
+    "hang",
+    "hike",
+    "history",
+    "honest",
+    "hunt",
+    "hurry",
+    "introduce",
+    "kick",
+    "knife",
+    "lazy",
+    "marathon",
+    "market",
+    "mathematics",
+    "note",
+    "oil"
+   ]
+  }
+ },
+ "agreement": {
+  "total": 249,
+  "both_ok": 235,
+  "hold": 14,
+  "gemini_missing": 0
+ },
+ "db_check_2026_12_25": "r21 185: exist 185 · level2 154 · ins rows 0 · kid_safe NULL 84 · false 0 · no play_phonics_island evidence yet; r23 50: exist 50 (1 row each) · level2 39 · no core row 11 · kid_safe NULL 17 · false 0",
+ "frequent": "unchanged — r21 20261225150100 (gemini 50 missing there too, not in this task)"
+}

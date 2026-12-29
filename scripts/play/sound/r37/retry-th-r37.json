@@ -1,0 +1,107 @@
+{
+ "made": "2026-12-28T08:08:19.263Z",
+ "n": 13,
+ "ok": 9,
+ "items": [
+  {
+   "text": "full",
+   "ok": "slow",
+   "tries": [
+    "slow:ok"
+   ]
+  },
+  {
+   "text": "than",
+   "ok": null,
+   "tries": [
+    "slow:Ven/Then./Ben.",
+    "carrier-cut:但/fan./Dan."
+   ]
+  },
+  {
+   "text": "you'll",
+   "ok": null,
+   "tries": [
+    "slow:幽我/yule/Júel",
+    "carrier-cut:유올/Yule./Jewel."
+   ]
+  },
+  {
+   "text": "hop",
+   "ok": "carrier-cut",
+   "tries": [
+    "slow:ハブ/Hub./Hab.",
+    "carrier-cut:ok"
+   ]
+  },
+  {
+   "text": "thin",
+   "ok": "slow",
+   "tries": [
+    "slow:ok"
+   ]
+  },
+  {
+   "text": "caw",
+   "ok": null,
+   "tries": [
+    "slow:卡/car./Ka.",
+    "carrier-cut:他/Car./Ta."
+   ]
+  },
+  {
+   "text": "mamma",
+   "ok": "slow",
+   "tries": [
+    "slow:ok"
+   ]
+  },
+  {
+   "text": "we'll",
+   "ok": null,
+   "tries": [
+    "slow:will/Will./Will",
+    "carrier-cut:wheel/wheel/Wheel"
+   ]
+  },
+  {
+   "text": "factory. thin.",
+   "ok": "carrier-cut",
+   "tries": [
+    "slow:Factory, fin/Factory. /Factory fin.",
+    "carrier-cut:ok"
+   ]
+  },
+  {
+   "text": "thick. dig.",
+   "ok": "carrier-cut",
+   "tries": [
+    "slow:Fic. Dig./Fick, dig./Fic, dig.",
+    "carrier-cut:ok"
+   ]
+  },
+  {
+   "text": "cheap",
+   "ok": "carrier-cut",
+   "tries": [
+    "slow:/you/Tamen.",
+    "carrier-cut:ok"
+   ]
+  },
+  {
+   "text": "poor",
+   "ok": "slow",
+   "tries": [
+    "slow:ok"
+   ]
+  },
+  {
+   "text": "Caw, caw!",
+   "ok": "carrier-cut",
+   "tries": [
+    "slow:가, 가/car, car/Kā.",
+    "carrier-cut:ok"
+   ]
+  }
+ ]
+}

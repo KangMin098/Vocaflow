@@ -1,0 +1,9258 @@
+{
+ "made": "2026-12-27 32차(23:05 조율 5)",
+ "for": "보호자 「이번 주에 한 것」 한 장(유닛 = 한 주) — 화면은 구현 몫, 이 파일은 글감 자료",
+ "rules": [
+  "배운 낱말 · 읽은 이야기 · 집에서 해 볼 한 가지 셋만",
+  "점수·정답 수·비교·재촉·고쳐 주기 없음",
+  "읽은 양(쪽·권)을 세거나 보상으로 삼지 않음",
+  "수업안·교사 안내 말투 아님 · 보호자 존댓말",
+  "준비물은 집에 있는 것 · 화면 없이 5분 안팎"
+ ],
+ "source": "learned_words = curriculum-plan newWords + sightWords(뜻 = 아이 화면 낱말 표) · story = library_books own-unitfit*(DB) · story_ko·home_ko = Claude 초안(ai_draft · 사람 확인 아님)",
+ "draft": {
+  "model": "claude-opus-5-5",
+  "actor": "claude-guardian-week-r32",
+  "kind": "ai_draft"
+ },
+ "summary": {
+  "1": 30,
+  "2": 30,
+  "3": 30,
+  "4": 30,
+  "5": 30,
+  "6": 30
+ },
+ "units": [
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "sky-things",
+   "level": 1,
+   "kind": "teach",
+   "unit_title": "하늘과 내 물건",
+   "learned_words": [
+    {
+     "word": "sun",
+     "ko": "해"
+    },
+    {
+     "word": "moon",
+     "ko": "달"
+    },
+    {
+     "word": "star",
+     "ko": "별"
+    },
+    {
+     "word": "rain",
+     "ko": "비"
+    },
+    {
+     "word": "book",
+     "ko": "책"
+    },
+    {
+     "word": "cup",
+     "ko": "컵"
+    },
+    {
+     "word": "hat",
+     "ko": "모자"
+    },
+    {
+     "word": "egg",
+     "ko": "달걀"
+    },
+    {
+     "word": "red",
+     "ko": "빨강"
+    },
+    {
+     "word": "blue",
+     "ko": "파랑"
+    }
+   ],
+   "story": {
+    "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+    "title": "The Sun, the Moon, and My Egg"
+   },
+   "story_ko": "『The Sun, the Moon, and My Egg』(해와 달과 내 달걀) — 하늘의 해와 달, 내 달걀을 보는 이야기",
+   "home_ko": "냉장고에서 달걀(egg)을, 찬장에서 컵(cup)을 함께 찾아 가리켜 보세요. 아이가 egg, cup 하고 말하면 들어 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "colors",
+   "level": 1,
+   "kind": "teach",
+   "unit_title": "색깔 정원",
+   "learned_words": [
+    {
+     "word": "yellow",
+     "ko": "노랑"
+    },
+    {
+     "word": "green",
+     "ko": "초록"
+    },
+    {
+     "word": "orange",
+     "ko": "주황"
+    },
+    {
+     "word": "pink",
+     "ko": "분홍"
+    },
+    {
+     "word": "brown",
+     "ko": "갈색"
+    },
+    {
+     "word": "black",
+     "ko": "검정"
+    },
+    {
+     "word": "white",
+     "ko": "하양"
+    }
+   ],
+   "story": {
+    "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+    "title": "Pip Is Pink"
+   },
+   "story_ko": "『Pip Is Pink』(핍은 분홍색) — 여러 색깔을 만나는 핍의 이야기",
+   "home_ko": "집 안에서 노란(yellow) 물건 하나를 같이 찾아보세요. 아이가 가리키며 yellow 라고 말하면 고개를 끄덕여 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "numbers",
+   "level": 1,
+   "kind": "teach",
+   "unit_title": "하나부터 열까지",
+   "learned_words": [
+    {
+     "word": "one",
+     "ko": "하나"
+    },
+    {
+     "word": "two",
+     "ko": "둘"
+    },
+    {
+     "word": "three",
+     "ko": "셋"
+    },
+    {
+     "word": "four",
+     "ko": "넷"
+    },
+    {
+     "word": "five",
+     "ko": "다섯"
+    },
+    {
+     "word": "six",
+     "ko": "여섯"
+    },
+    {
+     "word": "seven",
+     "ko": "일곱"
+    },
+    {
+     "word": "eight",
+     "ko": "여덟"
+    },
+    {
+     "word": "nine",
+     "ko": "아홉"
+    },
+    {
+     "word": "ten",
+     "ko": "열"
+    }
+   ],
+   "story": {
+    "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+    "title": "One, Two, Three"
+   },
+   "story_ko": "『One, Two, Three』(하나, 둘, 셋) — 하나씩 세어 보는 숫자 이야기",
+   "home_ko": "보호자가 손가락을 하나씩 펴면 아이가 one, two, three 하고 불러 보게 해 주세요. 손가락만 펴 주시면 돼요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "animals",
+   "level": 1,
+   "kind": "teach",
+   "unit_title": "동물 친구들",
+   "learned_words": [
+    {
+     "word": "bear",
+     "ko": "곰"
+    },
+    {
+     "word": "bird",
+     "ko": "새"
+    },
+    {
+     "word": "cat",
+     "ko": "고양이"
+    },
+    {
+     "word": "cow",
+     "ko": "소"
+    },
+    {
+     "word": "dog",
+     "ko": "개"
+    },
+    {
+     "word": "fish",
+     "ko": "물고기"
+    }
+   ],
+   "story": {
+    "book_id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+    "title": "Is It a Bird?"
+   },
+   "story_ko": "『Is It a Bird?』(새일까요?) — 고양이와 새, 동물 친구를 알아맞히는 이야기",
+   "home_ko": "보호자가 '야옹' 하고 울음소리를 내면 아이가 cat 이라고 말해 보게 해 주세요. '멍멍'(dog)으로도 바꿔 봐요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "my-room",
+   "level": 1,
+   "kind": "teach",
+   "unit_title": "내 방에서",
+   "learned_words": [
+    {
+     "word": "bag",
+     "ko": "가방"
+    },
+    {
+     "word": "bed",
+     "ko": "침대"
+    },
+    {
+     "word": "box",
+     "ko": "상자"
+    },
+    {
+     "word": "door",
+     "ko": "문"
+    }
+   ],
+   "story": {
+    "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+    "title": "Here Is My Box"
+   },
+   "story_ko": "『Here Is My Box』(내 상자가 여기 있어) — 내 방의 문과 상자를 보여 주는 이야기",
+   "home_ko": "아이 방에서 문(door)과 침대(bed)를 차례로 가리켜 보세요. 아이가 door, bed 라고 말해 주면 들어 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "first-picnic",
+   "level": 1,
+   "kind": "review",
+   "unit_title": "소풍 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+    "title": "Pip and the Yellow Bag"
+   },
+   "story_ko": "『Pip and the Yellow Bag』(핍과 노란 주머니) — 핍이 노란 주머니를 들고 해를 보는 이야기",
+   "home_ko": "moon, red, dog, bag, cup 가운데 아이가 하나를 고르게 하고, 집 안에서 그와 닮은 것을 함께 찾아 가리켜 보세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "body-friends",
+   "level": 2,
+   "kind": "teach",
+   "unit_title": "내 몸 친구",
+   "learned_words": [
+    {
+     "word": "hand",
+     "ko": "손"
+    },
+    {
+     "word": "foot",
+     "ko": "발"
+    },
+    {
+     "word": "ear",
+     "ko": "귀"
+    },
+    {
+     "word": "eye",
+     "ko": "눈"
+    },
+    {
+     "word": "head",
+     "ko": "머리"
+    },
+    {
+     "word": "mouth",
+     "ko": "입"
+    }
+   ],
+   "story": {
+    "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+    "title": "This Is My Head"
+   },
+   "story_ko": "『This Is My Head』(이건 내 머리야) — 머리, 손, 발, 내 몸을 하나씩 짚어 보는 이야기",
+   "home_ko": "아이가 head, hand 처럼 몸 낱말을 말하면 보호자가 그곳을 짚어 주세요. 다음엔 보호자가 짚고 아이가 이름을 말해요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "my-family",
+   "level": 2,
+   "kind": "teach",
+   "unit_title": "우리 가족",
+   "learned_words": [
+    {
+     "word": "mom",
+     "ko": "엄마"
+    },
+    {
+     "word": "dad",
+     "ko": "아빠"
+    },
+    {
+     "word": "brother",
+     "ko": "남자 형제"
+    },
+    {
+     "word": "sister",
+     "ko": "여자 형제"
+    },
+    {
+     "word": "baby",
+     "ko": "아기"
+    },
+    {
+     "word": "family",
+     "ko": "가족"
+    }
+   ],
+   "story": {
+    "book_id": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+    "title": "We Are a Family"
+   },
+   "story_ko": "『We Are a Family』(우리는 가족) — 엄마, 아빠, 아기를 소개하는 가족 이야기",
+   "home_ko": "가족사진이나 식탁 자리에서 엄마, 아빠를 가리키며 아이가 mom, dad 라고 불러 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "breakfast",
+   "level": 2,
+   "kind": "teach",
+   "unit_title": "아침 식탁",
+   "learned_words": [
+    {
+     "word": "bread",
+     "ko": "빵"
+    },
+    {
+     "word": "rice",
+     "ko": "밥"
+    },
+    {
+     "word": "milk",
+     "ko": "우유"
+    },
+    {
+     "word": "water",
+     "ko": "물"
+    },
+    {
+     "word": "cake",
+     "ko": "케이크"
+    }
+   ],
+   "story": {
+    "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+    "title": "Here Is My Bread"
+   },
+   "story_ko": "『Here Is My Bread』(내 빵 여기 있어) — 아침 식탁의 빵과 우유를 보여 주는 이야기",
+   "home_ko": "아침을 먹을 때 컵에 우유(milk)나 물(water)을 따르며 아이가 milk, water 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "move-together",
+   "level": 2,
+   "kind": "teach",
+   "unit_title": "같이 움직여",
+   "learned_words": [
+    {
+     "word": "run",
+     "ko": "달리다"
+    },
+    {
+     "word": "sit",
+     "ko": "앉다"
+    },
+    {
+     "word": "eat",
+     "ko": "먹다"
+    },
+    {
+     "word": "sleep",
+     "ko": "잠자다"
+    },
+    {
+     "word": "up",
+     "ko": "위로"
+    },
+    {
+     "word": "down",
+     "ko": "아래로"
+    }
+   ],
+   "story": {
+    "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+    "title": "I Run and I Sit"
+   },
+   "story_ko": "『I Run and I Sit』(달리고 앉아) — 위로, 아래로 몸을 움직여 보는 이야기",
+   "home_ko": "아이가 up 하고 말하면 둘이 팔을 위로, down 하면 아래로 내려 보세요. sit 이라고 하면 같이 앉아요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "big-small",
+   "level": 2,
+   "kind": "teach",
+   "unit_title": "크고 작은 세상",
+   "learned_words": [
+    {
+     "word": "big",
+     "ko": "큰"
+    },
+    {
+     "word": "small",
+     "ko": "작은"
+    },
+    {
+     "word": "tree",
+     "ko": "나무"
+    },
+    {
+     "word": "mouse",
+     "ko": "생쥐"
+    },
+    {
+     "word": "horse",
+     "ko": "말"
+    },
+    {
+     "word": "car",
+     "ko": "자동차"
+    }
+   ],
+   "story": {
+    "book_id": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+    "title": "A Horse and a Mouse"
+   },
+   "story_ko": "『A Horse and a Mouse』(말과 쥐) — 큰 말과 작은 쥐가 나오는 이야기",
+   "home_ko": "집 안의 큰 물건과 작은 물건을 나란히 놓고, 아이가 하나씩 가리키며 big, small 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "everyday-review",
+   "level": 2,
+   "kind": "review",
+   "unit_title": "하루 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "47c13874-25ba-431a-8309-dd16425f4881",
+    "title": "The Sun and the Moon"
+   },
+   "story_ko": "『The Sun and the Moon』(해와 달) — 해와 달을 만나는 하루 이야기",
+   "home_ko": "hand, mom, bread, run, big 가운데 아이가 고른 낱말 하나로, 집 안에서 그 낱말에 맞는 것을 함께 찾아보세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "dress-up",
+   "level": 3,
+   "kind": "teach",
+   "unit_title": "외출 준비",
+   "learned_words": [
+    {
+     "word": "shoe",
+     "ko": "신발"
+    },
+    {
+     "word": "hair",
+     "ko": "머리카락"
+    }
+   ],
+   "story": {
+    "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+    "title": "My Hat and My Shoe"
+   },
+   "story_ko": "『My Hat and My Shoe』(내 모자와 신발) — 머리카락, 모자, 신발로 외출 준비하는 이야기",
+   "home_ko": "현관에서 신발을 신을 때 아이가 shoe 라고 말해 보게 해 주세요. 머리를 빗을 때는 hair 로 이어 가요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "animal-homes",
+   "level": 3,
+   "kind": "teach",
+   "unit_title": "동물의 집",
+   "learned_words": [],
+   "story": {
+    "book_id": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+    "title": "I See a Mouse and My Shoe"
+   },
+   "story_ko": "『I See a Mouse and My Shoe』(쥐와 내 신발) — 새와 나무, 쥐를 찾아보는 이야기",
+   "home_ko": "창밖이나 그림책에서 새나 나무를 보면 아이가 먼저 bird, tree 라고 말하며 가리키게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "warm-cold",
+   "level": 3,
+   "kind": "teach",
+   "unit_title": "따뜻하고 시원해",
+   "learned_words": [
+    {
+     "word": "hot",
+     "ko": "뜨거운"
+    },
+    {
+     "word": "cold",
+     "ko": "차가운"
+    }
+   ],
+   "story": {
+    "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+    "title": "A Hot Cup"
+   },
+   "story_ko": "『A Hot Cup』(뜨거운 컵) — 빨간 컵이 뜨거운지 차가운지 알아보는 이야기",
+   "home_ko": "찬물 컵을 만져 보며 아이가 cold 라고 말해 보게 해 주세요. 따뜻한 국은 만지지 않고 말로만 hot 이라고 해요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "feelings",
+   "level": 3,
+   "kind": "teach",
+   "unit_title": "마음 날씨",
+   "learned_words": [
+    {
+     "word": "happy",
+     "ko": "기쁜"
+    },
+    {
+     "word": "sad",
+     "ko": "슬픈"
+    }
+   ],
+   "story": {
+    "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+    "title": "Rain or Sun, I Am Happy"
+   },
+   "story_ko": "『Rain or Sun, I Am Happy』(비가 와도 해가 떠도) — 비가 와도 해가 떠도 기쁜 마음 이야기",
+   "home_ko": "보호자가 웃는 얼굴과 시무룩한 얼굴을 번갈아 지어 보이면, 아이가 happy, sad 로 말해 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "garden-trip",
+   "level": 3,
+   "kind": "teach",
+   "unit_title": "정원 산책",
+   "learned_words": [],
+   "story": {
+    "book_id": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+    "title": "My Yellow Shoe"
+   },
+   "story_ko": "『My Yellow Shoe』(내 노란 신발) — 나무를 보며 기뻐하는 산책 이야기",
+   "home_ko": "산책길이나 창밖에서 나무를 보면 아이가 tree 라고 말하며 가리키게 해 주세요. 노란 것을 보면 yellow 도 좋아요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "outside-review",
+   "level": 3,
+   "kind": "review",
+   "unit_title": "바깥 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+    "title": "Sun, Rain, and Me"
+   },
+   "story_ko": "『Sun, Rain, and Me』(해와 비와 나) — 해와 비, 뜨거운 컵을 만나는 날씨 이야기",
+   "home_ko": "hat, shoe, cold, happy, tree 가운데 아이가 고른 낱말을 말하면, 보호자가 그 낱말에 맞는 몸짓을 해 보세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "hands-help",
+   "level": 4,
+   "kind": "teach",
+   "unit_title": "손으로 함께",
+   "learned_words": [
+    {
+     "word": "arm",
+     "ko": "팔"
+    }
+   ],
+   "story": {
+    "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+    "title": "This Is My Arm"
+   },
+   "story_ko": "『This Is My Arm』(이건 내 팔) — 내 팔을 보여 주는 이야기",
+   "home_ko": "빨래 개기처럼 팔을 쓰는 일을 함께할 때, 아이가 팔을 들어 보이며 arm 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "feet-go",
+   "level": 4,
+   "kind": "teach",
+   "unit_title": "발로 출발",
+   "learned_words": [
+    {
+     "word": "leg",
+     "ko": "다리"
+    }
+   ],
+   "story": {
+    "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+    "title": "My Leg and Me"
+   },
+   "story_ko": "『My Leg and Me』(내 다리와 나) — 내 다리를 보여 주며 움직이는 이야기",
+   "home_ko": "아이가 leg 하고 말하며 한쪽 다리를 살짝 들어 보게 해 주세요. 보호자도 옆에서 따라 들어 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "look-listen",
+   "level": 4,
+   "kind": "teach",
+   "unit_title": "보고 들어요",
+   "learned_words": [],
+   "story": {
+    "book_id": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+    "title": "Is This My Leg?"
+   },
+   "story_ko": "『Is This My Leg?』(이게 내 다리야?) — 눈, 다리, 내 몸을 하나씩 알아맞히는 이야기",
+   "home_ko": "보호자가 눈을 깜빡이면 아이가 eye, 귀를 만지면 ear 라고 말해 보는 짧은 놀이를 해 보세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "night-day",
+   "level": 4,
+   "kind": "teach",
+   "unit_title": "낮에서 밤으로",
+   "learned_words": [],
+   "story": {
+    "book_id": "1008b391-6cb1-412f-b054-974939c418f7",
+    "title": "The Sun and the Moon"
+   },
+   "story_ko": "『The Sun and the Moon』(해와 달) — 낮의 해와 밤의 달을 만나는 이야기",
+   "home_ko": "잠들기 전 창밖을 함께 보고 달이 보이면 아이가 moon 이라고 말해 보게 해 주세요. 낮엔 햇빛 든 곳을 가리키며 sun."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "snack-party",
+   "level": 4,
+   "kind": "teach",
+   "unit_title": "간식 잔치",
+   "learned_words": [],
+   "story": {
+    "book_id": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+    "title": "Bread and Milk"
+   },
+   "story_ko": "『Bread and Milk』(빵과 우유) — 빵과 우유를 차리는 간식 이야기",
+   "home_ko": "간식을 차릴 때 아이가 bread, milk 가운데 하나를 말하면 보호자가 그것을 식탁에 놓아 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "together-review",
+   "level": 4,
+   "kind": "review",
+   "unit_title": "함께 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "6b4a9585-8d1d-455c-8b3c-1317dac9b938",
+    "title": "My Happy Family"
+   },
+   "story_ko": "『My Happy Family』(우리 행복한 가족) — 엄마, 아빠와 함께 있는 행복한 가족 이야기",
+   "home_ko": "arm, leg, eye, moon, cake 가운데 아이가 하나를 고르면, 몸이나 집 안에서 그것을 함께 찾아 가리켜 보세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "color-room",
+   "level": 5,
+   "kind": "teach",
+   "unit_title": "알록달록 내 방",
+   "learned_words": [],
+   "story": {
+    "book_id": "81014e84-5d18-4303-9261-3d179c7b71aa",
+    "title": "My Yellow Shoe"
+   },
+   "story_ko": "『My Yellow Shoe』(내 노란 신발) — 갈색 문처럼 알록달록한 내 방 이야기",
+   "home_ko": "방 안을 둘러보며 아이가 brown, white 처럼 색 낱말을 하나 말하면, 그 색 물건을 같이 찾아보세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "count-picnic",
+   "level": 5,
+   "kind": "teach",
+   "unit_title": "소풍에서 세기",
+   "learned_words": [],
+   "story": {
+    "book_id": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+    "title": "One, Two, Three"
+   },
+   "story_ko": "『One, Two, Three』(하나, 둘, 셋) — 소풍에서 하얀 달걀을 하나씩 세는 이야기",
+   "home_ko": "숟가락이나 양말을 몇 개 늘어놓고, 아이가 하나씩 만지며 one, two, three 하고 불러 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "family-trip",
+   "level": 5,
+   "kind": "teach",
+   "unit_title": "가족 나들이",
+   "learned_words": [],
+   "story": {
+    "book_id": "350419bc-c3f1-4ebd-95d9-b83973d5bc91",
+    "title": "My Family and Our Car"
+   },
+   "story_ko": "『My Family and Our Car』(우리 가족과 우리 차) — 가족이 함께 나들이 가는 이야기",
+   "home_ko": "바깥에서 차를 보면 아이가 car 라고 말해 보게 해 주세요. 차에 탈 가족도 mom, dad 하고 불러 봐요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "animal-sounds",
+   "level": 5,
+   "kind": "teach",
+   "unit_title": "동물 다시 듣기",
+   "learned_words": [],
+   "story": {
+    "book_id": "e12bf339-936a-45e5-8c8a-a910649e7423",
+    "title": "My Ear"
+   },
+   "story_ko": "『My Ear』(내 귀) — 내 귀로 소리를 들어 보는 이야기",
+   "home_ko": "아이가 눈을 감고, 보호자가 '음매', '멍멍' 소리를 내면 cow, dog 처럼 어떤 동물인지 말해 보게 해 주세요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "opposite-play",
+   "level": 5,
+   "kind": "teach",
+   "unit_title": "반대말 놀이",
+   "learned_words": [],
+   "story": {
+    "book_id": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+    "title": "Big and Small"
+   },
+   "story_ko": "『Big and Small』(크고 작은) — 큰 상자와 작은 것을 견주어 보는 이야기",
+   "home_ko": "아이가 big 하면 둘이 팔을 크게 벌리고, small 하면 몸을 작게 웅크려 보세요. 보호자도 같이 따라 해요."
+  },
+  {
+   "island": 1,
+   "island_id": "sound-island",
+   "unit_id": "island-review",
+   "level": 5,
+   "kind": "review",
+   "unit_title": "소리 섬 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+    "title": "The Sun and the Moon"
+   },
+   "story_ko": "『The Sun and the Moon』(해와 달) — 노란 해와 달이 나오는 이야기",
+   "home_ko": "red, two, horse, cold, happy 가운데 아이가 고른 낱말을 들려주면, 보호자가 '어디 있어?' 하고 물어 함께 찾아보세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l06-u1",
+   "level": 6,
+   "kind": "teach",
+   "unit_title": "s 소리",
+   "learned_words": [
+    {
+     "word": "sand",
+     "ko": "모래"
+    },
+    {
+     "word": "sea",
+     "ko": "바다"
+    },
+    {
+     "word": "sky",
+     "ko": "하늘"
+    },
+    {
+     "word": "ski",
+     "ko": "스키"
+    },
+    {
+     "word": "snow",
+     "ko": "눈"
+    },
+    {
+     "word": "salad",
+     "ko": "샐러드"
+    },
+    {
+     "word": "son",
+     "ko": "아들"
+    },
+    {
+     "word": "spoon",
+     "ko": "숟가락"
+    }
+   ],
+   "story": {
+    "book_id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+    "title": "The Sea and the Snow"
+   },
+   "story_ko": "『The Sea and the Snow』(바다와 눈) — 기쁜 아들이 바다와 눈을 만나는 이야기",
+   "home_ko": "숟가락(spoon)을 집으며 아이가 '스-' 첫소리를 길게 내 보게 해 주세요. s 로 시작하는 낱말도 같이 떠올려 봐요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l06-u2",
+   "level": 6,
+   "kind": "teach",
+   "unit_title": "a 소리",
+   "learned_words": [
+    {
+     "word": "apple",
+     "ko": "사과"
+    },
+    {
+     "word": "animal",
+     "ko": "동물"
+    },
+    {
+     "word": "album",
+     "ko": "앨범"
+    },
+    {
+     "word": "aunt",
+     "ko": "이모"
+    },
+    {
+     "word": "ask",
+     "ko": "묻다"
+    }
+   ],
+   "story": {
+    "book_id": "e04c1db0-5d41-4da7-bd4e-d9d4b382f95a",
+    "title": "My Aunt and Her Album"
+   },
+   "story_ko": "『My Aunt and Her Album』(이모와 사진첩) — 기분 좋은 이모와 사진첩 이야기",
+   "home_ko": "사과(apple)를 먹을 때 아이가 '애-' 하고 첫소리를 먼저 낸 뒤 apple 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l06-u3",
+   "level": 6,
+   "kind": "teach",
+   "unit_title": "t 소리",
+   "learned_words": [
+    {
+     "word": "toy",
+     "ko": "장난감"
+    },
+    {
+     "word": "taxi",
+     "ko": "택시"
+    },
+    {
+     "word": "tire",
+     "ko": "타이어"
+    },
+    {
+     "word": "tape",
+     "ko": "테이프"
+    },
+    {
+     "word": "tail",
+     "ko": "꼬리"
+    },
+    {
+     "word": "tent",
+     "ko": "텐트"
+    },
+    {
+     "word": "train",
+     "ko": "기차"
+    },
+    {
+     "word": "table",
+     "ko": "탁자"
+    }
+   ],
+   "story": {
+    "book_id": "b522b5cf-e88d-4f93-ab53-595a60f3d8ce",
+    "title": "Is It a Toy?"
+   },
+   "story_ko": "『Is It a Toy?』(장난감일까?) — 보이는 것이 내 장난감인지 알아보는 이야기",
+   "home_ko": "장난감 하나를 이불 밑에 숨겨 두세요. 아이가 찾으면 '트-' 첫소리와 함께 toy 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l06-u4",
+   "level": 6,
+   "kind": "teach",
+   "unit_title": "p 소리",
+   "learned_words": [
+    {
+     "word": "page",
+     "ko": "쪽"
+    },
+    {
+     "word": "park",
+     "ko": "공원"
+    },
+    {
+     "word": "paper",
+     "ko": "종이"
+    },
+    {
+     "word": "pilot",
+     "ko": "조종사"
+    },
+    {
+     "word": "piano",
+     "ko": "피아노"
+    },
+    {
+     "word": "pizza",
+     "ko": "피자"
+    },
+    {
+     "word": "pencil",
+     "ko": "연필"
+    },
+    {
+     "word": "potato",
+     "ko": "감자"
+    }
+   ],
+   "story": {
+    "book_id": "b327f77d-bc05-46ff-b07d-f3b1348cabe7",
+    "title": "My Pencil and My Page"
+   },
+   "story_ko": "『My Pencil and My Page』(내 연필과 내 쪽) — 연필과 종이로 시작하는 이야기",
+   "home_ko": "연필(pencil)과 종이(paper)를 꺼내 두고, 아이가 입술을 붙였다 떼며 '프-' 소리로 하나씩 가리켜 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l06-u5",
+   "level": 6,
+   "kind": "teach",
+   "unit_title": "i·n 소리",
+   "learned_words": [
+    {
+     "word": "nose",
+     "ko": "코"
+    },
+    {
+     "word": "nurse",
+     "ko": "간호사"
+    },
+    {
+     "word": "notebook",
+     "ko": "공책"
+    },
+    {
+     "word": "newspaper",
+     "ko": "신문"
+    },
+    {
+     "word": "inside",
+     "ko": "안쪽"
+    }
+   ],
+   "story": {
+    "book_id": "ff36cd49-689c-472b-a176-bb4f3ba9cef1",
+    "title": "A Nose Inside the Box"
+   },
+   "story_ko": "『A Nose Inside the Box』(상자 안의 코) — 간호사와 상자 안의 코가 나오는 이야기",
+   "home_ko": "아이가 자기 코를 짚으며 '느-' 첫소리를 먼저 내고 nose 라고 말해 보게 해 주세요. 공책(notebook)도 찾아봐요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l06-u6",
+   "level": 6,
+   "kind": "review",
+   "unit_title": "s a t p i n 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "392fa6ef-df1e-45ba-b532-6e471f4c5b8e",
+    "title": "Is a Toy Inside?"
+   },
+   "story_ko": "『Is a Toy Inside?』(장난감이 안에 있을까?) — 안에 무엇이 있을지 궁금한 이야기",
+   "home_ko": "spoon, toy, pencil 처럼 이번에 만난 낱말 가운데 아이가 하나를 골라, 집 안에서 찾아 가리키게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l07-u1",
+   "level": 7,
+   "kind": "teach",
+   "unit_title": "c·k 소리",
+   "learned_words": [
+    {
+     "word": "key",
+     "ko": "열쇠"
+    },
+    {
+     "word": "king",
+     "ko": "왕"
+    },
+    {
+     "word": "kitchen",
+     "ko": "부엌"
+    },
+    {
+     "word": "card",
+     "ko": "카드"
+    },
+    {
+     "word": "camp",
+     "ko": "캠프"
+    },
+    {
+     "word": "coat",
+     "ko": "외투"
+    },
+    {
+     "word": "candy",
+     "ko": "사탕"
+    },
+    {
+     "word": "camera",
+     "ko": "카메라"
+    }
+   ],
+   "story": {
+    "book_id": "d47d4c8a-8760-40da-ab04-60b8ef4287da",
+    "title": "The King and the Camp"
+   },
+   "story_ko": "『The King and the Camp』(임금님과 캠프) — 기분 좋은 임금님과 캠프 이야기",
+   "home_ko": "부엌(kitchen)에서 열쇠(key)나 카드(card)를 찾아, 아이가 '크-' 첫소리를 내며 가리켜 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l07-u2",
+   "level": 7,
+   "kind": "teach",
+   "unit_title": "e 소리",
+   "learned_words": [
+    {
+     "word": "elephant",
+     "ko": "코끼리"
+    },
+    {
+     "word": "end",
+     "ko": "끝"
+    },
+    {
+     "word": "exercise",
+     "ko": "운동"
+    }
+   ],
+   "story": {
+    "book_id": "2138f47b-1369-40f1-bd5b-43f65abca9f1",
+    "title": "The Elephant and Me"
+   },
+   "story_ko": "『The Elephant and Me』(코끼리와 나) — 기분 좋은 코끼리와 내가 만나는 이야기",
+   "home_ko": "아이가 팔을 코처럼 늘어뜨려 코끼리 흉내를 내며 '에-' 첫소리와 elephant 를 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l07-u3",
+   "level": 7,
+   "kind": "teach",
+   "unit_title": "h 소리",
+   "learned_words": [
+    {
+     "word": "house",
+     "ko": "집"
+    },
+    {
+     "word": "heart",
+     "ko": "하트"
+    },
+    {
+     "word": "helmet",
+     "ko": "헬멧"
+    },
+    {
+     "word": "husband",
+     "ko": "남편"
+    },
+    {
+     "word": "hamburger",
+     "ko": "햄버거"
+    },
+    {
+     "word": "hospital",
+     "ko": "병원"
+    },
+    {
+     "word": "hill",
+     "ko": "언덕"
+    },
+    {
+     "word": "hero",
+     "ko": "영웅"
+    }
+   ],
+   "story": {
+    "book_id": "5d79c1fa-c1a5-4cb6-be5a-08d50c33148a",
+    "title": "Is a Hero Here?"
+   },
+   "story_ko": "『Is a Hero Here?』(영웅은 어디 있을까?) — 집 안에 영웅이 있는지 찾아보는 이야기",
+   "home_ko": "아이가 손바닥을 입 앞에 대고 '흐-' 하며 house 라고 말해 보게 해 주세요. 손에 닿는 숨결을 함께 느껴 봐요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l07-u4",
+   "level": 7,
+   "kind": "teach",
+   "unit_title": "r·m 소리",
+   "learned_words": [
+    {
+     "word": "room",
+     "ko": "방"
+    },
+    {
+     "word": "road",
+     "ko": "길"
+    },
+    {
+     "word": "ring",
+     "ko": "반지"
+    },
+    {
+     "word": "rabbit",
+     "ko": "토끼"
+    },
+    {
+     "word": "mail",
+     "ko": "우편"
+    },
+    {
+     "word": "meat",
+     "ko": "고기"
+    },
+    {
+     "word": "medal",
+     "ko": "메달"
+    },
+    {
+     "word": "monkey",
+     "ko": "원숭이"
+    }
+   ],
+   "story": {
+    "book_id": "5764ad02-0dea-40cb-a73e-c5ef78c63265",
+    "title": "Mail Is Here!"
+   },
+   "story_ko": "『Mail Is Here!』(우편이 왔어요!) — 큰 길 너머 내 우편을 기다리는 이야기",
+   "home_ko": "아이가 입을 다물고 '음-' 소리를 낸 뒤 meat, mail 처럼 m 낱말을 말해 보게 해 주세요. 보호자는 들어 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l07-u5",
+   "level": 7,
+   "kind": "teach",
+   "unit_title": "d 소리",
+   "learned_words": [
+    {
+     "word": "desk",
+     "ko": "책상"
+    },
+    {
+     "word": "drum",
+     "ko": "북"
+    },
+    {
+     "word": "doctor",
+     "ko": "의사"
+    },
+    {
+     "word": "daughter",
+     "ko": "딸"
+    },
+    {
+     "word": "doughnut",
+     "ko": "도넛"
+    },
+    {
+     "word": "dance",
+     "ko": "춤"
+    },
+    {
+     "word": "dress",
+     "ko": "원피스"
+    },
+    {
+     "word": "dinner",
+     "ko": "저녁밥"
+    }
+   ],
+   "story": {
+    "book_id": "e4124708-9939-41a5-b8bb-b83b9ed3e762",
+    "title": "The Daughter Can Dance"
+   },
+   "story_ko": "『The Daughter Can Dance』(춤추는 딸) — 엄마와 딸이 기쁘게 춤추는 이야기",
+   "home_ko": "저녁밥 시간에 아이가 '드-' 첫소리를 먼저 내고 dinner 라고 말해 보게 해 주세요. 책상(desk)으로 해도 좋아요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l07-u6",
+   "level": 7,
+   "kind": "review",
+   "unit_title": "c k e h r m d 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "a6b3439d-dd13-4c28-b98f-e9555c17b04b",
+    "title": "Is the Ring Here?"
+   },
+   "story_ko": "『Is the Ring Here?』(반지는 여기 있을까?) — 임금님이 반지를 찾는 이야기",
+   "home_ko": "아이가 key, desk, room 가운데 하나를 골라 첫소리만 들려주면, 보호자가 어떤 낱말인지 떠올려 보세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l08-u1",
+   "level": 8,
+   "kind": "teach",
+   "unit_title": "g 소리",
+   "learned_words": [
+    {
+     "word": "girl",
+     "ko": "여자아이"
+    },
+    {
+     "word": "gold",
+     "ko": "금"
+    },
+    {
+     "word": "glass",
+     "ko": "유리잔"
+    },
+    {
+     "word": "grass",
+     "ko": "풀"
+    },
+    {
+     "word": "grape",
+     "ko": "포도"
+    },
+    {
+     "word": "ground",
+     "ko": "땅"
+    },
+    {
+     "word": "garden",
+     "ko": "정원"
+    },
+    {
+     "word": "guitar",
+     "ko": "기타"
+    }
+   ],
+   "story": {
+    "book_id": "181d4732-56b7-4ce3-853c-653ae8e84027",
+    "title": "The Girl and the Gold"
+   },
+   "story_ko": "『The Girl and the Gold』(여자아이와 금) — 여자아이가 금을 찾아보는 이야기",
+   "home_ko": "유리잔(glass)이나 포도(grape)를 보면 아이가 목 안쪽에서 '그-' 소리를 내며 가리켜 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l08-u2",
+   "level": 8,
+   "kind": "teach",
+   "unit_title": "o 소리",
+   "learned_words": [
+    {
+     "word": "bottle",
+     "ko": "병"
+    },
+    {
+     "word": "body",
+     "ko": "몸"
+    },
+    {
+     "word": "soccer",
+     "ko": "축구"
+    },
+    {
+     "word": "clock",
+     "ko": "시계"
+    },
+    {
+     "word": "comic",
+     "ko": "만화"
+    },
+    {
+     "word": "hobby",
+     "ko": "취미"
+    },
+    {
+     "word": "model",
+     "ko": "모형"
+    },
+    {
+     "word": "bottom",
+     "ko": "바닥"
+    }
+   ],
+   "story": {
+    "book_id": "22a38682-0fd3-43bf-a6c7-a2df9290e2ae",
+    "title": "Is It My Hobby?"
+   },
+   "story_ko": "『Is It My Hobby?』(내 취미는 뭘까?) — 축구일까? 내 취미를 알아보는 이야기",
+   "home_ko": "시계(clock)나 병(bottle)을 찾아, 아이가 입을 크게 벌려 '아-' 소리를 넣어 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l08-u3",
+   "level": 8,
+   "kind": "teach",
+   "unit_title": "u 소리",
+   "learned_words": [
+    {
+     "word": "uncle",
+     "ko": "삼촌"
+    },
+    {
+     "word": "butter",
+     "ko": "버터"
+    },
+    {
+     "word": "button",
+     "ko": "단추"
+    },
+    {
+     "word": "puppy",
+     "ko": "강아지"
+    },
+    {
+     "word": "truck",
+     "ko": "트럭"
+    },
+    {
+     "word": "brush",
+     "ko": "붓"
+    }
+   ],
+   "story": {
+    "book_id": "a1e1cd9e-7c7b-4825-837a-852332bb29e1",
+    "title": "My Uncle and a Puppy"
+   },
+   "story_ko": "『My Uncle and a Puppy』(삼촌과 강아지) — 기분 좋은 삼촌과 강아지 이야기",
+   "home_ko": "옷의 단추를 함께 만져 보며 아이가 '어-' 소리를 넣어 button 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l08-u4",
+   "level": 8,
+   "kind": "teach",
+   "unit_title": "l·f 소리",
+   "learned_words": [
+    {
+     "word": "face",
+     "ko": "얼굴"
+    },
+    {
+     "word": "food",
+     "ko": "음식"
+    },
+    {
+     "word": "fire",
+     "ko": "불"
+    },
+    {
+     "word": "farm",
+     "ko": "농장"
+    },
+    {
+     "word": "lady",
+     "ko": "숙녀"
+    },
+    {
+     "word": "lake",
+     "ko": "호수"
+    },
+    {
+     "word": "lion",
+     "ko": "사자"
+    },
+    {
+     "word": "letter",
+     "ko": "편지"
+    }
+   ],
+   "story": {
+    "book_id": "9792dd5d-edc7-4c98-a512-783da058cfdd",
+    "title": "The Lion and the Letter"
+   },
+   "story_ko": "『The Lion and the Letter』(사자와 편지) — 사자와 편지가 나오는 이야기",
+   "home_ko": "아이가 윗니를 아랫입술에 살짝 대고 '프-' 바람을 내며 face 라고 말해 보게 해 주세요. 얼굴을 짚어도 좋아요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l08-u5",
+   "level": 8,
+   "kind": "teach",
+   "unit_title": "b 소리",
+   "learned_words": [
+    {
+     "word": "boy",
+     "ko": "남자아이"
+    },
+    {
+     "word": "bee",
+     "ko": "벌"
+    },
+    {
+     "word": "bank",
+     "ko": "은행"
+    },
+    {
+     "word": "ball",
+     "ko": "공"
+    },
+    {
+     "word": "boat",
+     "ko": "보트"
+    },
+    {
+     "word": "bike",
+     "ko": "자전거"
+    },
+    {
+     "word": "bone",
+     "ko": "뼈"
+    },
+    {
+     "word": "belt",
+     "ko": "허리띠"
+    }
+   ],
+   "story": {
+    "book_id": "73e487d1-b40d-454b-ade9-ee3bd3ae300d",
+    "title": "I Am a Bee"
+   },
+   "story_ko": "『I Am a Bee』(나는 꿀벌) — 작은 꿀벌이 자기를 소개하는 이야기",
+   "home_ko": "공(ball)을 굴려 주고받을 때마다 아이가 '브-' 첫소리와 함께 ball 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l08-u6",
+   "level": 8,
+   "kind": "review",
+   "unit_title": "g o u l f b 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "d996e1d2-eac7-40fd-aa22-d50d19924e31",
+    "title": "Uncle and the Puppy"
+   },
+   "story_ko": "『Uncle and the Puppy』(삼촌과 강아지) — 삼촌과 강아지를 다시 만나는 이야기",
+   "home_ko": "girl, clock, ball 가운데 아이가 고른 낱말로 '나는 무엇일까요?' 수수께끼를 내면 보호자가 맞혀 보세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l09-u1",
+   "level": 9,
+   "kind": "teach",
+   "unit_title": "j·z 소리",
+   "learned_words": [
+    {
+     "word": "jacket",
+     "ko": "재킷"
+    },
+    {
+     "word": "juice",
+     "ko": "주스"
+    },
+    {
+     "word": "jam",
+     "ko": "잼"
+    },
+    {
+     "word": "jump",
+     "ko": "뛰다"
+    },
+    {
+     "word": "join",
+     "ko": "함께하다"
+    },
+    {
+     "word": "zoo",
+     "ko": "동물원"
+    }
+   ],
+   "story": {
+    "book_id": "94ad4fbb-039b-4a46-b794-a71817916c81",
+    "title": "Jump at the Zoo"
+   },
+   "story_ko": "『Jump at the Zoo』(동물원에서 폴짝) — 동물원에서 동물을 만나는 이야기",
+   "home_ko": "아이가 '즈-' 소리를 내며 jump 라고 말하고 제자리에서 폴짝 뛰어 보게 해 주세요. 주스(juice)도 찾아봐요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l09-u2",
+   "level": 9,
+   "kind": "teach",
+   "unit_title": "w·v 소리",
+   "learned_words": [
+    {
+     "word": "wife",
+     "ko": "아내"
+    },
+    {
+     "word": "wall",
+     "ko": "벽"
+    },
+    {
+     "word": "wind",
+     "ko": "바람"
+    },
+    {
+     "word": "wood",
+     "ko": "나무"
+    },
+    {
+     "word": "woman",
+     "ko": "여자"
+    },
+    {
+     "word": "window",
+     "ko": "창문"
+    },
+    {
+     "word": "violin",
+     "ko": "바이올린"
+    },
+    {
+     "word": "vegetable",
+     "ko": "채소"
+    }
+   ],
+   "story": {
+    "book_id": "a0173a12-5260-4dcb-adf2-d03aaafa6fc5",
+    "title": "The Woman at the Window"
+   },
+   "story_ko": "『The Woman at the Window』(창가의 여자) — 창문 너머 하늘을 보는 이야기",
+   "home_ko": "창문 앞에서 아이가 입술을 동그랗게 모아 '우-' 소리로 window, wall 을 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l09-u3",
+   "level": 9,
+   "kind": "teach",
+   "unit_title": "y·x·qu 소리",
+   "learned_words": [
+    {
+     "word": "fox",
+     "ko": "여우"
+    },
+    {
+     "word": "fix",
+     "ko": "고치다"
+    },
+    {
+     "word": "queen",
+     "ko": "여왕"
+    },
+    {
+     "word": "quick",
+     "ko": "빠른"
+    },
+    {
+     "word": "quiet",
+     "ko": "조용한"
+    }
+   ],
+   "story": {
+    "book_id": "48f6e551-59bf-42f5-b39b-22c895a327f6",
+    "title": "The Queen and the Fox"
+   },
+   "story_ko": "『The Queen and the Fox』(여왕과 여우) — 기분 좋은 여왕과 여우가 나오는 이야기",
+   "home_ko": "아이가 quiet 하고 속삭이면 둘이 소리를 낮추고, quick 하고 말하면 손뼉을 톡톡 쳐 보세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l09-u4",
+   "level": 9,
+   "kind": "teach",
+   "unit_title": "글자 이름 A~M",
+   "learned_words": [
+    {
+     "word": "banana",
+     "ko": "바나나"
+    },
+    {
+     "word": "carrot",
+     "ko": "당근"
+    },
+    {
+     "word": "cookie",
+     "ko": "쿠키"
+    },
+    {
+     "word": "father",
+     "ko": "아버지"
+    },
+    {
+     "word": "finger",
+     "ko": "손가락"
+    },
+    {
+     "word": "fork",
+     "ko": "포크"
+    },
+    {
+     "word": "mother",
+     "ko": "어머니"
+    },
+    {
+     "word": "mountain",
+     "ko": "산"
+    }
+   ],
+   "story": {
+    "book_id": "d5de8a7e-3c3d-44e2-aec8-27b71a2161a3",
+    "title": "Up the Mountain"
+   },
+   "story_ko": "『Up the Mountain』(산에 올라가요) — 크고 푸른 산에 올라가는 이야기",
+   "home_ko": "바나나나 포크를 찾아 아이가 첫 글자 이름 B, F 를 말한 뒤 banana, fork 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l09-u5",
+   "level": 9,
+   "kind": "teach",
+   "unit_title": "글자 이름 N~Z",
+   "learned_words": [
+    {
+     "word": "rose",
+     "ko": "장미"
+    },
+    {
+     "word": "radio",
+     "ko": "라디오"
+    },
+    {
+     "word": "river",
+     "ko": "강"
+    },
+    {
+     "word": "robot",
+     "ko": "로봇"
+    },
+    {
+     "word": "salt",
+     "ko": "소금"
+    },
+    {
+     "word": "soup",
+     "ko": "수프"
+    },
+    {
+     "word": "stone",
+     "ko": "돌"
+    },
+    {
+     "word": "tiger",
+     "ko": "호랑이"
+    }
+   ],
+   "story": {
+    "book_id": "8525f386-85ae-41a6-8ccd-531f882ee21e",
+    "title": "The Robot and the Soup"
+   },
+   "story_ko": "『The Robot and the Soup』(로봇과 수프) — 기분 좋은 로봇과 수프 이야기",
+   "home_ko": "식탁의 소금을 보면 아이가 S 라는 글자 이름과 salt 를 차례로 말해 보게 해 주세요. 수프(soup)도 좋아요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l09-u6",
+   "level": 9,
+   "kind": "review",
+   "unit_title": "j z w v y x qu · 글자 이름 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "e92773ab-a612-4b87-a91f-926d6a265eba",
+    "title": "A Big Zoo"
+   },
+   "story_ko": "『A Big Zoo』(커다란 동물원) — 커다란 동물원을 둘러보는 이야기",
+   "home_ko": "아이가 zoo, window, salt 가운데 하나를 고르면, 그 첫 글자를 보호자 손바닥에 손가락으로 써 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l10-u1",
+   "level": 10,
+   "kind": "teach",
+   "unit_title": "짧은 a 이어 읽기",
+   "learned_words": [
+    {
+     "word": "man",
+     "ko": "남자"
+    },
+    {
+     "word": "map",
+     "ko": "지도"
+    },
+    {
+     "word": "cap",
+     "ko": "모자"
+    },
+    {
+     "word": "bat",
+     "ko": "박쥐"
+    },
+    {
+     "word": "fan",
+     "ko": "선풍기"
+    },
+    {
+     "word": "van",
+     "ko": "승합차"
+    },
+    {
+     "word": "bad",
+     "ko": "나쁜"
+    },
+    {
+     "word": "mad",
+     "ko": "화난"
+    }
+   ],
+   "story": {
+    "book_id": "11043d47-c851-4943-8a6f-129660a103ec",
+    "title": "The Man and the Map"
+   },
+   "story_ko": "『The Man and the Map』(아저씨와 지도) — 기분 좋은 아저씨와 지도 이야기",
+   "home_ko": "모자(cap)를 쓰며 아이가 c-a-p 소리를 하나씩 낸 뒤 cap 으로 이어 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l10-u2",
+   "level": 10,
+   "kind": "teach",
+   "unit_title": "짧은 i 이어 읽기",
+   "learned_words": [
+    {
+     "word": "pig",
+     "ko": "돼지"
+    },
+    {
+     "word": "kid",
+     "ko": "아이"
+    },
+    {
+     "word": "lip",
+     "ko": "입술"
+    },
+    {
+     "word": "hit",
+     "ko": "치다"
+    },
+    {
+     "word": "win",
+     "ko": "이기다"
+    },
+    {
+     "word": "kiss",
+     "ko": "뽀뽀하다"
+    },
+    {
+     "word": "fill",
+     "ko": "채우다"
+    }
+   ],
+   "story": {
+    "book_id": "8667fb2b-c736-4dab-af9c-b30e0f86026b",
+    "title": "The Kid Can Win"
+   },
+   "story_ko": "『The Kid Can Win』(아이가 이겨요) — 기분 좋은 아이가 이기는 이야기",
+   "home_ko": "아이가 p-i-g 소리를 천천히 이어 pig 라고 말하면, 보호자가 꿀꿀 돼지 흉내로 대답해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l10-u3",
+   "level": 10,
+   "kind": "teach",
+   "unit_title": "짧은 o 이어 읽기",
+   "learned_words": [
+    {
+     "word": "doll",
+     "ko": "인형"
+    },
+    {
+     "word": "rock",
+     "ko": "바위"
+    },
+    {
+     "word": "sock",
+     "ko": "양말"
+    },
+    {
+     "word": "top",
+     "ko": "팽이"
+    },
+    {
+     "word": "job",
+     "ko": "일"
+    }
+   ],
+   "story": {
+    "book_id": "dc60408b-41b6-45e2-ab48-41e5681b8f18",
+    "title": "Is It My Sock?"
+   },
+   "story_ko": "『Is It My Sock?』(내 양말일까?) — 파란 양말이 내 것인지 알아보는 이야기",
+   "home_ko": "빨래 바구니에서 양말 한 짝을 찾아, 아이가 s-o-ck 소리를 이어 sock 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l10-u4",
+   "level": 10,
+   "kind": "teach",
+   "unit_title": "짧은 u 이어 읽기",
+   "learned_words": [
+    {
+     "word": "bus",
+     "ko": "버스"
+    },
+    {
+     "word": "duck",
+     "ko": "오리"
+    },
+    {
+     "word": "gum",
+     "ko": "껌"
+    },
+    {
+     "word": "cut",
+     "ko": "자르다"
+    },
+    {
+     "word": "fun",
+     "ko": "재미"
+    }
+   ],
+   "story": {
+    "book_id": "71dccc33-f259-4221-9476-5aaeb37b0829",
+    "title": "The Yellow Bus"
+   },
+   "story_ko": "『The Yellow Bus』(노란 버스) — 노란 버스가 오는 이야기",
+   "home_ko": "아이가 b-u-s 를 이어 bus 라고 말하면, 의자 두 개를 나란히 놓고 함께 버스 놀이를 해 보세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l10-u5",
+   "level": 10,
+   "kind": "teach",
+   "unit_title": "짧은 e 이어 읽기",
+   "learned_words": [
+    {
+     "word": "pen",
+     "ko": "펜"
+    },
+    {
+     "word": "neck",
+     "ko": "목"
+    },
+    {
+     "word": "bell",
+     "ko": "종"
+    },
+    {
+     "word": "wet",
+     "ko": "젖은"
+    },
+    {
+     "word": "sell",
+     "ko": "팔다"
+    },
+    {
+     "word": "tell",
+     "ko": "말하다"
+    }
+   ],
+   "story": {
+    "book_id": "52a30c16-1250-4b11-89b0-e15f45464cee",
+    "title": "Sell, Sell, Sell!"
+   },
+   "story_ko": "『Sell, Sell, Sell!』(팔아요, 팔아요!) — 남자아이가 주스를 파는 이야기",
+   "home_ko": "아이가 가게 주인이 되어 p-e-n 을 이어 pen 이라고 말하며 펜을 내밀면, 보호자가 손님이 되어 주세요."
+  },
+  {
+   "island": 2,
+   "island_id": "letter-island",
+   "unit_id": "i2-l10-u6",
+   "level": 10,
+   "kind": "review",
+   "unit_title": "CVC 이어 읽기 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "a4a4a546-0cd5-4cf3-8a16-98e06d4698b3",
+    "title": "I Am Mad"
+   },
+   "story_ko": "『I Am Mad』(나 화났어) — 화가 난 마음을 말해 보는 이야기",
+   "home_ko": "cap, pig, sock, bus 가운데 아이가 고른 낱말을 소리 하나씩 끊어 들려주면, 보호자가 어떤 낱말인지 알아맞혀 보세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l11-u1",
+   "level": 11,
+   "kind": "teach",
+   "unit_title": "sh 낱말",
+   "learned_words": [
+    {
+     "word": "push",
+     "ko": "밀다"
+    },
+    {
+     "word": "wash",
+     "ko": "씻다"
+    },
+    {
+     "word": "finish",
+     "ko": "끝내다"
+    },
+    {
+     "word": "wish",
+     "ko": "소원을 빌다"
+    },
+    {
+     "word": "short",
+     "ko": "짧은"
+    },
+    {
+     "word": "shy",
+     "ko": "수줍은"
+    },
+    {
+     "word": "fresh",
+     "ko": "신선한"
+    },
+    {
+     "word": "show",
+     "ko": "보여 주다"
+    },
+    {
+     "word": "shop",
+     "ko": "가게"
+    },
+    {
+     "word": "ship",
+     "ko": "배"
+    },
+    {
+     "word": "cash",
+     "ko": "현금"
+    }
+   ],
+   "story": {
+    "book_id": "d7f4115d-8512-46e9-81df-9c84d20fac0f",
+    "title": "Show Me a Ship!"
+   },
+   "story_ko": "『Show Me a Ship!』(배를 보여 줘요!) — 아빠에게 배를 보여 달라는 이야기",
+   "home_ko": "손을 씻을 때 아이가 sh 소리를 길게 내다가 wash 라고 이어 말해 보게 해 주세요. 보호자는 들어 주시면 돼요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l11-u2",
+   "level": 11,
+   "kind": "teach",
+   "unit_title": "ch 낱말",
+   "learned_words": [
+    {
+     "word": "chocolate",
+     "ko": "초콜릿"
+    },
+    {
+     "word": "catch",
+     "ko": "잡다"
+    },
+    {
+     "word": "watch",
+     "ko": "보다"
+    },
+    {
+     "word": "teach",
+     "ko": "가르치다"
+    },
+    {
+     "word": "touch",
+     "ko": "만지다"
+    },
+    {
+     "word": "choose",
+     "ko": "고르다"
+    },
+    {
+     "word": "change",
+     "ko": "바꾸다"
+    },
+    {
+     "word": "rich",
+     "ko": "부자인"
+    },
+    {
+     "word": "cheap",
+     "ko": "값싼"
+    },
+    {
+     "word": "chance",
+     "ko": "기회"
+    },
+    {
+     "word": "chair",
+     "ko": "의자"
+    },
+    {
+     "word": "lunch",
+     "ko": "점심"
+    }
+   ],
+   "story": {
+    "book_id": "3b47a069-97e9-4288-94ea-56fc26c59a7f",
+    "title": "Can I Choose My Lunch?"
+   },
+   "story_ko": "『Can I Choose My Lunch?』(점심, 내가 골라도 돼요?) — 점심을 직접 고르고 싶은 이야기",
+   "home_ko": "의자(chair)에 앉을 때 아이가 ch 소리부터 천천히 이어 chair 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l11-u3",
+   "level": 11,
+   "kind": "teach",
+   "unit_title": "th 낱말",
+   "learned_words": [
+    {
+     "word": "grandfather",
+     "ko": "할아버지"
+    },
+    {
+     "word": "think",
+     "ko": "생각하다"
+    },
+    {
+     "word": "thing",
+     "ko": "물건"
+    },
+    {
+     "word": "month",
+     "ko": "달(한 달)"
+    },
+    {
+     "word": "weather",
+     "ko": "날씨"
+    },
+    {
+     "word": "south",
+     "ko": "남쪽"
+    },
+    {
+     "word": "north",
+     "ko": "북쪽"
+    },
+    {
+     "word": "earth",
+     "ko": "지구"
+    },
+    {
+     "word": "birth",
+     "ko": "태어남"
+    },
+    {
+     "word": "mathematics",
+     "ko": "수학"
+    },
+    {
+     "word": "thirst",
+     "ko": "목마름"
+    },
+    {
+     "word": "marathon",
+     "ko": "마라톤"
+    }
+   ],
+   "story": {
+    "book_id": null,
+    "title": "Pip and the Grandfather",
+    "reader": true
+   },
+   "story_ko": "『Pip and the Grandfather』 — 핍과 할아버지가 나오는 th 소리 읽기 책",
+   "home_ko": "혀끝을 이 사이에 살짝 대고 th 소리를 내 본 뒤, 아이가 think·thing 을 이어 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l11-u4",
+   "level": 11,
+   "kind": "teach",
+   "unit_title": "두 글자 섞기 낱말",
+   "learned_words": [
+    {
+     "word": "sing",
+     "ko": "노래하다"
+    },
+    {
+     "word": "sandwich",
+     "ko": "샌드위치"
+    },
+    {
+     "word": "bring",
+     "ko": "가져오다"
+    },
+    {
+     "word": "hang",
+     "ko": "걸다"
+    },
+    {
+     "word": "long",
+     "ko": "긴"
+    },
+    {
+     "word": "bath",
+     "ko": "목욕"
+    },
+    {
+     "word": "strong",
+     "ko": "힘센"
+    },
+    {
+     "word": "child",
+     "ko": "아이"
+    },
+    {
+     "word": "wrong",
+     "ko": "틀린"
+    },
+    {
+     "word": "morning",
+     "ko": "아침"
+    },
+    {
+     "word": "clothes",
+     "ko": "옷"
+    }
+   ],
+   "story": {
+    "book_id": "e0662d8c-4d75-4224-ae01-6e21121ad271",
+    "title": "Morning! Can You Sing?"
+   },
+   "story_ko": "『Morning! Can You Sing?』(좋은 아침! 노래할 수 있니?) — 아침에 노래하자고 부르는 이야기",
+   "home_ko": "아침에 옷(clothes)을 입으며 아이가 morning, sing 을 소리마다 이어 말하면 웃으며 들어 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l11-u5",
+   "level": 11,
+   "kind": "teach",
+   "unit_title": "k 소리 낱말",
+   "learned_words": [
+    {
+     "word": "track",
+     "ko": "경주로"
+    },
+    {
+     "word": "kick",
+     "ko": "차다"
+    },
+    {
+     "word": "pick",
+     "ko": "고르다"
+    },
+    {
+     "word": "sick",
+     "ko": "아픈"
+    },
+    {
+     "word": "check",
+     "ko": "확인하다"
+    },
+    {
+     "word": "ticket",
+     "ko": "표"
+    },
+    {
+     "word": "chicken",
+     "ko": "닭"
+    },
+    {
+     "word": "collect",
+     "ko": "모으다"
+    },
+    {
+     "word": "call",
+     "ko": "부르다"
+    },
+    {
+     "word": "congratulate",
+     "ko": "축하하다"
+    },
+    {
+     "word": "come",
+     "ko": "오다"
+    },
+    {
+     "word": "college",
+     "ko": "대학"
+    }
+   ],
+   "story": {
+    "book_id": "185a4d4b-2912-4d71-b8f3-27c760e2883d",
+    "title": "Come and Kick!"
+   },
+   "story_ko": "『Come and Kick!』(와서 차 봐!) — 공을 두고 동물들을 부르는 이야기",
+   "home_ko": "양말 뭉치를 살짝 차며 아이가 k 소리를 붙여 kick 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l11-u6",
+   "level": 11,
+   "kind": "review",
+   "unit_title": "두 글자 한 소리 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "3292396e-f0f6-432f-b626-ed803fae2e31",
+    "title": "Can I Pick the Gold?"
+   },
+   "story_ko": "『Can I Pick the Gold?』(금을 골라도 돼요?) — 하나를 고르고 싶은 아이의 이야기",
+   "home_ko": "이번 주 낱말 가운데 아이가 고른 하나를 소리마다 끊어 말한 뒤 이어서 읽어 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l12-u1",
+   "level": 12,
+   "kind": "teach",
+   "unit_title": "ng·nk 낱말",
+   "learned_words": [
+    {
+     "word": "drink",
+     "ko": "마시다"
+    },
+    {
+     "word": "evening",
+     "ko": "저녁"
+    },
+    {
+     "word": "song",
+     "ko": "노래"
+    },
+    {
+     "word": "spring",
+     "ko": "봄"
+    },
+    {
+     "word": "wedding",
+     "ko": "결혼식"
+    },
+    {
+     "word": "thank",
+     "ko": "고마워하다"
+    }
+   ],
+   "story": {
+    "book_id": "8f60818b-baff-42ed-a146-326e9d8dbae5",
+    "title": "The Evening Song"
+   },
+   "story_ko": "『The Evening Song』(저녁 노래) — 달을 보며 저녁 노래를 부르는 이야기",
+   "home_ko": "물을 마실 때 아이가 소리를 이어 drink 라고 말해 보게 하고, 끝소리 nk 를 함께 들어 보세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l12-u2",
+   "level": 12,
+   "kind": "teach",
+   "unit_title": "l 이어 소리 낱말",
+   "learned_words": [
+    {
+     "word": "fly",
+     "ko": "날다"
+    },
+    {
+     "word": "climb",
+     "ko": "오르다"
+    },
+    {
+     "word": "close",
+     "ko": "닫다"
+    },
+    {
+     "word": "play",
+     "ko": "놀다"
+    },
+    {
+     "word": "slow",
+     "ko": "느린"
+    },
+    {
+     "word": "clean",
+     "ko": "깨끗한"
+    },
+    {
+     "word": "glad",
+     "ko": "기쁜"
+    },
+    {
+     "word": "clever",
+     "ko": "영리한"
+    },
+    {
+     "word": "place",
+     "ko": "장소"
+    },
+    {
+     "word": "plan",
+     "ko": "계획"
+    },
+    {
+     "word": "class",
+     "ko": "수업"
+    },
+    {
+     "word": "clear",
+     "ko": "맑은"
+    }
+   ],
+   "story": {
+    "book_id": "ed1a000e-35b3-40ec-83ef-581bc3ed638a",
+    "title": "A Clean Place to Play"
+   },
+   "story_ko": "『A Clean Place to Play』(놀기 좋은 깨끗한 곳) — 공놀이할 곳을 찾는 이야기",
+   "home_ko": "문을 닫을 때 아이가 cl 소리를 붙여 close 라고 말해 보게 해 주세요. 천천히 이어 읽어도 좋아요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l12-u3",
+   "level": 12,
+   "kind": "teach",
+   "unit_title": "r 이어 소리 낱말",
+   "learned_words": [
+    {
+     "word": "draw",
+     "ko": "그리다"
+    },
+    {
+     "word": "cry",
+     "ko": "울다"
+    },
+    {
+     "word": "drive",
+     "ko": "운전하다"
+    },
+    {
+     "word": "print",
+     "ko": "인쇄하다"
+    },
+    {
+     "word": "grow",
+     "ko": "자라다"
+    },
+    {
+     "word": "try",
+     "ko": "해 보다"
+    },
+    {
+     "word": "cross",
+     "ko": "건너다"
+    },
+    {
+     "word": "travel",
+     "ko": "여행하다"
+    },
+    {
+     "word": "pretty",
+     "ko": "예쁜"
+    },
+    {
+     "word": "dry",
+     "ko": "마른"
+    },
+    {
+     "word": "bright",
+     "ko": "밝은"
+    },
+    {
+     "word": "brave",
+     "ko": "용감한"
+    }
+   ],
+   "story": {
+    "book_id": "34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5",
+    "title": "Can I Draw It?"
+   },
+   "story_ko": "『Can I Draw It?』(그릴 수 있을까?) — 종이와 연필로 그림을 그려 보는 이야기",
+   "home_ko": "종이에 동그라미 하나를 그리며 아이가 dr 소리를 붙여 draw 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l12-u4",
+   "level": 12,
+   "kind": "teach",
+   "unit_title": "s 이어 소리 낱말",
+   "learned_words": [
+    {
+     "word": "spaghetti",
+     "ko": "스파게티"
+    },
+    {
+     "word": "swim",
+     "ko": "헤엄치다"
+    },
+    {
+     "word": "stand",
+     "ko": "서다"
+    },
+    {
+     "word": "smile",
+     "ko": "웃다"
+    },
+    {
+     "word": "speak",
+     "ko": "말하다"
+    },
+    {
+     "word": "study",
+     "ko": "공부하다"
+    },
+    {
+     "word": "start",
+     "ko": "시작하다"
+    },
+    {
+     "word": "stop",
+     "ko": "멈추다"
+    },
+    {
+     "word": "stay",
+     "ko": "머무르다"
+    },
+    {
+     "word": "story",
+     "ko": "이야기"
+    },
+    {
+     "word": "staff",
+     "ko": "직원"
+    },
+    {
+     "word": "score",
+     "ko": "점수"
+    }
+   ],
+   "story": {
+    "book_id": "d5ee62f1-117b-4c3c-93a3-f745ded743c2",
+    "title": "Stop and Smile!"
+   },
+   "story_ko": "『Stop and Smile!』(멈추고 웃어요!) — 사진 찍을 때 서서 웃는 이야기",
+   "home_ko": "거울 앞에서 함께 웃으며 아이가 sm 소리를 이어 smile 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l12-u5",
+   "level": 12,
+   "kind": "teach",
+   "unit_title": "끝 이어 소리 낱말",
+   "learned_words": [
+    {
+     "word": "pants",
+     "ko": "바지"
+    },
+    {
+     "word": "walk",
+     "ko": "걷다"
+    },
+    {
+     "word": "talk",
+     "ko": "이야기하다"
+    },
+    {
+     "word": "hunt",
+     "ko": "사냥하다"
+    },
+    {
+     "word": "send",
+     "ko": "보내다"
+    },
+    {
+     "word": "find",
+     "ko": "찾다"
+    },
+    {
+     "word": "want",
+     "ko": "원하다"
+    },
+    {
+     "word": "friend",
+     "ko": "친구"
+    },
+    {
+     "word": "fast",
+     "ko": "빠른"
+    },
+    {
+     "word": "soft",
+     "ko": "부드러운"
+    },
+    {
+     "word": "kind",
+     "ko": "친절한"
+    },
+    {
+     "word": "honest",
+     "ko": "정직한"
+    }
+   ],
+   "story": {
+    "book_id": "01e6b2ee-482d-4292-8f5e-68bc1f2c5984",
+    "title": "I Want a Kind Friend"
+   },
+   "story_ko": "『I Want a Kind Friend』(착한 친구를 원해요) — 착한 친구를 찾고 싶은 이야기",
+   "home_ko": "집 안을 천천히 걸으며 아이가 소리를 이어 walk 라고 말하면 보호자도 따라 걸어 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l12-u6",
+   "level": 12,
+   "kind": "review",
+   "unit_title": "이어진 자음 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "b25d8240-9766-4a34-8eb1-c07c2c19da81",
+    "title": "We Plan to Travel"
+   },
+   "story_ko": "『We Plan to Travel』(우리는 여행할 거예요) — 여행을 떠나려는 이야기",
+   "home_ko": "지난 낱말 중 아이가 고른 하나를 첫 두 소리부터 붙여 읽게 하고, 뜻을 몸짓으로 보여 달라고 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l13-u1",
+   "level": 13,
+   "kind": "teach",
+   "unit_title": "a_e 낱말",
+   "learned_words": [
+    {
+     "word": "bake",
+     "ko": "굽다"
+    },
+    {
+     "word": "take",
+     "ko": "가져가다"
+    },
+    {
+     "word": "wake",
+     "ko": "깨다"
+    },
+    {
+     "word": "save",
+     "ko": "구하다"
+    },
+    {
+     "word": "make",
+     "ko": "만들다"
+    },
+    {
+     "word": "hate",
+     "ko": "싫어하다"
+    },
+    {
+     "word": "safe",
+     "ko": "안전한"
+    },
+    {
+     "word": "late",
+     "ko": "늦은"
+    },
+    {
+     "word": "same",
+     "ko": "같은"
+    },
+    {
+     "word": "case",
+     "ko": "상자"
+    },
+    {
+     "word": "name",
+     "ko": "이름"
+    },
+    {
+     "word": "age",
+     "ko": "나이"
+    }
+   ],
+   "story": {
+    "book_id": "bfbbd246-7fab-4c23-bd12-b22eb1cde318",
+    "title": "We Make a Cake"
+   },
+   "story_ko": "『We Make a Cake』(우리는 케이크를 만들어요) — 부엌에서 케이크를 굽는 이야기",
+   "home_ko": "아침에 일어날 때 wake, 이름을 부를 때 name 을 아이가 긴 a 소리를 살려 읽어 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l13-u2",
+   "level": 13,
+   "kind": "teach",
+   "unit_title": "i_e 낱말",
+   "learned_words": [
+    {
+     "word": "write",
+     "ko": "쓰다"
+    },
+    {
+     "word": "knife",
+     "ko": "칼"
+    },
+    {
+     "word": "like",
+     "ko": "좋아하다"
+    },
+    {
+     "word": "ice",
+     "ko": "얼음"
+    },
+    {
+     "word": "arrive",
+     "ko": "도착하다"
+    },
+    {
+     "word": "decide",
+     "ko": "정하다"
+    },
+    {
+     "word": "hike",
+     "ko": "산을 걷다"
+    },
+    {
+     "word": "nice",
+     "ko": "좋은"
+    },
+    {
+     "word": "fine",
+     "ko": "괜찮은"
+    },
+    {
+     "word": "time",
+     "ko": "시간"
+    },
+    {
+     "word": "life",
+     "ko": "삶"
+    }
+   ],
+   "story": {
+    "book_id": "939e2e21-73fb-498e-9c44-7c8f441cb758",
+    "title": "It Is Time to Hike"
+   },
+   "story_ko": "『It Is Time to Hike』(산에 갈 시간이에요) — 해가 밝은 날 산에 가는 이야기",
+   "home_ko": "아이가 좋아하는 것을 말할 때 like 를, 기분을 물으면 fine 을 긴 i 소리로 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l13-u3",
+   "level": 13,
+   "kind": "teach",
+   "unit_title": "o_e 낱말",
+   "learned_words": [
+    {
+     "word": "telephone",
+     "ko": "전화기"
+    },
+    {
+     "word": "hope",
+     "ko": "바라다"
+    },
+    {
+     "word": "alone",
+     "ko": "혼자인"
+    },
+    {
+     "word": "home",
+     "ko": "집"
+    },
+    {
+     "word": "note",
+     "ko": "쪽지"
+    },
+    {
+     "word": "phone",
+     "ko": "전화기"
+    }
+   ],
+   "story": {
+    "book_id": "0a9fbe85-4087-4036-a9a3-dd8586f58edd",
+    "title": "Is the Puppy Home Alone?"
+   },
+   "story_ko": "『Is the Puppy Home Alone?』(강아지가 집에 혼자 있을까?) — 집에 혼자 있는 강아지 이야기",
+   "home_ko": "집에 들어올 때 아이가 소리를 이어 home 이라고 말해 보게 해 주세요. 반갑게 들어 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l13-u4",
+   "level": 13,
+   "kind": "teach",
+   "unit_title": "u_e·e_e 낱말",
+   "learned_words": [
+    {
+     "word": "use",
+     "ko": "쓰다"
+    },
+    {
+     "word": "believe",
+     "ko": "믿다"
+    },
+    {
+     "word": "future",
+     "ko": "미래"
+    },
+    {
+     "word": "introduce",
+     "ko": "소개하다"
+    },
+    {
+     "word": "compute",
+     "ko": "계산하다"
+    }
+   ],
+   "story": {
+    "book_id": "df15f4d7-3724-43c5-be1a-e53c97565347",
+    "title": "I Introduce My Robot"
+   },
+   "story_ko": "『I Introduce My Robot』(내 로봇을 소개해요) — 내 로봇을 소개하는 이야기",
+   "home_ko": "아이가 아끼는 장난감을 소개해 달라고 하고, 그때 introduce·use 를 소리 내어 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l13-u5",
+   "level": 13,
+   "kind": "teach",
+   "unit_title": "마법의 e 모음 낱말",
+   "learned_words": [
+    {
+     "word": "line",
+     "ko": "줄"
+    },
+    {
+     "word": "side",
+     "ko": "옆"
+    },
+    {
+     "word": "base",
+     "ko": "바탕"
+    },
+    {
+     "word": "game",
+     "ko": "놀이"
+    },
+    {
+     "word": "sale",
+     "ko": "팔기"
+    },
+    {
+     "word": "date",
+     "ko": "날짜"
+    },
+    {
+     "word": "space",
+     "ko": "우주"
+    },
+    {
+     "word": "skate",
+     "ko": "스케이트를 타다"
+    }
+   ],
+   "story": {
+    "book_id": "d5e46d90-086b-4ec6-96c8-074162dc9bbb",
+    "title": "I Want to Play a Game"
+   },
+   "story_ko": "『I Want to Play a Game』(게임하고 싶어요) — 빨간 공으로 놀이하고 싶은 이야기",
+   "home_ko": "바닥에 끈으로 줄(line)을 놓고 그 옆(side)에 서며 아이가 line·side 를 이어 읽어 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l13-u6",
+   "level": 13,
+   "kind": "review",
+   "unit_title": "마법의 e 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "40787b43-462d-4471-be2c-217463351e79",
+    "title": "A Nice Place to Skate"
+   },
+   "story_ko": "『A Nice Place to Skate』(스케이트 타기 좋은 곳) — 호수를 좋아하는 아이의 이야기",
+   "home_ko": "마법의 e 낱말 중 아이가 고른 하나를 e 없이 한 번, e 붙여 한 번 읽으며 소리 차이를 함께 들어 보세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l14-u1",
+   "level": 14,
+   "kind": "teach",
+   "unit_title": "ai·ay 낱말",
+   "learned_words": [
+    {
+     "word": "say",
+     "ko": "말하다"
+    },
+    {
+     "word": "wait",
+     "ko": "기다리다"
+    },
+    {
+     "word": "pay",
+     "ko": "돈을 내다"
+    },
+    {
+     "word": "gray",
+     "ko": "회색"
+    },
+    {
+     "word": "afraid",
+     "ko": "무서워하는"
+    },
+    {
+     "word": "way",
+     "ko": "길"
+    },
+    {
+     "word": "day",
+     "ko": "날"
+    },
+    {
+     "word": "airplane",
+     "ko": "비행기"
+    },
+    {
+     "word": "paint",
+     "ko": "칠하다"
+    },
+    {
+     "word": "fail",
+     "ko": "실패하다"
+    },
+    {
+     "word": "holiday",
+     "ko": "휴일"
+    }
+   ],
+   "story": {
+    "book_id": "01f5718c-2de3-424f-b3c8-25c207db09f5",
+    "title": "A Gray Day"
+   },
+   "story_ko": "『A Gray Day』(회색 날) — 비 오는 날 놀고 싶은 아이의 이야기",
+   "home_ko": "창밖 하늘을 보며 아이가 gray 나 day 를 ay 소리를 길게 살려 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l14-u2",
+   "level": 14,
+   "kind": "teach",
+   "unit_title": "ee·ea 낱말",
+   "learned_words": [
+    {
+     "word": "cheese",
+     "ko": "치즈"
+    },
+    {
+     "word": "see",
+     "ko": "보다"
+    },
+    {
+     "word": "cream",
+     "ko": "크림"
+    },
+    {
+     "word": "meet",
+     "ko": "만나다"
+    },
+    {
+     "word": "feel",
+     "ko": "느끼다"
+    },
+    {
+     "word": "need",
+     "ko": "필요하다"
+    },
+    {
+     "word": "street",
+     "ko": "거리"
+    },
+    {
+     "word": "beef",
+     "ko": "소고기"
+    },
+    {
+     "word": "free",
+     "ko": "자유로운"
+    },
+    {
+     "word": "beach",
+     "ko": "바닷가"
+    },
+    {
+     "word": "deep",
+     "ko": "깊은"
+    }
+   ],
+   "story": {
+    "book_id": "8fb13e5f-f551-4ffa-958b-7bbfc28722e9",
+    "title": "Lunch at the Beach"
+   },
+   "story_ko": "『Lunch at the Beach』(바닷가 점심) — 바다를 보며 점심을 먹는 이야기",
+   "home_ko": "냉장고 속 치즈(cheese)나 크림(cream)을 보며 아이가 긴 e 소리를 이어 읽어 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l14-u3",
+   "level": 14,
+   "kind": "teach",
+   "unit_title": "긴 o 낱말",
+   "learned_words": [
+    {
+     "word": "know",
+     "ko": "알다"
+    },
+    {
+     "word": "borrow",
+     "ko": "빌리다"
+    },
+    {
+     "word": "low",
+     "ko": "낮은"
+    },
+    {
+     "word": "goal",
+     "ko": "골대"
+    },
+    {
+     "word": "old",
+     "ko": "오래된"
+    },
+    {
+     "word": "go",
+     "ko": "가다"
+    },
+    {
+     "word": "tomato",
+     "ko": "토마토"
+    },
+    {
+     "word": "open",
+     "ko": "열다"
+    },
+    {
+     "word": "hold",
+     "ko": "잡다"
+    }
+   ],
+   "story": {
+    "book_id": null,
+    "title": "Pip and the Goal",
+    "reader": true
+   },
+   "story_ko": "『Pip and the Goal』 — 핍이 나오는 긴 o 소리 읽기 책",
+   "home_ko": "문을 열 때 open, 손을 잡을 때 hold 를 아이가 긴 o 소리를 살려 이어 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l14-u4",
+   "level": 14,
+   "kind": "teach",
+   "unit_title": "oo·ew 낱말",
+   "learned_words": [
+    {
+     "word": "textbook",
+     "ko": "교과서"
+    },
+    {
+     "word": "cook",
+     "ko": "요리하다"
+    },
+    {
+     "word": "look",
+     "ko": "보다"
+    },
+    {
+     "word": "good",
+     "ko": "좋은"
+    },
+    {
+     "word": "cool",
+     "ko": "시원한"
+    },
+    {
+     "word": "poor",
+     "ko": "가난한"
+    },
+    {
+     "word": "afternoon",
+     "ko": "오후"
+    },
+    {
+     "word": "fool",
+     "ko": "바보"
+    },
+    {
+     "word": "tooth",
+     "ko": "이"
+    },
+    {
+     "word": "school",
+     "ko": "학교"
+    },
+    {
+     "word": "new",
+     "ko": "새것인"
+    },
+    {
+     "word": "fruit",
+     "ko": "과일"
+    }
+   ],
+   "story": {
+    "book_id": "9636a967-908c-4cb5-8382-95941c6ecf41",
+    "title": "I Want Good Soup"
+   },
+   "story_ko": "『I Want Good Soup』(맛있는 수프가 먹고 싶어) — 오후에 부엌에서 요리하는 이야기",
+   "home_ko": "양치할 때 아이가 이(tooth)를 가리키며 oo 소리를 길게 이어 tooth 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l14-u5",
+   "level": 14,
+   "kind": "teach",
+   "unit_title": "ou·ow 낱말",
+   "learned_words": [
+    {
+     "word": "cloud",
+     "ko": "구름"
+    },
+    {
+     "word": "hour",
+     "ko": "시간(한 시간)"
+    },
+    {
+     "word": "power",
+     "ko": "힘"
+    },
+    {
+     "word": "town",
+     "ko": "마을"
+    },
+    {
+     "word": "sound",
+     "ko": "소리"
+    },
+    {
+     "word": "flower",
+     "ko": "꽃"
+    }
+   ],
+   "story": {
+    "book_id": null,
+    "title": "Pip and the Cloud",
+    "reader": true
+   },
+   "story_ko": "『Pip and the Cloud』 — 핍이 나오는 ou·ow 소리 읽기 책",
+   "home_ko": "창밖에서 구름(cloud)을 찾으면 아이가 입을 크게 벌려 ou 소리를 살려 cloud 라고 읽어 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l14-u6",
+   "level": 14,
+   "kind": "review",
+   "unit_title": "모음 짝꿍 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "32607d96-bfaa-43bd-8f67-26209537de32",
+    "title": "My Good Day"
+   },
+   "story_ko": "『My Good Day』(나의 좋은 하루) — 문을 열며 시작하는 하루 이야기",
+   "home_ko": "모음 짝 낱말 가운데 아이가 고른 하나를 집 안에서 찾아 가리키며 소리 내어 읽어 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l15-u1",
+   "level": 15,
+   "kind": "teach",
+   "unit_title": "ar 낱말",
+   "learned_words": [
+    {
+     "word": "hard",
+     "ko": "단단한"
+    },
+    {
+     "word": "dark",
+     "ko": "어두운"
+    },
+    {
+     "word": "large",
+     "ko": "큰"
+    },
+    {
+     "word": "far",
+     "ko": "멀리"
+    },
+    {
+     "word": "apartment",
+     "ko": "아파트"
+    },
+    {
+     "word": "part",
+     "ko": "부분"
+    },
+    {
+     "word": "market",
+     "ko": "시장"
+    }
+   ],
+   "story": {
+    "book_id": "31eb1c00-f437-4559-a565-312f8244b363",
+    "title": "Is the Market Far?"
+   },
+   "story_ko": "『Is the Market Far?』(시장은 멀까?) — 시장에 가 보자고 하는 이야기",
+   "home_ko": "커튼을 쳐서 방이 어두워지면 아이가 ar 소리를 살려 dark 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l15-u2",
+   "level": 15,
+   "kind": "teach",
+   "unit_title": "or 낱말",
+   "learned_words": [
+    {
+     "word": "forest",
+     "ko": "숲"
+    },
+    {
+     "word": "form",
+     "ko": "모양"
+    },
+    {
+     "word": "floor",
+     "ko": "바닥"
+    },
+    {
+     "word": "store",
+     "ko": "가게"
+    },
+    {
+     "word": "sport",
+     "ko": "운동"
+    },
+    {
+     "word": "board",
+     "ko": "판자"
+    },
+    {
+     "word": "corner",
+     "ko": "모퉁이"
+    },
+    {
+     "word": "course",
+     "ko": "경주 길"
+    },
+    {
+     "word": "warm",
+     "ko": "따뜻한"
+    }
+   ],
+   "story": {
+    "book_id": "eca71449-b364-4dfc-8b77-f05774bca81a",
+    "title": "My Sport at the Store"
+   },
+   "story_ko": "『My Sport at the Store』(가게에서 찾는 내 운동) — 운동 가게에 가고 싶은 이야기",
+   "home_ko": "바닥(floor)과 방 모퉁이(corner)를 손으로 짚으며 아이가 or 소리를 이어 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l15-u3",
+   "level": 15,
+   "kind": "teach",
+   "unit_title": "er·ir·ur 낱말",
+   "learned_words": [
+    {
+     "word": "watermelon",
+     "ko": "수박"
+    },
+    {
+     "word": "hurry",
+     "ko": "서두르다"
+    },
+    {
+     "word": "turn",
+     "ko": "돌다"
+    },
+    {
+     "word": "remember",
+     "ko": "기억하다"
+    },
+    {
+     "word": "skirt",
+     "ko": "치마"
+    },
+    {
+     "word": "first",
+     "ko": "첫째인"
+    },
+    {
+     "word": "number",
+     "ko": "수"
+    },
+    {
+     "word": "center",
+     "ko": "가운데"
+    },
+    {
+     "word": "return",
+     "ko": "돌아오다"
+    },
+    {
+     "word": "shirt",
+     "ko": "셔츠"
+    },
+    {
+     "word": "cover",
+     "ko": "덮개"
+    },
+    {
+     "word": "customer",
+     "ko": "손님"
+    }
+   ],
+   "story": {
+    "book_id": "de6747d9-c597-44c6-be11-04d415c116db",
+    "title": "Hurry, Hurry!"
+   },
+   "story_ko": "『Hurry, Hurry!』(서둘러, 서둘러!) — 시계를 보고 서두르는 이야기",
+   "home_ko": "옷을 고를 때 셔츠(shirt)나 치마(skirt)를 가리키며 아이가 ir 소리를 이어 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l15-u4",
+   "level": 15,
+   "kind": "teach",
+   "unit_title": "oi·oy·aw·au·al 낱말",
+   "learned_words": [
+    {
+     "word": "oil",
+     "ko": "기름"
+    },
+    {
+     "word": "point",
+     "ko": "가리키다"
+    },
+    {
+     "word": "autumn",
+     "ko": "가을"
+    },
+    {
+     "word": "fall",
+     "ko": "떨어지다"
+    },
+    {
+     "word": "tall",
+     "ko": "키가 큰"
+    },
+    {
+     "word": "football",
+     "ko": "축구공"
+    },
+    {
+     "word": "baseball",
+     "ko": "야구공"
+    },
+    {
+     "word": "voice",
+     "ko": "목소리"
+    }
+   ],
+   "story": {
+    "book_id": "69981517-a85e-4cb5-aff6-4765ca95e707",
+    "title": "I Want to Draw Autumn"
+   },
+   "story_ko": "『I Want to Draw Autumn』(가을을 그리고 싶어) — 종이에 가을을 그리고 싶은 이야기",
+   "home_ko": "손가락으로 물건을 가리키며 아이가 oi 소리를 살려 point 라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l15-u5",
+   "level": 15,
+   "kind": "teach",
+   "unit_title": "끝 y 낱말",
+   "learned_words": [
+    {
+     "word": "library",
+     "ko": "도서관"
+    },
+    {
+     "word": "busy",
+     "ko": "바쁜"
+    },
+    {
+     "word": "lazy",
+     "ko": "게으른"
+    },
+    {
+     "word": "ready",
+     "ko": "준비된"
+    },
+    {
+     "word": "party",
+     "ko": "파티"
+    },
+    {
+     "word": "money",
+     "ko": "돈"
+    },
+    {
+     "word": "city",
+     "ko": "도시"
+    },
+    {
+     "word": "company",
+     "ko": "회사"
+    },
+    {
+     "word": "thirty",
+     "ko": "서른"
+    },
+    {
+     "word": "twenty",
+     "ko": "스물"
+    },
+    {
+     "word": "history",
+     "ko": "역사"
+    },
+    {
+     "word": "buy",
+     "ko": "사다"
+    }
+   ],
+   "story": {
+    "book_id": "eb9244ad-3ae5-498b-b09f-562afb46a60f",
+    "title": "Party Day"
+   },
+   "story_ko": "『Party Day』(파티 날) — 파티 준비가 됐는지 묻는 이야기",
+   "home_ko": "나갈 채비가 되면 ready, 바쁜 날에는 busy 를 아이가 끝 y 소리를 살려 말해 보게 해 주세요."
+  },
+  {
+   "island": 3,
+   "island_id": "phonics-island",
+   "unit_id": "i3-l15-u6",
+   "level": 15,
+   "kind": "review",
+   "unit_title": "r이 바꾸는 모음 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "3c5453c7-15ff-4771-a179-6aebbd86a719",
+    "title": "An Autumn Party"
+   },
+   "story_ko": "『An Autumn Party』(가을 파티) — 노란 해 아래 가을 파티를 바라는 이야기",
+   "home_ko": "r 모음 낱말 가운데 아이가 고른 하나를 큰 소리로 한 번, 속삭이듯 한 번 이어 읽어 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l16-u1",
+   "level": 16,
+   "kind": "teach",
+   "unit_title": "여럿이면 -s",
+   "learned_words": [
+    {
+     "word": "a",
+     "ko": "하나의"
+    },
+    {
+     "word": "the",
+     "ko": "그"
+    },
+    {
+     "word": "and",
+     "ko": "그리고"
+    },
+    {
+     "word": "to",
+     "ko": "~로"
+    },
+    {
+     "word": "last",
+     "ko": "마지막"
+    },
+    {
+     "word": "keep",
+     "ko": "지키다"
+    },
+    {
+     "word": "fact",
+     "ko": "사실"
+    },
+    {
+     "word": "break",
+     "ko": "깨다"
+    },
+    {
+     "word": "type",
+     "ko": "종류"
+    },
+    {
+     "word": "film",
+     "ko": "영화"
+    },
+    {
+     "word": "crayon",
+     "ko": "크레용"
+    },
+    {
+     "word": "lie",
+     "ko": "눕다"
+    },
+    {
+     "word": "badminton",
+     "ko": "배드민턴"
+    },
+    {
+     "word": "help",
+     "ko": "돕다"
+    }
+   ],
+   "story": {
+    "book_id": "9f42cfd2-e232-4eff-a0de-19f542b751dc",
+    "title": "Help Me Find a Crayon"
+   },
+   "story_ko": "『Help Me Find a Crayon』(크레용을 찾아 줘) — 크레용을 찾고 고양이를 돕는 이야기",
+   "home_ko": "크레용을 하나, 여럿 놓아 두고 아이가 a crayon 과 crayons 로 나눠 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l16-u2",
+   "level": 16,
+   "kind": "teach",
+   "unit_title": "-es 붙는 말",
+   "learned_words": [
+    {
+     "word": "in",
+     "ko": "안에"
+    },
+    {
+     "word": "on",
+     "ko": "위에"
+    },
+    {
+     "word": "at",
+     "ko": "~에"
+    },
+    {
+     "word": "it",
+     "ko": "그것"
+    },
+    {
+     "word": "business",
+     "ko": "일"
+    },
+    {
+     "word": "news",
+     "ko": "소식"
+    },
+    {
+     "word": "focus",
+     "ko": "집중하다"
+    },
+    {
+     "word": "address",
+     "ko": "주소"
+    },
+    {
+     "word": "discuss",
+     "ko": "의논하다"
+    },
+    {
+     "word": "miss",
+     "ko": "놓치다"
+    },
+    {
+     "word": "church",
+     "ko": "교회"
+    },
+    {
+     "word": "video",
+     "ko": "영상"
+    },
+    {
+     "word": "delicious",
+     "ko": "맛있는"
+    },
+    {
+     "word": "guess",
+     "ko": "짐작하다"
+    }
+   ],
+   "story": {
+    "book_id": "b1188cd5-9240-4e6f-8e10-e2d2ca2c27b7",
+    "title": "Is It Delicious?"
+   },
+   "story_ko": "『Is It Delicious?』(맛있을까?) — 케이크가 맛있을지 생각하는 이야기",
+   "home_ko": "컵을 상자 안(in)과 위(on)에 번갈아 놓으며 아이가 in·on 을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l16-u3",
+   "level": 16,
+   "kind": "teach",
+   "unit_title": "a와 an",
+   "learned_words": [
+    {
+     "word": "i",
+     "ko": "나"
+    },
+    {
+     "word": "you",
+     "ko": "너"
+    },
+    {
+     "word": "he",
+     "ko": "그"
+    },
+    {
+     "word": "she",
+     "ko": "그녀"
+    },
+    {
+     "word": "alright",
+     "ko": "괜찮은"
+    },
+    {
+     "word": "memory",
+     "ko": "기억"
+    },
+    {
+     "word": "issue",
+     "ko": "문제"
+    },
+    {
+     "word": "idea",
+     "ko": "생각"
+    },
+    {
+     "word": "umbrella",
+     "ko": "우산"
+    },
+    {
+     "word": "agree",
+     "ko": "동의하다"
+    },
+    {
+     "word": "basketball",
+     "ko": "농구공"
+    },
+    {
+     "word": "art",
+     "ko": "미술"
+    },
+    {
+     "word": "television",
+     "ko": "텔레비전"
+    },
+    {
+     "word": "begin",
+     "ko": "시작하다"
+    }
+   ],
+   "story": {
+    "book_id": "a0c23d01-5e73-41b5-90a9-014330bd289a",
+    "title": "A Lovely Day"
+   },
+   "story_ko": "『A Lovely Day』(멋진 하루) — 사과를 보며 시작하는 멋진 하루 이야기",
+   "home_ko": "우산(umbrella)을 함께 찾아 아이가 an umbrella 라고 말해 보게 하고, 다른 물건엔 a 를 붙여 보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l16-u4",
+   "level": 16,
+   "kind": "teach",
+   "unit_title": "this·that",
+   "learned_words": [
+    {
+     "word": "we",
+     "ko": "우리"
+    },
+    {
+     "word": "they",
+     "ko": "그들"
+    },
+    {
+     "word": "this",
+     "ko": "이것"
+    },
+    {
+     "word": "that",
+     "ko": "저것"
+    },
+    {
+     "word": "drop",
+     "ko": "떨어뜨리다"
+    },
+    {
+     "word": "size",
+     "ko": "크기"
+    },
+    {
+     "word": "trip",
+     "ko": "여행"
+    },
+    {
+     "word": "file",
+     "ko": "서류철"
+    },
+    {
+     "word": "style",
+     "ko": "모양새"
+    },
+    {
+     "word": "software",
+     "ko": "소프트웨어"
+    },
+    {
+     "word": "speed",
+     "ko": "빠르기"
+    },
+    {
+     "word": "gas",
+     "ko": "가스"
+    },
+    {
+     "word": "build",
+     "ko": "짓다"
+    },
+    {
+     "word": "blood",
+     "ko": "피"
+    }
+   ],
+   "story": {
+    "book_id": "539f606b-f4a4-4db6-8a9f-266b480b13a5",
+    "title": "This and That"
+   },
+   "story_ko": "『This and That』(이것과 저것) — 모자를 두고 이것과 저것을 가리키는 이야기",
+   "home_ko": "가까운 물건은 this, 먼 물건은 that — 아이가 손가락으로 가리키며 말하는 놀이를 해 보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l16-u5",
+   "level": 16,
+   "kind": "teach",
+   "unit_title": "문장 첫 대문자",
+   "learned_words": [
+    {
+     "word": "what",
+     "ko": "무엇"
+    },
+    {
+     "word": "who",
+     "ko": "누구"
+    },
+    {
+     "word": "where",
+     "ko": "어디"
+    },
+    {
+     "word": "when",
+     "ko": "언제"
+    },
+    {
+     "word": "left",
+     "ko": "왼쪽"
+    },
+    {
+     "word": "burn",
+     "ko": "타다"
+    },
+    {
+     "word": "live",
+     "ko": "살다"
+    },
+    {
+     "word": "skin",
+     "ko": "피부"
+    },
+    {
+     "word": "plastic",
+     "ko": "플라스틱"
+    },
+    {
+     "word": "give",
+     "ko": "주다"
+    },
+    {
+     "word": "dialogue",
+     "ko": "대화"
+    },
+    {
+     "word": "website",
+     "ko": "웹사이트"
+    },
+    {
+     "word": "listen",
+     "ko": "듣다"
+    },
+    {
+     "word": "double",
+     "ko": "두 배"
+    }
+   ],
+   "story": {
+    "book_id": "95aeb13e-df77-40d8-8947-c6d892852c04",
+    "title": "Listen!"
+   },
+   "story_ko": "『Listen!』(들어 봐!) — 들리는 소리가 종소리인지 생각하는 이야기",
+   "home_ko": "눈을 감고 집 안 소리를 들어 본 뒤, 아이가 listen 이라고 말하며 무슨 소리인지 알려 주게 해 보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l16-u6",
+   "level": 16,
+   "kind": "review",
+   "unit_title": "자주 보는 말 1 · 여럿 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "dc791e69-e42e-4028-8eb5-9d1b5e453f61",
+    "title": "Baba, Help Me"
+   },
+   "story_ko": "『Baba, Help Me』(아빠, 도와줘요) — 맛있는 케이크 앞에서 아빠를 부르는 이야기",
+   "home_ko": "지난 낱말 중 아이가 고른 것 하나를 집 안에서 찾아 보여 주면, 그 낱말을 말하는 걸 들어 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l17-u1",
+   "level": 17,
+   "kind": "teach",
+   "unit_title": "-ing 동작",
+   "learned_words": [
+    {
+     "word": "why",
+     "ko": "왜"
+    },
+    {
+     "word": "how",
+     "ko": "어떻게"
+    },
+    {
+     "word": "be",
+     "ko": "~이다"
+    },
+    {
+     "word": "do",
+     "ko": "하다"
+    },
+    {
+     "word": "right",
+     "ko": "오른쪽"
+    },
+    {
+     "word": "true",
+     "ko": "참인"
+    },
+    {
+     "word": "laser",
+     "ko": "레이저"
+    },
+    {
+     "word": "wear",
+     "ko": "입다"
+    },
+    {
+     "word": "recreation",
+     "ko": "놀이 시간"
+    },
+    {
+     "word": "ribbon",
+     "ko": "리본"
+    },
+    {
+     "word": "learn",
+     "ko": "배우다"
+    },
+    {
+     "word": "habit",
+     "ko": "버릇"
+    },
+    {
+     "word": "danger",
+     "ko": "위험"
+    },
+    {
+     "word": "country",
+     "ko": "나라"
+    }
+   ],
+   "story": {
+    "book_id": "4278ba86-b69a-4772-8734-9d052888a728",
+    "title": "Whose Ribbon"
+   },
+   "story_ko": "『Whose Ribbon』(누구 리본일까?) — 리본을 갖고 싶은 아이의 이야기",
+   "home_ko": "옷을 입을 때 아이가 오른쪽(right) 팔부터 넣으며 wear·right 를 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l17-u2",
+   "level": 17,
+   "kind": "teach",
+   "unit_title": "-ed 지난 일",
+   "learned_words": [
+    {
+     "word": "have",
+     "ko": "가지다"
+    },
+    {
+     "word": "can",
+     "ko": "할 수 있다"
+    },
+    {
+     "word": "will",
+     "ko": "~할 것이다"
+    },
+    {
+     "word": "not",
+     "ko": "아니다"
+    },
+    {
+     "word": "nation",
+     "ko": "나라"
+    },
+    {
+     "word": "next",
+     "ko": "다음"
+    },
+    {
+     "word": "frog",
+     "ko": "개구리"
+    },
+    {
+     "word": "pet",
+     "ko": "반려동물"
+    },
+    {
+     "word": "sheep",
+     "ko": "양"
+    },
+    {
+     "word": "snake",
+     "ko": "뱀"
+    },
+    {
+     "word": "balloon",
+     "ko": "풍선"
+    },
+    {
+     "word": "rainbow",
+     "ko": "무지개"
+    },
+    {
+     "word": "great",
+     "ko": "멋진"
+    },
+    {
+     "word": "group",
+     "ko": "무리"
+    }
+   ],
+   "story": {
+    "book_id": "a663df60-e2a3-4c17-ba36-5390db5f79a5",
+    "title": "My Jungle Pet"
+   },
+   "story_ko": "『My Jungle Pet』(나의 정글 애완동물) — 반려동물을 갖고 싶은 아이의 이야기",
+   "home_ko": "인형이나 그림책 속 동물에서 frog·sheep·snake 를 함께 찾아 아이가 이름을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l17-u3",
+   "level": 17,
+   "kind": "teach",
+   "unit_title": "물음표 문장",
+   "learned_words": [
+    {
+     "word": "no",
+     "ko": "아니"
+    },
+    {
+     "word": "yes",
+     "ko": "응"
+    },
+    {
+     "word": "of",
+     "ko": "~의"
+    },
+    {
+     "word": "for",
+     "ko": "~을 위해"
+    },
+    {
+     "word": "castle",
+     "ko": "성"
+    },
+    {
+     "word": "island",
+     "ko": "섬"
+    },
+    {
+     "word": "giraffe",
+     "ko": "기린"
+    },
+    {
+     "word": "zebra",
+     "ko": "얼룩말"
+    },
+    {
+     "word": "dolphin",
+     "ko": "돌고래"
+    },
+    {
+     "word": "whale",
+     "ko": "고래"
+    },
+    {
+     "word": "ant",
+     "ko": "개미"
+    },
+    {
+     "word": "bug",
+     "ko": "벌레"
+    },
+    {
+     "word": "put",
+     "ko": "놓다"
+    },
+    {
+     "word": "couple",
+     "ko": "두 사람"
+    }
+   ],
+   "story": {
+    "book_id": "cd810582-f12d-41ff-be6f-ece946666950",
+    "title": "I Hope I See"
+   },
+   "story_ko": "『I Hope I See』(용일까?) — 집을 보며 성도 보고 싶어 하는 이야기",
+   "home_ko": "보호자가 장난감을 들고 「이거 기린?」 하고 물으면 아이가 yes·no 로 답해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l17-u4",
+   "level": 17,
+   "kind": "teach",
+   "unit_title": "반대말 짝",
+   "learned_words": [
+    {
+     "word": "with",
+     "ko": "~와 함께"
+    },
+    {
+     "word": "from",
+     "ko": "~에서"
+    },
+    {
+     "word": "by",
+     "ko": "~옆에"
+    },
+    {
+     "word": "but",
+     "ko": "그러나"
+    },
+    {
+     "word": "nest",
+     "ko": "둥지"
+    },
+    {
+     "word": "leaf",
+     "ko": "잎"
+    },
+    {
+     "word": "seed",
+     "ko": "씨앗"
+    },
+    {
+     "word": "bean",
+     "ko": "콩"
+    },
+    {
+     "word": "lemon",
+     "ko": "레몬"
+    },
+    {
+     "word": "melon",
+     "ko": "멜론"
+    },
+    {
+     "word": "pear",
+     "ko": "배(과일)"
+    },
+    {
+     "word": "strawberry",
+     "ko": "딸기"
+    },
+    {
+     "word": "scissors",
+     "ko": "가위"
+    },
+    {
+     "word": "cousin",
+     "ko": "사촌"
+    }
+   ],
+   "story": {
+    "book_id": "de6f092b-3371-4a52-8d68-d1324b628de2",
+    "title": "Big and Small"
+   },
+   "story_ko": "『Big and Small』(크고 작은 것) — 나무를 보며 씨앗을 찾는 이야기",
+   "home_ko": "집에 있는 과일을 보며 아이가 lemon·pear·strawberry 가운데 맞는 이름을 짝지어 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l17-u5",
+   "level": 17,
+   "kind": "teach",
+   "unit_title": "같은 소리 다른 철자",
+   "learned_words": [
+    {
+     "word": "or",
+     "ko": "또는"
+    },
+    {
+     "word": "so",
+     "ko": "그래서"
+    },
+    {
+     "word": "all",
+     "ko": "모두"
+    },
+    {
+     "word": "some",
+     "ko": "조금"
+    },
+    {
+     "word": "honey",
+     "ko": "꿀"
+    },
+    {
+     "word": "pie",
+     "ko": "파이"
+    },
+    {
+     "word": "toast",
+     "ko": "토스트"
+    },
+    {
+     "word": "tea",
+     "ko": "차"
+    },
+    {
+     "word": "snack",
+     "ko": "간식"
+    },
+    {
+     "word": "picnic",
+     "ko": "소풍"
+    },
+    {
+     "word": "pocket",
+     "ko": "주머니"
+    },
+    {
+     "word": "glove",
+     "ko": "장갑"
+    },
+    {
+     "word": "favorite",
+     "ko": "가장 좋아하는"
+    },
+    {
+     "word": "carry",
+     "ko": "나르다"
+    }
+   ],
+   "story": {
+    "book_id": "e01e5a7c-9a32-4436-87ff-f1b0040866ac",
+    "title": "The Picnic"
+   },
+   "story_ko": "『The Picnic』(소풍) — 소풍을 가고 싶은 아이의 이야기",
+   "home_ko": "장갑(glove)이나 옷 주머니(pocket)를 찾으면 아이가 그 낱말로 이름을 붙여 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l17-u6",
+   "level": 17,
+   "kind": "review",
+   "unit_title": "자주 보는 말 2 · 동작 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "76fbcadb-e28b-477e-b0b6-38cfffd9e5e5",
+    "title": "My Pet Frog"
+   },
+   "story_ko": "『My Pet Frog』(나의 애완 개구리) — 새를 보며 부엉이도 보고 싶은 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 좋아하는 것을 골라, 그 낱말과 어울리는 물건을 집에서 함께 찾아보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l18-u1",
+   "level": 18,
+   "kind": "teach",
+   "unit_title": "합쳐진 낱말",
+   "learned_words": [
+    {
+     "word": "any",
+     "ko": "어떤"
+    },
+    {
+     "word": "many",
+     "ko": "많은"
+    },
+    {
+     "word": "much",
+     "ko": "많이"
+    },
+    {
+     "word": "very",
+     "ko": "아주"
+    },
+    {
+     "word": "week",
+     "ko": "주"
+    },
+    {
+     "word": "weekend",
+     "ko": "주말"
+    },
+    {
+     "word": "homework",
+     "ko": "숙제"
+    },
+    {
+     "word": "subway",
+     "ko": "지하철"
+    },
+    {
+     "word": "human",
+     "ko": "사람"
+    },
+    {
+     "word": "scarf",
+     "ko": "목도리"
+    },
+    {
+     "word": "sweater",
+     "ko": "스웨터"
+    },
+    {
+     "word": "jeans",
+     "ko": "청바지"
+    },
+    {
+     "word": "move",
+     "ko": "움직이다"
+    },
+    {
+     "word": "marry",
+     "ko": "결혼하다"
+    }
+   ],
+   "story": {
+    "book_id": "f7edbc84-de5f-4a65-873c-a6679d39b159",
+    "title": "The Treasure Box"
+   },
+   "story_ko": "『The Treasure Box』(보물 상자) — 상자 안에 보물이 있을 것 같은 이야기",
+   "home_ko": "옷장에서 목도리(scarf)·스웨터(sweater)·청바지(jeans)를 찾아 아이가 하나씩 이름을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l18-u2",
+   "level": 18,
+   "kind": "teach",
+   "unit_title": "두 마디 낱말",
+   "learned_words": [
+    {
+     "word": "too",
+     "ko": "너무"
+    },
+    {
+     "word": "here",
+     "ko": "여기"
+    },
+    {
+     "word": "there",
+     "ko": "거기"
+    },
+    {
+     "word": "now",
+     "ko": "지금"
+    },
+    {
+     "word": "problem",
+     "ko": "문제"
+    },
+    {
+     "word": "question",
+     "ko": "질문"
+    },
+    {
+     "word": "second",
+     "ko": "두 번째"
+    },
+    {
+     "word": "program",
+     "ko": "프로그램"
+    },
+    {
+     "word": "present",
+     "ko": "선물"
+    },
+    {
+     "word": "control",
+     "ko": "조절하다"
+    },
+    {
+     "word": "design",
+     "ko": "디자인"
+    },
+    {
+     "word": "condition",
+     "ko": "상태"
+    },
+    {
+     "word": "love",
+     "ko": "사랑하다"
+    },
+    {
+     "word": "early",
+     "ko": "이른"
+    }
+   ],
+   "story": {
+    "book_id": "b7132833-4e6b-47f2-9bbe-5a73a656e39f",
+    "title": "A Present for Bear"
+   },
+   "story_ko": "『A Present for Bear』(곰에게 줄 선물) — 선물을 받고 싶은 곰 이야기",
+   "home_ko": "방 두 곳을 here·there 로 정하고, 아이가 인형을 옮기며 here, there 를 말하는 놀이를 해 보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l18-u3",
+   "level": 18,
+   "kind": "teach",
+   "unit_title": "소리 안 나는 글자",
+   "learned_words": [
+    {
+     "word": "again",
+     "ko": "다시"
+    },
+    {
+     "word": "also",
+     "ko": "또한"
+    },
+    {
+     "word": "always",
+     "ko": "언제나"
+    },
+    {
+     "word": "never",
+     "ko": "절대 안"
+    },
+    {
+     "word": "night",
+     "ko": "밤"
+    },
+    {
+     "word": "light",
+     "ko": "빛"
+    },
+    {
+     "word": "member",
+     "ko": "회원"
+    },
+    {
+     "word": "fight",
+     "ko": "싸우다"
+    },
+    {
+     "word": "weight",
+     "ko": "무게"
+    },
+    {
+     "word": "uniform",
+     "ko": "교복"
+    },
+    {
+     "word": "towel",
+     "ko": "수건"
+    },
+    {
+     "word": "shower",
+     "ko": "샤워"
+    },
+    {
+     "word": "welcome",
+     "ko": "환영하다"
+    },
+    {
+     "word": "area",
+     "ko": "구역"
+    }
+   ],
+   "story": {
+    "book_id": "3c888f64-f071-4ba2-8cd6-12a771f00aa2",
+    "title": "A Light in the Night"
+   },
+   "story_ko": "『A Light in the Night』(밤의 불빛) — 해가 빛이라는 데서 시작하는 이야기",
+   "home_ko": "씻고 나와 수건을 건네받을 때 아이가 towel, shower 를 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l18-u4",
+   "level": 18,
+   "kind": "teach",
+   "unit_title": "부드러운 c·g",
+   "learned_words": [
+    {
+     "word": "often",
+     "ko": "자주"
+    },
+    {
+     "word": "only",
+     "ko": "오직"
+    },
+    {
+     "word": "just",
+     "ko": "그냥"
+    },
+    {
+     "word": "please",
+     "ko": "제발"
+    },
+    {
+     "word": "bridge",
+     "ko": "다리"
+    },
+    {
+     "word": "race",
+     "ko": "달리기 시합"
+    },
+    {
+     "word": "science",
+     "ko": "과학"
+    },
+    {
+     "word": "prince",
+     "ko": "왕자"
+    },
+    {
+     "word": "twice",
+     "ko": "두 번"
+    },
+    {
+     "word": "circle",
+     "ko": "동그라미"
+    },
+    {
+     "word": "stairs",
+     "ko": "계단"
+    },
+    {
+     "word": "roof",
+     "ko": "지붕"
+    },
+    {
+     "word": "become",
+     "ko": "되다"
+    },
+    {
+     "word": "forget",
+     "ko": "잊다"
+    }
+   ],
+   "story": {
+    "book_id": "7a2a99b4-ae65-4b69-bd97-21b2e5b15f12",
+    "title": "The Prince and the Race"
+   },
+   "story_ko": "『The Prince and the Race』(왕자와 달리기) — 달리기 시합을 좋아하는 왕자 이야기",
+   "home_ko": "집 안에서 동그라미 모양 물건을 함께 찾아, 찾을 때마다 아이가 circle 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l18-u5",
+   "level": 18,
+   "kind": "teach",
+   "unit_title": "무리 짓기",
+   "learned_words": [
+    {
+     "word": "well",
+     "ko": "잘"
+    },
+    {
+     "word": "off",
+     "ko": "떨어져"
+    },
+    {
+     "word": "out",
+     "ko": "밖으로"
+    },
+    {
+     "word": "over",
+     "ko": "위로 넘어"
+    },
+    {
+     "word": "curtain",
+     "ko": "커튼"
+    },
+    {
+     "word": "fence",
+     "ko": "울타리"
+    },
+    {
+     "word": "garage",
+     "ko": "차고"
+    },
+    {
+     "word": "lamp",
+     "ko": "전등"
+    },
+    {
+     "word": "mirror",
+     "ko": "거울"
+    },
+    {
+     "word": "shelf",
+     "ko": "선반"
+    },
+    {
+     "word": "blanket",
+     "ko": "담요"
+    },
+    {
+     "word": "bowl",
+     "ko": "그릇"
+    },
+    {
+     "word": "sure",
+     "ko": "확실한"
+    },
+    {
+     "word": "sorry",
+     "ko": "미안한"
+    }
+   ],
+   "story": {
+    "book_id": "938e5037-e780-4d39-9381-aa36da0eb0cf",
+    "title": "Aunty and the House"
+   },
+   "story_ko": "『Aunty and the House』(이모의 집) — 이모 집에서 울타리를 바라는 이야기",
+   "home_ko": "거울·전등·담요 가운데 둘을 골라 아이가 mirror·lamp 처럼 이름을 붙이며 가리켜 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l18-u6",
+   "level": 18,
+   "kind": "review",
+   "unit_title": "낱말 짜임 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "53b054a9-1547-4c73-9b9a-4fff33c53ada",
+    "title": "I Need a Scarf"
+   },
+   "story_ko": "『I Need a Scarf』(목도리가 필요해요) — 눈이 와서 목도리가 필요한 이야기",
+   "home_ko": "지난 낱말 중 아이가 고른 두 개에 맞는 물건을 찾아오면, 아이가 그 낱말을 말하는 것을 들어 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l19-u1",
+   "level": 19,
+   "kind": "teach",
+   "unit_title": "때 낱말",
+   "learned_words": [
+    {
+     "word": "under",
+     "ko": "아래에"
+    },
+    {
+     "word": "into",
+     "ko": "안으로"
+    },
+    {
+     "word": "about",
+     "ko": "~에 대해"
+    },
+    {
+     "word": "after",
+     "ko": "뒤에"
+    },
+    {
+     "word": "summer",
+     "ko": "여름"
+    },
+    {
+     "word": "season",
+     "ko": "계절"
+    },
+    {
+     "word": "winter",
+     "ko": "겨울"
+    },
+    {
+     "word": "dish",
+     "ko": "접시"
+    },
+    {
+     "word": "plate",
+     "ko": "납작한 접시"
+    },
+    {
+     "word": "pan",
+     "ko": "프라이팬"
+    },
+    {
+     "word": "pot",
+     "ko": "냄비"
+    },
+    {
+     "word": "oven",
+     "ko": "오븐"
+    },
+    {
+     "word": "nature",
+     "ko": "자연"
+    },
+    {
+     "word": "work",
+     "ko": "일하다"
+    }
+   ],
+   "story": {
+    "book_id": "d20a6646-0d17-484c-a862-183cbf0de4a0",
+    "title": "Winter and Summer"
+   },
+   "story_ko": "『Winter and Summer』(겨울과 여름) — 눈을 보며 겨울을 느끼는 이야기",
+   "home_ko": "찬장의 접시(dish)·냄비(pot)·프라이팬(pan)을 함께 보며 아이가 이름을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l19-u2",
+   "level": 19,
+   "kind": "teach",
+   "unit_title": "자리 낱말",
+   "learned_words": [
+    {
+     "word": "before",
+     "ko": "전에"
+    },
+    {
+     "word": "because",
+     "ko": "왜냐하면"
+    },
+    {
+     "word": "if",
+     "ko": "만약"
+    },
+    {
+     "word": "than",
+     "ko": "~보다"
+    },
+    {
+     "word": "court",
+     "ko": "경기장"
+    },
+    {
+     "word": "front",
+     "ko": "앞"
+    },
+    {
+     "word": "land",
+     "ko": "땅"
+    },
+    {
+     "word": "heavy",
+     "ko": "무거운"
+    },
+    {
+     "word": "west",
+     "ko": "서쪽"
+    },
+    {
+     "word": "east",
+     "ko": "동쪽"
+    },
+    {
+     "word": "middle",
+     "ko": "가운데"
+    },
+    {
+     "word": "wheel",
+     "ko": "바퀴"
+    },
+    {
+     "word": "culture",
+     "ko": "문화"
+    },
+    {
+     "word": "world",
+     "ko": "세계"
+    }
+   ],
+   "story": {
+    "book_id": "daba4cee-97b7-414d-aad3-e0aadca45908",
+    "title": "Hey, Everybody!"
+   },
+   "story_ko": "『Hey, Everybody!』(여러분, 안녕!) — 재미있는 원숭이를 소개하는 이야기",
+   "home_ko": "방의 앞(front)과 가운데(middle)를 정해, 아이가 그 자리에 서며 front·middle 을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l19-u3",
+   "level": 19,
+   "kind": "teach",
+   "unit_title": "사람 낱말",
+   "learned_words": [
+    {
+     "word": "as",
+     "ko": "~처럼"
+    },
+    {
+     "word": "around",
+     "ko": "둘레에"
+    },
+    {
+     "word": "away",
+     "ko": "멀리"
+    },
+    {
+     "word": "back",
+     "ko": "뒤로"
+    },
+    {
+     "word": "team",
+     "ko": "팀"
+    },
+    {
+     "word": "guy",
+     "ko": "남자"
+    },
+    {
+     "word": "adult",
+     "ko": "어른"
+    },
+    {
+     "word": "partner",
+     "ko": "짝"
+    },
+    {
+     "word": "parent",
+     "ko": "부모"
+    },
+    {
+     "word": "people",
+     "ko": "사람들"
+    },
+    {
+     "word": "police",
+     "ko": "경찰"
+    },
+    {
+     "word": "rocket",
+     "ko": "로켓"
+    },
+    {
+     "word": "near",
+     "ko": "가까이"
+    },
+    {
+     "word": "word",
+     "ko": "낱말"
+    }
+   ],
+   "story": {
+    "book_id": "7cca0853-0cf6-444b-ba41-f2ff617237ab",
+    "title": "The Rocket Is Somewhere"
+   },
+   "story_ko": "『The Rocket Is Somewhere』(로켓은 어딘가에) — 로봇에게 로켓이 필요한 이야기",
+   "home_ko": "가족 사진을 보며 아이가 parent·adult·people 가운데 어울리는 낱말을 붙여 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l19-u4",
+   "level": 19,
+   "kind": "teach",
+   "unit_title": "마음 낱말",
+   "learned_words": [
+    {
+     "word": "every",
+     "ko": "모든"
+    },
+    {
+     "word": "both",
+     "ko": "둘 다"
+    },
+    {
+     "word": "another",
+     "ko": "또 하나"
+    },
+    {
+     "word": "enough",
+     "ko": "충분한"
+    },
+    {
+     "word": "mind",
+     "ko": "마음"
+    },
+    {
+     "word": "worry",
+     "ko": "걱정하다"
+    },
+    {
+     "word": "dream",
+     "ko": "꿈"
+    },
+    {
+     "word": "planet",
+     "ko": "행성"
+    },
+    {
+     "word": "coin",
+     "ko": "동전"
+    },
+    {
+     "word": "gift",
+     "ko": "선물"
+    },
+    {
+     "word": "certain",
+     "ko": "확실한"
+    },
+    {
+     "word": "stamp",
+     "ko": "우표"
+    },
+    {
+     "word": "visit",
+     "ko": "방문하다"
+    },
+    {
+     "word": "restaurant",
+     "ko": "식당"
+    }
+   ],
+   "story": {
+    "book_id": "27b8464d-dc6f-4582-b53f-749bbd3ea1c0",
+    "title": "The Villager and the Gift"
+   },
+   "story_ko": "『The Villager and the Gift』(마을 사람과 선물) — 식당 식탁을 보며 시작하는 이야기",
+   "home_ko": "동전(coin)이나 우표(stamp)를 찾아 보여 주면 아이가 그 낱말을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l19-u5",
+   "level": 19,
+   "kind": "teach",
+   "unit_title": "날씨·자연",
+   "learned_words": [
+    {
+     "word": "could",
+     "ko": "할 수 있었다"
+    },
+    {
+     "word": "should",
+     "ko": "해야 한다"
+    },
+    {
+     "word": "must",
+     "ko": "꼭 해야 한다"
+    },
+    {
+     "word": "may",
+     "ko": "해도 된다"
+    },
+    {
+     "word": "heat",
+     "ko": "열"
+    },
+    {
+     "word": "envelope",
+     "ko": "봉투"
+    },
+    {
+     "word": "diary",
+     "ko": "일기장"
+    },
+    {
+     "word": "dictionary",
+     "ko": "사전"
+    },
+    {
+     "word": "magazine",
+     "ko": "잡지"
+    },
+    {
+     "word": "photo",
+     "ko": "사진"
+    },
+    {
+     "word": "puzzle",
+     "ko": "퍼즐"
+    },
+    {
+     "word": "mask",
+     "ko": "가면"
+    },
+    {
+     "word": "service",
+     "ko": "서비스"
+    },
+    {
+     "word": "beauty",
+     "ko": "아름다움"
+    }
+   ],
+   "story": {
+    "book_id": "75f9a78e-b0f0-4891-80f3-da87693c62ab",
+    "title": "Mum's Desk"
+   },
+   "story_ko": "『Mum's Desk』(엄마의 책상) — 엄마 책상에서 일기장을 찾는 이야기",
+   "home_ko": "책장에서 사전(dictionary)·잡지(magazine)·사진(photo)을 찾아 아이가 이름을 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l19-u6",
+   "level": 19,
+   "kind": "review",
+   "unit_title": "생활 낱말 무리 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "d16f9e1c-d728-436b-b413-e0823810d468",
+    "title": "Everybody Makes a Wish"
+   },
+   "story_ko": "『Everybody Makes a Wish』(모두의 소원) — 해를 보며 여름을 느끼는 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 고른 하나를 정해, 그 물건이 집 어디에 있는지 함께 가 보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l20-u1",
+   "level": 20,
+   "kind": "teach",
+   "unit_title": "수 11~100",
+   "learned_words": [
+    {
+     "word": "might",
+     "ko": "할지도 모른다"
+    },
+    {
+     "word": "nothing",
+     "ko": "아무것도"
+    },
+    {
+     "word": "ago",
+     "ko": "전에"
+    },
+    {
+     "word": "already",
+     "ko": "벌써"
+    },
+    {
+     "word": "eleven",
+     "ko": "열하나"
+    },
+    {
+     "word": "hundred",
+     "ko": "백"
+    },
+    {
+     "word": "third",
+     "ko": "세 번째"
+    },
+    {
+     "word": "thirteen",
+     "ko": "열셋"
+    },
+    {
+     "word": "twelve",
+     "ko": "열둘"
+    },
+    {
+     "word": "crown",
+     "ko": "왕관"
+    },
+    {
+     "word": "ghost",
+     "ko": "유령"
+    },
+    {
+     "word": "giant",
+     "ko": "거인"
+    },
+    {
+     "word": "care",
+     "ko": "돌보다"
+    },
+    {
+     "word": "full",
+     "ko": "가득 찬"
+    }
+   ],
+   "story": {
+    "book_id": "cf316548-cda4-4258-9ada-b8ceff9012ee",
+    "title": "The Naughty Ghost"
+   },
+   "story_ko": "『The Naughty Ghost』(장난꾸러기 유령) — 모자 대신 왕관을 바라는 이야기",
+   "home_ko": "숟가락을 열한 개, 열두 개 늘어놓으며 아이가 eleven·twelve 를 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l20-u2",
+   "level": 20,
+   "kind": "teach",
+   "unit_title": "학교 낱말",
+   "learned_words": [
+    {
+     "word": "almost",
+     "ko": "거의"
+    },
+    {
+     "word": "ahead",
+     "ko": "앞에"
+    },
+    {
+     "word": "along",
+     "ko": "따라서"
+    },
+    {
+     "word": "above",
+     "ko": "위에"
+    },
+    {
+     "word": "test",
+     "ko": "시험"
+    },
+    {
+     "word": "music",
+     "ko": "음악"
+    },
+    {
+     "word": "project",
+     "ko": "과제"
+    },
+    {
+     "word": "lesson",
+     "ko": "수업"
+    },
+    {
+     "word": "picture",
+     "ko": "그림"
+    },
+    {
+     "word": "example",
+     "ko": "예"
+    },
+    {
+     "word": "tower",
+     "ko": "탑"
+    },
+    {
+     "word": "palace",
+     "ko": "궁전"
+    },
+    {
+     "word": "office",
+     "ko": "사무실"
+    },
+    {
+     "word": "high",
+     "ko": "높은"
+    }
+   ],
+   "story": {
+    "book_id": "0d10a4e3-de99-4336-8b56-eeef92a6c4d1",
+    "title": "A Picture of the Palace"
+   },
+   "story_ko": "『A Picture of the Palace』(궁궐 그림) — 열 시에 궁궐에 가고 싶은 이야기",
+   "home_ko": "아이가 그린 그림을 보여 주며 picture 라고 말해 보게 하고, 보호자는 그림 이야기를 들어 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l20-u3",
+   "level": 20,
+   "kind": "teach",
+   "unit_title": "먹는 것",
+   "learned_words": [
+    {
+     "word": "across",
+     "ko": "가로질러"
+    },
+    {
+     "word": "below",
+     "ko": "아래에"
+    },
+    {
+     "word": "behind",
+     "ko": "뒤에"
+    },
+    {
+     "word": "beside",
+     "ko": "옆에"
+    },
+    {
+     "word": "steak",
+     "ko": "스테이크"
+    },
+    {
+     "word": "taste",
+     "ko": "맛보다"
+    },
+    {
+     "word": "breakfast",
+     "ko": "아침밥"
+    },
+    {
+     "word": "smell",
+     "ko": "냄새 맡다"
+    },
+    {
+     "word": "sugar",
+     "ko": "설탕"
+    },
+    {
+     "word": "biscuit",
+     "ko": "비스킷"
+    },
+    {
+     "word": "coffee",
+     "ko": "커피"
+    },
+    {
+     "word": "pool",
+     "ko": "수영장"
+    },
+    {
+     "word": "air",
+     "ko": "공기"
+    },
+    {
+     "word": "little",
+     "ko": "작은"
+    }
+   ],
+   "story": {
+    "book_id": "c3d5cef8-68a0-4579-82a9-23e0b450e2bf",
+    "title": "Breakfast Time"
+   },
+   "story_ko": "『Breakfast Time』(아침밥 시간) — 달걀이 먹고 싶은 아침밥 이야기",
+   "home_ko": "아침밥(breakfast)을 먹을 때 음식 냄새를 맡으며 아이가 smell, taste 를 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l20-u4",
+   "level": 20,
+   "kind": "teach",
+   "unit_title": "놀이·운동",
+   "learned_words": [
+    {
+     "word": "between",
+     "ko": "사이에"
+    },
+    {
+     "word": "during",
+     "ko": "동안"
+    },
+    {
+     "word": "against",
+     "ko": "~에 맞서"
+    },
+    {
+     "word": "however",
+     "ko": "그러나"
+    },
+    {
+     "word": "club",
+     "ko": "동아리"
+    },
+    {
+     "word": "movie",
+     "ko": "영화"
+    },
+    {
+     "word": "festival",
+     "ko": "축제"
+    },
+    {
+     "word": "tennis",
+     "ko": "테니스"
+    },
+    {
+     "word": "bubble",
+     "ko": "비눗방울"
+    },
+    {
+     "word": "brick",
+     "ko": "벽돌"
+    },
+    {
+     "word": "field",
+     "ko": "들판"
+    },
+    {
+     "word": "basket",
+     "ko": "바구니"
+    },
+    {
+     "word": "read",
+     "ko": "읽다"
+    },
+    {
+     "word": "difficult",
+     "ko": "어려운"
+    }
+   ],
+   "story": {
+    "book_id": "c7ecc7fe-405c-4802-a4bf-2200fd67175b",
+    "title": "Play in the Field"
+   },
+   "story_ko": "『Play in the Field』(들판에서 놀기) — 공을 보고 테니스를 치고 싶은 이야기",
+   "home_ko": "빨래 바구니에 양말 뭉치를 던져 넣으며 아이가 basket 이라고 말해 보게 해 주세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l20-u5",
+   "level": 20,
+   "kind": "teach",
+   "unit_title": "우리 마을",
+   "learned_words": [
+    {
+     "word": "together",
+     "ko": "함께"
+    },
+    {
+     "word": "today",
+     "ko": "오늘"
+    },
+    {
+     "word": "tomorrow",
+     "ko": "내일"
+    },
+    {
+     "word": "tonight",
+     "ko": "오늘 밤"
+    },
+    {
+     "word": "color",
+     "ko": "색"
+    },
+    {
+     "word": "cost",
+     "ko": "값"
+    },
+    {
+     "word": "gentleman",
+     "ko": "신사"
+    },
+    {
+     "word": "knee",
+     "ko": "무릎"
+    },
+    {
+     "word": "toe",
+     "ko": "발가락"
+    },
+    {
+     "word": "cheek",
+     "ko": "볼"
+    },
+    {
+     "word": "shoulder",
+     "ko": "어깨"
+    },
+    {
+     "word": "tongue",
+     "ko": "혀"
+    },
+    {
+     "word": "pass",
+     "ko": "건네다"
+    }
+   ],
+   "story": {
+    "book_id": "6cba1ba1-7810-4032-bc88-4cb48c606c9c",
+    "title": "Time to Celebrate"
+   },
+   "story_ko": "『Time to Celebrate』(축하하는 시간) — 기쁜 일을 축하하고 싶은 이야기",
+   "home_ko": "아이가 어깨(shoulder)·무릎(knee)·발가락(toe)을 차례로 짚으며 낱말을 말하는 몸 놀이를 해 보세요."
+  },
+  {
+   "island": 4,
+   "island_id": "word-island",
+   "unit_id": "i4-l20-u6",
+   "level": 20,
+   "kind": "review",
+   "unit_title": "교과 낱말 무리 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "44b0d052-38d6-41c4-b954-cce663a25884",
+    "title": "Back to the Tower"
+   },
+   "story_ko": "『Back to the Tower』(탑으로 되돌아가기) — 한 시에 탑에 가고 싶은 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 고른 둘을 짝지어, 각 낱말에 맞는 물건을 집에서 찾아보세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l21-u1",
+   "level": 21,
+   "kind": "teach",
+   "unit_title": "좋아하는 것 말하기",
+   "learned_words": [
+    {
+     "word": "yesterday",
+     "ko": "어제"
+    },
+    {
+     "word": "brain",
+     "ko": "뇌"
+    },
+    {
+     "word": "fur",
+     "ko": "털"
+    },
+    {
+     "word": "wing",
+     "ko": "날개"
+    },
+    {
+     "word": "cage",
+     "ko": "새장"
+    },
+    {
+     "word": "lamb",
+     "ko": "어린 양"
+    },
+    {
+     "word": "mushroom",
+     "ko": "버섯"
+    },
+    {
+     "word": "pepper",
+     "ko": "고추"
+    },
+    {
+     "word": "airport",
+     "ko": "공항"
+    },
+    {
+     "word": "hotel",
+     "ko": "호텔"
+    },
+    {
+     "word": "cinema",
+     "ko": "영화관"
+    },
+    {
+     "word": "museum",
+     "ko": "박물관"
+    },
+    {
+     "word": "dentist",
+     "ko": "치과 의사"
+    },
+    {
+     "word": "triangle",
+     "ko": "세모"
+    },
+    {
+     "word": "zero",
+     "ko": "영"
+    }
+   ],
+   "story": {
+    "book_id": "b276e0ac-088d-4162-97da-aa716de8d1e0",
+    "title": "Things I Like"
+   },
+   "story_ko": "『Things I Like』(내가 좋아하는 것들) — 고양이의 보드라운 털처럼 좋아하는 것을 말해요",
+   "home_ko": "집에 있는 물건 가운데 아이가 좋아하는 것을 골라 \"I like ~.\" 하고 말해 보게 해 주세요. 인형 털(fur)을 쓰다듬으며 말해도 좋아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l21-u2",
+   "level": 21,
+   "kind": "teach",
+   "unit_title": "가진 것 말하기",
+   "learned_words": [
+    {
+     "word": "hello",
+     "ko": "안녕"
+    },
+    {
+     "word": "dozen",
+     "ko": "열두 개"
+    },
+    {
+     "word": "calendar",
+     "ko": "달력"
+    },
+    {
+     "word": "menu",
+     "ko": "차림표"
+    },
+    {
+     "word": "other",
+     "ko": "다른"
+    },
+    {
+     "word": "mean",
+     "ko": "뜻하다"
+    },
+    {
+     "word": "energy",
+     "ko": "힘"
+    },
+    {
+     "word": "still",
+     "ko": "아직"
+    },
+    {
+     "word": "leave",
+     "ko": "떠나다"
+    },
+    {
+     "word": "own",
+     "ko": "자기의"
+    },
+    {
+     "word": "let",
+     "ko": "~하게 하다"
+    },
+    {
+     "word": "hear",
+     "ko": "듣다"
+    },
+    {
+     "word": "order",
+     "ko": "주문하다"
+    },
+    {
+     "word": "happen",
+     "ko": "일어나다"
+    },
+    {
+     "word": "luck",
+     "ko": "행운"
+    }
+   ],
+   "story": {
+    "book_id": "f2090560-33ed-42e5-9290-714ec005fe11",
+    "title": "I Have a Gold Medal"
+   },
+   "story_ko": "『I Have a Gold Medal』(나는 금메달이 있어) — 내가 가진 것을 말하는 이야기",
+   "home_ko": "아이가 가방이나 주머니 속 물건 하나를 꺼내 \"I have a ~.\" 하고 말해 보게 해 주세요. 보호자는 고개를 끄덕여 주시면 돼요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l21-u3",
+   "level": 21,
+   "kind": "teach",
+   "unit_title": "소개하기",
+   "learned_words": [
+    {
+     "word": "goodbye",
+     "ko": "잘 가"
+    },
+    {
+     "word": "spend",
+     "ko": "쓰다"
+    },
+    {
+     "word": "person",
+     "ko": "사람"
+    },
+    {
+     "word": "price",
+     "ko": "값"
+    },
+    {
+     "word": "yet",
+     "ko": "아직"
+    },
+    {
+     "word": "past",
+     "ko": "지난"
+    },
+    {
+     "word": "matter",
+     "ko": "문제"
+    },
+    {
+     "word": "share",
+     "ko": "나누다"
+    },
+    {
+     "word": "language",
+     "ko": "언어"
+    },
+    {
+     "word": "subject",
+     "ko": "과목"
+    },
+    {
+     "word": "half",
+     "ko": "반"
+    },
+    {
+     "word": "minute",
+     "ko": "분"
+    },
+    {
+     "word": "gate",
+     "ko": "대문"
+    },
+    {
+     "word": "cottage",
+     "ko": "오두막"
+    },
+    {
+     "word": "village",
+     "ko": "마을"
+    }
+   ],
+   "story": {
+    "book_id": "c8fe80c4-afa0-49b5-bccc-aaf4b3551fdb",
+    "title": "This Is My Village"
+   },
+   "story_ko": "『This Is My Village』(여기는 우리 마을이야) — 내 집과 마을을 소개하는 이야기",
+   "home_ko": "현관 앞에서 아이가 \"This is my house.\" 하고 집을 소개해 보게 해 주세요. 보호자는 대문(gate)으로 들어온 손님이 되어 들어 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l21-u4",
+   "level": 21,
+   "kind": "teach",
+   "unit_title": "모습 말하기",
+   "learned_words": [
+    {
+     "word": "ok",
+     "ko": "좋아"
+    },
+    {
+     "word": "moment",
+     "ko": "잠깐"
+    },
+    {
+     "word": "rule",
+     "ko": "규칙"
+    },
+    {
+     "word": "event",
+     "ko": "행사"
+    },
+    {
+     "word": "maybe",
+     "ko": "아마"
+    },
+    {
+     "word": "flag",
+     "ko": "깃발"
+    },
+    {
+     "word": "health",
+     "ko": "건강"
+    },
+    {
+     "word": "step",
+     "ko": "걸음"
+    },
+    {
+     "word": "practice",
+     "ko": "연습"
+    },
+    {
+     "word": "bench",
+     "ko": "긴 의자"
+    },
+    {
+     "word": "sign",
+     "ko": "표지판"
+    },
+    {
+     "word": "list",
+     "ko": "목록"
+    },
+    {
+     "word": "ugly",
+     "ko": "못생긴"
+    },
+    {
+     "word": "neat",
+     "ko": "깔끔한"
+    },
+    {
+     "word": "toilet",
+     "ko": "변기"
+    }
+   ],
+   "story": {
+    "book_id": "04947f3b-21e0-4ddc-af0c-c46b556a11ea",
+    "title": "It Is OK, Mamma!"
+   },
+   "story_ko": "『It Is OK, Mamma!』(괜찮아요, 엄마!) — 긴 의자가 있는 공원의 모습을 말하는 이야기",
+   "home_ko": "소파나 긴 의자(bench)를 보며 아이가 \"It is ~.\" 로 그 모습을 말해 보게 해 주세요. 정리한 방을 보며 neat 라고 해도 좋아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l21-u5",
+   "level": 21,
+   "kind": "teach",
+   "unit_title": "할 수 있는 것",
+   "learned_words": [
+    {
+     "word": "yeah",
+     "ko": "응"
+    },
+    {
+     "word": "piece",
+     "ko": "조각"
+    },
+    {
+     "word": "laugh",
+     "ko": "웃다"
+    },
+    {
+     "word": "tool",
+     "ko": "도구"
+    },
+    {
+     "word": "understand",
+     "ko": "이해하다"
+    },
+    {
+     "word": "surprise",
+     "ko": "놀라게 하다"
+    },
+    {
+     "word": "shell",
+     "ko": "조개껍데기"
+    },
+    {
+     "word": "skill",
+     "ko": "솜씨"
+    },
+    {
+     "word": "character",
+     "ko": "등장인물"
+    },
+    {
+     "word": "station",
+     "ko": "역"
+    },
+    {
+     "word": "machine",
+     "ko": "기계"
+    },
+    {
+     "word": "rope",
+     "ko": "밧줄"
+    },
+    {
+     "word": "bar",
+     "ko": "막대"
+    },
+    {
+     "word": "match",
+     "ko": "성냥"
+    },
+    {
+     "word": "seat",
+     "ko": "자리"
+    }
+   ],
+   "story": {
+    "book_id": "cb4ef8d3-faf1-403e-a815-b0de853c5363",
+    "title": "I Can Go Anywhere"
+   },
+   "story_ko": "『I Can Go Anywhere』(나는 어디든 갈 수 있어) — 할 수 있는 것을 말하는 이야기",
+   "home_ko": "아이가 웃기(laugh)나 제자리 뛰기처럼 할 수 있는 동작을 해 보이며 \"I can ~.\" 하고 말해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l21-u6",
+   "level": 21,
+   "kind": "review",
+   "unit_title": "좋아하는 것·가진 것 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "c6ae70d7-3959-45c3-a4d7-68723bc6d27d",
+    "title": "I Have Energy!"
+   },
+   "story_ko": "『I Have Energy!』(나는 힘이 넘쳐!) — 해님 아래 힘이 솟는 하루 이야기",
+   "home_ko": "레벨 21 낱말 가운데 아이가 고른 하나를 넣어 \"I like ~.\" 나 \"I have ~.\" 문장을 말해 보게 해 주세요. 보호자는 들어 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l22-u1",
+   "level": 22,
+   "kind": "teach",
+   "unit_title": "부탁·능력 묻기",
+   "learned_words": [
+    {
+     "word": "throw",
+     "ko": "던지다"
+    },
+    {
+     "word": "message",
+     "ko": "메시지"
+    },
+    {
+     "word": "answer",
+     "ko": "대답하다"
+    },
+    {
+     "word": "speech",
+     "ko": "연설"
+    },
+    {
+     "word": "officer",
+     "ko": "경찰관"
+    },
+    {
+     "word": "imagine",
+     "ko": "상상하다"
+    },
+    {
+     "word": "add",
+     "ko": "더하다"
+    },
+    {
+     "word": "judge",
+     "ko": "판사"
+    },
+    {
+     "word": "block",
+     "ko": "블록"
+    },
+    {
+     "word": "copy",
+     "ko": "베끼다"
+    },
+    {
+     "word": "ride",
+     "ko": "타다"
+    },
+    {
+     "word": "straight",
+     "ko": "곧은"
+    },
+    {
+     "word": "flat",
+     "ko": "평평한"
+    },
+    {
+     "word": "fair",
+     "ko": "공평한"
+    },
+    {
+     "word": "band",
+     "ko": "악단"
+    }
+   ],
+   "story": {
+    "book_id": "eb8ed0d7-1e52-4143-8511-01c890db7295",
+    "title": "Can You Do It?"
+   },
+   "story_ko": "『Can You Do It?』(너도 할 수 있니?) — 자전거 타기처럼 할 수 있는지 묻는 이야기",
+   "home_ko": "양말 뭉치를 살살 주고받으며 아이가 보호자에게 \"Can you throw?\" 하고 물어보게 해 주세요. 보호자는 Yes 로 답해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l22-u2",
+   "level": 22,
+   "kind": "teach",
+   "unit_title": "원하는 것",
+   "learned_words": [
+    {
+     "word": "pair",
+     "ko": "한 쌍"
+    },
+    {
+     "word": "sentence",
+     "ko": "문장"
+    },
+    {
+     "word": "spot",
+     "ko": "점"
+    },
+    {
+     "word": "feed",
+     "ko": "먹이를 주다"
+    },
+    {
+     "word": "solve",
+     "ko": "풀다"
+    },
+    {
+     "word": "smoke",
+     "ko": "연기"
+    },
+    {
+     "word": "hide",
+     "ko": "숨다"
+    },
+    {
+     "word": "meal",
+     "ko": "끼니"
+    },
+    {
+     "word": "repeat",
+     "ko": "되풀이하다"
+    },
+    {
+     "word": "plane",
+     "ko": "비행기"
+    },
+    {
+     "word": "pop",
+     "ko": "펑 터지다"
+    },
+    {
+     "word": "engineer",
+     "ko": "기술자"
+    },
+    {
+     "word": "coach",
+     "ko": "코치"
+    },
+    {
+     "word": "code",
+     "ko": "암호"
+    },
+    {
+     "word": "blow",
+     "ko": "불다"
+    }
+   ],
+   "story": {
+    "book_id": "f8a9e083-47f0-4258-82de-283c5a308117",
+    "title": "I Want a Chameleon"
+   },
+   "story_ko": "『I Want a Chameleon』(나는 카멜레온을 갖고 싶어) — 갖고 싶은 반려동물 이야기",
+   "home_ko": "끼니(meal) 때 아이가 먹고 싶은 반찬을 가리키며 \"I want ~.\" 하고 말해 보게 해 주세요. 우리말 이름을 섞어도 괜찮아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l22-u3",
+   "level": 22,
+   "kind": "teach",
+   "unit_title": "있는 것 말하기",
+   "learned_words": [
+    {
+     "word": "sum",
+     "ko": "합계"
+    },
+    {
+     "word": "concert",
+     "ko": "음악회"
+    },
+    {
+     "word": "hurt",
+     "ko": "다치다"
+    },
+    {
+     "word": "sight",
+     "ko": "시력"
+    },
+    {
+     "word": "guest",
+     "ko": "손님"
+    },
+    {
+     "word": "noise",
+     "ko": "시끄러운 소리"
+    },
+    {
+     "word": "shake",
+     "ko": "흔들다"
+    },
+    {
+     "word": "hall",
+     "ko": "강당"
+    },
+    {
+     "word": "hole",
+     "ko": "구멍"
+    },
+    {
+     "word": "factory",
+     "ko": "공장"
+    },
+    {
+     "word": "grade",
+     "ko": "학년"
+    },
+    {
+     "word": "row",
+     "ko": "줄"
+    },
+    {
+     "word": "terrible",
+     "ko": "끔찍한"
+    },
+    {
+     "word": "thin",
+     "ko": "얇은"
+    },
+    {
+     "word": "medicine",
+     "ko": "약"
+    }
+   ],
+   "story": {
+    "book_id": "787dc041-852a-4356-b03e-02d0ec5bdd9a",
+    "title": "There Is a Rainbow"
+   },
+   "story_ko": "『There Is a Rainbow』(무지개가 있어) — 하늘에 뜬 알록달록 무지개 이야기",
+   "home_ko": "창밖이나 방 안을 함께 둘러보며 아이가 눈에 띈 것 하나를 \"There is a ~.\" 하고 말해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l22-u4",
+   "level": 22,
+   "kind": "teach",
+   "unit_title": "자리 묻고 답하기(in·on·under)",
+   "learned_words": [
+    {
+     "word": "sweet",
+     "ko": "달콤한"
+    },
+    {
+     "word": "breathe",
+     "ko": "숨 쉬다"
+    },
+    {
+     "word": "spell",
+     "ko": "철자를 말하다"
+    },
+    {
+     "word": "neighbor",
+     "ko": "이웃"
+    },
+    {
+     "word": "drama",
+     "ko": "연극"
+    },
+    {
+     "word": "thick",
+     "ko": "두꺼운"
+    },
+    {
+     "word": "smart",
+     "ko": "똑똑한"
+    },
+    {
+     "word": "tight",
+     "ko": "꽉 끼는"
+    },
+    {
+     "word": "describe",
+     "ko": "묘사하다"
+    },
+    {
+     "word": "poem",
+     "ko": "시"
+    },
+    {
+     "word": "dig",
+     "ko": "파다"
+    },
+    {
+     "word": "greet",
+     "ko": "인사하다"
+    },
+    {
+     "word": "opera",
+     "ko": "오페라"
+    },
+    {
+     "word": "contest",
+     "ko": "대회"
+    },
+    {
+     "word": "paragraph",
+     "ko": "문단"
+    }
+   ],
+   "story": {
+    "book_id": "4bb91d10-3e6c-435e-9dd7-0157acde4320",
+    "title": "Where Is My Cookie?"
+   },
+   "story_ko": "『Where Is My Cookie?』(내 쿠키는 어디 있지?) — 사라진 쿠키를 찾는 이야기",
+   "home_ko": "작은 물건을 상자 안·위·아래에 두고, 아이가 \"Where is it?\" 하고 물은 뒤 in·on·under 로 답해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l22-u5",
+   "level": 22,
+   "kind": "teach",
+   "unit_title": "무엇인지 묻기",
+   "learned_words": [
+    {
+     "word": "rat",
+     "ko": "쥐"
+    },
+    {
+     "word": "handsome",
+     "ko": "잘생긴"
+    },
+    {
+     "word": "image",
+     "ko": "모습"
+    },
+    {
+     "word": "spy",
+     "ko": "스파이"
+    },
+    {
+     "word": "cute",
+     "ko": "귀여운"
+    },
+    {
+     "word": "purple",
+     "ko": "보라색"
+    },
+    {
+     "word": "pardon",
+     "ko": "다시 말해 주세요"
+    },
+    {
+     "word": "fever",
+     "ko": "열"
+    },
+    {
+     "word": "rude",
+     "ko": "무례한"
+    },
+    {
+     "word": "awake",
+     "ko": "깨어 있는"
+    },
+    {
+     "word": "blank",
+     "ko": "빈칸"
+    },
+    {
+     "word": "correct",
+     "ko": "맞는"
+    },
+    {
+     "word": "each",
+     "ko": "각각"
+    },
+    {
+     "word": "else",
+     "ko": "그 밖의"
+    },
+    {
+     "word": "excuse",
+     "ko": "용서하다"
+    }
+   ],
+   "story": {
+    "book_id": "61cb3ead-a751-4f0c-89eb-dd5387209de2",
+    "title": "What Is This Object?"
+   },
+   "story_ko": "『What Is This Object?』(이건 무슨 물건일까?) — 그림 속 물건이 무엇인지 묻는 이야기",
+   "home_ko": "보호자가 물건 하나를 손으로 살짝 가리면 아이가 \"What is this?\" 하고 물어보게 해 주세요. 보라색(purple) 물건도 좋아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l22-u6",
+   "level": 22,
+   "kind": "review",
+   "unit_title": "묻고 찾기 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "bb4ff9c5-a3fa-423b-bca2-02c03ba3f03f",
+    "title": "Can I Add It?"
+   },
+   "story_ko": "『Can I Add It?』(이것도 넣어도 돼요?) — 커다란 빨간 냄비에 무엇을 넣을지 묻는 이야기",
+   "home_ko": "레벨 22 낱말 가운데 아이가 고른 것으로 \"Where is ~?\" 하고 묻게 해 주세요. 보호자는 집 안에서 함께 찾아 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l23-u1",
+   "level": 23,
+   "kind": "teach",
+   "unit_title": "수 묻기",
+   "learned_words": [
+    {
+     "word": "lot",
+     "ko": "많음"
+    },
+    {
+     "word": "once",
+     "ko": "한 번"
+    },
+    {
+     "word": "peace",
+     "ko": "평화"
+    },
+    {
+     "word": "real",
+     "ko": "진짜의"
+    },
+    {
+     "word": "bill",
+     "ko": "계산서"
+    },
+    {
+     "word": "soon",
+     "ko": "곧"
+    },
+    {
+     "word": "strange",
+     "ko": "이상한"
+    },
+    {
+     "word": "super",
+     "ko": "아주 좋은"
+    },
+    {
+     "word": "then",
+     "ko": "그때"
+    },
+    {
+     "word": "year",
+     "ko": "해"
+    },
+    {
+     "word": "until",
+     "ko": "~까지"
+    },
+    {
+     "word": "which",
+     "ko": "어느"
+    },
+    {
+     "word": "would",
+     "ko": "~할 것이다"
+    },
+    {
+     "word": "interest",
+     "ko": "흥미"
+    },
+    {
+     "word": "while",
+     "ko": "~하는 동안"
+    }
+   ],
+   "story": {
+    "book_id": "eef47668-120b-4ae6-919c-a32c8de01d99",
+    "title": "How Many for Granny?"
+   },
+   "story_ko": "『How Many for Granny?』(할머니께 몇 개?) — 할머니 댁에서 몇 개인지 묻는 이야기",
+   "home_ko": "식탁 위 숟가락이나 과일을 앞에 두고 아이가 \"How many?\" 하고 물어보게 해 주세요. 그다음 영어로 함께 세어 보세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l23-u2",
+   "level": 23,
+   "kind": "teach",
+   "unit_title": "기분 말하기",
+   "learned_words": [
+    {
+     "word": "report",
+     "ko": "보고하다"
+    },
+    {
+     "word": "system",
+     "ko": "체계"
+    },
+    {
+     "word": "follow",
+     "ko": "따라가다"
+    },
+    {
+     "word": "young",
+     "ko": "어린"
+    },
+    {
+     "word": "increase",
+     "ko": "늘다"
+    },
+    {
+     "word": "offer",
+     "ko": "내놓다"
+    },
+    {
+     "word": "lead",
+     "ko": "이끌다"
+    },
+    {
+     "word": "level",
+     "ko": "단계"
+    },
+    {
+     "word": "experience",
+     "ko": "경험"
+    },
+    {
+     "word": "support",
+     "ko": "돕다"
+    },
+    {
+     "word": "quite",
+     "ko": "꽤"
+    },
+    {
+     "word": "public",
+     "ko": "공공의"
+    },
+    {
+     "word": "possible",
+     "ko": "가능한"
+    },
+    {
+     "word": "view",
+     "ko": "경치"
+    },
+    {
+     "word": "local",
+     "ko": "지역의"
+    }
+   ],
+   "story": {
+    "book_id": "f4246b22-1c52-4f09-a882-a5265206af78",
+    "title": "I Am Happy Again"
+   },
+   "story_ko": "『I Am Happy Again』(나는 다시 기뻐요) — 어린 강아지와 함께 기분을 말하는 이야기",
+   "home_ko": "잠자리에 들기 전 아이가 오늘 기분을 \"I am happy.\" 처럼 한 문장으로 말해 보게 해 주세요. 보호자 기분도 들려주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l23-u3",
+   "level": 23,
+   "kind": "teach",
+   "unit_title": "좋아하는지 묻기",
+   "learned_words": [
+    {
+     "word": "lose",
+     "ko": "잃다"
+    },
+    {
+     "word": "expect",
+     "ko": "기대하다"
+    },
+    {
+     "word": "cause",
+     "ko": "원인"
+    },
+    {
+     "word": "deal",
+     "ko": "거래"
+    },
+    {
+     "word": "suggest",
+     "ko": "제안하다"
+    },
+    {
+     "word": "value",
+     "ko": "가치"
+    },
+    {
+     "word": "record",
+     "ko": "기록하다"
+    },
+    {
+     "word": "force",
+     "ko": "힘"
+    },
+    {
+     "word": "bit",
+     "ko": "조금"
+    },
+    {
+     "word": "figure",
+     "ko": "모양"
+    },
+    {
+     "word": "reach",
+     "ko": "닿다"
+    },
+    {
+     "word": "internet",
+     "ko": "인터넷"
+    },
+    {
+     "word": "appear",
+     "ko": "나타나다"
+    },
+    {
+     "word": "perhaps",
+     "ko": "아마도"
+    },
+    {
+     "word": "quiz",
+     "ko": "퀴즈"
+    }
+   ],
+   "story": {
+    "book_id": "f662883f-0940-4cec-9767-54e109e0a0fa",
+    "title": "Do You Like This Quiz?"
+   },
+   "story_ko": "『Do You Like This Quiz?』(이 퀴즈 좋아해요?) — 음식 퀴즈를 좋아하는지 묻는 이야기",
+   "home_ko": "냉장고 속 음식 하나를 보며 아이가 보호자에게 \"Do you like ~?\" 하고 물어보게 해 주세요. Yes 나 No 로 답해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l23-u4",
+   "level": 23,
+   "kind": "teach",
+   "unit_title": "함께 하자고 말하기",
+   "learned_words": [
+    {
+     "word": "act",
+     "ko": "행동하다"
+    },
+    {
+     "word": "research",
+     "ko": "조사"
+    },
+    {
+     "word": "forward",
+     "ko": "앞으로"
+    },
+    {
+     "word": "detail",
+     "ko": "자세한 내용"
+    },
+    {
+     "word": "raise",
+     "ko": "들어 올리다"
+    },
+    {
+     "word": "improve",
+     "ko": "나아지게 하다"
+    },
+    {
+     "word": "quality",
+     "ko": "질"
+    },
+    {
+     "word": "round",
+     "ko": "둥근"
+    },
+    {
+     "word": "serve",
+     "ko": "차려 내다"
+    },
+    {
+     "word": "trade",
+     "ko": "무역"
+    },
+    {
+     "word": "single",
+     "ko": "하나의"
+    },
+    {
+     "word": "accept",
+     "ko": "받아들이다"
+    },
+    {
+     "word": "set",
+     "ko": "놓다"
+    },
+    {
+     "word": "choice",
+     "ko": "고르기"
+    },
+    {
+     "word": "common",
+     "ko": "흔한"
+    }
+   ],
+   "story": {
+    "book_id": "732d9172-6e5c-432e-a075-9c859bb464f3",
+    "title": "We Can Act!"
+   },
+   "story_ko": "『We Can Act!』(우리 연극하자!) — 방에서 함께 연극을 하자는 이야기",
+   "home_ko": "아이가 \"Let's ~!\" 하고 놀이를 제안하면 보호자가 따라 해 주세요. 두 손 들어 올리기(raise)처럼 쉬운 동작이면 돼요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l23-u5",
+   "level": 23,
+   "kind": "teach",
+   "unit_title": "시각 말하기",
+   "learned_words": [
+    {
+     "word": "effort",
+     "ko": "노력"
+    },
+    {
+     "word": "complete",
+     "ko": "끝내다"
+    },
+    {
+     "word": "photograph",
+     "ko": "사진"
+    },
+    {
+     "word": "sense",
+     "ko": "감각"
+    },
+    {
+     "word": "patient",
+     "ko": "환자"
+    },
+    {
+     "word": "contact",
+     "ko": "연락하다"
+    },
+    {
+     "word": "prepare",
+     "ko": "준비하다"
+    },
+    {
+     "word": "knowledge",
+     "ko": "지식"
+    },
+    {
+     "word": "manage",
+     "ko": "해내다"
+    },
+    {
+     "word": "feature",
+     "ko": "특징"
+    },
+    {
+     "word": "recent",
+     "ko": "최근의"
+    },
+    {
+     "word": "private",
+     "ko": "개인의"
+    },
+    {
+     "word": "opinion",
+     "ko": "의견"
+    },
+    {
+     "word": "notice",
+     "ko": "알아차리다"
+    },
+    {
+     "word": "wonder",
+     "ko": "궁금하다"
+    }
+   ],
+   "story": {
+    "book_id": "721dcb96-8701-4585-bdd6-a46dd42b5db8",
+    "title": "Beep, Beep Again!"
+   },
+   "story_ko": "『Beep, Beep Again!』(또 삐삐!) — 삐삐 소리에 몇 시인지 묻는 이야기",
+   "home_ko": "집 시계를 함께 보며 아이가 \"What time is it?\" 하고 물어보게 해 주세요. 시각은 보호자가 우리말로 알려 줘도 괜찮아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l23-u6",
+   "level": 23,
+   "kind": "review",
+   "unit_title": "수·마음·함께 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "bb73ecb0-8a19-4196-8529-ede4e8567176",
+    "title": "A Gift for Granny"
+   },
+   "story_ko": "『A Gift for Granny』(할머니께 드릴 선물) — 시장에서 할머니 선물을 고르는 이야기",
+   "home_ko": "레벨 23 낱말 가운데 아이가 고른 낱말로 \"Let's ~.\" 나 \"I am ~.\" 문장을 하나 지어 들려주게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l24-u1",
+   "level": 24,
+   "kind": "teach",
+   "unit_title": "요일 말하기",
+   "learned_words": [
+    {
+     "word": "plant",
+     "ko": "식물"
+    },
+    {
+     "word": "necessary",
+     "ko": "필요한"
+    },
+    {
+     "word": "final",
+     "ko": "마지막의"
+    },
+    {
+     "word": "fit",
+     "ko": "꼭 맞다"
+    },
+    {
+     "word": "direct",
+     "ko": "곧바른"
+    },
+    {
+     "word": "success",
+     "ko": "성공"
+    },
+    {
+     "word": "argue",
+     "ko": "다투다"
+    },
+    {
+     "word": "mark",
+     "ko": "표시"
+    },
+    {
+     "word": "achieve",
+     "ko": "이루다"
+    },
+    {
+     "word": "stuff",
+     "ko": "물건"
+    },
+    {
+     "word": "challenge",
+     "ko": "도전"
+    },
+    {
+     "word": "advantage",
+     "ko": "이점"
+    },
+    {
+     "word": "strike",
+     "ko": "치다"
+    },
+    {
+     "word": "unit",
+     "ko": "단원"
+    },
+    {
+     "word": "fear",
+     "ko": "두려움"
+    }
+   ],
+   "story": {
+    "book_id": "b274ae62-271a-45dc-819d-76a117f10b1d",
+    "title": "What Day Is It in the Garden?"
+   },
+   "story_ko": "『What Day Is It in the Garden?』(정원은 오늘 무슨 날?) — 씨앗 심는 날 이야기",
+   "home_ko": "화분이나 달력 앞에서 아이가 \"What day is it?\" 하고 묻고 오늘 요일을 영어로 말해 보게 해 주세요. 식물(plant)도 가리켜 보세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l24-u2",
+   "level": 24,
+   "kind": "teach",
+   "unit_title": "날씨 말하기",
+   "learned_words": [
+    {
+     "word": "target",
+     "ko": "과녁"
+    },
+    {
+     "word": "pull",
+     "ko": "당기다"
+    },
+    {
+     "word": "shall",
+     "ko": "~할까요"
+    },
+    {
+     "word": "modern",
+     "ko": "현대의"
+    },
+    {
+     "word": "express",
+     "ko": "나타내다"
+    },
+    {
+     "word": "promise",
+     "ko": "약속하다"
+    },
+    {
+     "word": "trouble",
+     "ko": "곤란"
+    },
+    {
+     "word": "doubt",
+     "ko": "의심"
+    },
+    {
+     "word": "search",
+     "ko": "찾다"
+    },
+    {
+     "word": "separate",
+     "ko": "따로따로의"
+    },
+    {
+     "word": "male",
+     "ko": "남성"
+    },
+    {
+     "word": "operate",
+     "ko": "작동하다"
+    },
+    {
+     "word": "earn",
+     "ko": "벌다"
+    },
+    {
+     "word": "perform",
+     "ko": "공연하다"
+    },
+    {
+     "word": "prefer",
+     "ko": "더 좋아하다"
+    }
+   ],
+   "story": {
+    "book_id": "40681d5d-9b60-419d-829e-b645b6976d6e",
+    "title": "How Is the Weather in Our Town?"
+   },
+   "story_ko": "『How Is the Weather in Our Town?』(우리 마을 날씨는 어때?) — 해·구름·비로 날씨를 말해요",
+   "home_ko": "아침에 창밖을 함께 보며 아이가 \"How is the weather?\" 하고 묻고 sunny 나 rainy 처럼 답해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l24-u3",
+   "level": 24,
+   "kind": "teach",
+   "unit_title": "색 묻기",
+   "learned_words": [
+    {
+     "word": "screen",
+     "ko": "화면"
+    },
+    {
+     "word": "female",
+     "ko": "여성"
+    },
+    {
+     "word": "university",
+     "ko": "대학교"
+    },
+    {
+     "word": "shape",
+     "ko": "모양"
+    },
+    {
+     "word": "shoot",
+     "ko": "쏘다"
+    },
+    {
+     "word": "exchange",
+     "ko": "바꾸다"
+    },
+    {
+     "word": "count",
+     "ko": "세다"
+    },
+    {
+     "word": "scene",
+     "ko": "장면"
+    },
+    {
+     "word": "mix",
+     "ko": "섞다"
+    },
+    {
+     "word": "medical",
+     "ko": "의학의"
+    },
+    {
+     "word": "advice",
+     "ko": "충고"
+    },
+    {
+     "word": "handle",
+     "ko": "손잡이"
+    },
+    {
+     "word": "text",
+     "ko": "글"
+    },
+    {
+     "word": "title",
+     "ko": "제목"
+    },
+    {
+     "word": "extra",
+     "ko": "추가의"
+    }
+   ],
+   "story": {
+    "book_id": "3bd89dbd-8da1-402f-aa93-48511ae76d22",
+    "title": "A Juicy Mix"
+   },
+   "story_ko": "『A Juicy Mix』(즙 많은 섞기) — 과일을 섞어 즐겁게 노는 이야기",
+   "home_ko": "과일이나 컵을 가리키며 아이가 \"What color is it?\" 하고 물어보게 해 주세요. 손잡이(handle) 달린 컵 색도 좋아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l24-u4",
+   "level": 24,
+   "kind": "teach",
+   "unit_title": "지금 하는 일",
+   "learned_words": [
+    {
+     "word": "sample",
+     "ko": "견본"
+    },
+    {
+     "word": "trust",
+     "ko": "믿다"
+    },
+    {
+     "word": "tour",
+     "ko": "여행"
+    },
+    {
+     "word": "truth",
+     "ko": "진실"
+    },
+    {
+     "word": "display",
+     "ko": "보여 주다"
+    },
+    {
+     "word": "perfect",
+     "ko": "완벽한"
+    },
+    {
+     "word": "regular",
+     "ko": "규칙적인"
+    },
+    {
+     "word": "physical",
+     "ko": "몸의"
+    },
+    {
+     "word": "suit",
+     "ko": "정장"
+    },
+    {
+     "word": "satisfy",
+     "ko": "만족시키다"
+    },
+    {
+     "word": "wave",
+     "ko": "손을 흔들다"
+    },
+    {
+     "word": "roll",
+     "ko": "굴리다"
+    },
+    {
+     "word": "net",
+     "ko": "그물"
+    },
+    {
+     "word": "secretary",
+     "ko": "비서"
+    },
+    {
+     "word": "scale",
+     "ko": "저울"
+    }
+   ],
+   "story": {
+    "book_id": "fac03922-3862-48bf-862b-eba79ac34883",
+    "title": "An Entire Day at the Beach"
+   },
+   "story_ko": "『An Entire Day at the Beach』(바닷가에서 하루 종일) — 바닷가에서 보내는 하루 이야기",
+   "home_ko": "아이가 손을 흔들며(wave) \"I'm waving.\" 처럼 지금 하는 동작을 말해 보게 해 주세요. 공을 굴리며(roll) 해도 좋아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l24-u5",
+   "level": 24,
+   "kind": "teach",
+   "unit_title": "하는 일 묻기",
+   "learned_words": [
+    {
+     "word": "flight",
+     "ko": "비행"
+    },
+    {
+     "word": "background",
+     "ko": "배경"
+    },
+    {
+     "word": "traffic",
+     "ko": "교통"
+    },
+    {
+     "word": "schedule",
+     "ko": "일정"
+    },
+    {
+     "word": "plus",
+     "ko": "더하기"
+    },
+    {
+     "word": "secret",
+     "ko": "비밀"
+    },
+    {
+     "word": "path",
+     "ko": "오솔길"
+    },
+    {
+     "word": "divide",
+     "ko": "나누다"
+    },
+    {
+     "word": "tradition",
+     "ko": "전통"
+    },
+    {
+     "word": "award",
+     "ko": "상"
+    },
+    {
+     "word": "accident",
+     "ko": "사고"
+    },
+    {
+     "word": "shock",
+     "ko": "충격"
+    },
+    {
+     "word": "pack",
+     "ko": "싸다"
+    },
+    {
+     "word": "branch",
+     "ko": "나뭇가지"
+    },
+    {
+     "word": "belong",
+     "ko": "~의 것이다"
+    }
+   ],
+   "story": {
+    "book_id": "cedaa7ec-3699-411a-99fb-8e000ff269f2",
+    "title": "What Do You Do?"
+   },
+   "story_ko": "『What Do You Do?』(너는 무엇을 하니?) — 농장 가는 오솔길을 찾는 이야기",
+   "home_ko": "보호자가 무언가 하는 척하면 아이가 \"What are you doing?\" 하고 물어보게 해 주세요. 대답은 우리말로 해도 돼요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l24-u6",
+   "level": 24,
+   "kind": "review",
+   "unit_title": "때·날씨·지금 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "0e80333b-ea18-45b2-bf27-d05b6add3b3e",
+    "title": "My Little Plant"
+   },
+   "story_ko": "『My Little Plant』(나의 작은 식물) — 씨앗을 심어 작은 식물을 기르는 이야기",
+   "home_ko": "레벨 24 낱말 가운데 아이가 고른 것을 집 안에서 함께 찾아보세요. 찾으면 아이가 그 낱말로 문장을 말해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l25-u1",
+   "level": 25,
+   "kind": "teach",
+   "unit_title": "다른 사람 소개",
+   "learned_words": [
+    {
+     "word": "fashion",
+     "ko": "유행"
+    },
+    {
+     "word": "square",
+     "ko": "네모"
+    },
+    {
+     "word": "temperature",
+     "ko": "온도"
+    },
+    {
+     "word": "tear",
+     "ko": "눈물"
+    },
+    {
+     "word": "fee",
+     "ko": "요금"
+    },
+    {
+     "word": "escape",
+     "ko": "달아나다"
+    },
+    {
+     "word": "proper",
+     "ko": "알맞은"
+    },
+    {
+     "word": "relax",
+     "ko": "쉬다"
+    },
+    {
+     "word": "lawyer",
+     "ko": "변호사"
+    },
+    {
+     "word": "complain",
+     "ko": "불평하다"
+    },
+    {
+     "word": "indeed",
+     "ko": "정말로"
+    },
+    {
+     "word": "frame",
+     "ko": "틀"
+    },
+    {
+     "word": "tie",
+     "ko": "묶다"
+    },
+    {
+     "word": "chain",
+     "ko": "사슬"
+    },
+    {
+     "word": "root",
+     "ko": "뿌리"
+    }
+   ],
+   "story": {
+    "book_id": "6f33e38e-8549-4e19-873f-431e334e7955",
+    "title": "She Is My Aunt"
+   },
+   "story_ko": "『She Is My Aunt』(우리 이모예요) — 늘 즐거운 이모를 소개하는 이야기",
+   "home_ko": "앨범이나 벽의 가족사진을 보며 아이가 \"She is my ~.\" \"He is my ~.\" 로 가족을 소개해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l25-u2",
+   "level": 25,
+   "kind": "teach",
+   "unit_title": "가는 곳 말하기",
+   "learned_words": [
+    {
+     "word": "rent",
+     "ko": "빌리다"
+    },
+    {
+     "word": "till",
+     "ko": "~까지"
+    },
+    {
+     "word": "succeed",
+     "ko": "성공하다"
+    },
+    {
+     "word": "wild",
+     "ko": "야생의"
+    },
+    {
+     "word": "empty",
+     "ko": "빈"
+    },
+    {
+     "word": "instrument",
+     "ko": "악기"
+    },
+    {
+     "word": "lock",
+     "ko": "자물쇠"
+    },
+    {
+     "word": "journey",
+     "ko": "여행"
+    },
+    {
+     "word": "honor",
+     "ko": "명예"
+    },
+    {
+     "word": "retire",
+     "ko": "은퇴하다"
+    },
+    {
+     "word": "tip",
+     "ko": "끝"
+    },
+    {
+     "word": "shout",
+     "ko": "소리치다"
+    },
+    {
+     "word": "guard",
+     "ko": "지키다"
+    },
+    {
+     "word": "weak",
+     "ko": "약한"
+    },
+    {
+     "word": "tone",
+     "ko": "말투"
+    }
+   ],
+   "story": {
+    "book_id": "dae4c8f1-3ad4-4140-ab07-153ad2496705",
+    "title": "My Empty Basket"
+   },
+   "story_ko": "『My Empty Basket』(텅 빈 내 바구니) — 텅 빈 바구니에서 시작하는 이야기",
+   "home_ko": "빈(empty) 바구니를 들고 아이가 \"I go to the kitchen.\" 처럼 갈 곳을 말하면 함께 그곳으로 가 보세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l25-u3",
+   "level": 25,
+   "kind": "teach",
+   "unit_title": "하루 일과",
+   "learned_words": [
+    {
+     "word": "rush",
+     "ko": "서두르다"
+    },
+    {
+     "word": "coast",
+     "ko": "바닷가"
+    },
+    {
+     "word": "ill",
+     "ko": "아픈"
+    },
+    {
+     "word": "chart",
+     "ko": "표"
+    },
+    {
+     "word": "countryside",
+     "ko": "시골"
+    },
+    {
+     "word": "knock",
+     "ko": "두드리다"
+    },
+    {
+     "word": "metal",
+     "ko": "쇠붙이"
+    },
+    {
+     "word": "get",
+     "ko": "얻다"
+    },
+    {
+     "word": "diet",
+     "ko": "식단"
+    },
+    {
+     "word": "boss",
+     "ko": "우두머리"
+    },
+    {
+     "word": "freeze",
+     "ko": "얼다"
+    },
+    {
+     "word": "repair",
+     "ko": "고치다"
+    },
+    {
+     "word": "slide",
+     "ko": "미끄럼틀"
+    },
+    {
+     "word": "sudden",
+     "ko": "갑작스러운"
+    },
+    {
+     "word": "favor",
+     "ko": "부탁"
+    }
+   ],
+   "story": {
+    "book_id": "f7940790-6100-4053-bf39-146c37b14d44",
+    "title": "Knock, Knock, Get Up!"
+   },
+   "story_ko": "『Knock, Knock, Get Up!』(똑똑, 일어나!) — 일곱 시에 일어나는 아침 이야기",
+   "home_ko": "아침에 방문을 똑똑 두드리면(knock) 아이가 \"I get up at seven.\" 처럼 일어난 시각을 말해 보게 해 주세요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l25-u4",
+   "level": 25,
+   "kind": "teach",
+   "unit_title": "하지 말자고 말하기",
+   "learned_words": [
+    {
+     "word": "fault",
+     "ko": "잘못"
+    },
+    {
+     "word": "storm",
+     "ko": "폭풍"
+    },
+    {
+     "word": "upset",
+     "ko": "속상한"
+    },
+    {
+     "word": "silver",
+     "ko": "은색"
+    },
+    {
+     "word": "mood",
+     "ko": "기분"
+    },
+    {
+     "word": "admire",
+     "ko": "감탄하다"
+    },
+    {
+     "word": "attention",
+     "ko": "주의"
+    },
+    {
+     "word": "avoid",
+     "ko": "피하다"
+    },
+    {
+     "word": "blame",
+     "ko": "탓하다"
+    },
+    {
+     "word": "cheer",
+     "ko": "응원하다"
+    },
+    {
+     "word": "compare",
+     "ko": "비교하다"
+    },
+    {
+     "word": "enter",
+     "ko": "들어가다"
+    },
+    {
+     "word": "confuse",
+     "ko": "헷갈리게 하다"
+    },
+    {
+     "word": "create",
+     "ko": "만들다"
+    },
+    {
+     "word": "destroy",
+     "ko": "부수다"
+    }
+   ],
+   "story": {
+    "book_id": "57937eda-4288-4168-a00c-deed30003acf",
+    "title": "Don't Stop Now"
+   },
+   "story_ko": "『Don't Stop Now』(지금 멈추지 마) — 오솔길을 올라가는 여자아이 이야기",
+   "home_ko": "아이가 \"Don't ~.\" 로 집 안 약속을 하나 정해 말해 보게 해 주세요. 예를 들어 \"Don't run.\" 이면 돼요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l25-u5",
+   "level": 25,
+   "kind": "teach",
+   "unit_title": "할 일 말하기",
+   "learned_words": [
+    {
+     "word": "disturb",
+     "ko": "방해하다"
+    },
+    {
+     "word": "enormous",
+     "ko": "거대한"
+    },
+    {
+     "word": "familiar",
+     "ko": "익숙한"
+    },
+    {
+     "word": "invite",
+     "ko": "초대하다"
+    },
+    {
+     "word": "popular",
+     "ko": "인기 있는"
+    },
+    {
+     "word": "prevent",
+     "ko": "막다"
+    },
+    {
+     "word": "purpose",
+     "ko": "목적"
+    },
+    {
+     "word": "replace",
+     "ko": "바꾸다"
+    },
+    {
+     "word": "spread",
+     "ko": "펴다"
+    },
+    {
+     "word": "string",
+     "ko": "끈"
+    },
+    {
+     "word": "survive",
+     "ko": "살아남다"
+    },
+    {
+     "word": "trap",
+     "ko": "덫"
+    },
+    {
+     "word": "sink",
+     "ko": "가라앉다"
+    },
+    {
+     "word": "pour",
+     "ko": "붓다"
+    },
+    {
+     "word": "essay",
+     "ko": "글짓기"
+    }
+   ],
+   "story": {
+    "book_id": "ebb09725-a5a6-4a33-b2b5-416511b40965",
+    "title": "I Will Have a Party"
+   },
+   "story_ko": "『I Will Have a Party』(파티를 열 거예요) — 친구들을 초대하는 파티 이야기",
+   "home_ko": "저녁 무렵 아이가 \"I will ~.\" 로 내일 하고 싶은 일을 하나 말해 보게 해 주세요. 인형을 초대하는(invite) 놀이도 좋아요."
+  },
+  {
+   "island": 5,
+   "island_id": "sentence-island",
+   "unit_id": "i5-l25-u6",
+   "level": 25,
+   "kind": "review",
+   "unit_title": "사람·장소·약속 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "6b19ece6-39f4-453e-bf84-ffd006f68585",
+    "title": "A Day at the Farm"
+   },
+   "story_ko": "『A Day at the Farm』(농장에서 하루) — 여름 농장에서 보내는 하루 이야기",
+   "home_ko": "레벨 25 낱말 가운데 아이가 고른 하나를 넣어 하루 일과를 한 문장으로 말해 보게 해 주세요. 보호자는 맞장구쳐 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l26-u1",
+   "level": 26,
+   "kind": "teach",
+   "unit_title": "누가 나올까",
+   "learned_words": [
+    {
+     "word": "scream",
+     "ko": "비명을 지르다"
+    },
+    {
+     "word": "furniture",
+     "ko": "가구"
+    },
+    {
+     "word": "loose",
+     "ko": "헐거운"
+    },
+    {
+     "word": "tune",
+     "ko": "가락"
+    },
+    {
+     "word": "brilliant",
+     "ko": "아주 멋진"
+    },
+    {
+     "word": "harm",
+     "ko": "해치다"
+    },
+    {
+     "word": "shadow",
+     "ko": "그림자"
+    },
+    {
+     "word": "bend",
+     "ko": "구부리다"
+    },
+    {
+     "word": "alarm",
+     "ko": "자명종"
+    },
+    {
+     "word": "flood",
+     "ko": "홍수"
+    },
+    {
+     "word": "desert",
+     "ko": "사막"
+    },
+    {
+     "word": "tap",
+     "ko": "톡톡 두드리다"
+    },
+    {
+     "word": "lend",
+     "ko": "빌려주다"
+    },
+    {
+     "word": "expert",
+     "ko": "전문가"
+    },
+    {
+     "word": "request",
+     "ko": "부탁하다"
+    }
+   ],
+   "story": {
+    "book_id": "6faeac0f-62ab-4cc1-897f-e349681fed23",
+    "title": "Who Is in My Story?"
+   },
+   "story_ko": "『Who Is in My Story?』(내 이야기에 누가 나올까?) — 사막에 가고 싶은 여자아이 이야기",
+   "home_ko": "아이가 이야기꾼이 되어 이야기에 누가 나왔는지 들려주게 해 주세요. 손 그림자(shadow)로 인물을 흉내 내도 좋아요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l26-u2",
+   "level": 26,
+   "kind": "teach",
+   "unit_title": "어디서 언제",
+   "learned_words": [
+    {
+     "word": "ruin",
+     "ko": "망치다"
+    },
+    {
+     "word": "bury",
+     "ko": "묻다"
+    },
+    {
+     "word": "valley",
+     "ko": "골짜기"
+    },
+    {
+     "word": "float",
+     "ko": "뜨다"
+    },
+    {
+     "word": "electric",
+     "ko": "전기의"
+    },
+    {
+     "word": "dust",
+     "ko": "먼지"
+    },
+    {
+     "word": "chest",
+     "ko": "상자"
+    },
+    {
+     "word": "golf",
+     "ko": "골프"
+    },
+    {
+     "word": "weigh",
+     "ko": "무게를 달다"
+    },
+    {
+     "word": "injure",
+     "ko": "다치게 하다"
+    },
+    {
+     "word": "joy",
+     "ko": "기쁨"
+    },
+    {
+     "word": "click",
+     "ko": "딸깍"
+    },
+    {
+     "word": "fortune",
+     "ko": "행운"
+    },
+    {
+     "word": "pile",
+     "ko": "더미"
+    },
+    {
+     "word": "fancy",
+     "ko": "멋진"
+    }
+   ],
+   "story": {
+    "book_id": "786a3d9c-519a-4e4d-8094-1a46b8fd393b",
+    "title": "Where Is the Chest?"
+   },
+   "story_ko": "『Where Is the Chest?』(상자는 어디 있을까?) — 골짜기와 산에서 상자를 찾는 이야기",
+   "home_ko": "이불로 골짜기와 산을 꾸며 두고, 아이가 이야기 속 일이 어디서 일어났는지 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l26-u3",
+   "level": 26,
+   "kind": "teach",
+   "unit_title": "무슨 일이 먼저",
+   "learned_words": [
+    {
+     "word": "chat",
+     "ko": "수다 떨다"
+    },
+    {
+     "word": "pretend",
+     "ko": "~인 척하다"
+    },
+    {
+     "word": "pride",
+     "ko": "자랑스러움"
+    },
+    {
+     "word": "wise",
+     "ko": "지혜로운"
+    },
+    {
+     "word": "mystery",
+     "ko": "수수께끼"
+    },
+    {
+     "word": "trick",
+     "ko": "재주"
+    },
+    {
+     "word": "invent",
+     "ko": "발명하다"
+    },
+    {
+     "word": "shine",
+     "ko": "빛나다"
+    },
+    {
+     "word": "stomach",
+     "ko": "배"
+    },
+    {
+     "word": "bite",
+     "ko": "깨물다"
+    },
+    {
+     "word": "anxious",
+     "ko": "걱정하는"
+    },
+    {
+     "word": "adventure",
+     "ko": "모험"
+    },
+    {
+     "word": "panic",
+     "ko": "허둥대다"
+    },
+    {
+     "word": "shade",
+     "ko": "그늘"
+    },
+    {
+     "word": "shore",
+     "ko": "바닷가"
+    }
+   ],
+   "story": {
+    "book_id": "15a0b87b-9d02-429b-984e-bce124f9fb47",
+    "title": "First the Beach"
+   },
+   "story_ko": "『First the Beach』(먼저 바닷가로) — 바닷가부터 차례로 가 보는 이야기",
+   "home_ko": "아이가 \"First, ...\" 로 시작해 이야기 속 일을 차례대로 들려주게 해 주세요. 보호자는 고개를 끄덕이며 들어 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l26-u4",
+   "level": 26,
+   "kind": "teach",
+   "unit_title": "어제 한 일",
+   "learned_words": [
+    {
+     "word": "gentle",
+     "ko": "다정한"
+    },
+    {
+     "word": "junior",
+     "ko": "어린 쪽의"
+    },
+    {
+     "word": "bay",
+     "ko": "만"
+    },
+    {
+     "word": "captain",
+     "ko": "선장"
+    },
+    {
+     "word": "annoy",
+     "ko": "귀찮게 하다"
+    },
+    {
+     "word": "battery",
+     "ko": "건전지"
+    },
+    {
+     "word": "instant",
+     "ko": "즉석의"
+    },
+    {
+     "word": "lane",
+     "ko": "좁은 길"
+    },
+    {
+     "word": "quit",
+     "ko": "그만두다"
+    },
+    {
+     "word": "clue",
+     "ko": "단서"
+    },
+    {
+     "word": "beg",
+     "ko": "조르다"
+    },
+    {
+     "word": "swallow",
+     "ko": "삼키다"
+    },
+    {
+     "word": "boil",
+     "ko": "끓이다"
+    },
+    {
+     "word": "highway",
+     "ko": "고속도로"
+    },
+    {
+     "word": "pity",
+     "ko": "안됨"
+    }
+   ],
+   "story": {
+    "book_id": "d5e007e1-bc1f-4116-95d0-221023d81ad1",
+    "title": "Our Captain Was Not a Fan"
+   },
+   "story_ko": "『Our Captain Was Not a Fan』(우리 선장님은 고속도로를 안 좋아했어요) — 가족이 바다에 간 날",
+   "home_ko": "저녁에 아이가 이야기꾼이 되어 가족이 바다에 간 날 이야기를 다시 들려주게 해 주세요. 어제 한 일을 덧붙여도 좋아요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l26-u5",
+   "level": 26,
+   "kind": "teach",
+   "unit_title": "다시 말하기",
+   "learned_words": [
+    {
+     "word": "grace",
+     "ko": "우아함"
+    },
+    {
+     "word": "hug",
+     "ko": "껴안다"
+    },
+    {
+     "word": "bush",
+     "ko": "덤불"
+    },
+    {
+     "word": "fry",
+     "ko": "튀기다"
+    },
+    {
+     "word": "clerk",
+     "ko": "점원"
+    },
+    {
+     "word": "polite",
+     "ko": "예의 바른"
+    },
+    {
+     "word": "sauce",
+     "ko": "소스"
+    },
+    {
+     "word": "noon",
+     "ko": "정오"
+    },
+    {
+     "word": "brake",
+     "ko": "브레이크"
+    },
+    {
+     "word": "angel",
+     "ko": "천사"
+    },
+    {
+     "word": "teenage",
+     "ko": "십대의"
+    },
+    {
+     "word": "supper",
+     "ko": "저녁밥"
+    },
+    {
+     "word": "wool",
+     "ko": "털실"
+    },
+    {
+     "word": "sew",
+     "ko": "바느질하다"
+    },
+    {
+     "word": "oak",
+     "ko": "참나무"
+    }
+   ],
+   "story": {
+    "book_id": "c4fc5552-6f41-478f-8db9-44598951696e",
+    "title": "Tell It Again"
+   },
+   "story_ko": "『Tell It Again』(다시 말해 볼까) — 양으로 시작하는 이야기를 다시 들려줘요",
+   "home_ko": "털실(wool) 뭉치나 인형을 손에 들고 아이가 양 이야기를 처음부터 다시 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l26-u6",
+   "level": 26,
+   "kind": "review",
+   "unit_title": "이야기의 뼈대 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "c1a800fc-a780-42ac-9d95-6e305bfff4aa",
+    "title": "My Story Map"
+   },
+   "story_ko": "『My Story Map』(내 이야기 지도) — 사막을 걷는 낙타로 시작하는 이야기 지도",
+   "home_ko": "지난 낱말 가운데 아이가 고른 것으로 종이에 이야기 지도를 그려 보세요. 아이가 지도를 따라 이야기를 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l27-u1",
+   "level": 27,
+   "kind": "teach",
+   "unit_title": "마음 따라가기",
+   "learned_words": [
+    {
+     "word": "pollute",
+     "ko": "더럽히다"
+    },
+    {
+     "word": "bloom",
+     "ko": "꽃이 피다"
+    },
+    {
+     "word": "crisp",
+     "ko": "바삭한"
+    },
+    {
+     "word": "blonde",
+     "ko": "금발의"
+    },
+    {
+     "word": "fog",
+     "ko": "안개"
+    },
+    {
+     "word": "alive",
+     "ko": "살아 있는"
+    },
+    {
+     "word": "although",
+     "ko": "비록 ~이지만"
+    },
+    {
+     "word": "among",
+     "ko": "~사이에"
+    },
+    {
+     "word": "apart",
+     "ko": "떨어져"
+    },
+    {
+     "word": "asleep",
+     "ko": "잠든"
+    },
+    {
+     "word": "beyond",
+     "ko": "~너머"
+    },
+    {
+     "word": "communicate",
+     "ko": "소통하다"
+    },
+    {
+     "word": "continue",
+     "ko": "계속하다"
+    },
+    {
+     "word": "crowd",
+     "ko": "사람들"
+    },
+    {
+     "word": "delay",
+     "ko": "늦추다"
+    }
+   ],
+   "story": {
+    "book_id": "181cab0e-087a-4a2c-a266-ffdf8034bf34",
+    "title": "The Boy and the Fog"
+   },
+   "story_ko": "『The Boy and the Fog』(소년과 안개) — 장미가 피길 기다리는 소년의 마음 이야기",
+   "home_ko": "아이가 이야기꾼이 되어 소년의 마음이 어땠는지 얼굴 표정을 지으며 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l27-u2",
+   "level": 27,
+   "kind": "teach",
+   "unit_title": "왜 그랬을까",
+   "learned_words": [
+    {
+     "word": "especial",
+     "ko": "특별한"
+    },
+    {
+     "word": "even",
+     "ko": "~조차"
+    },
+    {
+     "word": "ever",
+     "ko": "언젠가"
+    },
+    {
+     "word": "except",
+     "ko": "~을 빼고"
+    },
+    {
+     "word": "exist",
+     "ko": "있다"
+    },
+    {
+     "word": "explain",
+     "ko": "설명하다"
+    },
+    {
+     "word": "fantastic",
+     "ko": "환상적인"
+    },
+    {
+     "word": "few",
+     "ko": "몇몇의"
+    },
+    {
+     "word": "gather",
+     "ko": "모으다"
+    },
+    {
+     "word": "glue",
+     "ko": "풀"
+    },
+    {
+     "word": "include",
+     "ko": "넣다"
+    },
+    {
+     "word": "instead",
+     "ko": "대신에"
+    },
+    {
+     "word": "joke",
+     "ko": "농담"
+    },
+    {
+     "word": "lack",
+     "ko": "모자람"
+    },
+    {
+     "word": "load",
+     "ko": "짐"
+    }
+   ],
+   "story": {
+    "book_id": "0e5be467-75e7-4e1a-aeab-9d65087e1a41",
+    "title": "A Card Without Glue"
+   },
+   "story_ko": "『A Card Without Glue』(풀 없이 만든 카드) — 엄마께 드릴 카드를 만드는 까닭 이야기",
+   "home_ko": "아이가 카드 이야기를 들려준 뒤 왜 그랬는지 \"Because ...\" 로 이어 말해 보게 해 주세요. 풀(glue)을 손에 들고 해도 좋아요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l27-u3",
+   "level": 27,
+   "kind": "teach",
+   "unit_title": "문제와 해결",
+   "learned_words": [
+    {
+     "word": "magic",
+     "ko": "마법"
+    },
+    {
+     "word": "mention",
+     "ko": "말하다"
+    },
+    {
+     "word": "native",
+     "ko": "태어난 곳의"
+    },
+    {
+     "word": "nowadays",
+     "ko": "요즘"
+    },
+    {
+     "word": "plenty",
+     "ko": "많음"
+    },
+    {
+     "word": "pronounce",
+     "ko": "발음하다"
+    },
+    {
+     "word": "remain",
+     "ko": "남다"
+    },
+    {
+     "word": "remind",
+     "ko": "생각나게 하다"
+    },
+    {
+     "word": "reply",
+     "ko": "대답하다"
+    },
+    {
+     "word": "royal",
+     "ko": "왕의"
+    },
+    {
+     "word": "seem",
+     "ko": "~처럼 보이다"
+    },
+    {
+     "word": "several",
+     "ko": "여러"
+    },
+    {
+     "word": "shut",
+     "ko": "닫다"
+    },
+    {
+     "word": "silly",
+     "ko": "우스운"
+    },
+    {
+     "word": "similar",
+     "ko": "비슷한"
+    }
+   ],
+   "story": {
+    "book_id": "d8085aed-d858-4af0-a818-57eb4d172450",
+    "title": "Rain at the Window"
+   },
+   "story_ko": "『Rain at the Window』(창문으로 비가 와요) — 창밖에 비가 내리는 날 이야기",
+   "home_ko": "창가에 앉아 아이가 이야기 속 곤란한 일과 그것을 어떻게 풀었는지 들려주게 해 주세요. 보호자는 들어 주시면 돼요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l27-u4",
+   "level": 27,
+   "kind": "teach",
+   "unit_title": "대화 읽기",
+   "learned_words": [
+    {
+     "word": "simple",
+     "ko": "간단한"
+    },
+    {
+     "word": "since",
+     "ko": "~부터"
+    },
+    {
+     "word": "smooth",
+     "ko": "매끄러운"
+    },
+    {
+     "word": "such",
+     "ko": "그런"
+    },
+    {
+     "word": "though",
+     "ko": "그래도"
+    },
+    {
+     "word": "thousand",
+     "ko": "천"
+    },
+    {
+     "word": "toward",
+     "ko": "~쪽으로"
+    },
+    {
+     "word": "upon",
+     "ko": "~위에"
+    },
+    {
+     "word": "whole",
+     "ko": "전부의"
+    },
+    {
+     "word": "wide",
+     "ko": "넓은"
+    },
+    {
+     "word": "within",
+     "ko": "~안에"
+    },
+    {
+     "word": "without",
+     "ko": "~없이"
+    },
+    {
+     "word": "able",
+     "ko": "할 수 있는"
+    },
+    {
+     "word": "main",
+     "ko": "가장 큰"
+    },
+    {
+     "word": "rise",
+     "ko": "떠오르다"
+    }
+   ],
+   "story": {
+    "book_id": "de9797dd-1d02-49da-8ee0-f0604a4e4f4a",
+    "title": "Is It Smooth?"
+   },
+   "story_ko": "『Is It Smooth?』(매끈할까?) — 좁지만 마음에 드는 길을 보며 나누는 대화",
+   "home_ko": "아이와 보호자가 인물을 하나씩 맡아 이야기 속 대화를 다시 해 보세요. 이야기꾼인 아이가 차례를 정하게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l27-u5",
+   "level": 27,
+   "kind": "teach",
+   "unit_title": "일기 쓰기",
+   "learned_words": [
+    {
+     "word": "amount",
+     "ko": "양"
+    },
+    {
+     "word": "rest",
+     "ko": "쉬다"
+    },
+    {
+     "word": "measure",
+     "ko": "재다"
+    },
+    {
+     "word": "risk",
+     "ko": "위험"
+    },
+    {
+     "word": "total",
+     "ko": "합계"
+    },
+    {
+     "word": "press",
+     "ko": "누르다"
+    },
+    {
+     "word": "respect",
+     "ko": "존중하다"
+    },
+    {
+     "word": "prove",
+     "ko": "증명하다"
+    },
+    {
+     "word": "link",
+     "ko": "잇다"
+    },
+    {
+     "word": "serious",
+     "ko": "진지한"
+    },
+    {
+     "word": "treat",
+     "ko": "대하다"
+    },
+    {
+     "word": "loss",
+     "ko": "잃음"
+    },
+    {
+     "word": "worth",
+     "ko": "값어치"
+    },
+    {
+     "word": "huge",
+     "ko": "아주 큰"
+    },
+    {
+     "word": "pattern",
+     "ko": "무늬"
+    }
+   ],
+   "story": {
+    "book_id": "81ab0f51-427a-4f32-9d61-09438ea28b2f",
+    "title": "My Diary Day"
+   },
+   "story_ko": "『My Diary Day』(나의 일기 하루) — 일기장에 오늘 하루를 적는 이야기",
+   "home_ko": "잠들기 전 아이가 오늘 하루를 일기처럼 말로 들려주게 해 주세요. 보호자는 이불 속에서 편하게 들어 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l27-u6",
+   "level": 27,
+   "kind": "review",
+   "unit_title": "마음과 까닭 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "f0b17c8e-4768-4db3-9b86-ca9b6f39453e",
+    "title": "Why Am I Glad?"
+   },
+   "story_ko": "『Why Am I Glad?』(나는 왜 기쁠까?) — 잠든 아기 곁에서 조용히 하는 까닭 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 고른 것 하나를 넣어 \"I am glad because ...\" 로 짧은 이야기를 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l28-u1",
+   "level": 28,
+   "kind": "teach",
+   "unit_title": "동물 이야기",
+   "learned_words": [
+    {
+     "word": "protect",
+     "ko": "지키다"
+    },
+    {
+     "word": "balance",
+     "ko": "균형을 잡다"
+    },
+    {
+     "word": "damage",
+     "ko": "망가뜨리다"
+    },
+    {
+     "word": "recommend",
+     "ko": "권하다"
+    },
+    {
+     "word": "stick",
+     "ko": "막대기"
+    },
+    {
+     "word": "beat",
+     "ko": "두드리다"
+    },
+    {
+     "word": "stress",
+     "ko": "스트레스"
+    },
+    {
+     "word": "remove",
+     "ko": "치우다"
+    },
+    {
+     "word": "deliver",
+     "ko": "배달하다"
+    },
+    {
+     "word": "inform",
+     "ko": "알리다"
+    },
+    {
+     "word": "flow",
+     "ko": "흐르다"
+    },
+    {
+     "word": "responsible",
+     "ko": "책임감 있는"
+    },
+    {
+     "word": "progress",
+     "ko": "나아감"
+    },
+    {
+     "word": "warn",
+     "ko": "주의를 주다"
+    },
+    {
+     "word": "excite",
+     "ko": "신나게 하다"
+    }
+   ],
+   "story": {
+    "book_id": "7ade447b-0a61-41df-9e96-4043c3891025",
+    "title": "Who Can Balance?"
+   },
+   "story_ko": "『Who Can Balance?』(누가 균형을 잡을까?) — 막대 위 부엉이처럼 균형 잡는 동물 이야기",
+   "home_ko": "바닥에서 아이가 한 발로 균형을 잡으며(balance) 이야기 속 동물을 흉내 내고 그 동물을 소개해 보게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l28-u2",
+   "level": 28,
+   "kind": "teach",
+   "unit_title": "계절과 자연",
+   "learned_words": [
+    {
+     "word": "guide",
+     "ko": "안내하는 사람"
+    },
+    {
+     "word": "pain",
+     "ko": "아픔"
+    },
+    {
+     "word": "chief",
+     "ko": "우두머리"
+    },
+    {
+     "word": "surface",
+     "ko": "겉면"
+    },
+    {
+     "word": "edge",
+     "ko": "가장자리"
+    },
+    {
+     "word": "lift",
+     "ko": "들어 올리다"
+    },
+    {
+     "word": "struggle",
+     "ko": "애쓰다"
+    },
+    {
+     "word": "surround",
+     "ko": "둘러싸다"
+    },
+    {
+     "word": "shift",
+     "ko": "옮기다"
+    },
+    {
+     "word": "defense",
+     "ko": "방어"
+    },
+    {
+     "word": "transport",
+     "ko": "실어 나르다"
+    },
+    {
+     "word": "adopt",
+     "ko": "받아들이다"
+    },
+    {
+     "word": "waste",
+     "ko": "낭비하다"
+    },
+    {
+     "word": "equal",
+     "ko": "같은"
+    },
+    {
+     "word": "connect",
+     "ko": "연결하다"
+    }
+   ],
+   "story": {
+    "book_id": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+    "title": "What Can the Wind Lift?"
+   },
+   "story_ko": "『What Can the Wind Lift?』(바람은 무엇을 들어 올릴까?) — 해와 바람을 살피는 자연 이야기",
+   "home_ko": "휴지 한 장을 입김으로 살짝 불어 보며, 아이가 이야기 속 바람이 무엇을 들어 올렸는지(lift) 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l28-u3",
+   "level": 28,
+   "kind": "teach",
+   "unit_title": "누가 더 클까",
+   "learned_words": [
+    {
+     "word": "brief",
+     "ko": "짧은"
+    },
+    {
+     "word": "desire",
+     "ko": "바람"
+    },
+    {
+     "word": "district",
+     "ko": "구역"
+    },
+    {
+     "word": "broad",
+     "ko": "넓은"
+    },
+    {
+     "word": "experiment",
+     "ko": "실험"
+    },
+    {
+     "word": "monitor",
+     "ko": "화면"
+    },
+    {
+     "word": "cycle",
+     "ko": "자전거를 타다"
+    },
+    {
+     "word": "vehicle",
+     "ko": "탈것"
+    },
+    {
+     "word": "switch",
+     "ko": "스위치"
+    },
+    {
+     "word": "studio",
+     "ko": "작업실"
+    },
+    {
+     "word": "afford",
+     "ko": "살 여유가 있다"
+    },
+    {
+     "word": "beneath",
+     "ko": "~아래에"
+    },
+    {
+     "word": "glance",
+     "ko": "힐끗 보다"
+    },
+    {
+     "word": "ought",
+     "ko": "~해야 한다"
+    },
+    {
+     "word": "register",
+     "ko": "등록하다"
+    }
+   ],
+   "story": {
+    "book_id": "5482ab47-211f-44f5-a249-173b465647c4",
+    "title": "The Switch Is Too High"
+   },
+   "story_ko": "『The Switch Is Too High』(스위치가 너무 높아요) — 밤에 불을 켜고 싶은 아이 이야기",
+   "home_ko": "벽의 스위치(switch) 옆에 서서 아이가 자기 키와 견주어 보며 이야기를 다시 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l28-u4",
+   "level": 28,
+   "kind": "teach",
+   "unit_title": "만드는 순서",
+   "learned_words": [
+    {
+     "word": "hire",
+     "ko": "고용하다"
+    },
+    {
+     "word": "narrow",
+     "ko": "좁은"
+    },
+    {
+     "word": "breath",
+     "ko": "숨"
+    },
+    {
+     "word": "sheet",
+     "ko": "종이 한 장"
+    },
+    {
+     "word": "engine",
+     "ko": "엔진"
+    },
+    {
+     "word": "recover",
+     "ko": "회복하다"
+    },
+    {
+     "word": "stretch",
+     "ko": "쭉 펴다"
+    },
+    {
+     "word": "fellow",
+     "ko": "친구"
+    },
+    {
+     "word": "bore",
+     "ko": "지루하게 하다"
+    },
+    {
+     "word": "protest",
+     "ko": "항의하다"
+    },
+    {
+     "word": "attach",
+     "ko": "붙이다"
+    },
+    {
+     "word": "rare",
+     "ko": "드문"
+    },
+    {
+     "word": "emotion",
+     "ko": "감정"
+    },
+    {
+     "word": "enemy",
+     "ko": "적"
+    },
+    {
+     "word": "slip",
+     "ko": "미끄러지다"
+    }
+   ],
+   "story": {
+    "book_id": "0146d265-3a5a-4931-9fde-d0b057429da6",
+    "title": "How I Make a Toy Train"
+   },
+   "story_ko": "『How I Make a Toy Train』(장난감 기차 만드는 법) — 동생에게 기차를 만들어 주는 이야기",
+   "home_ko": "빈 상자 두 개를 테이프로 이어 붙이며(attach) 아이가 \"First, ... Then, ...\" 으로 만드는 순서를 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l28-u5",
+   "level": 28,
+   "kind": "teach",
+   "unit_title": "초대 카드",
+   "learned_words": [
+    {
+     "word": "disc",
+     "ko": "원반"
+    },
+    {
+     "word": "sharp",
+     "ko": "날카로운"
+    },
+    {
+     "word": "disappoint",
+     "ko": "실망시키다"
+    },
+    {
+     "word": "crash",
+     "ko": "쾅 부딪치다"
+    },
+    {
+     "word": "soul",
+     "ko": "영혼"
+    },
+    {
+     "word": "proud",
+     "ko": "자랑스러운"
+    },
+    {
+     "word": "climate",
+     "ko": "기후"
+    },
+    {
+     "word": "calculate",
+     "ko": "계산하다"
+    },
+    {
+     "word": "aside",
+     "ko": "옆으로"
+    },
+    {
+     "word": "comfort",
+     "ko": "달래다"
+    },
+    {
+     "word": "bet",
+     "ko": "내기하다"
+    },
+    {
+     "word": "plain",
+     "ko": "무늬 없는"
+    },
+    {
+     "word": "volunteer",
+     "ko": "자원봉사자"
+    },
+    {
+     "word": "calm",
+     "ko": "차분한"
+    },
+    {
+     "word": "graph",
+     "ko": "그래프"
+    }
+   ],
+   "story": {
+    "book_id": "10b08213-1d30-4acd-9de8-cd2b5135e584",
+    "title": "Come to My Disc Party!"
+   },
+   "story_ko": "『Come to My Disc Party!』(원반 파티에 와!) — 원반 파티에 초대하는 카드 이야기",
+   "home_ko": "종이 한 장에 초대 카드를 그리고, 아이가 \"Please come to my party!\" 하며 보호자를 초대해 보게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l28-u6",
+   "level": 28,
+   "kind": "review",
+   "unit_title": "설명하는 글 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "6d8e3e0a-117c-4083-8a0f-b4b20fa9dd4b",
+    "title": "How Things Help Us"
+   },
+   "story_ko": "『How Things Help Us』(물건은 어떻게 우리를 도울까) — 자동차처럼 물건이 하는 일 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 고른 물건 하나를 집에서 찾아, 그것이 우리를 어떻게 돕는지 아이가 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l29-u1",
+   "level": 29,
+   "kind": "teach",
+   "unit_title": "편지",
+   "learned_words": [
+    {
+     "word": "soil",
+     "ko": "흙"
+    },
+    {
+     "word": "wire",
+     "ko": "철사"
+    },
+    {
+     "word": "slight",
+     "ko": "약간의"
+    },
+    {
+     "word": "solid",
+     "ko": "단단한"
+    },
+    {
+     "word": "port",
+     "ko": "항구"
+    },
+    {
+     "word": "attract",
+     "ko": "끌어당기다"
+    },
+    {
+     "word": "contain",
+     "ko": "담다"
+    },
+    {
+     "word": "distance",
+     "ko": "거리"
+    },
+    {
+     "word": "interrupt",
+     "ko": "끼어들다"
+    },
+    {
+     "word": "limit",
+     "ko": "한계"
+    },
+    {
+     "word": "ordinary",
+     "ko": "보통의"
+    },
+    {
+     "word": "pause",
+     "ko": "잠깐 멈추다"
+    },
+    {
+     "word": "supply",
+     "ko": "공급하다"
+    },
+    {
+     "word": "threat",
+     "ko": "위협"
+    },
+    {
+     "word": "steady",
+     "ko": "꾸준한"
+    }
+   ],
+   "story": {
+    "book_id": "8950cce7-64b4-44d7-b3fc-23b8e20401eb",
+    "title": "A Letter for Dad"
+   },
+   "story_ko": "『A Letter for Dad』(아빠에게 쓰는 편지) — 집에서 아빠께 편지를 쓰는 이야기",
+   "home_ko": "아이가 이야기 속 편지를 떠올리며 가족 한 사람에게 하고 싶은 말을 편지처럼 소리 내어 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l29-u2",
+   "level": 29,
+   "kind": "teach",
+   "unit_title": "시와 운율",
+   "learned_words": [
+    {
+     "word": "anger",
+     "ko": "화"
+    },
+    {
+     "word": "stream",
+     "ko": "시내"
+    },
+    {
+     "word": "height",
+     "ko": "높이"
+    },
+    {
+     "word": "muscle",
+     "ko": "근육"
+    },
+    {
+     "word": "scare",
+     "ko": "겁주다"
+    },
+    {
+     "word": "steel",
+     "ko": "강철"
+    },
+    {
+     "word": "tank",
+     "ko": "물탱크"
+    },
+    {
+     "word": "log",
+     "ko": "통나무"
+    },
+    {
+     "word": "loud",
+     "ko": "시끄러운"
+    },
+    {
+     "word": "iron",
+     "ko": "다리미"
+    },
+    {
+     "word": "blind",
+     "ko": "눈이 먼"
+    },
+    {
+     "word": "boot",
+     "ko": "장화"
+    },
+    {
+     "word": "grab",
+     "ko": "움켜잡다"
+    },
+    {
+     "word": "rough",
+     "ko": "거친"
+    },
+    {
+     "word": "drag",
+     "ko": "끌다"
+    }
+   ],
+   "story": {
+    "book_id": "13f1b73c-6609-493d-88b6-9f49ca9ccdae",
+    "title": "Hop, Frog, Hop!"
+   },
+   "story_ko": "『Hop, Frog, Hop!』(뛰어라, 개구리야!) — 통나무 위로 뛰는 개구리의 짧은 시",
+   "home_ko": "아이가 바닥에서 개구리처럼 깡충 뛰며 \"Hop, frog, hop!\" 을 노래하듯 들려주게 해 주세요. 보호자는 손뼉으로 장단을 맞춰 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l29-u3",
+   "level": 29,
+   "kind": "teach",
+   "unit_title": "옛이야기",
+   "learned_words": [
+    {
+     "word": "wrap",
+     "ko": "포장하다"
+    },
+    {
+     "word": "technique",
+     "ko": "기술"
+    },
+    {
+     "word": "twin",
+     "ko": "쌍둥이"
+    },
+    {
+     "word": "charm",
+     "ko": "매력"
+    },
+    {
+     "word": "react",
+     "ko": "반응하다"
+    },
+    {
+     "word": "dare",
+     "ko": "감히 ~하다"
+    },
+    {
+     "word": "motor",
+     "ko": "모터"
+    },
+    {
+     "word": "coal",
+     "ko": "석탄"
+    },
+    {
+     "word": "rail",
+     "ko": "난간"
+    },
+    {
+     "word": "laboratory",
+     "ko": "실험실"
+    },
+    {
+     "word": "champion",
+     "ko": "우승자"
+    },
+    {
+     "word": "pump",
+     "ko": "펌프"
+    },
+    {
+     "word": "flash",
+     "ko": "번쩍임"
+    },
+    {
+     "word": "altogether",
+     "ko": "모두 합쳐"
+    },
+    {
+     "word": "burst",
+     "ko": "터지다"
+    }
+   ],
+   "story": {
+    "book_id": "4f91c16c-ce5c-4fc2-b476-6ff85d926fe4",
+    "title": "The King Wants a Laboratory"
+   },
+   "story_ko": "『The King Wants a Laboratory』(실험실을 갖고 싶은 왕) — 금관을 쓴 옛날 왕 이야기",
+   "home_ko": "아이가 \"Long ago, there was a king.\" 으로 시작해 왕 이야기를 다시 들려주게 해 주세요. 종이 왕관을 써도 좋아요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l29-u4",
+   "level": 29,
+   "kind": "teach",
+   "unit_title": "사실과 상상",
+   "learned_words": [
+    {
+     "word": "delight",
+     "ko": "큰 기쁨"
+    },
+    {
+     "word": "entertain",
+     "ko": "즐겁게 하다"
+    },
+    {
+     "word": "forth",
+     "ko": "앞으로"
+    },
+    {
+     "word": "insist",
+     "ko": "우기다"
+    },
+    {
+     "word": "twist",
+     "ko": "비틀다"
+    },
+    {
+     "word": "yell",
+     "ko": "소리치다"
+    },
+    {
+     "word": "poet",
+     "ko": "시인"
+    },
+    {
+     "word": "curious",
+     "ko": "궁금한"
+    },
+    {
+     "word": "boom",
+     "ko": "쾅"
+    },
+    {
+     "word": "tale",
+     "ko": "이야기"
+    },
+    {
+     "word": "fold",
+     "ko": "접다"
+    },
+    {
+     "word": "bin",
+     "ko": "쓰레기통"
+    },
+    {
+     "word": "shelter",
+     "ko": "대피소"
+    },
+    {
+     "word": "pipe",
+     "ko": "관"
+    },
+    {
+     "word": "airline",
+     "ko": "항공사"
+    }
+   ],
+   "story": {
+    "book_id": "8f67181a-7b60-4c7e-aad1-abf46daa57b3",
+    "title": "What I See, What I Think"
+   },
+   "story_ko": "『What I See, What I Think』(보이는 것, 생각하는 것) — 본 것과 상상한 것을 나눠요",
+   "home_ko": "종이 한 장을 접어(fold) 보며 아이가 눈에 보이는 것과 머릿속으로 상상한 것을 나눠 이야기해 보게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l29-u5",
+   "level": 29,
+   "kind": "teach",
+   "unit_title": "다른 결말",
+   "learned_words": [
+    {
+     "word": "bunch",
+     "ko": "송이"
+    },
+    {
+     "word": "hesitate",
+     "ko": "망설이다"
+    },
+    {
+     "word": "ocean",
+     "ko": "바다"
+    },
+    {
+     "word": "carpet",
+     "ko": "양탄자"
+    },
+    {
+     "word": "comedy",
+     "ko": "희극"
+    },
+    {
+     "word": "chase",
+     "ko": "뒤쫓다"
+    },
+    {
+     "word": "innocent",
+     "ko": "죄 없는"
+    },
+    {
+     "word": "leap",
+     "ko": "껑충 뛰다"
+    },
+    {
+     "word": "stir",
+     "ko": "젓다"
+    },
+    {
+     "word": "empire",
+     "ko": "제국"
+    },
+    {
+     "word": "cough",
+     "ko": "기침하다"
+    },
+    {
+     "word": "hunger",
+     "ko": "배고픔"
+    },
+    {
+     "word": "exit",
+     "ko": "출구"
+    },
+    {
+     "word": "shame",
+     "ko": "부끄러움"
+    },
+    {
+     "word": "steam",
+     "ko": "김"
+    }
+   ],
+   "story": {
+    "book_id": "1d9d1241-9ed6-46dc-965e-4771d7dd7801",
+    "title": "A New End for the Cat"
+   },
+   "story_ko": "『A New End for the Cat』(고양이 이야기의 새 결말) — 쥐를 쫓고 싶은 고양이 이야기",
+   "home_ko": "아이가 고양이 이야기를 들려준 뒤 끝을 마음대로 바꿔 보게 해 주세요. 보호자는 새 결말을 즐겁게 들어 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l29-u6",
+   "level": 29,
+   "kind": "review",
+   "unit_title": "여러 갈래 글 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "eaa069f6-14cc-449a-bf80-48aa81c44a8d",
+    "title": "A Day in the Laboratory"
+   },
+   "story_ko": "『A Day in the Laboratory』(실험실의 하루) — 실험실에서 과학자를 만나는 하루 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 고른 것 몇 개로 아이가 자기만의 짧은 이야기를 지어 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l30-u1",
+   "level": 30,
+   "kind": "teach",
+   "unit_title": "일하는 사람들",
+   "learned_words": [
+    {
+     "word": "cure",
+     "ko": "낫게 하다"
+    },
+    {
+     "word": "bow",
+     "ko": "절하다"
+    },
+    {
+     "word": "accent",
+     "ko": "말투"
+    },
+    {
+     "word": "dump",
+     "ko": "버리다"
+    },
+    {
+     "word": "faint",
+     "ko": "기절하다"
+    },
+    {
+     "word": "cotton",
+     "ko": "목화"
+    },
+    {
+     "word": "dive",
+     "ko": "다이빙하다"
+    },
+    {
+     "word": "pin",
+     "ko": "핀"
+    },
+    {
+     "word": "bitter",
+     "ko": "쓴"
+    },
+    {
+     "word": "clip",
+     "ko": "집게"
+    },
+    {
+     "word": "cruel",
+     "ko": "잔인한"
+    },
+    {
+     "word": "lab",
+     "ko": "실험실"
+    },
+    {
+     "word": "nail",
+     "ko": "못"
+    },
+    {
+     "word": "melt",
+     "ko": "녹다"
+    },
+    {
+     "word": "spoil",
+     "ko": "상하다"
+    }
+   ],
+   "story": {
+    "book_id": "80743106-3c9d-4ba0-9f08-9ea9ff317e2e",
+    "title": "Who Can Do This Job?"
+   },
+   "story_ko": "『Who Can Do This Job?』(누가 이 일을 할까?) — 아이들을 돕는 의사처럼 일하는 사람들",
+   "home_ko": "아이가 의사나 점원이 되어 이야기 속 사람이 하는 일을 다시 들려주게 해 주세요. 꾸벅 절하며(bow) 시작해도 좋아요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l30-u2",
+   "level": 30,
+   "kind": "teach",
+   "unit_title": "우리 마을 안내",
+   "learned_words": [
+    {
+     "word": "scratch",
+     "ko": "긁다"
+    },
+    {
+     "word": "gesture",
+     "ko": "몸짓"
+    },
+    {
+     "word": "whisper",
+     "ko": "속삭이다"
+    },
+    {
+     "word": "bang",
+     "ko": "쾅"
+    },
+    {
+     "word": "pole",
+     "ko": "막대"
+    },
+    {
+     "word": "tin",
+     "ko": "깡통"
+    },
+    {
+     "word": "cliff",
+     "ko": "절벽"
+    },
+    {
+     "word": "tide",
+     "ko": "밀물과 썰물"
+    },
+    {
+     "word": "bounce",
+     "ko": "통통 튀다"
+    },
+    {
+     "word": "powder",
+     "ko": "가루"
+    },
+    {
+     "word": "mud",
+     "ko": "진흙"
+    },
+    {
+     "word": "whistle",
+     "ko": "호루라기"
+    },
+    {
+     "word": "bump",
+     "ko": "혹"
+    },
+    {
+     "word": "bark",
+     "ko": "짖다"
+    },
+    {
+     "word": "awkward",
+     "ko": "어색한"
+    }
+   ],
+   "story": {
+    "book_id": "80627327-0164-4b6e-b161-39431ba14846",
+    "title": "Come and See Our Town"
+   },
+   "story_ko": "『Come and See Our Town』(우리 마을 안내) — 공원부터 우리 마을을 안내하는 글",
+   "home_ko": "아이가 안내하는 사람이 되어 \"Look at ~ first.\" 처럼 집 안 곳곳을 안내해 보게 해 주세요. 보호자는 구경꾼이 되어 따라가 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l30-u3",
+   "level": 30,
+   "kind": "teach",
+   "unit_title": "여행 이야기",
+   "learned_words": [
+    {
+     "word": "fascinate",
+     "ko": "마음을 사로잡다"
+    },
+    {
+     "word": "gorgeous",
+     "ko": "아주 아름다운"
+    },
+    {
+     "word": "ambulance",
+     "ko": "구급차"
+    },
+    {
+     "word": "shave",
+     "ko": "면도하다"
+    },
+    {
+     "word": "sore",
+     "ko": "쓰린"
+    },
+    {
+     "word": "pork",
+     "ko": "돼지고기"
+    },
+    {
+     "word": "bacon",
+     "ko": "베이컨"
+    },
+    {
+     "word": "sour",
+     "ko": "신"
+    },
+    {
+     "word": "fright",
+     "ko": "깜짝 놀람"
+    },
+    {
+     "word": "aloud",
+     "ko": "소리 내어"
+    },
+    {
+     "word": "announce",
+     "ko": "알리다"
+    },
+    {
+     "word": "bare",
+     "ko": "맨"
+    },
+    {
+     "word": "deserve",
+     "ko": "받을 만하다"
+    },
+    {
+     "word": "dirt",
+     "ko": "흙먼지"
+    },
+    {
+     "word": "embarrass",
+     "ko": "창피하게 하다"
+    }
+   ],
+   "story": {
+    "book_id": "8bdefc0a-5cb5-4d2b-a8e3-360271f73ae3",
+    "title": "Away We Go!"
+   },
+   "story_ko": "『Away We Go!』(떠나요!) — 가족이 멀리 떠나는 여행 이야기",
+   "home_ko": "가방 하나를 메고 아이가 이야기 속 여행을 소리 내어(aloud) 다시 들려주게 해 주세요. 가 보고 싶은 곳을 덧붙여도 좋아요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l30-u4",
+   "level": 30,
+   "kind": "teach",
+   "unit_title": "물과 날씨 과학",
+   "learned_words": [
+    {
+     "word": "exact",
+     "ko": "정확한"
+    },
+    {
+     "word": "forever",
+     "ko": "영원히"
+    },
+    {
+     "word": "forgive",
+     "ko": "용서하다"
+    },
+    {
+     "word": "fortunate",
+     "ko": "운이 좋은"
+    },
+    {
+     "word": "humor",
+     "ko": "유머"
+    },
+    {
+     "word": "mess",
+     "ko": "엉망"
+    },
+    {
+     "word": "none",
+     "ko": "하나도 없음"
+    },
+    {
+     "word": "nor",
+     "ko": "~도 아니다"
+    },
+    {
+     "word": "prize",
+     "ko": "상"
+    },
+    {
+     "word": "pure",
+     "ko": "순수한"
+    },
+    {
+     "word": "rapid",
+     "ko": "빠른"
+    },
+    {
+     "word": "refuse",
+     "ko": "거절하다"
+    },
+    {
+     "word": "sort",
+     "ko": "종류"
+    },
+    {
+     "word": "stare",
+     "ko": "빤히 보다"
+    },
+    {
+     "word": "theater",
+     "ko": "극장"
+    }
+   ],
+   "story": {
+    "book_id": "d9a0a204-3e85-49c2-9c43-f73f06096b65",
+    "title": "Where Does Rain Go?"
+   },
+   "story_ko": "『Where Does Rain Go?』(비는 어디로 갈까?) — 구름에서 내린 비가 가는 길 이야기",
+   "home_ko": "손을 씻을 때 물이 어디로 가는지 함께 보며, 아이가 이야기 속 비가 가는 길을 들려주게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l30-u5",
+   "level": 30,
+   "kind": "teach",
+   "unit_title": "나를 소개해요",
+   "learned_words": [
+    {
+     "word": "tiny",
+     "ko": "아주 작은"
+    },
+    {
+     "word": "unless",
+     "ko": "~하지 않으면"
+    },
+    {
+     "word": "upper",
+     "ko": "위쪽의"
+    },
+    {
+     "word": "purchase",
+     "ko": "사다"
+    },
+    {
+     "word": "route",
+     "ko": "길"
+    },
+    {
+     "word": "tough",
+     "ko": "힘든"
+    },
+    {
+     "word": "amaze",
+     "ko": "놀라게 하다"
+    },
+    {
+     "word": "label",
+     "ko": "이름표"
+    },
+    {
+     "word": "master",
+     "ko": "주인"
+    },
+    {
+     "word": "relief",
+     "ko": "안심"
+    },
+    {
+     "word": "chip",
+     "ko": "감자칩"
+    },
+    {
+     "word": "swing",
+     "ko": "그네"
+    },
+    {
+     "word": "pitch",
+     "ko": "던지다"
+    },
+    {
+     "word": "crack",
+     "ko": "금"
+    },
+    {
+     "word": "ease",
+     "ko": "쉬움"
+    }
+   ],
+   "story": {
+    "book_id": "dc3739ac-f1ec-49f6-af84-6b6b71328c48",
+    "title": "This Is Me"
+   },
+   "story_ko": "『This Is Me』(나를 소개해요) — 열 살 아이가 자기와 친구를 소개하는 글",
+   "home_ko": "종이로 이름표(label)를 만들어 붙이고, 아이가 \"Hello! I am ...\" 으로 자기를 소개해 보게 해 주세요."
+  },
+  {
+   "island": 6,
+   "island_id": "story-island",
+   "unit_id": "i6-l30-u6",
+   "level": 30,
+   "kind": "review",
+   "unit_title": "나의 글 되짚기",
+   "learned_words": [],
+   "story": {
+    "book_id": "3ea0414b-11c2-44f7-a420-17cbe081dd76",
+    "title": "My Diary Day"
+   },
+   "story_ko": "『My Diary Day』(나의 일기) — 분홍 일기장에 오늘 하루를 적는 이야기",
+   "home_ko": "지난 낱말 가운데 아이가 고른 것 하나를 넣어 오늘 하루 이야기를 들려주게 해 주세요. 보호자는 귀 기울여 들어 주세요."
+  }
+ ]
+}

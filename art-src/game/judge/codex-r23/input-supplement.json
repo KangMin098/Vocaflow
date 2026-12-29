@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "status": "FROZEN_FOR_INDEPENDENT_REVIEW",
+  "cards": [
+    {
+      "id": "word:fish",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\_wip\\fish\\fish.word.png",
+      "image_sha256": "65ff4dfbaadfb57526efc73f2d17d292d80995181fa4d675cd9576c34fba313e"
+    },
+    {
+      "id": "word:mouse",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\_wip\\mouse\\mouse.word.png",
+      "image_sha256": "72d44acafc1e8fdcfceb22e780247cdeadc26f3bdc8098a10e78c2f6d9a591cd"
+    }
+  ],
+  "cutouts": [
+    {
+      "id": "fish",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\_assembled.png",
+      "image_sha256": "b453c434d303b1732fbcc38ab8afe9985a7fb937d3f9a96ad2fb7b51cec9c677",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\rig.json",
+      "rig_sha256": "bb6f2e3c164ae1d78a64b25058120e615cbee6f0d5df22fbe6ec15cd02667c98",
+      "parts": [
+        {
+          "id": "fish:body",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\body.png",
+          "image_sha256": "b9e9be008f7b798bee4413fcd082271a0d01f1635490443072f81f27e459c749"
+        },
+        {
+          "id": "fish:tail",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\tail.png",
+          "image_sha256": "e9cddc118147d728024dda77c61cadadd1749731f1166884b99858b157084423"
+        },
+        {
+          "id": "fish:fin-back",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\fin-back.png",
+          "image_sha256": "86d6697dbb31e73b500b265da304367036a441761c43104a5a8f04d535b9ef95"
+        },
+        {
+          "id": "fish:fin-side",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\fin-side.png",
+          "image_sha256": "6eda860b2a5f5fc779541275420503aac494221792c1a9a640c3f1da3182428a"
+        },
+        {
+          "id": "fish:fin-belly",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\fish\\fin-belly.png",
+          "image_sha256": "cd7e2c8d80ae339c2a435bccf5aabb564ab55026fda4b92ef7d4dc62e39ea34e"
+        }
+      ],
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\_wip\\fish\\fish.word.png"
+    },
+    {
+      "id": "mouse",
+      "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\_assembled.png",
+      "image_sha256": "a4a2db15360e8b67c24ffc0d451b50fc95c3c3d7cc32f2f5b968c35aad0bb9c2",
+      "rig": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\rig.json",
+      "rig_sha256": "73127247cf3bc42b7047c66c13e16739a068e58d182b6edc326802fefae039e1",
+      "parts": [
+        {
+          "id": "mouse:body",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\body.png",
+          "image_sha256": "f97109055ae4750d8b016ef4489b09ffd038eae3c229dae83f28078af7cd9826"
+        },
+        {
+          "id": "mouse:head",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\head.png",
+          "image_sha256": "5afae532ba04e9c163baaad6b5b37b6c315043b0a7a5e6deb4c0df0379f08634"
+        },
+        {
+          "id": "mouse:tail",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\tail.png",
+          "image_sha256": "dfcb9ec9fc0311ad86a7dda5c276925b4c775e13459c39db165ca7470335cacf"
+        },
+        {
+          "id": "mouse:leg-upper-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-upper-front-near.png",
+          "image_sha256": "e06950c61cac99761d77751a2c34c9327811b36bf5bd39b188c10cad84057a1e"
+        },
+        {
+          "id": "mouse:leg-upper-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-upper-front-far.png",
+          "image_sha256": "d126ec1bca4e37cbe5e3f760406b1143ab2bf6a524fa3a898c281d633f753dc9"
+        },
+        {
+          "id": "mouse:leg-upper-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-upper-back-near.png",
+          "image_sha256": "3294296faf7c58e2a64e4c02a95d80d213b99f84d42c445fd78c4a02959c9c1e"
+        },
+        {
+          "id": "mouse:leg-upper-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-upper-back-far.png",
+          "image_sha256": "94fe3fa4d6f36188620d8cb5f7c607f3c09421288640d3a7dc8d2e01bec0dc91"
+        },
+        {
+          "id": "mouse:leg-lower-front-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-lower-front-near.png",
+          "image_sha256": "61552fb8fff99e871b650ce32a2aa30ef7daea7f14d3dde7056252aafdb790d5"
+        },
+        {
+          "id": "mouse:leg-lower-front-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-lower-front-far.png",
+          "image_sha256": "1d67a0745c6d7323ff1d4f3a01ab2912469ed7cf22da7cd350901d13a6277268"
+        },
+        {
+          "id": "mouse:leg-lower-back-near",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-lower-back-near.png",
+          "image_sha256": "b6e7b3f5a1ca86c311852c8e6fc1aef6e2578b48825b5c25d297099b68db06d5"
+        },
+        {
+          "id": "mouse:leg-lower-back-far",
+          "image": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\cutout\\animals\\mouse\\leg-lower-back-far.png",
+          "image_sha256": "725a8c0113f8db3eb1fbc3cde9c239dfe5cc63e5335d74dffa57d1dcc5eaa774"
+        }
+      ],
+      "reference": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\_wip\\mouse\\mouse.word.png"
+    }
+  ],
+  "contact": "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\story\\_wip\\review-r23\\existing-fish-mouse.png",
+  "refs": [
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\ref\\ref-props.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\dog.png",
+    "D:\\workspace\\projects\\vocaflow\\worktrees\\Vocaflow-play-papercut\\art-src\\game\\W\\words\\bird.png"
+  ],
+  "scope": "Existing material only. Fish is lilac without stripes; mouse side profile, pointed muzzle and small swept-back ears. Paper craft word images, not flat island3 cards. No generation or revision."
+}

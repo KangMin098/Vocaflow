@@ -1,0 +1,1753 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+   "title": "The Grand Patch Up",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "45979e2b0cd96f3693ed06a332fc6bfa2aa33f3cbd34cf4f6ed4584bda615fda",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bridge",
+      "page": 15
+     },
+     {
+      "word": "bamboo",
+      "page": 6
+     },
+     {
+      "word": "rope",
+      "page": 11
+     },
+     {
+      "word": "friend",
+      "page": 1
+     },
+     {
+      "word": "train",
+      "page": 5
+     },
+     {
+      "word": "track",
+      "page": 5
+     },
+     {
+      "word": "smile",
+      "page": 14
+     },
+     {
+      "word": "shoulders",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Mary",
+     "Josana",
+     "Samuel",
+     "Caroline"
+    ]
+   },
+   "nameCandidates": [
+    "Mary",
+    "Sangma",
+    "Josana",
+    "Marak",
+    "Caroline",
+    "Samuel"
+   ],
+   "pressWords": [
+    "bamboo",
+    "cane",
+    "concrete",
+    "curry",
+    "direction",
+    "easier",
+    "excitedly",
+    "flute",
+    "kirrrrick",
+    "messy",
+    "opposite",
+    "phew",
+    "scramble",
+    "she'll",
+    "simplest",
+    "stumble",
+    "thinner",
+    "usual",
+    "waistband",
+    "yard"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Mary Sangma and Josana Marak are next-door neighbours and best friends. One day Josana showed Mary a waistband that she had spent days making.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"I made it for my mother. What do you think?\" Josana asked excitedly. \"I don’t think she’ll ever wear it. I would never wear it,\" Mary replied. Josana got up and left.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The next morning, Mary waited for Josana. They walked to school together every day. But Josana had left without her.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "For lunch, Mary had brought the dried fish curry that Josana loved. But Josana ate with Caroline instead.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "That evening, Mary waited for Josana at home. She wanted to play with the toy cars that the two of them had built with her father. But Josana didn’t come. Mary looked at all the things she had built with Josana in the yard: the flute, the bird house, and the train track.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "She kept her car aside. She pulled two thick bamboo poles and lay them side by side. She lay a thinner pole across the two and tied it with cane, like she had seen her father do. She tied another pole in the same way, in the opposite direction. She placed many smaller poles one after the other and tied each of these down. Then she dusted her hands, and looked at what she had built. A long messy rectangle! Josana would have enjoyed building this, Mary thought.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Mary tried lifting the rectangle and placing it on her shoulders. She stumbled. She tried again. This time it was easier.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "\"Where to?\" Samuel, her elder brother, asked. \"To Josana’s,\" Mary replied.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "There was Josana, in her usual spot. Mary scrambled up a tree near Josana. \"Go away!\" said Josana, frowning.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Samuel climbed up and sat next to Mary. He gave her a rope to hold, and held one himself.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Samuel and Mary took a deep breath, and pulled the rectangle up with all their might. KIRRRRICK-KIRRRRICK. PHEW! They then made it lie flat between them.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "When Mary reached the other side, Josana was still frowning. Her eyes moved from Mary to the rectangle, and then back to Mary. \"Do you think we can build a train to run on this?\" Josana asked, breaking into a smile.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "From Here to There Mary builds a small bridge to reach her friend Josana. If their bridge is fixed onto the trees on both sides, this becomes a beam bridge. A beam bridge is the simplest type of bridge to build. These bridges may be big, made of steel and concrete, or they could be small, made of wood and stones. Have you ever spotted a beam bridge?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\eb881fcd\\14.png"
+    }
+   ]
+  },
+  {
+   "bookId": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+   "title": "May Searches for the Sea",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u2 d5 (#855)",
+   "via": "listen",
+   "pagesSha": "59ac1c61b81c76e24a41db42929a5f60a092a698bac7ee84bc80c12eba13fa32",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sea",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 1
+     },
+     {
+      "word": "book",
+      "page": 13
+     },
+     {
+      "word": "boat",
+      "page": 15
+     },
+     {
+      "word": "river",
+      "page": 14
+     },
+     {
+      "word": "village",
+      "page": 1
+     },
+     {
+      "word": "hill",
+      "page": 6
+     },
+     {
+      "word": "rock",
+      "page": 8
+     }
+    ],
+    "names": [
+     "May"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "alphabet",
+    "blossoms",
+    "cherry",
+    "chilly",
+    "coal",
+    "graze",
+    "hm",
+    "magical",
+    "meantime",
+    "ng",
+    "none",
+    "sail",
+    "simply",
+    "sparkling",
+    "sunshine",
+    "terrace",
+    "th",
+    "tiptoe",
+    "waterfall",
+    "wooden"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "My village is covered in chilly white fog. “In my village, there is sand as black as coal,” says my teacher.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "He teaches us the alphabet and numbers. None of us know where his village is. When I ask, he simply says, “I’m from the village near the sea.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“Where is it?” I ask. “Is your village buffalo big? Is your village pig fat?” “The sea does not have big buffaloes or fat pigs. The sea has a lot of fish and warm sunshine.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "How I love the sound of that. A warm sea! I don’t like my village. It has no sunshine, only fog. “I want to see the sea!” I tell my teacher.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Teacher says, “The sea is far, far away. You can’t see it from here.” “But my mother says if you are standing on something high, you can see far away!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I run up the hill, tiptoe to the edge and look down. My teacher asks, “What do you see?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "“I see cherry blossoms and grazing cows. But I can’t see the sea!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“Then you’re not standing high enough.” “I will stand on this big rock, then!” Teacher helps me climb up.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "“Can you see the sea now?” he asks. “Not yet! I see only terraces,” I sigh. “And I see Thái people with black skirts carrying logs. And Hmông people with red skirts carrying cloth to the market.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“I must stand up higher.” I tell my teacher that I will climb the highest tree on the hill!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "“What do you see now?” he asks. “I see our waterfall and the sparkling stream.” I am quiet while I think. Then I say, “Oh! So my village has its own beauty. But I still want to see your sea, teacher.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "“Climb down, May,” my teacher says. “The sea is very far away. You will have to wait until you learn the alphabet, until your legs are as hard as rock and you can walk all the way there. But I have an idea in the meantime.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "“Here!” says my teacher. “Look at this. It’s a book. Inside this book, you can see the sea and other new and magical things.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "I see blue, blue, blue. “What is this, teacher?” I ask. “This is the sea's surface. The sea is formed by hundreds of rivers. The river is formed by hundreds of streams.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "“What about this?” I point to a strange shape. “What is this wooden piece with cloth?” “That wooden piece is a boat. That cloth is the sail. This is a fishing boat, May. The sea has fish as big as houses!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "I am quiet while I think. If the fishes are as big as houses, then the sea must be enormous. I smile at my teacher. “I thought the sea was too far away for me. But it’s right here, in this little book!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\ccab4d0b\\15.png"
+    }
+   ]
+  },
+  {
+   "bookId": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+   "title": "Brushing Is No Fun!",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u5 d5 (#900)",
+   "via": "listen",
+   "pagesSha": "d04661a041cc673831047471d05901b7c41a767e948b17b074e5ed694f796796",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "wash",
+      "page": 3
+     },
+     {
+      "word": "hands",
+      "page": 3
+     },
+     {
+      "word": "brush",
+      "page": 1
+     },
+     {
+      "word": "clean",
+      "page": 7
+     },
+     {
+      "word": "bath",
+      "page": 6
+     },
+     {
+      "word": "song",
+      "page": 11
+     },
+     {
+      "word": "fingers",
+      "page": 5
+     }
+    ],
+    "names": [
+     "Rohan",
+     "Riya",
+     "Jimmy",
+     "Germy"
+    ]
+   },
+   "nameCandidates": [
+    "Rohan",
+    "Jimmy",
+    "Riya",
+    "Germy"
+   ],
+   "pressWords": [
+    "apply",
+    "bathe",
+    "bedtime",
+    "eeeeeeek",
+    "hum",
+    "mucky",
+    "nodded",
+    "nudged",
+    "ouch",
+    "palm",
+    "properly",
+    "proudly",
+    "psst",
+    "rid",
+    "rinse",
+    "rub",
+    "scrub",
+    "superclean",
+    "tease",
+    "ticklish",
+    "tidy",
+    "yawned",
+    "yucky"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:48:02.827Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "When Rohan woke up, he began to play with Jimmy, his dog. \"There's something you should do first!\" said Riya, his big sister. \"BRUSH YOUR TEETH!\" WOOF!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "\"I don't want to brush my teeth! Jimmy doesn't brush his teeth!\" \"Animals take care of their teeth too, but in other ways! We must brush our teeth to keep germs away!\" \"Germs?\" \"Germs are very tiny creatures that you cannot see. If you don't brush properly, they stay in your mouth and hurt you!\" \"Ouch!\" \"YES! That's why we must take good care of our teeth by brushing twice a day - morning and night!\" \"But brushing is no fun!\" \"I'll tell you a secret, Rohan! Psst...\" Rohan smiled.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Mummy called out, \"It's breakfast time!\" \"There's something we should do first!\" said Riya. \"WASH OUR HANDS!\" WOOF!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "\"Here comes Germy!\" Riya shouted, chasing Rohan and waving her dirty hands. \"EEEEEEEK!\" WOOF!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Later Riya showed Rohan the proper way to wash hands. \"Wet your hands and turn off the tap. Then rub in some soap on the palms, the back of the hands and between the fingers. Scrub hands for twenty seconds! Now, it's time to rinse off and dry!\" \"But that's a long time!\" \"Remember my secret?\" Rohan smiled.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "When they came back home after playing, Riya nudged Rohan, \"There's something we should do first!\" Mummy teased, \"Play some more?\" \"TAKE A BATH!\" \"Mummy, don't you know that germs are everywhere? We can't see them, but they stick to our skin and clothes!\" \"That's why we must bathe every day...\" \"...to get rid of them!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Start by getting yourself wet,\" said Mummy. \"Then apply soap all over!\" Riya and Rohan giggled as Mummy's ticklish fingers soaped them up. \"Then it's time to rinse off!\" \"And dry with a clean towel!\" \"SUPERCLEAN!\" WOOF! \"It's Jimmy's turn next!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "\"Do you want to listen to a story?\" asked Papa.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "\"There's something we should do first!\" reminded Riya. \"Tidy UP!\" Rohan yawned. \"Do we have to?\" \"Remember you couldn't find your ball the other day? Putting things away in the proper place makes it easy to find them later!\" \"And keeps our house neat!\" \"You both are so smart!\" said Papa proudly. \"Bedtime!\" \"Papa! There's something we should do first!\" said Riya, pulling Rohan along. Make the germs disappear with our magic secret!\" Rohan nodded.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "A few minutes later, Mummy and Papa heard a familiar tune. \"So that's your secret!\" said Papa. \"Humming a song to make brushing fun!\" \"And while washing our hands too!\" \"That's a great idea!\" said Mummy. WOOF! Rohan and Riya enjoy taking care of themselves. Do you? They make up a game with the germs and guess who wins?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Germs say, yucky, mucky and dirty is FUN! I say, I brush and wash and I know I have won! Germs say, never bathe, it's a waste of time! I say, smelling nice with soap is so fine. Naughty germ says don't pick up your things, The house looks better that way. I say, I tidy up because I like my things That is a good way to end my day! And I feel better in every way I feel better in every way! I FEEL BETTER IN EVERY WAY!!!!! Now make up your secret song and hum it when you have to do boring things!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\3ceacdef\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+   "title": "My first day at the market",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "d0209674281fb1c3ce395486fa707b14609c157fcaa6c334894cb40aa66a91cd",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "market",
+      "page": 1
+     },
+     {
+      "word": "helicopter",
+      "page": 5
+     },
+     {
+      "word": "aunt",
+      "page": 3
+     },
+     {
+      "word": "apple",
+      "page": 7
+     },
+     {
+      "word": "bus",
+      "page": 2
+     },
+     {
+      "word": "city",
+      "page": 2
+     },
+     {
+      "word": "stall",
+      "page": 6
+     },
+     {
+      "word": "fruit",
+      "page": 6
+     }
+    ],
+    "names": [
+     "Etabo"
+    ]
+   },
+   "nameCandidates": [
+    "Kakuma",
+    "Etabo",
+    "Eldoret"
+   ],
+   "pressWords": [
+    "beard",
+    "e",
+    "eagerly",
+    "entrance",
+    "excited",
+    "excitement",
+    "flesh",
+    "grain",
+    "harder",
+    "hardly",
+    "helicopter",
+    "lap",
+    "led",
+    "nowhere",
+    "reply",
+    "rise",
+    "slender",
+    "sob",
+    "stall",
+    "t",
+    "ta",
+    "thorny",
+    "transport",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I live in Kakuma village, a very hot dry place, full of thorny trees, and more goats than people. Even the market place is quiet, with only a few small shops. Most people use bicycles for transport.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "One morning, Mother called me and said, \"Etabo, today you turn six years old. We have a present for you.\" \"What is it? What is it?\" I asked eagerly. \"Tomorrow we're going by bus to the market in Eldoret. You're coming with us!\" she replied. My first visit to the city! I was so excited that I could hardly sleep that night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "The next day at the Kakuma bus stop, I stood between Mother and my aunt. I wore my new pair of blue jeans and a red T-shirt. I felt very small between my tall slender Mother and my big round aunt.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "The bus was very full, so I had to sit on Mother's lap. Tired from the heat and excitement, I slept the whole way and saw nothing.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "The sun was just rising when we reached Eldoret market. At the entrance was a woman selling grains. Over in one corner there were two men getting ready to lay out their sweet potatoes. Over in another corner was a woman holding a shiny blue helicopter. \"Mother, mother, look at that helicopter!\" But Mother pulled me away.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "In the middle of the market, there was a large stall that sold different types of fruit. Some of them I had never seen before. \"What are the names of these fruits?\" I asked Mother. She pointed, \"These are oranges, and these are guavas.\" I turned around and said, \"And these?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Of all the fruits at the stall, I liked the apples most. I liked their shape and colour. I wondered how they tasted. I turned to Mother and said, \"Could you buy one for me?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "As soon as she gave me the apple, I let go of Mother's hand, took the fruit with both hands, and bit into the juicy flesh. I had never enjoyed a fruit the way I enjoyed that apple. All I cared about was my apple.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "When I finished the apple, I looked up to talk to Mother. But she was not there! Mother and aunt had gone. I looked to the right, then to the left. But they were nowhere to be seen. \"Have you seen my mother?\" I asked the women selling potatoes nearby. They took no notice. I started to cry.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "A while later, a woman took me by the hand and led me to a place where there were other children. A big man with a thick beard asked, \"What's your name, boy?\" \"E-ta-bo,\" I replied through my tears.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I wondered if children were also sold at the market. I stopped crying and looked around to see if anyone would buy the children in the room. Soon a woman came in and picked up one of the children. \"I will be the next one to be taken away,\" I thought. \"And then I'll never see home again!\" I started crying once more.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "When I heard the big man with the thick beard saying, \"Where is Etabo?\" I cried even harder. \"I do not want to go with you!\" I sobbed. I hid away from him.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "When Mother and aunt heard my name, they rushed to the room. \"Etabo, Etabo!\" a familiar voice called. It was Mother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "As I got up to hug Mother, my aunt said, \"Etabo, we were looking for you to give you your birthday present.\" And from a big bag, my aunt pulled out a shiny blue helicopter. \"It's yours!\" she said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\394668a2\\13.png"
+    }
+   ]
+  },
+  {
+   "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
+   "title": "Is This My Home?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u3 d5 (#830)",
+   "via": "listen",
+   "pagesSha": "f6ac3597ab1c6b178d4e1a1f735ea283cf607e8432a1bddb1a3f0789bb00d90a",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "garden",
+      "page": 5
+     },
+     {
+      "word": "mountain",
+      "page": 9
+     },
+     {
+      "word": "desert",
+      "page": 10
+     },
+     {
+      "word": "ocean",
+      "page": 12
+     },
+     {
+      "word": "country",
+      "page": 18
+     },
+     {
+      "word": "creatures",
+      "page": 19
+     },
+     {
+      "word": "hope",
+      "page": 21
+     },
+     {
+      "word": "journey",
+      "page": 15
+     }
+    ],
+    "names": [
+     "Nat"
+    ]
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bedroom",
+    "benefit",
+    "creepy",
+    "darkness",
+    "goodnight",
+    "gosh",
+    "graze",
+    "hi",
+    "hotter",
+    "leopard",
+    "lizardy",
+    "melting",
+    "nat",
+    "nodded",
+    "nowhere",
+    "ocean",
+    "pigeon",
+    "rainforest",
+    "sail",
+    "sort",
+    "wettest",
+    "whisper",
+    "windy",
+    "you've"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One night a little girl who lived not far away from you was woken up by a strange sound.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "She was surprised to see a mouse making a home in her bedroom wall.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "\"What are you doing?\" the little girl asked. \"You can’t live here. This is my home!\"\"No, this is your house. Your home is much bigger,\" said the mouse.\"Bigger?\" thought the little girl to herself. \"Really?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "So she ran to the kitchen where she saw her pet cat, Nat.\"Is this house my home?\" asked the girl.\"No,\" said Nat the cat. \"Your home is bigger.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Outside in the garden it was windy. Very windy. So the little girl had to shout so the trees could hear her.\"Is this garden my home?\"\"No,\" answered one of the trees. \"Your home is bigger.\"\"Gosh,\" the little girl thought to herself. \"I wonder how big it is.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The little girl went to the town square. It was full of pigeons trying to hide from the rain.\"Is this town my home?\" she asked.\"No,\" the wettest one said. \"Your home is bigger.\" Then he sneezed.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "She walked a long, long way and arrived in the countryside where some sheep were grazing after a long day in the hot hot heat. \"Is this countryside my home?\" she asked.\"No,\" said the sheep all together. \"Your home is bigger.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "The little girl made her way to a rainforest. It was buzzing with creepy mosquitos. \"Make yourself at home,\" said one of them. He couldn’t wait to bite her.\"No thank you,\" said the polite little girl. \"I think my home might be bigger.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "In search of something bigger the little girl climbed a mountain. At the very top she saw a shy snow leopard trying to hide in the last of the snow.\"Is this mountain my home?\" she asked.\"No,\" whispered the snow leopard. \"Your home is bigger.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "In the desert the tired little girl sat down on a rock in the shade next to some sort of lizard.\"Is this your home?\" she asked.\"Not anymore. I need to move to where there’s more water,\" said the lizardy thing. Then it asked, \"Where’s your home?\"\"I’m not sure,\" the girl answered.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "\"Hey! Where did you go?\" said the little girl.\"Nowhere. I’m a chameleon,\" said the chameleon.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "After the desert the little girl sailed far into the ocean where she met a hungry whale.\"Hi whale,\" said the little girl.\"Hi little girl,\" said the whale.\"Is this ocean my home?\" asked the girl.\"No,\" answered the whale. \"Your home is much, much bigger.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "The little girl couldn’t think of anything bigger than an ocean.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "So she made the long…",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "...journey…",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "...back.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "And when she finally reached her bedroom she felt a little sad.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "\"I have been everywhere and I still didn’t find my home,\" the little girl said to the mouse.\"Yes, you did!\" the mouse said. \"Because your home is not just your room or your house. It’s not even just the country you live in. It’s bigger. Your home is the whole world – and the world is everybody’s home. And we have to be kind to it so it remains a beautiful place for all of us.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "The little girl nodded and switched off her lamp. She lay in the darkness, thinking of all the wonderful creatures she shared her home with. She knew what to do. And so do you...",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\18.png"
+    },
+    {
+     "illustration": 19,
+     "text": "Love Your Home",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\19.png"
+    },
+    {
+     "illustration": 20,
+     "text": "\"Hi there! Our home is a beautiful place. But humans have to be kind to it so it stays that way. I’m sure you noticed during the little girl’s journey some heavy rain and the weather getting hotter and snow melting and oceans becoming polluted. But there’s still hope for our home. We just need to care for it better. It’s not so hard. And you’ve already learned that loving your home is one of the most important things to do. For the benefit of everyone – you, me, the animals and that little girl who just fell asleep. Goodnight!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b0041690\\20.png"
+    }
+   ]
+  },
+  {
+   "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+   "title": "The Storybook Princess",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u1 d5 (#790)",
+   "via": "listen",
+   "pagesSha": "49841eb11d35df0476a4f4f4bd29664983ee38c9a4bbbd892a4352187f0c25e5",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "story",
+      "page": 1
+     },
+     {
+      "word": "stories",
+      "page": 1
+     },
+     {
+      "word": "book",
+      "page": 7
+     },
+     {
+      "word": "question",
+      "page": 11
+     },
+     {
+      "word": "questions",
+      "page": 13
+     },
+     {
+      "word": "father",
+      "page": 1
+     },
+     {
+      "word": "curious",
+      "page": 11
+     },
+     {
+      "word": "strange",
+      "page": 11
+     }
+    ],
+    "names": [
+     "Chomnan",
+     "Little Finger"
+    ]
+   },
+   "nameCandidates": [
+    "Chomnan"
+   ],
+   "pressWords": [
+    "bet",
+    "bore",
+    "bother",
+    "choppers",
+    "curious",
+    "curse",
+    "even",
+    "excitedly",
+    "firewood",
+    "gestures",
+    "ignore",
+    "index",
+    "interrupt",
+    "normal",
+    "pebbles",
+    "pond",
+    "reply",
+    "respond",
+    "sibling",
+    "storybook",
+    "though",
+    "thumb",
+    "upon",
+    "witch",
+    "wouldn't",
+    "youngest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Chomnan is a child who likes listening to stories. His father always tells stories to him. “Dad, I want to hear a story!” Chomnan says. His father begins: “Once upon a time, a couple working as firewood choppers had seven children. The youngest child was as small as a thumb…”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Chomnan interrupts: “Dad, why is he as small as a thumb?” “Because he eats very little and grows slowly,” his father says. “Why does he eat very little?” Chomnan asks. “Because his family is poor.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Chomnan asks: “Why are his older siblings normal?” “Now do you want to hear the story or not?” his father says. “I want to,” Chomnan says, “but I want to hear a different story. I know this story already.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "His father begins another story. “Once upon a time, lakes and ponds dried out. A crow flew to find water. It saw a jar half full of water, and it drank the water in the jar--“",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Chomnan interrupts: “Then the crow carried pebbles one by one. But wouldn’t the crow get tired, Dad?” “Now do you want to hear the story or not?” his father asks. “I want to,” Chomnan says, “but I want to hear another story. I know this one already.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "“Will you interrupt me again?” his father asks. “I promise I won’t!” Chomnan says.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Chomnan's father opens the book again and starts reading another story: “Once, the sun and the wind made a bet—” “Dad, why is the sun so hot?” Chomnan asks.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "“Didn’t you promise to stop interrupting me?” his father says. “I’m sorry!” Chomnan says. “That’s enough for tonight, son,” his father says. “I think you already know all these stories. Good night!” “Okay, Dad,” Chomnan says sadly.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "He hugs the book and falls asleep. That night, Chomnan hears the sound of a book opening. He gets up to check. Chomnan says to himself: “Dad didn’t make that noise.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "“Hello?” Chomnan calls out. “Who are you?” “Hello!” the girl says. “Little Finger.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Chomnan is curious. “Strange! Your name is Little Finger?” “You’re also strange, Ring Finger,” she says. Chomnan frowns. “My name is not Ring Finger!” he says. “Where are you from?” “Middle finger,” she says, ignoring Chomnan’s question.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "“Why don’t you answer my question?” Chomnan asks. “Index finger,” she says. “What do fingers have to do with anything?” Chomnan says. “Where are you from?” “Thumb,” she says.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Chomnan feels angry. “Why don’t you answer my question?” he says. “Don’t you like questions? I don’t mean to bother you, but I would like my book back.” Chomnan takes the book from the girl.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "The girl smiles and says: “Thank you for asking so many questions, even though I didn’t answer them. I am a character in a story.” “Why didn’t you answer my questions?” Chomnan asks. “I am a princess who can't answer questions,” the girls says. “A witch put a curse on me that stops me from answering questions.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "Chomnan becomes more curious. “But why do you answer now?” he asks. The girl responds with a smile: “Because you asked more than five questions and broke the spell. That's more questions than the witch has fingers on her hand.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "Chomnan smiles and asks: “Why did you come here?” “I was bored,” the princess says. “I wanted to listen to your father’s stories, but you interrupted him all the time.” Chomnan laughs because it was true.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "Chomnan opens the book. “If you want to listen, I will read you the story,” he says. The princess replies excitedly: “Really? I would love to hear a story!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "Chomnan starts to read the story about the boy who was as small as a thumb. He reads the story and adds gestures with his hands. The princess listens carefully to every word.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "After a while, the princess begins to feel sleepy. “Thank you for the story,” she says. “But I am sleepy now.” “Good night, princess!” says Chomnan. “I am sleepy as well.” Chomnan and the princess both fall asleep.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\18.png"
+    },
+    {
+     "illustration": 19,
+     "text": "When Chomnan wakes up, the princess is gone. His father comes in the room. “Son, what are you looking for?” he asks. “Nothing, Dad!” Chomnan says. “Hurry up and get dressed for school!” his father says.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\19.png"
+    },
+    {
+     "illustration": 20,
+     "text": "Chomnan smiles at the storybook. He eats breakfast, and then his father takes him to school.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\20.png"
+    },
+    {
+     "illustration": 21,
+     "text": "That night Chomnan says to his father: “Dad, tonight I will tell you a story.” “What story?” his father asks. “The Princess Who Can't Answer Questions,” Chomnan says. Chomnan and his father have a very happy night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\333b1000\\21.png"
+    }
+   ]
+  },
+  {
+   "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+   "title": "Sister! Sister! Where Does the Sun Go at Night?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u1 d5 (#760)",
+   "via": "listen",
+   "pagesSha": "729e5dd3a3b48c93cef6d67d3779858b4c9bd4a7cff2e52e303d3ef65b574be9",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "earth",
+      "page": 5
+     },
+     {
+      "word": "night",
+      "page": 1
+     },
+     {
+      "word": "sky",
+      "page": 2
+     },
+     {
+      "word": "dark",
+      "page": 9
+     },
+     {
+      "word": "light",
+      "page": 6
+     },
+     {
+      "word": "sea",
+      "page": 6
+     },
+     {
+      "word": "morning",
+      "page": 3
+     },
+     {
+      "word": "evening",
+      "page": 6
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Mumbai"
+   ],
+   "pressWords": [
+    "bathe",
+    "darkest",
+    "darkness",
+    "dawn",
+    "demon",
+    "depths",
+    "dusk",
+    "frolic",
+    "fuss",
+    "glorious",
+    "mermaids",
+    "mystery",
+    "ocean",
+    "ourselves",
+    "saturday",
+    "shine",
+    "shrugs",
+    "shush",
+    "slower",
+    "snore",
+    "soundlessly",
+    "stain",
+    "sunset",
+    "towards",
+    "undersea",
+    "underwater",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Sister, sister, I wonder... What do you wonder, little brother, What do you wonder? I wonder, I wonder, Where the sun goes at night. Where do you think, little brother, Where do you think? I think, I think... Tell me, little brother, What do you think?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "I think That maybe, a demon. The terrible black demon Of Darkness Eats up the sun each night For dinner. See how the blue sky, at sunset, Is stained red with his blood?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "But the sun The glorious brave shining golden sun He fights the Darkness demon All night, every night And by morning, He's whole again and back to rule. That's where I think the sun goes at night. Into the mouth of a monster After a terrible fight. I'm clever, aren't I, sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Oh yes you are, little brother, oh yes you are And maybe you are right, too... But in the books that I have read That is not what they said. Then what did they say, sister, What did they say? What do you think, little brother, What do you think? I think, I think... Tell me, little brother, what do you think?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "I think That maybe, while it is night Here on earth, It is a glorious day in The ocean's darkest depths. And the mermaids come dancing out Of their undersea caves To frolic with the sharks.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "We have seen it ourselves When we went to Mumbai last summer. Remember How the sun lets go of the sky Each evening at dusk And slides soundlessly into the sea? That's where I think the sun goes at night To flood the underwater With golden light. I'm clever, aren't I sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Of course you are, little brother, Of course you are And maybe you are right, too... But in the books that I have read That is not what they said. Then what did they say, sister, What did they say? What do you think, little brother, What do you think?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "I think, I think... Tell me, little brother, what do you think? I think That maybe there is no mystery. That maybe the sun is just like Father. He goes home tired each night After a long day At work.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "And his wife, like Mother, Fusses over him, shushes the kids, Covers him with a night-dark blanket of stars, And hopes his snoring will not keep her awake all night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "And every morning, the sun Shrugs off his star-blanket, Paints the dawn sky red with his sleepy eyes And gets back to work. That's where I think the sun goes at night. Home to bed until it is light. I'm clever, aren't I, sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I know you are, little brother, I know you are, And maybe you're right, too... But in the books that I have read That is not what they said. Then what did they say, sister, What did they say? Come here, little brother, I'll tell you what they said. They said, they said... Tell me, sister, what did they say?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "They said That the earth is like a ball That the ball goes around the sun Spinning like the red top Mother got you from the Saturday market, But slower.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "And they said Every spin of the earth Is as long as a day And a night. I asked about the sun, sister, I asked about the sun. I am coming to that, little brother, Be patient now.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "They said When our part of the earth The half where we live Is turned towards the sun We have day. And when the other half Is turned towards the sun And ours Is turned away We have night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "They said That's where the sun goes at night To bathe the other half in glorious light. Can it be true, sister, can it be true? I can't say, little brother, I can't say. But in all the books that I have read That is what they said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\24538828\\14.png"
+    }
+   ]
+  },
+  {
+   "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+   "title": "Sister Where Does the Sun Go at Night?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l26-u1 d5 (#760)",
+   "via": "listen",
+   "pagesSha": "f6bcc2cb5fbc876e85dd690922401561c904bc4ffb6355b2d3b82d183fe39da3",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "sun",
+      "page": 1
+     },
+     {
+      "word": "night",
+      "page": 1
+     },
+     {
+      "word": "think",
+      "page": 1
+     },
+     {
+      "word": "wonder",
+      "page": 1
+     },
+     {
+      "word": "sister",
+      "page": 1
+     },
+     {
+      "word": "brother",
+      "page": 1
+     },
+     {
+      "word": "earth",
+      "page": 5
+     },
+     {
+      "word": "day",
+      "page": 5
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [
+    "Mumbai"
+   ],
+   "pressWords": [
+    "bathe",
+    "darkest",
+    "darkness",
+    "dawn",
+    "demon",
+    "depths",
+    "dusk",
+    "frolic",
+    "fuss",
+    "glorious",
+    "mermaids",
+    "mystery",
+    "ocean",
+    "ourselves",
+    "saturday",
+    "shine",
+    "shrugs",
+    "shush",
+    "slower",
+    "snore",
+    "soundlessly",
+    "stain",
+    "sunset",
+    "towards",
+    "undersea",
+    "underwater",
+    "whole"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Sister, sister, I wonder... What do you wonder, little brother, What do you wonder? I wonder, I wonder, Where the sun goes at night. Where do you think, little brother, Where do you think? I think, I think... Tell me, little brother, What do you think?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "I think That maybe, a demon. The terrible black demon Of Darkness Eats up the sun each night For dinner. See how the blue sky, at sunset, Is stained red with his blood?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "But the sun The glorious brave shining golden sun He fights the Darkness demon All night, every night And by morning, He’s whole again and back to rule. That’s where I think the sun goes at night. Into the mouth of a monster After a terrible fight. I’m clever, aren’t I, sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Oh yes you are, little brother, oh yes you are And maybe you are right, too... But in the books that I have read That is not what they said. Then what did they say, sister, What did they say? What do you think, little brother, What do you think? I think, I think... Tell me, little brother, what do you think?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "I think That maybe, while it is night Here on earth, It is a glorious day in The ocean's darkest depths. And the mermaids come dancing out Of their undersea caves To frolic with the sharks.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "We have seen it ourselves When we went to Mumbai last summer. Remember How the sun lets go of the sky Each evening at dusk And slides soundlessly into the sea? That’s where I think the sun goes at night To flood the underwater With golden light. I’m clever, aren’t I sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Of course you are, little brother, Of course you are And maybe you are right, too... But in the books that I have read That is not what they said. Then what did they say, sister, What did they say? What do you think, little brother, What do you think?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "I think, I think... Tell me, little brother, what do you think? I think That maybe there is no mystery. That maybe the sun is just like Father. He goes home tired each night After a long day At work.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "And his wife, like Mother, Fusses over him, shushes the kids, Covers him with a night-dark blanket of stars, And hopes his snoring will not keep her awake all night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "And every morning, the sun Shrugs off his star-blanket, Paints the dawn sky red with his sleepy eyes And gets back to work. That’s where I think the sun goes at night. Home to bed until it is light. I’m clever, aren’t I, sister?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I know you are, little brother, I know you are, And maybe you’re right, too... But in the books that I have read That is not what they said. Then what did they say, sister, What did they say? Come here, little brother, I’ll tell you what they said. They said, they said... Tell me, sister, what did they say?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "They said That the earth is like a ball That the ball goes around the sun Spinning like the red top Mother got you from the Saturday market, But slower.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "And they said Every spin of the earth Is as long as a day And a night. I asked about the sun, sister, I asked about the sun. I am coming to that, little brother, Be patient now.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "They said When our part of the earth The half where we live Is turned towards the sun We have day. And when the other half Is turned towards the sun And ours Is turned away We have night.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "They said That’s where the sun goes at night To bathe the other half in glorious light. Can it be true, sister, can it be true? I can’t say, little brother, I can’t say. But in all the books that I have read That is what they said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\71dac5c6\\14.png"
+    }
+   ]
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l27-u2 d5 (#795)",
+   "via": "listen",
+   "pagesSha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 5,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "lizard",
+      "page": 10
+     },
+     {
+      "word": "cookies",
+      "page": 10
+     },
+     {
+      "word": "blanket",
+      "page": 14
+     },
+     {
+      "word": "bedtime",
+      "page": 12
+     },
+     {
+      "word": "protect",
+      "page": 15
+     },
+     {
+      "word": "grumpy",
+      "page": 11
+     },
+     {
+      "word": "tummy",
+      "page": 15
+     },
+     {
+      "word": "pretend",
+      "page": 8
+     }
+    ],
+    "names": [
+     "Marty"
+    ]
+   },
+   "nameCandidates": [
+    "German",
+    "Marty"
+   ],
+   "pressWords": [
+    "able",
+    "ballet",
+    "bathroom",
+    "bedtime",
+    "blur",
+    "blurry",
+    "bookshelf",
+    "chapter",
+    "crinkle",
+    "declare",
+    "dot",
+    "eyeballs",
+    "fuzzy",
+    "gaaaabby",
+    "grab",
+    "laundry",
+    "least",
+    "marshmallows",
+    "mommy",
+    "mushy",
+    "ooh",
+    "polka",
+    "poodle",
+    "protect",
+    "scare",
+    "scritch",
+    "shepherd",
+    "shhh",
+    "slimy",
+    "swamp",
+    "teeny",
+    "though",
+    "til",
+    "tiny",
+    "tummy",
+    "whole",
+    "wide",
+    "yell"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T16:12:19.911Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "My big sister can do a lot of things better than me. She can swim all the way across the swimming pool. I still grab for Mom when I need to breathe.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "My sister can read chapter books, even the kinds with hundreds of pages. I can only read the ones with pictures.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "And when she draws a dog, Mom knows if it’s a German shepherd or a poodle. The last time I drew a dog, Mom thought it was a hot dog with marshmallows for feet.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "But you know what else my big sister can do? She can see dragons.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "It’s true. Today, when she came home from school, she suddenly said, \"Shhh! Don’t move. There’s a baby dragon behind you.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I turned my head, but I didn’t see anything. \"Where?\" \"Oh, you can’t see them. You need a dragon eye in order to see dragons.\" she said. \"Dragons?? You mean there are more than one?\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"Of course!\" answered my sister. \"There’s a whole world of dragons, but only special people, like me, can see them.\" \"Can you teach me?\" I said.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "She told me to half-close my eyes and roll up my eyeballs ‘til things started to look fuzzy. \"Nothing’s happening,\" I said. My eyes were starting to hurt. \"Do what you do when we pretend to be sleeping when Dad comes home,\" she said. So I opened my mouth and let my eyes roll up. And I saw a white blur just behind my sister.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "\"I saw it!\" I cried. \"At least I think I did. Is it white?\" \"That baby one is,\" said my sister. \"But there are blue ones, orange ones . . . and even a polka-dotted one.\" She said that I should keep practicing so I could see the pink one. Pink is my favorite color. I kept trying. But even the white one was still kind of blurry. I crossed my eyes really hard and saw double of everything . . . except dragons.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "My sister said we could have a dragon party. She would invite all the dragons over and we could serve chocolate crinkle cookies. She said crinkle cookies are dragons’ favorite food. We set the table, and I brought out my stuffed lizard toy. I thought the dragons would enjoy meeting one of their cousins. It was the best party ever.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "My sister pointed out the purple mommy dragon who had little babies hanging onto her. And the slimy green one who liked to live in mushy swamps. And the grumpy old grey grandfather dragon who had no more teeth, so you didn’t have to be scared of him. There was just one teeny-tiny problem. I still couldn’t see anything. But I didn’t want my sister to know.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "\"Look!\" my sister said, \"The little one is dancing!\" I jumped up. \"Ooh, can I dance with her? I do ballet!\" \"No, no, no—she’s over there!\" she pointed across the room. \"Can’t you see her?\" She started to get that look like when she’s about to tell me I’m too little to play with her, so I quickly said, \"Yes, I see it! I just didn’t know dragons could dance so well!\" When bedtime came, my sister said it was time for the dragons to go home. She called out \"Bye, Mrs. Purple! Bye, babies! Bye, Grumpy!\" And then they were gone.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Then my sister said something that got me worried. \"We need to be careful, though. Sometimes bad dragons come, too. And they might stay behind when the good ones go home.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "So she looked under our beds, on top of the bookshelf, and inside the laundry basket, and declared them dragon-free. \"Ok, I’m going to bed now,\" she said. \"Good night, little sister.\" She put her blanket over her head and fell asleep right away. That’s another thing my big sister can do better than me. She can fall asleep as soon as she closes her eyes.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "But I lay wide-awake thinking of the bad dragons. How will I protect us from dragons if I can’t even see them?! Then I thought I heard a little scritch-scritch sound from behind the bathroom door. Oh no! We forgot to check there! I shook her awake. Which is really hard to do. So I sat on her tummy and yelled really loudly into her ear. \"Gaaaabby! Wake up!\" My sister opened one eye. \"There’s a bad dragon hiding in the bathroom! You have to fight him, because I can’t . . . because I can’t really see the dragons!\" You know what she said?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "\"Oh, Marty, I can’t see them either. I just made them up.\" Then she pulled the blanket over her head and went back to sleep. Maybe my big sister isn’t more special than me after all.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "So maybe if I work hard at it, I’ll be able to swim across the pool, too, just like her. And I’ll be able to draw real-looking dogs. And maybe, just maybe, if I keep practicing, maybe I’ll be the one to actually see dragons!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "After all, just because my big sister says she made them up, that doesn’t mean they’re not really there. Right?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a58b7e4d\\17.png"
+    }
+   ]
+  },
+  {
+   "bookId": "5c25657f-f52d-4e96-be8b-175c5df6c546",
+   "title": "The Soil",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u2 d5 (#885)",
+   "via": "listen",
+   "pagesSha": "959717b24b14466d2a31120658c0cb27da511f06d02b241c714aeb859dd9fafd",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "soil",
+      "page": 1
+     },
+     {
+      "word": "grow",
+      "page": 3
+     },
+     {
+      "word": "nest",
+      "page": 5
+     },
+     {
+      "word": "eggs",
+      "page": 7
+     },
+     {
+      "word": "crocodile",
+      "page": 7
+     },
+     {
+      "word": "mud",
+      "page": 5
+     },
+     {
+      "word": "flowers",
+      "page": 2
+     },
+     {
+      "word": "elephants",
+      "page": 9
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "dauber",
+    "wasp",
+    "wheat"
+   ],
+   "usage": {
+    "present": false,
+    "devOk": false,
+    "drafted_at": null
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Look at the soil, my friend. The grass is so green here!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "This is where flowers bloom. They smell so sweet!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "This is where rice and wheat grow.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "This is where the potatoes and sweet potatoes grow!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "The soil is where the mud dauber builds its nest. A mud dauber is a type of wasp that makes nests out of mud.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The swallow makes her nest out of soil too! She carries it in her beak.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "This is where the crocodile lays her eggs.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "And where the chameleon gives birth to her young.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Look, my friend. This is where the horses and the elephants live.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "This is where the day breaks.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "This is where we play and dance. The soil is our life.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\5c25657f\\10.png"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "status": "NEW_FLOOR_PRODUCTION_CONNECTION_PASS",
+  "input": {
+    "path": "art-src/game/quality-r41/production-r2.input.json",
+    "sha256": "5926ff117bd420dde45ea7b297299437c7e877bea1526f6cb1e77ffe9cb07121"
+  },
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "user_reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "reviews": [
+    {
+      "path": "art-src/game/quality-r41/judge/sol-production.json",
+      "sha256": "424044a0bf2dac5e0596213cf80918c85d3340439400df92d92714c0ae3c352e"
+    },
+    {
+      "path": "art-src/game/quality-r41/judge/terra-production.json",
+      "sha256": "dcc83f6d1a7aec53a13979d29bcfb1f67be39f5d234232f690f45457a2df3fc4"
+    }
+  ],
+  "app_connected": true,
+  "verification": "LOCAL_REAL_CONTROLLER_CHROME_TOUCH_EMULATION",
+  "physical_pad_touch": false,
+  "live_auth_and_audio": false,
+  "pip_demo_verified": false,
+  "whole_book_accepted": false,
+  "whole_app_accepted": false,
+  "assets_reused": 3,
+  "new_image_calls_this_connection": 0,
+  "public_asset_sha_verified": true,
+  "checks": {
+    "component_tests": 20,
+    "gate_tests": 3,
+    "scoped_types": "PASS",
+    "eslint_errors": 0,
+    "existing_img_warning": 1,
+    "ai_slop": "PASS",
+    "browser_cases": 20,
+    "browser_failures": 0,
+    "attempted_writes": 0
+  },
+  "local_main_integration": "BLOCKED_OTHER_WORKER_CHANGES",
+  "db_storage_writes": 0,
+  "remote_operations": 0,
+  "remaining": {
+    "original_empty_refs": 45,
+    "legacy_human_face_items": 21
+  }
+}

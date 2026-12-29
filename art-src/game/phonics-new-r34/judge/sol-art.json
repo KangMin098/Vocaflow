@@ -1,0 +1,552 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "scope": "R34 원화와 인코딩의 독립 시각 검토. 현행 낱말과 뜻, 학습 문맥 및 축소 그림의 식별성을 확인했다. 실제 앱 표시와 조작은 별도 검증한다.",
+  "production_sha256": "b1eabc6afabb39f25aa7632a9a8444fa3d29fa429b6f2535c33323f71f629a86",
+  "contexts_sha256": "4f1ff96bd1ff32db74ad5b79285b2c2b8e519d6e600099c388602cbae45a599f",
+  "items": [
+    {
+      "word": "airplane",
+      "meaning": "비행기",
+      "source_png": "art-src/game/phonics-new-r34/_wip/airplane.png",
+      "source_png_sha256": "2a4108878e398fdfd4c9231784dfbca50267423f44300fb4f9f7984368d4747f",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/airplane.webp",
+      "input_sha256": "1c45f2d4be990a1b7711e1a789e7f5d5a709923001665e6a9a0a2b3ee1ace47b",
+      "verdict": "PASS",
+      "reason": "조종석 창과 객실 창, 날개, 엔진, 꼬리날개가 한눈에 들어오는 여객기다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 11,
+        "webp_min_margin_px_at_alpha_128": 45
+      }
+    },
+    {
+      "word": "apartment",
+      "meaning": "아파트",
+      "source_png": "art-src/game/phonics-new-r34/_wip/apartment.png",
+      "source_png_sha256": "579d969e1be74d3291b419cdd1a51851718f2db4e12943fd095a3198089703f8",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/apartment.webp",
+      "input_sha256": "3d46f27e41075197f3d4e5d4192149f34da75d6aaf46229f00f19460fea68dae",
+      "verdict": "PASS",
+      "reason": "여러 층에 반복되는 발코니와 공동 출입구가 보인다. 아래 여백이 좁지만 현관 계단과 화단까지 온전하다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 10,
+        "webp_min_margin_px_at_alpha_128": 17
+      }
+    },
+    {
+      "word": "bath",
+      "meaning": "목욕",
+      "source_png": "art-src/game/phonics-new-r34/_wip/bath.png",
+      "source_png_sha256": "fb19eab178f5f82b37d23cc8c9f56b55ef5fbea46f1817425fd6ce78f0d0d465",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/bath.webp",
+      "input_sha256": "6eb2714a083cbcb99f8af12ce32cd3f52758e657541a8c2206c976953a9e4595",
+      "verdict": "PASS",
+      "reason": "거품과 물을 채운 욕조에 비누와 수건을 함께 두어 목욕 장면을 나타낸다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 12,
+        "webp_min_margin_px_at_alpha_128": 61
+      }
+    },
+    {
+      "word": "beef",
+      "meaning": "소고기",
+      "source_png": "art-src/game/phonics-new-r34/_wip/beef.png",
+      "source_png_sha256": "264f16f31ec99e2e7128087304d9b185256dd4e367679939599313816dfbcc14",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/beef.webp",
+      "input_sha256": "1dda1dfb64241c3602caba97d9197c36d74bd8cde50fb96387d337aa1acdd655",
+      "verdict": "PASS",
+      "reason": "접시에 담긴 붉은 살코기와 지방 무늬에 작은 소 그림을 연결해 고기의 종류를 구별한다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 9,
+        "webp_min_margin_px_at_alpha_128": 44
+      }
+    },
+    {
+      "word": "cash",
+      "meaning": "현금",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cash.png",
+      "source_png_sha256": "87c554dcf9032da9593075452a61df05e9d05214c301294d7625e0559c08697c",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cash.webp",
+      "input_sha256": "1f694b407faa280cf366aab431b419645acfd875b7ddcc994bd55c7950c72917",
+      "verdict": "PASS",
+      "reason": "여러 장의 지폐를 부채꼴로 펼치고 동전을 더해 현금의 실물을 강조한다. 지폐 안쪽은 무늬로만 채웠다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 6,
+        "webp_min_margin_px_at_alpha_128": 61
+      }
+    },
+    {
+      "word": "catch",
+      "meaning": "잡다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/catch.png",
+      "source_png_sha256": "10d42af86262a45c73aa31ae8110e6eb3af9647be93154d4d200b6089eafc86a",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/catch.webp",
+      "input_sha256": "4907b6b3577c8825b02b180db8e8e8aa666403584ea8f6e647c628d0158250a0",
+      "verdict": "PASS",
+      "reason": "날아온 공의 궤적이 양손 사이에서 끝나며 접촉 표시가 있어 공을 잡는 순간으로 읽힌다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 25,
+        "webp_min_margin_px_at_alpha_128": 50
+      }
+    },
+    {
+      "word": "chair",
+      "meaning": "의자",
+      "source_png": "art-src/game/phonics-new-r34/_wip/chair.png",
+      "source_png_sha256": "87ec5a1649f51d9f9c20a7b29cc6585b751d32ce086b9051dacc80025e41f367",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/chair.webp",
+      "input_sha256": "ba9c3d215ca017b0114503718a54f0a05e9c8b4cb5524fa2d9fbe83741761db3",
+      "verdict": "PASS",
+      "reason": "등받이와 좌판, 네 다리와 가로대가 뚜렷한 의자 한 개다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 11,
+        "webp_min_margin_px_at_alpha_128": 50
+      }
+    },
+    {
+      "word": "child",
+      "meaning": "아이",
+      "source_png": "art-src/game/phonics-new-r34/_wip/child.png",
+      "source_png_sha256": "2645c765f71b9cf787597a79069df6beaa2c244e6b50741a7e1d09a5ee713f7b",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/child.webp",
+      "input_sha256": "313c49eb537df2c0c9081c966e06950dc92b8ab5aa7806196290e3aa50d9ba1a",
+      "verdict": "PASS",
+      "reason": "어른 곰이 머리를 쓰다듬는 작은 곰에게 책가방을 메우고 강조선을 두어 어린이 역할이 드러난다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 15,
+        "webp_min_margin_px_at_alpha_128": 36
+      }
+    },
+    {
+      "word": "cloud",
+      "meaning": "구름",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cloud.png",
+      "source_png_sha256": "2827d73742a27d4cd01dcaeb38d4676ceb76b7ec875b2bb94d292dbfeab52e13",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cloud.webp",
+      "input_sha256": "bcd8843614c7c97555053459631c8ffe223d45b6e56d431ec1a8ed25fc904b33",
+      "verdict": "PASS",
+      "reason": "둥근 흰 구름 한 덩이의 외곽이 파란색이어서 밝은 바탕에서도 읽힌다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 29,
+        "webp_min_margin_px_at_alpha_128": 53
+      }
+    },
+    {
+      "word": "cook",
+      "meaning": "요리하다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cook.png",
+      "source_png_sha256": "913b3746b5cad2b7f1b4126d4aa1df207776e050fa2b66ebb689642096b249c6",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cook.webp",
+      "input_sha256": "7fc4cdfbabb6e4d537deae814283df25fb1cb3a4cc397d7a0d429d2e561e1e45",
+      "verdict": "PASS",
+      "reason": "앞치마를 두른 동물이 불 위의 냄비 속 채소를 저어 요리하는 행동이 보인다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 30,
+        "webp_min_margin_px_at_alpha_128": 72
+      }
+    },
+    {
+      "word": "cream",
+      "meaning": "크림",
+      "source_png": "art-src/game/phonics-new-r34/_wip/cream.png",
+      "source_png_sha256": "b0b6b99da10a486544d37e812f028fb389dc38ccac1ddd67982ed55b0b04b7af",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/cream.webp",
+      "input_sha256": "e04769f22c35debe58762d11f40286204cbc9d729a5cafcd992d3db4606957fa",
+      "verdict": "PASS",
+      "reason": "그릇 속과 숟가락 위에 봉긋하게 솟은 모양이 유지되고 진한 크림이 길게 이어진다. 요거트와 외형이 일부 겹치지만 휘핑한 크림의 질감이 충분히 보인다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 10,
+        "webp_min_margin_px_at_alpha_128": 53
+      }
+    },
+    {
+      "word": "football",
+      "meaning": "축구공",
+      "source_png": "art-src/game/phonics-new-r34/_wip/football.png",
+      "source_png_sha256": "debfa5858ead8b0c1c5ba29c2d05472c48efba676949eac35c5b447bbb0f6534",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/football.webp",
+      "input_sha256": "541873806ccc6c0e59047dcfcfa6e2bc83440037a553da927d7ada3a0509a4d9",
+      "verdict": "PASS",
+      "reason": "검정 오각형과 흰 면으로 이루어진 둥근 축구공이 한국어 뜻에 맞는다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 11,
+        "webp_min_margin_px_at_alpha_128": 82
+      }
+    },
+    {
+      "word": "library",
+      "meaning": "도서관",
+      "source_png": "art-src/game/phonics-new-r34/_wip/library.png",
+      "source_png_sha256": "5f144a1217c22cb8fa15d434f11b7f0acada92fe4440720907f3a0711593e8a8",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/library.webp",
+      "input_sha256": "8b8cfa9e1e7c9ab85dea06e68c0b324a55931cdae02fe7013045eaa67bc07a33",
+      "verdict": "PASS",
+      "reason": "양쪽 서가와 가운데 책을 펼친 공동 열람석이 함께 보여 도서관으로 읽힌다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 25,
+        "webp_min_margin_px_at_alpha_128": 42
+      }
+    },
+    {
+      "word": "marathon",
+      "meaning": "마라톤",
+      "source_png": "art-src/game/phonics-new-r34/_wip/marathon.png",
+      "source_png_sha256": "ee31e657a738b41553e9563c8b76aa41fc527ba10009f6931d7111dc4d4af85b",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/marathon.webp",
+      "input_sha256": "73d95fedee7fd9ffacbe7037422b7a5e2f4916bd7e21ab0979a7400124d7629f",
+      "verdict": "PASS",
+      "reason": "멀리 굽이치는 도로에 주자들이 간격을 두고 뛰며 길가에 급수대가 있어 장거리 경주를 표현한다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 13,
+        "webp_min_margin_px_at_alpha_128": 46
+      }
+    },
+    {
+      "word": "money",
+      "meaning": "돈",
+      "source_png": "art-src/game/phonics-new-r34/_wip/money.png",
+      "source_png_sha256": "871367f6143752d03306c072dc526be875d3ad7181f86ba21c14319f1d704765",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/money.webp",
+      "input_sha256": "78abc9eb82b06e6c728743fe2ac73a071b060d1ee6c755dc255e97310b126c0f",
+      "verdict": "PASS",
+      "reason": "열린 동전 지갑 앞에 여러 동전이 놓여 돈을 나타낸다. 현금과 의미가 겹치지만 지폐 위주의 cash와 구도가 다르고 현재 동일 활동에 함께 나오지 않는다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 16,
+        "webp_min_margin_px_at_alpha_128": 62
+      }
+    },
+    {
+      "word": "pants",
+      "meaning": "바지",
+      "source_png": "art-src/game/phonics-new-r34/_wip/pants.png",
+      "source_png_sha256": "de26e6fc2725560667fe99df87f066235cf0b747927ac682050795d8ddb2d4f5",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/pants.webp",
+      "input_sha256": "60badd4e0f87bb698a8fed94deff63d697628e5b14ca8e466bbdddc6dae45c4f",
+      "verdict": "PASS",
+      "reason": "허리 단추와 주머니, 서로 갈라진 두 긴 바짓단이 모두 보인다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 26,
+        "webp_min_margin_px_at_alpha_128": 60
+      }
+    },
+    {
+      "word": "point",
+      "meaning": "가리키다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/point.png",
+      "source_png_sha256": "da3b4620fadda5dc685e82623f465925ce141706949fa8235325883a0b947fbc",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/point.webp",
+      "input_sha256": "f12e4426118c254c8aa722e894a59fedaac158b20f29418c55fabd82adc13ad9",
+      "verdict": "PASS",
+      "reason": "곰이 손가락 하나를 뻗어 받침대의 사과를 가리키며 손끝과 사과 사이가 떨어져 있다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 25,
+        "webp_min_margin_px_at_alpha_128": 56
+      }
+    },
+    {
+      "word": "sandwich",
+      "meaning": "샌드위치",
+      "source_png": "art-src/game/phonics-new-r34/_wip/sandwich.png",
+      "source_png_sha256": "dd0ded53f2f44f02bac1717b3ce2ef2e4f1aff57d99ba608b4fe60eda9007cab",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/sandwich.webp",
+      "input_sha256": "ca517284a4aee224aeb11b2dd7a7867ec8187b5467601a70759e39cb42aaa0ab",
+      "verdict": "PASS",
+      "reason": "삼각형 빵 사이에 끼운 채소와 토마토, 치즈가 앞면에서 잘 구별된다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 26,
+        "webp_min_margin_px_at_alpha_128": 66
+      }
+    },
+    {
+      "word": "skirt",
+      "meaning": "치마",
+      "source_png": "art-src/game/phonics-new-r34/_wip/skirt.png",
+      "source_png_sha256": "61a7dc0948c32bbb3715d61b88de11c2f55c246cee66c7706ba544300b73177f",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/skirt.webp",
+      "input_sha256": "88ba81a8c13bf14362a4f26ada7fb6b5d37e6da8b418f72e70bb859216c04a52",
+      "verdict": "PASS",
+      "reason": "허리띠부터 넓어지는 주름과 하나로 이어진 밑단이 치마의 형태를 보여 준다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 11,
+        "webp_min_margin_px_at_alpha_128": 65
+      }
+    },
+    {
+      "word": "textbook",
+      "meaning": "교과서",
+      "source_png": "art-src/game/phonics-new-r34/_wip/textbook.png",
+      "source_png_sha256": "15e04bbb158b88fe7d12a0c4f7aa83bab37cad1ff044ef6ca1c88c32b28aa0d0",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/textbook.webp",
+      "input_sha256": "c4df03be325e243e9f881bb47890c08f4088287330a7d45e85b78826500dde84",
+      "verdict": "PASS",
+      "reason": "펼친 책의 도형과 지구본 삽화, 연필이 학습용 책의 맥락을 만든다. 글자 없이 교과 내용을 보여 준다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 27,
+        "webp_min_margin_px_at_alpha_128": 52
+      }
+    },
+    {
+      "word": "tooth",
+      "meaning": "이",
+      "source_png": "art-src/game/phonics-new-r34/_wip/tooth.png",
+      "source_png_sha256": "2a2d178e45152af08037a3e2536d7fea98ad01b77cc14da2ec99b798240691bc",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/tooth.webp",
+      "input_sha256": "c1508fab965fa445fe885fbf426810dcabebf94bbea8caa3d821c31695abb6bd",
+      "verdict": "PASS",
+      "reason": "넓은 위쪽과 두 갈래 뿌리가 있는 흰 어금니 한 개의 윤곽이 선명하다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 9,
+        "webp_min_margin_px_at_alpha_128": 85
+      }
+    },
+    {
+      "word": "walk",
+      "meaning": "걷다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/walk.png",
+      "source_png_sha256": "6ac8f4cc90ef7feb860bfbe4a466c62f749c86a58f2f1d4ee557b3efd42d79da",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/walk.webp",
+      "input_sha256": "25e98ae329e9aec18c414030294ce0da08b91a478e69b4eb4b8d8ab98ada6894",
+      "verdict": "PASS",
+      "reason": "한 발로 땅을 디딘 곰이 다른 발을 앞으로 내밀고 팔을 엇갈려 흔드는 보행 자세다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 27,
+        "webp_min_margin_px_at_alpha_128": 42
+      }
+    },
+    {
+      "word": "wash",
+      "meaning": "씻다",
+      "source_png": "art-src/game/phonics-new-r34/_wip/wash.png",
+      "source_png_sha256": "063e456838275ea818e41ff27523743b77415583acb5b2765e0ed0fff862f5ed",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/wash.webp",
+      "input_sha256": "9a795ced5677879cbc445f1e72a4802a105acc4a6b4bf2cc0d35f25d02c8770d",
+      "verdict": "PASS",
+      "reason": "수도 아래에서 동물의 두 앞발을 비누 거품으로 문질러 씻는 행동이 분명하다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 26,
+        "webp_min_margin_px_at_alpha_128": 53
+      }
+    },
+    {
+      "word": "watermelon",
+      "meaning": "수박",
+      "source_png": "art-src/game/phonics-new-r34/_wip/watermelon.png",
+      "source_png_sha256": "df1dae45104d00f9df8fb4c3cb64d20ff91aa36e485fbf18c5794c9bcc712a1a",
+      "input_webp": "art-src/game/phonics-new-r34/_wip/watermelon.webp",
+      "input_sha256": "59c52cf9cf34c75472f8fb43a17d818da4d7d1f524d828308ed67026c6176b03",
+      "verdict": "PASS",
+      "reason": "초록 줄무늬 통수박과 붉은 속살, 검은 씨가 보이는 조각이 함께 있다.",
+      "checks": {
+        "meaning_and_specificity": true,
+        "no_human_faces": true,
+        "no_text_digits_logos": true,
+        "generic_animals_only": true,
+        "flat_card_readable": true,
+        "whole_subject_visible": true,
+        "transparent_png_webp": true,
+        "encoding_preserves_subject": true,
+        "visual_contexts_checked": 20,
+        "webp_min_margin_px_at_alpha_128": 70
+      }
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-new/r34/candidates-01.png",
+      "sha256": "7d357718b9e516616f5832828cc570c9270483f92fa98820a3b1e74a0e24b8f6"
+    },
+    {
+      "path": "output/phonics-new/r34/candidates-02.png",
+      "sha256": "41416f15a903cbc13bcf32f23c693527d41e71f05c33870551e6ba3b8ddbb2c4"
+    },
+    {
+      "path": "output/phonics-new/r34/candidates-03.png",
+      "sha256": "891b09b4928d88374588cdb8117639a6ac4bc4ae35303379572d6f49e887ab50"
+    }
+  ]
+}

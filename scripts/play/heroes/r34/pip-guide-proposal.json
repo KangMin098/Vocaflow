@@ -1,0 +1,87 @@
+{
+ "made": "2026-12-28 34차(06:15 조율 4)",
+ "target": "apps/web/src/lib/play-content/island-one.ts:26 base() instruction — 섬 1 활동 모두(777곳 · 33차 pip-scan)",
+ "where_shown": "화면에 보이지 않는다: 활동 컴포넌트가 instruction 을 <p className=\"kids-sr\" role=\"status\"> (화면 읽기 전용)로만 낸다 — ChoiceActivity·ExpandedActivity·LetterFrames·MottoActivity·PickFrames. 귀로 듣는 안내는 instructionAudio(guide-<kind>.wav)이고 그 대본(media.json)에는 이름이 없다.",
+ "korean_rule": "아이 화면 한국어 없음(PLAY_RUN_ORDER 72 · M10)은 보이는 글의 규칙이다. 이 글은 보이지 않는 화면 읽기 상태 글이라 지금도 다른 상태 글(「찾았어요! 다음 화살표를 눌러요.」)과 같이 한국어다 — 바꾼 안도 한국어 화면 읽기 글로 두고, 보이는 글로 옮기지 않는다. 보이게 하려면 한국어를 빼야 한다(그 경우 안 = 소리 안내만).",
+ "proposal": "instruction 을 그 kind 의 소리 안내 대본과 같은 문장으로(이름 없음 · 소리와 화면 읽기 글이 같아짐). listen-color 는 이미 따로 「그림을 빨강으로 칠해요.」.",
+ "code_sketch": "const GUIDE_KO: Partial<Record<KidsActivity[\"kind\"], string>> = { /* by_kind.proposed */ }\nconst base = (kind, day, index) => ({ id: `draft-${day}-${index}`, instruction: GUIDE_KO[kind] ?? \"소리를 듣고 그림을 골라요.\", instructionAudio: `${M}/guide-${kind}.wav` })",
+ "fallback": "소리를 듣고 그림을 골라요.",
+ "by_kind": {
+  "picture-card": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "그림을 눌러 소리를 듣고 카드를 뒤집어 봐요. 화살표로 다음에 가요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-picture-card.wav (scripts/kids/expansion/media.json id guide-picture-card)",
+   "has_name": false
+  },
+  "listen": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "소리를 듣고 맞는 그림을 골라요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-listen.wav (scripts/kids/expansion/media.json id guide-listen)",
+   "has_name": false
+  },
+  "listen-find": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "소리를 듣고 장면 속에서 맞는 그림을 찾아 눌러요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-listen-find.wav (scripts/kids/expansion/media.json id guide-listen-find)",
+   "has_name": false
+  },
+  "repeat": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "귀 단추로 소리를 듣고 따라 말해요. 마이크를 누르면 이 기기에서만 내 목소리를 들어 볼 수 있어요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-repeat.wav (scripts/kids/expansion/media.json id guide-repeat)",
+   "has_name": false
+  },
+  "chant": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "그림을 하나씩 눌러 소리를 듣고 손뼉 치며 따라 말해요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-chant.wav (scripts/kids/expansion/media.json id guide-chant)",
+   "has_name": false
+  },
+  "book": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "그림을 누르면 소리가 나요. 귀 단추로 두 낱말을 듣고 화살표로 넘겨요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-book.wav (scripts/kids/expansion/media.json id guide-book)",
+   "has_name": false
+  },
+  "sound-compare": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "귀 단추 두 개를 차례로 눌러요. 소리가 같으면 같은 그림, 다르면 다른 그림을 눌러요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-sound-compare.wav (scripts/kids/expansion/media.json id guide-sound-compare)",
+   "has_name": false
+  },
+  "listen-move": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "소리를 듣고 맞는 그림을 손으로 눌러 집으로 옮겨요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-listen-move.wav (scripts/kids/expansion/media.json id guide-listen-move)",
+   "has_name": false
+  },
+  "listen-order": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "첫 번째 소리, 두 번째 소리를 차례대로 들어요. 들은 순서대로 그림을 눌러요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-listen-order.wav (scripts/kids/expansion/media.json id guide-listen-order)",
+   "has_name": false
+  },
+  "picture-match": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "소리를 듣고 어울리는 그림을 차례로 연결해요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-picture-match.wav (scripts/kids/expansion/media.json id guide-picture-match)",
+   "has_name": false
+  },
+  "word-find": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "소리를 듣고 어울리는 그림을 찾아요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-word-find.wav (scripts/kids/expansion/media.json id guide-word-find)",
+   "has_name": false
+  },
+  "word-bingo": {
+   "now": "핍의 소리를 듣고 그림으로 함께해요.",
+   "proposed": "소리를 차례로 듣고 맞는 그림을 찾아요.",
+   "same_as_audio": "apps/web/public/kids/media/expansion/guide-word-bingo.wav (scripts/kids/expansion/media.json id guide-word-bingo)",
+   "has_name": false
+  }
+ },
+ "also": {
+  "moru": "components/kids/Moru.tsx:7 「Pip the guide, with a shell hat and a little compass」 → 고른 주인공 이름(INTRO_NAME[me])과 그 시트 닻을 쓰거나 「your guide」 — heroes.json cast.<이름>.anchors",
+  "aria": "화면 글 32(「핍의 집」 등)는 구현 몫 — 이름 대신 「우리 집」「내 배」 또는 고른 주인공 이름"
+ }
+}

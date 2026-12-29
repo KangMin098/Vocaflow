@@ -1,0 +1,272 @@
+{
+ "pip": {
+  "file": "friends-isl1.jpg",
+  "pos": 1,
+  "island": 1,
+  "alias": "Pip",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "tug": {
+  "file": "friends-isl1.jpg",
+  "pos": 2,
+  "island": 1,
+  "alias": "물감 야크",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "mip": {
+  "file": "friends-isl1-extra.jpg",
+  "pos": 3,
+  "island": 1,
+  "alias": "구름 물범",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "tav": {
+  "file": "friends-isl1.jpg",
+  "pos": 5,
+  "island": 1,
+  "alias": "먹물 문어",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "dov": {
+  "file": "friends-isl3.jpg",
+  "pos": 4,
+  "island": 1,
+  "alias": "소라 나팔 집게",
+  "extra": {
+   "redraw_for_island": "섬 3 그림이라 섬 1(2.5등신 귀여움) 결로 한 번 줄여 그린다"
+  }
+ },
+ "fen": {
+  "file": "friends-isl5.jpg",
+  "pos": 2,
+  "island": 2,
+  "alias": "다리 사슴",
+  "extra": {
+   "redraw_for_island": "섬 5 그림이라 섬 2 결로 단순하게(뿔의 다리를 s 모양 가지와 표지판으로)"
+  }
+ },
+ "gub": {
+  "file": "friends-isl2.jpg",
+  "pos": 1,
+  "island": 2,
+  "alias": "블록 비버",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "mub": {
+  "file": "friends-isl5-extra.jpg",
+  "pos": 3,
+  "island": 2,
+  "alias": "벌집 배달벌",
+  "extra": {
+   "redraw_for_island": "섬 5 그림이라 섬 2 결로 단순하게(편지 가방 · 모자 빼기)"
+  }
+ },
+ "rup": {
+  "file": "friends-isl2.jpg",
+  "pos": 2,
+  "island": 2,
+  "alias": "연필부리 새",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "nok": {
+  "file": "friends-isl5-extra.jpg",
+  "pos": 1,
+  "island": 2,
+  "alias": "지퍼 지네",
+  "extra": {
+   "redraw_for_island": "섬 5 그림이라 섬 2 결로 마디 셋만 크게, 망토 · 편지 빼기"
+  }
+ },
+ "zig": {
+  "file": "friends-isl4-extra.jpg",
+  "pos": 5,
+  "island": 3,
+  "alias": "구두장이 아르마딜로",
+  "extra": {
+   "redraw_for_island": "섬 4 그림이라 섬 3 결로 배낭 · 앞치마를 줄인다"
+  }
+ },
+ "fub": {
+  "file": "friends-isl3.jpg",
+  "pos": 1,
+  "island": 3,
+  "alias": "방울 겨울잠쥐",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "bim": {
+  "file": "friends-isl1-extra.jpg",
+  "pos": 1,
+  "island": 3,
+  "alias": "프리즘 딱정벌레",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "teb": {
+  "file": "friends-isl3-extra.jpg",
+  "pos": 2,
+  "island": 3,
+  "alias": "심벌즈 조개",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "vun": {
+  "file": "friends-isl3.jpg",
+  "pos": 2,
+  "island": 3,
+  "alias": "북 오소리",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "bix": {
+  "file": "friends-isl4.jpg",
+  "pos": 1,
+  "island": 4,
+  "alias": "Bix",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "rok": {
+  "file": "friends-isl4.jpg",
+  "pos": 3,
+  "island": 4,
+  "alias": "닻 퍼핀",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "hev": {
+  "file": "friends-isl4-extra.jpg",
+  "pos": 1,
+  "island": 4,
+  "alias": "우산 카피바라",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "lod": {
+  "file": "friends-isl4-extra.jpg",
+  "pos": 2,
+  "island": 4,
+  "alias": "주전자 부엉이",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "mox": {
+  "file": "friends-isl1-extra.jpg",
+  "pos": 2,
+  "island": 4,
+  "alias": "비눗방울 복어",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "kol": {
+  "file": "friends-isl4.jpg",
+  "pos": 4,
+  "island": 5,
+  "alias": "돋보기 도마뱀",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "jot": {
+  "file": "friends-isl4-extra.jpg",
+  "pos": 4,
+  "island": 5,
+  "alias": "연 미어캣",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "zun": {
+  "file": "friends-isl5.jpg",
+  "pos": 1,
+  "island": 5,
+  "alias": "밧줄 수달",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "tob": {
+  "file": "friends-isl5.jpg",
+  "pos": 4,
+  "island": 5,
+  "alias": "톱니 천산갑",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "wem": {
+  "file": "friends-isl4.jpg",
+  "pos": 2,
+  "island": 5,
+  "alias": "열쇠 흰족제비",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "ren": {
+  "file": "friends-isl6.jpg",
+  "pos": 1,
+  "island": 6,
+  "alias": "Ren",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "lum": {
+  "file": "friends-isl6.jpg",
+  "pos": 4,
+  "island": 6,
+  "alias": "인형극 나방",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "vox": {
+  "file": "friends-isl6-extra.jpg",
+  "pos": 5,
+  "island": 6,
+  "alias": "기차 마을 용",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "wim": {
+  "file": "friends-isl6-extra.jpg",
+  "pos": 2,
+  "island": 6,
+  "alias": "그림자극 스라소니",
+  "extra": {
+   "redraw_for_island": null
+  }
+ },
+ "gav": {
+  "file": "friends-isl6.jpg",
+  "pos": 5,
+  "island": 6,
+  "alias": "등대 고래",
+  "extra": {
+   "redraw_for_island": null
+  }
+ }
+}

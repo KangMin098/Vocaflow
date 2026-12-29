@@ -2,6 +2,7 @@
 'use client'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { usePlayNav } from '@/lib/play-port/nav'
+import { PLAY_APP_PATH } from '@/lib/brand'
 import { LayoutGrid, ArrowRight, BookOpen, BookOpenText, Ear, Fish, Heart, Home, Images, Lock, Map as MapIcon, Music2, Play, Settings2, Sun, Waves } from 'lucide-react'
 import { openSeaState } from '@/lib/play-content/scope'
 import { activityWords, type KidsCourse, type KidsUnit, type KidsWord } from './contracts'
@@ -27,19 +28,31 @@ import { PlayFriendsBook } from './PlayFriendsBook'
 import type { PlayStory } from '@/lib/play-content/stories'
 import { playTransition } from './play-view-transition'
 import { autoCueSrc } from '@/lib/play-content/guide-cue'
+import type { WordFriendsView } from '@/lib/play-world/friends/friends'
+import type { CompletedCourseKey } from '@/lib/play-content/island2-speech-practice'
 
 export interface PlayExpansionBindings {
   childId: string
   state: PlayExpansionState
   /** 열린 바다(섬 6 너머, PLAY_SCOPE_KR_DESIGN §4)에 쓸 책 수 — 없거나 0이면 닫힌 표시(「곧 열려요」). 섬 1~6 진행·보상과 무관하다. */
   openSeaBooks?: number
+  /** 섬 6 을 다 마친 아이 — 책이 아직 없어도 열린 바다 들머리(빈 책장)를 연다. */
+  openSeaOpen?: boolean
   islands: PlayIsland[]
   units?: KidsUnit[]
   practiceCourses?: readonly KidsCourse[]
+  /** 서버에서 확인한 섬 2 완료 코스와 개정 — 말하기 연습만 제공한다. */
+  speechPracticeCourses?: readonly CompletedCourseKey[]
   words: KidsWord[]
   reviewWeek?: { word: string; ko: string; correct: boolean; at: string }[]
   completedUnitIds: string[]
   currentUnitId: string | null
+  /** 보호자가 넣은 학년(kids_child_profiles.school_grade · 0 = 취학 전). 주인공을 고르는 화면의 차례와 짓기 자판에만 쓴다. 없으면 null */
+  schoolGrade?: number | null
+  /** 57차: 서버 칸의 고른 주인공 · 지은 말(kids_child_profiles.hero_picks). 없거나 못 읽으면 null */
+  heroServer?: unknown
+  /** 61차 말벗 — PLAY_FRIENDS === '1' 일 때만 온다. 없으면 주인공 · 말벗 · 등대지기 장면이 지금과 같다 */
+  friends?: WordFriendsView
   curriculumPreview?: PlayGuardianPreview[]
   learningSchedule?: PlayLearningScheduleState
   onSaveSchedule?: (input: PlayLearningSchedule) => Promise<PlayLearningScheduleState>
@@ -65,6 +78,8 @@ function Sheet({label,onClose,children}: {label:string;onClose:()=>void;children
 }
 export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult,canFree,audioRecovery,playingAudio,audioPosition,focusSkill}: {focusSkill?:Skill|null;bindings:PlayExpansionBindings;books:PlayLibraryBook[];play:(src:string)=>void;stop:()=>void;onBook:()=>void;onRoom:()=>void;onAdult:()=>void;canFree:boolean;audioRecovery?:ReactNode;playingAudio?:string|null;audioPosition?:()=>number}) {
   const [moreTools, setMoreTools] = useState(false)
+  // 처음 시작 정하기는 보호자 고르기부터 하는 독립 경로(/assessment?kind=placement · M7 17)로 간다.
+  const nav = usePlayNav()
   const [space,setSpace]=useState<PlaySpaceKind|null>(null), [map,setMap]=useState(false), [island,setIsland]=useState<string|null>(null)
   const [assessment,setAssessment]=useState<PlayAssessment|null>(null), [busy,setBusy]=useState(false), [error,setError]=useState(false)
   const [praise,setPraise]=useState(bindings.state.praise)
@@ -113,12 +128,12 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
     <nav className="play-world-tools" aria-label="내 여행과 소식" data-more={moreTools || undefined}>
       <button type="button" className="kids-button world-more" aria-expanded={moreTools}
         onClick={() => setMoreTools(value => !value)}><LayoutGrid aria-hidden size={30} />{moreTools ? 'Less' : 'More'}</button>
-      <button className="kids-button" aria-label="세계 지도 열기" onClick={()=>{stop();setMap(true);visit('map_open')}}><img className="play-art-icon" src="/kids/icons/map.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Map" lang="en">Map</span></button><button className="kids-button" aria-label="낱말 챈트 열기" disabled={!canFree} onClick={()=>open('chant')}><img className="play-art-icon" src="/kids/icons/chant.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Chants" lang="en">Chants</span></button><button className="kids-button" aria-label="스티커북 열기" onClick={()=>open('stickers')}><img className="play-art-icon" src="/kids/icons/stickers.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Stickers" lang="en">Stickers</span></button><button className="kids-button" aria-label="섬 친구 도감 열기" onClick={()=>{stop();setFriends(true);visit('friends_open')}}><img className="play-art-icon" src="/kids/icons/friends.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Friends" lang="en">Friends</span></button><button className="kids-button play-mail-button" aria-label="칭찬 우편함 열기" onClick={()=>open('inbox')}><img className="play-art-icon" src="/kids/icons/mail.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Mail" lang="en">Mail</span>{praise.some(p=>!p.openedAt)&&<i/>}</button>{!bindings.state.assessments.some(a=>a.kind==='placement')&&!bindings.state.adjustments.length&&<button className="kids-button" aria-label="처음 소리 여행 시작 위치 찾기" disabled={busy} onClick={()=>void assess('placement')}><img className="play-art-icon" src="/kids/icons/compass.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Start" lang="en">Start</span></button>}<button className="kids-button" aria-label="레벨 소리 찾기와 빠른 길" disabled={busy} onClick={()=>void assess('promotion',current?.id)}><img className="play-art-icon" src="/kids/icons/level-up.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Level" lang="en">Level</span></button></nav>
+      <button className="kids-button" aria-label="세계 지도 열기" onClick={()=>{stop();setMap(true);visit('map_open')}}><img className="play-art-icon" src="/kids/icons/map.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Map" lang="en">Map</span></button><button className="kids-button" aria-label="낱말 챈트 열기" disabled={!canFree} onClick={()=>open('chant')}><img className="play-art-icon" src="/kids/icons/chant.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Chants" lang="en">Chants</span></button><button className="kids-button" aria-label="스티커북 열기" onClick={()=>open('stickers')}><img className="play-art-icon" src="/kids/icons/stickers.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Stickers" lang="en">Stickers</span></button><button className="kids-button" aria-label="섬 친구 도감 열기" onClick={()=>{stop();setFriends(true);visit('friends_open')}}><img className="play-art-icon" src="/kids/icons/friends.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Friends" lang="en">Friends</span></button><button className="kids-button play-mail-button" aria-label="칭찬 우편함 열기" onClick={()=>open('inbox')}><img className="play-art-icon" src="/kids/icons/mail.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Mail" lang="en">Mail</span>{praise.some(p=>!p.openedAt)&&<i/>}</button>{!bindings.state.assessments.some(a=>a.kind==='placement')&&!bindings.state.adjustments.length&&<button className="kids-button" aria-label="처음 소리 여행 시작 위치 찾기" disabled={busy} onClick={()=>{stop();nav.push(`${PLAY_APP_PATH}/assessment?kind=placement`)}}><img className="play-art-icon" src="/kids/icons/compass.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Start" lang="en">Start</span></button>}<button className="kids-button" aria-label="레벨 소리 찾기와 빠른 길" disabled={busy} onClick={()=>void assess('promotion',current?.id)}><img className="play-art-icon" src="/kids/icons/level-up.webp" alt="" width={36} height={36} draggable={false}/><span className="play-tool-name" aria-hidden="true" data-title="Level" lang="en">Level</span></button></nav>
     {error&&<div className="play-inline-error" role="status"><Ear size={28}/><button className="kids-button" aria-label="여행 위치 안내 다시 듣기" onClick={()=>play(audio('promotion'))}><Ear/></button><span className="kids-sr">아직 평가를 열 수 없어요. 유닛을 함께 마친 뒤 다시 와요.</span></div>}
     {space&&<PlaySpaces key={space} kind={space} focusSkill={focusSkill} childId={bindings.childId} stories={bindings.stories} words={bindings.words} units={bindings.units} currentUnitId={bindings.currentUnitId} books={books} completedUnitIds={bindings.completedUnitIds} praise={praise} play={play} stop={stop} onClose={close} audioRecovery={audioRecovery} playingAudio={playingAudio} audioPosition={audioPosition} magazine={bindings.magazine} onMagazine={()=>{if(!canFree||!bindings.magazine?.available)return;stop();setMagazine(true);const cue=autoCueSrc('lets-read');if(cue)play(cue);track({name:'kids_action',props:{action:'magazine_open',activity:'none'}})}} onOpenPraise={async id=>{const next=await bindings.onOpenPraise(id);if(mounted.current)setPraise(next.praise)}}/>}
     {magazine&&bindings.magazine?.available&&<PlayMagazine playingAudio={playingAudio} audioPosition={audioPosition} key={bindings.magazine.id} issue={bindings.magazine} stories={bindings.stories} books={books} canStart={canFree} play={play} stop={stop} onClose={close} onGuardian={()=>{close();onAdult()}} audioRecovery={audioRecovery}/>}
     {friends&&<Sheet label="섬 친구 도감" onClose={close}><PlayFriendsBook assessments={bindings.state.assessments}/></Sheet>}
-    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)playTransition(()=>setIsland(entry.id));else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true" lang="en">{['Sound','Letter','Phonics','Word','Sentence','Story'][index]} Island</span>{entry&&<Play size={30}/>}</button>})}{(()=>{const sea=openSeaState(bindings.openSeaBooks??0);return <button className="play-map-island play-map-sea" data-ready={sea.open} data-zone="open-sea" key="open-sea" aria-label={sea.open?'열린 바다 책 보기':'열린 바다 곧 열려요'} onClick={()=>{if(sea.open)onBook();else play(audio('map'))}}><Waves size={65}/>{sea.open?<BookOpen size={30}/>:<Lock size={30}/>}</button>})()}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>playTransition(()=>{setIsland(null);setUnitPreview(null)})}><MapIcon/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map((id, index) => {
+    {map&&<Sheet label="세계와 섬 지도" onClose={close}><div className="play-world-map">{!island?<>{['소리 섬','글자 섬','파닉스 섬','낱말 섬','문장 섬','이야기 섬'].map((name,index)=>{const entry=bindings.islands[index],Icon=icons[index];return <button className="play-map-island" data-ready={!!entry} key={name} aria-label={entry?`${name} 길 보기`:`${name} 준비 소식 듣기`} onClick={()=>{if(entry)playTransition(()=>setIsland(entry.id));else play(audio('map'))}}><Icon size={65}/><span className="play-map-name break-keep" aria-hidden="true" lang="en">{['Sound','Letter','Phonics','Word','Sentence','Story'][index]} Island</span>{entry&&<Play size={30}/>}</button>})}{(()=>{const sea=openSeaState(bindings.openSeaBooks??0,bindings.openSeaOpen);return <button className="play-map-island play-map-sea" data-ready={sea.open} data-zone="open-sea" key="open-sea" aria-label={sea.open?'열린 바다 책 보기':'열린 바다 곧 열려요'} onClick={()=>{if(sea.open)onBook();else play(audio('map'))}}><Waves size={65}/>{sea.open?<BookOpen size={30}/>:<Lock size={30}/>}</button>})()}</>:<><button className="kids-button" aria-label="세계 지도로" onClick={()=>playTransition(()=>{setIsland(null);setUnitPreview(null)})}><MapIcon/></button>{bindings.islands.find(i=>i.id===island)?.levels.map(level=><section className="play-level-path" key={level.id} aria-label={level.title}><span className="play-level-marker" aria-label={`여행 묶음 ${level.order}`}>{level.order}</span>{level.unitIds.map((id, index) => {
         const cover = mapWords.get(id)?.[0]
         const done = bindings.completedUnitIds.includes(id)
         return <button key={id} className="kids-button play-unit-tile" aria-label={`${id} 유닛 소리 듣기`}
@@ -141,7 +156,7 @@ export function PlayExpansionHub({bindings,books,play,stop,onBook,onRoom,onAdult
       )}
       </section>)}</>}</div>{audioRecovery}</Sheet>}
     {assessment&&<PlayAssessmentView childId={bindings.childId} assessment={assessment} onClose={close} onSubmit={bindings.onSubmitAssessment} play={play} stop={stop} audioRecovery={audioRecovery}/>}
-    {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
+    {practice&&<PlayFreeChoice key={`${bindings.childId}:${practice}`} courses={canFree?bindings.practiceCourses??[]:[]} speechPracticeCourses={canFree?bindings.speechPracticeCourses??[]:[]} currentUnitId={bindings.currentUnitId} mode={practice} play={play} stop={stop} onClose={closePractice} audioRecovery={audioRecovery}/>}
   </>
 }
 

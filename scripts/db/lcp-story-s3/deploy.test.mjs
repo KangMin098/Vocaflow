@@ -238,7 +238,7 @@ test('중앙 정책 main_worktree 읽기 — 없음 · 깨짐 · 상대 경로 �
   assert.equal(readMainWorktree({ read: read({ mode: 'LOCAL_FAST' }) }).ok, false)
   assert.equal(readMainWorktree({ read: read({ main_worktree: 'relative/path' }) }).ok, false)
   assert.equal(readMainWorktree({ read: read({ main_worktree: abs, development_policy: { main_worktree: path.resolve(os.tmpdir(), 'other') } }) }).ok, false)
-  assert.equal(CENTRAL_DEV_MODE, 'D:/workspace/Vocaflow-AI-Control/config/dev-mode.json')
+  assert.equal(CENTRAL_DEV_MODE, 'D:/workspace/projects/vocaflow/main/agents/config/dev-mode.json')
 })
 
 test('위치 — main_worktree 의 정본 러너만 통과 · 기능 worktree · 복사본 · 다른 진입점 · 설정 실패는 차단', () => {

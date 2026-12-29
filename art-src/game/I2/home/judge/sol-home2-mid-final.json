@@ -1,0 +1,43 @@
+{
+  "input": "art-src/game/I2/home/_wip/home2-mid.r1.webp",
+  "input_sha256": "ea766434514469893b885daa7104bc7a6aa1364f627ae2cdebc8858336754d99",
+  "source_png": "art-src/game/I2/home/_wip/home2-mid.r1.png",
+  "source_png_sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "scope": "섬 2 홈 배경 원화와 최종 WebP 인코딩을 검토했다. 앱 연결과 책 판정은 검토 범위에서 제외했다.",
+  "method": "PNG와 WebP를 각각 직접 열어 섬 1 홈 세 층, 기준 섬과 소품에 대조했다. 최종 두 층과 기존 앞층을 메모리에서 합성해 경계도 확인했다.",
+  "checks": {
+    "terrain_and_space": {
+      "verdict": "PASS",
+      "findings": "왼쪽 아래에서 오른쪽 위까지 이어지는 길의 양 끝, 굽이와 폭, 언덕과 꽃, 오른쪽 물가가 기존 가운데 층과 맞는다. 앞층을 겹쳐도 중앙의 빈 땅과 길이 드러난다."
+    },
+    "pencil_grove": {
+      "verdict": "PASS",
+      "findings": "왼쪽 뒤 능선에 빨강·노랑·파랑·보라 색연필 네 자루가 모여 있다. 끝이 뭉툭하고 몸통이 비어 있으며 길과 중앙 공간을 가리지 않는다."
+    },
+    "materials_and_light": {
+      "verdict": "PASS",
+      "findings": "접은 크림색 종이의 연필 끝과 무광 몸통, 물결 모양 골판지 단면, 겹친 꽃잎의 그림자가 왼쪽 위 아침빛과 어울린다."
+    },
+    "transparency_and_edges": {
+      "verdict": "PASS",
+      "findings": "윗부분은 실제 투명 영역이고 하늘이 그려져 있지 않다. 먼 층 위에 합성했을 때 색연필 끝과 잎, 언덕에 색 테두리나 계단 모양 띠가 보이지 않는다."
+    },
+    "exclusions": {
+      "verdict": "PASS",
+      "findings": "인물·얼굴·동물·유사 캐릭터, 문자·숫자·로고·서명·워터마크·UI가 보이지 않는다. 건물, 깃발, 디딤돌도 없다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP 모두 1536×1024이며 알파 범위는 섬 1 가운데 층과 같은 0~254다. 두 후보의 알파 채널이 픽셀 단위로 일치하고 WebP에서 길과 종이 절단면이 선명하다."
+    }
+  },
+  "verdict": "PASS"
+}

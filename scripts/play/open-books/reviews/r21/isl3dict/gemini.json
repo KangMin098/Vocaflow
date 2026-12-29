@@ -1,0 +1,1507 @@
+{
+ "kind": "ai_review",
+ "judge": "gemini",
+ "model": "gemini-pro-latest",
+ "modelVersions": [
+  "gemini-3.1-pro-preview"
+ ],
+ "date": "2026-12-25",
+ "rubric": "RUBRIC.md",
+ "independent_of": "claude (claude.json not in prompt)",
+ "results": [
+  {
+   "word": "afraid",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 일상에서 느끼는 두려움이라는 감정을 표현하는 기본 단어입니다."
+  },
+  {
+   "word": "afternoon",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "하루의 때를 나타내는 기초적인 시간 관련 단어입니다."
+  },
+  {
+   "word": "age",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자신이나 친구의 나이를 말할 때 쓰는 필수적인 기본 단어입니다."
+  },
+  {
+   "word": "airplane",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 좋아하는 교통수단 중 하나로 자주 접하는 단어입니다."
+  },
+  {
+   "word": "alone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "혼자 있는 상태를 나타내는 기초적인 형용사입니다."
+  },
+  {
+   "word": "apartment",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 흔히 거주하는 주거 형태를 나타내는 친숙한 단어입니다."
+  },
+  {
+   "word": "arrive",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "목적지에 다다름을 표현하는 기본적인 이동 관련 동사입니다."
+  },
+  {
+   "word": "autumn",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사계절 중 하나로 초등 교과에서 필수로 배우는 단어입니다."
+  },
+  {
+   "word": "bake",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "빵이나 과자를 만드는 요리 활동과 관련된 친숙한 단어입니다."
+  },
+  {
+   "word": "base",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "'바탕'이라는 뜻은 초등 저학년이 이해하기에 다소 추상적인 개념입니다."
+  },
+  {
+   "word": "baseball",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 즐겨 하는 스포츠와 관련된 친숙한 단어입니다."
+  },
+  {
+   "word": "bath",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상적인 청결 활동을 나타내는 기본 단어입니다."
+  },
+  {
+   "word": "beach",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "여름철 놀러 가는 장소로 아이들에게 매우 친숙한 단어입니다."
+  },
+  {
+   "word": "beef",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상 식생활에서 자주 접하는 음식 관련 단어입니다."
+  },
+  {
+   "word": "believe",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "생각이나 믿음을 표현하는 기초적인 동사입니다."
+  },
+  {
+   "word": "birth",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "생명의 탄생을 의미하는 단어로 생일과 연관되어 아이들에게 친숙합니다."
+  },
+  {
+   "word": "board",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "칠판이나 보드게임 등 아이들 일상에서 자주 쓰이는 단어입니다."
+  },
+  {
+   "word": "borrow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "친구나 도서관에서 물건을 빌릴 때 쓰는 유용한 동사입니다."
+  },
+  {
+   "word": "brave",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화책 주인공의 성격을 묘사할 때 자주 등장하는 단어입니다."
+  },
+  {
+   "word": "bright",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "빛이나 색깔을 묘사하는 기초적인 형용사입니다."
+  },
+  {
+   "word": "bring",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 옮기는 행동을 나타내는 필수적인 기본 동사입니다."
+  },
+  {
+   "word": "busy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상생활의 바쁜 상태를 표현하는 기초적인 형용사입니다."
+  },
+  {
+   "word": "buy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가게에서 물건을 사는 기초적인 경제 활동 단어입니다."
+  },
+  {
+   "word": "call",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "이름을 부르거나 전화를 거는 일상적인 행동을 나타냅니다."
+  },
+  {
+   "word": "case",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "필통(pencil case) 등 물건을 담는 용기를 뜻하는 단어로 일상에서 자주 쓰입니다."
+  },
+  {
+   "word": "cash",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "돈과 관련된 기초적인 단어로 일상생활에서 쉽게 접할 수 있습니다."
+  },
+  {
+   "word": "catch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "공놀이나 술래잡기 등 아이들 놀이에서 자주 쓰이는 동사입니다."
+  },
+  {
+   "word": "center",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "위치나 방향을 나타내는 기초적인 단어입니다."
+  },
+  {
+   "word": "chair",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "교실이나 집에서 매일 사용하는 가구를 나타내는 기본 단어입니다."
+  },
+  {
+   "word": "chance",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "게임이나 일상에서 차례나 기회를 말할 때 쓰이는 단어입니다."
+  },
+  {
+   "word": "change",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "상태나 물건을 바꾸는 행동을 나타내는 기초 동사입니다."
+  },
+  {
+   "word": "cheap",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건의 가격을 묘사하는 기초적인 형용사입니다."
+  },
+  {
+   "word": "check",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "숙제나 준비물을 점검할 때 자주 쓰는 유용한 동사입니다."
+  },
+  {
+   "word": "cheese",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 즐겨 먹는 간식이나 음식 재료로 매우 친숙합니다."
+  },
+  {
+   "word": "chicken",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "흔히 볼 수 있는 동물이자 음식으로 아이들에게 익숙한 단어입니다."
+  },
+  {
+   "word": "child",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "어린이 자신을 지칭하는 가장 기본적인 명사입니다."
+  },
+  {
+   "word": "chocolate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 좋아하는 대표적인 간식 이름입니다."
+  },
+  {
+   "word": "choose",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "여러 개 중 하나를 선택하는 일상적인 행동을 나타냅니다."
+  },
+  {
+   "word": "city",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사람들이 많이 모여 사는 곳을 뜻하는 기초 지리 단어입니다."
+  },
+  {
+   "word": "class",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "학교생활과 직접적으로 관련된 필수 단어입니다."
+  },
+  {
+   "word": "clean",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "위생 상태를 나타내는 기초적이고 중요한 형용사입니다."
+  },
+  {
+   "word": "clear",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "날씨나 물의 상태를 묘사할 때 자주 쓰이는 단어입니다."
+  },
+  {
+   "word": "clever",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화책에서 인물의 똑똑함을 칭찬할 때 자주 나오는 형용사입니다."
+  },
+  {
+   "word": "climb",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "나무나 산에 올라가는 신체 활동을 나타내는 기본 동사입니다."
+  },
+  {
+   "word": "close",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "문이나 창문을 닫는 일상적인 동작을 표현하는 단어입니다."
+  },
+  {
+   "word": "clothes",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "매일 입는 의복을 뜻하는 필수적인 기초 명사입니다."
+  },
+  {
+   "word": "cloud",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "하늘에서 볼 수 있는 자연물로 날씨를 배울 때 꼭 필요합니다."
+  },
+  {
+   "word": "collect",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "장난감이나 스티커 등을 수집하는 아이들의 취미를 표현할 수 있습니다."
+  },
+  {
+   "word": "college",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "초등 저학년 아이들의 일상이나 관심사와는 거리가 있는 단어입니다."
+  },
+  {
+   "word": "come",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "이동을 나타내는 가장 기초적이고 필수적인 동사입니다."
+  },
+  {
+   "word": "company",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "어른들의 직장이나 비즈니스와 관련된 단어로 초등 첫걸음 낱말로는 다소 어렵습니다."
+  },
+  {
+   "word": "compute",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "계산하다는 뜻으로 쓰이기에는 학술적이고 전문적인 느낌이 강해 첫걸음 단어로 부적절합니다."
+  },
+  {
+   "word": "congratulate",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "단어의 길이가 길고 철자가 어려워 초등 저학년이 처음 배우기에는 무리가 있습니다."
+  },
+  {
+   "word": "cook",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "음식을 만드는 일상적인 활동을 나타내는 기본 동사입니다."
+  },
+  {
+   "word": "cool",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "날씨나 멋진 상태를 표현할 때 아이들이 자주 쓰는 친숙한 형용사입니다."
+  },
+  {
+   "word": "corner",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "방이나 길의 모퉁이를 가리키는 일상적이고 기본적인 명사입니다."
+  },
+  {
+   "word": "course",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "앱 뜻인 '경주 길'은 이 단어의 여러 뜻 중 하나로, 첫걸음 기본 단어로 가르치기에는 직관적이지 않습니다."
+  },
+  {
+   "word": "cover",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "책 표지나 덮개 등 일상 사물에서 쉽게 접할 수 있는 단어입니다."
+  },
+  {
+   "word": "cream",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이스크림이나 화장품 등 아이들의 일상에서 매우 친숙한 단어입니다."
+  },
+  {
+   "word": "cross",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "길을 건너는 등 일상적인 움직임을 나타내는 기본 동사입니다."
+  },
+  {
+   "word": "cry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "슬픔이나 아픔 등의 감정과 행동을 표현하는 아주 기본적인 동사입니다."
+  },
+  {
+   "word": "customer",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "상업적인 상황에서 쓰이는 단어로 초등 첫걸음 수준에서는 다소 어렵습니다."
+  },
+  {
+   "word": "dark",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "밝고 어두움을 나타내는 기본적인 상태 형용사입니다."
+  },
+  {
+   "word": "date",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "달력을 보며 날짜를 익힐 때 꼭 필요한 기본 명사입니다."
+  },
+  {
+   "word": "day",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "하루나 낮을 의미하는 시간 관련 필수 기본 단어입니다."
+  },
+  {
+   "word": "decide",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "결정하다는 뜻의 추상적인 동사로 초등 저학년이 처음 배우기에는 다소 어렵습니다."
+  },
+  {
+   "word": "deep",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물이나 공간의 깊이를 표현할 때 자주 쓰이는 기본 형용사입니다."
+  },
+  {
+   "word": "draw",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "그림 그리기 등 아이들의 일상적인 미술 활동을 나타내는 기본 동사입니다."
+  },
+  {
+   "word": "drink",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물이나 주스를 마시는 일상적인 행동을 나타내는 필수 동사입니다."
+  },
+  {
+   "word": "drive",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자동차를 운전하는 모습을 묘사할 때 흔히 쓰이는 기본 동사입니다."
+  },
+  {
+   "word": "dry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "젖은 것과 마른 것을 구분할 때 사용하는 기본적인 상태 형용사입니다."
+  },
+  {
+   "word": "earth",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "우주나 자연을 배울 때 우리가 사는 행성으로 쉽게 접하는 명사입니다."
+  },
+  {
+   "word": "evening",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아침, 점심, 저녁 등 하루의 때를 나타내는 기본 단어입니다."
+  },
+  {
+   "word": "fail",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "실패를 의미하는 추상적이고 다소 부정적인 뉘앙스의 단어로 첫걸음으로는 부적절합니다."
+  },
+  {
+   "word": "fall",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건이 떨어지거나 넘어지는 일상적인 움직임을 나타내는 기본 동사입니다."
+  },
+  {
+   "word": "far",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가깝고 먼 거리를 표현할 때 사용하는 기본적인 부사입니다."
+  },
+  {
+   "word": "fast",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "속도가 빠름을 나타내는 아주 친숙하고 기본적인 형용사입니다."
+  },
+  {
+   "word": "feel",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "기분이나 감각을 표현할 때 필수적으로 쓰이는 기본 동사입니다."
+  },
+  {
+   "word": "find",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "잃어버린 물건을 찾거나 숨바꼭질 등에서 자주 쓰이는 기본 동사입니다."
+  },
+  {
+   "word": "fine",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "안부를 묻고 답할 때 일상적으로 매우 자주 쓰이는 기본 형용사입니다."
+  },
+  {
+   "word": "finish",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "숙제나 놀이 등을 끝마칠 때 흔히 사용하는 기본 동사입니다."
+  },
+  {
+   "word": "first",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "순서를 나타낼 때 가장 먼저 배우게 되는 필수 단어입니다."
+  },
+  {
+   "word": "floor",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "방의 바닥이나 건물의 층을 나타내는 일상적인 기본 명사입니다."
+  },
+  {
+   "word": "flower",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자연물 중에서 아이들에게 가장 친숙하고 예쁜 기본 명사입니다."
+  },
+  {
+   "word": "fly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "새나 비행기가 하늘을 나는 모습을 묘사하는 기본 동사입니다."
+  },
+  {
+   "word": "fool",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "상대방을 깎아내리는 부정적인 호칭이므로 첫걸음 단어로 가르치기엔 부적절합니다."
+  },
+  {
+   "word": "football",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 좋아하는 구기 종목과 관련된 친숙한 명사입니다."
+  },
+  {
+   "word": "forest",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화책이나 자연 학습에서 자주 등장하는 숲을 뜻하는 기본 명사입니다."
+  },
+  {
+   "word": "form",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "모양을 뜻하는 단어로는 shape가 더 기본적이며, form은 다소 추상적입니다."
+  },
+  {
+   "word": "free",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자유롭거나 무료라는 뜻으로 일상생활에서 자주 접하는 기본 형용사입니다."
+  },
+  {
+   "word": "fresh",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "과일이나 공기 등이 신선함을 표현할 때 쓰는 유용한 형용사입니다."
+  },
+  {
+   "word": "friend",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들의 사회적 관계에서 가장 중요하고 친숙한 기본 명사입니다."
+  },
+  {
+   "word": "fruit",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사과, 바나나 등 아이들이 즐겨 먹는 음식을 통칭하는 기본 명사입니다."
+  },
+  {
+   "word": "future",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "미래라는 시간 개념은 초등 저학년에게 다소 추상적이고 어려울 수 있습니다."
+  },
+  {
+   "word": "game",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 일상적으로 즐기는 놀이나 오락을 뜻하는 매우 친숙한 단어입니다."
+  },
+  {
+   "word": "glad",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "기쁘고 반가운 긍정적인 감정을 표현하는 기본 형용사입니다."
+  },
+  {
+   "word": "go",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "어딘가로 이동할 때 쓰는 가장 기초적이고 필수적인 동사입니다."
+  },
+  {
+   "word": "goal",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "축구 등 스포츠 경기에서 득점이나 골대를 의미하는 친숙한 단어입니다."
+  },
+  {
+   "word": "good",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "좋은 상태나 칭찬을 나타낼 때 가장 널리 쓰이는 기본 형용사입니다."
+  },
+  {
+   "word": "grandfather",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가족 구성원을 지칭하는 단어로 아이들에게 매우 친숙한 명사입니다."
+  },
+  {
+   "word": "paint",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "미술 활동에서 색을 칠할 때 자주 쓰이는 기본 단어입니다."
+  },
+  {
+   "word": "pants",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상적으로 입는 옷차림을 나타내는 친숙한 단어입니다."
+  },
+  {
+   "word": "part",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "전체 중의 일부를 설명할 때 쓰이는 기본적인 명사입니다."
+  },
+  {
+   "word": "party",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "생일 파티 등 아이들의 즐거운 일상과 관련된 단어입니다."
+  },
+  {
+   "word": "pay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 살 때 돈을 지불하는 상황을 나타내는 기본 동사입니다."
+  },
+  {
+   "word": "phone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상생활에서 매일 접하는 통신 기기를 뜻하는 필수 단어입니다."
+  },
+  {
+   "word": "pick",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "여러 개 중에서 하나를 선택할 때 쓰는 기본적인 동사입니다."
+  },
+  {
+   "word": "place",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "어떤 일이 일어나는 위치나 공간을 나타내는 기본 단어입니다."
+  },
+  {
+   "word": "plan",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "앞으로 할 일을 미리 생각하는 것을 뜻하는 일상적인 단어입니다."
+  },
+  {
+   "word": "point",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "손가락으로 방향이나 사물을 지시할 때 자주 쓰는 동사입니다."
+  },
+  {
+   "word": "poor",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화나 이야기에서 가난하거나 불쌍한 상황을 묘사할 때 나오는 기본 형용사입니다."
+  },
+  {
+   "word": "power",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "에너지나 물리적인 힘을 나타내는 아이들에게 친숙한 단어입니다."
+  },
+  {
+   "word": "pretty",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "외모나 모양이 아름다움을 칭찬할 때 쓰는 기본 형용사입니다."
+  },
+  {
+   "word": "print",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "종이에 글이나 그림을 찍어내는 일상적인 활동을 뜻합니다."
+  },
+  {
+   "word": "push",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 앞으로 밀어내는 기본적인 신체 동작을 나타냅니다."
+  },
+  {
+   "word": "ready",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "무언가를 시작하기 전의 상태를 나타내는 필수적인 단어입니다."
+  },
+  {
+   "word": "remember",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "생각이나 사실을 잊지 않고 떠올리는 것을 뜻하는 기본 동사입니다."
+  },
+  {
+   "word": "return",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "원래 있던 곳으로 다시 가는 것을 나타내는 일상적인 단어입니다."
+  },
+  {
+   "word": "rich",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화책 등에서 돈이나 물건이 많은 상태를 묘사할 때 자주 쓰입니다."
+  },
+  {
+   "word": "safe",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "위험하지 않고 보호받는 상태를 알려주는 중요한 기본 단어입니다."
+  },
+  {
+   "word": "sale",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가게에서 물건을 파는 상황을 나타내는 일상적인 경제 단어입니다."
+  },
+  {
+   "word": "same",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "두 가지가 서로 다름없음을 비교할 때 쓰는 필수 단어입니다."
+  },
+  {
+   "word": "sandwich",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 즐겨 먹는 친숙한 음식 이름으로 기본 어휘에 적합합니다."
+  },
+  {
+   "word": "save",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "위험에서 벗어나게 하거나 무언가를 아끼는 뜻의 기본 동사입니다."
+  },
+  {
+   "word": "say",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "입으로 소리를 내어 의사를 전달하는 가장 기본적인 동사입니다."
+  },
+  {
+   "word": "school",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들의 일상생활과 직접적으로 관련된 필수 교육 기관 단어입니다."
+  },
+  {
+   "word": "score",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "게임이나 시험에서 얻은 결과를 나타내는 친숙한 단어입니다."
+  },
+  {
+   "word": "see",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "눈으로 사물을 인지하는 감각을 나타내는 매우 기본적인 동사입니다."
+  },
+  {
+   "word": "send",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "편지나 물건을 다른 곳으로 이동시킬 때 쓰는 기본 단어입니다."
+  },
+  {
+   "word": "ship",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "바다를 건너는 큰 탈것을 뜻하는 아이들에게 익숙한 명사입니다."
+  },
+  {
+   "word": "shirt",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상적으로 입는 윗옷의 종류를 나타내는 기본 단어입니다."
+  },
+  {
+   "word": "shop",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 사는 장소를 뜻하는 매우 친숙하고 일상적인 단어입니다."
+  },
+  {
+   "word": "short",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "길이나 키가 작음을 나타내는 기본적인 반의어 형용사입니다."
+  },
+  {
+   "word": "show",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "무언가를 남에게 볼 수 있게 내어주는 기본 동작을 뜻합니다."
+  },
+  {
+   "word": "shy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "부끄러워하는 감정이나 성격을 나타내는 일상적인 단어입니다."
+  },
+  {
+   "word": "sick",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "몸이 아프거나 좋지 않은 상태를 표현하는 필수적인 단어입니다."
+  },
+  {
+   "word": "side",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "어떤 것의 옆이나 방향을 나타낼 때 자주 쓰이는 기본 명사입니다."
+  },
+  {
+   "word": "sing",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "음악 활동과 관련된 매우 친숙하고 기본적인 동사입니다."
+  },
+  {
+   "word": "skate",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "겨울철 스포츠나 놀이로 아이들에게 익숙한 활동 단어입니다."
+  },
+  {
+   "word": "skirt",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "옷의 한 종류로 일상생활에서 자주 쓰이는 명사입니다."
+  },
+  {
+   "word": "slow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "속도가 빠르지 않음을 나타내는 기본적인 형용사입니다."
+  },
+  {
+   "word": "smile",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "기분 좋은 표정을 나타내는 긍정적이고 기본적인 단어입니다."
+  },
+  {
+   "word": "soft",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "촉감이 거칠지 않고 푹신함을 표현하는 기본 형용사입니다."
+  },
+  {
+   "word": "song",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "음악과 관련된 명사로 아이들에게 매우 친숙하고 자주 쓰입니다."
+  },
+  {
+   "word": "sound",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "귀로 듣는 모든 것을 나타내는 필수적인 감각 관련 단어입니다."
+  },
+  {
+   "word": "south",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동서남북 방향을 나타내는 기본적인 방위 단어입니다."
+  },
+  {
+   "word": "space",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "별과 행성이 있는 우주를 뜻하는 흥미로운 기본 단어입니다."
+  },
+  {
+   "word": "spaghetti",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 좋아하는 대표적인 서양 면 요리 이름입니다."
+  },
+  {
+   "word": "speak",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "언어로 소통하는 행위를 나타내는 기본적이고 중요한 동사입니다."
+  },
+  {
+   "word": "sport",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "신체 활동이나 경기를 뜻하는 일상적이고 친숙한 단어입니다."
+  },
+  {
+   "word": "spring",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "계절을 나타내는 기본 낱말이므로 첫걸음 수준에 알맞습니다."
+  },
+  {
+   "word": "staff",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "어른들의 직장이나 업무 환경에서 주로 쓰이는 단어이므로 기초 수준에는 다소 어렵습니다."
+  },
+  {
+   "word": "stand",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "기본적인 신체 동작을 나타내는 동사이므로 아이들이 배우기 적합합니다."
+  },
+  {
+   "word": "start",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "무언가를 시작할 때 쓰는 일상적인 기본 동사이므로 적합합니다."
+  },
+  {
+   "word": "stay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "한곳에 머무르는 상태를 표현하는 쉬운 동사이므로 첫걸음 낱말로 좋습니다."
+  },
+  {
+   "word": "stop",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "안전과 직결되며 일상에서 매우 자주 쓰이는 필수 동사이므로 적합합니다."
+  },
+  {
+   "word": "store",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 사는 장소로 아이들에게도 친숙한 명사이므로 알맞습니다."
+  },
+  {
+   "word": "story",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화책이나 이야기 시간을 통해 아이들이 흔히 접하는 단어이므로 적합합니다."
+  },
+  {
+   "word": "street",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "길이나 거리를 나타내는 기본적인 장소 명사이므로 첫걸음 수준에 맞습니다."
+  },
+  {
+   "word": "strong",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "힘이 센 모습을 묘사하는 기본 형용사이므로 아이들이 이해하기 쉽습니다."
+  },
+  {
+   "word": "study",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "학교 생활 및 학습과 관련된 필수적인 동사이므로 적합합니다."
+  },
+  {
+   "word": "swim",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물놀이나 수영 등 아이들이 좋아하는 활동을 나타내므로 알맞습니다."
+  },
+  {
+   "word": "take",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건을 가져가거나 취하는 기본적인 동작을 나타내므로 적합합니다."
+  },
+  {
+   "word": "talk",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사람들과 대화하는 일상적인 행동을 표현하는 동사이므로 알맞습니다."
+  },
+  {
+   "word": "tall",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "키나 높이를 비교할 때 자주 쓰는 기본 형용사이므로 첫걸음 낱말로 좋습니다."
+  },
+  {
+   "word": "teach",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "선생님의 역할을 나타내는 학교 생활 관련 기본 동사이므로 적합합니다."
+  },
+  {
+   "word": "telephone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상생활에서 흔히 볼 수 있는 통신 기기이므로 아이들에게 친숙합니다."
+  },
+  {
+   "word": "textbook",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "학교에서 매일 사용하는 물건이므로 기초 수준의 명사로 알맞습니다."
+  },
+  {
+   "word": "thing",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사물을 두루뭉술하게 지칭할 때 쓰는 아주 기본적인 명사이므로 적합합니다."
+  },
+  {
+   "word": "think",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "머릿속으로 생각하는 인지 활동을 나타내는 필수 동사이므로 알맞습니다."
+  },
+  {
+   "word": "thirst",
+   "kid_safe": "yes",
+   "level0_ok": "no",
+   "reason": "명사형인 '목마름'보다는 형용사형인 'thirsty'가 첫걸음 수준의 아이들에게 더 자연스럽습니다."
+  },
+  {
+   "word": "thirty",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "숫자를 세고 나이를 말할 때 필요한 기본적인 수사이므로 적합합니다."
+  },
+  {
+   "word": "ticket",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "놀이공원이나 영화관 등에서 아이들도 쉽게 접할 수 있는 사물이므로 알맞습니다."
+  },
+  {
+   "word": "time",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "시간이나 때를 나타내는 가장 기본적인 명사이므로 첫걸음 낱말로 필수적입니다."
+  },
+  {
+   "word": "tomato",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "식탁에서 자주 보는 친숙한 채소 이름이므로 아이들이 배우기 좋습니다."
+  },
+  {
+   "word": "tooth",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "양치질 등 일상생활과 밀접한 신체 부위 명사이므로 적합합니다."
+  },
+  {
+   "word": "touch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "손으로 만지는 감각과 동작을 표현하는 기본 동사이므로 알맞습니다."
+  },
+  {
+   "word": "town",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사람들이 모여 사는 동네나 마을을 뜻하는 기본 명사이므로 적합합니다."
+  },
+  {
+   "word": "track",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "장난감 기찻길이나 달리기 경주로 등 아이들에게 친숙한 형태의 명사이므로 알맞습니다."
+  },
+  {
+   "word": "travel",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가족 여행 등 즐거운 경험과 관련된 동사이므로 첫걸음 수준에 적합합니다."
+  },
+  {
+   "word": "try",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "새로운 것을 시도해 보는 일상적인 행동을 나타내므로 알맞습니다."
+  },
+  {
+   "word": "turn",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "몸을 돌리거나 방향을 바꾸는 기본적인 움직임을 나타내므로 적합합니다."
+  },
+  {
+   "word": "twenty",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "20까지의 숫자를 세는 것은 기초 학습에 필수적이므로 알맞습니다."
+  },
+  {
+   "word": "use",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물건이나 도구를 사용하는 기본적인 동작을 나타내므로 첫걸음 낱말로 좋습니다."
+  },
+  {
+   "word": "voice",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사람의 목소리를 뜻하는 친숙하고 기본적인 명사이므로 적합합니다."
+  },
+  {
+   "word": "wait",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "차례를 기다리는 등 일상에서 자주 겪는 상황을 나타내는 동사이므로 알맞습니다."
+  },
+  {
+   "word": "wake",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아침에 잠에서 깨는 일과를 표현하는 필수적인 동사이므로 적합합니다."
+  },
+  {
+   "word": "walk",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "두 발로 걷는 가장 기본적인 이동 동작을 나타내므로 알맞습니다."
+  },
+  {
+   "word": "want",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자신이 바라는 것을 표현할 때 꼭 필요한 기본 동사이므로 적합합니다."
+  },
+  {
+   "word": "warm",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "따뜻한 온도나 느낌을 표현하는 기본적인 형용사이므로 아이들이 이해하기 쉽습니다."
+  },
+  {
+   "word": "wash",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "손을 씻거나 씻는 행동을 나타내는 위생 관련 기본 동사이므로 알맞습니다."
+  },
+  {
+   "word": "watch",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "텔레비전이나 사물을 주의 깊게 보는 행동을 나타내므로 적합합니다."
+  },
+  {
+   "word": "watermelon",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "여름철에 즐겨 먹는 친숙한 과일 이름이므로 첫걸음 낱말로 좋습니다."
+  },
+  {
+   "word": "way",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가는 길이나 방향을 나타내는 일상적이고 기본적인 명사이므로 알맞습니다."
+  },
+  {
+   "word": "weather",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "맑음, 흐림 등 날씨를 표현할 때 바탕이 되는 기본 명사이므로 적합합니다."
+  },
+  {
+   "word": "wedding",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "결혼식이라는 가족 행사나 동화 속 장면으로 아이들에게 친숙한 단어입니다."
+  },
+  {
+   "word": "wish",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "생일 촛불을 끄거나 소원을 빌 때 쓰는 친숙한 표현이므로 알맞습니다."
+  },
+  {
+   "word": "write",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "글씨를 쓰는 기본적인 학습 활동을 나타내는 동사이므로 적합합니다."
+  },
+  {
+   "word": "wrong",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "맞고 틀림을 구분할 때 쓰는 기본적인 형용사이므로 첫걸음 수준에 맞습니다."
+  },
+  {
+   "word": "me",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "나 자신을 가리키는 가장 기초적인 대명사이므로 필수적으로 배워야 합니다."
+  },
+  {
+   "word": "suddenly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화나 이야기에서 사건의 전환을 나타낼 때 자주 쓰이는 기본 부사입니다."
+  },
+  {
+   "word": "anything",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상 대화와 문장에서 흔히 쓰이는 기본 대명사입니다."
+  },
+  {
+   "word": "himself",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "이야기 속 인물을 지칭할 때 자주 등장하는 재귀대명사입니다."
+  },
+  {
+   "word": "horn",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동물 관련 그림책이나 이야기에서 흔히 접할 수 있는 명사입니다."
+  },
+  {
+   "word": "finally",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "이야기의 결말이나 순서를 나타낼 때 자주 쓰이는 부사입니다."
+  },
+  {
+   "word": "crow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화나 자연 관찰 이야기에서 자주 등장하는 친숙한 새 이름입니다."
+  },
+  {
+   "word": "feather",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "새와 관련된 주제나 그림책에서 쉽게 볼 수 있는 단어입니다."
+  },
+  {
+   "word": "pumpkin",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "핼러윈이나 식물 관련 주제에서 아이들이 친숙하게 배우는 명사입니다."
+  },
+  {
+   "word": "couldn't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상적인 부정 표현으로 자주 쓰이는 기본 줄임말입니다."
+  },
+  {
+   "word": "firefly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자연이나 곤충을 다루는 동화책에서 자주 나오는 단어입니다."
+  },
+  {
+   "word": "creature",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "다양한 동물이나 생명체를 묘사할 때 동화에서 자주 쓰입니다."
+  },
+  {
+   "word": "feeling",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 자신의 감정을 표현할 때 배우는 기본 명사입니다."
+  },
+  {
+   "word": "someone",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상 대화나 이야기에서 불특정 인물을 가리킬 때 쓰는 대명사입니다."
+  },
+  {
+   "word": "cannot",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "할 수 없음을 나타내는 가장 기본적인 조동사 표현입니다."
+  },
+  {
+   "word": "dear",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "편지나 누군가를 부를 때 친숙하게 사용하는 기본 단어입니다."
+  },
+  {
+   "word": "grandmother",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "가족 구성원을 나타내는 가장 기초적인 명사입니다."
+  },
+  {
+   "word": "coconut",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "과일이나 열대 지방을 다루는 그림책에서 자주 접하는 단어입니다."
+  },
+  {
+   "word": "sparrow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "주변에서 흔히 볼 수 있는 친숙한 새 이름입니다."
+  },
+  {
+   "word": "herself",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "이야기 속 여성 인물을 지칭할 때 자주 쓰이는 재귀대명사입니다."
+  },
+  {
+   "word": "won't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "미래의 부정을 나타내는 일상적인 줄임말 표현입니다."
+  },
+  {
+   "word": "golden",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화책에서 보물이나 마법적인 요소를 묘사할 때 자주 쓰이는 형용사입니다."
+  },
+  {
+   "word": "enjoy",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "즐거움을 표현하는 일상적이고 긍정적인 기본 동사입니다."
+  },
+  {
+   "word": "trunk",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "코끼리의 코나 나무 기둥을 묘사할 때 그림책에 자주 등장합니다."
+  },
+  {
+   "word": "splash",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "물놀이나 목욕 장면에서 아이들이 즐겨 배우는 의성어 겸 동사입니다."
+  },
+  {
+   "word": "flap",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "새가 날갯짓하는 모습을 묘사할 때 자주 쓰이는 동사입니다."
+  },
+  {
+   "word": "eagle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동물원이나 자연 다큐멘터리, 이야기에서 흔히 접하는 새 이름입니다."
+  },
+  {
+   "word": "ha",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "놀람이나 웃음을 표현할 때 이야기 속에서 자주 나오는 감탄사입니다."
+  },
+  {
+   "word": "doesn't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "일상적인 부정문을 만들 때 필수적으로 배우는 줄임말입니다."
+  },
+  {
+   "word": "bicycle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들의 일상생활과 밀접한 탈것을 나타내는 기본 명사입니다."
+  },
+  {
+   "word": "favourite",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자신이 가장 좋아하는 것을 표현할 때 자주 쓰는 기본 형용사입니다."
+  },
+  {
+   "word": "kitten",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "귀여운 아기 동물을 나타내어 아이들이 아주 좋아하는 단어입니다."
+  },
+  {
+   "word": "bucket",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "모래놀이나 일상생활에서 흔히 사용하는 도구 이름입니다."
+  },
+  {
+   "word": "warthog",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아프리카 동물이나 특정 유명 애니메이션을 통해 아이들에게 친숙한 동물입니다."
+  },
+  {
+   "word": "yard",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "집 주변의 공간을 나타내는 일상적인 기본 명사입니다."
+  },
+  {
+   "word": "happily",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화의 행복한 결말을 묘사할 때 아주 자주 쓰이는 부사입니다."
+  },
+  {
+   "word": "everywhere",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "장소를 나타내는 일상적이고 기본적인 부사입니다."
+  },
+  {
+   "word": "hungry",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "배고픔이라는 기본적인 생리적 상태를 표현하는 형용사입니다."
+  },
+  {
+   "word": "die",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "동화나 자연의 섭리를 다룰 때 죽음이라는 사실을 서술하는 기본 단어입니다."
+  },
+  {
+   "word": "i've",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "자신의 경험이나 상태를 말할 때 흔히 쓰는 줄임말입니다."
+  },
+  {
+   "word": "okay",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "긍정이나 동의를 나타내는 가장 일상적이고 친숙한 표현입니다."
+  },
+  {
+   "word": "glow",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "반딧불이나 별빛 등 은은하게 빛나는 모습을 묘사할 때 자주 쓰입니다."
+  },
+  {
+   "word": "wonderful",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "멋진 경험이나 감탄을 표현할 때 사용하는 긍정적인 형용사입니다."
+  },
+  {
+   "word": "carefully",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "조심스럽게 행동하는 모습을 묘사할 때 자주 쓰이는 부사입니다."
+  },
+  {
+   "word": "roar",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "사자나 호랑이 같은 맹수의 울음소리를 흉내 낼 때 즐겨 쓰는 단어입니다."
+  },
+  {
+   "word": "loudly",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "큰 소리를 묘사할 때 일상이나 이야기에서 자주 등장하는 부사입니다."
+  },
+  {
+   "word": "farmer",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "직업이나 농장 관련 그림책에서 아주 흔하게 접하는 명사입니다."
+  },
+  {
+   "word": "giggle",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "아이들이 장난치며 웃는 모습을 묘사하는 친숙한 동사입니다."
+  },
+  {
+   "word": "aren't",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "복수형 부정문을 만들 때 일상적으로 사용하는 기본 줄임말입니다."
+  },
+  {
+   "word": "faster",
+   "kid_safe": "yes",
+   "level0_ok": "yes",
+   "reason": "속도를 비교할 때 아이들이 일상에서 자주 쓰는 비교급 형용사입니다."
+  }
+ ]
+}

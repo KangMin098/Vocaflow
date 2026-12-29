@@ -1,0 +1,40 @@
+{
+ "groups": [
+  [
+   "alien",
+   "electricity",
+   "villager",
+   "tasty",
+   "naughty",
+   "rectangle",
+   "papaya",
+   "beak",
+   "spider"
+  ],
+  [
+   "thirsty",
+   "yam",
+   "cloth",
+   "present",
+   "toe",
+   "little",
+   "mat",
+   "break",
+   "crayon"
+  ],
+  [
+   "lie",
+   "badminton",
+   "help",
+   "church",
+   "delicious",
+   "umbrella",
+   "basketball"
+  ]
+ ],
+ "prompts": [
+  "Create the next sheet with exactly the same style, needle-felt material, volume, light and otter as the last one, same rules (no text, no humans, no scenery or grass patches, nothing flat). One square 1:1 image, 3x3 equal cells, each picture centred and filling about 88% of its cell, wide empty gutters, nothing crosses into another cell. OTTER COLOUR: keep the clean medium cobalt blue of the FIRST sheet (about #3566B0), never violet or purple; neutral daylight. BACKGROUND: fully transparent (real alpha channel), no white backing, no halo, no cast shadow beyond the object's own contact shadow. CELLS, left to right, top to bottom: 1. one small lavender-purple round-bodied creature with two long eye stalks and four stubby legs, standing next to a round flying saucer, no green, not three eyes 2. a wall plug and socket with a yellow lightning bolt between them 3. a bear in a straw hat and overalls standing in front of two small village huts 4. a big ice cream sundae with a cherry and sparkle marks, the otter's paw holding a spoon in it 5. a kitten with a mischievous grin next to a knocked-over flower pot with spilled soil 6. one plain solid blue rectangle shape, wider than tall 7. one orange papaya cut in half showing black seeds 8. a toucan's head close-up with a very large bright orange beak 9. one black spider hanging in the middle of its web",
+  "Create the next sheet with exactly the same style, needle-felt material, volume, light and otter as the last one, same rules (no text, no humans, no scenery or grass patches, nothing flat). One square 1:1 image, 3x3 equal cells, each picture centred and filling about 88% of its cell, wide empty gutters, nothing crosses into another cell. OTTER COLOUR: keep the clean medium cobalt blue of the FIRST sheet (about #3566B0), never violet or purple; neutral daylight. BACKGROUND: fully transparent (real alpha channel), no white backing, no halo, no cast shadow beyond the object's own contact shadow. CELLS, left to right, top to bottom: 1. the otter under a hot sun with its tongue out, looking at an empty water glass 2. one long brown rough-skinned yam cut at one end showing white inside 3. one piece of folded patterned blue cloth with a pair of scissors beside it 4. one present box wrapped in blue paper with a gold bow, held up in the air by two otter paws coming from below that are fully visible 5. an otter's whole foot shown completely with all toes visible, one toe highlighted by a yellow circle 6. a tiny little chick standing next to a very big elephant foot, the chick is clearly the main subject and the foot only a small part at the edge 7. one flat rectangular welcome mat on the floor in front of a small door, the mat is larger than the door in the picture, no text 8. a blue plate broken into three clean pieces on the floor 9. one big red crayon with a short red scribble next to it",
+  "Create the next sheet with exactly the same style, needle-felt material, volume, light and otter as the last one, same rules (no text, no humans, no scenery or grass patches, nothing flat). One square 1:1 image, 3x3 equal cells, each picture centred and filling about 88% of its cell, wide empty gutters, nothing crosses into another cell. OTTER COLOUR: keep the clean medium cobalt blue of the FIRST sheet (about #3566B0), never violet or purple; neutral daylight. BACKGROUND: fully transparent (real alpha channel), no white backing, no halo, no cast shadow beyond the object's own contact shadow. CELLS, left to right, top to bottom: 1. the otter lying flat on its back on a yellow mat, eyes open 2. one badminton racket and one white shuttlecock 3. the otter helping a small duckling climb up a step, holding its wing 4. one small white church with a pointed roof and a bell tower, no cross text 5. the otter with a happy closed-eye face licking its lips over a slice of cake 6. one open red umbrella 7. one orange basketball (cells 8-9 stay empty)"
+ ]
+}

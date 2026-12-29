@@ -1,0 +1,4 @@
+.kids-root .pc-root .pk-quiet { display: inline-block; padding: 2px 14px 4px; font-family: var(--pc-font-read, 'Andika', 'Baloo 2', ui-rounded, system-ui, sans-serif); font-weight: 700; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.15; color: #3b3247; white-space: nowrap; }
+/* 글자가 대신 서 있는 동안: 울리지 않을 소리 그림과 「다시 재생」 단추를 거둔다 */
+.kids-root .pc-root :is(.kids-prompt, .kids-picture):has(> .pk-quiet) > svg, .kids-root .pc-root .kids-prompt:has(> .pk-quiet) > .kids-card-art:has(> svg.lucide-ear) { display: none; }
+.kids-course:has(.pk-quiet) .kids-audio-recovery { display: none !important; }

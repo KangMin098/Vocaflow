@@ -10,8 +10,8 @@ const island = JSON.parse(readFileSync(path.join(repo, 'scripts/kids/expansion/i
 const bigSmall = island.units.find(u => u.id === GATE_AFTER_UNIT_ID)!
 
 describe('자리마다 전환 하나(PLAY_MASTER_DESIGN §5)', () => {
-  it('활동 사이 톱니문 · 레벨 사이 문짝 · 책 책장 넘김', () => {
-    expect(MOTION_PLACES).toEqual({ activity: 'gears', level: 'doors', book: 'page' })
+  it('활동 사이 무리마다의 이음 · 레벨 사이 문짝 · 책 책장 넘김', () => {
+    expect(MOTION_PLACES).toEqual({ activity: 'turn', level: 'doors', book: 'page' })
   })
 })
 

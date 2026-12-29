@@ -1,0 +1,1843 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "c22de7a7f8d1d174199a773b71c8880d448f7ba5826799fbff379db6c7c8f462",
+  "scope": "현재 아이 학습과 단원 평가의 뜻 및 보기 대조 설계 114건, 기존 그림의 재사용 적합성 19건을 독립 판정했다. 앱 실화면, 정답과 채점, DB는 범위에서 제외한다.",
+  "context_checks": {
+    "word_group_references": 1477,
+    "visual_uses": 1624,
+    "unique_groups_with_candidates": 235,
+    "duplicate_visual_cells_between_different_words": 0,
+    "method": "원본 셀과 후보의 실제 파일 및 칸 좌표로 각 셀을 읽고 같은 그룹의 다른 낱말 그림과 RGBA 바이트 해시를 비교했다. 동일 낱말을 반복한 소리 비교는 제외했다. buy, pay, sale은 같은 후보를 쓰지만 함께 표시되지 않는다. 각 동작의 주체와 방향을 따로 평가했다.",
+    "art": "모아보기 2장과 원본 16개 파일의 해당 19개 대상을 직접 보고 140px에서도 확인했다. 400px 낱개 13건 및 200px 시트 칸 6건 모두 투명 여백이 있고 평면화풍이 유지된다. 대상 칸 안에서 사람 얼굴, 글자, 숫자, 상표를 찾지 못했다."
+  },
+  "items": [
+    {
+      "word": "afternoon",
+      "meaning": "오후",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "높은 해가 정오를 지나 낮아지는 순서가 있으면 아침과 저녁을 피하고 cook과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "age",
+      "meaning": "나이",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 개체가 아기에서 노년으로 변하면 몸집과 나이를 분리하고 name·score와 구분할 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "autumn",
+      "meaning": "가을",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "단풍이 든 나무와 떨어진 잎을 함께 보여야 같은 활동의 fall과 flower를 가를 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "base",
+      "meaning": "바탕",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "블록을 떠받치는 맨 아래 부분이 line과 side의 위치 표식과 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 13,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "believe",
+      "meaning": "믿다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "기다리기만 하면 hope로도 읽힌다. 한쪽이 약속한 내용을 다른 쪽이 사실로 받아들여 그에 의지해 행동한다는 단서를 명시해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 19,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "birth",
+      "meaning": "태어남",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "껍질이 열리면서 처음 나오는 순간은 생일이나 성장 단계보다 태어남에 가깝다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "borrow",
+      "meaning": "빌리다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "현행 낱말은 물건을 받는 쪽이 주어다. 같은 차용자가 책을 받았다가 원래 주인에게 되돌려 주는 순서를 명확히 해야 pay·hold와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 22,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "buy",
+      "meaning": "사다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "HOLD",
+      "reason": "왼쪽 손님이 동전을 내는 순간이 크고 진열 상품이나 건네받는 물건이 없다. money와 함께 나오는 구매 맥락에서 pay와 구별할 구매 결과가 빠졌다.",
+      "design_reason": "동전의 반대 방향으로 상품을 받아 가는 구매자를 명시해 money와 구별한다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 12,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "call",
+      "meaning": "부르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "멀리서 상대를 향해 부르고 상대가 돌아보는 원인과 결과가 come과 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "case",
+      "meaning": "상자",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "상단 셋째 칸의 테이프 봉인과 입체 모서리가 포장 상자에 맞는다. 문이나 금고로 보이지 않고 case의 현행 뜻과 일치한다.",
+      "design_reason": "현행 상자 뜻이라면 닫힌 포장 상자에 부합한다. safe·save와도 다르다.",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "source_picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "center",
+      "meaning": "가운데",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "양 끝과 같은 물체 중 중간 하나에만 표시하면 첫째와 가운데를 바꾸어 읽지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "chance",
+      "meaning": "기회",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "비어 있는 놀이 자리에 참여할 차례를 얻는 변화가 기회를 나타낸다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "change",
+      "meaning": "바꾸다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 주체가 모자를 바꾸는 전후 관계가 있어 choose의 선택 순간과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "cheap",
+      "meaning": "값싼",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "cheap과 rich가 같은 보기에 있다. 물품별 요구 가격을 두 묶음으로 표시하고 싼 쪽만 강조해야 보유 재산이나 고가 상품으로 읽히지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "check",
+      "meaning": "확인하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "모형과 실물을 차례로 견주는 행위가 확인의 기준을 보여 준다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "city",
+      "meaning": "도시",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "여러 건물이 모인 도로망이 company의 조직이나 library 한 곳과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "clever",
+      "meaning": "영리한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "도구 활용으로 문제를 해결하는 과정이 능력을 드러내며 plan의 예정 경로와 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "climb",
+      "meaning": "오르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "사다리의 위 칸으로 손발을 옮기는 동작이 fly·walk와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 22,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "close",
+      "meaning": "닫다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "FAIL",
+      "reason": "둘째 줄 셋째 칸은 손잡이가 달린 정지한 닫힌 문이다. 문을 닫는 사람이나 동작 변화가 전혀 없어 닫다를 특정하지 못한다.",
+      "design_reason": "닫힌 문 한 장은 door와 닫힌 상태만 가리킨다. 손잡이를 밀어 열린 틈이 줄고 완전히 닫히는 변화가 필요하다.",
+      "source_file": "apps/web/public/kids/media/expansion/words-1.svg",
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "source_picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "collect",
+      "meaning": "모으다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "흩어진 여러 대상을 한곳에 넣은 변화로 하나만 고르는 동작과 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "college",
+      "meaning": "대학",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "대학 건물에 학위모를 결합하면 교육 기관이라는 뜻과 대학의 단서가 함께 남는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 5,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "come",
+      "meaning": "오다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "부르는 쪽을 기준으로 거리가 줄어드는 두 위치가 call과 갈라진다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 15,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "company",
+      "meaning": "회사",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "공동 업무를 수행하는 직원들로 회사라는 조직을 나타내 city의 건물 전경과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "compute",
+      "meaning": "계산하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "구슬 두 묶음을 합쳐 결과를 세는 과정이 시각 자료나 과목 일반보다 계산에 맞는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 16,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "congratulate",
+      "meaning": "축하하다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "꽃을 주는 장면만으로는 축하와 선물이 겹친다. 수상 직후 상대가 박수로 축하하는 인과를 분명히 해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "cool",
+      "meaning": "시원한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "열을 느끼던 상태에서 부채 바람으로 편안해지는 대비가 오후 풍경·good과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "corner",
+      "meaning": "모퉁이",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "꺾이는 곳 하나만 강조하면 course의 경로 전체와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "course",
+      "meaning": "경주 길",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "녹색 중앙을 둘러싼 붉은 타원형 주로와 흰 경계선이 뚜렷하다. sport·corner와 함께 보일 때도 길 전체를 식별할 수 있다.",
+      "design_reason": "경기장 전체보다 주의를 끄는 트랙이 경주 길이라는 한국어 의미와 맞고 sport와 구분된다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "source_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "dark",
+      "meaning": "어두운",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 공간의 명암 차를 통해 물체 색과 빛의 부족을 가를 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 23,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "date",
+      "meaning": "날짜",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "달력의 특정 하루 한 칸만 지목해 날짜를 표현한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "day",
+      "meaning": "날",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "한 주기의 낮과 밤을 함께 보여 같은 보기의 holiday와 구별할 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 13,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "deep",
+      "meaning": "깊은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "수면 기준을 통일한 웅덩이 두 개로 low와 깊이 차를 구분할 수 있다. 깊은 곳이 초점이어야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 21,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "evening",
+      "meaning": "저녁",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "낮은 해와 불이 켜지는 주변 풍경이 아침과 저녁을 가른다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 18,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "fail",
+      "meaning": "실패하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "시도와 목표 밖의 결과를 연결하므로 불쾌한 감정이나 슬픔으로 치환하지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 13,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "far",
+      "meaning": "멀리",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "넓은 앞길에서 여러 굽이를 지나 멀리 작아진 집까지 시선이 이어진다. large·hard·dark와 함께 나올 때 거리 단서가 충분하다.",
+      "design_reason": "근거리 출발점에서 멀리 있는 집까지 경로가 이어져 크기 large와 구별된다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/far.webp",
+      "source_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 13,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "feel",
+      "meaning": "느끼다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "눈을 감은 동물이 김이 나는 컵 위에 앞발을 뻗어 온기를 느낀다. 컵이 입에서 떨어져 있으며 need의 시든 식물 장면과 구분된다.",
+      "design_reason": "컵을 입에 대지 않고 열을 손으로 알아차리는 상황이 감각을 느낀다는 뜻을 뒷받침한다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/feel.webp",
+      "source_sha256": "8d5aafef322e274e611e99ab7545be8b0f17ec9d3b14374491605e61b1d27ba5",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "find",
+      "meaning": "찾다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "숨겨졌던 열쇠가 드러나 손에 들어오는 결과가 hunt의 탐색과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "fine",
+      "meaning": "괜찮은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "넘어진 뒤 다치지 않았음을 몸짓으로 보이면 nice·like의 긍정과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 17,
+        "assessment": 5
+      }
+    },
+    {
+      "word": "finish",
+      "meaning": "끝내다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "HOLD",
+      "reason": "세 번째 줄 마지막 칸의 체크기는 경주의 끝을 뜻하지만 끝내는 주체나 완료 결과가 없다. marathon과 함께 나오는 평가에서 경주를 지시할 위험이 있다.",
+      "design_reason": "평가와 학습에서 marathon과 함께 나온다. 깃발 자체보다 남은 일을 마지막까지 마친 결과나 마지막 조각을 끼운 완료 상태를 명시해야 한다.",
+      "source_file": "apps/web/public/kids/media/letter-island/words-03.webp",
+      "source_sha256": "c4261d8afa7e4d1e4d8c84d4603b2affbb46773aef1b779689c2cd50a7268db8",
+      "source_picture": {
+        "src": "/kids/media/letter-island/words-03.webp",
+        "x": 3,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "display_groups_checked": {
+        "learning": 17,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "first",
+      "meaning": "첫째인",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 방향으로 향하는 여러 대상 중 선두 하나를 지목해 center와 분리한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "floor",
+      "meaning": "바닥",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "실내의 아래 수평면만 강조하면 yard와 board가 같은 활동에 있어도 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "fool",
+      "meaning": "바보",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "현행 명사는 행위자를 지칭하지만 물건 파손만으로는 실수와 구분하기 어렵다. 상황 속 명백한 판단 착오를 짚되 인물을 비하하지 않도록 음성 맥락과 함께 판단해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "form",
+      "meaning": "모양",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "색을 고정하고 서로 다른 외곽선을 보여 주면 모양이라는 개념이 남는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 23,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "free",
+      "meaning": "자유로운",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "새장 밖으로 날아가는 움직임이 구속이 풀린 상태와 연결된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "fresh",
+      "meaning": "신선한",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "대조하는 두 채소 중 신선한 쪽을 지목해야 한다. 시든 잎까지 동등하게 강조하면 반대 의미까지 고를 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "future",
+      "meaning": "미래",
+      "design_verdict": "PASS",
+      "reuse_verdict": "FAIL",
+      "reason": "모래시계·빈 달력·새싹이 나열되며 현재에서 앞으로 이어지는 순서가 없다. life와 함께 나오는 평가에서도 현재 이후라는 의미를 확정하기 어렵다.",
+      "design_reason": "현재의 묘목과 아직 도래하지 않은 큰 나무의 관계가 life의 과거부터 이어진 생애와 다르다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/future.webp",
+      "source_sha256": "5327812b9d26a2f9ef0d66d3e6b5e478358024e9ecd7417f76d4e26517f5b405",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "good",
+      "meaning": "좋은",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "HOLD",
+      "reason": "사과 옆에서 동물이 웃으며 앞발을 들었다. 긍정 평가의 근거가 없어 사과나 반가운 인사, 좋아하는 감정으로도 읽힌다.",
+      "design_reason": "사과와 긍정 손짓만으로는 like와 평가의 차이가 약하다. 어떤 기능이나 결과가 기대에 맞아 좋다고 판단한 사건을 근거로 삼아야 한다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/good.webp",
+      "source_sha256": "99b65e5b01e7f044026e1dfbd289c82c1761ebd967b4c028f382ac107abc4a31",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "hang",
+      "meaning": "걸다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "HOLD",
+      "reason": "집게와 빨랫줄이 잘 보이지만 옷을 거는 주체나 옷의 이동이 없다. clothes와 걸어 두는 행동을 구분할 수 없다.",
+      "design_reason": "걸린 의류만 있으면 clothes가 우선한다. 손에 든 물건을 고리에 매달고 손을 떼는 동작을 기준으로 확정해야 한다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/clothes.webp",
+      "source_sha256": "253f689c2f17fd0bde0f45241b2cd6e5e1f1f7f07d10e16b55c26a987638e236",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/clothes.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "hard",
+      "meaning": "단단한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "망치의 타격선과 바위 표면이 온전하게 보인다. 같은 보기의 dark·far와 구분되며 영어의 어렵다는 다른 의미로 읽힐 단서도 적다.",
+      "design_reason": "충격을 받아도 형태를 유지하는 바위가 단단함을 드러내며 바위의 색이나 크기와 구별된다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/hard.webp",
+      "source_sha256": "5bfe2ab155fd05b577276bb6b188599cad23b31980ce092e42272e9b73c15978",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 19,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "hate",
+      "meaning": "싫어하다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "악취를 피해 돌아서는 행동은 순간적인 불쾌감만 나타낼 수 있다. 동일 대상에 대한 강한 거부가 지속되는 단서가 필요하다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "history",
+      "meaning": "역사",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 장소의 옛 모습과 현재 변화가 시간 순서를 보여 주어 city나 company 하나로 한정되지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "hold",
+      "meaning": "잡다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "컵을 안정적으로 붙잡은 채 위치를 유지하면 borrow·open의 과정과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 25,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "holiday",
+      "meaning": "휴일",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "달력과 학교의 휴무 및 나들이를 함께 보이는 맥락이 day의 일주기와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "honest",
+      "meaning": "정직한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "깨뜨린 사건과 본인의 자진 고백이 이어져 같은 보기의 kind와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "hope",
+      "meaning": "바라다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "가뭄 속 비를 바라는 상황과 아직 실현되지 않은 상상이 believe의 신뢰와 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 21,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "hour",
+      "meaning": "시간(한 시간)",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "어느 바늘이 한 바퀴 도는지 명시해야 한다. 분침은 한 바퀴 돌아 원위치가 되고 시침은 눈금 하나만 이동하는 한 시간 구간으로 한정한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 22,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "hurry",
+      "meaning": "서두르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "출발 직전인 교통수단과 준비 중인 동물의 대비가 단순 이동 속도와 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 16,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "kind",
+      "meaning": "친절한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "남이 손 닿지 않는 물건을 건네 돕는 행위가 honest의 정직이나 friend의 관계와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 17,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "know",
+      "meaning": "알다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "HOLD",
+      "reason": "올빼미와 전구는 생각이 떠오르거나 발명한 순간으로 읽힌다. 알고 있는 내용이나 정답을 확인할 근거가 빠졌다.",
+      "design_reason": "전구만으로는 새로운 생각이 떠오른 순간이다. 이미 아는 사실을 묻고 망설임 없이 정확한 대상을 알려 주는 관계를 담아야 한다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/know.webp",
+      "source_sha256": "14761918f240da625654400cc253e2f5faf3dcc6916871b511086ff7ec212c85",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 19,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "late",
+      "meaning": "늦은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "다른 이들이 이미 떠난 뒤 뒤늦게 합류하는 장면이 단순 저녁이나 느린 움직임과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "lazy",
+      "meaning": "게으른",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "할 일을 맡았고 할 수 있는데도 반복해서 회피한다는 제한이 필요하다. busy와 대비하며 쉬는 모습 자체를 부정적으로 분류하지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "life",
+      "meaning": "삶",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 개체의 생애 여러 단계를 연결해 한순간 나이와 구분한다. future와 함께 나올 때 실제로 지나온 단계가 드러난다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "like",
+      "meaning": "좋아하다",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "한 제품을 선택하는 행동만으로는 choose에 가깝다. 같은 대상에 대한 반복적인 선호를 표시해 fine·nice와 구별해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 15,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "line",
+      "meaning": "줄",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 보기의 side·base와 대조하려면 선과 줄의 범위를 정해야 한다. 한 가닥 길게 뻗은 줄의 양 끝을 명시해 넓은 영역이나 대기 줄 해석을 막는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 24,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "look",
+      "meaning": "보다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "일부러 몸을 돌려 시선을 보내는 과정이 see와 함께 있는 평가와 분류에서 구별의 근거가 된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 12,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "mathematics",
+      "meaning": "수학",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "구슬 묶음과 도형을 다루는 학습 상황은 단일 계산과 달리 수학 과목을 지시한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "meet",
+      "meaning": "만나다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "양쪽에서 접근해 마주 인사하면 한 사람의 도착이나 자기소개를 피할 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "month",
+      "meaning": "달(한 달)",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "달력의 전체 칸을 묶는 범위가 날짜 한 칸이나 달 천체와 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "morning",
+      "meaning": "아침",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "창밖 낮은 해에 잠에서 일어나는 상황을 결합해 일몰과 구별한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "name",
+      "meaning": "이름",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "고유 표식과 그 대상을 연계하고 실제 이름을 음성으로 제시하는 조건이 있어 age와 구별되며 삽화의 글자 금지를 지킬 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "need",
+      "meaning": "필요하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "시든 식물 쪽으로 빈 물뿌리개를 기울인 동물과 나오지 않는 물이 보인다. 필요한 물의 부재가 드러나고 함께 표시되는 feel과 다르다.",
+      "design_reason": "시든 식물에 물이 없어 기능이 막힌 상황으로 단순 욕구와 구별하고 feel의 감각과 대비할 수 있다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/need.webp",
+      "source_sha256": "803d4b7b14d301a20c1c5248a93d57f60e09e03a3ed6fa6adab95c3e18a3bfc1",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "nice",
+      "meaning": "좋은",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "좋은 장소를 좋아하는 모습은 같은 보기의 like와 겹친다. 쾌적한 환경 자체를 관찰 가능한 장점으로 한정하고 fine의 회복 장면과 분리해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 13,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "number",
+      "meaning": "수",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "묶음 수를 비교하면 많고 적음으로 읽히기 쉽다. 한 묶음의 물건에 하나씩 대응하는 세기 표식으로 정확한 개수를 지목해 first와 구별해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "old",
+      "meaning": "오래된",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 물건의 새 모습과 마모된 상태를 비교해 만든 지 오래된 뜻을 보인다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "open",
+      "meaning": "열다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "닫힌 상태에서 뚜껑을 들어 내용물이 드러나야 hold의 잡고 있는 상태와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "part",
+      "meaning": "부분",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "전체 퍼즐에서 빠진 자리에 맞는 한 조각을 연결하면 부분과 전체의 관계가 보인다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "pay",
+      "meaning": "돈을 내다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "왼쪽 손님이 판매대 너머 상인 쪽으로 동전을 내민다. 실제 보기에 동일 그림이 없고 현재동작은 돈을 내다에 해당한다.",
+      "design_reason": "지불자에게서 상인 쪽으로 동전이 나가는 방향을 드러내는 기준이 borrow와 구별된다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "plan",
+      "meaning": "계획",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "HOLD",
+      "reason": "접힌 지도와 점선이 집과 나무를 잇는다. 출발 전에 길을 결정했다는 맥락이 없어 place·walk와의 대조에서 지도 자체를 답하게 할 수 있다.",
+      "design_reason": "이미 다녀온 길도 지도에 표시할 수 있다. 떠나기 전에 아직 가지 않은 경로를 정하는 단서가 있어야 place·walk·climb과 구별된다.",
+      "source_file": "art-src/game/words-isl3/_wip/r22/out/pics/plan.webp",
+      "source_sha256": "4c0b69863d1a6faa6f404842a13d5d9e761eda2bd6da49d355490e290c7f6e55",
+      "source_picture": {
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 15,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "poor",
+      "meaning": "가난한",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "한 번의 지불 부족만으로 가난을 단정하기 어렵다. 일정 기간 필수품을 마련할 자원이 부족한 조건을 중립적으로 명시해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "power",
+      "meaning": "힘",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "무거운 수레를 움직이는 힘의 방향과 물체 이동을 함께 보면 단순 힘 표시와 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 15,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "print",
+      "meaning": "인쇄하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "같은 도형이 프린터에서 종이로 복제되는 관계가 draw와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "push",
+      "meaning": "밀다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "밀리는 상자의 이동 방향이 몸 바깥임을 보여 주어 잡기나 당기기로 읽히지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 18,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "remember",
+      "meaning": "기억하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "처음 숨겨 둔 장소와 나중에 떠올린 장소가 같아야 찾기와 기억이 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "return",
+      "meaning": "돌아오다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "출발점과 끝점이 같은 왕복 경로라서 turn이나 처음 도착하는 모습과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "rich",
+      "meaning": "부자인",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "동전이 한 물품 가격보다 많다는 사실만으로는 재산 규모가 드러나지 않는다. cheap과 같은 보기에서 같은 가격 아래 보유 재산이 넉넉한 쪽만 확실히 지목해야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "sale",
+      "meaning": "팔기",
+      "design_verdict": "PASS",
+      "reuse_verdict": "FAIL",
+      "reason": "동전은 왼쪽 구매자 손에 있고 오른쪽 판매자가 상품을 건네거나 돈을 받는 장면은 빠져 있다. 판매자의 팔기보다 구매자의 지불이 두드러진다.",
+      "design_reason": "판매자가 물건을 건네고 동전을 받는 방향이 할인이나 돈을 내는 쪽과 구별된다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "display_groups_checked": {
+        "learning": 11,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "same",
+      "meaning": "같은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "일치하는 둘을 묶고 차이가 있는 하나와 비교할 수 있어 동일성 판단에 맞는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "save",
+      "meaning": "구하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "위험한 상태에서 끌어내는 전후 관계가 safe의 결과와 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "see",
+      "meaning": "보다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "시선 앞에 우연히 대상이 나타나는 순서가 look의 시선 이동과 다르다. 동일 보기에서 이 차이가 필수다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 19,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "send",
+      "meaning": "보내다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "우편함에 넣은 봉투가 다른 장소로 향하면 받는 동작과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "short",
+      "meaning": "짧은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "동일 굵기에서 짧은 연필만 강조하도록 해 실제 함께 표시되는 long과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 16,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "show",
+      "meaning": "보여 주다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "상대가 볼 수 있게 펼친 그림을 돌리는 방향이 혼자 보거나 잡고 있는 모습과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 13,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "shy",
+      "meaning": "수줍은",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "잠깐 숨었다가 조심스럽게 인사하는 연속 동작으로 공포와 수줍음을 가른다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "side",
+      "meaning": "옆",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "가운데가 아닌 바로 옆 자리의 대상을 지목하므로 같은 활동의 base·line과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 24,
+        "assessment": 4
+      }
+    },
+    {
+      "word": "slow",
+      "meaning": "느린",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "HOLD",
+      "reason": "맨 아래 왼쪽의 달팽이 한 마리에는 이동 거리나 속도 차가 없다. 같은 보기의 walk·climb과 대조해도 느림을 동물 종에 기대야 한다.",
+      "design_reason": "달팽이 한 마리는 종 자체를 뜻한다. 같은 출발점에서 같은 시간에 이동한 거리를 비교해 walk와 느린 속도를 가를 근거가 필요하다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-17.webp",
+      "source_sha256": "24417af1c44820b0427d6c9006edbf086e87b8c6cf2b7f64fba025c928b03999",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/words-17.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "soft",
+      "meaning": "부드러운",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "힘을 똑같이 가했을 때 눌려 들어가는 부분이 질감 단서가 된다. 딱딱한 물체와 부드러운 쪽의 초점을 구별한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "song",
+      "meaning": "노래",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "가락을 따라 부르는 동작이 말하는 행동과 구분된다. 얼굴 대신 동물과 음의 리듬으로 기준을 충족할 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 12,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "sport",
+      "meaning": "운동",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "공과 선수가 함께 보이는 전신 경기 동작이 course의 경기장 길과 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "spring",
+      "meaning": "봄",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "여러 새싹과 꽃봉오리가 드러나는 계절 풍경이 flower 하나를 가리키는 것과 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "staff",
+      "meaning": "직원",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "작업복을 입고 맡은 업무를 수행하는 동물이 손님이나 일반 친구와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "stay",
+      "meaning": "머무르다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "한 장소에서 주변 시간만 바뀌고 같은 동물이 남아 있어 story의 일련 사건과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 5,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "story",
+      "meaning": "이야기",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "주인공이 겪는 문제와 해결이 순서대로 이어져 책의 표지나 한 장면만 있는 그림과 구분된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 6,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "strong",
+      "meaning": "힘센",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "무거운 물체를 들어 유지하는 행동이 체격이나 외모에 기대지 않고 힘센 모습을 나타낸다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 12,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "thank",
+      "meaning": "고마워하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "도움받은 쪽이 도와준 상대에게 감사를 표시하는 방향이 wedding의 축하와 다르다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 10,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "thing",
+      "meaning": "물건",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "종류가 다른 물건을 함께 묶어 특정 사물 이름 하나로 범주가 좁아지지 않는다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "thirst",
+      "meaning": "목마름",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "운동 뒤 빈 물통을 발견하고 물을 찾는 맥락이 목마름을 나타내며 marathon의 달리는 동작과 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 0
+      }
+    },
+    {
+      "word": "thirty",
+      "meaning": "서른",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "열 개씩 세 묶음이면 함께 제시되는 twenty와 정확히 구별된다. 축소 시 각 묶음의 낱개가 세어져야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 5,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "time",
+      "meaning": "시간",
+      "design_verdict": "HOLD",
+      "reuse_verdict": "FAIL",
+      "reason": "왼쪽 위 칸에 고정된 시계 한 개만 있다. 물건 clock을 직접 지시하며 시간의 흐름과 한 시간 길이를 가르는 근거가 없다.",
+      "design_reason": "시계 한 개는 clock으로 읽힌다. 같은 장소에서 해와 그림자와 주변 활동이 달라지는 시간의 흐름을 표시해 특정 한 시간과 구분해야 한다.",
+      "source_file": "apps/web/public/kids/media/letter-island/words-06.webp",
+      "source_sha256": "eae1046a8551cebe6d161c22e4f29c911052135b94d95dfc3f3ad3e98b15fa90",
+      "source_picture": {
+        "src": "/kids/media/letter-island/words-06.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 3
+      }
+    },
+    {
+      "word": "twenty",
+      "meaning": "스물",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "열 개씩 두 묶음이 thirty의 세 묶음과 구별된다. 두 그림의 항목 크기와 배치를 통일해 셀 수 있어야 한다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "voice",
+      "meaning": "목소리",
+      "design_verdict": "PASS",
+      "reuse_verdict": "PASS",
+      "reason": "왼쪽 아래 칸의 동물이 벌린 입에서 바깥으로 소리 파형이 이어진다. 소리의 발원지가 보여 point·power·oil과 구별할 수 있다.",
+      "design_reason": "동물 입에서 나온 소리의 물결을 강조하는 기준이 목소리의 발원지를 드러낸다.",
+      "source_file": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "source_picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 2
+      }
+    },
+    {
+      "word": "want",
+      "meaning": "원하다",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "건강한 주체가 여러 장난감 중 하나를 갖고 싶어 하는 상태에 초점을 맞추면 필요와 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 7,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "warm",
+      "meaning": "따뜻한",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "담요와 온기 있는 컵이 편안함을 함께 나타낸다. hold와 함께 나오므로 컵을 쥔 손보다 보온의 효과가 중요하다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 8,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "wedding",
+      "meaning": "결혼식",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "꽃 아치 아래 두 동물이 반지를 주고받는 장면이면 일반적인 감사나 봄 풍경과 구별된다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    },
+    {
+      "word": "wrong",
+      "meaning": "틀린",
+      "design_verdict": "PASS",
+      "reuse_verdict": "NOT_AVAILABLE",
+      "reason": "입력에 재사용할 그림이 제시되지 않았다.",
+      "design_reason": "조각과 구멍의 맞지 않는 외곽을 보이면 인물의 성격 판단 없이 답의 오류를 표현할 수 있다.",
+      "source_file": null,
+      "source_sha256": null,
+      "source_picture": null,
+      "display_groups_checked": {
+        "learning": 9,
+        "assessment": 1
+      }
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/phonics-context/r35/candidates-1.png",
+      "sha256": "301f91a37add2dc9ee82213236cc1f1e3f51231ff92f1bf2a3d79d4597341e62"
+    },
+    {
+      "path": "output/phonics-context/r35/candidates-2.png",
+      "sha256": "46be524549a52efe617560f656649c7441b8f995a604b8799edf1937b3eda93b"
+    }
+  ]
+}

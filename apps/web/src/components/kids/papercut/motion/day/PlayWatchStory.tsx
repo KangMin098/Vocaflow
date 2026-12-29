@@ -9,6 +9,8 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { deviceStorage, kstDay } from '@/lib/play-content/decode-check'
 import { recordWatchListen, sentenceAt, watchResult, watchStoryFor, watchStoryUrl, WATCH_STORIES, type WatchResult, type WatchStory } from '@/lib/play-content/watch-story'
 import { KidsHoldExit } from '../../../KidsJourney'
+import { BookHost, groupOfIsland, islandOf } from '../cast/BookHost'
+import { WaitStage } from '../wait/WaitStage'
 import './day-motion.css'
 
 /** 이만큼 영상이 한 번도 나아가지 않으면(끊김·불러오기 실패) 책으로 넘어간다 — 아이가 갇히지 않게 */
@@ -41,6 +43,7 @@ export function PlayWatchStory({ bookId, base, childId, onEnd, now = () => new D
   const finished = useRef(false)
   const stall = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [ms, setMs] = useState(0)
+  const [late, setLate] = useState(true) // 그림이 아직 안 나온다: 주인공이 빈 책 뒤에서 내다본다(잠깐이면 보이지 않는다)
   const end = useRef(onEnd); end.current = onEnd
   const clock = useRef(now); clock.current = now
 
@@ -76,8 +79,10 @@ export function PlayWatchStory({ bookId, base, childId, onEnd, now = () => new D
   const line = sentenceAt(story, ms)
   return <section className="pw-story" aria-label="보는 이야기" data-watch-story={story.storyId}>
     <video ref={video} className="pw-video" src={src} playsInline preload="auto" disablePictureInPicture tabIndex={-1} aria-hidden="true"
-      onTimeUpdate={event => { setMs(event.currentTarget.currentTime * 1000); armStall() }}
+      onTimeUpdate={event => { setMs(event.currentTarget.currentTime * 1000); if (event.currentTarget.currentTime > 0) setLate(false); armStall() }} onWaiting={() => setLate(true)} onPlaying={() => setLate(false)}
       onEnded={() => finish(true)} onError={() => finish(false)} />
+    {late && <WaitStage state="late" after={700} />}
+    {!late && <BookHost className="pw-host" group={groupOfIsland(islandOf(story.storyId))} telling={!!line && ms < line.speechEndMs} page={line?.n ?? 0} style={{ position: 'absolute' }} />}
     <p className="pw-caption" lang="en" aria-hidden="true" data-on={line ? '' : undefined}>{line?.text ?? ''}</p>
     <div className="pw-skip"><KidsHoldExit onOpen={() => finish(false)} label="Skip the story" hint="Grown-ups: hold it, or press Enter or Escape, to skip the story." /></div>
   </section>

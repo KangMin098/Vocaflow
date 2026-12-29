@@ -13,7 +13,7 @@ import { loadExams } from './materials.mjs'
 import { generateGrade, withB } from './model.mjs'
 
 const arg = (k, d) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : d)
-const ROOT = 'D:/workspace/vocaflow-csat-redesign-20261114/_v'
+const ROOT = 'D:/workspace/projects/vocaflow/materials/vocaflow-csat-redesign-20261114/_v'
 const exam = arg('--exam'), grade = Number(arg('--grade')), n = Number(arg('--n', '10')), seed = arg('--seed', 'vl'), type = arg('--type', 'balanced')
 if (!exam || !(grade >= 1 && grade <= 9)) throw new Error('--exam <회차> --grade <1~9> 필요')
 const params = JSON.parse(fs.readFileSync(arg('--params', `${ROOT}/v2/params.json`), 'utf8'))

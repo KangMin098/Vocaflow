@@ -1,0 +1,760 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "scope": "R45 targeted artwork displays. Distinguish unrelated words and entire screen.",
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "c6b622947096fc55ec17d4c01f4aa4f23c97efefe3b44f04ce8094d995a388c3"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/__tests__/reviewed-phonics-pictures.test.tsx",
+      "sha256": "5d30cb77214590721e1e53f684d5661e485f8e3e62851c9cf5da428465911e7b"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "d6332886cd67ed9d50df136b072841c914315318f001453fa64bdb41ffdb6988"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-tiles-r43.check.mts",
+      "sha256": "af257d514f9adc0572051ecbdfefce75db59d6b2e2b80f7e94a84c0163f71c1a"
+    },
+    {
+      "path": "apps/web/src/components/kids/__tests__/pick-frames.test.tsx",
+      "sha256": "cafb750de8237610dff6e7e3780a8ddeabcff8c3645ad4535dd509ef8e89f47f"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r45.generated.json",
+      "sha256": "4e1684b32681c8468ee303bd1bbfd7a509a091169329b9c2ea7d835ae1a7f2f8"
+    },
+    {
+      "path": "art-src/game/quality-r45/art.json",
+      "sha256": "b90156745557cd3866995c7a3309bf96c07825f6b9fcee7889a61215235d9194"
+    },
+    {
+      "path": "art-src/game/quality-r45/sol-art.json",
+      "sha256": "2d6ef12745de3250bf9ddbd72faed8911d579ed0208a19a3333401b74c66d52c"
+    },
+    {
+      "path": "art-src/game/quality-r45/terra-art.json",
+      "sha256": "187cb5f9e19afbea470bdffd61f2669814338eecf0e73d0db31b605df729d481"
+    },
+    {
+      "path": "art-src/game/quality-r45/art2.json",
+      "sha256": "8d8ef8720ecc4e8837c9b2f4fb0aad3ee39887ca4806addc1f7ff2f6defb4dd4"
+    },
+    {
+      "path": "art-src/game/quality-r45/sol-art2.json",
+      "sha256": "980901425a6ca353d4e2a88b75435051af22906acba14707e60e3ec303ff8730"
+    },
+    {
+      "path": "art-src/game/quality-r45/terra-art2.json",
+      "sha256": "bfd8d26abe76a6bac33fef586d5ae69dfdbecf73cc56a2c4df5bb8d403ac2ed8"
+    },
+    {
+      "path": "art-src/game/quality-r45/art3.json",
+      "sha256": "1c79aeb2092944adcdd783bcf73562aa753c3f019f12ac2de4eefb32a3591e3f"
+    },
+    {
+      "path": "art-src/game/quality-r45/sol-art3.json",
+      "sha256": "7b651691db8e0752ce64a6f8f80f622fe20c4fe510697bd62456107cd05857a8"
+    },
+    {
+      "path": "art-src/game/quality-r45/terra-art3.json",
+      "sha256": "c262049d9bcce4d476ccc2d9d640b2404d9732f9023c22672211829507a2aa64"
+    }
+  ],
+  "items": [
+    {
+      "word": "draw",
+      "meanings": [
+        "그리다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-05.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/draw.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/draw.png",
+        "sha256": "42ac78c4f83366ef051a57d0860c43520be79e95e7fbd021cff858cd8c6590c7"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/draw.webp",
+        "sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4"
+      },
+      "activity": "i3-l12-u3-day-1-activity-1"
+    },
+    {
+      "word": "write",
+      "meanings": [
+        "쓰다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/write.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/write.png",
+        "sha256": "3d82fab153f7eac19f9314e1f9c9364d72871841fbe9b7c691539631aca1014e"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/write.webp",
+        "sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991"
+      },
+      "activity": "i3-l13-u2-day-1-activity-1"
+    },
+    {
+      "word": "paint",
+      "meanings": [
+        "칠하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-11.webp",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/paint.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/paint.png",
+        "sha256": "5637c0b48a209e167266730be86afb1cc5e82df39f6652fbcaa33381f8c1afcc"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/paint.webp",
+        "sha256": "435dddec9bb3efa197e4e573513186e553d265f1afcc1ba27e16de4d106dbd7e"
+      },
+      "activity": "i3-l14-u1-day-5-activity-2"
+    },
+    {
+      "word": "use",
+      "meanings": [
+        "쓰다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/use.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/use.png",
+        "sha256": "67e48f4c4b9878a2fccd6496d22581966f3ffd5f9b08845b9aee5fb0cced430d"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/use.webp",
+        "sha256": "96ed7c7c09067572bdc22c82e75ba21e6af24ae778e4fd4f1c4220f7757258f7"
+      },
+      "activity": "i3-l13-u4-day-3-activity-2"
+    },
+    {
+      "word": "skate",
+      "meanings": [
+        "스케이트를 타다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/skate.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/skate.png",
+        "sha256": "078e97b1a693038e97c36cfdcf429802053113f3e63a9486585d42aeedb96234"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/skate.webp",
+        "sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476"
+      },
+      "activity": "i3-l13-u5-day-2-activity-2"
+    },
+    {
+      "word": "open",
+      "meanings": [
+        "열다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-12.webp",
+        "x": 3,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/open.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/open.png",
+        "sha256": "03828ef2d1e38db276e85e73c2bab96759d08bc92d404d30ffa18a6a47c12276"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/open.webp",
+        "sha256": "1668baa96b1ba49a57c6359dc53169d377450d560a03e790cdc2d2bd50042b4c"
+      },
+      "activity": "i3-l14-u6-day-1-activity-1"
+    },
+    {
+      "word": "warm",
+      "meanings": [
+        "따뜻한"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/warm.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/warm.png",
+        "sha256": "af9dc61faa1127cecbbd153e93da1bcce1f6e21032a5da226827b9b0592f42bf"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/warm.webp",
+        "sha256": "c531c9c013aa90f9d2d9b983b25830ef3f1ad8fd1db71572a91bb7da8c555340"
+      },
+      "activity": "i3-l15-u2-day-5-activity-2"
+    },
+    {
+      "word": "thank",
+      "meanings": [
+        "고마워하다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-04.webp",
+        "x": 3,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/thank.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/thank-full.png",
+        "sha256": "d3d77411e3c6c644db8815c117322ba52369116dfce723ab5cfb66bf67c81066"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/thank.webp",
+        "sha256": "91d70e22c0241860fc24d6aaa6458d883bb964cfb8339b8d133c124663f0470e"
+      },
+      "activity": "i3-l12-u1-day-3-activity-2"
+    },
+    {
+      "word": "story",
+      "meanings": [
+        "이야기"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/story.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/story-full.png",
+        "sha256": "ae8bac06be9f9cbafab96652364ac21cca015b377ec1d413a65b3bc0d4c50cf2"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/story.webp",
+        "sha256": "280fd46cd28071dd2145239b95240d3ff8014095223fd2eeea25c70065912533"
+      },
+      "activity": "i3-l12-u4-day-3-activity-2"
+    },
+    {
+      "word": "time",
+      "meanings": [
+        "시간"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 1,
+        "y": 1,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/time.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/time-full.png",
+        "sha256": "9214a9ceeff94f0740104e6066b82257f3def3c2432567bbbf96b5e60ce32813"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/time.webp",
+        "sha256": "2fcae04b61bbd490f4a182d4c186897dc4eaca9739370a76cd4b90e693c5c930"
+      },
+      "activity": "i3-l13-u2-day-3-activity-2"
+    },
+    {
+      "word": "soft",
+      "meanings": [
+        "부드러운"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/reviewed-r45/soft.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "png": {
+        "path": "art-src/game/quality-r45/soft-contrast.png",
+        "sha256": "a5a5e5416c691578ed80f2088bbd90e03f421db5dd1a6fc5188ab1fcbdbdfa16"
+      },
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/soft.webp",
+        "sha256": "5a6178f147ce652061a699ff0cba442bbd5aec4c5552678ff61c2cbb087b7310"
+      },
+      "activity": "i3-l12-u5-day-3-activity-2"
+    }
+  ],
+  "reports": [
+    {
+      "path": "output/course-r43/r2/new-art/results.json",
+      "sha256": "ea3c18170181a16c9bddee88582c60d33a37d1bdc370df954e96b91984075201"
+    },
+    {
+      "path": "output/course-r43/tiles-r45/results.json",
+      "sha256": "db677b6eaa709a05dbe81b23fd954903706bac65a91155c320aac38a1b3aab33"
+    }
+  ],
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/new-art/grid-0.jpg",
+        "sha256": "6381b1db0cdf20ed590822e17b3950722675391c4f115e93f8d8b2b6ec70fb81"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/new-art/1024-use-1.jpg",
+          "sha256": "a7276dbc8b374f1e49c6b64a2f67f31b3790927060e7d833ff53a48df5256a41"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-skate-1.jpg",
+          "sha256": "4a56b2c4684ce5f5fbb78c4b0b03dc23c495eb30ec17087b0794d5eb81724bef"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-paint-1.jpg",
+          "sha256": "4acd1abf0568b7601fc08b43e76d828ff1278f0cd479d1e011355a95a31a6b01"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-write-1.jpg",
+          "sha256": "ce5921b6b95b98d3ba82a173cface7f550e2b1435ef0484c3097062965753913"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-draw-1.jpg",
+          "sha256": "266e318914e2d1b1917315f9befa7360ea06415d1b97b1a10618b38e04fd5978"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-open-1.jpg",
+          "sha256": "94da45ee8b6cfa96b7a537b196cf90bf4a6ca7554fceabfded1e93e7e8a7bdea"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-time-1.jpg",
+          "sha256": "60437668f88d1aa510bd331cd04cbccd32bbe625279a17603116d641e326c247"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-story-1.jpg",
+          "sha256": "930a381ac1a40735c2ef53db48d820a359f9e2fca9d4f681e8d8a34f0e2185e5"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-thank-1.jpg",
+          "sha256": "4b46c946f42c2e3a1c2759a719833a91bc8022ca0cd11baf7f9486d36ed99d3a"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-warm-1.jpg",
+          "sha256": "428ca65e026b23d49758facbbcae927758760e05dad69740e4eb777014b8cd3f"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1024-soft-1.jpg",
+          "sha256": "65c31c4b6988b841fe19451ca4d5832e0ceff4acbd8af84a80fba2bbdf0799ee"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-use-1.jpg",
+          "sha256": "fde42d462f1518c19c0f59558e7114b7505f1892d6185a7a9337ff0f7f94fe1d"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/new-art/grid-12.jpg",
+        "sha256": "89301372d76a85cd2f602f88ba20ec2cbb0792d566036d6d54e971d88baf0773"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/new-art/1180-draw-1.jpg",
+          "sha256": "8fe94a362527927e6b6b00a1abe7e6435830ac275613b23ecf711ef26c06bcb9"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-write-1.jpg",
+          "sha256": "2d87df7df0fe56fe1ef2e6e20701f7580bb58942803d0f2c20e97b2ba24489e3"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-paint-1.jpg",
+          "sha256": "c80b01bca7d8bcf46c7909dfa7d5df366bff2e38d83bda9ea1bde304f38ab2fa"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-skate-1.jpg",
+          "sha256": "9149506d66913bd013e8560623e7067322465efa9f38c429f025d4108aab01d9"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-thank-1.jpg",
+          "sha256": "6e8d265c6c14ef7d94eca36b1b77a231c25178d91a2aac05e050c5059d3710ae"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-open-1.jpg",
+          "sha256": "84e148ffef15ca171ae9f6f647c22045058a92548e6861a10df028377e785d57"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-warm-1.jpg",
+          "sha256": "54338029acc2084831d50f4667ad614d3693b2e1850bdb57663f142a0ea7827f"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-story-1.jpg",
+          "sha256": "3524c5bd8c972e05000fdbec44cc9a87b01d3ea774f86f7163e12a280579ca4e"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-time-1.jpg",
+          "sha256": "8abb5ab793209950a9e4a5b7a2efc25b289f0d09de61e4d9a7e2c3c33e8ec3a7"
+        },
+        {
+          "path": "output/course-r43/r2/new-art/1180-soft-1.jpg",
+          "sha256": "9bab1fc3cbc4c01ed412c5236400a778afff39f854d41ab3f43e63e013e592f5"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-r45/grid-0.jpg",
+        "sha256": "a1cfb12116e1d03e70ef3051b57ae00e5d7b355d0a1bb289da072e156c0795c3"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-late-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "8c1fac8d26a69b0d80b09a1b3c6603aa520b7dc316ac3d6a99b7f0f82a4278a5"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-missing-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "d05f438ee0b3692a100e7eeb806dd8c4b0a205a1f272f2e704b6ce5c1cf0df5a"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "9f330ec20ae73cdc699ad47d8777a7cce8da036c5e3beb6df0790969b367a7af"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u1-day-3-activity-2-thank-retry.jpg",
+          "sha256": "40b1fdbadb2e75b33fdc312e90f252e793c89b19bb79a0c818c11b45157edcae"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u1-day-3-activity-2-thank-solved.jpg",
+          "sha256": "2f146cfb19b57dd8796555ff54194857164b59f5e65518ef7a87b72184afb524"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-late-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "774a1703e3be539fce9d84f32fa320a83ab3eb26a8c066ed0567a58631169b2e"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-missing-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "c34c38b7973530955b42f4bfc2a3e91b27f60c111c88bde554c4d7161aa89f94"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u1-day-3-activity-2-thank-initial.jpg",
+          "sha256": "678133f356d3b054e65bf0828698670ce128b4a69dcf5f95ce7d95e00997c47e"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u1-day-3-activity-2-thank-retry.jpg",
+          "sha256": "e7be70ad1bf9e6ad353d7fc70b5cbf4330be68fee74f954925b42d26c9077b2c"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u1-day-3-activity-2-thank-solved.jpg",
+          "sha256": "d04339865d4752e1a8ac086e3ae60bbbfb8c9023ee40877825fc3a44e7097e4c"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-r45/grid-10.jpg",
+        "sha256": "d587e8b728b2c748c1be3b561c7d479d6d02905faf9b878aea1ea761b8b4dcbf"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-late-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "b5b16dcd5f3be832bd9bdf8a9f90e00b7ffa4392663521ff89b4321ea9680445"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-missing-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "0e8be030bfc838eaaf963b4cae69d35cd7ae4daaf59ea0f096c9ce57add2f0a0"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "4e1a4aef6ab7a03bc89bdcf81b558b403db8249b148788eb468d4149bee53760"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u4-day-3-activity-2-story-retry.jpg",
+          "sha256": "f413baf5ac489b7fcba86330325ca930fe77ae051be504a4342bda3e949424c8"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u4-day-3-activity-2-story-solved.jpg",
+          "sha256": "db3c6d5edd8ed0207004dc9516456f6aa07badae7bd14a1d26bbe4789286664b"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-late-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "ea13b15f1b1137c91b76a1c5f21597181545c0ad8655a72ae4015e29f96fa5d4"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-missing-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "969b4ebe7b8448ba50a34d11eb86e8df369efce5b101c729399d16847cba625f"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u4-day-3-activity-2-story-initial.jpg",
+          "sha256": "39cfd63eac414c1cc337c9203ece3d7255ea7c5285ec2bc83579246d9eeebb44"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u4-day-3-activity-2-story-retry.jpg",
+          "sha256": "2c46a3b15323854d0076a0ee2412a9d1f8a0305f95f3e777bfb62ac711d354eb"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u4-day-3-activity-2-story-solved.jpg",
+          "sha256": "c206b43a812dacac05936d7bd1b7cae4ac0bc9b921b6b33590dbbb02b6f054a8"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-r45/grid-20.jpg",
+        "sha256": "0d1f2ad6372e241aada7da39f92dc6d6268c6534f59ae51b8d6778929630ab83"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-late-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "3a0c7b5cec880ebe58c6025c826692d123d847f0bfd684126a8569f48da4dbf5"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-missing-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "62cefd6d54b7c50f784bb624a0b1d23b98cee189b7109dfb341bb1c1889eb663"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "00c3c07e48657e29810f613ccbad2864fc487f3dc621f63630d03b031abe47fb"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u5-day-3-activity-2-soft-retry.jpg",
+          "sha256": "b7f5d6eea5a4672ce557f872cf5e736ab1d823cc12cb982162141346e64a1725"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l12-u5-day-3-activity-2-soft-solved.jpg",
+          "sha256": "fec7532c93bbf5cfbab4ed61f588da5ab4e17e146f5c9120d6609c9f27143798"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-late-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "7352f15afccb5ae2d698f71afe086c29570b588058782826bd0cd786bf8f87b1"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-missing-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "2c50026c7759c562ec8c3a8aaa80db90be52cc5dfc67bd566a16ec85e78f56e9"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u5-day-3-activity-2-soft-initial.jpg",
+          "sha256": "61020cfd4c959d8176c093bbfd46195f2071d6ca018c9246537280c64fa73bc8"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u5-day-3-activity-2-soft-retry.jpg",
+          "sha256": "3fe9eaf85326e65b276a94f5102e873d941a487dd0656c189745c3cc47c63191"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l12-u5-day-3-activity-2-soft-solved.jpg",
+          "sha256": "e4f6ef1368a56f1e2f7c6d7f79cdd16b765be83d4120826de59b17633486914a"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-r45/grid-30.jpg",
+        "sha256": "7aab724a4ee1966a82ee566f46102c2db9ff8f94570b871417b97867101d5752"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-late-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "56a71eba92e9d86133ae50d73ce3808e6d45d7611e02f59266929bd46597e0dc"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-missing-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "46170f370c259ecbf5c966a232ee25984931598b392dced3d7bd6ff96e43c13f"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "376585eaec235b4328073dd6e9f31eab70faadec7377fc4767511232716e9d38"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l13-u2-day-3-activity-2-time-retry.jpg",
+          "sha256": "4a6e205df33cd4cd800326e0e084b277ab86d4ed184ccaa4f443fc207ffd7298"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l13-u2-day-3-activity-2-time-solved.jpg",
+          "sha256": "59fb5aab4ae5c52009e24ca9bfcfae27c2da85df7adb238e4c4f44ebf7215a99"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-late-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "9cf6b91cb43ae54d9eb276882add32dffcc756b90adb7ce075322c957819b7a6"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-missing-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "84467fd07d79efaf2e34db46835289f1145024b2ff79e129f04ef02314cfd2cf"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l13-u2-day-3-activity-2-time-initial.jpg",
+          "sha256": "af7664824ca29c0016738e209f71d3252df51a54b4c9def35398d842dde11f0c"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l13-u2-day-3-activity-2-time-retry.jpg",
+          "sha256": "eb50473607f3f306cbeaac548ab053deacc2f1bd75f0d335b675c513d685d360"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l13-u2-day-3-activity-2-time-solved.jpg",
+          "sha256": "fcc769ddb038a484fe42cda3d1bfcc5da43a16dd73a6686912fbbe2dfba5abbf"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/tiles-r45/grid-40.jpg",
+        "sha256": "820e47f6dd22bd44dd200f3ba42753ce238d37d43c1c9ce79950c39a62408944"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-late-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "3fb44ca25503d478935670fc063bfa4513e8329b30e13acb767fa60e2342df2a"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-missing-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "3a1defe02207d5e8e09021f0eadf72d78ae971f4da3a5e24a469ff444e94bbda"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "96eeb58be80d907cc5d6eb3ef727823713222545b1385ab062e078ca0ec3ccb7"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l13-u4-day-3-activity-2-use-retry.jpg",
+          "sha256": "7d59c4607026055532132c6d5221fb9e859a5d6b10fa2051f0389ff2a5e51048"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1024x768-reduced-ready-i3-l13-u4-day-3-activity-2-use-solved.jpg",
+          "sha256": "703a4281dbf8fd6f8e22860323cc58543c01dc94cc25035a92d7c61d24a25de2"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-late-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "2498241d592aeb9d8324a0c4897ac83c1959ac50d808935fa9ddc53bfbecf256"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-missing-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "36ac3d713b0b6481ee7179350c17db0440f4882404001fbbd2d79c62d6afa996"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l13-u4-day-3-activity-2-use-initial.jpg",
+          "sha256": "ea7d8ced0714854c1dcebd8739fa293026270d853a6cdb53395d0013ef4bbee2"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l13-u4-day-3-activity-2-use-retry.jpg",
+          "sha256": "ec4d7b67955c9487e97ada1c6c48ae56261b41776efebd7ecd371aba5dcfb59c"
+        },
+        {
+          "path": "output/course-r43/tiles-r45/1180x820-normal-ready-i3-l13-u4-day-3-activity-2-use-solved.jpg",
+          "sha256": "3e0903db971e3ff082bc23775a56a39f3d5bacc4d850c7f2c370036677dfc7fc"
+        }
+      ]
+    }
+  ]
+}

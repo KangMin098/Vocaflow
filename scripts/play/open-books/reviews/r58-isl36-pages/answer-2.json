@@ -1,0 +1,934 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-pages58-review-2",
+ "reviewed_at": "2026-12-28T04:26:45.366Z",
+ "stories": [
+  {
+   "id": "unit-fit6-i6-l28-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Owl appears only on answer page 1 among choices 1,3,5. Ren looks the same on all new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "21cfee3461872c3a2a73ccb3548e04110f644d54cea48d208179a65600003144",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A yellow bird standing on two legs, wings out for balance."
+    },
+    {
+     "page": 4,
+     "sha256": "93f4b8836ae68929ffdf410fb6bc9343e77982337932a33a75c67fc896587d2e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A monkey balancing on a rope with a long curled tail; Ren watches."
+    },
+    {
+     "page": 6,
+     "sha256": "88b9a3cc3f886f92f1990134c15ff33a2b7cc4291ddc44e55c7f20b36813005c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A squirrel with a big bushy tail; Ren watches."
+    },
+    {
+     "page": 7,
+     "sha256": "d7bc5210a2e6b0e4f345407a5bb6f245d0d29eb1bb56cde8394a043105a1022d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "An orange cat walking along a stone wall."
+    },
+    {
+     "page": 8,
+     "sha256": "b3b9e50a7549ed2a17f2ce138537b98d104af187bb0a46aeb06d2a92d610c7bf",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A puppy fetching a stick next to Ren."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l28-u2",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Green leaf with wind is on answer page 3; choices 7 (snow) and 8 (rainbow) show no leaf. Ren looks the same on all pages.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "f2248e64bbdbf87f9dfd8849d512818fed406da7d07f2754096df820f39622c1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A bright yellow sun."
+    },
+    {
+     "page": 2,
+     "sha256": "638f81afca4a2eb15bc5895050bbc6fb59e4d77132c66a2349e9a4ea04d0cbb3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Wind swirl lifting a green leaf high."
+    },
+    {
+     "page": 3,
+     "sha256": "f1714017e89297efd49769587138706ecb772aafb4cd0ab66579c897f0143c65",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A green leaf lifted by the wind while Ren watches."
+    },
+    {
+     "page": 4,
+     "sha256": "5abfa4d6791588e5717032e04d94ddb55adeb107729a1ac98719c9b3d0ddb137",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Rain falling from a cloud."
+    },
+    {
+     "page": 5,
+     "sha256": "84f120f39b37d95a11a508122d655457e27eab6e6608db8f00fb551425297e12",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Seeds, one sprouting a small green plant."
+    },
+    {
+     "page": 6,
+     "sha256": "44f5f0076ba94ef12695b4ff54923233dc7a68d81467c18f6625b8eb7ca1381b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A big tree with Ren and a light wind; the tree stays put."
+    },
+    {
+     "page": 7,
+     "sha256": "ee0cd1f9fe2140dbbab22c9c1d0d31e17368bfa56b7bac487656448f6a953939",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren rolling a snowball in winter snow."
+    },
+    {
+     "page": 8,
+     "sha256": "b218ba135f6520f1010fd744e325032fe3d4a6a375ec3b604372060378a6e074",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A rainbow over Ren, who shrugs."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l28-u3",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Two bananas appear only on answer page 3 among choices 2,3,5. Ren, the room and the faceless Dad stay the same.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "67a3643de00c086dfdfcb0f6d912fb124bf85a0d22e9f5ab31db259e55d322e8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Night room; Ren reaches for a switch that is too high."
+    },
+    {
+     "page": 2,
+     "sha256": "bc9b52ff139cf79dec39a62e27a6489d4bce49bc14dd1432d17bcd69b3868262",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Three potted plants, the one at the end the tallest."
+    },
+    {
+     "page": 3,
+     "sha256": "96ab3e4a04962d12b15190ff19f89bbf96164161c0572d2c55741ac1ac69ece0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A long yellow banana and a shorter green banana."
+    },
+    {
+     "page": 4,
+     "sha256": "4e5254d9264da054111cf2178dc2ef6f8aeb2600f990e950533bebe86ae2fc2e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A tall glass of juice next to an empty glass."
+    },
+    {
+     "page": 5,
+     "sha256": "72488c11be9bd21fea0edcfca1aa20f99b30598df26566640eb5c4f1d47be333",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A big box and a small box; Ren decides it is not safe."
+    },
+    {
+     "page": 6,
+     "sha256": "b558c1478f1372df027d10bc61a5f4f66c9ba2e66e37a9df113652d3cf607f79",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A tiny bird next to a big foot; Ren crouches."
+    },
+    {
+     "page": 7,
+     "sha256": "0c4d7c2d32ecdab235182080e06acfa7f3ac96947b75d5a6f84a295590c11846",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Faceless felt Dad lifts Ren up to the switch."
+    },
+    {
+     "page": 8,
+     "sha256": "c581d9750db3f900529f17e253ea0b5e43c69975d37b16331f693966a10724e6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren presses the switch and the room is lit."
+    },
+    {
+     "page": 9,
+     "sha256": "cd25728e429cca3f9671cf9cecc9357ff7c73065503432a08a8518cdb42c6782",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Happy Ren held by Dad near the switch."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l28-u4",
+   "question_ok": false,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "The question asks for the glue pot, but the kept answer page 4 shows only scissors and paper, and no choice page shows glue. Ren and the little brother look the same on new pages.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "8022b8d633833442654ba5ce0b7934b7ba93de691ed6e6a2b7a3fc1b865e351f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren and the little brother at a train drawing."
+    },
+    {
+     "page": 2,
+     "sha256": "580f9ec2aace9b63c3e30e2376c33d04f39a769705c0e30e279ebf85e8202ad7",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren finds a box for the back of the train."
+    },
+    {
+     "page": 3,
+     "sha256": "bfc20b5c63ce26dab3ea837db2bdde1b0ec12ae17f0b3f93fb06d2664b92f8f3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren rolls a big sheet, with a small narrow roll beside it."
+    },
+    {
+     "page": 7,
+     "sha256": "96df759f5994c5da18328a7b839e2292b26ebb6bc8c808e5b1357110fbd960cb",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The finished train with a blue engine, yellow top and red box."
+    },
+    {
+     "page": 8,
+     "sha256": "e847b9d88ae36b59e9025082f627a3505baec8e676cfe5e7864c283afcdfc604",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The little brother pushes the train while Ren watches."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l28-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "The clock appears only on answer page 3 among choices 2,3,5. Ren and the disc stay the same.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "f9408a8724ca1525761d507bba8d23830f355f566bf27df148f43c9f69c3dae4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren throws a disc on a grassy park patch with a tree and bench."
+    },
+    {
+     "page": 3,
+     "sha256": "659b14683a9652f45f0c69193ec64dfd32735aa0bea5982fb30618c5d881c8b7",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A clear wall clock."
+    },
+    {
+     "page": 4,
+     "sha256": "57cd3cc0351b3d8a93a586dc6841564f4672e69e01a03897f0e9081556b74ff0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A party table with a cake and three balloons."
+    },
+    {
+     "page": 5,
+     "sha256": "f6f5333e869415dae309047e78f3e4b1699cbca331517c28e305655cd75fd154",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A dog leaping to catch a disc."
+    },
+    {
+     "page": 6,
+     "sha256": "a3db01827558b200b5a23216a8e859f9be2f12b9304d471b1b2168f80d39dfc1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren running fast in good boots."
+    },
+    {
+     "page": 7,
+     "sha256": "14b40ea997d8644aaa1c807f614ed6042d962d55a891b9680864300890d96b40",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren stretching legs, with the disc beside him."
+    },
+    {
+     "page": 8,
+     "sha256": "2f41d46a2d36fb03cf5ab8b35940365e80776a8b11b749cb16c352cf275ca42f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A single disc, matching the line about bringing one."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l28-u6",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "The bike appears only on answer page 3 among choices 1,3,6. Ren and the faceless child stay the same.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "36f68b0f09936cbe74c968c6377de04939f39ff2a6008ae75cbefae9115a58eb",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A red car with an open hood showing the engine."
+    },
+    {
+     "page": 2,
+     "sha256": "c7350641b8ff526ad8db893538efd6dc14f558728a00abc3e639d0daac49914e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A red truck carrying many boxes."
+    },
+    {
+     "page": 3,
+     "sha256": "a660129e4b4d89cb12eeae498aadc5d50a39fd5bef4d57de6f439bb5121d51a4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A bike, with Ren holding a disc."
+    },
+    {
+     "page": 4,
+     "sha256": "20d201352c43ebff96d0588a91b162b5f0621fb704031fc948ffc444598c9862",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A winding road, wide in front and narrow far away."
+    },
+    {
+     "page": 5,
+     "sha256": "1b531927676fc9662679e441fea97cb2d7102fad267bb969a62dcf4f7c54139a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A hand pressing a lamp switch, and the lamp glows."
+    },
+    {
+     "page": 6,
+     "sha256": "f2d79384d594555d77232a25fe5fa874b6937a44f883b7eeb0dea1755cd6143b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A red shoe with a grippy sole."
+    },
+    {
+     "page": 7,
+     "sha256": "0ae23932bbf7c86e2ba95c418cb803718f6e6cc3152741bad529c95eb4d34572",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Three sheets of paper; a child scribbles a wavy line on one."
+    },
+    {
+     "page": 8,
+     "sha256": "8316714fa5a3d566a9d91c9c98236f64554e70b8186bc83b7ed9cb5e849c0857",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A child stretching a leg, with a disc nearby."
+    },
+    {
+     "page": 9,
+     "sha256": "ee75d8409db574fc4900afc070d41ab84e8db08cac532d00189f68b4a374cdf6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A puppy jumping for a disc, with a stick on the ground."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l29-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "The radio appears only on answer page 6 among choices 4,6,7. Ren and the room stay the same on new pages.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "7baec2229700b0ead37852f823bf51cc9c253c1ed98ba826ba4b827e3f391ab9",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren writing a letter at home, with a faceless Dad portrait."
+    },
+    {
+     "page": 2,
+     "sha256": "522198e6fbdd85a75660aaa1dff4b920d299e038f3d050f5c7c2e6d2d7d981c8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren writing; the framed picture shows Dad and a ship at the port."
+    },
+    {
+     "page": 4,
+     "sha256": "05a0c8ffa7dac8d14cacc4e1cd7d00c9dacef246d59067cdff13e85caedfe112",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Seeds in soil, one sprouting."
+    },
+    {
+     "page": 5,
+     "sha256": "93380c1dc586c262d96548c1e148b8eece15b747efadad9133faea4de90dcb8a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pretty flowers growing in a soil tray garden."
+    },
+    {
+     "page": 6,
+     "sha256": "216d2030d669d84cd6b727f815ea00b82fabc42fc52622d90d31b6f4604b5234",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A radio with a loose, broken wire."
+    },
+    {
+     "page": 7,
+     "sha256": "09354549b2b843f80cf02758f07c5fa6cb5ceb871ec774ec3c79b84f0549b164",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "An envelope with a flower stamp."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l29-u2",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "The fish is only on kept answer page 8; choices 4 (bag) and 6 (shoe and fruit) show no fish. Ren, the frog, the dog and the log stay the same.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "212cb936960babd83edcd1a97563833df04b2943df5a5a1abc2ce07080ac4c1d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A frog hopping toward a log."
+    },
+    {
+     "page": 2,
+     "sha256": "fb686910ff324c72213826db22d5610978c92e32b5da33b7e647ac4debad923b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A dog trying, and failing, to get onto the log."
+    },
+    {
+     "page": 3,
+     "sha256": "137da35ed70eb9aa7b8836c4305c89d32665c7fa033b941bc8d378337ebba53a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren eating ice cream by a river."
+    },
+    {
+     "page": 4,
+     "sha256": "8fb2e475f44f1e1c182db8e8c7e5e6a90f661ec55e7f66593228b79051e11ea6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren dragging a heavy bag."
+    },
+    {
+     "page": 5,
+     "sha256": "075324e499db134bb297c09ff636649eefe9154ed9547ba3fe4e61174a031481",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren's hand grabbing sand."
+    },
+    {
+     "page": 6,
+     "sha256": "2ddbdaf7b6a3175eb714f087fed77af05288bedc722c4946bc731fbda09d60cf",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a shoe and looks around; fruit nearby. A small boot is visible at the left, which is a minor point."
+    },
+    {
+     "page": 7,
+     "sha256": "87432d359d5aef811ed945559c109c6f588fd7b7959d2894cb62d2ed4a66448b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A shirt, an iron and a lion beside Ren."
+    },
+    {
+     "page": 9,
+     "sha256": "df8ac47cfa66b5f3497e7630a24cb7dc1b8f0f0ac87d5bfdd18a4977dbb7ab32",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The frog and the dog asleep on the log, with Ren saying good night."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l29-u3",
+   "question_ok": true,
+   "consistent": false,
+   "usage_ok": true,
+   "why": "The gift box appears on answer page 6. Page 8 shows only opened wrapping with no box. Two characters change: the twins on page 7 lose their crowns and red capes from pages 5-6, and the scientist on page 8 has brown curly hair instead of the grey bun and goggles from pages 3-4.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "f58e8956b7996f6ae353b8857a64eb5a5ea49b28e3ec73a15194dd88a0223754",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A king, shown from behind, in a gold crown."
+    },
+    {
+     "page": 2,
+     "sha256": "a493091e2097aeb62c7cf36a4d2c415e8a581532188a201323151ef782b88808",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The king points to his castle."
+    },
+    {
+     "page": 3,
+     "sha256": "95f34b39da46a48039e75d8cf382b7f0058cba0085039be705cc791d4f52085f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A scientist in goggles and a lab coat, with a lab building."
+    },
+    {
+     "page": 4,
+     "sha256": "9d855bd4485feeb1a6026b692a7f63fa6c76a255bad839eef3020685007b1076",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A tire and a pump next to the scientist."
+    },
+    {
+     "page": 5,
+     "sha256": "7b99c76668c9b238afc3fb13b4dbdf0a6a6cc28dbf205274db699df13b51f9f4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Two crowned princes (the twins) offer help."
+    },
+    {
+     "page": 6,
+     "sha256": "1c12c904bf23486d32246bc01a0b4126b5a28b844f56423f8776e8363b41d240",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The prince and Ren wrap a red gift box with a green ribbon."
+    },
+    {
+     "page": 7,
+     "sha256": "6367534828d37c20ecbbb1f8ea6746b63dd69f5fce07349a43159fe6fc05a593",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The king and twins over an unwrapped pump; the twins look different from pages 5-6 (no crowns or capes)."
+    },
+    {
+     "page": 8,
+     "sha256": "a8b38a7d6500477641e87c78230f285430a099067b037132f67abc381c489c9a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The king gestures at the pump; the scientist looks different from pages 3-4 (brown curly hair, no goggles)."
+    },
+    {
+     "page": 9,
+     "sha256": "4415427af5da70918541214af62fed7295550dc9297ba9c9db046bf7d8cd2cc2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The king relaxed in his chair, talking with Ren."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l29-u4",
+   "question_ok": true,
+   "consistent": false,
+   "usage_ok": true,
+   "why": "The dragon appears only on answer page 5 among choices 3,5,7. The robot changes: page 8 shows a white and teal robot with a dark visor instead of the blue smiling robot from pages 3-4.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "fcd1e7ba2887c436924e7e9374714c17cc75dc6927b71690473a3c78eed30765",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds blue and white paper."
+    },
+    {
+     "page": 2,
+     "sha256": "2e45417d98d5b791cfb042bd409c9a02786933c65a72cef2b5392b95f1bd0789",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren folds the paper into a bird shape."
+    },
+    {
+     "page": 3,
+     "sha256": "d089b57640ee44fc51c1497a1e7b0fbe888545fda6f43f5821516619b512e55f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A blue robot with a happy face."
+    },
+    {
+     "page": 4,
+     "sha256": "22fcffd2d540ca6c889aff90ce4ab7d1eb3d2b9ea9aa5e55457aa09696b9f89c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The blue robot twisting a pipe joint to fix it."
+    },
+    {
+     "page": 5,
+     "sha256": "fe61fdf4d8a8d10a871c902dcc2fb67708ec5e855006f95c32c1878a5eb1dde4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A red dragon breathing fire."
+    },
+    {
+     "page": 6,
+     "sha256": "995132311a82385f21623d459935d4a122578ae3e42772d2525546cf7d13f0aa",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The dragon's fire heats a pipe."
+    },
+    {
+     "page": 7,
+     "sha256": "9deec9da51afbf06a4a77adfc5e567bc66fc30281eec4176d6c644f04cecfc99",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holding a blue towel."
+    },
+    {
+     "page": 8,
+     "sha256": "54220e0f8dcfa53784992b54ba18951b750d1ef2759e83978868ffb12105d69f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A robot putting the paper into a bin as Ren says no; this is a different robot from pages 3-4."
+    },
+    {
+     "page": 9,
+     "sha256": "99369139ce15aa0515fbeda220809657af5551a0bc73f47e40036e00a9be07d2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holding a folded paper bird."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l29-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": false,
+   "why": "The grapes appear only on answer page 8 among choices 6,8,9. The story's 'cat' is drawn as Ren (the hero snow leopard) on every cat page, so 'Here is a cat' points at Ren and page 9 'I see a cat and a mouse' has no cat. This teaches 'cat' wrongly.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "d5302bbf3c61a8a798e87142e38ed86a5b09550f55f7a873b152057ce4fe2973",
+     "match": false,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "fail",
+     "why": "'Here is a cat' shows Ren chasing the mouse; there is no real cat, so 'cat' is mislabelled."
+    },
+    {
+     "page": 2,
+     "sha256": "8af2ff694a90637cd37beb77909b425e67bda297575f547abdeece8a7cc051ce",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A little grey mouse by a mouse-hole exit."
+    },
+    {
+     "page": 3,
+     "sha256": "140b5a1f33f327724ba6d87fd5e639406d30589ed5a6a7ac2d3caa0050fc77cd",
+     "match": false,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "fail",
+     "why": "The cat leaping on a carpet is drawn as Ren, not a cat."
+    },
+    {
+     "page": 4,
+     "sha256": "8cc3128f47b44c3a3da194046a19d271db937fa2306791c1f86e27cde06183ee",
+     "match": false,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "fail",
+     "why": "The red pot with steam is right, but the coughing 'cat' is Ren."
+    },
+    {
+     "page": 5,
+     "sha256": "97ba8fd356521cfd9081fdb733a1277081d21a549c69ed8d452d7a317a8b958c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The mouse runs toward the ocean; Ren is a bystander."
+    },
+    {
+     "page": 7,
+     "sha256": "e0da61f84b0e2ee7cc23b224c431373f418bc76b42942a867db3664df0e1198b",
+     "match": false,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "fail",
+     "why": "The cat stirring soup is drawn as Ren, not a cat."
+    },
+    {
+     "page": 8,
+     "sha256": "418760647ca722aaec8726cc09e6080ea1fc12c248ff82dc46f1e538d8f3115d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The mouse offers a bunch of grapes."
+    },
+    {
+     "page": 9,
+     "sha256": "2af318961040b8bf7e4c6d7537934b968e6dc56c9ecdd5bc0d3cc1c045fbb461",
+     "match": false,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "fail",
+     "why": "'I see a cat and a mouse' shows only Ren and the mouse; there is no cat."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l29-u6",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Water appears only on answer page 5 among choices 2,5,7. It is a glass bowl rather than a cup, but it is the only water. Ren, the faceless scientist and the lab stay the same on new pages.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "c334428d7567ab5b8b207bb5486f445991f40ce769b32d4ec4aacffada4c7fc3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren enters a lab where a faceless scientist holds a flask."
+    },
+    {
+     "page": 2,
+     "sha256": "a8c0d6aa1322816c00a92fc0836df330217ccd57f8ddb0016186ca9fba45f76b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren stirs a steaming red pot as the scientist asks."
+    },
+    {
+     "page": 4,
+     "sha256": "18f5a395c67a5d51e514b6a0bebf814e49c227e518b77847b413b3ac1610f46c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A tire and a pump on a table, with Ren asking."
+    },
+    {
+     "page": 5,
+     "sha256": "7d9925e84e87346b77fabcc160b1de64aaf8fd44f7ce1cb25057ccd254f478e8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A clear bowl of water that Ren looks at."
+    },
+    {
+     "page": 6,
+     "sha256": "26f0d112b307efe43ac4c7a90fd0bec235f0011e9820bdb38b55328bc4412fec",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The scientist hands over a red gift."
+    },
+    {
+     "page": 7,
+     "sha256": "78454e776b2ca88ecc2ad59c9ee24fed7ac53bafb989d4c1e671b40d55d3b236",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds grapes next to a bin."
+    },
+    {
+     "page": 8,
+     "sha256": "4943e19c1d04d3bc0de181fe9cacb17b4c804b890749413aff5a815aefbd346f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A little mouse near the open door exit."
+    },
+    {
+     "page": 9,
+     "sha256": "a977f511e517fc12548647c74094d2818a1d32a4ffdc40a2c5fa55f259af7d8c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "The scientist gestures 'do not chase'; the mouse sits by Ren."
+    }
+   ]
+  }
+ ]
+}

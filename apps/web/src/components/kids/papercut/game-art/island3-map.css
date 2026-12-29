@@ -1,0 +1,8 @@
+/* apps/web/src/components/kids/papercut/game-art/island3-map.css */
+/* A unit has one 64px circular hit area. Its decorative flag must not catch
+   touches intended for the next unit on a neighbouring bend. */
+.gm-island3 .gm-node-flag {
+  pointer-events: none;
+  width: 95%;
+  left: 30%;
+}

@@ -1,0 +1,30 @@
+{
+  "word": "ring",
+  "ko": "반지",
+  "original": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/phonics-island/reviewed-r50/ring.webp",
+  "sheetSha256": "052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1",
+  "frame": {
+    "src": "/kids/media/phonics-island/reviewed-r50/ring.webp",
+    "x": 0,
+    "y": 0,
+    "columns": 1,
+    "rows": 1
+  },
+  "cellSha256": "d333fd39c9abf7f6e2fff6e626ef65948c14f099d3c4483cb74766da6a257583",
+  "meaning": "PASS",
+  "rights": "PLAY",
+  "face": "NONE",
+  "scope": "cell",
+  "quality": "R41",
+  "judgments": [
+    "sol.json",
+    "terra.json"
+  ]
+}

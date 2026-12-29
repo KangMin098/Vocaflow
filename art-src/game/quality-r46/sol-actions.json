@@ -1,0 +1,101 @@
+{
+  "review_type": "ai_review",
+  "input_sha256": "7c1f225d0b0831eabbcf234a92c799a0f953e281aaf1fa89e49e95a114a2ad4b",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "drink",
+      "png_sha256": "c0036ba5f3a945c5a622d01c94b24daf68e039ccc3e9714dd52139c8c166222a",
+      "webp_sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c",
+      "verdict": "PASS",
+      "reason": "기울인 유리컵 윗전이 벌린 입에 닿고 물의 수면은 수평으로 남아 있다. 컵 밑면과 물거품, 손을 올려 마시는 자세가 작게도 읽힌다. I can drink.에서 차기·고르기와 분리된다. 얇은 투명 유리의 반사와 겹쳐 보이는 물빛, 수달 손의 접점이 선명하다.",
+      "art_only": true
+    },
+    {
+      "word": "play",
+      "png_sha256": "09f846d0ac075bddd23932b5c3353fd1d59d6777716f3958c20776cd42acdd26",
+      "webp_sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b",
+      "verdict": "PASS",
+      "reason": "수달과 곰이 서로 보고 양팔을 올린 사이에 큰 공이 떠 있다. 양쪽의 움직임선과 뛰는 발이 함께 공놀이를 가리킨다. I can play.에서 장소·계획과 구별된다. 잔디에 닿는 그림자와 공의 굽은 띠가 살아 있고 두 팔은 떨어져 있다.",
+      "art_only": true
+    },
+    {
+      "word": "take",
+      "png_sha256": "9f32113a1a20733f5d2df1c974bd76f23a255805da25ba49182bc486d2464278",
+      "webp_sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe",
+      "verdict": "PASS",
+      "reason": "왼쪽 바구니에는 같은 사과들이 남고 수달은 하나를 품에 안아 그 자리에서 오른쪽으로 걸어 나간다. 상단 화살표가 걸음과 일치하고 받는 상대도 없어 가져오기·건네기와 구별된다. It is safe. 및 I can write.의 오답 보기로서 상대 그림과 혼동되지 않는다. 바구니 짜임, 손에 가려진 사과, 지면에 닿은 뒷발이 작게 보인다.",
+      "art_only": true
+    },
+    {
+      "word": "bake",
+      "png_sha256": "86cef90c28588909e583426e8bf7c165513f7a2d8a5f0f23355870a5a556f8c0",
+      "webp_sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a",
+      "verdict": "PASS",
+      "reason": "열린 오븐 안의 선반에서 노릇한 쿠키 여섯 개를 담은 판이 반쯤 나와 있고 양손에 두꺼운 장갑을 꼈다. 음식만 놓인 장면과 달리 오븐에 굽는 조리 방식이 보인다. I can write.의 보기에서 글쓰기·가져가기와 구분된다. 오븐 안쪽 조명, 장갑 누빔, 쟁반과 문 사이 틈이 남는다.",
+      "art_only": true
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "inspected_files": [
+    {
+      "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+      "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+    },
+    {
+      "path": "art-src/game/quality-r41/reference-quality-floor.png",
+      "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+    },
+    {
+      "path": "art-src/game/quality-r43/morning.png",
+      "sha256": "c02009995c043ad3c2e5abe8fce64e096c739c3f57181d35989f6bbd73acc89e"
+    },
+    {
+      "path": "art-src/game/quality-r46/actions.png",
+      "sha256": "708944537c9d20018372963b3b6bf0cc565ce04f3a81a732d281585bec0b8f6e"
+    },
+    {
+      "path": "art-src/game/quality-r46/drink.png",
+      "sha256": "c0036ba5f3a945c5a622d01c94b24daf68e039ccc3e9714dd52139c8c166222a"
+    },
+    {
+      "path": "art-src/game/quality-r46/drink.webp",
+      "sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c"
+    },
+    {
+      "path": "art-src/game/quality-r46/play.png",
+      "sha256": "09f846d0ac075bddd23932b5c3353fd1d59d6777716f3958c20776cd42acdd26"
+    },
+    {
+      "path": "art-src/game/quality-r46/play.webp",
+      "sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b"
+    },
+    {
+      "path": "art-src/game/quality-r46/take.png",
+      "sha256": "9f32113a1a20733f5d2df1c974bd76f23a255805da25ba49182bc486d2464278"
+    },
+    {
+      "path": "art-src/game/quality-r46/take.webp",
+      "sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe"
+    },
+    {
+      "path": "art-src/game/quality-r46/bake.png",
+      "sha256": "86cef90c28588909e583426e8bf7c165513f7a2d8a5f0f23355870a5a556f8c0"
+    },
+    {
+      "path": "art-src/game/quality-r46/bake.webp",
+      "sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a"
+    },
+    {
+      "path": "output/course-r43/current-factory.json",
+      "sha256": "ac531c35589b4ac8c0b2f854747aa5c76fa65b9454b135e6718af9282c177f59"
+    }
+  ],
+  "scope": "R46 네 원화와 축소 변환본의 뜻, 문장 선택지 4개 활동 속 다섯 위치와의 대조만 평가했다. 실제 화면 배치는 별도 판정 대상이다.",
+  "visual_checks": "R41 참조와 수달 기준, 네 칸이 든 원본과 분리된 PNG·WebP 8개를 직접 열었다. 두 형식을 밝고 어두운 배경의 110·145px에서 합성해 대조했다. 512px WebP의 알파 128 초과 외곽에는 네 면 최소 14px 여백이 남는다. 눈에 띄는 알파 찌꺼기·흰 테두리·다른 칸 침범·잘림·사람 얼굴·문자·숫자·상품명이 없다. 방향 화살표와 공의 동작선은 해당 사물과 연결된다.",
+  "screen_integration": "NOT_REVIEWED",
+  "live_audio": "UNVERIFIED",
+  "whole_book_accepted": false
+}

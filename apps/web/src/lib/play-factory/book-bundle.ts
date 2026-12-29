@@ -81,12 +81,77 @@ export interface PlayBookBundleElements {
    * 칸이 없거나 빈 배열이면 열림 조건의 낭독이 아직 안 된 책이다. narration_v2 에서 셈하는 표시라 해시에서 뺀다.
    */
   narration_sets?: NarrationSet[]
+  /**
+   * 계약 판 15 — 들으며 읽기 「눌러 들을 낱말」. 판 14 listenReadChoice 의 pressWords 를 발행 때 미리 적어 둔 값.
+   * 있으면 앱은 이 목록을 쓰고, 없으면 listenReadChoice 계산값을 쓴다. 아는 낱말 목록·이름 판정에서 셈한 파생 표시라 해시에서 뺀다.
+   */
+  listen_read?: ListenReadLayer
 }
 
 export type NarrationSet = 'clear' | 'story'
 
-/** 해시(bundleSha256)에서 빼는 최상위 칸 — 검수 대상 내용이 아닌 카탈로그 성질·파생 표시. 판 8(낱말 수·묶음)·판 9(narration_sets). */
-export const BUNDLE_HASH_EXCLUDED_KEYS = ['word_count', 'word_count_basis', 'series', 'narration_sets'] as const
+/** 해시(bundleSha256)에서 빼는 최상위 칸 — 검수 대상 내용이 아닌 카탈로그 성질·파생 표시. 판 8(낱말 수·묶음)·판 9(narration_sets)·판 15(listen_read). */
+export const BUNDLE_HASH_EXCLUDED_KEYS = ['word_count', 'word_count_basis', 'series', 'narration_sets', 'listen_read'] as const
+
+/** 판 15 들으며 읽기 칸 — press_words 는 소문자 낱말(쪽 글 꼴 또는 원형) · 중복 없음 · 쪽 글에 실제 있는 낱말만. */
+export interface ListenReadLayer {
+  version: 1
+  press_words: string[]
+  /** 셈 근거 — words = 아는 낱말 목록(예 'r16 frequent-300-final') · names = 이름 목록(예 'names-v14') · threshold = 들으며 읽기 문턱 */
+  basis: { words: string; names: string; threshold: number; [key: string]: unknown }
+}
+
+const PRESS_WORD = /^[a-z]+(?:'[a-z]+)?$/
+
+/** listen_read 칸을 너그럽게 읽는다 — 판 1 모양이 아니면 null(앱은 listenReadChoice 계산값). 낱말은 소문자·앞뒤 공백 뺌·중복 없음. */
+export function readListenRead(e: unknown): string[] | null {
+  const v = (e as { listen_read?: Partial<ListenReadLayer> } | null)?.listen_read
+  if (!v || typeof v !== 'object' || v.version !== 1 || !Array.isArray(v.press_words)) return null
+  const out = v.press_words.filter((w): w is string => typeof w === 'string').map((w) => w.trim().toLowerCase()).filter((w) => PRESS_WORD.test(w))
+  return [...new Set(out)]
+}
+
+/**
+ * 쪽 글에 나온 낱말 꼴 — 쪽 글 꼴 그대로 + 굴절 뗀 꼴(bookWordSet) + 원형 후보(-ies·-ied→-y · -ed·-d · -ing(+e) · 겹자음 -bbed→-b).
+ * 판 15 press_words 는 16차 셈의 원형이라 barked→bark · replied→reply · scared→scare · grabbed→grab 처럼 쪽 글 꼴과 다를 수 있다.
+ * 후보는 넉넉히 만든다(형식 검사용 — 틀린 원형 tiled→til 도 통과하므로 원형이 맞는지는 만드는 쪽이 본다).
+ */
+export function pageWordForms(texts: readonly string[]): Set<string> {
+  const out = bookWordSet(texts)
+  for (const t of texts) for (const raw of String(t).toLowerCase().replace(/[’']/g, "'").match(/[a-z]+(?:'[a-z]+)?/g) ?? []) {
+    out.add(raw)
+    if (raw.length > 4 && /(ies|ied)$/.test(raw)) out.add(raw.slice(0, -3) + 'y')
+    for (const suf of ['ed', 'ing']) {
+      if (raw.length <= suf.length + 2 || !raw.endsWith(suf)) continue
+      const stem = raw.slice(0, -suf.length)
+      out.add(stem)
+      out.add(stem + 'e')
+      if (/([b-df-hj-np-tv-z])\1$/.test(stem)) out.add(stem.slice(0, -1))
+    }
+  }
+  return out
+}
+
+/** 판 15 listen_read 형식 검사 — texts = 그 책 쪽 글. 빈 배열 = 통과. */
+export function checkListenRead(x: unknown, texts: readonly string[]): string[] {
+  const v = x as Partial<ListenReadLayer> | null
+  if (!v || typeof v !== 'object' || v.version !== 1) return ['들으며 읽기: 판 1(version 1)']
+  const issues: string[] = []
+  const ws = Array.isArray(v.press_words) ? v.press_words : null
+  if (!ws) issues.push('들으며 읽기: press_words 배열')
+  else {
+    const bad = ws.filter((w) => typeof w !== 'string' || !PRESS_WORD.test(w))
+    if (bad.length) issues.push(`들으며 읽기: 소문자 낱말만 ${bad.map(String).join(',')}`)
+    const dup = ws.filter((w, i) => ws.indexOf(w) !== i)
+    if (dup.length) issues.push(`들으며 읽기: 중복 ${[...new Set(dup)].join(',')}`)
+    const inBook = pageWordForms(texts)
+    const off = ws.filter((w) => typeof w === 'string' && PRESS_WORD.test(w) && !inBook.has(w))
+    if (off.length) issues.push(`들으며 읽기: 쪽 글에 없는 낱말 ${off.join(',')}`)
+  }
+  const b = v.basis
+  if (!b || typeof b !== 'object' || !len(b.words, 1, 120) || !len(b.names, 1, 120) || !(typeof b.threshold === 'number' && b.threshold > 0 && b.threshold <= 1)) issues.push('들으며 읽기: basis(words · names · threshold 0~1)')
+  return issues
+}
 
 /** narration_sets 칸을 너그럽게 읽는다 — 'clear' 가 없으면 빈 배열(이야기 벌만으로는 열리지 않는다). */
 export function readNarrationSets(e: unknown): NarrationSet[] {
@@ -342,6 +407,8 @@ export function checkBookBundle(e: PlayBookBundleElements, ctx: BundleContext): 
     if (off.length) issues.push(`대화 카드: Play 범위 밖 낱말 ${[...new Set(off)].join(', ')}`)
   }
   issues.push(...checkBookMaterials(e ?? {}, ctx.pageCount))
+  // 판 15 들으며 읽기(선택) — 글 있는 책만. 낱말은 원문 쪽 글에 있어야 한다.
+  if (e?.listen_read !== undefined) issues.push(...(wordless ? ['들으며 읽기: 글 없는 책에는 listen_read 를 쓰지 않는다'] : checkListenRead(e.listen_read, ctx.bookTexts)))
   return { passed: issues.length === 0, issues }
 }
 

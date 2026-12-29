@@ -1,7 +1,7 @@
 // apps/web/src/app/kids/_data/today-book-server.ts
 // 오늘의 책 고르기(서버) — 아이가 끝낸 코스의 낱말을 known 으로 TextFit 적합도를 잰다(PROGRESS R4 어댑터).
 import 'server-only'
-import { activityWords } from '@/components/kids/contracts'
+import { activityReadWords } from '@/components/kids/contracts'
 import { pickTodayBook, todayBookSlot, withoutAnswers, type TodayBookPick } from '@/lib/play-content/book-reads'
 import { todayBookShelf, withDevOpenRows, type ShelfBook, type ShelfBundleRow } from '@/lib/play-content/today-book-shelf'
 import { loadDevOpenBooks } from '@/lib/play-factory/band-stock-server'
@@ -18,6 +18,8 @@ import { STAGE_INFO, bookPickIsland } from '@/lib/play-content/stages'
 import { dayBudget, planDay } from '@/lib/play-content/day-plan'
 import { currentStage, loadSchoolGrade } from './day-plan-server'
 import { bundleRelease, isReadableRelease, releaseEnvFromProcess, type ReleaseEnv } from '@/lib/play-factory/dev-release'
+import { isProductionNodeEnv, productionAudioReadable } from '@/lib/play-factory/audio-provenance'
+import { withOpenaiNarration } from '@/lib/play-content/voice-openai'
 import { pictureWalkOffer, pictureWalkShelf, walksFirst, type PictureWalkBook } from '@/lib/play-content/picture-walk'
 import { wordClipSrc } from '@/lib/play-content/voice'
 import { devGuideBranchOpen } from './guide-server'
@@ -26,6 +28,9 @@ import { BOOK_SHOWN_COOKIE, bookShownMeetings } from '@/lib/play-device/book-sho
 import { DECODE_PASS_COOKIE, decodePassedIn } from '@/lib/play-content/decode-check'
 import type { BookMeeting } from '@/lib/play-content/book-reads'
 import { playMotionEnabled, playStoryVideoBase } from './motion-server'
+import { loadDevPlayEdition } from './edition-server'
+import { editionElements, editionIllustrations } from '@/lib/play-content/play-edition'
+import { animeIllustrations } from '@/lib/play-content/story-anime'
 
 /**
  * 개발 확인용 그림 산책 앞세우기(10차 — 실제 화면 확인): 개발 가지가 열린 자녀(devGuideBranchOpen)에게만 PLAY_DEV_WALK_FIRST 의 책 id 를 앞에 세운다.
@@ -46,9 +51,12 @@ export function devTodayFirstIds(childId: string, env: Record<string, string | u
   return (env.PLAY_DEV_TODAY_FIRST ?? '').split(',').map(id => id.trim()).filter(Boolean)
 }
 
-/** 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app). */
+/**
+ * 개발 발행(release:'dev') 꾸러미는 개발 환경에서만 오늘의 책 후보가 된다(PLAY_CONTRACT_HANDOFF 요청-to-app).
+ * 운영 환경은 운영 소리 관문(audio-provenance.ts · 소리 길 결정)도 통과한 꾸러미만 — Gemini · 출처 모름 소리가 든 꾸러미는 빠진다.
+ */
 export function readableBundleRows<T extends { elements?: unknown }>(rows: readonly T[], env: ReleaseEnv): T[] {
-  return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env))
+  return rows.filter(row => isReadableRelease(bundleRelease(row.elements), env) && productionAudioReadable(row.elements, env))
 }
 
 /** 개발에서 열리는 책 목록을 다시 셀 간격 — 목록은 꾸러미 전부를 읽어 세므로(어드민 재고와 같은 계산) 요청마다 읽지 않는다. */
@@ -90,13 +98,35 @@ export async function loadBookReads(childId: string) {
 
 export async function learnedWordsOf(completedCourseIds: readonly string[], childId?: string): Promise<string[]> {
   const courses = await Promise.all([...new Set(completedCourseIds)].map(id => loadKidsCourse(id, undefined, childId).then(result => result.course).catch(() => null)))
-  return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityWords).map(word => word.word.toLowerCase()) : []))]
+  // 58차: 사이트 낱말(sight-pop 정답)도 배운 낱말 — 책 맞춤 셈 전용(activityReadWords).
+  return [...new Set(courses.flatMap(course => course ? course.activities.flatMap(activityReadWords) : []))]
 }
 
 /**
  * 승인된 책 꾸러미에서 오늘의 책 후보를 읽는다(F2 — fixture 대신 실제 재료). 꾸러미에는 정답이 있어 인증된 클라이언트로 직접 읽지 않고,
  * 보호자 확인 뒤 서버 전용 관리 클라이언트로 읽는다(bundle-server.ts 와 같은 원칙). 조회 실패 시 오늘의 책 추천은 건너뛰고, 다시 읽기 책장은 재시도를 제공한다.
  */
+/** 56차: id 목록을 150 개씩 나눠 묻는다 — 개발 열림 책이 수백 권이라 한 번에 넣으면 주소가 길고, 행 한도(500)에서 최신 개발 판이 잘렸다. */
+const ID_CHUNK = 150
+function chunks<T>(items: readonly T[], size = ID_CHUNK): T[][] {
+  const out: T[][] = []
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size))
+  return out
+}
+/** 개발 발행(release 'dev') 판만 — 책마다 최신 개정이 앞에 온다. 읽지 못한 조각은 건너뛴다(그 책은 승인 판만). */
+export async function devReleaseRows(db: SupabaseClient, devIds: readonly string[]): Promise<ShelfBundleRow[]> {
+  const parts = await Promise.all(chunks(devIds).map(part => db.from('play_book_bundles').select('book_id,status,revision,elements').in('book_id', part).is('edition_id', null).neq('status', 'approved').eq('elements->>release', 'dev').order('revision', { ascending: false }).limit(1000)))
+  return parts.flatMap(part => !part.error && Array.isArray(part.data) ? part.data as ShelfBundleRow[] : []).sort((a, b) => (b.revision ?? 1) - (a.revision ?? 1))
+}
+export async function shelfBooksOf(db: SupabaseClient, ids: readonly string[]): Promise<ShelfBook[]> {
+  const parts = await Promise.all(chunks(ids).map(part => db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', part)))
+  if (parts.some(part => part.error || !Array.isArray(part.data))) throw new Error('books unavailable')
+  // 63차: PLAY_FRIENDS === '1' 이면 섬 1~3 쪽을 애니 결 그림으로(표에 있고 쪽 글이 맞는 쪽만 · 없으면 옛 쪽).
+  // 섬 1·2 새 판(isl12-e2 · 개발 채널 전용): 판의 쪽 그림을 입힌다 — 순번 · 쪽 글이 맞는 쪽만. 운영 · 판 없음이면 그대로.
+  const edition = await loadDevPlayEdition(db)
+  return parts.flatMap(part => part.data as ShelfBook[]).map(book => ({ ...book, illustrations: animeIllustrations(book.id, editionIllustrations(book.id, Array.isArray(book.illustrations) ? book.illustrations : [], edition).illustrations, process.env.PLAY_FRIENDS === '1') }))
+}
+
 export async function loadTodayBookShelf(failure: 'empty' | 'retry' = 'empty', nowMs: number = Date.now()): Promise<ReturnType<typeof todayBookShelf>> {
   return (await loadBookShelves(failure, nowMs)).today
 }
@@ -115,15 +145,14 @@ export async function loadBookShelves(failure: 'empty' | 'retry' = 'empty', nowM
     // 개발에서만: 열리는 책(§27)의 최신 개정이 승인 전 개발 발행(release:'dev')이면 그 판도 후보로 합친다. 승인 꾸러미는 위 질의에 이미 있다. 읽지 못하면 지금처럼 승인 꾸러미만.
     const devOpen = await devOpenBookIds(env, nowMs)
     const devIds = [...devOpen]
-    if (devIds.length) {
-      const dev = await db.from('play_book_bundles').select('book_id,status,revision,elements').in('book_id', devIds).is('edition_id', null).neq('status', 'approved').order('revision', { ascending: false }).limit(500)
-      if (!dev.error && Array.isArray(dev.data)) rows = withDevOpenRows(rows, readableBundleRows(dev.data as ShelfBundleRow[], env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
-    }
+    if (devIds.length) rows = withDevOpenRows(rows, readableBundleRows(await devReleaseRows(db, devIds), env).filter(row => bundleRelease(row.elements) === 'dev'), devOpen)
     if (!rows.length) return { today: [], walks: [] }
-    const ids = [...new Set(rows.map(row => row.book_id))]
-    const books = await db.from('library_books').select('id,title,author,cover_image_url,illustrations').in('id', ids)
-    if (books.error || !Array.isArray(books.data)) throw new Error('books unavailable')
-    const shelfBooks = (books.data as ShelfBook[]).map(book => ({ ...book, illustrations: Array.isArray(book.illustrations) ? book.illustrations : [] }))
+    // 58차: 개발에서만 섬 4~6 책 낭독을 OpenAI cedar 문장 클립으로 다시 잇는다(옛 Gemini 쪽 파일은 쓰지 않는다). 운영 꾸러미는 그대로.
+    if (!isProductionNodeEnv(env)) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: withOpenaiNarration(row.elements as Record<string, unknown>, row.book_id) } : row))
+    // 섬 1·2 새 판: 섬 1 물음 15 새 안(읽어 주기 첫 물음). 판이 본 옛 물음과 같을 때만 바꾼다.
+    const edition = await loadDevPlayEdition(db)
+    if (edition) rows = rows.map(row => (row.elements && typeof row.elements === 'object' ? { ...row, elements: editionElements(row.book_id, row.elements as Record<string, unknown>, edition) } : row))
+    const shelfBooks = await shelfBooksOf(db, [...new Set(rows.map(row => row.book_id))])
     return { today: todayBookShelf(rows, shelfBooks, { devOpen }), walks: pictureWalkShelf(rows, shelfBooks, word => wordClipSrc(`word/${word}`), { devOpen }) }
   } catch {
     if (failure === 'retry') throw new Error('책장을 불러오지 못했어요.')

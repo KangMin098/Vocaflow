@@ -1,7 +1,7 @@
 // scripts/csat/work-f/f-book-sample.mjs
 //
 // **작업 F · 학습자 눈 점검 — 열린 교재를 학습자로 풀어 보기 위한 표본 내보내기(조회만 · DB 쓰기 없음).**
-//   node scripts/csat/work-f/f-book-sample.mjs [--out D:/workspace/work-f-data/f2/books] [--products ba67b29b,e2945866]
+//   node scripts/csat/work-f/f-book-sample.mjs [--out D:/workspace/projects/_workspace-materials/work-f-data/f2/books] [--products ba67b29b,e2945866]
 // 그 순간 state='open' 인 품목을 고정(snapshot.json)하고, 권마다 각 단원 첫 꼭지(= 꼭지 2개 · 문항 4)를
 //   <pid8>/questions.md — 학습자가 화면에서 보는 것만(지문 · 발문 · 선지 · 밑줄 · 요약문 틀). 정답 · 해설 없음
 //   <pid8>/key.json      — 정답 · 근거 · 해설(풀이를 적은 뒤에만 연다)
@@ -13,7 +13,7 @@ import { createScriptClient } from '../../lib/supabase-client.mjs'
 
 const argv = process.argv.slice(2)
 const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : null }
-const OUT = path.resolve(opt('--out') ?? 'D:/workspace/work-f-data/f2/books')
+const OUT = path.resolve(opt('--out') ?? 'D:/workspace/projects/_workspace-materials/work-f-data/f2/books')
 const ONLY = opt('--products') ? new Set(opt('--products').split(',')) : null
 
 function loadEnv(file) {

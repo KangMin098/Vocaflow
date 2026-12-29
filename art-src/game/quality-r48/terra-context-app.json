@@ -1,0 +1,206 @@
+{
+  "input_sha256": "7a1da3a74ef349396eefe88c775bd58ee17e045b1981ff1429c8540e257c3957",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "return",
+      "webp_sha256": "e62c75b131c134c4eb571b9191f0c5edc13a703626842cfeabe472a561cc8ad2",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "slow",
+      "webp_sha256": "77adf55cdc9196b2e3c15b3359c0e006e5cac1874b2fa1c4dde981ee18d414e5",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "kind",
+      "webp_sha256": "d66307731eddd910bcf338ae8244d50edcdb76b299be2d2fbf8420c539955b83",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "future",
+      "webp_sha256": "200e896c7d8b89a8c8edd19bb01d45f1e4badec855c45c941bd60b3d778e5a32",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "stay",
+      "webp_sha256": "cf6fc7045f4099792c035ddfd37b5a06f2a93317656b5909ad942d2a27ba443d",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "thirst",
+      "webp_sha256": "0db8952974b481e8a15e40e099511c3d6afaee50cff7b0becddbf68617bbb497",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "life",
+      "webp_sha256": "0e04f7630a4accd680e03fdda0dc1c2d3747b6be7fe48ed2a3c7c2dcdeea36f1",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "honest",
+      "webp_sha256": "4fd0af5b132f07e9e44eda2ec845abb533483cde3c03f80b4ef8ebafe209a5bd",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "mathematics",
+      "webp_sha256": "6989238e156e1d4d37ada608165bf583942e7e1578987d05815de1fcc590b2b0",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "remember",
+      "webp_sha256": "c903f05887165c0f83ff0b6de71e6813d6003d3d821781bb66d9dd0a0fa31806",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "staff",
+      "webp_sha256": "a9b65edae871abb6d133fb8109437ac7750f09bc87e51c58c239f2c3365562e3",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "wedding",
+      "webp_sha256": "101aa22984ad1cf44f141f1d67c691a404b739b809609709c28b15328e8dace9",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "need",
+      "webp_sha256": "d1b91699fc7c6bb6ccadc0bf57d682bec79a8589f64f3f40544c91e24bc8f982",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "send",
+      "webp_sha256": "4d4888e4d6c9335ec0b43efbe63ac835e62e4f5ade8ab8fd485b5b95368877af",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "spring",
+      "webp_sha256": "5816a40d8648cc5f924b2f53c322ae3c5eed90a43613feaa76dd38c956f5c95c",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "want",
+      "webp_sha256": "d654a5c32e138af5334a4e1c758478c93e01d9dc4558ef0686bbff8e8e96cda1",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "save",
+      "webp_sha256": "59ffa6bec56485b3fa5fc6a70a1d328902e5a095298190a55b580f6c594e4002",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "feel",
+      "webp_sha256": "efbb21cecccc4e2aba005b44508c8a294d0a88eef5e72bb46af419122cca4622",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "find",
+      "webp_sha256": "e1f325f8c385cf7ac55e309a89d20a1fdf40b14cd473cd12be2e325b5dc6c67b",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "good",
+      "webp_sha256": "8e8e063b1d5246d364f0dc3b7a45a6aae7920a8097d5df78f35d2a6f4269d284",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    },
+    {
+      "word": "hate",
+      "webp_sha256": "0ba3568d9f7edcbe31a6a990b644be0946694ac00f6f177afc019674d3da0419",
+      "verdict": "PASS",
+      "reason": "지정된 그림이 캡처에 표시되며 주요 대상이 식별된다. 다른 빈 선택지는 전체 화면 판정에 기록했다."
+    }
+  ],
+  "screen_verdict": "HOLD",
+  "issues": [
+    "future 그림이 있는 1024·1180 활동의 가운데 선택지는 그림 없이 스피커만 보인다.",
+    "good이 포함된 책의 3쪽과 4쪽은 오른쪽 그림이 보이지 않는다. 입력 캡처에서 왼쪽 그림만 표시된다.",
+    "기존 평면 그림과 새 입체 그림이 섞인 화면은 R41의 재료·깊이 통합 완성도를 충족하지 못한다."
+  ],
+  "checks": {
+    "prior_five": "want·find·hate-listen·hate·feel의 이전 빈 선택지는 현재 해당 캡처에서 그림이 표시된다.",
+    "r41": "대상 21개 그림의 표시와 원화 색·재질은 보이지만 주변 기존 그림의 평면성과 상기 빈칸 때문에 화면 전체를 PASS하지 않는다. 대상 원화의 기존 판정과 실제 입력·음성 검증은 별도다."
+  },
+  "captures": [
+    {
+      "path": "output/course-r43/r2/context/grid-0.jpg",
+      "sha256": "5e10d9fc4fd7021b174178fc9748a2f1dfab94a446de83ef882fac28735d46b3"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-12.jpg",
+      "sha256": "3f40cee512e598f9831ee50bd56b53d5880db7747098ea396cbb701c3b2a4789"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-24.jpg",
+      "sha256": "48c6455764b8ab3f49daea1b27bba87e2a828d839696f6d36b399e7511891d96"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-36.jpg",
+      "sha256": "46c8e14278e65cdb9f4602abf45d691e0e8d59250778e7d162464197ed2165e9"
+    },
+    {
+      "path": "output/course-r43/r2/context/grid-48.jpg",
+      "sha256": "1303908264a6d2e2c2bc3d86a7b1e4dd9d355f68b6e4ce9e407291227574b0cf"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-future-1.jpg",
+      "sha256": "fe1f5348e261584af295b08c6af664f9bff82465bbe7863d16c9749448fddda3"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-want-1.jpg",
+      "sha256": "66e3f05f8602ae0affe53a3e089e6da4dedc3212e8241a64e3e9c03a8e3db1b2"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-find-1.jpg",
+      "sha256": "ca917a4e81ad67934afba68fc4bb79a264529833d6808abae99dec964e0bc946"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-hate-listen-1.jpg",
+      "sha256": "602a229387d2ec9d69b1170413058595b132de281e47ab47d451911249846ce5"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-hate-1.jpg",
+      "sha256": "cffb138ba5eec51a9cbd3239e08f04c66781a7b09aa4cf5d3e8b0c44077e5ba8"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-feel-1.jpg",
+      "sha256": "56b6dabddb55d18f26e06fb349bff5e2eebce2a9f71fbf4d62a63e1760b8e477"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-good-2.jpg",
+      "sha256": "0bd3465383eada23f57e4e93c02f3804d48e2d428d47411548cfd7b1246ffeae"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-good-3.jpg",
+      "sha256": "a5b4fc5754c5485ffca8299481d79a8805ffa10f9914c6a3430e4abec8b0c1a1"
+    },
+    {
+      "path": "output/course-r43/r2/context/1024-good-4.jpg",
+      "sha256": "31aca27f422e2cf6eb7c81a8d457c6467dd9ef9c2805f38ec5f4db5b8eaf8f67"
+    }
+  ],
+  "hash_verification": "정책·참조·보고·소스·그림·모음 및 54개 캡처 등 입력 참조 SHA가 일치한다.",
+  "limitations": [
+    "모음 5장과 확대 캡처 9장을 직접 확인했다. 54장을 각각 원본 크기로 열었다는 뜻은 아니다.",
+    "정적 화면 검토이며 실제 터치·채점·음성·마이크·실기기 및 전체 책 수용은 별도다."
+  ]
+}

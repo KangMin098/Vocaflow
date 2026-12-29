@@ -1,0 +1,72 @@
+{
+ "commit": true,
+ "book": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+ "rows": [
+  {
+   "table": "library_books",
+   "id": "746b9ae3-60fe-467c-9dc8-160f12c363c7",
+   "columns": [
+    "illustrations"
+   ],
+   "hits": [
+    {
+     "path": ".illustrations[0].alt",
+     "from": "This is my son. He is happy!",
+     "to": "This is my friend. He is happy!"
+    },
+    {
+     "path": ".illustrations[8].alt",
+     "from": "I see my son and the snow. He is happy!",
+     "to": "I see my friend and the snow. He is happy!"
+    }
+   ]
+  },
+  {
+   "table": "play_book_bundles",
+   "id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+   "revision": 1,
+   "hits": [
+    {
+     "path": ".page_words[0].text",
+     "from": "This is my son. He is happy!",
+     "to": "This is my friend. He is happy!"
+    },
+    {
+     "path": ".page_words[8].text",
+     "from": "I see my son and the snow. He is happy!",
+     "to": "I see my friend and the snow. He is happy!"
+    },
+    {
+     "path": ".narration_v2.direction.sentences[0].text",
+     "from": "This is my son.",
+     "to": "This is my friend."
+    },
+    {
+     "path": ".narration_v2.direction.sentences[0].say_text",
+     "from": "This is my son.",
+     "to": "This is my friend."
+    },
+    {
+     "path": ".narration_v2.direction.sentences[15].text",
+     "from": "I see my son and the snow.",
+     "to": "I see my friend and the snow."
+    },
+    {
+     "path": ".narration_v2.direction.sentences[15].say_text",
+     "from": "I see my son and the snow.",
+     "to": "I see my friend and the snow."
+    },
+    {
+     "path": ".narration_v2.sentences[0].text",
+     "from": "This is my son.",
+     "to": "This is my friend."
+    },
+    {
+     "path": ".narration_v2.sentences[15].text",
+     "from": "I see my son and the snow.",
+     "to": "I see my friend and the snow."
+    }
+   ]
+  }
+ ]
+}

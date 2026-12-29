@@ -6,11 +6,27 @@ import type { PlayIsland } from '@/app/kids/_data/bundles'
 import type { KidsUnit } from '../contracts'
 
 export interface PaperHomeProps {
+  /** Published island containing the current unit; absent/unknown retains Sound home. */
+  islandId?: string | null
   course: KidsCourse | null
   /** 지금 활동 번호(0..활동 수) */
   cursor: number
   /** 오늘 코스를 다 마쳤는가 */
   complete: boolean
+  /**
+   * 자란 만큼(grow/growth). 있으면 살아 있는 홈(HomeWorld · people 켬)을 띄운다: 무리 2 · 3 은 맨 뒤의 세 장 대신 그 무리의 홈을,
+   * 무리 1 은 지금 홈 그림 위에 주인공만. 장면이 서면 멈춘 주인공 그림은 뺀다. 그리지 못하면 지금 홈 그대로. 없으면 지금 홈
+   */
+  heroGrowth?: import('./motion/grow/growth').Growth
+  /**
+   * 살아 있는 홈(게시판 §81)에서 누르면 답할 낱말 — 마친 유닛의 낱말. 오늘 마친 활동의 낱말은 홈이 더한다.
+   * 녹음(낱말 클립 word/<w> 또는 wordAudio)이 있는 낱말만 홈에 넘긴다.
+   */
+  homeWords?: readonly string[]
+  /** 낱말 → 원래 녹음 주소(코스 · 확장 낱말의 audio). 낱말 클립 색인에 없을 때 쓴다 */
+  wordAudio?: (word: string) => string | undefined
+  /** 홈이 덮였을 때(지도 · 놀이 · 시트) — 움직이는 홈을 멈춘다 */
+  covered?: boolean
   /** 하늘의 오늘 별(0..3) — 코스 완료 별 */
   stars: number
   /** 지금 활동을 시작할 수 있으면 그 주소(배치·승급 평가 포함), 아니면 null */
@@ -51,6 +67,10 @@ export interface PaperMapProps {
   completedUnitIds: readonly string[]
   /** 열린 바다 책 수(지도 끝 표시만) */
   openSeaBooks: number
+  /** 섬 6 을 다 마쳤다 — 책이 없어도 열린 바다 들머리를 연다 */
+  openSeaOpen?: boolean
+  /** 열린 바다를 눌렀을 때(책장으로) */
+  onOpenSea?: () => void
   play: (src: string) => void
   /** 유닛 깃발을 눌렀을 때(지금 유닛이면 시작 주소로) */
   startHref: string | null

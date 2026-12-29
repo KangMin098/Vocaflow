@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-night-day-p1": {
+    "verdict": "pass",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "count": "해 1 · 달 1",
+    "fix": null,
+    "note": "왼쪽 낮 하늘에 원화와 같은 노란 해 하나, 오른쪽 밤 하늘에 원화와 같은 초승달 하나가 크게 보인다. 별·구름·인물·글자 없음.",
+    "gills": null,
+    "shoes": null,
+    "foot": null,
+    "hand": null,
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

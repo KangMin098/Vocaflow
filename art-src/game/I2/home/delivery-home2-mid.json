@@ -1,0 +1,59 @@
+{
+  "type": "ai_review_art_delivery",
+  "asset": "home2-mid",
+  "logical_artworks": 1,
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "reviews": [
+    {
+      "path": "art-src/game/I2/home/judge/terra-home2-mid-final.json",
+      "sha256": "76ea94d6c8f2b9fbd684847a4b0ecb7c588b0270f2afa59d75acf10974d6739c",
+      "git_sha256": "ef133d0a7c986c52d04e2a19c0d01e8eb12e51c6531d87ebd7a8e2265738400c",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.1-terra",
+      "model_binding": "existing controller-selected session; original explicit selector",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/I2/home/judge/sol-home2-mid-final.json",
+      "sha256": "b623812503961e593978a10848f4a957e7e15a7fc9da686f03ed18abcc027ac2",
+      "git_sha256": "b623812503961e593978a10848f4a957e7e15a7fc9da686f03ed18abcc027ac2",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.2-sol",
+      "model_binding": "existing controller-selected session; original explicit selector",
+      "response_model": null
+    }
+  ],
+  "files": [
+    {
+      "path": "art-src/game/I2/home/home2-mid.png",
+      "sha256": "8e9b1145c642d42e447eb2dfcdefe84588e320b5ea088f3cd81fc5dda71cc438",
+      "bytes": 2351617,
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        0,
+        254
+      ],
+      "source_candidate": "art-src/game/I2/home/_wip/home2-mid.r1.png"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/home2-mid.webp",
+      "sha256": "ea766434514469893b885daa7104bc7a6aa1364f627ae2cdebc8858336754d99",
+      "bytes": 267722,
+      "size": [
+        1536,
+        1024
+      ],
+      "alpha": [
+        0,
+        254
+      ],
+      "source_candidate": "art-src/game/I2/home/_wip/home2-mid.r1.webp"
+    }
+  ],
+  "app_connected": false,
+  "scope": "Original PNG and final WebP acceptance; app display is separate."
+}

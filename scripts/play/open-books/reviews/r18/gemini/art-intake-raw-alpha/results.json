@@ -1,0 +1,287 @@
+{
+ "judge": "gemini (ai_review · 만들지 않은 판정 · Codex·Claude 판정 안 봄)",
+ "model": "gemini-3.8-flash",
+ "date": "2026-12-24",
+ "results": [
+  {
+   "id": "ship",
+   "sha256": "da188f8f5da5abf3fa0cc0aac5516e7aa741ddadf9f721eeed537286a36259ce",
+   "verdict": "pass",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "돛이 없고 굴뚝이 달린 빨간 배가 파도 위에 있어 ship 단어를 직관적으로 떠올릴 수 있습니다."
+  },
+  {
+   "id": "choose",
+   "sha256": "7d20dc624b528038ad976d14fc95ea63c3abe861b0dbe07f18d10a0d936f5955",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": false,
+    "people_ok": true,
+    "no_text": true,
+    "style": false
+   },
+   "note": "사과와 바나나 중 하나를 고르는 모습이 잘 나타나 있으나 우측 배경에 불필요한 붉은색 직사각형과 깨짐 현상이 있어 수정이 필요합니다."
+  },
+  {
+   "id": "lunch",
+   "sha256": "8d35fd9b0a9c16bd7ba9ac567525a51447c4b10aac5a033d3254433f6e268aa1",
+   "verdict": "pass",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "식판 위에 밥, 샌드위치, 우유가 명확히 배치되어 점심(lunch)을 잘 나타내며 스타일 조건에도 부합합니다."
+  },
+  {
+   "id": "weather",
+   "sha256": "7df5cc83db61d3faa2fe33f229adb532c089e58691f91b94970b9d7439983ee7",
+   "verdict": "pass",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "해, 구름, 빗방울 기호가 나란히 배치된 날씨 판 형태로 'weather'의 개념이 명확하게 잘 전달됩니다."
+  },
+  {
+   "id": "south",
+   "sha256": "36555fdcf9ec2f6c42ccb4eccd54a20aad887f9b90b99300de7b728ed51b63ec",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "지시된 요소는 모두 포함되었으나, 직관적으로 'south'보다는 'down'이나 'map'이 먼저 연상될 가능성이 높습니다."
+  },
+  {
+   "id": "north",
+   "sha256": "627cf9379eddccefe7e21f2adc6574e07922af4d97acd6c651f371238c336410",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "지시 사항의 요소는 갖추었으나, 'north(북쪽)'보다는 'map(지도)', 'mountain(산)', 'up(위)' 같은 쉬운 낱말로 먼저 읽힐 가능성이 높습니다."
+  },
+  {
+   "id": "bring",
+   "sha256": "35f00eace389c7e1b598f434b9d2d0565a0b21b01309e97e5b8be92ac33efd18",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": false,
+    "no_text": true,
+    "style": true
+   },
+   "note": "동작인 'bring'보다는 사물인 'bread'나 'carry'로 먼저 인식되며, 다리 부분에 흰색 사각형으로 잘린 그래픽 오류가 보입니다."
+  },
+  {
+   "id": "play",
+   "sha256": "4f8f4d2f227d4c66972270b1fed5e389f35b77a5a7840973f9d0c058c8396517",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": false,
+    "no_text": true,
+    "style": true
+   },
+   "note": "아이들의 다리 및 발목 부위에 그래픽 결함으로 인한 잘림과 분리 현상이 있어 형태가 자연스럽지 않습니다."
+  },
+  {
+   "id": "clean",
+   "sha256": "6ef924a1aa427dbbf742af6c012f42d0f06343e1d0f59d4a1096b84d519a0897",
+   "verdict": "pass",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "정리된 침대와 장난감 상자, 반짝이 효과를 통해 깨끗한 방의 상태가 잘 드러나며 제시된 요구 조건을 모두 충족합니다."
+  },
+  {
+   "id": "score",
+   "sha256": "920bfdb03c537990a831a3b7cec1a01d397f5ae61aa646c118cd013c86c11b5d",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": false,
+    "no_text": true,
+    "style": false
+   },
+   "note": "소년의 다리 그래픽이 분리되고 깨져 있으며, 배경에 생성 오류 선이 나타나 부자연스럽습니다."
+  },
+  {
+   "id": "bake",
+   "sha256": "91b37c609a1991da830a4a7bacfd5022b35d6a2b2d12e5229771a7b1087966ba",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": false,
+    "people_ok": true,
+    "no_text": true,
+    "style": false
+   },
+   "note": "장면의 동작은 단어에 부합하나, 오른쪽에 의도치 않은 배경 조각들이 크게 남아 있고 부드러운 음영과 그라데이션이 다소 포함되어 있습니다."
+  },
+  {
+   "id": "take",
+   "sha256": "03dce0ed6663080f6280e7b355c911b5073321894d41f0434c8904fa75f2e9ca",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "책을 가방에 넣는 모습이라 'take'보다 'put'이나 'pack'으로 먼저 읽힙니다."
+  },
+  {
+   "id": "hike",
+   "sha256": "c86fb4c9d59a11bde1fa54d795906f69fbc310d3336041ddc88ff0b2c2c67c92",
+   "verdict": "pass",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "배낭을 메고 산길을 오르는 모습으로 'hike'가 명확히 연상되며 모든 기준을 만족합니다."
+  },
+  {
+   "id": "alone",
+   "sha256": "cdeb96494ef3ce9d045097e504d5cad857d8d4142e0d24e16da954092587968d",
+   "verdict": "fail",
+   "items": {
+    "shows": false,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "집(house)이 보이지 않고 강아지만 크게 부각되어 있어 'alone'보다는 'dog'나 'puppy'로 먼저 인식됩니다."
+  },
+  {
+   "id": "home",
+   "sha256": "c120fbd036478ecd086798d648104670bbf3430b88d38300d26bf5eb06680e0f",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "단순한 주택 외관만 묘사되어 'home'보다는 건물 자체인 'house'로 먼저 읽힙니다."
+  },
+  {
+   "id": "use",
+   "sha256": "1084c6a84f6d0bbfc2826eec26108d29a5725d68ea0247d0d01bb1b1c4627b79",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "그림을 보면 숟가락을 사용하는 행위('use')보다는 'eat'이나 'soup'이 먼저 연상되어 부적합합니다."
+  },
+  {
+   "id": "beach",
+   "sha256": "d51c350644fde89408a11da95b0171f589b723ec92c61a7a48443aa92e5f1e93",
+   "verdict": "pass",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "모래와 바다, 파라솔이 함께 묘사되어 해변을 잘 나타냅니다."
+  },
+  {
+   "id": "sound",
+   "sha256": "3b3acdde14a97790ebcbf7b6b3610515aa81acf4f22468ff7bc75e7958544308",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": false,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": true
+   },
+   "note": "라디오와 음표가 중심이 되어 sound보다는 radio나 music으로 먼저 인식될 가능성이 큽니다."
+  },
+  {
+   "id": "shirt",
+   "sha256": "04d3d188ff63c0f5dab2ee52863b3c5b2e875354bc277bc0c0620ade2324a7fc",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": true,
+    "people_ok": true,
+    "no_text": true,
+    "style": false
+   },
+   "note": "단추와 칼라가 있는 파란색 셔츠가 명확히 표현되었으나, 외곽 및 배경에 디지털 글리치와 줄무늬 노이즈가 있어 스타일 조건을 충족하지 못합니다."
+  },
+  {
+   "id": "oil",
+   "sha256": "df879f498aa0fc7db105f6f97d6002d5fa980228c7558ce121f0b93a6e9a8df7",
+   "verdict": "fail",
+   "items": {
+    "shows": true,
+    "word_from_picture": true,
+    "no_extra": false,
+    "people_ok": true,
+    "no_text": true,
+    "style": false
+   },
+   "note": "기름병과 프라이팬은 잘 표현되었으나, 배경에 불필요한 분홍색 블록과 그래픽 깨짐 아티팩트가 크게 남아있습니다."
+  }
+ ]
+}

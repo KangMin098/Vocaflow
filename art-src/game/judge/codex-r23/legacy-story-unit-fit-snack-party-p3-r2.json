@@ -1,0 +1,58 @@
+{
+  "story-unit-fit-snack-party-p3": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "세 인물의 두 손과 입이 각자 빵에 직접 닿음",
+    "count": "인물 3, 빵 3",
+    "note": "엄마·파란 티셔츠의 형제·노란 옷의 자매 셋이 각각 같은 토스트 한 장을 양손으로 입에 대고 먹는다. 빵 조각과 인물 각각 3개이고 다른 물건 없음.",
+    "fix": null,
+    "seen": [
+      "p3.r2.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "mom.png",
+      "brother.png",
+      "sister.png",
+      "bread.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:40:32.496220+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-snack-party/p3.r2.png",
+    "image_sha256": "9c8a845d1831b7473f4508206b1fd6b8d90fabe8d91c5877b59ac6fe6d8b5b14",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-snack-party/p3.r2.png": "9c8a845d1831b7473f4508206b1fd6b8d90fabe8d91c5877b59ac6fe6d8b5b14",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/mom.png": "220662878fbe2142ff9e15dfe9a531fea21fbada4a96b0f87f40bd7ba26b098a",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/brother.png": "01a74c05138cce1b8e44e7f62cd3c075e4f4d0543f5e62899df4eb27d965eae9",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/sister.png": "1926f8bf64e8230709df4cfc86faea56e62c86d002d76225ca06c9ddea199b71",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/bread.png": "774adfd3537beae97e921387d33ed0f66cda7aef3942201056737f25599b0178"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

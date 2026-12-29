@@ -1,0 +1,103 @@
+{
+  "input_sha256": "92bf0ae69aafa32495f8e5dd8ba7191d71e7bd73deb4a30e9856d40683c47a87",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "layout_verdict": "PASS",
+  "screen_verdict": "HOLD",
+  "scope": "68 sentence-blank activities, both landscape sizes; U4 retry and solved, R45 source prior to 2 checker-only refinements",
+  "layout_findings": "갈색 사각형 대신 단어가 선택지에 표시된다. 두 가로 크기와 재시도·완료 모음에서 공통 조작부의 주요 겹침이나 잘림은 보이지 않는다.",
+  "issues": [
+    {
+      "type": "기존 그림 금지 요소",
+      "verdict": "HOLD",
+      "location": "i3-l13-u1-day-5-activity-7, bake 선택지",
+      "findings": "요리하는 사람 두 명의 얼굴이 표시된다. 공통 선택지 배치와 별개의 기존 그림 결함이다."
+    },
+    {
+      "type": "기존 그림 표시",
+      "verdict": "HOLD",
+      "location": "i3-l14-u3-day-5-activity-7, know 선택지",
+      "findings": "그림 영역이 비어 있고 하단에 작은 know 표기만 남는다. 다른 선택지의 가운데 큰 텍스트 대체와 달리 선택지 내용이 충분히 드러나지 않는다."
+    }
+  ],
+  "inspected_captures": [
+    {
+      "path": "output/course-r43/r2/sentences/grid-0.jpg",
+      "sha256": "5780acc7180061d5a1cbcd3b05fbd5fdc3ca001e79710618573c4d5ea0cb6207"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-12.jpg",
+      "sha256": "000500657a74960f928d9ce1be10e19a69d1342de6447c706912617509d1fa38"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-24.jpg",
+      "sha256": "baf77bb19d6bebb7cb191ba8677dc47114fa591c0ef875af95989be76618a56e"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-36.jpg",
+      "sha256": "e4b225e142d1053e26c145f0ac1a645440afd052e02444b3407f90261fb88d5b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-48.jpg",
+      "sha256": "863649db62e807cb90a326a8a800cfb56c77ae99a266cb19b9e368e99cc3fcb5"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-60.jpg",
+      "sha256": "729f00541f9823b02ba214434159e03b507fb1a39d09f62ed072d2ad1a1b9eb2"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-72.jpg",
+      "sha256": "2515178c666162c0b3deb0b520586eed06c6cb78c221b31b2b61072f363b65a8"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-84.jpg",
+      "sha256": "47781285c71cb1e10df42a4d807d3c0689c4c4d53d0c9a3f243c5bcfd091aca4"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-96.jpg",
+      "sha256": "6a2281063fe42be57fabbd9354eff83595878c63c32302c22ab7231cf1fdce0b"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-108.jpg",
+      "sha256": "40537d84db5345236a2f706145d6345f6899789cd19b7be165da18b5b24e3847"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-120.jpg",
+      "sha256": "b26e8214d4d3a0879db805d66e029ac8af1de450e0c96bcf9a70b3ee1f808fab"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/grid-132.jpg",
+      "sha256": "6c468b04ab34c0aaba4269ee3e2921c886626647e3f28ad37d75eba1145d20bf"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l13-u1-day-5-activity-7-1.jpg",
+      "sha256": "8e2553289e735e5ebc428c7a9cf72d8156f0a26cffa61771c9d160ab1efad3a4"
+    },
+    {
+      "path": "output/course-r43/r2/sentences/1024-i3-l14-u3-day-5-activity-7-1.jpg",
+      "sha256": "9d2e1750866483e9f2293124ddb9a4ba54b2cca35604b0e5714c0b4cc3d735db"
+    }
+  ],
+  "hash_verification": "입력에 명시된 정책·참조·결과 및 모든 모음과 개별 캡처 159개 참조의 SHA가 일치한다. 개별 캡처 전량을 직접 열었다는 뜻은 아니다.",
+  "sources": [
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "packet_sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d",
+      "current_sha256": "25d8dcc578edffad19a7f44e1d6c81c8c5be0f4477a7d662dcb634794cbc604d"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "packet_sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36",
+      "current_sha256": "3a30a10ed750eb1789355364563bbe4575110b5bd8ca4b6bcefa7445bd041c36"
+    },
+    {
+      "path": "apps/web/src/components/kids/__tests__/pick-frames.test.tsx",
+      "packet_sha256": "cafb750de8237610dff6e7e3780a8ddeabcff8c3645ad4535dd509ef8e89f47f",
+      "current_sha256": "cafb750de8237610dff6e7e3780a8ddeabcff8c3645ad4535dd509ef8e89f47f"
+    }
+  ],
+  "limitations": [
+    "정적 로컬 캡처의 시각 판정이며 실제 터치·채점·음성·실기기 검증은 포함하지 않는다.",
+    "캡처는 입력에 기재된 R45 시점이며 현재 파일과 해시가 다르면 현재 코드의 동작을 이 캡처로 확정하지 않는다."
+  ]
+}

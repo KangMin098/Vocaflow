@@ -2,7 +2,7 @@
 // Gemini 그림 판정기(열리는 책 18차) — 그림 판정의 둘째 모델을 Codex 에서 Gemini 로 바꾸기 위한 판정기. 판정은 ai_review 로만 적는다.
 //
 // 열쇠: process.env.GEMINI_API_KEY 만 읽는다. 파일을 cat 하지 말고 node 가 읽게 한다:
-//   node --env-file=D:/workspace/Vocaflow-main-serving/apps/web/.env.local scripts/play/gemini-judge/judge.mjs <모드> …
+//   node --env-file=D:/workspace/projects/vocaflow/main/apps/web/.env.local scripts/play/gemini-judge/judge.mjs <모드> …
 //   열쇠는 요청 헤더 x-goog-api-key 로만 보낸다(URL·출력·runs.jsonl·결과 파일에 넣지 않음 · 오류 글은 가려서 적음).
 // 모델: 기본 = 모델 목록 API 에서 gemini-<판>-flash 중 판이 가장 큰 것(2026-12-25 실측 gemini-3.8-flash). --model <이름> 으로 바꾼다(목록에 없으면 멈춤).
 //

@@ -1,0 +1,952 @@
+{
+ "made": "2026-12-25 read-only",
+ "db": "jajenrevcbmrpaliomxv",
+ "hash_method": "book-bundle-hash.bundleSha256 (key-sorted canonical JSON, BUNDLE_HASH_EXCLUDED_KEYS removed)",
+ "name_rule": "name-words.judgeNames(page_words texts, inDict) per book + names-listen.mts filter table (titles/days/interj/place) ; inDict = shared_dictionary(non-archived) + CURRICULUM_UNITS newWords + FW + -s/-ves bases ; PLACE_LANG kept as name when mid",
+ "counts": {
+  "dev_open": 102,
+  "dev_open_read_aloud": 90,
+  "lacking_names": 86,
+  "plan_rows": 5,
+  "excluded": 81,
+  "check_changed": 0,
+  "stored_sha_mismatch_in_lacking": 0
+ },
+ "plan_sha256": "08b391f593cf019cfb13fe1d40b4dbf8c362501a6c962e9df7726b775b05c2ca",
+ "plan_sha_method": "sha256(JSON.stringify(rows.map(r=>[bundle_id,current_elements_sha256,names_to_add]).sort()))",
+ "rollback": "For each plan row: UPDATE play_book_bundles SET elements = jsonb_set(elements, '{premeet,names}', '[]'::jsonb), elements_sha256 = <row.current_elements_sha256> WHERE id = <bundle_id> AND elements_sha256 = <row.new_elements_sha256>; every row currently holds premeet.names = [] (key present, empty) so rollback restores [] (not key removal); 0 rows updated = changed since apply, do not force.",
+ "rows": [
+  {
+   "bundle_id": "97ed006c-bc06-4f10-bb5a-eb5a2c562be4",
+   "book_id": "46c1c1b6-29bf-4771-bc12-d2250acac9d2",
+   "title": "Ammachi's Amazing Machines",
+   "revision": 4,
+   "status": "draft",
+   "current_elements_sha256": "16714b605156226c0c34477bac3e53e47fb7162ed0d9caba7fc51873d1fdfa60",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Ammachi",
+    "Sooraj"
+   ],
+   "new_elements_sha256": "0c4f3283c5ddee392c007002b3fbbae553afb7f9a65a21b5df5d0505e79bb8d4",
+   "dropped_by_filter": [
+    "we'll"
+   ],
+   "names_not_in_v14": [],
+   "overlap_taught": [],
+   "overlap_met": [
+    "Ammachi",
+    "Sooraj"
+   ]
+  },
+  {
+   "bundle_id": "7a0ae43b-eea8-471b-9d6c-2a647f7aadaa",
+   "book_id": "8eac6478-452e-48ab-8373-567159745c22",
+   "title": "How Do You Eat?",
+   "revision": 3,
+   "status": "draft",
+   "current_elements_sha256": "908db70a87e2dd715cdf96e63b1e1e0fb32219c482549952c6e87ef59b21a4de",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Miri"
+   ],
+   "new_elements_sha256": "503ef3de8fe41d773a160649b012be9b63ea988ba084cceb35057b126f43aed4",
+   "dropped_by_filter": [],
+   "names_not_in_v14": [],
+   "overlap_taught": [],
+   "overlap_met": [
+    "Miri"
+   ]
+  },
+  {
+   "bundle_id": "96630482-38d0-47f2-867e-06347fa09791",
+   "book_id": "9cd66f38-bb3b-4020-b298-19995ceffb0d",
+   "title": "Can We Count Our Cats?",
+   "revision": 4,
+   "status": "draft",
+   "current_elements_sha256": "a0ee1154b1c54332fe1d1fd1bc4d4c754cd2030e3be7b3acd44159ce20019b47",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Paul"
+   ],
+   "new_elements_sha256": "f940d211116a1fcbff149053ba3ed89950793712c473530a7a37228c1d6a1bdc",
+   "dropped_by_filter": [],
+   "names_not_in_v14": [],
+   "overlap_taught": [],
+   "overlap_met": [
+    "Paul"
+   ]
+  },
+  {
+   "bundle_id": "8bfa38d7-a117-46fe-b203-9f1c851aee1f",
+   "book_id": "e298f9cb-03f5-4cec-b11f-080a00207e40",
+   "title": "Angry Akku",
+   "revision": 3,
+   "status": "draft",
+   "current_elements_sha256": "ea9bbd623ddf2fc0336291293391d0e6e63203ea075adff5d374b408fa6692e4",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Akku",
+    "Amala",
+    "Appa",
+    "Bikku"
+   ],
+   "new_elements_sha256": "ecc2458f691edeaffd4db80de569c9029e00ab196640356828b7a4943222b28f",
+   "dropped_by_filter": [
+    "they're",
+    "it'll",
+    "oho"
+   ],
+   "names_not_in_v14": [],
+   "overlap_taught": [],
+   "overlap_met": [
+    "Akku",
+    "Amala",
+    "Appa",
+    "Bikku"
+   ]
+  },
+  {
+   "bundle_id": "0dd15a6d-2cc1-451a-995f-880198c38cd7",
+   "book_id": "fbb32fc8-6c70-44a6-937b-1d249740b39e",
+   "title": "Hugs in the City",
+   "revision": 4,
+   "status": "draft",
+   "current_elements_sha256": "5202b55a674bba53b3afb9589c41eb360cf85e1185fdb6407a8287e8043e3000",
+   "recomputed_current_sha_matches": true,
+   "names_to_add": [
+    "Ben",
+    "Jilly",
+    "Lilly"
+   ],
+   "new_elements_sha256": "6894597cac364221e632858e5aafba6d48ffd1e876a3e2089a2c168764753443",
+   "dropped_by_filter": [],
+   "names_not_in_v14": [],
+   "overlap_taught": [],
+   "overlap_met": [
+    "Ben",
+    "Jilly",
+    "Lilly"
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "bundle_id": "171ed4d5-5773-401c-b14f-fc3f53c15d97",
+   "title": "I Want a Kind Friend",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "40855012-d29e-490c-a138-ef37ea30d302",
+   "title": "Visiting grandmother",
+   "why": "premeet 없음"
+  },
+  {
+   "bundle_id": "cc555475-c6d7-41dd-afc4-7f5732671f52",
+   "title": "Everyday Review",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+   "title": "Is It a Bird?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "00eb751d-ceca-4f66-aa33-7b1b9ff74149",
+   "title": "Sleepy Mr Sloth",
+   "why": "names 없음",
+   "dropped": [
+    "mr",
+    "don't",
+    "you'll"
+   ]
+  },
+  {
+   "bundle_id": "d76c4954-4c09-4d98-961f-b6893b2fc103",
+   "title": "The Sun and the Moon",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+   "title": "The Sun, the Moon, and My Egg",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "243b112a-065a-4ef6-8c43-e0e07a7c1bd0",
+   "title": "Animal Sounds",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "e40f918c-2afc-479d-9f0f-9b08cde14226",
+   "title": "The Sun and the Moon",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+   "title": "One, Two, Three",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "68be4ee1-e507-45e6-8c11-17c6d5d8aa7b",
+   "title": "Breakfast",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "5803ceec-851b-4d61-bfe5-26565abf417e",
+   "title": "Is This My Leg?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "0a088dab-e3f6-459d-80ed-e1afb5b1008d",
+   "title": "Pip Snack",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "c1d3cc46-febb-4c6c-99a3-87d83032a624",
+   "title": "I Can Run",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "b5d8542b-8f1d-49aa-9faf-1c79432b0d92",
+   "title": "The Elephant and Me",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
+   "title": "I Run and I Sit",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "4d9690da-5b2f-4abd-b64b-33ffec394874",
+   "title": "Snack Party",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "41a90264-4611-4687-9355-d65511dbab5d",
+   "title": "This Is My Head",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "15a4b22b-4fd8-48ef-acc9-d1ed577db705",
+   "title": "My Family and Our Car",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "67792c71-10c9-451d-a9c8-760dd1052373",
+   "title": "My Family",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "ec0ba0dc-8500-4065-86e1-3c10afb3c1e6",
+   "title": "Cube Cat, Cone Cat",
+   "why": "names 없음",
+   "dropped": [
+    "meoww"
+   ]
+  },
+  {
+   "bundle_id": "d6156cb4-5d39-40ac-93ba-30d327c3c440",
+   "title": "Samoosas!",
+   "why": "premeet 없음"
+  },
+  {
+   "bundle_id": "ea20651d-82a1-40e8-b4fc-f7cc586b9a6b",
+   "title": "Pip and the Yellow Bag",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "714e1cdf-ca88-434f-9858-e2389429eb63",
+   "title": "Is a Toy Inside?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "3e114aa1-9f2c-4ef1-b700-f5b0d59686df",
+   "title": "Opposite Play",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "c7ccc19d-3578-40b9-96fd-3245d69a7cb6",
+   "title": "The Sun and the Moon",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+   "title": "Here Is My Bread",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "60f02f7d-c001-4888-b8e5-0fb4dd6e1d03",
+   "title": "How Do You Sleep?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "4494b876-ecda-41ff-94cd-ad892bd248e9",
+   "title": "Big and Small",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "3abb9dd9-8eb3-4c3a-a992-cec79204b799",
+   "title": "Mail Is Here!",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "b0290d59-319a-475c-885c-085ec3ed08cd",
+   "title": "How Many?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "63623a23-5a4c-4160-9062-8945c48d9e71",
+   "title": "Whose Voice is This?",
+   "why": "premeet 없음"
+  },
+  {
+   "bundle_id": "ee85cec3-5257-4bb7-ac60-eb0fad717163",
+   "title": "Is a Hero Here?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "0e8507d4-2c18-4250-9afa-51edc30c9641",
+   "title": "Sun, Rain, and Me",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "2153c9f3-bc8b-4705-b71e-4248a3cac92b",
+   "title": "We Play to Learn",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "07459d9d-1436-456b-b173-fe757e53afd3",
+   "title": "My Happy Family",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "89b03e99-2752-4542-88c9-af3add50bd09",
+   "title": "Bread and Milk",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "bb7bde26-a77c-4324-9de9-84c383ee0bbb",
+   "title": "The Yellow Bus",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "2c7ebbeb-00bd-4557-b6c6-0810cf2b4e97",
+   "title": "I Am a Bee",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "b7d6e632-e82b-40bb-a6a6-648284e9c494",
+   "title": "The Sea and the Snow",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "dee511f5-8579-4069-bce6-abac2bcbb54e",
+   "title": "Feelings",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "47028155-1ebd-4191-889b-c97cf4088b9a",
+   "title": "My Yellow Shoe",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "4ccae302-e4a0-4027-9928-6b1468d3f7fe",
+   "title": "My Yellow Shoe",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "4a061fdd-a661-4df8-9ddd-281eac8ac584",
+   "title": "Everyone Eats",
+   "why": "premeet 없음"
+  },
+  {
+   "bundle_id": "534940e9-f97b-4ba7-91e2-2f919b1dd440",
+   "title": "Island Review",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "97dcdb55-3845-4729-a480-1ede65f61193",
+   "title": "I See a Mouse and My Shoe",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
+   "title": "A Hot Cup",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "abd868cd-51bf-42a7-860e-53ca18ef4748",
+   "title": "Color Room",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "df118222-71b2-4100-830e-f56bcdb1458e",
+   "title": "The Woman at the Window",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "08901dc9-4290-4fd5-8a68-51629c445a9b",
+   "title": "My Uncle and a Puppy",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "2535b660-ec93-485f-9a1a-d2f5d0cae81e",
+   "title": "I Am Mad",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "954f1ec1-1db4-45ff-bd97-483093181559",
+   "title": "Here Is My Box",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "a1a4645d-ce8a-427a-bb6c-bbb34d46297b",
+   "title": "Is the Ring Here?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "e62cd349-880e-436f-9483-640fa0ab0930",
+   "title": "Pip Is Pink",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "e01f10f7-7ed5-439b-841d-bd53a2c7c62e",
+   "title": "Garden Trip",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "d1e30ec4-58b8-4eb8-98a9-bb08f6444d89",
+   "title": "My Pencil and My Page",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "f5e160d8-e84a-4cfe-8ee6-3838df65818c",
+   "title": "Is It a Toy?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "7c6504d3-7763-47a2-9d4e-71bf3a22359f",
+   "title": "Big Small",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "e55bd643-67d4-4372-befe-7a77c1585ac4",
+   "title": "Together Review",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "80ccc3b8-83f8-4a1a-bb2d-a7c6d78790f4",
+   "title": "A Horse and a Mouse",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "2bb7acb0-64d2-4f1c-bf0a-ec164215c734",
+   "title": "One, Two, Three",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "92a5bd14-1bd5-490c-99cd-8bfa30f5c305",
+   "title": "Feet Go",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "543fbe82-b1be-41e5-867d-6efe77081037",
+   "title": "Rain or Sun, I Am Happy",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+   "title": "My Hat and My Shoe",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "ff22aaaf-fecf-40ae-b51d-bd3fed2ececf",
+   "title": "Family Trip",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "5d1e94dd-3272-4f93-a413-08b8eb7d51c0",
+   "title": "Let's Count Legs",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "cf08d96a-4f79-4e50-ad0a-c1f828461d51",
+   "title": "The King and the Camp",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "13901a58-a28b-4403-a3c2-035639d02458",
+   "title": "Up the Mountain",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "4ae43a42-b4b8-4210-abe5-302b4e7c0147",
+   "title": "Body Friends",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "db4d2372-8f7c-4351-8028-cbd9ba6d0e52",
+   "title": "Is It My Sock?",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "3903538b-8c00-439c-b571-cd758578bf88",
+   "title": "My Ear",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+   "title": "My Leg and Me",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "b3e456ce-f8e4-460e-9780-8a926abe8852",
+   "title": "The Daughter Can Dance",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "91668585-2e72-4675-8ca9-1363b986f6e7",
+   "title": "Same Same or Different",
+   "why": "premeet 없음"
+  },
+  {
+   "bundle_id": "68a59f47-a524-4b90-9aec-d874c0b11fcb",
+   "title": "A Big Zoo",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "2e299f40-080c-4ed7-952f-747a3f737144",
+   "title": "This Is My Arm",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "f97400c6-5471-4d01-a30d-ee7a963f50f7",
+   "title": "My Sport at the Store",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "dd35de6f-d0ed-456f-9d60-1c1aab38ba2d",
+   "title": "Animal Homes",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "aa6e675e-3f72-4fc8-94fa-5c95faf33a75",
+   "title": "Look Listen",
+   "why": "names 없음",
+   "dropped": []
+  },
+  {
+   "bundle_id": "872bf1ea-8cb9-4717-b1e8-6df9b2864c04",
+   "title": "My school uniform",
+   "why": "names 없음",
+   "dropped": [
+    "these"
+   ]
+  },
+  {
+   "bundle_id": "cc1ebcc9-b119-44cf-96d1-418253c5bdb2",
+   "title": "A Nose Inside the Box",
+   "why": "names 없음",
+   "dropped": []
+  }
+ ],
+ "check_changed": [],
+ "notes": [
+  {
+   "title": "I Want a Kind Friend",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Everyday Review",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is It a Bird?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Sleepy Mr Sloth",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Sun and the Moon",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Sun, the Moon, and My Egg",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Animal Sounds",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Sun and the Moon",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "One, Two, Three",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Breakfast",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is This My Leg?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Pip Snack",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "I Can Run",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Elephant and Me",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "I Run and I Sit",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Snack Party",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "This Is My Head",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Family and Our Car",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Family",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Cube Cat, Cone Cat",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Pip and the Yellow Bag",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is a Toy Inside?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Opposite Play",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Ammachi's Amazing Machines",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Sun and the Moon",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Here Is My Bread",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "How Do You Sleep?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Big and Small",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Mail Is Here!",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "How Many?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is a Hero Here?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Sun, Rain, and Me",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "We Play to Learn",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Happy Family",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Bread and Milk",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Yellow Bus",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "I Am a Bee",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Sea and the Snow",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Feelings",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Yellow Shoe",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Yellow Shoe",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "How Do You Eat?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Island Review",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Can We Count Our Cats?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "I See a Mouse and My Shoe",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "A Hot Cup",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Color Room",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Woman at the Window",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Uncle and a Puppy",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "I Am Mad",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Here Is My Box",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is the Ring Here?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Pip Is Pink",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Garden Trip",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Pencil and My Page",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is It a Toy?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Big Small",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Together Review",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "A Horse and a Mouse",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "One, Two, Three",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Feet Go",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Rain or Sun, I Am Happy",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Hat and My Shoe",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Family Trip",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Let's Count Legs",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The King and the Camp",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Up the Mountain",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Body Friends",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Is It My Sock?",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Ear",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Leg and Me",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Angry Akku",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "The Daughter Can Dance",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "A Big Zoo",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "This Is My Arm",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My Sport at the Store",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Animal Homes",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Look Listen",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "Hugs in the City",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "My school uniform",
+   "existing_names_empty_array": true
+  },
+  {
+   "title": "A Nose Inside the Box",
+   "existing_names_empty_array": true
+  }
+ ],
+ "note_existing_key": "premeet.names is already [] on all 81 premeet-bearing lacking bundles; apply replaces [] with names, other keys untouched."
+}

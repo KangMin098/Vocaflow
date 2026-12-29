@@ -1,0 +1,64 @@
+{
+ "model": "Claude Sonnet 5.5",
+ "reviewed_at": "2026-12-27T00:00:00Z",
+ "kind": "ai_review",
+ "actor": "claude-unit-fit-reviewer-r29",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l16-u1",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "",
+   "round": 2,
+   "model": "claude-sonnet-5-5"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u2",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "I see 문장이 모두 카드와 맞고 새 낱말은 think/need/want 로만 쓰임. 물음 정답·근거 맞음"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u3",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "카드 낱말과 a/an 맞음, 새 낱말은 바람·생각 문장. 코끼리 물음·근거 맞음"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u4",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "This/That is + 카드 낱말 맞음, 새 낱말은 I think/want. 로봇 물음 맞음"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u5",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "카드 낱말 맞음, 소리·바람은 think/want 문장. 북 물음·근거 맞음"
+  },
+  {
+   "id": "unit-fit4-i4-l16-u6",
+   "picture_match": true,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "pass",
+   "why": "카드와 맞고 새 낱말은 want/need/think. 북 물음·근거 맞음"
+  }
+ ]
+}

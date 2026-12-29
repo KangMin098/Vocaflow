@@ -1,0 +1,1470 @@
+{
+ "made_at": "2026-12-24T12:00:00.000Z",
+ "items": [
+  {
+   "bookId": "f01aeb82-a4ff-417b-b724-045502ff9deb",
+   "title": "The Birthday Present",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da",
+    "ra_sea"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l25-u3 d5 (#740)",
+   "via": "listen",
+   "pagesSha": "0da0d54e7c1cc6a8101e7b5308f94f8d6d469e3966ed493acc18eea4e83d4c4a",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 4,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "tortoise",
+      "page": 2
+     },
+     {
+      "word": "bicycle",
+      "page": 1
+     },
+     {
+      "word": "birthday",
+      "page": 2
+     },
+     {
+      "word": "teacher",
+      "page": 6
+     },
+     {
+      "word": "late",
+      "page": 4
+     },
+     {
+      "word": "school",
+      "page": 1
+     },
+     {
+      "word": "wheels",
+      "page": 25
+     },
+     {
+      "word": "shoes",
+      "page": 25
+     }
+    ],
+    "names": [
+     "Maya"
+    ]
+   },
+   "nameCandidates": [
+    "Kachuwo",
+    "Fewa",
+    "English",
+    "Pokhara"
+   ],
+   "pressWords": [
+    "beat",
+    "burst",
+    "cheer",
+    "classroom",
+    "contain",
+    "disrupts",
+    "duckling",
+    "enter",
+    "even",
+    "ever",
+    "exam",
+    "grateful",
+    "happiness",
+    "hesitated",
+    "hooray",
+    "malpua",
+    "meanwhile",
+    "nobody",
+    "package",
+    "principal",
+    "purpose",
+    "seem",
+    "selroti",
+    "since",
+    "surely",
+    "tiny",
+    "towards",
+    "treat",
+    "upcoming",
+    "whole",
+    "wrap",
+    "yummy"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "“Mama, please buy me a bicycle! I can reach school faster than the rabbit if I have a bicycle. And I'll beat everyone on the exam, too!” Maya told her mother.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "“Okay dear, I will buy you a bicycle on your birthday,\" her mother said. “But where can I get a bicycle for a tortoise? Do you know?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Maya had seen humans travel as fast as birds on their bicycles. But, try as she might, she couldn't remember ever having seen a bicycle made for a tortoise. But surely there was one! “I will ask my friends at school tomorrow,\" Maya said. \"And I'll let you know!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Maya lived in Kachuwo village near the Fewa lake. She was a very hard-working tortoise. She never missed school, but she was always late for school because her school was so far from her house. Everybody called her Tiny Turtle Late-Late. Nobody likes being called names. Maya didn't like it, either.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Maya would have liked to reach school before her friends did, but her legs were short! No matter how fast she ran, she would always be late for her English class. And what was why she did not get good marks in English.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Today, also she reached school late. “May I come in, Teacher?” she asked as she stood at the door. \"It's Tiny Turtle Late-Late!\" the class laughed. The teacher looked angry, but allowed her to enter the classroom.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "At the end of the class, the teacher made Maya stand in front of the class. “Maya, you are always late!\" the teacher said. \"You were late yesterday, and you were today. If you do not come to class on time, you will not be allowed to enter the classroom. Is that clear?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Maya almost burst into tears. \"But I'm not late on purpose! My house is across the lake. So no matter how I try to be on time, I cannot. What can I do teacher? My legs are short. I want to be on time for school and study well.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Maya’s class laughed at her. Her teacher asked them to stop. She said to Maya, “You are right. But when you come late to class, it disrupts everyone. Let's discuss this matter with the principal.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Maya stopped her teacher.“Please do not do that! My mother has promised to buy me a bicycle on my birthday. I can then be on time for school.” Big Cat asked, “But when is your birthday, Maya?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Maya did not know when her birthday was. Maya hesitated. The teacher went to the wall. She checked the calendar and said, “Maya, your birthday is tomorrow!” Maya said happily, “Is it really tomorrow, Teacher? Maybe mother had forgotten.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Maya turned towards her class. “But my mother does not know where to buy a bicycle for a tortoise. Do any of you know?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Even her teacher did not know where to get a bicycle for tortoise! She said, “Maya, since your birthday is tomorrow, we will try to find out where you can get a bicycle. Then we will come to your house and tell your mother. Do not forget to treat us with selroti* tomorrow. Okay?” *A doughnut like sweet",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Maya was so happy about the plan! She wanted to get home as soon as possible. She couldn't wait to her mother about her birthday the next day, and about her whole class coming to her house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "“Mother!\" Maya called from the door. \"It’s my birthday tomorrow! My class is coming to our house!\" Mother was cooking selroti in the kitchen.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "Mother came out of the house to greet her daughter. “Of course I remember your birthday! But it seems like my daughter had forgotten.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "“So you must already have found my bicycle!\" Maya cheers.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "Mother sat down sadly. “I asked others where I can get a tortoise bicycle for you, but nobody knows. I don’t know where to find one. But we will keep trying. We find it one day.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "Maya was not sad. “My teacher has said she will help us! Don’t worry mother.” Then Maya and her mother cooked selroti, malpua, and other sweets for the next day.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\18.png"
+    },
+    {
+     "illustration": 19,
+     "text": "Early the next morning, Maya's mother wished her happy birthday. Then Maya went to the lake and took a bath.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\19.png"
+    },
+    {
+     "illustration": 20,
+     "text": "She met some ducklings at the lake. They wished her a happy birthday, too. One duckling gave Maya a shiny shell. Maya thanked the duckling and told them about the bicycle. The ducklings were surprised. ‘Can you really find a tortoise bicycle?” They asked.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\20.png"
+    },
+    {
+     "illustration": 21,
+     "text": "Maya's class had arrived by the time she reached home. “Happy Birthday Maya,” they sang and clapped.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\21.png"
+    },
+    {
+     "illustration": 22,
+     "text": "Mother served Maya and her friends yummy dishes to eat. Before they began to eat, Maya’s teacher said, “Maybe we should first gave Maya her birthday gift?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\22.png"
+    },
+    {
+     "illustration": 23,
+     "text": "Maya’s class gave her a package wrapped with a red ribbon. Maya wondered what could be inside the box! “Maybe it’s a box of sweets or a toy,” she thought. Maya’s teacher said, “We reached Pokhara city in search of a bicycle, but we couldn't find one. At last, this is what we saw.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\23.png"
+    },
+    {
+     "illustration": 24,
+     "text": "Maya opened the box. The box contained something that Maya had never imagined. It was a pair of shoes with wheels! “You can now wear this and reach school on time,\" her class cheered. \"Hooray!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\24.png"
+    },
+    {
+     "illustration": 25,
+     "text": "Maya's eyes filled with tears of happiness. “I am so grateful to all my class and my teacher! With these wheel shoes on, I will always be at school on time. I am going to do so well on the upcoming exams!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\25.png"
+    },
+    {
+     "illustration": 26,
+     "text": "Everybody clapped. Maya’s mother cheered as well. She said, “Perhaps I can buy Maya a computer on her next birthday.” Everybody began to eat and enjoy the sweets. Meanwhile, Maya took her wheel-shoes and began to dream of the next morning.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\f01aeb82\\26.png"
+    }
+   ]
+  },
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "-ra_island",
+    "da"
+   ],
+   "island": 4,
+   "course": "섬4 i4-l18-u2 d5 (#525)",
+   "via": "listen",
+   "pagesSha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "box",
+      "page": 2
+     },
+     {
+      "word": "cool",
+      "page": 6
+     },
+     {
+      "word": "fruit",
+      "page": 3
+     },
+     {
+      "word": "vegetables",
+      "page": 3
+     },
+     {
+      "word": "play",
+      "page": 4
+     },
+     {
+      "word": "want",
+      "page": 4
+     },
+     {
+      "word": "wow",
+      "page": 6
+     },
+     {
+      "word": "dad",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Andi",
+     "Max",
+     "Asanda",
+     "Paul",
+     "Niki"
+    ]
+   },
+   "nameCandidates": [
+    "Andi",
+    "Max",
+    "Asanda",
+    "Paul",
+    "Niki"
+   ],
+   "pressWords": [
+    "bore",
+    "only"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Andi is bored. Max is bored, too.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "“What’s in the box, Dad?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "It’s only fruit and vegetables.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "“Do you want to play with it?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“What will we do with the box?”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Asanda comes to play. “Wow! What a cool box!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Paul comes to play. “Wow! What a cool box!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "Niki comes to play. “Wow! What a cool box!”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "What a cool box.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\9fa43e29\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "11838814-3021-46a5-a0f4-d3933d683743",
+   "title": "What Am I?",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "-ra_island",
+    "da"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l24-u1 d5 (#700)",
+   "via": "listen",
+   "pagesSha": "1eaa1a268a4c75c9306e9dd4f6b4f0516f815685adb814286a71ba7ff7cf39bc",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "water",
+      "page": 15
+     },
+     {
+      "word": "clean",
+      "page": 1
+     },
+     {
+      "word": "wash",
+      "page": 2
+     },
+     {
+      "word": "swim",
+      "page": 10
+     },
+     {
+      "word": "float",
+      "page": 9
+     },
+     {
+      "word": "grow",
+      "page": 11
+     },
+     {
+      "word": "thirsty",
+      "page": 6
+     },
+     {
+      "word": "plants",
+      "page": 11
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "float",
+    "wilt",
+    "without"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Can you guess what I am? I clean your face.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "I wash your hands and your body.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "I clean your clothes.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "When you are tired and hot, you need me.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "I will help you when you are thirsty.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "After playing in the sun, you need me.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Sometimes I make you feel cold.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "I can make things float.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "I can make you swim.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "I help flowers and plants grow.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Sometimes you play with me.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "You always need me around.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "Without me, the land will be dry. Without me, the flowers and the plants will wilt.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "What am I? I am water!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\11838814\\15.png"
+    }
+   ]
+  },
+  {
+   "bookId": "a7f124f0-4b89-44bb-870b-afe13d006dbd",
+   "title": "Who is Faster?",
+   "source": "gdl",
+   "license": "CC-BY-4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "da"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u5 d5 (#690)",
+   "via": "listen",
+   "pagesSha": "21c426799cb17344160d3555354e20328460c7fc4106e413f0ab6189cb9c1ab3",
+   "bundle": {
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "faster",
+      "page": 3
+     },
+     {
+      "word": "know",
+      "page": 1
+     },
+     {
+      "word": "leopard",
+      "page": 23
+     },
+     {
+      "word": "lizard",
+      "page": 8
+     },
+     {
+      "word": "tortoise",
+      "page": 2
+     },
+     {
+      "word": "than",
+      "page": 3
+     },
+     {
+      "word": "who",
+      "page": 3
+     },
+     {
+      "word": "world",
+      "page": 1
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "jackal",
+    "leopard",
+    "slowest"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Do you know which animal is the slowest in the world?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "The tortoise.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Who is faster than the tortoise?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "The snake.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Who is faster than the tortoise and the snake?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "The mouse.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Who is faster than the tortoise, the snake, and the mouse?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "The lizard.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Who is faster than the tortoise, the snake, the mouse, and the lizard?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "The elephant.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard, and the elephant?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "The cat.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\11.png"
+    },
+    {
+     "illustration": 12,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard, the elephant, and the cat?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\12.png"
+    },
+    {
+     "illustration": 13,
+     "text": "The jackal.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\13.png"
+    },
+    {
+     "illustration": 14,
+     "text": "Who is faster than the tortoise, the snake, the mouse,",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\14.png"
+    },
+    {
+     "illustration": 15,
+     "text": "the lizard, the elephant, the cat, and the jackal?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\15.png"
+    },
+    {
+     "illustration": 16,
+     "text": "The rabbit.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\16.png"
+    },
+    {
+     "illustration": 17,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard,",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\17.png"
+    },
+    {
+     "illustration": 18,
+     "text": "the elephant, the cat, the jackal, and the rabbit?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\18.png"
+    },
+    {
+     "illustration": 19,
+     "text": "The horse.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\19.png"
+    },
+    {
+     "illustration": 20,
+     "text": "Who is faster than the tortoise, the snake, the mouse, the lizard, the elephant,",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\20.png"
+    },
+    {
+     "illustration": 21,
+     "text": "the cat, the jackal, the rabbit, and the horse?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\21.png"
+    },
+    {
+     "illustration": 22,
+     "text": "The leopard.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\a7f124f0\\22.png"
+    }
+   ]
+  },
+  {
+   "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+   "title": "Is There Anyone Like Me?",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "da",
+   "adds": [
+    "-ra_island",
+    "da"
+   ],
+   "island": 5,
+   "course": "섬5 i5-l23-u4 d5 (#685)",
+   "via": "listen",
+   "pagesSha": "e538d1310c308a4e6c23495bf2e0d23bb5c687c2da5613fe96b53bd75bd4497e",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "another",
+      "page": 1
+     },
+     {
+      "word": "find",
+      "page": 7
+     },
+     {
+      "word": "only",
+      "page": 11
+     },
+     {
+      "word": "special",
+      "page": 11
+     },
+     {
+      "word": "world",
+      "page": 1
+     },
+     {
+      "word": "everywhere",
+      "page": 7
+     },
+     {
+      "word": "somewhere",
+      "page": 1
+     },
+     {
+      "word": "laugh",
+      "page": 4
+     }
+    ],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "curl",
+    "even",
+    "wonder"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "I wonder if there’s another me somewhere in the world.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Who looks the same. And talks the same.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "And even has my curls.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Someone with my eyes my ears. Who even has my laugh.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "Who can do what I can do …",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "… and can’t do what I can’t.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "I’ve looked and looked everywhere to find another me. I went down to the park and looked behind the trees.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "I looked around, up and down …",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "… at every single face.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "I couldn’t find another me in any single place.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "There’s only one me in the world! I’m special, oh it’s true!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "But not just me, don’t you see? There’s only one of you!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\b5f5c650\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "53c9cf47-187e-44cc-af62-1a01b64a8151",
+   "title": "Playtime",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u5 d5 (#870)",
+   "via": "listen",
+   "pagesSha": "2e69bf1d37aa6a44513a96f83baace2cd52da392f8c8d6e6a069aa8e040f9af7",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "ball",
+      "page": 1
+     },
+     {
+      "word": "drum",
+      "page": 1
+     },
+     {
+      "word": "cotton",
+      "page": 1
+     },
+     {
+      "word": "coconut",
+      "page": 7
+     },
+     {
+      "word": "leap",
+      "page": 3
+     },
+     {
+      "word": "shower",
+      "page": 7
+     },
+     {
+      "word": "game",
+      "page": 2
+     },
+     {
+      "word": "land",
+      "page": 3
+     }
+    ],
+    "names": [
+     "Golu",
+     "Chhotu"
+    ]
+   },
+   "nameCandidates": [
+    "Golu",
+    "Chhotu"
+   ],
+   "pressWords": [
+    "cotton",
+    "mighty",
+    "thud",
+    "thump"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "The little elephant's name was Golu. He was as round as a drum. The little rabbit was called Chhotu. He looked like a ball of cotton.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "They played together. One day, Golu said, “Let’s play a new game today.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "“You sit down. I’ll land on your back in one flying leap,” said Chhotu. Golu sat down. Chhotu took a mighty leap.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Thump! Chhotu landed on Golu’s back. “Wow!” laughed Golu. “My turn now. You sit down and I will leap on your back.”",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "“You?” asked Chhotu. “Yes, me,” said Golu. “How can you do that?” asked Chhotu.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Like this!\" Golu showed him.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Thud… thud… thud… A shower of coconuts came down on Golu’s head.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Golu ran away scared.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "One small coconut fell on Chhotu.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "That’s better, thought Chhotu, Better a coconut than an elephant on my head!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\53c9cf47\\9.png"
+    }
+   ]
+  },
+  {
+   "bookId": "38e3cd7e-b560-459d-b290-2197ef39b62b",
+   "title": "Different Houses",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u3 d5 (#860)",
+   "via": "listen",
+   "pagesSha": "4eb7b0ddf3e459a8025a49ffd652a481788afcfb3eff9f54eeba1ec3175d8d4d",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [],
+    "names": []
+   },
+   "nameCandidates": [],
+   "pressWords": [
+    "bamboo",
+    "cement",
+    "grocery",
+    "tailor",
+    "til"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "My house is made of bamboo. My house is up high next to the trees.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "My house is made of wood and it is on the ground floor. Mum and Dad sell groceries at our house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "My house is made of wood with tiled roof on top. I always play beneath the house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "My house is made of cement on the ground floor. My aunt sells fruit at my house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "My house is made of cement too, but it is on the first floor. My aunt opened a tailor shop at my house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "My house is made of wood at the top and of cement at the bottom. My brother opened a motor repair shop at my house.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "My house is made of wood floating on water. We can always fish.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "Our country has different kinds of houses. What does your house look like?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\38e3cd7e\\7.png"
+    }
+   ]
+  },
+  {
+   "bookId": "69985581-b57e-4f1a-ac58-04895ecb524d",
+   "title": "The best thing ever",
+   "source": "book_dash",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l30-u5 d5 (#900)",
+   "via": "listen",
+   "pagesSha": "7189a8c874f8a18db2d17e3118bcdabf6294c5c3b69f83f6ebfa48c366950816",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "build",
+      "page": 1
+     },
+     {
+      "word": "building",
+      "page": 1
+     },
+     {
+      "word": "bridge",
+      "page": 3
+     },
+     {
+      "word": "house",
+      "page": 12
+     },
+     {
+      "word": "things",
+      "page": 1
+     },
+     {
+      "word": "toys",
+      "page": 2
+     },
+     {
+      "word": "new",
+      "page": 5
+     },
+     {
+      "word": "visit",
+      "page": 4
+     }
+    ],
+    "names": [
+     "Muzi",
+     "uGogo",
+     "Gogo"
+    ]
+   },
+   "nameCandidates": [
+    "Muzi"
+   ],
+   "pressWords": [
+    "gogo",
+    "pointy",
+    "riverside",
+    "travellers",
+    "ugogo"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T21:17:05.232Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Muzi loves to build things. He dreams of building the best thing ever.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Once he built a shelter for his toys. But it wasn’t the best thing ever.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Yesterday he built a bridge for his animals. It was a good thing. But not the best…",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Today Muzi is going to visit uGogo. He is sad. Without his toys, how can he build the best thing ever?",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "At the bus stop, Muzi is amazed. He sees red things and blue things. Small things and big things. New things and old things.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "Muzi has a new idea for building the best thing ever.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "On the road to uGogo’s, Muzi finds many things. Long things and short things. Round things and square things.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "By the riverside, Muzi finds more things. Soft things and pointy things. Green things and brown things.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Look, Muzi! We are here.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "While uGogo bakes for the hungry travellers… Muzi builds.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "Gogo, Gogo! says Muzi. The world is full of toys. Look what I can build.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "Oh, Muzi, laughs Gogo. A new house for me. This is the best thing ever!",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\69985581\\11.png"
+    }
+   ]
+  },
+  {
+   "bookId": "fa24fd90-0d58-4dfd-bdca-f77431107351",
+   "title": "Alake loves visitors",
+   "source": "african_storybook",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l28-u5 d5 (#840)",
+   "via": "listen",
+   "pagesSha": "de6adc57f93e28b914987ce84fc70f5c197290f43303ea93579bdf1f03d37a3f",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 2,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "knock",
+      "page": 1
+     },
+     {
+      "word": "loud",
+      "page": 1
+     },
+     {
+      "word": "door",
+      "page": 1
+     },
+     {
+      "word": "mummy",
+      "page": 2
+     },
+     {
+      "word": "drink",
+      "page": 5
+     },
+     {
+      "word": "welcome",
+      "page": 4
+     },
+     {
+      "word": "proud",
+      "page": 7
+     },
+     {
+      "word": "perfect",
+      "page": 7
+     }
+    ],
+    "names": [
+     "Alake",
+     "Hassan"
+    ]
+   },
+   "nameCandidates": [
+    "Alake",
+    "Hassan"
+   ],
+   "pressWords": [
+    "grin",
+    "hostess",
+    "loud",
+    "rap",
+    "respond",
+    "visitor"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:35:07.746Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "Knock, knock! There is a loud rap on the front door.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Alake is very excited. \"Who is there?\" she asks. \"Mummy, we have a visitor!\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "\"Okay,\" her mum replies. \"That would be Mrs Hassan. Please open the door for her.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "Alake opens the door with a smile. \"Welcome ma, please come in. My mother will be with you soon.\" Mrs Hassan grins back at Alake.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "\"Can I get you anything to drink?\" asks Alake. \"I am fine, dear Alake, thank you,\" responds Mrs Hassan.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Good day, Mrs Hassan,\" says Alake's mum. \"Sorry I kept you waiting.\" \"No problem my friend, Alake looked after me.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "Alake's mum beams a smile. \"Yes, Alake is a perfect little hostess and I am so proud of her,\" she says to Mrs Hassan.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\fa24fd90\\7.png"
+    }
+   ]
+  },
+  {
+   "bookId": "0255fec3-5200-48b9-a7c8-0795c2b87faa",
+   "title": "Secret Owner",
+   "source": "lets_read",
+   "license": "CC BY 4.0",
+   "kids": true,
+   "band": "ra_island",
+   "adds": [
+    "ra_island",
+    "ra_sea"
+   ],
+   "island": 6,
+   "course": "섬6 i6-l29-u2 d5 (#855)",
+   "via": "listen",
+   "pagesSha": "c2c4b836af8b8c5778d58e7e9aad9eed33dc5b94325e3c600104e3b5a954bc8b",
+   "bundle": {
+    "revision": 1,
+    "status": "draft",
+    "release": null,
+    "level": 3,
+    "excluded": [],
+    "premeetWords": [
+     {
+      "word": "bag",
+      "page": 1
+     },
+     {
+      "word": "rooster",
+      "page": 1
+     },
+     {
+      "word": "tree",
+      "page": 1
+     },
+     {
+      "word": "stream",
+      "page": 5
+     },
+     {
+      "word": "cut",
+      "page": 6
+     },
+     {
+      "word": "catch",
+      "page": 9
+     },
+     {
+      "word": "trick",
+      "page": 12
+     },
+     {
+      "word": "lesson",
+      "page": 2
+     }
+    ],
+    "names": [
+     "Abaron",
+     "Aaron",
+     "Baaron",
+     "Arachchi"
+    ]
+   },
+   "nameCandidates": [
+    "Abaron",
+    "Aaron",
+    "Baaron",
+    "Abaran",
+    "Arachchi",
+    "Sri",
+    "Lanka"
+   ],
+   "pressWords": [
+    "assistant",
+    "certainly",
+    "official",
+    "thieves",
+    "tumbling",
+    "winked"
+   ],
+   "usage": {
+    "present": true,
+    "devOk": false,
+    "drafted_at": "2026-12-16T15:39:09.009Z"
+   },
+   "pages": [
+    {
+     "illustration": 0,
+     "text": "One day, Abaron stole a bag. It had a rooster inside it. He hid the bag in a tree and went into the forest.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\0.png"
+    },
+    {
+     "illustration": 1,
+     "text": "Aaron and Baaron saw Abaron stealing the bag. They wanted to teach him a lesson. They took the bag from the tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\1.png"
+    },
+    {
+     "illustration": 2,
+     "text": "Abaran saw Aaron and Baaron taking the bag he had hidden in the tree.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\2.png"
+    },
+    {
+     "illustration": 3,
+     "text": "He went up to them, but he was scared to ask for the bag. Aaron and Baaron began walking away from the forest. Abaron followed them.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\3.png"
+    },
+    {
+     "illustration": 4,
+     "text": "The three of them came near a stream. \"I will take the bag across,\" said Aaron. \"No! The bag might fall into the stream,\" said Abaron.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\4.png"
+    },
+    {
+     "illustration": 5,
+     "text": "\"Yes, the bag is quite heavy,\" agreed Aaron. He winked at Baaron. \"It might sink.\" \"Let’s cut the bag into two parts,\" said Baaron.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\5.png"
+    },
+    {
+     "illustration": 6,
+     "text": "\"No!\" shouted Abaron. \"Don’t cut the bag.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\6.png"
+    },
+    {
+     "illustration": 7,
+     "text": "\"Go where you have to go,\" said Baaron. \"We will certainly cut the bag in two.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\7.png"
+    },
+    {
+     "illustration": 8,
+     "text": "Abaron was worried about the rooster. He began shouting, \"Thieves! Thieves! They stole my bag. Catch them!\" Hearing Abaron’s cry, the Arachchi came running with his assistant. *An Arachchi is an important official native to Sri Lanka",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\8.png"
+    },
+    {
+     "illustration": 9,
+     "text": "\"Whose bag is this?\" he asked them. Aaron and Baaron winked at the Arachchi. He understood. They all said, \"It’s not ours.\"",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\9.png"
+    },
+    {
+     "illustration": 10,
+     "text": "\"Is that so? Then throw the bag into the stream,\" ordered the Arachchi. His assistant threw the bag into the stream. \"Oh no!\" shouted Abaron, and jumped into the stream.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\10.png"
+    },
+    {
+     "illustration": 11,
+     "text": "The rooster came tumbling out. Abaron had fallen for the Arachchi’s trick.",
+     "image": "C:\\Users\\kille\\AppData\\Local\\Temp\\claude\\409945cbfe235030\\b5384fb1-8a39-419d-be38-567e22a37b41\\scratchpad\\r17\\export\\img\\0255fec3\\11.png"
+    }
+   ]
+  }
+ ]
+}

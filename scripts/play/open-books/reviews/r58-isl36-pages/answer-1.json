@@ -1,0 +1,897 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-pages58-review-1",
+  "reviewed_at": "2026-12-28T04:26:45.367Z",
+  "stories": [
+    {
+      "id": "unit-fit6-i6-l26-u1",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "Camel is clear on the answer page 4 only; the clock (p2) and table (p7) pages have none. Ren looks the same on every new page.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "96cd97f1f082c9b370b626d6ae4216aad8adf3c4d00c7b867657edb9f95b1830",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren with a girl pointing toward the desert, with a desert thought bubble."
+        },
+        {
+          "page": 2,
+          "sha256": "3b8efbbfd7a69d83362cd9a7477ceaf75132e1c6b65217381b0526756f95bac5",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds up a red alarm clock."
+        },
+        {
+          "page": 3,
+          "sha256": "bf24d31c8cabec4ff8c0d8fc4e103990a05d5afc4d91dac798248986ece6d72d",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "The girl sleeps next to the alarm clock."
+        },
+        {
+          "page": 4,
+          "sha256": "26aa080dc9305ae81e8bbd5983ccd907ea2f24e187844400813140704fafb798",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A clear camel walking in the desert."
+        },
+        {
+          "page": 5,
+          "sha256": "a7e1419701c5abe5168ac6aef35cf877b06dca4d25f20213d3c8ebb75327e121",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A bright sun over hot desert dunes."
+        },
+        {
+          "page": 7,
+          "sha256": "319972256ea58b84e73b3fd56f130665845bdad8a8df48c2bac9251f392a7ad3",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A wooden table standing in the desert."
+        },
+        {
+          "page": 8,
+          "sha256": "a60b420bd9d4bb7a5d585eb06f1ac3325dd8275cc6fdd2d32fa410ffa033b578",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A friendly orange cat beside Ren."
+        },
+        {
+          "page": 9,
+          "sha256": "26288f6825d4b08c753aefa6765e55ceb9dbbabcad10a297ed85c65ab1a7ef39",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "The girl and the cat together."
+        },
+        {
+          "page": 10,
+          "sha256": "f68e7352a4dae8656f3beea5d325a6e02e8c207de3df49d15e0f21cb23d5825a",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A dog knocks at a door."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l26-u2",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The sand pile is only on answer page 6; the boat (p4) and moon (p9) pages are different. Ren stays the same.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "937356782d378ffc8fdd9a6feb551bb089c4726043eec18b95f55cc111db35ee",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren in a green valley under a big mountain."
+        },
+        {
+          "page": 2,
+          "sha256": "1e872bf2b2dc43e6764985b18ae43273a5db602311527e6fe58c121117eca4ae",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Morning sun over the mountain; Ren points at it."
+        },
+        {
+          "page": 3,
+          "sha256": "e9d8894492867d3c5a65a2c119a6f5bdd208cfad67c7cf4adce5f77753d7e83b",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren beside a winding river."
+        },
+        {
+          "page": 4,
+          "sha256": "a48110873fced3885d62ceebdd026f8d003250804f010ee2ff4374efcccab36b",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A red sailboat floating on the river."
+        },
+        {
+          "page": 6,
+          "sha256": "5a63b5ea9c46d91fc390d691751cb2736f00bfbb5deae8ab9506fcdbbf79fbc9",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren reaches toward a clear pile of sand."
+        },
+        {
+          "page": 10,
+          "sha256": "88728c6b895d9039da121e022ed8777ae7f560ac1eb5548947d3022d286180cf",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A small chest peeks out of a dusty mound and Ren wonders about it."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l26-u3",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The umbrella is only on answer page 3; the sun (p2) and apple (p5) pages show no umbrella. Ren stays the same.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "13198a89d3123905034c8808f7871a4c84397dea13bd2a335bd35d7be5243780",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren walks along a sunny beach shore."
+        },
+        {
+          "page": 2,
+          "sha256": "9174248d50ec5fc44401cea9ae90d6b0dbc58370f2ffdb90305dae21ed21fc75",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A shining sun over the beach."
+        },
+        {
+          "page": 3,
+          "sha256": "379675710043bc12a689813a7416b0ef78b6cba06da3b6fe19a3cadb046cae7b",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren stands in the shade of a beach umbrella."
+        },
+        {
+          "page": 4,
+          "sha256": "37cf681fff2a01e01bf582274f2f1e087d7332205c42971929a84f66a7cdbc90",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren chats with two friends (faceless felt figures)."
+        },
+        {
+          "page": 5,
+          "sha256": "8ded4d95b61d5a527fa8d579827aa96dcde3a5370c89c0abf639ce841b8c2fa9",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a red apple, mouth open for a bite."
+        },
+        {
+          "page": 6,
+          "sha256": "5bed3894fc0349ae7b04f47f7c4ae9bdd48efea9853b3d22cead0dca1618397a",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren plays with a pile of sand."
+        },
+        {
+          "page": 7,
+          "sha256": "a722643608d283325943648d9a0a563b0c9f47a255cd0acce89d03a74b3141d5",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A yellow bird flies toward Ren's apple."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l26-u4",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "Pink gum bubble only on answer page 8; the radio page (p4) and old pot page (p7) do not show it. Ren and the snow-leopard parents look the same throughout.",
+      "pages": [
+        {
+          "page": 2,
+          "sha256": "7053388a171f6cab08a5cb1e46c7adcd6b8fbdadaf036e1698ed7b90b92fee85",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Little red car ready to go; Dad at the wheel saluting as captain."
+        },
+        {
+          "page": 3,
+          "sha256": "ee75f15bc762ea3e12bc453d68715f3ca7c89f1368825e67fbdd61fef3bea2ae",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "The red car drives on a small quiet road in its lane."
+        },
+        {
+          "page": 4,
+          "sha256": "cb51941b23536514e64f5c9dadd5b743fd5088567d83c6e08b9624349bad256d",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Dad and Mom with a radio showing a low-battery sign."
+        },
+        {
+          "page": 5,
+          "sha256": "c4445c4d6dd439bc8bc7047f65f62a8a0f29c8e13e7a248df1131d0d2ba8c3e6",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren sings happily in the car next to the radio."
+        },
+        {
+          "page": 6,
+          "sha256": "1a38b87579eb8b95512e6307492cd9110cba9212a76973a1b81dddce420866dd",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren looks out at a bright blue sea."
+        },
+        {
+          "page": 8,
+          "sha256": "9178e8499cad991646ee07bd7cac036561a53060e8c1245bd2849c881295d686",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren blows a big pink gum bubble while Mom warns."
+        },
+        {
+          "page": 9,
+          "sha256": "af5b8decc9f91979469d6580a8b45a6d514a852b8f1f3322fabd610e1e52aac1",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Night highway with Ren exclaiming and Dad beside him."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l26-u5",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The needle is only on answer page 3; the pan (p5) and tomato (p7) pages show none. Ren and Mom look the same across pages.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "825adf76a4dd528c086a762f146c585d91e3fe7a6df28b01b9f6d0f3c88792ff",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren beside a woolly sheep."
+        },
+        {
+          "page": 2,
+          "sha256": "6842839bc99ebe9d00ba41525837fe6aca9799fde2fd55d362c6a7506bed7ff3",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren pats the sheep and imagines a wool hat."
+        },
+        {
+          "page": 3,
+          "sha256": "562d719da113130a215225ca5d9134e38fd180606e63349111b7f6999dfc742a",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Mom sews a wool hat with a needle and thread."
+        },
+        {
+          "page": 4,
+          "sha256": "b8c026973cb3498d0613b486221f7cabff774ccdbafadf76c59175cbbf5ef636",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren hugs Mom."
+        },
+        {
+          "page": 5,
+          "sha256": "e113d0efa2dd592ecf975d89a0ca33e9155adb2963905cc54a4ccc06dcbf756e",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A large frying pan for supper."
+        },
+        {
+          "page": 6,
+          "sha256": "8e44c71c88daa92db8adc94636a0c3515dcdb0131892a0c6ce9ea90a51159f65",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds an egg by a pan; Dad is ready to fry it."
+        },
+        {
+          "page": 7,
+          "sha256": "31edc34b817b31145d936331020c122ef615631ef3e8ab429a4af03f0c90ff00",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a tomato over a fried egg with red sauce."
+        },
+        {
+          "page": 8,
+          "sha256": "f46e85ca68e215d9e08e2394f63cb905dea38ffb41b2ead21dcd0dd86b7a644c",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren points at a big tree."
+        },
+        {
+          "page": 9,
+          "sha256": "1ea6bf9b82745b08afe672bf6fdf1b2e263effe64789286d42c05efbe9582027",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren looks at the tree."
+        },
+        {
+          "page": 10,
+          "sha256": "c3fb6da69367d78b1b191d8bc8f0aea06622708aba3f1642385ae7808c0453dd",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Recap: hug with Mom plus wool, sewing kit and egg with sauce."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l26-u6",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The radio is only on answer page 7; the box (p4) and pot (p9) pages have none. Ren is the same on every new page.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "025542f9fd7650e7b87a276fbabd5caa2bc4585da2885c343b3fe7594f0c2eaf",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a story map with a camel walking in the desert."
+        },
+        {
+          "page": 2,
+          "sha256": "2d7c44a0689d1c09beed62333785e1a902f90bba4930f096f1fb28075280d146",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren taps an alarm clock."
+        },
+        {
+          "page": 3,
+          "sha256": "ca98d8a18b496d81f2b3cdeb30f9ae1cfd3450dfa6897c9540bf2b4a523ea554",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A wooden boat at a river between dunes."
+        },
+        {
+          "page": 4,
+          "sha256": "5c5027d90b097ff384f33331835f41e7742d779fda84d89f06978ee53f0cb38d",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "An open cardboard box."
+        },
+        {
+          "page": 5,
+          "sha256": "363203e0f284296d227aac479a6808e8145e2b08f03a1c37fa915e2905917437",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren on a sunny beach shore."
+        },
+        {
+          "page": 6,
+          "sha256": "3e6fc22f2f082c7894fd00407b94ea58757b87270bbad88f124b3aaf210ef79d",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A sailing ship; Ren salutes like a captain."
+        },
+        {
+          "page": 7,
+          "sha256": "8a0ee469a100b7b932b9ea088b09bc089df48ca86cd1147c348f74ec7839520c",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A radio and Ren holding a battery."
+        },
+        {
+          "page": 8,
+          "sha256": "0cd312ee71d42e065591c1f883f551d0041c9174be6a82b8602fc5689b502120",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a needle and thread over a knitted hat."
+        },
+        {
+          "page": 9,
+          "sha256": "a9d9255ceac79ce1a7d7f2813b95dbfaa9db71ac280ebfc014d4e6f50f63bfdd",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A steaming pot; Ren holds eggs."
+        },
+        {
+          "page": 10,
+          "sha256": "331bf67e35e1e2ec021d20f8884b655203867b58d0d2c41280e83f9e8eae65d0",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren hugs Mom, eggs and the story map nearby."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l27-u1",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "Of the choices, only answer page 4 shows the apple (p3 is roses in fog, p6 is two friends). The boy and Ren stay consistent.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "d24196f92e1f79914216c2b1f3b3e1a30b15233a6d524651cfbb6df446b2e63a",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A happy boy leaps toward a rose bush with buds."
+        },
+        {
+          "page": 2,
+          "sha256": "daacd9cdc8269f76c04cc02a09dedcaea3e90d74b3be250a3f99bdb50883562b",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Fog rolls in; the boy and a worried Ren by the roses."
+        },
+        {
+          "page": 3,
+          "sha256": "c73ae27d70f4b87f355a2fe81e38b449131f3b8fc18a5ed97583d4ff21931cf1",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Rose bush in soft fog."
+        },
+        {
+          "page": 4,
+          "sha256": "51ee0957b21c7b10cb4862c27b0b7995c41a9f80ffced88b4af9bc2451e1fe5b",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren offers a red apple to the boy."
+        },
+        {
+          "page": 5,
+          "sha256": "3ef8b36d58e79c5043a72268e925656852ca5964e1ef949b88cee4ac900eda69",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "The boy jumps happily holding an apple."
+        },
+        {
+          "page": 7,
+          "sha256": "46d76193ee6cf16b83feefea681477df7fd1705e6f7e1ead6f59e16ba2521ad7",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "The boy faces a big crowd of felt figures."
+        },
+        {
+          "page": 8,
+          "sha256": "510f7cedc076b5cd140215e767c65d756132827f6273cf8784d06d10f8678d24",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren shows the boy a red rose bud."
+        },
+        {
+          "page": 9,
+          "sha256": "7417e14bd7b241891f956d9a20020c53af2e6ad8e301fbd447122090292ca5b9",
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "The boy lies face down on the grass outdoors, so neither sleep nor a smile is readable; he looks fallen rather than asleep."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l27-u2",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "No new pages; the tape is only on answer page 6, not on the box (p4) or Dad (p9) pages.",
+      "pages": []
+    },
+    {
+      "id": "unit-fit6-i6-l27-u3",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The umbrella is only on answer page 7; the door (p4) and cat (p8) pages show none. Ren looks the same on every new page.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "175837c1c0014710e004d394d522c45aeba13e7551bb59ad96ebbd0744134e62",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Rain falling into a puddle."
+        },
+        {
+          "page": 2,
+          "sha256": "343b846555b5b1bc8513fe3f1ed33286a438165862b2964dd877783b7a76b0c4",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "An open window with rain coming in."
+        },
+        {
+          "page": 3,
+          "sha256": "121cc16cf6a912f02142a69f24b8a3e3f0ad4c59729c403e1a52c649e975e980",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren shuts the window."
+        },
+        {
+          "page": 4,
+          "sha256": "ac7f5b062bdcace895898565bd01b84ddccd8f0d9048701d56dbb61c199eb9cf",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A shut door."
+        },
+        {
+          "page": 5,
+          "sha256": "d3d5e124f1c8b274799a2b62db523eeb645b7957be89c90d4fa405bde1dcc442",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren looks out into the rain for the cat."
+        },
+        {
+          "page": 6,
+          "sha256": "23ac14e3010d264da86ef2c31a8557dd6b6fb106dd1b38911e1f3f691c8d2dc3",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "The cat paws at a shut red door in the rain."
+        },
+        {
+          "page": 7,
+          "sha256": "0ee7e94e94bed37202036d79d78c428eb6b04f052631907389b14b1c7850e819",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren goes out under a yellow umbrella."
+        },
+        {
+          "page": 9,
+          "sha256": "c7c24078378447fdc62d554ccb664bab5eef6711d0b9a29fef4e3056eadadbda",
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "Ren sleeps, but the door behind him is wide open to the rain, which goes against the story where the door was just shut."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l27-u4",
+      "question_ok": true,
+      "consistent": false,
+      "usage_ok": true,
+      "why": "The bridge is only on answer page 6. Dad is not consistent: blue sweater and brown trousers on p2, red sweater and green trousers on p5 and p7, and that same red-sweater man stands in for Mom on p6.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "ef09e96c1f6458446d48efd0f7b92873236db547cc1a2e4ce30c173468a49493",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren shows a narrow winding road."
+        },
+        {
+          "page": 2,
+          "sha256": "c63647893a04b288c7bf90a2fd565e167fa63415403b63a25dbb4294c4844469",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren and Dad by the narrow road."
+        },
+        {
+          "page": 3,
+          "sha256": "964a97ce2afc37db7b261b8d0f378e7d48fd816321ae6f8963461d2a474e16e9",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren kneels and picks up a stone."
+        },
+        {
+          "page": 4,
+          "sha256": "7b3702fb263844139243457d1350af3db5566668009a963847db6070f156eb4a",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Mom kneels and touches the smooth stone."
+        },
+        {
+          "page": 5,
+          "sha256": "0c11ecfa37f269e4ec613cbc47ad5387de7e2d89ca2da5504a51c5dd28182c8e",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Dad points at a wide river."
+        },
+        {
+          "page": 6,
+          "sha256": "f3b0532cfb7398006b755b05d887c77c80bada64d1229e9b9040b09e80fa7a48",
+          "match": false,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "fail",
+          "why": "The text says Mom exclaims, but the adult shown is the short-haired man in a red sweater (Dad on p5 and p7); Mom is not there."
+        },
+        {
+          "page": 7,
+          "sha256": "1b0b29cc68cd4041ad40ec194227dc1b5155b2cc23cb669bab60182320ebe386",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Dad and Ren talk on the path; Dad agrees."
+        },
+        {
+          "page": 8,
+          "sha256": "1a50fb66169a70aa11a42385855f17a767cd84f3f3f36458dd9f67d0872a2350",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Night; Ren holds up his smooth stone."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l27-u5",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The zebra is only on answer page 6; the scarf (p4) and elephant (p7) pages have none. Ren is the same on every new page.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "65ed847bbcfe40ced249faf19e3dde71a1638edc6cea76e9ed9404b860e1b356",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren writes in an open diary."
+        },
+        {
+          "page": 2,
+          "sha256": "f354498f0fc3d66d9a3f0eb11df9fe246a880a4e3a6a8e1f9b6d8dbb5dfd9dcd",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren measures sugar from a bowl with a scoop."
+        },
+        {
+          "page": 3,
+          "sha256": "1d601ebac591778d527024271c72f9fa6bd0e4b5d7655110f2191a807846e01c",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A cake with a flower pattern on top."
+        },
+        {
+          "page": 4,
+          "sha256": "e0ff50b2810a9ddee99c6c66543c28b85851cfdbcfd938ee9ba40b95e9385d96",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a red scarf with striped lines."
+        },
+        {
+          "page": 5,
+          "sha256": "acfcec3d114901799a6cdaa164a9244027f18429ceddfc3047284cd8e338b6e3",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren presses a pink button; no bell anywhere."
+        },
+        {
+          "page": 8,
+          "sha256": "e4f98ca5811bb8c26fc891febec19d9f7cb39cc7e4cb50536ca1710df6ab7892",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren measures the road home on a map with a tape; tick marks only."
+        },
+        {
+          "page": 9,
+          "sha256": "5065ffe99af100156e30f5dea42afe2fc48a1320e7919f8fdaa3911d06539cf3",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren presses the lock on a shut diary."
+        }
+      ]
+    },
+    {
+      "id": "unit-fit6-i6-l27-u6",
+      "question_ok": true,
+      "consistent": true,
+      "usage_ok": true,
+      "why": "The rose is only on answer page 3; the window (p2) and stone (p5) pages have no rose. Ren is the same on every new page.",
+      "pages": [
+        {
+          "page": 1,
+          "sha256": "30b03909a26196cdf0c4939f76d3f4eccf400b68f4877cf1c3770a9ac2da2972",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren shushes beside a boy asleep in bed."
+        },
+        {
+          "page": 2,
+          "sha256": "b3fb53448e523e782772ca02f060f6a4f10d179c7ecab3fb96cf665e21ac4c75",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren reaches to shut a wide-open window, looking cold."
+        },
+        {
+          "page": 3,
+          "sha256": "d93109216fe97c200b1eca416643266731c41035b53483eb4feb003702bd6078",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a red rose in bloom."
+        },
+        {
+          "page": 4,
+          "sha256": "2adc808ce2348ac1b952b4eb94838287743f3460f20c514612c85c955df22825",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a crisp red apple."
+        },
+        {
+          "page": 5,
+          "sha256": "5067264d1ec4f4fa658060516d26a12a2f13b45ed97b422d2c53e216e0ced9be",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Ren holds a smooth grey stone."
+        },
+        {
+          "page": 6,
+          "sha256": "91c2160160c619092959f8a411ab6d572a5e55138844a7f7684384838d314a64",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "Paper, scissors, glue and a card with a pattern."
+        },
+        {
+          "page": 8,
+          "sha256": "136c1a8347a1bc67ecc337f69623e6698d3bb3de0d0ea0cb91ac1ffb680c72bf",
+          "match": true,
+          "extra": false,
+          "kid_ok": true,
+          "verdict": "pass",
+          "why": "A sleepy, yawning Ren by his bed."
+        }
+      ]
+    }
+  ]
+}

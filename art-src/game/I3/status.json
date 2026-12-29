@@ -1,0 +1,91 @@
+{
+  "asset": "island3-level-map",
+  "design": "PLAY_GAME_ART_DESIGN §3.1/3.2/5 phase 2",
+  "image": "art-src/game/I3/island3-level-map.png",
+  "image_sha256": "2d97faca0f5ac3b9ad9f5953bf9a41fe1a77368b23203db079f1a3d576e7cf2a",
+  "attempts": 3,
+  "visual_reviews": [
+    {
+      "path": "art-src/game/I3/judge/terra-map-r2.json",
+      "sha256": "7a72282eef041ec0a2659bae81783cd83bc7611de0d81c633d4d08b4b58e6e07",
+      "visual_verdict": "PASS",
+      "actual_model": "unconfirmed",
+      "git_sha256": "610c6ec71f552a7a2a1a9260f9c97e67b9c6c43ed38038547d78844d6879eb93",
+      "sha256_basis": "working file; git_sha256 binds the CRLF-normalized committed evidence separately"
+    },
+    {
+      "path": "art-src/game/I3/judge/sol-map-r2.json",
+      "sha256": "26545868e130801dfb716fccc7f1116c2fd551469fb5ab4bf84ce3bbadcdeceb",
+      "visual_verdict": "PASS",
+      "actual_model": "unconfirmed",
+      "git_sha256": "26545868e130801dfb716fccc7f1116c2fd551469fb5ab4bf84ce3bbadcdeceb",
+      "sha256_basis": "working file; git_sha256 binds the CRLF-normalized committed evidence separately"
+    }
+  ],
+  "acceptance": "VISUAL_PASS_WITH_EXPLICIT_DISTINCT_MODEL_SELECTION",
+  "delivery_allowed": true,
+  "app_connected": true,
+  "reason": "The two explicitly selected models both passed R3 and the final encoded bytes. No response-body model name was inferred.",
+  "additional_acceptance": "R27 connected all 30 canonical curriculum positions. Read-only component browser checks passed at 1024x768, 1180x820 and 1194x834 with normal/reduced motion: 64px minimum hits, touch gating, keyboard order, completed flags and progress scenes. Authenticated production use is not verified.",
+  "new_art_types": 1,
+  "generation_calls": 1,
+  "edit_calls": 2,
+  "acceptance_history": [
+    {
+      "state": "BLOCKED_MODEL_IDENTIFICATION",
+      "reason": "Review sessions do not expose their actual model identifiers; distinct-model requirement is unverified. Do not infer identities from agent nicknames."
+    },
+    {
+      "state": "BLOCKED_VISUAL_REVIEW_DISAGREEMENT",
+      "reason": "Explicitly selected independent review sessions disagree: FAIL on distinct five-zone scenery and route termination; PASS on general capacity and continuity. The stricter verdict governs; no artwork shipped."
+    }
+  ],
+  "bound_reviews": [
+    {
+      "path": "art-src/game/I3/judge/terra-map-r2-bound.json",
+      "sha256": "5b9ba95acc9b8689388de621f856a16a6d285db3b8275c131d290d26f222370a",
+      "configured_model": "gpt-6.1-terra",
+      "model_binding": "explicit spawn_agent model override, fork_turns=none",
+      "response_model": null,
+      "visual_verdict": "FAIL",
+      "git_sha256": "5b9ba95acc9b8689388de621f856a16a6d285db3b8275c131d290d26f222370a"
+    },
+    {
+      "path": "art-src/game/I3/judge/sol-map-r2-bound.json",
+      "sha256": "8c8d6c4397b866f81120c6718e39c42f3da2e2fdb3ce693455e8f06386c605d6",
+      "configured_model": "gpt-6.2-sol",
+      "model_binding": "explicit spawn_agent model override, fork_turns=none",
+      "response_model": null,
+      "visual_verdict": "PASS",
+      "git_sha256": "8c8d6c4397b866f81120c6718e39c42f3da2e2fdb3ce693455e8f06386c605d6"
+    }
+  ],
+  "follow_up": [
+    "30 unit coordinates and hit areas",
+    "map path traversal coordinates",
+    "application connection and landscape pad verification"
+  ],
+  "final_webp": "apps/web/public/kids/papercut/island3-level-map.webp",
+  "final_webp_sha256": "2839ea8416d7528ac4913e000f4cad1251e431b0f067510a59a492319ea1d2e5",
+  "reviews": [
+    {
+      "path": "art-src/game/I3/judge/terra-map-final.json",
+      "configured_model": "gpt-6.1-terra",
+      "model_binding": "explicit collaboration.spawn_agent model selector, fork_turns=none",
+      "response_model": null,
+      "sha256": "0cd1354127393eee204605a71987f6fd785e4aff2d2f23a7cb950e0088fdb77e",
+      "verdict": "PASS",
+      "git_sha256": "0cd1354127393eee204605a71987f6fd785e4aff2d2f23a7cb950e0088fdb77e"
+    },
+    {
+      "path": "art-src/game/I3/judge/sol-map-final.json",
+      "configured_model": "gpt-6.2-sol",
+      "model_binding": "explicit collaboration.spawn_agent model selector, fork_turns=none",
+      "response_model": null,
+      "sha256": "129eb47cd02ad647b519de6c1f73c134cd9a66266c5c1c329098650d513f5195",
+      "verdict": "PASS",
+      "git_sha256": "129eb47cd02ad647b519de6c1f73c134cd9a66266c5c1c329098650d513f5195"
+    }
+  ],
+  "delivery_receipt": "art-src/game/I3/delivery.json"
+}

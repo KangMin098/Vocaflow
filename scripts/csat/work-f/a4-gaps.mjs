@@ -22,7 +22,7 @@
 //   ok                 링크가 나가고 화면이 열린다
 //
 // 출력: <out>/a4-gaps.json(요약 · 회차별 · 유형별 · 목록) · 콘솔 요약.
-// 실행(저장소 루트): node scripts/csat/work-f/a4-gaps.mjs [--out D:/workspace/work-f-data/research/a4]
+// 실행(저장소 루트): node scripts/csat/work-f/a4-gaps.mjs [--out D:/workspace/projects/_workspace-materials/work-f-data/research/a4]
 // 쓰기 없음. 재실행 안전.
 
 import fs from 'node:fs'
@@ -31,7 +31,7 @@ import { createScriptClient } from '../../lib/supabase-client.mjs'
 
 const argv = process.argv.slice(2)
 const oi = argv.indexOf('--out')
-const OUT = path.resolve(oi >= 0 ? argv[oi + 1] : 'D:/workspace/work-f-data/research/a4')
+const OUT = path.resolve(oi >= 0 ? argv[oi + 1] : 'D:/workspace/projects/_workspace-materials/work-f-data/research/a4')
 
 function loadEnv(file) {
   if (!fs.existsSync(file)) return

@@ -26,7 +26,7 @@
 // 가중 비율 = Σ(층 가중치 × 그 층 결함 문항) ÷ Σ(층 가중치 × 그 층 표본) — 층 가중치는 manifest.strata[].weight.
 // 전수 검색 대상 = 확정 결함 가중 비율 ≥ 5% 또는 표본 3문항 이상인 코드(REVIEW_GUIDE §5).
 //
-// 실행: node scripts/csat/work-f/a2-tally.mjs [--dir D:/workspace/work-f-data/research/a2] [--check-only]
+// 실행: node scripts/csat/work-f/a2-tally.mjs [--dir D:/workspace/projects/_workspace-materials/work-f-data/research/a2] [--check-only]
 //   --check-only  형식 검사만 — 일치도 · 갈린 문항 · 결함 비율을 **계산하지도 출력하지도 않고** 파일도 쓰지 않는다.
 //                 검수 도중 검수자가 자기 출력을 점검할 때 쓴다(다른 검수자 결과가 보이면 독립성이 깨진다).
 //                 --reviewer A|B|C 를 주면 그 검수자 출력만 검사한다.
@@ -73,7 +73,7 @@ if (ONLY_REVIEWER && !CHECK_ONLY) {
   process.exit(2)
 }
 const di = argv.indexOf('--dir')
-const DIR = path.resolve(di >= 0 ? argv[di + 1] : 'D:/workspace/work-f-data/research/a2')
+const DIR = path.resolve(di >= 0 ? argv[di + 1] : 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2')
 const CHECKS = ['evidence', 'distractors', 'clues', 'language']
 const CODES = new Set(['E0', 'E1', 'E2', 'E3', 'E4', 'C0', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'H1', 'H2', 'H3', 'H4', 'L1', 'L2', 'L3', 'L4', 'X1'])
 const VERDICT = new Set(['pass', 'fail', 'na'])

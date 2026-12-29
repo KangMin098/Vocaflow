@@ -1,0 +1,22 @@
+{
+ "schema": "narration-audit/1",
+ "bundle_id": "c1d3cc46-febb-4c6c-99a3-87d83032a624",
+ "book_id": "20d4f869-2729-45d6-8137-ca3a167b3242",
+ "model": "gemini-3.5-flash",
+ "served_models": [
+  "gemini-3.6-flash"
+ ],
+ "runner_model": "gemini-3.8-flash-tts",
+ "elements_sha256": "0dae3df3b6d3cfdb3c4422f29eff41be14792c579b7542659ddbcf4327ed3f51",
+ "clips_sha": "bc6b6506569ae2a64bba58bcfda967b394e8a4fbb313190261d82e2c13c18dde",
+ "sets": [
+  "clear"
+ ],
+ "clips": 7,
+ "heard": 7,
+ "meaning_changes": [],
+ "name_only": [],
+ "minor": [],
+ "at": "2026-12-25T05:51:21.799Z",
+ "tool": "scripts/play/open-books/narration-audit.mts"
+}

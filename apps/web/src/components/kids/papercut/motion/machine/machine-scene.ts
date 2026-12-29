@@ -8,11 +8,16 @@ import { SequencePlayer, type Sequence, type Step } from '../castle/sequence'
 import { EASE, Tweens } from '../castle/tweens'
 import { ambientScale, seeded, type Feature } from '../core'
 import type { ShellHandle, ShellHooks, ShellIO } from '../MomentShell'
+import { benchUrl } from '../world/ground'
 import type { SceneContext } from '../PixiStage'
 import { chain, trainAngles, travel, type Placed } from './gears'
+import { pictureTexture, type PictureRef } from '../picture'
+import { stageNow } from '../grow/stages'
 import sequences from './machine-sequences.json'
 import { makeMachineKit } from './parts'
 
+/** 작업대 위에서도 자란 만큼 크다 */
+export const TALLER = { 1: 1, 2: 1.1, 3: 1.26 } as const
 export type MachineAssets = { atlas: string; bg: string; pipSheet: string; pipSit: string; pipCheer: string }
 export type MachineName = 'item' | 'crane'
 export type CraneWord = 'up' | 'down'
@@ -40,9 +45,9 @@ export function artFoot(t: Texture): number {
   return 1
 }
 
-export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: { name: MachineName; assets: MachineAssets; item?: string; word?: CraneWord }): Promise<ShellHandle> {
+export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: { name: MachineName; assets: MachineAssets; /** 한 장짜리 그림 주소, 또는 묶음의 한 칸 */ item?: string | PictureRef; word?: CraneWord }): Promise<ShellHandle> {
   const { PIXI, root, size, reduced } = ctx
-  const A = input.assets, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [input.item] : [])]
+  const A = { ...input.assets, bg: benchUrl(input.assets.bg) }, urls = [A.atlas, A.bg, A.pipSheet, A.pipSit, A.pipCheer, ...(input.item ? [typeof input.item === 'string' ? input.item : input.item.src] : [])]
   await PIXI.Assets.load(urls)
   const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const tw = new Tweens(reduced), rnd = seeded(41), kit = makeMachineKit(PIXI, tex(A.atlas)), isItem = input.name === 'item'
@@ -86,7 +91,7 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
     }
     for (const r of rollers) r.rotation = slide / R
   }
-  const itemPic = input.item && isItem ? new PIXI.Sprite(tex(input.item)) : null, itemUnit = itemPic ? 118 / Math.max(itemPic.texture.width, itemPic.texture.height) : 1
+  const itemPic = input.item && isItem ? new PIXI.Sprite(typeof input.item === 'string' ? tex(input.item) : pictureTexture(PIXI, tex(input.item.src), input.item)) : null, itemUnit = itemPic ? 118 / Math.max(itemPic.texture.width, itemPic.texture.height) : 1
   const itemGlow = new PIXI.Sprite(kit.tex.glow)
   if (isItem) {
     for (const x of [BELT.from + 70, BELT.to - 40]) { shadow(back, x, BENCH + 2, 26); put(back, kit.sprite('leg', 0.5, 1), x, BENCH) }
@@ -116,7 +121,7 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
   }
 
   // ── 핍 ──
-  const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(176)
+  const pip = pipMaker(PIXI, { sheet: tex(A.pipSheet), sit: tex(A.pipSit), cheer: tex(A.pipCheer) }, reduced)(176 * TALLER[stageNow()])
   const feet = { x: 142, y: BENCH }
   const shade = shadow(actors, feet.x, BENCH + 3, 48); pip.view.position.set(feet.x, feet.y); actors.addChild(pip.view)
 
@@ -163,7 +168,7 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
       case 'machine.crane.lift': case 'machine.crane.lower': { const y0 = loadY, y1 = s.move === 'lift' ? CRANE.high : CRANE.low; over(instant, 1.1, k => { loadY = y0 + (y1 - y0) * k; layLoad() }, EASE.inOut); break }
     }
   }
-  let bouncing = false
+  let bouncing = false, told = 0
   const cheer = (instant: boolean) => { bouncing = true; pip.cheer(); if (!instant) void tw.run(0.5, k => { pip.view.y = feet.y - 42 * Math.sin(Math.PI * k) }, EASE.linear) }
   const relayout = (w: number, h: number) => {
     const fit = fitStage(w, h)
@@ -182,6 +187,8 @@ export async function buildMachineScene(ctx: SceneContext, io: ShellIO, input: {
     tick(dt, now) {
       tw.advance(dt); player?.advance(dt)
       if (crown) crown.rotation = Math.sin(now * 1.3) * 0.012 * ambientScale(io.listening(), reduced) + Math.sin(drive * 9) * 0.02
+      // 낱말이 들리는 동안 그 물건이 살랑거린다: 말과 물건이 한 짝으로 보이고, 긴 낱말에도 멈춰 서지 않는다
+      if (itemPic && !reduced) { told += ((io.voice?.() && io.listening() ? 1 : 0) - told) * Math.min(1, dt * 9); itemPic.rotation = 0.07 * told * Math.sin(now * 6.4) }
       pip.tick(dt, now); shade.alpha = Math.max(0.25, 1 - (feet.y - pip.view.y) / 160)
       for (let i = bits.length - 1; i >= 0; i--) { const b = bits[i]; b.life += dt; if (b.life >= b.max) { b.s.destroy(); bits.splice(i, 1); continue } b.vy += b.g * dt; b.s.x += b.vx * dt; b.s.y += b.vy * dt; b.s.rotation += b.spin * dt; b.s.alpha = 1 - (b.life / b.max) ** 2 }
     },

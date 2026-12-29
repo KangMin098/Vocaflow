@@ -1,0 +1,48 @@
+{
+  "type": "ai_review_art_delivery",
+  "asset": "stage-desk-island2",
+  "reviews": [
+    {
+      "path": "art-src/game/stage/judge/sol-stage-desk-island2-r32.json",
+      "sha256": "d4b1db3a28007ec02b3c15aa49e1cf8ff92fa6b885e2d372f497dcc4835d752f",
+      "git_sha256": "d4b1db3a28007ec02b3c15aa49e1cf8ff92fa6b885e2d372f497dcc4835d752f",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/stage/judge/terra-stage-desk-island2-r32.json",
+      "sha256": "fa340e50d3c22d8cd777cf30f167b696b2c66caf107d0728b5264f121f49ec84",
+      "git_sha256": "2845ce472058df2b7b33027304b0793cd7ae4b5f223aa4f5bd300d175cdba5b1",
+      "verdict": "PASS",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "files": [
+    {
+      "path": "art-src/game/I2/stage/stage-desk-island2.png",
+      "sha256": "d541268c70999360802cfbb14d8afcc8720a6b630e1760267f88d0dfee466524",
+      "bytes": 2381001,
+      "size": [
+        1536,
+        1024
+      ],
+      "source_candidate": "art-src/game/stage/_wip/r32/stage-desk-island2.png"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/stage-desk-island2.webp",
+      "sha256": "d098ec4f2b7c19b634713a34b0dc1f4b30fc82d48e81ea86952d8f1f9a608a27",
+      "bytes": 187500,
+      "size": [
+        1536,
+        1024
+      ],
+      "source_candidate": "art-src/game/stage/_wip/r32/stage-desk-island2.webp"
+    }
+  ],
+  "logical_artworks": 1,
+  "production_tool": "image_gen",
+  "production_model_variant": null,
+  "scope": "Artwork acceptance; app display independently reviewed separately."
+}

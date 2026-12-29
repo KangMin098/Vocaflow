@@ -1,0 +1,49 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:39:30.154Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/bear/rig.json": "6e76b2c1e81ba344981fd962048ec46242c3ec3c468020bff6bf38e15e7096cf",
+      "cutout/animals/bear/body.png": "73a8c62610670e091d1de0a2eee3b8904c0ea7db4066173d5ed51fcddf125aa6",
+      "cutout/animals/bear/head.png": "9bd32d8956a2e29a74e3c4694d416d7b53509c8d8ea2db5aed6a7acfe892f519",
+      "cutout/animals/bear/tail.png": "5c367bf13bf39f6f9632c71ad935e1c9d52293feabd9692f8f4e89ab6e63ef51",
+      "cutout/animals/bear/leg-upper-front-near.png": "5d190a42b97750c1f700d4ae3cafed617f805ffd55b21d1c766fa69cb21d7904",
+      "cutout/animals/bear/leg-upper-front-far.png": "8a25e5eb9e67f5b72d5ebc089add2cf7373028a80fb5b8a147f310c1357bdd5a",
+      "cutout/animals/bear/leg-upper-back-near.png": "b51b26eefd81a23a4ab7c8f9558d74ed8017e9dfc29d577424ae740a38183c59",
+      "cutout/animals/bear/leg-upper-back-far.png": "bc22bc0f91128d0425015b530bf0661e6123ad5b522ca39ca463f2b5c637d739",
+      "cutout/animals/bear/leg-lower-front-near.png": "04cbed3315c036c1039f777b71fdcdc3b9ededba034981c9599817fe132f24dd",
+      "cutout/animals/bear/leg-lower-front-far.png": "5357e05d35986bec74a42f8b25944e0bb5c9935932dd2d442ab6b0437ca7df29",
+      "cutout/animals/bear/leg-lower-back-near.png": "9b894ca492aeebde35e36610a0ef8b04e02261488b1a1d3d5eeda064676f229a",
+      "cutout/animals/bear/leg-lower-back-far.png": "22f37b44a3e2da3476796efe743bfbebfbd9945aac8bb4c745e2609002461b67"
+    }
+  },
+  "verdict": "pass",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": true
+  },
+  "fix": "",
+  "note": "갈색 펠트 곰이 옆을 보고 네 발로 서 있으며, 낱말 그림과 같은 귀·크림색 주둥이·빨간 볼·크림색 발바닥으로 같은 곰으로 읽힌다. 조각 11개가 따로 떨어져 있고, 다리·꼬리마다 둥근 이음 원이 붙는 조각과 틈 없이 겹친다. 검은 바탕에서 2배로 키워 봐도 청록 번짐·흰 테·잘림은 없다.",
+  "seen": [
+    "완성: 왼쪽을 보는 갈색 펠트 곰, 둥근 귀 둘·크림색 주둥이·빨간 볼·웃는 입, 다리 넷(먼 쪽 다리는 뒤에 겹침), 엉덩이 뒤 둥근 꼬리, 글자 없음",
+    "조각: 머리·몸통·꼬리(이음 원+공)·윗다리 4(위쪽에 둥근 이음 원)·아랫다리 4(위쪽 이음 원+크림색 발바닥), 모두 11개가 따로 떨어져 있음",
+    "낱말 그림: 정면에 앉은 갈색 종이 곰, 크림색 주둥이·빨간 볼·크림색 발바닥",
+    "기준 재료: 바느질 선이 있는 종이·펠트 공예 소품 다섯(새·크레용·소라·확성기·책)",
+    "확대(귀·꼬리·발·다리 이음 부분): 가장자리가 깔끔하고 청록 점·흰 테·잘림 없음"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "story-unit-fit-animal-homes-p6": {
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": true
+    },
+    "gaze": "n/a",
+    "count": null,
+    "note": "회색 쥐와 노란 신발 한 짝이 나란히 있고 쥐가 신발 안에 들어가지 않았다. 앞쪽 신발과도 동일하다.",
+    "fix": null,
+    "seen": [
+      "p6.r1.png",
+      "ref-pip.png",
+      "ref-island1.r2.png",
+      "ref-props.png",
+      "mouse.png",
+      "shoe.png"
+    ],
+    "verdict": "pass",
+    "admin": {
+      "match": true,
+      "extra": false,
+      "kid_ok": true,
+      "consistent": true,
+      "question_ok": true,
+      "gaze_ok": true
+    },
+    "judged_verdict": "pass"
+  },
+  "_meta": {
+    "judge": "codex independent fresh subagent (ai_review · no creation · no prior verdict)",
+    "model": "GPT-6.2",
+    "at": "2026-12-26T08:38:55.131592+00:00",
+    "table": "r16-unified(seven+admin+gaze) · visual review from handover request",
+    "image": "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-homes/p6.r1.png",
+    "image_sha256": "954cf668c12a8b52f134cbf94ed599b0cdd4978b2b19c5af76dcbb4d047ea193",
+    "attachments_sha256": {
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/_wip/unit-fit-animal-homes/p6.r1.png": "954cf668c12a8b52f134cbf94ed599b0cdd4978b2b19c5af76dcbb4d047ea193",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-pip.png": "31e60fbff27b9c38e2b148ec25f6879e9a5b731e8a46c391876c803bc89bc5e6",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-island1.r2.png": "182b5909240aea30994315f54f2b5fe9232dc7d8206e5af4ce67558febed4850",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/ref/ref-props.png": "28058db1b86682218a7447ce4de56be16d8e5fc4889050cac24d9bef2f185dd2",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/mouse.png": "e293608a0c416a9078869a58c693a412d42422a73cbfbff7e1e6ac52f7fa97a1",
+      "D:/workspace/Vocaflow-play-papercut/art-src/game/story/masters/shoe.png": "b4285b6353434a0f7edeab228813cea6e0296b3e36e41b34d02dc10f74524b79"
+    },
+    "question_verification": "Only available sentence/scene; actual associated question source not supplied in request.",
+    "first_sha256": null,
+    "delivery_status": "BLOCKED: first review missing image_sha256; independent re-review required. Git commit hook unavailable."
+  }
+}

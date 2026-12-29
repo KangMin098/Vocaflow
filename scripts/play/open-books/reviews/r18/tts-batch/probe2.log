@@ -1,0 +1,7 @@
+create 200 {
+poll 3 200 BATCH_STATE_SUCCEEDED true
+no audio A/apple {"error":{"code":3,"message":"Request contains an invalid argument."},"metadata":{"key":"A/apple"}}
+no audio A/river {"error":{"code":3,"message":"Request contains an invalid argument."},"metadata":{"key":"A/river"}}
+audio D/apple audio/wav 1071468
+no audio A/narr3 {"error":{"code":3,"message":"Request contains an invalid argument."},"metadata":{"key":"A/narr3"}}
+audio D/narr3 audio/wav 2142188

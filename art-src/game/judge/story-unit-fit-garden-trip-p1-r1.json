@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-garden-trip-p1.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "Turn Pip's head, eyes and body toward the tree on the left so Pip is clearly looking up at the tree while smiling happily; keep everything else the same.",
+    "note": "핍 정체(아가미 3/3·뭉툭한 손·둥근 발)와 나무 원화 일치는 좋다. 그러나 문장은 'I see a tree'인데 핍이 나무가 아니라 정면(독자)을 보고 있어 시선 규칙 위반이다.",
+    "gills": "3/3",
+    "shoes": null,
+    "foot": "round",
+    "hand": "stubby",
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-25"
+  }
+}

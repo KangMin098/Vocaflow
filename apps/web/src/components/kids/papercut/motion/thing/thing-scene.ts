@@ -7,7 +7,12 @@ import { stageAct, type Back } from '../home/act'
 import { cutHome } from '../home/parts'
 import type { ShellHandle, ShellIO } from '../MomentShell'
 import type { SceneContext } from '../PixiStage'
-import { BEASTS, RIDES, THING_SEQUENCES, cutBeast, cutDoor, cutRide, cutSnack, type BeastWord, type RideWord, type SnackWord } from './parts'
+import { worldTier } from '../world/air'
+import { pictureCut, type PictureRef } from '../picture'
+import { BEASTS, RIDES, THING_SEQUENCES, cutBeast, cutDoor, cutRide, cutSnack, type BeastSpec, type BeastWord, type RideSpec, type RideWord, type SnackWord } from './parts'
+
+/** 낱말은 부품 시트의 것이거나(word), 앱 그림을 끼운 것(picture + spec)이다 */
+type Slot<W extends string, S> = { word: W; picture?: undefined; spec?: undefined } | { word: string; picture: PictureRef; spec: S }
 
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k, arc = (k: number) => Math.sin(Math.PI * k), wrap = (v: number, n: number) => ((v % n) + n) % n
 const shade = (ctx: SceneContext, w: number, color = 0x2c4a1c) => new ctx.PIXI.Graphics().ellipse(0, 0, w, 11).fill({ color, alpha: 0.26 })
@@ -15,13 +20,16 @@ const shade = (ctx: SceneContext, w: number, color = 0x2c4a1c) => new ctx.PIXI.G
 const fitH = (s: Sprite, h: number) => { const k = h / s.texture.height; s.scale.set(k); return k }
 
 export type RideAssets = { pip: string; ride: string; home: string; sky: string; field: string }
-export function buildRideScene(ctx: SceneContext, io: ShellIO, input: { assets: RideAssets; word: RideWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word, spec = RIDES[w], PIXI = ctx.PIXI, GROUND = 640, X = 640, SPAN = 2400
-  return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.ride, height: 260, plays: THING_SEQUENCES, more: [A.home] }, (d, sheet, tex) => {
-    const tree = cutHome(PIXI, tex(A.home)), bits = makeBodyKit(PIXI, tex(A.pip)).sprite, far = new PIXI.Container(), way = new PIXI.Graphics(), marks = new PIXI.Graphics(), wave = new PIXI.Graphics(), car = cutRide(PIXI, sheet)(w, 0.5, 1), k = fitH(car, spec.h), own = shade(ctx, car.texture.width * k * 0.42, 0x20242c)
+export function buildRideScene(ctx: SceneContext, io: ShellIO, input: { assets: RideAssets } & Slot<RideWord, RideSpec>): Promise<ShellHandle> {
+  const A = input.assets, w = input.word, spec = input.picture ? input.spec : RIDES[input.word], PIXI = ctx.PIXI, GROUND = 640, X = 640, SPAN = 2400
+  return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: input.picture?.src ?? A.ride, height: 260, plays: THING_SEQUENCES, more: [A.home] }, (d, sheet, tex) => {
+    const tree = cutHome(PIXI, tex(A.home)), bits = makeBodyKit(PIXI, tex(A.pip)).sprite, far = new PIXI.Container(), way = new PIXI.Graphics(), marks = new PIXI.Graphics(), wave = new PIXI.Graphics(), car = (input.picture ? pictureCut(PIXI, sheet, input.picture) : cutRide(PIXI, sheet))(w as RideWord, 0.5, 1), k = fitH(car, spec.h), own = shade(ctx, car.texture.width * k * 0.42, 0x20242c)
     const trees = (['crownA', 'pine', 'crownB', 'crownA'] as const).map((c, i) => { const box = new PIXI.Container(), stem = tree('trunk', 0.5, 1), top = tree(c, 0.5, 1), t = c === 'pine' ? 0.5 : 0.9; stem.scale.y *= t; top.y = c === 'pine' ? -84 : -300 * t + 116; box.addChild(stem, top); box.scale.set(0.7); box.y = 584; far.addChild(box); return { box, at: 60 + i * 600 } })
     const water = spec.way === 'water', low = 1700
-    if (water) way.rect(-1600, 590, 4500, low).fill(0x6fc3e6).rect(-1600, 590, 4500, 12).fill(0xffffff)
+    if (water && worldTier() > 1) { // 단계 2 · 3: 종이를 오린 물결 네 겹. 단계 3 은 바느질까지
+      const t3 = worldTier() === 3, tones = t3 ? [0x7f9ad6, 0x5f86c4, 0x4672b0, 0x355e9c] : [0x84cfe8, 0x62bfe0, 0x45abd2, 0x3396c2]
+      tones.forEach((c, i) => { const y = 584 + i * 50, half = 74 + i * 10, line = () => { way.moveTo(-1600, y + 10); for (let x = -1600; x < 2900; x += half * 2) way.quadraticCurveTo(x + half, y - 20 - i * 2, x + half * 2, y + 10) }; line(); way.lineTo(2900, low).lineTo(-1600, low).closePath().fill({ color: 0x1c3f66, alpha: 0.22 }); way.moveTo(-1600, y + 16); for (let x = -1600; x < 2900; x += half * 2) way.quadraticCurveTo(x + half, y - 14 - i * 2, x + half * 2, y + 16); way.lineTo(2900, low).lineTo(-1600, low).closePath().fill(c); if (t3 && i) for (let x = -1590; x < 2890; x += 30) { const u = ((((x + 1600) % (half * 2)) + half * 2) % (half * 2)) / (half * 2), yy = y + 30 - 4 * u * (1 - u) * 15; way.roundRect(x, yy, 15, 4, 2).fill({ color: 0xf6ead0, alpha: 0.8 }) } })
+    } else if (water) way.rect(-1600, 590, 4500, low).fill(0x6fc3e6).rect(-1600, 590, 4500, 12).fill(0xffffff)
     else if (spec.way === 'rail') way.rect(-1600, 612, 4500, 64).fill(0xc9a877).rect(-1600, 612, 4500, 7).fill(0xe7cfa4)
     else way.rect(-1600, 590, 4500, 118).fill(0x6c7280).rect(-1600, 590, 4500, 9).fill(0xe9e4d8).rect(-1600, 699, 4500, 9).fill(0xe9e4d8)
     d.world.addChild(far, way, marks); if (!water) d.world.addChild(own); const PIPX = 1130, pipShade = shade(ctx, 58, 0x20242c)
@@ -55,19 +63,19 @@ export function buildRideScene(ctx: SceneContext, io: ShellIO, input: { assets: 
 export type SnackAssets = { pip: string; snack: string; kitchen: string }
 /** 베어 문 자리: 그림 가운데에서 본 자리(그림 크기의 비율)와 반지름. 셋째 입에 다 없어진다 */
 const BITES = [[0.42, -0.3, 0.3], [0.34, 0.24, 0.32], [0.02, -0.36, 0.28], [-0.02, 0.36, 0.3]] as const
-export function buildSnackScene(ctx: SceneContext, io: ShellIO, input: { assets: SnackAssets; word: SnackWord }): Promise<ShellHandle> {
+export function buildSnackScene(ctx: SceneContext, io: ShellIO, input: { assets: SnackAssets; word: string; picture?: PictureRef }): Promise<ShellHandle> {
   const A = input.assets, w = input.word, PIXI = ctx.PIXI, TOP = 624, X = 330, BX = 880, H = 430
-  return stageAct(ctx, io, { back: { kind: 'kitchen', url: A.kitchen }, pip: A.pip, sheet: A.snack, height: H, plays: THING_SEQUENCES }, (d, sheet) => {
-    const cut = cutSnack(PIXI, sheet), bits = makeBodyKit(PIXI, d.pip ? PIXI.Assets.get<Texture>(A.pip) : sheet).sprite, big = cut(w, 0.5, 1), small = cut(w), hole = new PIXI.Graphics(), bk = fitH(big, 290), sk0 = 290 / small.texture.height, size = Math.max(small.texture.width, small.texture.height), sk = 150 / size
+  return stageAct(ctx, io, { back: { kind: 'kitchen', url: A.kitchen }, pip: A.pip, sheet: input.picture?.src ?? A.snack, height: H, plays: THING_SEQUENCES }, (d, sheet) => {
+    const cut = input.picture ? pictureCut(PIXI, sheet, input.picture) : cutSnack(PIXI, sheet), bits = makeBodyKit(PIXI, d.pip ? PIXI.Assets.get<Texture>(A.pip) : sheet).sprite, big = cut(w as SnackWord, 0.5, 1), small = cut(w as SnackWord), hole = new PIXI.Graphics(), bk = fitH(big, Math.min(290, (470 / big.texture.width) * big.texture.height)), sk0 = bk, size = Math.max(small.texture.width, small.texture.height), sk = 150 / size
     const under = shade(ctx, big.texture.width * bk * 0.42, 0x5a3a1c), own = shade(ctx, 88, 0x5a3a1c); under.position.set(BX, TOP + 2); own.position.set(X, TOP + 2); big.position.set(BX, TOP)
     d.pip.view.position.set(X, TOP); d.world.addChild(own, under, big, d.pip.view, small, hole); small.mask = hole
     let take = 0, near = 0, gone = 0, chew = 0, wave = 0
     return {
       draw() {
         const t = d.clock(), P = d.pip; d.breathe(0)
-        const hold = Math.max(0, (take - 0.75) / 0.25), ay = lerp(1235, 1000, near), kk = H / 1608, hx = X + (966 - 963) * kk, hy = TOP + (ay - 1760) * kk
+        const hold = Math.max(0, (take - 0.75) / 0.25), ay = lerp(1235, P.stage() === 1 ? 1000 : 1112, near), at = P.spot(966, ay), hx = X + at.x, hy = TOP + at.y, own_ = [1, 0.84, 0.74][P.stage() - 1]
         // 큰 것에서 하나가 튀어나와 두 손에 안긴다
-        small.visible = take > 0 && gone < 3; const f = Math.min(1, take / 0.85); small.position.set(lerp(BX, hx, f), lerp(TOP - 150, hy, f) - 130 * arc(f)); small.scale.set(lerp(sk0 * 0.8, sk, f)); small.rotation = 0.5 * arc(f)
+        small.visible = take > 0 && gone < 3; const f = Math.min(1, take / 0.85); small.position.set(lerp(BX, hx, f), lerp(TOP - 150, hy, f) - 130 * arc(f)); small.scale.set(lerp(sk0 * 0.8, sk * own_, f)); small.rotation = 0.5 * arc(f)
         hole.clear().rect(-size, -size, size * 2, size * 2).fill(0xffffff); for (const [x, y, r] of BITES.slice(0, gone * 2)) hole.circle(x * small.texture.width, y * small.texture.height, r * size).cut()
         hole.position.copyFrom(small.position); hole.scale.copyFrom(small.scale); hole.rotation = small.rotation
         if (take > 0.2 && gone < 3) { P.front('arm-upper-l', true); P.front('arm-upper-r', true); const r = Math.min(1, (take - 0.2) / 0.5); P.reach('l', lerp(714, 966 - 96, r), lerp(1345, ay + 50, r), -1); P.reach('r', lerp(1214, 966 + 96, r), lerp(1345, ay + 50, r), 1) }
@@ -89,10 +97,10 @@ export function buildSnackScene(ctx: SceneContext, io: ShellIO, input: { assets:
 }
 
 export type BeastAssets = { pip: string; beast: string; home: string; sky: string; field: string }
-export function buildBeastScene(ctx: SceneContext, io: ShellIO, input: { assets: BeastAssets; word: BeastWord }): Promise<ShellHandle> {
-  const A = input.assets, w = input.word, spec = BEASTS[w], PIXI = ctx.PIXI, GROUND = 662
-  return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: A.beast, height: 230, plays: THING_SEQUENCES, more: [A.home] }, (d, sheet, tex) => {
-    const cut = cutBeast(PIXI, sheet), tree = cutHome(PIXI, tex(A.home)), body = cut(w, 0.5, 1), k = fitH(body, spec.h), fly = spec.gait === 'fly', own = shade(ctx, body.texture.width * k * 0.36), pond = new PIXI.Graphics(), ripple = new PIXI.Graphics(), bits = makeBodyKit(PIXI, tex(A.pip)).sprite
+export function buildBeastScene(ctx: SceneContext, io: ShellIO, input: { assets: BeastAssets } & Slot<BeastWord, BeastSpec>): Promise<ShellHandle> {
+  const A = input.assets, w = input.word, spec = input.picture ? input.spec : BEASTS[input.word], PIXI = ctx.PIXI, GROUND = 662
+  return stageAct(ctx, io, { back: { kind: 'field', sky: A.sky, field: A.field }, pip: A.pip, sheet: input.picture?.src ?? A.beast, height: 230, plays: THING_SEQUENCES, more: [A.home] }, (d, sheet, tex) => {
+    const cut = input.picture ? pictureCut(PIXI, sheet, input.picture) : cutBeast(PIXI, sheet), tree = cutHome(PIXI, tex(A.home)), body = cut(w as BeastWord, 0.5, 1), k = fitH(body, spec.h), fly = spec.gait === 'fly', own = shade(ctx, body.texture.width * k * 0.36), pond = new PIXI.Graphics(), ripple = new PIXI.Graphics(), bits = makeBodyKit(PIXI, tex(A.pip)).sprite
     const stand = (c: 'crownA' | 'pine' | 'crownB', x: number, y: number, s: number) => { const box = new PIXI.Container(), stem = tree('trunk', 0.5, 1), top = tree(c, 0.5, 1), t = c === 'pine' ? 0.5 : 0.9; stem.scale.y *= t; top.y = c === 'pine' ? -84 : -300 * t + 116; box.addChild(stem, top); box.position.set(x, y); box.scale.set(s); return box }
     const woods: Container[] = [stand('pine', 1180, 566, 0.62), stand('crownA', 1010, 560, 0.55)]
     if (spec.play === 'swim') pond.ellipse(740, GROUND + 6, 290, 46).fill(0x8b6b45).ellipse(740, GROUND + 2, 278, 40).fill(0x6fc3e6).ellipse(700, GROUND - 8, 120, 7).fill({ color: 0xffffff, alpha: 0.5 })
@@ -132,13 +140,13 @@ export function buildDoorScene(ctx: SceneContext, io: ShellIO, input: { assets: 
     const cut = cutDoor(PIXI, sheet), beyond = cut('doorIn', 0.5, 1), frame = cut('doorFrame', 0.5, 1), leaf = cut('doorPanel', 0, 1), light = new PIXI.Graphics(), own = shade(ctx, 78, 0x33303c), hole = new PIXI.Graphics(), one = K / 1.7
     for (const s of [beyond, frame, leaf]) s.scale.set(one); beyond.position.set(X, GROUND); frame.position.set(X, GROUND); leaf.position.set(X - 112 * K, GROUND)
     const behind = new PIXI.Container(); hole.rect(X - 112 * K, GROUND - 400 * K, 224 * K, 400 * K).fill(0xffffff); behind.addChild(hole); behind.mask = hole; d.world.addChild(beyond, light, behind, leaf, frame, own); behind.addChild(d.pip.view)
-    let open = 0, pass = 0
+    let open = 0, pass = 0; const full = d.pip.view.scale.y
     return {
       draw() {
         const e = pass, out = e > 0.5; d.breathe(e >= 1 ? 1 : 0)
         // 나오기 전에는 문틀 안에서만 보이고, 문턱을 넘으면 문 앞에 선다
         if (out && d.pip.view.parent !== d.world) d.world.addChild(d.pip.view); else if (!out && d.pip.view.parent !== behind) behind.addChild(d.pip.view)
-        const s = lerp(0.62, 1, e), x = lerp(X + 20, 570, EASE.inOut(Math.max(0, (e - 0.35) / 0.65))), base = 330 / 1608; d.pip.view.scale.set(base * s); d.pip.view.position.set(x, GROUND - 26 * (1 - e) - 30 * Math.abs(Math.sin(e * Math.PI * 3)) + 8 * e); d.pip.view.visible = open > 0.2 || e > 0; own.position.set(x, GROUND + 10); own.alpha = Math.max(0, e - 0.5) * 2
+        const s = lerp(0.62, 1, e), x = lerp(X + 20, 570, EASE.inOut(Math.max(0, (e - 0.35) / 0.65))), base = full; d.pip.view.scale.set(base * s); d.pip.view.position.set(x, GROUND - 26 * (1 - e) - 30 * Math.abs(Math.sin(e * Math.PI * 3)) + 8 * e); d.pip.view.visible = open > 0.2 || e > 0; own.position.set(x, GROUND + 10); own.alpha = Math.max(0, e - 0.5) * 2
         // 경첩은 왼쪽: 열수록 문짝이 좁아지고 살짝 기운다
         leaf.scale.set(one * lerp(1, 0.16, open), one); leaf.skew.y = -0.16 * arc(open * 0.5) * open; leaf.tint = open > 0.5 ? 0xd9e6da : 0xffffff
         light.clear(); if (open > 0) light.poly([X - 112 * K, GROUND, X + 112 * K, GROUND, X + 250, GROUND + 74, X - 270, GROUND + 74]).fill({ color: 0xfff0b8, alpha: 0.55 * open })

@@ -1,0 +1,3602 @@
+{
+ "plan_sha": "ccf96c416752928649249634523830e0706444a70b606f3533c95f99b9148703",
+ "rows": [
+  {
+   "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+   "title": "The Box",
+   "revision": 5,
+   "before_gate": "solo_read:true:",
+   "after_gate": "solo_read:true",
+   "pass": true,
+   "why": []
+  },
+  {
+   "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+   "title": "When Will Amma Be Back?",
+   "revision": 4,
+   "before_gate": "solo_read:true:",
+   "after_gate": "solo_read:true",
+   "pass": true,
+   "why": []
+  },
+  {
+   "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+   "title": "A Book for Puchku",
+   "revision": 4,
+   "before_gate": "solo_read:true:",
+   "after_gate": "solo_read:true",
+   "pass": true,
+   "why": []
+  },
+  {
+   "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+   "title": "My Big Sister Can See Dragons",
+   "revision": 4,
+   "before_gate": "solo_read:true:",
+   "after_gate": "solo_read:true",
+   "pass": true,
+   "why": []
+  }
+ ],
+ "plan": {
+  "bundles": [
+   {
+    "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+    "title": "The Box",
+    "expectedRevision": 5,
+    "before_sha": "9242b322b2c5f8cfd3d425024ecd0544a36611b0952d50e295df9d0bccc3df9b",
+    "after_sha": "c6be0876d926fe1576ff9f5a5754076f8e3f74804f3e4fbc7e858e641bea6e7e",
+    "elements": {
+     "try": {
+      "kind": "repeat",
+      "note_ko": "What a cool box! 를 소리 내어 따라 말해 보게 해요."
+     },
+     "level": 2,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "dad",
+      "play",
+      "bored",
+      "come",
+      "want"
+     ],
+     "retell": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-box/68c440e69dc3857a18165de814e4a2b545906f3d0134cbdf0e43f9369b71911f.webp",
+       "imageAlt": "Andi is bored. Max is bored, too.",
+       "keywords": [
+        "bored"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-box/88ffe8a18e4d7f0fdaf4d9255b79254c2be9658c54caa8ce707c6d9b416bb973.webp",
+       "imageAlt": "It’s only fruit and vegetables.",
+       "keywords": [
+        "fruit",
+        "vegetables"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/book_dash/the-box/29ed68b4317ef0ea9be89c3e5478cbf74142b8267b533d3c9109244b69ace80a.webp",
+       "imageAlt": "What a cool box.",
+       "keywords": [
+        "cool",
+        "box"
+       ]
+      }
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "series": {
+      "id": "author:tania-kliphuis",
+      "kind": "author",
+      "name": "Tania Kliphuis",
+      "order": 2,
+      "judged": [
+       {
+        "at": "2026-12-21T02:50:33.134Z",
+        "model": "gpt-6-luna"
+       },
+       {
+        "at": "2026-12-21T02:53:48.933Z",
+        "model": "claude-opus-5-5"
+       }
+      ]
+     },
+     "opening": {
+      "word": "dad",
+      "illustration": 1
+     },
+     "premeet": {
+      "met": [
+       "comes",
+       "do",
+       "in",
+       "only",
+       "to",
+       "too",
+       "we",
+       "what",
+       "will",
+       "with"
+      ],
+      "names": [
+       "Andi",
+       "Max",
+       "Asanda",
+       "Paul",
+       "Niki"
+      ],
+      "words": [
+       {
+        "page": 2,
+        "word": "box",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "fruit",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 3,
+        "word": "vegetables",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 2,
+        "word": "dad",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "release": "dev",
+     "guardian": {
+      "talkKo": "빈 상자로 무엇을 하고 놀 수 있을까? 너라면 상자로 무엇을 만들고 싶어?",
+      "missionKo": "집에 있는 빈 상자로 함께 놀이를 만들고 \"What a cool box!\" 하고 말해 보세요."
+     },
+     "patterns": [
+      {
+       "slot": [
+        "Asanda",
+        "Paul",
+        "Niki"
+       ],
+       "frame": "___ comes to play."
+      },
+      {
+       "slot": [
+        "box"
+       ],
+       "frame": "What a cool ___!"
+      }
+     ],
+     "dev_gates": [
+      "solo_read"
+     ],
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        0,
+        2,
+        5
+       ],
+       "prompt_ko": "Andi와 Max가 심심해하는 장면은 어느 그림일까요?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        3,
+        4
+       ],
+       "prompt_ko": "상자 안에 과일과 채소만 있다고 말하는 장면은?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        5,
+        4,
+        11
+       ],
+       "prompt_ko": "Asanda가 놀러 오는 장면은?"
+      }
+     ],
+     "solo_read": {
+      "bands": [
+       "open"
+      ],
+      "sound": "waiting",
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "과일과 채소가 든 상자 그림은 어느 것인가요?",
+        "choices": [
+         2,
+         0,
+         6
+        ],
+        "answer": 0,
+        "evidence": {
+         "basis": "text",
+         "illustration": 2,
+         "quote": "It’s only fruit and vegetables."
+        }
+       }
+      ],
+      "point_only": [
+       "box",
+       "fruit",
+       "vegetables",
+       "dad"
+      ],
+      "usage_judges": [
+       {
+        "at": "2026-12-24T12:08:00.000Z",
+        "sha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-1",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:31:17.826Z",
+        "sha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-2",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-content-r35-solo-q",
+        "at": "2026-12-28T08:30:00.000Z",
+        "verdict": "agree",
+        "sha": "30b06000eb092ce42aa3fc23c8f81057e093d25c029f345e6a616382e1e986f0",
+        "note": "정답 쪽 글 그대로 · 2쪽만 상자 안 과일·채소(바나나·잎채소) · 0쪽 지루한 두 아이(상자 없음) · 6쪽 상자 로켓(과일 없음) — 세 그림 열어 봄"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T12:08:00.000Z",
+        "sha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+        "kind": "ai_review",
+        "actor": "claude-r17-c04",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:31:17.826Z",
+        "sha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+        "kind": "ai_review",
+        "note": "지루해하는 아이들(0), 아빠가 가져온 상자와 과일·채소(1~2), 친구들의 방문(5·7·9)이 글과 일치한다. 로켓·용과 성·롤러코스터를 그린 상상 놀이 장면(6·8·10)도 이야기 흐름과 자연스럽게 이어진다.",
+        "actor": "codex-r17-9fa43e29",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "talk_card": {
+      "answer_en": "I want to play.",
+      "question_ko": "같이 놀고 싶나요?"
+     },
+     "page_words": [
+      {
+       "page": 1,
+       "text": "Andi is bored. Max is bored, too.",
+       "words": [
+        "andi",
+        "is",
+        "bored",
+        "max",
+        "too"
+       ]
+      },
+      {
+       "page": 2,
+       "text": "“What’s in the box, Dad?”",
+       "words": [
+        "what's",
+        "in",
+        "the",
+        "box",
+        "dad"
+       ]
+      },
+      {
+       "page": 3,
+       "text": "It’s only fruit and vegetables.",
+       "words": [
+        "it's",
+        "only",
+        "fruit",
+        "and",
+        "vegetables"
+       ]
+      },
+      {
+       "page": 4,
+       "text": "“Do you want to play with it?”",
+       "words": [
+        "do",
+        "you",
+        "want",
+        "to",
+        "play",
+        "with",
+        "it"
+       ]
+      },
+      {
+       "page": 5,
+       "text": "“What will we do with the box?”",
+       "words": [
+        "what",
+        "will",
+        "we",
+        "do",
+        "with",
+        "the",
+        "box"
+       ]
+      },
+      {
+       "page": 6,
+       "text": "Asanda comes to play. “Wow! What a cool box!”",
+       "words": [
+        "asanda",
+        "comes",
+        "to",
+        "play",
+        "wow",
+        "what",
+        "a",
+        "cool",
+        "box"
+       ]
+      },
+      {
+       "page": 7,
+       "text": "Paul comes to play. “Wow! What a cool box!”",
+       "words": [
+        "paul",
+        "comes",
+        "to",
+        "play",
+        "wow",
+        "what",
+        "a",
+        "cool",
+        "box"
+       ]
+      },
+      {
+       "page": 8,
+       "text": "Niki comes to play. “Wow! What a cool box!”",
+       "words": [
+        "niki",
+        "comes",
+        "to",
+        "play",
+        "wow",
+        "what",
+        "a",
+        "cool",
+        "box"
+       ]
+      },
+      {
+       "page": 9,
+       "text": "What a cool box.",
+       "words": [
+        "what",
+        "a",
+        "cool",
+        "box"
+       ]
+      }
+     ],
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "answer": 0,
+        "choices": [
+         6,
+         8,
+         10
+        ],
+        "evidence": {
+         "basis": "picture",
+         "quote": "",
+         "illustration": 6
+        },
+        "prompt_ko": "아이들이 상자로 만든 로켓을 타고 우주를 나는 그림은 어느 것인가요?"
+       }
+      ],
+      "point_only": [
+       "box",
+       "fruit",
+       "vegetables",
+       "dad"
+      ],
+      "question_judges": [
+       {
+        "at": "2026-12-24T12:08:00.000Z",
+        "sha": "b944c2d9166bc37754c7f130227e32c49db64255aaa10e9dc0845d66c8c4cc9c",
+        "kind": "ai_review",
+        "actor": "claude-r17-c04",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:31:17.826Z",
+        "sha": "b944c2d9166bc37754c7f130227e32c49db64255aaa10e9dc0845d66c8c4cc9c",
+        "kind": "ai_review",
+        "note": "질문이 자연스럽고 세 선택지 중 6번에만 아이들이 종이 상자 모양의 로켓을 타고 우주를 나는 모습이 보인다. 정답과 그림 근거가 일치한다.",
+        "actor": "codex-r17-9fa43e29",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T12:08:00.000Z",
+        "sha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+        "kind": "ai_review",
+        "actor": "claude-r17-c04",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:31:17.826Z",
+        "sha": "28b8eb7dab120e26c511c56df41d8b199aa7b9c24ee7f55537b11f03f30f216d",
+        "kind": "ai_review",
+        "note": "지루해하는 아이들(0), 아빠가 가져온 상자와 과일·채소(1~2), 친구들의 방문(5·7·9)이 글과 일치한다. 로켓·용과 성·롤러코스터를 그린 상상 놀이 장면(6·8·10)도 이야기 흐름과 자연스럽게 이어진다.",
+        "actor": "codex-r17-9fa43e29",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "word_count": 62,
+     "listen_read": {
+      "basis": {
+       "names": "names-v14",
+       "words": "r16 frequent-300-final",
+       "source": "r17 build-plan listen_read_plan",
+       "threshold": 0.95
+      },
+      "version": 1,
+      "press_words": [
+       "bore",
+       "only"
+      ]
+     },
+     "home_mission_ko": "빈 상자로 무엇을 할지 아이와 함께 생각해 봐요.",
+     "word_count_basis": {
+      "pages": 12,
+      "counts": [
+       62,
+       62
+      ],
+      "method": "pages@1",
+      "excluded": [],
+      "counted_at": "2026-12-21T02:36:52.077Z"
+     },
+     "allowed_sentences": [
+      "Andi is bored.",
+      "What's in the box, Dad?",
+      "It's only fruit and vegetables.",
+      "What a cool box!"
+     ]
+    }
+   },
+   {
+    "bookId": "5da8a331-3d97-4230-a567-313aa257f382",
+    "title": "When Will Amma Be Back?",
+    "expectedRevision": 4,
+    "before_sha": "8eb8253e60831626587a350d1dde2e4d41651ce3b5754af71c85a977f145e133",
+    "after_sha": "1a4c6643f4edba9251d5728130cb8b6169fd7cbfb8b17bb83d5456dd95372ad7",
+    "elements": {
+     "try": {
+      "kind": "order",
+      "note_ko": "하루 동안 시계가 가리킨 시각 순서대로 장면을 늘어놓아 보세요."
+     },
+     "level": 3,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sad",
+      "school",
+      "summer",
+      "morning",
+      "lunch"
+     ],
+     "retell": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27121-when-will-amma-be-back/b09d7bdbcf4e24320d7a0498107b1d0836ea51b20d977f6ec8b9f389faabc3ff.jpg",
+       "imageAlt": "Amma waves goodbye at the door next to a tall clock",
+       "keywords": [
+        "amma",
+        "work",
+        "sad"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27121-when-will-amma-be-back/3713cc947968ccfd18b0457a9ec12a15afd7940c4f3cfc7ee8de14c0b6e985fe.jpg",
+       "imageAlt": "Roja and Thaatha buy vegetables at a stall",
+       "keywords": [
+        "potatoes",
+        "brinjal",
+        "thaatha"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/storyweaver/27121-when-will-amma-be-back/65b9c9fd43bedba5b11df5e0dd2789ef608ece3df680009e20d04237bb58a4ef.jpg",
+       "imageAlt": "Roja hugs Amma at night",
+       "keywords": [
+        "night",
+        "tick",
+        "tock"
+       ]
+      }
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "sad",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "after",
+       "afternoon",
+       "all",
+       "almost",
+       "asks",
+       "at",
+       "be",
+       "become",
+       "bedtime",
+       "before",
+       "breakfast",
+       "but",
+       "calls",
+       "cap",
+       "caps",
+       "clock",
+       "day",
+       "dinner",
+       "do",
+       "does",
+       "down",
+       "draw",
+       "eat",
+       "eats",
+       "exactly",
+       "feeds",
+       "for",
+       "from",
+       "fun",
+       "give",
+       "go",
+       "going",
+       "he",
+       "home",
+       "in",
+       "just",
+       "last",
+       "let",
+       "lot",
+       "lunch",
+       "monkeys",
+       "night",
+       "not",
+       "now",
+       "of",
+       "on",
+       "only",
+       "out",
+       "paper",
+       "park",
+       "picks",
+       "pictures",
+       "piece",
+       "plays",
+       "potatoes",
+       "quickly",
+       "replies",
+       "says",
+       "seller",
+       "shouts",
+       "smile",
+       "so",
+       "some",
+       "story",
+       "strong",
+       "summer",
+       "that",
+       "then",
+       "things",
+       "this",
+       "tick",
+       "times",
+       "to",
+       "today",
+       "too",
+       "up",
+       "van",
+       "want",
+       "we",
+       "what",
+       "when",
+       "wide",
+       "will",
+       "with",
+       "work",
+       "yells",
+       "yourself"
+      ],
+      "names": [
+       "Roja",
+       "Amma",
+       "Appa",
+       "Thaatha",
+       "Paati",
+       "Akka",
+       "Selvi"
+      ],
+      "words": [
+       {
+        "page": 4,
+        "word": "buy",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "release": "dev",
+     "guardian": {
+      "talkKo": "엄마를 기다리는 동안 로자는 하루 종일 무엇을 했을까? 너는 누군가를 기다릴 때 뭘 하고 싶어?",
+      "missionKo": "시계를 보며 오늘 8시·1시·5시에 한 일을 그림으로 그리고 'It is 8 o'clock.'처럼 말해 보기"
+     },
+     "patterns": [
+      {
+       "slot": [
+        "6",
+        "8",
+        "10",
+        "1",
+        "9"
+       ],
+       "frame": "It is ___ o’clock."
+      }
+     ],
+     "dev_gates": [
+      "solo_read"
+     ],
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        2,
+        5
+       ],
+       "prompt_ko": "로자가 아빠에게 우유를 달라고 한 장면은 어느 그림일까요?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        7,
+        5
+       ],
+       "prompt_ko": "학교에서 돌아온 언니를 로자가 맞이한 장면은 어느 그림일까요?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        4,
+        3,
+        6
+       ],
+       "prompt_ko": "로자가 할아버지와 장보기를 이야기한 장면은 어느 그림일까요?"
+      }
+     ],
+     "solo_read": {
+      "bands": [
+       "open"
+      ],
+      "sound": "waiting",
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "밤 9시, 돌아온 엄마가 로자를 꼭 안아 주는 그림은 어느 것인가요?",
+        "choices": [
+         12,
+         0,
+         5
+        ],
+        "answer": 0,
+        "evidence": {
+         "basis": "text",
+         "illustration": 12,
+         "quote": "It is 9 o’clock at night!"
+        }
+       }
+      ],
+      "point_only": [
+       "buy"
+      ],
+      "usage_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-1",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:15:55.196Z",
+        "sha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-2",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-content-r35-solo-q",
+        "at": "2026-12-28T08:30:00.000Z",
+        "verdict": "agree",
+        "sha": "4ba24f0950bd013cedb64485098caaab10baaa6b2b509cdf568cfd21f963adde",
+        "note": "12쪽 글 「9 o’clock at night」 · 그림은 엄마와 로자가 안음 · 0쪽 엄마가 집을 나섬(혼자) · 5쪽 스쿨버스의 언니와 손뼉 — 세 그림 열어 봄"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+        "kind": "ai_review",
+        "actor": "claude-r17-c03",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:15:55.196Z",
+        "sha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+        "kind": "ai_review",
+        "note": "엄마의 출근부터 아침 식사, 장보기, 공원 놀이, 잠자리 독서와 재회까지 그림이 본문의 흐름과 일치한다. 1쪽의 종이 시계는 엄마가 돌아오기로 한 9시를 나타내며 본문과 모순되지 않는다.",
+        "actor": "codex-r17-5da8a331",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "talk_card": {
+      "answer_en": "It is a sad day.",
+      "question_ko": "엄마가 일하러 가면 어떤 기분이 들까요?"
+     },
+     "page_words": [
+      {
+       "page": 1,
+       "text": "Roja is sad. Amma is going to work. “I will be back before bedtime, kannamma,” says Amma.",
+       "words": [
+        "roja",
+        "is",
+        "sad",
+        "amma",
+        "going",
+        "to",
+        "work",
+        "i",
+        "will",
+        "be",
+        "back",
+        "before",
+        "bedtime",
+        "kannamma",
+        "says"
+       ]
+      },
+      {
+       "page": 2,
+       "text": "“But at what time?” asks Roja. “At exactly 9 o’clock tonight,” replies Amma. Tick tock! Tick tock! It is 6 o’clock in the morning.",
+       "words": [
+        "but",
+        "at",
+        "what",
+        "time",
+        "asks",
+        "roja",
+        "exactly",
+        "o'clock",
+        "tonight",
+        "replies",
+        "amma",
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "in",
+        "the",
+        "morning"
+       ]
+      },
+      {
+       "page": 3,
+       "text": "“I want Amma to give me milk. Not you!” says Roja to Appa. Tick tock! Tick tock! It is 8 o’clock in the morning.",
+       "words": [
+        "i",
+        "want",
+        "amma",
+        "to",
+        "give",
+        "me",
+        "milk",
+        "not",
+        "you",
+        "says",
+        "roja",
+        "appa",
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "o'clock",
+        "in",
+        "the",
+        "morning"
+       ]
+      },
+      {
+       "page": 4,
+       "text": "“Let’s buy potatoes, Thaatha!” says Roja. “But we had potatoes just yesterday. How about brinjal today?” Thaatha asks. Tick tock! Tick tock! It is 10 o’clock in the morning.",
+       "words": [
+        "let's",
+        "buy",
+        "potatoes",
+        "thaatha",
+        "says",
+        "roja",
+        "but",
+        "we",
+        "had",
+        "just",
+        "yesterday",
+        "how",
+        "about",
+        "brinjal",
+        "today",
+        "asks",
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "o'clock",
+        "in",
+        "the",
+        "morning"
+       ]
+      },
+      {
+       "page": 5,
+       "text": "“Paati, let’s eat. Thaatha is making pappadam!” Roja yells. Tick tock! Tick tock! It is 1 o’clock in the afternoon.",
+       "words": [
+        "paati",
+        "let's",
+        "eat",
+        "thaatha",
+        "is",
+        "making",
+        "pappadam",
+        "roja",
+        "yells",
+        "tick",
+        "tock",
+        "it",
+        "o'clock",
+        "in",
+        "the",
+        "afternoon"
+       ]
+      },
+      {
+       "page": 6,
+       "text": "Honk! Honk! Roja’s Akka is back from school. “Paati says I will go to school with you after this summer. Won’t that be fun, Akka?” says Roja, excitedly. Tick tock! Tick tock! It is 3 o’clock in the afternoon.",
+       "words": [
+        "honk",
+        "roja's",
+        "akka",
+        "is",
+        "back",
+        "from",
+        "school",
+        "paati",
+        "says",
+        "i",
+        "will",
+        "go",
+        "to",
+        "with",
+        "you",
+        "after",
+        "this",
+        "summer",
+        "won't",
+        "that",
+        "be",
+        "fun",
+        "roja",
+        "excitedly",
+        "tick",
+        "tock",
+        "it",
+        "o'clock",
+        "in",
+        "the",
+        "afternoon"
+       ]
+      },
+      {
+       "page": 7,
+       "text": "“It’s time to go home, Roja,” Appa calls out. “Just one last time!” shouts Roja. Tick tock! Tick tock! It is 5 o’clock in the evening.",
+       "words": [
+        "it's",
+        "time",
+        "to",
+        "go",
+        "home",
+        "roja",
+        "appa",
+        "calls",
+        "out",
+        "just",
+        "one",
+        "last",
+        "shouts",
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "o'clock",
+        "in",
+        "the",
+        "evening"
+       ]
+      },
+      {
+       "page": 8,
+       "text": "“Selvi, eat your dosai quickly! Only then will you become big and strong,” says Roja. Tick tock! Tick tock! It is 7 o’clock at night.",
+       "words": [
+        "selvi",
+        "eat",
+        "your",
+        "dosai",
+        "quickly",
+        "only",
+        "then",
+        "will",
+        "you",
+        "become",
+        "big",
+        "and",
+        "strong",
+        "says",
+        "roja",
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "o'clock",
+        "at",
+        "night"
+       ]
+      },
+      {
+       "page": 9,
+       "text": "“And so, when the cap-seller threw down his cap, the monkeys threw their caps down too… ”",
+       "words": [
+        "and",
+        "so",
+        "when",
+        "the",
+        "cap",
+        "seller",
+        "threw",
+        "down",
+        "his",
+        "monkeys",
+        "their",
+        "caps",
+        "too"
+       ]
+      },
+      {
+       "page": 10,
+       "text": "“AMMMAAAA!” Roja shouts. “What did you do all day, Roja?” Amma asks. Tick tock! Tick tock! It is almost 9 o’clock at night.",
+       "words": [
+        "ammmaaaa",
+        "roja",
+        "shouts",
+        "what",
+        "did",
+        "you",
+        "do",
+        "all",
+        "day",
+        "amma",
+        "asks",
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "almost",
+        "o'clock",
+        "at",
+        "night"
+       ]
+      },
+      {
+       "page": 11,
+       "text": "“I had a lot of fun today, Amma! Appa fed me breakfast. I bought brinjal with Thaatha. He made pappadam for lunch.",
+       "words": [
+        "i",
+        "had",
+        "a",
+        "lot",
+        "of",
+        "fun",
+        "today",
+        "amma",
+        "appa",
+        "fed",
+        "me",
+        "breakfast",
+        "bought",
+        "brinjal",
+        "with",
+        "thaatha",
+        "he",
+        "made",
+        "pappadam",
+        "for",
+        "lunch"
+       ]
+      },
+      {
+       "page": 12,
+       "text": "I picked up Akka from the school van. I played in the park. I fed Selvi dinner. Appa told me a story and now you are back!” Roja says, with a wide smile.",
+       "words": [
+        "i",
+        "picked",
+        "up",
+        "akka",
+        "from",
+        "the",
+        "school",
+        "van",
+        "played",
+        "in",
+        "park",
+        "fed",
+        "selvi",
+        "dinner",
+        "appa",
+        "told",
+        "me",
+        "a",
+        "story",
+        "and",
+        "now",
+        "you",
+        "are",
+        "back",
+        "roja",
+        "says",
+        "with",
+        "wide",
+        "smile"
+       ]
+      },
+      {
+       "page": 13,
+       "text": "Tick tock! Tick tock! It is 9 o’clock at night!",
+       "words": [
+        "tick",
+        "tock",
+        "it",
+        "is",
+        "o'clock",
+        "at",
+        "night"
+       ]
+      },
+      {
+       "page": 14,
+       "text": "My Day Here are some things that Roja does at different times of the day. What did you do at the same time yesterday? Draw pictures of yourself doing these different things on a piece of paper. 1. Roja eats breakfast at 8 o’clock. What did you do at 8 o’clock yesterday? 2. Roja goes shopping at 10 o’clock. What did you do at 10 o’clock yesterday? 3. Roja eats lunch at 1 o’clock. What did you do at 1 o’clock yesterday?",
+       "words": [
+        "my",
+        "day",
+        "here",
+        "are",
+        "some",
+        "things",
+        "that",
+        "roja",
+        "does",
+        "at",
+        "different",
+        "times",
+        "of",
+        "the",
+        "what",
+        "did",
+        "you",
+        "do",
+        "same",
+        "time",
+        "yesterday",
+        "draw",
+        "pictures",
+        "yourself",
+        "doing",
+        "these",
+        "on",
+        "a",
+        "piece",
+        "paper",
+        "eats",
+        "breakfast",
+        "o'clock",
+        "goes",
+        "shopping",
+        "lunch"
+       ]
+      },
+      {
+       "page": 15,
+       "text": "4. Roja picks up Akka from the school van at 3 o’clock. What did you do at 3 o’clock yesterday? 5. Roja plays in the park at 5 o’clock. What did you do at 5 o’clock yesterday? 6. Roja feeds Selvi at 7 o’clock. What did you do at 7 o’clock yesterday?",
+       "words": [
+        "roja",
+        "picks",
+        "up",
+        "akka",
+        "from",
+        "the",
+        "school",
+        "van",
+        "at",
+        "o'clock",
+        "what",
+        "did",
+        "you",
+        "do",
+        "yesterday",
+        "plays",
+        "in",
+        "park",
+        "feeds",
+        "selvi"
+       ]
+      }
+     ],
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "answer": 0,
+        "choices": [
+         12,
+         0,
+         5
+        ],
+        "evidence": {
+         "basis": "picture",
+         "quote": "",
+         "illustration": 12
+        },
+        "prompt_ko": "밤에 집에 돌아온 엄마가 로자를 꼭 안아 주는 그림은 어느 것인가요?"
+       }
+      ],
+      "point_only": [
+       "buy"
+      ],
+      "question_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "071b84fe4dfff36a0ad70a774bfabd69ab356830650126567cb002ae15484acd",
+        "kind": "ai_review",
+        "actor": "claude-r17-c03",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:15:55.196Z",
+        "sha": "071b84fe4dfff36a0ad70a774bfabd69ab356830650126567cb002ae15484acd",
+        "kind": "ai_review",
+        "note": "12쪽에서만 엄마가 로자를 꼭 안아 준다. 질문이 자연스럽고 정답과 그림 근거가 정확하다.",
+        "actor": "codex-r17-5da8a331",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+        "kind": "ai_review",
+        "actor": "claude-r17-c03",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:15:55.196Z",
+        "sha": "33b92da94a58f63ccdfd77d61d7fa51d2488d2de42989bf596d091aa916b91e8",
+        "kind": "ai_review",
+        "note": "엄마의 출근부터 아침 식사, 장보기, 공원 놀이, 잠자리 독서와 재회까지 그림이 본문의 흐름과 일치한다. 1쪽의 종이 시계는 엄마가 돌아오기로 한 9시를 나타내며 본문과 모순되지 않는다.",
+        "actor": "codex-r17-5da8a331",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "word_count": 442,
+     "listen_read": {
+      "basis": {
+       "names": "names-v14",
+       "words": "r16 frequent-300-final",
+       "source": "r17 build-plan listen_read_plan",
+       "threshold": 0.95
+      },
+      "version": 1,
+      "press_words": [
+       "amma",
+       "ammmaaaa",
+       "bedtime",
+       "brinjal",
+       "dosai",
+       "excitedly",
+       "honk",
+       "kannamma",
+       "pappadam",
+       "reply",
+       "wide",
+       "yell"
+      ]
+     },
+     "home_mission_ko": "어제 아침 8시에 무엇을 했는지 아이와 이야기해 보세요.",
+     "word_count_basis": {
+      "pages": 15,
+      "counts": [
+       442,
+       442
+      ],
+      "method": "pages@1",
+      "excluded": [],
+      "counted_at": "2026-12-21T02:36:52.077Z"
+     },
+     "allowed_sentences": [
+      "Amma is going to work.",
+      "Roja is sad.",
+      "Roja buys brinjal with Thaatha.",
+      "Roja plays in the park.",
+      "Roja feeds Selvi.",
+      "Amma is back at 9 o'clock."
+     ]
+    }
+   },
+   {
+    "bookId": "99a29068-b598-42c1-a4f2-b0eeda53e930",
+    "title": "A Book for Puchku",
+    "expectedRevision": 4,
+    "before_sha": "e3f2228741e980007f9bf0cc4a31043b9df9bbded69a964c1576ac23d71f42d5",
+    "after_sha": "66f2d59983903621a5c685bb5117ce2f6220aa9062e96fb4791a1a08c72dd6be",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "그림 속에서 책과 책장을 찾아보게 해 주세요."
+     },
+     "level": 4,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "book",
+      "read",
+      "library",
+      "school"
+     ],
+     "retell": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1f24c12b-4873-4aa1-b17c-d5495d268930/f2cca20569a9b32450be71af1901998e1440828e8dfd4faa9b02feecb5d6b520.jpg",
+       "imageAlt": "But today, Puchku is in a fix. She has run out of books to read! All the books t",
+       "keywords": [
+        "books",
+        "library"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1f24c12b-4873-4aa1-b17c-d5495d268930/68098f9253c6b8423b1cd6c45c3b50acc2e3e529866c261f9c2737e9f4c85826.jpg",
+       "imageAlt": "Puchku has a plan. She calls Boltu and Dodla for help. As quiet as they can, the",
+       "keywords": [
+        "boltu",
+        "dodla",
+        "climb"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/1f24c12b-4873-4aa1-b17c-d5495d268930/b7c6c79dfa211bd048d0890a76cf21294aca981fe8023bdbd928575c78d9a844.jpg",
+       "imageAlt": "\"I will take this, and this, and this one too!\" says Puchku happily. \"Thank you!",
+       "keywords": [
+        "librarian",
+        "book",
+        "happily"
+       ]
+      }
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "book",
+      "illustration": 4
+     },
+     "premeet": {
+      "met": [
+       "about",
+       "after",
+       "all",
+       "almost",
+       "always",
+       "another",
+       "around",
+       "as",
+       "ask",
+       "asks",
+       "at",
+       "away",
+       "bath",
+       "be",
+       "because",
+       "become",
+       "becomes",
+       "books",
+       "both",
+       "busy",
+       "but",
+       "by",
+       "calls",
+       "chairs",
+       "circle",
+       "class",
+       "climb",
+       "come",
+       "complains",
+       "could",
+       "delight",
+       "do",
+       "down",
+       "each",
+       "eat",
+       "end",
+       "even",
+       "fix",
+       "for",
+       "from",
+       "full",
+       "fun",
+       "funny",
+       "get",
+       "giraffe",
+       "give",
+       "go",
+       "hand",
+       "happily",
+       "have",
+       "heavy",
+       "hisses",
+       "home",
+       "in",
+       "instead",
+       "just",
+       "last",
+       "letter",
+       "letters",
+       "line",
+       "look",
+       "looks",
+       "make",
+       "may",
+       "maybe",
+       "much",
+       "need",
+       "new",
+       "nods",
+       "not",
+       "of",
+       "oh",
+       "on",
+       "once",
+       "other",
+       "out",
+       "over",
+       "page",
+       "park",
+       "pick",
+       "plan",
+       "problem",
+       "pull",
+       "push",
+       "put",
+       "puts",
+       "quiet",
+       "reach",
+       "reads",
+       "really",
+       "room",
+       "run",
+       "sad",
+       "say",
+       "says",
+       "sees",
+       "she",
+       "so",
+       "still",
+       "stories",
+       "straight",
+       "sunny",
+       "tables",
+       "take",
+       "than",
+       "thank",
+       "that",
+       "then",
+       "there",
+       "they",
+       "thinks",
+       "this",
+       "though",
+       "time",
+       "to",
+       "today",
+       "together",
+       "too",
+       "top",
+       "until",
+       "up",
+       "use",
+       "very",
+       "wait",
+       "watch",
+       "what",
+       "when",
+       "whispers",
+       "whoosh",
+       "why",
+       "will",
+       "wise",
+       "word",
+       "words",
+       "world",
+       "would",
+       "wrong"
+      ],
+      "names": [
+       "Puchku",
+       "Boltu",
+       "Dodla"
+      ],
+      "words": [
+       {
+        "page": 5,
+        "word": "book",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 5,
+        "word": "read",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 1,
+        "word": "food",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "release": "dev",
+     "guardian": {
+      "talkKo": "푸치쿠처럼 책이 손에 안 닿으면 너는 어떻게 할 거야?",
+      "missionKo": "도서관에 가서 아이가 직접 사서 선생님께 읽고 싶은 책을 물어보게 해 보세요."
+     },
+     "patterns": [
+      {
+       "slot": [
+        "wise",
+        "funny",
+        "sad",
+        "sunny"
+       ],
+       "frame": "Words can be ___."
+      },
+      {
+       "slot": [
+        "park",
+        "library"
+       ],
+       "frame": "Puchku reads in the ___."
+      }
+     ],
+     "dev_gates": [
+      "solo_read"
+     ],
+     "questions": [
+      {
+       "answer": 0,
+       "choices": [
+        4,
+        1,
+        0
+       ],
+       "prompt_ko": "푸츠쿠가 책을 읽고 있다는 글이 나오는 장면은 어느 쪽일까요?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        13,
+        17
+       ],
+       "prompt_ko": "책장에 닿으려고 친구들과 올라타던 장면은 어느 쪽일까요?"
+      },
+      {
+       "answer": 0,
+       "choices": [
+        15,
+        10
+       ],
+       "prompt_ko": "키 큰 사서 선생님이 푸츠쿠를 내려놓는 장면은 어느 쪽일까요?"
+      }
+     ],
+     "solo_read": {
+      "bands": [
+       "open"
+      ],
+      "sound": "waiting",
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "키 큰 사서 선생님이 푸치쿠를 안아 올려 책을 고르게 해 준 그림은 어느 것인가요?",
+        "choices": [
+         17,
+         13,
+         8
+        ],
+        "answer": 0,
+        "evidence": {
+         "basis": "text",
+         "illustration": 17,
+         "quote": "\"I will take this, and this, and this one too!\" says Puchku happily."
+        }
+       }
+      ],
+      "point_only": [
+       "book",
+       "read",
+       "food"
+      ],
+      "usage_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-1",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:24:45.084Z",
+        "sha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-2",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-content-r35-solo-q",
+        "at": "2026-12-28T08:30:00.000Z",
+        "verdict": "agree",
+        "sha": "f7d8b3f80ae72b84a3bee11229751b314df583767c66f1cee5ccd69b2142ff3f",
+        "note": "물음은 앞 판 그대로(앞 판정 둘 agree) · 빈 quote 만 17쪽 글로 채움 · 17쪽 그림 사서가 푸치쿠를 안아 올림 확인"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+        "kind": "ai_review",
+        "actor": "claude-r17-c07",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:24:45.084Z",
+        "sha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+        "kind": "ai_review",
+        "note": "책에 빠진 푸치쿠가 높은 책장의 책을 발견하고 친구들과 꺼내려다 실패한 뒤 사서의 도움을 받는 과정이 그림과 일치한다. 일부 장면은 글의 여러 행동 중 하나만 보여 주지만 모순은 없다.",
+        "actor": "codex-r17-99a29068",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "talk_card": {
+      "answer_en": "I like to read a book.",
+      "question_ko": "푸츠쿠는 무엇을 좋아할까요?"
+     },
+     "page_words": [
+      {
+       "page": 1,
+       "text": "\"Puchku! Have a bath!\" \"Puchku! Eat your food!\"",
+       "words": [
+        "puchku",
+        "have",
+        "a",
+        "bath",
+        "eat",
+        "your",
+        "food"
+       ]
+      },
+      {
+       "page": 2,
+       "text": "\"Puchku! Go to class!\" \"Puchku! Get on the bus!\" \"Puchku! Do your homework!\"",
+       "words": [
+        "puchku",
+        "go",
+        "to",
+        "class",
+        "get",
+        "on",
+        "the",
+        "bus",
+        "do",
+        "your",
+        "homework"
+       ]
+      },
+      {
+       "page": 3,
+       "text": "\"Where is Puchku?\"",
+       "words": [
+        "where",
+        "is",
+        "puchku"
+       ]
+      },
+      {
+       "page": 4,
+       "text": "Puchku is busy. She has a book to read. Puchku reads all the time — at home, in school, in the park, in bed. Page after page, book after book, one by one, she has read them all.",
+       "words": [
+        "puchku",
+        "is",
+        "busy",
+        "she",
+        "has",
+        "a",
+        "book",
+        "to",
+        "read",
+        "reads",
+        "all",
+        "the",
+        "time",
+        "at",
+        "home",
+        "in",
+        "school",
+        "park",
+        "bed",
+        "page",
+        "after",
+        "one",
+        "by",
+        "them"
+       ]
+      },
+      {
+       "page": 5,
+       "text": "\"Why are you always reading Puchku?\" asks Boltu. \"Come, watch a cartoon instead!\" says Dodla.",
+       "words": [
+        "why",
+        "are",
+        "you",
+        "always",
+        "reading",
+        "puchku",
+        "asks",
+        "boltu",
+        "come",
+        "watch",
+        "a",
+        "cartoon",
+        "instead",
+        "says",
+        "dodla"
+       ]
+      },
+      {
+       "page": 6,
+       "text": "\"Books are so much more fun!\" says Puchku. \"Look! You see a circle? And this straight line? Push it in, pull that out, and it becomes a letter. Line up the letters, and you have a word! Words can be wise, words can be funny, words can be sad and words can be sunny. When you put words together, they make sentences. And sentences become stories. Read it and WHOOSH! You are in another world! \"",
+       "words": [
+        "books",
+        "are",
+        "so",
+        "much",
+        "more",
+        "fun",
+        "says",
+        "puchku",
+        "look",
+        "you",
+        "see",
+        "a",
+        "circle",
+        "and",
+        "this",
+        "straight",
+        "line",
+        "push",
+        "it",
+        "in",
+        "pull",
+        "that",
+        "out",
+        "becomes",
+        "letter",
+        "up",
+        "the",
+        "letters",
+        "have",
+        "word",
+        "words",
+        "can",
+        "be",
+        "wise",
+        "funny",
+        "sad",
+        "sunny",
+        "when",
+        "put",
+        "together",
+        "they",
+        "make",
+        "sentences",
+        "become",
+        "stories",
+        "read",
+        "whoosh",
+        "another",
+        "world"
+       ]
+      },
+      {
+       "page": 7,
+       "text": "But today, Puchku is in a fix. She has run out of books to read! All the books that she could reach in the library, she’s read from Chapter One to The End.",
+       "words": [
+        "but",
+        "today",
+        "puchku",
+        "is",
+        "in",
+        "a",
+        "fix",
+        "she",
+        "has",
+        "run",
+        "out",
+        "of",
+        "books",
+        "to",
+        "read",
+        "all",
+        "the",
+        "that",
+        "could",
+        "reach",
+        "library",
+        "she's",
+        "from",
+        "chapter",
+        "one",
+        "end"
+       ]
+      },
+      {
+       "page": 8,
+       "text": "\"What will I do? No more books to read!\" wails Puchku.",
+       "words": [
+        "what",
+        "will",
+        "i",
+        "do",
+        "no",
+        "more",
+        "books",
+        "to",
+        "read",
+        "wails",
+        "puchku"
+       ]
+      },
+      {
+       "page": 9,
+       "text": "Wait! What’s that over there? Puchku looks up and sees not one, not two, but three more shelves, FULL of books. \"More books!\" Puchku whispers in delight.",
+       "words": [
+        "wait",
+        "what's",
+        "that",
+        "over",
+        "there",
+        "puchku",
+        "looks",
+        "up",
+        "and",
+        "sees",
+        "not",
+        "one",
+        "two",
+        "but",
+        "three",
+        "more",
+        "shelves",
+        "full",
+        "of",
+        "books",
+        "whispers",
+        "in",
+        "delight"
+       ]
+      },
+      {
+       "page": 10,
+       "text": "There is still one problem though. She is too short. And the bookshelf is too tall. How can Puchku get up there?",
+       "words": [
+        "there",
+        "is",
+        "still",
+        "one",
+        "problem",
+        "though",
+        "she",
+        "too",
+        "short",
+        "and",
+        "the",
+        "bookshelf",
+        "tall",
+        "how",
+        "can",
+        "puchku",
+        "get",
+        "up"
+       ]
+      },
+      {
+       "page": 11,
+       "text": "Maybe she can use a washing line? Or Ma’s sari to climb? How about the chairs and tables in the room?",
+       "words": [
+        "maybe",
+        "she",
+        "can",
+        "use",
+        "a",
+        "washing",
+        "line",
+        "or",
+        "ma's",
+        "sari",
+        "to",
+        "climb",
+        "how",
+        "about",
+        "the",
+        "chairs",
+        "and",
+        "tables",
+        "in",
+        "room"
+       ]
+      },
+      {
+       "page": 12,
+       "text": "It would really be helpful, thinks Puchku, to have a giraffe at hand. Even a monkey. Or both!",
+       "words": [
+        "it",
+        "would",
+        "really",
+        "be",
+        "helpful",
+        "thinks",
+        "puchku",
+        "to",
+        "have",
+        "a",
+        "giraffe",
+        "at",
+        "hand",
+        "even",
+        "monkey",
+        "or",
+        "both"
+       ]
+      },
+      {
+       "page": 13,
+       "text": "Puchku has a plan. She calls Boltu and Dodla for help. As quiet as they can, they climb on top of each other. \"Boltu, you’re heavy!\" Dodla complains. \"Told you not to eat that last rasgulla.\" \"It’s not me,\" Boltu hisses. \"It’s Puchku!\" \"Shh! Almost there,\" says Puchku. Just then, it all goes wrong.",
+       "words": [
+        "puchku",
+        "has",
+        "a",
+        "plan",
+        "she",
+        "calls",
+        "boltu",
+        "and",
+        "dodla",
+        "for",
+        "help",
+        "as",
+        "quiet",
+        "they",
+        "can",
+        "climb",
+        "on",
+        "top",
+        "of",
+        "each",
+        "other",
+        "you're",
+        "heavy",
+        "complains",
+        "told",
+        "you",
+        "not",
+        "to",
+        "eat",
+        "that",
+        "last",
+        "rasgulla",
+        "it's",
+        "me",
+        "hisses",
+        "shh",
+        "almost",
+        "there",
+        "says",
+        "just",
+        "then",
+        "it",
+        "all",
+        "goes",
+        "wrong"
+       ]
+      },
+      {
+       "page": 14,
+       "text": "AHHHHHHHH!",
+       "words": [
+        "ahhhhhhhh"
+       ]
+      },
+      {
+       "page": 15,
+       "text": "\"What is happening here?\" It is the Very Tall Librarian! She puts Puchku down. Boltu and Dodla run away! Puchku looks up sadly at the book she almost had in her hand. \"Can I help?\" asks the Very Tall Librarian.",
+       "words": [
+        "what",
+        "is",
+        "happening",
+        "here",
+        "it",
+        "the",
+        "very",
+        "tall",
+        "librarian",
+        "she",
+        "puts",
+        "puchku",
+        "down",
+        "boltu",
+        "and",
+        "dodla",
+        "run",
+        "away",
+        "looks",
+        "up",
+        "sadly",
+        "at",
+        "book",
+        "almost",
+        "had",
+        "in",
+        "her",
+        "hand",
+        "can",
+        "i",
+        "help",
+        "asks"
+       ]
+      },
+      {
+       "page": 16,
+       "text": "\"I was trying to climb the bookshelf. I have run out of books to read,\" says Puchku, sadly. \"Why didn’t you say so?\" says the Very Tall Librarian. \"As long as I am around, you do not have to climb a bookshelf. May I pick you up?\" Puchku nods.",
+       "words": [
+        "i",
+        "was",
+        "trying",
+        "to",
+        "climb",
+        "the",
+        "bookshelf",
+        "have",
+        "run",
+        "out",
+        "of",
+        "books",
+        "read",
+        "says",
+        "puchku",
+        "sadly",
+        "why",
+        "didn't",
+        "you",
+        "say",
+        "so",
+        "very",
+        "tall",
+        "librarian",
+        "as",
+        "long",
+        "am",
+        "around",
+        "do",
+        "not",
+        "a",
+        "may",
+        "pick",
+        "up",
+        "nods"
+       ]
+      },
+      {
+       "page": 17,
+       "text": "\"I will take this, and this, and this one too!\" says Puchku happily. \"Thank you!\" \"Take this one too,\" says the Very Tall Librarian. \"When I was small, I loved this book.\"",
+       "words": [
+        "i",
+        "will",
+        "take",
+        "this",
+        "and",
+        "one",
+        "too",
+        "says",
+        "puchku",
+        "happily",
+        "thank",
+        "you",
+        "the",
+        "very",
+        "tall",
+        "librarian",
+        "when",
+        "was",
+        "small",
+        "loved",
+        "book"
+       ]
+      },
+      {
+       "page": 18,
+       "text": "\"You were small once?\" Puchku asks. \"Oh yes, even smaller than you,\" says the Very Tall Librarian. \"But then I grew, and so will you. Until then, all you need to do is ask for a book and I will be here to give it to you.\"",
+       "words": [
+        "you",
+        "were",
+        "small",
+        "once",
+        "puchku",
+        "asks",
+        "oh",
+        "yes",
+        "even",
+        "smaller",
+        "than",
+        "says",
+        "the",
+        "very",
+        "tall",
+        "librarian",
+        "but",
+        "then",
+        "i",
+        "grew",
+        "and",
+        "so",
+        "will",
+        "until",
+        "all",
+        "need",
+        "to",
+        "do",
+        "is",
+        "ask",
+        "for",
+        "a",
+        "book",
+        "be",
+        "here",
+        "give",
+        "it"
+       ]
+      },
+      {
+       "page": 19,
+       "text": "Because Puchku has a new book.",
+       "words": [
+        "because",
+        "puchku",
+        "has",
+        "a",
+        "new",
+        "book"
+       ]
+      }
+     ],
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "answer": 0,
+        "choices": [
+         17,
+         13,
+         8
+        ],
+        "evidence": {
+         "basis": "picture",
+         "quote": "",
+         "illustration": 17
+        },
+        "prompt_ko": "키 큰 사서 선생님이 푸치쿠를 안아 올려 책을 고르게 해 준 그림은 어느 것인가요?"
+       }
+      ],
+      "point_only": [
+       "book",
+       "read",
+       "food"
+      ],
+      "question_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "d8b6100275176a0ee0ba34d2f80b8235bf5ce6e31f60a889993d7b7c221062fe",
+        "kind": "ai_review",
+        "actor": "claude-r17-c07",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:24:45.084Z",
+        "sha": "d8b6100275176a0ee0ba34d2f80b8235bf5ce6e31f60a889993d7b7c221062fe",
+        "kind": "ai_review",
+        "note": "질문이 자연스럽고 17쪽에서만 사서가 푸치쿠를 안아 올려 책을 고르게 한다. 13쪽은 친구들이 받쳐 주는 장면이고 8쪽은 책더미 위에서 우는 장면이다.",
+        "actor": "codex-r17-99a29068",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+        "kind": "ai_review",
+        "actor": "claude-r17-c07",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:24:45.084Z",
+        "sha": "cceaf6bed4a3bc516457a3f0865cf018363407ba54e28a71cad361ae95c47317",
+        "kind": "ai_review",
+        "note": "책에 빠진 푸치쿠가 높은 책장의 책을 발견하고 친구들과 꺼내려다 실패한 뒤 사서의 도움을 받는 과정이 그림과 일치한다. 일부 장면은 글의 여러 행동 중 하나만 보여 주지만 모순은 없다.",
+        "actor": "codex-r17-99a29068",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "word_count": 512,
+     "listen_read": {
+      "basis": {
+       "names": "names-v14",
+       "words": "r16 frequent-300-final",
+       "source": "r17 build-plan listen_read_plan",
+       "threshold": 0.95
+      },
+      "version": 1,
+      "press_words": [
+       "ahhhhhhhh",
+       "bookshelf",
+       "cartoon",
+       "chapter",
+       "delight",
+       "helpful",
+       "hiss",
+       "librarian",
+       "nods",
+       "rasgulla",
+       "sari",
+       "shelves",
+       "shh",
+       "sunny",
+       "though",
+       "wail",
+       "whisper",
+       "whoosh"
+      ]
+     },
+     "home_mission_ko": "좋아하는 책을 한 권 골라 같이 한 쪽 읽어 보기",
+     "word_count_basis": {
+      "pages": 20,
+      "counts": [
+       512,
+       512
+      ],
+      "method": "pages@1",
+      "excluded": [],
+      "counted_at": "2026-12-21T02:36:52.077Z"
+     },
+     "allowed_sentences": [
+      "Puchku reads all the time.",
+      "She has run out of books.",
+      "The bookshelf is too tall.",
+      "Boltu and Dodla run away.",
+      "Puchku has a new book.",
+      "Words can be funny."
+     ]
+    }
+   },
+   {
+    "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+    "title": "My Big Sister Can See Dragons",
+    "expectedRevision": 4,
+    "before_sha": "e0679eb246403a97b703bae4a553fb386d4fb836695e059cddb35651fd1e549a",
+    "after_sha": "620ef793deb2f8f024dd720ef053956c1018916e7917918044867e56d4e03e51",
+    "elements": {
+     "try": {
+      "kind": "hidden_picture",
+      "note_ko": "그림 속에서 숨은 것을 찾아 보아요."
+     },
+     "level": 5,
+     "story": {
+      "source": "original"
+     },
+     "words": [
+      "sister",
+      "dog",
+      "dance",
+      "eye",
+      "pink"
+     ],
+     "retell": [
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9aaeed0b-bda9-4b3c-bfd7-f3c14210928c/f7d12ea57342204da98875a1db664db10e1d601299424c90cce77096893dc7ad.jpg",
+       "imageAlt": "Two girls look up at a white dragon",
+       "keywords": [
+        "white",
+        "sister"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9aaeed0b-bda9-4b3c-bfd7-f3c14210928c/bea1c49e051693b8796043081c827b09f7e2edc250d0b3292952e8bcbae671d1.jpg",
+       "imageAlt": "A blue dragon floats over a table with toy friends",
+       "keywords": [
+        "dragon",
+        "table",
+        "toy"
+       ]
+      },
+      {
+       "image": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/book-reader-assets/lets_read/9aaeed0b-bda9-4b3c-bfd7-f3c14210928c/d03da4cccfd229157265fbc13b2d06b993017ecbd2dd78af4923b9d7e5c454ee.jpg",
+       "imageAlt": "Two sisters in bed with red and blue dragons around",
+       "keywords": [
+        "dragons"
+       ]
+      }
+     ],
+     "schema": "vocaflow/play-book-bundle@1",
+     "opening": {
+      "word": "swim",
+      "illustration": 0
+     },
+     "premeet": {
+      "met": [
+       "able",
+       "about",
+       "across",
+       "actually",
+       "after",
+       "all",
+       "another",
+       "anything",
+       "as",
+       "asleep",
+       "at",
+       "away",
+       "babies",
+       "baby",
+       "back",
+       "bad",
+       "basket",
+       "be",
+       "because",
+       "bed",
+       "beds",
+       "behind",
+       "books",
+       "breathe",
+       "but",
+       "bye",
+       "careful",
+       "check",
+       "close",
+       "closes",
+       "color",
+       "come",
+       "comes",
+       "could",
+       "course",
+       "cousins",
+       "dad",
+       "dance",
+       "do",
+       "dogs",
+       "door",
+       "draw",
+       "draws",
+       "ear",
+       "either",
+       "else",
+       "enjoy",
+       "even",
+       "ever",
+       "everything",
+       "except",
+       "eye",
+       "eyes",
+       "fall",
+       "food",
+       "for",
+       "free",
+       "from",
+       "get",
+       "go",
+       "going",
+       "good",
+       "grab",
+       "grandfather",
+       "half",
+       "hard",
+       "have",
+       "head",
+       "home",
+       "hot",
+       "hundreds",
+       "hurt",
+       "if",
+       "in",
+       "inside",
+       "into",
+       "invite",
+       "just",
+       "keep",
+       "kind",
+       "kinds",
+       "know",
+       "knows",
+       "last",
+       "lay",
+       "least",
+       "let",
+       "like",
+       "little",
+       "live",
+       "look",
+       "lot",
+       "loudly",
+       "maybe",
+       "mean",
+       "might",
+       "mom",
+       "mouth",
+       "move",
+       "need",
+       "night",
+       "not",
+       "nothing",
+       "now",
+       "of",
+       "oh",
+       "ok",
+       "old",
+       "on",
+       "ones",
+       "only",
+       "onto",
+       "order",
+       "out",
+       "over",
+       "pages",
+       "party",
+       "people",
+       "pictures",
+       "play",
+       "pool",
+       "problem",
+       "put",
+       "quickly",
+       "read",
+       "real",
+       "really",
+       "right",
+       "roll",
+       "room",
+       "says",
+       "school",
+       "set",
+       "she",
+       "should",
+       "sister",
+       "sleep",
+       "so",
+       "something",
+       "sometimes",
+       "soon",
+       "sound",
+       "special",
+       "stay",
+       "still",
+       "suddenly",
+       "swim",
+       "table",
+       "teach",
+       "tell",
+       "than",
+       "that",
+       "then",
+       "there",
+       "they",
+       "thing",
+       "things",
+       "think",
+       "though",
+       "thought",
+       "time",
+       "tiny",
+       "to",
+       "today",
+       "too",
+       "top",
+       "toy",
+       "true",
+       "under",
+       "up",
+       "wake",
+       "want",
+       "way",
+       "we",
+       "well",
+       "what",
+       "when",
+       "who",
+       "whole",
+       "wide",
+       "will",
+       "with",
+       "work",
+       "world",
+       "would"
+      ],
+      "names": [
+       "Marty",
+       "Gaaaabby"
+      ],
+      "words": [
+       {
+        "page": 10,
+        "word": "cookies",
+        "layer": "story",
+        "book_count": 0
+       },
+       {
+        "page": 14,
+        "word": "blanket",
+        "layer": "story",
+        "book_count": 0
+       }
+      ]
+     },
+     "release": "dev",
+     "guardian": {
+      "talkKo": "언니가 용을 지어냈다고 말했을 때 마티는 어떤 기분이었을까? 너도 형이나 언니, 친구를 따라 하고 싶었던 적이 있니?",
+      "missionKo": "우리 집에 놀러 올 상상 속 용을 그리고, 그 용의 색깔과 좋아하는 간식을 영어 낱말로 적어 가족에게 소개하기"
+     },
+     "patterns": [
+      {
+       "slot": [
+        "swim",
+        "read",
+        "draw"
+       ],
+       "frame": "My big sister can ___."
+      },
+      {
+       "slot": [
+        "white",
+        "purple",
+        "green",
+        "grey"
+       ],
+       "frame": "My sister saw a ___ dragon."
+      }
+     ],
+     "dev_gates": [
+      "solo_read"
+     ],
+     "questions": [
+      {
+       "answer": 1,
+       "choices": [
+        0,
+        4,
+        12
+       ],
+       "prompt_ko": "언니가 아기 용이 뒤에 있다고 말하는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        3,
+        9,
+        13
+       ],
+       "prompt_ko": "용 파티를 열고 상을 차리는 장면은?"
+      },
+      {
+       "answer": 1,
+       "choices": [
+        14,
+        15,
+        16
+       ],
+       "prompt_ko": "언니가 용을 지어냈다고 털어놓는 장면은?"
+      }
+     ],
+     "solo_read": {
+      "bands": [
+       "open"
+      ],
+      "sound": "waiting",
+      "version": 1,
+      "questions": [
+       {
+        "prompt_ko": "보라색 엄마 용과 여러 용이 함께 있는 그림은 어느 것인가요?",
+        "choices": [
+         10,
+         2,
+         16
+        ],
+        "answer": 0,
+        "evidence": {
+         "basis": "text",
+         "illustration": 10,
+         "quote": "My sister pointed out the purple mommy dragon who had little babies hanging onto her."
+        }
+       }
+      ],
+      "point_only": [
+       "cookies",
+       "blanket"
+      ],
+      "usage_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-1",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:29:06.864Z",
+        "sha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+        "kind": "ai_review",
+        "note": "play_usage.ai_agreement 판정자(열린 바다 쓰임 포함)를 쪽 해시에 묶어 옮김 · 30차",
+        "actor": "usage-agreement-2",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "question_judges": [
+       {
+        "kind": "ai_review",
+        "model": "claude-opus-5-5",
+        "actor": "claude-content-r35-solo-q",
+        "at": "2026-12-28T08:30:00.000Z",
+        "verdict": "agree",
+        "sha": "4c0e93051438dfe78dd9663eee39073a77df0eb7d247738663ccb3bc864fb48a",
+        "note": "10쪽 글 그대로 · 그림에 보라 큰 용과 여러 용 · 2쪽 개 그리기 · 16쪽 수영(용 없음) — 세 그림 열어 봄 · 앞 물음의 「파티」는 9쪽 글이라 10쪽 글에 맞춰 바꿈"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+        "kind": "ai_review",
+        "actor": "claude-r17-c08",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:29:06.864Z",
+        "sha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+        "kind": "ai_review",
+        "note": "수영, 독서, 개 그리기, 용 파티, 잠자리와 마지막 동생의 상상까지 이야기와 어울린다. 3·6·13쪽은 용 무늬 배경이며, 동생에게 보이지 않는 용을 독자에게 보여 주는 연출도 이야기와 모순되지 않는다.",
+        "actor": "codex-r17-a58b7e4d",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "talk_card": {
+      "answer_en": "I like to dance.",
+      "question_ko": "동생은 용 파티에서 무엇을 하고 싶어 했나요?"
+     },
+     "page_words": [
+      {
+       "page": 1,
+       "text": "My big sister can do a lot of things better than me. She can swim all the way across the swimming pool. I still grab for Mom when I need to breathe.",
+       "words": [
+        "my",
+        "big",
+        "sister",
+        "can",
+        "do",
+        "a",
+        "lot",
+        "of",
+        "things",
+        "better",
+        "than",
+        "me",
+        "she",
+        "swim",
+        "all",
+        "the",
+        "way",
+        "across",
+        "swimming",
+        "pool",
+        "i",
+        "still",
+        "grab",
+        "for",
+        "mom",
+        "when",
+        "need",
+        "to",
+        "breathe"
+       ]
+      },
+      {
+       "page": 2,
+       "text": "My sister can read chapter books, even the kinds with hundreds of pages. I can only read the ones with pictures.",
+       "words": [
+        "my",
+        "sister",
+        "can",
+        "read",
+        "chapter",
+        "books",
+        "even",
+        "the",
+        "kinds",
+        "with",
+        "hundreds",
+        "of",
+        "pages",
+        "i",
+        "only",
+        "ones",
+        "pictures"
+       ]
+      },
+      {
+       "page": 3,
+       "text": "And when she draws a dog, Mom knows if it’s a German shepherd or a poodle. The last time I drew a dog, Mom thought it was a hot dog with marshmallows for feet.",
+       "words": [
+        "and",
+        "when",
+        "she",
+        "draws",
+        "a",
+        "dog",
+        "mom",
+        "knows",
+        "if",
+        "it's",
+        "german",
+        "shepherd",
+        "or",
+        "poodle",
+        "the",
+        "last",
+        "time",
+        "i",
+        "drew",
+        "thought",
+        "it",
+        "was",
+        "hot",
+        "with",
+        "marshmallows",
+        "for",
+        "feet"
+       ]
+      },
+      {
+       "page": 4,
+       "text": "But you know what else my big sister can do? She can see dragons.",
+       "words": [
+        "but",
+        "you",
+        "know",
+        "what",
+        "else",
+        "my",
+        "big",
+        "sister",
+        "can",
+        "do",
+        "she",
+        "see",
+        "dragons"
+       ]
+      },
+      {
+       "page": 5,
+       "text": "It’s true. Today, when she came home from school, she suddenly said, \"Shhh! Don’t move. There’s a baby dragon behind you.\"",
+       "words": [
+        "it's",
+        "true",
+        "today",
+        "when",
+        "she",
+        "came",
+        "home",
+        "from",
+        "school",
+        "suddenly",
+        "said",
+        "shhh",
+        "don't",
+        "move",
+        "there's",
+        "a",
+        "baby",
+        "dragon",
+        "behind",
+        "you"
+       ]
+      },
+      {
+       "page": 6,
+       "text": "I turned my head, but I didn’t see anything. \"Where?\" \"Oh, you can’t see them. You need a dragon eye in order to see dragons.\" she said. \"Dragons?? You mean there are more than one?\"",
+       "words": [
+        "i",
+        "turned",
+        "my",
+        "head",
+        "but",
+        "didn't",
+        "see",
+        "anything",
+        "where",
+        "oh",
+        "you",
+        "can't",
+        "them",
+        "need",
+        "a",
+        "dragon",
+        "eye",
+        "in",
+        "order",
+        "to",
+        "dragons",
+        "she",
+        "said",
+        "mean",
+        "there",
+        "are",
+        "more",
+        "than",
+        "one"
+       ]
+      },
+      {
+       "page": 7,
+       "text": "\"Of course!\" answered my sister. \"There’s a whole world of dragons, but only special people, like me, can see them.\" \"Can you teach me?\" I said.",
+       "words": [
+        "of",
+        "course",
+        "answered",
+        "my",
+        "sister",
+        "there's",
+        "a",
+        "whole",
+        "world",
+        "dragons",
+        "but",
+        "only",
+        "special",
+        "people",
+        "like",
+        "me",
+        "can",
+        "see",
+        "them",
+        "you",
+        "teach",
+        "i",
+        "said"
+       ]
+      },
+      {
+       "page": 8,
+       "text": "She told me to half-close my eyes and roll up my eyeballs ‘til things started to look fuzzy. \"Nothing’s happening,\" I said. My eyes were starting to hurt. \"Do what you do when we pretend to be sleeping when Dad comes home,\" she said. So I opened my mouth and let my eyes roll up. And I saw a white blur just behind my sister.",
+       "words": [
+        "she",
+        "told",
+        "me",
+        "to",
+        "half",
+        "close",
+        "my",
+        "eyes",
+        "and",
+        "roll",
+        "up",
+        "eyeballs",
+        "til",
+        "things",
+        "started",
+        "look",
+        "fuzzy",
+        "nothing's",
+        "happening",
+        "i",
+        "said",
+        "were",
+        "starting",
+        "hurt",
+        "do",
+        "what",
+        "you",
+        "when",
+        "we",
+        "pretend",
+        "be",
+        "sleeping",
+        "dad",
+        "comes",
+        "home",
+        "so",
+        "opened",
+        "mouth",
+        "let",
+        "saw",
+        "a",
+        "white",
+        "blur",
+        "just",
+        "behind",
+        "sister"
+       ]
+      },
+      {
+       "page": 9,
+       "text": "\"I saw it!\" I cried. \"At least I think I did. Is it white?\" \"That baby one is,\" said my sister. \"But there are blue ones, orange ones . . . and even a polka-dotted one.\" She said that I should keep practicing so I could see the pink one. Pink is my favorite color. I kept trying. But even the white one was still kind of blurry. I crossed my eyes really hard and saw double of everything . . . except dragons.",
+       "words": [
+        "i",
+        "saw",
+        "it",
+        "cried",
+        "at",
+        "least",
+        "think",
+        "did",
+        "is",
+        "white",
+        "that",
+        "baby",
+        "one",
+        "said",
+        "my",
+        "sister",
+        "but",
+        "there",
+        "are",
+        "blue",
+        "ones",
+        "orange",
+        "and",
+        "even",
+        "a",
+        "polka",
+        "dotted",
+        "she",
+        "should",
+        "keep",
+        "practicing",
+        "so",
+        "could",
+        "see",
+        "the",
+        "pink",
+        "favorite",
+        "color",
+        "kept",
+        "trying",
+        "was",
+        "still",
+        "kind",
+        "of",
+        "blurry",
+        "crossed",
+        "eyes",
+        "really",
+        "hard",
+        "double",
+        "everything",
+        "except",
+        "dragons"
+       ]
+      },
+      {
+       "page": 10,
+       "text": "My sister said we could have a dragon party. She would invite all the dragons over and we could serve chocolate crinkle cookies. She said crinkle cookies are dragons’ favorite food. We set the table, and I brought out my stuffed lizard toy. I thought the dragons would enjoy meeting one of their cousins. It was the best party ever.",
+       "words": [
+        "my",
+        "sister",
+        "said",
+        "we",
+        "could",
+        "have",
+        "a",
+        "dragon",
+        "party",
+        "she",
+        "would",
+        "invite",
+        "all",
+        "the",
+        "dragons",
+        "over",
+        "and",
+        "serve",
+        "chocolate",
+        "crinkle",
+        "cookies",
+        "are",
+        "favorite",
+        "food",
+        "set",
+        "table",
+        "i",
+        "brought",
+        "out",
+        "stuffed",
+        "lizard",
+        "toy",
+        "thought",
+        "enjoy",
+        "meeting",
+        "one",
+        "of",
+        "their",
+        "cousins",
+        "it",
+        "was",
+        "best",
+        "ever"
+       ]
+      },
+      {
+       "page": 11,
+       "text": "My sister pointed out the purple mommy dragon who had little babies hanging onto her. And the slimy green one who liked to live in mushy swamps. And the grumpy old grey grandfather dragon who had no more teeth, so you didn’t have to be scared of him. There was just one teeny-tiny problem. I still couldn’t see anything. But I didn’t want my sister to know.",
+       "words": [
+        "my",
+        "sister",
+        "pointed",
+        "out",
+        "the",
+        "purple",
+        "mommy",
+        "dragon",
+        "who",
+        "had",
+        "little",
+        "babies",
+        "hanging",
+        "onto",
+        "her",
+        "and",
+        "slimy",
+        "green",
+        "one",
+        "liked",
+        "to",
+        "live",
+        "in",
+        "mushy",
+        "swamps",
+        "grumpy",
+        "old",
+        "grey",
+        "grandfather",
+        "no",
+        "more",
+        "teeth",
+        "so",
+        "you",
+        "didn't",
+        "have",
+        "be",
+        "scared",
+        "of",
+        "him",
+        "there",
+        "was",
+        "just",
+        "teeny",
+        "tiny",
+        "problem",
+        "i",
+        "still",
+        "couldn't",
+        "see",
+        "anything",
+        "but",
+        "want",
+        "know"
+       ]
+      },
+      {
+       "page": 12,
+       "text": "\"Look!\" my sister said, \"The little one is dancing!\" I jumped up. \"Ooh, can I dance with her? I do ballet!\" \"No, no, no—she’s over there!\" she pointed across the room. \"Can’t you see her?\" She started to get that look like when she’s about to tell me I’m too little to play with her, so I quickly said, \"Yes, I see it! I just didn’t know dragons could dance so well!\" When bedtime came, my sister said it was time for the dragons to go home. She called out \"Bye, Mrs. Purple! Bye, babies! Bye, Grumpy!\" And then they were gone.",
+       "words": [
+        "look",
+        "my",
+        "sister",
+        "said",
+        "the",
+        "little",
+        "one",
+        "is",
+        "dancing",
+        "i",
+        "jumped",
+        "up",
+        "ooh",
+        "can",
+        "dance",
+        "with",
+        "her",
+        "do",
+        "ballet",
+        "no",
+        "she's",
+        "over",
+        "there",
+        "she",
+        "pointed",
+        "across",
+        "room",
+        "can't",
+        "you",
+        "see",
+        "started",
+        "to",
+        "get",
+        "that",
+        "like",
+        "when",
+        "about",
+        "tell",
+        "me",
+        "i'm",
+        "too",
+        "play",
+        "so",
+        "quickly",
+        "yes",
+        "it",
+        "just",
+        "didn't",
+        "know",
+        "dragons",
+        "could",
+        "well",
+        "bedtime",
+        "came",
+        "was",
+        "time",
+        "for",
+        "go",
+        "home",
+        "called",
+        "out",
+        "bye",
+        "mrs",
+        "purple",
+        "babies",
+        "grumpy",
+        "and",
+        "then",
+        "they",
+        "were",
+        "gone"
+       ]
+      },
+      {
+       "page": 13,
+       "text": "Then my sister said something that got me worried. \"We need to be careful, though. Sometimes bad dragons come, too. And they might stay behind when the good ones go home.\"",
+       "words": [
+        "then",
+        "my",
+        "sister",
+        "said",
+        "something",
+        "that",
+        "got",
+        "me",
+        "worried",
+        "we",
+        "need",
+        "to",
+        "be",
+        "careful",
+        "though",
+        "sometimes",
+        "bad",
+        "dragons",
+        "come",
+        "too",
+        "and",
+        "they",
+        "might",
+        "stay",
+        "behind",
+        "when",
+        "the",
+        "good",
+        "ones",
+        "go",
+        "home"
+       ]
+      },
+      {
+       "page": 14,
+       "text": "So she looked under our beds, on top of the bookshelf, and inside the laundry basket, and declared them dragon-free. \"Ok, I’m going to bed now,\" she said. \"Good night, little sister.\" She put her blanket over her head and fell asleep right away. That’s another thing my big sister can do better than me. She can fall asleep as soon as she closes her eyes.",
+       "words": [
+        "so",
+        "she",
+        "looked",
+        "under",
+        "our",
+        "beds",
+        "on",
+        "top",
+        "of",
+        "the",
+        "bookshelf",
+        "and",
+        "inside",
+        "laundry",
+        "basket",
+        "declared",
+        "them",
+        "dragon",
+        "free",
+        "ok",
+        "i'm",
+        "going",
+        "to",
+        "bed",
+        "now",
+        "said",
+        "good",
+        "night",
+        "little",
+        "sister",
+        "put",
+        "her",
+        "blanket",
+        "over",
+        "head",
+        "fell",
+        "asleep",
+        "right",
+        "away",
+        "that's",
+        "another",
+        "thing",
+        "my",
+        "big",
+        "can",
+        "do",
+        "better",
+        "than",
+        "me",
+        "fall",
+        "as",
+        "soon",
+        "closes",
+        "eyes"
+       ]
+      },
+      {
+       "page": 15,
+       "text": "But I lay wide-awake thinking of the bad dragons. How will I protect us from dragons if I can’t even see them?! Then I thought I heard a little scritch-scritch sound from behind the bathroom door. Oh no! We forgot to check there! I shook her awake. Which is really hard to do. So I sat on her tummy and yelled really loudly into her ear. \"Gaaaabby! Wake up!\" My sister opened one eye. \"There’s a bad dragon hiding in the bathroom! You have to fight him, because I can’t . . . because I can’t really see the dragons!\" You know what she said?",
+       "words": [
+        "but",
+        "i",
+        "lay",
+        "wide",
+        "awake",
+        "thinking",
+        "of",
+        "the",
+        "bad",
+        "dragons",
+        "how",
+        "will",
+        "protect",
+        "us",
+        "from",
+        "if",
+        "can't",
+        "even",
+        "see",
+        "them",
+        "then",
+        "thought",
+        "heard",
+        "a",
+        "little",
+        "scritch",
+        "sound",
+        "behind",
+        "bathroom",
+        "door",
+        "oh",
+        "no",
+        "we",
+        "forgot",
+        "to",
+        "check",
+        "there",
+        "shook",
+        "her",
+        "which",
+        "is",
+        "really",
+        "hard",
+        "do",
+        "so",
+        "sat",
+        "on",
+        "tummy",
+        "and",
+        "yelled",
+        "loudly",
+        "into",
+        "ear",
+        "gaaaabby",
+        "wake",
+        "up",
+        "my",
+        "sister",
+        "opened",
+        "one",
+        "eye",
+        "there's",
+        "dragon",
+        "hiding",
+        "in",
+        "you",
+        "have",
+        "fight",
+        "him",
+        "because",
+        "know",
+        "what",
+        "she",
+        "said"
+       ]
+      },
+      {
+       "page": 16,
+       "text": "\"Oh, Marty, I can’t see them either. I just made them up.\" Then she pulled the blanket over her head and went back to sleep. Maybe my big sister isn’t more special than me after all.",
+       "words": [
+        "oh",
+        "marty",
+        "i",
+        "can't",
+        "see",
+        "them",
+        "either",
+        "just",
+        "made",
+        "up",
+        "then",
+        "she",
+        "pulled",
+        "the",
+        "blanket",
+        "over",
+        "her",
+        "head",
+        "and",
+        "went",
+        "back",
+        "to",
+        "sleep",
+        "maybe",
+        "my",
+        "big",
+        "sister",
+        "isn't",
+        "more",
+        "special",
+        "than",
+        "me",
+        "after",
+        "all"
+       ]
+      },
+      {
+       "page": 17,
+       "text": "So maybe if I work hard at it, I’ll be able to swim across the pool, too, just like her. And I’ll be able to draw real-looking dogs. And maybe, just maybe, if I keep practicing, maybe I’ll be the one to actually see dragons!",
+       "words": [
+        "so",
+        "maybe",
+        "if",
+        "i",
+        "work",
+        "hard",
+        "at",
+        "it",
+        "i'll",
+        "be",
+        "able",
+        "to",
+        "swim",
+        "across",
+        "the",
+        "pool",
+        "too",
+        "just",
+        "like",
+        "her",
+        "and",
+        "draw",
+        "real",
+        "looking",
+        "dogs",
+        "keep",
+        "practicing",
+        "one",
+        "actually",
+        "see",
+        "dragons"
+       ]
+      },
+      {
+       "page": 18,
+       "text": "After all, just because my big sister says she made them up, that doesn’t mean they’re not really there. Right?",
+       "words": [
+        "after",
+        "all",
+        "just",
+        "because",
+        "my",
+        "big",
+        "sister",
+        "says",
+        "she",
+        "made",
+        "them",
+        "up",
+        "that",
+        "doesn't",
+        "mean",
+        "they're",
+        "not",
+        "really",
+        "there",
+        "right"
+       ]
+      }
+     ],
+     "read_aloud": {
+      "version": 1,
+      "questions": [
+       {
+        "answer": 0,
+        "choices": [
+         10,
+         2,
+         16
+        ],
+        "evidence": {
+         "basis": "picture",
+         "quote": "",
+         "illustration": 10
+        },
+        "prompt_ko": "언니와 동생이 여러 용과 과자를 두고 파티를 하는 그림은 어느 것인가요?"
+       }
+      ],
+      "point_only": [
+       "cookies",
+       "blanket"
+      ],
+      "question_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "562c47b0963d53fd471d3546a4373b40057feef378786b82d1425296390322fb",
+        "kind": "ai_review",
+        "actor": "claude-r17-c08",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:29:06.864Z",
+        "sha": "562c47b0963d53fd471d3546a4373b40057feef378786b82d1425296390322fb",
+        "kind": "ai_review",
+        "note": "질문이 자연스럽고 10쪽에만 두 자매와 여러 용, 과자가 함께 보인다. 2쪽은 그림 그리기, 16쪽은 수영 장면으로 오답이 분명하다.",
+        "actor": "codex-r17-a58b7e4d",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ],
+      "text_picture_judges": [
+       {
+        "at": "2026-12-24T13:00:00.000Z",
+        "sha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+        "kind": "ai_review",
+        "actor": "claude-r17-c08",
+        "model": "claude-opus-5-5",
+        "verdict": "agree"
+       },
+       {
+        "at": "2026-12-24T12:29:06.864Z",
+        "sha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+        "kind": "ai_review",
+        "note": "수영, 독서, 개 그리기, 용 파티, 잠자리와 마지막 동생의 상상까지 이야기와 어울린다. 3·6·13쪽은 용 무늬 배경이며, 동생에게 보이지 않는 용을 독자에게 보여 주는 연출도 이야기와 모순되지 않는다.",
+        "actor": "codex-r17-a58b7e4d",
+        "model": "gpt-6.1-sol",
+        "verdict": "agree"
+       }
+      ]
+     },
+     "word_count": 856,
+     "listen_read": {
+      "basis": {
+       "names": "names-v14",
+       "words": "r16 frequent-300-final",
+       "source": "r17 build-plan listen_read_plan",
+       "threshold": 0.95
+      },
+      "version": 1,
+      "press_words": [
+       "able",
+       "ballet",
+       "bathroom",
+       "bedtime",
+       "blur",
+       "blurry",
+       "bookshelf",
+       "chapter",
+       "crinkle",
+       "declare",
+       "dot",
+       "eyeballs",
+       "fuzzy",
+       "gaaaabby",
+       "grab",
+       "laundry",
+       "least",
+       "marshmallows",
+       "mommy",
+       "mushy",
+       "ooh",
+       "polka",
+       "poodle",
+       "protect",
+       "scare",
+       "scritch",
+       "shepherd",
+       "shhh",
+       "slimy",
+       "swamp",
+       "teeny",
+       "though",
+       "til",
+       "tiny",
+       "tummy",
+       "whole",
+       "wide",
+       "yell"
+      ]
+     },
+     "home_mission_ko": "상상으로 지어낸 이야기를 함께 만들어 보며 호기심을 칭찬해 주세요.",
+     "word_count_basis": {
+      "pages": 18,
+      "counts": [
+       856,
+       856
+      ],
+      "method": "pages@1",
+      "excluded": [],
+      "counted_at": "2026-12-21T02:36:52.077Z"
+     },
+     "allowed_sentences": [
+      "My big sister can see dragons.",
+      "I saw a white dragon.",
+      "We had a dragon party.",
+      "Dragons like crinkle cookies.",
+      "My sister made them up.",
+      "I will keep practicing."
+     ]
+    }
+   }
+  ]
+ }
+}

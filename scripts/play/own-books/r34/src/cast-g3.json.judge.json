@@ -1,0 +1,124 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-own-books-judge-r34",
+ "at": "2026-12-27T21:54:27.095Z",
+ "kind": "ai_review",
+ "items": [
+  {
+   "id": "own-cast-ren",
+   "verdict": "fix",
+   "scores": {
+    "story": 5,
+    "english": 4,
+    "fit": 4
+   },
+   "why": "차분히 보고 적고 온몸으로 들려주는 하루가 됨됨이·지닌 것을 잘 보이나, 시트의 주머니는 허리에 다는 작은 것이라 '큰 이야기책'이 맞지 않고, 주머니는 늘 차고 있어 질문 답이 그림으로 하나로 정해지지 않는다.",
+   "notes": [
+    "9쪽 아무도 듣지 않는 장면은 짧고 곧 풀려 괜찮다.",
+    "8쪽 열한 친구 이름 나열은 길지만 6~8살 대상 아님(셋째 무리)이라 허용.",
+    "art 의 망토 색 '남색'·'금별 빨간 주머니'·청록 허리띠는 시트와 맞다."
+   ],
+   "fixes": [
+    {
+     "n": 3,
+     "field": "text",
+     "now": "Inside the bag is a big story book.",
+     "to": "Inside the bag is a little story book."
+    },
+    {
+     "n": 3,
+     "field": "art",
+     "now": "빨간 주머니에서 큰 이야기책을 반쯤 꺼내 들고",
+     "to": "허리의 작은 빨간 주머니에서 작은 이야기책을 반쯤 꺼내 들고"
+    },
+    {
+     "n": 0,
+     "field": "question",
+     "now": "{\"prompt_ko\":\"별이 달린 빨간 이야기책 주머니는 어느 그림에 있었나요?\",\"choices\":[4,1,7],\"answer\":1,\"evidence\":{\"illustration\":1,\"basis\":\"text\",\"quote\":\"There is a gold star on the bag.\"}}",
+     "to": "{\"prompt_ko\":\"Ren 이 따뜻한 바위에 앉아 물고기와 새와 배를 바라본 것은 어느 그림이었나요?\",\"choices\":[4,1,7],\"answer\":0,\"evidence\":{\"illustration\":4,\"basis\":\"text\",\"quote\":\"Ren sits on a warm rock and watches.\"}}"
+    }
+   ]
+  },
+  {
+   "id": "own-cast-lum",
+   "verdict": "pass",
+   "scores": {
+    "story": 5,
+    "english": 4,
+    "fit": 5
+   },
+   "why": "궁금해서 묻고 들여다보는 Lum 이 등불로 동굴을 비춰 길 잃은 생쥐를 집에 데려다주는 이야기 — 막힘·풀림·따뜻한 끝, 등불이 중심에서 쓰이고 시트(깃털 더듬이·주황 날개 눈알 무늬·금빛 등불)와 맞다.",
+   "notes": [
+    "8쪽 'I can not find' 는 보통 'cannot' 이나 낱말 범위에 cannot 이 없어 그대로 둔다.",
+    "1쪽 'two big eyes' 는 날개 무늬인데 아이가 진짜 눈으로 읽을 수 있다 — art 가 눈알 무늬를 보여 주므로 허용.",
+    "생쥐가 동굴 깊은 물가에 산다는 설정은 이야기상 허용(사실 단정 아님).",
+    "질문: 생쥐는 그림 7(8쪽)만 선택지에 있고 2·12 에는 없다 — 하나로 정해짐."
+   ],
+   "fixes": []
+  },
+  {
+   "id": "own-cast-vox",
+   "verdict": "fix",
+   "scores": {
+    "story": 5,
+    "english": 4,
+    "fit": 5
+   },
+   "why": "앞장서서 돌을 하나하나 확인하고 뿔피리로 친구들을 부르는 씩씩함이 행동으로 보이고 시트(흰 뿔피리·주황·밤색 날개)와 맞으나, 9쪽 한 사람 말이 따옴표 두 개로 끊겨 어색하다.",
+   "notes": [
+    "날개가 있는 Vox 가 왜 날지 않는지 아이가 물을 수 있다 — 시트 날개가 작아 크게 문제 되지 않음.",
+    "빠르고 찬 강을 건너는 장면은 Vox 가 발로 돌을 확인하는 행동으로 안전하게 풀려 허용.",
+    "질문: 첫 돌 뛰어오름은 그림 6(7쪽)만 — 13쪽은 선택지 밖."
+   ],
+   "fixes": [
+    {
+     "n": 9,
+     "field": "text",
+     "now": "Vox blows the story horn, and the sound is big and happy. “Come, friends, the stones are safe!” “Jump where I jump!”",
+     "to": "Vox blows the story horn, and the sound is big and happy. “Come, friends! The stones are safe. Jump where I jump!” says Vox."
+    }
+   ]
+  },
+  {
+   "id": "own-cast-wim",
+   "verdict": "fix",
+   "scores": {
+    "story": 4,
+    "english": 4,
+    "fit": 5
+   },
+   "why": "모두 바빠서 혼자 모든 역을 해내는 장난스러운 Wim 이 막대 해·달·방울 목깃을 하루 속에서 잘 쓰고 끝이 따뜻하나, 9쪽 'his' 가 다른 캐릭터 책과 달리 성별을 정하고, 12쪽 '방울이 별처럼 울린다'는 비유가 꼬였다.",
+   "notes": [
+    "시트의 해는 눈 감은 웃는 얼굴, 달은 조는 얼굴 — 'happy face'·'sleepy face' 와 맞다.",
+    "Vox 앞에서 용 흉내를 내지만 Vox 가 함께 웃어 놀림이 아니다.",
+    "질문: 꽃 왕관은 그림 8(9쪽)만 — 1·12 에 없다. 9쪽 글을 고치면 evidence.quote 도 같이 바꾼다."
+   ],
+   "fixes": [
+    {
+     "n": 9,
+     "field": "text",
+     "now": "Wim puts a crown of flowers on his head.",
+     "to": "Wim puts on a crown of flowers."
+    },
+    {
+     "n": 0,
+     "field": "question",
+     "now": "\"quote\": \"Wim puts a crown of flowers on his head.\"",
+     "to": "\"quote\": \"Wim puts on a crown of flowers.\""
+    },
+    {
+     "n": 12,
+     "field": "text",
+     "now": "The bells on Wim's neck go ring, ring, like little stars.",
+     "to": "The bells on Wim's neck go ring, ring, soft and low."
+    },
+    {
+     "n": 12,
+     "field": "art",
+     "now": "목깃 방울이 작은 별처럼 반짝이며 울린다.",
+     "to": "목깃 방울이 작게 울린다."
+    }
+   ]
+  }
+ ]
+}

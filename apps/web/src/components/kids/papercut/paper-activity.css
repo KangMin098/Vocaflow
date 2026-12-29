@@ -306,6 +306,8 @@ html:is([data-reduced-motion='true'],[data-reduced-motion='on']) .pc-root .pc-ch
 .pc-root .pc-complete[data-art-on='on'] .pc-complete-stamp { right: -20%; bottom: 14%; width: 38%; z-index: 2; }
 /* 오늘 만난 낱말: 낱말마다 찢은 종이 띠 한 장 · 낱말 사이를 띄운다(r3: 「s u n m o o n」이 한 줄로 붙어 보였다) */
 .pc-root .pc-complete[data-art-on='on'] .pc-complete-met { gap: 7vmin; }
+/* 게시판 §82: 종이 띠 줄(바닥 max(28px, 4.5cqh) + 글자 5.6vmin · 띠 여백 2.8vmin · 받침)보다 「Home」 이름표가 위에 — 1180×820 에서 이름표(바닥 9cqh ≈ 74px)가 띠 오른쪽 끝(≈ 107px 까지)을 덮었다 */
+.pc-root .pc-complete[data-art-on='on'] .pc-complete-action-home { bottom: calc(max(28px, 4.5cqh) + 13vmin); }
 .pc-root .pc-complete[data-art-on='on'] .pc-complete-met-word {
   --pc-cut-gap: 0.06em; padding: 1.2vmin 2.6vmin 1.6vmin; background: url(/kids/papercut/paper-grain.webp) center / 220px repeat; /* 칠한 면 대신 종이결 그림 — sepia 로 크림빛 */
   clip-path: polygon(0 8%, 6% 0, 18% 5%, 33% 0, 50% 4%, 66% 0, 82% 5%, 94% 0, 100% 9%, 98% 50%, 100% 92%, 90% 100%, 74% 95%, 56% 100%, 38% 95%, 20% 100%, 6% 95%, 0 90%, 2% 50%);

@@ -1,0 +1,470 @@
+{
+ "unit-fit4-i4-l16-u1": {
+  "storyId": "unit-fit4-i4-l16-u1",
+  "timing": "estimated",
+  "bookId": "9f42cfd2-e232-4eff-a0de-19f542b751dc",
+  "file": "i4-l16-u1-2d-v1-silent.mp4",
+  "sha256": "d70a9da08ee361c347ebeccfb42b27ca924a68eb3a14dba7b061590dcc20a064",
+  "bytes": 2316449,
+  "durationMs": 36900,
+  "width": 1152,
+  "height": 768,
+  "fps": 30,
+  "sentences": [
+   {
+    "n": 1,
+    "text": "I see a cat. I want to help the cat.",
+    "sceneStartMs": 0,
+    "speechStartMs": 1150,
+    "speechEndMs": 5250,
+    "sceneEndMs": 5510
+   },
+   {
+    "n": 2,
+    "text": "I see a bag. I think a crayon is in the bag.",
+    "sceneStartMs": 5510,
+    "speechStartMs": 6230,
+    "speechEndMs": 10990,
+    "sceneEndMs": 11250
+   },
+   {
+    "n": 3,
+    "text": "I see a book. I think a deer is in the book.",
+    "sceneStartMs": 11250,
+    "speechStartMs": 11970,
+    "speechEndMs": 16730,
+    "sceneEndMs": 16990
+   },
+   {
+    "n": 4,
+    "text": "I see a bird. I want to see an alien!",
+    "sceneStartMs": 16990,
+    "speechStartMs": 17710,
+    "speechEndMs": 21810,
+    "sceneEndMs": 22070
+   },
+   {
+    "n": 5,
+    "text": "I see a cup. I need a crayon.",
+    "sceneStartMs": 22070,
+    "speechStartMs": 22790,
+    "speechEndMs": 26230,
+    "sceneEndMs": 26490
+   },
+   {
+    "n": 6,
+    "text": "I see a box. Help, I want the crayon!",
+    "sceneStartMs": 26490,
+    "speechStartMs": 27210,
+    "speechEndMs": 30980,
+    "sceneEndMs": 31240
+   },
+   {
+    "n": 7,
+    "text": "I see a hat. I like my crayon!",
+    "sceneStartMs": 31240,
+    "speechStartMs": 31960,
+    "speechEndMs": 35400,
+    "sceneEndMs": 36900
+   }
+  ]
+ },
+ "unit-fit4-i4-l18-u2": {
+  "storyId": "unit-fit4-i4-l18-u2",
+  "timing": "estimated",
+  "bookId": "b7132833-4e6b-47f2-9bbe-5a73a656e39f",
+  "file": "i4-l18-u2-2d-v1-silent.mp4",
+  "sha256": "0c03ea78b4170b7ef5e101452428b60ccead111528313a5b08e83f64384b5d41",
+  "bytes": 2457541,
+  "durationMs": 37900,
+  "width": 1152,
+  "height": 768,
+  "fps": 30,
+  "sentences": [
+   {
+    "n": 1,
+    "text": "I see a bear. I think the bear wants a present.",
+    "sceneStartMs": 0,
+    "speechStartMs": 1150,
+    "speechEndMs": 5580,
+    "sceneEndMs": 5840
+   },
+   {
+    "n": 2,
+    "text": "Here is a box. I hope it is the present!",
+    "sceneStartMs": 5840,
+    "speechStartMs": 6560,
+    "speechEndMs": 10660,
+    "sceneEndMs": 10920
+   },
+   {
+    "n": 3,
+    "text": "I see an apple. I hope my tummy is happy.",
+    "sceneStartMs": 10920,
+    "speechStartMs": 11640,
+    "speechEndMs": 15740,
+    "sceneEndMs": 16000
+   },
+   {
+    "n": 4,
+    "text": "I like this cake. I think a puff is nice.",
+    "sceneStartMs": 16000,
+    "speechStartMs": 16720,
+    "speechEndMs": 20820,
+    "sceneEndMs": 21080
+   },
+   {
+    "n": 5,
+    "text": "I see a cup. I need a jar.",
+    "sceneStartMs": 21080,
+    "speechStartMs": 21800,
+    "speechEndMs": 25240,
+    "sceneEndMs": 25500
+   },
+   {
+    "n": 6,
+    "text": "I see a cat. I think a squirrel wants a present.",
+    "sceneStartMs": 25500,
+    "speechStartMs": 26220,
+    "speechEndMs": 30650,
+    "sceneEndMs": 30910
+   },
+   {
+    "n": 7,
+    "text": "I see a bag. I hope the present is in the bag.",
+    "sceneStartMs": 30910,
+    "speechStartMs": 31630,
+    "speechEndMs": 36390,
+    "sceneEndMs": 37890
+   }
+  ]
+ },
+ "unit-fit5-i5-l22-u3": {
+  "storyId": "unit-fit5-i5-l22-u3",
+  "timing": "estimated",
+  "bookId": "787dc041-852a-4356-b03e-02d0ec5bdd9a",
+  "file": "i5-l22-u3-2d-v1-silent.mp4",
+  "sha256": "eb3f0587a0befc44cb0289ba5760cca93585cc2637f205afaaba64858527a9dd",
+  "bytes": 1967956,
+  "durationMs": 37567,
+  "width": 1152,
+  "height": 768,
+  "fps": 30,
+  "sentences": [
+   {
+    "n": 1,
+    "text": "There is a rainbow. It is so colourful!",
+    "sceneStartMs": 0,
+    "speechStartMs": 1150,
+    "speechEndMs": 4590,
+    "sceneEndMs": 4850
+   },
+   {
+    "n": 2,
+    "text": "There is a thin snake. I think it is a metre long!",
+    "sceneStartMs": 4850,
+    "speechStartMs": 5570,
+    "speechEndMs": 10330,
+    "sceneEndMs": 10590
+   },
+   {
+    "n": 3,
+    "text": "There is a big building. I want to see a factory, too.",
+    "sceneStartMs": 10590,
+    "speechStartMs": 11310,
+    "speechEndMs": 16070,
+    "sceneEndMs": 16330
+   },
+   {
+    "n": 4,
+    "text": "There is a blue sock. I hope there is not a hole!",
+    "sceneStartMs": 16330,
+    "speechStartMs": 17050,
+    "speechEndMs": 21810,
+    "sceneEndMs": 22070
+   },
+   {
+    "n": 5,
+    "text": "There is a red apple. I know apples have fibre.",
+    "sceneStartMs": 22070,
+    "speechStartMs": 22790,
+    "speechEndMs": 26890,
+    "sceneEndMs": 27150
+   },
+   {
+    "n": 6,
+    "text": "There is milk. I can shake it!",
+    "sceneStartMs": 27150,
+    "speechStartMs": 27870,
+    "speechEndMs": 30980,
+    "sceneEndMs": 31240
+   },
+   {
+    "n": 7,
+    "text": "There is rice for dinner, as usual. I like it!",
+    "sceneStartMs": 31240,
+    "speechStartMs": 31960,
+    "speechEndMs": 36060,
+    "sceneEndMs": 37560
+   }
+  ]
+ },
+ "unit-fit5-i5-l24-u3": {
+  "storyId": "unit-fit5-i5-l24-u3",
+  "timing": "estimated",
+  "bookId": "3bd89dbd-8da1-402f-aa93-48511ae76d22",
+  "file": "i5-l24-u3-2d-v1-silent.mp4",
+  "sha256": "cc6734879978621074b6ce1129ae904c8560cc3dfadeca7e9d3d63224c5ab4a1",
+  "bytes": 2603425,
+  "durationMs": 53800,
+  "width": 1152,
+  "height": 768,
+  "fps": 30,
+  "sentences": [
+   {
+    "n": 1,
+    "text": "Here is my fruit. I want to mix it for a fun activity!",
+    "sceneStartMs": 0,
+    "speechStartMs": 1150,
+    "speechEndMs": 6240,
+    "sceneEndMs": 6500
+   },
+   {
+    "n": 2,
+    "text": "What color is it? It is a juicy red strawberry!",
+    "sceneStartMs": 6500,
+    "speechStartMs": 7220,
+    "speechEndMs": 11320,
+    "sceneEndMs": 11580
+   },
+   {
+    "n": 3,
+    "text": "What color is it? It is a yellow lemon!",
+    "sceneStartMs": 11580,
+    "speechStartMs": 12300,
+    "speechEndMs": 16070,
+    "sceneEndMs": 16330
+   },
+   {
+    "n": 4,
+    "text": "What color is it? This melon is green and orange!",
+    "sceneStartMs": 16330,
+    "speechStartMs": 17050,
+    "speechEndMs": 21150,
+    "sceneEndMs": 21410
+   },
+   {
+    "n": 5,
+    "text": "What color is it? It is a red tomato!",
+    "sceneStartMs": 21410,
+    "speechStartMs": 22130,
+    "speechEndMs": 25900,
+    "sceneEndMs": 26160
+   },
+   {
+    "n": 6,
+    "text": "I mix it all into juice. What color is it?",
+    "sceneStartMs": 26160,
+    "speechStartMs": 26880,
+    "speechEndMs": 30980,
+    "sceneEndMs": 31240
+   },
+   {
+    "n": 7,
+    "text": "It is orange! I like my juice.",
+    "sceneStartMs": 31240,
+    "speechStartMs": 31960,
+    "speechEndMs": 35070,
+    "sceneEndMs": 35330
+   },
+   {
+    "n": 8,
+    "text": "After that, I receive a gift from Mom. What color is it?",
+    "sceneStartMs": 35330,
+    "speechStartMs": 36050,
+    "speechEndMs": 40810,
+    "sceneEndMs": 41070
+   },
+   {
+    "n": 9,
+    "text": "It is red and green. I hope it is not a tomato!",
+    "sceneStartMs": 41070,
+    "speechStartMs": 41790,
+    "speechEndMs": 46550,
+    "sceneEndMs": 46810
+   },
+   {
+    "n": 10,
+    "text": "Now I am so sleepy. I want to mix juice again tomorrow!",
+    "sceneStartMs": 46810,
+    "speechStartMs": 47530,
+    "speechEndMs": 52290,
+    "sceneEndMs": 53790
+   }
+  ]
+ },
+ "unit-fit6-i6-l29-u2": {
+  "storyId": "unit-fit6-i6-l29-u2",
+  "timing": "estimated",
+  "bookId": "13f1b73c-6609-493d-88b6-9f49ca9ccdae",
+  "file": "i6-l29-u2-2d-v1-silent.mp4",
+  "sha256": "0f971a2c497dcd70c789726d982de99de2b31bc2ad1522a832a5624e434f8fb5",
+  "bytes": 3823482,
+  "durationMs": 64667,
+  "width": 1152,
+  "height": 768,
+  "fps": 30,
+  "sentences": [
+   {
+    "n": 1,
+    "text": "Here is a frog. Hop, frog, hop! Can you hop onto a log?",
+    "sceneStartMs": 0,
+    "speechStartMs": 1150,
+    "speechEndMs": 6490,
+    "sceneEndMs": 6750
+   },
+   {
+    "n": 2,
+    "text": "Here is a dog, not a frog. It can not hop onto a log!",
+    "sceneStartMs": 6750,
+    "speechStartMs": 7470,
+    "speechEndMs": 12890,
+    "sceneEndMs": 13150
+   },
+   {
+    "n": 3,
+    "text": "Here is a river. I hope to see a stream. I want to sit and eat ice cream!",
+    "sceneStartMs": 13150,
+    "speechStartMs": 13870,
+    "speechEndMs": 20860,
+    "sceneEndMs": 21120
+   },
+   {
+    "n": 4,
+    "text": "Here is my bag. It is so heavy, I drag, drag, drag!",
+    "sceneStartMs": 21120,
+    "speechStartMs": 21840,
+    "speechEndMs": 26600,
+    "sceneEndMs": 26860
+   },
+   {
+    "n": 5,
+    "text": "Here is my hand. Can I grab the sand? Grab, grab, grab!",
+    "sceneStartMs": 26860,
+    "speechStartMs": 27580,
+    "speechEndMs": 32590,
+    "sceneEndMs": 32850
+   },
+   {
+    "n": 6,
+    "text": "Here is my shoe. But where is my boot? I hope it is not in the fruit!",
+    "sceneStartMs": 32850,
+    "speechStartMs": 33570,
+    "speechEndMs": 40230,
+    "sceneEndMs": 40490
+   },
+   {
+    "n": 7,
+    "text": "Here is my shirt. Where is the iron? I want to look as good as a lion!",
+    "sceneStartMs": 40490,
+    "speechStartMs": 41210,
+    "speechEndMs": 47870,
+    "sceneEndMs": 48130
+   },
+   {
+    "n": 8,
+    "text": "Here is a fish. I hope it is in a nice tank. A fish can not swim in a bank!",
+    "sceneStartMs": 48130,
+    "speechStartMs": 48850,
+    "speechEndMs": 56500,
+    "sceneEndMs": 56760
+   },
+   {
+    "n": 9,
+    "text": "Good night, frog. Good night, dog. I hope you sleep on a soft log!",
+    "sceneStartMs": 56760,
+    "speechStartMs": 57480,
+    "speechEndMs": 63150,
+    "sceneEndMs": 64650
+   }
+  ]
+ },
+ "unit-fit6-i6-l28-u2": {
+  "storyId": "unit-fit6-i6-l28-u2",
+  "timing": "estimated",
+  "bookId": "24fd03da-3ca1-473f-8776-64fe84a4eb52",
+  "file": "i6-l28-u2-2d-v1-silent.mp4",
+  "sha256": "e36f4ca2af3c58f097239361c9ed2237f144c034ffd894e2fe4252a182d191f4",
+  "bytes": 4821072,
+  "durationMs": 50967,
+  "width": 1152,
+  "height": 768,
+  "fps": 30,
+  "sentences": [
+   {
+    "n": 1,
+    "text": "Here is the sun. It is yellow and bright.",
+    "sceneStartMs": 0,
+    "speechStartMs": 1150,
+    "speechEndMs": 4920,
+    "sceneEndMs": 5180
+   },
+   {
+    "n": 2,
+    "text": "This is the wind. Look! It can lift a leaf up high.",
+    "sceneStartMs": 5180,
+    "speechStartMs": 5900,
+    "speechEndMs": 10910,
+    "sceneEndMs": 11170
+   },
+   {
+    "n": 3,
+    "text": "Here is a green leaf. I think the wind can lift it too.",
+    "sceneStartMs": 11170,
+    "speechStartMs": 11890,
+    "speechEndMs": 16980,
+    "sceneEndMs": 17240
+   },
+   {
+    "n": 4,
+    "text": "Here is the rain. It comes from a cloud.",
+    "sceneStartMs": 17240,
+    "speechStartMs": 17960,
+    "speechEndMs": 21730,
+    "sceneEndMs": 21990
+   },
+   {
+    "n": 5,
+    "text": "Look at the seeds. One seed can grow and lift up a little green plant!",
+    "sceneStartMs": 21990,
+    "speechStartMs": 22710,
+    "speechEndMs": 28460,
+    "sceneEndMs": 28720
+   },
+   {
+    "n": 6,
+    "text": "Here is a tree. Can the wind lift a tree? No, I think it is too heavy!",
+    "sceneStartMs": 28720,
+    "speechStartMs": 29440,
+    "speechEndMs": 36100,
+    "sceneEndMs": 36360
+   },
+   {
+    "n": 7,
+    "text": "In winter, there is snow. I want to lift the snow and make a ball.",
+    "sceneStartMs": 36360,
+    "speechStartMs": 37080,
+    "speechEndMs": 42830,
+    "sceneEndMs": 43090
+   },
+   {
+    "n": 8,
+    "text": "After the rain, here is a rainbow. Who can lift a rainbow? Not me!",
+    "sceneStartMs": 43090,
+    "speechStartMs": 43810,
+    "speechEndMs": 49480,
+    "sceneEndMs": 50980
+   }
+  ]
+ }
+}

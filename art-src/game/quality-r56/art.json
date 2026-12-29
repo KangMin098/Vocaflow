@@ -1,0 +1,55 @@
+{
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "sources": [
+    {
+      "path": "art-src/game/quality-r56/valley.png",
+      "sha256": "fd75f7cac3c4d622363baba84fec1c3534246ad6cf79cc303b827bdb22bce1cb"
+    },
+    {
+      "path": "art-src/game/quality-r56/objects.png",
+      "sha256": "c9baa3873f942332543361794d6d891370c3c9fe856f53a7dce059d7d7de310b"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/low.webp",
+      "sha256": "d65432ed4851119c66383559cfe6fa9313cfd2728e5b32c054167585c957cf04"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/goal.webp",
+      "sha256": "410c39c9ab6e7bc2916baa6d96aaef68055e2da78441eb26e615df88389ec3af"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/note.webp",
+      "sha256": "e084341c13ee950affd27ddb5410f41c7201bbebcdb711cd33c07f88975bfad6"
+    }
+  ],
+  "assets": [
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/body.webp",
+      "sha256": "b95c866bc3caf753c931393afdd37ee4fa75286dfc367706e8185d658989d7fa"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/lid.webp",
+      "sha256": "8aeb3e3ff6fd593fcb653e24c5d067bfcfd0cf2682ae7d137ee2b66fa31d3b29"
+    },
+    {
+      "path": "apps/web/public/kids/papercut/quality-r56/valley.webp",
+      "sha256": "ee6af901ee32dae964c25fbc349e6c4d4e7ce5b7978fa08a77307f147254a091"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/goal.webp",
+      "sha256": "fde3e1b04c371b268ea20762c73ff8ef730686eee4564afa6d8bb00de49220cd"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/low.webp",
+      "sha256": "8841584fa0a618c939f936a6dfa8bea99f7f74e266594206f41382b015a8aecb"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/reviewed-r56/note.webp",
+      "sha256": "5a863c2a7f10de9f529043a61a2ea03de38ece0614e23058128b286ed6ce0bb2"
+    }
+  ],
+  "scope": "valley behind moving castle, tintable separate body/lid, low 낮은, goal 골대, note 쪽지"
+}

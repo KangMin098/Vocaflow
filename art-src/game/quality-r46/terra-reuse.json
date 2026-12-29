@@ -1,0 +1,87 @@
+{
+  "input_sha256": "4d9e8ddb7b8fc92d56fda9936d187bfca6ef3706006c8b1c082d11729f2a78c2",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "items": [
+    {
+      "word": "holiday",
+      "png_sha256": "edb0eb8fcd8bb12ac037a655ac9ff1df744614d9ab92fa73ecfee21488accd8d",
+      "webp_sha256": "b139fe473b63521936a57fd91df05d1ba3e8d47ec75cc15c3b29fb9d92cd2ff8",
+      "verdict": "HOLD",
+      "reason": "닫힌 건물과 나들이, 달력의 대비가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "kind",
+      "png_sha256": "dd6ba92201d4a614a1c4eb50cf073f01062a941217b79c18d27c745219bb4afa",
+      "webp_sha256": "6d3b1be5e94dc0a5c33ea32db19f4f36bd3414ae365d02d0a77f402f33e7877e",
+      "verdict": "HOLD",
+      "reason": "닿지 않는 병을 다른 동물이 건네는 관계가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "future",
+      "png_sha256": "fbcc81cfdcb5b7ad276992e44ddd609c26cbbbff96ddf77ec684b26b0634c75a",
+      "webp_sha256": "fdba54f03e007d32568c0d6fb73cc8f6303816068f4ac16304eeffdc8e3e4520",
+      "verdict": "HOLD",
+      "reason": "묘목에서 나무로의 변화가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "late",
+      "png_sha256": "0b1aa03fc69c1f4c105b1badba4554c0d7e8ea59d500f9c950b94616ea999e71",
+      "webp_sha256": "96f1e16800f10bd91c014670bc314e7c921ea11e34232158b0c7aabab72223c4",
+      "verdict": "HOLD",
+      "reason": "친구들이 떠난 뒤 동물이 도착하는 순서가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "honest",
+      "png_sha256": "e3208c890d9ede3d9a09bf0b91dc6c030b1327182eb882933f3f12c9baed8ccc",
+      "webp_sha256": "31e8617b8df3bbe60d1ab798114c8c8c2cbfe9d8d266140ad5bb236ab69d2d7d",
+      "verdict": "HOLD",
+      "reason": "깨진 화분을 가리키며 자신을 지목하는 전후가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "feel",
+      "png_sha256": "347cc3fedbb9366cbf5f8b46e89d675743fd384efe2d5e697383b0f8c432f865",
+      "webp_sha256": "77e25d80a8baf1f139ec44dc96aff2b5490512feea950aa8e443f0942838f90e",
+      "verdict": "HOLD",
+      "reason": "손이 따뜻한 컵에 닿는 전후가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "find",
+      "png_sha256": "6aa2b6f5d67dd1a7febefa1e33449fd1d7899af6b44437874d71911afaae8b1c",
+      "webp_sha256": "78fa0320c13f5fb180b44581342bcc94891f6c282fb11a7aeb935fcc11bbf518",
+      "verdict": "HOLD",
+      "reason": "잎 아래 열쇠를 발견해 드는 전후가 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "good",
+      "png_sha256": "65dfe8b24b2c0a9cec02e6580ecf908ac9c4120431d01c821c5e6a2b54d7a804",
+      "webp_sha256": "2e6061241ac11a35b1b1b82e3ed4c6e0918b38bb47c483f758769560b08b2461",
+      "verdict": "HOLD",
+      "reason": "물을 주는 도구와 새는 도구의 차이 및 지목이 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "hate",
+      "png_sha256": "21afb6bb04194735c6350e952ea6e7988dea640ca4e99e7b0671f0104ac921fa",
+      "webp_sha256": "70c87a04e38ed10f6250d47d5fd03964ca3dc96bbfb45fa42f871d268ed59d2a",
+      "verdict": "HOLD",
+      "reason": "같은 채소를 반복해 거부하는 행동이 보인다. 그러나 기존 평면 윤곽·색면 위주의 삽화로 R41 참조의 종이 재료 두께와 빛·접촉 깊이 완성도에 미달한다."
+    },
+    {
+      "word": "song",
+      "png_sha256": "3ed89b2bfa50350368f60cdb9728a39c0d75f28c47f9bdfe87b39472d79c92a3",
+      "webp_sha256": "afdd6e2c5df98568c7944ba70b26ea274a60e691129af2c52076d2f04274e40d",
+      "verdict": "PASS",
+      "reason": "노래하는 수달과 입에서 이어지는 음표가 지시된 노래 의미에 맞고 재료와 빛이 R41 기준에 부합한다. sing 원화 재사용이다."
+    },
+    {
+      "word": "sport",
+      "png_sha256": "c03d1bd2320282600d191aaebcb117ec3f24713650cfe21165b60e09a999b0dd",
+      "webp_sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810",
+      "verdict": "PASS",
+      "reason": "공을 차는 동물의 전신으로 지시된 운동의 구체 사례가 보이며 R41 재료와 빛이 유지된다. kick 원화 재사용이다."
+    }
+  ],
+  "policy_sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8",
+  "reference_sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5",
+  "scope": "11개 PNG·WebP 직접 관찰. 과거 허용은 새 R41 품질 통과로 승격하지 않는다. 앱 판정 별도."
+}

@@ -14,6 +14,7 @@ import { hasSupersededAudio } from './book-question-pilot'
 import { appendGuideReview, confirmPageNotes, guideContentRevision, inCSample, mergeGuideOnSave, similarityToTeacherNotes, type GuideReviewInput } from './guide-review'
 import { PLAY_SHELF_LEVELS, PLAY_SHELF_TOPICS, measureBookFit, rankShelfCandidates, type BookFit, type ShelfCandidate, type ShelfCatalogRow } from './book-shelf'
 import { playLicenseOk } from './play-license'
+import { productionApprovalAudioError } from './audio-provenance'
 import { knowledgeWords } from '../play-content/word-tokens'
 
 /** 「그 레벨까지의 낱말」 — Play V0 아이 기준으로 사전 V1 이하 kid_safe 낱말을 함께 안다고 본다. */
@@ -232,6 +233,9 @@ export async function reviewPlayBundle(actor: string, id: string, revision: numb
   if (decision === 'approved') {
     const row = await bundleById(id, client)
     if (hasSupersededAudio(row.book_id, row.elements.motto_questions)) throw new Error('독립 검수에서 반려된 질문 음성을 교체한 뒤 다시 검수해 주세요.')
+    // 소리 길 결정(PLAY_M7_DECISIONS 맨 위) — 운영(prod) 꾸러미 승인 = 운영 채널. Gemini · 출처 모름 소리는 막는다. 개발 발행(release 'dev')은 보지 않는다.
+    const audioError = productionApprovalAudioError(row.elements)
+    if (audioError) throw new Error(audioError)
     if (row.elements.guide) {
       const gate = await guideGateFor(row.book_id, row.elements, row.revision, client)
       if (!gate.ok) throw new Error(`이끎 발행 관문을 통과하지 못해 승인할 수 없습니다: ${gate.reasons.join(', ')}`)

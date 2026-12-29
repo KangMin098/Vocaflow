@@ -2,12 +2,15 @@
 // 짧은 연출 하나를 띄우는 층(기계 · 섬 열림이 같이 쓴다) — 말 자막, 건너뛰기, 누름 자리, 말이 끝나기를 기다림.
 // 저장·보상·금화를 만들지 않는다. 들려줄 말은 부모가 넘긴 검증된 녹음뿐이고, 없으면 소리 없이 그림만 움직인다.
 'use client'
+import { leadName } from '@/lib/play-world/friends/hero-looks'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { sfx, type SfxName } from '@/lib/play-content/sfx'
 import type { Fit, HitBox } from './castle/gate-scene'
 import { STAGE } from './castle/gate-scene'
 import type { SpokenLine } from './castle/PaperMoment'
+import { leadNow } from './grow/growth'
 import { placeHoldStill } from './hold-still'
+import type { VoiceWindow } from './voice-window'
 import { PixiStage, type SceneContext, type SceneHandle } from './PixiStage'
 import './castle/gate-bridge.css'
 
@@ -20,7 +23,7 @@ export type ShellHandle = SceneHandle & {
   /** 이 장면이 실제로 꺼내 쓴 그림 이름 */
   used: () => string[]
 }
-export type ShellIO = { listening: () => boolean; onFit: (fit: Fit) => void }
+export type ShellIO = { listening: () => boolean; onFit: (fit: Fit) => void; /** 이 낱말의 목소리가 나는 때(voice-window) */ voice?: () => VoiceWindow | null }
 export type MomentCommon = {
   /** 그 순간의 영어. 검증된 녹음이 없으면 넘기지 않는다 */
   line?: SpokenLine
@@ -58,7 +61,7 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
   const p = useRef({ line, onEnd, onUsed, onReady, build }); p.current = { line, onEnd, onUsed, onReady, build }
   useEffect(() => { alive.current = true; return () => { alive.current = false } }, [])
   const hooks = useRef<ShellHooks>({
-    sound: n => sfx(n as SfxName),
+    sound: n => { if (!(talking.current && p.current.line?.voice?.())) sfx(n as SfxName) }, // 낱말이 들리는 동안에는 효과음을 얹지 않는다
     say: () => {
       const l = p.current.line
       if (!l) return
@@ -80,10 +83,10 @@ export function MomentShell({ name, build, first, afterTap, tapLabel = 'Go', aft
     if (!afterTap) { void run(first ?? ''); return }
     void (first ? scene.current?.play(first, hooks.current) ?? Promise.resolve() : Promise.resolve()).then(() => { if (alive.current) setWaiting(true) })
   }, [afterTap, first, hold, ready, run])
-  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [])
+  const mount = useCallback(async (ctx: SceneContext) => { const s = scene.current = await p.current.build(ctx, { listening: () => talking.current, onFit: setFit, voice: () => p.current.line?.voice?.() ?? null }); if (holding.current) dropStill.current = placeHoldStill(ctx); return s }, [])
   const hit = scene.current?.hit
   return (
-    <div className="gb-root" data-moment={name}>
+    <div className="gb-root" data-moment={name} role="group" aria-label={leadName(leadNow())}>
       <PixiStage name={`moment-${name}`} build={mount} reduced={reduced} paused={hold} onDrawn={() => { if (!holding.current) dropStill.current() }} onReady={() => { setReady(true); p.current.onReady?.() }} onFallback={() => { p.current.onReady?.(); p.current.onEnd() }} />
       {!waiting && <button type="button" className="gb-skip" aria-label="Skip" onClick={() => scene.current?.skip()} />}
       <div className="gb-stage" style={{ width: STAGE.w, height: STAGE.h, transform: `translate(${fit.x}px, ${fit.y}px) scale(${fit.scale})` }}>

@@ -8,6 +8,8 @@
 // 16차 표 5: 가운데 책 표지는 그림을 못 읽으면 다음 실제 표지(오늘의 책 · 그림 산책 · 코스 책 다른 쪽)로 넘어가고, 다 없을 때만 덮인 책 그림.
 'use client'
 import Link from 'next/link'
+import { reviewedStoryImage } from '@/lib/play-content/reviewed-story-art'
+import { reviewedPhonicsWordPicture } from '@/lib/play-content/reviewed-phonics-pictures'
 import type { PaperCompleteProps } from './contracts'
 import { activityWords } from '../contracts'
 import { CutPaper } from './CutPaper'
@@ -16,6 +18,7 @@ import { press } from './PaperChoice'
 import { PaperCutWord } from './PaperCutWord'
 import './paper-reward.css'
 import { useEffect, useRef, useState } from 'react'
+import { useHeroName } from './motion/cast/hero-name'
 import { Bush, ClosedBook, CloudPuff, Crayon, Flower, HornBird, Hill, Megaphone, OpenBook, PaperStar, PipFigure, PipHouse, Stamp } from './art'
 import type { ArtProps } from './art'
 import { courseGrowth, SKILLS, type Skill } from '@/lib/play-content/growth'
@@ -111,9 +114,9 @@ export function PaperTodayGrowth({ kinds }: { kinds: readonly string[] }) {
  * 책 쪽들에서 표지 후보를 뽑는다. 낱말 그림을 무대 위에 올리는 쪽(wordArt — 섬 2 책)의 그림은 빈 무대 배경이라 표지가 되지 않는다(27차 /dev/play-day 빈 표지).
  * 그런 쪽은 그 쪽 낱말의 종이 그림(WORD_ART)을 후보로 쓰고, 없으면 건너뛴다 — 다 없으면 덮인 책 그림이 선다.
  */
-type CoverWord = { word: string; picture?: { src: string; x: number; y: number; columns: number; rows: number } }
-export function bookPageCovers(pages: readonly { image: string; wordArt?: boolean; words?: readonly CoverWord[] }[], flat: (src: string) => string, table: Readonly<Record<string, string>> = WORD_ART): string[] {
-  return pages.flatMap(page => page.wordArt ? (page.words ?? []).flatMap(w => { const src = wordArt(w.word, true, table) ?? (w.picture ? spriteCell(w.picture, flat) : null); return src ? [src] : [] }) : page.image ? [flat(page.image)] : [])
+type CoverWord = { word: string; ko?: string; picture?: { src: string; x: number; y: number; columns: number; rows: number } }
+export function bookPageCovers(pages: readonly { image: string; line?: { text: string }; wordArt?: boolean; words?: readonly CoverWord[] }[], flat: (src: string) => string, table: Readonly<Record<string, string>> = WORD_ART): string[] {
+  return pages.flatMap((page, index) => page.wordArt ? (page.words ?? []).flatMap(w => { const picture = reviewedPhonicsWordPicture(w).picture; const src = wordArt(w.word, true, table) ?? (picture ? picture.columns === 1 && picture.rows === 1 ? flat(picture.src) : spriteCell(picture, flat) : null); return src ? [src] : [] }) : page.image ? [flat(reviewedStoryImage(page.image, index, page.line?.text ?? ''))] : [])
 }
 
 /** 낱말 그림판(가로세로 칸)의 한 칸을 표지 후보 주소로 — 주소 뒤 #cell=x,y,가로칸,세로칸(그림 파일 받기에는 영향이 없다) */
@@ -126,6 +129,15 @@ export function parseCell(src: string): { url: string; x: number; y: number; col
   const [x, y, columns, rows] = m.slice(2).map(Number)
   return columns > 1 && rows > 1 && x < columns && y < rows ? { url: m[1], x, y, columns, rows } : null
 }
+
+/** 장면 쪽(낱말 그림 무대가 아닌 쪽)의 그림만 — 홈 표지는 이것을 낱말 그림보다 먼저 본다(게시판 §84 표지 규칙: 첫 장면 쪽 → 낱말 그림 → 덮인 책) */
+export function bookSceneCovers(pages: Parameters<typeof bookPageCovers>[0], flat: (src: string) => string): string[] {
+  return pages.flatMap((page, index) => !page.wordArt && page.image ? [flat(reviewedStoryImage(page.image, index, page.line?.text ?? ''))] : [])
+}
+/** 홈 「오늘의 책」 표지 하나 — 통째 그림을 먼저, 없으면 그림판 한 칸(섬 6 처럼 모든 쪽이 낱말 그림판이면 백지였다 · 게시판 §82). 없으면 null */
+export const homeBookCover = (covers: readonly string[]): string | null => covers.find(src => !parseCell(src)) ?? covers.find(src => !!parseCell(src)) ?? null
+/** 그림판 한 칸을 칸 크기 그대로 보이는 배경 자르기(표지 · 홈 책이 같이 쓴다) */
+export const cellStyle = (cell: NonNullable<ReturnType<typeof parseCell>>) => ({ width: '82%', aspectRatio: '1', backgroundImage: `url(${cell.url})`, backgroundSize: `${cell.columns * 100}% ${cell.rows * 100}%`, backgroundPosition: `${cell.x / (cell.columns - 1) * 100}% ${cell.y / (cell.rows - 1) * 100}%` })
 
 /** 가운데 책 표지 — 후보를 차례로 읽어 보고, 그림을 못 읽으면 다음 후보로. 다 없으면 null(덮인 책 그림). */
 export function coverCandidates(bookCover: string | null, fallbacks: readonly string[] = []): string[] {
@@ -145,7 +157,7 @@ function Cover({ src, onFail, on }: { src: string; onFail: () => void; on?: bool
   const cell = parseCell(src)
   // 그림판 한 칸(섬 2 낱말 그림): 종이 바탕 가운데 정사각 칸으로 오려 보인다. 못 읽었는지는 숨긴 <img> 로 안다.
   if (cell) return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover" data-cover-cell="" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#fbf4e4' }}>
-    <span aria-hidden="true" style={{ width: '82%', aspectRatio: '1', backgroundImage: `url(${cell.url})`, backgroundSize: `${cell.columns * 100}% ${cell.rows * 100}%`, backgroundPosition: `${cell.x / (cell.columns - 1) * 100}% ${cell.y / (cell.rows - 1) * 100}%` }} />
+    <span aria-hidden="true" style={cellStyle(cell)} />
     <img src={cell.url} alt="" hidden style={{ display: 'none' }} onError={onFail} />
   </span>
   return <span className={`pc-complete-cover${on ? ' pc-complete-cover-on' : ''}`} data-papercut-book="cover"><img className="pc-complete-cover-img" src={src} alt="" draggable={false} onError={onFail} /></span>
@@ -184,6 +196,7 @@ function useRewardSounds() {
 }
 
 function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFallbacks, metBefore, onHello, onBook, todayBook, praise, homeHref }: PaperCompleteProps) {
+  const heroName = useHeroName()
   const artOn = useGameArtOn()
   const labels = useFirstTimes('complete')
   const fresh = wordsNew !== null && wordsNew > 0 ? wordsNew : null
@@ -245,7 +258,7 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFall
 
       <nav className="pc-complete-actions" aria-label="다음에 할 것">
         <span className="pc-complete-action pc-complete-action-pip">
-          <button type="button" className="pc-touch pc-sized pc-complete-pip" aria-label="핍 인사 다시 듣기" onPointerDown={react('paper-flap')} onClick={() => onHello()}>
+          <button type="button" className="pc-touch pc-sized pc-complete-pip" aria-label={`${heroName} 인사 다시 듣기`} onPointerDown={react('paper-flap')} onClick={() => onHello()}>
             <PipFigure state="cheer" />
           </button>
         </span>
@@ -264,7 +277,7 @@ function PaperCompleteScene({ course, wordsToday, wordsNew, bookCover, coverFall
           </span>
         )}
         <span className="pc-complete-action pc-complete-action-home">
-          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label="핍의 섬으로 돌아가기" onPointerDown={react('paper-swish')}>
+          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label={`${heroName}의 섬으로 돌아가기`} onPointerDown={react('paper-swish')}>
             <PipHouse />
           </Link>
           <Tag show={labels}>Home</Tag>
@@ -285,6 +298,7 @@ function finishReward(root: HTMLElement) {
 }
 
 export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
+  const heroName = useHeroName()
   const backdrop = useBackdrop()
   return (
     <main className="pc-complete pc-complete-empty" aria-label="오늘의 책이 기다려요">
@@ -312,7 +326,7 @@ export function PaperCompleteEmpty({ homeHref }: { homeHref: string }) {
       </span>
       <nav className="pc-complete-actions" aria-label="다음에 할 것">
         <span className="pc-complete-action pc-complete-action-home">
-          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label="핍의 섬으로 돌아가기" onPointerDown={react('paper-swish')}>
+          <Link href={homeHref} className="pc-touch pc-sized pc-complete-home" aria-label={`${heroName}의 섬으로 돌아가기`} onPointerDown={react('paper-swish')}>
             <PipHouse />
           </Link>
         </span>

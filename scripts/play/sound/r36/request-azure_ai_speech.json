@@ -1,0 +1,493 @@
+{
+ "provider": "azure_ai_speech",
+ "verdict_r35": "예(유료 S0 만)",
+ "api": "POST https://<region>.tts.speech.microsoft.com/cognitiveservices/v1 (SSML · X-Microsoft-OutputFormat: audio-24khz-96kbitrate-mono-mp3)",
+ "sent": false,
+ "voices": [
+  "en-US-AnaNeural (어린이)",
+  "en-US-AvaNeural",
+  "en-US-AndrewNeural"
+ ],
+ "requests": [
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/w1",
+   "line": "w1",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-15%\">cup</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/w2",
+   "line": "w2",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-15%\">egg</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/w3",
+   "line": "w3",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-15%\">jacket</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/w4",
+   "line": "w4",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-15%\">skate</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/w5",
+   "line": "w5",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-15%\">rainbow</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/s1",
+   "line": "s1",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Here is my red cup.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/s2",
+   "line": "s2",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">It is my orange cat!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/s3",
+   "line": "s3",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">I need my blue jacket.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/s4",
+   "line": "s4",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">A puppy and a ball! I am glad.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/s5",
+   "line": "s5",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Here is a green leaf.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/n1",
+   "line": "n1",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/n2",
+   "line": "n2",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/n3",
+   "line": "n3",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/n4",
+   "line": "n4",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/n5",
+   "line": "n5",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/q1",
+   "line": "q1",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Where is a bird?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/q2",
+   "line": "q2",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Which birds are different?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/q3",
+   "line": "q3",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Which picture shows the dog finding the child?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/q4",
+   "line": "q4",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Who makes a pair of pants?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AnaNeural/q5",
+   "line": "q5",
+   "voice": "en-US-AnaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AnaNeural\"><prosody rate=\"-10%\">Can the wind lift a tree?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/w1",
+   "line": "w1",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-15%\">cup</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/w2",
+   "line": "w2",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-15%\">egg</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/w3",
+   "line": "w3",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-15%\">jacket</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/w4",
+   "line": "w4",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-15%\">skate</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/w5",
+   "line": "w5",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-15%\">rainbow</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/s1",
+   "line": "s1",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Here is my red cup.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/s2",
+   "line": "s2",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">It is my orange cat!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/s3",
+   "line": "s3",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">I need my blue jacket.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/s4",
+   "line": "s4",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">A puppy and a ball! I am glad.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/s5",
+   "line": "s5",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Here is a green leaf.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/n1",
+   "line": "n1",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/n2",
+   "line": "n2",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/n3",
+   "line": "n3",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/n4",
+   "line": "n4",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/n5",
+   "line": "n5",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/q1",
+   "line": "q1",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Where is a bird?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/q2",
+   "line": "q2",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Which birds are different?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/q3",
+   "line": "q3",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Which picture shows the dog finding the child?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/q4",
+   "line": "q4",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Who makes a pair of pants?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AvaNeural/q5",
+   "line": "q5",
+   "voice": "en-US-AvaNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AvaNeural\"><prosody rate=\"-10%\">Can the wind lift a tree?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/w1",
+   "line": "w1",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-15%\">cup</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/w2",
+   "line": "w2",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-15%\">egg</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/w3",
+   "line": "w3",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-15%\">jacket</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/w4",
+   "line": "w4",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-15%\">skate</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/w5",
+   "line": "w5",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-15%\">rainbow</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/s1",
+   "line": "s1",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Here is my red cup.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/s2",
+   "line": "s2",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">It is my orange cat!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/s3",
+   "line": "s3",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">I need my blue jacket.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/s4",
+   "line": "s4",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">A puppy and a ball! I am glad.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/s5",
+   "line": "s5",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Here is a green leaf.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/n1",
+   "line": "n1",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">I see red, blue, and yellow. I see green, orange, and pink. The sun is yellow. My hat is green. And Pip is pink!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/n2",
+   "line": "n2",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">I see a yellow bird. I see a black and white cow. Is it a bird? It is a fish!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/n3",
+   "line": "n3",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Wait, cat! Can you paint? A blue sky and a yellow sun! Is it a fine day? The sun and the cat! I like this day!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/n4",
+   "line": "n4",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Snow! I hope we can skate on the lake. A blue coat! I want to take the coat.</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/n5",
+   "line": "n5",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Here is a tree. Can the wind lift a tree? No, I think it is too heavy! After the rain, here is a rainbow. Who can lift a rainbow? Not me!</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/q1",
+   "line": "q1",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Where is a bird?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/q2",
+   "line": "q2",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Which birds are different?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/q3",
+   "line": "q3",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Which picture shows the dog finding the child?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/q4",
+   "line": "q4",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Who makes a pair of pants?</prosody></voice></speak>"
+   }
+  },
+  {
+   "id": "azure_ai_speech/en-US-AndrewNeural/q5",
+   "line": "q5",
+   "voice": "en-US-AndrewNeural",
+   "body": {
+    "ssml": "<speak version=\"1.0\" xml:lang=\"en-US\"><voice name=\"en-US-AndrewNeural\"><prosody rate=\"-10%\">Can the wind lift a tree?</prosody></voice></speak>"
+   }
+  }
+ ]
+}

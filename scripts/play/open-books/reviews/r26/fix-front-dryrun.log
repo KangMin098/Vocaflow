@@ -1,0 +1,55 @@
+# r26 fix-front dry run — 2026-12-25T19:53:38+09:00 · 읽기 전용 모의(pickToday, 한도 날 2026-12-26, 실제 run 아님 · VOICE_GEN_APPROVED 없음)
+problem: null · front: ["narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p08s1-clear","narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p08s2-clear","narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s2-clear","narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s5-clear","narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p04s1-story","narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story","narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story"]
+budget {"production":70,"fix":20,"test":10} · share true · picked before 91 · after 91
+fix: before 54 · after 54 · same list false
+production: before 36 · after 36 · same list true
+test: before 1 · after 1 · same list true
+production order identical: true
+dropped from fix (pushed to later day): 195287b697799f9c 4c5eedd99df759fe 37d0f6c4b23d81d6 8ddcfd1a51fc6a4c e6592dbac38ab8b9 010da98f275818dd 4be1a43c693f91f2
+
+== 내일 보낼 차례(after) 처음 15 ==
+#1 fix 2e9a4fc92803682a rank=4086 book=ac5eecf0-c1ce-440d-8b11-16725c042677 narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p08s1-clear
+#2 fix 2c2329bb74488ccd rank=4086 book=ac5eecf0-c1ce-440d-8b11-16725c042677 narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p08s2-clear
+#3 fix e79d2f7577bda63d rank=4086 book=ac5eecf0-c1ce-440d-8b11-16725c042677 narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s2-clear
+#4 fix 5238e745ee3b1b30 rank=4099 book=370bacbe-e4b2-4ba4-8bf7-844ca0b72a94 narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s5-clear
+#5 fix 6e5c9b865e0b4862 rank=14099 book=370bacbe-e4b2-4ba4-8bf7-844ca0b72a94 narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p04s1-story
+#6 fix 493189367b99f59f rank=14101 book=46c1c1b6-29bf-4771-bc12-d2250acac9d2 narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story
+#7 fix db2f59e16779f08a rank=14102 book=e298f9cb-03f5-4cec-b11f-080a00207e40 narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story
+#8 fix e220ec97fdb47a41-t6 rank=1006 book=89213c1d-9ef3-4c19-a902-49a047063608 narr/89213c1d-9ef3-4c19-a902-49a047063608/p06s1-clear
+#9 fix 41bbce610a07039f-t6 rank=1008 book=d3e8c2cd-4aed-4354-8269-497eca1ac28c narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear
+#10 fix f718657b127b2d80-t7 rank=1009 book=d2955483-4c51-4176-89bd-f1f1feaae2d8 narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/p07s1-clear
+#11 fix 578b93e593785858-t7 rank=1010 book=529a89a3-4c6d-4d34-8997-25966c02695c narr/529a89a3-4c6d-4d34-8997-25966c02695c/p06s2-clear
+#12 fix ac0b2c1dce7bba4b-t5 rank=1011 book=baf4745b-d959-4e49-8951-172818239f9b narr/baf4745b-d959-4e49-8951-172818239f9b/p02s2-clear
+#13 fix 42e7ef1b8393804c-t6 rank=1012 book=9cd66f38-bb3b-4020-b298-19995ceffb0d narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p11s3-clear
+#14 fix 994046284ba192d4-t6 rank=1012 book=9cd66f38-bb3b-4020-b298-19995ceffb0d narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p01s2-clear
+#15 fix ab12219df25b6455-t6 rank=1012 book=9cd66f38-bb3b-4020-b298-19995ceffb0d narr/9cd66f38-bb3b-4020-b298-19995ceffb0d/p08s2-clear
+
+== fix 길 처음 10 ==
+#1 fix 2e9a4fc92803682a rank=4086 book=ac5eecf0-c1ce-440d-8b11-16725c042677 narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p08s1-clear
+#2 fix 2c2329bb74488ccd rank=4086 book=ac5eecf0-c1ce-440d-8b11-16725c042677 narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p08s2-clear
+#3 fix e79d2f7577bda63d rank=4086 book=ac5eecf0-c1ce-440d-8b11-16725c042677 narr/ac5eecf0-c1ce-440d-8b11-16725c042677/p10s2-clear
+#4 fix 5238e745ee3b1b30 rank=4099 book=370bacbe-e4b2-4ba4-8bf7-844ca0b72a94 narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p14s5-clear
+#5 fix 6e5c9b865e0b4862 rank=14099 book=370bacbe-e4b2-4ba4-8bf7-844ca0b72a94 narr/370bacbe-e4b2-4ba4-8bf7-844ca0b72a94/p04s1-story
+#6 fix 493189367b99f59f rank=14101 book=46c1c1b6-29bf-4771-bc12-d2250acac9d2 narr/46c1c1b6-29bf-4771-bc12-d2250acac9d2/p03s4-story
+#7 fix db2f59e16779f08a rank=14102 book=e298f9cb-03f5-4cec-b11f-080a00207e40 narr/e298f9cb-03f5-4cec-b11f-080a00207e40/p13s6-story
+#8 fix e220ec97fdb47a41-t6 rank=1006 book=89213c1d-9ef3-4c19-a902-49a047063608 narr/89213c1d-9ef3-4c19-a902-49a047063608/p06s1-clear
+#9 fix 41bbce610a07039f-t6 rank=1008 book=d3e8c2cd-4aed-4354-8269-497eca1ac28c narr/d3e8c2cd-4aed-4354-8269-497eca1ac28c/p07s2-clear
+#10 fix f718657b127b2d80-t7 rank=1009 book=d2955483-4c51-4176-89bd-f1f1feaae2d8 narr/d2955483-4c51-4176-89bd-f1f1feaae2d8/p07s1-clear
+
+== production 길 처음 12 ==
+#1 production 162d3cb974a56f39 rank=2606 book=3292396e-f0f6-432f-b626-ed803fae2e31 narr/3292396e-f0f6-432f-b626-ed803fae2e31/p01s1-clear,narr/3292396e-f0f6-432f-b626-ed803fae2e31/p02s1-clear,na
+#2 production 9bd7bcae46a554a3 rank=2606 book=3292396e-f0f6-432f-b626-ed803fae2e31 narr/3292396e-f0f6-432f-b626-ed803fae2e31/p06s2-clear,narr/3292396e-f0f6-432f-b626-ed803fae2e31/p07s1-clear,na
+#3 production b540519c93f57d2e rank=2607 book=8f60818b-baff-42ed-a146-326e9d8dbae5 narr/8f60818b-baff-42ed-a146-326e9d8dbae5/p01s1-clear,narr/8f60818b-baff-42ed-a146-326e9d8dbae5/p01s2-clear,na
+#4 production f03835671a88451f rank=2607 book=8f60818b-baff-42ed-a146-326e9d8dbae5 narr/8f60818b-baff-42ed-a146-326e9d8dbae5/p06s2-clear,narr/8f60818b-baff-42ed-a146-326e9d8dbae5/p07s1-clear,na
+#5 production 0ed0d5ce9c56e092 rank=2608 book=ed1a000e-35b3-40ec-83ef-581bc3ed638a narr/ed1a000e-35b3-40ec-83ef-581bc3ed638a/p01s1-clear,narr/ed1a000e-35b3-40ec-83ef-581bc3ed638a/p01s2-clear,na
+#6 production 5f54eaff29528352 rank=2608 book=ed1a000e-35b3-40ec-83ef-581bc3ed638a narr/ed1a000e-35b3-40ec-83ef-581bc3ed638a/p06s2-clear,narr/ed1a000e-35b3-40ec-83ef-581bc3ed638a/p07s1-clear,na
+#7 production cc6638119c8d9706 rank=2609 book=34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5 narr/34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5/p06s1-clear,narr/34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5/p07s1-clear,na
+#8 production ded5aa10ec7068df rank=2609 book=34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5 narr/34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5/p01s1-clear,narr/34d1d4e3-6989-4c6c-95d6-0a57f7d3f6d5/p01s2-clear,na
+#9 production 817659191ed86b5f rank=2610 book=d5ee62f1-117b-4c3c-93a3-f745ded743c2 narr/d5ee62f1-117b-4c3c-93a3-f745ded743c2/p01s1-clear,narr/d5ee62f1-117b-4c3c-93a3-f745ded743c2/p01s2-clear,na
+#10 production 2fea1b8fef4425a2 rank=2612 book=b25d8240-9766-4a34-8eb1-c07c2c19da81 narr/b25d8240-9766-4a34-8eb1-c07c2c19da81/p06s2-clear,narr/b25d8240-9766-4a34-8eb1-c07c2c19da81/p07s1-clear,na
+#11 production f88a824a029e6d42 rank=2612 book=b25d8240-9766-4a34-8eb1-c07c2c19da81 narr/b25d8240-9766-4a34-8eb1-c07c2c19da81/p01s1-clear,narr/b25d8240-9766-4a34-8eb1-c07c2c19da81/p01s2-clear,na
+#12 production 6953cc4348afbf5e rank=2613 book=bfbbd246-7fab-4c23-bd12-b22eb1cde318 narr/bfbbd246-7fab-4c23-bd12-b22eb1cde318/p01s1-clear,narr/bfbbd246-7fab-4c23-bd12-b22eb1cde318/p01s2-clear,na
+
+front 조각의 고침 길 전체 대기 차례 자리(대기 고침 392건 중): p08s1-clear→#1 p08s2-clear→#2 p10s2-clear→#3 p14s5-clear→#4 p04s1-story→#5 p03s4-story→#6 p13s6-story→#7
+
+cli runOrder(실제 book-order.json): 책 끝내기(finish-books-r10+isl2-r11+isl2isl3-r13+isl3-r13b+narration80-r17 · 99a69c22fb2e) · share true · retryMax 2 · reorder function · 처음 7 = 2e9a4fc92803682a 2c2329bb74488ccd e79d2f7577bda63d 5238e745ee3b1b30 6e5c9b865e0b4862 493189367b99f59f db2f59e16779f08a · 위 after 와 같은가 true

@@ -1,0 +1,53 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input": "art-src/game/stage/_wip/r32/stage-cave-island2.webp",
+  "input_sha256": "63fe1b3af9c3975f35dc920892cc57659330cb4700fd1e1ec3cc02c348ee7039",
+  "source_png": "art-src/game/stage/_wip/r32/stage-cave-island2.png",
+  "source_png_sha256": "885dc9c12f5d6d643d2eb6f7d8968d94079a3d4d15220ea4b59c0bc6dbbc610e",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "scope": "독립 원화와 인코딩 검토. 앱 표시·터치·채점의 수용 판정은 포함하지 않는다.",
+  "checks": {
+    "composition": {
+      "verdict": "PASS",
+      "findings": "동굴 입구의 중심과 빈 바위 무대의 위치·윤곽·원근이 유지되고 사용 영역은 막히지 않는다."
+    },
+    "island_identity": {
+      "verdict": "PASS",
+      "findings": "아침빛의 푸른 하늘과 양쪽 뒤편의 글자 없는 색연필 군락이 섬 2를 식별하게 한다."
+    },
+    "material": {
+      "verdict": "PASS",
+      "findings": "기준의 종이·펠트와 골판지 공예 질감이 유지되고 부드러운 빛이 어울린다."
+    },
+    "prohibited": {
+      "verdict": "PASS",
+      "findings": "사람 얼굴·캐릭터·글자·숫자·로고·식별 가능한 타사 캐릭터는 보이지 않는다."
+    },
+    "encoding": {
+      "verdict": "PASS",
+      "findings": "PNG와 WebP 모두 1536×1024 불투명하고 사용 영역과 주변 풍경의 형태가 보존된다. 파일 SHA를 직접 확인했다."
+    }
+  },
+  "verdict": "PASS",
+  "reason": "빈 학습 영역과 원래 무대 구도가 유지되고 섬별 배경이 읽힌다.",
+  "inspected_files": [
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-cave-island2.png",
+      "sha256": "885dc9c12f5d6d643d2eb6f7d8968d94079a3d4d15220ea4b59c0bc6dbbc610e"
+    },
+    {
+      "path": "art-src/game/stage/_wip/r32/stage-cave-island2.webp",
+      "sha256": "63fe1b3af9c3975f35dc920892cc57659330cb4700fd1e1ec3cc02c348ee7039"
+    },
+    {
+      "path": "art-src/game/F/stage-cave-island1.r2.png",
+      "sha256": "f3c754ed43a43cd808d1dbb6152c077a97af4c37a192b4beb1a108c46dd240e8"
+    }
+  ]
+}

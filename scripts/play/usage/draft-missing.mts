@@ -1,7 +1,7 @@
 // scripts/play/usage/draft-missing.mts
 // 낭독이 있는 꾸러미인데 카탈로그에 쓰임 초안(play_usage)이 없는 책 — 초안을 계산해 키 하나만 더한다(있으면 건드리지 않음 · 삭제 없음).
 // 초안 계산은 usage-draft.ts draftPlayUsage(kid-curate.mjs 와 같은 입력: 단계 = StoryWeaver 단계 또는 낱말 수 추정, 새 낱말 수 모름).
-// 실행(apps/web 에서): node --env-file=<repo>/apps/web/.env.local --tls-max-v1.2 <tsx cli> --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/usage/draft-missing.mts [--commit]
+// 실행(apps/web 에서): node --env-file=<repo>/apps/web/.env.local --tls-max-v1.2 <tsx cli> --conditions=react-server --tsconfig tsconfig.json ../../scripts/play/usage/draft-missing.mts [--ids <id,…>] [--commit]
 // 재실행 안전: 이미 play_usage 가 있는 행은 건너뛴다.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { draftPlayUsage } from '../../../apps/web/src/lib/play-factory/usage-draft'
@@ -16,7 +16,9 @@ const { data: bundles, error } = await db.from('play_book_bundles').select('book
 if (error || !bundles) throw new Error('꾸러미를 읽지 못했다')
 const latest = new Map<string, { elements: Record<string, unknown> }>()
 for (const b of bundles) if (!latest.has(b.book_id)) latest.set(b.book_id, b)
-const narrated = [...latest].filter(([, b]) => b.elements.narration_v2).map(([id]) => id)
+// 32차: --ids <id,…> — 낭독 없는 새 꾸러미 책(열린 바다 새 책)도 고른 책만 초안을 만든다(꾸러미가 있어야 한다).
+const idsArg = process.argv.includes('--ids') ? process.argv[process.argv.indexOf('--ids') + 1].split(',').filter(Boolean) : null
+const narrated = idsArg ? idsArg.filter((id) => latest.has(id)) : [...latest].filter(([, b]) => b.elements.narration_v2).map(([id]) => id)
 
 const out: { book_id: string; title: string; stage: number | null; wordCount: number | null; kinds: string[]; wrote: boolean; why?: string }[] = []
 for (const id of narrated) {

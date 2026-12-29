@@ -1,0 +1,327 @@
+{
+  "scope": "One targeted sibling edit for independently held defects; preserve all originals and reviews; not accepted until both new votes",
+  "items": [
+    {
+      "word": "believe",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/believe.png",
+        "sha256": "164112ddf0cc682a1785d25b75f9021c1212aab485f2c7692bc3a983a09e4b59",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-02.json",
+          "sha256": "5c8d806d5651f39c0c3445f4dd6547fc8859045a6cc8ad166d32b1f65021172e"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-02.json",
+          "sha256": "5509d0a3a77e343324e9fca4ce45daf4f5ab257d3c80248cadd46c6368ee0e7d"
+        }
+      ],
+      "reason": "The promise and entrusted book transfer roles are ambiguous.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Keep the original fox on the LEFT and rabbit on the RIGHT in BOTH scenes. Upper scene: the fox promises to RETURN the rabbit’s single blue book; its speech bubble contains only a tiny pictorial fox returning that same blue book to the rabbit, with a clear fox-to-rabbit arrow, never text. Lower scene: the rabbit now willingly hands that book to the fox who receives it, showing trust in that promise. Keep the same ordinary fox and rabbit designs, book colors, compact two-scene composition and flat style. Correct only role clarity, positions and hand contacts; no extra panels. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins."
+    },
+    {
+      "word": "borrow",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/borrow.png",
+        "sha256": "b84d3c602336de6b96d7d2114c78d10575cd3de20c5940e63779e32b79748198",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-02.json",
+          "sha256": "5c8d806d5651f39c0c3445f4dd6547fc8859045a6cc8ad166d32b1f65021172e"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-02.json",
+          "sha256": "5509d0a3a77e343324e9fca4ce45daf4f5ab257d3c80248cadd46c6368ee0e7d"
+        }
+      ],
+      "reason": "Initial and final book transfer directions must be unmistakably opposite.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Preserve the original three vertical scenes and both animals’ designs. In ALL scenes keep blue otter LEFT and orange fox RIGHT. First: fox owns the red book and places it into otter’s receiving paws, with clear RIGHT-to-LEFT pictorial flow arrow. Middle: otter uses that SAME single book. Last: otter hands the SAME book back into fox’s receiving paws with clear LEFT-to-RIGHT arrow. Do not exchange actor positions or add a second book. Correct only the giver, receiver, hand contacts and transfer arrows. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins."
+    },
+    {
+      "word": "climb",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/climb.png",
+        "sha256": "7f4acde3797968c845ade5afa4c06ba0002ad74ff8f562edd4575b2964362fe9",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-03.json",
+          "sha256": "6d43f2889b8996d3dd481dc11bcdaf1f65a6fba7a29d85066b1d9bda8dc99615"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-03.json",
+          "sha256": "30e750ce34c31197d36665a50a71af3e92fdc243bdf6c4e2d3cfde5d758da558"
+        }
+      ],
+      "reason": "Two lower ladder openings incorrectly erase the rock behind them.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Make ONE localized repair to the original right-hand highlighted climbing scene: fill the two lower ladder openings with the same rock surface and shading that is physically behind that ladder, continuous with adjacent rock. The top openings already show rock correctly. Keep the ladder rails and rungs, climbing fox, left scene, arrow, outlines, colors, proportions and all other artwork unchanged. Do not fill the transparent exterior or alter the silhouettes. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins."
+    },
+    {
+      "word": "collect",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/collect.png",
+        "sha256": "7087c51b0f6669bb614fa8788e14b6fe3cba659fa73ae1730fdaefb081dc432a",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-04.json",
+          "sha256": "58c63067022adc39f5e466077200394443d0afba95552fc3a325e56aa93fa3bf"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-04.json",
+          "sha256": "52b50bf8407ba9e960ae6aff387a895d173f7cde268a8061fca4d2a8b886e719"
+        }
+      ],
+      "reason": "Visible three acorns become four and one acorn has two caps.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Preserve the original squirrel, basket, colors, grass and two-panel collecting composition. Repair ONLY the tracked acorns: the first panel must have exactly THREE separate acorns on the ground, each with exactly ONE normal cap and one stem. The result basket contains exactly those THREE acorns, each with one cap, with none left on the ground. No fourth acorn, no double-cap nut, no duplicate overlapping acorn bodies. The basket remains the target focus. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins."
+    },
+    {
+      "word": "come",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/come.png",
+        "sha256": "a62db2843c6b83d3d907dc6b5202b2f0aac92559a2f689dedd56630b7b760a2a",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-04.json",
+          "sha256": "58c63067022adc39f5e466077200394443d0afba95552fc3a325e56aa93fa3bf"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-04.json",
+          "sha256": "52b50bf8407ba9e960ae6aff387a895d173f7cde268a8061fca4d2a8b886e719"
+        }
+      ],
+      "reason": "The waving dog has duplicated front limbs below its chest.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Repair ONLY the dog anatomy in BOTH original scenes. Preserve the dog design, positions, beckoning gesture, approaching gray cat, lower arrived cat, arrow and colors. The dog must have exactly TWO forelimbs in total: ONE raised in a beckoning gesture and ONE resting on the ground. Its sitting hind legs may be visible separately but do not add extra paws below its chest. Keep the body and each limb connection natural and unmistakable at small size. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins."
+    },
+    {
+      "word": "compute",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/compute.png",
+        "sha256": "f6516f2b8969843f6b6c95fda33159c673ae59d72781a2509b9332ac770f681d",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-04.json",
+          "sha256": "58c63067022adc39f5e466077200394443d0afba95552fc3a325e56aa93fa3bf"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-04.json",
+          "sha256": "52b50bf8407ba9e960ae6aff387a895d173f7cde268a8061fca4d2a8b886e719"
+        }
+      ],
+      "reason": "Irregular gray-white translucent haze surrounds the lower scene and arrow.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Remove ONLY the accidental translucent gray-white mist, fog, glow and detached alpha residue outside the intentionally drawn silhouettes and around the central arrow. Keep the original otter designs, table, plates, three red counters and two yellow counters before and exactly three red plus two yellow together afterward unchanged. Preserve smooth intentional antialiasing and colored outlines; the exterior must have genuinely zero alpha with no halo on bright or dark backgrounds. Do not repaint a new scene or change the mathematics. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins."
+    },
+    {
+      "word": "fail",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+        "sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-05.json",
+          "sha256": "4c8931fa463485bc084cf02de78888c7878e1611851196c209161112e91fdb00"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-05.json",
+          "sha256": "18ab0691501ec53888c0270185105b40b5fc8e11fd445c53421b8d45c9a57098"
+        }
+      ],
+      "reason": "The supposed missed ball is still between the goalposts.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the edit target. The first TWO images are style-only references. Keep the original dog designs, goal, two scenes, colors and flat style. Repair the action evidence: before, the dog kicks the ball toward the goal. In the result scene place the SAME ball clearly OUTSIDE and to the RIGHT of the far right goalpost, separated from the entire goal opening by a visible gap. A short curved pictorial ball path may show it missing outside that post. The net and goal opening remain EMPTY. Preserve the disappointed dog as secondary evidence, not the sole meaning cue. No score, letters, written symbols or new panels. One finished flat2D vocabulary illustration on a genuinely transparent square background, at least1024px. Preserve the existing scene and character identity. No humans or human faces, no letters, words, digits, numerals, logos, recognizable third-party characters, watermarks or labels. No new unrelated props, decorations, symbols or competing illustrations. Crisp clean alpha edges, no mist or accidental fringe. Keep the entire original subject inside transparent margins. If needed, move or slightly narrow ONLY the right-panel goal toward the left to leave room for the complete missed ball outside its right post and keep transparent exterior margins; never place the missed ball between either pair of posts."
+    },
+    {
+      "word": "hard",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/hard.png",
+        "sha256": "db89662a59112991630dcd1ecd226fc1b1445772bef1e86fe81c1930e49bf3bc",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-11.json",
+          "sha256": "440edb81d4583be1cb4dd738cfde8b4b8ca3335b9c2fe09ba022c25c8e4a6bc7"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-11.json",
+          "sha256": "753fb7a35e19d8cb09ff16cfbca0b7e4610315fa4e90d480962c8e5c4939534d"
+        }
+      ],
+      "reason": "Bounded correction for independently held hard; original retained; two new votes required.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the existing edit target; the first two are flat-style references only. Make this one bounded correction, preserve usable art and composition, do not invent a competing unrelated illustration. Keep exactly the existing rock-versus-sponge equal-pressure illustration. Remove only the two disconnected gray blobs in the empty transparency at about normalized positions (0.074,0.407) and (0.039,0.958). Clear accidental detached haze/fringe outside the intentional subject. Preserve both paws, all rock/sponge geometry, comparison emphasis and colors. No new objects. Finished square transparent PNG at least1024px, all subject inside transparent margin. No humans or human faces, third-party characters, brands, logos, words, letters, digits, watermarks or signatures. Preserve polished flat2D educational style and crisp alpha, no paper/clay/3D texture. "
+    },
+    {
+      "word": "hurry",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/hurry.png",
+        "sha256": "cbb93830320d77d3ee55b5ebd6dede43c474477da4ea6f07e1b475851edc7767",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-11.json",
+          "sha256": "440edb81d4583be1cb4dd738cfde8b4b8ca3335b9c2fe09ba022c25c8e4a6bc7"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-11.json",
+          "sha256": "753fb7a35e19d8cb09ff16cfbca0b7e4610315fa4e90d480962c8e5c4939534d"
+        }
+      ],
+      "reason": "Bounded correction for independently held hurry; original retained; two new votes required.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the existing edit target; the first two are flat-style references only. Make this one bounded correction, preserve usable art and composition, do not invent a competing unrelated illustration. Keep the existing anxious dog packing its suitcase, departing car, clock without digits, directional arrow and all deliberate shapes. Remove ALL diffuse gray/colored alpha haze and glow in empty spaces, especially between clock, car and suitcase. Use crisp solid shapes with truly transparent gaps. Preserve the urgency narrative, animal anatomy, relative positions, object identities, and readable flat2D style. No new objects. Finished square transparent PNG at least1024px, all subject inside transparent margin. No humans or human faces, third-party characters, brands, logos, words, letters, digits, watermarks or signatures. Preserve polished flat2D educational style and crisp alpha, no paper/clay/3D texture. "
+    },
+    {
+      "word": "power",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/power.png",
+        "sha256": "a1d311bdfb6085fe88a873415ebfc95c32abafb82970b9a1503485566bd67b92",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-11.json",
+          "sha256": "440edb81d4583be1cb4dd738cfde8b4b8ca3335b9c2fe09ba022c25c8e4a6bc7"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-11.json",
+          "sha256": "753fb7a35e19d8cb09ff16cfbca0b7e4610315fa4e90d480962c8e5c4939534d"
+        }
+      ],
+      "reason": "Bounded correction for independently held power; original retained; two new votes required.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the existing edit target; the first two are flat-style references only. Make this one bounded correction, preserve usable art and composition, do not invent a competing unrelated illustration. Keep the existing ox and loaded cart in BOTH scenes. The ox pulls toward LEFT. Change ONLY the red arrow on the lower cart to point LEFT, consistent with the harness pull and trailing motion marks on the right. Preserve the before/after narrative, rock count, cart, colors and all animal shapes. Clean transparent edges; no extra scene. Finished square transparent PNG at least1024px, all subject inside transparent margin. No humans or human faces, third-party characters, brands, logos, words, letters, digits, watermarks or signatures. Preserve polished flat2D educational style and crisp alpha, no paper/clay/3D texture. "
+    },
+    {
+      "word": "know",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/know.png",
+        "sha256": "4f07f19be58b2d853332d1723283081521fe65e14ff81ba046172691a47cbd6d",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-11.json",
+          "sha256": "440edb81d4583be1cb4dd738cfde8b4b8ca3335b9c2fe09ba022c25c8e4a6bc7"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-11.json",
+          "sha256": "753fb7a35e19d8cb09ff16cfbca0b7e4610315fa4e90d480962c8e5c4939534d"
+        }
+      ],
+      "reason": "Bounded correction for independently held know; original retained; two new votes required.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the existing edit target; the first two are flat-style references only. Make this one bounded correction, preserve usable art and composition, do not invent a competing unrelated illustration. Preserve the existing ordinary blue owl and blue otter identities, rounded flat shapes and clean colored outlines. Correct the evidence for knowing a previously learned fact, rather than merely matching a visible object. Use two large simple sequential panels: upper, owl watches otter place a single red ball inside a BLUE opaque box, beside a closed YELLOW opaque box; lower, SAME blue box now closed and SAME yellow box closed, no ball visible outside. Otter requests the red ball with a large pictorial red-ball-only speech bubble. Owl confidently points directly at the CLOSED BLUE box based on what it learned above. Keep blue box on LEFT and yellow box on RIGHT in both panels. No arrow revealing the correct answer between boxes. No other food, bulb, question marks, symbols, writing or numbers. Broad readable evidence at145px, no miniature scenes. Finished square transparent PNG at least1024px, all subject inside transparent margin. No humans or human faces, third-party characters, brands, logos, words, letters, digits, watermarks or signatures. Preserve polished flat2D educational style and crisp alpha, no paper/clay/3D texture. "
+    },
+    {
+      "word": "rich",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/rich.png",
+        "sha256": "ef00eea39f9ad1bdbb1280bc67e34f73edcd96260a3fa3b40f86f7213d76b4e2",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-11.json",
+          "sha256": "440edb81d4583be1cb4dd738cfde8b4b8ca3335b9c2fe09ba022c25c8e4a6bc7"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-11.json",
+          "sha256": "753fb7a35e19d8cb09ff16cfbca0b7e4610315fa4e90d480962c8e5c4939534d"
+        }
+      ],
+      "reason": "Bounded correction for independently held rich; original retained; two new votes required.",
+      "prompt": "Use case: precise-object-edit. The THIRD attached image is the existing edit target; the first two are flat-style references only. Make this one bounded correction, preserve usable art and composition, do not invent a competing unrelated illustration. Preserve the existing ordinary animal buyer/seller identities, shop essentials, flat shapes and palette. Correct only the before/after resource evidence: upper shows buyer holding EXACTLY EIGHT large identical plain gold coin tokens arranged clearly, while a loaf of bread has a pictorial price of TWO matching coins (no written symbols/digits). Lower shows same buyer receiving that loaf, seller holding the TWO paid coins, and buyer still holding EXACTLY SIX coins. The same two-coin bread-price cue remains unchanged. Make the six remaining coins prominent and obviously enough for several further identical essentials. Do not repeat an identical coin reserve across panels. Do not imply happiness, beauty or morality proves wealth. Two panels only, no letters/numbers/math marks. Finished square transparent PNG at least1024px, all subject inside transparent margin. No humans or human faces, third-party characters, brands, logos, words, letters, digits, watermarks or signatures. Preserve polished flat2D educational style and crisp alpha, no paper/clay/3D texture. "
+    },
+    {
+      "word": "find",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/find.png",
+        "sha256": "0dd8fa9d69492e6d395e3bd53069ed8fd1fdac20545520898f12a68aa0e5e185",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-15.json",
+          "sha256": "587dc96043b05ae7791509988f3a805f36aa7c8195455cc3ecea427960249ec1"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-15.json",
+          "sha256": "25ec94be3539c01d54b4db21dba93482778a7aacdbe970e2e6a3eaa48002f990"
+        }
+      ],
+      "reason": "One bounded repair for independent six-axis HOLD; preserve original.",
+      "prompt": "Use case: precise-object-edit. Third attachment is the existing edit target. First two are style-only references. Keep the existing discovery illustration exactly, including leaf, key and animal in both panels. Remove only the unintended diffuse semi-transparent yellow/gray haze around the TOP three yellow reaction rays and adjacent ear, especially corresponding to runtime512 positions x232..315,y55..111. Retain the three deliberate solid yellow rays, crisp antialiased edges and transparent gaps; no glows, smoke, fog, shadows in empty space, new shapes or anatomy changes. Finished transparent square at least1024px. No humans or human faces, words, letters, digits, brands, logos, recognizable third-party characters or watermark. Preserve polished flat2D shapes and colored outlines, clean alpha edges, no glow or accidental fringe."
+    },
+    {
+      "word": "good",
+      "target": {
+        "path": "art-src/game/phonics-finish-r36/_wip/scenes/good.png",
+        "sha256": "d659cfdf04559d50c8ce50e407f87d178a942e7d9b867edfb8c1ab9ab48e3afa",
+        "size": [
+          1254,
+          1254
+        ]
+      },
+      "reviews": [
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/sol-scenes-15.json",
+          "sha256": "587dc96043b05ae7791509988f3a805f36aa7c8195455cc3ecea427960249ec1"
+        },
+        {
+          "path": "art-src/game/phonics-finish-r36/judge/terra-scenes-15.json",
+          "sha256": "25ec94be3539c01d54b4db21dba93482778a7aacdbe970e2e6a3eaa48002f990"
+        }
+      ],
+      "reason": "One bounded repair for independent six-axis HOLD; preserve original.",
+      "prompt": "Use case: precise-object-edit. Third attachment is the existing edit target. First two are style-only references. Keep exactly the existing two functional watering-can comparison scenes, both ordinary animal identities, can shapes, water paths, plants and flat colors. The GOOD target is the intact working watering can in the UPPER scene. Remove yellow highlight outline and yellow reaction rays around the upper flowerpot/leaves. Instead give the UPPER INTACT WATERING CAN a clear narrow warm-colored target outline and a single pictorial pointing arrow directed at that can. The lower broken can remains unhighlighted and visibly spills water from its bottom, away from its plant. Preserve physical water-flow evidence and actual tool geometry. Do not highlight the animal smile, healthy plant or attractiveness as the target. No extra panels or new props. Finished transparent square at least1024px. No humans or human faces, words, letters, digits, brands, logos, recognizable third-party characters or watermark. Preserve polished flat2D shapes and colored outlines, clean alpha edges, no glow or accidental fringe."
+    }
+  ]
+}

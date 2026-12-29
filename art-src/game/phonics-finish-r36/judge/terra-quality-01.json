@@ -1,0 +1,140 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.1-terra",
+  "model_binding": "existing controller-selected session; original explicit selector",
+  "response_model": null,
+  "input_sha256": "92aca28f6e4bb1d7bbc8a0a0b42ed9ea3e21f822e7e0e38d8e5dc8e659d8e52f",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "기존 다섯 원화의 6축 독립 AI 품질 판단. PNG/WebP와 140/145px 표시를 확인했으며 앱 및 사람 검수는 아니다.",
+  "items": [
+    {
+      "word": "city",
+      "source_png_sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd",
+      "runtime_sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968",
+      "quality_verdict": "PASS",
+      "axes": {
+        "meaning": "PASS",
+        "style": "PASS",
+        "craftsmanship": "PASS",
+        "small_size": "PASS",
+        "delivery": "PASS",
+        "originality_restrictions": "PASS"
+      },
+      "reason": "여러 건물과 도로의 묶음이 도시로 읽히고 실루엣과 색 구분이 145px에서도 유지된다. 주변 여백과 변환 후 알파가 보존되며 금지된 문자·얼굴·상표는 발견되지 않았다."
+    },
+    {
+      "word": "afternoon",
+      "source_png_sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c",
+      "runtime_sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14",
+      "quality_verdict": "PASS",
+      "axes": {
+        "meaning": "PASS",
+        "style": "PASS",
+        "craftsmanship": "PASS",
+        "small_size": "PASS",
+        "delivery": "PASS",
+        "originality_restrictions": "PASS"
+      },
+      "reason": "같은 풍경의 높은 해와 낮아진 해, 방향 표시 및 강조가 시간 흐름을 보여 준다. 두 장면이 작게도 구분되고 의도된 강조 테두리는 깨끗하다."
+    },
+    {
+      "word": "age",
+      "source_png_sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89",
+      "runtime_sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba",
+      "quality_verdict": "PASS",
+      "axes": {
+        "meaning": "PASS",
+        "style": "PASS",
+        "craftsmanship": "PASS",
+        "small_size": "PASS",
+        "delivery": "PASS",
+        "originality_restrictions": "PASS"
+      },
+      "reason": "같은 무늬의 세 고양이와 화살표가 나이 순서를 전달한다. 수정된 원본과 표시 파일의 윤곽이 자연스럽고 145px에서도 세 단계와 지팡이가 구분된다."
+    },
+    {
+      "word": "autumn",
+      "source_png_sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6",
+      "runtime_sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b",
+      "quality_verdict": "PASS",
+      "axes": {
+        "meaning": "PASS",
+        "style": "PASS",
+        "craftsmanship": "PASS",
+        "small_size": "PASS",
+        "delivery": "PASS",
+        "originality_restrictions": "PASS"
+      },
+      "reason": "단풍나무와 낙엽이 계절을 전달하고 다람쥐와 배경이 겹치지 않는다. 주요 형태와 주황·빨강 색 구분이 작은 화면에서 유지된다."
+    },
+    {
+      "word": "birth",
+      "source_png_sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c",
+      "runtime_sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6",
+      "quality_verdict": "PASS",
+      "axes": {
+        "meaning": "PASS",
+        "style": "PASS",
+        "craftsmanship": "PASS",
+        "small_size": "PASS",
+        "delivery": "PASS",
+        "originality_restrictions": "PASS"
+      },
+      "reason": "알과 막 부화한 병아리의 전후 장면이 선명하고 오른쪽 강조 윤곽은 의도적인 일관된 선으로 보인다. 145px에서도 알·병아리·방향이 식별된다."
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/city.png",
+      "sha256": "b5e02499dfc7533d49b8b2744a7361df573f680d75993a5a795523fdb00fcfbd"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/city.webp",
+      "sha256": "0d9a06818478688e2b800fe99887b112239ec3097f3d4ea0e9f43c8deaa3a968"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.png",
+      "sha256": "56148e626b4878bc5bcde3f41d0425ba8eaa6dc92bfc26d45f73691a71cee96c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/afternoon.webp",
+      "sha256": "ce0fabb3988a71cae10048c50ab7dfbfa31ed3f6d556c34dcf1578dcf42bbf14"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.png",
+      "sha256": "48ccd90747bca08a10875aa66859e5f1e052571ddb0bc7cdb907c2e1b0032a89"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.r2.webp",
+      "sha256": "d2dfbc48d46e9fce254632933125599d13e20bc39c5b7ae046fba87c643dd6ba"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/age.png",
+      "sha256": "0386f6373873d35bb3309b4418bbd359692b60d325890f74d8e2e5ce2fddd45f"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.png",
+      "sha256": "5fba31a250a966a7a08c7a0bc9eb43e76b285b0200dda217013554d7c7f916f6"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/autumn.webp",
+      "sha256": "8d97a94593859db7e81f38ff0934645f7a560e38fdd71a1a97e2a0d7e73bda2b"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/birth.png",
+      "sha256": "f49004468beea30ef3e09203e95e21e058620cda99410b439712c76f75afef5c"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/birth.webp",
+      "sha256": "d3875f671a90bcb282d2b12cb30b40f288670b6ec4a4f28e14a261fe158fe6e6"
+    }
+  ]
+}

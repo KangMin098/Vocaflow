@@ -89,7 +89,8 @@ describe('expansion home routes and world content', () => {
   it('does not play a late assessment load after the home boundary unmounts', async () => {
     const pending = deferred<PlayAssessment | null>(), b = bindings(); b.onLoadAssessment = vi.fn(() => pending.promise)
     await render(<PlayExpansionHub bindings={b} books={[]} play={play} stop={stop} onBook={vi.fn()} onRoom={vi.fn()} onAdult={vi.fn()} canFree />)
-    await click('처음 소리 여행 시작 위치 찾기'); await render(null)
+    // 처음 시작 정하기는 독립 경로(/assessment?kind=placement · M7 17)로 간다 — 허브 안에서 불러오는 것은 레벨 소리 찾기다.
+    await click('레벨 소리 찾기와 빠른 길'); await render(null)
     await act(async () => pending.resolve(assessment))
     expect(play).not.toHaveBeenCalled(); expect(host.textContent).toBe('')
   })

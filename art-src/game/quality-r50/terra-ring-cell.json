@@ -1,0 +1,34 @@
+{
+  "word": "ring",
+  "ko": "반지",
+  "original": {
+    "src": "/kids/media/letter-island/words-04.webp",
+    "x": 3,
+    "y": 1,
+    "columns": 4,
+    "rows": 4
+  },
+  "file": "apps/web/public/kids/media/phonics-island/reviewed-r50/ring.webp",
+  "sheetSha256": "052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1",
+  "frame": {
+    "src": "/kids/media/phonics-island/reviewed-r50/ring.webp",
+    "x": 0,
+    "y": 0,
+    "columns": 1,
+    "rows": 1
+  },
+  "cellSha256": "d333fd39c9abf7f6e2fff6e626ef65948c14f099d3c4483cb74766da6a257583",
+  "judge": "terra",
+  "verdict": "PASS",
+  "standard": "R41",
+  "input_sha256": "43eb1270192676012b8c627d598fff52c5c4427d90e8b0f39fd75626a6725cd0",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "reason": "원본 고리와 보석의 형태를 유지하고 내부 흰 원이 투명해졌다. 밝고 어두운 배경에서 고리 안쪽과 가장자리가 깨끗하고 반지로 식별되며 사람·글자는 없다.",
+  "checks": {
+    "candidate_sha256": "052cbda3a96e45837ba5fc3640a402b79494982ddcee857d5c99d73013bfc6a1",
+    "raw_rgba_sha256": "d333fd39c9abf7f6e2fff6e626ef65948c14f099d3c4483cb74766da6a257583",
+    "source_sha256": "401af1132bb7d3dce09e502f7ed7e431476ad4b36ac302ef0a902ab2ec5c9d51"
+  },
+  "scope": "후보 바이트의 B 칸 독립 판정. 최종 파일은 검토 시 아직 없어 복사·앱 연결은 검증하지 않았다."
+}

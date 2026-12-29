@@ -1,0 +1,546 @@
+{
+ "writer": "Claude Sonnet 5.5",
+ "stories": [
+  {
+   "id": "unit-fit4-i4-l20-u1",
+   "unitNo": 25,
+   "unit": "i4-l20-u1",
+   "title": "The Naughty Ghost",
+   "title_ko": "장난꾸러기 유령",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "hat"
+      ]
+     },
+     "text": "I see a hat. I want a crown."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "box"
+      ]
+     },
+     "text": "I see a box. I hope a crown is in it."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I think a ghost is naughty."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a tree. I think a giant ghost is here."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "boy",
+       "tree"
+      ]
+     },
+     "text": "I see a boy and a tree. I want a taller tree!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "apple"
+      ]
+     },
+     "text": "I see an apple. I want a papaya."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I see a cake. I want the cake!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "사과는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     5,
+     6
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 5,
+     "basis": "text",
+     "quote": "I see an apple."
+    }
+   },
+   "why_pictures": "모자·상자·고양이·나무·소년·사과·케이크 그림 확인. 쪽마다 카드를 바른 이름으로 말하고 새 낱말은 생각·바람 말로만 씀; 소년·나무는 둘 다 보이는 카드.",
+   "fixed_by": "lead-r29-round3"
+  },
+  {
+   "id": "unit-fit4-i4-l20-u2",
+   "unitNo": 26,
+   "unit": "i4-l20-u2",
+   "title": "The High Tower",
+   "title_ko": "높은 탑",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I think the beak is long."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "I see a clock. I want to go at one o'clock."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "house"
+      ]
+     },
+     "text": "I see a house. I think it is a palace!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "I see a book. I want a picture book."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "boy"
+      ]
+     },
+     "text": "I see a boy. I want to clap!"
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a tree. I think the tower is high."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "girl"
+      ]
+     },
+     "text": "I see a girl. I think she can clap!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "시계는 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     4
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 1,
+     "basis": "text",
+     "quote": "I see a clock."
+    }
+   },
+   "why_pictures": "새 낱말은 생각·바람 말로만 감쌈."
+  },
+  {
+   "id": "unit-fit4-i4-l20-u3",
+   "unitNo": 27,
+   "unit": "i4-l20-u3",
+   "title": "Breakfast Time",
+   "title_ko": "아침밥 시간",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "egg"
+      ]
+     },
+     "text": "I want an egg. I like breakfast!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "milk"
+      ]
+     },
+     "text": "I see milk. I think I am thirsty."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "I see a cup. I want coffee!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "cookie"
+      ]
+     },
+     "text": "I see a cookie. I think I want a biscuit."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "salt"
+      ]
+     },
+     "text": "I see salt. I think I need sugar."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "meat"
+      ]
+     },
+     "text": "I see meat. I hope I smell steak."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "bee"
+      ]
+     },
+     "text": "Look at the little bee. Bye, bee!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "계란은 어느 그림에 있었나요?",
+    "choices": [
+     0,
+     2,
+     5
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 0,
+     "basis": "text",
+     "quote": "I want an egg."
+    }
+   },
+   "why_pictures": "각 그림 열어 확인."
+  },
+  {
+   "id": "unit-fit4-i4-l20-u4",
+   "unitNo": 28,
+   "unit": "i4-l20-u4",
+   "title": "Play in the Field",
+   "title_ko": "들판에서 놀기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I see a ball. I want to play tennis."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dog"
+      ]
+     },
+     "text": "I see a dog. I think the dog can fetch!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "bird"
+      ]
+     },
+     "text": "I see a bird. I hope it can cluck!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "book"
+      ]
+     },
+     "text": "I see a book. I want to read."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "ball",
+       "box"
+      ]
+     },
+     "text": "I see the ball and the box. I want a basket and a bubble."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "wall"
+      ]
+     },
+     "text": "I see a wall. I think it is a brick wall."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "boy",
+       "girl"
+      ]
+     },
+     "text": "I see a boy and a girl. I think they're in the field."
+    }
+   ],
+   "question": {
+    "prompt_ko": "책은 어느 그림에 있었나요?",
+    "choices": [
+     1,
+     3,
+     5
+    ],
+    "answer": 1,
+    "evidence": {
+     "illustration": 3,
+     "basis": "text",
+     "quote": "I see a book."
+    }
+   },
+   "why_pictures": "벽은 벽돌 벽 그림."
+  },
+  {
+   "id": "unit-fit4-i4-l20-u5",
+   "unitNo": 29,
+   "unit": "i4-l20-u5",
+   "title": "Time to Celebrate",
+   "title_ko": "축하하는 시간",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "girl"
+      ]
+     },
+     "text": "I think she is glad. I want to celebrate!"
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "dance"
+      ]
+     },
+     "text": "Look! I think I can dance."
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "foot"
+      ]
+     },
+     "text": "I see a foot. I like my toe!"
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "leg"
+      ]
+     },
+     "text": "I see a leg. I hope my knee is good."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "arm"
+      ]
+     },
+     "text": "I see an arm. I think my shoulder is here."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "mouth"
+      ]
+     },
+     "text": "I see a mouth. I think my tongue is in it."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "face"
+      ]
+     },
+     "text": "I see a face. I think my cheek is soft."
+    },
+    {
+     "n": 8,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "Wow! I want the cake."
+    }
+   ],
+   "question": {
+    "prompt_ko": "발은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a foot."
+    }
+   },
+   "why_pictures": "몸 그림은 그림에 보이는 것만 말함."
+  },
+  {
+   "id": "unit-fit4-i4-l20-u6",
+   "unitNo": 30,
+   "unit": "i4-l20-u6",
+   "title": "Back to the Tower",
+   "title_ko": "탑으로 되돌아가기",
+   "premeet": [],
+   "pages": [
+    {
+     "n": 1,
+     "picture": {
+      "words": [
+       "clock"
+      ]
+     },
+     "text": "I see a clock. I want to go at one o'clock."
+    },
+    {
+     "n": 2,
+     "picture": {
+      "words": [
+       "cat"
+      ]
+     },
+     "text": "I see a cat. I think the naughty cat is a ghost!"
+    },
+    {
+     "n": 3,
+     "picture": {
+      "words": [
+       "cup"
+      ]
+     },
+     "text": "I want coffee and sugar. I see a cup."
+    },
+    {
+     "n": 4,
+     "picture": {
+      "words": [
+       "ball"
+      ]
+     },
+     "text": "I want to play tennis. I see a ball."
+    },
+    {
+     "n": 5,
+     "picture": {
+      "words": [
+       "leg"
+      ]
+     },
+     "text": "I see a leg. I like my knee and my toe."
+    },
+    {
+     "n": 6,
+     "picture": {
+      "words": [
+       "tree"
+      ]
+     },
+     "text": "I see a tree. I think a tower is big."
+    },
+    {
+     "n": 7,
+     "picture": {
+      "words": [
+       "cake"
+      ]
+     },
+     "text": "I want to celebrate. I see a cake!"
+    }
+   ],
+   "question": {
+    "prompt_ko": "컵은 어느 그림에 있었나요?",
+    "choices": [
+     2,
+     3,
+     6
+    ],
+    "answer": 0,
+    "evidence": {
+     "illustration": 2,
+     "basis": "text",
+     "quote": "I see a cup."
+    }
+   },
+   "why_pictures": "앞 유닛 낱말 되짚기."
+  }
+ ]
+}

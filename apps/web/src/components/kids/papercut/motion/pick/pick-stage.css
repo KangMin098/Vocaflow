@@ -1,0 +1,80 @@
+/* apps/web/src/components/kids/papercut/motion/pick/pick-stage.css
+   PickStage 를 첫 아이로 둔 활동 판에만 입는 옷. 부모의 단추 · 이름 · 차례 · 상태를 바꾸지 않는다. */
+.pk-stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; --pk-flags: clamp(60px, 13vh, 118px); }
+.pk-place { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; user-select: none; }
+.pk-flags { position: absolute; left: 0; top: 0; width: 100%; height: var(--pk-flags); }
+.pk-flag { position: absolute; width: clamp(20px, 2.6vw, 34px); aspect-ratio: 1 / 1.25; translate: -50% 0; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: 50% 0; animation: pk-sway 3.1s ease-in-out infinite alternate; }
+.pk-key { position: absolute; left: 50%; top: -12%; width: 92vmin; height: 118%; translate: -50% 0; background: radial-gradient(60% 46% at 50% 62%, #fff1c4aa, #ffe9a944 55%, transparent 74%); mix-blend-mode: soft-light; }
+.pk-mote { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #fff3b8; box-shadow: 0 0 14px 5px #ffe38a99; animation: pk-float 7s ease-in-out infinite; }
+
+.pc-root .kids-activity-board:has(> .pk-stage) { --pk-paper: #fffaf0; --pk-edge: #e4d3b4; --pk-ink: #3b3247; --pk-shade: #5a34163d; box-shadow: none; background: none; border: 0; animation: none; }
+.pc-root .kids-activity-board:has(> .pk-stage) > :not(.pk-stage) { position: relative; z-index: 1; }
+.pc-root .kids-activity-board:has(> .pk-stage[data-tier='2']) { --pk-shade: #4a2a1066; }
+.pc-root .kids-activity-board:has(> .pk-stage[data-tier='3']) { --pk-shade: #2c164080; --pk-edge: #e2c89a; }
+
+/* 문제: 줄 두 가닥에 걸린 종이 */
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) > .kids-prompt { min-height: 96px; padding: 12px 34px 16px; border: 0; border-radius: 20px 24px 18px 26px / 24px 18px 26px 20px; background: linear-gradient(180deg, var(--pk-paper), #fff3dc); color: var(--pk-ink); box-shadow: 0 5px 0 var(--pk-edge), 0 14px 18px var(--pk-shade); transform-origin: 50% -90px; outline: 0; animation: pk-hang 620ms cubic-bezier(.3, 1.4, .5, 1) both; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-prompt .kids-spelling { font-family: var(--pc-font-read, 'Andika', 'Baloo 2', ui-rounded, system-ui, sans-serif); }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) > .kids-prompt::before { content: ''; position: absolute; inset: auto 22% 100%; width: auto; height: 46vh; margin: 0; border: solid #8a5a34; border-width: 0 3px; border-radius: 0; box-shadow: none; opacity: .8; animation: none; pointer-events: none; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) > .kids-prompt[data-speaking='true'] { animation: pk-ring 760ms ease-in-out infinite alternate; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) > .kids-prompt[data-speaking='true']::after { border-color: #f8c24a; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage)[data-state='retry'] > .kids-prompt:not([data-speaking='true'])::after { content: none; }
+
+/* 보기: 접힌 발로 선 종이 판 */
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices { align-items: end; gap: clamp(18px, 3.2vw, 44px); perspective: 900px; margin-top: clamp(10px, 2.6vh, 28px); flex-wrap: nowrap; }
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer { position: relative; overflow: visible; flex: 0 0 auto; width: clamp(132px, 17.5vw, 214px); min-width: 0; min-height: 0; height: auto; aspect-ratio: 1 / 1; padding: 12px 12px 16px; border: 0; border-radius: 24px 20px 14px 16px / 20px 26px 12px 14px; background: linear-gradient(180deg, var(--pk-paper) 0 72%, #fbeed6); box-shadow: inset 0 -5px 0 var(--pk-edge), inset 0 0 0 2px #ffffffb0, 0 3px 0 #cdb68e, 0 16px 16px -4px var(--pk-shade); opacity: 1; filter: none; outline: 0; transform-origin: 50% 100%; animation: pk-stand 540ms cubic-bezier(.3, 1.45, .5, 1) backwards; }
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer::before { content: ''; position: absolute; left: 50%; top: auto; bottom: -15px; width: 74%; height: 19px; margin: 0; translate: -50% 0; border: 0; border-radius: 3px; background: linear-gradient(180deg, #d9b987, #c49a62); clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%); box-shadow: none; opacity: 1; animation: none; z-index: -1; }
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer::after { content: ''; position: absolute; inset: auto 4% -26px; width: auto; height: 20px; border: 0 !important; box-shadow: none !important; border-radius: 50%; background: radial-gradient(closest-side, var(--pk-shade), transparent); transform: none; opacity: 1; animation: none; z-index: -2; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer .kids-card-art { width: 82%; height: 82%; max-width: none; max-height: none; margin: auto; background: none; box-shadow: none; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer .kids-card-art > * { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices:has(> :nth-child(4)) > .kids-answer { width: clamp(118px, 14.4vw, 178px); }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer .kids-card-art > * { filter: drop-shadow(0 4px 3px #5a341633); }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:nth-child(2) { animation-delay: 80ms; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:nth-child(3) { animation-delay: 160ms; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:nth-child(n + 4) { animation-delay: 240ms; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:not(:disabled):active { transform: rotateX(16deg) scaleY(.96); scale: 1; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:focus-visible { outline: 5px solid #246fa8; outline-offset: 6px; }
+/* 고른 것이 아니면 뒤로 살며시 눕는다(가위표 · 회색 없음) */
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer[data-choice-state='out'] { opacity: 1; filter: saturate(.55) brightness(.9); transform: rotateX(46deg) scale(.94); animation: pk-lie 420ms ease-out both; }
+/* 도움: 그 판만 볕을 받는다 */
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:is(.kids-hint, [data-choice-state='hint']) { background: linear-gradient(180deg, #fffdf2, #ffeeb0); box-shadow: inset 0 -5px 0 #eac76c, 0 0 0 6px #ffd86f99, 0 0 40px 10px #ffe38acc, 0 16px 16px -4px var(--pk-shade); animation: pk-nudge 1.3s ease-in-out infinite; }
+/* 찾음: 판이 폴짝 서고 금실 테두리 */
+.kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer:is([data-choice-state='solved'], [data-choice-state='picked']) { opacity: 1; filter: none; background: linear-gradient(180deg, #ffffff, #fff3cf); box-shadow: inset 0 -5px 0 #e8c060, inset 0 0 0 4px #f5c84f, 0 3px 0 #b98d3a, 0 22px 20px -4px var(--pk-shade); animation: pk-hop 620ms cubic-bezier(.3, 1.4, .5, 1) both; z-index: 2; }
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage)[data-state='solved'] .kids-choices > .kids-answer:disabled:not([data-choice-state='solved'], [data-choice-state='picked']) { opacity: 1; filter: saturate(.55) brightness(.88); }
+
+/* 표시(찾은 것의 체크)는 판의 모서리에 */
+.kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer > svg { position: absolute; right: -10px; top: -12px; bottom: auto; left: auto; width: 40px; height: 40px; margin: 0; padding: 7px; border-radius: 50%; background: #3f9a63; color: #fff; stroke-width: 4; box-shadow: 0 3px 0 #2b7148, 0 5px 8px var(--pk-shade); }
+.pc-root .kids-activity-board:has(> .pk-stage) .kids-response-dock { margin-top: 26px; }
+
+/* 읽고 잇기: 낱말이 줄에 나란히 걸린다. 지금 낱말만 앞으로 */
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words { display: flex; justify-content: center; gap: clamp(14px, 2.6vw, 36px); margin: 0; padding: 0; list-style: none; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words::before { content: ''; position: absolute; left: -60vw; right: -60vw; top: -12px; height: 3px; background: #8a5a34; opacity: .8; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words > li { position: relative; display: flex; align-items: center; gap: 8px; min-height: 72px; padding: 8px 26px 12px; border: 0; border-radius: 16px 20px 14px 22px / 20px 14px 22px 16px; background: linear-gradient(180deg, var(--pk-paper), #fff3dc); color: var(--pk-ink); font: 700 clamp(26px, 3.1vw, 40px)/1.15 var(--pc-font-read, 'Andika', 'Baloo 2', ui-rounded, system-ui, sans-serif); box-shadow: 0 4px 0 var(--pk-edge), 0 10px 14px var(--pk-shade); transform-origin: 50% -14px; opacity: 1; outline: 0; animation: pk-sway 3.4s ease-in-out infinite alternate; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words > li::before { content: ''; position: absolute; left: 50%; top: -20px; width: 14px; height: 30px; translate: -50% 0; border-radius: 5px; background: linear-gradient(90deg, #d9a35c, #b97c39); box-shadow: 0 2px 2px #0003; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words > li[data-state='wait'] { scale: .84; opacity: .78; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words > li[data-state='now'] { background: linear-gradient(180deg, #fffef6, #ffeeb0); box-shadow: 0 4px 0 #e8c060, 0 0 0 5px #ffd86f88, 0 14px 18px var(--pk-shade); }
+.pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words > li[data-state='done'] { scale: .92; background: linear-gradient(180deg, #f4fbe9, #dcefc6); box-shadow: 0 4px 0 #a9ca86, 0 10px 14px var(--pk-shade); }
+
+/* 짝 맞추기: 고른 순서 자리는 작은 나무 단추 */
+.pc-root .kids-activity-board:has(> .pk-stage) > .play-sequence > [role='listitem'] { border: 0; background: #fff6e2; box-shadow: inset 0 3px 5px #6b3f1a55, 0 2px 0 #fff8; }
+.pc-root .kids-activity-board:has(> .pk-stage) > .play-sequence > [data-filled='true'] { background: #f5c84f; color: #5a3410; box-shadow: 0 3px 0 #c9973a, 0 6px 8px var(--pk-shade); }
+
+@media (max-height: 520px) { /* 누운 전화기: 낱말이 머리띠 밑에 숨지 않게 */
+  .kids-root .pc-root .kids-activity-board:has(> .pk-stage) { padding-top: 58px; justify-content: center; }
+  .kids-root .pc-root .kids-activity-board:has(> .pk-stage) > .kids-prompt { min-height: 56px; padding: 4px 22px 8px; }
+  .pc-root .kids-activity-board:has(> .pk-stage) > .kids-match-words > li { min-height: 48px; padding: 2px 16px 6px; font-size: 24px; }
+  .kids-root .pc-root .kids-course .kids-activity-board:has(> .pk-stage) .kids-choices > .kids-answer { width: 36vh; }
+  .kids-root .pc-root .kids-activity-board:has(> .pk-stage) .kids-choices { margin-top: 8px; }
+  .pc-root .kids-activity-board:has(> .pk-stage) .kids-response-dock { position: absolute; right: 14px; top: 42%; margin: 0; }
+}
+
+@keyframes pk-stand { from { opacity: 0; transform: rotateX(-88deg); } 60% { opacity: 1; } to { opacity: 1; transform: rotateX(0); } }
+@keyframes pk-lie { from { transform: rotateX(0); } 55% { transform: rotateX(56deg) scale(.94); } to { transform: rotateX(46deg) scale(.94); } }
+@keyframes pk-hop { 0% { transform: translateY(0) scaleY(.92); } 40% { transform: translateY(-26px) scale(1.05); } 100% { transform: translateY(-6px) scale(1.05); } }
+@keyframes pk-nudge { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(1.2deg); } }
+@keyframes pk-hang { from { transform: translateY(-140%) rotate(-5deg); } to { transform: translateY(0) rotate(0); } }
+@keyframes pk-ring { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes pk-sway { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes pk-float { 0%, 100% { transform: translateY(0); opacity: .35; } 50% { transform: translateY(-26px); opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .pk-flag, .pk-mote, .pc-root .kids-activity-board:has(> .pk-stage) :is(.kids-prompt, .kids-answer, .kids-match-words > li) { animation: none !important; } }
+html[data-reduced-motion='on'] :is(.pk-flag, .pk-mote), html[data-reduced-motion='on'] .pc-root .kids-activity-board:has(> .pk-stage) :is(.kids-prompt, .kids-answer, .kids-match-words > li) { animation: none !important; }

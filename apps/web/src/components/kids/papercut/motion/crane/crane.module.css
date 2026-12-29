@@ -1,0 +1,176 @@
+/* apps/web/src/components/kids/papercut/motion/crane/crane.module.css */
+.game {
+  position: fixed;
+  inset: 0;
+  background: #fae5ae;
+  isolation: isolate;
+  overflow: hidden;
+  color: #154e55;
+  font-family: ui-rounded, system-ui, sans-serif;
+}
+.harbor {
+  position: absolute;
+  inset: 0;
+}
+/* 세로와 넓은 가로 화면에서는 그림책 위에 원화 비율로 무대를 펼친다.
+   그림과 누르는 자리를 한 틀에 두어 배로 끌어 놓는 좌표도 함께 바뀐다. */
+/* 3:2 언저리가 아닌 가로 화면(4:3 패드 · 16:9 이상): 무대를 가운데 두고 바다를 채운다 */
+@media (aspect-ratio <= 4/3), (aspect-ratio >= 5/3) {
+  .game {
+    background: #0c858f url('/kids/papercut/map-sea-bg7.webp') 12% center / cover no-repeat;
+  }
+  .harbor {
+    width: min(100%, 150dvh);
+    aspect-ratio: 3 / 2;
+    height: auto;
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 5px #fff1cd, 0 0 0 10px #de8f4e, 0 15px 22px #092f425e;
+  }
+  .game .harbor .bird { left: 0; }
+}
+.board {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.game button {
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  min-width: 64px;
+  min-height: 64px;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.game button:focus-visible { outline: 4px solid #172d53; outline-offset: 4px; }
+.game .pad, .mark {
+  position: absolute;
+  transform: translate(-50%, -95%);
+  width: 23%;
+  height: 35%;
+  border-radius: 48% 41% 36% 43% / 36% 32% 23% 25%;
+  box-sizing: border-box;
+  background: transparent;
+  border: none;
+}
+/* 긴 화면에서는 무대 아래의 바다를 쓴다. 그림의 기준 좌표는 그대로 둔다. */
+.game .pad:enabled { touch-action: none; cursor: grab; }
+.game .pad:enabled:active { cursor: grabbing; }
+.game .pad:disabled { border: none; pointer-events: none; }
+.game .pad[data-hint="true"], .game .mark {
+  border: 5px solid #15656a;
+  box-shadow: 0 0 0 4px #fff4c6;
+}
+@media (hover: hover) {
+  .game .pad:hover { background: #fffbd21f; }
+}
+.controls {
+  position: absolute;
+  bottom: max(2.5%, env(safe-area-inset-bottom));
+  gap: clamp(8px, 1.6vw, 24px);
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.controls button, .exit, .label, .controls > span {
+  border-radius: 99px;
+  background: #fff6d9;
+  box-shadow: 0 5px #b57943, 0 9px 14px #522e1d44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 800;
+}
+.controls button {
+  position: relative;
+  min-height: 76px;
+  min-width: 100px;
+  border-radius: 46% 54% 47% 53% / 55% 45% 55% 45%;
+  padding: 2px 24px;
+  box-shadow: inset 0 -5px #f1cd8d, inset 0 3px #fffce7, 0 5px #9b5035, 2px 11px 12px #81372d55;
+}
+.controls button:active, .exit:active { filter: brightness(.96); }
+.controls .start {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #184c52;
+  font-weight: 900;
+  font-size: 32px;
+  letter-spacing: .02em;
+  padding: 0 16px 6px;
+}
+.start::before {
+  content: '';
+  width: 32px;
+  height: 35px;
+  background: #ee6949;
+  clip-path: polygon(8% 5%, 18% 3%, 95% 44%, 99% 53%, 92% 59%, 16% 98%, 6% 94%, 4% 13%);
+}
+.game .bird {
+  position: absolute;
+  left: .7%;
+  top: 63%;
+  width: 13%;
+  height: 23%;
+  border-radius: 50%;
+  background: transparent;
+}
+.bird span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fff0ca;
+  border-radius: 40px;
+  padding: 6px 16px;
+  font-size: 24px;
+  font-weight: 800;
+}
+.exit {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 8px;
+  border-radius: 58% 42% 53% 47%;
+}
+.cross::before, .cross::after {
+  content: '';
+  display: block;
+  width: 31px;
+  height: 8px;
+  border-radius: 5px 3px 6px 4px;
+  background: #287477;
+  box-shadow: 1px 2px #194c51;
+  transform: rotate(45deg);
+}
+.cross::after { margin-top: -8px; transform: rotate(-45deg); }
+.label {
+  position: absolute;
+  left: 50%;
+  top: 69%;
+  transform: translateX(-50%);
+  font-size: clamp(18px, 3.2vw, 46px);
+  padding: .1em .55em .17em;
+}
+.game .skip {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+.game .skip:focus-visible { outline-offset: -6px; }
+@media (max-height: 600px) {
+  .controls button { min-height: 48px; min-width: 72px; padding: 4px 12px; font-size: 18px; }
+  .controls .start { padding: 0 3px 3px; font-size: 20px; gap: 5px; }
+  .start::before { width: 20px; height: 22px; }
+}

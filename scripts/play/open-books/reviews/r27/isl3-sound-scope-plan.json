@@ -1,0 +1,405 @@
+{
+ "kind": "isl3-sound-scope-plan",
+ "round": 27,
+ "made": "2026-12-25",
+ "state": "plan_only",
+ "writes": {
+  "db": 0,
+  "queue": 0,
+  "tts": 0
+ },
+ "scope": {
+  "what": "섬 3 낱말 클립 없는 9어(cash climb fresh rich ship sick staff thank track) + 게시판 9 의 in",
+  "source_scope": {
+   "file": "scripts/play/open-books/reviews/r21/isl3dict/isl3base-audio-scope.json",
+   "file_sha256": "8652ce9f70396f16596168196c1b4434c0b0184a00530a718f4491b1c6d5bd40",
+   "scope_sha_clips": "d03dcf9022cccfdb41b7516fd7d641b973c969680db629ea8f6a69a039f5d2f4",
+   "plus_file": "scripts/play/open-books/reviews/r21/isl3dict/isl3plus-audio-scope.json",
+   "plus_file_sha256": "6598f7c9bbd2f716224fd38f5754edc10cb2e17747bb4addcb4df3697fc1f71f",
+   "plus_scope_sha_clips": "1c041eaea8a41f982d58f63dbd2e86730148a858e05245d6dc7f9ad33d4d6a1a",
+   "source_phonics_island_ts": "cbd899a95c6fa00e22802f17388548a0e07c662d4163976f53bf0fbeda875d03"
+  },
+  "recomputed": {
+   "clips": 567,
+   "scope_sha_clips": "d03dcf9022cccfdb41b7516fd7d641b973c969680db629ea8f6a69a039f5d2f4",
+   "how": "admin worktree phonicsIslandAudioManifest() 다시 셈 — 범위 sha 와 같음",
+   "main_serving_note": "main-serving 체크아웃은 CRLF 라 파일 바이트 sha 가 25f4d083… 이지만 HEAD 블롭은 cbd899a9… 로 같다"
+  }
+ },
+ "read_at": {
+  "note": "대기열·장부는 다른 세션이 계속 쓴다 — 아래 sha 는 읽은 순간 값",
+  "queue_json": "c37af4b1a782be44a1e46167f24163a9f8c136b6abd9a0bca5024610a9916a4d",
+  "ledger_json": "5349e9058da52a80795eced1cd7a7abdc71f704442873cbb72cc3622dab2560b",
+  "book_order_json": "ae9f30aa3c2bc3c630cf7494da49d8c492467a90c754a0a696e27021d0b51063",
+  "config_mjs": "20417a291e110a35a03730a4fd3f1f1615f722b2ae7cb264f4229c9d6dcaae00",
+  "clips_scope_sha": "d03dcf9022cccfdb41b7516fd7d641b973c969680db629ea8f6a69a039f5d2f4"
+ },
+ "check": [
+  {
+   "word": "cash",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-cash",
+   "path": "/kids/media/phonics-island/words/cash.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "climb",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-climb",
+   "path": "/kids/media/phonics-island/words/climb.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "fresh",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-fresh",
+   "path": "/kids/media/phonics-island/words/fresh.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "rich",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-rich",
+   "path": "/kids/media/phonics-island/words/rich.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "ship",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-ship",
+   "path": "/kids/media/phonics-island/words/ship.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "sick",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-sick",
+   "path": "/kids/media/phonics-island/words/sick.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "staff",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-staff",
+   "path": "/kids/media/phonics-island/words/staff.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "thank",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-thank",
+   "path": "/kids/media/phonics-island/words/thank.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "track",
+   "in_scope": true,
+   "clip_id": "phonics-island-words-track",
+   "path": "/kids/media/phonics-island/words/track.wav",
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false
+  },
+  {
+   "word": "in",
+   "in_scope": false,
+   "clip_id": null,
+   "path": null,
+   "ledger_same_key": false,
+   "ledger_word_clip": null,
+   "queue_live": [],
+   "media_file": false,
+   "note": "섬 3 범위 밖 — 게시판 9 의 voice-g1 낱말"
+  }
+ ],
+ "segments": [
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-cash",
+   "out": "/kids/media/phonics-island/words/cash.wav",
+   "text": "cash",
+   "order": 0,
+   "key": "2d1381f49b5df7cb10ec80cfe78a6ddc47a425c63f32f6130d8f5da49198b56c"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-climb",
+   "out": "/kids/media/phonics-island/words/climb.wav",
+   "text": "climb",
+   "order": 1,
+   "key": "f4ffd65892e6655bbc9017239ee66be9f3554eb1b428d22df02c284aedb499ce"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-fresh",
+   "out": "/kids/media/phonics-island/words/fresh.wav",
+   "text": "fresh",
+   "order": 2,
+   "key": "c8d7516858906f74f70a52a17e6e0d652b22646c215180ca2ac9fe75c34be7f2"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-rich",
+   "out": "/kids/media/phonics-island/words/rich.wav",
+   "text": "rich",
+   "order": 3,
+   "key": "4b17a7d6f8111d4e0caca03c1e0bee339f2a8a9dc08c94d549a118816e16e24c"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-ship",
+   "out": "/kids/media/phonics-island/words/ship.wav",
+   "text": "ship",
+   "order": 4,
+   "key": "08f87d26774aa74c1c59d44799f6a004ed86c81e2e57179f31b7660c69117ba0"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-sick",
+   "out": "/kids/media/phonics-island/words/sick.wav",
+   "text": "sick",
+   "order": 5,
+   "key": "605c4375c5c460a636ba71ef565d63141087d2e57b8722f235483511b0d12b9e"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-staff",
+   "out": "/kids/media/phonics-island/words/staff.wav",
+   "text": "staff",
+   "order": 6,
+   "key": "e54b633e0541b84372d943954ab7638695628a03da4d0a1502b6957ddf83f5a3"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-thank",
+   "out": "/kids/media/phonics-island/words/thank.wav",
+   "text": "thank",
+   "order": 7,
+   "key": "ac3500052a4b24c84c4d0eab14672609ef9b23f70bae8cbaf2408f7087313487"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "phonics-island-words-track",
+   "out": "/kids/media/phonics-island/words/track.wav",
+   "text": "track",
+   "order": 8,
+   "key": "7532af773fc8b9d977b28ced86ace999e7d5fb77b8e8ed5adfb1dd3890f9c8bc"
+  },
+  {
+   "group": "word",
+   "kind": "word",
+   "lane": "production",
+   "priority": 2,
+   "lang": "en",
+   "voice": "Sulafat",
+   "style": "Say this single English word once for a child learner, clearly and naturally, General American English, no extra words.",
+   "model": "gemini-3.8-flash-tts",
+   "id": "word/in",
+   "out": "/kids/media/voice-g1/word/in.wav",
+   "text": "in",
+   "order": 9,
+   "key": "21de3adb737c92bb6f6a153d93181060f98cb6193d69c8e6ff54c4a74db17753"
+  }
+ ],
+ "requests": [
+  {
+   "id": "1a8e830ca7d2b4e4",
+   "lane": "production",
+   "priority": 2,
+   "kind": "word",
+   "voices": [
+    "Sulafat"
+   ],
+   "seconds": 23,
+   "segments": 10
+  }
+ ],
+ "cfg": {
+  "model": "gemini-3.8-flash-tts",
+  "words_per_request": 25,
+  "word_cap": 25,
+  "word_daily_max": 6,
+  "budget": {
+   "production": 70,
+   "fix": 20,
+   "test": 10
+  },
+  "daily_limit": 100
+ },
+ "order": {
+  "rule": "책 끝내기(finish-books-r10+isl2-r11+isl2isl3-r13+isl3-r13b+narration80-r17 · 99a69c22fb2e)",
+  "share_lanes": true,
+  "approved_queued_at_read": 505,
+  "default": {
+   "how": "차례 파일 그대로(책 없는 조각 = nonbook_rank 3000 · front 없음)",
+   "simulated": {
+    "day": "2027-01-04",
+    "position": 1,
+    "of": 1,
+    "rank": 3000,
+    "approved_picked_by_day": {
+     "2026-12-26": 95,
+     "2026-12-27": 90,
+     "2026-12-28": 90,
+     "2026-12-29": 90,
+     "2026-12-30": 82,
+     "2026-12-31": 6,
+     "2027-01-01": 6,
+     "2027-01-02": 6,
+     "2027-01-03": 6,
+     "2027-01-04": 1
+    }
+   },
+   "why_late": "낱말 무리 하루 6요청 상한(word_daily_max 6) 앞에 승인된 낱말 고침 요청 36개가 먼저 대기 — 12-26~01-03 낱말 몫 6을 그것들이 쓴다",
+   "pushes": "없음 — 섬 2 와 고침 7(front) 은 모두 12-26 그대로"
+  },
+  "option_front_tail": {
+   "how": "book-order front 끝(고침 7 뒤)에 이 요청 id 를 붙임 — 공식 차례 도구(book-order --commit)로만",
+   "simulated_day": "2026-12-26",
+   "pushes": [
+    {
+     "id": "93365781c6dbac15",
+     "title": "Come stay with me",
+     "group": "da80",
+     "from": "2026-12-26",
+     "to": "2026-12-27"
+    },
+    {
+     "id": "b5723266e9930ad1",
+     "title": "The Birthday Present",
+     "group": "da80",
+     "from": "2026-12-27",
+     "to": "2026-12-28"
+    },
+    {
+     "id": "d34abf6098de2369",
+     "title": "Brushing Is No Fun!",
+     "group": "ra80",
+     "from": "2026-12-28",
+     "to": "2026-12-29"
+    },
+    {
+     "id": "0bde3b2f57f6b62d",
+     "title": "Listen to my body",
+     "group": "other",
+     "from": "2026-12-29",
+     "to": "2026-12-30"
+    }
+   ],
+   "island2_or_front7_pushed": false
+  },
+  "recommend": "default — 급하지 않다(섬 3 그림 0 · 장면 0). 앞당길 까닭이 생기면 option_front_tail.",
+  "sim_note": "메모리 사본 모의(가장 좋은 경우): 실패 되돌림·새 요청·429 는 넣지 않았다. 실제 날은 늦어질 수 있다."
+ },
+ "enqueue": {
+  "official_path_exists": false,
+  "why": "cli.mjs enqueue 는 연출표·수·이끎·확인·inbox(도서)만 넣는다. enqueue-probe 는 시험 길 phoneme_probe 전용. 섬 3 낱말 조각을 넣는 공식 길이 없다 — queue.json 을 손으로 쓰지 않는다.",
+  "needed": "소리 도구 담당 세션이 계획 파일 넣기 명령을 더한다(생산 길 · kind word 만 · 계획 파일 sha 대조 · 조각 key 다시 셈 · 대기열 잠금).",
+  "command_after_approval": [
+   "cd D:/workspace/Vocaflow-main-serving",
+   "node scripts/kids/voice/queue/cli.mjs enqueue-plan --file D:/workspace/Vocaflow-play-method-admin/scripts/play/open-books/reviews/r27/isl3-sound-scope-plan.json --confirm-sha <APPROVAL_QUEUE 의 이 파일 sha256> --dry   # (가칭 · 아직 없음)",
+   "node scripts/kids/voice/queue/cli.mjs enqueue-plan --file <같은 파일> --confirm-sha <같은 sha>",
+   "node scripts/kids/voice/queue/cli.mjs approve --confirm-sha <approve 가 출력하는 대기 범위 sha> --by user-chat-<날짜>"
+  ],
+  "then": "평소 run(한국 17시 뒤 · VOICE_GEN_APPROVED=1)이 차례대로 보낸다. 받아 적기 관문 그대로 — in 은 inn·and 로 들릴 수 있어 그 판정만 눈여겨본다."
+ },
+ "alternatives": [
+  {
+   "id": "full_scope",
+   "what": "섬 3 소리 범위 전부(27요청 · 자주 쓰는 100 포함판 30요청)",
+   "note": "9어가 그 안에 다 들어 있다(위 check). 범위 전체를 승인하면 이 계획의 9어는 필요 없고 in 만 따로(1요청 또는 다른 낱말 요청에 얹기)."
+  }
+ ],
+ "open": [
+  "같은 열쇠(글·목소리·말투·모델)로 장부에 있는 14어(bring catch class drink hold kick plan shop sing soft song stop swim think)는 dedupe 로 재사용돼 만들지 않는다. 그러나 섬 3 코스 주소(/kids/media/phonics-island/words/<w>.wav)에 파일을 두는 단계는 대기열에 없다 — 앱이 voice-g1 word/<w> 를 쓰게 하거나 복사 단계를 따로 정해야 한다(검증 안 함).",
+  "장부 word/drink · word/go 는 디스크 파일 sha 가 장부와 다르다(r27 word-index DRY-RUN)."
+ ]
+}

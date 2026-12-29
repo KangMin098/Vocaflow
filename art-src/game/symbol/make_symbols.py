@@ -1,8 +1,8 @@
-# 섬 상징물 다섯의 조각 그림 — 그래픽 세션이 준 원화(../cutout/<상징물>, 두 판정 통과)를 화면 크기로 줄여 섬마다 한 장으로 모은다. 새로 그리는 것은 없다.
-# 돌리기: python make_symbols.py <out dir>   → <out>/<상징물>-atlas.webp 다섯 + symbols.json 하나
+# 섬 상징물 여섯의 조각 그림 — 그래픽 세션이 준 원화(섬 6 은 make_castle.py 가 있는 성 부품으로 조립한 것)(../cutout/<상징물>, 두 판정 통과)를 화면 크기로 줄여 섬마다 한 장으로 모은다. 새로 그리는 것은 없다.
+# 돌리기: python make_symbols.py <out dir>   → <out>/<상징물>-atlas.webp 여섯 + symbols.json 하나
 import cv2,json,numpy as np,os,sys
 OUT=sys.argv[1]; _h=os.path.dirname(os.path.abspath(__file__)); CUT=next(p for p in (_h+'/../cutout',_h+'/cutout') if os.path.isdir(p+'/conch'))
-ISLAND={'conch':1,'tower':2,'xylo':3,'mill':4,'station':5}; BOX=(900,900) # 다 지은 모습이 이 안에 드는 배율(화면의 두 배쯤)
+ISLAND={'conch':1,'tower':2,'xylo':3,'mill':4,'station':5,'castle':6}; BOX=(900,900) # 다 지은 모습이 이 안에 드는 배율(화면의 두 배쯤)
 def bleed(im): # 투명한 가장자리에 안쪽 색을 번지게 해 테가 지지 않게
     k=np.ones((3,3),np.uint8); rgb=im[...,:3].copy(); a=im[...,3]
     for _ in range(3): d=cv2.dilate(rgb,k); m=a<8; rgb[m&(rgb.max(2)==0)]=d[m&(rgb.max(2)==0)]

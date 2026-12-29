@@ -1,0 +1,197 @@
+{
+  "round": 35,
+  "scope": "Existing artwork reused for exact current meanings; no new artwork generated; app acceptance separate",
+  "input": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "reviews": [
+    {
+      "path": "art-src/game/phonics-context-r35/judge/sol-final-context.json",
+      "sha256": "615a96852826a4299c6cdb2051f6674420f5a38fc0987b022b47f7e1909d8e5f",
+      "git_sha256": "615a96852826a4299c6cdb2051f6674420f5a38fc0987b022b47f7e1909d8e5f",
+      "configured_model": "gpt-6.2-sol",
+      "response_model": null
+    },
+    {
+      "path": "art-src/game/phonics-context-r35/judge/terra-final-context.json",
+      "sha256": "5b610a197e710f93d18a00f831681e0ab6e75074bf06403329ba5edf5d12f92d",
+      "git_sha256": "896b726fcad25a41ebb5ed2070d5d41edd0b3d65faa326c735876ec60bf2a7f8",
+      "configured_model": "gpt-6.1-terra",
+      "response_model": null
+    }
+  ],
+  "preserved": [
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.generated.json",
+      "sha256": "c5d478c43cc9feb0ce9c5cf67d68591c33b2815e862dcdf31d31a25a915b5db8"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r34.generated.json",
+      "sha256": "ed0756c77f61077276b18e15af722f06b44620d3bf5094b125420f9fef9fc148"
+    }
+  ],
+  "files": [
+    {
+      "word": "case",
+      "source": "apps/web/public/kids/media/expansion/words-1.svg",
+      "path": "apps/web/public/kids/media/expansion/words-1.svg",
+      "sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2",
+      "copied": false
+    },
+    {
+      "word": "course",
+      "source": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "path": "apps/web/public/kids/media/phonics-island/pics/track.webp",
+      "sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "copied": false
+    },
+    {
+      "word": "far",
+      "source": "art-src/game/words-isl3/_wip/r22/out/pics/far.webp",
+      "path": "apps/web/public/kids/media/phonics-island/pics/reviewed-r35/far.webp",
+      "sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "copied": true,
+      "comparison": {
+        "path": "apps/web/public/kids/media/phonics-island/words-09.webp",
+        "sha256": "eab0156e401775aaaa268acfa8e5b8422fe175e2dee08da0f4f98596cea7adea"
+      }
+    },
+    {
+      "word": "pay",
+      "source": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "path": "apps/web/public/kids/media/phonics-island/pics/customer.webp",
+      "sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "copied": false
+    },
+    {
+      "word": "voice",
+      "source": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "path": "apps/web/public/kids/media/phonics-island/words-06.webp",
+      "sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "copied": false
+    }
+  ],
+  "generated": {
+    "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r35.generated.json",
+    "sha256": "c114c4f55fabe7a11990342356003e9833761f85b333664468bb1c7b49ffb61c"
+  },
+  "accepted": [
+    {
+      "word": "case",
+      "meanings": [
+        "상자"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-08.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/expansion/words-1.svg",
+        "x": 2,
+        "y": 0,
+        "columns": 4,
+        "rows": 4
+      },
+      "source_sha256": "d2c99123ccaae962bc36cb0562c6799badc6d54ae0d3d130634f6705152194f2"
+    },
+    {
+      "word": "course",
+      "meanings": [
+        "경주 길"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-14.webp",
+        "x": 1,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/track.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "b17b7eaf1820dcc1c6a243e18347ffa5da9b18c46f0723fd37ad6b5743e40022",
+      "pictureCue": "route"
+    },
+    {
+      "word": "far",
+      "meanings": [
+        "멀리"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-13.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/reviewed-r35/far.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "c109ccef78b5bd1560f5ad59ce35b144b506ea5d878296493d7de8d6eeaed20b",
+      "pictureCue": "distance",
+      "comparisonPicture": {
+        "src": "/kids/media/phonics-island/words-09.webp",
+        "x": 2,
+        "y": 2,
+        "columns": 4,
+        "rows": 4
+      }
+    },
+    {
+      "word": "pay",
+      "meanings": [
+        "돈을 내다"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-10.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/pics/customer.webp",
+        "x": 0,
+        "y": 0,
+        "columns": 1,
+        "rows": 1
+      },
+      "source_sha256": "984f9c21f96d8b52803f97304e9a957b115d048382e61faa691e55a7aaf1b030",
+      "pictureCue": "payment"
+    },
+    {
+      "word": "voice",
+      "meanings": [
+        "목소리"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-15.webp",
+        "x": 2,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "picture": {
+        "src": "/kids/media/phonics-island/words-06.webp",
+        "x": 0,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source_sha256": "5107e74f367e9b252338752e204a7eb5a0d0d984bfac65628acc207d03a40de0",
+      "pictureCue": "voice"
+    }
+  ]
+}

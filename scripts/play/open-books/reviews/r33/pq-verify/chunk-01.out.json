@@ -1,0 +1,559 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-pq-verify-r33",
+  "at": "2026-12-27T20:18:31.297Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "eb63308c-0e32-42be-9ff2-1870ed8b5001",
+      "verdict": "match",
+      "note": "낚싯줄 문 큰 물고기가 초록·파랑 비늘로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "cb68b9c8-60bc-4ea2-acb4-67838c30c596",
+      "verdict": "match",
+      "note": "나뭇가지에 매달린 원숭이가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "b968a32d-1584-445c-9e26-8d6bd9b556b7",
+      "verdict": "match",
+      "note": "바다 위 분홍·흰 배가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "1f83b509-0d3e-4a30-97d7-640377c3bb6e",
+      "verdict": "match",
+      "note": "보라 엄마 원숭이 손에 바나나가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "ae2eadb2-e091-4f4b-95cb-4bdc174c4673",
+      "verdict": "match",
+      "note": "엄마 손 화분에 빨간 꽃이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "86ce7c31-1d05-4bc5-9a5e-3f51cf3bb77a",
+      "verdict": "match",
+      "note": "높은 자전거가 주황색으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "bf1dbcf9-3563-4e50-96c2-ef5268c15dde",
+      "verdict": "match",
+      "note": "말루 손끝 보라 가지와 바구니 토마토가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "3ef9e7c8-09d8-4b49-8e2e-d42d8cbff374",
+      "verdict": "match",
+      "note": "골키퍼 앞 양옆 회색 돌 더미가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e4347a16-38dc-4373-879b-0f2980e66fa3",
+      "verdict": "match",
+      "note": "알리가 내민 분홍 별이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "6e6c6cad-6877-4570-9412-64458bfddba3",
+      "verdict": "match",
+      "note": "주황 닭 두 마리가 양옆에 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e88b00a0-17d2-4dca-bc70-12fc5e29b6fb",
+      "verdict": "match",
+      "note": "물 담긴 은색 통이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "f57cb380-9dac-44ad-965f-eb4ae37d7876",
+      "verdict": "match",
+      "note": "바씨 나무의 주황·노란 꽃이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "1c1ff540-3bce-4540-b4c7-99f608ac2330",
+      "verdict": "match",
+      "note": "식탁 그릇에 노란 바나나가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "78765df5-bbd8-41f9-9800-1ad61d2ec1e5",
+      "verdict": "match",
+      "note": "소방서 바닥 점박이 개가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "97fe6567-83e1-497e-9531-205a10f40e58",
+      "verdict": "match",
+      "note": "바위 위 갈색 토끼가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "77355f68-ae57-4499-bc94-c650e812f713",
+      "verdict": "match",
+      "note": "분홍 가방 앞 돼지 얼굴이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "a2b28136-e43a-44f0-bba5-a86c5c6f0eb1",
+      "verdict": "match",
+      "note": "수도꼭지 빨간 손잡이가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "ba9c8f31-9939-45fb-b766-a6448f316163",
+      "verdict": "match",
+      "note": "짚더미 아래 주황 당근이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "682671ec-072d-431f-82c5-c95e0ca4adc1",
+      "verdict": "match",
+      "note": "고양이 앞발 앞 달팽이가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "469c59e5-a452-4d51-ae6f-398794bade2b",
+      "verdict": "match",
+      "note": "나무 아래 파란 토끼가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "53ae8d47-d1f2-4dff-97fc-c53376b91f34",
+      "verdict": "match",
+      "note": "파란 물고기 등 위 빨간 게가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "32809c6a-138e-440d-bf33-1d7b8c5fc350",
+      "verdict": "match",
+      "note": "개 위로 나는 노란 새가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "11d3c43c-25fe-494b-b1f7-78cb4ac10dce",
+      "verdict": "match",
+      "note": "접시 뒤 물컵 세 개가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "dd23aaed-f90c-48f4-997e-1bacd97f103a",
+      "verdict": "match",
+      "note": "가지 위 새 세 마리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "12433c33-ce84-42e4-b4fe-0ba71822c59f",
+      "verdict": "match",
+      "note": "수레를 끄는 말이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "b4bf4fb6-0f3b-4bd8-b23a-1ce684f36024",
+      "verdict": "match",
+      "note": "코끼리 뒤 얼룩말 두 마리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e596178a-4034-4e84-b328-20eea27e73ee",
+      "verdict": "match",
+      "note": "버스 지붕 짐칸의 가방·상자·깔개·바나나가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "01be88d1-1fb5-4524-975c-a5368d37d7a3",
+      "verdict": "match",
+      "note": "신발 근처 바닥 접시 위 촛불과 빈 신발 상자가 보인다",
+      "fixed": null
+    },
+    {
+      "bookId": "48fec0bc-6451-4e6e-b8c3-991843cd37ef",
+      "verdict": "match",
+      "note": "표범 왕의 빨강·노랑 왕관이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e58f42d0-62c6-47a6-9868-3f6c953d4e4e",
+      "verdict": "match",
+      "note": "엄마 팔의 초록 잎 다발이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "8f00ac75-5f13-48e3-a99d-3b27adb977c7",
+      "verdict": "match",
+      "note": "고양이의 파란 우산이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "53aff22a-7713-4ee5-8132-72ecdaf6bc01",
+      "verdict": "match",
+      "note": "식탁 끝 초록 장난감 차가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "ea69e739-f365-49dc-af11-7bdbb0c26af3",
+      "verdict": "match",
+      "note": "바다 속 주황 오징어가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "af176340-f002-487a-bd62-8d0fcc6c52e7",
+      "verdict": "match",
+      "note": "한쪽 발 분홍 장화가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "35de4ebc-61a2-40c5-a1c2-379c7454dc0f",
+      "verdict": "match",
+      "note": "춤추는 뱀이 초록빛으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "b5f5c650-84af-4c4b-8287-84af8570ce71",
+      "verdict": "match",
+      "note": "나뭇가지에 매달린 타이어 그네가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "0cf29784-ccba-4392-a6f9-a713e44da64c",
+      "verdict": "match",
+      "note": "나뭇가지 위 분홍 용이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "6d28e2d2-6f21-4112-bab1-fc530c664a09",
+      "verdict": "match",
+      "note": "할머니가 탄 갈색 택시가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "3b8d4d44-b42c-4420-8c63-041917daa64e",
+      "verdict": "match",
+      "note": "흰 양 두 마리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "dc60614e-7d5a-4c4b-bef9-67a92eaf4dd9",
+      "verdict": "match",
+      "note": "날아가는 연두 공이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "8f8dc9a9-74d5-44d9-83f5-ee36864ec106",
+      "verdict": "match",
+      "note": "문어 요리사 머리의 브로콜리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "8414a420-c350-4476-b0e3-b17b71e8efb8",
+      "verdict": "match",
+      "note": "할머니가 든 노란 요요가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "5bd947a3-2126-4c4b-b8e7-6fab7eb4b156",
+      "verdict": "match",
+      "note": "집 모퉁이 파란 쓰레기통이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "db1eaef8-b329-4142-baff-d385b5277043",
+      "verdict": "match",
+      "note": "엄마 닭 둘레 노란 병아리들이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "f1adf9e8-d083-47c3-88b8-36cc52d99604",
+      "verdict": "match",
+      "note": "길가 집 지붕이 빨강·분홍으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "27630120-af55-4a9a-9996-b34a391a85dd",
+      "verdict": "match",
+      "note": "빨간 옷의 숫자 7이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "7a97ce8d-a651-4fc8-855d-47fc68edcc43",
+      "verdict": "match",
+      "note": "야자잎 집의 문이 파랑으로 보인다",
+      "fixed": null
+    },
+    {
+      "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+      "verdict": "match",
+      "note": "쓰레기통 두 개가 파랑으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "185f8dc7-d8d4-4f04-b84e-bc33ff25ec30",
+      "verdict": "match",
+      "note": "둥근 그림 맨 아래 초록 거북이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "b5366dbb-5e51-446c-80cd-0466948b0f62",
+      "verdict": "match",
+      "note": "골키퍼 윗옷이 노랑으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "f7b5df3e-db68-4571-8887-c2b259c9bb1b",
+      "verdict": "match",
+      "note": "기차 옆 주황·빨강 비행기가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "c371792e-5934-441c-a177-d9d8620fbcfa",
+      "verdict": "match",
+      "note": "연 위 노란 웃는 얼굴이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "c7232226-1e71-44fd-96ea-c6f72e323683",
+      "verdict": "match",
+      "note": "코끼리 위 주황·노랑 새가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "5a20f641-d96e-426f-8123-3fb39d1ee81d",
+      "verdict": "match",
+      "note": "여자아이가 든 검정·흰 축구공이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "9fa43e29-5542-42b8-9d41-902ae811f58a",
+      "verdict": "match",
+      "note": "상자 오른쪽 노란 바나나가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "1ce1b505-7d8e-47e7-a05a-802a4ff154a3",
+      "verdict": "match",
+      "note": "물속 파랑·노랑·주황 물고기 세 마리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "080f1c44-33f4-4b14-a871-aa34e1b68def",
+      "verdict": "match",
+      "note": "분홍 나무 가지에 걸린 옷이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "6e37a827-5ee1-4fd1-bdf7-ac124ce8abdc",
+      "verdict": "match",
+      "note": "빨강·흰 튜브 안 새끼 오리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "dbcec802-1462-4b78-b07e-1da596089820",
+      "verdict": "match",
+      "note": "연못 위 나무판에 선 세 마리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "4f9e8ff7-e51f-4161-b7ca-d54d42235c1f",
+      "verdict": "match",
+      "note": "노란 현수막 글자가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "b0c53246-0697-4a9d-813a-d3eea9db25e3",
+      "verdict": "match",
+      "note": "나무 근처 땅 위 파란 새 두 마리가 보인다",
+      "fixed": null
+    },
+    {
+      "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+      "verdict": "match",
+      "note": "바람에 날리는 빨간 꽃이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "4c1e764d-2d73-48f2-91b1-9836932b026c",
+      "verdict": "match",
+      "note": "오빠의 빨간 무늬 모자가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e636b4de-6dc6-40ce-9950-5b2e0a82d16e",
+      "verdict": "match",
+      "note": "푸통이 탄 파란 배가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "23056e1a-02d5-450f-b4a3-423e0d327057",
+      "verdict": "match",
+      "note": "가지 위 회색 원숭이가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "19efb1ea-6210-423e-b57d-36ec960c72c0",
+      "verdict": "match",
+      "note": "단추 붙은 코코넛 껍데기 외계인이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "fc68bd07-db60-466a-b6fb-8ee95d1db7ad",
+      "verdict": "match",
+      "note": "가족이 손 흔드는 버스가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "47dfe851-e9c8-40b0-a0e5-f541c2cba483",
+      "verdict": "match",
+      "note": "창밖 방망이 든 모자 쓴 아이가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "631226a6-3cf3-40f8-8acd-58752a7f95b3",
+      "verdict": "match",
+      "note": "큰 새의 빨간 날개가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "aa846473-95eb-4947-a355-9a6e0d59e7e1",
+      "verdict": "match",
+      "note": "아빠 붓과 종이의 분홍색이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "9e1356bf-cfb3-4c49-a6c4-4b93dec7f582",
+      "verdict": "match",
+      "note": "상자 위 닭과 옆 둥지 달걀이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e6b25b99-61db-4c40-a5a0-e3d73e4bf49e",
+      "verdict": "match",
+      "note": "아기 손의 파란 공이 거울 속에도 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "c4010cb3-1b2e-42de-890a-05d09aec27a7",
+      "verdict": "match",
+      "note": "달밤 물가 고양이가 문 물고기가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "579fd9ec-0e4b-4121-8092-df0180caa841",
+      "verdict": "match",
+      "note": "오른쪽 흙 운동장의 아이 넷이 보인다",
+      "fixed": null
+    },
+    {
+      "bookId": "a0a8c732-6b3e-49a4-bc68-76c0ec3fd06a",
+      "verdict": "match",
+      "note": "아래쪽 큰 나비가 파랑으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "aa647f87-3aff-488b-94b8-4b8e84fa6c60",
+      "verdict": "match",
+      "note": "넓은 옷이 노랑으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "ae50013a-3889-41cf-a362-f199d49d2fd2",
+      "verdict": "match",
+      "note": "나무의 주황 열매가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "ae19aa7b-5fe5-468c-b66e-a7b408bb3c05",
+      "verdict": "match",
+      "note": "가지 위 작은 새가 파랑으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "cfb98590-fca4-455b-9b44-6835ac25c706",
+      "verdict": "match",
+      "note": "고양이가 앉은 파란 돗자리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "6c2bc602-31d9-4cf3-b45d-7895dabd2ba8",
+      "verdict": "match",
+      "note": "모자 쓰고 자전거 타는 모습이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "b1f9c641-444c-4a05-8f15-bb9b6e94693b",
+      "verdict": "match",
+      "note": "한 줄로 선 군인 일곱이 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "cdfd2b46-6ed5-4bbb-befc-017b99bee502",
+      "verdict": "match",
+      "note": "라디오 몸통이 보라로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "49e08a80-c687-4ba6-ba3c-88ee37162c82",
+      "verdict": "match",
+      "note": "잎 위 주황 달팽이가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "0c18d023-8b4f-4c24-91f6-0c37e902198e",
+      "verdict": "fix",
+      "note": "4쪽에는 개구리가 없고 잠자리 드루비와 빨간 굴모하르 꽃뿐 — 같은 쪽 꽃 색으로 고침",
+      "fixed": {
+        "page": 4,
+        "en": "What color are the flowers?",
+        "ko": "꽃은 무슨 색이에요?",
+        "look_for_ko": "드루비 옆 나뭇가지에 핀 빨간 굴모하르 꽃"
+      }
+    },
+    {
+      "bookId": "260e84c2-93c2-49f8-ba80-eb6f9eaffa5b",
+      "verdict": "match",
+      "note": "코끼리 곁 노란 바나나가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "f1dba5bd-f22a-46a5-a143-316ff485a52b",
+      "verdict": "match",
+      "note": "뿔 달린 물소 세 마리가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "0a36bf90-2883-4ed8-906a-98f0e36cab79",
+      "verdict": "match",
+      "note": "나뭇가지 위 원숭이와 아래 악어가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "88e1b262-12cf-439e-a051-f388be3c40d8",
+      "verdict": "match",
+      "note": "고양이 치키가 흰색(검은 꼬리)으로 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "e94651f3-ed43-46c3-a581-8acded2a547c",
+      "verdict": "match",
+      "note": "타요가 든 주황·파랑 장난감 비행기가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "582d036f-0dcf-4823-a569-aad0235345fa",
+      "verdict": "match",
+      "note": "벌의 노랑·검정 줄무늬가 또렷하다",
+      "fixed": null
+    },
+    {
+      "bookId": "77ac1259-9c45-4cdc-a2cc-2c9ff2fcfb3d",
+      "verdict": "match",
+      "note": "실잠자리 몸이 파랑으로 또렷하다",
+      "fixed": null
+    }
+  ]
+}

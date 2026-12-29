@@ -1,0 +1,718 @@
+{
+ "model": "claude-opus-5-5",
+ "actor": "claude-pages58-review-3",
+ "reviewed_at": "2026-12-28T04:24:14.928Z",
+ "stories": [
+  {
+   "id": "unit-fit6-i6-l30-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p5 among choices 3/5/8 shows the needle. Ren looks the same on every new page; the boy is the same felt figure on p1 and p9.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "bdf8071fe8ac3fed736f571d08389dfcd315d648d6db96d43113a326212b86ce",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren as doctor listens to a child with a stethoscope."
+    },
+    {
+     "page": 3,
+     "sha256": "fde43dbff4d95e5bea559ed17c0d0291124662bec00b53ce6bda2aeae2e7e4c2",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren in pilot goggles holds up a red plane."
+    },
+    {
+     "page": 5,
+     "sha256": "c294f0118406c40957d05c1b3eeb1f8a3e04ac10c56af88f6e57753a103f613d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Needle with thread, cotton and a dress are shown."
+    },
+    {
+     "page": 6,
+     "sha256": "f20e7a05918cc5c1184805edfecffd3886d0b4c18e498dca4a6e6c85fcc7c3c3",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren in goggles melts ice in a lab beaker."
+    },
+    {
+     "page": 7,
+     "sha256": "e270c41af0043b2d6fd7324194ea82067466ea51737652b3dab69f09591dc845",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Red gift with a green bow; Ren points at it."
+    },
+    {
+     "page": 8,
+     "sha256": "f8b1c9ad2a295d03a6fb2ab56717aea2ee7578e7063576c534f215d38e92cbce",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren hammers a small wooden house."
+    },
+    {
+     "page": 9,
+     "sha256": "25bb1ab2bead3588ec604d8f337cd3848ede5e2decc28675bfe437579fa6b142",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Faceless felt boy sits beside Ren, shrugging."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l30-u2",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only old p6 shows the hospital; p4 hill and p7 bus do not. Ren is consistent on p1 and p10; the park setting repeats.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "4fbde858a8582c9d364c194dbd0816f687debdaff1e0eb627b44ce9a9301142a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren welcomes us at a town park."
+    },
+    {
+     "page": 2,
+     "sha256": "ddc3a286500fa03cbad90b864e528ad113be25478d7ede9df435df95af3b3872",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A red ball bounces in the park."
+    },
+    {
+     "page": 4,
+     "sha256": "bcd2148f255e29a7ea2323c3bf5a76daae12607682c479d428297846b3d4f9c7",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Green hill with a gentle path, no cliff."
+    },
+    {
+     "page": 5,
+     "sha256": "87a4933e88a10c7a10ab2ce85e8d00378e3caf17e9f523d2374625d9d6595913",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Rain, muddy path on the hill and boots."
+    },
+    {
+     "page": 8,
+     "sha256": "663f9f2619e5d53b923a90db8876ab73dc653be153c21253c7477ce34f1790b6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Store with a milk powder tin in the window."
+    },
+    {
+     "page": 10,
+     "sha256": "937777e17f0101db15e1fa14f6020327fe1b46ca2b10ee0b23798b6b9687a2d6",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a town map."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l30-u3",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p6 shows the sea; p4 and p7 show inland hills. Ren and the family figures stay the same across new pages.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "ee424516fc3e6a58f1152004f76fe96aa61e2f122901ee910fe3d462eb2ebda0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren with two family members setting off on a road."
+    },
+    {
+     "page": 2,
+     "sha256": "215e4c28f9a8181668fc6d7d1207184bace46c64c2ae8cf09da8e1315d89a48c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Egg, toast and milk at a breakfast picnic."
+    },
+    {
+     "page": 3,
+     "sha256": "edb4a728c10d5bbe81615a0b7942bcc5d07722ca30d405e64134c6d7778bfe9e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren asks; Mom figure beside breakfast, no bacon."
+    },
+    {
+     "page": 4,
+     "sha256": "bd34bae2a1b2e4833b7b3a09c55b55e0957c5d49363c5f5905667c785263600c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Family rides in a red car."
+    },
+    {
+     "page": 5,
+     "sha256": "7cd93d1ec1bd91b67567ca8a31c502e7c35989acb46bdbbde2e819beb599e187",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren sees a hospital, no ambulance."
+    },
+    {
+     "page": 6,
+     "sha256": "7d10ef406c711f9eb8517b9b81d9518753cb96fdbf6d71dc18024420e81665f5",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A wide blue sea."
+    },
+    {
+     "page": 7,
+     "sha256": "a533bd1b899a054e5c3c0329113fad211be7599ac4590d1cffb5f448e9b3dae7",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Restaurant with roast pork on the table, Dad seated."
+    },
+    {
+     "page": 9,
+     "sha256": "c285b7e5877098bfc2867d4adbc49da294c830d27be703abdc9f064b86e8fb00",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren back at a house, happy."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l30-u4",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p6 shows a rainbow; p5 snow and p8 medal do not. Ren looks the same on every new page.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "986b7225c1aac031a6823474d835895c791880e694c4d3991396551f1708a258",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Rain falls from a cloud."
+    },
+    {
+     "page": 2,
+     "sha256": "86b715bfd366faef641e572135db399e0a5672818964fa34353f12cbbdbc8a31",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Sun shines on water; Ren touches it."
+    },
+    {
+     "page": 3,
+     "sha256": "c40646a902852ba2f163162efba68f39e763dc6faee9e304d983fd781285a937",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Steam rises from warm water."
+    },
+    {
+     "page": 4,
+     "sha256": "c1caf4632620d20b5403f5792f8e62e521bf4e48df60d8ad9528106d6cf7d769",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cloud with rain falling."
+    },
+    {
+     "page": 5,
+     "sha256": "ec35fcecb80123648f60e557da644c406811e4ab9ccfc6bc580bfadde7e42f2c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Snowflakes fall from a cloud onto snow."
+    },
+    {
+     "page": 6,
+     "sha256": "7c98cf74fdfd6f2f012cc1c157a686938a616b794c9435cdba24628e657c8918",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Rainbow with red, orange, yellow, green and blue."
+    },
+    {
+     "page": 8,
+     "sha256": "80d2a9a73e5a70c7c15868ab651c9a6e60c68cf7d77313dd666b57e033f82817",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a gold medal on a stage with curtains."
+    },
+    {
+     "page": 9,
+     "sha256": "dc4ff8f81d4310f2e6e2d49667dfcee96aa983c8001bedff4bb4f2096593fe3f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a cup of rain water under a cloud."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l30-u5",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p4 shows the ant; p3 swing and p6 cookie do not. Ren is consistent; the girl on p9 matches the family girl figure style.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "8c2b2bb51719333eb17f87ff4686a7448c9de95e89dec17062197615858f940d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren with three family figures, four in all."
+    },
+    {
+     "page": 3,
+     "sha256": "daca40ffc9225b0c1436e5ff57d66fc2b79d387a8ff76cfd115ad1456a3f8b1f",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren swings on a swing."
+    },
+    {
+     "page": 4,
+     "sha256": "ba4d7a939720b3387fc0dc12c628ad919eac2d6c5756ba04873ff238db029cd1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren points at a small ant."
+    },
+    {
+     "page": 5,
+     "sha256": "554834cc9a893addff1db5ae0951faedb674f603035a61d93ad102c06516e912",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren cracks an egg into a bowl."
+    },
+    {
+     "page": 6,
+     "sha256": "a58b7e16a2fcb4ae21b5b94bb08f3621b7a82c3b2a6e8b48f76e4f202fd596ad",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a chocolate chip cookie."
+    },
+    {
+     "page": 7,
+     "sha256": "37128cf1d88f4bc1a2930f64e6c823d0e4cfdaab602ad8191f133231d82741fa",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a blue notebook with a blank label."
+    },
+    {
+     "page": 8,
+     "sha256": "d02257c23c3a8a95d32d34f034efbfb085692c544cf78876b714b087e3595302",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren waves holding the labeled notebook."
+    },
+    {
+     "page": 9,
+     "sha256": "99caf314cd541975b4b69afe6551301bda55c022358a8ef593bd02e5041863af",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren invites a girl on a swing."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit6-i6-l30-u6",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p6 shows the gold medal; p3 dog and p7 gift do not. Ren and the tiny sister look the same on p7 and p8.",
+   "pages": [
+    {
+     "page": 1,
+     "sha256": "ad1315c1510b05806a7eae7b0fa7d53a951bdc42f8789ff8b3bcf626019ba713",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren writes in a pink diary."
+    },
+    {
+     "page": 2,
+     "sha256": "65ccc1408186fe90f67ceba6b2c60ff6b14b61bd22ae5747dbfa106175572aa4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Egg and toast, bacon only in a thought bubble."
+    },
+    {
+     "page": 3,
+     "sha256": "81040efc10958e75a8a8baa633d5bf27c739d2aec50744612e60ae41a9bd90a0",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Dog scratches and barks beside Ren."
+    },
+    {
+     "page": 4,
+     "sha256": "00076b1489ac7c98d7d1906de3742edb340beb0e56bdc601f81f0e0cb3b226f8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren on a swing among trees."
+    },
+    {
+     "page": 5,
+     "sha256": "20e33f68ac44ba4880b112dcd206740477ba30064bcd5228667acbef140fa1d1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Hospital, no ambulance; Ren whispers."
+    },
+    {
+     "page": 6,
+     "sha256": "0b2165856711ce9ae0736d11e8127574111c4174f3e755c08fb6c65368d02b07",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren holds a gold medal with a small theater behind."
+    },
+    {
+     "page": 7,
+     "sha256": "831c4213de41e859db95a10c6e498859a16ce330ec38b2ba8a34539a775f73c8",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Gift with green bow, tiny sister beside."
+    },
+    {
+     "page": 8,
+     "sha256": "566d36509124ab19cd8506c252cf7e65b9132806ac8c658312806b852cba9d7c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Blue notebook with label for sister."
+    },
+    {
+     "page": 9,
+     "sha256": "ad5d33f167be3b4c4804a7bf53abca6e1fd9c76e81cff37015df6ec767ee7f61",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Ren eats a pork chop at day end."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l14-u1",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p4 shows a pencil; p3 and p6 show a brush. Pip and the orange cat stay the same across new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "ed4d491c728c2e63abf2dd4be90134da21192c59abdc7058c215dc555a2a77e9",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Gray road; Pip wishes for sun."
+    },
+    {
+     "page": 3,
+     "sha256": "b6e806e8e4fe2e348ac046cb725099845bcee15f3ef7db562459ed95cecec620",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holds paper and a paintbrush."
+    },
+    {
+     "page": 4,
+     "sha256": "dce90ddb4e46bdda0464a124899a0567773bff101a7fe392a1e5df2452602acd",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holds paper and a pencil."
+    },
+    {
+     "page": 5,
+     "sha256": "81eac2e48a7cfc4d65e1bd4af556a601c81afa2537abcc7d7c6beab0817dbd3e",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip paints a yellow sun."
+    },
+    {
+     "page": 6,
+     "sha256": "2cf74e17b97bbef8ff26d7019b8a89f795e9ad489177f9950392579c89728c36",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip paints a yellow bird."
+    },
+    {
+     "page": 7,
+     "sha256": "67139e00a1629e50478f1b40be2ad8d9df9febec49c361bc3546406ae2f5a6b4",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip offers the brush to a cat."
+    },
+    {
+     "page": 9,
+     "sha256": "5976525e998b36b84f3598df8b77e7e6472cfed97f7baf7ac6c9246d4bbdcf2d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip and the cat under the sun."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l14-u2",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p5 shows meat; p4 bread and p6 cake do not. Pip and the bee look the same across new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "1ffacb8ebdb7f6626096dd8fdf2581f7bec20f5ab276543224e02c7933163dc1",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip sits on beach sand."
+    },
+    {
+     "page": 3,
+     "sha256": "84ad20061e37c2e00aabe8091b2627df2b787d84bba644b678b6d4f335777966",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holds a green bag."
+    },
+    {
+     "page": 4,
+     "sha256": "a24d164c348277fb68c1c8ee1d2a2ec64527e9521904e382868f6a67b20292bd",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A loaf of bread beside Pip."
+    },
+    {
+     "page": 5,
+     "sha256": "a302cbae56040f33bf1b2411a88dca0a3ba7d6bb5d71a41e714256f8cb615ea9",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A beef steak beside Pip."
+    },
+    {
+     "page": 6,
+     "sha256": "d014ffc48338a09aa880380fa9e1c93ba6df0883ac78e9524f4af6b502842d75",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Cake with white cream."
+    },
+    {
+     "page": 7,
+     "sha256": "9c5eacfa5ebb86c21cfb6bd355801b93fd308b9b63a6322c273e50b33f073d63",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip waves to a bee."
+    },
+    {
+     "page": 9,
+     "sha256": "3c853f36feb39cb9fd0e0cb19f70c37c8e7e9303cb30087517cb17f18bf1a952",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip gives cake to the bee."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l14-u4",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only p3 shows a carrot; p2 potato and p4 spoon do not. Pip and the kitchen stay the same across new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "d3307c7efa3c6871392471c81b746422e102f49b4341a7cd56870a3b7a71f90a",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holds a potato in the kitchen."
+    },
+    {
+     "page": 3,
+     "sha256": "ff9311e1f485b8b321e237f7be73a5910712805490613c2dfe9a2d78c5eb3f3c",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holds a carrot."
+    },
+    {
+     "page": 4,
+     "sha256": "16156d5bf0750970a4251fa88d3be813b862d99bc551b5d7820b499f605bf501",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip holds a wooden spoon."
+    },
+    {
+     "page": 5,
+     "sha256": "88c8acb30c954273fea8b037e47fa2eb8757b742d40b7023c6fba515e44c7859",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "A clock on the wall; Pip points."
+    },
+    {
+     "page": 6,
+     "sha256": "b6582bd9e5c0d4aac95fe32d19e287c20019f76acdaaa30aa1c84301c9222573",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Hot soup steams in a pot."
+    },
+    {
+     "page": 8,
+     "sha256": "b2994a9f88bf4c1f480d8f66de79020bb42eb86f5bdcdc8a64ce5798187f6f6d",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Moon in the window and hot soup; Pip happy."
+    }
+   ]
+  },
+  {
+   "id": "unit-fit3-i3-l14-u6",
+   "question_ok": true,
+   "consistent": true,
+   "usage_ok": true,
+   "why": "Only old p6 shows juice among choices 5/6/7. Pip and the doorway look the same across new pages.",
+   "pages": [
+    {
+     "page": 2,
+     "sha256": "bc9c3f6fffaa4b8fc3a42d4f7b33a54d72828b284e8bd4eabc52b307a840385b",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip at an open door to a gray road."
+    },
+    {
+     "page": 3,
+     "sha256": "8ac3ad311a36b7eef869b07ce507f998a009f0eca17b4133648e561edb767198",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pip sees a park through the door."
+    },
+    {
+     "page": 4,
+     "sha256": "97787cf9c640a7ce997613ec07644528ae6a290d70d9871a2c63bd7b25b8e0db",
+     "match": true,
+     "extra": false,
+     "kid_ok": true,
+     "verdict": "pass",
+     "why": "Pink and yellow flowers by the path."
+    }
+   ]
+  }
+ ]
+}

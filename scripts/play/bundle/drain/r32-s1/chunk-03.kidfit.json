@@ -1,0 +1,32 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-kid-fit-r32",
+  "at": "2026-12-27T14:30:54.298Z",
+  "kind": "ai_review",
+  "items": [
+    {
+      "bookId": "ce2f8f5b-be35-4014-9d15-7c058f27b186",
+      "title": "Vayu, the wind",
+      "verdict": "kids",
+      "why": "생활 속 바람이 하는 일을 반복 물음으로 알아 가는 그림책"
+    },
+    {
+      "bookId": "e462c210-23c1-44bf-a7df-8e97fd9dd278",
+      "title": "Palesa loves plants",
+      "verdict": "kids",
+      "why": "식물에게 말을 걸며 오렌지가 익기를 기다리는 아이의 일상"
+    },
+    {
+      "bookId": "ec4d3849-31f9-4750-9d76-7fbb3463de58",
+      "title": "Protect the Environment",
+      "verdict": "kids",
+      "why": "선생님과 학생들이 공원 쓰레기를 줍고 손을 씻는 생활 습관 이야기(3번 쪽 글 비어 있음)"
+    },
+    {
+      "bookId": "fcc0b8c5-79cc-4f97-a257-ea1028925129",
+      "title": "My family and pets.",
+      "verdict": "kids",
+      "why": "가족과 강아지, 덥다·춥다를 한 줄씩 보여 주는 아주 쉬운 그림책"
+    }
+  ]
+}

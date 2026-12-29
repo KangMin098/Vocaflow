@@ -1,0 +1,236 @@
+{
+  "review_type": "ai_review",
+  "configured_model": "gpt-6.2-sol",
+  "response_model": null,
+  "input_sha256": "ea04342088f38b8236516ea9416f408d4053dbf9761622fad33afca97c4c962f",
+  "policy_sha256": "c0de93e9e5152a0f01584d2462b975e9008704e0470d3695da1c80dce705682a",
+  "scope": "scenes-05의 승인된 뜻, 실제 학습·평가 보기 대조와 여섯 축 원화 품질을 독립 검토했다. 판정은 아래 PNG·WebP 후보에 한정된다.",
+  "source_design": {
+    "path": "art-src/game/phonics-context-r35/input-final.json",
+    "sha256": "9192448ebde3b5ab11e03105470d01869cc959471059aa314f0aaa4ec5a9ac49"
+  },
+  "visual_checks": "원본 PNG 4장과 WebP 4장을 직접 열었다. 각각 140·145px의 크림색과 짙은 남색 위에서 확인했고 WebP 512px도 양 배경에 합성해 봤다. 입력 네 행의 정의·대조·최소 장면·원래 좌표·실제 사용·공동 표시 그룹이 설계서와 일치했다.",
+  "delivery_check": "원화와 변환본 8개, 참조 2개 파일의 SHA-256을 입력과 대조했다. PNG 1254×1254에 실제 투명 픽셀이 있다. 각 원본을 메모리에서 432×432로 축소한 뒤 사방 40px 투명 여백을 더해 무손실 WebP로 인코딩한 결과가 제출된 512×512 파일과 바이트 단위 및 디코딩된 RGBA 모두 일치했다. transparent_margin_ltrb_px는 최종 WebP의 알파 1 이상 범위 바깥 여백을 좌·상·우·하로 기록했다.",
+  "items": [
+    {
+      "word": "dark",
+      "meaning": "어두운",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/dark.png",
+      "source_png_sha256": "b88b40d2eac32166c782005c0c884b9059927fa7e52a9c33e584fab405d769e8",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/dark.webp",
+      "input_sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139",
+      "runtime_sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139",
+      "verdict": "PASS",
+      "reason": "왼쪽과 오른쪽의 창밖은 똑같이 어둡다. 같은 방의 전등이 꺼지며 책과 동물, 가구가 모두 어두워지고 오른쪽만 노란 테두리로 강조된다. far·hard·deep·forest의 거리, 재질, 깊이, 장소와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "왼쪽과 오른쪽의 창밖은 똑같이 어둡다. 같은 방의 전등이 꺼지며 책과 동물, 가구가 모두 어두워지고 오른쪽만 노란 테두리로 강조된다. far·hard·deep·forest의 거리, 재질, 깊이, 장소와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "연한 주황 조명 아래 둥근 얼굴과 초록 책을 놓고 오른쪽에서는 같은 배색에 남색 그늘을 씌워 조도를 통일했다. 수영 참조의 밝은 입가와 단순한 면이 이어진다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "양쪽 앞발이 책을 사이에 잡고 발바닥과 표지 외곽선이 분리된다. 전등 줄, 커튼, 화분의 위치를 유지해 어두워지는 대상이 일치한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px 밝고 어두운 바탕에서 전등 아래 빛살의 유무와 방 전체의 명도 차이가 먼저 읽힌다. 화살표가 책과 전등을 피해 있다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "노란 강조선, 둥근 방 모서리, 전등 주위에 흰 찌꺼기가 보이지 않는다. 작은 WebP에서도 두 방이 붙지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 동물과 무지 책을 썼다. 전환 화살표와 조명 강조선 외에 글자·숫자·인물·상표나 특정 캐릭터 표지가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        47,
+        109,
+        48,
+        68
+      ]
+    },
+    {
+      "word": "day",
+      "meaning": "날",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/day.png",
+      "source_png_sha256": "f58247596eb5d248b58d3285d038026b22ecbee77e9f583afbaa45dde9a594eb",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/day.webp",
+      "input_sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3",
+      "runtime_sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3",
+      "verdict": "PASS",
+      "reason": "승인 설계의 ‘날’은 하루 단위다. 같은 토끼와 언덕 위로 해, 달과 별, 다음 해가 차례로 보인다. 양끝을 잇는 큰 화살표가 한 주기를 묶어 오전·오후 한 구간 및 달 전체와 구별된다. 학습의 fail·holiday와 평가의 airplane·paint에도 다른 단서가 있다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "승인 설계의 ‘날’은 하루 단위다. 같은 토끼와 언덕 위로 해, 달과 별, 다음 해가 차례로 보인다. 양끝을 잇는 큰 화살표가 한 주기를 묶어 오전·오후 한 구간 및 달 전체와 구별된다. 학습의 fail·holiday와 평가의 airplane·paint에도 다른 단서가 있다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "세 장면의 황금색 천체와 푸른 하늘, 산과 풀밭을 단순한 색면으로 통일했다. 토끼의 둥근 윤곽과 귀 안쪽의 옅은 색이 참조의 동물 묘사와 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "세 칸의 지평선과 토끼의 자세가 맞고 밤에만 눈을 감는다. 경계 위 작은 화살표 두 개가 토끼 머리와 해·달을 피한다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "양 배경과 두 크기에서 해 두 개 사이의 큰 초승달과 짙은 밤하늘이 또렷하다. 작은 화살표가 축소돼도 위의 큰 화살표로 전체 순서를 읽는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "PNG 좌우 끝에 낮은 알파의 외곽이 닿지만 주황 외곽선의 곡률과 흰 선이 이어진다. 512px 양 배경에서 화살표 안쪽 투명 공간과 좌우 여백이 유지된다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "일반 토끼, 들판, 해와 달로 구성했다. 흰 윤곽이 있는 진행선은 시간 순서를 나타낸다. 달력 숫자, 문자, 사람, 브랜드 표기가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        40,
+        70,
+        40,
+        76
+      ]
+    },
+    {
+      "word": "evening",
+      "meaning": "저녁",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/evening.png",
+      "source_png_sha256": "142fc513ff5fc2ee153fd113a28b53abf73db367e576e6ace3eabf0c53f6ae49",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/evening.webp",
+      "input_sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637",
+      "runtime_sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637",
+      "verdict": "PASS",
+      "reason": "해 일부가 먼 산 아래로 사라지고 물에는 남은 햇빛이 비친다. 분홍·보라 노을 속 집의 등과 창이 밝아 해 질 무렵이 읽힌다. spring의 계절이나 clear의 맑은 상태와 구분되며 한밤이나 해가 높은 오후로 보기 어렵다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "해 일부가 먼 산 아래로 사라지고 물에는 남은 햇빛이 비친다. 분홍·보라 노을 속 집의 등과 창이 밝아 해 질 무렵이 읽힌다. spring의 계절이나 clear의 맑은 상태와 구분되며 한밤이나 해가 높은 오후로 보기 어렵다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "주황색에서 보라색으로 옮겨 가는 하늘을 큰 색면으로 처리했다. 짙은 밤색 윤곽의 고양이와 등불이 풍경에 분리되고 물의 반사광이 해와 같은 색이다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "나뭇가지가 수관으로 이어지고 등은 집에 연결된 받침 아래에 매달려 있다. 뒷모습의 고양이와 꼬리, 풀밭의 경계가 끊기지 않는다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "140·145px에서 낮은 해와 켜진 등불이 양쪽 배경에서 보인다. 좌우 나무와 집 사이로 지평선이 열려 보이고 앞의 고양이가 해를 가리지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "둥근 장면 안에서 풍경의 끝이 정돈되며 WebP 표시본에도 나뭇가지, 수면 빛과 지붕선이 이어진다. 불투명 사각 배경이나 밝은 테두리 잔여물이 보이지 않는다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "뒷모습의 고양이, 창과 등불이 중심인 풍경으로 사람 얼굴·상표·문자·숫자·타사 캐릭터 특징이 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        43,
+        71,
+        44,
+        49
+      ]
+    },
+    {
+      "word": "fail",
+      "meaning": "실패하다",
+      "source_png": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "source_png_sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8",
+      "input_webp": "art-src/game/phonics-finish-r36/_wip/scenes/fail.webp",
+      "input_sha256": "aef3aa570fe5005c367660f87c49410db1caac51b5ccda0aa2e6464e0e9fb135",
+      "runtime_sha256": "aef3aa570fe5005c367660f87c49410db1caac51b5ccda0aa2e6464e0e9fb135",
+      "verdict": "PASS",
+      "reason": "왼쪽에서 강아지가 발을 뻗고 공이 궤적을 따라 골대 쪽으로 날아간다. 화살표 뒤 빨간 테두리 속 골문은 비어 있고 공은 골라인보다 아래인 앞쪽 잔디에 남았다. 시도와 결과가 함께 보여 단순 슬픔이나 평가의 paint·holiday와 구별된다.",
+      "quality_verdict": "PASS",
+      "quality_axes": {
+        "meaning": {
+          "verdict": "PASS",
+          "evidence": "왼쪽에서 강아지가 발을 뻗고 공이 궤적을 따라 골대 쪽으로 날아간다. 화살표 뒤 빨간 테두리 속 골문은 비어 있고 공은 골라인보다 아래인 앞쪽 잔디에 남았다. 시도와 결과가 함께 보여 단순 슬픔이나 평가의 paint·holiday와 구별된다."
+        },
+        "style": {
+          "verdict": "PASS",
+          "evidence": "푸른 골대와 잔디 위에 크림색 강아지와 흑백 공을 올려 두 장면의 색과 조명이 같다. 둥근 귀, 짧은 다리와 평면의 낮은 그림자가 참조 동물과 어울린다."
+        },
+        "craftsmanship": {
+          "verdict": "PASS",
+          "evidence": "첫 자세의 받침발과 찬 발, 다음 자세의 내려온 두 앞발이 구분된다. 공의 이동선과 그물이 분리되고 오른쪽 공 아래에는 접지 그림자가 있다."
+        },
+        "small_size": {
+          "verdict": "PASS",
+          "evidence": "양 배경 140·145px에서 왼쪽 공의 움직임과 오른쪽 빈 그물, 그 아래 멈춘 공이 모두 보인다. 결과 테두리와 공의 강조선이 표정에 겹치지 않는다."
+        },
+        "delivery": {
+          "verdict": "PASS",
+          "evidence": "강아지의 귀·꼬리, 잔디 밑과 붉은 테두리가 최종 파일에 들어온다. 투명 여백을 두고 공과 흰 궤적, 그물 선을 구분할 수 있다."
+        },
+        "originality_restrictions": {
+          "verdict": "PASS",
+          "evidence": "축구공은 일반 오각형 무늬이고 동물 얼굴만 나온다. 실패를 뜻하는 문자나 수학 기호 없이 결과를 강조했다. 로고·인물·유사 캐릭터가 보이지 않는다."
+        }
+      },
+      "transparent_margin_ltrb_px": [
+        44,
+        69,
+        44,
+        59
+      ]
+    }
+  ],
+  "inspected_files": [
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/dark.png",
+      "sha256": "b88b40d2eac32166c782005c0c884b9059927fa7e52a9c33e584fab405d769e8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/dark.webp",
+      "sha256": "17fe7f8359495b0334b96086a80ae5c32caa1eea0709cb507a249f5308bf0139"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/day.png",
+      "sha256": "f58247596eb5d248b58d3285d038026b22ecbee77e9f583afbaa45dde9a594eb"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/day.webp",
+      "sha256": "1de78a5a0330c0f5cd2145d03f997b45c8d7b4b80cb93414e4697e99372618f3"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/evening.png",
+      "sha256": "142fc513ff5fc2ee153fd113a28b53abf73db367e576e6ace3eabf0c53f6ae49"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/evening.webp",
+      "sha256": "68b5c9cd1f705a7ba7014fe99cb6f0de2f21fae292d34383fc7f4f31ccb8e637"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.png",
+      "sha256": "d4fbd8d764cde31e435b5ce76beebabfcf288302d6f149c84c9640a7698214e8"
+    },
+    {
+      "path": "art-src/game/phonics-finish-r36/_wip/scenes/fail.webp",
+      "sha256": "aef3aa570fe5005c367660f87c49410db1caac51b5ccda0aa2e6464e0e9fb135"
+    }
+  ],
+  "inspected_references": [
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/chocolate.webp",
+      "sha256": "4e428cfc9ea5da2ac0e5eda0d767dfe1bde19528dbbb1bc348f6d35254031896"
+    },
+    {
+      "path": "apps/web/public/kids/media/phonics-island/pics/swim.webp",
+      "sha256": "7889f35037271a80d108b64689de3fd21755a3323cd8fe55db7ee1e5527f28b0"
+    }
+  ]
+}

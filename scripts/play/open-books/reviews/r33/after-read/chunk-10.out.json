@@ -1,0 +1,559 @@
+{
+  "model": "claude-opus-5-5",
+  "actor": "claude-after-read-r33",
+  "at": "2026-12-27T20:10:02.873Z",
+  "kind": "ai_draft",
+  "items": [
+    {
+      "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+      "title": "My Big Sister Can See Dragons",
+      "pages_seen": 18,
+      "themes": [
+        "family_friends",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 11,
+        "en": "What color is this dragon?",
+        "ko": "이 용은 무슨 색이에요?",
+        "look_for_ko": "빨간 옷 아이 옆에 있는 용의 색(분홍)"
+      },
+      "retell": {
+        "frame_en": "My sister can see ___. She shows me a ___ one. Then I want to see the ___ one.",
+        "frame_ko": "언니는 ___을 볼 수 있어요. 언니가 ___ 용을 보여 줘요. 그다음 나는 ___ 용을 보고 싶어요.",
+        "hint_words": [
+          "dragons",
+          "white",
+          "pink",
+          "sister",
+          "party"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "51a471aa-e909-4116-9642-9cb39b167a00",
+      "title": "Nomfundo and the forest animals",
+      "pages_seen": 12,
+      "themes": [
+        "animals",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What color are the balloons?",
+        "ko": "풍선은 무슨 색이에요?",
+        "look_for_ko": "나무 위로 떠오르는 아이가 든 풍선의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "Nomfundo found a tiny ___. She used ___ to float up the tree. She gave Bushy one of her ___.",
+        "frame_ko": "놈푼도는 작은 ___을 찾았어요. ___으로 나무 위로 떠올랐어요. 부시에게 자기 ___ 하나를 주었어요.",
+        "hint_words": [
+          "book",
+          "balloons",
+          "ribbons",
+          "dormouse",
+          "tree"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "3819a121-ff22-47af-a52a-60585a61b52f",
+      "title": "Our environment, our responsibility!",
+      "pages_seen": 7,
+      "themes": [
+        "nature",
+        "folk_tale"
+      ],
+      "picture_q": {
+        "page": 0,
+        "en": "What animals can you see by the river?",
+        "ko": "강가에 어떤 동물이 보여요?",
+        "look_for_ko": "강 옆 들판의 사슴·양·염소"
+      },
+      "retell": {
+        "frame_en": "Matata cut a ___ on the hill. The ___ stopped and the deer left. People planted again, and the ___ grew tall.",
+        "frame_ko": "마타타가 언덕에 ___을 냈어요. ___이 멈추고 사슴이 떠났어요. 사람들이 다시 심자 ___이 높이 자랐어요.",
+        "hint_words": [
+          "path",
+          "springs",
+          "grass",
+          "deer",
+          "river"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "a77f9152-61dc-4d95-85df-bde231cfa8e6",
+      "title": "Polygon family",
+      "pages_seen": 16,
+      "themes": [
+        "stem",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 0,
+        "en": "What color is Dad Polygon?",
+        "ko": "아빠 폴리곤은 무슨 색이에요?",
+        "look_for_ko": "안경 쓴 아빠 모양의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "The Polygon ___ is having a gathering. Triangles have three ___. Octagon has ___ sides.",
+        "frame_ko": "폴리곤 ___이 모임을 해요. 삼각형은 ___이 셋이에요. 팔각형은 변이 ___개예요.",
+        "hint_words": [
+          "family",
+          "sides",
+          "eight",
+          "cousins",
+          "triangle"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "ff645f6e-3b02-4bd5-b154-ff1db929ba52",
+      "title": "Reitumetse teaches her mother about AI",
+      "pages_seen": 8,
+      "themes": [
+        "school_play",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 0,
+        "en": "What color is Reitumetse's dress?",
+        "ko": "레이투메체의 원피스는 무슨 색이에요?",
+        "look_for_ko": "숙제하는 아이의 옷 색(파랑)"
+      },
+      "retell": {
+        "frame_en": "Mom opened an ___ chatbot. Reitumetse said to use the ___ first. Then read the ___ again.",
+        "frame_ko": "엄마가 ___ 챗봇을 열었어요. 레이투메체는 먼저 ___을 쓰자고 했어요. 그다음 ___을 다시 읽어요.",
+        "hint_words": [
+          "ai",
+          "dictionary",
+          "question",
+          "teacher",
+          "notes"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "76fa3ea7-2765-4b7a-ad33-990305daa297",
+      "title": "Sentence Street",
+      "pages_seen": 12,
+      "themes": [
+        "school_play"
+      ],
+      "picture_q": {
+        "page": 8,
+        "en": "What color is Exclamation Mark?",
+        "ko": "느낌표는 무슨 색이에요?",
+        "look_for_ko": "크게 웃는 느낌표 친구의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "Comma helps you ___. Question Mark likes to ask ___. Exclamation Mark shows strong ___.",
+        "frame_ko": "쉼표는 ___ 하게 도와요. 물음표는 ___을 좋아해요. 느낌표는 강한 ___을 보여요.",
+        "hint_words": [
+          "pause",
+          "questions",
+          "emotions",
+          "comma",
+          "list"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+      "title": "Sister! Sister! Where Does the Sun Go at Night?",
+      "pages_seen": 15,
+      "themes": [
+        "nature",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 11,
+        "en": "What colors can you see on the earth?",
+        "ko": "지구에 무슨 색이 보여요?",
+        "look_for_ko": "지구의 파랑·초록·흰 구름"
+      },
+      "retell": {
+        "frame_en": "First, brother thinks a ___ eats the sun. Then he thinks the sun slides into the ___. At the end, sister tells what the ___ say.",
+        "frame_ko": "처음에 동생은 ___가 해를 먹는다고 생각해요. 그다음 해가 ___ 속으로 들어간다고 생각해요. 끝에 누나가 ___에 적힌 것을 말해 줘요.",
+        "hint_words": [
+          "demon",
+          "sea",
+          "books",
+          "earth"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "1a291673-8770-4f1b-9447-f68c167d83fd",
+      "title": "Sister! Sister! Why is the Sky So Blue?",
+      "pages_seen": 18,
+      "themes": [
+        "nature",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 3,
+        "en": "What color is sister's dress?",
+        "ko": "누나의 옷은 무슨 색이에요?",
+        "look_for_ko": "책 옆에 앉아 말하는 누나의 옷 색(초록)"
+      },
+      "retell": {
+        "frame_en": "First, brother thinks the sky is an upside-down ___. Then he thinks an old woman dries her blue ___. At the end, sister tells what the ___ say.",
+        "frame_ko": "처음에 동생은 하늘이 거꾸로 된 ___라고 생각해요. 그다음 할머니가 파란 ___를 말린다고 생각해요. 끝에 누나가 ___에 적힌 것을 말해 줘요.",
+        "hint_words": [
+          "sea",
+          "saree",
+          "books",
+          "blue",
+          "holi"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "ada23d92-0008-4d36-817d-d9b263a6dc96",
+      "title": "Sniffles",
+      "pages_seen": 16,
+      "themes": [
+        "school_play",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What is Divya holding up?",
+        "ko": "디비야가 무엇을 들어 올렸어요?",
+        "look_for_ko": "공 옆에 선 아이가 머리 위로 든 것(우승컵)"
+      },
+      "retell": {
+        "frame_en": "Divya had the ___. Her team won the ___. Then all her ___ had the sniffles too.",
+        "frame_ko": "디비야는 ___에 걸렸어요. 팀이 ___을 땄어요. 그다음 ___도 모두 코감기에 걸렸어요.",
+        "hint_words": [
+          "sniffles",
+          "cup",
+          "friends",
+          "football"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "60f94026-43b7-48ec-90ef-d9ea07a5c975",
+      "title": "The Auto That Flew",
+      "pages_seen": 23,
+      "themes": [
+        "vehicles",
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 1,
+        "en": "What color is the bird on top of Arjun?",
+        "ko": "아르준 지붕 위의 새는 무슨 색이에요?",
+        "look_for_ko": "오토릭샤 지붕에 앉은 작은 새의 색(노랑)"
+      },
+      "retell": {
+        "frame_en": "Arjun wanted to ___. One hot day in the ___, he flew up into the ___.",
+        "frame_ko": "아르준은 ___ 싶었어요. 어느 더운 날 ___ 속에서 아르준은 ___로 날아올랐어요.",
+        "hint_words": [
+          "fly",
+          "traffic",
+          "sky",
+          "helicopter"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "d0f4b721-c89c-45ac-a7c0-d0fed08a3fee",
+      "title": "The Case of the Missing Water",
+      "pages_seen": 20,
+      "themes": [
+        "nature",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 12,
+        "en": "What color is the water in the tank?",
+        "ko": "물탱크의 물은 무슨 색이에요?",
+        "look_for_ko": "물이 가득 찬 탱크와 잠자리"
+      },
+      "retell": {
+        "frame_en": "The ___ was almost dry. Ranj asked where the ___ went. At the end, the ___ came.",
+        "frame_ko": "___가 거의 말랐어요. 란지는 ___이 어디 갔는지 물었어요. 끝에 ___가 왔어요.",
+        "hint_words": [
+          "tank",
+          "water",
+          "rain",
+          "mystery",
+          "notebook"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "a8281fef-8cb7-47c0-bff5-b2db9c4dd36d",
+      "title": "The Generous Crow",
+      "pages_seen": 13,
+      "themes": [
+        "animals",
+        "folk_tale"
+      ],
+      "picture_q": {
+        "page": 11,
+        "en": "How many crows are flying?",
+        "ko": "까마귀 몇 마리가 날고 있어요?",
+        "look_for_ko": "하늘을 나는 까마귀 수(셋)"
+      },
+      "retell": {
+        "frame_en": "Kaage wanted to ___ like the koel. She went to her singing ___. Then she cried in her ___.",
+        "frame_ko": "까게는 코엘처럼 ___ 싶었어요. 노래 ___에 갔어요. 그다음 ___에서 울었어요.",
+        "hint_words": [
+          "sing",
+          "lesson",
+          "nest",
+          "koel"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "c113aa4d-3bde-4aae-9dfb-81c9415a8638",
+      "title": "The Humanitarian",
+      "pages_seen": 7,
+      "themes": [
+        "home_town",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 1,
+        "en": "What color is the door?",
+        "ko": "문은 무슨 색이에요?",
+        "look_for_ko": "이름표가 붙은 문의 색(갈색)"
+      },
+      "retell": {
+        "frame_en": "Lahpai Seng Raw went to ___. Her name was on the ___. Later she helped ___ and farmers.",
+        "frame_ko": "라파이 셍 라우는 ___에 갔어요. 이름이 ___에 있었어요. 나중에 ___과 농부를 도왔어요.",
+        "hint_words": [
+          "university",
+          "door",
+          "children",
+          "farmers"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "7b4deb15-035a-4515-b3a7-69bc75e57524",
+      "title": "The Nun",
+      "pages_seen": 7,
+      "themes": [
+        "feelings",
+        "home_town"
+      ],
+      "picture_q": {
+        "page": 1,
+        "en": "What color is the sign?",
+        "ko": "팻말은 무슨 색이에요?",
+        "look_for_ko": "절 앞 팻말의 색(노랑)"
+      },
+      "retell": {
+        "frame_en": "Ketu Mala waited at a ___. A sign said no ___. Now she is a ___.",
+        "frame_ko": "케투 말라는 ___에서 기다렸어요. 팻말에 ___은 안 된다고 쓰여 있었어요. 지금 그녀는 ___예요.",
+        "hint_words": [
+          "temple",
+          "women",
+          "nun",
+          "sign"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "2253d16c-ebda-412c-b117-0cc58b62a87a",
+      "title": "The Queen",
+      "pages_seen": 7,
+      "themes": [
+        "home_town",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 0,
+        "en": "What is in the sky?",
+        "ko": "하늘에 무엇이 있어요?",
+        "look_for_ko": "밤 강 위 배와 하늘의 둥근 달"
+      },
+      "retell": {
+        "frame_en": "The queen sailed at night with the ___ as her guide. She went home to ___. Later she covered the pagoda with ___.",
+        "frame_ko": "여왕은 ___을 길잡이 삼아 밤에 배를 탔어요. 집이 있는 ___로 갔어요. 나중에 탑을 ___으로 덮었어요.",
+        "hint_words": [
+          "moon",
+          "bago",
+          "gold",
+          "crown",
+          "pagoda"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "7a251404-9fc9-4787-99e7-195dc3560675",
+      "title": "Tine and the Faraway Mountain",
+      "pages_seen": 20,
+      "themes": [
+        "nature",
+        "feelings"
+      ],
+      "picture_q": {
+        "page": 13,
+        "en": "What color is the tent?",
+        "ko": "텐트는 무슨 색이에요?",
+        "look_for_ko": "바람에 날리는 텐트의 색(노랑)"
+      },
+      "retell": {
+        "frame_en": "Tine loved to ___. She worked as a ___. At the end, she climbed ___.",
+        "frame_ko": "티네는 ___ 것을 좋아했어요. ___로 일했어요. 끝에 ___에 올랐어요.",
+        "hint_words": [
+          "climb",
+          "porter",
+          "everest",
+          "mountains"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "89412546-e727-4c4e-a7a1-3a8e7cca894f",
+      "title": "Tortoise Finds His Home",
+      "pages_seen": 16,
+      "themes": [
+        "animals",
+        "family_friends"
+      ],
+      "picture_q": {
+        "page": 6,
+        "en": "What color is Ladybird?",
+        "ko": "무당벌레는 무슨 색이에요?",
+        "look_for_ko": "거북 앞 무당벌레의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "Tortoise was looking for his ___. Snail, Sparrow, Ladybird and Mouse sat on his ___. They all helped him ___.",
+        "frame_ko": "거북은 자기 ___을 찾고 있었어요. 달팽이·참새·무당벌레·생쥐가 ___ 위에 앉았어요. 모두 함께 ___ 도왔어요.",
+        "hint_words": [
+          "house",
+          "shell",
+          "look",
+          "snail",
+          "mouse"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "a0c107d3-1e2c-4118-b8e0-63517d3647fe",
+      "title": "Waiting for baby",
+      "pages_seen": 12,
+      "themes": [
+        "family_friends",
+        "stem"
+      ],
+      "picture_q": {
+        "page": 3,
+        "en": "What color is the chair?",
+        "ko": "의자는 무슨 색이에요?",
+        "look_for_ko": "타비가 앉은 의자의 색(빨강)"
+      },
+      "retell": {
+        "frame_en": "Thabi's mother went to the ___. Thabi waited three ___ with Dad. At the end, the ___ came home.",
+        "frame_ko": "타비 엄마는 ___에 갔어요. 타비는 아빠와 사흘 ___ 기다렸어요. 끝에 ___가 집에 왔어요.",
+        "hint_words": [
+          "hospital",
+          "days",
+          "baby",
+          "chair"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "c8e0b448-5cb9-404d-8fc1-11e9237d209a",
+      "title": "Who can count to ten?",
+      "pages_seen": 16,
+      "themes": [
+        "animals",
+        "folk_tale"
+      ],
+      "picture_q": {
+        "page": 0,
+        "en": "What is on King Leopard's head?",
+        "ko": "표범 왕 머리 위에 무엇이 있어요?",
+        "look_for_ko": "표범 왕이 머리에 쓴 것(왕관)"
+      },
+      "retell": {
+        "frame_en": "King Leopard held up a ___. Elephant threw it but only got to ___. Each animal tried to ___ to ten.",
+        "frame_ko": "표범 왕이 ___을 들었어요. 코끼리가 던졌지만 ___까지만 셌어요. 동물마다 열까지 ___ 해 보았어요.",
+        "hint_words": [
+          "spear",
+          "four",
+          "count",
+          "elephant",
+          "king"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    },
+    {
+      "bookId": "074b7827-ba63-407f-bee3-160ec1cbcfb0",
+      "title": "Why are flamingos pink?",
+      "pages_seen": 8,
+      "themes": [
+        "animals",
+        "nature"
+      ],
+      "picture_q": {
+        "page": 1,
+        "en": "What color shows where flamingos live?",
+        "ko": "홍학이 사는 곳은 무슨 색으로 칠해져 있어요?",
+        "look_for_ko": "세계 지도에 칠한 색(분홍)"
+      },
+      "retell": {
+        "frame_en": "Flamingos are ___ because of their food. They walk in water on long ___. They fly in ___.",
+        "frame_ko": "홍학은 먹이 때문에 ___색이에요. 긴 ___로 물속을 걸어요. ___를 지어 날아요.",
+        "hint_words": [
+          "pink",
+          "legs",
+          "flocks",
+          "food",
+          "wings"
+        ]
+      },
+      "verdict": "ok",
+      "why": ""
+    }
+  ]
+}

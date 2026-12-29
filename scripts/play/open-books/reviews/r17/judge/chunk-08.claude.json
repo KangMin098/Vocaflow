@@ -1,0 +1,257 @@
+{
+  "chunk": "08",
+  "model": "claude-opus-5-5",
+  "actor": "claude-r17-c08",
+  "at": "2026-12-24T13:00:00.000Z",
+  "items": [
+    {
+      "bookId": "eb881fcd-fcd0-4e07-bc71-d47d943ae223",
+      "pagesSha": "45979e2b0cd96f3693ed06a332fc6bfa2aa33f3cbd34cf4f6ed4584bda615fda",
+      "pages_seen": 15,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "허리띠를 보여 주고 화내며 나가는 장면(1), 대나무 막대 엮기(5), 어깨에 지고 가기(7), 나무 사이에 다리 놓기(11~13), 기차가 지나는 빔 다리(14)까지 글과 그림이 맞는다. 6쪽은 들어 올리는 동작보다 앉아 있는 모습이지만 모순은 아니며, 14쪽은 다리에 관한 정보 글이다." },
+      "question": {
+        "prompt_ko": "메리가 대나무 막대를 엮어 긴 네모를 만드는 그림은 어느 것인가요?",
+        "choices": [5, 3, 11],
+        "answer": 0,
+        "evidence": { "illustration": 5, "basis": "text", "quote": "She pulled two thick bamboo poles and lay them side by side." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "친구와 다투고 화해하는 따뜻한 이야기로 폭력·공포 요소가 없다. 쪽당 글이 다소 길고 cane·scramble 같은 낱말이 있어 함께 읽기가 알맞다." },
+      "premeet": [
+        { "word": "bridge", "point_illustration": 12 },
+        { "word": "bamboo", "point_illustration": 5 },
+        { "word": "rope", "point_illustration": null },
+        { "word": "friend", "point_illustration": 0 },
+        { "word": "train", "point_illustration": 14 },
+        { "word": "track", "point_illustration": 4 },
+        { "word": "smile", "point_illustration": 3 },
+        { "word": "shoulders", "point_illustration": 7 }
+      ],
+      "names": { "final": ["Mary", "Sangma", "Josana", "Marak", "Caroline", "Samuel"], "note": "Sangma·Marak은 메리와 조사나의 성으로 사전 낱말이 아닌 고유 이름이라 bundle.names에 더했다. rope는 그림에서 밧줄이 분명히 보이지 않아 null로 두었다." }
+    },
+    {
+      "bookId": "ccab4d0b-3a6b-4331-8214-c48b43c57f5d",
+      "pagesSha": "59ac1c61b81c76e24a41db42929a5f60a092a698bac7ee84bc80c12eba13fa32",
+      "pages_seen": 16,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "안개 낀 마을과 선생님(0), 언덕 위(5), 벚꽃과 소(6), 바위 오르기(7), 폭포가 보이는 나무 위(10), 책 보여 주기(12), 바다와 돛단배(13~14), 책 속 바다(15)까지 글과 그림이 맞는다. 4쪽은 안개 풍경만 있지만 모순은 없다." },
+      "question": {
+        "prompt_ko": "선생님이 메이에게 바다를 볼 수 있는 책을 보여 주는 그림은 어느 것인가요?",
+        "choices": [7, 12, 10],
+        "answer": 1,
+        "evidence": { "illustration": 12, "basis": "text", "quote": "Look at this. It’s a book." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "높은 곳에 올라 바다를 찾다가 책에서 바다를 만나는 잔잔한 이야기다. 쪽당 대화가 길어 함께 읽기가 알맞다." },
+      "premeet": [
+        { "word": "sea", "point_illustration": 2 },
+        { "word": "teacher", "point_illustration": 0 },
+        { "word": "book", "point_illustration": 12 },
+        { "word": "boat", "point_illustration": 13 },
+        { "word": "river", "point_illustration": null },
+        { "word": "village", "point_illustration": 0 },
+        { "word": "hill", "point_illustration": 5 },
+        { "word": "rock", "point_illustration": 7 }
+      ],
+      "names": { "final": ["May"], "note": "nameCandidates가 비어 있어 본문의 May를 넣었다. Thái·Hmông은 민족 이름으로 인물·장소의 고유 이름이 아니라 제외했다(낭독 발음 확인은 따로 필요). river는 그림에 강이 분명히 보이지 않아 null." }
+    },
+    {
+      "bookId": "3ceacdef-a465-4cff-9ad7-7fc1204320ad",
+      "pagesSha": "d04661a041cc673831047471d05901b7c41a767e948b17b074e5ed694f796796",
+      "pages_seen": 12,
+      "title_pages": [],
+      "text_picture": { "verdict": "fail", "note": "5쪽 글은 놀고 돌아와 목욕하자는 내용인데 그림은 손 씻기 순서 세 칸이다. 8쪽(정리하기·잠자리) 그림은 달 장식뿐이고 10쪽(엄마 아빠가 노래를 듣는 장면) 그림은 음표 장식뿐이라, 해당 장면은 글 없는 9쪽에 그려져 있어 쪽 배치가 어긋난다." },
+      "question": {
+        "prompt_ko": "엄마가 로한에게 비누칠을 하며 씻겨 주는 그림은 어느 것인가요?",
+        "choices": [6, 3, 0],
+        "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "Riya and Rohan giggled as Mummy's ticklish fingers soaped them up." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "이 닦기·손 씻기·목욕·정리를 노래로 즐겁게 익히는 생활 이야기로 내용은 알맞다. 다만 쪽당 대화가 길고, 글과 그림이 맞지 않는 쪽이 있어 고친 뒤 쓴다." },
+      "premeet": [
+        { "word": "wash", "point_illustration": 4 },
+        { "word": "hands", "point_illustration": 3 },
+        { "word": "brush", "point_illustration": 0 },
+        { "word": "clean", "point_illustration": null },
+        { "word": "bath", "point_illustration": 6 },
+        { "word": "song", "point_illustration": 9 },
+        { "word": "fingers", "point_illustration": 4 }
+      ],
+      "names": { "final": ["Rohan", "Riya", "Jimmy", "Germy"], "note": "후보 4개가 모두 본문의 이름이다. Germy는 리야가 장난으로 지어 부른 세균 이름이라 유지했고 Mummy·Papa는 사전 낱말이라 넣지 않았다." }
+    },
+    {
+      "bookId": "394668a2-3a88-47b1-b98d-b0fe99fa58ec",
+      "pagesSha": "d0209674281fb1c3ce395486fa707b14609c157fcaa6c334894cb40aa66a91cd",
+      "pages_seen": 14,
+      "title_pages": [],
+      "text_picture": { "verdict": "fail", "note": "13쪽 글은 이모가 가방에서 파란 헬리콥터를 꺼내 주는 장면인데, 그림은 12쪽과 똑같아서 헬리콥터도 포옹도 보이지 않는다. 11쪽에서도 수염 난 아저씨가 그림에 없다. 나머지 쪽(버스 정류장, 과일 가게, 사과 먹기, 길 잃기)은 글과 맞는다." },
+      "question": {
+        "prompt_ko": "에타보가 사과를 두 손으로 들고 맛있게 먹는 그림은 어느 것인가요?",
+        "choices": [7, 2, 10],
+        "answer": 0,
+        "evidence": { "illustration": 7, "basis": "text", "quote": "took the fruit with both hands, and bit into the juicy flesh" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "시장에서 엄마를 잃었다가 다시 만나는 이야기다. 아이들이 팔릴까 봐 걱정하는 대목이 잠깐 있지만 곧 안심되는 결말이라 함께 읽으면 괜찮다. 13쪽 그림 문제는 고친 뒤 쓴다." },
+      "premeet": [
+        { "word": "market", "point_illustration": 5 },
+        { "word": "helicopter", "point_illustration": 4 },
+        { "word": "aunt", "point_illustration": 2 },
+        { "word": "apple", "point_illustration": 6 },
+        { "word": "bus", "point_illustration": 2 },
+        { "word": "city", "point_illustration": null },
+        { "word": "stall", "point_illustration": 5 },
+        { "word": "fruit", "point_illustration": 5 }
+      ],
+      "names": { "final": ["Kakuma", "Etabo", "Eldoret"], "note": "Kakuma(마을)와 Eldoret(도시)은 본문의 장소 고유 이름이라 bundle.names에 더했다. bus는 2쪽 정류장 표지판의 버스 그림이다. city는 도시 풍경이 그려지지 않아 null." }
+    },
+    {
+      "bookId": "b0041690-5994-46aa-b46f-eff9bf36173b",
+      "pagesSha": "f6ac3597ab1c6b178d4e1a1f735ea283cf607e8432a1bddb1a3f0789bb00d90a",
+      "pages_seen": 21,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "벽 속 쥐(1~2), 고양이 Nat(3), 바람 부는 정원(4), 비 오는 광장의 비둘기(5), 양(6), 모기 숲(7), 눈표범(8), 사막 도마뱀(9~10), 고래(11), 돌아오는 길(13~16), 지구(19)까지 글과 그림이 맞는다. 19~20쪽은 이야기 뒤 안내 글이다." },
+      "question": {
+        "prompt_ko": "소녀가 사막에서 도마뱀 옆 바위에 앉아 쉬는 그림은 어느 것인가요?",
+        "choices": [9, 8, 11],
+        "answer": 0,
+        "evidence": { "illustration": 9, "basis": "text", "quote": "sat down on a rock in the shade next to some sort of lizard" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "집이 온 세상이라는 것을 깨닫는 환경 이야기다. 21쪽으로 다소 길고 마지막 안내 글이 길지만 반복 구조라 함께 읽기에 알맞다." },
+      "premeet": [
+        { "word": "garden", "point_illustration": 4 },
+        { "word": "mountain", "point_illustration": 8 },
+        { "word": "desert", "point_illustration": 9 },
+        { "word": "ocean", "point_illustration": 11 },
+        { "word": "country", "point_illustration": null },
+        { "word": "creatures", "point_illustration": null },
+        { "word": "hope", "point_illustration": null },
+        { "word": "journey", "point_illustration": null }
+      ],
+      "names": { "final": ["Nat"], "note": "nameCandidates가 비어 있어 본문 3쪽의 고양이 이름 Nat을 넣었다. 5쪽 그림의 동상 글씨는 본문이 아니라 제외했다. country·creatures·hope·journey는 추상어이거나 특정 그림을 가리키기 어려워 null." }
+    },
+    {
+      "bookId": "333b1000-334b-4550-853e-aa6bac2b3b1e",
+      "pagesSha": "49841eb11d35df0476a4f4f4bd29664983ee38c9a4bbbd892a4352187f0c25e5",
+      "pages_seen": 22,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "아빠가 책을 읽어 주는 장면(0~3), 까마귀와 항아리(4), 잠든 춤난(7), 책에서 나온 공주(8~14), 함께 책 읽기(16~17), 함께 잠들기(18), 학교 가기(20), 아빠에게 이야기해 주기(21)까지 글과 그림이 맞는다. 7쪽 그림은 8쪽의 잠든 장면에 가깝지만 모순은 없다." },
+      "question": {
+        "prompt_ko": "까마귀가 항아리에 돌을 넣는 이야기를 듣는 그림은 어느 것인가요?",
+        "choices": [4, 18, 20],
+        "answer": 0,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "Then the crow carried pebbles one by one." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "질문 많은 아이가 책 속 공주를 만나는 따뜻한 이야기다. 마녀의 저주가 말로만 나오고 무섭게 그려지지 않는다. 22쪽 분량이라 함께 읽기가 알맞다." },
+      "premeet": [
+        { "word": "story", "point_illustration": null },
+        { "word": "stories", "point_illustration": null },
+        { "word": "book", "point_illustration": 0 },
+        { "word": "question", "point_illustration": null },
+        { "word": "questions", "point_illustration": null },
+        { "word": "father", "point_illustration": 0 },
+        { "word": "curious", "point_illustration": null },
+        { "word": "strange", "point_illustration": null }
+      ],
+      "names": { "final": ["Chomnan", "Little Finger"], "note": "Little Finger는 공주가 자신을 부르는 이름이라 bundle대로 유지했다. 공주가 춤난을 부른 Ring Finger와 Middle finger·Index finger·Thumb는 손가락 낱말 놀이라 이름에서 뺐다." }
+    },
+    {
+      "bookId": "24538828-d7c3-484a-8e6e-5db48cfd1715",
+      "pagesSha": "729e5dd3a3b48c93cef6d67d3779858b4c9bd4a7cff2e52e303d3ef65b574be9",
+      "pages_seen": 15,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "남매(0), 어둠의 괴물(1), 누나(3), 인어(4), 바다로 지는 해(5), 잠든 해(8), 책 읽는 남매(10), 지구(11, 13), 팽이(12)까지 글의 내용이 그림에 보인다. 2·6·9·14쪽은 펼침면을 자른 빛줄기 그림이라 인물은 없지만 글과 모순되지는 않는다." },
+      "question": {
+        "prompt_ko": "동생이 바다 깊은 곳에서 인어가 춤춘다고 상상한 그림은 어느 것인가요?",
+        "choices": [4, 1, 10],
+        "answer": 0,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "And the mermaids come dancing out" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "해가 밤에 어디로 가는지 상상하다 지구의 자전을 배우는 시 형식의 이야기다. 1쪽에 해를 잡아먹는 어둠의 괴물과 피 이야기가 나오고 이빨 드러낸 괴물 얼굴이 크게 그려져 있어, 저학년은 어른과 함께 읽는 것이 좋다." },
+      "premeet": [
+        { "word": "earth", "point_illustration": 11 },
+        { "word": "night", "point_illustration": null },
+        { "word": "sky", "point_illustration": null },
+        { "word": "dark", "point_illustration": null },
+        { "word": "light", "point_illustration": 2 },
+        { "word": "sea", "point_illustration": 5 },
+        { "word": "morning", "point_illustration": null },
+        { "word": "evening", "point_illustration": null }
+      ],
+      "names": { "final": ["Mumbai"], "note": "Mumbai는 남매가 다녀온 도시 이름이라 bundle.names(비어 있음)에 더했다. Saturday는 사전 낱말이라 뺐다. night·morning·evening은 시간어, sky·dark는 그림에서 분명히 가리킬 곳이 없어 null." }
+    },
+    {
+      "bookId": "71dac5c6-23dc-4126-a4e8-5d77601dc618",
+      "pagesSha": "f6bcc2cb5fbc876e85dd690922401561c904bc4ffb6355b2d3b82d183fe39da3",
+      "pages_seen": 15,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "lets_read판(24538828)과 글·그림이 같다. 남매(0), 괴물(1), 인어(4), 바다로 지는 해(5), 잠든 해(8), 지구(11, 13), 팽이(12)가 글과 맞는다. 2·6·9·14쪽은 빛줄기만 있는 잘린 그림이지만 모순되지는 않는다." },
+      "question": {
+        "prompt_ko": "동생이 바다 깊은 곳에서 인어가 춤춘다고 상상한 그림은 어느 것인가요?",
+        "choices": [4, 1, 10],
+        "answer": 0,
+        "evidence": { "illustration": 4, "basis": "text", "quote": "And the mermaids come dancing out" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "24538828과 같은 책의 gdl판이다. 1쪽 괴물과 피 표현 때문에 함께 읽기를 권한다. 같은 책이 두 번 들어 있으니 하나만 쓰는 것이 좋다." },
+      "premeet": [
+        { "word": "sun", "point_illustration": 2 },
+        { "word": "night", "point_illustration": null },
+        { "word": "think", "point_illustration": null },
+        { "word": "wonder", "point_illustration": null },
+        { "word": "sister", "point_illustration": 0 },
+        { "word": "brother", "point_illustration": 0 },
+        { "word": "earth", "point_illustration": 11 },
+        { "word": "day", "point_illustration": null }
+      ],
+      "names": { "final": ["Mumbai"], "note": "Mumbai는 도시 이름이라 더했다. think·wonder는 추상어, night·day는 시간어라 null. 남매는 0쪽에서 뒷모습으로 함께 보인다." }
+    },
+    {
+      "bookId": "a58b7e4d-a2fc-4254-af13-b6c062ab2019",
+      "pagesSha": "82cede86a5aca3c8526e967b430efb6a6186ea6136017b8b86e6aa6a9197ed25",
+      "pages_seen": 18,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "수영(0), 책 읽기(1), 개 그림(2), 흰 아기 용(8), 용 파티(9~10), 분홍 용과 춤(11), 별 이불 속 언니(12, 14~15), 다시 연습하는 동생(16~17)까지 글과 맞는다. 3·6·13쪽은 무늬 배경이지만 모순은 없다." },
+      "question": {
+        "prompt_ko": "언니와 동생이 여러 용과 과자를 두고 파티를 하는 그림은 어느 것인가요?",
+        "choices": [10, 2, 16],
+        "answer": 0,
+        "evidence": { "illustration": 10, "basis": "picture", "quote": "" }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together", "bands": ["5-6", "open"], "note": "언니가 지어낸 용 이야기를 두고 자매가 노는 이야기로, 나쁜 용 이야기도 장난스럽게 끝나 무섭지 않다. 11·14쪽 글이 길어 함께 읽기가 알맞다." },
+      "premeet": [
+        { "word": "lizard", "point_illustration": null },
+        { "word": "cookies", "point_illustration": 10 },
+        { "word": "blanket", "point_illustration": 12 },
+        { "word": "bedtime", "point_illustration": null },
+        { "word": "protect", "point_illustration": null },
+        { "word": "grumpy", "point_illustration": null },
+        { "word": "tummy", "point_illustration": null },
+        { "word": "pretend", "point_illustration": null }
+      ],
+      "names": { "final": ["Marty", "Gaaaabby"], "note": "German은 German shepherd의 형용사라 뺐다. 언니 이름 Gabby가 본문에는 길게 부르는 Gaaaabby로만 나와 쓰인 그대로 더했다. Mrs. Purple·Grumpy는 사전 낱말로 된 별명이라 넣지 않았다. 9쪽의 도마뱀 인형은 그림에서 분명히 보이지 않아 lizard는 null." }
+    },
+    {
+      "bookId": "5c25657f-f52d-4e96-be8b-175c5df6c546",
+      "pagesSha": "959717b24b14466d2a31120658c0cb27da511f06d02b241c714aeb859dd9fafd",
+      "pages_seen": 11,
+      "title_pages": [],
+      "text_picture": { "verdict": "pass", "note": "풀밭(0), 꽃(1), 밀밭(2), 감자 캐기(3), 제비 둥지(5), 악어 알(6), 카멜레온 새끼(7), 말과 코끼리(8), 해돋이(9), 춤추는 아이들(10)이 글과 맞는다. 4쪽 진흙벌은 개미처럼 그려졌지만 흙더미 둥지가 보여 모순으로 보지 않았다." },
+      "question": {
+        "prompt_ko": "악어가 흙 속에 알을 낳은 그림은 어느 것인가요?",
+        "choices": [6, 7, 8],
+        "answer": 0,
+        "evidence": { "illustration": 6, "basis": "text", "quote": "This is where the crocodile lays her eggs." }
+      },
+      "usage": { "verdict": "suitable", "kind": "read", "mode": "together_to_alone", "bands": ["5-6"], "note": "11쪽짜리 짧고 반복적인 정보 그림책(This is where ...)이라 함께 읽다가 혼자 읽기로 넘어가기 좋다. adds에 ra_sea가 없어 open은 넣지 않았다." },
+      "premeet": [
+        { "word": "soil", "point_illustration": 3 },
+        { "word": "grow", "point_illustration": null },
+        { "word": "nest", "point_illustration": 5 },
+        { "word": "eggs", "point_illustration": 6 },
+        { "word": "crocodile", "point_illustration": 6 },
+        { "word": "mud", "point_illustration": 5 },
+        { "word": "flowers", "point_illustration": 1 },
+        { "word": "elephants", "point_illustration": 8 }
+      ],
+      "names": { "final": [], "note": "본문에 고유 이름이 없다. grow는 동작어라 null, soil은 감자를 캐는 흙이 분명한 3쪽으로 잡았다." }
+    }
+  ]
+}

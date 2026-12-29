@@ -1,0 +1,80 @@
+{
+  "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+  "bundle_id": "954f1ec1-1db4-45ff-bd97-483093181559",
+  "revision": 3,
+  "elements_sha256": "40d63c6ae40e9f42f976f87d35e78de3f768567db6ef13d9536ed5be6b4389ca",
+  "timeline": [
+    {
+      "page": 1,
+      "id": "p01s1",
+      "text": "Here is my door.",
+      "sceneStart": 0,
+      "start": 1.3333333333333333,
+      "end": 3.3270416666666667,
+      "sceneEnd": 4.466666666666667,
+      "sha256": "788a1f9703c4c864b337caf0dbeb90f7445efb46641e2f454c9cab28f5e1038f",
+      "art": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
+      "accent": 2.6033333333333335
+    },
+    {
+      "page": 2,
+      "id": "p02s1",
+      "text": "Here is my bed.",
+      "sceneStart": 4.466666666666667,
+      "start": 5.8,
+      "end": 7.95,
+      "sceneEnd": 9.1,
+      "sha256": "64a3f31c8e388f28d4d1b6ca3212a214174a18f4d8de58f7a7d1de9ea8fb7c76",
+      "art": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
+      "accent": 7.22
+    },
+    {
+      "page": 3,
+      "id": "p03s1",
+      "text": "Here is my green bag.",
+      "sceneStart": 9.1,
+      "start": 10.433333333333334,
+      "end": 12.808583333333333,
+      "sceneEnd": 13.966666666666667,
+      "sha256": "ab50a4c538b995957b6bb4a0ec49b062a18a47709bf45d244893c25536c15843",
+      "art": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
+      "accent": 12.073333333333334
+    },
+    {
+      "page": 4,
+      "id": "p04s1",
+      "text": "Here is my box.",
+      "sceneStart": 13.966666666666667,
+      "start": 15.3,
+      "end": 17.3045,
+      "sceneEnd": 18.466666666666665,
+      "sha256": "55c3b939d6345d7d841328188be5e17be489b2e9ed58e84e713ed1c59e516b7e",
+      "art": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
+      "accent": 16.61
+    },
+    {
+      "page": 5,
+      "id": "p05s1",
+      "text": "I see my box and a cat!",
+      "sceneStart": 18.466666666666665,
+      "start": 19.8,
+      "end": 23.932041666666667,
+      "sceneEnd": 25.066666666666666,
+      "sha256": "253cc202869d428eed21e05bc2f189c1296dee076e88c3e26dd957d7e8a990bd",
+      "art": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
+      "accent": 23.39
+    },
+    {
+      "page": 6,
+      "id": "p06s1",
+      "text": "It is my orange cat!",
+      "sceneStart": 25.066666666666666,
+      "start": 26.4,
+      "end": 28.840833333333332,
+      "sceneEnd": 30,
+      "sha256": "06b0e9fedc944e067d6a7ef0e9553a8f7d44dc18817bb520031ecc0af920c0a1",
+      "art": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
+      "accent": 28.33
+    }
+  ]
+}

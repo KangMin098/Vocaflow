@@ -1,0 +1,173 @@
+{
+  "committed_at": "2026-12-27T14:53:38.577Z",
+  "seed": [
+    {
+      "source": "gdl",
+      "inserted": 0,
+      "skipped": 20,
+      "insertedIds": []
+    }
+  ],
+  "books": [
+    {
+      "key": "message in the envelope|",
+      "title": "A Message in the Envelope",
+      "source": "gdl",
+      "source_id": "a-message-in-the-envelope",
+      "book_id": "afbba72f-a824-41ab-ba34-548f30f148f7",
+      "state": "신규"
+    },
+    {
+      "key": "little spirit s journey|",
+      "title": "Little Spirit's Journey",
+      "source": "gdl",
+      "source_id": "little-spirits-journey",
+      "book_id": "efabe620-3658-4696-9db1-b67702206ce2",
+      "state": "신규"
+    },
+    {
+      "key": "goat the false king|",
+      "title": "Goat, The False King",
+      "source": "gdl",
+      "source_id": "goat-the-false-king",
+      "book_id": "5149cfeb-f0a8-4865-b882-64dda93744e0",
+      "state": "신규"
+    },
+    {
+      "key": "nonkungu and the imbulu|",
+      "title": "Nonkungu And The Imbulu",
+      "source": "gdl",
+      "source_id": "nonkungu-and-the-imbulu",
+      "book_id": "bf187212-35f0-4bb9-9b6b-f079fd267f21",
+      "state": "신규"
+    },
+    {
+      "key": "real heroes|",
+      "title": "Real Heroes",
+      "source": "gdl",
+      "source_id": "real-heroes",
+      "book_id": "a8562214-dadf-46f1-a0ae-30eac1a22e5d",
+      "state": "신규"
+    },
+    {
+      "key": "play me the harmonica|",
+      "title": "Play Me the Harmonica",
+      "source": "gdl",
+      "source_id": "play-me-the-harmonica",
+      "book_id": "ddce2fcd-b9a5-4d94-9e4b-2f63a61598ac",
+      "state": "신규"
+    },
+    {
+      "key": "cave of fireflies|",
+      "title": "The Cave of Fireflies",
+      "source": "gdl",
+      "source_id": "the-cave-of-fireflies",
+      "book_id": "67774a01-27fb-47ca-8810-31adf9f4d16e",
+      "state": "신규"
+    },
+    {
+      "key": "silly chicken|",
+      "title": "The Silly Chicken",
+      "source": "gdl",
+      "source_id": "the-silly-chicken",
+      "book_id": "c3327ad8-93bc-4668-91b3-52694aef7a17",
+      "state": "신규"
+    },
+    {
+      "key": "door in the woods|",
+      "title": "Door in the Woods",
+      "source": "gdl",
+      "source_id": "door-in-the-woods",
+      "book_id": "3ba610d1-39e8-426a-aca1-8082cd7d06d2",
+      "state": "신규"
+    },
+    {
+      "key": "new neighbor|",
+      "title": "The New Neighbor",
+      "source": "gdl",
+      "source_id": "the-new-neighbor",
+      "book_id": "be4242ae-aed7-4c35-ae6a-b6651ada7253",
+      "state": "신규"
+    },
+    {
+      "key": "mouse with hats|",
+      "title": "The Mouse with Hats",
+      "source": "gdl",
+      "source_id": "the-mouse-with-hats",
+      "book_id": "61ce6b3c-3f70-4901-9170-3903826054c2",
+      "state": "신규"
+    },
+    {
+      "key": "mod the toad|",
+      "title": "Mod the Toad",
+      "source": "gdl",
+      "source_id": "mod-the-toad",
+      "book_id": "e876fa24-4add-42a1-8804-3a490bcee507",
+      "state": "신규"
+    },
+    {
+      "key": "golden pig|",
+      "title": "The Golden Pig",
+      "source": "gdl",
+      "source_id": "the-golden-pig",
+      "book_id": "5661beeb-9bdd-45c6-b591-03291b64cd02",
+      "state": "신규"
+    },
+    {
+      "key": "blind termites|",
+      "title": "The Blind Termites",
+      "source": "gdl",
+      "source_id": "the-blind-termites",
+      "book_id": "c0019e1a-b837-4c2a-9f53-1bbc10a2abe1",
+      "state": "신규"
+    },
+    {
+      "key": "look closer|",
+      "title": "Look Closer",
+      "source": "gdl",
+      "source_id": "look-closer",
+      "book_id": "e9618c83-08cc-4c85-8033-6735b39549d3",
+      "state": "신규"
+    },
+    {
+      "key": "saving the moon|",
+      "title": "Saving the Moon",
+      "source": "gdl",
+      "source_id": "saving-the-moon",
+      "book_id": "eb83bb6c-5dfc-489a-80a6-f2cb0cb358f7",
+      "state": "신규"
+    },
+    {
+      "key": "caterpillar s friend|",
+      "title": "The Caterpillar's Friend",
+      "source": "gdl",
+      "source_id": "the-caterpillars-friend",
+      "book_id": "2f71e58a-9e5a-41d9-8f13-8b8d7c40910b",
+      "state": "신규"
+    },
+    {
+      "key": "journey home|",
+      "title": "The Journey Home",
+      "source": "gdl",
+      "source_id": "the-journey-home",
+      "book_id": "69b864f3-f31f-47d1-8c31-6240d39bf88d",
+      "state": "신규"
+    },
+    {
+      "key": "friends from another world|",
+      "title": "Friends from Another World",
+      "source": "gdl",
+      "source_id": "friends-from-another-world",
+      "book_id": "fb203033-9f78-4f42-9030-a88647ad9604",
+      "state": "신규"
+    },
+    {
+      "key": "magic horse|",
+      "title": "The Magic Horse",
+      "source": "gdl",
+      "source_id": "the-magic-horse",
+      "book_id": "0593e54e-738f-4105-8101-8f010a1ebf8b",
+      "state": "신규"
+    }
+  ]
+}

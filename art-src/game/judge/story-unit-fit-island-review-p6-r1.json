@@ -1,0 +1,28 @@
+{
+  "story-unit-fit-island-review-p6.r1": {
+    "verdict": "fail",
+    "checks": {
+      "paper": true,
+      "match": true,
+      "pip": true,
+      "no-text": true,
+      "original": true,
+      "edges": true,
+      "sentence": false
+    },
+    "count": null,
+    "fix": "pull the camera back a little so the whole pink LEG from the navy shorts hem down to the round foot is the clear focus in the center; the foot must be small relative to the leg, not a giant foot filling the frame",
+    "note": "남색 반바지 단 아래 분홍 다리와 발가락 없는 둥근 발이 이어져 있어 핍 정체와 발 모양은 맞다. 그러나 화면을 큰 발(장화처럼 보임)이 차지하고 다리 부분은 짧게만 보여 「leg」보다 「foot」 그림으로 읽힌다.",
+    "gills": null,
+    "shoes": null,
+    "foot": "round",
+    "hand": null,
+    "judged_verdict": "fail"
+  },
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review)",
+    "model": "claude-opus-5-5",
+    "round": "story-r1",
+    "date": "2026-12-26"
+  }
+}

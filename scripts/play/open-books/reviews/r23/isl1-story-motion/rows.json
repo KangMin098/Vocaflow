@@ -1,0 +1,4430 @@
+{
+ "made_at": "2026-12-25T08:01:57.061Z",
+ "summary": {
+  "stories": 31,
+  "new_art_complete": 15,
+  "r14_pass": 30,
+  "fully_timed": 30,
+  "fully_page_timed": 6,
+  "r14_and_timed": 30,
+  "usable": 14,
+  "art": {
+   "repo": "Vocaflow-play-papercut",
+   "ref": "feat/play-papercut",
+   "commit": "3dd243192e46dd72197297fe222fc80effa87732",
+   "manifest": "art-src/game/story/manifest.json",
+   "manifest_commits_checked": 6
+  }
+ },
+ "rows": [
+  {
+   "unitNo": 1,
+   "story_id": "unit-fit-sky-things",
+   "title": "The Sun, the Moon, and My Egg",
+   "book_id": "09153631-171d-4fcd-9961-f96d77b0f49c",
+   "bundle": {
+    "id": "08e4491e-01a5-4485-9d38-0b663a5020c4",
+    "revision": 3,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "be5e4c77db5ff0d6e499e389c43afa57071c2a05dcb2f8359b1710966fc51895",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 8,
+    "story_pages": 8,
+    "new_pages": 8,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "f78481a538401e2e9682856d7c50d400bcbc58cc335f64ce0450e8309e5b9708",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "6f08fa4609edd7b240b172ad2dfc355a45be7b801d24b2eecdcd55a694816895",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "7387a165e8ed22b43a459f22658df55b012aad4c54be986642b2302afc229790",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "f28537a5dd5d0a562d8ccc1352d229c1ca9a86c9838ba8b8d6efc12e9e36ba34",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "7f0d4ea97dee6042bca71ee3ee7368292b7182d071c7df626ba10178cad6c9d3",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "e2a93fdbb5dc71149848cafd09f23e9393c04d20df4afb86b0ba63b6ae0e269c",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 7,
+      "sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "38dbfbf14a93c500796d805d6afef291b5c8fa664ae2a7567fe99ae8b372cf65",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 8,
+      "sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "b9645cc0568aeb4adcc7cc482b73b06ceb8ea11ec69755f4aedfc42df85ae94c",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/08e4491e-01a5-4485-9d38-0b663a5020c4.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 8,
+    "clips_in_record": 8,
+    "clips_now": 8,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1",
+     "p08s1"
+    ]
+   },
+   "time": {
+    "sentences": 8,
+    "timed": 8,
+    "page_timed": 5,
+    "clear_clips": 8,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 8,
+    "clear_page_seconds_total": 9.3,
+    "clear_clip_seconds_total": 15.64,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 2,
+   "story_id": "unit-fit-colors",
+   "title": "Pip Is Pink",
+   "book_id": "accd0950-b97c-4dc5-80b8-f07f67c63901",
+   "bundle": {
+    "id": "e62cd349-880e-436f-9483-640fa0ab0930",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "4cd83d73685be5dad8cac7d6f7000e30b0b1ae34a88abf9f5012169389205707",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 7,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "열리는 책 11차"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "443a29ab3b96c08257fbaddecee2155a7581308c976a21b8d9f6c85a5b086697",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "443a29ab3b96c08257fbaddecee2155a7581308c976a21b8d9f6c85a5b086697",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "4ed494b1509abdeae6716e40eeb43b95f783eb99f3b34d416a67c07bf4b01c2d",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "4ed494b1509abdeae6716e40eeb43b95f783eb99f3b34d416a67c07bf4b01c2d",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "c3fff5e197cfdaaa08da676e521e5427f9a5721445c88001465c86977defaeca",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "c3fff5e197cfdaaa08da676e521e5427f9a5721445c88001465c86977defaeca",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "7e4a6e40baabf6036b8a68b29069d2639eabbfb01c3a69f7d8f6a92159d745c1",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "7e4a6e40baabf6036b8a68b29069d2639eabbfb01c3a69f7d8f6a92159d745c1",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "943097ad6e21113aaa3b5f0cdd0ea73393c025a8179c3be36d00a78caccf3947",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "943097ad6e21113aaa3b5f0cdd0ea73393c025a8179c3be36d00a78caccf3947",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "865a45d5513e4b69c1c05e0be81c086bc88541037b2abe5d31575a04ffac6055",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "865a45d5513e4b69c1c05e0be81c086bc88541037b2abe5d31575a04ffac6055",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 7,
+      "sha256": "a738428ff1fa558d46d7dea60336e6ff0514d890bd3a3091ad0bb55a173fa215",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "a738428ff1fa558d46d7dea60336e6ff0514d890bd3a3091ad0bb55a173fa215",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/e62cd349-880e-436f-9483-640fa0ab0930.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 5,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 18.67,
+    "clear_clip_seconds_total": 23.06,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 3,
+   "story_id": "unit-fit-numbers",
+   "title": "One, Two, Three",
+   "book_id": "11797e99-7640-45ed-b87b-5ada8d3ea641",
+   "bundle": {
+    "id": "8e6cef95-881b-4f2d-be28-b0cbd881c4ec",
+    "revision": 3,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "fa2349b81f1761a62725eb76d22bf18bbfa9ecc33cd21541aaf1d11f678dc84f",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "8416175712f6e358f4fc9019f715de7788cb14d1b3de1e6c1ee325803ab9ca48",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "3765524f9ba60a31a0f1f59fb69acd4d4702c217e95e062fe9f24d2b3130eda5",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "dd9057bb5f054dca42b7dfba3c95edbe71f1d36b6ea27df51dfc0944a846a010",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "231651d86025a0ba2d487c133d9bbd0ddc0d4144b6fafcb2271410f6b44168f2",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "f3bc13512b3e89377e681641d9d96df7c225a7a6bc50e83ea9361cc75fe9ebcf",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "4f8a54844a2e866d7407386eb69aabd4d071f0f2e4dd3b3005d6e070ff9bb356",
+      "manifest_round": "r8-redraw",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/8e6cef95-881b-4f2d-be28-b0cbd881c4ec.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 5,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 14.88,
+    "clear_clip_seconds_total": 17.71,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 4,
+   "story_id": "unit-fit-animals",
+   "title": "Is It a Bird?",
+   "book_id": "02ddcb49-75c0-4e76-9ce9-0c4445373927",
+   "bundle": {
+    "id": "dfd4dfa3-e39c-45a5-85c4-70a4dff459b1",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "8ee0e82330480fb18f951b8e04396a6a8cb8f1fec1ad47281b817e7fe74c4c52",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 7,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "열리는 책 9차"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "b5568e2efa0d13e6aeafa6718485cae04e60ef2e7f6f1828c273306faf0ff5dd",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "b5568e2efa0d13e6aeafa6718485cae04e60ef2e7f6f1828c273306faf0ff5dd",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "15125b01f45891b766af24d97f215c495e64f2cfbc2d994025820f56b3477e54",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "15125b01f45891b766af24d97f215c495e64f2cfbc2d994025820f56b3477e54",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "07118163380d02189ad29ec037884698d89b1e67fd4b3e1ae787b9fed06114ff",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "07118163380d02189ad29ec037884698d89b1e67fd4b3e1ae787b9fed06114ff",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "ccaadf18c706a7cbb79e35f2b7418ec0ed8ace07257fa5181c35e8181ad6a154",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "ccaadf18c706a7cbb79e35f2b7418ec0ed8ace07257fa5181c35e8181ad6a154",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "e019434258b2fed4a264fbf3eef73e6e5e5b45fc8ded8b3b69f29416194aa04d",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "08de00bd71731f12ee911c626496e7574ba216c28f96bfda9387061ac63d63e2",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 7,
+      "sha256": "4d759e9710566c1e1ae700595383d2608a2f2850fd45d15ae0924934c2a3b12d",
+      "kind": "current",
+      "art_round": "열리는 책 9차",
+      "manifest_sha256": "4d759e9710566c1e1ae700595383d2608a2f2850fd45d15ae0924934c2a3b12d",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/dfd4dfa3-e39c-45a5-85c4-70a4dff459b1.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 6,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 15.78,
+    "clear_clip_seconds_total": 18.84,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 5,
+   "story_id": "unit-fit-my-room",
+   "title": "Here Is My Box",
+   "book_id": "a674b938-46e9-47fd-bc27-786ca062b036",
+   "bundle": {
+    "id": "954f1ec1-1db4-45ff-bd97-483093181559",
+    "revision": 3,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "40d63c6ae40e9f42f976f87d35e78de3f768567db6ef13d9536ed5be6b4389ca",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "b59b78325ac1f5e7d99d2f5c1b603c7beb7b5048628465883a10869c29fd2e5a",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "16c4bd8268fd628af2c23d08e06441f7f2611b76cd72e80064f0f770cf33851a",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d90bea42c23ea093e5fef368ab95e22bb085447b9fc27e9c67e0a19dec17d168",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "ca46d28622a611d3dfe0e7cb60ea7468c85bbacf78dba274cc779296abb99dbd",
+      "manifest_round": "r7",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d36dc3b37976aa45e1af1aa0e39edd96e9057ade950279b40c9b6647e1bcefdd",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d40d5abce0f7566df806de5e737a902421351784fc3c52b66c880525aed5a084",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/954f1ec1-1db4-45ff-bd97-483093181559.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 3,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 3,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 8.71,
+    "clear_clip_seconds_total": 15.09,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 6,
+   "story_id": "unit-fit-first-picnic",
+   "title": "Pip and the Yellow Bag",
+   "book_id": "382995f1-ff44-4ffe-b7db-eeb8ca39c182",
+   "bundle": {
+    "id": "ea20651d-82a1-40e8-b4fc-f7cc586b9a6b",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "d5c67a9746fd14e4078e2feca3cbdc0a920020550ce128f8b5d4732218812379",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 6,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "d548a6183fa7cb67405ac656274fa13538415e46f2759d7779fbc0eb6d969d06",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "d548a6183fa7cb67405ac656274fa13538415e46f2759d7779fbc0eb6d969d06",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "599291e564b5a3a8a3db9989b767f716b935edc9443693ec5487626089db7d1e",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "166c141aa1c12b189566681d9dd49a2a8a349a45efa7a2d75a0b4b7523d0db50",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "1104fe8ef516e047db4ac7fa5721546fb0a57bc218d36768f5718eb6d0ce5eb7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "88bdb490a59d3a5d6f029404d66f7ed45edecadb40df4235b916e25aec218aef",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/ea20651d-82a1-40e8-b4fc-f7cc586b9a6b.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 4,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 15.19,
+    "clear_clip_seconds_total": 19.71,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+   ]
+  },
+  {
+   "unitNo": 7,
+   "story_id": "unit-fit-body-friends",
+   "title": "This Is My Head",
+   "book_id": "25a9c84a-d4bc-40d8-8be5-fb86ce2a8bb6",
+   "bundle": {
+    "id": "41a90264-4611-4687-9355-d65511dbab5d",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "55f2a6d62948c3685d35d216246daab7ee9108c2b27ddc93472d7963bd615068",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 7,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "열리는 책 11차"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "a9f5bd2d57df431b0335092c3cc7707e9631d36e19fa7ec48a7f6c692c1509a7",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "a9f5bd2d57df431b0335092c3cc7707e9631d36e19fa7ec48a7f6c692c1509a7",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "70c5a8070b610b68dd5f3a8dabcac1a8861b1d9843c61e1cf8192575c9b5133e",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "70c5a8070b610b68dd5f3a8dabcac1a8861b1d9843c61e1cf8192575c9b5133e",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "491412b01d865803b25b2e3c793d2786a6091a0dcc8948cb3eecb682f838783f",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "491412b01d865803b25b2e3c793d2786a6091a0dcc8948cb3eecb682f838783f",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "673beb232d4ebb01673c6b66faddafb49ac33483ca8a2d7ef071296307a2ef40",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "673beb232d4ebb01673c6b66faddafb49ac33483ca8a2d7ef071296307a2ef40",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "25d28d141445dec759e3716d89dda8e0bc9a8dfe251db7a50c8b41d13647e72d",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "25d28d141445dec759e3716d89dda8e0bc9a8dfe251db7a50c8b41d13647e72d",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "7ca79d3fc9ccfd0e8da872223109789e00c665fbaa89b69f728ee3c7eaf170b0",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "7ca79d3fc9ccfd0e8da872223109789e00c665fbaa89b69f728ee3c7eaf170b0",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 7,
+      "sha256": "be84cece7d8e696fc3b0afb594486ec2d6b3976558df698cd2afb2e3974b9fe7",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "be84cece7d8e696fc3b0afb594486ec2d6b3976558df698cd2afb2e3974b9fe7",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/41a90264-4611-4687-9355-d65511dbab5d.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 2,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 2,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 6.46,
+    "clear_clip_seconds_total": 17.01,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 8,
+   "story_id": "unit-fit-my-family",
+   "title": "We Are a Family",
+   "book_id": "6190d0d2-5380-49ac-8a23-82cc6ab38dda",
+   "bundle": {
+    "id": "f36fe08b-a9d0-4ad4-94cb-1f2e1c19b69a",
+    "revision": 2,
+    "status": "draft",
+    "release": null,
+    "elements_sha256": "ea2a4b279a5b2414d8347db245e56162210b76013fb3d67d9258625167243cef",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "열리는 책 11차"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "c1c3e778af44a4edb4d68e5144685dfb965db606ae16c1fb3d23a89f071e0337",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "c1c3e778af44a4edb4d68e5144685dfb965db606ae16c1fb3d23a89f071e0337",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "6e5a71f89ebc4b2a0f20c33388b919d2def9f0e2c462784d55e568db9ab2af25",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "6e5a71f89ebc4b2a0f20c33388b919d2def9f0e2c462784d55e568db9ab2af25",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "da943943edd43e65a2c205791f187814000171c5112ef3c0e49ac79b8b841162",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "da943943edd43e65a2c205791f187814000171c5112ef3c0e49ac79b8b841162",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "a41b401634749bb2e3b1ca2bfa1466972b750812e4f7fd90fe270fb3a2801506",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "a41b401634749bb2e3b1ca2bfa1466972b750812e4f7fd90fe270fb3a2801506",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "56afdca76b5926642223f8503a8e09db48a24ae08bd9644db7af1be5d681d863",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "56afdca76b5926642223f8503a8e09db48a24ae08bd9644db7af1be5d681d863",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "f47de7cdca13284423071724a64bdb95f63a9044c1ef295ebaf4fbb0d5787976",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "f47de7cdca13284423071724a64bdb95f63a9044c1ef295ebaf4fbb0d5787976",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": false,
+    "reasons": [
+     "narration.audit_missing"
+    ],
+    "record": null,
+    "model": null,
+    "served_models": null,
+    "heard": null,
+    "clips_in_record": null,
+    "clips_now": 4,
+    "meaning_changes": null,
+    "name_only": null,
+    "no_clip_clear": [
+     "p04s1",
+     "p05s1"
+    ],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 4,
+    "page_timed": 4,
+    "clear_clips": 4,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 9.5,
+    "clear_clip_seconds_total": 10.59,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": false,
+   "unusable": [
+    "R14 audit_missing",
+    "clear 클립 없는 문장 2/6"
+   ]
+  },
+  {
+   "unitNo": 9,
+   "story_id": "unit-fit-breakfast",
+   "title": "Here Is My Bread",
+   "book_id": "4f753288-4787-40bd-84a2-6c1ce523fa5b",
+   "bundle": {
+    "id": "cadd01c1-3174-49b1-8ac0-34c265c74af9",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "d44dd83657207f7575829b02c02cbf3aa37f62643f683af6eb82f42baaeb7681",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 7,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "6633d83e814b63b0c5980932bba5d5c49519f48125c48e20a7e84c38531fddf3",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "aa5a3118dcc4310aaa5a9c9e9954c9aac04907da185374902fc772978c1c812e",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "466ee25b91bec060423cba61440e53f48d4f7af6f65b9184f6091c3210ab1d7c",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "acce017e6506d7b8fe2ce1433ab2ce940719a57d4df4d11b947c01ff5c6b6cca",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d488a9f92f67d6cb4e776266b7ab7a7c67157b7c08c46c848865d262583c3c39",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "ece5d13dc5e965dd4c24883efadc309a096fe069171a6c31ccd5517f626c32e9",
+      "manifest_round": "r11-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 7,
+      "sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "da1832ea6ee9b41683518f3a16fc02406e5dcb60cb109bbe5954b82c0799eca8",
+      "manifest_round": "r11-fix",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/cadd01c1-3174-49b1-8ac0-34c265c74af9.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 6,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 12.17,
+    "clear_clip_seconds_total": 13.93,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 10,
+   "story_id": "unit-fit-move-together",
+   "title": "I Run and I Sit",
+   "book_id": "22883fe3-65d2-4bc6-96df-6c9d6515cb1c",
+   "bundle": {
+    "id": "eae9a5ef-4f65-473a-8efd-3d2b53cef777",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "9d2ba960e355ebd740e7812adba3a046d2a160ee4204b93d7ecf67ec79313866",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "de6592cbe563241b09d4c9472f76250552936ce9c6bffcde5cc13d00a4a3922e",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "f93c440c9a55285dcc5dc584ebead332b9da93813c9e0abbd45ab2a5b81cbb28",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "612eb535c89b802380441afd0dbd3ae55046537cd3d15897fee55e5439fa76c1",
+      "manifest_round": "r11-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "ed873910fe5dcfc6a76453e6af9c3ed663a28032cd7c572174096ab9c8b5d038",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "820e2ae146080b52e5289d8f2ac45f7311f957177deddfb5b5a73349364cb164",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "81ecb105b61d6dce0f15028a817f8d59ba7c3a9dc07d3154a35f68c265d0a420",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/eae9a5ef-4f65-473a-8efd-3d2b53cef777.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 6,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 14.66,
+    "clear_clip_seconds_total": 14.68,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 11,
+   "story_id": "unit-fit-big-small",
+   "title": "A Horse and a Mouse",
+   "book_id": "b5f483d0-292d-4297-be6d-2c16bd661f02",
+   "bundle": {
+    "id": "80ccc3b8-83f8-4a1a-bb2d-a7c6d78790f4",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "4dd6383b64948c2569391d2164a90da0077c2a4842f68ec0d7a9a47043694096",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 7,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "열리는 책 11차"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "6962159c7f446da8e2360dbe6ddc663a51f5d947cc6c78427938260e5eff4052",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "6962159c7f446da8e2360dbe6ddc663a51f5d947cc6c78427938260e5eff4052",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "88bf8a1d1bda3cd7c288dedf34450544eeac131533fe7b05fb6f2ec3114a38d2",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "88bf8a1d1bda3cd7c288dedf34450544eeac131533fe7b05fb6f2ec3114a38d2",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "897a60acdef7998444f76886c1849a38e0156cb44e74b9e61e161a6e794354c6",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "897a60acdef7998444f76886c1849a38e0156cb44e74b9e61e161a6e794354c6",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "1cd0fafdae375d925d8624e8d385505465a5c786f3ce1bda1ec3db649d17c7a3",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "1cd0fafdae375d925d8624e8d385505465a5c786f3ce1bda1ec3db649d17c7a3",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "82a86a651165f196756cc7c06c09fcdd70db548cdaf5160b9f9cdb57d7479024",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "82a86a651165f196756cc7c06c09fcdd70db548cdaf5160b9f9cdb57d7479024",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "b3b985d8900c703de45cdde1a2e2a009f1ad91feb295e6e522a1c11512537c7a",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "b3b985d8900c703de45cdde1a2e2a009f1ad91feb295e6e522a1c11512537c7a",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 7,
+      "sha256": "741f8d390d543a465284db4d856b0db8d7e80a14bd629461d6ac3d950c73018a",
+      "kind": "current",
+      "art_round": "열리는 책 11차",
+      "manifest_sha256": "741f8d390d543a465284db4d856b0db8d7e80a14bd629461d6ac3d950c73018a",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/80ccc3b8-83f8-4a1a-bb2d-a7c6d78790f4.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 7,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 7,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 20.85,
+    "clear_clip_seconds_total": 20.9,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 12,
+   "story_id": "unit-fit-everyday-review",
+   "title": "The Sun and the Moon",
+   "book_id": "47c13874-25ba-431a-8309-dd16425f4881",
+   "bundle": {
+    "id": "c7ccc19d-3578-40b9-96fd-3245d69a7cb6",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "b275f7f9f154d6d54ce1ebf2ec0232dd8b925f1525655c860607341855f7b1a5",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 8,
+    "story_pages": 8,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 8,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "dc688b748774a439068f0e5cb43053c31d29c924e3f2e2420533e8240ef18e11",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "f8cf1e6e6ad3c3592337719d07cb738a5713378cef6fe8692d4cedc80ee6486a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "9ee52975488302fc4d0e47d66647851b3a9dfcc6a5ca10b69067c57b1fb0efa6",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "e0e1617729fa14ec020ef5c347f4c9a0307b39d689c758dbbb2c50e19ebd64e9",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "4323f8b209be2c59599292f1d9e61eb18a5980ca5575eaeef091395516a71350",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 8,
+      "sha256": "774896ed35c3a70b2eb6d83837cb8fd1235ce883d82e5e482776a8b50bc2c055",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/c7ccc19d-3578-40b9-96fd-3245d69a7cb6.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 8,
+    "clips_in_record": 8,
+    "clips_now": 8,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1",
+     "p08s1"
+    ]
+   },
+   "time": {
+    "sentences": 8,
+    "timed": 8,
+    "page_timed": 2,
+    "clear_clips": 8,
+    "story_clips": 0,
+    "pages_with_clear_audio": 2,
+    "pages_in_narration": 8,
+    "clear_page_seconds_total": 6.47,
+    "clear_clip_seconds_total": 23.17,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/8 — 옛 낱말 카드 그림 8"
+   ]
+  },
+  {
+   "unitNo": 13,
+   "story_id": "unit-fit-dress-up",
+   "title": "My Hat and My Shoe",
+   "book_id": "c40d48bb-ce9c-45f9-968b-bddc945ef124",
+   "bundle": {
+    "id": "81cd9c89-faa3-4ac1-8366-abf7be4e0cff",
+    "revision": 3,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "f70d43057ec25de3524bbbd4426b2b610fe23441755c893614f6260ff626aeb8",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "ae8bbbe08985747623791d6e1b69cbdc81cf3e4311a17f8334ef9028de093162",
+      "manifest_round": "r10-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "ef632e44f0ec1a7e76af481c4f6b9ec4927a9999c37cb263927c1d820e84cb29",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "cf51f5e36fbf66a567f0fde351bf3df2d394f81d14ada0c7f67f6e4ed6df4e9b",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "610033918df0fb7baf5307c4e673c53ed79f84e86a9171d11a1b5d22fe86936a",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d223a160a8b5bf2dfe0f78b7ac4ce8337e505d604b85dbb124e3fd546e854e9b",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "1dad0fdbfe3f96ee4e7bd47294b1109127451834a5af3debd51abbabe33fc10c",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/81cd9c89-faa3-4ac1-8366-abf7be4e0cff.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 6,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 18.63,
+    "clear_clip_seconds_total": 19.63,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 14,
+   "story_id": "unit-fit-animal-homes",
+   "title": "I See a Mouse and My Shoe",
+   "book_id": "9d6fd43a-4c8a-4a61-ac77-5fd9af58de45",
+   "bundle": {
+    "id": "97dcdb55-3845-4729-a480-1ede65f61193",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "90487168856598440f04d1c4180f264349a795028a6507d43235e525fb79a4f5",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 6,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "a5febcd6f0202e4bfd5eeee9dc081bde13e21c883312aa8d2646094fa63c3759",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "f2516137531d9a94f697c9e46ff693b80ba978b4617b6dc564e3a06a142b5ee7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "7b8a06aab6c7c8a8de934e212c602c05cad71ae06dc3d0e53eb7e1877da7da5a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "0c36a71b7455020cbb0980b00cf01b47c0e8d1d7adf33d6a1653bcc411e7e34d",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "bddcf0c767100abf9290c54c6af8bc73309e16c53948e7d5962159f3d5ab24f7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "1dbbbe87423e8cd3bd64d9cccdd66417330b3d3537f243fa7a2e2bda1995e021",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/97dcdb55-3845-4729-a480-1ede65f61193.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 6,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 24.06,
+    "clear_clip_seconds_total": 24.07,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+   ]
+  },
+  {
+   "unitNo": 15,
+   "story_id": "unit-fit-warm-cold",
+   "title": "A Hot Cup",
+   "book_id": "9ddd2935-7d35-46c0-93f0-87e5cafca759",
+   "bundle": {
+    "id": "816bd532-5ef9-4404-8be2-cfb9e18961e1",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "5802d8bb7342c56f2495367142aa012244d0315652016f2551f5563fbe1a7b54",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "e8d7ba224f76b56355bb898bad75a1f032584cb94a51df3f3f4f58aee4c286ee",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "2f1fae4944ba8d50a07d706466fdf1826959b5d298e79be7906c1bc7e84f18f1",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "81b380a4e7b4cfca5b00dab9f295814bd3dee32ed4b5ac35d76e1b1b2bc343bf",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d343809d5bb5c77d6cc2bf11e72f17c1704aac67697450f304fe312788df8c7f",
+      "manifest_round": "r11-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d594950466d7876eb46738ef23e5e926066314f08b10865188ff075ddde0f1f3",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "6ec76b74b106358eafddb075f452357939842473f8ebbfee49560f1d5da75e12",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/816bd532-5ef9-4404-8be2-cfb9e18961e1.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 6,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 20.1,
+    "clear_clip_seconds_total": 20.1,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 16,
+   "story_id": "unit-fit-feelings",
+   "title": "Rain or Sun, I Am Happy",
+   "book_id": "c0617b0c-42ad-476f-8770-0495faa7c6ab",
+   "bundle": {
+    "id": "543fbe82-b1be-41e5-867d-6efe77081037",
+    "revision": 2,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "e8413cbac196c3d45e913340ad6062916dbdc387ff3ea193fd5c2668d1427940",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "9f52d3d83ce73998298b64d7a6a7949f2ebd12319bc026e8eb488d9205f25015",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "e57c0a9427cb30f076bf3c69b69312f77e02cccb4b17b02fd51535edda5c9e35",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "62b3c2016d276a9ccf83cbe04fc1cce55dfa24ceb0f2661e3e8c103eb3de5a03",
+      "manifest_round": "r11-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "beeb90ee08b61babb6681713487d8ee96a64d89c78d0133929316cdf6eac278e",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "863c2c6dba28005bf222d242523d994ddd8e7eac1b7ae169413c62f4c8b5c071",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "5b8f59668e56020f0241825a872d9d736f0539b1f7905b447e27c7c4944da12e",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/543fbe82-b1be-41e5-867d-6efe77081037.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 6,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 20.42,
+    "clear_clip_seconds_total": 20.81,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 17,
+   "story_id": "unit-fit-garden-trip",
+   "title": "My Yellow Shoe",
+   "book_id": "81433e16-a65d-4b86-ac04-65e7d40b7cf5",
+   "bundle": {
+    "id": "4ccae302-e4a0-4027-9928-6b1468d3f7fe",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "ab90cd5d681aef73dd5169be6edb06aa4deb77a02bf6bdbcb8bead76a67bf420",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 6,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "21482c94b0dec74429f3909ae7885e5b59c7a6ef512ffda0fda45f5022d59c04",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "546dc7926d8342937a6f0f4d3ffda7f2648936d1f38d617117f5edfc7deff153",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "530469b0866af947c051a368baa3e8f6bbbb069663e1e195ddc20c27f2ba8c0c",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "b0c2ed286659e1aa5709182d80d003743456c4293408b63adffd48baeba61f17",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "cb0a01cf8551e9942b02e0a8ac45fa1b77c53db00041dc7e0eb52ca98ccba025",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/4ccae302-e4a0-4027-9928-6b1468d3f7fe.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 5,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 16.37,
+    "clear_clip_seconds_total": 18.4,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+   ]
+  },
+  {
+   "unitNo": 18,
+   "story_id": "unit-fit-outside-review",
+   "title": "Sun, Rain, and Me",
+   "book_id": "5e4215a7-6db1-4457-b564-73c9e8cb509f",
+   "bundle": {
+    "id": "0e8507d4-2c18-4250-9afa-51edc30c9641",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "97077c9e0bf49472ca7dbf378fd978a4628a6af1de01bf6b32e9ef784d55b303",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 8,
+    "story_pages": 8,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 8,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "acb71aa7af6b03663f24691ea653b3551f08a3c303a335222790dcfc1d610cf8",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "e97884047e26824cc0b40d159a36e25c919666fb6ebb0d4adbd777d1ea620335",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "b0c2ed286659e1aa5709182d80d003743456c4293408b63adffd48baeba61f17",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "1851113b9e195391a5d197a6627c79370da5356e68b33ef1cb964a50d6f14109",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 8,
+      "sha256": "b72eec0f4c567d6c00efef2b84ce995a0f3a7e034f107662ab9ecd5c472d2599",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/0e8507d4-2c18-4250-9afa-51edc30c9641.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 8,
+    "clips_in_record": 8,
+    "clips_now": 8,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1",
+     "p08s1"
+    ]
+   },
+   "time": {
+    "sentences": 8,
+    "timed": 8,
+    "page_timed": 7,
+    "clear_clips": 8,
+    "story_clips": 0,
+    "pages_with_clear_audio": 7,
+    "pages_in_narration": 8,
+    "clear_page_seconds_total": 16.91,
+    "clear_clip_seconds_total": 20.97,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/8 — 옛 낱말 카드 그림 8"
+   ]
+  },
+  {
+   "unitNo": 19,
+   "story_id": "unit-fit-hands-help",
+   "title": "This Is My Arm",
+   "book_id": "ec2cae6b-8b2c-4d5d-bc47-a65641ac8525",
+   "bundle": {
+    "id": "2e299f40-080c-4ed7-952f-747a3f737144",
+    "revision": 3,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "ea64278e6c4023162b3e160455212310906e9f0e5f5e88111232a2fba3c361ff",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "95398dc5da634a4952f2fb00d862a7dc13375e46bd372e08647f2c47936b2f30",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "af4850da0f97eb296110402259bae7eb6f182ca3a21a86126cec11314b23e61a",
+      "manifest_round": "r11-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "9a9810d46dbff826a52439bca59c1d6aac4248551180ac24a5d1daa39a677f2f",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "c3df777710ffa295b119cd3e2df4bfeebe395cf4b0a264b64484fb4fa015656f",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "22c51d762a42b26d40e05e5a4e34f6aa9959712b94109b653db453ab1a48f34c",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "9199759df83cb05ba0bed3e5659dfee1383e0c1b08aa88a1009604dedafc24e1",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/2e299f40-080c-4ed7-952f-747a3f737144.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 5,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 17.31,
+    "clear_clip_seconds_total": 19.41,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 20,
+   "story_id": "unit-fit-feet-go",
+   "title": "My Leg and Me",
+   "book_id": "e1e03e3a-30b4-465b-9bce-c0317c4d7422",
+   "bundle": {
+    "id": "0e960fb1-6ba2-4cfd-9a87-04acf17b7079",
+    "revision": 3,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "3444f4660ae3af2f01d8364ff710c3f994f478451a7a3afcda904eb419cf4b75",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 6,
+    "superseded_pages": 0,
+    "old_pages": 0,
+    "unverified_pages": 0,
+    "rounds": [
+     "23차 섬1 쪽 바꾸기"
+    ],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "01ec2aca52e81f79888f55e4b6dcb3f972c5085fbc5de75e1e086aae4f01a103",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 2,
+      "sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "5154bf9905796f7b14c2a12d0c3a67f165de6971565ef2ef83b1e661f97900d5",
+      "manifest_round": "r10-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 3,
+      "sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "a15183ce1de55e35d55314cc8458fdba7ab650c85f1580deaff0d57770ca9c2c",
+      "manifest_round": "r9-fix",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 4,
+      "sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "592ec59094ec4b75a7d87062e17c0431a9779fd6d86d8e9b83e851e3ec585212",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 5,
+      "sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "d09fd2fe5cdcb6b4572f50da14d284f790222782de420fd7904b4743fa8b7ccc",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     },
+     {
+      "page": 6,
+      "sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
+      "kind": "current",
+      "art_round": "23차 섬1 쪽 바꾸기",
+      "manifest_sha256": "1d49b48cd24c77737ab64e044d8d13b63c53874c8c341f7d445b657889bd9754",
+      "manifest_round": "r8",
+      "older_commit": null,
+      "why": []
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/0e960fb1-6ba2-4cfd-9a87-04acf17b7079.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 4,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 13.54,
+    "clear_clip_seconds_total": 16.72,
+    "story_clip_seconds_total": 0
+   },
+   "usable": true,
+   "r14_usable": true,
+   "unusable": []
+  },
+  {
+   "unitNo": 21,
+   "story_id": "unit-fit-look-listen",
+   "title": "Is This My Leg?",
+   "book_id": "16ff4a10-01c5-4130-92b1-3de7bf91489d",
+   "bundle": {
+    "id": "5803ceec-851b-4d61-bfe5-26565abf417e",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "40bac18d7bcf48f61c87adb67b7756718981652f731ecf1c4f3b231ac56059ce",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "a8d2c88ada792b0c16fa7d2f3a8b1b311490aef44c625eba6d5ff86902b5e8c8",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "65edc63253b8f99387bfa7cee38504d7b7831781633815d67567a9a88c77f5d7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "8c639143be00b317d75babc1a01aff9c7f886d7184007c7f37fe748b0e23c53f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "0c3489f785a2a76891a4d2b062b0ac41f8b73898f905f594b31ccda0edb1db9a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "2b593c71ba1eba572e7615262ce30f750541cf3097f092aa353c7f18af2d76ea",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "2b593c71ba1eba572e7615262ce30f750541cf3097f092aa353c7f18af2d76ea",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "b71cb089b4316e482843cb9199a1a54e1d0f00c705394b02edb60dc58af2fc2a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/5803ceec-851b-4d61-bfe5-26565abf417e.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 3,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 3,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 7.15,
+    "clear_clip_seconds_total": 15.75,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  },
+  {
+   "unitNo": 22,
+   "story_id": "unit-fit-night-day",
+   "title": "The Sun and the Moon",
+   "book_id": "1008b391-6cb1-412f-b054-974939c418f7",
+   "bundle": {
+    "id": "e40f918c-2afc-479d-9f0f-9b08cde14226",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "b0ca1609317dc21ea1b4bdc01b2cb72d1c46a442fccb247083b91bcf9cbd2b60",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 6,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "c102c258223856ccbb309a7a7d09fac55312ece955ae938f480d3a6192e6e324",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "384aad86ce7468cfca9e1b3df6780604863ecb67794074c5e6bf7a62ce19f117",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "75c8d5f3e5b7666671506ab3fcd9850a80c276051823196af33378a27dcc9d02",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "b5e123239530b8c9772fce5c25253a1b2a486e15131be28b55de4ef410107455",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "057050319d0b4580e2e3ccf36eae6abd05e230212500d9baac433646873c347e",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "774896ed35c3a70b2eb6d83837cb8fd1235ce883d82e5e482776a8b50bc2c055",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/e40f918c-2afc-479d-9f0f-9b08cde14226.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 4,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 14.45,
+    "clear_clip_seconds_total": 21.26,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+   ]
+  },
+  {
+   "unitNo": 23,
+   "story_id": "unit-fit-snack-party",
+   "title": "Bread and Milk",
+   "book_id": "6de8fc8b-615f-4365-85ce-5b49615ee3a6",
+   "bundle": {
+    "id": "89b03e99-2752-4542-88c9-af3add50bd09",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "4e6115fc1b3c4fbc95cbb3f6f9ecf9b4d70deac921f64c3dfbb675b76f84fc73",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 6,
+    "story_pages": 6,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 6,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [
+     1
+    ],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "99b76d73035382aa5d9bc941cac21ca157e26eabfb181f00948cb2fe0aa0956c",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": "bf46752391433788c3e23af2d9763c2f565965c8e37decd50b650d94aa3fca5a",
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "f57470c98b0a84b65e27ed36d4a49f5ab083336ddfa62a56345f541249ac05f4",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "52e5eb2f195253f2e4df1d151ad3bdec2999b466db93e6adc3895bc175a50137",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "c8f154d03716133f470e595eab72829aefcd50215793c307796e9154930f4666",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "4323f8b209be2c59599292f1d9e61eb18a5980ca5575eaeef091395516a71350",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "6c952f2d6834eceb47e922f2e9e337a3de8b03226c629763f9b355395e7e8c8b",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/89b03e99-2752-4542-88c9-af3add50bd09.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 6,
+    "clips_in_record": 6,
+    "clips_now": 6,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1"
+    ]
+   },
+   "time": {
+    "sentences": 6,
+    "timed": 6,
+    "page_timed": 5,
+    "clear_clips": 6,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 6,
+    "clear_page_seconds_total": 13.01,
+    "clear_clip_seconds_total": 15.12,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/6 — 옛 낱말 카드 그림 6"
+   ]
+  },
+  {
+   "unitNo": 24,
+   "story_id": "unit-fit-together-review",
+   "title": "My Happy Family",
+   "book_id": "6b4a9585-8d1d-455c-8b3c-1317dac9b938",
+   "bundle": {
+    "id": "07459d9d-1436-456b-b173-fe757e53afd3",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "d7815322055dae2f1deb4c90ea6fb18e423b64ff0cfa749b1e9c6b07c11c65fa",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "22a72028108bd6fa850dc22cd80e5433a2a3050fb144e10ffa8912e06a87b283",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "2b3d46e075b471ee299ca17b105377257e621e13c9f7316116e6b2a1c176ca99",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "651df479ae63346460fd6e544a6fa491e94dd397c982665e5875df686f33c50a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "8c639143be00b317d75babc1a01aff9c7f886d7184007c7f37fe748b0e23c53f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "d2493628f1780f995f71021d6837f0d90e5051b341ffa9a6c991c3e396ba7006",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "2aab536cf217597b1bae3a81cba21544b883684387dd59fbfd08b90d2f673503",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/07459d9d-1436-456b-b173-fe757e53afd3.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 4,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 12.17,
+    "clear_clip_seconds_total": 19.03,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  },
+  {
+   "unitNo": 25,
+   "story_id": "unit-fit-color-room",
+   "title": "My Yellow Shoe",
+   "book_id": "81014e84-5d18-4303-9261-3d179c7b71aa",
+   "bundle": {
+    "id": "47028155-1ebd-4191-889b-c97cf4088b9a",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "cd7555bbf2983a97cad48c301b2c36e4f24a0934dafb21449cb5fdc4939fea4a",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "90847011b0a822f6b6fc1aa5be3434426b5f8ea942d46ab29703bac52a0c953e",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "057050319d0b4580e2e3ccf36eae6abd05e230212500d9baac433646873c347e",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "ba8c66486131329e4023e62776ec6a63cf06328b06e0c623a31f10dc35d0708f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "e97884047e26824cc0b40d159a36e25c919666fb6ebb0d4adbd777d1ea620335",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "b0c2ed286659e1aa5709182d80d003743456c4293408b63adffd48baeba61f17",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "31d43955ef6b06ced64354a42908791118d3b374544975e061553219c2edada5",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "8c639143be00b317d75babc1a01aff9c7f886d7184007c7f37fe748b0e23c53f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/47028155-1ebd-4191-889b-c97cf4088b9a.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 2,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 2,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 7.32,
+    "clear_clip_seconds_total": 19.11,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  },
+  {
+   "unitNo": 26,
+   "story_id": "unit-fit-count-picnic",
+   "title": "One, Two, Three",
+   "book_id": "b642c367-f195-4c99-bbc3-aa9914c1c765",
+   "bundle": {
+    "id": "2bb7acb0-64d2-4f1c-bf0a-ec164215c734",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "0aeeb40f4e82338f4c6c7d064e6571815a75743788142c178f5f5f442744f55c",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "65b89696d0ac67c82cac298fcdbca7c9601fb72b6d9405a11879a71b611af6b1",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "624d7a3f977ecb9adb7b06d76e587db638cc82fefd4be1ab4d2397a4692438da",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "599291e564b5a3a8a3db9989b767f716b935edc9443693ec5487626089db7d1e",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "e17b12edc834be73e88c1b3d7d5aaadcbe2d483e34c02bafaf080302d884f567",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "0da543b7d03a97deb43d09f3f9f368b31c4718e9bd89a9453d2fb5ed8d23d16c",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "0df9ab3c1ecad8860837aca3175fa728bf6d6a1fe8fec0247d5a16aecaec7a0e",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "4323f8b209be2c59599292f1d9e61eb18a5980ca5575eaeef091395516a71350",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/2bb7acb0-64d2-4f1c-bf0a-ec164215c734.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 6,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 6,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 18.28,
+    "clear_clip_seconds_total": 20.77,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  },
+  {
+   "unitNo": 27,
+   "story_id": "unit-fit-family-trip",
+   "title": "My Family and Our Car",
+   "book_id": "350419bc-c3f1-4ebd-95d9-b83973d5bc91",
+   "bundle": {
+    "id": "15a4b22b-4fd8-48ef-acc9-d1ed577db705",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "d461315809a3bf75a6be1c1cad93c94bf03536f7c91071379ca1d644df3ef262",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 8,
+    "story_pages": 8,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 8,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "2aab536cf217597b1bae3a81cba21544b883684387dd59fbfd08b90d2f673503",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "9ee52975488302fc4d0e47d66647851b3a9dfcc6a5ca10b69067c57b1fb0efa6",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "5606fbfbfead4435a8c6e75bb01f71fdb2ba3d9a207d1eba02e12b57a09dc924",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "89c553e8d13629c4de77df1b8edfd7ac63f8fab911416c05ebcd3fadde8780df",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "2b3d46e075b471ee299ca17b105377257e621e13c9f7316116e6b2a1c176ca99",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "8c639143be00b317d75babc1a01aff9c7f886d7184007c7f37fe748b0e23c53f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 8,
+      "sha256": "ea37fd86c43606e9b07149c4648306362729389d9224da5bd2e67040bf247f00",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/15a4b22b-4fd8-48ef-acc9-d1ed577db705.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 8,
+    "clips_in_record": 8,
+    "clips_now": 8,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1",
+     "p08s1"
+    ]
+   },
+   "time": {
+    "sentences": 8,
+    "timed": 8,
+    "page_timed": 5,
+    "clear_clips": 8,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 8,
+    "clear_page_seconds_total": 16.61,
+    "clear_clip_seconds_total": 22.88,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/8 — 옛 낱말 카드 그림 8"
+   ]
+  },
+  {
+   "unitNo": 28,
+   "story_id": "unit-fit-animal-sounds",
+   "title": "My Ear",
+   "book_id": "e12bf339-936a-45e5-8c8a-a910649e7423",
+   "bundle": {
+    "id": "3903538b-8c00-439c-b571-cd758578bf88",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "bc6a3f4e7d3208348d377acbebdc9a02100754b2ee408de39b110dc26637ab60",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "65edc63253b8f99387bfa7cee38504d7b7831781633815d67567a9a88c77f5d7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "f6b01d2b38a6f4824115ab9100f0375ae3a7da7e034085a9003a826085f6de10",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "81c9835cb524225dc094c984ad261fef336d1a395d64088d66c5403dbf6d510d",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "e0e1617729fa14ec020ef5c347f4c9a0307b39d689c758dbbb2c50e19ebd64e9",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "f8cf1e6e6ad3c3592337719d07cb738a5713378cef6fe8692d4cedc80ee6486a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "530469b0866af947c051a368baa3e8f6bbbb069663e1e195ddc20c27f2ba8c0c",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "2b31951b0a52fbd50bc1f5145f35fe9794e51018ff88c4d2f9acdebb92d6e670",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/3903538b-8c00-439c-b571-cd758578bf88.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 4,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 15.22,
+    "clear_clip_seconds_total": 23.24,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  },
+  {
+   "unitNo": 29,
+   "story_id": "unit-fit-opposite-play",
+   "title": "Big and Small",
+   "book_id": "53f314d0-57f3-4dc1-b4ef-cd3a7e7b2008",
+   "bundle": {
+    "id": "4494b876-ecda-41ff-94cd-ad892bd248e9",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "7b9a033a96b0de84a97f6252bbfff7a21fbed2f12c1a18272ff075d14c8f404b",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "a23aeb1860361bb79018084bcec483a9ddb803e3a2a653d23bcb562d0da843de",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "9e9b34d4f55e275eb130b042c16e868ba64222f750d49916418e9caf4effa0fe",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "a26bb1a8b3a0f7b9e101a1e379f7f726509dd162f5e99d0ad68c5117eec432dd",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "76561a262db32ff5205f633b9eaede5e37d0f1ae1ed434961029aa46debfac19",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "f0b729ea504ebc5943fde42c5a22b6add0a8ee336eb67253ea23d0aae497bbe4",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "2363c3d23f3023e128b10b212fd3f08913cfc0359a7d63de0fff7c51810bb126",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "b72eec0f4c567d6c00efef2b84ce995a0f3a7e034f107662ab9ecd5c472d2599",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/4494b876-ecda-41ff-94cd-ad892bd248e9.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 4,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 4,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 12.13,
+    "clear_clip_seconds_total": 19.78,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  },
+  {
+   "unitNo": 30,
+   "story_id": "unit-fit-island-review",
+   "title": "The Sun and the Moon",
+   "book_id": "087d8a73-5c29-41ba-93b0-a7233ec8b278",
+   "bundle": {
+    "id": "d76c4954-4c09-4d98-961f-b6893b2fc103",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "84ce07d3b20c326094a9481362095eb059972b2c2a9bdf470afd249a2cf0dd9e",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 8,
+    "story_pages": 8,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 8,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "415cccaa1d8cbaa5f58844078bc5776ecc0e91fbd284c441a33a50e98f1e49a7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "89f5e27a4add8813b4d3690faa077d1900ec7d4db4b8b2ac352ac182cae53379",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "f8cf1e6e6ad3c3592337719d07cb738a5713378cef6fe8692d4cedc80ee6486a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "5541cb36015d829429ac28070bb1e540d9f1daa0b8155efd68605d8b1b90d9ae",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "50a5d3a3f03b9030cbbc3826802895f1315d49365db6b16370e14c40b2371fd8",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "8c639143be00b317d75babc1a01aff9c7f886d7184007c7f37fe748b0e23c53f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "b5e123239530b8c9772fce5c25253a1b2a486e15131be28b55de4ef410107455",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 8,
+      "sha256": "54fabf1f1c6c579368ce003610611fb0dcebc904e17801e428d18e45e04415f9",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/d76c4954-4c09-4d98-961f-b6893b2fc103.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 8,
+    "clips_in_record": 8,
+    "clips_now": 8,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1",
+     "p08s1"
+    ]
+   },
+   "time": {
+    "sentences": 8,
+    "timed": 8,
+    "page_timed": 5,
+    "clear_clips": 8,
+    "story_clips": 0,
+    "pages_with_clear_audio": 5,
+    "pages_in_narration": 8,
+    "clear_page_seconds_total": 13.59,
+    "clear_clip_seconds_total": 23.1,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/8 — 옛 낱말 카드 그림 8"
+   ]
+  },
+  {
+   "unitNo": 31,
+   "story_id": "unit-fit-colors-race-01",
+   "title": "I Can Run",
+   "book_id": "20d4f869-2729-45d6-8137-ca3a167b3242",
+   "bundle": {
+    "id": "c1d3cc46-febb-4c6c-99a3-87d83032a624",
+    "revision": 1,
+    "status": "draft",
+    "release": "dev",
+    "elements_sha256": "0dae3df3b6d3cfdb3c4422f29eff41be14792c579b7542659ddbcf4327ed3f51",
+    "stored_sha_ok": true
+   },
+   "art": {
+    "pages": 7,
+    "story_pages": 7,
+    "new_pages": 0,
+    "superseded_pages": 0,
+    "old_pages": 7,
+    "unverified_pages": 0,
+    "rounds": [],
+    "text_picture_judges_on_current_pages": 2,
+    "art_pass_not_in_db": [],
+    "page_detail": [
+     {
+      "page": 1,
+      "sha256": "f1c58d645f4afde8221dc419a2621e4b6a11c1b8363c13ac6ce7122253566815",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 2,
+      "sha256": "9ee52975488302fc4d0e47d66647851b3a9dfcc6a5ca10b69067c57b1fb0efa6",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 3,
+      "sha256": "f8cf1e6e6ad3c3592337719d07cb738a5713378cef6fe8692d4cedc80ee6486a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 4,
+      "sha256": "530469b0866af947c051a368baa3e8f6bbbb069663e1e195ddc20c27f2ba8c0c",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 5,
+      "sha256": "8c639143be00b317d75babc1a01aff9c7f886d7184007c7f37fe748b0e23c53f",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 6,
+      "sha256": "bddcf0c767100abf9290c54c6af8bc73309e16c53948e7d5962159f3d5ab24f7",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     },
+     {
+      "page": 7,
+      "sha256": "1471bbd0ed504999f3c88bf97ef83e15ddaa87f9c1d9687e3af5799079e9ff2a",
+      "kind": "old",
+      "art_round": null,
+      "manifest_sha256": null,
+      "manifest_round": "r9",
+      "older_commit": null,
+      "why": [
+       "옛 그림(그래픽 출처 없음)"
+      ]
+     }
+    ]
+   },
+   "r14": {
+    "ok": true,
+    "reasons": [],
+    "record": "scripts/play/open-books/audit-records/c1d3cc46-febb-4c6c-99a3-87d83032a624.json",
+    "model": "gemini-3.5-flash",
+    "served_models": [
+     "gemini-3.6-flash"
+    ],
+    "heard": 7,
+    "clips_in_record": 7,
+    "clips_now": 7,
+    "meaning_changes": 0,
+    "name_only": 0,
+    "no_clip_clear": [],
+    "no_clip_story": [
+     "p01s1",
+     "p02s1",
+     "p03s1",
+     "p04s1",
+     "p05s1",
+     "p06s1",
+     "p07s1"
+    ]
+   },
+   "time": {
+    "sentences": 7,
+    "timed": 7,
+    "page_timed": 2,
+    "clear_clips": 7,
+    "story_clips": 0,
+    "pages_with_clear_audio": 2,
+    "pages_in_narration": 7,
+    "clear_page_seconds_total": 8.07,
+    "clear_clip_seconds_total": 22.08,
+    "story_clip_seconds_total": 0
+   },
+   "usable": false,
+   "r14_usable": true,
+   "unusable": [
+    "새 그림 0/7 — 옛 낱말 카드 그림 7"
+   ]
+  }
+ ]
+}

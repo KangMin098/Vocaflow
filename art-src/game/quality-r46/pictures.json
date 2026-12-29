@@ -1,0 +1,493 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "report": {
+    "path": "output/course-r43/r2/pictures/results.json",
+    "sha256": "59df324a375d62f4d3f883340ce09af159ca96f400c12f81d8752bfce65bc81f"
+  },
+  "sources": [
+    {
+      "path": "apps/web/src/lib/play-content/sentence-picture-sources.json",
+      "sha256": "3428f98edcd0728d4fea59ec6001a63210e14a58382e53b99d1738d32807603f"
+    },
+    {
+      "path": "apps/web/src/components/kids/activities/PickFrames.tsx",
+      "sha256": "ea1da0d8c6ccdff340f53c1f6e8abac30b4c8224f7939886d32dab5bd6ebde55"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-word-change.css",
+      "sha256": "28fd66b6b169097324fe62add132d102ddb47074e64de44ea88c42a86540c7c9"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures.ts",
+      "sha256": "9c13adbddda08a7850c93c09d78ba30f7a5a494857b990add06b784ecc06e4fa"
+    },
+    {
+      "path": "apps/web/tests/e2e/play-course-art-r43.check.mts",
+      "sha256": "1832a5a12d71f25589b103ec2ebc015bc830f4b4cc11a84e13562c470c187a1e"
+    }
+  ],
+  "mapping": [
+    {
+      "word": "kick",
+      "src": "/kids/media/phonics-island/pics/kick.webp",
+      "alt": "차다 그림",
+      "refs": [
+        "i3-l11-u6-day-4-activity-1",
+        "i3-l12-u1-day-4-activity-3"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r44/kick.webp"
+    },
+    {
+      "word": "pick",
+      "src": "/kids/media/phonics-island/pics/pick.webp",
+      "alt": "고르다 그림",
+      "refs": [
+        "i3-l12-u1-day-4-activity-3"
+      ],
+      "display": "/kids/media/phonics-island/pics/decide.webp"
+    },
+    {
+      "word": "drink",
+      "src": "/kids/media/phonics-island/pics/drink.webp",
+      "alt": "마시다 그림",
+      "refs": [
+        "i3-l12-u1-day-4-activity-3"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r46/drink.webp"
+    },
+    {
+      "word": "play",
+      "src": "/kids/media/phonics-island/pics/play.webp",
+      "alt": "놀다 그림",
+      "refs": [
+        "i3-l12-u2-day-4-activity-3"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r46/play.webp"
+    },
+    {
+      "word": "draw",
+      "src": "/kids/media/phonics-island/pics/draw.webp",
+      "alt": "그리다 그림",
+      "refs": [
+        "i3-l12-u3-day-4-activity-3"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r45/draw.webp"
+    },
+    {
+      "word": "take",
+      "src": "/kids/media/phonics-island/pics/take.webp",
+      "alt": "가져가다 그림",
+      "refs": [
+        "i3-l13-u1-day-4-activity-3",
+        "i3-l13-u6-day-4-activity-1"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r46/take.webp"
+    },
+    {
+      "word": "write",
+      "src": "/kids/media/phonics-island/pics/write.webp",
+      "alt": "쓰다 그림",
+      "refs": [
+        "i3-l13-u2-day-4-activity-3",
+        "i3-l13-u6-day-4-activity-1"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r45/write.webp"
+    },
+    {
+      "word": "bake",
+      "src": "/kids/media/phonics-island/pics/bake.webp",
+      "alt": "굽다 그림",
+      "refs": [
+        "i3-l13-u6-day-4-activity-1"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r46/bake.webp"
+    },
+    {
+      "word": "skate",
+      "src": "/kids/media/phonics-island/pics/skate.webp",
+      "alt": "스케이트를 타다 그림",
+      "refs": [
+        "i3-l13-u5-day-4-activity-3"
+      ],
+      "display": "/kids/media/phonics-island/reviewed-r45/skate.webp"
+    }
+  ],
+  "art": [
+    {
+      "word": "kick",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r44/kick.webp",
+        "sha256": "6325c0d6e5ec0bd467ddcc66e30badb5537dd988d3659c9be42ab4cfe3677810"
+      }
+    },
+    {
+      "word": "pick",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/pics/decide.webp",
+        "sha256": "311e09d7f20dab09b430386b31dd39fe7279537f0ea0f7dbd964776b2879df47"
+      }
+    },
+    {
+      "word": "drink",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/drink.webp",
+        "sha256": "85b7553f70ee8aade5dcc62a102e4d3137b9991c5e9459dc27c419b01c3d312c"
+      }
+    },
+    {
+      "word": "play",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/play.webp",
+        "sha256": "458ee39e07e122e37b6c4a8e186d2202b32cb214e539ec9a362bd62d6bd3fe8b"
+      }
+    },
+    {
+      "word": "draw",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/draw.webp",
+        "sha256": "ec7ecbf195f12bed5e79063358fca5611359984d40951588739e48d3a5b5e0b4"
+      }
+    },
+    {
+      "word": "take",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/take.webp",
+        "sha256": "199844b7765b9362ce718c5a8bb46f0869ad94ac8ae138994d54262b9d6806fe"
+      }
+    },
+    {
+      "word": "write",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/write.webp",
+        "sha256": "02e8b40e0ee88bc6800f5152d681dec037bc237c24cbd2ee0616e49eb0b8d991"
+      }
+    },
+    {
+      "word": "bake",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r46/bake.webp",
+        "sha256": "505847d664a73f3074e9cdc7c643a08f4ddf8123f357b628ee42765a3b688e4a"
+      }
+    },
+    {
+      "word": "skate",
+      "webp": {
+        "path": "apps/web/public/kids/media/phonics-island/reviewed-r45/skate.webp",
+        "sha256": "861154d5ccd3161423173ff2b7086f411b7ad032be56bb9103186f9434352476"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "preview": {
+        "path": "output/course-r43/r2/pictures/grid-0.jpg",
+        "sha256": "9b8857cab7b84de950c760793227538f551a19da75321f33a80d28044c25f19e"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u1-day-4-activity-3-1.jpg",
+          "sha256": "021472da7ee33c7a266a87121f843261f2b0e8b7ddfece4cbd4db98da7d1b0ce"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u2-day-4-activity-3-1.jpg",
+          "sha256": "c3b21ad0628bb2a213104fc983c25292f50dad1bf62dfd12a30dc41639510b68"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u3-day-4-activity-3-1.jpg",
+          "sha256": "1c46ac5e6382769bf33ee132e09e652ec5ce9ea67d8aa83a264ca55a20c2723b"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u4-day-4-activity-3-1.jpg",
+          "sha256": "85a7f0132b494fd90e03601dd4682d22969248a4c3aa3530ed5c5466525a48d0"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u5-day-4-activity-3-1.jpg",
+          "sha256": "744a3c138da623126d28083a0045c18d8bc32a8dc4d958f56b7c663e9407f9e8"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u6-day-4-activity-1-1.jpg",
+          "sha256": "3facd16c05cf233f0010f0ebf0ad6b2a16439f55cc0a158b4e2caf235282065f"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u6-day-4-activity-1-retry.jpg",
+          "sha256": "3a786fc4f82985ad785229660189e1db2925791c9c67bc74976a6f436038ecef"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l11-u6-day-4-activity-1-solved.jpg",
+          "sha256": "16b8ab9fb0443551ffa91860a087eb5184c61968f2f0a268632ef02dc3c8e338"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l12-u1-day-4-activity-3-1.jpg",
+          "sha256": "d86822f7d6562974482eebfbb92d45091fba168936f3fb265b05006e585f5bff"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l12-u2-day-4-activity-3-1.jpg",
+          "sha256": "6e20422509fd8749765687f1ecbb5d6d3d29aea880f561299087b0f56870a71e"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l12-u3-day-4-activity-3-1.jpg",
+          "sha256": "ef81affe6f4a05936e0bd7baa104e4aa504c2aadb23587790f887a59a28ed04f"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l12-u4-day-4-activity-3-1.jpg",
+          "sha256": "9095c6cedf5fd066971267a3a5033c6abb964118b78a59485acddac0ecf9559f"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/pictures/grid-12.jpg",
+        "sha256": "a4b21ed68c0c8d2e8e4dfcf194e8f1ab7e2899a9de79c357a3f5159de4b6846e"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l12-u5-day-4-activity-3-1.jpg",
+          "sha256": "5332c10226c076c66ad2319578b1ea2347d2b6ce049ea3b778f8d4afdba7552d"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l12-u6-day-4-activity-1-1.jpg",
+          "sha256": "68b44720662163b43c3d8db0aaacdf9843033742da999302dd6ac6a9bcc708f9"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l13-u1-day-4-activity-3-1.jpg",
+          "sha256": "2514eed96f9b0c9aa259bd91cc7323ba30766971e464ea47fb4e3e323e3e8281"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l13-u2-day-4-activity-3-1.jpg",
+          "sha256": "e79f153422e7ae9dfc6b826f0c3a9a118bee32f2315df04e661f63663d6ed8c9"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l13-u3-day-4-activity-3-1.jpg",
+          "sha256": "5349444a408488d9c6e7f68afc3ced802e45c907631b16c7a1a53ef0a2e48d32"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l13-u4-day-4-activity-3-1.jpg",
+          "sha256": "2f0cff8fb89bce24fb08d548df843cc21c0e9d69cafedd77ad8a937aef2995a4"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l13-u5-day-4-activity-3-1.jpg",
+          "sha256": "3b78ef9aa07ef28565f46999fb5417a9526e6b258859626eb76cfc60d6c282f7"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l13-u6-day-4-activity-1-1.jpg",
+          "sha256": "ec4d5d9cfa40e079e1e97df6b32b5a416f677ff7d4802de86300eb4ffbb3941d"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l14-u1-day-4-activity-3-1.jpg",
+          "sha256": "a703da1967783d2ddcea3b1e222d905806ce448adee423b29e4709be519a0f5c"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l14-u2-day-4-activity-3-1.jpg",
+          "sha256": "32afc3010c450b60d9885f6f8ad17d3bbbd9c40b0ca111871b84e0004d37d7c2"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "a35f8f9f8d0f7c91a114a4b5cf0b9d2a2f61a0e4cf4c0cbb7c82bca688584091"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l14-u4-day-4-activity-3-1.jpg",
+          "sha256": "5b7c9d5249f1df8ad3c783a24b6bf07714cc5cf3e601e6938b225fa9ef812fe2"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/pictures/grid-24.jpg",
+        "sha256": "3dd3b696b9a39394fe965b27e1f2c2bc2b1280eec482086fd0bb107a2a7afa38"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l14-u5-day-4-activity-3-1.jpg",
+          "sha256": "83c5c3ef60919c1226bfa8c8d15487644208a969fa1d58eda7b74d292b2a0dcc"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l14-u6-day-4-activity-1-1.jpg",
+          "sha256": "201e45cfc35534e2e28afbe85897de75cc1c2a00e14697731bcf367d1a5d4270"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l15-u1-day-4-activity-3-1.jpg",
+          "sha256": "7db30e5181203f1d557241374bbb253358bfd5ba72e410470240a51c35e02562"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l15-u2-day-4-activity-3-1.jpg",
+          "sha256": "e96bfa627bdfe4beb47ceb7e1aa20c54d459f475ede8ae7f0e2f8e83e68c566e"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l15-u3-day-4-activity-3-1.jpg",
+          "sha256": "6c34100bcc396069dc51be6d1a5d1a78aab3b964a9a909d0f4843ed72df2dc64"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l15-u4-day-4-activity-3-1.jpg",
+          "sha256": "c38c0ef55e89ce61e0f05c38258306aa25aaf694e22656be9e4afc94b59ec21a"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l15-u5-day-4-activity-3-1.jpg",
+          "sha256": "12b3c915b4d34cd046575c2a7911ca3780efd556ca02acac52b4625eaf7d9001"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1024-i3-l15-u6-day-4-activity-1-1.jpg",
+          "sha256": "11bceebe7d669e82712c8ffe30d91d81d8ac3ab4934da2114f0e521e4a9cc517"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u1-day-4-activity-3-1.jpg",
+          "sha256": "dd9fadff08c0772e4912f4d0a6465d4c02247cf9a67267431192f6f337a9181f"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u2-day-4-activity-3-1.jpg",
+          "sha256": "4fb9ce6587f9d31a2c4fb81926da5dda9bad9e53cff3d626ff66484d56c559ab"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u3-day-4-activity-3-1.jpg",
+          "sha256": "22b136f200a73984d22d00b46291011e4e280de0cbd87ee15e40021d1977a7d8"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u4-day-4-activity-3-1.jpg",
+          "sha256": "753cda6060f1197224b78761a056f6d285960bd9dcecf7cbd47ba3ba63b6b41b"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/pictures/grid-36.jpg",
+        "sha256": "c799631dbe63bb6e43885c193e358c9e0ef90fef7aa083f5bae5d6011d98bc82"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u5-day-4-activity-3-1.jpg",
+          "sha256": "8fdf882fa714fa05b4a63ee5fa6bd961297e12b07a92c6a09b5717ad08f0345e"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u6-day-4-activity-1-1.jpg",
+          "sha256": "91a97337bb7c4cb1585fb85db2736f34d985171065baecc897097140b8b6e90e"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u6-day-4-activity-1-retry.jpg",
+          "sha256": "7204a636e55d59e2587a7e54b9e8c6155e0355e343431c4ce0d5fa06408bbb44"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l11-u6-day-4-activity-1-solved.jpg",
+          "sha256": "b2265c16371436ddd044ec1b4775a69fe868ad455c725ebc756ea09bddfabfac"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l12-u1-day-4-activity-3-1.jpg",
+          "sha256": "1718d3cf94f64d9ea7c2a4ec0ce9e6cf620af6be2355be1dc7ef0052b693bdb3"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l12-u2-day-4-activity-3-1.jpg",
+          "sha256": "94df75caa90cd3681469583c9965aeee29e9c471a7b533739f59b462e188c407"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l12-u3-day-4-activity-3-1.jpg",
+          "sha256": "c60e52cfda78ba90e0e06ba8d0b620b33f5f61692d9adb64176b3807fe5eb329"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l12-u4-day-4-activity-3-1.jpg",
+          "sha256": "82b8dca673da2192496592f59d42782f43c750636606b18ef692ffa8141d2a81"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l12-u5-day-4-activity-3-1.jpg",
+          "sha256": "06eb813af9b3cda85a667e1b068d09c27e3f5a92be6d0a2c01dcd64e2781f0fb"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l12-u6-day-4-activity-1-1.jpg",
+          "sha256": "d7d4c8b0f70f24bac904d503b0250b297f00fb0f6e8f057ea0f57bd4bfa8983b"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l13-u1-day-4-activity-3-1.jpg",
+          "sha256": "2fc90e8973c793e60defd1751e03bf2e08d9e975bf128332f0c7364de4be19e9"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l13-u2-day-4-activity-3-1.jpg",
+          "sha256": "dc6a623563e02b8c17769db4b8c2c3d5508e6d9b04d691a6a9feb8962c35e147"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/pictures/grid-48.jpg",
+        "sha256": "5b0c2307c7bbfc178c2010b0b7a06546b037dd418d178448b21c534d91085b6d"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l13-u3-day-4-activity-3-1.jpg",
+          "sha256": "cd9483463f402be748b8b7af4df3294f8005fb6c7f271a6555656bf61b80d762"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l13-u4-day-4-activity-3-1.jpg",
+          "sha256": "d38f77bc1ce5b4e48d6fe0f9400d717c4922b918dccf29cc524eaba21f0fdaef"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l13-u5-day-4-activity-3-1.jpg",
+          "sha256": "7fdc046dcd6c82ed413b59929f20bb3bcff052368cd7e7711c3105c9b56eb9fc"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l13-u6-day-4-activity-1-1.jpg",
+          "sha256": "421f2c1f67cb56dae2f30d9c6320f3dae48e12f3254635af13ff9416ad825aa8"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l14-u1-day-4-activity-3-1.jpg",
+          "sha256": "cf2e8a43be5f63b6fab7714e8dfe5d0c490937208f5db3e527ddf8f272eabea2"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l14-u2-day-4-activity-3-1.jpg",
+          "sha256": "149caaafa143a77c158df02a7e3981d84cc5441228de41d6b01ea24cbc885486"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+          "sha256": "be2e2249fad08ac126c6f8c8ca3868e23ae1424924f3305fc15cf7e1d911ff89"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l14-u4-day-4-activity-3-1.jpg",
+          "sha256": "6ddf2de864ae7ced5896cbdf8a6e024a646c16f62d72e0beb9d0cff9386d2a53"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l14-u5-day-4-activity-3-1.jpg",
+          "sha256": "06905c4398e2277b3e3d39403dc27f246aafedebb1457aa716176e58e601eb44"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l14-u6-day-4-activity-1-1.jpg",
+          "sha256": "15e0deff4f12a50c73600b04dd32805118d1a8448a97ad0965563bad253d727b"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l15-u1-day-4-activity-3-1.jpg",
+          "sha256": "eff6a618916c8a053722f5fb58848962b8c4d0ded233a5261cb86eed4dff852d"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l15-u2-day-4-activity-3-1.jpg",
+          "sha256": "e8087704aaac862d2cd5888dc2771544f08f96f862baed2f92205a32d6ed92bf"
+        }
+      ]
+    },
+    {
+      "preview": {
+        "path": "output/course-r43/r2/pictures/grid-60.jpg",
+        "sha256": "8efec6e4535867d46bbd5e089a94ef02032d6404ea2fc2909d6c20d8d6b9bef8"
+      },
+      "images": [
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l15-u3-day-4-activity-3-1.jpg",
+          "sha256": "d368efa88939e591e84cb83b8ccd1f3ce08dc9d1527bdc49a493eb33dd1e332a"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l15-u4-day-4-activity-3-1.jpg",
+          "sha256": "283bdd3c1df599d4d9ded2eced65d55146e32d2eb1e145ae3737df1bd752558e"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l15-u5-day-4-activity-3-1.jpg",
+          "sha256": "983225cce8ba306c2089a8ff29c8417f8347c75f79c1c71f837ddbb9354f7eed"
+        },
+        {
+          "path": "output/course-r43/r2/pictures/1180-i3-l15-u6-day-4-activity-1-1.jpg",
+          "sha256": "fa9b81781147150a16afc555649064a5cc8412efcff554aa63dd0263b2fefc5b"
+        }
+      ]
+    }
+  ]
+}

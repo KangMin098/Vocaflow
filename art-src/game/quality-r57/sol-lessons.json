@@ -1,0 +1,95 @@
+{
+  "input_sha256": "963b20d20a833824ad4df81d61b329baad315f6584fb4aca01bfb730ffc2d7d4",
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.2-sol",
+  "actual_response_model": null,
+  "scope": "로컬 합성본 1024×768 및 1180×820의 낱말책 6장, 챈트 2장, 문장 6장",
+  "verdict": "HOLD",
+  "display_verdict": "PASS",
+  "occlusion_verdict": "PASS",
+  "screen_verdict": "HOLD",
+  "checks": {
+    "book": {
+      "display": "PASS",
+      "r41": "HOLD",
+      "reason": "arrive의 여행 가방·현관·발자국, decide의 손에 든 사과와 접시, ice의 녹은 물, cheese의 구멍까지 양 폭에서 선명하다. 진행 띠와 책갈피, 넘김 단추가 그림을 가리지 않는다. like·ice와 cheese·see 조합에서는 납작한 외곽선 동물과 입체 재료 사물이 같은 종이에 놓여 윤곽과 그림자 깊이가 뚜렷하게 달라진다. arrive·decide 조합은 일관된다."
+    },
+    "chant": {
+      "display": "PASS",
+      "r41": "HOLD",
+      "reason": "쪽지와 전화기 두 개 및 스피커 세 개가 읽힌다. 같은 휴대전화 그림으로 소리를 구별하는지 정지 화면만으로 판정할 수 없다. 음표 단추의 바깥 표시가 중앙 카드 하단 그림자와 닿고, 주황색 평면 사각 단추와 우하단 평면 안내 캐릭터가 질감 있는 무대와 동떨어진다."
+    },
+    "sentence": {
+      "display": "PASS",
+      "reaction": "PASS",
+      "r41": "PASS",
+      "reason": "문장·스피커와 세 보기의 간격을 유지한다. 손 표식이 왼쪽 높은 단의 오른쪽 하단 가장자리에 조금 걸치나 낮은 쪽 지목과 높이 차이, 골대와 토마토 윤곽은 보존된다. 오답은 해당 한 칸을 흐리고 다시 듣기를 보인다. 정답은 토마토의 체크와 아래 진행 발자국이 분리된다. 받침과 카드 두께, 세 물건의 섬유 질감이 어울린다."
+    }
+  },
+  "limitations": [
+    "14장에 한정한 시각 판정이다. 실제 제품 수용, 전권 수용, 음성·채점·터치 동작은 미확인이다."
+  ],
+  "hash_scope": "처음 대조할 때 입력의 소스·화면 SHA 전부 일치했다. 저장 직전 reviewed-phonics-material-r57.generated.json만 후속 시안으로 바뀌었다. 최초 화면 14장과 나머지 입력 파일은 저장 시 재대조했다. 보완된 대응표는 이 기록 범위 밖이다.",
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "captures": [
+    {
+      "path": "output/course-r43/r2/pair-r57/1024-ice-2-6.jpg",
+      "sha256": "338821848db3c8bbb8e2941667c043f142d080e2a79f356d3ca3c6dbf0c26273"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1024-ice-2-1.jpg",
+      "sha256": "c854c98c9001bf7e529e5a9fcd1b0426cda4b698bf27cdd2c43581e8f41f5b55"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1024-cheese-10-1.jpg",
+      "sha256": "3c2e64aaaf75e1c4239e68803add9ba8d000ca5aa13448b371d9f73b11fb2ecb"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1180-ice-1-1.jpg",
+      "sha256": "e7316010faa051ab717d9d044931ec8e54840d8cd56f5aee3a20c509ed298075"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1180-ice-1-2.jpg",
+      "sha256": "4692f0be681af1e36abc57fd7e3cf493301ce85004a71329446e6b82d8938cf0"
+    },
+    {
+      "path": "output/course-r43/r2/pair-r57/1180-cheese-10-1.jpg",
+      "sha256": "7fd3ce99b7a91d2abf8129b5e25dab6728ba9d825447cce795533a6a3900d950"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r57/1024-phone-0-1.jpg",
+      "sha256": "0ba4a47bec4f7b6604e835f249ced38968bc7604ea613149ba04914a8abb8323"
+    },
+    {
+      "path": "output/course-r43/r2/duet-r57/1180-phone-0-1.jpg",
+      "sha256": "fa84e01672aa77b346237b35f8589e4cb94b8b2ae2541bff9e0b5a9871aa585d"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1024-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "c8c25ef34df6d05e001560455778200fd8fa8a77a4486d774cc37f684ca8258b"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1024-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "b0607e625e754458fa91e4b104a746be5d50a63637204ff14a9963036bc46218"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1024-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "ffd4bf8f7ee23c8e686aae48f96288d4fda97fd486be936d412c2beb08d3261e"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1180-i3-l14-u3-day-4-activity-3-1.jpg",
+      "sha256": "63f15e4588c72b17a220bb2fd295a19d3ff5489a10211af722f7c09bbaff7442"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1180-i3-l14-u3-day-4-activity-3-retry.jpg",
+      "sha256": "19eb872164d138eb984d2437e93d4bd51c654edec65ee16797fe9a2ca1974105"
+    },
+    {
+      "path": "output/course-r43/r2/tomato-r57/1180-i3-l14-u3-day-4-activity-3-solved.jpg",
+      "sha256": "7250db24e5948ae3e4deec6466618c4bed57750e6a2fa66e50e5a4250aa28e24"
+    }
+  ]
+}

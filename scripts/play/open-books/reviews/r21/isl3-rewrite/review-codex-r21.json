@@ -1,0 +1,39 @@
+{
+ "model": "gpt-6.3-astra",
+ "reviewed_at": "2026-12-25",
+ "stories": [
+  {
+   "id": "unit-fit3-i3-l11-u3",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "1쪽 'The weather is hot.'은 해 그림만으로 더운 날씨를 확인할 수 없다. 초록 모자, 파란 재킷과 코트는 그림과 일치하며 질문의 정답은 4쪽 재킷으로 유일하다."
+  },
+  {
+   "id": "unit-fit3-i3-l14-u3",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "1쪽 'My old soccer ball!'에서 축구공이 오래되었다는 특징은 그림으로 확인할 수 없다. 7쪽 'Kick the ball low!'에도 축구공만 있고 낮게 차는 동작은 보이지 않는다. 질문의 정답은 3쪽 물병으로 유일하다."
+  },
+  {
+   "id": "unit-fit3-i3-l14-u5",
+   "picture_match": false,
+   "language_ok": true,
+   "kid_ok": true,
+   "question_ok": true,
+   "verdict": "fail",
+   "why": "2쪽 'My house is in the town.'은 집 한 채만 그려져 있어 동네 안에 있다는 위치를 확인할 수 없다. 흰 구름, 빨간 자동차, 노란 버스, 빨간 장미와 웃는 엄마는 글과 일치하며 질문의 정답은 5쪽 버스로 유일하다."
+  }
+ ],
+ "model_self_reported": "GPT-6",
+ "at": "2026-12-25",
+ "review_kind": "ai_review",
+ "judge": "codex",
+ "runner": "codex exec (codex-cli 0.169.0, -s read-only, 그림 17장 -i 첨부, session 01a2ab31-ae2b-7301-bf93-e031836731e0)",
+ "prompt": "codex-judge-prompt.md (_UNIT_FIT_ISL3_REVIEW_PROMPT.md + 입력; why_pictures·changes 는 빼서 글쓴이 근거를 보지 않게 함)"
+}

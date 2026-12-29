@@ -1,0 +1,2874 @@
+{
+  "review_type": "ai_review",
+  "selected_model": "gpt-6.1-terra",
+  "actual_response_model": null,
+  "input_sha256": "7582b83c901bb10a2fecb1d2e60146d523fe935c2b877f7aeeec90cd32efe85f",
+  "scope": "15개 모음에서 35권 180쪽의 양 폭 360장 정지 화면을 확인한 표시 판정. 개별 화면의 음성 작동이나 책 전체 학습 내용 수용 아님.",
+  "layout_verdict": "PASS",
+  "voice_fallback_visual_verdict": "PASS",
+  "overall_r41_verdict": "HOLD",
+  "findings": [
+    "모음에서 페이지 안 그림과 듣기 대체 원형 표식, 이동 조작부가 보이며 눈에 띄는 잘림이나 겹침은 발견하지 못했다. 판정은 모음 크기의 정지 화면 범위다.",
+    "듣기 전용 표식은 의도된 대체 표시로 식별했으며 실제 음원 재생, 음질과 동작은 확인하지 않았다.",
+    "입체 종이 무대에 기존의 평면 아이콘과 단순 도형이 함께 표시되는 쪽이 있어 화면 전체가 사용자 R41 참조 수준에 도달했다고 판정할 수 없다."
+  ],
+  "books": [
+    {
+      "id": "i3-l11-u2-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-1-1.jpg",
+              "sha256": "446042b88b7a2c3530832dcaba5989aff1cd4f5475270a2372435227c9ca9e68"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-1-1.jpg",
+              "sha256": "8fa32aea6e1d863beb56f657fdc583c1caec04c3e2c9dd3f82f730fb73cf274f"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-1-2.jpg",
+              "sha256": "ac4034549e3594ab4c19c7e2b780d2cace1ea768b7b0ebaffdb8199817fe91b2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-1-2.jpg",
+              "sha256": "00a7fa994d584de0dcf0783269f489d39fa07498dd253debb37e7c229a55cb7a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-1-3.jpg",
+              "sha256": "98e5bf497154384ade7ae5d05f01a7c9949aaefbbc18901c8b537982d3d25bd5"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-1-3.jpg",
+              "sha256": "93b80d4e1123ee9178f16c62ecf7891d7d2869667f36f6999e87e1716e321aa8"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-1-4.jpg",
+              "sha256": "9eba90feae16c8bd8d93e589072b15e8c27e69b7e52abfb672b308594c30ab9b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-1-4.jpg",
+              "sha256": "3d588b395381e457fbe7bce46ba108b78c0ce3a0d0f3598b282d2d292f109e1b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-1-5.jpg",
+              "sha256": "0b7fa20553a37d8295f7611f64267a5322daa7548780550abd77072638ced715"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-1-5.jpg",
+              "sha256": "6d1652487a15d4afde498ed583f33feedb4ca70c94064a074455f8945e68d476"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-1-6.jpg",
+              "sha256": "5e952c9b304bdc414df345f58c9d12114dea1fa5cdc1830f394b499a60a16127"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-1-6.jpg",
+              "sha256": "99249f7591bd09d8b223c51c963267ee6084a855548f2ef3bbb0a75ed6d42230"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l11-u2-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-2-1.jpg",
+              "sha256": "3b5000f8ca04f44d3559d73a3818209e158dac49ca12d6d3cde6d60aed14bae7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-2-1.jpg",
+              "sha256": "d1a06fb9206f75e199ca7877cb977a777494ad55d6e4dd7600d7c15061392aeb"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-2-2.jpg",
+              "sha256": "9a79329f4c0aeb1c5eb5ad1390708b3004023625c02d7505c6bbeda0483f4ee7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-2-2.jpg",
+              "sha256": "69723e07f8573d0f2aa11bc64206da4369b25a719ee8613d567feb3ca461baa0"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-2-3.jpg",
+              "sha256": "f78ad5140573014a74fd31b8d50f7773a5fb1f1c5e4af8d7a3390915fecce8a1"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-2-3.jpg",
+              "sha256": "3ac16208e2954c947b5053148189bcd9fac00f8c75e5ea095e5d542b5a11f182"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-2-4.jpg",
+              "sha256": "9fa322e0761c62fc17c4099e31f7672d0b48cb3491b8e88a737cd8787ffde9bd"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-2-4.jpg",
+              "sha256": "5482e9dfcc757e39ec81e9d22a52011ca45e19e8008ffc1110129190586d9815"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-2-5.jpg",
+              "sha256": "a1287fae9d90de013949375dbafc1e9f0f4d61fb13c327eeeed03ef6402bff50"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-2-5.jpg",
+              "sha256": "1d33a2d6e9efe6cb6de9a920fbe5827054a8ee38e3c61058fd40270edbea2e7e"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-2-6.jpg",
+              "sha256": "48fb4a609b7307196989996eb68a5c5a2569799f8a998b4fc1d3446e6f4435c5"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-2-6.jpg",
+              "sha256": "f9219e9c2915b2c8263fdf4eaa017f9725e7e8aaef73408ee557682aa1374cdc"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l11-u2-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-3-1.jpg",
+              "sha256": "0cbe88a2dad85d041831ea5e91744cf61346caa2dbc737dc8acdbdb687221c01"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-3-1.jpg",
+              "sha256": "e569f710ad6f4be72511e6c17e6f68b5d4cef6dbddd7a4613c2b250197cab096"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-3-2.jpg",
+              "sha256": "60a6a2ecd91a2da9e414ab1011350038ade23cef304b3cfc5746f937d7b08b29"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-3-2.jpg",
+              "sha256": "c290940ee55fc267544163994af3125d07028fb223ac0d18b173c49bbf9fbb14"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-3-3.jpg",
+              "sha256": "30371206ebb72c8709dd397da0766484868f10810a9f654fc93fbd482f763172"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-3-3.jpg",
+              "sha256": "0c51933332b296e60daf70311937e1d67651a30745c8c62f5bbae4969e02818d"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-3-4.jpg",
+              "sha256": "2475c7032d58f7082dde044c9447d255168039035190ab69d0390718e30c880e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-3-4.jpg",
+              "sha256": "9eee2cd4d04572deb8bf7eafd9456b8e3ffbe82d5989f55dc0f8fba0478c1e81"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-3-5.jpg",
+              "sha256": "35aa5071d44c4d5dac912444f506e7f6b3135565aae57515242292ac70de620d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-3-5.jpg",
+              "sha256": "a4c2c87a403dae45e4b7ac77f3902d0e17d767ac23868f1506a997585b75a826"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-3-6.jpg",
+              "sha256": "24cb64c951ec810f772df39766b2443ff9d417e3b0d08cf5c3aaf74a67a66042"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-3-6.jpg",
+              "sha256": "3d1062d5e8bb74b3ea7e4e914737b8a193db76e3e4255e40c86535c12ad14f13"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l11-u2-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-4-1.jpg",
+              "sha256": "684c40a011cbd2c6e9ae0028f345271af694d7da893ef32beb2ce15319e6e2e0"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-4-1.jpg",
+              "sha256": "a1278377b6573aaa30b2ce2a4f0bfd6e04143cf094b7394af87c13cddaa5939b"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-4-2.jpg",
+              "sha256": "6b3fb1a705da4daeb4ca5a1280b14bff3302e0d3b3ad7684327671cd3b75c8d8"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-4-2.jpg",
+              "sha256": "38ff10b0dedc49694f525fad44565d91a36e31ec5d48ac89d55e1eba79d84f72"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-4-3.jpg",
+              "sha256": "46ed83c163ee704eb2175ab629af28e025764a4579595099c852710aac07c229"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-4-3.jpg",
+              "sha256": "509e0fae12e45af1b0f8b064b6381994b377fe98f3f279714896efdd335d7b9d"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-4-4.jpg",
+              "sha256": "643c42f4ab44f6f0a3859058a82a84b4ffb33b04444af8dd78cacb834ae0fc73"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-4-4.jpg",
+              "sha256": "d8daa5238028255b25ad78ec9758922cd74c1d4ae718aec9322fd11418d58656"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-4-5.jpg",
+              "sha256": "c4b0ac811ff058ce53065cefb63ced85642da883bd1aeed353fdf50bf31a478f"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-4-5.jpg",
+              "sha256": "b26b8f8f3d93c5673ce0e2ffdbd21c3d909c0cb01aedb7d11ce7ab67d749a0a5"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-4-6.jpg",
+              "sha256": "6388be7f6391b89040108ef1d0f4a16649c9ab979ce055b3f2d0ac244d1f1b8a"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-4-6.jpg",
+              "sha256": "5e7a4e597f211f22ebd40738b565384f66785bbd446dbb907ae2008eecdb931c"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l11-u2-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-5-1.jpg",
+              "sha256": "936396e9f285fdf441c472a9e96d163e417dddd2c4e62da0eef30415ac6ffcb2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-5-1.jpg",
+              "sha256": "761df704c50514f540414e0ccc3eda3d9e50341b1e359cb7171941e410da3e2e"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-5-2.jpg",
+              "sha256": "c5f0b933f31a3888edf977f49f6013888aea50db83804e24bc3c94f610472264"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-5-2.jpg",
+              "sha256": "706e17eff73e39a2673a585cf5440fe0257fa59b349a0eafb4d656ec8bf9ed1b"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-5-3.jpg",
+              "sha256": "a268bae65e1fcc8229f209283174f4081d7a34866d19fe0f5643685f4aa17069"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-5-3.jpg",
+              "sha256": "3bfa5bb4d60801f0ae1bae2a860c8e0b75558ddaeecef4ae1a187d76618478a8"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-5-4.jpg",
+              "sha256": "6a85b929be31c0d4bc5bd13e1838c5f07dc3597f7c5584462eefee5b3bdfd625"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-5-4.jpg",
+              "sha256": "9f095a23e29925eff8f864d99914d1012f57e5255e65a9f3c488abfa9983580b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-5-5.jpg",
+              "sha256": "01f56d395cfda10b3794940ce5bec3a8b36f0eb161c3149699167963a4443b2d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-5-5.jpg",
+              "sha256": "768e0b0b5f2df1505f979b40f9feee849ca6a82658d61341791673aa6547e4ad"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l11-u2-day-5-6.jpg",
+              "sha256": "cd1a141b0be6e532e77ff8edd86ceb683f912f9f5349723a674ff552f9a33812"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l11-u2-day-5-6.jpg",
+              "sha256": "dc40d10afa7254386a35ec38879e4aa8f6c34296d5a4ae03b8b027759c5deb37"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u1-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-1-1.jpg",
+              "sha256": "8b6b6993ad29bccbb7320a55b3dbf625c56fe8e9094263d9491ee777cbaa4edf"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-1-1.jpg",
+              "sha256": "141cdc0851da3e258e562e13724a3baa0b9a0abf3f3619a696dfd511151e8e10"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-1-2.jpg",
+              "sha256": "62666375cdbd64e64017e7165f188ea44123f83526fe6b94cdc37a0f5bf0eb9d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-1-2.jpg",
+              "sha256": "23aa27ba9ee612db0e32a466d9fc16a5787ba0a7c37cc090d0256792887b32e8"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-1-3.jpg",
+              "sha256": "bd2c890de789ebdda963ffcc4cb459eee87b798dc8724f2e80b93a98e1a3d1c1"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-1-3.jpg",
+              "sha256": "5d14e63af43a36e7cf99c0e7b2bb0fe521d69d52c04587932d4635455cfa3ada"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-1-4.jpg",
+              "sha256": "ba5ee461e153f27e7940f1ff5e04a2ed6a787445423a6f0d8729c2ba55da2404"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-1-4.jpg",
+              "sha256": "12b8eb249d0556b10917768124b46ba914dda7cbfe961affe32c3f6906a1fce5"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-1-5.jpg",
+              "sha256": "4bb6263d35537be3fcf9064ebaa218fd1ba4903222a5407de01779014a2ffb0a"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-1-5.jpg",
+              "sha256": "e1feb3898c74f0b6d9c638d484dc20034388a2455f4548e4305c27236f2249a7"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-1-6.jpg",
+              "sha256": "23d25c57fdb481880cf723a72faf09034394d1b131bcdb90cce47c59c0dc1712"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-1-6.jpg",
+              "sha256": "57d298d5edf6e8c5293206eca14a6dec9e3f4d2eefdf5c2cb1ba304c2d62eaa2"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u1-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-2-1.jpg",
+              "sha256": "4404ca1deb9311a5de1b7232a742d34382724fe7e702f335499a42dd3214b16f"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-2-1.jpg",
+              "sha256": "ae67af6f57362896b9a43e7b0b86de22a3c2711e42f77e296173cb0ad69b798b"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-2-2.jpg",
+              "sha256": "156f486d72b2fae3185909cf5523786c38ffa05708ac7445714c511881ff8aa0"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-2-2.jpg",
+              "sha256": "6978a9a95dc186a70502042c1df48b12c8c77c510871047d343b377d5f404d28"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-2-3.jpg",
+              "sha256": "34c2ea9dc778c2457d8f01f0a8a47878b396bd09c644977a92b02f199fdbe08c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-2-3.jpg",
+              "sha256": "58f8a75c802e96fc3d45df23eea54b41c1087c7ba1f69da4fc5af8cd4619d92c"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-2-4.jpg",
+              "sha256": "c0561ace6c7bcaf591aa5b3e88934e8c6e3b8f42dd9ca3c2a13b308851995a3f"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-2-4.jpg",
+              "sha256": "fa744bbedeb41c34edd559278fee7e94365e2e678cda52dfc1e6b1743147fb8e"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-2-5.jpg",
+              "sha256": "fb96dc41fa8d11820fe7e601f32e900b2d9c7ea9cd8581c95a5b20fe38e0055c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-2-5.jpg",
+              "sha256": "68160e712ebfe493aab36802efd15da70f93a5b2ef8b81b1bc9aaada4cb72b89"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-2-6.jpg",
+              "sha256": "307a2fe00543cc03fbd22aeee41baa24ea103e84704d422b40c165c55d1c53ab"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-2-6.jpg",
+              "sha256": "f05513700357cd9b747f335b4b3a1248e2e9d4ce7bc6922faf9e61b16a96ce2f"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u1-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-3-1.jpg",
+              "sha256": "006af99f13681f9abf8100f9cef1747d3971f62a3b4d855b583cd560693f7766"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-3-1.jpg",
+              "sha256": "2da414824854096c6a4f4d2e62a451a894664c85ef4abbb12536909fb8acc1b5"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-3-2.jpg",
+              "sha256": "919219a173b9f1fb93e47a406e444314a82c52706d920ad7947eed72918e6853"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-3-2.jpg",
+              "sha256": "1713414ce0fe3581be40ce18062b38bbcfd70ef8e78db626247fe5909c4b524a"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-3-3.jpg",
+              "sha256": "d2ac94a3f5a165d9d195cd46435a39eb6a5694d25f59b40bee31a38ca908eb3c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-3-3.jpg",
+              "sha256": "f065adeb1163769a8ef367abddde28f0b91f66e5da63e64db6a3d739ce177117"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-3-4.jpg",
+              "sha256": "74226c16984ec3a78f31399282687fc8c9d24c61c430f404b63a308328dc150a"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-3-4.jpg",
+              "sha256": "9c53d0879acf8bd0878d45693678827ddb61c46498b4c7c1ee899bb420524e77"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-3-5.jpg",
+              "sha256": "763c638657cdad7b12342d64a0a781353568df5d41f28ef237d5a8a2b016ed46"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-3-5.jpg",
+              "sha256": "3c22296fe59d0b4603122d1bdea414d1d4f6e89a70017500479e08bf17f80366"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-3-6.jpg",
+              "sha256": "f9846f94c8a4a3494068d64910252ea0a80b232784848036da31dd59782d544e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-3-6.jpg",
+              "sha256": "e789616d7ff2c125227f2426bc234458c5d3cb0a6892a913d57ac4d29f09707e"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u1-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-4-1.jpg",
+              "sha256": "27b34bd8f9a2ce9e17c17aa0ae4bce642053e2429e9b44246c483993351bfc26"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-4-1.jpg",
+              "sha256": "9aed30ed2a638749090390dad5c0c32e5377af13e43d3d1c26d5b95493998622"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-4-2.jpg",
+              "sha256": "918e10c24ad2e8a2917b9fdef6d5d9328745cc08ba236bcbe373b979e1fdb4c7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-4-2.jpg",
+              "sha256": "d49a735590e196518b22181c86a9a52288993ded6654306905ec0882ce7b1d7c"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-4-3.jpg",
+              "sha256": "447d2733bc9ab8cb5a84e9c7fe10e0bb88e6662c5483a353a3647434715f8f09"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-4-3.jpg",
+              "sha256": "1b976152d5596a9ca81d04815fe0a829463139ff1acd17f8a225547743e5a244"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-4-4.jpg",
+              "sha256": "d3ae0513fe5af721aeba8dc4ec74ef558c0e23e9f68cada6ae8facbaa59f231b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-4-4.jpg",
+              "sha256": "336f8ea368e006ec204fb9f8805595d7dab3983023d8826ae137219324ad534b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-4-5.jpg",
+              "sha256": "8cd873b2f800d041e70dcf6b607326b362e27a86cf025a0e67275fad0dc454a6"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-4-5.jpg",
+              "sha256": "ad64f445eeda46633ef5cd0d81ee517669db1628aeca8d70b8a2bdf85ba6ba86"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-4-6.jpg",
+              "sha256": "c48d54ea9c8c3106961e4a594957118d43b403a2511590fc12e7731359a20d0b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-4-6.jpg",
+              "sha256": "2c078caaa9f29628560db2861bdc7970c56e4f4f6e0272899bce792a8d5f9d2d"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u1-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-5-1.jpg",
+              "sha256": "c568246b065fe2ffa6533b8f195ab21df8aaf506e4a20dd2f48364d073814eb8"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-5-1.jpg",
+              "sha256": "5051799e26f8dc70ed9f6bf5a2e030724888710fd3c3afce3e6b74939852354c"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-5-2.jpg",
+              "sha256": "ae7cb950e7af064c10e83593aaecb8b5d1e474c1c517bb906997ce4c6dc6ec27"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-5-2.jpg",
+              "sha256": "23b7936e6a7e20f287f6b687a1c3589edbcfacde2251e578b94a09426cbca60f"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-5-3.jpg",
+              "sha256": "394ebeb56f005c7f7034b33029b1b4146c65ffece63207b9f5d3c3d4ccb791e1"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-5-3.jpg",
+              "sha256": "742079a34f8ecff84482f3cde9fe827a4c7209bc4ab2fd3bb90acec311217d66"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-5-4.jpg",
+              "sha256": "02e743d3618b87dafe0fa1bab62636fcf5edb73562c507fcc38b696d8c01c34b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-5-4.jpg",
+              "sha256": "e44c741c6ea9f2c71388c1047b381bf5cde484cc775137f93d2b6bfc33370e65"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-5-5.jpg",
+              "sha256": "da696a2e3ccd1f0db6fdf56940c53f59cedc3f3f1ec099f6e5250ad5b62a3449"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-5-5.jpg",
+              "sha256": "5d72b14a314512d620de89c36e29d1ac584c224465db3fb708d0659760047c2c"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u1-day-5-6.jpg",
+              "sha256": "f38a4011246146a0cd2ea02f3bd470d45b114bb94c7e9319dc2440579922562e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u1-day-5-6.jpg",
+              "sha256": "d72ddced8ff7696d16e1007fe0ec71dd6aaa1218ec98c33ce5447228e814fc2e"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u4-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-1-1.jpg",
+              "sha256": "70b5aef080e530540a54100c95fd57d5f8b17c943d6e75bda1fdebaeeaf24bff"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-1-1.jpg",
+              "sha256": "1d1c524bc9a6085425d8dcd3c707e47867d7a46fd49c9210f6dcf06f14385bc7"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-1-2.jpg",
+              "sha256": "9a230773575748aafb7a7f44301202e165173e5ae345fc3b95bb9d0b18f59613"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-1-2.jpg",
+              "sha256": "ad1e87f01c72533425ad6d930c654a02b437217094eee4a7908f7a02d604fd74"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-1-3.jpg",
+              "sha256": "b8ffa4e0383537b9337b0c15b91e740f2ee6283ee7a1a5686a2fe39e00ffc62e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-1-3.jpg",
+              "sha256": "b93cb8ff7c4b8781d1511137693d49ab2ff768afeac9f0a717b51e3f6016d6e7"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u4-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-2-1.jpg",
+              "sha256": "350d4574cc138fddebbe3902abaf253df8ec509958a44db5a387b34880af24bd"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-2-1.jpg",
+              "sha256": "1f44ab8c399f82bd545a2fa4b34ed2c599d2fc5fcd9a26b1c4e7401c0bd13986"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-2-2.jpg",
+              "sha256": "2e1ea7fd6157744225c2ef483f134e8b840d3fd111505da6ec9e93d69772c3f2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-2-2.jpg",
+              "sha256": "afecf23fe6d6d7132351a4f88e3f49b535b306a46dc16ac000d60169a8f034b4"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-2-3.jpg",
+              "sha256": "50c603d6e9bd809db84743953a5fdfa3f7777f1795d7b41f6ce69327ccb4c690"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-2-3.jpg",
+              "sha256": "2c3deca4832f5b28c5e625d25034697e7b59ad57dddd2b8280cb139ed22f317c"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u4-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-3-1.jpg",
+              "sha256": "2d14b11be07bd0a0e8da4a74133c481074c7b4a3bb197e5f1fc7ed9b95108f41"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-3-1.jpg",
+              "sha256": "8e5e2508d0515badde0e741e2e62e93555ee697f41b87fd077d8fea9b58a409b"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-3-2.jpg",
+              "sha256": "a7b5c32235692c751e92dcffbae1c66510446fa913343fb9e07a23a86c5526c7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-3-2.jpg",
+              "sha256": "e81a7e7f7d4fa90822cddbad4550975666e5a4637e87e805f720b7e0351c911e"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-3-3.jpg",
+              "sha256": "f58ec7a8522da1b60be5c865e64f66bbb0466f2868f23a916a63cf1f43c8b1ac"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-3-3.jpg",
+              "sha256": "4a26c2daead4802f1b488ff033dbf5be8e7b56199151364cb15b93543851d497"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u4-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-4-1.jpg",
+              "sha256": "70b5aef080e530540a54100c95fd57d5f8b17c943d6e75bda1fdebaeeaf24bff"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-4-1.jpg",
+              "sha256": "90fe4a6276b709bab9ce368b5b305cad050fbff87124576be8ef004dd5c7c9da"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-4-2.jpg",
+              "sha256": "9a230773575748aafb7a7f44301202e165173e5ae345fc3b95bb9d0b18f59613"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-4-2.jpg",
+              "sha256": "6a9b142888d8a4ac40bd2fd7640252cbab48ce449d5fd8860254c07d7d40971e"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-4-3.jpg",
+              "sha256": "b8ffa4e0383537b9337b0c15b91e740f2ee6283ee7a1a5686a2fe39e00ffc62e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-4-3.jpg",
+              "sha256": "99848283cd33d54ba9646c57fc3d039a661ecf14d2c988a1df34ebf7cfb52cb6"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u4-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-5-1.jpg",
+              "sha256": "3f0ddbf0f6405e96f77cd676cdce0c77732b7a6b8f23d17ca44aaed323241d92"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-5-1.jpg",
+              "sha256": "06d332bb7b0ca0a0256a4ac9e21d1385b0aca8274595563d62185dae0c54377f"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-5-2.jpg",
+              "sha256": "88977361a33ade25c7f0ed0592cbbb6512542a15a78592551506d29b391ce5e9"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-5-2.jpg",
+              "sha256": "0025848dd6d4d3e85dee3991dc49592bfb0a29aa984db951320584d2320ea61c"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u4-day-5-3.jpg",
+              "sha256": "bb3f12af4e205d0216ec018892891fb0ee930ead81dcfd9f880b78ac060c4457"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u4-day-5-3.jpg",
+              "sha256": "acaff8194578400f5385e68c5c12c2f9d35fa92de3aa821722acb00902db0880"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u6-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-1-1.jpg",
+              "sha256": "5f1a0b082c7de4ba9aa3086b26282936fd2dfb768c3b8915bfbb76ab14a6d20c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-1-1.jpg",
+              "sha256": "133e97c090c06d6a7d69c5b3f1100263b09f17d0b07300b47323b23e474eecf6"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-1-2.jpg",
+              "sha256": "2ee05fb9313d6a800f8bbde7194ceb5085b03b4e1599850532564344f3474927"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-1-2.jpg",
+              "sha256": "e0b818826323ef71f9c2b620fa7932160dee9123b74e1068d2a009f589c80df5"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-1-3.jpg",
+              "sha256": "35fecee3c0b36e528e971b14ee3ab514906875be71297d5c0ac6e0e457300103"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-1-3.jpg",
+              "sha256": "47dc0808041d74245fa24abe0e3d7c9eddce80ea66d91059018c62e269335e05"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-1-4.jpg",
+              "sha256": "01d65d5b5125fd7a9968a055c45223e9efe7385e1c305e078e7d9d46bb7238fc"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-1-4.jpg",
+              "sha256": "731d766946098ef7953b0f562a3fffbf40af6d64799967f2fcb76ae8e5627d32"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-1-5.jpg",
+              "sha256": "7d53bbf124314041966a76f637fc661c0d083c12bc88642311a61faa9cfd1d18"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-1-5.jpg",
+              "sha256": "e32d9763c668ac2d68c57a123e381fd62b021e92ca82d3f4c02c88079c77f180"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u6-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-2-1.jpg",
+              "sha256": "a92ecb5947c1b0a8f7a37d2e26c150a924e311f88d775ea97f8f93a6efab52a6"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-2-1.jpg",
+              "sha256": "31d7bc0adfbe71918ededee860fe3be59341b5c92cbd03c6435d3c16f296cfd9"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-2-2.jpg",
+              "sha256": "f3c170c7bf41577437ba1c811629e1a14b934036247c97931e242ca86b668d9b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-2-2.jpg",
+              "sha256": "57aadf75a310eba099af695cd89797c92fe64e6a095780011b52b09b18327216"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-2-3.jpg",
+              "sha256": "a6e8e11632d040dea9c08a8f60528397ab5271568a24859835a4fbd564c2334c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-2-3.jpg",
+              "sha256": "fcc3314644892555872b7eb8a936836d2c4ae323cf1c3a8d9d14fd964d1ea8a3"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-2-4.jpg",
+              "sha256": "e65a41e02a109682b925fde2fd8e96e458d64478baeb11315ad8b430e52e44e4"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-2-4.jpg",
+              "sha256": "961f49d23d6a5cdbbf53fd075aae283a9d840acb6173ba835b05cda857f184c7"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-2-5.jpg",
+              "sha256": "1648a354d50f8f2bc241d7ccd1ed07679affe98c22a5d8606231d7ac39c7ba67"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-2-5.jpg",
+              "sha256": "fba82e72cd206873840190c9627a0f161f6d5bc2a6dbac314b281b4e7d98e1ff"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u6-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-3-1.jpg",
+              "sha256": "1ce09f352d5057a732c28691817420d8b40283bd1082ed25f1af28700032a21d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-3-1.jpg",
+              "sha256": "f6d7cadd2f234b9ff7be5fd38b378bbe2056d18aee1c8b30f6120414c6ba8e2a"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-3-2.jpg",
+              "sha256": "d46b0ae713289882f0ccb178911aa8f5f5e1ff3f4914779574a76a3a085cf63b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-3-2.jpg",
+              "sha256": "5b0f70c3c8c96e53e997bdd6dba16a0e319d26b9318417141f2d8d143934e5e1"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-3-3.jpg",
+              "sha256": "a3a68b8a08457a8072a1b864e8ecf00696ed9002912dbbed7a8213ddbbb1925c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-3-3.jpg",
+              "sha256": "fc2594b65461d5226ab37c26177727b8dcdf36a2eed21c3f544f27311bbc23d6"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-3-4.jpg",
+              "sha256": "6cb6a71b4df4c6a8b8175e63726b3322989391574a6d1071ca97046f54dd73f4"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-3-4.jpg",
+              "sha256": "507ebcda640421b955f2468d93833e279159b835c5d9c1940412060d8e92ad44"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-3-5.jpg",
+              "sha256": "52303efb974c82af51fbf48d795060b9968d6a6aaddce6977c0d80b217878b64"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-3-5.jpg",
+              "sha256": "9442722bad04e3dfdd6a8f23f3f1f178608eb01c728bece132c98cfceaf73fc0"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u6-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-4-1.jpg",
+              "sha256": "a0b3054e77b66ebc69f5de60c42c1d514eee7c48cc5c1e9135eec819465cd3f3"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-4-1.jpg",
+              "sha256": "aa84552a48ed47047e8d1e2a858711730b029bd181aea0be6de6aac858c74408"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-4-2.jpg",
+              "sha256": "e0e047e8914f9a5d6ca8994c8907a27c594dda0328f3c86e8c98bf9ea4a7b113"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-4-2.jpg",
+              "sha256": "1d6e4e67f403459d7184ad29ed2f8d24e96b184fd976770cf40f957bc551ddf4"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-4-3.jpg",
+              "sha256": "3d64bf3aae2fcad89a67177cbaba9d602488a368f7bc3db5eb20e8d9cda89377"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-4-3.jpg",
+              "sha256": "2c429f3ed1946e037f7a97a54a2191abfa14c82f4c310ca08fcdab5a43e4ae6b"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-4-4.jpg",
+              "sha256": "f94998bbf72b60a5844495a29ee613b0f56f8ee241ebdb05a5faebfb1b0079ba"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-4-4.jpg",
+              "sha256": "21b1723cfcf8720b616fd6d16e3386c87ea49ad4efd6d62ae199c6c0548f184b"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-4-5.jpg",
+              "sha256": "ecd4ff68ced92bd1fa29a589e2320cad372b89d5dcd01d641e90376b2829d87c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-4-5.jpg",
+              "sha256": "bde3eb971979f5d0affbce80ae4b5fd38ba59527d69e427f86322a3c810ad502"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l13-u6-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-5-1.jpg",
+              "sha256": "86664f6012bdc56513aed3bba658bc276e0a95041f8aeabeec6c64c1f351417e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-5-1.jpg",
+              "sha256": "283ccbfbec7f9b97ea3c274380397ae771827ae39d98355498d17f2ac8c8b5dd"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-5-2.jpg",
+              "sha256": "c957e7f8d10173fcc6430a35d955673ef729cb84fe0990cf918b77fdefdcd919"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-5-2.jpg",
+              "sha256": "1f1ffca509320f78101900264009ec37864be4ce5038f4a1cbb1db1920228d62"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-5-3.jpg",
+              "sha256": "d81c0f528a518c728ca895ea09ce6d5bdb6efb764156d02b674a48db9dd6fbe8"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-5-3.jpg",
+              "sha256": "f3f6775069fa9bb283af930469cc48ded731e668021043b7a2ce4535e7bd01ee"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-5-4.jpg",
+              "sha256": "9af0b623a49c87d7f7007b063ba9cb6d995a47f96b6965f6e0d7b02da7044f52"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-5-4.jpg",
+              "sha256": "40f7157386154d1da0dd7e070e97d6398c5673b89359b547cf594495188b5dcb"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l13-u6-day-5-5.jpg",
+              "sha256": "c4d39dc0e19fec282c70c2facbd13e4fdb87c6cdb2fc0e7dc9b0a7900ccbe358"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l13-u6-day-5-5.jpg",
+              "sha256": "2bab4507915caec8f69ff5269c3aa8c56f15fe222d350c8c64eba2f8c9c7451f"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u3-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-1-1.jpg",
+              "sha256": "832ffce198d0204ae54567b4e051c08ce6ddae3b1cae35e4ffba1c963cb9e3f2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-1-1.jpg",
+              "sha256": "7deea1272b0523328e415a70223429e0744108ccc1893151be966b0a8b9afdc5"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-1-2.jpg",
+              "sha256": "3fc5699166ebd61060e7b693ec53b5544fe8c303ae2c5c4e5c4d8e4a114291a5"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-1-2.jpg",
+              "sha256": "61688f0733ec021c81e3bc7033d5d86f32d02851697d0fcaca83f60541785ccf"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-1-3.jpg",
+              "sha256": "b66805d34d560829d1b5b11dd1a148e4f0a8bff9bf1f3b849529a7310e83152f"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-1-3.jpg",
+              "sha256": "86ca972dbad1d53efa9fbbbb31a3031a9565a09977bd7d714ea3d0615cedcb2d"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-1-4.jpg",
+              "sha256": "842765db81c95f7bf25bdec7275fb6fca3546e2018c661bad082ff2c2013dca3"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-1-4.jpg",
+              "sha256": "a985596f1df2d84230ad2858477023a375bbf903e7d1928580b2fe2c788c21b1"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-1-5.jpg",
+              "sha256": "5389da766dc2e305782783492e1c9217f933379c873bda4ba77c2dab94bfbcc2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-1-5.jpg",
+              "sha256": "5c97aa9d112ebd45038491ea733627a68ce15723842e6bd53e4bbb49adcb8367"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u3-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-2-1.jpg",
+              "sha256": "5708a1640beaf1eebd167f11048818aaf82b9fdd8915eb9f10b1a51f3283fb5e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-2-1.jpg",
+              "sha256": "aba10044a1a1ce89991cb5a8409dd28dd90682e5b424d485746d323f354fee61"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-2-2.jpg",
+              "sha256": "124253ab76b0159f4292b1e303e129bb891ab246504594ff1da066c8b1ef31a0"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-2-2.jpg",
+              "sha256": "66d81999bdef53b2051561d4eb0dbd1565bc5e2200f5196102cba4fe350a70bd"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-2-3.jpg",
+              "sha256": "f07d344f500163d2685052b071bfdd08e57a497fe4c09386f8f637aef2809489"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-2-3.jpg",
+              "sha256": "6283b3d18729592a8a97e07a3b878f8447b272adaa484504224647030a2a1912"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-2-4.jpg",
+              "sha256": "88617b33ac706509ef898f1aa0af4a21e9879409cb231e58d3b390c9e59bca6a"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-2-4.jpg",
+              "sha256": "baee700c95a45cddb3ad9b8c1d9fb6c33e829106688fae3a012bc6840f192496"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-2-5.jpg",
+              "sha256": "646fac968d6699558654102e5a681a441b04ca0cb6bf2a0dcc60b20a1d9254c3"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-2-5.jpg",
+              "sha256": "9fde741d2dc29f9672ae423fc569a9bf8a939ed9aca7dc00e196cc01fe798433"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u3-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-3-1.jpg",
+              "sha256": "e5940a606e61212500e9a3fc2ef784317995959f85b8c792194e914d8fbd74fe"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-3-1.jpg",
+              "sha256": "8574f76e2b324a31087a5b104d85a3945de7f500ae666529d6f090ecc9073972"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-3-2.jpg",
+              "sha256": "6fe5182c503a9597a5d113c94fcdeb730389c764b8dfba97b6162db87f54b0b7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-3-2.jpg",
+              "sha256": "0109f8331abf067e11cfbb35a73a9f5a4cf9f492dc9b5d239921b90d241c0860"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-3-3.jpg",
+              "sha256": "034e73f099f1d5ba9fcce9601f175f8cadf7ca6142fc7e2b6ef31c234d0f9bc7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-3-3.jpg",
+              "sha256": "961e5afe7d40c08c480ed3f6591654a33f0b5cae3a92b76b13fbc3999dec456b"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-3-4.jpg",
+              "sha256": "03e8e2ceb72ebe75b6290edabb071d56d409995a93ad81afe3d1643afe9d5ebf"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-3-4.jpg",
+              "sha256": "2d06bab16ccffb897b1ddcd713245c9144e7e9315a4d91d1bcab5a65d6ba9f09"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-3-5.jpg",
+              "sha256": "6e624b0b7c545875f69cd25ef7b3e917e3da8a79c13536759494e51c359b4815"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-3-5.jpg",
+              "sha256": "e139edcd51aab13ec8ae7810729a56ba13603977df184e35fd283c5d1dfd708f"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u3-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-4-1.jpg",
+              "sha256": "0ef9f966e0759523dab119e76888aaf916c9131c58335a99efaa07836f818638"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-4-1.jpg",
+              "sha256": "87d2312d23053df0c5ea6595ce438a163dc34a47b5916de6c1a55d179fb21327"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-4-2.jpg",
+              "sha256": "42c7f713e1f829847ecaae72ca205d06f14d8ae1c5bbfbc469d3905e67e5b5c2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-4-2.jpg",
+              "sha256": "e6a80902173a9e3de4c6dc5071dbaee0bca9dd5ef06380c9b8c07a2600264a93"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-4-3.jpg",
+              "sha256": "dc239c914cfb89e87843c9410c3500cf97ca8767f0edaf4dfb11f0d3143f76ef"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-4-3.jpg",
+              "sha256": "b6c321f5622524b971256b9447eab329d7f13c0e3fd5449ebd5ddf7977e9b0b9"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-4-4.jpg",
+              "sha256": "60221c64e7c36100e0cdf26a6b6b7ef013a3eac2de3c880c542845e51be0f7be"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-4-4.jpg",
+              "sha256": "be331ee3601b18049a87029e3bc8eb4706f2c1e73a35d4a2bc622e604f9cc9de"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-4-5.jpg",
+              "sha256": "12890e9b23ee05344e88deaae315deb46c8844a70f7ba2bfc717e196f6de9667"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-4-5.jpg",
+              "sha256": "b8fdfcad1e882b11f2d807b4b6b6b6049753aa9d7b4764ccb55db6044dbf4da3"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u3-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-5-1.jpg",
+              "sha256": "aab9c0502722a36e93d5c79d3b13daaed4aa5b883717566e3e6e6b0e1daaf83c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-5-1.jpg",
+              "sha256": "c293895a2eab6af4e6b2d6d7e0ab82288f7f1f83f95a68d8de88811b9142a7aa"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-5-2.jpg",
+              "sha256": "9a1896403770c822f4fdd877511f23d5f5290143b2e1c8d4113d4e85101a9853"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-5-2.jpg",
+              "sha256": "cf3ce5ad6f6a48b131a85bbaf011a06d473ce11e9c4a09eca945be33c1bc6c5e"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-5-3.jpg",
+              "sha256": "e468b2475212bf825ae751d450826cd1fb7e714d843e7586c4b5fc89c2e6f4fb"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-5-3.jpg",
+              "sha256": "38f47e60decc403d1562d654ea8c3f51930217f5ed4cd9d3eb41e62475cb89c0"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-5-4.jpg",
+              "sha256": "d9f27080b6d601e8898a8fadefe680b1ac9611da4e0a2d79af224306b08dbeb9"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-5-4.jpg",
+              "sha256": "5efc463a79d51e876bc59da4924743887df66a6f9a04cbb26525e64a33adffc6"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u3-day-5-5.jpg",
+              "sha256": "826472912202e94808e8d36de2ef58996a29a17966504b62e12dc376368ec804"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u3-day-5-5.jpg",
+              "sha256": "07a5de2fbfb9ca0cb851c7ebebe9831de03123acab45abaab7188b69fc5a1956"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u4-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-1-1.jpg",
+              "sha256": "9e56b2e223e5337734f60e8ddc9af558b903d0aed61681dc734cf5c66bf3f85d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-1-1.jpg",
+              "sha256": "95e645c70b877b2983209ae84731aada57c2b736f03fb9924e6b268f63c94c83"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-1-2.jpg",
+              "sha256": "5f4f85b94322b139de407f19a1eb0100f28684fe09d9423f3d439603087ac34c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-1-2.jpg",
+              "sha256": "69363c1886f093dc58cc2ea1ea11b5da1cdca18789f44b8b91cec5352416c306"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-1-3.jpg",
+              "sha256": "802693c12f18f64436a802ea4b9d1d9a64e88f9d61d9b86e90f515d6c4ed9516"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-1-3.jpg",
+              "sha256": "b93878308b1fab4d2a38c076ed2901434459eec3d1873aab0b26ee222d00ca0f"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-1-4.jpg",
+              "sha256": "11438ba0dfcf9d2ee7d8232173fc7253b9c26dc6981395186f8fe2a747daf758"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-1-4.jpg",
+              "sha256": "a7bcbdb9a0e92e65348e77c097d861a959cb60e84a140d97c54e4d1944c459dc"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-1-5.jpg",
+              "sha256": "df15e6b0dfc2d2f8b25682842c9cdf02e9ad1ca020221fb9903f442a4c5aeba0"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-1-5.jpg",
+              "sha256": "ad4f5975499b2363bb5cd05cd8bcfd375c1f86b40778a020acfa67bc4e51b1d4"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-1-6.jpg",
+              "sha256": "cea1c020816b3e273597942bf246c699b2206f7cceb66da6870c56cce8234201"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-1-6.jpg",
+              "sha256": "12bd1bae81a0830a422105c47c859c337f91bbe0ce4bd788c6ea038f4e0f7a81"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u4-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-2-1.jpg",
+              "sha256": "156438ede253cc022d4a80cdc8cb584b27f7248c617b9ccf8b25ec082cf4b63c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-2-1.jpg",
+              "sha256": "ffc2ddf6a2ac6c3f06c393189343f2016d746a6a308ba82783f629120ee851cb"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-2-2.jpg",
+              "sha256": "e142396036993569f41b1e6abe3354800b6c1259c57a0f86d7ce92145cac5f3f"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-2-2.jpg",
+              "sha256": "7d8b786ff5b4eaea79d55298da4fda549d4ed4dd18218ca9ba9b377852b27a3e"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-2-3.jpg",
+              "sha256": "21e8746a6af4db4e759de7932f84d9997b04443a7ff84fdf6c65bed14014391e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-2-3.jpg",
+              "sha256": "6f209c659946fe7d31228c34198e6f84042b6cb9708043b738d05f0383e8e8c5"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-2-4.jpg",
+              "sha256": "1a0c1011187b85ac19ebc75cc4283ccb2861537c94de97db1268bfcf11fa8338"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-2-4.jpg",
+              "sha256": "3d27e2ba504cb1b3ade525216d9fe5a6dc3b0dbede648c223b2aa0251918a0bb"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-2-5.jpg",
+              "sha256": "1dd7189dcfeaddd0c2a84273a5488474a95b7c9d294d1b7e039cf4b32d0eec0d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-2-5.jpg",
+              "sha256": "c453c4d19a74f805d3bc4a6564191046e14baba51899fc1d2a83bed3ebc69101"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-2-6.jpg",
+              "sha256": "199f4f398d0307bef940807b1bc138e94cb38ccf7e3589b1144c98b2d1e392e6"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-2-6.jpg",
+              "sha256": "b624c4cc39402304d7229addf3216853c58a268be4df12451a63566b8fd826c3"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u4-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-3-1.jpg",
+              "sha256": "ff4cebe1117c3d911cb5ef7b6add082e507cab7090f9a8d69be5e5828d6f72df"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-3-1.jpg",
+              "sha256": "7fc55303dc627108d2b12ebb636e3f4baff139915fcaebce014bbd7446bbc3a4"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-3-2.jpg",
+              "sha256": "80744fd502fde331c69ce28902fd02cd7fd0e2bd55d0f94a830ad1b5f47b98f2"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-3-2.jpg",
+              "sha256": "9854cfff694630889ffc15ec66b391113ab2b92c0b511962c5a2651ef07c8dad"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-3-3.jpg",
+              "sha256": "a141bfadba6039e2df4558454a7f5a0b0521d4f7aa52dcb0afb9e2133c4a5d64"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-3-3.jpg",
+              "sha256": "509d65fc31295ebf9c1b478c43e18a8902349dff3dfcbcdd76642eaa5237b570"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-3-4.jpg",
+              "sha256": "2d4823b4862c7b00ee33f82fc2c5e3e853f81a5b54bce3d52947051361b80fa8"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-3-4.jpg",
+              "sha256": "9aba161f388e57e2cb4739bcf45421f5c4c15af22c7d60b55adbcf6133cd962e"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-3-5.jpg",
+              "sha256": "119b725b85510f4146f7d497c88037951df6ebe9f47bff03de7d7e620ff701f1"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-3-5.jpg",
+              "sha256": "c81eeb8d24359d1111417835f92c21abccd27eab9469d95b285a789c4af35329"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-3-6.jpg",
+              "sha256": "a0bb67323bfa386955fd0eb1d297b082ceec0951706b5023aea2d3882d58cb3b"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-3-6.jpg",
+              "sha256": "a3aee2d4456c3e97f939fbc1ac2854e5b899a0ac32a842ad60ad749064596f33"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u4-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-4-1.jpg",
+              "sha256": "e3d7edcbd1f79cc4643a78b7b0308856c665bf67444d8158b92c6389ada2ee9a"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-4-1.jpg",
+              "sha256": "9549745b642d9b564ce324173f5f4a26f9f5891756362799f14ddec21c46b6e1"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-4-2.jpg",
+              "sha256": "62833141c553e597ed7db328e8377df530c0c0372fd5f9852a0cc8f1ce5860be"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-4-2.jpg",
+              "sha256": "6fe200fa9f0701bfac0b3abfd53f1c9ad214769fce9a80230dd67f4bab36fc74"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-4-3.jpg",
+              "sha256": "553a2ad719c7a5c0da9b31abd1608e930ce356729669a8851f66ce070fe64059"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-4-3.jpg",
+              "sha256": "cac747c4b1c4009ce9984983862729554edd8635686fb35e5456d23c0ceda656"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-4-4.jpg",
+              "sha256": "d4918a58c5329b8fc8f4483a5127cbfce29b56122399fb693fdacf67188f23c7"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-4-4.jpg",
+              "sha256": "9557c331b7e4f033e12b2c409d88f4ecd3691b303aad269fde21ffe14392cdae"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-4-5.jpg",
+              "sha256": "1831df31c93817fdf497955e1d4a1e90a6cd1d85b41666f35f5038edab6a5b0c"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-4-5.jpg",
+              "sha256": "a90f95da22da3f4a2c86d20999a33c6ddb2159d7a1e343a6ed1bf7fe17b079f9"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-4-6.jpg",
+              "sha256": "6d884ba6605dd21d78cc1902dd8b5933901e7a3059b7ce5fce9ead36f5223259"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-4-6.jpg",
+              "sha256": "1374959865ca911bc763c1ff1630b1b6d4b41a1ae1284d37be21b932a9954178"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u4-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-5-1.jpg",
+              "sha256": "0c5ccb4c907db112c4bbb22e85a9299f8b657eb8b73441a29d0cc71338d6f8e3"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-5-1.jpg",
+              "sha256": "76f1df438f9f69ad1c6b9e0152746dab03c2727bb581376ced9f198fa45aa960"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-5-2.jpg",
+              "sha256": "e6e82a4b41c4e1b4992358c383b13a112ff37fc411aa3ac65f843f99c3803670"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-5-2.jpg",
+              "sha256": "307ca2502c7fb021ac40161a538708e9ad60a77bf5f46aca9a8a47c5d1155d4c"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-5-3.jpg",
+              "sha256": "3cfb285773a7bfbd00f3298b67b75c9b566597af34e2bfabb95152913ad4fb85"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-5-3.jpg",
+              "sha256": "ae2ab61eee8ee3423cd54669f00fdd55d5686e2f144a21b2839cc2d2828e37ff"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-5-4.jpg",
+              "sha256": "a9e7846408fe5992c9d00e9dfd86eb4048284aad583c8ab84935284ef0a40a7f"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-5-4.jpg",
+              "sha256": "353d97348504fc0d9fd0a0345e75fb5e8cd48a8dd2e09f40d66aa913d79a230d"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-5-5.jpg",
+              "sha256": "21f6c6e34e8f4efd89d498bbe842c39d3095f41a34bc77008da6d0284e3ebe7e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-5-5.jpg",
+              "sha256": "94aff6baf7d52c646fdbf7a259dad56908696c9973f56702ee6dbe9362b37fcd"
+            }
+          ]
+        },
+        {
+          "page": 6,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u4-day-5-6.jpg",
+              "sha256": "2fe75511f9264af6f52b27a13fa5c3a9b5efc8e6e1d157d832690475f1bb0878"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u4-day-5-6.jpg",
+              "sha256": "fbef18d45e6f1c3fc7e833555a0daa0bf399f576716b86aead51938fb4ab8ee2"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u6-day-1",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-1-1.jpg",
+              "sha256": "7f5321c6f52445e6d7a7b28698be8b8fff59e280b043d6ba2e7bafdcfaf9e432"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-1-1.jpg",
+              "sha256": "458698f708efe2cc63a039c3bf12cefa5f0258c44b98f57c0c719574ac8e2520"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-1-2.jpg",
+              "sha256": "c4d7272ee3308325bd4fb229f1903646f74406356abbff78c3c95af6e6cd8087"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-1-2.jpg",
+              "sha256": "21b1024eb2dc158efdca45bc1094d6b19b4c1861e383aa5be3c998f1108b7f3c"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-1-3.jpg",
+              "sha256": "60b8e2eab7a3d40c5759dfe560fb4e0cf4c9c2644383f6324e0b4d9614bbff19"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-1-3.jpg",
+              "sha256": "3e0915b5298c8ade4570f91b45c30549e9ff28c26aa3c9dd0b4125fc17b24b78"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-1-4.jpg",
+              "sha256": "f4beab2ece9c7859756c18a14c3ba217e54686080a2cbbe3a6e01a70f8715d78"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-1-4.jpg",
+              "sha256": "b60e97f3d41344134d8f3abcebdc9b7bc85804704eade802d0988f3e74006744"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-1-5.jpg",
+              "sha256": "d87a26ec10e2f9fe5797eb017c09fde05e3f2466275a6886b27b643bd1eacaf3"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-1-5.jpg",
+              "sha256": "63e737d1d85c4e9e44949a4c68ebef6a7158318794c9cc5a9798982dd0458cd0"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u6-day-2",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-2-1.jpg",
+              "sha256": "9ce67b32a00b42d961ed665988baeec1e8d55c58606e023565264490c77516df"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-2-1.jpg",
+              "sha256": "619f5555fec8a2db4b344837d9bed5512219862df586930fa70d650b08e85f22"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-2-2.jpg",
+              "sha256": "453c9b31012754472a4d9680b67eb6045005d7701c896d1d64b5eac21acd5aae"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-2-2.jpg",
+              "sha256": "3e7751c461b434c4c7e4804160c0b98fc7729b34bed20808b8b1d1b56394977d"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-2-3.jpg",
+              "sha256": "ce00f28be9f7e2d3394439452823dfbb9d1cca8cf615693c8ea487d2f8cff5e3"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-2-3.jpg",
+              "sha256": "a502c70346c666e946b711f78fff6d58a6cff55deed449bbf10b63266c0a98c7"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-2-4.jpg",
+              "sha256": "893e090459e216fd1cf26560bb961df7211f6b4c32fba25a14c4271f5f8079f1"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-2-4.jpg",
+              "sha256": "892dd3e88d208eaebbde2c732d79a857076aa96b480c11690248f39412aece95"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-2-5.jpg",
+              "sha256": "9277be0629902599f57da37d3c912fc4827cd439a80e22c3fb1416820443e63e"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-2-5.jpg",
+              "sha256": "734aeb1313c9c026aa196a89fd5f7139d89008cc4c8c4572a9f8c7341c6769bd"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u6-day-3",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-3-1.jpg",
+              "sha256": "864eb6dd3b2c384156b2ede827d5b5ab59c167e1cb2f2a90fd2bd4bec55087e5"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-3-1.jpg",
+              "sha256": "0d61f246f01a81aa9bd5fd2f2ad4463689c451ca782ce9421ca1cafb9f2582fc"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-3-2.jpg",
+              "sha256": "dac5025c4055e46013742d086ef348141549457ef47e0096703279a24f17d311"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-3-2.jpg",
+              "sha256": "87609ef3267d57919a00dd82959956622a01086f0edaf7d2d97fe3b4a720e48d"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-3-3.jpg",
+              "sha256": "d0f4467ce35e1b7c904e3be091e865ae434a016ffd95ae2be07ac8a28e4cd282"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-3-3.jpg",
+              "sha256": "04364099dd86f3d6117d4726e226e5beda4fc56c8cc359771741cdea1e9c23c3"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-3-4.jpg",
+              "sha256": "8fa7bf43b1b755ba54ab291576d340ac01a9adaefe2e3895daae5bea335bdccc"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-3-4.jpg",
+              "sha256": "eecb1ba464f31514ed848a721fe4860071781b27e93dc824ec7dba00151303c1"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-3-5.jpg",
+              "sha256": "39f3903da8252f550831131894bc41dd67d551121a23bbd75b7f4b1970a05c44"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-3-5.jpg",
+              "sha256": "2a0a0ec72ab4bab0114c7a5cbd4ea10b48ccd6bed3a14f795b09132f2b5dda45"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u6-day-4",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-4-1.jpg",
+              "sha256": "63cef7c108065de746198335b0f1ef201a32e0b042787650118f6f5e0d6075a4"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-4-1.jpg",
+              "sha256": "384a831e2b2126455c96bc7f34f8f12bf15294269cf1b7cda529bf31a572c6c5"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-4-2.jpg",
+              "sha256": "70cc8bfd33422bd0db00ce05dd6327f189c1fade22214111e41a8c25fcb8fe9d"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-4-2.jpg",
+              "sha256": "7a0a93090a371768f70319cc7307438e2e4f4865b6c66000308b85d69c3ac002"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-4-3.jpg",
+              "sha256": "ddae8c775dfad23e0c66b37425e0a13e5a45610a52380f85ec95e348cb2fb1bb"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-4-3.jpg",
+              "sha256": "a41a315c0ff8ac87d4312d82316bbf6c2adb6a8157d884d0b52dc1ef24d524d2"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-4-4.jpg",
+              "sha256": "ca8fffd749d327fd060505c1eca44947bcafd03a6f5978fa83e1b198d2f59eb0"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-4-4.jpg",
+              "sha256": "d0dbba01560472a0da8b47c6bbbd4dc7a1211fc4eaf4c723eb3a7dfd058f299f"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-4-5.jpg",
+              "sha256": "2fce14cb39e8fe5d711237b4111b572e00148ea6f39b2c5fb606e31dde4f8697"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-4-5.jpg",
+              "sha256": "7f10819ad1dab70178d16be7de88a00ff110bef11d9c5f8e61294f546379ebff"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    },
+    {
+      "id": "i3-l14-u6-day-5",
+      "pages": [
+        {
+          "page": 1,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-5-1.jpg",
+              "sha256": "c9daac63e367a81c837dfc0669797a40a0eab9120f80d1022e0fc5f80c34c550"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-5-1.jpg",
+              "sha256": "9ccc8ccc8a32fdbd3dfe3fb530cc8b343902ddcb8d3abd56c2fe1cf98ab4a232"
+            }
+          ]
+        },
+        {
+          "page": 2,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-5-2.jpg",
+              "sha256": "8bd19b54c8bb9e680864316401f3bb6de8c9336fb6fbb0941d4dfccf7f0ab869"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-5-2.jpg",
+              "sha256": "9bd610ed4958434692a595b5478ad417da01cd80a599e048614cdc0433d879d9"
+            }
+          ]
+        },
+        {
+          "page": 3,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-5-3.jpg",
+              "sha256": "7f365c88154f7c86318b0c1410af24ec63b6ae3917fbf4d909203eb76f413a74"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-5-3.jpg",
+              "sha256": "f23f8f19ff3209c41c13e2c3dc98db49274d152822342b229c67f3e786a5acae"
+            }
+          ]
+        },
+        {
+          "page": 4,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-5-4.jpg",
+              "sha256": "111b343edd3cdcacb13538284048109b9d9a27ce1807c712e8eb5ecb17e7b4c4"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-5-4.jpg",
+              "sha256": "5282f5b44aa78b164b06ffb76249fe09c2821f1899a2415838f82e706654fe71"
+            }
+          ]
+        },
+        {
+          "page": 5,
+          "visual_layout": "PASS",
+          "captures": [
+            {
+              "path": "output/course-r43/r2/remaining/1024-word-i3-l14-u6-day-5-5.jpg",
+              "sha256": "e059234b3e4ba8be48e56f298747db76758c302b035db9be01888ae4f9000769"
+            },
+            {
+              "path": "output/course-r43/r2/remaining/1180-word-i3-l14-u6-day-5-5.jpg",
+              "sha256": "526ad6b014d5a34960b5e528cd76f82206939f06bb50b60f2e27eeca6a2cf9c6"
+            }
+          ]
+        }
+      ],
+      "whole_visual": "HOLD",
+      "reason": "배치 표본은 통과하나 기존 평면 그림과 종이 무대의 전체 품질은 별도 보류."
+    }
+  ],
+  "inspected_previews": [
+    {
+      "path": "output/course-r43/r2/remgroup0.jpg",
+      "sha256": "b9edfe360e77ade24880643eccbc4f51324e22c3c74184d9aa216af55b322fab"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup24.jpg",
+      "sha256": "a15583a483ffd91454bfd484f1f33848e4befa65b0663384935100a9de1a07af"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup48.jpg",
+      "sha256": "482e52c4f66fad07176e759d8e9142deb22623f011d653fa780f85adfcdfdcde"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup72.jpg",
+      "sha256": "9f863b9c07ed71564b473764424e3b47108132f79d74901f22e7528e92fee73e"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup96.jpg",
+      "sha256": "6f4d06ae76db642b7fd056464184e8019099c5bd2cd6146977a9165f7b3a8262"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup120.jpg",
+      "sha256": "2ced4f8a246abeb186662776b176f7ad204daa5e07ebf8e919c70363fdd8ea7e"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup144.jpg",
+      "sha256": "decddebf695658a75ae0da0fb99021b5b0bf3a665e0a3c04200c25c2cd0c371c"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup168.jpg",
+      "sha256": "ff637134986724eafd10ab5e55af0e63aa2068c5c4a8d1ef5065965026160d27"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup192.jpg",
+      "sha256": "1963e55c9636a6df5737e0bc82083f122930f9e9ced9b0fbb91d7bd2432fc2c6"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup216.jpg",
+      "sha256": "c01da5f73026ca1e75de59b5c8b89d90b829b005d0d92f8c48b8741cd671f8a6"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup240.jpg",
+      "sha256": "b3fbba2066aa37d0c5d492d66f7c44014149bec1912bf0be36e7ab999fb7f084"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup264.jpg",
+      "sha256": "d260a0d949bb8ac4043f38b86612742e0c997e960a21bdaea151ef6cc083fb3f"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup288.jpg",
+      "sha256": "28a4037041eaa8f0371d7607106fde3c498456c500e33ed95422c4ad4108ae4a"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup312.jpg",
+      "sha256": "0a3f5cdff3593e8f0084861a8b74e38d7d9279ca2913b611e643557d8bcd2be0"
+    },
+    {
+      "path": "output/course-r43/r2/remgroup336.jpg",
+      "sha256": "909330a36767ecc2891769980a9d4ec03fdd5448ec7d0c356a79b17d1c54c2fb"
+    }
+  ],
+  "source_refs": [
+    {
+      "path": "apps/web/src/components/kids/papercut/PaperBook.tsx",
+      "sha256": "c17e6f2d2af0eb00234d04479c484b42c3b81f00a617146b89bd6e75d37e1b4c"
+    },
+    {
+      "path": "apps/web/src/components/kids/papercut/paper-book-word-art.css",
+      "sha256": "0dd5ea8f6ee9c0c62908630427095126bb6649920350e73fc29f6a233337dd3d"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/word-book-audio-only.json",
+      "sha256": "f372f9df526025644a49a549e26b8152199b4e6b975e4bb9016a3bf3fa4be767"
+    },
+    {
+      "path": "apps/web/src/lib/play-content/reviewed-phonics-pictures-r50.generated.json",
+      "sha256": "3ba32bfc8ea5020a95fd2fd142b4f7a335e9ba1c853487fed4f8cb65e3c6197f"
+    },
+    {
+      "path": "output/course-r43/r2/remaining/results.json",
+      "sha256": "2ff92b385761f6edd6fcaf24cabc3311b429c5b244ba3c4a0f1420de77ed4b5e"
+    }
+  ],
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "limitations": [
+    "모음으로 360장을 봤으며 개별 원본 360장 확대 판정은 아님.",
+    "음성·터치·실기기와 책 전체 학습 내용은 미검증."
+  ]
+}

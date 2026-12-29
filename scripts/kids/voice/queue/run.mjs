@@ -169,8 +169,10 @@ export async function judgePieces(q, cfg, item, pieces, rate, listen, preHeard =
   return verdicts
 }
 
-export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName, qd, now }) {
+export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, listenName, qd, now, listenImpl = null }) {
   const d = day(q, qd)
+  // 29차(12-27): listenImpl(parts) → 받아 적은 글 — Gemini 밖 받아 적기(로컬 Whisper 등)를 끼운다. 없으면 그대로 Gemini listenName.
+  const gen = listenImpl ?? ((parts) => generate(listenName, parts, key))
   if (isProbe(item)) { // 낱소리 시험: 검증·장부·고침 없이 checks/ 에 남긴다(판정은 따로)
     saveRaw(item, pcm, rate)
     d.made_seconds += pcm.length / 2 / rate
@@ -184,7 +186,7 @@ export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, lis
   let cut = cutForTexts(samples, rate, item.segments.map((s) => s.text), [cfg.silence_seconds, ...(cfg.silence_fallback_seconds ?? [])])
   if (!cut.ok && n > 1) {
     d.listen_calls++
-    const heardTimes = parseTimes(await heardOrEmpty(generate(listenName, [{ inlineData: { mimeType: 'audio/wav', data: toWav(pcm, rate).wav.toString('base64') } }, { text: timesPrompt(item.segments.map((s) => s.text)) }], key)))
+    const heardTimes = parseTimes(await heardOrEmpty(gen([{ inlineData: { mimeType: 'audio/wav', data: toWav(pcm, rate).wav.toString('base64') } }, { text: timesPrompt(item.segments.map((s) => s.text)) }])))
     cut = rangesFromTimes(heardTimes, n, samples.length / rate)
   }
   if (!cut.ok) {
@@ -194,7 +196,7 @@ export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, lis
     markApproved(q, item)
     return
   }
-  const listen = (parts) => { d.listen_calls++; return heardOrEmpty(generate(listenName, parts, key)) }
+  const listen = (parts) => { d.listen_calls++; return heardOrEmpty(gen(parts)) }
   // 20차: 어림(aligned) 자르기는 경계가 밀려 이웃 문장이 붙었다 — 짧은 무음 토막을 받아 적어 문장에 맞춰 다시 자른다(새 TTS 호출 없음).
   let preHeard = null
   if (cut.how === 'aligned' && n > 1 && cfg.transcript_cut !== false) {
@@ -230,17 +232,17 @@ export async function finishItem(q, ledger, cfg, item, { pcm, rate }, { key, lis
  * 배치 거두기(batch.mjs collectBatches) — 대화형 run 과 같은 검증(finishItem)·쪼개기(halve)를 쓴다. 받아 적기 429 면 그날 받아 적기 멈춤(대화형과 같음).
  * 배치는 대화형 몫(tts_calls)을 쓰지 않는다. VOICE_GEN_APPROVED=1 필요(장부·파일을 쓴다).
  */
-export async function batchCollect(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, fetchImpl = fetch, maxItems = Infinity } = {}) {
+export async function batchCollect(q, ledger, cfg, { now = () => new Date(), save, log = console.log, env = process.env, fetchImpl = fetch, maxItems = Infinity, listenImpl = null, listenLabel = null } = {}) {
   if (env.VOICE_GEN_APPROVED !== '1') throw new Error('생성 잠김: VOICE_GEN_APPROVED=1 필요')
   const key = loadKey()
   if (!key) throw new Error('Gemini 키 없음')
   const qd = quotaDay(now(), cfg.reset_hour_kst)
   if (day(q, qd).listen_stopped) { log(`받아 적기 429 로 ${qd} 멈춘 날 — 거두지 않는다`); return { stopped: true } }
-  const listenName = await listenModel(key)
+  const listenName = listenImpl ? (listenLabel ?? 'local') : await listenModel(key)
   const { collectBatches } = await import('./batch.mjs')
   const out = await collectBatches(q, {
     key, resetHour: cfg.reset_hour_kst, now, save, log, fetchImpl, maxItems,
-    finish: (it, audio) => finishItem(q, ledger, cfg, it, audio, { key, listenName, qd, now }),
+    finish: (it, audio) => finishItem(q, ledger, cfg, it, audio, { key, listenName, qd, now, listenImpl }),
     halve: (it, why) => halve(q, it, why, now().toISOString()),
     isStop: (e) => { if (e instanceof Listen429) { day(q, qd).listen_stopped = '429'; return true } return false },
   })

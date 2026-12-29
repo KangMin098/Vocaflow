@@ -7,6 +7,7 @@
 //   --check: 지금 모습을 기준 파일과 견줘 바뀐 항목을 출력하고 다르면 exit 1.
 import crypto from 'node:crypto'
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 
@@ -32,7 +33,10 @@ for (const r of rel) {
 const approved = must(await db.from('play_book_bundles').select('id,book_id,edition_id,revision,elements_sha256').eq('status', 'approved').order('id'), 'approved')
 const FILES = ['apps/web/src/lib/play-content/island-one.ts', 'apps/web/src/lib/play-factory/guide-words.ts', 'apps/web/src/lib/play-content/voice-g1.json', 'apps/web/src/lib/play-content/narration-directions.json', 'apps/web/src/lib/play-content/today-book-shelf.ts', 'apps/web/src/lib/play-content/picture-walk.ts']
 const files = Object.fromEntries(FILES.map((f) => { const p = path.join(MAIN, f); return [f, fs.existsSync(p) ? sha(fs.readFileSync(p)) : null] }))
-const now = { made_at: new Date().toISOString(), content, approved_books: Object.fromEntries(approved.map((a) => [a.id, a.elements_sha256])), files }
+// ④ 옛 녹음(19차 · R13): main 에 커밋된 아이 화면 소리 파일(apps/web/public/kids/media 아래 wav·mp3·m4a·ogg) 바이트 sha256 — 「옛 녹음 해시 불변」을 직접 보인다.
+const tracked = execFileSync('git', ['-C', MAIN, 'ls-files', 'apps/web/public/kids/media'], { maxBuffer: 64 << 20 }).toString('utf8').split(/\r?\n/).filter((p) => /\.(wav|mp3|m4a|ogg)$/i.test(p)).sort()
+const recordings = Object.fromEntries(tracked.map((p) => { const full = path.join(MAIN, p); return [p, fs.existsSync(full) ? sha(fs.readFileSync(full)) : null] }))
+const now = { made_at: new Date().toISOString(), content, approved_books: Object.fromEntries(approved.map((a) => [a.id, a.elements_sha256])), files, recordings }
 
 if (val('check')) {
   const base = JSON.parse(fs.readFileSync(val('check'), 'utf8'))
@@ -46,9 +50,14 @@ if (val('check')) {
     }
   }
   cmp({ content: base.content, approved_books: base.approved_books, files: base.files }, { content: now.content, approved_books: now.approved_books, files: now.files }, '')
+  // 옛 기준(12-22)에는 recordings 가 없다 — 있을 때만 견준다(없던 칸을 「다름」으로 세지 않음). 새로 생긴 녹음 파일은 다름이 아니라 더함으로 따로 센다.
+  let addedRec = 0
+  if (base.recordings) { for (const [p, v] of Object.entries(base.recordings)) if (now.recordings[p] !== v) diff.push(`.recordings.${p}: ${v ?? '없음'} → ${now.recordings[p] ?? '없음'}`); addedRec = Object.keys(now.recordings).filter((p) => !(p in base.recordings)).length }
+  if (!base.recordings) console.log(`(기준에 녹음 칸 없음 — 녹음 ${Object.keys(now.recordings).length}개는 새 기준에서부터 본다)`)
+  else console.log(`녹음 ${Object.keys(base.recordings).length}개 견줌 · 새로 더한 녹음 ${addedRec}`)
   console.log(diff.length ? diff.join('\n') : `같음 — 기준 ${base.made_at}`)
   process.exit(diff.length ? 1 : 0)
 }
 const out = val('out')
 if (out) fs.writeFileSync(out, JSON.stringify(now, null, 1) + '\n')
-console.log(JSON.stringify({ channels: Object.keys(content), ...Object.fromEntries(Object.entries(content).map(([c, v]) => [c, { bundle: `${v.bundle_id}@${v.revision}`, manifest: v.manifest_sha256.slice(0, 12), islands: Object.keys(v.islands).length, units: Object.keys(v.units).length, courses: Object.keys(v.courses).length, quizzes: Object.keys(v.quizzes).length }])), approved_books: approved.length, files: Object.fromEntries(Object.entries(files).map(([f, s]) => [path.basename(f), s?.slice(0, 12) ?? null])) }, null, 1))
+console.log(JSON.stringify({ channels: Object.keys(content), ...Object.fromEntries(Object.entries(content).map(([c, v]) => [c, { bundle: `${v.bundle_id}@${v.revision}`, manifest: v.manifest_sha256.slice(0, 12), islands: Object.keys(v.islands).length, units: Object.keys(v.units).length, courses: Object.keys(v.courses).length, quizzes: Object.keys(v.quizzes).length }])), approved_books: approved.length, recordings: Object.keys(recordings).length, files: Object.fromEntries(Object.entries(files).map(([f, s]) => [path.basename(f), s?.slice(0, 12) ?? null])) }, null, 1))

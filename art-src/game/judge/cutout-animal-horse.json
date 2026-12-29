@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "judge": "claude-subagent-independent (ai_review · 만들지 않은 판정 · 다른 판정 안 봄)",
+    "model": "claude-opus-5-5",
+    "at": "2026-12-25T13:35:08.377Z",
+    "questions": [
+      "identity",
+      "pieces_complete",
+      "joints_round",
+      "assembled_reads",
+      "original",
+      "no_text",
+      "edges_clean"
+    ],
+    "files": {
+      "cutout/animals/horse/rig.json": "0dd77cda45387dfced5d236e732cdc6c21e9b741fe77c319932e1c4a304f8a91",
+      "cutout/animals/horse/body.png": "c06330e3125ab9cd2480fa66db1f7952426fb11be9859ce9647f66d78103eee2",
+      "cutout/animals/horse/head.png": "94f3b00da519732292c7b45db50489a3495468d0c1db28177ac05ed1c6a69103",
+      "cutout/animals/horse/tail.png": "cbac690aa01c7f36658a87e3e1144a5688b2a1082b0be5dc48f2e18a453a21e2",
+      "cutout/animals/horse/leg-upper-front-near.png": "bbb2f7c7e018bdb68af88792fd245025c86b4712f5b4e6f15815615a8b53aacc",
+      "cutout/animals/horse/leg-upper-front-far.png": "49dce1162584859f09da0e16c34057f0a876dfbfab6b63fa9d65285d3b4ed9aa",
+      "cutout/animals/horse/leg-upper-back-near.png": "810d637ea5c235e62be3f0e6637be263f930cec417a50f2d5cd72a970245d76f",
+      "cutout/animals/horse/leg-upper-back-far.png": "80b4ebfeb504c9a92b00358a1f42b3d15bd861e4f59de266f385274a44d33861",
+      "cutout/animals/horse/leg-lower-front-near.png": "770b7e3c4fc82822314d84f9757e65701da79233e42a7667be2ec554ffc96b4e",
+      "cutout/animals/horse/leg-lower-front-far.png": "94d49cca0d237a2fa8836123617d79ba548364d05d6d40221338de2b99d1f41c",
+      "cutout/animals/horse/leg-lower-back-near.png": "7f444b3a1da50b27a68d87f3f39af53c8225754b62733592b97ed78085893760",
+      "cutout/animals/horse/leg-lower-back-far.png": "8e3c722a4e836ec2bf75345b7983878df1536c9aa4d677de6b83c0bbb7464eb0"
+    }
+  },
+  "verdict": "fail",
+  "checks": {
+    "identity": true,
+    "pieces_complete": true,
+    "joints_round": true,
+    "assembled_reads": true,
+    "original": true,
+    "no_text": true,
+    "edges_clean": false
+  },
+  "fix": "Decontaminate the cut edges of every piece: a 1-2px dotted teal/green fringe (e.g. RGB ~91,141,105 at alpha 255, 2-3px inside the alpha edge) is visible when zoomed along the leg joint circles, leg shafts and tail. Erode the matte by ~2px or replace edge-ring pixels with the nearest interior felt colour.",
+  "note": "말 정체·11조각·둥근 이음 원·완성 자세는 모두 맞다. 다만 확대하면 다리 원과 꼬리 가장자리를 따라 청록·초록 점선 번짐이 1~2px 보여 가장자리 기준에 걸린다.",
+  "seen": [
+    "완성: 갈색 펠트 말, 짙은 갈기·꼬리, 크림색 주둥이, 발굽 갈색, 왼쪽을 보며 서 있음",
+    "조각 그림: 머리·몸·꼬리(원 달림)·윗다리 4·아랫다리 4(발굽) = 11개, 모두 분리",
+    "윗다리·아랫다리·꼬리 모두 붙는 쪽에 둥근 원, 완성에서 몸·윗다리와 틈 없이 겹침; 꼬리 원은 엉덩이 위로 반쯤 솟음",
+    "낱말 그림 말과 색·갈기·얼굴 일치",
+    "확대(3x·6x): 다리 원 윤곽·다리 왼쪽 가장자리·꼬리 끝에 초록/청록 점 픽셀; 픽셀 검사로 조각마다 불투명 청록 36~233개, 가장자리 2~3px 안쪽에 몰림",
+    "글자·숫자 없음, 알려진 캐릭터와 닮지 않음"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "policy": {
+    "path": "art-src/game/quality-r41/QUALITY_FLOOR.md",
+    "sha256": "0dd017356ba2220af5987ac62bff73364c3d65cd673e565a0b5ef9214c092de8"
+  },
+  "reference": {
+    "path": "art-src/game/quality-r41/reference-quality-floor.png",
+    "sha256": "e38ca7b02525f45167223588ce6fc14c8cf2a81df9785953b5589dc20a0522c5"
+  },
+  "items": [
+    {
+      "word": "soft",
+      "meanings": [
+        "부드러운"
+      ],
+      "original": {
+        "src": "/kids/media/phonics-island/words-07.webp",
+        "x": 1,
+        "y": 3,
+        "columns": 4,
+        "rows": 4
+      },
+      "source": {
+        "path": "art-src/game/quality-r45/soft-full.png",
+        "sha256": "5fad8f21fad2700cd38a616eeab747a518e77a19b94dcaa9897ffc7b4fa2af7c"
+      },
+      "prompt": "Combine the two sources in ONE scene. Preserve the complete smiling otter and its left-side paw sinking very deeply into the yellow cushion from image 1. Show the same otter centered behind BOTH objects. Place the cushion on viewer left and a large dark hard gray rock of similar size on viewer right like image 2. Its other paw presses down equally on the stone, which stays perfectly rigid. Both paws visibly attached to a complete character with no cropped parts. Otter looks lovingly toward the yellow cushion, head tilted left. Add exactly ONE small bright coral arrow pointing diagonally down to the deeply indented yellow pillow only, on the viewer left, to clearly identify the soft target. No other arrows. Keep it simple, coherent, tactile and highly legible on small display. Whole illustration inside transparent margins including tail, stone, paws. Transparent square. No human faces or writing or logos.",
+      "method": "image_gen",
+      "model": null,
+      "png": {
+        "path": "art-src/game/quality-r45/soft-contrast.png",
+        "sha256": "a5a5e5416c691578ed80f2088bbd90e03f421db5dd1a6fc5188ab1fcbdbdfa16"
+      },
+      "webp": {
+        "path": "art-src/game/quality-r45/soft-contrast.webp",
+        "sha256": "5a6178f147ce652061a699ff0cba442bbd5aec4c5552678ff61c2cbb087b7310"
+      },
+      "uses": [
+        {
+          "course_id": "i3-l12-u5-day-1",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-1-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[4].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-2",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-2-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[3].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-2",
+          "kind": "letter-tiles",
+          "role": "learning",
+          "field": "$.target",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.sequence[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-4",
+          "kind": "word-bingo",
+          "role": "learning",
+          "field": "$.choices[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-3",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-3-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[2].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-4",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-4-activity-6",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[1].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-5",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-5-activity-1",
+          "kind": "book",
+          "role": "learning",
+          "field": "$.pages[0].words[1]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l12-u5-day-5",
+          "unit_id": "i3-l12-u5",
+          "activity_id": "i3-l12-u5-day-5-activity-6",
+          "kind": "picture-match",
+          "role": "learning",
+          "field": "$.choices[3]",
+          "visual": true,
+          "word": "soft"
+        },
+        {
+          "course_id": "i3-l13-u2-day-4",
+          "unit_id": "i3-l13-u2",
+          "activity_id": "i3-l13-u2-day-4-activity-4",
+          "kind": "listen-order",
+          "role": "learning",
+          "field": "$.choices[0]",
+          "visual": true,
+          "word": "soft"
+        }
+      ],
+      "comparison": {
+        "path": "art-src/game/quality-r45/soft.png",
+        "sha256": "387cbe434608c48ce6c11d03e0c4bf7c608f50047ab1a82479cbbe55eece81f4"
+      }
+    }
+  ]
+}

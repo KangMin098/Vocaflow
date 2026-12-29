@@ -11,7 +11,7 @@
 // C 에게는 **누가 적었는지(A/B)를 숨긴다** — 「지적」 하나와 「다른 검수자는 이 결함을 적지 않았다/심각도를 이렇게 적었다」만 준다.
 // 판정은 결함 키 하나에 하나: 그 결함이 실제로 있는가(defect true/false)와 있으면 심각도.
 //
-// 실행(저장소 루트): node scripts/csat/work-f/a2-c-input.mjs [--dir D:/workspace/work-f-data/research/a2] [--per 20]
+// 실행(저장소 루트): node scripts/csat/work-f/a2-c-input.mjs [--dir D:/workspace/projects/_workspace-materials/work-f-data/research/a2] [--per 20]
 // 재실행 안전 — c-input/required · optional-minor 의 c-packet 파일을 새로 쓴다(out/C 는 건드리지 않는다).
 
 import fs from 'node:fs'
@@ -22,7 +22,7 @@ const opt = (n, d) => {
   const i = argv.indexOf(`--${n}`)
   return i >= 0 && argv[i + 1] ? argv[i + 1] : d
 }
-const DIR = path.resolve(opt('dir', 'D:/workspace/work-f-data/research/a2'))
+const DIR = path.resolve(opt('dir', 'D:/workspace/projects/_workspace-materials/work-f-data/research/a2'))
 const PER = Number(opt('per', '20'))
 const OUT = path.join(DIR, 'c-input')
 const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'))
