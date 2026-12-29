@@ -9,6 +9,9 @@ import { react } from '../grow/react'
 import { clamp, ease, hello, rest } from '../grow/stances'
 import type { SceneContext, SceneHandle } from '../PixiStage'
 import { arrive, keepVolume, leap } from '../principles'
+import { extras } from '../rig/moves/extras'
+import { newHeroesOn } from '../rig/layered-art'
+import { habits } from '../world/habits'
 import { pipRig } from '../rig/pip-rig'
 import { fx as effect, fxUrl } from '../rig/fx'
 import { BUDDY_ORDER, sheetArt, sheetBuddy, moveUrls } from '../rig/sheet-buddy'
@@ -29,7 +32,9 @@ export const leafAt = (u: number): { sx: number; skew: number; sy: number } => {
 export type BookHandle = SceneHandle & { skip: () => void }
 export async function buildBook({ PIXI, root, size, reduced }: SceneContext, input: { mode: BookMode; who: Who; friend: string; /** 자란 모습의 책(둘째 책) */ grown?: boolean; onSound?: (n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => void; onEnd?: () => void }): Promise<BookHandle> {
   const { mode, who } = input, art = sheetArt(input.friend, input.grown ? 'b' : 'a'), island = Math.min(6, Math.max(1, Math.ceil((BUDDY_ORDER.indexOf(input.friend as never) + 1) / 5))), sky = `/kids/papercut/anime/bg/stage${island}-sky.webp`
-  if (!art) throw new Error(`book: ${input.friend}`); const urls = [`${DIR}cover.webp`, `${DIR}open.webp`, `${DIR}page.webp`, LIGHT, sky, BODY_SHEET, art.sheet, ...(reduced ? [] : [fxUrl(mode === 'open' ? 'book-open' : 'friend-ring'), ...moveUrls([art])]), ...(artSheet(who) ? [artSheet(who)!] : [])], pages = PAGED.has(input.friend) && !input.grown && mode === 'open' ? `${DIR}pages-${input.friend}.webp` : null; if (pages) urls.push(pages); await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
+  const carry = newHeroesOn() && input.grown && mode === 'open' && !reduced
+  const pageArt = newHeroesOn() && !input.grown ? extras[input.friend === 'tug' && mode === 'done' ? 'headstand-sleep' : habits[input.friend]?.picture] : null
+  if (!art) throw new Error(`book: ${input.friend}`); const urls = [`${DIR}cover.webp`, `${DIR}open.webp`, `${DIR}page.webp`, LIGHT, sky, BODY_SHEET, art.sheet, ...(reduced ? [] : [fxUrl(mode === 'open' ? 'book-open' : 'friend-ring'), ...moveUrls([art])]), ...(artSheet(who) ? [artSheet(who)!] : [])], pages = PAGED.has(input.friend) && !input.grown && mode === 'open' ? `${DIR}pages-${input.friend}.webp` : null; if (pages) urls.push(pages); if (pageArt) urls.push(pageArt); await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   const world = new PIXI.Container(), view = new PIXI.Container(), back = new PIXI.Sprite(tex(sky)), dusk = new PIXI.Graphics().rect(-900, -600, 3300, 2100).fill(0x2c2146), halo = new PIXI.Sprite(tex(LIGHT)), book = new PIXI.Container(), stand = new PIXI.Container(); root.addChild(world); world.addChild(view); dusk.alpha = 0.5; back.anchor.set(0.5); back.position.set(W / 2, H / 2)
   halo.anchor.set(0.5); halo.blendMode = 'add'; halo.tint = 0xffd68c; halo.position.set(SPINE.x, SPINE.y); halo.width = halo.height = 1500; view.addChild(back, dusk, halo, book, stand)
   // 책: 오른쪽 반 · 왼쪽 반 · 쪽 둘 · 겉장
@@ -43,6 +48,12 @@ export async function buildBook({ PIXI, root, size, reduced }: SceneContext, inp
   // 둘
   const kit = makeBodyKit(PIXI, tex(BODY_SHEET)), HH = mode === 'open' ? 370 : 520, P = pipRig(PIXI, BODY_RIG, kit.sprite, HH, who), k0 = HH / BODY_RIG.height, FH = mode === 'open' ? 270 : 360, F = sheetBuddy(PIXI, art, tex(art.sheet), FH, reduced), shade = (r: number) => { const g = new PIXI.Graphics().ellipse(0, 0, r, r * 0.15).fill({ color: 0x4a2c3a, alpha: 0.28 }); stand.addChild(g); return g }, hs = shade(HH * 0.22), fs = shade(FH * 0.32), hero = new PIXI.Container(), pal = new PIXI.Container(); hero.addChild(P.view); pal.addChild(F.view); stand.addChild(hero, pal)
   const dust = Array.from({ length: reduced ? 0 : 16 }, (_, i) => { const s = new PIXI.Sprite(tex(LIGHT)); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = i % 3 ? 0xffe7a3 : 0xbff3e8; view.addChild(s); return { s, a: (i / 16) * Math.PI * 2 + (i % 2) * 0.3, r: 260 + ((i * 97) % 300), z: 18 + ((i * 53) % 26) } })
+  const vignette = pageArt ? new PIXI.Sprite(tex(pageArt)) : null
+  if (vignette) {
+    vignette.anchor.set(.5, 590 / 640)
+    vignette.scale.set(FH / 376)
+    pal.addChild(vignette)
+  }
   let s = reduced ? BOOK_S[mode] : 0, t = 0, rung = 0, over = false
   const bells: readonly (readonly [number, 'swish' | 'lift' | 'chime' | 'tap' | 'finish'])[] = mode === 'open' ? [[0.1, 'swish'], [0.72, 'tap'], [1.0, 'lift'], [2.1, 'chime'], [3.2, 'finish']] : [[0.85, 'lift'], [1.75, 'tap'], [1.95, 'swish'], [2.3, 'finish']]
   const layBook = (coverU: number, leafU: readonly number[], spread: number) => {
@@ -79,11 +90,32 @@ export async function buildBook({ PIXI, root, size, reduced }: SceneContext, inp
         F.motion(u > 0 && u < .16 ? 'prepare' : u >= .16 && u < .86 ? 'air' : u >= .86 && u < 1 ? 'land' : null)
       }
     }
+    if (vignette) {
+      vignette.visible = reduced || (mode === 'open' ? s >= 3.25 : s < .85)
+      F.view.visible = !vignette.visible
+    }
+    if (carry && s < .96) {
+      const walk = ease(c(s, 0, .62)), give = ease(c(s, .52, .96))
+      fx = 140 + 442 * walk
+      fy = 697
+      fu = { sx: 1.12, sy: 1.12 }
+      pal.visible = true
+      pal.alpha = 1 - give
+      F.toward(1)
+      const z = .23 + (Z - .23) * give
+      book.scale.set(z)
+      book.rotation = -.06 * (1 - give)
+      book.position.set((fx + 148) * (1 - give) + SPINE.x * give - HALF * z / 2, 574 - 104 * give)
+      portrait.view.alpha = give
+    } else if (carry) {
+      pal.alpha = 1
+      portrait.view.alpha = 1
+    }
     P.view.position.set(q.x * k0, q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); hero.position.set(hx, hy); hero.scale.set(hu.sx, hu.sy); pal.position.set(fx, fy); pal.scale.set(fu.sx, fu.sy); hs.position.set(hx, hy); hs.visible = hero.visible; hs.alpha = Math.min(1, hu.sy); fs.position.set(fx, mode === 'done' ? 690 + 156 * ease(c(doneBeats(s).out, 0.16, 0.86)) : fy); fs.visible = pal.visible; fs.alpha = Math.min(1, fu.sy); F.look(-6, 0); F.tick(dt)
   }
   const fit = (w: number, h: number) => { const z = Math.min(w / W, h / H); world.scale.set(z); world.position.set((w - W * z) / 2, (h - H * z) / 2); back.scale.set(Math.max(w / z / back.texture.width, h / z / back.texture.height) * 1.16) }; const z0 = size(); fit(z0.w, z0.h); draw(0)
   return {
     urls, resize: fit, ambient: ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: dust.length }), skip() { s = Math.max(s, BOOK_S[mode] - 0.001) }, shed(f) { if (f === 'particles') for (const d of dust.splice(0)) d.s.destroy() },
-    tick(dt) { t += dt; s = Math.min(BOOK_S[mode], s + dt); while (rung < bells.length && s >= bells[rung][0]) { if (!reduced) input.onSound?.(bells[rung][1]); rung++ } draw(dt); if (!over && s >= BOOK_S[mode] && t > (reduced ? 1.6 : 0)) { over = true; input.onEnd?.() } },
+    tick(dt) { if (reduced && t === 0) input.onSound?.(mode === 'open' ? 'swish' : 'finish'); t += dt; s = Math.min(BOOK_S[mode], s + dt); while (rung < bells.length && s >= bells[rung][0]) { if (!reduced) input.onSound?.(bells[rung][1]); rung++ } if (!reduced) draw(dt); if (!over && s >= BOOK_S[mode] && t > (reduced ? 1.6 : 0)) { over = true; input.onEnd?.() } },
   }
 }

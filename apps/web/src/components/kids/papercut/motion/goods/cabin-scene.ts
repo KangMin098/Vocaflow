@@ -23,7 +23,11 @@ type Bit = { id: string; good: Good; box: Container; pic: Sprite; shade: Graphic
 
 export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, input: CabinInput): Promise<CabinHandle> {
   const who = input.who ?? leadNow(), tier = input.tier, S = ROOMS[tier], HERO = { x: S.hero, y: 846, h: 430 }, owned = input.owned.filter(g => goodOf(g)), urls = [`${ROOM}cabin${tier}.webp`, `${ROOM}deco-shelf-wood.webp`, `${ROOM}basket.webp`, `${ROOM}deco-rug-round.webp`, LIGHT, BODY_SHEET, ...(artSheet(who) ? [artSheet(who)!] : [])]
-  await PIXI.Assets.load(urls); const got = await Promise.allSettled(owned.map(g => PIXI.Assets.load<Texture>(goodUrl(g)))), have = owned.filter((_, i) => got[i].status === 'fulfilled'); urls.push(...have.map(goodUrl)); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
+  const [, got] = await Promise.all([
+    PIXI.Assets.load(urls),
+    Promise.allSettled(owned.map(g => PIXI.Assets.load<Texture>(goodUrl(g)))),
+  ])
+  const have = owned.filter((_, i) => got[i].status === 'fulfilled'); urls.push(...have.map(goodUrl)); const tex = (u: string) => PIXI.Assets.get<Texture>(u)
   let worn = input.outfit, at = settle(input.at, have, tier, worn); setOutfit(worn)
   const world = new PIXI.Container(), things = new PIXI.Container(), glow = new PIXI.Sprite(tex(LIGHT)), dim = new PIXI.Graphics().rect(-1500, -900, 4500, 2700).fill(0x2b1a2e), halo = new PIXI.Sprite(tex(LIGHT)), front = new PIXI.Container(); root.addChild(world); const below = new PIXI.Sprite(tex(urls[0])), wall = new PIXI.Sprite(tex(urls[0])), z0 = ROOM_W / wall.texture.width; wall.scale.set(z0); below.scale.set(z0, -z0); below.y = ROOM_H * 2 - 1; world.addChild(new PIXI.Graphics().rect(-400, -900, 2300, 902).fill([0x6b3a26, 0x5a2f20, 0x6d4468][tier - 1]), below, wall)
   const sun = new PIXI.Sprite(tex(LIGHT)); sun.anchor.set(0.5); sun.blendMode = 'add'; sun.tint = 0xffc27a; sun.position.set(S.sun[0], S.sun[1]); sun.width = sun.height = 760; world.addChild(sun)
@@ -62,7 +66,7 @@ export async function buildCabin({ PIXI, root, size, reduced }: SceneContext, in
     let aim: { x: number; y: number; r: number } | null = null; if (held && held.far > 10) { if (wears(held.b) && onHero(held.x, held.y)) aim = { x: HERO.x, y: HERO.y - HERO.h * 0.5, r: 300 }; else { const s = nearestSpot(held.b.id, held.x, held.y, tier); if (s) aim = { x: s.x, y: s.wall ? s.y : s.y - 44, r: 110 } } }
     if (aim) { glow.position.set(aim.x, aim.y); glow.width = glow.height = aim.r * 2 * (1 + 0.05 * Math.sin(t * 5)) } glow.alpha += ((aim ? 0.75 : 0) - glow.alpha) * Math.min(1, dt * 12)
     for (const b of bits) {
-      if (show?.b === b || leaving?.b === b) continue; const mine = held?.b === b
+      if (!b.box.visible || show?.b === b || leaving?.b === b) continue; const mine = held?.b === b
       if (mine) { const nx = held!.x + held!.ox, ny = held!.y + held!.oy; b.tilt += (Math.max(-0.35, Math.min(0.35, (nx - b.x) * 0.012)) - b.tilt) * Math.min(1, dt * 14); b.x += (nx - b.x) * Math.min(1, dt * 26); b.y += (ny - b.y) * Math.min(1, dt * 26); b.land = 0 }
       else if (reduced) { b.x = b.tx; b.y = b.ty; b.tilt = 0; b.land = 1 }
       else { const far = Math.hypot(b.tx - b.x, b.ty - b.y); if (far > 0.5) { const s = Math.min(1, dt * 13); b.x += (b.tx - b.x) * s; b.y += (b.ty - b.y) * s; if (far > 8) b.land = 0 } else { b.x = b.tx; b.y = b.ty } if (far < 8 && b.land < 1) b.land = Math.min(1, b.land + dt / 0.42); b.tilt += -b.tilt * Math.min(1, dt * 9) }

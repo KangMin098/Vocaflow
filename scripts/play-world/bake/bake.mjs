@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url'
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.resolve(HERE, '../../..'), WEB = path.join(ROOT, 'apps/web'), E = process.env
 const OUT = path.resolve(E.OUT ?? path.join(ROOT, 'docs/vocaflow-2.0/play-design-baseline')), FFMPEG = E.FFMPEG ?? 'ffmpeg', [outputWidth, outputHeight] = (E.SIZE ?? '1280x800').split('x').map(Number), TINT = 7
 const args = process.argv.slice(2), films = JSON.parse(fs.readFileSync(path.join(HERE, 'films.json'), 'utf8'))
+Object.assign(films, JSON.parse(fs.readFileSync(path.join(HERE,'voyage.json'),'utf8')))
 const X264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22'], TAIL = ['-movflags', '+faststart']
 const die = m => { console.error(m); process.exit(1) }
 if (spawnSync(FFMPEG, ['-version']).error) die('ffmpeg 가 없다. FFMPEG=<ffmpeg 의 자리> 로 알려 준다')
@@ -74,7 +75,12 @@ function steps(plan) {
 /** 보기와 보기 사이는 0.25초 크림빛으로 잇는다 */
 const cream = (i, n, first, end) => Math.max(first ? 0 : 1 - i / TINT, end ? 0 : 1 - (n - 1 - i) / TINT, 0)
 
-for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs)) {
+if (E.PERF) {
+  const { measure } = await import('./perf.mjs')
+  fs.mkdirSync(OUT,{recursive:true})
+  try { await measure(browser,BASE,OUT,bundle,E.PERF === 'reduced') }
+  finally { await browser.close(); server.close() }
+} else for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs)) {
   // 탭과 드래그를 기록한 장면은 입력을 녹화한 화면 좌표를 지킨다.
   const [W, H] = viewport ?? [outputWidth, outputHeight]
   await bundle(demo); fs.mkdirSync(path.dirname(path.join(OUT, name)), { recursive: true })
@@ -101,14 +107,14 @@ for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs))
       const list = steps(plan), n = list.filter(s => s === null).length; let i = 0
       for (const s of list) {
         if (s !== null) { await page.evaluate(s); continue }
-        const url = await page.evaluate(async k => { await window.go(1 / 30); const v = window.app.canvas; if (!k) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, cream(i++, n, first, end))
+        const url = await page.evaluate(async k => { await window.go(1 / 30); const v = window.app.canvas; if (!k) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, n === 1 ? 0 : cream(i++, n, first, end))
         await write(Buffer.from(url.split(',')[1], 'base64'))
       }
     }
     await page.close()
   }
   for (const file of tail ?? []) {
-    const src = path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), file)
+    const src = file.startsWith('@out/') ? path.join(OUT,file.slice(5)) : path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), file)
     if (!fs.existsSync(src)) die(src + ' 가 없다')
     const film = spawn(FFMPEG, ['-v','error','-i',src,'-an','-vf', 'fps=30,scale=' + W + ':' + H + ',fade=t=in:d=0.24:color=0xffecd6', '-f','image2pipe','-c:v','mjpeg','-q:v','2','-'], {stdio:['ignore','pipe','inherit']})
     const done = new Promise(resolve => film.once('close',resolve))
@@ -121,4 +127,4 @@ for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs))
   if (E.SHEET) spawnSync(FFMPEG, ['-v', 'error', '-y', '-i', to, '-vf', `fps=${E.SHEET},scale=360:-2,tile=6x8`, '-frames:v', '1', path.join(OUT, `${name}.sheet.jpg`)])
   console.log(name, Math.round(fs.statSync(to).size / 1024), 'KB')
 }
-await browser.close(); server.close()
+if (!E.PERF) { await browser.close(); server.close() }

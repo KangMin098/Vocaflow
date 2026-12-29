@@ -13,7 +13,7 @@ describe('배 위의 열두 벌', () => {
         expect(poses).toHaveProperty(tag)
   })
   it('준비 세 장과 착지를 사이에 둔다', () => {
-    expect([2.38, 2.5, 3.12, 3.21, 3.4].map(t => heroBeat(t).pose)).toEqual(['prepare','air','land','prepare','front'])
+    expect([2.38, 2.5, 3.12, 3.21, 3.33, 3.4].map(t => heroBeat(t).pose)).toEqual(['prepare','air','land','land-up','prepare','front'])
     expect(heroBeat(3.1).lift).toBe(0)
     expect(heroBeat(2.78).lift).toBeCloseTo(134)
     expect(heroBeat(3.1).x).toBe(heroBeat(11).x)

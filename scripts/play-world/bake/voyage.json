@@ -1,0 +1,157 @@
+{
+  "sail6": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=sail&i=6",
+        360
+      ]
+    ]
+  },
+  "keeper-lights": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=before&i=1",
+        63
+      ],
+      [
+        "s=after&i=1",
+        96
+      ],
+      [
+        "s=before&i=2",
+        63
+      ],
+      [
+        "s=after&i=2",
+        96
+      ],
+      [
+        "s=before&i=3",
+        63
+      ],
+      [
+        "s=after&i=3",
+        96
+      ],
+      [
+        "s=before&i=4",
+        63
+      ],
+      [
+        "s=after&i=4",
+        96
+      ],
+      [
+        "s=before&i=5",
+        63
+      ],
+      [
+        "s=after&i=5",
+        96
+      ],
+      [
+        "s=before&i=6",
+        63
+      ],
+      [
+        "s=after&i=6",
+        96
+      ]
+    ]
+  },
+  "diary-pages": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=diary&i=1&h=pip&done=1",
+        108
+      ],
+      [
+        "s=diary&i=2&h=tug&done=2",
+        108
+      ],
+      [
+        "s=diary&i=3&h=fen&done=3",
+        108
+      ],
+      [
+        "s=diary&i=4&h=zig&done=4",
+        108
+      ],
+      [
+        "s=diary&i=5&h=pip&done=5",
+        108
+      ],
+      [
+        "s=diary&i=6&h=tug&done=6",
+        108
+      ]
+    ]
+  },
+  "grow-isl3": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=grow&h=pip&g=1&done=3",
+        92
+      ],
+      [
+        "s=grow&h=tug&g=1&done=3",
+        92
+      ],
+      [
+        "s=grow&h=fen&g=1&done=3",
+        92
+      ],
+      [
+        "s=grow&h=zig&g=1&done=3",
+        92
+      ]
+    ]
+  },
+  "grow-isl5": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=grow&h=pip&g=2&done=5",
+        92
+      ],
+      [
+        "s=grow&h=tug&g=2&done=5",
+        92
+      ],
+      [
+        "s=grow&h=fen&g=2&done=5",
+        92
+      ],
+      [
+        "s=grow&h=zig&g=2&done=5",
+        92
+      ]
+    ]
+  },
+  "diary6": {
+    "demo": "place",
+    "cuts": [
+      [
+        "s=diary&i=6&h=pip&done=6",
+        108
+      ]
+    ]
+  },
+  "wake-and-sail": {
+    "demo": "story",
+    "cuts": [
+      [
+        "id=i6-close&cut=2&h=pip&seek=940",
+        887
+      ]
+    ],
+    "tail": [
+      "@out/sail6.mp4",
+      "@out/diary6.mp4"
+    ]
+  }
+}

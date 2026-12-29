@@ -9,8 +9,8 @@ import { clamp, ease, hump, moveArm, moveReach, nudge, rest, weigh, type Off } f
 
 export type Answer = 'right' | 'again' | 'helped'
 export const ANSWERS: readonly Answer[] = ['right', 'again', 'helped']
-/** 한 번의 길이(초). 다음 물음을 늦추지 않게 모두 1.6초 안 */
-export const ANSWER_S: Readonly<Record<Answer, number>> = { right: 1.3, again: 1.5, helped: 1.5 }
+/** 한 번의 길이(초). 다음 물음을 늦추지 않게 모두 1.2초 안 */
+export const ANSWER_S: Readonly<Record<Answer, number>> = { right: 1.1, again: 1.2, helped: 1.15 }
 export type Pose = Off & { sx: number; sy: number }
 
 /** k 0 → 1. t 는 숨 쉬는 시계. still = 움직임 줄이기(가운데 자세 한 장) */
