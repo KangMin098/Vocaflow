@@ -41,13 +41,11 @@ const GUARDIAN = new Set([
   'papercut/motion/world/speed/SpeedRun.tsx',
   // M7 17: 처음 시작 정하기의 보호자 고르기 · 보호자 화면의 시작 섬 낮추기(아이 찾기 화면 StartFinderPlay 는 허용하지 않는다)
   'PlayStartFinder.tsx#PlayStartGuardianChoice', 'PlayGuardianStartLower.tsx',
-  // 검수 08: 동료의 집 안 보호자 사진첩(보호자 확장 화면 PlayGuardianExpansion 에서만 그린다)
-  'PlayHome.tsx#PlayHomeGuardianAlbum',
 ])
 /** 아직 한국어가 보이는 아이 화면(R9 다음 차례) — 고치면 여기서 뺀다. 새 파일은 여기에 넣지 않는다 */
 const CHILD_PENDING = new Set([
   'PlayCompanions.tsx', 'PlayDuoGame.tsx', 'PlayFreeChoice.tsx', 'PlayFriendsBook.tsx', 'PlayGhostRun.tsx',
-  'PlayGraduationRoute.tsx', 'PlayInterestPicker.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx',
+  'PlayGraduationRoute.tsx', 'PlayHome.tsx', 'PlayInterestPicker.tsx', 'PlayMarket.tsx', 'PlayMission.tsx', 'PlayMonthlyCollection.tsx',
   'PlayMuseum.tsx', 'PlayOpenCinema.tsx', 'PlayOpenRoom.tsx', 'PlaySpaces.tsx', 'guide/GuideDictation.tsx',
 ])
 /** R9 로 고친 아이 화면 — 남은 아이 화면 목록에 다시 넣을 수 없다 */
