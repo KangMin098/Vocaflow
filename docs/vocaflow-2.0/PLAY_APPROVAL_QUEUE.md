@@ -570,3 +570,9 @@ grant references, trigger on public.kids_child_profiles, public.kids_course_prog
 - 앱은 PLAY_FRIENDS === '1' 일 때만 이 주소로 읽는다(꺼지면 지금 그대로 public 그림). 새 ari-2 · ari-3 판은 저장소에 넣지 않는다(Storage 만).
 - 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
 - 결과(같은 날): 262 / 262 올림 · 실패 0 · 31,620,908 바이트. 첫 시도(play-story-anim)는 mime 거부로 0 건이 올라 남은 것이 없다.
+
+## 31. 63차 8 브라우저 걷기 — 29의 검사62-섬1b 를 레벨 4 끝 · 섬 1 끝까지 당기기 (2026-12-29 · 상시 승인 · 넣기 · 고치기만 · 지우기 0)
+
+- 대상: 29와 같은 검사 아이 `검사62-섬1b`(d37ac2b3-4ced-43de-8a26-19b4d716c05a) 한 아이만. 적용 전 상태: 코스 완료 90행 · 승급 L1(1차 1/5 · 2차 5/5) · L2 · L3 통과.
+- 파일(29에서 sha256 기록 · 바뀜 없음): `play-approval/r62-walk/advance-b120.sql` `7b75a5df52c5fa815f847096a2117706c21a3d4f5f7a0baa1422b5919b1d4636` → 레벨 4 승급은 브라우저로 → `advance-b155.sql` `d296bff022511b04aa05eff2f907ff8dbb2b8e6b6ea00dc2601e46f78a7854e8` → 섬 마침은 브라우저로.
+- 되돌리기: 29와 같다(이 아이 행만 · 지우기라 별도 승인).
