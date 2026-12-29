@@ -1,5 +1,5 @@
 // apps/web/src/lib/play-content/story-anime.ts
-// 63차 4 — 섬 1~3 이야기 쪽을 애니 결 그림(papercut/story-anime)으로 보인다. PLAY_FRIENDS === '1' 일 때 서버가 켠다(enabled).
+// 63차 4 · 64차 4B — 섬 1~6 이야기 쪽을 애니 결 그림(papercut/story-anime)으로 보인다. PLAY_FRIENDS === '1' 일 때 서버가 켠다(enabled).
 // 표시 전용: DB · 꾸러미 · 해시는 그대로. 표(story-anime.generated.json)에 있는 책 · 쪽 번호(idx+1) · 쪽 글(alt)이 모두 맞을 때만 바꾼다.
 // 그림이 없는 쪽 · 글이 바뀐 쪽 · 스위치 꺼짐 → 옛 쪽 그대로.
 import raw from './story-anime.generated.json'
