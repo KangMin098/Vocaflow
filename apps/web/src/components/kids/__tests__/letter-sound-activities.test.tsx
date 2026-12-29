@@ -44,7 +44,7 @@ describe('final sound and letter case activities', () => {
 
   it('final keeps the first wrong letter and marks help after two mistakes', async () => {
     render(final)
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
     click('글자 B')
     expect(button('글자 B').dataset.choiceState).toBe('out')
     click('글자 T')
@@ -52,7 +52,7 @@ describe('final sound and letter case activities', () => {
     expect(button('글자 G').dataset.choiceState).toBe('hint')
     click('글자 G')
     expect(play).toHaveBeenCalledWith(bag.audio)
-    await act(async () => button('다음 활동').click())
+    await act(async () => button('Next activity').click())
     expect(complete).toHaveBeenCalledTimes(1)
     expect(complete.mock.calls[0][0]).toEqual({ independent: true, activityId: 'final-1', kind: 'final', firstCorrect: false, assisted: true, firstResponse: ['B'] })
   })
@@ -62,7 +62,7 @@ describe('final sound and letter case activities', () => {
     click('큰 글자 B 소리 듣기')
     expect(play).toHaveBeenCalledWith('/kids/media/test/letter-b.wav')
     click('작은 글자 b')
-    await act(async () => button('다음 활동').click())
+    await act(async () => button('Next activity').click())
     expect(complete.mock.calls[0][0]).toEqual({ independent: true, activityId: 'case-1', kind: 'case-match', firstCorrect: true, assisted: false, firstResponse: ['b'] })
   })
 

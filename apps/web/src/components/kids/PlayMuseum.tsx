@@ -178,7 +178,7 @@ function ReviveDetail({ hall, word, say, recall, onRevived, onRecorded, onOpen, 
 
 /** 진열품 살펴보기: 듣기 + 예문 + 고르기 한 문제(되짚기 연습 — 성장·숙달에 넣지 않는다) */
 function ExhibitDetail({ hall, word, pool, say, canSpeak, onClose }: { hall: MuseumHallId; word: string; pool: readonly string[]; say: ((word: string) => void) | null; canSpeak: boolean; onClose: () => void }) {
-  const quiz = useMemo(() => museumQuiz(hall, word, w => PLAY_WORDS[w]?.ko, pool), [hall, word, pool])
+  const quiz = useMemo(() => museumQuiz(hall, word, w => (PLAY_WORDS[w] ? w : undefined), pool), [hall, word, pool])
   const [picked, setPicked] = useState<string | null>(null)
   useEffect(() => { setPicked(null) }, [word])
   const right = picked !== null && picked === quiz?.answer
@@ -191,9 +191,9 @@ function ExhibitDetail({ hall, word, pool, say, canSpeak, onClose }: { hall: Mus
     <ExhibitSentence word={word} canSpeak={canSpeak} />
     
     {quiz && <div className="play-museum-quiz">
-      <p className="break-keep" lang="en">Which one?</p>
+      <p className="break-keep" lang="en">Which picture is {word}?</p>
       <div className="play-museum-choices">
-        {quiz.choices.map(choice => <button key={choice} type="button" className="break-keep" disabled={right} data-state={picked === choice ? (choice === quiz.answer ? 'right' : 'wrong') : undefined} onClick={() => { setPicked(choice); sfx(choice === quiz.answer ? 'chime' : 'tap') }}>{choice}</button>)}
+        {quiz.choices.map(choice => <button key={choice} type="button" className="break-keep" disabled={right} data-state={picked === choice ? (choice === quiz.answer ? 'right' : 'wrong') : undefined} aria-label={choice} onClick={() => { setPicked(choice); sfx(choice === quiz.answer ? 'chime' : 'tap') }}><SpecimenArt word={choice} size={56} /></button>)}
       </div>
       <p className="play-museum-feedback break-keep" role="status"><span lang="en">{picked === null ? '' : right ? 'Yes!' : 'Try again.'}</span></p>
     </div>}
@@ -486,7 +486,7 @@ type BuddyAct = { word: string; move: WordAct | null; n: number }
  * 빛이 바랜 전시물은 낱말을 감춰 두므로 되찾기 전에는 따라 하지 않는다(정답을 알려 주지 않는다).
  */
 function MuseumBuddy({ companion, act }: { companion: CompanionState; act: BuddyAct | null }) {
-  const name = companion.companion.name
+  const name = companion.companion.en
     const shout = act ? `${act.word[0].toUpperCase()}${act.word.slice(1)}!` : ''
   return <div className="play-museum-buddy" data-act={act ? act.move?.action ?? 'look' : undefined}>
     <span className="play-museum-buddy-body" key={act?.n ?? 0} aria-hidden="true">
@@ -732,7 +732,7 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
       <span className="play-museum-goal-icon" aria-hidden="true">{goal.kind === 'locked' ? <Lock size={24} /> : <Sparkles size={24} />}</span>
       <p className="play-museum-goal-line break-keep"><small lang="en">Next</small><strong>{goalLine(goal, counted)}</strong></p>
       {goal.kind === 'fill' && <span className="play-museum-goal-bar" aria-hidden="true"><span style={{ width: `${(goal.hall.filled / goal.hall.slots.length) * 100}%` }} /></span>}
-      {goal.kind === 'fill' && !goal.current && <button type="button" className="break-keep" onClick={() => go(goal.hall.id)}>{goal.hall.name} <ChevronRight size={20} aria-hidden="true" /></button>}
+      {goal.kind === 'fill' && !goal.current && <button type="button" className="break-keep" onClick={() => go(goal.hall.id)}>{goal.hall.en} <ChevronRight size={20} aria-hidden="true" /></button>}
       {goal.kind === 'donate' && !ritualOn && <button type="button" className="break-keep" onClick={() => { if (!goal.current) go(goal.hall.id); openRitual() }} lang="en">Place cards <ChevronRight size={20} aria-hidden="true" /></button>}
     </div>}
     <p className="play-museum-counter break-keep" lang="en">{counted ? `${museum.donated} stands lit` : `${museum.donated} words · ${badges.done} halls done`}</p>
@@ -766,21 +766,21 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
         {opened.map(item => {
           const done = claim(item)
           return <button key={item.id} ref={node => { if (node) tabs.current.set(item.id, node); else tabs.current.delete(item.id) }} type="button" role="tab" aria-selected={current.id === item.id} data-hall={item.id} data-done={done || undefined} onClick={() => go(item.id)} className="break-keep">
-            {done && <Award size={16} aria-hidden="true" />}{item.name} {done && <small lang="en">Done!</small>}
+            {done && <Award size={16} aria-hidden="true" />}{item.en} {done && <small lang="en">Done!</small>}
           </button>
         })}
-        {preview?.kind === 'locked' && <span className="play-museum-tab-locked break-keep" aria-hidden="true"><Lock size={16} /> {preview.hall.name}</span>}
+        {preview?.kind === 'locked' && <span className="play-museum-tab-locked break-keep" aria-hidden="true"><Lock size={16} /> {preview.hall.en}</span>}
       </div>
       {edges.end && <button type="button" className="play-museum-more" data-dir="end" aria-label="More" onClick={() => scrollStrip(1)}><ChevronRight size={24} aria-hidden="true" /></button>}
     </div>
-    <div className="play-museum-hall" data-hall={current.id} data-kind={current.kind} data-wing={wingTheme(museum.halls, current)} data-walk={walk?.dir} data-pull={pull ? (pull < 0 ? 'next' : 'prev') : undefined} role="tabpanel" aria-label={current.name}
+    <div className="play-museum-hall" data-hall={current.id} data-kind={current.kind} data-wing={wingTheme(museum.halls, current)} data-walk={walk?.dir} data-pull={pull ? (pull < 0 ? 'next' : 'prev') : undefined} role="tabpanel" aria-label={current.en}
       style={{ ['--pull' as string]: `${pull}px` }} onPointerDown={hallDown} onPointerMove={hallMove} onPointerUp={hallUp} onPointerCancel={hallCancel} onPointerLeave={hallCancel} onClickCapture={hallClick}>
       <div className="play-museum-wall" aria-hidden="true" />
       <div className="play-museum-lights" aria-hidden="true"><i /><i /><i /></div>
       <div className="play-museum-floor" aria-hidden="true" />
       {walk && <span key={walk.n} className="play-museum-door" data-dir={walk.dir} aria-hidden="true"><i /><i /></span>}
-      {pullTarget && <span className="play-museum-pull break-keep" data-dir={pull < 0 ? 'next' : 'prev'} aria-hidden="true">{pull < 0 ? <>{pullTarget.name} <ChevronRight size={20} /></> : <><ChevronLeft size={20} /> {pullTarget.name}</>}</span>}
-      <p className="play-museum-sign break-keep" aria-hidden="true">{current.name}</p>
+      {pullTarget && <span className="play-museum-pull break-keep" data-dir={pull < 0 ? 'next' : 'prev'} aria-hidden="true">{pull < 0 ? <>{pullTarget.en} <ChevronRight size={20} /></> : <><ChevronLeft size={20} /> {pullTarget.en}</>}</span>}
+      <p className="play-museum-sign break-keep" aria-hidden="true">{current.en}</p>
       <ul key={current.id} className="play-museum-cases" style={grid}>
         {shown.map((slot, index) => {
           const fresh = reveal.includes(slot.id)
@@ -801,8 +801,8 @@ export function PlayMuseum({ growth, childId, knownWords = null, today, companio
       {museum.mode === 'words' && current.kind === 'theme' && !current.complete && <p className="play-museum-hint play-museum-legend break-keep" lang="en"><b>Lit</b> = words you know. <b>Shadow</b> = words to meet.</p>}
       {museum.mode === 'count' && <p className="play-museum-hint break-keep" lang="en">Each light is a word you know.</p>}
       {(route.prev || route.next) && <nav className="play-museum-route" aria-label="Halls">
-        {route.prev && <button type="button" className="break-keep" data-dir="prev" onClick={() => go(route.prev!.id)}><ChevronLeft size={22} aria-hidden="true" /> {route.prev.name}</button>}
-        {route.next && <button type="button" className="break-keep" data-dir="next" onClick={() => go(route.next!.id)}>{route.next.name} <ChevronRight size={22} aria-hidden="true" /></button>}
+        {route.prev && <button type="button" className="break-keep" data-dir="prev" onClick={() => go(route.prev!.id)}><ChevronLeft size={22} aria-hidden="true" /> {route.prev.en}</button>}
+        {route.next && <button type="button" className="break-keep" data-dir="next" onClick={() => go(route.next!.id)}>{route.next.en} <ChevronRight size={22} aria-hidden="true" /></button>}
       </nav>}
     </div>
     {/* 가까운 목표는 맨 위(play-museum-goal) — 아래에는 다음에 열릴 전시실 문만(위 목표와 같으면 되풀이하지 않는다) */}

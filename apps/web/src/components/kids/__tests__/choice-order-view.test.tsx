@@ -36,7 +36,7 @@ describe('KidsActivityView choice order (R16)', () => {
     const complete = vi.fn()
     render(<KidsActivityView activity={listen} choiceAttempt={5} play={vi.fn()} onComplete={complete} />)
     act(() => { host.querySelector<HTMLButtonElement>('button[aria-label="해"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
-    await act(async () => { host.querySelector<HTMLButtonElement>('button[aria-label="다음 활동"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    await act(async () => { host.querySelector<HTMLButtonElement>('button[aria-label="Next activity"]')!.dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith(expect.objectContaining({ activityId: 'u1-d1-listen-1', firstCorrect: true, firstResponse: ['sun'] }))
   })
 

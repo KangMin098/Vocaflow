@@ -51,7 +51,7 @@ describe('종이 홈 — 겹 화면이 떠 있으면 아래 홈은 inert', () =>
   it('opening Pip’s house (growth sheet) makes the paper home inert; the sheet itself is not', async () => {
     await act(async () => root.render(<KidsHome availability={{ course, reason: 'ready' }} profiles={[{ id: 'c1', name: '나무', avatar: 'leaf' }]} selectedProfileId="c1" initialProgress={0} growth={growth} />))
     expect(homeRoot().hasAttribute('inert')).toBe(false)
-    const me = [...host.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === "핍's house")!
+    const me = [...host.querySelectorAll<HTMLButtonElement>('button')].find(b => b.getAttribute('aria-label') === "Pip's house")!
     await act(async () => me.click())
     const sheet = host.querySelector<HTMLElement>('.pc-sheet[role="dialog"]')
     expect(sheet).not.toBeNull()

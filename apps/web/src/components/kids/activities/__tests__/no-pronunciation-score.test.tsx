@@ -94,7 +94,7 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     for (let i = 0; i < heard.length; i += 1) await act(async () => button('모루에게 말하기')!.click())
     expect(heardState()).toBe(state)
     screenHasNoScore()
-    await act(async () => button('다음 활동')!.click())
+    await act(async () => button('Next activity')!.click())
     expect(sentOnce(onComplete)).toEqual({ activityId: sayPicture.id, kind: 'say-picture', ...expected })
   })
 
@@ -105,7 +105,7 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     await act(async () => button('I said it')!.click())
     await act(async () => button('Hear Moru')!.click())
     await act(async () => button('모루에게 말하기')!.click())
-    await act(async () => button('다음 활동')!.click())
+    await act(async () => button('Next activity')!.click())
     expect(sentOnce(onComplete)).toMatchObject({ firstCorrect: true, assisted: true, independent: false })
   })
 
@@ -115,7 +115,7 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     await act(async () => {})
     await act(async () => button('모루에게 말하기')!.click())
     await act(async () => button('Hear Moru')!.click())
-    await act(async () => button('다음 활동')!.click())
+    await act(async () => button('Next activity')!.click())
     expect(sentOnce(onComplete)).toMatchObject({ firstCorrect: true, assisted: false, independent: true })
   })
 
@@ -124,7 +124,7 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     await act(async () => button('I said it')!.click())
     expect(heardState()).toBe('none')
     screenHasNoScore()
-    await act(async () => button('다음 활동')!.click())
+    await act(async () => button('Next activity')!.click())
     expect(sentOnce(onComplete)).toEqual({ activityId: sayPicture.id, kind: 'say-picture', firstCorrect: null, assisted: false, independent: false })
   })
 
@@ -134,7 +134,7 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     await act(async () => button('I said it')!.click())
     expect(['first', 'later', 'none']).toContain(heardState())
     screenHasNoScore()
-    await act(async () => button('다음 활동')!.click())
+    await act(async () => button('Next activity')!.click())
     sentOnce(onComplete)
   })
 
@@ -147,7 +147,7 @@ describe('말하기 화면 — 점수를 보이지도, 보내지도 않는다', 
     }
     await act(async () => button('I said it')!.click())
     screenHasNoScore()
-    await act(async () => button('다음 활동')!.click())
+    await act(async () => button('Next activity')!.click())
     expect(sentOnce(onComplete)).toMatchObject({ kind: 'say-frame', firstCorrect: null, independent: false })
   })
 

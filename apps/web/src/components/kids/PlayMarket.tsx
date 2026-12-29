@@ -33,7 +33,10 @@ import { SouvenirArt } from './PlayExpeditionArt'
 import './play-market.css'
 
 const DECOR_BY_ID = Object.fromEntries(DECORATIONS.map(item => [item.id, item])) as Record<DecorationId, (typeof DECORATIONS)[number]>
-const NAME = (id: DecorationId) => DECOR_BY_ID[id]?.name ?? ''
+/* 아이 화면: 이름은 영어(en) — 한국어 name 은 보호자 화면 몫 */
+const NAME = (id: DecorationId) => DECOR_BY_ID[id]?.en ?? ''
+/** 기념품 영어 이름(「a bird nest」 → 「bird nest」) */
+const souvenirName = (id: string) => souvenirKind(id)?.en.replace(/^an? /, '') ?? 'Souvenir'
 
 /* 장터 저장소(everyen-play-market:<childId>)는 PlayCompanions 의 useMarket 하나 — 지갑과 같은 값을 본다 */
 
@@ -109,7 +112,7 @@ function LedgerSide({ ledger, tone }: { ledger: CoinLedger; tone: 'in' | 'out' }
       <p className="play-market-ledger-scope break-keep">{group.label} <span className="play-market-price">{sign}{ledgerSum(ledger, tone, group.scope)}<span className="sr-only"> coins</span></span></p>
       <ul className="play-market-ledger-list">
         {group.lines.map(line => <li key={line.key} className="play-market-ledger-row">
-          <span className="play-market-ledger-label break-keep">{line.label}</span>
+          <span className="play-market-ledger-label break-keep">{line.en}</span>
           <span className="play-market-ledger-track" aria-hidden="true"><i style={{ transform: `scaleX(${line.ratio})` }} /></span>
           <span className="play-market-price"><CoinMark size={14} />{sign}{line.amount}<span className="sr-only"> coins</span></span>
         </li>)}
@@ -126,7 +129,7 @@ function LedgerHeadlineBox({ ledger }: { ledger: CoinLedger }) {
   return <div className="play-market-headline">
     <p className="play-market-headline-top break-keep">
       {head.top
-        ? <>Top this week: <b>{head.top.label}</b> <span className="play-market-price"><CoinMark size={16} />+{head.top.amount}<span className="sr-only"> coins</span></span></>
+        ? <>Top this week: <b>{head.top.en}</b> <span className="play-market-price"><CoinMark size={16} />+{head.top.amount}<span className="sr-only"> coins</span></span></>
         : <>Play a game to get {COIN_RULES.play} coins!</>}
     </p>
     {head.earnedTotal > 0 && <>
@@ -297,9 +300,9 @@ function OwlOrderCard({ order, delivered, daysLeft, left, held, onCheck }: {
       {order.kind === 'flower' ? <>
         <ul className="play-market-order-flowers" aria-label="Pick a flower">
           {SEEDS.map(item => <li key={item.id}>
-            <button type="button" className="play-market-pick" aria-pressed={seed === item.id} onClick={() => { setSeed(item.id); setFeedback(null); sfx('tap') }}>
+            {/* 주문은 영어로 듣고 그림으로 고른다 — 이름을 적으면 답이 보인다(예전 한국어 이름 자리 · 64차) */}
+            <button type="button" className="play-market-pick" aria-pressed={seed === item.id} aria-label={`${item.english}, vase ${left[item.id]}`} onClick={() => { setSeed(item.id); setFeedback(null); sfx('tap') }}>
               <FlowerIcon seed={item.id} />
-              <span className="break-keep">{item.flower}</span>
               <small className="break-keep">Vase {left[item.id]}</small>
             </button>
           </li>)}
@@ -314,10 +317,9 @@ function OwlOrderCard({ order, delivered, daysLeft, left, held, onCheck }: {
             const item = souvenirKind(entry.id)
             const missed = feedback?.result === 'wrong-kind' && feedback.kind === entry.id
             return <li key={entry.id}>
-              <button type="button" className="play-market-pick play-market-pick-souvenir" aria-pressed={kind === entry.id} data-missed={missed || undefined}
+              <button type="button" className="play-market-pick play-market-pick-souvenir" aria-pressed={kind === entry.id} data-missed={missed || undefined} aria-label={souvenirName(entry.id)}
                 onClick={() => choose(() => setKind(entry.id))}>
                 <span className="play-market-souvenir-art"><SouvenirArt id={entry.id} /></span>
-                <span className="break-keep">{item?.name ?? 'Souvenir'}</span>
               </button>
             </li>
           })}
@@ -364,22 +366,16 @@ const GOOD_TEXT: Record<GoodKind, { title: string; total: number; done: string; 
   lesson: { title: 'Buddy lessons', total: TRICK_LESSONS.length, done: 'You did every lesson!', open: 'Lessons' },
 }
 
-/** 연 상품 한 줄 — 영어를 듣고 읽고, 뜻은 눌러야 보인다(먼저 영어로 떠올려 보게) */
+/** 연 상품 한 줄 — 영어를 듣고 읽는다(아이 화면이라 한국어 뜻은 보이지 않는다 · 64차) */
 function GoodLine({ good }: { good: MarketGood }) {
-  const [meaning, setMeaning] = useState(false)
-  const meaningId = useId()
   return <li className="play-market-good-line">
     <button type="button" className="play-market-btn play-market-listen" onClick={() => { speakEnglish(good.english); sfx('tap') }} aria-label={`Listen: ${good.english}`}>
       <Volume2 size={20} aria-hidden="true" />
     </button>
     <div className="play-market-good-text">
-      <small className="break-keep">{good.kind === 'page' ? `Page ${good.step}` : good.name}</small>
+      <small className="break-keep">{good.kind === 'page' ? `Page ${good.step}` : good.en}</small>
       <p className="play-market-good-en" lang="en">{good.english}</p>
-      {meaning && <p id={meaningId} className="play-market-note break-keep">{good.korean}</p>}
     </div>
-    <button type="button" className="play-market-btn" aria-expanded={meaning} aria-controls={meaning ? meaningId : undefined} onClick={() => { setMeaning(open => !open); sfx('tap') }}>
-      <span className="break-keep">{meaning ? 'Hide' : 'Meaning'}</span>
-    </button>
   </li>
 }
 
@@ -411,14 +407,14 @@ function LearnShop({ market, balance, onBuy, onGoal }: { market: MarketState; ba
             </div>
           </div>
           {good ? <div className="play-market-learn-next">
-            <p className="break-keep"><b>Next: {good.name}</b> <span className="play-market-price"><CoinMark size={14} />{good.price}<span className="sr-only"> coins</span></span></p>
+            <p className="break-keep"><b>Next: {good.en}</b> <span className="play-market-price"><CoinMark size={14} />{good.price}<span className="sr-only"> coins</span></span></p>
             <div className="play-market-goal-actions">
               <button type="button" className="play-market-btn play-market-btn-main" disabled={balance < good.price} onClick={() => onBuy(good)}
                 aria-label={balance >= good.price ? `Open for ${good.price} coins` : `${good.price} coins`}>
                 <ShoppingBag size={18} aria-hidden="true" /><span className="break-keep" lang="en">{balance >= good.price ? 'Open' : <CoinMark size={14} />}</span>
               </button>
               <button type="button" className="play-market-btn" aria-pressed={pinned} onClick={() => onGoal(good)}
-                aria-label={`${pinned ? 'Unpin' : 'Pin'} ${good.name}`}>
+                aria-label={`${pinned ? 'Unpin' : 'Pin'} ${good.en}`}>
                 <Pin size={18} aria-hidden="true" /><span className="break-keep">{pinned ? 'Unpin' : 'Pin'}</span>
               </button>
             </div>
@@ -477,10 +473,10 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
   const totals = ledgerTotals(ledger)
   // 저금 목표 후보: 아직 안 가진 가구 + 상점의 꾸미기. 값으로 작은·큰 칸이 갈려 같은 물건이 두 칸에 나오지 않는다
   const goalItems: GoalItem[] = [
-    ...FURNITURE.filter(item => !home.owned.includes(item.id)).map(item => ({ id: item.id, name: item.name, price: item.price, kind: 'furniture' as const })),
+    ...FURNITURE.filter(item => !home.owned.includes(item.id)).map(item => ({ id: item.id, name: item.en, price: item.price, kind: 'furniture' as const })),
     ...items.map(item => ({ id: item.id, name: NAME(item.id), price: item.price, kind: 'decor' as const })),
     // 배움 가게는 다음에 열 것만(순서대로 연다) — 금화가 많아도 늘 다음 목표가 남는다
-    ...nextGoods(market).map(good => ({ id: good.id, name: good.name, price: good.price, kind: 'good' as const })),
+    ...nextGoods(market).map(good => ({ id: good.id, name: good.en, price: good.price, kind: 'good' as const })),
   ]
   const perDay = economyProjection(LEARNER_PROFILES.typical, 1)
   const goalSlots = (['small', 'big'] as const).map(slot => {
@@ -653,19 +649,19 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
       <ul className="play-market-cards" aria-label="Things to sell or give">
         {stock.map(seed => <li key={seed.id} className="play-market-card" data-kind="flower">
           <span className="play-market-card-art play-market-flower-pop" data-cheer={cheer?.seed === seed.id || undefined}><FlowerIcon seed={seed.id} size={52} /></span>
-          <b className="play-market-card-name break-keep">{seed.flower}</b>
+          <b className="play-market-card-name break-keep">{seed.english}</b>
           <small className="play-market-card-count break-keep">x{left[seed.id]}</small>
           <div className="play-market-card-actions">
-            <button type="button" className="play-market-btn" onClick={event => sell(event, sellFlower(market, garden, seed.id), <FlowerIcon seed={seed.id} size={44} />)} aria-label={`Sell one ${seed.flower} for ${flowerSellPrice(seed.id)} coins`}>
+            <button type="button" className="play-market-btn" onClick={event => sell(event, sellFlower(market, garden, seed.id), <FlowerIcon seed={seed.id} size={44} />)} aria-label={`Sell one ${seed.english} for ${flowerSellPrice(seed.id)} coins`}>
               <span className="break-keep">Sell</span><span className="play-market-price"><CoinMark size={14} />{flowerSellPrice(seed.id)}</span>
             </button>
-            {companionName && <button type="button" className="play-market-btn" onClick={() => gift(seed.id)} aria-label={`Give ${seed.flower} to ${companionName}`}>
+            {companionName && <button type="button" className="play-market-btn" onClick={() => gift(seed.id)} aria-label={`Give ${seed.english} to ${companionName}`}>
               <Heart size={18} aria-hidden="true" /><span className="break-keep">Give</span>
             </button>}
           </div>
         </li>)}
         {heldByKind.map(kind => {
-          const name = souvenirKind(kind.id)?.name ?? 'Souvenir'
+          const name = souvenirName(kind.id)
           return <li key={`s:${kind.id}`} className="play-market-card" data-kind="souvenir">
             <span className="play-market-card-art"><SouvenirArt id={kind.id} /></span>
             <b className="play-market-card-name break-keep">{name}</b>
@@ -693,7 +689,7 @@ export function PlayMarket({ growth, childId, companionName }: { growth: PlayGro
     <LearnShop market={market} balance={balance} onBuy={purchaseGood} onGoal={good => saveMarket(setGoal(market, good.id))} />
     {opened && <p key={opened.n} className="play-market-got break-keep" role="status">
       <span className="play-market-got-art"><GoodIcon kind={opened.good.kind} size={26} /></span>
-      <span><b>{opened.good.name}</b> is open! Listen in the learning shop.</span>
+      <span><b>{opened.good.en}</b> is open! Listen in the learning shop.</span>
     </p>}
 
     <section className="play-market-goals" aria-labelledby="play-market-goals-title">

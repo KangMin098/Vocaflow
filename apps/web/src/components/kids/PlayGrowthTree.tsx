@@ -712,7 +712,7 @@ export function PlayGrowthTree({ growth: serverGrowth, childId, levelOrder, leve
       </>,
       home: <PlayHome growth={growth} childId={childId} companion={companions.active} />,
       garden: <PlayGarden growth={growth} childId={childId} />,
-      market: <PlayMarket growth={growth} childId={childId} companionName={companions.active?.companion.name} />,
+      market: <PlayMarket growth={growth} childId={childId} companionName={companions.active?.companion.en} />,
       trip: <PlayExpedition growth={growth} childId={childId} companion={companions.active} />,
       museum: <PlayMuseum growth={growth} childId={childId} knownWords={growth.knownWords ?? null} companion={companions.active} />,
       event: <>

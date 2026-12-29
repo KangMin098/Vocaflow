@@ -65,10 +65,10 @@ describe('핍 시범 겹침 층', () => {
     expect(clicks).toHaveLength(0)
     expect(save).not.toHaveBeenCalled()
     expect(host.querySelector('[data-choice-state="retry"], [data-choice-state="solved"], [data-choice-state="out"]')).toBeNull()
-    expect(control('다음 활동')).toBeUndefined()
+    expect(control('Next activity')).toBeUndefined()
     expect(layer()?.hidden).toBe(true)
     // 시범 뒤 아이의 실제 응답은 그대로 기록된다
-    await click('해'); await click('다음 활동')
+    await click('해'); await click('Next activity')
     expect(save).toHaveBeenCalledWith(1, { independent: true, activityId: 'listen', kind: 'listen', firstCorrect: true, assisted: false, firstResponse: ['sun'] })
   })
 
@@ -81,7 +81,7 @@ describe('핍 시범 겹침 층', () => {
     const choice = control('해')!
     await act(async () => { choice.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); choice.click() })
     expect(layer()?.hidden).toBe(true)
-    await click('다음 활동')
+    await click('Next activity')
     expect(save).toHaveBeenCalledTimes(1)
   })
 

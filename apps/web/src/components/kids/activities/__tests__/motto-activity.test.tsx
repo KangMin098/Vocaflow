@@ -22,7 +22,7 @@ describe('motto activity views', () => {
   const click = (label: string) => act(() => button(label)!.click())
   const render = (activity: KidsActivity, play = vi.fn(), onComplete = vi.fn()) => { act(() => root.render(<KidsActivityView activity={activity} play={play} onComplete={onComplete} />)); return { play, onComplete } }
   const remount = () => { act(() => root.unmount()); root = createRoot(host) }
-  const finish = async (label = '다음 활동') => { await act(async () => button(label)!.click()) }
+  const finish = async (label = 'Next activity') => { await act(async () => button(label)!.click()) }
 
   it('detects every motto kind', () => {
     expect(MOTTO_PILOT_COURSE.activities.filter(isMottoActivity).map(item => item.kind)).toEqual(['listen-story', 'read-alone', 'say-picture', 'say-frame', 'write-picture', 'write-frame'])

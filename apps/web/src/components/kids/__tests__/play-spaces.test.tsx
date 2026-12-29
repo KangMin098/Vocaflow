@@ -114,7 +114,7 @@ describe('separate learning spaces', () => {
     expect(host.querySelectorAll('.kids-answer')).toHaveLength(3)
     expect(host.querySelector('[aria-label="해 낱말 카드"]')).toBeNull()
     click('해')
-    await act(async () => button('다음 활동').click())
+    await act(async () => button('Next activity').click())
     expect(host.querySelectorAll('.kids-answer')).toHaveLength(3)
     click('목록으로'); expect(button('해 낱말 카드')).toBeTruthy()
   })
@@ -131,7 +131,7 @@ describe('separate learning spaces', () => {
     render(<PlaySpaces {...props} kind="chant" />)
     for (let i = 0; i < words.length; i++) click('박자에 맞춰 다음 낱말 듣기')
     expect(host.querySelectorAll('[data-visited=true]')).toHaveLength(4)
-    await act(async () => button('다음 활동').click())
+    await act(async () => button('Next activity').click())
     expect(close).toHaveBeenCalledOnce()
   })
   it('sticker count is derived from distinct completed unit ids only', () => {

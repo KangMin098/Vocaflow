@@ -29,7 +29,7 @@ afterEach(() => { act(() => root.unmount()); host.remove() })
 function render(activity: KidsActivity) { act(() => root.render(<KidsActivityView activity={activity} play={play} onComplete={complete} />)) }
 function button(name: string) { const node = Array.from(host.querySelectorAll<HTMLButtonElement>('button')).find(item => item.getAttribute('aria-label') === name); if (!node) throw new Error(`Missing button ${name}`); return node }
 function click(name: string) { act(() => button(name).click()) }
-async function next() { await act(async () => button('다음 활동').click()) }
+async function next() { await act(async () => button('Next activity').click()) }
 function solve(activity: KidsActivity) {
   switch (activity.kind) {
     case 'listen-find': case 'listen-move': case 'word-find': click('해'); break
@@ -47,7 +47,7 @@ describe('published activity registry and real interactions', () => {
   })
   it.each(variants.map(activity => [activity.kind, activity] as const))('%s requires interaction and completes through the common envelope', async (_, activity) => {
     render(activity)
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
     expect(play).not.toHaveBeenCalled()
     solve(activity); await next()
     expect(complete).toHaveBeenCalledTimes(1)
@@ -67,7 +67,7 @@ describe('published activity registry and real interactions', () => {
   })
   it('does not submit half an ordering answer or skip a step on rapid repeated taps', () => {
     render(variants.find(item => item.kind === 'listen-order')!); click('해'); click('해')
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
     expect(complete).not.toHaveBeenCalled()
     expect(host.querySelectorAll('[data-filled=true]')).toHaveLength(1)
   })
@@ -75,14 +75,14 @@ describe('published activity registry and real interactions', () => {
     let resolve!: () => void
     complete.mockRejectedValueOnce(new Error('offline')).mockImplementationOnce(() => new Promise<void>(done => { resolve = done }))
     render(variants[0]); solve(variants[0]); await next()
-    await act(async () => { button('다음 활동').click(); button('다음 활동').click() })
+    await act(async () => { button('Next activity').click(); button('Next activity').click() })
     expect(complete).toHaveBeenCalledTimes(2)
     expect(complete.mock.calls[1][0]).toEqual(complete.mock.calls[0][0])
     await act(async () => resolve())
   })
   it('a repeated kind with a new activity id starts without another activity response', () => {
     render(variants[0]); solve(variants[0]); render({ ...variants[0], id: 'second' })
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
     expect(button('해').disabled).toBe(false)
   })
   it('same-sound comparison supports true equality without a lexical answer label', async () => {
@@ -123,7 +123,7 @@ describe('published activity registry and real interactions', () => {
     expect(paper().getAttribute('data-paint-id')).toBe('blue')
     expect(host.querySelector('.play-paper-strokes g')?.getAttribute('stroke')).toBe('#3377cc')
     expect(host.querySelector('.play-paper-complete')).toBeNull()
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
     click('노랑 물감'); await next()
     expect(complete.mock.calls[0][0]).toMatchObject({ firstResponse: ['blue'], firstCorrect: false, assisted: false })
   })
@@ -141,7 +141,7 @@ describe('published activity registry and real interactions', () => {
     expect(cargo().querySelector('[data-filled=true] .kids-word-art')).not.toBeNull()
     click('해') // Wrong order empties the cargo without replacing first evidence.
     expect(cargo().querySelectorAll('[data-filled=true]')).toHaveLength(0)
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
   })
   function pointer(name: string, type: string, x: number, y: number, id = 1) {
     const event = new PointerEvent(type, { bubbles: true, pointerId: id, isPrimary: true, button: 0, clientX: x, clientY: y })
@@ -164,7 +164,7 @@ describe('published activity registry and real interactions', () => {
   it('ignores drops outside the boat, other pointers and canceled gestures', async () => {
     prepareMove()
     pointer('달', 'pointerdown', 20, 20); pointer('달', 'pointermove', 150, 250, 2); pointer('달', 'pointerup', 150, 250, 2)
-    expect(host.querySelector('[aria-label="다음 활동"]')).toBeNull()
+    expect(host.querySelector('[aria-label="Next activity"]')).toBeNull()
     pointer('달', 'pointermove', 40, 80); pointer('달', 'pointerup', 40, 80)
     act(() => button('달').dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 1 })))
     pointer('달', 'pointerdown', 20, 20); pointer('달', 'pointermove', 150, 250); pointer('달', 'pointercancel', 150, 250)

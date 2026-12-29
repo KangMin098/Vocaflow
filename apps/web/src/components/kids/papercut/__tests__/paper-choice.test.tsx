@@ -67,7 +67,7 @@ describe('PaperChoice — listen-and-choose as a papercut scene', () => {
     expect(button('해').classList.contains('pc-glint')).toBe(true)
     click(button('해'))
     expect(feedback).toHaveBeenLastCalledWith('correct')
-    await act(async () => { button('다음 활동').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    await act(async () => { button('Next activity').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledTimes(1)
     expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: false, assisted: true, firstResponse: ['moon'] })
   })
@@ -83,7 +83,7 @@ describe('PaperChoice — listen-and-choose as a papercut scene', () => {
     expect(tiles?.getAttribute('data-word')).toBe('sun')
     expect([...tiles!.querySelectorAll('.pc-cutletter-glyph')].map(el => el.textContent)).toEqual(['s', 'u', 'n'])
     expect(mocks.sfxStep).not.toHaveBeenCalledWith('paper-flap', 4)
-    await act(async () => { button('다음 활동').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
+    await act(async () => { button('Next activity').dispatchEvent(new MouseEvent('click', { bubbles: true })) })
     expect(complete).toHaveBeenCalledWith({ independent: true, activityId: 'test', kind: 'listen', firstCorrect: true, assisted: false, firstResponse: ['sun'] })
   })
 
