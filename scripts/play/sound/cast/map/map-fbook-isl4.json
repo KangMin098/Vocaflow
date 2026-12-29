@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T16:55:42.697Z",
+ "made": "2026-12-29T21:29:54.298Z",
  "name": "fbook-isl4",
  "roles": [
   "tier1",
@@ -8,8 +8,8 @@
  ],
  "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
  "rows": 182,
- "ready": 173,
- "missing": 9,
+ "ready": 175,
+ "missing": 7,
  "entries": [
   {
    "key": "fbook/bix/p01s1-clear",
@@ -665,6 +665,22 @@
     "made": "2026-12-28",
     "text_sha256": "4ac56a3bb74fc108f334319c14c808399309bd9f80cb252439e04dcf890a08e6",
     "file_sha256": "dec3d3d61266f9fb7c333dd67200c33d2e592c538c508f7cc3f0c59838cc4c55"
+   }
+  },
+  {
+   "key": "fbook/bix/q6i1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/810056c77ec69150b17a.wav",
+   "clip": "810056c77ec69150b17a",
+   "role": "tier2",
+   "seconds": 2.6,
+   "text": "Bix watches the news.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "64d9479e6606523eaed5141e06d8d9cd80932215908c568e2cc456f309a966f2",
+    "file_sha256": "37792b42ba434e8d6ee344c0bec02eec01c8b6e0f1eb89cf9d05cd8c0ffae15a"
    }
   },
   {
@@ -1740,6 +1756,22 @@
    }
   },
   {
+   "key": "fbook/hev/q6i2",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/da61e15638cdd7a14dd5.wav",
+   "clip": "da61e15638cdd7a14dd5",
+   "role": "tier2",
+   "seconds": 2.48,
+   "text": "Bix asked a question.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "f42745c163120373525f80a7f77d162c63509476cb0851ccf1c8a87bfa850a50",
+    "file_sha256": "ab0e75cfba93c1ab4cbf811b670dea767c493a83014eef6ad1b7fc26ed88f188"
+   }
+  },
+  {
    "key": "fbook/hev/q6i3",
    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3e691aca902971293deb.wav",
    "clip": "3e691aca902971293deb",
@@ -2141,18 +2173,18 @@
   },
   {
    "key": "fbook/lod/q2",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1ba8be8d58eae1820e11.wav",
-   "clip": "1ba8be8d58eae1820e11",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/26d118ce0612d94128c6.wav",
+   "clip": "26d118ce0612d94128c6",
    "role": "tier2",
-   "seconds": 2.92,
-   "text": "What is Lod afraid of?",
+   "seconds": 2.83,
+   "text": "What does Lod worry about?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ash",
     "made": "2026-12-28",
-    "text_sha256": "98ad34c85af09b76f670ddb29cecde7647f0f8684cc2790cbb62beb71de960fa",
-    "file_sha256": "82f9bebd638a7474eb6de62a08e3cf8043405bb00c5f8e3d3d0bf24e2bca0c42"
+    "text_sha256": "7fe20973c5850c3871c2fac8120892f3379a406e2d94c5392fa906b6bef00082",
+    "file_sha256": "da47fbd9a94d5e727d13400f4a409befbb872df8db3822d36e4bf8b5b6372831"
    }
   },
   {
@@ -2269,18 +2301,18 @@
   },
   {
    "key": "fbook/lod/q6i3",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/193c43a52727faf214c6.wav",
-   "clip": "193c43a52727faf214c6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/7232bbe15362a79bfd1a.wav",
+   "clip": "7232bbe15362a79bfd1a",
    "role": "tier2",
-   "seconds": 2.52,
-   "text": "Lod gives a gift.",
+   "seconds": 2.71,
+   "text": "The gift is a rocket.",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ash",
     "made": "2026-12-28",
-    "text_sha256": "3418161781734c29f8f6566c0a894aba97575000a1f6c354d094de92232999bb",
-    "file_sha256": "516cd6bffc21fb404d3a71bc91a85f536be5e49eb1efdfcc2262c39acf832ffa"
+    "text_sha256": "573dbf52006d6264ff9593fc4397e3c19e6a4747359d784c8e65d5bda94d2914",
+    "file_sha256": "52cbd23054c0a46fd7b299406aa90eb1370a732a1960a8979db3ca23bca05c34"
    }
   },
   {
@@ -2786,10 +2818,6 @@
    "text": "Bix looks at the box."
   },
   {
-   "key": "fbook/bix/q6i1",
-   "text": "Bix watches the news."
-  },
-  {
    "key": "fbook/rok/p01s1-clear",
    "text": "I am Rok."
   },
@@ -2808,10 +2836,6 @@
   {
    "key": "fbook/rok/q5i1",
    "text": "Rok puts seeds in a pocket."
-  },
-  {
-   "key": "fbook/hev/q6i2",
-   "text": "Bix asked a question."
   },
   {
    "key": "fbook/mox/q5i1",

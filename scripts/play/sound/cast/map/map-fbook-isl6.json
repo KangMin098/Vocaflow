@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T17:02:30.920Z",
+ "made": "2026-12-29T21:31:10.457Z",
  "name": "fbook-isl6",
  "roles": [
   "tier1",
@@ -8,8 +8,8 @@
  ],
  "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
  "rows": 154,
- "ready": 152,
- "missing": 2,
+ "ready": 154,
+ "missing": 0,
  "entries": [
   {
    "key": "fbook/ren/p01s1-clear",
@@ -428,6 +428,22 @@
    }
   },
   {
+   "key": "fbook/ren/q1",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/717808ee52f651905168.wav",
+   "clip": "717808ee52f651905168",
+   "role": "tier3",
+   "seconds": 4.81,
+   "text": "What happened to the book of Ren when the quiet passed?",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "403a5afe71d4caa43fed094b03d41d84bfb8af2c15fe07726c0da66901895b5e",
+    "file_sha256": "311759a3d750371adeccf992d7038c85ef94b4d431646bfbf0ac04354acf967b"
+   }
+  },
+  {
    "key": "fbook/ren/q2",
    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/24dd6501a65d78e76207.wav",
    "clip": "24dd6501a65d78e76207",
@@ -445,18 +461,18 @@
   },
   {
    "key": "fbook/ren/q3",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/1af3c072bc4b7e819d07.wav",
-   "clip": "1af3c072bc4b7e819d07",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/4d60ce7aaa5ad3a0d810.wav",
+   "clip": "4d60ce7aaa5ad3a0d810",
    "role": "tier3",
-   "seconds": 3.34,
-   "text": "What happened first, then next?",
+   "seconds": 7.26,
+   "text": "The pages turned white. You opened the book. Which happened first, and which happened next?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "c52255b5f71352a9dc72bd847fef3e15d0b5b111c37f995940606d72cae60e70",
-    "file_sha256": "6f5affc9bee2a78e6266d6a27b07fd9419fa3da0d22f369b3c78983b6af68431"
+    "text_sha256": "8455c1fe329489ee4651ff18c5873b34871441d37b68120bfbc56b1f4b34af0e",
+    "file_sha256": "3915d010e7def9d39adedcff62f9ace95f408093a649bb1fc384c217d473e038"
    }
   },
   {
@@ -893,18 +909,18 @@
   },
   {
    "key": "fbook/lum/q3",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/1af3c072bc4b7e819d07.wav",
-   "clip": "1af3c072bc4b7e819d07",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/a3408a7805a9127ca22e.wav",
+   "clip": "a3408a7805a9127ca22e",
    "role": "tier3",
-   "seconds": 3.34,
-   "text": "What happened first, then next?",
+   "seconds": 7.03,
+   "text": "You called the name. You opened the book. Which happened first, and which happened next?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "c52255b5f71352a9dc72bd847fef3e15d0b5b111c37f995940606d72cae60e70",
-    "file_sha256": "6f5affc9bee2a78e6266d6a27b07fd9419fa3da0d22f369b3c78983b6af68431"
+    "text_sha256": "03dd86245e5412da2e020d08323e8870e2e8a43f6e71b8a3b332cc2746204771",
+    "file_sha256": "9c96b765b4b58d6d31cb66d952904ce05014078b441e67aba6268a67d0229669"
    }
   },
   {
@@ -1389,34 +1405,34 @@
   },
   {
    "key": "fbook/vox/q2",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/8c6ddcfea91fa21d0d87.wav",
-   "clip": "8c6ddcfea91fa21d0d87",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/5db4fd66931e5a1ee5f4.wav",
+   "clip": "5db4fd66931e5a1ee5f4",
    "role": "tier3",
-   "seconds": 3.18,
-   "text": "What happened to the voice of Vox?",
+   "seconds": 5.06,
+   "text": "What happened to the voice of Vox when the quiet passed?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "2e66800d1c454ac4c0be2c81aa6130710ae89ff144a1c2f044423801676a50fa",
-    "file_sha256": "a63a93f3fd2000882660abfb4c1e62c62d055199452e2d08795aef543181b049"
+    "text_sha256": "a666bba48fd6f0155e3f3c987393d56749b54549d960993f5a28c104f1e85795",
+    "file_sha256": "46c4c65f593103256f2d01b1a90048f849e774616209bc7d5d1b546df42be082"
    }
   },
   {
    "key": "fbook/vox/q3",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/1af3c072bc4b7e819d07.wav",
-   "clip": "1af3c072bc4b7e819d07",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/d0307ebddfb281c01ffe.wav",
+   "clip": "d0307ebddfb281c01ffe",
    "role": "tier3",
-   "seconds": 3.34,
-   "text": "What happened first, then next?",
+   "seconds": 6.91,
+   "text": "Vox stepped out. Pem guided you. Which happened first, and which happened next?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "c52255b5f71352a9dc72bd847fef3e15d0b5b111c37f995940606d72cae60e70",
-    "file_sha256": "6f5affc9bee2a78e6266d6a27b07fd9419fa3da0d22f369b3c78983b6af68431"
+    "text_sha256": "2ee382e01536eff1c58ead0d9b12178febf34fdd59e333b8d9f95c4efbd8c23d",
+    "file_sha256": "8cbff22bacb0ed26ae8b6fdd18310a054225a6df44c1cbf762c7447ecaa16315"
    }
   },
   {
@@ -1676,6 +1692,22 @@
    }
   },
   {
+   "key": "fbook/wim/p10s2-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/d10fe4941511b47d2f5c.wav",
+   "clip": "d10fe4941511b47d2f5c",
+   "role": "tier3",
+   "seconds": 2.12,
+   "text": "No light, no tale.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "6c078c4605b20e851f3a6939321907ad58cd989161f6c1e8382144aab3c926e2",
+    "file_sha256": "f0dda3d884d79e4d2641ef43e4ce6cffd8d5140ca73ce1539f8659b351e5fe3e"
+   }
+  },
+  {
    "key": "fbook/wim/p11s1-clear",
    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/41e5fc29f33ddde273e3.wav",
    "clip": "41e5fc29f33ddde273e3",
@@ -1853,34 +1885,34 @@
   },
   {
    "key": "fbook/wim/q2",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/b98836db09a0a93670e5.wav",
-   "clip": "b98836db09a0a93670e5",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/d6160ce33812f343b87b.wav",
+   "clip": "d6160ce33812f343b87b",
    "role": "tier3",
-   "seconds": 2.61,
-   "text": "What happened to the shadows?",
+   "seconds": 4.25,
+   "text": "What happened to the shadows when the quiet passed?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "a064b5d289130d0a4095e857dbfa31e9584cc3f9cd69a1a650eaa6ca8c9dc6a5",
-    "file_sha256": "ad06b3cbbb683a0ce3e9b7a1bfe3e062cfb23325b8cf46161398249404a20edc"
+    "text_sha256": "e3f85371cef8c39032a79ca0ff81c03e6b5974f192ab2ee25e031282e553e4e7",
+    "file_sha256": "68d0e41658b7c85687d1c18f7ff938475ddfd90dc5704673092244f6e9bc460f"
    }
   },
   {
    "key": "fbook/wim/q3",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/1af3c072bc4b7e819d07.wav",
-   "clip": "1af3c072bc4b7e819d07",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/87aae3b97719d941255d.wav",
+   "clip": "87aae3b97719d941255d",
    "role": "tier3",
-   "seconds": 3.34,
-   "text": "What happened first, then next?",
+   "seconds": 7.89,
+   "text": "Wim put a letter in your hand. Pem explained. Which happened first, and which happened next?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "c52255b5f71352a9dc72bd847fef3e15d0b5b111c37f995940606d72cae60e70",
-    "file_sha256": "6f5affc9bee2a78e6266d6a27b07fd9419fa3da0d22f369b3c78983b6af68431"
+    "text_sha256": "d495683e0f97702730aea97ac48aa1ea80fa1d04e402103d3e4e25ad69b598ae",
+    "file_sha256": "2ccae94a7e0244e6ad6e59e74f9f01bde48595c6a930cd704fdac995524c2989"
    }
   },
   {
@@ -2365,34 +2397,34 @@
   },
   {
    "key": "fbook/gav/q2",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/9e049e0fda81a08f6723.wav",
-   "clip": "9e049e0fda81a08f6723",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/101cba346c1039d3feae.wav",
+   "clip": "101cba346c1039d3feae",
    "role": "tier3",
-   "seconds": 2.45,
-   "text": "What happened to the light?",
+   "seconds": 4.58,
+   "text": "What happened to the light when the quiet passed?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "625df25b3d52120ff042630aa7942b3764946afa9dd6727c7071e4a053634a06",
-    "file_sha256": "727e7750a83ab79f35e2d16ff1ac7a5254c7f5b65f86a687c9f5766d374d0436"
+    "text_sha256": "22a8d7473382464955af563907e625203e8938069d173d03423df6d8d9394526",
+    "file_sha256": "4b21c12cdadcb57f6d0773619084c16038b009cbed9d924420a753b032d6d001"
    }
   },
   {
    "key": "fbook/gav/q3",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/1af3c072bc4b7e819d07.wav",
-   "clip": "1af3c072bc4b7e819d07",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/4aee6f173b830cf0469b.wav",
+   "clip": "4aee6f173b830cf0469b",
    "role": "tier3",
-   "seconds": 3.34,
-   "text": "What happened first, then next?",
+   "seconds": 7.61,
+   "text": "You started to write. You walked up the stairs. Which happened first, and which happened next?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "ballad",
     "made": "2026-12-28",
-    "text_sha256": "c52255b5f71352a9dc72bd847fef3e15d0b5b111c37f995940606d72cae60e70",
-    "file_sha256": "6f5affc9bee2a78e6266d6a27b07fd9419fa3da0d22f369b3c78983b6af68431"
+    "text_sha256": "31cdc57397fde307287e53dc5d85d16c63def3ba22b9ac6517a0f356efb19b63",
+    "file_sha256": "4d910b48e5c393a4e63e675dd5d2267b4af4a612d493fbe7cd09ad103eea3e73"
    }
   },
   {
@@ -2444,14 +2476,5 @@
    }
   }
  ],
- "missing_list": [
-  {
-   "key": "fbook/ren/q1",
-   "text": "What happened to the book of Ren?"
-  },
-  {
-   "key": "fbook/wim/p10s2-clear",
-   "text": "No light, no tale."
-  }
- ]
+ "missing_list": []
 }

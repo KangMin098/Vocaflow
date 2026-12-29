@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T16:50:19.250Z",
+ "made": "2026-12-29T21:29:16.169Z",
  "name": "fbook-isl3",
  "roles": [
   "tier1",
@@ -1005,18 +1005,18 @@
   },
   {
    "key": "fbook/fub/q5",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/715f78974dd03954ec60.wav",
-   "clip": "715f78974dd03954ec60",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/42aa4639b40fbed819f5.wav",
+   "clip": "42aa4639b40fbed819f5",
    "role": "tier1",
-   "seconds": 3.48,
-   "text": "I can sing! I can fly!",
+   "seconds": 1.69,
+   "text": "I can fly!",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "coral",
     "made": "2026-12-28",
-    "text_sha256": "56d49134d0f8e765477eac666af5139df86ad84737d8a542d3d0b1c89ce2cdae",
-    "file_sha256": "c41cf3a4da5f2fb173b8e9329ddd318311723203207198cf6abb72318da35366"
+    "text_sha256": "508a4a726ef944424a2fec836de9df7a96070004cf2eff29fb54706c607aaa9d",
+    "file_sha256": "c16d898d1845d800930fbb3daf35ca55ae3010860f84261aef3878dcbdc866c5"
    }
   },
   {
@@ -1885,18 +1885,18 @@
   },
   {
    "key": "fbook/teb/q5",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/ed5a2d589803988fa2d6.wav",
-   "clip": "ed5a2d589803988fa2d6",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/b3f95611f9a42c130512.wav",
+   "clip": "b3f95611f9a42c130512",
    "role": "tier1",
-   "seconds": 3.02,
-   "text": "Good day! See the cloud?",
+   "seconds": 1.82,
+   "text": "See the cloud?",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "coral",
     "made": "2026-12-28",
-    "text_sha256": "a1174ce98ce3e14e9e11da145acd417aeb83be7f7a139c8d4aaa9639e2f9beb9",
-    "file_sha256": "9a29c1272f69b8e86335b17e3383b09d5df4e407dcca24799c84dfc7b5d2626f"
+    "text_sha256": "55d6aca4cae733863a1185cedc6a442fe88a44753976ce1d5ca3d84c9e43e97b",
+    "file_sha256": "b3be19f086f841d44b04c319dc3b0d46ee303e6d5089720fd5387b14092109ff"
    }
   },
   {
@@ -2333,18 +2333,18 @@
   },
   {
    "key": "fbook/vun/q5",
-   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/2229ab23664aa5885bea.wav",
-   "clip": "2229ab23664aa5885bea",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/7fe42900bfa056d9b7a9.wav",
+   "clip": "7fe42900bfa056d9b7a9",
    "role": "tier1",
-   "seconds": 3.63,
-   "text": "Far? Come, I know the way.",
+   "seconds": 2.48,
+   "text": "Come, I know the way.",
    "source": {
     "provider": "openai",
     "model": "gpt-4o-mini-tts",
     "voice": "coral",
     "made": "2026-12-28",
-    "text_sha256": "0d6296380ef4771a3dc1918a1b31567ba486fcb82b48ac6b3fe54f3888dedc8c",
-    "file_sha256": "3bed2e8a5e54748509b22938f20e8d3a97215cde6aa6c06e06eb02d3cce442b3"
+    "text_sha256": "a7b3e293d21ab4819e208532645c3b697c9e0dc04aa2111a146048f6cbfff5ae",
+    "file_sha256": "3375dbc7cab620d3984ea8baf7d6ced8959853a70beb3a4d7151ec297af99e21"
    }
   },
   {

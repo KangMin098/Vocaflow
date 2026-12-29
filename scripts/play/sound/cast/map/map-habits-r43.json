@@ -1,0 +1,496 @@
+{
+ "made": "2026-12-29T21:32:06.974Z",
+ "name": "habits-r43",
+ "roles": [
+  "tier1",
+  "tier2",
+  "tier3"
+ ],
+ "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
+ "rows": 30,
+ "ready": 30,
+ "missing": 0,
+ "entries": [
+  {
+   "key": "habit/pip",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/094854b2f18c9fbc8fc5.wav",
+   "clip": "094854b2f18c9fbc8fc5",
+   "role": "tier1",
+   "seconds": 0.87,
+   "text": "cup",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+    "file_sha256": "dcb3e4018ff0ad57f38b97cd46c8ba5dc97c45dbc432d8d49c6216d351dc8a0c"
+   }
+  },
+  {
+   "key": "habit/tug",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/d93ee7696b8db14f0cfc.wav",
+   "clip": "d93ee7696b8db14f0cfc",
+   "role": "tier1",
+   "seconds": 1.22,
+   "text": "mouse",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "47c5c28cae2574cdf5a194fe7717de68f8276f4bf83e653830925056aeb32a48",
+    "file_sha256": "419b048fe17ada8e75511fa7ae7ff5600c93809840bf68fc44e0655e00113643"
+   }
+  },
+  {
+   "key": "habit/mip",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/704594f882e30ee5474e.wav",
+   "clip": "704594f882e30ee5474e",
+   "role": "tier1",
+   "seconds": 1.04,
+   "text": "bed",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "c5052532c2206140dfdc3b0d756cce0831ac00fd978f2bfd150858e7ee217a8c",
+    "file_sha256": "21b1bf36c3bda3d4022bdb70f4c2e5506b393796729790a409675f2d83cc9582"
+   }
+  },
+  {
+   "key": "habit/tav",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/f392781019c81d81d482.wav",
+   "clip": "f392781019c81d81d482",
+   "role": "tier1",
+   "seconds": 1.02,
+   "text": "foot",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "22e4f6912a6980d6fd59e0c5409247407491282cc8dbd009734066b8393a5761",
+    "file_sha256": "dc5dc7b25f38f79b3a2cef8ba70b1a65446a9d30e6235ddee40ae697367c594f"
+   }
+  },
+  {
+   "key": "habit/dov",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/ca27f522ae53f879bc5b.wav",
+   "clip": "ca27f522ae53f879bc5b",
+   "role": "tier1",
+   "seconds": 1.12,
+   "text": "shell",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "ce635c4eabff5e4f56dba8fb1e39ca235530aa2b6b18533eef1af3862016c577",
+    "file_sha256": "5e9c1ad15b59dd8d177151b66b6290ba229cf85ef66b7bc1c47164a23a371253"
+   }
+  },
+  {
+   "key": "habit/fen",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/094854b2f18c9fbc8fc5.wav",
+   "clip": "094854b2f18c9fbc8fc5",
+   "role": "tier1",
+   "seconds": 0.87,
+   "text": "cup",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "c6171781d65f3ccce1135e3c89850cfbaa7f332fd72a1f8f6a841fbcf7fd362a",
+    "file_sha256": "dcb3e4018ff0ad57f38b97cd46c8ba5dc97c45dbc432d8d49c6216d351dc8a0c"
+   }
+  },
+  {
+   "key": "habit/gub",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/9d02b03928742650692d.wav",
+   "clip": "9d02b03928742650692d",
+   "role": "tier1",
+   "seconds": 0.91,
+   "text": "desk",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "49be417ad74080a0031b636b44cfc26fdd0065492d6cd3b033960c4414955cf7",
+    "file_sha256": "8d66b597d2f5819fd925e4114787c42fd99c63c1e13132bd02bdab7a4293cb50"
+   }
+  },
+  {
+   "key": "habit/mub",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/f30b9bb988474eceb810.wav",
+   "clip": "f30b9bb988474eceb810",
+   "role": "tier1",
+   "seconds": 0.91,
+   "text": "bag",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "c018019b6a8b01ab5868cf4be8db327a7549ae03202548b9ffcd2671c4c2b624",
+    "file_sha256": "1306ec6e9edc111e5abda644779f1e16ecce01095638864cd624dedb91ecc528"
+   }
+  },
+  {
+   "key": "habit/rup",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/690ee8c2630f456a40d1.wav",
+   "clip": "690ee8c2630f456a40d1",
+   "role": "tier1",
+   "seconds": 1.21,
+   "text": "jam",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "7152e6ec048e24fadb1076257daa655ab198bc310e44f5531b5a02e544613d49",
+    "file_sha256": "68c0d6a902a228432aa5fedc728ac90cc916b8a6ca272b4248a9bc377b856cc3"
+   }
+  },
+  {
+   "key": "habit/nok",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/506978cd0edf8e818115.wav",
+   "clip": "506978cd0edf8e818115",
+   "role": "tier1",
+   "seconds": 1.1,
+   "text": "sock",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "06efe37f5e983469e8609e7af8399f4bdc5a80d361247a3a732ce4bec4fdb826",
+    "file_sha256": "2ccc654f524470f0a22b9eb23f2a29d7b918dc3e0b681a7178d3780921617443"
+   }
+  },
+  {
+   "key": "habit/zig",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/28b9468af7493ceb2c0b.wav",
+   "clip": "28b9468af7493ceb2c0b",
+   "role": "tier1",
+   "seconds": 1.08,
+   "text": "shoe",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "efda1c925291a74c51bb958e56bf3589677a4a3880ddf40b8323b0235b3ced09",
+    "file_sha256": "6f568535221066986c7dc16347b367e2eac23230ce072cc94a09656caa9dc885"
+   }
+  },
+  {
+   "key": "habit/fub",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/140aa3a5cf9e5a4726e8.wav",
+   "clip": "140aa3a5cf9e5a4726e8",
+   "role": "tier1",
+   "seconds": 1.1,
+   "text": "milk",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "8825e76530f87ff5c737b3254c6936bc0a90bba3a10a91bbba739268208d378a",
+    "file_sha256": "0f5749e535fbf3f233785e2018d0739c8fc4acc478486c6ed2df514070c6b8b0"
+   }
+  },
+  {
+   "key": "habit/bim",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/e764a1a9d33352c9d991.wav",
+   "clip": "e764a1a9d33352c9d991",
+   "role": "tier1",
+   "seconds": 0.95,
+   "text": "cake",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "32cdb619196200050ab0af581a10fb83cfc63b1a20f58d4bafb6313d55a3f0e9",
+    "file_sha256": "11bb34ab1fa8fa924a18c3af966cec356a7877fbd1caa3de7f900683ad3914db"
+   }
+  },
+  {
+   "key": "habit/teb",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/ee7142bcee1dbcf51895.wav",
+   "clip": "ee7142bcee1dbcf51895",
+   "role": "tier1",
+   "seconds": 1.12,
+   "text": "sleep",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "0afa5bb5d5f1787945e555e91474675beb6f34dd9a490423c4d0460e4d454885",
+    "file_sha256": "03a9098e6dd71c0cabd3d44b54df97f0cb5bb7b78e89f1e2e0de2745e8763af7"
+   }
+  },
+  {
+   "key": "habit/vun",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/coral/1f088f8d560743e8b761.wav",
+   "clip": "1f088f8d560743e8b761",
+   "role": "tier1",
+   "seconds": 0.93,
+   "text": "drum",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "coral",
+    "made": "2026-12-28",
+    "text_sha256": "2752a2b5446f68dd231ee74418d3f8345ec4188aac528bca3fdf10bcf2069810",
+    "file_sha256": "f41214582c1c51815a9a1d61536ec909d82424433f8c026c51e3c29291bc3b35"
+   }
+  },
+  {
+   "key": "habit/bix",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/80cb48640c8171c23481.wav",
+   "clip": "80cb48640c8171c23481",
+   "role": "tier2",
+   "seconds": 1.09,
+   "text": "rock",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "350a770c0ec9f353e1a5629895f374fdaa299876c3870c03feb60eb4a3769d94",
+    "file_sha256": "2f61b3a4728e46e4d5205bdafb0d1187e55283645b6a4a151d3c966ecd91d7e7"
+   }
+  },
+  {
+   "key": "habit/rok",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/e9aa0604039f1ed67a57.wav",
+   "clip": "e9aa0604039f1ed67a57",
+   "role": "tier2",
+   "seconds": 1.17,
+   "text": "frog",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "74fa5327cc0f4e947789dd5e989a61a8242986a596f170640ac90337b1da1ee4",
+    "file_sha256": "38a2b49d15801d285ff5194ddb6916b469763defbb9c7759049765e778554b2b"
+   }
+  },
+  {
+   "key": "habit/hev",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/4c93e863e6c3883e8883.wav",
+   "clip": "4c93e863e6c3883e8883",
+   "role": "tier2",
+   "seconds": 1.06,
+   "text": "towel",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "10ca50a8a7148afd6d2a563e8ef8e05cfedd17fc97a6a5327cf9e5300b933e4b",
+    "file_sha256": "c62216bd227e720199970bb9d01b8205b38781f7acf66ef3020c0e886d4001c8"
+   }
+  },
+  {
+   "key": "habit/lod",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/0bf6c5f839da9a16d416.wav",
+   "clip": "0bf6c5f839da9a16d416",
+   "role": "tier2",
+   "seconds": 1.22,
+   "text": "mask",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "48bf9b4f142ab45cac6f33cf99415bca6ca8e07608a031237aa76560fec2204b",
+    "file_sha256": "2632589c95b48efa8a1a631864e06b44a96ba4f4b97c6572ed5a61902fcf7255"
+   }
+  },
+  {
+   "key": "habit/mox",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/693d3ceb7885aa75da70.wav",
+   "clip": "693d3ceb7885aa75da70",
+   "role": "tier2",
+   "seconds": 1.11,
+   "text": "ball",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "e9de08263f4ad49131d3dd1dc28694d26baa1e9c3033f39a4885d7690b06d5b3",
+    "file_sha256": "01cdfe7f5fe1869dfb961823982b2bc96fda8a4970d5542e2f892ebe3e8f7d90"
+   }
+  },
+  {
+   "key": "habit/kol",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/c8d5bdb43dc01e583d49.wav",
+   "clip": "c8d5bdb43dc01e583d49",
+   "role": "tier2",
+   "seconds": 1.02,
+   "text": "red",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b1f51a511f1da0cd348b8f8598db32e61cb963e5fc69e2b41485bf99590ed75a",
+    "file_sha256": "4c53ccc72b6eda4ef11f62d088dd50cb1127f3727dd231a37f3405f598b0babc"
+   }
+  },
+  {
+   "key": "habit/jot",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/76d2d89f9aa8b54f72dc.wav",
+   "clip": "76d2d89f9aa8b54f72dc",
+   "role": "tier2",
+   "seconds": 1,
+   "text": "kite",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "8e8c7d42b456c9e4ec52e545b201fffc003ace9b7a32a44ac646b4679f99b00b",
+    "file_sha256": "a6d19f0f4a6e97ad8ed793c2f9cad3b236d3418876669bca6aab4bb1c934725c"
+   }
+  },
+  {
+   "key": "habit/zun",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/1233e19e894cb58454de.wav",
+   "clip": "1233e19e894cb58454de",
+   "role": "tier2",
+   "seconds": 0.93,
+   "text": "hat",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "18e1dd392168f601d0e568612a2bf40e6555c033e033b580ae6627d8aeee1150",
+    "file_sha256": "9c3f74abb4d36fbf6fdbcadf70c4fe9619c87e220df0372cfaa60d731e8f8894"
+   }
+  },
+  {
+   "key": "habit/tob",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/4b447f76c574c684a249.wav",
+   "clip": "4b447f76c574c684a249",
+   "role": "tier2",
+   "seconds": 1.08,
+   "text": "rain",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "319b44c570a417ff3444896cd4aa77f052b6781773fc2f9aa1f1180ac745005c",
+    "file_sha256": "1f728b8a2284295a9b672cce4261c0098025b62f33ef8ee8f78882cc51b03b71"
+   }
+  },
+  {
+   "key": "habit/wem",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/29f2626c0b18a762908e.wav",
+   "clip": "29f2626c0b18a762908e",
+   "role": "tier2",
+   "seconds": 1.04,
+   "text": "cow",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "beb134754910a4b4790c69ab17d3975221f4c534b70c8d6e82b30c165e8c0c09",
+    "file_sha256": "c5ac003d03e26df060d076091b16bed21d1636f1d1eee6f7a018fda32c4c89b9"
+   }
+  },
+  {
+   "key": "habit/ren",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/3c598e9b87bdc51ccd8c.wav",
+   "clip": "3c598e9b87bdc51ccd8c",
+   "role": "tier3",
+   "seconds": 1.1,
+   "text": "whale",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "a5d2ae286d0d9e45c0621a6fc7c18119940dd737baa8d794e6af357d2136a7a1",
+    "file_sha256": "4458d09691176c3016814435ada6a4084e153756780c1e70bdc5ede74d469f6f"
+   }
+  },
+  {
+   "key": "habit/lum",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/35d4f8e51d5043e9d292.wav",
+   "clip": "35d4f8e51d5043e9d292",
+   "role": "tier3",
+   "seconds": 1.13,
+   "text": "moon",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "9e78b43ea00edcac8299e0cc8df7f6f913078171335f733a21d5d911b6999132",
+    "file_sha256": "87c707f57f947dd8b5645c1265a93a9445e27023be2e9198e221bdf17453c65e"
+   }
+  },
+  {
+   "key": "habit/vox",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/bc236f8dbde3d246d798.wav",
+   "clip": "bc236f8dbde3d246d798",
+   "role": "tier3",
+   "seconds": 1,
+   "text": "train",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "116f54c41d0405dbb10e7b04ebc31e262a5b8c85c1233fcf36eaee344d91ae58",
+    "file_sha256": "02e6c8cd905a353ecd3e7ad63bff508020e54ff9e694d2cb35de0eff471669e0"
+   }
+  },
+  {
+   "key": "habit/wim",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/d50ead726664c1d34fcf.wav",
+   "clip": "d50ead726664c1d34fcf",
+   "role": "tier3",
+   "seconds": 0.86,
+   "text": "two",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+    "file_sha256": "621593d606480480331b06328be3d38098fdfce732c08be2d43756c8ef727bf8"
+   }
+  },
+  {
+   "key": "habit/gav",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ballad/58116f368c824bf74920.wav",
+   "clip": "58116f368c824bf74920",
+   "role": "tier3",
+   "seconds": 1.01,
+   "text": "fish",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ballad",
+    "made": "2026-12-28",
+    "text_sha256": "b474a99a2705e23cf905a484ec6d14ef58b56bbe62e9292783466ec363b5072d",
+    "file_sha256": "5b50fae33eccd918da511c5176faf57f9a0bb1ebbeeba2249bab03c38afae668"
+   }
+  }
+ ],
+ "missing_list": []
+}

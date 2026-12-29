@@ -1,5 +1,5 @@
 {
- "made": "2026-12-29T16:59:20.557Z",
+ "made": "2026-12-29T21:30:46.254Z",
  "name": "fbook-isl5",
  "roles": [
   "tier1",
@@ -8,8 +8,8 @@
  ],
  "format": "wav · 24 kHz · 16-bit · mono · -17.5 LUFS",
  "rows": 166,
- "ready": 156,
- "missing": 10,
+ "ready": 159,
+ "missing": 7,
  "entries": [
   {
    "key": "fbook/kol/p01s1-clear",
@@ -988,6 +988,22 @@
    }
   },
   {
+   "key": "fbook/zun/p01s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/fa5d889f157e478cfd20.wav",
+   "clip": "fa5d889f157e478cfd20",
+   "role": "tier2",
+   "seconds": 1.6,
+   "text": "I am Zun.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b914ab2e80c2ca2332689d7517c48f159c1639bc03b17864076185926d3e033e",
+    "file_sha256": "f3a8b50ae63ce31e5813097b39518f61f98e89ec0cb6788f1ffd63469dc883ed"
+   }
+  },
+  {
    "key": "fbook/zun/p01s2-clear",
    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/c217c0cef190b5b23e41.wav",
    "clip": "c217c0cef190b5b23e41",
@@ -1449,6 +1465,22 @@
     "made": "2026-12-28",
     "text_sha256": "ce56d899c8b13fc479af8352030e9a863ee9719fdd3e72790879e5e64f967898",
     "file_sha256": "cea64fcc33c5209215f9c864935a35216a9e6a565567e54683e6ac7bec666e3a"
+   }
+  },
+  {
+   "key": "fbook/zun/q5",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/3058ee2168bc552fd7a5.wav",
+   "clip": "3058ee2168bc552fd7a5",
+   "role": "tier2",
+   "seconds": 4.02,
+   "text": "Write one sentence with \"Let's\".",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "b97ec2798c9458b68b652c342650ae0fd2f0f0116f2b8ab02509de7f19d50999",
+    "file_sha256": "31d1940b5593c2a6fe0740a56834ab6da7b5d17a8b6f4cd416c35f0fffc4b757"
    }
   },
   {
@@ -2220,6 +2252,22 @@
    }
   },
   {
+   "key": "fbook/wem/p09s1-clear",
+   "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/2b53b5557f43762b8e9a.wav",
+   "clip": "2b53b5557f43762b8e9a",
+   "role": "tier2",
+   "seconds": 2.46,
+   "text": "Zin showed me a cave.",
+   "source": {
+    "provider": "openai",
+    "model": "gpt-4o-mini-tts",
+    "voice": "ash",
+    "made": "2026-12-28",
+    "text_sha256": "e41ca2e1094238906c51f619c2b2b595ccd59ef1ab7fde16d14268c681270253",
+    "file_sha256": "9ae2bff9dd7f07a7cf6691c4c511163519d6ecf3a6451da21653a09b608fc501"
+   }
+  },
+  {
    "key": "fbook/wem/p09s2-clear",
    "url": "https://jajenrevcbmrpaliomxv.supabase.co/storage/v1/object/public/play-book-audio/openai/cast/ash/d10a03fd851fb7c49d0d.wav",
    "clip": "d10a03fd851fb7c49d0d",
@@ -2530,24 +2578,12 @@
    "text": "Write a hello to Kol."
   },
   {
-   "key": "fbook/zun/p01s1-clear",
-   "text": "I am Zun."
-  },
-  {
    "key": "fbook/zun/q1",
    "text": "Where does Zun live?"
   },
   {
    "key": "fbook/zun/q2",
    "text": "What does Zun lose every day?"
-  },
-  {
-   "key": "fbook/zun/q5",
-   "text": "Write one sentence with \"Let's\"."
-  },
-  {
-   "key": "fbook/wem/p09s1-clear",
-   "text": "Zin showed me a cave."
   }
  ]
 }

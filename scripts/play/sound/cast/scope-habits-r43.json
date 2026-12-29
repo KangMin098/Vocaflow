@@ -1,0 +1,276 @@
+{
+ "made": "2026-12-30 43차 ⑥",
+ "source": "main habits.json word",
+ "rows": [
+  {
+   "key": "habit/pip",
+   "text": "cup",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/tug",
+   "text": "mouse",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/mip",
+   "text": "bed",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit",
+   "act": "joy"
+  },
+  {
+   "key": "habit/tav",
+   "text": "foot",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/dov",
+   "text": "shell",
+   "kind": "word",
+   "role": "tier1",
+   "island": 1,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/fen",
+   "text": "cup",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/gub",
+   "text": "desk",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit",
+   "act": "joy"
+  },
+  {
+   "key": "habit/mub",
+   "text": "bag",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/rup",
+   "text": "jam",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/nok",
+   "text": "sock",
+   "kind": "word",
+   "role": "tier1",
+   "island": 2,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/zig",
+   "text": "shoe",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit",
+   "act": "joy"
+  },
+  {
+   "key": "habit/fub",
+   "text": "milk",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit",
+   "act": "joy"
+  },
+  {
+   "key": "habit/bim",
+   "text": "cake",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/teb",
+   "text": "sleep",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit",
+   "act": "say"
+  },
+  {
+   "key": "habit/vun",
+   "text": "drum",
+   "kind": "word",
+   "role": "tier1",
+   "island": 3,
+   "group": "habit",
+   "act": "joy"
+  },
+  {
+   "key": "habit/bix",
+   "text": "rock",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit",
+   "act": "say"
+  },
+  {
+   "key": "habit/rok",
+   "text": "frog",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/hev",
+   "text": "towel",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/lod",
+   "text": "mask",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/mox",
+   "text": "ball",
+   "kind": "word",
+   "role": "tier2",
+   "island": 4,
+   "group": "habit",
+   "act": "joy"
+  },
+  {
+   "key": "habit/kol",
+   "text": "red",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/jot",
+   "text": "kite",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/zun",
+   "text": "hat",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/tob",
+   "text": "rain",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit",
+   "act": "say"
+  },
+  {
+   "key": "habit/wem",
+   "text": "cow",
+   "kind": "word",
+   "role": "tier2",
+   "island": 5,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/ren",
+   "text": "whale",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit",
+   "act": "hello"
+  },
+  {
+   "key": "habit/lum",
+   "text": "moon",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/vox",
+   "text": "train",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit",
+   "act": "wow"
+  },
+  {
+   "key": "habit/wim",
+   "text": "two",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit",
+   "act": "say"
+  },
+  {
+   "key": "habit/gav",
+   "text": "fish",
+   "kind": "word",
+   "role": "tier3",
+   "island": 6,
+   "group": "habit",
+   "act": "joy"
+  }
+ ]
+}
