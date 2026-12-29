@@ -20,8 +20,9 @@ if (args[0] === '--pair') { // 앞과 지금을 나란히: --pair 옛것.mp4 새
   process.exit(r.status ?? 1)
 }
 // 목록에 없는 것도 바로 굽는다: --one <demo> "<물음>" <장수> <이름>
-const jobs = args[0] === '--one' ? { [args[4] ?? 'try']: { demo: args[1], cuts: [[args[2], Number(args[3])]] } } : Object.fromEntries((args.length ? args : Object.keys(films)).map(n => [n, films[n] ?? die(`모르는 이름 ${n}\n있는 것: ${Object.keys(films).join(' ')}`)]))
+const jobs = E.BATCH ? {} : args[0] === '--one' ? { [args[4] ?? 'try']: { demo: args[1], cuts: [[args[2], Number(args[3])]] } } : Object.fromEntries((args.length ? args : Object.keys(films)).map(n => [n, films[n] ?? die(`모르는 이름 ${n}\n있는 것: ${Object.keys(films).join(' ')}`)]))
 
+if (E.BATCH) Object.assign(jobs, JSON.parse(fs.readFileSync(E.BATCH,'utf8')))
 const need = createRequire(path.join(WEB, 'package.json')), { chromium } = need('@playwright/test')
 const esbuild = (() => {
   if (E.ESBUILD) return need(E.ESBUILD)
@@ -86,12 +87,14 @@ if (E.PERF) {
   await bundle(demo); fs.mkdirSync(path.dirname(path.join(OUT, name)), { recursive: true })
   console.log('start', name); const to = path.join(OUT, `${name}.mp4`), tmp = path.join(OUT, `${name}.tmp.mp4`), enc = spawn(FFMPEG, ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', '30', '-i', '-', '-vf', 'scale=out_range=tv:out_color_matrix=bt709,format=yuv420p', ...X264, ...TAIL, tmp], { stdio: ['pipe', 'inherit', 'inherit'] })
   const ended = new Promise(r => enc.on('close', r)), write = b => new Promise(r => (enc.stdin.write(b) ? r() : enc.stdin.once('drain', r)))
+  let previous
+  const lastImage = b => b.subarray(b.lastIndexOf(Buffer.from([255,216,255])))
   if (head) { // 앞에 붙일 영상의 끝을 1.25배 느리게
     const src = path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), head.file); if (!fs.existsSync(src)) die(`${src} 가 없다. CODEX_OUT=<play-codex-out 의 자리>`)
-    const n = Math.round(head.sec * 30), r = spawnSync(FFMPEG, ['-v', 'error', '-sseof', String(-head.sec * 0.8), '-i', src, '-vf', `setpts=1.25*(PTS-STARTPTS),fps=30,scale=${W}:${H}${head.seamless ? '' : `,fade=t=out:st=${head.sec - TINT / 30}:d=${TINT / 30}:color=0xffecd6`}`, '-frames:v', String(n), '-f', 'image2pipe', '-c:v', 'mjpeg', '-q:v', '2', '-'], { maxBuffer: 1 << 29 }); await write(r.stdout)
+    const n = Math.round(head.sec * 30), r = spawnSync(FFMPEG, ['-v', 'error', '-sseof', String(-head.sec * 0.8), '-i', src, '-vf', `setpts=1.25*(PTS-STARTPTS),fps=30,scale=${W}:${H}${head.seamless ? '' : `,fade=t=out:st=${head.sec - TINT / 30}:d=${TINT / 30}:color=0xffecd6`}`, '-frames:v', String(n), '-f', 'image2pipe', '-c:v', 'mjpeg', '-q:v', '2', '-'], { maxBuffer: 1 << 29 }); if (r.status) die(src); await write(r.stdout); if (head.seamless) previous = lastImage(r.stdout)
   }
   for (const [c, [query, plan]] of cuts.entries()) {
-    const page = await browser.newPage({ viewport: { width: W, height: H } }), first = c === 0 && (!head || head.seamless), end = c === cuts.length - 1 && !tail; page.on('pageerror', e => console.error(name, query, e.message))
+    const page = await browser.newPage({ viewport: { width: W, height: H } }), first = c === 0 && (!head || head.seamless), end = c === cuts.length - 1; page.on('pageerror', e => console.error(name, query, e.message))
     if (demo === 'stage') { // 화면째 찍는 길(글 카드도 함께): 시계를 붙들고 1/30초씩 민다
       await page.clock.install({ time: 0 }); await page.clock.pauseAt(4000); await page.goto(`${BASE}?${query}`)
       const n = plan; let i = 0
@@ -104,11 +107,17 @@ if (E.PERF) {
       if (i !== n) die(name + ' ' + query + ': ' + i + '/' + n)
     } else {
       await page.goto(`${BASE}?${query}`); await page.waitForFunction('window.ready||window.err', null, { timeout: 120_000 }); const err = await page.evaluate('window.err'); if (err) die(`${name} ${query}\n${err}`)
+      if (previous && c === 0) await page.evaluate(async src => {
+        const image = new Image()
+        image.src = src
+        await image.decode()
+        window.bridge = image
+      }, 'data:image/jpeg;base64,'+previous.toString('base64'))
       const list = steps(plan), n = list.filter(s => s === null).length; let i = 0
       for (const s of list) {
         if (s !== null) { await page.evaluate(s); continue }
-        const url = await page.evaluate(async k => { await window.go(1 / 30); const v = window.app.canvas; if (!k) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, n === 1 ? 0 : cream(i++, n, first, end))
-        await write(Buffer.from(url.split(',')[1], 'base64'))
+        const url = await page.evaluate(async ([k, bridge]) => { await window.go(1 / 30); const v = window.app.canvas; if (!k && !bridge) return v.toDataURL('image/jpeg', 0.92); const c = document.createElement('canvas'); c.width = v.width; c.height = v.height; const g = c.getContext('2d'); g.drawImage(v, 0, 0); if (bridge) { g.globalAlpha = bridge; g.drawImage(window.bridge,0,0) } g.globalAlpha = k; g.fillStyle = '#ffecd6'; g.fillRect(0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.92) }, [n === 1 ? 0 : cream(i, n, first, end), head?.seamless && c === 0 ? Math.max(0,(8-i)/9) : 0]); i++
+        const image = Buffer.from(url.split(',')[1], 'base64'); await write(image); if (tail && i === n) previous = image
       }
     }
     await page.close()
@@ -116,9 +125,14 @@ if (E.PERF) {
   for (const file of tail ?? []) {
     const src = file.startsWith('@out/') ? path.join(OUT,file.slice(5)) : path.join(path.resolve(E.CODEX_OUT ?? path.join(ROOT, '../../play-codex-out')), file)
     if (!fs.existsSync(src)) die(src + ' 가 없다')
-    const film = spawn(FFMPEG, ['-v','error','-i',src,'-an','-vf', 'fps=30,scale=' + W + ':' + H + ',fade=t=in:d=0.24:color=0xffecd6', '-f','image2pipe','-c:v','mjpeg','-q:v','2','-'], {stdio:['ignore','pipe','inherit']})
+    const film = spawn(FFMPEG, ['-v','error','-i',src,'-framerate','30','-f','image2pipe','-c:v','mjpeg','-i','pipe:0','-an','-filter_complex',
+      '[0:v]fps=30,scale='+W+':'+H+',format=yuv420p[a];[1:v]format=yuv420p,tpad=stop_mode=clone:stop_duration=90[b];[a][b]blend=all_expr=if(lt(N\\,16)\\,A*N/16+B*(1-N/16)\\,A):shortest=1',
+      '-f','image2pipe','-c:v','mjpeg','-q:v','2','-'], {stdio:['pipe','pipe','inherit']})
+    film.stdin.end(previous)
     const done = new Promise(resolve => film.once('close',resolve))
-    for await (const chunk of film.stdout) await write(chunk)
+    let recent = Buffer.alloc(0)
+    for await (const chunk of film.stdout) { await write(chunk); recent = Buffer.concat([recent,chunk]).subarray(-1048576) }
+    previous = lastImage(recent)
     if (await done) die(file + ' 연결 실패')
   }
   enc.stdin.end(); if (await ended) die(`${name} 굽기 실패`)

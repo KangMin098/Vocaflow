@@ -16,6 +16,7 @@ import { pipRig } from '../rig/pip-rig'
 import { moveUrls, sheetArt, sheetBuddy } from '../rig/sheet-buddy'
 import { BUSH_ART, islandPlace, lightPlace, PLACE_H, tokenUrl } from '../world/anime'
 import { buildPlace, type Place } from '../world/place'
+import { lineAt } from './encounters'
 import { bloomX, castOf, colourOf, cuesOf, FILM_END, livelyPose, poseAt, secondsOf, type BoardScene, type Cue } from './cues'
 import { grayFilter, type Gray } from './gray'
 
@@ -28,7 +29,7 @@ const c01 = (s: number, a: number, d: number): number => clamp((s - a) / d), mix
 
 export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; /** 첫 컷(섬 마침 영상 뒤에는 afterFilm(scene)) */ from?: number; who?: Who; listening?: () => boolean; onLine?: (l: StoryLine | null) => void; onSound?: (n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => void; onEnd?: () => void }): Promise<StoryHandle> {
   const { PIXI, root, size, reduced } = ctx, { scene } = input, who = input.who ?? leadNow(), cues = cuesOf(scene), any = (f: (c: Cue) => unknown) => cues.some(f), names = castOf(scene), arts = names.flatMap(n => sheetArt(n) ?? []), keepers = [...new Set(cues.flatMap(c => c.keeper?.n ?? []))].filter(isKeeper), isle = scene.island, story = (n: string) => `${DIR}story/${n}.webp`
-  const urls = [BODY_SHEET, LIGHT, LAMP, ...(artSheet(who) ? [artSheet(who)!] : []), ...arts.map(a => a.sheet), ...(reduced ? [] : moveUrls(arts)), ...keepers.map(keeperUrl), ...(reduced ? [] : keepers.flatMap(keeperMoves)), ...(any(c => c.boat) ? [story('boat')] : []), ...(any(c => c.stones) || any(c => c.friend?.in === 'roll') ? [story('pebble')] : []), ...(any(c => c.prints !== undefined) ? [story('print')] : []), ...(any(c => c.drop !== undefined) ? [story('drop')] : []), ...(any(c => c.shell !== undefined) ? [tokenUrl(1)] : []), ...(any(c => c.hum) ? [keeperUrl('hum-asleep'), ...(scene.id === 'i6-close' ? [keeperUrl('hum'), ...(reduced ? [] : keeperMoves('hum'))] : [])] : []), ...(any(c => c.friend?.in === 'rise' || c.friend?.in === 'pop') ? [BUSH_ART] : [])]
+  const urls = [BODY_SHEET, LIGHT, LAMP, ...(artSheet(who) ? [artSheet(who)!] : []), ...arts.map(a => a.sheet), ...(reduced ? [] : moveUrls(arts)), ...keepers.map(keeperUrl), ...(reduced ? [] : keepers.flatMap(keeperMoves)), ...(any(c => c.boat) ? [story('boat')] : []), ...(any(c => c.stones) || any(c => c.friend?.in === 'roll' || c.encounter === 'drop') ? [story('pebble')] : []), ...(any(c => c.prints !== undefined) ? [story('print')] : []), ...(any(c => c.drop !== undefined) ? [story('drop')] : []), ...(any(c => c.shell !== undefined) ? [tokenUrl(1)] : []), ...(any(c => c.hum) ? [keeperUrl('hum-asleep'), ...(scene.id === 'i6-close' ? [keeperUrl('hum'), ...(reduced ? [] : keeperMoves('hum'))] : [])] : []), ...(any(c => c.friend?.in === 'rise' || c.friend?.in === 'pop') ? [BUSH_ART] : [])]
   await PIXI.Assets.load(urls); const tex = (u: string) => PIXI.Assets.get<Texture>(u), view = new PIXI.Container(); root.addChild(view)
   const sites = new Map<Cue['place'], { box: Container; S: Place; back: Container; mid: Container; raw: Container; front: Container; sea: Container }>(); for (const p of new Set(cues.map(c => c.place))) {
     const box = new PIXI.Container(), S = await buildPlace({ ...ctx, root: box }, p === 'lh' ? lightPlace(isle) : islandPlace(isle)), [b, m, , f] = box.children as Container[], back = new PIXI.Container(), sea = new PIXI.Container(); const mid = new PIXI.Container(); box.addChildAt(back, 0); box.addChildAt(sea, 1); box.addChildAt(mid, 2); back.addChild(b); mid.addChild(m)
@@ -51,8 +52,8 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
   const cove = new PIXI.Container(); cove.visible = false; cove.zIndex = 0; actors.addChild(cove); const foam = new PIXI.Graphics(), water = new PIXI.Graphics(); if (opening) { cove.addChild(water, foam) }
   const shore = (T: number, c: number) => { const p: number[] = []; for (let i = 0; i <= 46; i++) { const u = i / 30, x = -120 + 1500 * u, y = 918 + 40 * u + 210 * u * u * u + 7 * Math.sin(i * 0.9 + T * 1.2) + 4 * Math.sin(i * 2.1 - T); p.push(x, y) } const mixc = (a: number, b: number) => [16, 8, 0].reduce((n, k) => n | (Math.round(mix((a >> k) & 255, (b >> k) & 255, c)) << k), 0); water.clear().poly([...p, 2180, 1950, -120, 1950]).fill(mixc(0x9ba0a6, 0x3fb7c9)); for (const [d, w, a] of [[34, 5, 0.35], [70, 4, 0.22], [112, 4, 0.16]] as const) water.poly(p.map((v, i) => (i % 2 ? v + d + 5 * Math.sin(i + T * 1.4) : v)), false).stroke({ width: w, color: 0xffffff, alpha: a }); foam.clear().poly(p, false).stroke({ width: 13, color: 0xffffff, alpha: 0.92 }) }
   const cover = new PIXI.Container(); cover.visible = false; actors.addChild(cover); if (any(c => c.friend?.in === 'rise' || c.friend?.in === 'pop')) for (const [dx, z, f] of [[-80, 1, 1], [80, 0.92, -1], [0, 1.14, 1]]) { const b = new PIXI.Sprite(tex(BUSH_ART)); b.anchor.set(0.5, 0.94); b.scale.set((230 / b.texture.height) * z * f, (230 / b.texture.height) * z); b.x = dx; cover.addChild(b) }
-  const cloud = new PIXI.Container(); cloud.visible = false; actors.addChild(cloud); if (any(c => c.friend?.in === 'peek')) for (const [low, colour] of [[14, 0xe9bfd2], [0, 0xfff4ea], [-16, 0xffffff]] as const) { const b = new PIXI.Graphics(); for (const [x, y, r] of [[-120, 16, 66], [-60, -14, 84], [10, 4, 90], [84, -10, 78], [138, 18, 60]]) b.circle(x + (low < 0 ? -8 : 0), y + low, low < 0 ? r * 0.78 : r); cloud.addChild(b.fill(colour)) }
-  const roll = stones.length || any(c => c.friend?.in === 'roll') ? sprite(story('pebble'), 150, 0.5, 0.5) : null
+  const cloud = new PIXI.Container(); cloud.visible = false; actors.addChild(cloud); if (any(c => c.friend?.in === 'peek' || c.encounter === 'peek')) for (const [low, colour] of [[14, 0xe9bfd2], [0, 0xfff4ea], [-16, 0xffffff]] as const) { const b = new PIXI.Graphics(); for (const [x, y, r] of [[-120, 16, 66], [-60, -14, 84], [10, 4, 90], [84, -10, 78], [138, 18, 60]]) b.circle(x + (low < 0 ? -8 : 0), y + low, low < 0 ? r * 0.78 : r); cloud.addChild(b.fill(colour)) }
+  const roll = stones.length || any(c => c.friend?.in === 'roll' || c.encounter === 'drop') ? sprite(story('pebble'), 150, 0.5, 0.5) : null
   // 그린 효과: 친구가 나올 때의 고리 · 자랄 때의 빛 · 색이 번지는 앞 가장자리 · 배가 닿을 때의 물보라
   const FXS = [...(any(c => c.boat) ? ['splash' as const] : []), ...(any(c => c.friend && COMES.has(c.friend.in)) ? ['friend-ring' as const] : []), ...(any(c => c.grow !== undefined) ? ['growth' as const, 'spark-large' as const] : []), ...(greys.length && any(c => c.colour) ? ['color-bloom' as const] : [])]; if (!reduced) await PIXI.Assets.load(FXS.map(fxUrl))
   const shows = new Map(FXS.map(n => { const f = fx(PIXI, n, n === 'splash' ? 345 : n === 'color-bloom' ? 5400 : n === 'friend-ring' ? 620 : n === 'growth' ? 980 : 1050); actors.addChild(f.view); return [n as string, f] })); { const b = shows.get('color-bloom'); if (b) { b.view.blendMode = 'add'; b.view.tint = 0xffd98a } }
@@ -93,6 +94,10 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
           }
         }
       }
+      if (!reduced && C.encounter === 'trip' && s < 1.6) {
+        P.act(s < .32 ? 'prepare' : s < .56 ? 'air' : s < 1.16 ? 'land' : 'surprise')
+        if (s > .56) bell(1, 'tap')
+      }
       heroX = x; hero.position.set(x, y); hero.zIndex = air ? 5000 : y; hero.scale.set(size_); P.view.position.set(q.x * k0, q.y * k0); P.view.scale.set(k0 * (q.sx ?? 1), k0 * (q.sy ?? 1)); hs.position.set(x, air ? N[2] : y); hs.scale.set(size_)
     }
     if (!reduced) {
@@ -104,7 +109,7 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
       }
       const m = C.colour, bl = shows.get('color-bloom'); if (bl) { const r = m ? c01(s, m[0], m[1] - m[0]) : 0; bl.view.position.set(m?.[2] ?? 0, m?.[3] ?? 0); bl.view.zIndex = 1; bl.view.alpha = 0.3 * (1 - r); bl.show(m && r > 0 && r < 1 ? r * 1.3 : -1) }
       const G = C.grow, gr = shows.get('growth'), st = shows.get('spark-large'); if (gr && st) { gr.view.position.set(heroX, hero.y + 6); gr.view.zIndex = hero.y - 1; gr.show(G === undefined ? -1 : s - G); st.view.position.set(heroX, hero.y - 230); st.view.zIndex = 4950; st.show(G === undefined ? -1 : s - G - 0.4) }
-      const E = C.friend, ri = shows.get('friend-ring'); if (ri) { ri.view.position.set(E?.at[0] ?? 0, (E?.at[1] ?? 0) - 150); ri.view.zIndex = (E?.at[1] ?? 0) - 1; ri.show(E && COMES.has(E.in) ? s - E.t - 0.55 : -1) } }
+      const E = C.friend, ri = shows.get('friend-ring'); if (ri) { ri.view.position.set(E?.at[0] ?? 0, (E?.at[1] ?? 0) - 150); ri.view.zIndex = (E?.at[1] ?? 0) - 1; ri.show(E && !C.encounter && COMES.has(E.in) ? s - E.t - 0.55 : -1) } }
     // 친구들
     for (const p of pals.values()) { p.view.visible = p.shade.visible = false }
     const seat = (p: Pal, x: number, y: number, o: { sc?: number; rot?: number; sx?: number; sy?: number; lift?: number; z?: number; show?: boolean } = {}) => { const sc = size_ * (o.sc ?? 1); p.view.visible = o.show !== false; p.shade.visible = p.view.visible && (o.sc ?? 1) > 0.6 && !(o.z && o.z < 100); p.x = x; p.y = y; p.view.position.set(x, y - (o.lift ?? 0)); p.view.scale.set(sc * (o.sx ?? 1), sc * (o.sy ?? 1)); p.view.rotation = o.rot ?? 0; p.view.zIndex = o.z ?? y; p.shade.position.set(x, y); p.shade.scale.set(sc * (1 - 0.3 * clamp((o.lift ?? 0) / 200))) }
@@ -119,19 +124,51 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
     const F = C.friend, fp = F && B.friend !== undefined || F ? pals.get(B.friend ?? scene.friend ?? '') : undefined; cover.visible = cloud.visible = false; if (roll) roll.visible = false
     if (F && fp) {
       const from = F.from ?? F.at, e = reduced ? 1 : c01(s, F.t, F.in === 'hop' ? Math.max(1.1, Math.hypot(F.at[0] - from[0], F.at[1] - from[1]) / 330) : 1.5), hop = c01(e, 0.42, 0.58), L = leap(0.12 + 0.76 * hop, 0.24, 0.8), out = ease(hop), x = mix(from[0], F.at[0], out), y = mix(from[1], F.at[1], out); if (e > 0 && F.in !== 'here') bell(2, F.in === 'roll' ? 'swish' : 'lift')
-      if (F.in === 'here' && !F.orbit) seat(fp, ...F.at)
+      if (C.encounter) {
+        const style = C.encounter, [ax,ay] = F.at
+        if (style === 'call' && s >= .12) bell(1, 'chime')
+        if (style === 'peek') {
+          const floating = ay < 800
+          cloud.visible = floating || (!reduced && e < .94)
+          cloud.position.set(ax + (floating ? 0 : 95), ay + (floating ? 75 : -70))
+          cloud.zIndex = floating ? ay-1 : 3001
+          cloud.alpha = floating ? .96 : 1 - ease(c01(e,.46,.48))
+          seat(fp, ax + 155*(1-ease(e)), ay, { show: e>0, lift: 65*Math.sin(Math.PI*e) })
+          if (floating) fp.shade.visible = false
+        } else if (style === 'drop') {
+          seat(fp,ax,ay)
+          if (roll) {
+            const k = c01(e,.12,.58)
+            roll.visible = e > 0
+            roll.zIndex = 3001
+            roll.position.set(ax - 62 - e*132, ay - 40 - 148*(1-k*k) - (k===1 ? 24*Math.abs(Math.sin((e-.7)*19))*(1-e)/.3 : 0))
+            roll.scale.set(72/roll.texture.height)
+            if (k===1) bell(3,'tap')
+          }
+        } else if (style === 'return') {
+          const away = Math.sin(Math.PI*e)
+          seat(fp,ax + 390*away,ay,{lift: 56*Math.abs(Math.sin(4*Math.PI*e))})
+          if (e < .5) fp.R.toward(1)
+        } else if (style === 'descend') {
+          const k = Math.min(1,e/.8)
+          seat(fp, ax + 110*(1-k), ay, {show:e>0, lift:540*(1-k*k) + (k===1 ? 32*Math.sin((e-.8)*Math.PI*5) : 0)})
+        } else {
+          const k = ease(c01(e,style === 'trip' ? .25 : 0,.68))
+          seat(fp, ax+320*(1-k),ay,{show:k>0,lift:64*Math.sin(Math.PI*k)})
+        }
+      } else if (F.in === 'here' && !F.orbit) seat(fp, ...F.at)
       else if (F.orbit && s < F.orbit[1]) { const w = c01(s, F.orbit[0], F.orbit[1] - F.orbit[0]), an = -0.35 - Math.PI * 2 * ease(w), cx = keys![0][1], cy = keys![0][2] - 150, on = ease(c01(s, 0, F.orbit[0] + 0.2)) * (1 - ease(c01(w, 0.86, 0.14))), ox = cx + 270 * Math.cos(an), oy = cy + 78 * Math.sin(an) + 120, o = w < 0.5 ? from : F.at; seat(fp, mix(o[0], ox, on), mix(o[1], oy, on), { lift: 14 * Math.sin(s * 9) * on, z: Math.sin(an) < 0 && on > 0.5 ? keys![0][2] - 30 : 4000, sc: 0.9 + 0.1 * (1 - on) }); fp.shade.visible = on < 0.3 }
       else if (F.in === 'peek') { const up = ease(c01(e, 0, 0.4)); cloud.visible = true; cloud.position.set(from[0], from[1] + 40 - 6 * Math.sin(t * 1.1)); cloud.zIndex = 3000; cloud.alpha = 0.96; seat(fp, from[0], from[1] + 40 + fp.h * 0.62 * (1 - up) + 5 * Math.sin(t * 1.6), { z: 2999, sc: 0.92, show: e > 0 }); fp.shade.visible = false }
       else if (F.in === 'rise' || F.in === 'pop') { const up = ease(c01(e, 0, F.in === 'pop' ? 0.2 : 0.4)); cover.visible = true; cover.position.set(from[0], from[1] + 26); cover.zIndex = from[1] + 27; cover.alpha = 1 - ease(c01(s, F.t + 2, 0.7)); cover.rotation = e > 0 && e < 0.5 ? 0.03 * Math.sin(s * 30) : 0; const hid = hop <= 0; seat(fp, x, hid ? from[1] + fp.h * 0.7 * (1 - up) : y, { lift: hid ? 0 : 170 * L.air, sx: L.sx, sy: L.sy, sc: mix(0.8, 1, out), z: hid ? from[1] + 26 : 3000, show: e > 0 }); if (hid) fp.shade.visible = false }
       else if (F.in === 'roll') { const w = ease(c01(e, 0, 0.8)), turn = -Math.PI * 4 * (1 - w), rx = mix(from[0], F.at[0], w), ball = e < 0.72; if (roll) { roll.visible = ball; roll.position.set(rx, F.at[1] - 56); roll.rotation = turn; roll.zIndex = F.at[1]; roll.scale.set((150 / roll.texture.height) * mix(0.52, 1, w)) } const g2 = c01(e, 0.72, 0.28); { const a = Math.max(0.35, arrive(g2)); seat(fp, F.at[0], F.at[1], { show: !ball, sy: a, sx: a * (1 + 0.1 * (1 - a)) }) } /* 납작한 줄로 보이지 않게 고르게 커진다 */ }
       else if (F.in === 'door') { const w = ease(e); seat(fp, mix(from[0], F.at[0], w), mix(from[1], F.at[1], w), { sc: mix(0.46, 1, w), lift: e > 0 && e < 1 ? 18 * Math.abs(Math.sin(s * 7)) : 0, show: e > 0 }) }
       else { const n = Math.max(1, Math.round(Math.hypot(F.at[0] - from[0], F.at[1] - from[1]) / 190)), w = e * n, h1 = e >= 1 ? 0 : Math.abs(Math.sin(Math.PI * w)); seat(fp, mix(from[0], F.at[0], e), mix(from[1], F.at[1], e) + (scene.id === 'i1-l5' ? 92 * Math.sin(Math.PI * e) : 0), { lift: 70 * h1, z: scene.id === 'i1-l5' ? 3000 : undefined }) }
-      const open = F.t + (F.in === 'here' ? 0.3 : 1.7), again = (s - open) % 3.6; if (s > open && again < 0.05 && len - s > 1.2 && !(F.orbit && s < F.orbit[1])) play(fp, B.lines?.some(l => l[0] === fp.n) && Math.floor((s - open) / 3.6) === 0 ? 'say' : Math.floor((s - open) / 3.6) % 2 ? 'hello' : B.act ?? 'joy'); fp.R.toward(fp.x < heroX ? 1 : -1)
+      const open = F.t + (F.in === 'here' ? 0.3 : 1.7), again = (s - open) % 3.6; if (s > open && again < 0.05 && len - s > 1.2 && !(F.orbit && s < F.orbit[1])) play(fp, B.lines?.some(l => l[0] === fp.n) && Math.floor((s - open) / 3.6) === 0 ? 'say' : Math.floor((s - open) / 3.6) % 2 ? 'hello' : B.act ?? 'joy'); fp.R.toward(C.encounter === 'return' && e < .5 || fp.x < heroX ? 1 : -1)
     }
     for (const p of pals.values()) { if (p.on) { p.on.k += dt / BUDDY_S[p.on.a]; if (p.on.k >= 1) p.on = null } const talk = said === p.n; if (p.on) p.R.act(p.on.a, Math.max(0.0001, p.on.k)); else p.R.act(talk ? 'say' : 'rest', talk ? 0.5 : 0); if (p.view.visible) p.R.tick(dt, talk) }
     // 섬지기
     for (const k of keep.values()) k.view.visible = k.sh.visible = false; const K = C.keeper; if (K) {
-      let now: string = K.poses[0][1], since = s; for (const [w, n] of K.poses) if (s >= w) { now = n; since = s - w } const e = K.from && !reduced ? c01(s, 0, len * 0.9) : 1, x = mix(K.from?.[0] ?? K.at[0], K.at[0], e), y = mix(K.from?.[1] ?? K.at[1], K.at[1], e), high = K.h ?? 290
+      let now: string = K.poses[0][1], since = s; for (const [w, n] of K.poses) if (s >= w) { now = n; since = s - w } const e = K.from && !reduced ? c01(s, 0, Math.min(1.5,len * 0.9)) : 1, x = mix(K.from?.[0] ?? K.at[0], K.at[0], e), y = mix(K.from?.[1] ?? K.at[1], K.at[1], e), high = K.h ?? 290
       const k = keep.get(K.n); if (k) {
         // 말할 때는 말하는 그림과 쉬는 그림을 오가고, 쉴 때는 눈을 깜박인다. 자세가 바뀌는 순간에만 살짝 눌렸다 편다
         const rock = now === 'rock', want = KEEP[now] ?? 'rest', talks = said === K.n, br = 1 + (rock ? 0.02 : 0.012) * Math.sin(t * (rock ? 1 : 1.5)), pop = since < 0.4 && cut + s > 0.4 ? keepVolume(1 + 0.05 * Math.sin(Math.PI * (since / 0.4))) : { sx: 1, sy: 1 }, zz = high * k.unit, step_ = e < 1 ? Math.abs(Math.sin(s * 4)) : 0
@@ -163,13 +200,14 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
   let painted = -1
   const draw = (dt: number) => {
     const B = scene.cuts[cut], len = B.s
+    const active = lineAt(scene, cues[cut], cut, s), key = active ? String(cut) : ''
+    if (lineKey !== key) { lineKey = key; input.onLine?.(active) }
+    said = active?.who ?? ''
     if (!reduced) paint(dt, s, t)
     else if (painted !== cut) {
       paint(0, len * .84, 0)
       painted = cut
     }
-    // 대사: 컷을 고르게 나눠 하나씩
-    const L = B.lines ?? [], at = L.length ? s / (len / L.length) : 0, li = Math.min(L.length - 1, Math.floor(at)), key = L.length && s > 0.3 ? `${cut}-${li}` : '', nowSaid = L.length && s > 0.3 && at - li < 0.72 ? L[li][0] : ''; if (key !== lineKey) { lineKey = key; input.onLine?.(key ? { who: L[li][0], text: L[li][1] } : null) } said = nowSaid
   }
   const resize = (w: number, h: number) => { painted = -1; W = w; HH = h; for (const q of sites.values()) q.S.resize(w, h) }; const s0 = size(); land(0); if (input.from) jump(Math.min(cues.length - 1, input.from)); resize(s0.w, s0.h); draw(0)
   const total = secondsOf(scene), end = () => { if (!over) { over = true; input.onLine?.(null); input.onEnd?.() } }, forward = () => { if (cut + 1 < cues.length) jump(cut + 1); else end() }

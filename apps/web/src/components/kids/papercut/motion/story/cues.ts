@@ -2,11 +2,12 @@
 // 콘티의 컷 → 무대의 지시. 자세 이름 · 초 · 친구 · 대사는 board.json 이 정하고(그대로 읽는다), 여기서는 어디에 서고 카메라가 어디를 보는가만 정한다.
 // 섬 1 의 일곱 장면은 컷마다 손으로 정했고, 나머지는 배경과 등장하는 이로 고른다. 자리는 배경 판의 화소(2048×1280).
 import { BUDDY_ORDER, buddiesOf } from '../rig/sheet-buddy'
+import { entrance, pace, type Encounter } from './encounters'
 import board from './board.json'
 
 export type BoardCut = { s: number; bg: string; pose?: string; seq?: [string, number][]; friend?: string; act?: 'hello' | 'joy' | 'say' | 'wow'; keep?: string[]; do?: 'rest' | 'talk' | 'point'; hum?: 1; lamp?: 1; grow?: 1; lines?: [string, string][] }
 export type BoardScene = { id: string; island: number; kind: 'open' | 'meet' | 'close'; friend?: string; cuts: BoardCut[] }
-export const BOARD = board as unknown as readonly BoardScene[]
+export const BOARD = (board as unknown as readonly BoardScene[]).map(pace)
 export const sceneOf = (id: string): BoardScene | null => BOARD.find(s => s.id === id) ?? null
 export const secondsOf = (s: BoardScene): number => s.cuts.reduce((n, c) => n + c.s, 0)
 /** 그 때의 자세(컷의 초). 정한 차례가 없으면 한 자세 */
@@ -23,6 +24,7 @@ export function livelyPose(name: string, since: number, appears: number | null):
 export type Enter = 'here' | 'peek' | 'rise' | 'roll' | 'pop' | 'door' | 'hop'
 type At = readonly [x: number, y: number]
 export type Cue = {
+  encounter?: Encounter
   place: 'isl' | 'lh'; /** 같은 곳이라도 멀리 건너뛰는 컷(등대 아래에서 위로): 카메라를 끌지 않고 잠갔다 푼다 */ away?: true; /** 카메라: 볼 곳 x y · 당긴 만큼. 둘이면 컷 동안 옮겨 간다 */ cam: readonly (readonly [number, number, number])[]
   /** 주인공이 가는 자리: 초와 자리. 걷기 · 뛰기 자세일 때 발이 움직이도록 맞춘다 */ hero?: readonly (readonly [s: number, x: number, y: number])[]; /** 주인공의 키(판의 높이의 몫) */ tall?: number
   friend?: { at: At; from?: At; t: number; in: Enter; /** 나온 뒤 주인공 둘레를 도는 때 */ orbit?: readonly [number, number] }
@@ -105,7 +107,7 @@ export function generic(s: BoardScene, i: number): Cue {
     pals: names.map((n, k) => ({ n, at: side[k], sc: group ? 0.62 : s.kind === 'open' ? 0.69 : 0.82, ...(!i && group ? { from: [side[k][0] + (k > 1 ? 95 : -95), side[k][1] - 30] as At } : {}), ...(talker === n ? { act: [0.4, 'say'] as const } : c.act === 'joy' ? { act: [1 + k * 0.3, 'joy'] as const } : {}) })), ...(here ? { friend: { at: [1080, 1060], from: i === first ? [1240, c.bg === 'sky' ? 620 : 860] : [1080, 1060], t: i === first ? 0.8 : 0, in: i === first ? ways[at % 5] : 'here' } } : {}),
     ...(c.keep ? { keeper: { n: c.keep[0], at: [s.id === 'i6-close' ? 1820 : group ? 1752 : 1330, 1018], ...(!i || !s.cuts[i - 1].keep ? { from: [group ? 1840 : 1530, 1005] as const } : {}), h: 290, poses: [[0, 'rest'], [1, c.do ?? 'rest'], [Math.max(3, c.s - 3), 'rest']] } } : {}), ...(c.hum ? { hum: [s.id === 'i6-close' ? 1608 : group ? 1578 : here ? (c.keep ? 1560 : 1330) : 1090, 1056] as const } : {}), ...(c.lamp ? { lamp: { a: 0.7, b: 1, t: 1.4 } } : { lamp: { a: 0.7, b: 0.7 } }), ...(high && c.lamp ? { beam: 2.4 } : {}), ...(s.kind === 'open' && i === 0 ? { boat: 'shore' as const } : {}), ...(c.grow ? { grow: 2 } : {}) }
 }
-export const cuesOf = (s: BoardScene): readonly Cue[] => ONE[s.id] ?? s.cuts.map((_, i) => generic(s, i))
+export const cuesOf = (s: BoardScene): readonly Cue[] => entrance(s, ONE[s.id] ?? s.cuts.map((_, i) => generic(s, i)))
 /** 섬 마침 영상(친구 다섯이 모이고 등대가 켜진다) 뒤에 이어 돌 때 첫 컷: 등불을 켜는 컷까지는 영상이 이미 보여 주었다. 말이 있는 컷은 건너뛰지 않는다 */
 export const afterFilm = (s: BoardScene): number => { if (s.kind !== 'close') return 0; const lit = s.cuts.findIndex(c => c.lamp); return lit >= 0 && lit + 1 < s.cuts.length && s.cuts.slice(0, lit + 1).every(c => !c.lines?.length) ? lit + 1 : 0 }
 /** 장면이 시작할 때 섬에 남아 있는 색(0~1). 섬 1 만 잿빛에서 돌아온다 */
