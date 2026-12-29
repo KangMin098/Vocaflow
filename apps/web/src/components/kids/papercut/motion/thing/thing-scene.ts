@@ -74,6 +74,7 @@ export function buildSnackScene(ctx: SceneContext, io: ShellIO, input: { assets:
     return {
       draw() {
         const t = d.clock(), P = d.pip; d.breathe(0)
+        if (take > .72 && gone < 3 && near < .35) P.act('carry')
         const hold = Math.max(0, (take - 0.75) / 0.25), ay = lerp(1235, P.stage() === 1 ? 1000 : 1112, near), at = P.spot(966, ay), hx = X + at.x, hy = TOP + at.y, own_ = [1, 0.84, 0.74][P.stage() - 1]
         // 큰 것에서 하나가 튀어나와 두 손에 안긴다
         small.visible = take > 0 && gone < 3; const f = Math.min(1, take / 0.85); small.position.set(lerp(BX, hx, f), lerp(TOP - 150, hy, f) - 130 * arc(f)); small.scale.set(lerp(sk0 * 0.8, sk * own_, f)); small.rotation = 0.5 * arc(f)
@@ -110,7 +111,7 @@ export function buildBeastScene(ctx: SceneContext, io: ShellIO, input: { assets:
     let come = 0, play = 0, shake = 0, thud = -1
     return {
       draw() {
-        const t = d.clock(), c = come, moving = c > 0 && c < 1, x = lerp(FROM.x, TO.x, c), y = lerp(FROM.y, TO.y, c), s = lerp(FROM.s, TO.s, c); d.breathe(c >= 1 ? 1 : 0); d.pip.joint('head').rotation += c < 1 ? -0.05 : 0
+        const t = d.clock(), c = come, moving = c > 0 && c < 1, x = lerp(FROM.x, TO.x, c), y = lerp(FROM.y, TO.y, c), s = lerp(FROM.s, TO.s, c); d.breathe(c >= 1 ? 1 : 0); d.pip.act(c >= 1 ? 'joy' : moving ? 'surprise' : 'think'); d.pip.joint('head').rotation += c < 1 ? -0.05 : 0
         const steps = spec.gait === 'stomp' ? 3 : spec.gait === 'walk' ? 6 : 4, ph = c * steps, frac = ph % 1; let up = 0, rot = 0, sx = 1, sy = 1, px = 0
         if (moving) { if (spec.gait === 'hop') { up = 90 * arc(frac); sy = 1 + 0.1 * arc(frac) - 0.08 * (frac < 0.12 ? 1 : 0); sx = 2 - sy } else if (spec.gait === 'walk') { up = 14 * Math.abs(Math.sin(ph * Math.PI)); rot = 0.09 * Math.sin(ph * Math.PI) } else if (spec.gait === 'stomp') { up = 34 * arc(frac); rot = 0.06 * Math.sin(ph * Math.PI); const n = Math.floor(ph); if (n !== thud) { thud = n; if (n > 0 && !d.still) shake = 1 } } }
         if (fly) { const b = d.still ? 0 : Math.sin(t * 5); up = lerp(250, 210, c) + 18 * b; rot = 0.08 * b; if (!d.still) sx = 1 + 0.05 * Math.sin(t * 34); px = moving ? 70 * Math.sin(c * Math.PI * 3) : 0; if (play > 0 && play < 1) { const a = play * Math.PI * 2; px += 130 * Math.sin(a); up += 110 * (1 - Math.cos(a)); rot += (w === 'bee' ? 1 : -1) * 0.5 * Math.sin(a) } }

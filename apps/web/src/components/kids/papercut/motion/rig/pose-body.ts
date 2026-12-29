@@ -132,7 +132,7 @@ export function poseBody(PIXI: SceneContext['PIXI'], art: PoseArt, sheet: Textur
       if (!rig.still) clock += DT; since += DT; const c = choosePose(q, grounded, now, meant)
       const stepping = !snap && tramp(q)
       const cue = meant === 'land-up' ? 'land' : meant
-      if (!snap && cue && !stepping && ['air', 'prepare', 'land', 'sit', 'walk-a', 'greet'].includes(cue) && has(cue)) {
+      if (!snap && cue && !stepping && ['air', 'prepare', 'land', 'sit', 'walk-a', 'walk-b', 'run-a', 'run-b', 'greet'].includes(cue) && has(cue)) {
         // 발이 닿는 시각은 장면이 안다. 예약된 차렷이 동작 사이에 끼지 않게 한다.
         if (now.name !== cue) { from = headOf(now); since = 0 }
         now = { name: cue, flip: now.flip, swap: false }; next = null; half = false

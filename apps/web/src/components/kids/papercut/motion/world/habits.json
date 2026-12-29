@@ -7,7 +7,8 @@
     "lift": 0,
     "tilt": 0.12,
     "count": 1,
-    "source": "컵을 모자로 쓴다(4쪽)"
+    "source": "컵을 모자로 쓴다(4쪽)",
+    "picture": "cup-hat"
   },
   "tug": {
     "word": "mouse",
@@ -17,7 +18,8 @@
     "lift": 0.36,
     "tilt": -0.15,
     "count": 2,
-    "source": "큰 Tug 가 작은 생쥐를 보고 나무 위로 달아난다(3쪽) · 머리로 서서 잔다(4쪽)"
+    "source": "큰 Tug 가 작은 생쥐를 보고 나무 위로 달아난다(3쪽) · 머리로 서서 잔다(4쪽)",
+    "picture": "mouse-tree"
   },
   "mip": {
     "word": "bed",
@@ -27,7 +29,8 @@
     "lift": 0.12,
     "tilt": 0.06,
     "count": 1,
-    "source": "털이 침대라 제 털 위에 앉는다(4쪽)"
+    "source": "털이 침대라 제 털 위에 앉는다(4쪽)",
+    "picture": "fur-bed"
   },
   "tav": {
     "word": "foot",
@@ -37,7 +40,8 @@
     "lift": 0.12,
     "tilt": 0.17,
     "count": 3,
-    "source": "팔 · 다리 · 손 · 발 이름을 뒤섞는다(4쪽)"
+    "source": "팔 · 다리 · 손 · 발 이름을 뒤섞는다(4쪽)",
+    "picture": "tangled-limbs"
   },
   "dov": {
     "word": "shell",
@@ -47,7 +51,8 @@
     "lift": 0.04,
     "tilt": -0.18,
     "count": 2,
-    "source": "동물 흉내를 내며 소라를 뒤집어쓴다(4쪽)"
+    "source": "동물 흉내를 내며 소라를 뒤집어쓴다(4쪽)",
+    "picture": "shell-mimic"
   },
   "fen": {
     "word": "cup",
@@ -57,7 +62,8 @@
     "lift": 0,
     "tilt": 0.17,
     "count": 3,
-    "source": "코 위에 연필, 머리 위에 컵을 얹고 균형 잡기(4쪽)"
+    "source": "코 위에 연필, 머리 위에 컵을 얹고 균형 잡기(4쪽)",
+    "picture": "pencil-cup"
   },
   "gub": {
     "word": "desk",
@@ -67,7 +73,8 @@
     "lift": 0.16,
     "tilt": 0.14,
     "count": 4,
-    "source": "책상을 안고 춤춘다(4쪽)"
+    "source": "책상을 안고 춤춘다(4쪽)",
+    "picture": "desk-dance"
   },
   "mub": {
     "word": "bag",
@@ -77,7 +84,8 @@
     "lift": 0.06,
     "tilt": 0.18,
     "count": 2,
-    "source": "공 · 포도 · 시계까지 동그란 것은 모두 가방에(4쪽)"
+    "source": "공 · 포도 · 시계까지 동그란 것은 모두 가방에(4쪽)",
+    "picture": "round-bag"
   },
   "rup": {
     "word": "jam",
@@ -87,7 +95,8 @@
     "lift": 0.28,
     "tilt": 0.16,
     "count": 1,
-    "source": "바이올린을 들고 뛰다 잼 통에 빠진다(4쪽)"
+    "source": "바이올린을 들고 뛰다 잼 통에 빠진다(4쪽)",
+    "picture": "violin-jam"
   },
   "nok": {
     "word": "sock",
@@ -97,7 +106,8 @@
     "lift": 0.13,
     "tilt": 0.12,
     "count": 5,
-    "source": "다리가 많아 양말이 열 짝(4쪽)"
+    "source": "다리가 많아 양말이 열 짝(4쪽)",
+    "picture": "ten-socks"
   },
   "zig": {
     "word": "shoe",
@@ -107,7 +117,8 @@
     "lift": 0.2,
     "tilt": -0.18,
     "count": 2,
-    "source": "신발을 걷어차니 닭이 앉은 의자 위로(5쪽)"
+    "source": "신발을 걷어차니 닭이 앉은 의자 위로(5쪽)",
+    "picture": "shoe-chair"
   },
   "fub": {
     "word": "milk",
@@ -117,7 +128,8 @@
     "lift": 0.05,
     "tilt": 0.18,
     "count": 3,
-    "source": "우유 컵 안에서 헤엄친다(5쪽)"
+    "source": "우유 컵 안에서 헤엄친다(5쪽)",
+    "picture": "milk-swim"
   },
   "bim": {
     "word": "cake",
@@ -127,7 +139,8 @@
     "lift": 0.02,
     "tilt": 0.21,
     "count": 2,
-    "source": "케이크 위에서 스케이트를 탄다(5쪽)"
+    "source": "케이크 위에서 스케이트를 탄다(5쪽)",
+    "picture": "cake-skate"
   },
   "teb": {
     "word": "sleep",
@@ -137,7 +150,8 @@
     "lift": 0,
     "tilt": 0.09,
     "count": 1,
-    "source": "열고 보고 기다리다 둘 다 잠든다(5쪽)"
+    "source": "열고 보고 기다리다 둘 다 잠든다(5쪽)",
+    "picture": "shell-wait-sleep"
   },
   "vun": {
     "word": "drum",
@@ -147,7 +161,8 @@
     "lift": 0.1,
     "tilt": 0.09,
     "count": 4,
-    "source": "셔츠를 북에 입힌다(5쪽)"
+    "source": "셔츠를 북에 입힌다(5쪽)",
+    "picture": "shirt-drum"
   },
   "bix": {
     "word": "rock",
@@ -157,7 +172,8 @@
     "lift": 0,
     "tilt": 0.22,
     "count": 1,
-    "source": "돌에 귀를 대고 한참 듣다 「돌이네!」(6쪽)"
+    "source": "돌에 귀를 대고 한참 듣다 「돌이네!」(6쪽)",
+    "picture": "ear-rock"
   },
   "rok": {
     "word": "frog",
@@ -167,7 +183,8 @@
     "lift": 0.3,
     "tilt": 0.12,
     "count": 3,
-    "source": "장갑에 개구리를 넣었더니 장갑이 뛴다(7쪽)"
+    "source": "장갑에 개구리를 넣었더니 장갑이 뛴다(7쪽)",
+    "picture": "frog-glove"
   },
   "hev": {
     "word": "towel",
@@ -177,7 +194,8 @@
     "lift": 0,
     "tilt": -0.11,
     "count": 3,
-    "source": "수건과 담요를 붙여 「수건 담요」(6쪽)"
+    "source": "수건과 담요를 붙여 「수건 담요」(6쪽)",
+    "picture": "towel-blanket"
   },
   "lod": {
     "word": "mask",
@@ -187,7 +205,8 @@
     "lift": 0,
     "tilt": 0.13,
     "count": 1,
-    "source": "가면을 오븐에 넣는다 — 꿈이었다(7쪽)"
+    "source": "가면을 오븐에 넣는다 — 꿈이었다(7쪽)",
+    "picture": "mask-dream"
   },
   "mox": {
     "word": "ball",
@@ -197,7 +216,8 @@
     "lift": 0.26,
     "tilt": 0.09,
     "count": 2,
-    "source": "테니스 수업에서 몸이 부풀어 공이 된다(7쪽)"
+    "source": "테니스 수업에서 몸이 부풀어 공이 된다(7쪽)",
+    "picture": "tennis-ball"
   },
   "kol": {
     "word": "red",
@@ -207,7 +227,8 @@
     "lift": 0,
     "tilt": 0.15,
     "count": 1,
-    "source": "버섯 위에 한참 있었더니 몸이 빨강 하양 무늬(7쪽)"
+    "source": "버섯 위에 한참 있었더니 몸이 빨강 하양 무늬(7쪽)",
+    "picture": "mushroom-red"
   },
   "jot": {
     "word": "kite",
@@ -217,7 +238,8 @@
     "lift": 0.35,
     "tilt": -0.19,
     "count": 1,
-    "source": "연을 타고 날다 바람에 나무 위에 걸린다(7쪽)"
+    "source": "연을 타고 날다 바람에 나무 위에 걸린다(7쪽)",
+    "picture": "kite-tree"
   },
   "zun": {
     "word": "hat",
@@ -227,7 +249,8 @@
     "lift": 0.05,
     "tilt": 0.16,
     "count": 1,
-    "source": "작년에 모자가 일주일 동안 물고기 머리에(7쪽)"
+    "source": "작년에 모자가 일주일 동안 물고기 머리에(7쪽)",
+    "picture": "fish-hat"
   },
   "tob": {
     "word": "rain",
@@ -237,7 +260,8 @@
     "lift": 0.05,
     "tilt": 0.08,
     "count": 5,
-    "source": "비를 세다가 아직도 세고 있다(7쪽)"
+    "source": "비를 세다가 아직도 세고 있다(7쪽)",
+    "picture": "count-rain"
   },
   "wem": {
     "word": "cow",
@@ -247,7 +271,8 @@
     "lift": 0.11,
     "tilt": -0.2,
     "count": 1,
-    "source": "문을 열었더니 광장에 소가(7쪽)"
+    "source": "문을 열었더니 광장에 소가(7쪽)",
+    "picture": "door-cow"
   },
   "ren": {
     "word": "whale",
@@ -257,7 +282,8 @@
     "lift": 0.06,
     "tilt": 0.08,
     "count": 2,
-    "source": "고래 역을 하다 욕조에서 한 시간 떠 있었다(8쪽)"
+    "source": "고래 역을 하다 욕조에서 한 시간 떠 있었다(8쪽)",
+    "picture": "whale-bath"
   },
   "lum": {
     "word": "moon",
@@ -267,7 +293,8 @@
     "lift": 0.28,
     "tilt": 0.07,
     "count": 1,
-    "source": "달을 등불인 줄 알고 내려앉으려다 너무 멀었다(8쪽)"
+    "source": "달을 등불인 줄 알고 내려앉으려다 너무 멀었다(8쪽)",
+    "picture": "moon-flight"
   },
   "vox": {
     "word": "train",
@@ -277,7 +304,8 @@
     "lift": 0.12,
     "tilt": -0.14,
     "count": 2,
-    "source": "재채기를 했더니 기차가 코 위에(8쪽)"
+    "source": "재채기를 했더니 기차가 코 위에(8쪽)",
+    "picture": "nose-train"
   },
   "wim": {
     "word": "two",
@@ -287,7 +315,8 @@
     "lift": 0,
     "tilt": 0.23,
     "count": 4,
-    "source": "쌍둥이 두 역을 혼자 하다 자기와 싸운다(8쪽)"
+    "source": "쌍둥이 두 역을 혼자 하다 자기와 싸운다(8쪽)",
+    "picture": "shadow-twin"
   },
   "gav": {
     "word": "fish",
@@ -297,6 +326,7 @@
     "lift": 0.1,
     "tilt": 0.17,
     "count": 4,
-    "source": "휘파람을 너무 불어 물고기 백 마리가 코 위에서 춤(8쪽)"
+    "source": "휘파람을 너무 불어 물고기 백 마리가 코 위에서 춤(8쪽)",
+    "picture": "nose-fish"
   }
 }

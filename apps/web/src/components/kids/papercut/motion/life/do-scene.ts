@@ -51,6 +51,7 @@ function runAct(ctx: SceneContext, d: Desk, cut: Cut, homeSheet: Parameters<type
         J('arm-upper-l').rotation = -0.9 * s * go + 0.1; J('arm-upper-r').rotation = 0.9 * s * go - 0.1; J('arm-lower-l').rotation = -1.25 * go; J('arm-lower-r').rotation = -1.25 * go
         J('head').rotation = -0.14 * go + 0.03 * s; J('tail').rotation = -0.25 * go + 0.12 * s * go
         for (const [i, n] of ['1', '2', '3'].entries()) { J(`gill-l${n}`).rotation = (0.12 + 0.05 * Math.sin(step * 2 + i)) * go; J(`gill-r${n}`).rotation = (0.2 + 0.05 * Math.sin(step * 2 + i)) * go }
+        if (go > .25) P.act(Math.cos(step * 2) > 0 ? 'run-a' : 'run-b')
         if (go > 0.6) P.mouth('mouthOpen')
         const n = Math.floor(step / Math.PI); if (!d.still && go > 0.5 && n !== puff) { puff = n; for (let i = 0; i < 6; i++) { const b = bits('dust'); b.scale.set(b.scale.x * (0.7 + 0.8 * d.rnd())); d.toss(b, X - 60 - 60 * d.rnd(), GROUND - 4 - 18 * d.rnd(), -260 - 120 * d.rnd(), -60 - 50 * d.rnd(), 80, 0.6) } }
       }

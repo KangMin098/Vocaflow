@@ -1,4 +1,5 @@
 import { buildHeroMoves } from './components/kids/papercut/motion/rig/hero-moves'
+import { buildVoyage } from './components/kids/papercut/motion/story/voyage'
 import * as PIXI from 'pixi.js'
 import { buildHomeScene } from './components/kids/papercut/motion/world/home-scene'
 import { buildArrival } from './components/kids/papercut/motion/world/arrival'
@@ -15,7 +16,8 @@ const w = window as unknown as Record<string, unknown>, q = new URLSearchParams(
   const app = new PIXI.Application(); await app.init({ width: innerWidth, height: innerHeight, background: 0xf3d9b8, antialias: true, preserveDrawingBuffer: true, autoStart: false }); document.body.style.margin = '0'; document.body.appendChild(app.canvas)
   const root = new PIXI.Container(); app.stage.addChild(root); const ctx = { PIXI, app, root, size: () => ({ w: innerWidth, h: innerHeight }), reduced: q.get('r') === '1' }, on = () => undefined, s = q.get('s') ?? 'home', tier = (done >= 5 ? 3 : done >= 3 ? 2 : 1) as 1 | 2 | 3
   let h: any
-  if (s === 'moves') h = await buildHeroMoves(ctx, pick, tier)
+  if (s === 'before' || s === 'after' || s === 'diary' || s === 'sail') h = await buildVoyage(ctx, s, N('i',1), selfAt(pick,tier))
+  else if (s === 'moves') h = await buildHeroMoves(ctx, pick, tier)
   else if (s === 'home') { h = await buildHomeScene(ctx, { tier, marks: 0, time: 'day', people: q.get('p') === 'friends' ? 'friends' : true }); w.touch = (x: number, y: number) => h.touch(x, y, () => true) }
   else if (s === 'friend') { const a = sheetArt(q.get('f') ?? 'pip', 'a')!, b = sheetArt(q.get('f') ?? 'pip', 'b')!; h = await buildFriendScene(ctx, { hero: selfAt(pick, tier), friend: a, grown: b, mode: (q.get('m') ?? 'meet') as 'meet', onFit: on, tall: 0.7 }); let T = 0; const tk = h.tick; h.tick = (dt: number, t: number) => { T = t; tk(dt, t) }; void h.enter(on).then(() => { const t0 = T; if (q.get('say')) h.tell({ now: () => T - t0, talk: [[0.1, 0.9], [1.1, 1.6]] }) }) }
   else if (s === 'grow') { h = await buildGrowScene(ctx, { from: selfAt(pick, N('g', 1) as 1), to: selfAt(pick, (N('g', 1) + 1) as 2), onFit: on }); void h.enter(on) }

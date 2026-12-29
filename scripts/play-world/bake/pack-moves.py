@@ -63,3 +63,24 @@ for name in sorted(NAMES):
 (DEST / 'friends.json').write_text(json.dumps(profiles, indent=2)+'\n', encoding='utf8')
 (RIG / 'sheet-moves.json').write_text(json.dumps(data, separators=(',', ':'))+'\n', encoding='utf8')
 print(len(data), len(urls), [n for n, p in profiles.items() if p['bend']])
+
+# Book scenes have independent contact points in a 640 square. Preserve the
+# original registration and only fetch the selected friend's WebP at runtime.
+extras, references = [], []
+habits_file = RIG.parent / 'world/habits.json'
+habits = json.loads(habits_file.read_text(encoding='utf8'))
+for name in sorted(NAMES):
+    src, = [p for p in (OUT / 'friends-extra' / (name + '-a')).glob('*.webp') if p.stem != 'headstand-sleep']
+    with Image.open(src) as im:
+        if im.size != (640, 640):
+            raise ValueError(src.name)
+    key = 'habit-' + name
+    (DEST / (key + '.webp')).write_bytes(src.read_bytes())
+    extras.append(f"import {name} from './{key}.webp'")
+    references.append(f"  '{src.stem}': {name}.src ?? String({name}),")
+    habits[name]['picture'] = src.stem
+(DEST / 'habit-tug-sleep.webp').write_bytes((OUT / 'friends-extra/tug-a/headstand-sleep.webp').read_bytes())
+extras.append("import headstand from './habit-tug-sleep.webp'")
+references.append("  'headstand-sleep': headstand.src ?? String(headstand),")
+habits_file.write_text(json.dumps(habits, indent=2, ensure_ascii=False)+'\n', encoding='utf8')
+(DEST / 'extras.ts').write_text('// apps/web/src/components/kids/papercut/motion/rig/moves/extras.ts\n' + '\n'.join(extras + ['export const extras: Record<string, string> = {'] + references + ['}', '']), encoding='utf8')

@@ -4,7 +4,7 @@ import type { BuddyMove } from '../rig/sheet-buddy'
 import type { FxName } from '../rig/fx'
 import data from './habits.json'
 
-export const habits = data as Record<string, { word: string; act: BuddyAct; pose: BuddyMove | null; fx: FxName; lift: number; tilt: number; count: number; source: string }>
+export const habits = data as Record<string, { picture: string; word: string; act: BuddyAct; pose: BuddyMove | null; fx: FxName; lift: number; tilt: number; count: number; source: string }>
 const acts = ['look-back', 'stretch', 'read', 'yawn', 'wave', 'sea', 'bag', 'nap'] as const
 export function deckAct(t: number) {
   const s = t % 27
