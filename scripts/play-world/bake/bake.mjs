@@ -75,7 +75,12 @@ function steps(plan) {
 /** 보기와 보기 사이는 0.25초 크림빛으로 잇는다 */
 const cream = (i, n, first, end) => Math.max(first ? 0 : 1 - i / TINT, end ? 0 : 1 - (n - 1 - i) / TINT, 0)
 
-for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs)) {
+if (E.PERF) {
+  const { measure } = await import('./perf.mjs')
+  fs.mkdirSync(OUT,{recursive:true})
+  try { await measure(browser,BASE,OUT,bundle,E.PERF === 'reduced') }
+  finally { await browser.close(); server.close() }
+} else for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs)) {
   // 탭과 드래그를 기록한 장면은 입력을 녹화한 화면 좌표를 지킨다.
   const [W, H] = viewport ?? [outputWidth, outputHeight]
   await bundle(demo); fs.mkdirSync(path.dirname(path.join(OUT, name)), { recursive: true })
@@ -122,4 +127,4 @@ for (const [name, { demo, cuts, head, tail, viewport }] of Object.entries(jobs))
   if (E.SHEET) spawnSync(FFMPEG, ['-v', 'error', '-y', '-i', to, '-vf', `fps=${E.SHEET},scale=360:-2,tile=6x8`, '-frames:v', '1', path.join(OUT, `${name}.sheet.jpg`)])
   console.log(name, Math.round(fs.statSync(to).size / 1024), 'KB')
 }
-await browser.close(); server.close()
+if (!E.PERF) { await browser.close(); server.close() }

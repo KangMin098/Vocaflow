@@ -57,3 +57,7 @@ voyage.json의 여섯 등대는 keeper-lights, 두 번의 성장은 grow-isl3과
 `node scripts/play-world/bake/bake.mjs sail6 diary6 wake-and-sail`
 
 승급 양쪽은 VoyageMoment에 island와 kind(before 또는 after), onEnd를 넘긴다. 도움 여부나 점수는 받지 않는다. 이야기 마침은 StoryScene이 일기를 열고 섬 6에서는 그 앞에 항해를 붙인다. 새 주인공 스위치를 따르며 일기 그림은 hero-diary/i1~i6의 네 주인공을 그대로 쓴다.
+
+## 저속 CPU와 줄임 모드
+
+OUT에 별도 출력 폴더를 지정하고 PERF=normal 또는 PERF=reduced로 bake.mjs를 실행한다. 첫 설정은 1024×640, CPU 6배 감속에서 홈·수업·이야기·선실을 각각 새 문맥으로 열고 4초 이상 측정한다. 둘째 설정은 줄임 모드의 정지 화면을 저장한다. CASES에 쉼표로 구분한 이름을 주면 해당 장면만 확인한다. 결과는 results.json과 장면별 JPEG이다. 메모리는 무대의 텍스처 소스를 중복 없이 세어 RGBA 4바이트로 환산한 추정치다.

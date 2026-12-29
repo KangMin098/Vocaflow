@@ -116,6 +116,6 @@ export async function buildBook({ PIXI, root, size, reduced }: SceneContext, inp
   const fit = (w: number, h: number) => { const z = Math.min(w / W, h / H); world.scale.set(z); world.position.set((w - W * z) / 2, (h - H * z) / 2); back.scale.set(Math.max(w / z / back.texture.width, h / z / back.texture.height) * 1.16) }; const z0 = size(); fit(z0.w, z0.h); draw(0)
   return {
     urls, resize: fit, ambient: ['breath'], probe: () => ({ ambientScale: ambientScale(false, reduced), particles: dust.length }), skip() { s = Math.max(s, BOOK_S[mode] - 0.001) }, shed(f) { if (f === 'particles') for (const d of dust.splice(0)) d.s.destroy() },
-    tick(dt) { t += dt; s = Math.min(BOOK_S[mode], s + dt); while (rung < bells.length && s >= bells[rung][0]) { if (!reduced) input.onSound?.(bells[rung][1]); rung++ } draw(dt); if (!over && s >= BOOK_S[mode] && t > (reduced ? 1.6 : 0)) { over = true; input.onEnd?.() } },
+    tick(dt) { if (reduced && t === 0) input.onSound?.(mode === 'open' ? 'swish' : 'finish'); t += dt; s = Math.min(BOOK_S[mode], s + dt); while (rung < bells.length && s >= bells[rung][0]) { if (!reduced) input.onSound?.(bells[rung][1]); rung++ } if (!reduced) draw(dt); if (!over && s >= BOOK_S[mode] && t > (reduced ? 1.6 : 0)) { over = true; input.onEnd?.() } },
   }
 }

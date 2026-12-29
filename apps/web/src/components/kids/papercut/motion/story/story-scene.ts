@@ -61,7 +61,7 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
   const jump = (i: number) => { const was = cues[cut].place, next = cues[i].place; const far = was !== next || !!cues[i].away; camFrom = far ? null : camNow; if (far) dip = 1; const before = cues[cut]; if (before.colour) spreadDone = Math.max(spreadDone, 1); cut = i; s = 0; land(i) }
   const bell = (k: number, n: 'swish' | 'lift' | 'chime' | 'tap' | 'finish') => { const id = cut * 10 + k; if (id > belled) { belled = id; input.onSound?.(n) } }
   const play = (p: Pal, a: Exclude<BuddyAct, 'rest'>) => { if (!p.on && !reduced) p.on = { a, k: 0 } }
-  const draw = (dt: number) => {
+  const paint = (dt: number, s: number, t: number) => {
     const B = scene.cuts[cut], C = cues[cut], len = B.s, site = sites.get(C.place)!, S = site.S, calm = ambientScale(input.listening?.() ?? false, reduced), size_ = (C.tall ?? TALL) / TALL
     // 카메라: 컷 안에서 천천히, 같은 자리의 다음 컷으로는 끊지 않고
     const a = C.cam[0], b = C.cam[1] ?? a, u = reduced ? 1 : ease(s / len), want: [number, number, number] = [mix(a[0], b[0], u), mix(a[1], b[1], u), mix(a[2], b[2], u)], g = camFrom ? ease(c01(s, 0, 1.1)) : 1; camNow = camFrom ? [0, 1, 2].map(i => mix(camFrom![i], want[i], g)) as typeof want : want
@@ -142,7 +142,7 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
     }
     // 등불
     const M = C.lamp; lamp.visible = lampGlow.visible = !!M; bigGlow.visible = ray.visible = false; if (M) {
-      const T = M.t ?? 0, got = M.from ? ease(c01(s, T, 1.1)) : 1, up = M.to ? ease(c01(s, T, 1.2)) : 0, hx = heroX - 128 * size_, hy = hero.y + 8, x0 = mix(M.from?.[0] ?? hx, hx, got), y0 = mix(M.from?.[1] ?? hy, hy, got) - (got > 0 && got < 1 ? 130 * Math.sin(Math.PI * got) : 0), x = mix(x0, M.to?.[0] ?? x0, up), y = mix(y0, M.to?.[1] ?? y0, up) - 40 * Math.sin(Math.PI * up); level += (mix(M.a, M.b, M.from ? got : c01(s, T, 1)) - level) * Math.min(1, dt * 8); if (M.b > M.a && s > T + 0.2) bell(3, 'chime')
+      const T = M.t ?? 0, got = M.from ? ease(c01(s, T, 1.1)) : 1, up = M.to ? ease(c01(s, T, 1.2)) : 0, hx = heroX - 128 * size_, hy = hero.y + 8, x0 = mix(M.from?.[0] ?? hx, hx, got), y0 = mix(M.from?.[1] ?? hy, hy, got) - (got > 0 && got < 1 ? 130 * Math.sin(Math.PI * got) : 0), x = mix(x0, M.to?.[0] ?? x0, up), y = mix(y0, M.to?.[1] ?? y0, up) - 40 * Math.sin(Math.PI * up); if (reduced) level = M.b; else level += (mix(M.a, M.b, M.from ? got : c01(s, T, 1)) - level) * Math.min(1, dt * 8); if (M.b > M.a && s > T + 0.2) bell(3, 'chime')
       lamp.visible = !M.from || s >= T; lampGlow.visible = lamp.visible; if (M.to && up >= 1) lamp.visible = lampGlow.visible = false; lamp.scale.set((150 / lamp.texture.height) * size_); lamp.position.set(x, y); lamp.zIndex = got < 1 || up > 0 ? 4500 : y + 1; const flick = 1 + 0.05 * Math.sin(t * 9) * calm + 0.03 * Math.sin(t * 23) * calm, beat = M.b > M.a ? 1 + 0.5 * Math.sin(Math.PI * c01(s, T, 1.1)) : 1; lampGlow.position.set(x, y - 54 * size_); lampGlow.width = lampGlow.height = (150 + 280 * level) * flick * beat * size_; lampGlow.alpha = 0.35 + 0.6 * level; lampGlow.zIndex = lamp.zIndex - 1
     }
     unlit.visible = C.beam !== undefined; unlit.alpha = 0.62; if (C.beam !== undefined) { const e = c01(s, C.beam, 1.2), lx = 1641, ly = 248; if (e > 0) { bell(4, 'finish'); bigGlow.visible = ray.visible = true; bigGlow.position.set(lx, ly); bigGlow.width = bigGlow.height = 620 * arrive(e); bigGlow.alpha = 0.8; bigGlow.zIndex = 3; const sw = reduced ? 0.5 : c01(s, C.beam + 0.4, Math.max(2, len - C.beam - 1)), an = mix(Math.PI * 1.06, Math.PI * 0.74, ease(sw)); ray.width = 2300; ray.height = 330; ray.rotation = an; ray.position.set(lx + Math.cos(an) * 900, ly + Math.sin(an) * 900); ray.alpha = 0.7 * e; ray.zIndex = 4; unlit.alpha = 0.62 * (1 - e) } S.beam(e) } else S.beam(cut && cues[cut - 1].beam !== undefined ? 1 : 0.2)
@@ -158,10 +158,20 @@ export async function buildStory(ctx: SceneContext, input: { scene: BoardScene; 
     stones.forEach((q, i) => { const on = C.stones === 'glow' ? (cut ? 1 : c01(s, 0.7 + i * 0.75, 0.4)) : C.stones ? 1 : 0, X = 700 + i * 150, Y = 1112 - (i % 2) * 16, last = i === 4 && !!F; q.s.visible = !!C.stones && !last; q.g.visible = q.s.visible && on > 0; let x = X, y = Y, zz = 1; if (C.stones === 'tower' && i < 4) { const e = cut > 2 ? 1 : ease(c01(s, 0.5 + i * 0.8, 0.6)); x = mix(X, 800 + (i % 2) * 6, e); y = mix(Y, 1104 - i * 46, e) - 120 * Math.sin(Math.PI * e) * (e < 1 ? 1 : 0); zz = mix(1, 1.15 - i * 0.12, e) } q.s.position.set(x, y); q.s.scale.set((66 / q.s.texture.height) * zz * (1 + 0.16 * Math.sin(Math.PI * clamp(on)) * (on < 1 ? 1 : 0))); q.s.zIndex = 1100 + i; q.s.tint = on > 0 || col > 0.5 ? [0xffffff, 0xffe3d6, 0xe0f6e6, 0xe3e2ff, 0xffffff][i] : 0xd5d5da; q.g.position.set(x, y - 30); q.g.width = q.g.height = 170 * on; q.g.alpha = C.stones === 'tower' ? 0.2 : 0.55; q.g.zIndex = 1090 })
     if (C.grow !== undefined) { const e = c01(s, C.grow, 2.4); if (e > 0 && e < 1) { bell(5, 'chime'); bigGlow.visible = true; bigGlow.position.set(heroX, hero.y - 210); bigGlow.width = bigGlow.height = 1100 * Math.sin(Math.PI * e); bigGlow.alpha = 0.9; bigGlow.zIndex = 4900 } }
     dip = Math.max(0, dip - dt / 0.5); /* 자리가 바뀌는 컷은 끝나기 0.35초 전부터 크림빛으로 잠겼다가 다음 자리에서 풀린다 */ const leave = cues[cut + 1] && (cues[cut + 1].place !== C.place || cues[cut + 1].away) ? c01(s, len - 0.35, 0.35) : 0; root.alpha = reduced ? 1 : Math.min(1 - dip, 1 - leave, opening && !cut ? 1 : c01(cut ? 1 : s, 0, 0.4) || 0.001); S.look(reduced ? 0 : 0.12 * Math.sin(t * 0.17)); S.tick(t, calm)
+  }
+  // 줄임 모드에서는 한 컷을 한 번 그려 두고 대사의 시계만 계속 보낸다.
+  let painted = -1
+  const draw = (dt: number) => {
+    const B = scene.cuts[cut], len = B.s
+    if (!reduced) paint(dt, s, t)
+    else if (painted !== cut) {
+      paint(0, len * .84, 0)
+      painted = cut
+    }
     // 대사: 컷을 고르게 나눠 하나씩
     const L = B.lines ?? [], at = L.length ? s / (len / L.length) : 0, li = Math.min(L.length - 1, Math.floor(at)), key = L.length && s > 0.3 ? `${cut}-${li}` : '', nowSaid = L.length && s > 0.3 && at - li < 0.72 ? L[li][0] : ''; if (key !== lineKey) { lineKey = key; input.onLine?.(key ? { who: L[li][0], text: L[li][1] } : null) } said = nowSaid
   }
-    const resize = (w: number, h: number) => { W = w; HH = h; for (const q of sites.values()) q.S.resize(w, h) }; const s0 = size(); land(0); if (input.from) jump(Math.min(cues.length - 1, input.from)); resize(s0.w, s0.h); draw(0)
+  const resize = (w: number, h: number) => { painted = -1; W = w; HH = h; for (const q of sites.values()) q.S.resize(w, h) }; const s0 = size(); land(0); if (input.from) jump(Math.min(cues.length - 1, input.from)); resize(s0.w, s0.h); draw(0)
   const total = secondsOf(scene), end = () => { if (!over) { over = true; input.onLine?.(null); input.onEnd?.() } }, forward = () => { if (cut + 1 < cues.length) jump(cut + 1); else end() }
   return {
     urls: [...urls, ...[...sites.values()].flatMap(q => q.S.urls)], ambient: ['light'], resize, shed(f) { for (const q of sites.values()) q.S.shed(f) }, probe: () => ({ ambientScale: ambientScale(input.listening?.() ?? false, reduced), particles: [...sites.values()][0].S.motes() }), destroy() { over = true; for (const q of sites.values()) { q.back.filters = []; q.mid.filters = []; q.front.filters = [] } for (const g of greys) g.filter.destroy() },
