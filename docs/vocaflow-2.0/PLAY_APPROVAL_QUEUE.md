@@ -554,3 +554,11 @@ grant insert on public.play_output_confirmations to authenticated;
 grant references, trigger on public.kids_child_profiles, public.kids_course_progress, public.kids_play_hub_state,
   public.play_book_reads, public.play_guide_moments, public.play_output_confirmations, public.play_unit_checks to authenticated;
 ```
+
+## 30. 63차 3 — 주인공 · 말벗 움직임 그림 묶음을 개발 Storage 에 올리기 (2026-12-29 · 상시 승인 · 넣기만 · 지우기 0)
+
+- 버킷: `book-reader-assets`(공개 · 이미 있음 · webp 허용 · 한 파일 5 MB 한도 — play-story-anim 은 mp4 만 받아 바꿈) · 앞머리 `play-motion/v1/` · 대상 3 갈래 `anime/hero/`(주인공 자세 판 12 — 열 벌 + 새 ari-2 · ari-3) · `anime/still/`(멈춘 자세 192 — 12 벌 × 16) · `anime/friend/`(말벗 판 58 — 29 × 두 모습).
+- 개수 262 · 크기 31,620,908 바이트(약 30.2 MB) · 목록 `apps/web/src/lib/play-world/motion/motion-bundle.json` sha256 `2ed9161ca2eb303b08d7eef5e71d5372d4bf0f8e136ba096ae746cefabf47374`.
+- 앱은 PLAY_FRIENDS === '1' 일 때만 이 주소로 읽는다(꺼지면 지금 그대로 public 그림). 새 ari-2 · ari-3 판은 저장소에 넣지 않는다(Storage 만).
+- 되돌리기: 같은 이름으로 다시 올리면 덮인다(upsert). 지우기는 따로 명시 승인 전에는 하지 않는다.
+- 결과(같은 날): 262 / 262 올림 · 실패 0 · 31,620,908 바이트. 첫 시도(play-story-anim)는 mime 거부로 0 건이 올라 남은 것이 없다.

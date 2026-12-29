@@ -42,6 +42,13 @@ export function dayManifest(sources: readonly unknown[], resolve: ClipResolver =
   return { audio: [...audio], pictures: [...pictures] }
 }
 
+/** 63차 3: 목록에 그림 주소를 더한다(앱 그림 · Storage 그림만 · 겹치면 한 번). 섬마다 움직임 그림을 그 섬에서만 받을 때 쓴다 */
+export function withPictures(manifest: DayManifest, urls: readonly string[]): DayManifest {
+  const pictures = new Set(manifest.pictures)
+  for (const u of urls) if (PICTURE_EXT.test(u) && (APP_MEDIA.test(u) || STORAGE_MEDIA.test(u))) pictures.add(u)
+  return { audio: [...manifest.audio], pictures: [...pictures] }
+}
+
 export interface PrefetchDeps { fetcher?: typeof fetch; caches?: CacheStorage | null; makeUrl?: (blob: Blob) => string; now?: () => number }
 export interface PrefetchResult { files: number; bytes: number; failed: number; ms: number }
 

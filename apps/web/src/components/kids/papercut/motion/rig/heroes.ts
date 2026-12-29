@@ -10,9 +10,13 @@ export const HERO_KITS = { kit: 'pip', jun: 'tug', mo: 'fen', ari: 'zig' } as co
 export const HERO_URL = (kit: string, stage: number): string => `/kids/papercut/anime/hero/${kit}-${stage}.webp`
 const two = (v: readonly number[], i: number): Pin => [v[i], v[i + 1]]
 export function openKit(kit: string, stage: number): PoseArt | null {
-  const r = (data as unknown as Record<string, Raw>)[`${kit}-${stage}`]; if (!r) return null
+  const r = (data as unknown as Record<string, Raw>)[`${kit}-${stage}`]; return r ? openRaw(r, HERO_URL(kit, stage)) : null
+}
+/** 63차: 같은 숫자 꼴을 다른 판 주소(Storage)로 푼다 */
+export function openRaw(raw: unknown, sheet: string): PoseArt {
+  const r = raw as Raw
   const cell = (v: number[]) => ({ frame: [v[0], v[1], v[2], v[3]] as const, at: two(v, 4) })
-  return { sheet: HERO_URL(kit, stage), pins: r.pins, skull: { top: r.top, bottom: r.pins.chin[1] }, foot: [272, 614], face: r.gap,
+  return { sheet, pins: r.pins, skull: { top: r.top, bottom: r.pins.chin[1] }, foot: [272, 614], face: r.gap,
     poses: Object.fromEntries(Object.entries(r.poses).map(([n, v]) => [n, { ...cell(v), head: two(v, 6), hands: { ...(v[8] || v[9] ? { l: two(v, 8) } : {}), ...(v[10] || v[11] ? { r: two(v, 10) } : {}) }, open: !!v[12], loose: Array.from({ length: (v.length - 13) / 2 }, (_, i) => two(v, 13 + i * 2)) }])),
     patches: Object.fromEntries(Object.entries(r.patches).map(([n, v]) => [n, cell(v)])) }
 }
