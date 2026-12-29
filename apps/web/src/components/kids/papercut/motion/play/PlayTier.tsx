@@ -9,7 +9,7 @@ import { useLeadWho } from '../cast/hero-pose'
 import { groupOf } from '../grow/cast'
 import { groupAt, growthNow, journey, watchGrowth } from '../grow/growth'
 import type { Answer } from '../grow/react'
-import { heroPoseUrl, type HeroPose } from '../cast/hero-pose'
+import { heroPoseUrl, newPoseUrl, type HeroPose } from '../cast/hero-pose'
 import './play-tier.css'
 
 export type PlayPlace = 'castle' | 'valley' | 'theatre' | 'orchard' | 'post'
@@ -40,14 +40,15 @@ export function PlayHero({ at, answer = null, turn = 0, reduced, paused }: { at:
 }
 
 const HEAD = { 1: [0.5, 0.31, 1.62], 2: [0.5, 0.25, 1.95], 3: [0.5, 0.2, 2.6] } as const // 머리의 가운데(그림의 비율)와 크기
+const NEW_HEAD = { 1: [0.5, 0.31, 1.7], 2: [0.5, 0.25, 2.2], 3: [0.5, 0.21, 2.7] } as const // 새 그림은 머리가 다른 자리다
 /** 기관실 창의 얼굴: 멈춘 그림의 머리만 */
 export function HeroFace({ pose = 'idle', className }: { pose?: HeroPose; className?: string }) {
-  const who = useLeadWho(), [x, y, z] = HEAD[groupOf(who)]
+  const who = useLeadWho(), [x, y, z] = (newPoseUrl(who, pose) ? NEW_HEAD : HEAD)[groupOf(who)]
   // eslint-disable-next-line @next/next/no-img-element -- 창 안의 작은 얼굴
   return <span className={className} aria-hidden="true" style={{ overflow: 'hidden', display: 'block' }}><img src={heroPoseUrl(who, pose)} alt="" draggable={false} style={{ position: 'absolute', width: `${z * 100}%`, maxWidth: 'none', left: `${50 - x * z * 100}%`, top: '50%', transform: `translateY(${-y * 100}%)` }} /></span>
 }
 /** 관객: 지금까지 만난 주인공들(1 → 2 → 3)의 앉은 뒷그림자. 첫 무리는 지금처럼 혼자 */
 export function PlayCrowd({ className }: { className?: string }) {
   useSyncExternalStore(watchGrowth, () => JSON.stringify(growthNow()), () => '')
-  return <span className={className} aria-hidden="true">{journey().map(w => /* eslint-disable-next-line @next/next/no-img-element */ <img key={w} src={w === 'pip' ? '/kids/papercut/castle/pip-sit.webp' : heroPoseUrl(w, 'sleepy')} alt="" draggable={false} data-group={groupOf(w)} />)}</span>
+  return <span className={className} aria-hidden="true">{journey().map(w => /* eslint-disable-next-line @next/next/no-img-element */ <img key={w} src={w === 'pip' && !newPoseUrl(w, 'sleepy') ? '/kids/papercut/castle/pip-sit.webp' : heroPoseUrl(w, 'sleepy')} alt="" draggable={false} data-group={groupOf(w)} />)}</span>
 }
